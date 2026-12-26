@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "cn";
 import {
   AddToCalendar,
   Alert,
@@ -9,6 +8,7 @@ import {
   type AppointmentPickerActions,
   AppointmentPickerCalendar,
   AppointmentPickerSlots,
+  AppointmentPickerZone,
   type AppointmentRange,
   availableSpans,
   Button,
@@ -38,7 +38,6 @@ import {
   SectionItemTitle,
   StatusButton,
   type TimeSlotOption,
-  TimeZoneSelect,
   timeZoneGroups,
   toWallTime,
   useHydrated,
@@ -60,6 +59,11 @@ import {
 type Times = readonly (string | TimeSlotOption)[];
 
 export interface Booking extends Appointment {
+  /**
+   * The same whenever one visitor sends one time again, because no answer came: answer then as you did the first
+   * time, and nothing is booked twice.
+   */
+  id: string;
   /** The visitor's own, for what you write to them. */
   timeZone: string;
   /** The `value` of how you talk. */
@@ -84,7 +88,35 @@ export type BookingAnswer =
     href?: string | undefined;
   };
 
+const DAY = 24 * 60 * 60_000;
+/** After this long nobody waits any more: for a booking, and for the free times around one that is gone. */
+const PATIENCE = { book: 30_000, near: 4_000 };
+
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/** What `ask` answers, or an error once `signal` is aborted or `ms` are over. Its own signal is aborted then too. */
+const inTime = <Answer,>(
+  ms: number,
+  signal: AbortSignal,
+  ask: (signal: AbortSignal) => Promise<Answer> | Answer,
+) => {
+  const own = new AbortController();
+  const stop = () => own.abort();
+  const timer = setTimeout(stop, ms);
+  signal.addEventListener("abort", stop);
+  return Promise.race([
+    Promise.resolve(ask(own.signal)),
+    new Promise<never>((_, fail) =>
+      own.signal.addEventListener("abort", () => fail(new Error("No answer came in time"))),
+    ),
+  ]).finally(() => {
+    clearTimeout(timer);
+    signal.removeEventListener("abort", stop);
+  });
+};
+
+/** Not `randomUUID`, which a page without https doesn't have. */
+const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 const day = [
   { start: "09:00", end: "12:30" },
@@ -113,7 +145,6 @@ const sampleTimes = async ({ start, end }: AppointmentRange): Promise<Times> => 
  */
 const sampleBook: (booking: Booking) => Promise<BookingAnswer> = async () => {
   await wait(900);
-  if (!navigator.onLine) throw new TypeError("No connection");
 };
 
 export interface ContactBookingFormProps {
@@ -125,7 +156,7 @@ export interface ContactBookingFormProps {
   getTimes?:
     | ((range: AppointmentRange, context: { signal: AbortSignal }) => Promise<Times> | Times)
     | undefined;
-  /** Books it. What it throws counts as no answer, and nothing is booked then. */
+  /** Books it. What it throws counts as no answer, and so does half a minute without one. */
   book?:
     | ((
         booking: Booking,
@@ -161,7 +192,7 @@ export function ContactBookingForm({
   const [step, setStep] = useState<"time" | "form" | "done">("time");
   /** What is marked among the times, and what the form is about. */
   const [marked, setMarked] = useState<Appointment | null>(null);
-  const [time, setTime] = useState<Appointment | null>(null);
+  const [time, setTime] = useState<(Appointment & { id: string }) | null>(null);
   /** The zone that somebody has chosen. Until then it is their own. */
   const [zone, setZone] = useState<string>();
   const [values, setValues] = useState<MessageFormValues>({});
@@ -169,7 +200,10 @@ export function ContactBookingForm({
   /** What your app has refused, also where its list doesn't know it yet. */
   const [gone, setGone] = useState<readonly number[]>([]);
   const [near, setNear] = useState<readonly Appointment[]>([]);
-  const [href, setHref] = useState<string>();
+  /** Whether this time was sent and no answer came: it may be booked, and nobody here knows. */
+  const [isUnsure, setIsUnsure] = useState(false);
+  /** What your app has booked. */
+  const [booked, setBooked] = useState<Booking & { href?: string | undefined }>();
 
   const root = useRef<HTMLDivElement>(null);
   const picker = useRef<AppointmentPickerActions>(null);
@@ -177,15 +211,22 @@ export function ContactBookingForm({
   const next = useRef<"form" | "time" | "taken" | null>(null);
   useEffect(() => {
     const find = (what: string) => root.current?.querySelector<HTMLElement>(what);
-    const to = next.current;
+    const goal =
+      next.current === "form"
+        ? find("[data-chosen]")
+        : next.current === "taken"
+          ? find("[data-taken]")
+          : next.current === "time" &&
+            (find("[data-slot=time-slot][data-checked]") ??
+              find("[data-slot=appointment-picker-heading]"));
+    if (!goal) return;
     next.current = null;
-    if (to === "form") find("[data-chosen]")?.focus();
-    if (to === "taken") find("[data-taken]")?.focus();
-    if (to === "time") {
-      const chosen = find("[data-slot=time-slot][data-checked]");
-      (chosen ?? find("[data-slot=appointment-picker-heading]"))?.focus();
-    }
+    goal.focus();
   });
+  // A time that is gone may still be in the list that your server gave.
+  useEffect(() => {
+    if (gone.length > 0) picker.current?.refresh();
+  }, [gone]);
 
   // By the window, as it has to be known before anything is measured. The month begins where it has room.
   const isWide = useMediaQuery("(min-width: 40rem)", { server: true });
@@ -230,32 +271,46 @@ export function ContactBookingForm({
   const form = useMessageForm(
     async ({ name = "", email = "", phone, message }, { signal }) => {
       if (!time) return { ok: false };
-      const answer = await book(
-        { ...time, timeZone: viewer, way, name, email, phone, message },
-        { signal },
-      );
+      // Nothing has left the page in this case, so that much is sure.
+      if (!navigator.onLine) return { ok: false, message: labels.offline };
+      const booking = { ...time, timeZone: viewer, way, name, email, phone, message };
+      const at = epochOf(time.start);
+      // Whoever comes back to an open page the next day has the form of yesterday before them.
+      const isOver = at <= Date.now();
+      let answer: BookingAnswer = { taken: true };
+      if (!isOver) {
+        try {
+          answer = await inTime(PATIENCE.book, signal, (own) => book(booking, { signal: own }));
+        } catch (error) {
+          setIsUnsure(true);
+          throw error;
+        }
+      }
+      setIsUnsure(false);
       if (answer?.taken) {
-        const at = epochOf(time.start);
         setGone((last) => [...last, at]);
         // Without them the way back to all times is still there.
-        setNear(await freeNear(at, signal).catch(() => []));
-        picker.current?.refresh();
+        setNear(await inTime(PATIENCE.near, signal, (own) => freeNear(at, own)).catch(() => []));
         next.current = "taken";
-        return { ok: false, message: answer.message ?? labels.taken(clockOf(time.start, viewer)) };
+        const clock = clockOf(time.start, viewer);
+        const said = isOver ? labels.past(clock) : labels.taken(clock, isUnsure);
+        return { ok: false, message: answer.message ?? said };
       }
       setNear([]);
-      setHref(answer?.href);
+      setBooked({ ...booking, href: answer?.href });
       return answer && { errors: answer.errors, message: answer.message };
     },
     { failedMessage: labels.failed, onSent: () => setStep("done") },
   );
   const isPending = form.status === "pending";
 
-  const write = ({ start, end = start }: Appointment, parts: object) =>
-    formatDateRange(
-      { start: toWallTime(start, viewer), end: toWallTime(end, viewer) },
-      { locale, parts: { ...parts, hour: "numeric", minute: "2-digit" } },
-    );
+  const write = (one: Appointment, parts: object) => {
+    const start = toWallTime(one.start, viewer);
+    const end = one.end ? toWallTime(one.end, viewer) : "";
+    const how = { locale, parts: { ...parts, hour: "numeric", minute: "2-digit" } } as const;
+    // Where the clocks go back in between, the end would be written as before the start.
+    return end > start ? formatDateRange({ start, end }, how) : formatDate(start, how);
+  };
   const whole = { weekday: "long", day: "numeric", month: "long" };
   /** Whose clock it is, and what yours shows. */
   const clocks = ({ start }: Appointment) => {
@@ -271,12 +326,16 @@ export function ContactBookingForm({
     form.reset();
     setNear([]);
     setMarked(chosen);
-    setTime(chosen);
+    // The same time again is the same booking, as nobody may know what became of the first try.
+    if (chosen.start !== time?.start) {
+      setTime({ ...chosen, id: newId() });
+      setIsUnsure(false);
+    }
     setStep("form");
     next.current = "form";
   };
 
-  if (step === "done" && time) {
+  if (step === "done" && booked) {
     const isSample = book === sampleBook;
     return (
       <Result
@@ -300,7 +359,7 @@ export function ContactBookingForm({
               <code className="wrap-anywhere">contact-booking-form.tsx</code>.
             </>
           ) : (
-            labels.next(form.values.email ?? "")
+            labels.next(booked.email)
           )}
         </ResultDescription>
         <DescriptionList
@@ -314,14 +373,14 @@ export function ContactBookingForm({
               value: (
                 <>
                   <span className="block font-medium">
-                    {write(time, { ...whole, year: "numeric" })}
+                    {write(booked, { ...whole, year: "numeric" })}
                   </span>
-                  <span className="block text-muted-foreground">{clocks(time)}</span>
+                  <span className="block text-muted-foreground">{clocks(booked)}</span>
                 </>
               ),
             },
             ...ways
-              .filter(({ value }) => value === way)
+              .filter(({ value }) => value === booked.way)
               .map(({ label }) => ({ id: "where", term: labels.where, value: label })),
           ]}
         />
@@ -331,10 +390,10 @@ export function ContactBookingForm({
             fileName="talk"
             event={{
               // The same time is the same entry, however often somebody adds it.
-              id: `talk-${epochOf(time.start)}`,
+              id: `talk-${epochOf(booked.start)}`,
               title: isSample ? `Sample, not booked: ${labels.event(host)}` : labels.event(host),
-              start: time.start,
-              end: time.end,
+              start: booked.start,
+              end: booked.end,
             }}
             labels={{
               add: labels.addToCalendar,
@@ -342,8 +401,8 @@ export function ContactBookingForm({
               over: labels.over,
             }}
           />
-          {href && (
-            <Link href={href} standalone className="font-medium">
+          {booked.href && (
+            <Link href={booked.href} standalone className="font-medium">
               {labels.manage}
             </Link>
           )}
@@ -366,6 +425,7 @@ export function ContactBookingForm({
         onValueChange={setMarked}
         onConfirm={take}
         timeZone={viewer}
+        onTimeZoneChange={setZone}
         now={now}
         duration={duration}
         locale={locale}
@@ -376,22 +436,7 @@ export function ContactBookingForm({
           <p aria-hidden="true" className="font-medium text-sm">
             {labels.zone}
           </p>
-          <TimeZoneSelect
-            aria-label={labels.zoneName}
-            value={viewer}
-            // An emptied field changes nothing.
-            onValueChange={(chosen) => chosen && setZone(chosen)}
-            pinned={["local", home.timeZone]}
-            // Offsets change with the seasons.
-            at={marked?.start}
-            locale={locale}
-            placeholder={labels.findZone}
-            triggerLabel={labels.showZones}
-            labels={labels.picker.zones}
-            size="sm"
-            variant="plain"
-            className={cn("-ms-2 w-56 max-w-full", !isHydrated && "invisible")}
-          />
+          <AppointmentPickerZone pinned={["local", home.timeZone]} />
         </div>
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 @lg/appointment-picker:grid-cols-[auto_minmax(0,1fr)]">
           <AppointmentPickerCalendar />
@@ -487,9 +532,11 @@ export function ContactBookingForm({
               <StatusButton type="submit" size="lg" status={isPending ? "pending" : "idle"}>
                 {labels.book}
               </StatusButton>
-              <p className="wrap-break-word min-w-0 flex-1 basis-56 text-pretty text-muted-foreground text-sm max-sm:basis-auto">
-                {labels.notYet}
-              </p>
+              {!isUnsure && (
+                <p className="wrap-break-word min-w-0 flex-1 basis-56 text-pretty text-muted-foreground text-sm max-sm:basis-auto">
+                  {labels.notYet}
+                </p>
+              )}
             </FormActions>
           </Form>
         </div>
@@ -497,5 +544,3 @@ export function ContactBookingForm({
     </div>
   );
 }
-
-const DAY = 24 * 60 * 60_000;

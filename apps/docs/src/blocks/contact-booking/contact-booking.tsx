@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 import {
   facts as ourFacts,
   host as ourHost,
-  type labels as ourLabels,
+  labels as ourLabels,
   other as ourOther,
   type TalkWay,
   text,
@@ -70,7 +70,7 @@ export function ContactBooking({
         <SectionTitle>{title}</SectionTitle>
         {description && <SectionDescription>{description}</SectionDescription>}
       </SectionHeader>
-      <div className="grid grid-cols-1 gap-x-8 gap-y-10 border-foreground border-t pt-8 @5xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-10 border-foreground border-t pt-8 @5xl:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)]">
         {(host || facts.length > 0 || other) && (
           <div className="flex min-w-0 flex-col gap-6 @5xl:pe-8">
             {host && (
@@ -105,11 +105,18 @@ export function ContactBooking({
         )}
         <div className="min-w-0 @5xl:col-start-2">
           {form ?? (
-            <ContactBookingForm
-              host={host?.name}
-              headingLevel={((props.headingLevel ?? 2) + 1) as 3}
-              {...{ times, now, duration, home, ways, locale, labels }}
-            />
+            <>
+              <noscript>
+                <p className="text-pretty">{labels?.noScript ?? ourLabels.noScript}</p>
+              </noscript>
+              <div className="noscript:hidden">
+                <ContactBookingForm
+                  host={host?.name}
+                  headingLevel={((props.headingLevel ?? 2) + 1) as 3}
+                  {...{ times, now, duration, home, ways, locale, labels }}
+                />
+              </div>
+            </>
           )}
         </div>
       </div>

@@ -111,6 +111,14 @@ test("a week on a phone and a month beside the times, and nothing sticks out", {
   }
 });
 
+test("the times begin where the words above them do", { tag }, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page);
+  const left = async (what: string) => (await page.locator(what).first().boundingBox())?.x ?? 0;
+  const words = await left("[data-slot=section-description]");
+  expect(Math.abs((await left("[data-slot=appointment-picker]")) - words)).toBeLessThan(1);
+});
+
 test("without a free time it says so, and the other way stays", { tag }, async ({ page }) => {
   await open(page, { times: [] });
   await expect(page.getByText(/^No free times on /).first()).toBeVisible();

@@ -18,7 +18,7 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Nothing is booked yet, and the answer says so. Two functions in `contact-booking-form.tsx` stand in for your app: `sampleTimes` makes up the free times, and `sampleBook` takes a booking and forgets it. Put your own requests in their place. Only what doesn't throw and has neither `taken`, `errors` nor `message` counts as booked:",
+      text: "Nothing is booked yet, and the answer says so. Two functions in `contact-booking-form.tsx` stand in for your app: `sampleTimes` makes up the free times, and `sampleBook` takes a booking and forgets it. Put your own requests in their place. Only an answer with neither `taken`, `errors` nor `message` counts as booked. An error, or half a minute without an answer, says that nobody knows, and the visitor may press again. The same booking comes with the same `id` then, so let your app keep it and answer as it did the first time:",
       code: 'const book = async (booking: Booking, { signal }: { signal: AbortSignal }) => {\n  const answer = await fetch("/api/talks", {\n    method: "POST",\n    body: JSON.stringify(booking),\n    signal,\n  });\n  if (answer.status === 409) return { taken: true };\n  if (!answer.ok) throw new Error("Not booked");\n  return { href: (await answer.json()).href };\n};',
     },
     {

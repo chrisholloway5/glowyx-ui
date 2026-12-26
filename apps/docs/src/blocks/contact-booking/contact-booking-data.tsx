@@ -62,6 +62,9 @@ export const ways: readonly TalkWay[] = [
 const picker: Partial<AppointmentPickerLabels & DateStripLabels> = {
   day: "Day",
   time: "Time",
+  timeZone: "Your time zone",
+  findZone: "Search a city or country",
+  showZones: "Show all time zones",
   free: (count) => (count ? `${count} free ${count === 1 ? "time" : "times"}` : "no free times"),
   freeOn: (count, date) => `${count} free ${count === 1 ? "time" : "times"} on ${date}`,
   none: (days) => `No free times on ${days}.`,
@@ -119,16 +122,14 @@ const fields: Partial<MessageFormLabels> = {
 };
 
 export const labels = {
+  /** In place of the times where scripts are off. */
+  noScript: "To choose a time here, your browser has to run scripts.",
   picker,
   fields,
   /** The name of the days and times, for a screen reader. */
   times: "Choose a time",
   /** Before the choice of the time zone. */
   zone: "All times in",
-  /** The name of that choice, for a screen reader. */
-  zoneName: "Your time zone",
-  findZone: "Search a city or country",
-  showZones: "Show all time zones",
   /** The form, for a screen reader. */
   form: "Your details",
   back: "Another time",
@@ -140,13 +141,20 @@ export const labels = {
   book: "Book this time",
   /** Beside the button. True until your app has answered, so leave it there. */
   notYet: "Nothing is booked yet. The time is yours once it says so here.",
-  /** When somebody else was faster. */
-  taken: (time: string) => `${time} was taken a moment ago. What you wrote is still here.`,
+  /** When somebody else was faster. After a try without an answer it may have been the visitor's own. */
+  taken: (time: string, isSecondTry: boolean) =>
+    isSecondTry
+      ? `${time} is taken now, perhaps by your first try. Look for our email before you choose another time.`
+      : `${time} was taken a moment ago. What you wrote is still here.`,
+  /** When the page was open for so long that the time is over. */
+  past: (time: string) => `${time} has gone by. What you wrote is still here.`,
   /** Above the free times around it. */
   near: "Free close to it",
-  /** When no answer came. */
+  /** When no answer came. Your app may have booked it all the same, so nothing is promised here. */
   failed:
-    "No answer came, so nothing is booked. Check your connection and try again. What you wrote is still here.",
+    "No answer came, so we can't say whether it is booked. Check your connection and press again: you won't be booked twice. What you wrote is still here.",
+  /** Without a connection, where nothing can have been sent. */
+  offline: "You are offline, so nothing was sent. What you wrote is still here.",
   booked: "It is booked",
   /** What comes next. */
   next: (email: string) => `The link and all you need go to ${email}.`,

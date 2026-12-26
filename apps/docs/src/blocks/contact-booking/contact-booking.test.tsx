@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { installObserverMocks } from "../../../../../packages/ui/test/observers";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -99,6 +100,7 @@ it("asks for a time first, and then who comes", async () => {
   expect(screen.getByText(labels.next("pim@home.example"))).toBeDefined();
   expect(book.mock.calls.map(([booking]) => booking)).toEqual([
     {
+      id: expect.stringMatching(/^\w+-\w+$/),
       start: "2027-01-12T15:00:00Z",
       end: "2027-01-12T15:30:00.000Z",
       timeZone: "America/New_York",
@@ -172,7 +174,7 @@ it("offers what is free close by when somebody was faster, and keeps what was wr
   await choose(user, "10:00 AM");
   await fill(user);
   await press(user, labels.book);
-  const said = await screen.findByText(labels.taken("10:00 AM"));
+  const said = await screen.findByText(labels.taken("10:00 AM", false));
   await waitFor(() => expect(document.activeElement).toBe(said));
   const list = screen.getByText(labels.near).nextElementSibling as HTMLElement;
   expect(
@@ -205,7 +207,7 @@ it("doesn't offer a time again that your app has refused", async () => {
   expect(screen.queryByRole("radio", { name: at("10:00 AM") })).toBeNull();
 });
 
-it("says that nothing is booked when no answer comes, and can be tried again", async () => {
+it("doesn't say whether it is booked when no answer comes, and sends the same booking again", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   const { book, user } = show();
   book.mockRejectedValueOnce(new TypeError("Failed to fetch"));
@@ -213,9 +215,191 @@ it("says that nothing is booked when no answer comes, and can be tried again", a
   await fill(user);
   await press(user, labels.book);
   expect(await screen.findByText(labels.failed)).toBeDefined();
+  // Your app may have booked it before the connection broke.
+  expect(labels.failed).not.toMatch(/nothing is booked/i);
+  expect(screen.queryByText(labels.notYet)).toBeNull();
   expect(screen.queryByText(labels.booked)).toBeNull();
+  // Also after a look at the other times.
+  await press(user, labels.back);
+  await press(user, "Next");
   await press(user, labels.book);
   expect(await screen.findByText(labels.booked)).toBeDefined();
+  const [first, second] = book.mock.calls.map(([booking]) => booking.id);
+  expect(second).toBe(first);
+});
+
+it("knows that a time may be taken by the visitor's own first try", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const { book, user } = show();
+  book.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  book.mockResolvedValueOnce({ taken: true });
+  await choose(user, "10:00 AM");
+  await fill(user);
+  await press(user, labels.book);
+  await screen.findByText(labels.failed);
+  await press(user, labels.book);
+  expect(await screen.findByText(labels.taken("10:00 AM", true))).toBeDefined();
+  // Another time is another booking, and nothing is unsure about it.
+  await user.click(screen.getByRole("button", { name: /Jan 12, 10:30/ }));
+  expect(screen.getByText(labels.notYet)).toBeDefined();
+  await press(user, labels.book);
+  await screen.findByText(labels.booked);
+  const ids = book.mock.calls.map(([booking]) => booking.id);
+  expect(new Set(ids).size).toBe(2);
+});
+
+it("sends nothing without a connection, and says so", async () => {
+  const { book, user } = show();
+  await choose(user, "10:00 AM");
+  await fill(user);
+  const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  await press(user, labels.book);
+  expect(await screen.findByText(labels.offline)).toBeDefined();
+  expect(book).not.toHaveBeenCalled();
+  online.mockReturnValue(true);
+  await press(user, labels.book);
+  expect(await screen.findByText(labels.booked)).toBeDefined();
+});
+
+it("waits half a minute for an answer, and calls the request off then", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const { book, user } = show();
+  let signal: AbortSignal | undefined;
+  book.mockImplementationOnce((_, context) => {
+    signal = context.signal;
+    return new Promise(() => {});
+  });
+  await choose(user, "10:00 AM");
+  await fill(user);
+  const now = Date.now();
+  vi.useFakeTimers({ now, toFake: ["Date", "setTimeout", "clearTimeout"] });
+  fireEvent.submit(screen.getByRole("form"));
+  await act(() => vi.advanceTimersByTimeAsync(29_000));
+  expect(signal?.aborted).toBe(false);
+  expect(screen.queryByText(labels.failed)).toBeNull();
+  await act(() => vi.advanceTimersByTimeAsync(2_000));
+  expect(signal?.aborted).toBe(true);
+  expect(screen.getByText(labels.failed)).toBeDefined();
+  expect(field("Name").value).toBe("Pim Aldercott");
+});
+
+it("tells of a taken time at once, however slow the list of the others is", async () => {
+  const getTimes = vi.fn(async (): Promise<string[]> => times);
+  const { book, user } = show({ times: undefined, getTimes });
+  book.mockResolvedValueOnce({ taken: true });
+  await choose(user, "10:00 AM");
+  await fill(user);
+  getTimes.mockImplementation(() => new Promise(() => {}));
+  const now = Date.now();
+  vi.useFakeTimers({ now, toFake: ["Date", "setTimeout", "clearTimeout"] });
+  fireEvent.submit(screen.getByRole("form"));
+  await act(() => vi.advanceTimersByTimeAsync(5_000));
+  expect(screen.getByText(labels.taken("10:00 AM", false))).toBeDefined();
+  expect(screen.queryByText(labels.near)).toBeNull();
+});
+
+it("sends no time that has gone by while the page was open", async () => {
+  const { book, user } = show();
+  await choose(user, "10:00 AM");
+  await fill(user);
+  vi.setSystemTime(new Date("2027-01-12T15:10:00Z"));
+  await press(user, labels.book);
+  const said = await screen.findByText(labels.past("10:00 AM"));
+  await waitFor(() => expect(document.activeElement).toBe(said));
+  expect(book).not.toHaveBeenCalled();
+  const list = screen.getByText(labels.near).nextElementSibling as HTMLElement;
+  // Half past nine is over as well.
+  expect(within(list).getAllByRole("button")).toHaveLength(2);
+});
+
+it("books once, however often one presses, and shows what was sent", async () => {
+  const { book, user } = show();
+  let answer = () => {};
+  book.mockImplementationOnce(() => new Promise((done) => (answer = () => done(undefined))));
+  await choose(user, "10:00 AM");
+  await fill(user);
+  fireEvent.submit(screen.getByRole("form"));
+  fireEvent.submit(screen.getByRole("form"));
+  await user.click(screen.getByRole("button", { name: labels.book }));
+  await user.type(field("Email address"), "x");
+  await user.click(screen.getByRole("radio", { name: ways[1]?.label ?? "" }));
+  // Nobody can leave for another time while this one is on its way.
+  expect(screen.getByRole("button", { name: labels.back })).toHaveProperty("disabled", true);
+  expect(screen.queryByText(labels.booked)).toBeNull();
+  await act(async () => answer());
+  expect(await screen.findByText(labels.booked)).toBeDefined();
+  expect(book).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(labels.next("pim@home.example"))).toBeDefined();
+  expect(screen.getByText(ways[0]?.label ?? "")).toBeDefined();
+});
+
+it("doesn't offer a refused time where your list still has it", async () => {
+  const { book, user } = show({ times: undefined, getTimes: () => times });
+  book.mockResolvedValueOnce({ taken: true });
+  await choose(user, "10:00 AM");
+  await fill(user);
+  await press(user, labels.book);
+  await screen.findByText(labels.near);
+  await press(user, labels.back);
+  expect(await screen.findByRole("radio", { name: at("10:30 AM") })).toBeDefined();
+  expect(screen.queryByRole("radio", { name: at("10:00 AM") })).toBeNull();
+});
+
+it("keeps your time and the visitor's right while the clocks have changed for one of the two", async () => {
+  // New York changes on March 14 and Ghent on March 28: five hours between them, and not six.
+  vi.setSystemTime(new Date("2027-03-15T12:00:00Z"));
+  const { book, user } = show({ times: ["2027-03-16T14:00:00Z", "2027-03-30T14:00:00Z"] });
+  await choose(user, "10:00 AM");
+  expect(screen.getByText(/^New York time \(GMT.4\), 3:00 PM in Ghent$/)).toBeDefined();
+  await fill(user);
+  await press(user, labels.book);
+  await screen.findByText(labels.booked);
+  expect(book.mock.calls[0]?.[0].start).toBe("2027-03-16T14:00:00Z");
+});
+
+it("tells the two half past ones apart in the night in which the clocks go back", async () => {
+  vi.setSystemTime(new Date("2027-11-06T12:00:00Z"));
+  const { book, user } = show({
+    times: ["2027-11-07T05:30:00Z", "2027-11-07T06:30:00Z"],
+    home: { timeZone: "Asia/Tokyo", place: "Tokyo" },
+  });
+  await user.click(await screen.findByRole("radio", { name: /1:30.AM GMT.4/ }));
+  await press(user, "Next");
+  // Half an hour later it is one o'clock again: no end in place of one before the start.
+  expect(screen.getByRole("heading", { level: 3 }).textContent).toMatch(
+    /^Sunday, November 7(?:,| at) 1:30.AM$/,
+  );
+  expect(screen.getByText(/^New York time \(GMT.4\), 2:30 PM in Tokyo$/)).toBeDefined();
+  await fill(user);
+  await press(user, labels.book);
+  await screen.findByText(labels.booked);
+  expect(book.mock.calls[0]?.[0]).toMatchObject({
+    start: "2027-11-07T05:30:00Z",
+    end: "2027-11-07T06:00:00.000Z",
+  });
+});
+
+it("says the number of free times when the zone changes, and names the zone in the server's HTML", async () => {
+  const props = { times, now: "2027-01-11T12:00:00Z" };
+  process.env.TZ = home.timeZone;
+  expect(renderToString(<ContactBookingForm {...props} />)).toContain("Brussels (GMT+1)");
+  process.env.TZ = "America/New_York";
+  const { user } = show(props);
+  const zoneField = screen.getByRole("combobox", { name: labels.picker.timeZone ?? "" });
+  await user.clear(zoneField);
+  await user.type(zoneField, "Brussels");
+  await user.click(await screen.findByRole("option", { name: /^Brussels/ }));
+  await waitFor(() =>
+    expect([...document.querySelectorAll("[role=status]")].map((one) => one.textContent)).toContain(
+      "3 free times on Tuesday, January 12",
+    ),
+  );
+});
+
+it("has another way for browsers without scripts", () => {
+  const html = renderToString(<ContactBooking />);
+  expect(html).toContain(`<noscript><p class="text-pretty">${labels.noScript}</p></noscript>`);
+  expect(html).toContain("mailto:maud@sillmoor.example");
 });
 
 it("shows at its field what your app refuses", async () => {
