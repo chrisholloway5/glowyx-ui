@@ -294,6 +294,7 @@ export function InviteAcceptForm({
   );
   const ask = (text: string, what: Parameters<InviteAsk>[0]["for"], variant?: "outline") => (
     <AuthResend
+      locale={locale}
       key={what}
       variant={variant ?? "default"}
       startWaiting={false}

@@ -272,6 +272,7 @@ export function NewPasswordForm({
         {head(labels.deadTitle, labels.dead[dead])}
         {onNewLink ? (
           <AuthResend
+            locale={locale}
             variant="default"
             startWaiting={false}
             offlineMessage={labels.checkingFailed}

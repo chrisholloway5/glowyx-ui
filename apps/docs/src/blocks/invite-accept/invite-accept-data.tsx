@@ -114,10 +114,8 @@ export const labels = {
   companyAction: "Go on to your organisation",
   /** The button that asks whoever invites, and what it says. */
   ask: {
-    left: (seconds: number) =>
-      `in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-    wait: (seconds: number) =>
-      `You can ask again in ${seconds === 1 ? "1 second" : `${seconds} seconds`}.`,
+    left: (time: string) => `in ${time}`,
+    wait: (time: string) => `You can ask again in ${time}.`,
     sent: "Done. You get a mail as soon as there is an answer.",
     tooMany: "You have asked already. Give them a little time.",
   },

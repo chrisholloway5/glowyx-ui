@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { AuthResend } from "./auth-resend.js";
@@ -42,12 +42,51 @@ describe("AuthResend", () => {
     expect(button()).toHaveAttribute("aria-disabled", "true");
   });
 
+  it("says a long wait in minutes, hours and days, and never too short", async () => {
+    render(
+      <AuthResend
+        send={async () => ({ ok: false, message: "No.", retryAfter: 3600 })}
+        wait={125}
+      />,
+    );
+    await later(0);
+    expect(button()).toHaveAccessibleDescription("You can send it again in 3 minutes.");
+    expect(screen.getByText("in 2:05")).toBeInTheDocument();
+    await later(6);
+    expect(button()).toHaveAccessibleDescription("You can send it again in 119 seconds.");
+    await later(119);
+    fireEvent.click(button());
+    await later(0);
+    expect(button()).toHaveAccessibleDescription("You can send it again in 1 hour.");
+    expect(screen.getByText("in 1:00:00")).toBeInTheDocument();
+    await later(1);
+    expect(button()).toHaveAccessibleDescription("You can send it again in 1 hour.");
+    cleanup();
+    render(<AuthResend send={async () => undefined} wait={90_000} />);
+    await later(0);
+    expect(button()).toHaveAccessibleDescription("You can send it again in 1 day 1 hour.");
+  });
+
+  it("writes the length of the wait in the language of its words", async () => {
+    const labels = {
+      left: (time: string) => `in ${time}`,
+      wait: (time: string) => `Wieder möglich in ${time}.`,
+    };
+    render(<AuthResend send={async () => undefined} wait={7200} locale="de" labels={labels} />);
+    await later(0);
+    expect(button()).toHaveAccessibleDescription("Wieder möglich in 2 Stunden.");
+  });
+
   it("says why it wasn't sent, and speaks another language", async () => {
     const { container } = render(
       <AuthResend
         send={async () => ({ ok: false, message: "Zu oft.", retryAfter: 60 })}
         startWaiting={false}
-        labels={{ again: "Noch einmal", left: (s) => `in ${s} s`, wait: (s) => `Noch ${s} s.` }}
+        labels={{
+          again: "Noch einmal",
+          left: (_, s) => `in ${s} s`,
+          wait: (_, s) => `Noch ${s} s.`,
+        }}
       />,
     );
     fireEvent.click(button());

@@ -236,6 +236,7 @@ export function CheckInboxForm({
         )}
         <div className="flex flex-col items-start gap-3 noscript:hidden">
           <AuthResend
+            locale={locale}
             // Another mail has a wait of its own.
             key={now.mails}
             id={now.id}

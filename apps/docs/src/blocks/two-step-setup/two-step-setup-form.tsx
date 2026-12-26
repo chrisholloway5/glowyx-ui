@@ -313,7 +313,12 @@ export function TwoStepSetupForm({
         }
         const retryAfter = secondsToWait(answer.retryAfter);
         if (retryAfter) setKeyRetryAt(inSeconds(retryAfter));
-        return { ok: false, message: answer.message, canceled: Boolean(retryAfter) };
+        // Below the button it says when it goes on, and not that this passkey is no good.
+        return {
+          ok: false,
+          message: answer.message,
+          canceled: Boolean(retryAfter) && !answer.message,
+        };
       } finally {
         setIsHandedOver(false);
       }
@@ -617,6 +622,7 @@ export function TwoStepSetupForm({
           <>
             {proof}
             <AuthResend
+              locale={locale}
               waits={waits}
               offlineMessage={labels.offline}
               send={async (signal) => {

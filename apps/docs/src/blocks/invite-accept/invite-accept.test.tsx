@@ -207,6 +207,14 @@ it.each([0, Number.NaN])(
   },
 );
 
+it("says in words how long somebody has to wait who has asked too often", async () => {
+  const onAsk = async () => ({ ok: false as const, retryAfter: 86_400 });
+  render(<InviteAccept state="expired" onAsk={onAsk} />);
+  await userEvent.setup().click(button("Ask Ines Farrow for a new one"));
+  expect(await screen.findByText(labels.ask.tooMany)).toBeInTheDocument();
+  expect(button("Ask Ines Farrow for a new one")).toHaveAccessibleDescription("You can ask again in 1 day.");
+});
+
 it("keeps what was typed when no answer came, and says when it goes on", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   const onSignUp = vi

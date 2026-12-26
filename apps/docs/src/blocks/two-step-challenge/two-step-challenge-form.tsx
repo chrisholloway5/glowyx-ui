@@ -129,8 +129,9 @@ export type TwoStepTap = (
   options: { signal: AbortSignal; show: (number: string) => void },
 ) => Promise<TwoStepAnswer>;
 
-/** The moment so many seconds from now. */
+/** The moment so many seconds from now, and back. */
 const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+const secondsTo = (moment: number) => Math.max(0, Math.ceil((moment - Date.now()) / 1000));
 
 export interface TwoStepChallengeFormProps {
   /** Who is signing in. */
@@ -307,16 +308,19 @@ export function TwoStepChallengeForm({
   const { waiting, time } = useWaitUntil(retryAt, locale);
   useGoneOn(ask.pending && !ask.done, ask.reset);
 
+  /** Until when the server sends no message, by the way: the first one was refused. */
+  const [pauses, setPauses] = useState<Record<string, number>>({});
   /** The first text message of a way. Those after it are the business of AuthResend. */
   const first = useFormSubmit<TwoStepWay>(
     async ({ id }, options): Promise<FormResult> => {
       const answer = await (onSend ?? pretendToSend)({ way: id }, options);
       if (answer.ok) return answer;
-      const isTooMany = answer.retryAfter !== undefined;
+      const retryAfter = secondsToWait(answer.retryAfter);
+      if (!retryAfter) return { ok: false, message: answer.message };
       // One that came before is still good, so its field has to be there.
-      if (isTooMany) setSent((last) => [...last, id]);
-      const message = answer.message ?? (isTooMany ? labels.resend.tooMany : undefined);
-      return { ok: false, message };
+      setSent((last) => [...last, id]);
+      setPauses((last) => ({ ...last, [id]: inSeconds(retryAfter) }));
+      return { ok: false, message: answer.message ?? labels.resend.tooMany };
     },
     { onDone: (_, { id }) => setSent((last) => [...last, id]), offlineMessage: labels.offline },
   );
@@ -559,12 +563,14 @@ export function TwoStepChallengeForm({
         </>
       );
     }
+    const pause = pauses[one.id];
     return (
       <>
         {field(one)}
         <AuthResend
+          locale={locale}
           id={resendId && `${resendId}-${one.id}`}
-          waits={waits}
+          waits={pause ? [secondsTo(pause), ...waits.slice(1), waits.at(-1) ?? 30] : waits}
           // Once it is the only way on, it is the button that stands out.
           variant={isDead ? "default" : "outline"}
           offlineMessage={labels.offline}

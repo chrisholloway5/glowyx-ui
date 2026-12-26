@@ -259,6 +259,18 @@ describe("a code", () => {
     expect(boxes()).toHaveLength(6);
   });
 
+  it("that has to wait for an hour is told so at once, and in words", async () => {
+    const onSend = vi.fn<TwoStepSend>().mockResolvedValue({ ok: false, retryAfter: 3600 });
+    render(<TwoStepChallenge ways={first("text")} onSend={onSend} waits={[30]} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.text.submit));
+    expect(await screen.findByText(labels.resend.tooMany)).toBeInTheDocument();
+    expect(button(labels.resend.again)).toHaveAccessibleDescription(
+      "You can have a new one in 1 hour.",
+    );
+    expect(button(labels.resend.again)).toHaveAttribute("aria-disabled", "true");
+  });
+
   it("for recovery is taken as it was printed or read aloud, and tells how many are left", async () => {
     const onCheck = checking({ ok: true, data: { left: 6 } });
     const onDone = vi.fn();

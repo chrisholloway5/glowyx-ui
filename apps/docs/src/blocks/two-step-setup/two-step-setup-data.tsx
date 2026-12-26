@@ -121,10 +121,8 @@ export const labels = {
   /** The button that sends a new code by text message, and what it says. */
   resend: {
     again: "Send a new code",
-    left: (seconds: number) =>
-      `in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-    wait: (seconds: number) =>
-      `You can have a new one in ${seconds === 1 ? "1 second" : `${seconds} seconds`}.`,
+    left: (time: string) => `in ${time}`,
+    wait: (time: string) => `You can have a new one in ${time}.`,
     sent: "A new code is on its way. The old one no longer works.",
     tooMany: "That was one code too many. Take the newest one that you have.",
   },

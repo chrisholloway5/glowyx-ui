@@ -420,6 +420,19 @@ describe("while the server switches it on", () => {
     expect(await screen.findByText(/one try too many\. It goes on at/)).toBeInTheDocument();
     expect(button(labels.make)).toHaveAttribute("aria-disabled", "true");
   });
+
+  it("a passkey that has to wait keeps the reason that the server gave", async () => {
+    const { getCreateOptions, give } = passkeys();
+    const onCredential = async () => ({
+      ok: false as const,
+      message: "Your organisation allows five a day.",
+      retryAfter: 90,
+    });
+    render(<TwoStepSetup passkey={{ getCreateOptions, onCredential }} />);
+    await toPasskey(userEvent.setup());
+    await give();
+    expect(await screen.findByText(/five a day\..*It goes on at/)).toBeInTheDocument();
+  });
 });
 
 describe("for an account that has to have it", () => {

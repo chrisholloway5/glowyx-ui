@@ -84,10 +84,8 @@ export const labels = {
   newLink: "Send a new link",
   askForLink: "Ask for a new link",
   resend: {
-    left: (seconds: number) =>
-      `in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-    wait: (seconds: number) =>
-      `You can send it again in ${seconds === 1 ? "1 second" : `${seconds} seconds`}.`,
+    left: (time: string) => `in ${time}`,
+    wait: (time: string) => `You can send it again in ${time}.`,
     sent: "A new link is on its way to the same inbox.",
     /** When your server wants a longer pause and gives no reason. */
     tooMany: "That was one mail too many. Look for the ones that are there.",
