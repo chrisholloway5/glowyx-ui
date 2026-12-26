@@ -58,7 +58,10 @@ const button: PropDocs<AddToCalendarOwnProps> = {
   },
 };
 
-const event: PropDocs<CalendarLinkEvent> = {
+/** What an Event Calendar draws or an invitation by mail needs says nothing here. */
+type Unused =
+  "resourceId" | "calendarId" | "tone" | "readOnly" | "data" | "organizer" | "attendees";
+const event: PropDocs<Omit<CalendarLinkEvent, Unused>> = {
   id: {
     type: "string",
     required: true,
@@ -100,6 +103,11 @@ const event: PropDocs<CalendarLinkEvent> = {
   alarmMinutes: {
     type: "number",
     description: "Reminds so many minutes before the start. Only the file says so.",
+  },
+  sequence: {
+    type: "number",
+    description:
+      "1 after the first change of the event, 2 after the next, so that a calendar takes the new file for the newer one. Only the file says so.",
   },
 };
 
