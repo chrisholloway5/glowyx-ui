@@ -1,0 +1,12 @@
+{
+  "id": "ammeter",
+  "title": "Ammeter",
+  "category": "electronics",
+  "tags": ["measure current", "schematic", "circuit symbol", "ampere"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 4.5, 12] },
+    { "role": "body", "circle": [12, 12, 7.5] },
+    { "role": "line", "line": [19.5, 12, 21.75, 12] },
+    { "role": "cut", "letters": ["A", 12, 8.25, 7.5] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "circuit-lamp",
+  "title": "Lamp sign of a circuit",
+  "category": "electronics",
+  "tags": ["bulb symbol", "schematic", "circuit symbol", "light"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 5.25, 12] },
+    { "role": "body", "circle": [12, 12, 6.75] },
+    { "role": "line", "line": [18.75, 12, 21.75, 12] },
+    { "role": "cut", "line": [7.25, 7.25, 16.75, 16.75] },
+    { "role": "cut", "line": [16.75, 7.25, 7.25, 16.75] }
+  ]
+}

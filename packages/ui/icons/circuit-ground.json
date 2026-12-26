@@ -1,0 +1,12 @@
+{
+  "id": "circuit-ground",
+  "title": "Ground sign",
+  "category": "electronics",
+  "tags": ["earth", "schematic", "circuit symbol", "zero volt"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 11.25] },
+    { "role": "line", "line": [4.5, 11.25, 19.5, 11.25] },
+    { "role": "line", "line": [7.5, 15.75, 16.5, 15.75] },
+    { "role": "line", "line": [10.5, 20.25, 13.5, 20.25] }
+  ]
+}
