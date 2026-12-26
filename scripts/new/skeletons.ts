@@ -547,11 +547,90 @@ export default function ${example}() {
   };
 }
 
-function block(piece: NewPiece): Files {
-  const { id, title, category } = piece;
+/** The entry of a template, with where its texts stand if they have a file of their own. */
+function blockEntry({ id, title, category }: NewPiece, hint = ""): Files {
+  const placed = familyLines(id, readKnown());
+  return {
+    [`${ENTRIES}/${id}.ts`]: `import type { Item } from "../item.ts";
+
+export default {
+  kind: "block",
+  id: "${id}",
+  title: "${title}",
+  ${words.description}
+  category: "${category}",
+  ${placed.length > 0 ? placed.join("\n  ") : "// TODO: name its family, one of content/families.ts, for its place in the gallery."}
+  ${words.keywords}
+  makeItYours: [{ text: "${hint}TODO: say what to change first, and where it stands." }],
+  ${words.accessibility}
+} as const satisfies Item;
+`,
+  };
+}
+
+/**
+ * A section of a website or a shop: in the frame that all of them share, with its words in a file of their
+ * own, and with the test of what every section does.
+ */
+function section(piece: NewPiece): Files {
+  const { id, title } = piece;
   const name = pascal(id);
   const folder = `apps/docs/src/blocks/${id}`;
-  const placed = familyLines(id, readKnown());
+  return {
+    [`${folder}/${id}-data.tsx`]: `/** What people read, by the names of the props. A list or a picture is exported under its prop's name. */
+export const text = {
+  title: "${title}",
+  description: "TODO: write what stands there on a real page. The company is made up.",
+};
+`,
+    [`${folder}/${id}.tsx`]: `import {
+  Section,
+  SectionDescription,
+  SectionHeader,
+  type SectionProps,
+  SectionTitle,
+} from "glowyx-ui";
+import type { ReactNode } from "react";
+import { text } from "./${id}-data";
+
+export interface ${name}Props extends Omit<SectionProps, "title" | "children"> {
+  title?: ReactNode;
+  description?: ReactNode;
+}
+
+/** TODO: make it, and say here what it is. Its columns go by the room it has, with @2xl: and @5xl:, not by the window. */
+export function ${name}({
+  title = text.title,
+  description = text.description,
+  ...props
+}: ${name}Props) {
+  return (
+    <Section {...props}>
+      <SectionHeader>
+        <SectionTitle>{title}</SectionTitle>
+        {description && <SectionDescription>{description}</SectionDescription>}
+      </SectionHeader>
+    </Section>
+  );
+}
+`,
+    [`${folder}/${id}.test.tsx`]: `// @vitest-environment jsdom
+import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { ${name} } from "./${id}";
+import * as data from "./${id}-data";
+
+// TODO: name its other looks and all that may be left out, and prove what somebody does with it.
+testSectionContract(${name}, { looks: [], optional: { description: null }, data });
+`,
+    ...blockEntry(piece, `The texts stand in \`${id}-data.tsx\`. `),
+  };
+}
+
+/** A screen of an app. */
+function screen(piece: NewPiece): Files {
+  const { id, title } = piece;
+  const name = pascal(id);
+  const folder = `apps/docs/src/blocks/${id}`;
   return {
     [`${folder}/${id}.tsx`]: `import { Card, CardContent, CardHeader, CardTitle } from "glowyx-ui";
 
@@ -590,22 +669,182 @@ describe("${name}", () => {
   });
 });
 `,
+    ...blockEntry(piece),
+  };
+}
+
+/** A site of one page that starts and builds as it is. `npm run sync` puts the files of its sections beside it. */
+function template({ id, title }: NewPiece): Files {
+  const folder = `templates/${id}`;
+  return {
+    [`${folder}/README.md`]: `# ${title}
+
+TODO: say what it is for in one sentence. A Next.js app with TypeScript and Tailwind CSS, made of the sections and components of [Glowyx UI](https://glowyx-ui.com).
+
+\`\`\`bash
+npm install
+npm run dev
+\`\`\`
+
+Open http://localhost:3000. It needs no key, no account and no server.
+
+- **Words**: \`content/\` holds what several pages share, and \`components/<section>/<section>-data.tsx\` the words of one section.
+- **Look**: \`content/look.ts\`.
+- **Pages**: \`content/site.ts\` names each one once. The menus, the links and the sitemap take the address from there.
+`,
+    [`${folder}/content/site.ts`]: `/** Set when the site stands below a path, such as "/shop". */
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export const site = {
+  // TODO: a name that belongs to nobody. Look it up first.
+  name: "${title}",
+  /** Where it stands on the web: for the sitemap, and for links that people share. */
+  url: "https://${id}.example",
+  /** Of the pictures beside a shared link, and of the bar around the page on a phone. White words stand on it. */
+  colour: "#1f2937",
+};
+
+export interface Page {
+  title: string;
+  /** One sentence for a search engine, and for whoever is sent the link. */
+  description: string;
+  href: string;
+}
+
+const page = (path: \`/\${string}\`, title: string, description: string): Page => ({
+  title,
+  description,
+  href: \`\${base}\${path}\`,
+});
+
+/** Every page, once. The menus, the sitemap and all links take the address from here. */
+export const pages = {
+  home: page("/", "${title}", "TODO: say in one sentence what the site is for."),
+};
+
+/** For the sitemap and the pictures of shared links: with the pages that are made from a list. */
+export const allPages = (): Page[] => Object.values(pages);
+`,
+    [`${folder}/app/globals.css`]: `@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+`,
+    [`${folder}/app/icon.svg`]: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>${title}</title>
+  <rect width="32" height="32" rx="8" fill="#1f2937" />
+  <circle cx="16" cy="16" r="6" fill="#fff" />
+</svg>
+`,
+    [`${folder}/app/layout.tsx`]: `import {
+  SkipLink,
+  ThemeProvider,
+  ThemeScript,
+  type ThemeScriptOptions,
+  themeClasses,
+} from "glowyx-ui";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { RouterLinks } from "@/components/router-links";
+import { look } from "@/content/look";
+import { site } from "@/content/site";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: \`%s | \${site.name}\` },
+};
+
+export const viewport: Viewport = { themeColor: site.colour };
+
+const theme = { defaultSettings: look } satisfies ThemeScriptOptions;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    // The script sets day or night before the first paint, so React finds another class than it wrote.
+    <html lang="en" className={themeClasses(look)} suppressHydrationWarning>
+      <head>
+        <ThemeScript {...theme} />
+      </head>
+      <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
+        <ThemeProvider {...theme}>
+          <SkipLink />
+          {/* TODO: its header above, and its footer below. */}
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <RouterLinks />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+`,
+    [`${folder}/app/page.tsx`]: `import { Heading } from "glowyx-ui";
+import type { Metadata } from "next";
+import { CtaCentered } from "@/components/cta-centered/cta-centered";
+import { pages, site } from "@/content/site";
+import { metadataOf } from "@/lib/metadata";
+
+export const metadata: Metadata = {
+  ...metadataOf(pages.home),
+  title: { absolute: site.name },
+};
+
+export default function Home() {
+  return (
+    <>
+      <Heading level={1} className="px-4 pt-16 text-center">
+        {pages.home.title}
+      </Heading>
+      <CtaCentered />
+    </>
+  );
+}
+`,
+    [`${folder}/app/not-found.tsx`]: `import { Heading, Link } from "glowyx-ui";
+import { pages } from "@/content/site";
+
+export default function NotFound() {
+  return (
+    <div className="grid justify-items-center gap-4 px-4 py-24">
+      <Heading level={1}>This page isn't here</Heading>
+      <Link href={pages.home.href}>Go to the first page</Link>
+    </div>
+  );
+}
+`,
     [`${ENTRIES}/${id}.ts`]: `import type { Item } from "../item.ts";
 
 export default {
-  kind: "block",
+  kind: "template",
   id: "${id}",
   title: "${title}",
   ${words.description}
-  category: "${category}",
-  ${placed.length > 0 ? placed.join("\n  ") : "// TODO: name its family, one of content/families.ts, for its place in the gallery."}
+  category: "templates",
   ${words.keywords}
+  // TODO: the version of the package that it comes with, which is the next one.
+  since: "0.3.0",
+  pages: [
+    {
+      path: "/",
+      title: "Home",
+      does: "TODO: say what people can do on this page.",
+      sections: ["cta-centered"],
+    },
+  ],
+  // TODO: choose a look that no other template has.
+  look: { pairing: "font-pairing-clear", settings: { brand: "blue" } },
   makeItYours: [{ text: "TODO: say what to change first, and where it stands." }],
-  ${words.accessibility}
+  accessibility:
+    "TODO: say what holds for the whole site, and what somebody who changes it has to keep.",
 } as const satisfies Item;
 `,
   };
 }
+
+const block = (piece: NewPiece) =>
+  piece.category === "app-templates" ? screen(piece) : section(piece);
 
 /** The default theme's values on a class of its own: `theme-forest` for themes/theme-forest.css. */
 function theme(piece: NewPiece): Files {
@@ -701,6 +940,7 @@ export const skeletons: Readonly<Record<Kind, (piece: NewPiece) => Files>> = {
   icon,
   hook,
   block,
+  template,
   theme,
   font,
   lib,

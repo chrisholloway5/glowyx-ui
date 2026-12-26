@@ -41,6 +41,14 @@ for (const name of ["Side", "Full", "Top", "Drill", "TopDrill", "Back"]) {
   });
 }
 
+test("leaves the focus in a new page that has taken it", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "App");
+  await menu(page).click();
+  await page.getByRole("link", { name: "Orders" }).click();
+  await expect(content(page)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Your orders" })).toBeFocused();
+});
+
 test("drill gives the focus back to the entry it came from", async ({ page }) => {
   await open(page, "Drill");
   await menu(page).click();
@@ -79,6 +87,17 @@ for (const name of ["Side", "Full", "Top", "Drill", "TopDrill"]) {
     expect(inner[0]).toBeLessThanOrEqual(inner[1] as number);
   });
 }
+
+test("a link that looks like a button breaks in the footer too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "Linked");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await menu(page).click();
+  const link = page.getByRole("link", { name: "Book a journey" });
+  await expect(link).toBeInViewport({ ratio: 1 });
+  const [needed, there] = await link.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+  expect(needed).toBeLessThanOrEqual(there as number);
+});
 
 test("the browser's Back closes it and stays on the page", async ({ page }) => {
   await open(page, "Back");

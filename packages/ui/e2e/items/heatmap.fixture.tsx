@@ -43,6 +43,19 @@ if (root) {
         label="Change"
         locale="en-US"
       />
+      <Heatmap
+        data={rows}
+        index="day"
+        series={[
+          "Orders taken by telephone",
+          "Orders that came by mail",
+          "Orders in all of the shops",
+          "Orders from the phone app",
+        ].map((label, i) => ({ key: `h${i}`, label }))}
+        format={{ minimumFractionDigits: 2 }}
+        label="Long names"
+        locale="en-US"
+      />
     </div>,
   );
 }

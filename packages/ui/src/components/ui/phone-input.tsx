@@ -19,6 +19,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import type { FieldVariant } from "../../lib/field-variants.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import {
   cleanPhone,
   groupPhone,
@@ -355,8 +356,13 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
                   container={container}
                   anchor={frame}
                   align="start"
-                  // After a choice people go on with the number; otherwise back to where they were.
-                  finalFocus={() => (choosing.current ? input.current : true)}
+                  // After a choice people go on with the number; otherwise back to where they were,
+                  // unless they have pressed something else.
+                  finalFocus={() =>
+                    choosing.current
+                      ? input.current
+                      : !hasFocusGoneOn("[data-slot=combobox-content]")
+                  }
                 >
                   <ComboboxSearch placeholder={words.search} resultsLabel={words.results} />
                   <RegionList

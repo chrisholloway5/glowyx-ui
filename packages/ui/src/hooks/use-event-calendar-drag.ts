@@ -1,0 +1,146 @@
+"use client";
+
+import {
+  createElement,
+  Fragment,
+  type HTMLAttributes,
+  type RefObject,
+  useRef,
+  useState,
+} from "react";
+import type { UseEventCalendarReturn } from "../components/ui/event-calendar.js";
+import { drawEvent, type EventSlot } from "../lib/event-drag-math.js";
+import type { CalendarEvent, WeekEventBar } from "../lib/event-layout.js";
+import { useAnnounce } from "./use-announce.js";
+import { type UseEventDragReturn, useEventDrag } from "./use-event-drag.js";
+import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
+
+export interface UseEventCalendarDragReturn<Data> extends UseEventDragReturn<Data> {
+  /** The events with the one that is on its way still in its old place, so that the others hold still. */
+  resting: readonly CalendarEvent<Data>[];
+  /** The one that is on its way, in its new place. */
+  lifted: CalendarEvent<Data> | null;
+  /** Whether it is the one that is on its way, so that only an outline is left in this place. */
+  hasLeft: (event: CalendarEvent) => boolean;
+  /** Whether it was made with a press and is being saved. */
+  isSaving: (event: CalendarEvent) => boolean;
+  /** Makes a new event of a slot that was pressed, unless the press has done something else. */
+  press: (slot: EventSlot, cause: Event) => void;
+  /** For the element round the slots, which hears of presses and keys before they do. */
+  rootProps: Pick<HTMLAttributes<HTMLElement>, "onPointerDownCapture" | "onKeyDownCapture">;
+}
+
+const isPromise = (value: unknown): value is PromiseLike<unknown> =>
+  typeof (value as PromiseLike<unknown> | null)?.then === "function";
+
+/** What the views of Event Calendar with days or hours share: useEventDrag, and what goes with it. */
+export function useEventCalendarDrag<Data>(
+  calendar: UseEventCalendarReturn<Data>,
+  root: RefObject<HTMLElement | null>,
+  snapMinutes = 15,
+): UseEventCalendarDragReturn<Data> {
+  const { dragOptions } = calendar;
+  const drag = useEventDrag({ ...dragOptions, gridRef: root, snapMinutes });
+  const { events, preview } = drag;
+  const { announce, region } = useAnnounce({ delay: 100 });
+  /** Made with a press, while their promise is open. */
+  const [made, setMade] = useState<readonly CalendarEvent<Data>[]>([]);
+  const count = useRef(0);
+
+  // Two presses come up on a slot and mean none: one that has drawn an event, and one that closes the
+  // list behind a count.
+  const pointer = useRef<"none" | "down" | "done">("none");
+  /** The event that had the focus while it was on its way. */
+  const held = useRef<string | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    if (preview && pointer.current === "down") pointer.current = "done";
+    const page = root.current?.getRootNode() as Document | undefined;
+    const now = page?.activeElement as HTMLElement | null | undefined;
+    if (preview) {
+      held.current = now?.dataset.eventId === preview.event.id ? preview.event.id : null;
+      return;
+    }
+    // The grid gives a focus that is lost to the slot it was in. After Escape it belongs to the event,
+    // which is back in its old place. Somebody else may have it, such as a dialog that opened.
+    const wanted = held.current;
+    held.current = null;
+    const isFree = !now || now === page?.body || root.current?.contains(now);
+    if (!wanted || !isFree || now?.dataset.eventId === wanted) return;
+    const all = root.current?.querySelectorAll<HTMLElement>("[data-event-id]") ?? [];
+    [...all].find(({ dataset }) => dataset.eventId === wanted)?.focus({ preventScroll: true });
+  });
+
+  const press = (slot: EventSlot, cause: Event) => {
+    const { onCreate, canDrop, timeZone = "UTC", labels: words } = dragOptions;
+    if (!onCreate || pointer.current === "done") return;
+    const spot = (minute: number | undefined) => ({ slot, minute: minute ?? null });
+    const rules = { snap: snapMinutes, zone: timeZone };
+    const change = drawEvent(spot(slot.startMinute), spot(slot.endMinute), rules);
+    if (!change) return;
+    const title = words?.newEvent ?? "New event";
+    const event: CalendarEvent<Data> = { id: `pressed/${count.current++}`, title, ...change };
+    const name = calendar.nameOf(event);
+    const answer = canDrop?.(event, { reason: "create", slot, from: undefined }) ?? true;
+    if (answer !== true) {
+      const why = typeof answer === "string" ? answer : undefined;
+      announce(words?.refused?.(name, why) ?? `${why ?? "Not possible"}: ${name}`);
+      return;
+    }
+    announce(name);
+    let isOver = false;
+    const settle = () => {
+      isOver = true;
+      setMade((all) => all.filter((other) => other !== event));
+    };
+    const revert = () => {
+      if (isOver) return;
+      settle();
+      announce(words?.failed?.(title) ?? `${title} couldn't be saved and was put back`);
+    };
+    const result = onCreate(change, { reason: "create", event: cause, revert });
+    if (!isPromise(result) || isOver) return;
+    setMade((all) => [...all, event]);
+    // The error goes on to whoever listens for those that nobody has caught.
+    result.then(settle, (error: unknown) => {
+      revert();
+      throw error;
+    });
+  };
+
+  const inPlace = events.flatMap((event) =>
+    event.id !== preview?.event.id ? [event] : preview.from ? [preview.from] : [],
+  );
+  return {
+    ...drag,
+    events: [...events, ...made],
+    resting: [...inPlace, ...made],
+    lifted: preview?.event ?? null,
+    hasLeft: ({ id }) => id === preview?.from?.id,
+    isSaving: ({ id }) => made.some((event) => event.id === id),
+    press,
+    rootProps: {
+      onPointerDownCapture: () => {
+        const isOpen = root.current?.querySelector("[data-popup-open]");
+        pointer.current = isOpen ? "done" : "down";
+      },
+      onKeyDownCapture: () => {
+        pointer.current = "none";
+      },
+    },
+    region: createElement(Fragment, null, drag.region, region),
+  };
+}
+
+/**
+ * The lane for an event that is on its way over others: the first that is free on its days, or the last
+ * one, where it lies on top. So no row grows and shrinks under the pointer.
+ */
+export function laneOver(
+  lanes: readonly (readonly Pick<WeekEventBar, "column" | "span">[])[],
+  { column, span }: Pick<WeekEventBar, "column" | "span">,
+): number {
+  const free = lanes.findIndex((lane) =>
+    lane.every((bar) => bar.column >= column + span || bar.column + bar.span <= column),
+  );
+  return free < 0 ? Math.max(0, lanes.length - 1) : free;
+}

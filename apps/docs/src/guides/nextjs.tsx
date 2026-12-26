@@ -134,7 +134,7 @@ import Link from "next/link";
               <GuideLink to="content-security-policy">Content Security Policy</GuideLink>.
             </li>
             <li>
-              For a smaller stylesheet, name the components you use:{" "}
+              For a smaller stylesheet, let a command name the components you use:{" "}
               <GuideLink to="getting-started" hash="only-what-you-use">
                 Getting started
               </GuideLink>{" "}

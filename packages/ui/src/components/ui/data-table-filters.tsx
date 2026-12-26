@@ -981,7 +981,8 @@ const FilterButton = forwardRef(function ColumnFilterButton<Row>(
  * range or a field, by the column's `filter`. It can stand in a toolbar or in the column's header.
  */
 export const ColumnFilterButton = FilterButton as unknown as <Row>(
-  props: ColumnFilterButtonProps<Row> & RefAttributes<HTMLElement>,
+  // The button's own ref beside this one would leave room for a ref for a button only.
+  props: Omit<ColumnFilterButtonProps<Row>, "ref"> & RefAttributes<HTMLElement>,
 ) => ReactElement;
 
 // ---- All of them.

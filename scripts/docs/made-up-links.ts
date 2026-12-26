@@ -8,6 +8,9 @@ import { hasPage, itemHref } from "../../apps/docs/src/content/kinds.ts";
 
 const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 
+/** What a component may add after the question mark. It is still the same page. */
+const more = (page: string) => (page.includes("\\?") ? "(?:&[^#]*)?" : "(?:\\?[^#]*)?");
+
 /**
  * The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/, and
  * `${pages[sign]}/${id}` every one under an address that the code names elsewhere.
@@ -22,9 +25,10 @@ export function addressesIn(code: string): RegExp[] {
       return plain.map((start) => [start + next, ...others]);
     },
   );
-  return [...plain.map((address) => [address]), ...made].map(
-    (parts) => new RegExp(`^${parts.map(literal).join(".+")}$`),
-  );
+  return [...plain.map((address) => [address]), ...made].map((parts) => {
+    const [page = "", ...part] = parts.map(literal).join(".+").split("#");
+    return new RegExp(`^${[page && page + more(page), ...part].join("#")}$`);
+  });
 }
 
 /**

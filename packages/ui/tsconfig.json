@@ -3,7 +3,10 @@
   "compilerOptions": {
     "noEmit": true,
     "exactOptionalPropertyTypes": true,
+    // For bin, which npm runs as it is.
+    "allowJs": true,
+    "checkJs": true,
     "types": ["node"]
   },
-  "include": ["src", "test"]
+  "include": ["bin", "src", "test"]
 }

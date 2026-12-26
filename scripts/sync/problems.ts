@@ -17,6 +17,7 @@ import {
 } from "../items/library.ts";
 import { ENTRIES, sourceOf } from "../items/load.ts";
 import { startsWithUseClient } from "../registry/lib.ts";
+import { leftOverTemplates, templateProblems } from "../templates/problems.ts";
 import { camel, pascal } from "./docs-lists.ts";
 
 const EXAMPLES = "apps/docs/src/examples";
@@ -54,7 +55,9 @@ export function problemsOf(library: Library): string[] {
     checkWords(item, (what) => say(itsEntry, what));
     checkNames(library, item, (what) => say(itsEntry, what));
     checkFiles(library, item, (what) => say(itsEntry, what), say);
+    if (item.kind === "template") templateProblems(library, item, say);
   }
+  leftOverTemplates(library, say);
   checkNamesInCode(library, say);
   checkEveryFileHasItsPiece(library, say);
   checkExports(library, say);
@@ -122,7 +125,7 @@ function checkFiles(library: Library, item: Item, say: (what: string) => void, s
   const there = (path: string) => existsSync(join(library.root, path));
   const found = sourcesOf(library, id);
   const [source] = found;
-  const inSources = kind !== "block" && kind !== "theme" && kind !== "font";
+  const inSources = !["block", "template", "theme", "font"].includes(kind);
   const wanted = sourceOf(item);
   if (!inSources) {
     if (source) say(`${source} has the same name, and ${aKind(kind)} has no file there`);

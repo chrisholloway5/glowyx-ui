@@ -64,6 +64,8 @@ interface CheckoutContextValue {
   finish: (step: string) => void;
   /** Looks up again which steps there are. */
   measure: () => void;
+  /** Whether the first frame has been drawn. What opens before is what the page came with. */
+  settled: boolean;
 }
 
 const CheckoutContext = createContext<CheckoutContextValue | null>(null);
@@ -237,6 +239,14 @@ export const Checkout = forwardRef<HTMLDivElement, CheckoutProps>(function Check
     if (from !== current) moveFocus(from);
   }, [current, moveFocus]);
 
+  // Steps in components of the page's own are found once they are in the document. The one that opens
+  // then is what the page came with: nothing moves. One that comes later unfolds, as the open one folds.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setSettled(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const steps = order.join("\n");
   const context = useMemo(
     () => ({
@@ -249,8 +259,9 @@ export const Checkout = forwardRef<HTMLDivElement, CheckoutProps>(function Check
       open,
       finish,
       measure,
+      settled,
     }),
-    [current, completed, flow, numbered, steps, labels, open, finish, measure],
+    [current, completed, flow, numbered, steps, labels, open, finish, measure, settled],
   );
   return usePart(
     "div",
@@ -516,15 +527,8 @@ export type CheckoutSectionContentProps = Omit<
  */
 export const CheckoutSectionContent = forwardRef<HTMLDivElement, CheckoutSectionContentProps>(
   function CheckoutSectionContent({ className, children, ...props }, ref) {
-    const { numbered } = useCheckout("CheckoutSectionContent");
+    const { numbered, settled } = useCheckout("CheckoutSectionContent");
     const { isOpen, go } = useSection("CheckoutSectionContent");
-    // Steps in components of the page's own are found once they are in the document. The one that
-    // opens then is what the page came with: nothing moves.
-    const [settled, setSettled] = useState(false);
-    useEffect(() => {
-      const frame = requestAnimationFrame(() => setSettled(true));
-      return () => cancelAnimationFrame(frame);
-    }, []);
     return (
       <CollapsibleContent
         ref={ref}

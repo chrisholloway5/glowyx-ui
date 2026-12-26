@@ -105,8 +105,7 @@ function Links({ pieces }: { pieces: readonly PageItem[] }) {
   ));
 }
 
-const linkList =
-  "flex flex-wrap gap-x-5 gap-y-1 [&_a]:block [&_a]:rounded-sm [&_a]:py-1 [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_a]:hover:decoration-current [&_a]:focus-visible:outline-hidden [&_a]:focus-visible:ring-[3px] [&_a]:focus-visible:ring-ring";
+const linkList = "link-list flex flex-wrap gap-x-5 gap-y-1";
 
 /** A row of links under a small heading, with the rest of them folded away. */
 function Related({
@@ -164,17 +163,15 @@ function More({ item }: { item: DrawnItem | HookItem }) {
       <h2 id="more" className="font-semibold text-sm">
         {title}
       </h2>
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <ul className="more-pieces grid grid-cols-2 gap-4 sm:grid-cols-4">
         {more.map((piece) => (
           <li key={piece.id} className="relative flex flex-col gap-2">
             <Picture
               id={piece.id}
               className="overflow-clip rounded-lg border border-border bg-background"
             />
-            <SiteLink
-              href={itemHref(piece)}
-              className="rounded-sm font-medium text-sm after:absolute after:inset-0 after:rounded-lg hover:underline hover:underline-offset-4 focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-ring"
-            >
+            {/* The mode with more contrast underlines what has this class. */}
+            <SiteLink href={itemHref(piece)} className="hover:underline">
               {piece.title}
             </SiteLink>
           </li>

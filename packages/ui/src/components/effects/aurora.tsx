@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef, useState } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
+import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
 
 const defaultColors: readonly [string, string, string] = [
@@ -66,6 +67,7 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   const pageVisible = usePageVisible();
+  const scope = useMotionScope();
   const moves = speed > 0;
   // A still light keeps the pace it had: with another duration it would jump to another place.
   const [rate, setRate] = useState(moves ? speed : 1);
@@ -74,7 +76,7 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
   const own: Record<string, unknown> = {
     "aria-hidden": "true",
     "data-glowyx-aurora": "",
-    "data-paused": moves && !paused && inView && pageVisible ? undefined : "",
+    "data-paused": moves && !paused && !scope?.paused && inView && pageVisible ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
     // Chromium lets the light past a rounded parent's corners unless the root has them too.
     className: cn(

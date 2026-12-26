@@ -38,8 +38,6 @@ export const notHere: readonly NotHere[] = [
       "login page",
       "sign in form",
       "sign in page",
-      "sign up form",
-      "sign up page",
       "register",
       "auth",
       "authentication",
@@ -49,24 +47,10 @@ export const notHere: readonly NotHere[] = [
     title: "Password Field",
   },
   {
-    names: [
-      "pricing page",
-      "pricing section",
-      "pricing table",
-      "hero section",
-      "features section",
-      "team section",
-      "profile page",
-    ],
+    names: ["team section", "profile page"],
     note: "There’s no such section to copy yet. Templates shows those that are there.",
     href: "/docs/blocks/",
     title: "Templates",
-  },
-  {
-    names: ["event calendar", "calendar with events", "full calendar", "fullcalendar", "scheduler"],
-    note: "There’s no calendar of events yet. Calendar chooses days, and can say something under each.",
-    href: "/docs/components/calendar/",
-    title: "Calendar",
   },
   {
     names: ["zod", "yup", "react hook form", "formik"],
@@ -77,7 +61,6 @@ export const notHere: readonly NotHere[] = [
   {
     names: [
       "brand icons",
-      "brand logos",
       "social icons",
       ...brands.flatMap((brand) => [`${brand} icon`, `${brand} logo`]),
     ],

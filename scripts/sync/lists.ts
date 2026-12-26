@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
+import { isWritten, templateFiles, writtenFiles } from "../templates/files.ts";
 import { componentGroups, loadGroups, tokenProblems } from "../theme/tokens.ts";
 import { themeCss, themeOnlyCss, tokensCss } from "../theme/write-css.ts";
 import { tokenSource } from "../theme/write-lists.ts";
@@ -52,8 +53,7 @@ const sheets: Readonly<Record<string, (library: Library) => string>> = {
   "packages/ui/src/styles/theme-only.css": ({ root }) => themeOnlyCss(loadGroups(root)),
 };
 
-/** Every file that sync writes, all of it or a part. */
-export const written = [
+const wholeOrPart = [
   ...Object.keys(whole),
   ...Object.keys(sheets),
   MANIFEST,
@@ -61,6 +61,12 @@ export const written = [
   ...Object.keys(pageParts({ items: [], files: () => [] })),
   ROADMAP,
 ];
+
+/** Whether sync writes this file, all of it or a part. */
+export const isBySync = (path: string) => wholeOrPart.includes(path) || isWritten(path);
+
+/** Every file that sync writes, all of it or a part. Those of a new template once they are there. */
+export const written = (root = repo): string[] => [...wholeOrPart, ...writtenFiles(root)];
 
 /** The text of a JSON file with another value for a key, in its place. */
 function withKey(library: Library, path: string, key: string, value: unknown): string {
@@ -73,6 +79,27 @@ function withKey(library: Library, path: string, key: string, value: unknown): s
     );
   }
   return JSON.stringify({ ...json, [key]: value }, null, 2);
+}
+
+const keys: Readonly<Record<string, string>> = { [MANIFEST]: "exports", [REGISTRY]: "items" };
+
+/**
+ * What people wrote in a file, without what sync writes into it: nothing of a list, and all of a file that
+ * isn't one. Two versions with the same differ in nothing that isn't written again.
+ */
+export function byHand(path: string, text: string): string {
+  if (isWritten(path)) return "";
+  if (!wholeOrPart.includes(path)) return text;
+  if (Object.hasOwn(whole, path) || Object.hasOwn(sheets, path)) return "";
+  const key = keys[path];
+  if (key === undefined) {
+    return text.replace(/(<!-- *sync:(.*?) *-->)[\s\S]*?(<!-- *\/sync:\2 *-->)/g, "$1$3");
+  }
+  try {
+    return JSON.stringify({ ...JSON.parse(text), [key]: undefined });
+  } catch {
+    return text;
+  }
 }
 
 export interface Lists {
@@ -106,6 +133,9 @@ export async function lists(root = repo): Promise<Lists> {
   });
   if (problems.length > 0) throw new Problems(problems.join("\n"));
 
+  const templates = library.items
+    .filter((item) => item.kind === "template")
+    .map((item) => templateFiles(library, item));
   const code = [
     ...Object.entries(whole).map(
       ([path, make]) => [path, `${FIRST_LINE}\n\n${make(library)}\n`] as const,
@@ -113,14 +143,16 @@ export async function lists(root = repo): Promise<Lists> {
     ...Object.entries(sheets).map(([path, make]) => [path, make(library)] as const),
     [MANIFEST, withKey(library, MANIFEST, "exports", packageExports(library))] as const,
     [REGISTRY, withKey(library, REGISTRY, "items", registryItems(library))] as const,
+    ...templates.flatMap(({ made }) => [...made]),
   ];
+  const copies = templates.flatMap((template) => [...template.copies]);
   const current = (path: string) =>
     existsSync(join(root, path)) ? readFileSync(join(root, path), "utf8") : undefined;
   return {
     pieces: library.items.filter(({ kind }) => kind !== "lib").length,
     looks: countsOf(library).looks,
     outOfDate: new Map(
-      [...formatted(code), ...pages].filter(([path, text]) => current(path) !== text),
+      [...formatted(code), ...pages, ...copies].filter(([path, text]) => current(path) !== text),
     ),
   };
 }

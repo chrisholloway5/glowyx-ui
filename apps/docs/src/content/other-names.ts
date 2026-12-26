@@ -22,7 +22,6 @@ export const otherNames: Readonly<Record<string, readonly string[]>> = {
     "DropdownMenuLabel",
     "DropdownMenuSubContent",
   ],
-  navbar: ["NavigationMenu"],
   "otp-field": ["InputOTP", "one-time password"],
   pagination: ["PaginationContent"],
   "phone-input": ["phone number"],

@@ -63,9 +63,7 @@ The [docs](https://glowyx-ui.com/) are built anew:
 
 ## 0.2.1: fixes
 
-**Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.0. It has no new components, and an app that uses 0.2.0 doesn't have to change.
-
-These fixes are done, and are being tested in [pull request 18](https://github.com/chrisholloway5/glowyx-ui/pull/18):
+No new components, and an app that uses 0.2.0 doesn't have to change.
 
 - **[Live Chart](https://glowyx-ui.com/docs/components/live-chart/):** the tooltip stays on the row under the pointer when new rows come, and when you come back from another tab.
 - **[Chart Zoom](https://glowyx-ui.com/docs/components/chart-zoom/):** the tooltip and the marked row or line stay under the mouse while the chart zooms. The keys `+`, `-` and `0` zoom round the row under the mouse.
@@ -74,16 +72,54 @@ These fixes are done, and are being tested in [pull request 18](https://github.c
 - **[Floating Card](https://glowyx-ui.com/docs/components/floating-card/):** Escape closes only the card, not the dialog it stands in.
 - **[Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/), [Flip Card](https://glowyx-ui.com/docs/components/flip-card/) and [Sidebar](https://glowyx-ui.com/docs/components/sidebar/):** they follow the mouse also when it comes or goes just as they change.
 - **[Checkbox](https://glowyx-ui.com/docs/components/checkbox/) and [Radio Group](https://glowyx-ui.com/docs/components/radio-group/):** in a line of text, a box or a button stays where it is when it is chosen.
-- **[Wheel Picker](https://glowyx-ui.com/docs/components/wheel-picker/), with its Date Wheel and Time Wheel:** the wheel rolls on when the next key comes just as it arrives.
+- **[Wheel Picker](https://glowyx-ui.com/docs/components/wheel-picker/), with its Date Wheel and Time Wheel:** the wheel rolls on when the next key comes just as it arrives, and goes back to its row when the other arrow key follows at once.
 - **[Checkout Section](https://glowyx-ui.com/docs/components/checkout-section/):** the first step of a checkout is open from the start, also when the steps are components of your own.
 - **[List Detail](https://glowyx-ui.com/docs/components/list-detail/) and `ScrollBox`:** they find the place where you were also when they close right after a scroll.
-
-Two more are being finished:
-
 - **[Animated List](https://glowyx-ui.com/docs/components/animated-list/):** what you read stays where it is when a row comes or goes above it while others still move.
 - **[Magnetic](https://glowyx-ui.com/docs/components/magnetic/):** its light stays off the words around it while the button springs into place.
 
 <!-- sync:next -->
+
+## 0.3.0: from 416 components to 549
+
+**Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
+
+| In 0.3.0 | In all | New | What they are |
+|:---|---:|---:|:---|
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 549 | 133 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 26,208 | 6,024 | Every combination that you can ask for with props |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/), [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) |
+| [Templates](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Sections and whole pages to copy |
+| [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 0 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
+| [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 0 | Each a class that goes over any theme: [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) |
+| [Fonts](https://glowyx-ui.com/docs/fonts/) | 150 | 0 | 130 typefaces, and 20 pairings of them |
+| [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 644 | 8 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+
+The 549 by group:
+
+| Group | In all | New | Among the new ones |
+|:---|---:|---:|:---|
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 80 | 14 | [Message Form](https://glowyx-ui.com/docs/components/message-form/), [Repeater](https://glowyx-ui.com/docs/components/repeater/), [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Signup Form](https://glowyx-ui.com/docs/components/signup-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/) |
+| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 35 | 14 | [Countdown](https://glowyx-ui.com/docs/components/countdown/), [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/), [Date Text Input](https://glowyx-ui.com/docs/components/date-text-input/), [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/), [Event Calendar Week](https://glowyx-ui.com/docs/components/event-calendar-week/), [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 45 | 12 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/), [Person Parts](https://glowyx-ui.com/docs/components/person-parts/), [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Question List](https://glowyx-ui.com/docs/components/question-list/) |
+| [Media](https://glowyx-ui.com/docs/categories/media/) | 28 | 4 | [Logo](https://glowyx-ui.com/docs/components/logo/), [Image Cover](https://glowyx-ui.com/docs/components/image-cover/), [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 36 | 8 | [Navigation Menu](https://glowyx-ui.com/docs/components/navigation-menu/), [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/), [Workspace Switcher](https://glowyx-ui.com/docs/components/workspace-switcher/), [Wizard](https://glowyx-ui.com/docs/components/wizard/), [Command Palette](https://glowyx-ui.com/docs/components/command-palette/), [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) |
+| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 19 | 2 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/), [Section Parts](https://glowyx-ui.com/docs/components/section-parts/) |
+| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 23 | 4 | [Help Panel](https://glowyx-ui.com/docs/components/help-panel/), [Action Sheet](https://glowyx-ui.com/docs/components/action-sheet/), [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/), [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) |
+| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 42 | 13 | [Watermark](https://glowyx-ui.com/docs/components/watermark/), [Password Strength](https://glowyx-ui.com/docs/components/password-strength/), [Task Tray](https://glowyx-ui.com/docs/components/task-tray/), [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/), [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/), [Status Button](https://glowyx-ui.com/docs/components/status-button/) |
+| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | [Share Bar](https://glowyx-ui.com/docs/components/share-bar/), [Slope Chart](https://glowyx-ui.com/docs/components/slope-chart/), [Chart Export](https://glowyx-ui.com/docs/components/chart-export/), [Drill-Down Bar Chart](https://glowyx-ui.com/docs/components/drill-bar-chart/), [Radar Chart](https://glowyx-ui.com/docs/components/radar-chart/), [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/) |
+| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 12 | 3 | [Outline Text](https://glowyx-ui.com/docs/components/outline-text/), [Text Ring](https://glowyx-ui.com/docs/components/text-ring/), [Media Text](https://glowyx-ui.com/docs/components/media-text/) |
+| [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 7 | 1 | [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/) |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 26 | 3 | [Preview List](https://glowyx-ui.com/docs/components/preview-list/), [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/), [Floating Reactions](https://glowyx-ui.com/docs/components/floating-reactions/) |
+| [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | [Level Icons](https://glowyx-ui.com/docs/components/level-icons/), [Cart Fill Icon](https://glowyx-ui.com/docs/components/cart-fill-icon/), [Animated Alerts](https://glowyx-ui.com/docs/components/animated-alerts/), [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/), [Animated Actions](https://glowyx-ui.com/docs/components/animated-actions/), [Cloud State Icon](https://glowyx-ui.com/docs/components/cloud-state-icon/) |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 34 | 12 | [Tool Call](https://glowyx-ui.com/docs/components/tool-call/), [Agent Question](https://glowyx-ui.com/docs/components/agent-question/), [Reasoning](https://glowyx-ui.com/docs/components/reasoning/), [Chat Notice](https://glowyx-ui.com/docs/components/chat-notice/), [Agent Screen](https://glowyx-ui.com/docs/components/agent-screen/), [Conversation](https://glowyx-ui.com/docs/components/conversation/) |
+| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 45 | 13 | [Cart](https://glowyx-ui.com/docs/components/cart/), [Voucher](https://glowyx-ui.com/docs/components/voucher/), [Product Grid](https://glowyx-ui.com/docs/components/product-grid/), [Review Form](https://glowyx-ui.com/docs/components/review-form/), [Address Form](https://glowyx-ui.com/docs/components/address-form/), [Store Credit](https://glowyx-ui.com/docs/components/store-credit/) |
+| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 16 | 5 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/), [Text](https://glowyx-ui.com/docs/components/text/), [Heading](https://glowyx-ui.com/docs/components/heading/), [Icon Text](https://glowyx-ui.com/docs/components/icon-text/), [Inline Code](https://glowyx-ui.com/docs/components/inline-code/) |
+
+The [Component Catalogue](Component-Catalogue) names them all.
+
 <!-- /sync:next -->
 
 ## What is planned
@@ -108,7 +144,7 @@ First come:
 - **Page templates to copy:** sections for websites, such as heroes and pricing; screens for apps, such as sign-in, settings and dashboards; and pages for shops, such as product, cart and checkout. The first one is there: the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/).
 - **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and components with their variants. It comes with 0.3.0.
 - **More themes** to choose from, beside the default one.
-- **More components and charts,** among them an event calendar, a rich text editor, a carousel, a tree view, a data grid with cells to edit, a radar chart and a scatter chart.
+- **More components and charts,** among them a rich text editor, a carousel, a tree view, a data grid with cells to edit and a scatter chart.
 - **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
 
 ## Something missing?

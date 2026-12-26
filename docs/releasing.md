@@ -2,7 +2,7 @@
 
 For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
 
-You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish by itself, and no npm token is stored anywhere.
+You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish on npm by itself, and no npm token is stored anywhere.
 
 The examples use 0.2.0, the release after 0.1.0. For another one, use its number.
 
@@ -69,7 +69,7 @@ git push -u origin release-0.2.0
 gh pr create --base main --title "Release 0.2.0" --body "Sets the version and puts the release notes in the changelog."
 ```
 
-Merge it when CI is green, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
+Merge it when CI is green. It sets the version, so CI checks every piece, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
 
 **One pull request is enough** if the whole version is still in an open one: run the commands on its branch, and make "Release 0.2.0" its last commit. If something with a changeset has to follow after all, undo that commit with `git revert`, add the rest, and run the commands again.
 
@@ -81,7 +81,7 @@ On GitHub, open **Actions → Release → Run workflow** and run it on `main`. I
 
 ### 3. Publish the GitHub Release
 
-Wait until **CI** and **Docs site** are green for the merge, under **Actions**. The release needs the same machines, so beside them it takes longer.
+Wait until **CI** and **Docs site** are green for the merge, under **Actions**. A pull request checks only the pieces that it touches, and CI on `main` checks all of them. If it is red there, see [the table below](#when-something-goes-wrong). The release needs the same machines, so beside them it takes longer.
 
 Then open **Releases → Draft a new release**.
 
@@ -116,6 +116,7 @@ npm view glowyx-ui version   # 0.2.0
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
 - [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
+- **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
 
 ## The site is broken
 
@@ -150,6 +151,7 @@ The run's page says what happened in plain words. Until you approve a version on
 | **Unable to download artifact(s)**, in the log of Stage on npm | Nothing was staged. Choose **Re-run all jobs**. If it comes back, stop, and find out what replaced the file. Don't publish the one on the run's page by hand. |
 | **Unable to download artifact(s)**, in the log of a test | The tests share one built copy of the docs, which GitHub keeps for a day. Choose **Re-run all jobs**. |
 | **… has exceeded the maximum execution time** | Something hung, most often npm or GitHub. If it was Stage on npm, look under **Staged Packages** first: the version may be there. If it isn't, choose **Re-run failed jobs**. |
+| **CI is red on `main`**, though the pull request was green | One of the last merges broke a piece that its pull request didn't check. The log names the piece. If it fails on a second try too, look for the merge that broke it, and fix it on `main` with a pull request before you publish the Release: the Release checks every piece again, and stages nothing while one fails. |
 | A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. If the fix needs a note, write it in the 0.2.0 section of the changelog and not in `.changeset/`, because 0.2.0 isn't public yet. Then delete the GitHub Release and its tag, and publish the Release again. |
 | **Staging failed** | Choose **Re-run failed jobs** once. If it fails again, publish by hand. |
 

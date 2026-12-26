@@ -39,7 +39,7 @@ In `apps/docs/src`:
 | `content/items/<id>.ts` | **The entry**: title, description, category, props, keys, variants. The page, the registry item and every list are made from it |
 | `examples/<id>-<name>.tsx` | Its examples. The entry names them, and the first one opens the page |
 | `variants/<id>.tsx` | Draws one combination of its variants, if it has some |
-| `blocks/<id>/` | A template: its component `<id>.tsx`, and what belongs to it |
+| `blocks/<id>/` | A template: its component `<id>.tsx`, its texts and pictures in `<id>-data.tsx`, and its unit tests |
 
 And `.changeset/<id>.md`: a line or two for the changelog. A template and a font have none, because the package doesn't hold them, and shared code only when it is public.
 
@@ -49,6 +49,18 @@ And `.changeset/<id>.md`: a line or two for the changelog. A template and a font
 - **Variants are what people can ask for with props**: list every value that makes a real difference, once. Leave out combinations that make no sense, and say why.
 
 Good ones to read first: [Button](../packages/ui/src/components/ui/button.tsx) with [its entry](../apps/docs/src/content/items/button.ts), [Line Chart](../apps/docs/src/content/items/line-chart.ts) and [Aurora](../apps/docs/src/content/items/aurora.ts).
+
+## A section of a page
+
+A section is a template that stands on a page with others, such as [Features in Rows](../apps/docs/src/blocks/features-rows/features-rows.tsx). `npm run new -- block <id> --category website-templates` writes one that passes. All sections keep the same rules, so that any two can stand on one page:
+
+- **`Section` is the frame.** It brings the width, the space above and below, the tones and the levels of the headings. Its props are the section's props too, and what the section doesn't use itself goes on to it.
+- **Columns go by the room that the section has**, with `@2xl:` and `@5xl:`, not by the window. It has to hold at 220 px, and with text twice as large.
+- **All texts and pictures stand in `<id>-data.tsx`**, and each is the default of a prop. `text` holds what people read, `labels` the words of controls and states, `locale` the language of prices and dates, and each list or picture has the name of its prop.
+- **It holds for one entry, for an odd number and for a few too many.** No row leaves one alone.
+- **Sample texts are for made-up companies and people.** A sample quote praises nobody and says that it is one: `sample: true` in Quote Parts.
+- **`testSectionContract`** in its unit test proves what every section does: one element of its role, the levels of the headings, all words from the data file, two of them on a page, no empty box where something is left out, and no change when the script arrives. Name its other looks in `looks`, and what may be left out in `optional`. Tests of your own are for what people do with it.
+- **Its browser tests** open it with `openPiece(page, { id, show: "block" }, { props })`, where the props are plain data. Measure there what the picture on its page doesn't show: other widths, other numbers of entries, long words.
 
 ## The order that works
 
@@ -63,7 +75,7 @@ Good ones to read first: [Button](../packages/ui/src/components/ui/button.tsx) w
    ```
 
    Then open `http://localhost:4321/docs/components/<id>/`, or for another kind `/docs/hooks/<id>/`, `/docs/blocks/<id>/`, `/docs/themes/<id>/` or `/docs/fonts/<id>/`. Use it with the keyboard alone, with a finger, with nothing in it and with far too much in it.
-6. Open a pull request with the piece's own files. CI writes the lists for itself.
+6. Open a pull request with the piece's own files. CI writes the lists for itself, and checks your piece and those that use it. A file that several pieces share, such as a test helper, makes it check all of them, which takes half an hour.
 
 ## What is checked by itself
 
