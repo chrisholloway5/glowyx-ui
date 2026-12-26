@@ -1,0 +1,14 @@
+{
+  "id": "syringe-info",
+  "title": "Syringe with info",
+  "category": "medicine",
+  "tags": [
+    "about vaccine",
+    "vaccine details",
+    "vaccine information",
+    "more about vaccine",
+    "about injection",
+    "injection details"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-info" }]
+}
