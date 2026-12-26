@@ -2274,6 +2274,18 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A row of links for a website, some of which open a panel with more links.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "page-dots",
       "type": "registry:ui",
       "title": "Page Dots",
@@ -2347,6 +2359,18 @@
       ]
     },
     {
+      "name": "route-announcer",
+      "type": "registry:ui",
+      "title": "Route Announcer",
+      "description": "Tells screen readers that the page has changed, and moves the focus there.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/route-announcer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shortcuts-help",
       "type": "registry:ui",
       "title": "Shortcuts Help",
@@ -2402,6 +2426,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs-sync",
+      "type": "registry:ui",
+      "title": "Synced Tabs",
+      "description": "Tabs that change together all over a site and remember the choice.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tabs-sync.tsx",
           "type": "registry:ui"
         }
       ]

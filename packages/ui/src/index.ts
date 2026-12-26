@@ -3433,6 +3433,28 @@ export {
   type NavbarProps,
 } from "./components/ui/navbar.js";
 export {
+  NavigationMenu,
+  type NavigationMenuChangeDetails,
+  NavigationMenuContent,
+  type NavigationMenuContentOwnProps,
+  type NavigationMenuContentProps,
+  NavigationMenuItem,
+  type NavigationMenuItemOwnProps,
+  type NavigationMenuItemProps,
+  NavigationMenuLink,
+  type NavigationMenuLinkOwnProps,
+  type NavigationMenuLinkProps,
+  NavigationMenuList,
+  type NavigationMenuListProps,
+  type NavigationMenuOwnProps,
+  NavigationMenuPanelLink,
+  type NavigationMenuPanelLinkOwnProps,
+  type NavigationMenuPanelLinkProps,
+  type NavigationMenuProps,
+  NavigationMenuTrigger,
+  type NavigationMenuTriggerProps,
+} from "./components/ui/navigation-menu.js";
+export {
   NumberField,
   type NumberFieldOwnProps,
   type NumberFieldProps,
@@ -4307,6 +4329,7 @@ export {
   type ReviewListOwnProps,
   type ReviewListProps,
 } from "./components/ui/review-card.js";
+export { RouteAnnouncer, type RouteAnnouncerProps } from "./components/ui/route-announcer.js";
 export {
   SampleLogo,
   type SampleLogoData,
@@ -4975,6 +4998,7 @@ export {
   TabsTrigger,
   type TabsTriggerProps,
 } from "./components/ui/tabs.js";
+export { TabsSync, type TabsSyncOwnProps, type TabsSyncProps } from "./components/ui/tabs-sync.js";
 export {
   TabsCount,
   type TabsCountOwnProps,

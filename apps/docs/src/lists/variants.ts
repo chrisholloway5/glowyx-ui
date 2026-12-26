@@ -256,6 +256,7 @@ export const drawings = {
   "nav-list": () => import("../variants/nav-list.tsx"),
   "nav-rail": () => import("../variants/nav-rail.tsx"),
   navbar: () => import("../variants/navbar.tsx"),
+  "navigation-menu": () => import("../variants/navigation-menu.tsx"),
   "number-field": () => import("../variants/number-field.tsx"),
   "number-pad": () => import("../variants/number-pad.tsx"),
   "number-scrub": () => import("../variants/number-scrub.tsx"),

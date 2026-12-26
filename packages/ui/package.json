@@ -1425,6 +1425,10 @@
       "types": "./dist/components/ui/navbar.d.ts",
       "default": "./dist/components/ui/navbar.js"
     },
+    "./navigation-menu": {
+      "types": "./dist/components/ui/navigation-menu.d.ts",
+      "default": "./dist/components/ui/navigation-menu.js"
+    },
     "./near-control": {
       "types": "./dist/lib/near-control.d.ts",
       "default": "./dist/lib/near-control.js"
@@ -1853,6 +1857,10 @@
       "types": "./dist/components/effects/rotating-text.d.ts",
       "default": "./dist/components/effects/rotating-text.js"
     },
+    "./route-announcer": {
+      "types": "./dist/components/ui/route-announcer.d.ts",
+      "default": "./dist/components/ui/route-announcer.js"
+    },
     "./run-status": {
       "types": "./dist/lib/run-status.d.ts",
       "default": "./dist/lib/run-status.js"
@@ -2220,6 +2228,10 @@
     "./tabs": {
       "types": "./dist/components/ui/tabs.d.ts",
       "default": "./dist/components/ui/tabs.js"
+    },
+    "./tabs-sync": {
+      "types": "./dist/components/ui/tabs-sync.d.ts",
+      "default": "./dist/components/ui/tabs-sync.js"
     },
     "./tabs-variants": {
       "types": "./dist/components/ui/tabs-variants.d.ts",

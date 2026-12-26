@@ -637,6 +637,7 @@ import navLevelsItem from "../content/items/nav-levels.ts";
 import navListItem from "../content/items/nav-list.ts";
 import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
+import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
@@ -782,6 +783,7 @@ import returnsPickerItem from "../content/items/returns-picker.ts";
 import reviewCardItem from "../content/items/review-card.ts";
 import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
+import routeAnnouncerItem from "../content/items/route-announcer.ts";
 import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
@@ -905,6 +907,7 @@ import tableOfContentsItem from "../content/items/table-of-contents.ts";
 import tableTotalsItem from "../content/items/table-totals.ts";
 import tabsItem from "../content/items/tabs.ts";
 import tabsRowItem from "../content/items/tabs-row.ts";
+import tabsSyncItem from "../content/items/tabs-sync.ts";
 import tabsVariantsItem from "../content/items/tabs-variants.ts";
 import tagItem from "../content/items/tag.ts";
 import tagsInputItem from "../content/items/tags-input.ts";
@@ -1346,17 +1349,20 @@ export const items = listOf(
   navListItem,
   navRailItem,
   navbarItem,
+  navigationMenuItem,
   pageDotsItem,
   pageHeaderItem,
   pagerItem,
   paginationItem,
   previousNextItem,
   pullToRefreshItem,
+  routeAnnouncerItem,
   shortcutsHelpItem,
   sidebarItem,
   siteFooterItem,
   skipLinkItem,
   stepperItem,
+  tabsSyncItem,
   tabNavItem,
   tableOfContentsItem,
   tabsItem,

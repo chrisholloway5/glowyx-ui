@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->497 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->500 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -14,7 +14,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Dates and times](#dates-and-times) (32) ·
 [Data display](#data-display) (39) ·
 [Media](#media) (27) ·
-[Navigation](#navigation) (31) ·
+[Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
 [Feedback](#feedback) (39) ·
@@ -248,17 +248,20 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Nav List](https://glowyx-ui.com/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
 | [Nav Rail](https://glowyx-ui.com/docs/components/nav-rail/) | A slim column of icons with short names, with a second column for the chosen area. |
 | [Navbar](https://glowyx-ui.com/docs/components/navbar/) | The bar on top of a website or app: brand, links, search and actions. |
+| [Navigation Menu](https://glowyx-ui.com/docs/components/navigation-menu/) | A row of links for a website, some of which open a panel with more links. |
 | [Page Dots](https://glowyx-ui.com/docs/components/page-dots/) | Small dots that show which of a few slides or steps one is on. |
 | [Page Header](https://glowyx-ui.com/docs/components/page-header/) | The top of a page: where you are, its title, a line about it, actions and tabs. |
 | [Pager](https://glowyx-ui.com/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
 | [Pagination](https://glowyx-ui.com/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Previous and Next](https://glowyx-ui.com/docs/components/previous-next/) | Links at the end of an article to the one before and the one after. |
 | [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/) | Pull a list down to fetch what is new, with a button that does the same. |
+| [Route Announcer](https://glowyx-ui.com/docs/components/route-announcer/) | Tells screen readers that the page has changed, and moves the focus there. |
 | [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) | A dialog that lists an app's keyboard shortcuts, opened with the question mark. |
 | [Sidebar](https://glowyx-ui.com/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
 | [Site Footer](https://glowyx-ui.com/docs/components/site-footer/) | The end of a website: groups of links, brand, small print and settings. |
 | [Skip Link](https://glowyx-ui.com/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
 | [Stepper](https://glowyx-ui.com/docs/components/stepper/) | Shows the steps of a task: what is done, where you are and what comes. |
+| [Synced Tabs](https://glowyx-ui.com/docs/components/tabs-sync/) | Tabs that change together all over a site and remember the choice. |
 | [Tab Nav](https://glowyx-ui.com/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
 | [Table of Contents](https://glowyx-ui.com/docs/components/table-of-contents/) | Lists a page's headings beside the text and marks the one being read. |
 | [Tabs](https://glowyx-ui.com/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
