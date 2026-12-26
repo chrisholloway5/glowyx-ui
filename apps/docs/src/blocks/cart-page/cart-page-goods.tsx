@@ -36,7 +36,7 @@ import {
   sumMoney,
   useMoney,
 } from "glowyx-ui";
-import { type ReactNode, useCallback, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   type CartPageDelivery,
   type CartPageDiscount,
@@ -145,7 +145,9 @@ export function CartPageGoods({
 
   // The function stays the same while the cart changes, so that one line is drawn anew and not all.
   const latest = useRef(cart);
-  latest.current = cart;
+  useEffect(() => {
+    latest.current = cart;
+  });
   const canSave = cart.onSave !== undefined;
   const itemActions = useCallback(
     (item: CartPageItem) => (
