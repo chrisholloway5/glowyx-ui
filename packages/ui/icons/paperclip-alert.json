@@ -1,0 +1,14 @@
+{
+  "id": "paperclip-alert",
+  "title": "Paperclip with alert",
+  "category": "files",
+  "tags": [
+    "attachment warning",
+    "attachment problem",
+    "attachment error",
+    "check attachment",
+    "attached file warning",
+    "attached file problem"
+  ],
+  "shapes": [{ "part": "paperclip" }, { "part": "badge-alert" }]
+}
