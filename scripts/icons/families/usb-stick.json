@@ -1,0 +1,37 @@
+{
+  "id": "usb-stick",
+  "title": "USB stick",
+  "category": "hardware",
+  "names": ["flash drive", "thumb drive"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[8.25, 9.75], [8.25, 2.25, 0.75], [15.75, 2.25, 0.75], [15.75, 9.75]],
+      "close": true
+    },
+    { "role": "dot", "circle": [10.75, 5.25, 0.75] },
+    { "role": "dot", "circle": [13.25, 5.25, 0.75] },
+    { "role": "body", "rect": [6.75, 9.75, 10.5, 12, 3], "only": "lines" },
+    { "role": "body", "rect": [6.75, 9.75, 10.5, 12, 3], "only": "solid", "clear": 1.5 },
+    { "role": "dot", "circle": [12, 17.25, 1] }
+  ],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "down",
+    "search",
+    "up",
+    "clock",
+    "sync",
+    "lock",
+    "key",
+    "cog",
+    "shield",
+    "question",
+    "zap",
+    "music",
+    "code"
+  ]
+}
