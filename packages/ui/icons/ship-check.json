@@ -1,0 +1,17 @@
+{
+  "id": "ship-check",
+  "title": "Ship with check",
+  "category": "marine",
+  "tags": [
+    "ship done",
+    "approved ship",
+    "confirmed ship",
+    "ship complete",
+    "cruise done",
+    "approved cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

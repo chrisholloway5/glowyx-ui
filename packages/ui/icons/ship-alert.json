@@ -1,0 +1,17 @@
+{
+  "id": "ship-alert",
+  "title": "Ship with alert",
+  "category": "marine",
+  "tags": [
+    "ship warning",
+    "ship problem",
+    "ship error",
+    "check ship",
+    "cruise warning",
+    "cruise problem"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

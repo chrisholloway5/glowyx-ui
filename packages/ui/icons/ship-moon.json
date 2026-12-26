@@ -1,0 +1,17 @@
+{
+  "id": "ship-moon",
+  "title": "Ship with moon",
+  "category": "marine",
+  "tags": [
+    "ship at night",
+    "night ship",
+    "sleeping ship",
+    "ship do not disturb",
+    "cruise at night",
+    "night cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-moon", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

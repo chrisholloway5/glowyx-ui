@@ -1,0 +1,10 @@
+{
+  "id": "ship-plus",
+  "title": "Ship with plus",
+  "category": "marine",
+  "tags": ["add ship", "new ship", "create ship", "extra ship", "add cruise", "new cruise"],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

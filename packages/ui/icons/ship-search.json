@@ -1,0 +1,17 @@
+{
+  "id": "ship-search",
+  "title": "Ship search",
+  "category": "marine",
+  "tags": [
+    "find ship",
+    "look for ship",
+    "browse ship",
+    "ship lookup",
+    "find cruise",
+    "look for cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
