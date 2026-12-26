@@ -73,7 +73,7 @@ npm run figma:kit`}
           <li>
             Variables for colours, sizes, spaces, corners and type. They have the names of the CSS
             variables in <GuideLink to="theming">Theming by hand</GuideLink>. Change{" "}
-            <InlineCode>primary</InlineCode>, and every component that uses it follows. Only the
+            <InlineCode>primary</InlineCode>, and every component that uses it follows. Only some
             colours under <InlineCode>mixed</InlineCode> don't: CSS mixes those from two others, and
             Figma can't.
           </li>
@@ -101,6 +101,10 @@ npm run figma:kit`}
             It also has three pages for each file, so all components share one page, with a section
             for each category. On a paid plan, each category has a page, and one component is light
             or dark by the mode of the frame around it.
+          </P>
+          <P>
+            With two of each component the file is large. If Figma warns you that it is running out
+            of memory, make two files, each with half of the ticks.
           </P>
         </>
       ),
