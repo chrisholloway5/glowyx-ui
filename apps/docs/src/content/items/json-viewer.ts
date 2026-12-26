@@ -105,7 +105,7 @@ export default {
   title: "JSON Viewer",
   description: "Browses JSON as a tree that folds, searches and copies values or their paths.",
   category: "data-display",
-  keywords: ["json tree", "object inspector", "api response", "payload", "debug", "data explorer"],
+  keywords: ["json tree", "object inspector", "api response", "debug", "data explorer"],
   imports: ["JsonViewer"],
   usage:
     'const order = { id: 1042, paid: true, items: [{ name: "Desk lamp", price: 49 }] };\n\nexport function Response() {\n  return <JsonViewer value={order} label="Response" defaultOpenDepth={2} />;\n}',
