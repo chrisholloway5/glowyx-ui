@@ -470,7 +470,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 174 finished, 30 being made, 171 to come, 437 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 774 React components.
+**By name:** 174 finished, 30 being made, 171 to come, 437 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 772 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -646,7 +646,7 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 10 being made, 334 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,084 React components.
+**By name:** 10 being made, 334 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,082 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -806,7 +806,7 @@ Course, Event, Help Desk, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 1 being made, 517 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,556 React components.
+**By name:** 1 being made, 517 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -921,7 +921,7 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 572 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,104 React components.
+**By name:** 572 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,096 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|

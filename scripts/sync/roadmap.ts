@@ -32,7 +32,6 @@ import {
 } from "../roadmap/lists.ts";
 import {
   byVersion,
-  isReact,
   type Names,
   newNames,
   type Piece,
@@ -425,18 +424,18 @@ function goalsOf(
 ): Goal[] {
   const { goals } = readPlan(library);
   const { icons, kits } = readMaking(library);
-  const made = (fits: (group: string) => boolean) =>
-    pieces.filter(({ state, group }) => (state === "built" || state === "begun") && fits(group))
+  const made = (fits: (piece: Piece) => boolean) =>
+    pieces.filter((piece) => (piece.state === "built" || piece.state === "begun") && fits(piece))
       .length;
-  const isFont = (group: string) => group.startsWith("fonts-") && group !== "fonts-pairing";
+  const isIn = (own: string) => (piece: Piece) => piece.group === own;
   const drawn = Object.values(icons).reduce((sum, count) => sum + count, 0);
   const more: Partial<Tally> = {
-    components: made(isReact),
-    templates: made((group) => group === "templates"),
+    components: made((piece) => piece.isReact),
+    templates: made(isIn("templates")),
     icons: drawn - ready.icons,
-    fonts: made(isFont),
-    hooks: made((group) => group === "hooks"),
-    themes: made((group) => group === "themes"),
+    fonts: made(({ group }) => group.startsWith("fonts-") && group !== "fonts-pairing"),
+    hooks: made(isIn("hooks")),
+    themes: made(isIn("themes")),
     kits: kits - ready.kits,
   };
   return (Object.keys(goalTitles) as (keyof Tally)[]).flatMap((what) => {

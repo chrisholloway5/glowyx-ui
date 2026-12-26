@@ -3,7 +3,6 @@ import type { Library } from "../items/library.ts";
 import {
   byVersion,
   groupTitle,
-  isReact,
   type Names,
   type Piece,
   readIcons,
@@ -213,7 +212,7 @@ export function planPart(pieces: readonly Piece[], version: string, released: nu
   const later = own.filter(stands["to come"]);
   const react =
     released +
-    pieces.filter((piece) => isReact(piece.group) && byVersion(piece.version, version) <= 0).length;
+    pieces.filter((piece) => piece.isReact && byVersion(piece.version, version) <= 0).length;
   return [
     `**By name:** ${standing(own)}. [The page on ${version}](${pageOf(version)}) names all of them and says of each what it is. With all of these, there are ${number(react)} React components.`,
     table(own),

@@ -450,7 +450,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 174 finished, 30 being made, 171 to come, 437 fonts and pairings being made. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 774 React components.
+**By name:** 174 finished, 30 being made, 171 to come, 437 fonts and pairings being made. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 772 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -618,7 +618,7 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
-**By name:** 10 being made, 334 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,084 React components.
+**By name:** 10 being made, 334 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,082 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -774,7 +774,7 @@ Course, Event, Help Desk, Project Tool
 - [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
 - [ ] **About 30 themes,** and a builder that makes one from a few choices.
 
-**By name:** 1 being made, 517 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,556 React components.
+**By name:** 1 being made, 517 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -885,7 +885,7 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 - [ ] **About 35 effects,** and about 30 sets of icons that move.
 - [ ] **About 20 more themes.**
 
-**By name:** 572 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,104 React components.
+**By name:** 572 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,096 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|

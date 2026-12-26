@@ -421,7 +421,8 @@ Bar Chart
       "<summary>Components: 2</summary>\n\n- **Forms and inputs:** Late, Tree\n",
     );
     expect(textOf(parts["plan-0.6.0"] ?? {})).toContain("1 being made, 2 to come.");
-    expect(textOf(parts["plan-0.6.0"] ?? {})).toContain("there are 8 React components.");
+    // Field with a hint is no component of its own.
+    expect(textOf(parts["plan-0.6.0"] ?? {})).toContain("there are 7 React components.");
   });
 
   it("have a page for each version, with a tick at what is finished", async () => {

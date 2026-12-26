@@ -137,7 +137,7 @@ const others = ["Whole templates", "For developers", "Themes and styles", "Fonts
   (name) => shelves[name],
 );
 /** Whether the pieces of a group count as React components. */
-export const isReact = (group: string): boolean => !others.includes(group);
+const isReact = (group: string): boolean => !others.includes(group);
 
 /** The group that a piece of the library stands in. */
 export function groupOf(item: Item): string {
@@ -231,6 +231,8 @@ export interface Piece {
   /** The version it is planned for, or gathers in. */
   version: string;
   state: State;
+  /** Whether it is a React component of its own. What is added to one that is there isn't. */
+  isReact: boolean;
 }
 
 /** By number: 0.10.0 comes after 0.9.0. */
@@ -257,7 +259,7 @@ export function piecesOf(
   library: Library,
   { released, ready, next }: { released: ReadonlySet<string>; ready: Names; next: string },
 ): Piece[] {
-  const { pieces, templates } = readPlan(library);
+  const { pieces, templates, additions } = readPlan(library);
   const { built, begun } = readMaking(library);
   const lists: [string, Names][] = [
     ...Object.entries(pieces),
@@ -273,9 +275,12 @@ export function piecesOf(
   );
   const versions = new Map(planned.map(({ id, version }) => [id, version]));
   const found = new Map<string, Piece>();
-  const add = (list: readonly Omit<Piece, "state">[], state: State) => {
-    for (const piece of list)
-      if (!released.has(piece.id) && !found.has(piece.id)) found.set(piece.id, { ...piece, state });
+  const add = (list: readonly Omit<Piece, "state" | "isReact">[], state: State) => {
+    for (const piece of list) {
+      const { id, group } = piece;
+      if (released.has(id) || found.has(id)) continue;
+      found.set(id, { ...piece, state, isReact: isReact(group) && !(id in additions) });
+    }
   };
   const inNext = (names: Names) => listOf(names).map((piece) => ({ ...piece, version: next }));
   add(inNext(ready), "ready");
