@@ -32,6 +32,8 @@ function All(props: Partial<EnterExitProps>) {
 
 export const Variants = () => <All />;
 export const Kept = () => <All keepMounted />;
+/** So slow that hardly anything changes between two frames. */
+export const Slow = () => <All duration={6} />;
 
 export function Hint() {
   const [open, setOpen] = useState(true);

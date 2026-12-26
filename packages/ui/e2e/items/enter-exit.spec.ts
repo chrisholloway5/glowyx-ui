@@ -80,17 +80,24 @@ for (const dir of ["ltr", "rtl"] as const) {
 }
 
 test("turns round from where it is, and stays the same element", everywhere, async ({ page }) => {
-  await open(page, "Variants");
+  await open(page, "Slow");
   const box = page.locator("[data-variant=rise]");
   await box.evaluate((el) => el.setAttribute("data-mine", ""));
-  await pressAndHold(page, 0.6);
-  const { opacity } = await look(box);
-  expect(opacity).toBeGreaterThan(0.1);
-  expect(opacity).toBeLessThan(0.9);
-  await pressAndHold(page, 0);
-  expect((await look(box)).opacity).toBeCloseTo(opacity, 1);
-  await letGo(page);
-  await expect.poll(async () => (await look(box)).opacity).toBe(1);
+  await press(page);
+  await expect.poll(async () => (await look(box)).opacity).toBeLessThan(0.8);
+  // Left running: from a transition whose time a script has set, Firefox turns round at another place.
+  const [before = 0, after = 0] = await box.evaluate(async (el) => {
+    const frame = () => new Promise(requestAnimationFrame);
+    const opacity = () => Number(getComputedStyle(el).opacity);
+    await frame();
+    const before = opacity();
+    (document.querySelector("button") as HTMLElement).click();
+    await frame();
+    return [before, opacity()];
+  });
+  expect(before).toBeGreaterThan(0.1);
+  expect(Math.abs(after - before)).toBeLessThan(0.1);
+  await expect.poll(async () => (await look(box)).opacity, { timeout: 10_000 }).toBe(1);
   await expect(box).toHaveAttribute("data-mine", "");
   await expect(page.getByRole("status")).toHaveText("0");
 });
