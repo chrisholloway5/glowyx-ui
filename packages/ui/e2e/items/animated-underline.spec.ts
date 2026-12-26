@@ -134,6 +134,37 @@ for (const dark of [false, true]) {
   });
 }
 
+test("the wave is a wave, as thick as asked for", everywhere, async ({ page }) => {
+  await open(page, "Held");
+  const drawn = await page.getByTestId("wave").evaluate((el) => {
+    const { textDecorationLine, textDecorationStyle, textDecorationThickness } =
+      getComputedStyle(el);
+    return [textDecorationLine, textDecorationStyle, textDecorationThickness];
+  });
+  expect(drawn).toEqual(["underline", "wavy", "4px"]);
+});
+
+test("on paper there is one line, also with backgrounds", everywhere, async ({ page }) => {
+  for (const [scene, lines] of [
+    ["Links", ["retreat", "lift", "fill"]],
+    ["Held", variants],
+  ] as const) {
+    await open(page, scene);
+    await page.emulateMedia({ media: "print" });
+    for (const variant of variants) {
+      const [image, line, color] = await page.getByTestId(variant).evaluate((el) => {
+        const { backgroundImage, textDecorationLine, textDecorationColor } = getComputedStyle(el);
+        return [backgroundImage, textDecorationLine, textDecorationColor];
+      });
+      const what = `${scene}, ${variant}`;
+      expect(image, what).toBe("none");
+      const seen = line === "underline" && !/(,|\/) ?0\)$/.test(color ?? "");
+      expect(seen, what).toBe((lines as readonly string[]).includes(variant));
+    }
+    await page.emulateMedia({ media: null });
+  }
+});
+
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
 

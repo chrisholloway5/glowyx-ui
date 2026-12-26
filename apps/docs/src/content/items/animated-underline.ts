@@ -53,7 +53,7 @@ export default {
     {
       id: "place",
       title: "In a link, or as the link",
-      text: 'Put it around the words inside a link or button: it moves while any part of that is hovered, its padding too. Or let it be the link itself with `render={<a href="/menu" />}`. A link on two lines gets both underlined, one after the other. Without Tailwind, take the link\'s own underline away, as in the code above.',
+      text: 'Put it around the words inside a link or button: it moves while any part of that is hovered, its padding too. Or let it be the link itself with `render={<a href="/menu" />}`. A link on two lines gets both underlined, one after the other. For that it has to stand in running text: straight inside a flex or grid container it is one box, with one line under the last row, so put a `span` between them. Without Tailwind, take the link\'s own underline away, as in the code above.',
     },
     {
       id: "in-text",
