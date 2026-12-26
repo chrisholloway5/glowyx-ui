@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->646 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->649 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -19,9 +19,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Overlays](#overlays) (25) ·
 [Feedback](#feedback) (44) ·
 [Charts](#charts) (71) ·
-[Text effects](#text-effects) (15) ·
-[Background effects](#background-effects) (8) ·
-[Interactive effects](#interactive-effects) (34) ·
+[Text effects](#text-effects) (16) ·
+[Background effects](#background-effects) (9) ·
+[Interactive effects](#interactive-effects) (35) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (55) ·
@@ -513,6 +513,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Animated Underline](https://glowyx-ui.com/docs/components/animated-underline/) | Link underlines that draw, slide or fill on hover and keyboard focus. |
 | [Blur Text](https://glowyx-ui.com/docs/components/blur-text/) | Text that comes into focus word by word, as its colours of light draw together. |
 | [Count Up](https://glowyx-ui.com/docs/components/count-up/) | A number that counts up in light, each digit cooling to the text colour as it settles. |
 | [Gradient Text](https://glowyx-ui.com/docs/components/gradient-text/) | Text painted with a slowly moving gradient. The words stay real, selectable text. |
@@ -540,6 +541,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Particles](https://glowyx-ui.com/docs/components/particles/) | Dust in a beam of light: specks glow as the light passes over them, then cool. |
 | [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/) | One button that stops everything moving on the page, and remembers it. |
 | [Seeded Art](https://glowyx-ui.com/docs/components/seeded-art/) | A small picture made from a name, for covers and avatars that have none. |
+| [Texture](https://glowyx-ui.com/docs/components/texture/) | Fine grain, paper or weave over a surface, so that flat colour feels like a material. |
 | [Waves](https://glowyx-ui.com/docs/components/waves/) | Slow swells of light along the bottom of a section. |
 
 ## Interactive effects
@@ -580,6 +582,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Spotlight Card](https://glowyx-ui.com/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
 | [Sticky Cards](https://glowyx-ui.com/docs/components/sticky-cards/) | Cards that are held at the top and pile up while people scroll. |
 | [Tilt Card](https://glowyx-ui.com/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
+| [View Swap](https://glowyx-ui.com/docs/components/view-swap/) | Changes one view for another with a sense of forward and back. |
 
 ## Animated icons
 

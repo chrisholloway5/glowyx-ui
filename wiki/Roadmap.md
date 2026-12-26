@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 278 finished, 4 being made, 132 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 313 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 281 finished, 4 being made, 132 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 310 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 509 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
@@ -33,7 +33,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +266 | +3 | **686** | 2,000 or more | 0.6.0 | 34 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +269 | +3 | **689** | 2,000 or more | 0.6.0 | 34 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 10 or more | 0.3.0 | 50 % `■■■■■□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -55,7 +55,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**714 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**717 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 178</summary>
@@ -82,11 +82,11 @@ Adjacency Matrix, Arc Diagram, Chart Export, Combined Chart, Correlation Matrix,
 </details>
 
 <details>
-<summary>Effects: 21</summary>
+<summary>Effects: 24</summary>
 
-- **Text effects:** Media Text, Outline Text, Scramble Text: on hover, Split Text: order, Spoiler Text, Text Ring, Wave Text, Weight Text
-- **Background effects:** Media Backdrop, Pause Motion
-- **Interactive effects:** Confetti, Curtain Reveal, Enter and Exit, Floating Reactions, Preview List, Scroll Stage, Scroll Story, Shine Sweep, Sideways Scroll, Smooth List, Sticky Cards
+- **Text effects:** Animated Underline, Media Text, Outline Text, Scramble Text: on hover, Split Text: order, Spoiler Text, Text Ring, Wave Text, Weight Text
+- **Background effects:** Media Backdrop, Pause Motion, Texture
+- **Interactive effects:** Confetti, Curtain Reveal, Enter and Exit, Floating Reactions, Preview List, Scroll Stage, Scroll Story, Shine Sweep, Sideways Scroll, Smooth List, Sticky Cards, View Swap
 
 </details>
 
@@ -363,13 +363,13 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 278 finished, 4 being made, 132 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 810 React components.
+**By name:** 281 finished, 4 being made, 132 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 813 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 178 | 2 | 14 |
 | Charts | 15 | 0 | 0 |
-| Effects | 21 | 0 | 0 |
+| Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 36 | 0 | 47 |
 | Sections and pages for apps | 0 | 0 | 45 |
@@ -512,12 +512,12 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 266 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 315 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 269 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 315 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 646 | 230 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 29,455 | 9,271 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 649 | 233 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 29,537 | 9,353 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 37 | 36 | Parts of a page and whole pages, to copy |
@@ -525,7 +525,7 @@ Each of them goes through the same steps:
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 951 | 315 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 646 by group</summary>
+<summary>The 649 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -538,9 +538,9 @@ Each of them goes through the same steps:
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 25 | 6 | Tour, Floating Window, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 44 | 15 | Notification List, Notification Center, Watermark, Password Strength, Task Tray, Quick Exit |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 71 | 15 | Histogram, Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart |
-| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 15 | 6 | Outline Text, Text Ring, Media Text, Wave Text, Weight Text, Spoiler Text |
-| [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
-| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 34 | 11 | Confetti, Smooth List, Preview List, Scroll Stage, Sideways Scroll, Floating Reactions |
+| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 16 | 7 | Outline Text, Text Ring, Media Text, Animated Underline, Wave Text, Weight Text |
+| [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 9 | 3 | Texture, Pause Motion, Media Backdrop |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 35 | 12 | Confetti, Smooth List, Preview List, Scroll Stage, Sideways Scroll, Floating Reactions |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 45 | 23 | Tool Call, Attachment, Agent Question, Artifact, Citation, Reasoning |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 55 | 23 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
@@ -559,13 +559,13 @@ Each of them goes through the same steps:
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
-**By name:** 1 being made, 313 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,091 React components.
+**By name:** 1 being made, 310 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,091 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 1 | 67 |
 | Charts | 0 | 0 | 7 |
-| Effects | 0 | 0 | 24 |
+| Effects | 0 | 0 | 21 |
 | Sections and pages for websites | 0 | 0 | 87 |
 | Sections and pages for apps | 0 | 0 | 81 |
 | Sections and pages for shops and bookings | 0 | 0 | 14 |
@@ -600,11 +600,11 @@ Bullet Chart, Chart Brush, Gauge, Sankey Chart, Scatter Chart, Treemap, Uptime B
 </details>
 
 <details>
-<summary>Effects: 24</summary>
+<summary>Effects: 21</summary>
 
-- **Text effects:** Animated Underline, Line Reveal, Overflow Text, Rolling Number, Scroll Text, Text Morph
-- **Background effects:** Cell Grid, Corner Glow, Dither, Light Paths, Light Rays, Mesh Gradient, Meteors, Pattern, Perspective Grid, Radiating Rings, Sparkles, Star Field, Texture
-- **Interactive effects:** Globe, Live Pill, Parallax, Scroll Reveal, View Swap
+- **Text effects:** Line Reveal, Overflow Text, Rolling Number, Scroll Text, Text Morph
+- **Background effects:** Cell Grid, Corner Glow, Dither, Light Paths, Light Rays, Mesh Gradient, Meteors, Pattern, Perspective Grid, Radiating Rings, Sparkles, Star Field
+- **Interactive effects:** Globe, Live Pill, Parallax, Scroll Reveal
 
 </details>
 

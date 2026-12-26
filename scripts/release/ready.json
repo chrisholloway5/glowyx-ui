@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 683,
+    "components": 686,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -164,6 +164,7 @@
       "venn-diagram": "Venn Diagram | Two or three groups and what they have in common."
     },
     "text-effects": {
+      "animated-underline": "Animated Underline | Link underlines that draw, slide or fill on hover and keyboard focus.",
       "media-text": "Media Text | Large letters that show a picture, a video or moving light.",
       "outline-text": "Outline Text | Outlined letters that fill with ink on view, hover or scroll, or near the pointer.",
       "scramble-text-hover": "Scramble Text: on hover | Lets Scramble Text play when its link or button is hovered or focused.",
@@ -175,7 +176,8 @@
     },
     "background-effects": {
       "media-backdrop": "Media Backdrop | A picture or a silent film that fills a section, with words readable on top.",
-      "pause-motion": "Pause Motion | One button that stops everything moving on the page, and remembers it."
+      "pause-motion": "Pause Motion | One button that stops everything moving on the page, and remembers it.",
+      "texture": "Texture | Fine grain, paper or weave over a surface, so that flat colour feels like a material."
     },
     "interactive-effects": {
       "confetti": "Confetti | Paper and streamers for a moment worth celebrating, once and gone.",
@@ -188,7 +190,8 @@
       "shine-sweep": "Shine Sweep | One band of light that passes over a button, a badge, a card or a picture.",
       "sideways-scroll": "Sideways Scroll | A row of panels that goes sideways while the page scrolls down.",
       "smooth-list": "Smooth List | A list or grid whose items glide to their new places when it is sorted or filtered.",
-      "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll."
+      "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll.",
+      "view-swap": "View Swap | Changes one view for another with a sense of forward and back."
     },
     "icons": {
       "animated-actions": "Animated Actions | The verbs of every toolbar: add, edit, delete, save, search and more.",

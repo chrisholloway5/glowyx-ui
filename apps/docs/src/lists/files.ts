@@ -886,6 +886,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/icon-parts",
     "lib/state-icon",
   ],
+  "animated-underline": [
+    "components/effects/animated-underline",
+    "hooks/use-render",
+    "lib/effect-numbers",
+    "lib/script-address",
+    "lib/unwrap-element",
+  ],
   "animated-weather": [
     "components/icons/animated-weather",
     "components/icons/animated-icon",
@@ -16052,6 +16059,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-variants",
     "lib/merge-class-name",
   ],
+  texture: ["components/effects/texture", "lib/background-frame", "lib/glow", "lib/texture-tiles"],
   "theme-icon": ["components/icons/theme-icon", "lib/state-icon"],
   "theme-provider": [
     "components/ui/theme-provider",
@@ -17567,6 +17575,19 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/script-address",
     "lib/unwrap-element",
     "lib/webvtt",
+  ],
+  "view-swap": [
+    "components/effects/view-swap",
+    "hooks/use-enter-exit",
+    "hooks/use-hydrated",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-page-visible",
+    "hooks/use-reduced-motion",
+    "hooks/use-render",
+    "hooks/use-stable-callback",
+    "lib/effect-numbers",
+    "lib/script-address",
+    "lib/unwrap-element",
   ],
   "violin-chart": [
     "components/charts/violin-chart",

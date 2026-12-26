@@ -20,8 +20,8 @@ const line = (at: number) => `calc(var(--glowyx-texture-scale)*${at}px)`;
 
 interface Material {
   /** The tiles it is made of, once each: the sheet may name one of them several times. */
-  tile?: string;
-  shapes?: string;
+  tile?: string | undefined;
+  shapes?: string | undefined;
   sheet: string;
 }
 

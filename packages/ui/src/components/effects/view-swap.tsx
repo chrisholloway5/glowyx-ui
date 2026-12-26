@@ -18,10 +18,10 @@ import {
 } from "react";
 import { useEnterExit } from "../../hooks/use-enter-exit.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useRender } from "../../hooks/use-render.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
-import { AutoHeight } from "./auto-height.js";
 
 /** Replaced by the reader's bundler, as in React itself. */
 declare const process: { env: { NODE_ENV?: string } };
@@ -124,6 +124,7 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
     duration = 0.25,
     height = "auto",
     onSettled,
+    render,
     className,
     children,
     ...props
@@ -151,43 +152,76 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
     onSettled?.(value);
   });
 
+  const tallest = height === "tallest";
+  const length = useReducedMotion() ? 0 : safeSeconds(duration) * 1000;
+  const stage = useRef<HTMLDivElement>(null);
+  const move = useRef<Animation>(undefined);
+  /** Takes the box from the height that it has, or had with `last` in it, to that of the new view. */
+  const resize = useStableCallback((last: HTMLElement) => {
+    const box = stage.current;
+    if (!box || tallest || !length || typeof box.animate !== "function") return;
+    const from = (move.current ? box : last).offsetHeight;
+    move.current?.cancel();
+    const to = Number.parseFloat(getComputedStyle(box).height) || 0;
+    const animation = box.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+      duration: length,
+      easing: "cubic-bezier(0, 0, 0.2, 1)",
+    });
+    move.current = animation;
+    box.setAttribute("data-moving", "");
+    animation.onfinish = () => {
+      move.current = undefined;
+      box.removeAttribute("data-moving");
+    };
+  });
+
   useIsomorphicLayoutEffect(() => {
     const next = panels.get(value);
     if (!next && process.env.NODE_ENV !== "production") {
       console.warn(`Glowyx UI: ViewSwap has no ViewSwapPanel with the value "${value}".`);
     }
-    // Left alone the focus would fall to the page with the view that goes.
     const last = previous === undefined ? undefined : panels.get(previous);
-    if (last?.contains(last.ownerDocument.activeElement)) next?.focus({ preventScroll: true });
-  }, [value, previous, panels]);
+    if (!last) return;
+    // Left alone the focus would fall to the page with the view that goes.
+    if (last.contains(last.ownerDocument.activeElement)) next?.focus({ preventScroll: true });
+    resize(last);
+  }, [value, previous, panels, resize]);
   // One that had no panel, or whose panel the page took away meanwhile, never says that it has gone.
   useIsomorphicLayoutEffect(() => {
     if (previous !== undefined && !panels.has(previous)) gone(previous);
   });
 
-  const tallest = height === "tallest";
   const time = seconds(safeSeconds(duration));
   const shared = useMemo<Shared>(
     () => ({ value, previous, back, variant, tallest, time, panels, gone }),
     [value, previous, back, variant, tallest, time, panels, gone],
   );
 
-  return (
-    <AutoHeight
-      {...props}
-      ref={ref}
-      duration={duration}
-      data-glowyx-view-swap=""
+  const own: Record<string, unknown> = {
+    "data-glowyx-view-swap": "",
+    className: cn(
+      "glowyx",
       // Only while something slides: a page or a dialog would get a scrollbar for that moment.
-      className={cn(variant === "slide" && previous !== undefined && "overflow-x-clip", className)}
-    >
-      <div data-view-swap-stage="" className="glowyx relative grid grid-cols-[minmax(0,1fr)]">
-        <ViewSwapContext.Provider value={shared}>{children}</ViewSwapContext.Provider>
-      </div>
-      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
-      <style {...{ href: "glowyx-view-swap", precedence: "default" }}>{styles}</style>
-    </AutoHeight>
-  );
+      variant === "slide" && previous !== undefined && "overflow-x-clip",
+      className,
+    ),
+    children: (
+      <>
+        <div
+          ref={stage}
+          data-view-swap-stage=""
+          // Only its height moves, so rings and shadows at the sides stay whole.
+          className="glowyx relative grid grid-cols-[minmax(0,1fr)] data-moving:overflow-y-clip"
+        >
+          <ViewSwapContext.Provider value={shared}>{children}</ViewSwapContext.Provider>
+        </div>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-view-swap", precedence: "default" }}>{styles}</style>
+      </>
+    ),
+  };
+
+  return useRender({ defaultTagName: "div", render, ref, props: mergeProps<"div">(props, own) });
 });
 
 export interface ViewSwapPanelOwnProps {

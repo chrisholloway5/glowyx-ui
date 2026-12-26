@@ -550,6 +550,11 @@ export {
   type AnimatedListOwnProps,
   type AnimatedListProps,
 } from "./components/effects/animated-list.js";
+export {
+  AnimatedUnderline,
+  type AnimatedUnderlineOwnProps,
+  type AnimatedUnderlineProps,
+} from "./components/effects/animated-underline.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
 export {
   AutoHeight,
@@ -867,6 +872,7 @@ export {
   type TextRingOwnProps,
   type TextRingProps,
 } from "./components/effects/text-ring.js";
+export { Texture, type TextureOwnProps, type TextureProps } from "./components/effects/texture.js";
 export {
   TiltCard,
   type TiltCardOwnProps,
@@ -877,6 +883,15 @@ export {
   type TypewriterOwnProps,
   type TypewriterProps,
 } from "./components/effects/typewriter.js";
+export {
+  ViewSwap,
+  type ViewSwapOwnProps,
+  ViewSwapPanel,
+  type ViewSwapPanelOwnProps,
+  type ViewSwapPanelProps,
+  type ViewSwapProps,
+  type ViewSwapValue,
+} from "./components/effects/view-swap.js";
 export {
   WaveText,
   type WaveTextOwnProps,

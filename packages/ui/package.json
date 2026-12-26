@@ -160,6 +160,10 @@
       "types": "./dist/components/icons/animated-transfers.d.ts",
       "default": "./dist/components/icons/animated-transfers.js"
     },
+    "./animated-underline": {
+      "types": "./dist/components/effects/animated-underline.d.ts",
+      "default": "./dist/components/effects/animated-underline.js"
+    },
     "./animated-weather": {
       "types": "./dist/components/icons/animated-weather.d.ts",
       "default": "./dist/components/icons/animated-weather.js"
@@ -2892,6 +2896,10 @@
       "types": "./dist/components/ui/textarea.d.ts",
       "default": "./dist/components/ui/textarea.js"
     },
+    "./texture": {
+      "types": "./dist/components/effects/texture.d.ts",
+      "default": "./dist/components/effects/texture.js"
+    },
     "./theme-icon": {
       "types": "./dist/components/icons/theme-icon.d.ts",
       "default": "./dist/components/icons/theme-icon.js"
@@ -3575,6 +3583,10 @@
     "./video-thumbnail": {
       "types": "./dist/components/ui/video-thumbnail.d.ts",
       "default": "./dist/components/ui/video-thumbnail.js"
+    },
+    "./view-swap": {
+      "types": "./dist/components/effects/view-swap.d.ts",
+      "default": "./dist/components/effects/view-swap.js"
     },
     "./violin-chart": {
       "types": "./dist/components/charts/violin-chart.d.ts",

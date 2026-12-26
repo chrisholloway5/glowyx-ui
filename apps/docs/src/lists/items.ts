@@ -45,6 +45,7 @@ import animatedListItem from "../content/items/animated-list.ts";
 import animatedNavigationItem from "../content/items/animated-navigation.ts";
 import animatedPeopleItem from "../content/items/animated-people.ts";
 import animatedTransfersItem from "../content/items/animated-transfers.ts";
+import animatedUnderlineItem from "../content/items/animated-underline.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import answerFeedbackItem from "../content/items/answer-feedback.ts";
@@ -1605,6 +1606,8 @@ import textPiecesItem from "../content/items/text-pieces.ts";
 import textRectsItem from "../content/items/text-rects.ts";
 import textRingItem from "../content/items/text-ring.ts";
 import textareaItem from "../content/items/textarea.ts";
+import textureItem from "../content/items/texture.ts";
+import textureTilesItem from "../content/items/texture-tiles.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
 import themeProviderItem from "../content/items/theme-provider.ts";
@@ -1838,6 +1841,7 @@ import vennSetsItem from "../content/items/venn-sets.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
+import viewSwapItem from "../content/items/view-swap.ts";
 import violinChartItem from "../content/items/violin-chart.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
 import virtualTableItem from "../content/items/virtual-table.ts";
@@ -2302,6 +2306,7 @@ export const items = listOf(
   violinChartItem,
   waffleChartItem,
   waterfallChartItem,
+  animatedUnderlineItem,
   blurTextItem,
   countUpItem,
   gradientTextItem,
@@ -2324,6 +2329,7 @@ export const items = listOf(
   particlesItem,
   pauseMotionItem,
   seededArtItem,
+  textureItem,
   wavesItem,
   animatedListItem,
   autoHeightItem,
@@ -2359,6 +2365,7 @@ export const items = listOf(
   spotlightCardItem,
   stickyCardsItem,
   tiltCardItem,
+  viewSwapItem,
   animatedActionsItem,
   animatedAlertsItem,
   animatedArrowsItem,
@@ -3661,6 +3668,7 @@ export const items = listOf(
   textMaskItem,
   textPiecesItem,
   textRectsItem,
+  textureTilesItem,
   themeScopeContextItem,
   themeScriptItem,
   themeSettingsItem,

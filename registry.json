@@ -5142,6 +5142,18 @@
       ]
     },
     {
+      "name": "animated-underline",
+      "type": "registry:ui",
+      "title": "Animated Underline",
+      "description": "Link underlines that draw, slide or fill on hover and keyboard focus.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/animated-underline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "blur-text",
       "type": "registry:ui",
       "title": "Blur Text",
@@ -5401,6 +5413,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/seeded-art.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "texture",
+      "type": "registry:ui",
+      "title": "Texture",
+      "description": "Fine grain, paper or weave over a surface, so that flat colour feels like a material.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/texture.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5821,6 +5845,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "view-swap",
+      "type": "registry:ui",
+      "title": "View Swap",
+      "description": "Changes one view for another with a sense of forward and back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/view-swap.tsx",
           "type": "registry:ui"
         }
       ]
@@ -24160,6 +24196,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/text-rects.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "texture-tiles",
+      "type": "registry:lib",
+      "title": "Texture Tiles",
+      "description": "Small pictures of grain, flecks and fibres that repeat without a seam.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/texture-tiles.ts",
           "type": "registry:lib"
         }
       ]
