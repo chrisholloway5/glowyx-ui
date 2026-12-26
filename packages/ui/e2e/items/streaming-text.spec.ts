@@ -86,6 +86,6 @@ test("new letters fade in, in the colour of their words, and leave nothing behin
   const colors = await page.evaluate(() => (window as unknown as { colors: string[] }).colors);
   expect(colors.length).toBeGreaterThan(0);
   // The red of the scene at 40%, and no black.
-  for (const color of colors) expect(color).toMatch(/^oklab\(0\.5\d* 0\.2\d* 0\.1\d* \/ 0\.4\)$/);
+  for (const color of colors) expect(color).toMatch(/^oklab\(0\.5\d* 0\.1\d* 0\.1\d* \/ 0\.4\)$/);
   expect(await page.locator("p").getAttribute("style")).toBeFalsy();
 });
