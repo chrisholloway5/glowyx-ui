@@ -73,7 +73,7 @@ export function InlineCode({ children }: { children: ReactNode }) {
       // Code runs from left to right in every language.
       dir="ltr"
       className={cn(
-        "box-decoration-clone wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]",
+        "prose-code bg-muted",
         length <= 24 && (length <= 13 ? "whitespace-nowrap" : "sm:whitespace-nowrap"),
       )}
     >
@@ -90,18 +90,15 @@ export function TextWithCode({ children }: { children: string }) {
   );
 }
 
-const textLinkClasses =
-  "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
-
 /** A link in running text. */
 export function TextLink({ className, ...props }: SiteLinkProps) {
-  return <SiteLink className={cn(textLinkClasses, className)} {...props} />;
+  return <SiteLink className={cn("prose-link", className)} {...props} />;
 }
 
 /** A link to a part of the same page. The browser follows it, so Tab goes on from that part. */
 export function PartLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <a href={`#${to}`} className={textLinkClasses}>
+    <a href={`#${to}`} className="prose-link">
       {children}
     </a>
   );

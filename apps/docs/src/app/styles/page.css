@@ -218,3 +218,40 @@ html[data-motion] [data-held] *::after {
     padding: 0.75rem 1rem;
   }
 }
+
+/*
+ * What a page has many of: links and code in its text, boxes of code, and lists of links. Their classes
+ * stand here and not on each, because a page holds its elements three times: in its HTML, in React's data
+ * there, and in the data that a link to it fetches. In this layer a class on the element itself wins.
+ */
+@layer components {
+  .prose-link {
+    @apply rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+  }
+
+  .prose-code {
+    @apply box-decoration-clone wrap-break-word rounded-sm px-1.5 py-0.5 font-mono text-[0.875em];
+  }
+
+  .code-box {
+    @apply relative min-w-0 rounded-lg border border-border has-[pre:focus-visible]:ring-[3px] has-[pre:focus-visible]:ring-ring;
+
+    /* On a phone lines wrap, so that nothing is hidden at their ends. */
+    & pre {
+      @apply overflow-x-auto rounded-s-lg py-3 ps-4 font-mono text-code leading-relaxed focus-visible:outline-hidden max-sm:whitespace-pre-wrap max-sm:wrap-anywhere;
+    }
+  }
+
+  .link-list a {
+    @apply block rounded-sm py-1 underline decoration-border underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+  }
+
+  /* Each link is as large as the picture over it. */
+  .more-pieces a {
+    @apply rounded-sm font-medium text-sm after:absolute after:inset-0 after:rounded-lg hover:underline-offset-4 focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-ring;
+  }
+
+  .page-foot a {
+    @apply inline-flex min-h-6 items-center rounded-sm underline-offset-4 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+  }
+}

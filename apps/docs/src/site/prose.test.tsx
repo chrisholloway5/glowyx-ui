@@ -46,18 +46,14 @@ describe("SubHeading", () => {
 });
 
 describe("TextLink", () => {
-  it("is an underlined link with a focus ring, and merges a class name last", () => {
+  it("has the look of a link in text (app/styles/page.css), and the caller's classes after it", () => {
     const html = renderToStaticMarkup(
       <TextLink href="/docs/components/card/" className="rounded-lg">
         Card
       </TextLink>,
     );
     expect(html).toContain(">Card</a>");
-    const classes = classesOf(html);
-    expect(classes).toContain("underline");
-    expect(classes).toContain("focus-visible:ring-[3px]");
-    expect(classes).toContain("rounded-lg");
-    expect(classes).not.toContain("rounded-sm");
+    expect(classesOf(html)).toEqual(["prose-link", "rounded-lg"]);
   });
 
   it("is the props table's link too, in the foreground colour", () => {
