@@ -454,3 +454,52 @@ it("opening one of many draws only that one again", async () => {
   await screen.findByRole("dialog");
   expect(new Set(drawn.mock.calls.flat())).toEqual(new Set(["n6"]));
 });
+
+it("costs a server four times the work for four times as many, and not sixteen times", () => {
+  /** All that is written into a Map while a page with so many notes is made. */
+  const work = (count: number) => {
+    const set = vi.spyOn(Map.prototype, "set");
+    renderToString(
+      <Footnotes>
+        {Array.from({ length: count }, (_, i) => `n${i}`).map((id) => (
+          <FootnoteRef key={id} id={id}>
+            Words
+          </FootnoteRef>
+        ))}
+        <FootnoteList />
+      </Footnotes>,
+    );
+    const calls = set.mock.calls.length;
+    set.mockRestore();
+    return calls;
+  };
+  expect(work(400)).toBeLessThan(5 * work(100));
+});
+
+it("gives a server's list the numbers of the page, wherever the words of a note stand", () => {
+  // A capital brings the words with it.
+  for (const order of ["aBA", "abAcB", "AabB", "abcCBA", "aBcaA", "abab", "xAyBz"]) {
+    const text = (
+      <Footnotes idPrefix="n">
+        {[...order].map((letter, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: nothing here moves
+          <FootnoteRef key={i} id={letter.toLowerCase()}>
+            {letter < "a" ? `Words of ${letter}` : undefined}
+          </FootnoteRef>
+        ))}
+        <FootnoteList />
+      </Footnotes>
+    );
+    const read = (from: ParentNode) =>
+      [...from.querySelectorAll("[data-slot=footnote-item]")].map(
+        (item) =>
+          `${item.textContent} ${[...item.querySelectorAll("a")].map((link) => link.hash).join(" ")}`,
+      );
+    const box = document.createElement("div");
+    box.innerHTML = renderToString(text);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { container, unmount } = render(text);
+    expect(read(box), order).toEqual(read(container));
+    unmount();
+  }
+});
