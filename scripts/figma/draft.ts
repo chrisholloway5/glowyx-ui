@@ -74,7 +74,7 @@ export interface BoxDraft extends Common {
 
 /** What hides a part of something: a frame that cuts, or a mask. */
 type Veil = Pick<BoxDraft, "box" | "cuts" | "mask">;
-type ShapeVeil = Veil & { by: string };
+type PartVeil = Veil & { by: string };
 
 export type Draft = TextDraft | ArtDraft | BoxDraft;
 
@@ -752,32 +752,29 @@ export class Drafter {
     /** What is hidden in part, by what hides it. */
     let hiding: { by: string; parts: ArtDraft["parts"] } | undefined;
     for (const kid of raw.kids) {
-      if (kid.is === "shape") {
-        const vector = this.#vector(kid, left, top);
-        if (!vector) continue;
-        const veil = this.#shapeVeil(kid, vector, raw);
-        if (veil && hiding?.by !== veil.by) {
-          const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
-          const art: ArtDraft = { ...plain, is: "art", parts: [] };
-          const { by, ...hides } = veil;
-          all.push({ ...plain, name: "place", is: "box", kids: [art], ...hides });
-          hiding = { by, parts: art.parts };
-        } else if (!veil) hiding = undefined;
-        const parts = hiding?.parts ?? all;
-        const before = parts.at(-1);
-        // Lines that are drawn alike are one layer: an icon is then one thing to colour.
-        const joined = before && "kind" in before ? together(before, vector) : undefined;
-        if (joined) parts[parts.length - 1] = joined;
-        else parts.push(vector);
+      if (kid.is !== "shape" && kid.is !== "label") {
+        hiding = undefined;
+        if (kid.is === "other") this.#odd(`a drawing with <${kid.tag}>`);
+        else if (kid.is === "box") all.push(...this.draft(kid, false, raw.slot));
         continue;
       }
-      hiding = undefined;
-      if (kid.is === "other") {
-        this.#odd(`a drawing with <${kid.tag}>`);
-      } else if (kid.is === "label") {
-        const label = this.#label(kid);
-        if (label) all.push(label);
-      } else if (kid.is === "box") all.push(...this.draft(kid, false, raw.slot));
+      const part = kid.is === "shape" ? this.#vector(kid, left, top) : this.#label(kid);
+      if (!part) continue;
+      const veil = this.#partVeil(kid, "kind" in part ? inkOf(part, left, top) : part.box, raw);
+      if (veil && hiding?.by !== veil.by) {
+        const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
+        const art: ArtDraft = { ...plain, is: "art", parts: [] };
+        const { by, ...hides } = veil;
+        all.push({ ...plain, name: "place", is: "box", kids: [art], ...hides });
+        hiding = { by, parts: art.parts };
+      } else if (!veil) hiding = undefined;
+      const parts = hiding?.parts ?? all;
+      const before = parts.at(-1);
+      // Lines that are drawn alike are one layer: an icon is then one thing to colour.
+      const joined =
+        before && "kind" in before && "kind" in part ? together(before, part) : undefined;
+      if (joined) parts[parts.length - 1] = joined;
+      else parts.push(part);
     }
     if (all.length === 0) return [];
     const icon = /\blucide-([a-z\d-]+)/.exec(raw.classes ?? "")?.[1];
@@ -876,28 +873,41 @@ export class Drafter {
     };
   }
 
-  /** What hides a part of a shape of a drawing, with a word to tell it by. */
-  #shapeVeil(shape: RawShape, vector: KitVector, raw: RawBox): ShapeVeil | undefined {
+  /** What hides some of a part of a drawing that lies in the box `ink` of the page, with a word to tell it by. */
+  #partVeil(
+    { clips = [], mask }: Pick<RawShape, "clips" | "mask">,
+    ink: Rect,
+    raw: RawBox,
+  ): PartVeil | undefined {
     const [left, top, width, height] = raw.box;
-    const { clip, mask } = shape;
-    if (clip === "strange") this.#odd("a clip path");
+    if (clips.includes("strange")) this.#odd("a clip path");
     if (mask === "strange") this.#odd("a mask");
     else if (mask) {
       const light = this.#light(mask, raw);
-      if (light && clip) this.#odd("a clip path");
+      if (light && clips.length > 0) this.#odd("a clip path");
       if (light) return { by: mask.key, box: raw.box, mask: light };
     }
-    if (!clip || clip === "strange") return undefined;
-    if ("shapes" in clip) {
-      const own: Rect = [0, 0, width, height];
-      const masks = clip.shapes.map(({ data, matrix: [a, b, c, d, e, f], rule }) =>
-        shapeMask(pathData(moved(data, [a, b, c, d, e - left, f - top])), rule, own),
-      );
-      const all = masks.reduce((sum, one): Mask => ({ is: "either", of: [sum, one] }));
-      return { by: JSON.stringify(clip), box: raw.box, mask: all };
+    const own: Rect = [0, 0, width, height];
+    const masks: Mask[] = [];
+    let pane: Rect | undefined;
+    for (const clip of clips) {
+      if (clip === "strange") continue;
+      if ("shapes" in clip) {
+        const shapes = clip.shapes.map(({ data, matrix: [a, b, c, d, e, f], rule }) =>
+          shapeMask(pathData(moved(data, [a, b, c, d, e - left, f - top])), rule, own),
+        );
+        masks.push(shapes.reduce((sum, one): Mask => ({ is: "either", of: [sum, one] })));
+      } else pane = pane ? shared(pane, clip) : clip;
     }
-    const box = this.#cutter(clip, vector, left, top);
-    return box && { by: box.join(), box, cuts: true };
+    const needed = pane && !holds(pane, ink) ? pane : undefined;
+    if (masks.length === 0) return needed && { by: needed.join(), box: needed, cuts: true };
+    if (needed) {
+      const [x, y, wide, high] = needed;
+      const outline = pathData([rect(x - left, y - top, wide, high, 0)]);
+      masks.push(shapeMask(outline, "NONZERO", own));
+    }
+    const all = masks.reduce((sum, one): Mask => ({ is: "both", of: [sum, one] }));
+    return { by: JSON.stringify(clips), box: raw.box, mask: all };
   }
 
   /** A mask that is a drawing. Nothing when it lets through all there is. */
@@ -916,19 +926,25 @@ export class Drafter {
       part.fills?.every((fill) => fill.kind === "solid" && fill.color.every((one) => one > 0.99));
     return draft.parts.every(isLight) ? undefined : draft;
   }
-
-  /** The rectangle that cuts something off a shape, if there is one. */
-  #cutter(clip: Rect, vector: KitVector, left: number, top: number): Rect | undefined {
-    const pen = Number(vector.stroke?.weight ?? 0) / 2;
-    const [x, y] = [clip[0] - left - vector.x, clip[1] - top - vector.y];
-    const inside =
-      x <= 1 - pen &&
-      y <= 1 - pen &&
-      x + clip[2] >= vector.width + pen - 1 &&
-      y + clip[3] >= vector.height + pen - 1;
-    return inside ? undefined : clip;
-  }
 }
+
+/** The box of the page that a vector fills with its pen. */
+function inkOf({ x, y, width, height, stroke }: KitVector, left: number, top: number): Rect {
+  const pen = Number(stroke?.weight ?? 0);
+  return [x + left - pen / 2, y + top - pen / 2, width + pen, height + pen];
+}
+
+/** Whether a box holds another, but for less than a pixel that nobody misses. */
+const holds = ([x, y, width, height]: Rect, [left, top, wide, high]: Rect): boolean =>
+  x <= left + 1 && y <= top + 1 && x + width >= left + wide - 1 && y + height >= top + high - 1;
+
+/** What two boxes have in common. */
+const shared = (a: Rect, b: Rect): Rect => {
+  const [x, y] = [Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+  const right = Math.min(a[0] + a[2], b[0] + b[2]);
+  const bottom = Math.min(a[1] + a[3], b[1] + b[3]);
+  return [x, y, Math.max(0, right - x), Math.max(0, bottom - y)];
+};
 
 /** Two vectors as one, when they are drawn with the same pen and the same fill. */
 function together(a: KitVector, b: KitVector): KitVector | undefined {

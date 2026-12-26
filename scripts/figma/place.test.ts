@@ -533,7 +533,7 @@ describe("words", () => {
 
 describe("a drawing", () => {
   const ink = { fill: "none", stroke: "rgb(0, 0, 255)", "stroke-width": "2px" };
-  const drawn = async (shape: (from: SmallPage) => RawShape[], more: Drawn["look"] = {}) => {
+  const drawn = async (shape: (from: SmallPage) => RawBox["kids"], more: Drawn["look"] = {}) => {
     const from = page();
     const look = { "overflow-x": "hidden", ...more };
     const svg = from.box([10, 10, 20, 20], { look }, [], { tag: "svg", slot: "drawing" });
@@ -562,8 +562,8 @@ describe("a drawing", () => {
   });
 
   it("has a frame where a rectangle cuts some of it, and can't be cut to another shape", async () => {
-    const cut = (clip: NonNullable<RawShape["clip"]>) =>
-      drawn((from) => [from.shape("M0 5L20 5", [10, 10], ink, { clip })]);
+    const cut = (...clips: NonNullable<RawShape["clips"]>) =>
+      drawn((from) => [from.shape("M0 5L20 5", [10, 10], ink, { clips })]);
     const { drawing, odd } = await cut([14, 10, 12, 20]);
     expect(drawing.children[0]).toMatchObject({
       kind: "frame",
@@ -574,6 +574,9 @@ describe("a drawing", () => {
     });
     expect(odd).toEqual([]);
     expect((await cut([10, 10, 20, 20])).drawing.children[0]?.kind).toBe("vector");
+    // One rectangle in another leaves what is in both.
+    const both = await cut([14, 10, 12, 20], [10, 10, 10, 20]);
+    expect(both.drawing.children[0]).toMatchObject({ x: 4, width: 6, clips: true });
     expect((await cut("strange")).odd).toEqual(["a clip path"]);
   });
 
@@ -586,7 +589,7 @@ describe("a drawing", () => {
       matrix: [1, 0, 0, 1, 10, 10],
       rule: "NONZERO",
     } as const;
-    const cut = await drawn((from) => line(from, { clip: { shapes: [round] } }));
+    const cut = await drawn((from) => line(from, { clips: [{ shapes: [round] }] }));
     expect(cut.odd).toEqual([]);
     expect(cut.drawing.children[0]).toMatchObject({
       kind: "frame",
@@ -617,6 +620,30 @@ describe("a drawing", () => {
     // One that is light all over hides nothing.
     const open = await drawn((from) => line(from, { mask: { key: "1", kids: [all(from)] } }));
     expect(open.drawing.children[0]?.kind).toBe("vector");
+  });
+
+  it("has its words cut like its shapes", async () => {
+    const words = (from: SmallPage, more: Pick<RawShape, "clips">) => [
+      from.label("28", [12, 12, 16, 16], { fill: "rgb(0, 0, 255)" }, more),
+    ];
+    const half = await drawn((from) => words(from, { clips: [[10, 10, 20, 10]] }));
+    expect(half.drawing.children[0]).toMatchObject({
+      ...{ kind: "frame", clips: true, height: 10 },
+      children: [{ kind: "frame", children: [{ kind: "text" }] }],
+    });
+    const wave = (matrix: RawShape["matrix"]) => ({
+      shapes: [{ data: "M0 0L20 5V20H0Z", matrix, rule: "NONZERO" as const }],
+    });
+    // What two clip paths leave is what a mask in the frame of another lets through.
+    const twice = await drawn((from) =>
+      words(from, { clips: [wave([1, 0, 0, 1, 10, 10]), wave([1, 0, 0, 1, 10, 15])] }),
+    );
+    expect(twice.odd).toEqual([]);
+    expect(twice.drawing.children[0]).toMatchObject({
+      kind: "frame",
+      children: [{ masks: "ALPHA" }, { kind: "frame" }],
+    });
+    expect((await drawn((from) => words(from, {}))).drawing.children[0]?.kind).toBe("text");
   });
 
   it("has a ring only as far as its first dash goes", async () => {

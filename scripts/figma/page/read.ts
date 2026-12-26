@@ -72,16 +72,18 @@ export interface RawShape {
   matrix: readonly [number, number, number, number, number, number];
   /** Every element around it up to the svg, whose opacity counts too. */
   within: string[];
-  /** What a clip path leaves of the page around it: a rectangle, some shapes, or what can't be read. */
-  clip?: Rect | RawClip | "strange";
+  /** What each clip path around it leaves of the page. */
+  clips?: RawCut[];
   /** What a mask lets through of it, or that it can't be read. */
   mask?: RawMask | "strange";
 }
 
 type RawMatrix = RawShape["matrix"];
 
-/** The shapes of a clip path, in the units of the page. */
-export interface RawClip {
+/** What a clip path leaves: a rectangle or some shapes, in the units of the page, or what can't be read. */
+export type RawCut = Rect | RawCutters | "strange";
+
+export interface RawCutters {
   shapes: { data: string; matrix: RawMatrix; rule: "NONZERO" | "EVENODD" }[];
 }
 
@@ -100,6 +102,8 @@ export interface RawLabel {
   scale: number;
   turned?: true;
   within: string[];
+  clips?: RawCut[];
+  mask?: RawMask | "strange";
 }
 
 /** What stands in an SVG and is no shape, no text and no group: a picture, for one. */
@@ -238,7 +242,7 @@ const onPage = (element: Element | null): DOMMatrix | undefined => {
 };
 
 /** What a clip path leaves of the page around an element of a drawing. */
-function clipOf(element: Element): RawShape["clip"] {
+function clipOf(element: Element): RawCut | undefined {
   const { clipPath } = getComputedStyle(element);
   const path = named(clipPath);
   if (!path) return cutOf(clipPath, [0, 0, 1, 1]) === "whole" ? undefined : "strange";
@@ -306,18 +310,19 @@ const silent =
   /^(defs|symbol|title|desc|style|metadata|linearGradient|radialGradient|clipPath|mask|pattern|marker|filter|animate|animateTransform|animateMotion|set|view)$/;
 
 /** What the groups around a part of a drawing do to it. */
-type Around = Pick<RawShape, "within" | "clip" | "mask">;
+type Around = Pick<RawShape, "within" | "clips" | "mask">;
 
 function drawings(parent: Element, around: Around, found: RawKid[]): void {
-  const { within, clip } = around;
+  const { within } = around;
   for (const element of parent.children) {
     const style = getComputedStyle(element);
     if (style.display === "none" || Number(style.opacity) === 0) continue;
     const key = keyOf(element);
     const shape = element instanceof SVGGeometryElement ? cutRect(element) : undefined;
-    const cut = (shape ? undefined : clipOf(element)) ?? clip;
+    const cut = shape ? undefined : clipOf(element);
+    const clips = cut ? [...(around.clips ?? []), cut] : around.clips;
     const mask = maskOf(element) ?? around.mask;
-    const hidden = { ...(cut && { clip: cut }), ...(mask && { mask }) };
+    const hidden = { ...(clips && { clips }), ...(mask && { mask }) };
     if (element instanceof SVGTextElement) {
       const text = element.textContent?.trim();
       const matrix = element.getScreenCTM();
@@ -331,6 +336,7 @@ function drawings(parent: Element, around: Around, found: RawKid[]): void {
         scale: Math.hypot(matrix.a, matrix.b),
         ...(!straight && { turned: true as const }),
         within,
+        ...hidden,
       });
     } else if (element instanceof SVGGeometryElement) {
       const matrix = element.getScreenCTM();

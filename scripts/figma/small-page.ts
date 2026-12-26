@@ -4,7 +4,7 @@ import type { Token } from "../theme/tokens.ts";
 import { type Dyes, makeDyes } from "./dyes.ts";
 import type { Reading } from "./open.ts";
 import { MAPPED, PROPS, type Prop } from "./page/props.ts";
-import type { RawBox, RawShape, RawText, Rect, Styles } from "./page/read.ts";
+import type { RawBox, RawLabel, RawShape, RawText, Rect, Styles } from "./page/read.ts";
 import { Palette } from "./paints.ts";
 
 type Said = Partial<Record<Prop | `said-${(typeof MAPPED)[number]}`, string>>;
@@ -109,6 +109,12 @@ export class SmallPage {
   ): RawShape {
     const { key } = this.box([0, 0, 0, 0], { look });
     return { is: "shape", key, data, matrix: [1, 0, 0, 1, x, y], within: [], ...more };
+  }
+
+  /** Words of a drawing. */
+  label(text: string, box: Rect, look: Said, more: Partial<RawLabel> = {}): RawLabel {
+    const { key } = this.box(box, { look });
+    return { is: "label", key, text, box, scale: 1, within: [], ...more };
   }
 
   reading(root: RawBox, more: Partial<Reading> = {}): Reading {
