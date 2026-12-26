@@ -4356,6 +4356,18 @@
       ]
     },
     {
+      "name": "media-text",
+      "type": "registry:ui",
+      "title": "Media Text",
+      "description": "Large letters that show a picture, a video or moving light.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/media-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rotating-text",
       "type": "registry:ui",
       "title": "Rotating Text",
@@ -4411,6 +4423,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/text-highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-ring",
+      "type": "registry:ui",
+      "title": "Text Ring",
+      "description": "A round seal of slowly turning text, with an icon or a button in its middle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/text-ring.tsx",
           "type": "registry:ui"
         }
       ]
@@ -14116,6 +14140,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-attach.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-background",
+      "type": "registry:hook",
+      "title": "useBackground",
+      "description": "The root's props, the pace and the colours of a background that moves, and whether it moves now.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-background.ts",
           "type": "registry:hook"
         }
       ]

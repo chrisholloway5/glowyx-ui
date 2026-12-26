@@ -28,8 +28,6 @@ import { safeSeconds, seconds, within } from "../../lib/effect-numbers.js";
  */
 const ROOM = "0.08em";
 
-const panels = { page: "var(--background, #fff)", card: "var(--card, #fff)" };
-
 // There and back, from the middle of the way, which is where the still picture stands.
 const clock =
   "calc(var(--glowyx-media-text-duration)/2) calc(var(--glowyx-media-text-duration)/-4) ease-in-out infinite alternate";
@@ -231,7 +229,7 @@ export const MediaText = forwardRef<HTMLElement, MediaTextProps>(function MediaT
     style: {
       "--glowyx-media-text-duration": seconds(duration),
       "--glowyx-media-text-room": ROOM,
-      ...(layered && { "--glowyx-media-text-panel": panels[panel] }),
+      ...(layered && panel === "card" && { "--glowyx-media-text-panel": "var(--card)" }),
       ...(pictured && {
         // Below the picture, in the shape of the letters: what shows until it is there.
         backgroundColor: fallback,
@@ -280,7 +278,9 @@ export const MediaText = forwardRef<HTMLElement, MediaTextProps>(function MediaT
                 height="100%"
                 colorInterpolationFilters="sRGB"
               >
-                <feFlood style={{ floodColor: "var(--glowyx-media-text-panel)" }} />
+                <feFlood
+                  style={{ floodColor: "var(--glowyx-media-text-panel,var(--background))" }}
+                />
                 <feComposite in2="SourceGraphic" operator="out" />
               </filter>
             </svg>

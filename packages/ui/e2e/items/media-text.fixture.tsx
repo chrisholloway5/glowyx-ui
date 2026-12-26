@@ -60,6 +60,18 @@ export const Card = () => (
   </main>
 );
 
+const blue = "rgb(20, 60, 120)";
+/** On a plain colour that the section round it names. */
+export const Coloured = () => (
+  <main
+    style={{ padding: 24, background: blue, "--glowyx-media-text-panel": blue } as CSSProperties}
+  >
+    <MediaText media={lime} style={heavy}>
+      Hag
+    </MediaText>
+  </main>
+);
+
 /** Letters that lean over the end of their box. */
 export const Slanted = () => (
   <main style={{ padding: 24 }}>

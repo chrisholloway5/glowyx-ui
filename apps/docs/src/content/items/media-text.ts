@@ -97,7 +97,8 @@ export default {
     axes: {
       source: ["image", "element"],
       panel: ["page", "card"],
-      motion: ["still", "drift", "scroll"],
+      // "scroll" isn't here: a picture that stands still doesn't show it.
+      motion: ["still", "drift"],
     },
     except: [
       {

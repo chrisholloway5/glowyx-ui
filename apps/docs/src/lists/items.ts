@@ -614,6 +614,7 @@ import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
+import mediaTextItem from "../content/items/media-text.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
 import mentionTextItem from "../content/items/mention-text.ts";
 import mentionsInputItem from "../content/items/mentions-input.ts";
@@ -931,6 +932,7 @@ import textHueItem from "../content/items/text-hue.ts";
 import textMaskItem from "../content/items/text-mask.ts";
 import textPiecesItem from "../content/items/text-pieces.ts";
 import textRectsItem from "../content/items/text-rects.ts";
+import textRingItem from "../content/items/text-ring.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
@@ -1000,6 +1002,7 @@ import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
+import useBackgroundItem from "../content/items/use-background.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
@@ -1533,11 +1536,13 @@ export const items = listOf(
   blurTextItem,
   countUpItem,
   gradientTextItem,
+  mediaTextItem,
   rotatingTextItem,
   scrambleTextItem,
   shimmerTextItem,
   splitTextItem,
   textHighlightItem,
+  textRingItem,
   typewriterItem,
   auroraItem,
   beamsItem,
@@ -2296,6 +2301,7 @@ export const items = listOf(
   useHeatmapPlaceItem,
   useSortableTreeDragItem,
   useAttachItem,
+  useBackgroundItem,
   useBrowserDictationItem,
   useChartCursorItem,
   useChartMotionItem,

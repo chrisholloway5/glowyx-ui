@@ -110,13 +110,13 @@ describe("MediaText", () => {
     const id = root().querySelector("filter")?.id;
     expect(id).toBeTruthy();
     expect(words().style.filter.replace(/"/g, "")).toBe(`url(#${id})`);
-    expect(own("panel")).toBe("var(--background, #fff)");
+    expect(own("panel")).toBe("");
     rerender(
       <MediaText media={<i />} panel="card">
         Harbour
       </MediaText>,
     );
-    expect(own("panel")).toBe("var(--card, #fff)");
+    expect(own("panel")).toBe("var(--card)");
   });
 
   it("gives each panel its own shape", () => {

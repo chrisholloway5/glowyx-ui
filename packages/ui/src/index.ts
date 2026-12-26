@@ -676,6 +676,11 @@ export {
 } from "./components/effects/magnetic.js";
 export { Marquee, type MarqueeOwnProps, type MarqueeProps } from "./components/effects/marquee.js";
 export {
+  MediaText,
+  type MediaTextOwnProps,
+  type MediaTextProps,
+} from "./components/effects/media-text.js";
+export {
   Orbit,
   OrbitItem,
   type OrbitItemProps,
@@ -762,6 +767,11 @@ export {
   type TextHighlightOwnProps,
   type TextHighlightProps,
 } from "./components/effects/text-highlight.js";
+export {
+  TextRing,
+  type TextRingOwnProps,
+  type TextRingProps,
+} from "./components/effects/text-ring.js";
 export {
   TiltCard,
   type TiltCardOwnProps,

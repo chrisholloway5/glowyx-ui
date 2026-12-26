@@ -44,7 +44,7 @@ for (const dark of [false, true]) {
   test(`shows the media in the letters and nowhere else: ${dark ? "dark" : "light"}`, {
     tag,
   }, async ({ page }) => {
-    for (const scene of ["Light", "Card", "Slanted"]) {
+    for (const scene of ["Light", "Card", "Coloured", "Slanted"]) {
       const seen = await look(page, await open(page, scene, { dark }));
       const outside = seen.at(0, 0);
       expect(colours(seen)).toEqual([outside.join(), "0,255,0"]);
