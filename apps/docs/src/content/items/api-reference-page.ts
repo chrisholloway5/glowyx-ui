@@ -15,7 +15,6 @@ export default {
     "rest",
     "endpoint",
     "developer documentation",
-    "request",
     "response",
     "curl",
   ],
