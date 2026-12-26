@@ -1,7 +1,9 @@
 /** What the roadmap says by itself: the goals in numbers, and the names of all that is ready, begun and planned. */
 import type { Library } from "../items/library.ts";
 import {
+  byVersion,
   groupTitle,
+  isReact,
   type Names,
   type Piece,
   readIcons,
@@ -34,13 +36,23 @@ const stands = {
   "to come": ({ state }: Piece) => state === "planned",
 };
 
-/** The counts of these pieces in words: "3 finished, 1 being made, 12 to come". What there is none of is left out. */
-export const standing = (pieces: readonly Piece[]) =>
-  Object.entries(stands)
-    .map(([words, fits]) => [pieces.filter(fits).length, words] as const)
-    .filter(([count]) => count > 0)
-    .map(([count, words]) => `${number(count)} ${words}`)
-    .join(", ");
+const isFont = ({ group }: Piece) => group.startsWith("fonts-");
+
+/**
+ * The counts of these pieces in words: "3 finished, 1 being made, 12 to come". What there is none of is
+ * left out. Fonts come by the hundred, so beside other pieces they stand apart.
+ */
+export function standing(pieces: readonly Piece[]): string {
+  const count = (own: readonly Piece[], what = "") =>
+    Object.entries(stands)
+      .map(([words, fits]) => [own.filter(fits).length, words] as const)
+      .filter(([all]) => all > 0)
+      .map(([all, words]) => `${number(all)} ${what}${words}`);
+  const fonts = pieces.filter(isFont);
+  const others = pieces.filter((piece) => !isFont(piece));
+  if (others.length === 0) return count(fonts).join(", ");
+  return [...count(others), ...count(fonts, "fonts and pairings ")].join(", ");
+}
 
 const folded = (title: string, body: string) =>
   `<details>\n<summary>${title}</summary>\n\n${body}\n\n</details>`;
@@ -151,7 +163,6 @@ export function makingPart(library: Library, pieces: readonly Piece[]): string {
   const made = pieces.filter(isMade);
   const { counted } = readMaking(library);
   if (made.length === 0 || !counted) return "";
-  const isFont = ({ group }: Piece) => group.startsWith("fonts-");
   const parts = Object.entries(stages).flatMap(([state, title]) => {
     const own = made.filter((piece) => piece.state === (state as State));
     const others = own.filter((piece) => !isFont(piece));
@@ -191,13 +202,19 @@ const listByGroup = (pieces: readonly Piece[]) =>
     )
     .join("\n");
 
-/** What is planned for a version, for its section on the page: numbers, and the names of what is to come. */
-export function planPart(pieces: readonly Piece[], version: string): string {
+/**
+ * What is planned for a version, for its section on the page: numbers, and the names of what is to come.
+ * `released` is how many React components the last version has.
+ */
+export function planPart(pieces: readonly Piece[], version: string, released: number): string {
   const own = pieces.filter((piece) => piece.version === version);
   if (own.length === 0) return "";
   const later = own.filter(stands["to come"]);
+  const react =
+    released +
+    pieces.filter((piece) => isReact(piece.group) && byVersion(piece.version, version) <= 0).length;
   return [
-    `**By name:** ${standing(own)}. [The page on ${version}](${pageOf(version)}) names all of them and says of each what it is.`,
+    `**By name:** ${standing(own)}. [The page on ${version}](${pageOf(version)}) names all of them and says of each what it is. With all of these, there are ${number(react)} React components.`,
     table(own),
     ...(later.length > 0 ? [`Still to come in ${version}:`, names(later)] : []),
   ].join("\n\n");

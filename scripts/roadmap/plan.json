@@ -651,10 +651,10 @@
         "email-welcome": "Welcome Email | The first mail after signing up: a greeting, one thing to do, and where help is."
       },
       "hooks": {
-        "use-dashboard-state": "Use Dashboard State | Period, filters and chosen marks in one place, kept in the address so links can be shared.",
+        "use-dashboard-state": "useDashboardState | Period, filters and chosen marks in one place, kept in the address so links can be shared.",
         "use-hover": "useHover | Tells whether a pointer rests on an element, with a short wait if you like.",
         "use-list-keys": "useListKeys | Mail-like keys for a list: next, previous, open, choose, and one letter for an action.",
-        "use-reveal-invalid-additions": "useRevealInvalid: Tabs | Also opens the tab that hides a wrong field, and any part told how to open."
+        "use-reveal-invalid-additions": "useRevealInvalid with tabs | Also opens the tab that hides a wrong field, and any part told how to open."
       },
       "helpers": {
         "component-variables": "Component variables | Names for the sizes, corners and lines of each component, to change one kind at once.",
@@ -1226,7 +1226,7 @@
         "thank-you-page": "Thank-you Page | What happens now, after a form, an order of a demo or a confirmed address."
       },
       "hooks": {
-        "use-text-stream": "Use Text Stream | Reads an answer as it arrives from your server, and lets people stop it or try again.",
+        "use-text-stream": "useTextStream | Reads an answer as it arrives from your server, and lets people stop it or try again.",
         "use-cross-filter": "useCrossFilter | One set of rows, many charts: a pick in one filters all the others.",
         "use-file-picker": "useFilePicker | Opens the system's file dialog from any button, without an input of your own.",
         "use-script": "useScript | Loads somebody else's script once, when it is allowed, and tells when it is ready.",

@@ -460,7 +460,10 @@ export function roadmapParts(library: Library): Record<string, Part> {
     finished: { lines: readyPart(pieces, next) },
     making: { lines: makingPart(library, pieces) },
     ...Object.fromEntries(
-      versions.map((version) => [`plan-${version}`, { lines: planPart(pieces, version) }]),
+      versions.map((version) => [
+        `plan-${version}`,
+        { lines: planPart(pieces, version, released.components) },
+      ]),
     ),
     next: {
       lines: ready
