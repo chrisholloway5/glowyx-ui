@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { expect, type Page, test } from "@playwright/test";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { loadItems } from "../../../../scripts/items/load.ts";
 import { onlyPieces } from "../../../../scripts/items/only.ts";
 import { builtOf, pathOf, SITE } from "../../../../scripts/templates/build.ts";
@@ -151,27 +151,55 @@ for (const { id, pages, size } of templates) {
       expect(heavy).toEqual([]);
     });
 
-    test("goes from page to page without loading anew", async ({ page, context }) => {
-      const [first = "/", ...others] = paths;
-      test.skip(others.length === 0, "it has one page");
-      const pathIn = (address: string) =>
-        new URL(address, "http://localhost").pathname.replace(pathOf(id), "").replace(/\/?$/, "/");
+    const [first = "/", ...further] = paths;
+    const pathIn = (address: string) =>
+      new URL(address, "http://localhost").pathname.replace(pathOf(id), "").replace(/\/?$/, "/");
+
+    /** Opens the first page, and says of a link on it where it leads and what stands there. */
+    async function besideLink(page: Page, context: BrowserContext) {
       await openTemplate(page, { id, show: first });
       // What stands at an address with a question mark may come from the browser, and its title too.
       const inside = `a[href^="${pathOf(id)}/"]:not([href*="#"], [href*="?"]):visible`;
       const links = await attributes(page, inside, "href");
       // The logo leads to the page that is open.
-      const target = links.find((link) => others.includes(pathIn(link)));
+      const target = links.find((link) => further.includes(pathIn(link)));
       if (!target) throw new Error(`nobody sees a link to another page on ${first}`);
       const there = await context.newPage();
       await openTemplate(there, { id, show: pathIn(target) });
       const title = await there.title();
+      const heading = await there.locator("h1").first().innerText();
       await there.close();
+      const link = page.locator(`a[href="${target}"]:visible`).first();
+      return { link, path: pathIn(target), title, heading };
+    }
+
+    test("goes from page to page without loading anew", async ({ page, context }) => {
+      test.skip(further.length === 0, "it has one page");
+      const { link, path, title } = await besideLink(page, context);
       await page.evaluate(() => Object.assign(window, { stayed: true }));
-      await page.locator(`a[href="${target}"]:visible`).first().click();
-      await expect(page).toHaveURL(({ pathname }) => pathIn(pathname) === pathIn(target));
+      await link.click();
+      await expect(page).toHaveURL(({ pathname }) => pathIn(pathname) === path);
       await expect(page).toHaveTitle(title);
       expect(await page.evaluate(() => "stayed" in window)).toBe(true);
+    });
+
+    test("opens a page also when what is fetched ahead of it breaks off", async ({
+      page,
+      context,
+    }) => {
+      test.skip(further.length === 0, "it has one page");
+      const { link, heading } = await besideLink(page, context);
+      // Next.js draws nothing where a page should be if its prefetch breaks off after the page's own answer.
+      await page.route(/_rsc=/, async (route) => {
+        const headers = route.request().headers();
+        const isAhead = (headers["next-router-segment-prefetch"] ?? "").includes("__PAGE__");
+        if (isAhead || !headers["next-router-prefetch"]) {
+          await new Promise((done) => setTimeout(done, 200));
+        }
+        await (isAhead ? route.abort("connectionreset") : route.fallback());
+      });
+      await link.click();
+      await expect(page.locator("h1").first()).toHaveText(heading, { useInnerText: true });
     });
 
     // The page for wrong addresses is one that people see too.
