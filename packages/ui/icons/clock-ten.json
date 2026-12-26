@@ -1,0 +1,10 @@
+{
+  "id": "clock-ten",
+  "title": "Ten o'clock",
+  "category": "time",
+  "tags": ["10 hours", "ten am", "ten pm", "hour", "10 o'clock"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "points": [[12, 5.25], [12, 12], [8, 9.75]], "r": 0 }
+  ]
+}
