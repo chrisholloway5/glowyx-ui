@@ -75,7 +75,7 @@ export interface ActivityFeedLabels extends LoadMoreLabels {
   /** Folds it again. Default `"Show less"`. */
   showLess: string;
   /** Of which value, for screen readers. Default `"of Notes before the change"`. */
-  valueOf: (field: string, when: "before" | "after") => string;
+  ofValue: (field: string, when: "before" | "after") => string;
   /** Without an entry. Default `"No activity yet"`. */
   empty: string;
 }
@@ -90,7 +90,7 @@ const english: Omit<ActivityFeedLabels, keyof LoadMoreLabels> & { loading: strin
   removed: "removed",
   showMore: "Show more",
   showLess: "Show less",
-  valueOf: (field, when) => `of ${field} ${when} the change`,
+  ofValue: (field, when) => `of ${field} ${when} the change`,
   empty: "No activity yet",
   loading: "Loading",
 };
@@ -264,7 +264,7 @@ export interface ActivityChangeOwnProps extends ActivityFieldChange {
   /** The words it writes itself, for another language. */
   labels?:
     | Partial<
-        Pick<ActivityFeedLabels, "field" | "to" | "removed" | "showMore" | "showLess" | "valueOf">
+        Pick<ActivityFeedLabels, "field" | "to" | "removed" | "showMore" | "showLess" | "ofValue">
       >
     | undefined;
 }
@@ -315,7 +315,7 @@ export const ActivityChange = forwardRef<HTMLElement, ActivityChangeProps>(funct
         size="sm"
         moreLabel={words.showMore}
         lessLabel={words.showLess}
-        hiddenLabel={words.valueOf(field, when)}
+        hiddenLabel={words.ofValue(field, when)}
         dir="auto"
         className="max-w-[56ch]"
       >

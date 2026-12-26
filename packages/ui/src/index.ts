@@ -1096,6 +1096,21 @@ export {
   type AccordionTriggerProps,
 } from "./components/ui/accordion.js";
 export {
+  ActivityChange,
+  type ActivityChangeOwnProps,
+  type ActivityChangeProps,
+  ActivityFeed,
+  type ActivityFeedLabels,
+  type ActivityFeedOwnProps,
+  type ActivityFeedProps,
+  ActivityGroup,
+  type ActivityGroupOwnProps,
+  type ActivityGroupProps,
+  ActivityItem,
+  type ActivityItemOwnProps,
+  type ActivityItemProps,
+} from "./components/ui/activity-feed.js";
+export {
   AddOnGroup,
   type AddOnGroupOwnProps,
   type AddOnGroupProps,
@@ -6421,6 +6436,16 @@ export {
   type WhyRenderChange,
 } from "./hooks/use-why-render.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
+export {
+  type ActivityActor,
+  type ActivityDay,
+  type ActivityEntry,
+  type ActivityFieldChange,
+  type ActivityRun,
+  type ActivityTarget,
+  type GroupActivitiesOptions,
+  groupActivities,
+} from "./lib/activity-groups.js";
 export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
 export { answerCalls } from "./lib/answer-calls.js";
 export type { ArcDiagramText } from "./lib/arc-diagram-text.js";

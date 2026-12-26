@@ -4,6 +4,8 @@ import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
 import accountDataItem from "../content/items/account-data.ts";
+import activityFeedItem from "../content/items/activity-feed.ts";
+import activityGroupsItem from "../content/items/activity-groups.ts";
 import addOnPickerItem from "../content/items/add-on-picker.ts";
 import addOnRulesItem from "../content/items/add-on-rules.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
@@ -636,6 +638,7 @@ import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTextItem from "../content/items/media-text.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
+import memberRulesItem from "../content/items/member-rules.ts";
 import mentionTextItem from "../content/items/mention-text.ts";
 import mentionsInputItem from "../content/items/mentions-input.ts";
 import mentionsInputTextItem from "../content/items/mentions-input-text.ts";
@@ -837,6 +840,7 @@ import sampleArticlesItem from "../content/items/sample-articles.ts";
 import sampleGoodsItem from "../content/items/sample-goods.ts";
 import sampleLogoItem from "../content/items/sample-logo.ts";
 import samplePeopleItem from "../content/items/sample-people.ts";
+import samplePeopleAdditionsItem from "../content/items/sample-people-additions.ts";
 import samplePicturesItem from "../content/items/sample-pictures.ts";
 import samplePicturesAdditionsItem from "../content/items/sample-pictures-additions.ts";
 import samplePortraitsItem from "../content/items/sample-portraits.ts";
@@ -1331,6 +1335,7 @@ export const items = listOf(
   weekdayPickerItem,
   wheelPickerItem,
   yearCalendarItem,
+  activityFeedItem,
   articlePartsItem,
   avatarItem,
   avatarGroupItem,
@@ -2030,6 +2035,7 @@ export const items = listOf(
   useWindowSizeItem,
   aboveKeyboardItem,
   accountDataItem,
+  activityGroupsItem,
   addOnRulesItem,
   addressCheckDiffItem,
   addressFormFieldsItem,
@@ -2236,6 +2242,7 @@ export const items = listOf(
   mediaCaptionsItem,
   mediaStoreItem,
   mediaTimeItem,
+  memberRulesItem,
   mentionsInputTextItem,
   mergeClassNameItem,
   messageFormMailItem,
@@ -2302,6 +2309,7 @@ export const items = listOf(
   sampleGoodsItem,
   sampleLogoItem,
   samplePeopleItem,
+  samplePeopleAdditionsItem,
   samplePicturesItem,
   samplePicturesAdditionsItem,
   samplePortraitsItem,

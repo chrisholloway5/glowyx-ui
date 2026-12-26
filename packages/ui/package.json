@@ -29,6 +29,14 @@
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
     },
+    "./activity-feed": {
+      "types": "./dist/components/ui/activity-feed.d.ts",
+      "default": "./dist/components/ui/activity-feed.js"
+    },
+    "./activity-groups": {
+      "types": "./dist/lib/activity-groups.d.ts",
+      "default": "./dist/lib/activity-groups.js"
+    },
     "./add-on-picker": {
       "types": "./dist/components/ui/add-on-picker.d.ts",
       "default": "./dist/components/ui/add-on-picker.js"

@@ -1374,6 +1374,18 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "type": "registry:ui",
+      "title": "Activity Feed",
+      "description": "Who did what and when: a history of people's actions, grouped by day.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/activity-feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "article-parts",
       "type": "registry:ui",
       "title": "Article Parts",
@@ -10434,6 +10446,18 @@
       ]
     },
     {
+      "name": "activity-groups",
+      "type": "registry:lib",
+      "title": "Activity Groups",
+      "description": "Sorts what people did by day, and merges what one of them did again and again.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/activity-groups.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "add-on-rules",
       "type": "registry:lib",
       "title": "Add-on Rules",
@@ -12894,6 +12918,18 @@
       ]
     },
     {
+      "name": "member-rules",
+      "type": "registry:lib",
+      "title": "Member Rules",
+      "description": "Says who may change, remove or invite whom, with the reason when it isn't allowed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/member-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "mentions-input-text",
       "type": "registry:lib",
       "title": "Mentions Input Text",
@@ -13681,6 +13717,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/sample-people.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sample-people-additions",
+      "type": "registry:component",
+      "title": "Sample People: additions",
+      "description": "What social screens need of the sample people: handles, presence, groups and times.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-people-additions.tsx",
           "type": "registry:ui"
         }
       ]

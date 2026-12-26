@@ -111,7 +111,7 @@ const feedProps: PropDocs<ActivityFeedOwnProps> = {
   labels: {
     type: "Partial<ActivityFeedLabels>",
     description:
-      "The words it writes itself, for another language: system, and, several, times, field, to, removed, showMore, showLess, valueOf and empty, and those of Load More.",
+      "The words it writes itself, for another language: system, and, several, times, field, to, removed, showMore, showLess, ofValue and empty, and those of Load More.",
   },
 };
 
@@ -210,7 +210,7 @@ const changeProps: PropDocs<ActivityChangeOwnProps> = {
   labels: {
     type: "Partial<ActivityFeedLabels>",
     description:
-      "Its words: field, to, removed, showMore, showLess and valueOf. By default those of the feed.",
+      "Its words: field, to, removed, showMore, showLess and ofValue. By default those of the feed.",
   },
 };
 

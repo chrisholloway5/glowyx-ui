@@ -83,6 +83,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/qr-code.js",
   "dist/components/ui/sample-goods.js",
   "dist/components/ui/sample-logo.js",
+  "dist/components/ui/sample-people-additions.js",
   "dist/components/ui/sample-people.js",
   "dist/components/ui/sample-pictures.js",
   "dist/components/ui/sample-portraits.js",

@@ -6,6 +6,11 @@ import type { ComponentType } from "react";
 export const examples = {
   "accordion-basic": () => import("../examples/accordion-basic.tsx"),
   "accordion-multiple": () => import("../examples/accordion-multiple.tsx"),
+  "activity-feed-basic": () => import("../examples/activity-feed-basic.tsx"),
+  "activity-feed-changes": () => import("../examples/activity-feed-changes.tsx"),
+  "activity-feed-dashboard-panel": () => import("../examples/activity-feed-dashboard-panel.tsx"),
+  "activity-feed-growing": () => import("../examples/activity-feed-growing.tsx"),
+  "activity-feed-with-comments": () => import("../examples/activity-feed-with-comments.tsx"),
   "add-on-picker-amounts": () => import("../examples/add-on-picker-amounts.tsx"),
   "add-on-picker-basic": () => import("../examples/add-on-picker-basic.tsx"),
   "add-on-picker-cards": () => import("../examples/add-on-picker-cards.tsx"),
