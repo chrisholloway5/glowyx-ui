@@ -1,4 +1,5 @@
 import {
+  AnchorHeading,
   Button,
   Card,
   CardContent,
@@ -103,6 +104,9 @@ const Text = () => (
       Set by hand.
     </p>
     <h2>High water</h2>
+    <p>After it the sea is back within six hours.</p>
+    <AnchorHeading level={2}>One with a link</AnchorHeading>
+    <p>Send it to whoever comes along.</p>
     <Heading level={3}>A component that is a heading</Heading>
     <p>The end.</p>
   </>
@@ -147,6 +151,29 @@ export const Numbered = () => (
     <Heading level={3}>After it</Heading>
     <h2>High water</h2>
     <h3>Again</h3>
+  </Prose>
+);
+
+const picture =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60'/%3E";
+
+/** What stands in a text without a paragraph or a figure around it, and boxes to tick outside of a list. */
+export const Bare = () => (
+  <Prose data-glowyx-prose="">
+    <p>Low water at Wick.</p>
+    <iframe title="A film" width="400" height="60" />
+    <p>The same as a picture.</p>
+    <img alt="" width="90" height="60" src={picture} />
+    <p>
+      <label>
+        <input type="checkbox" /> I have read the tables
+      </label>
+    </p>
+    <ul>
+      <li>
+        <input type="checkbox" aria-label="Boots" /> Boots
+      </li>
+    </ul>
   </Prose>
 );
 

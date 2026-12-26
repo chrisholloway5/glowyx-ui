@@ -50,7 +50,8 @@ it("leaves components and all that is in them out of every rule", () => {
     (name) => !/_\[data-slot\]:not\(\[data-(prose|slot\$=heading)\]\)_\*/.test(name),
   );
   expect(own).toEqual([
-    "[:where(&>:is(div,section,aside,[data-slot]):not(:first-child)):not(br)]:mt-(--glowyx-prose-gap)",
+    "[:where(&>:is(div,section,aside,img,video,audio,iframe,[data-slot]):not(:first-child)):not(br)]:mt-(--glowyx-prose-gap)",
+    "[:where(&>[data-slot$=heading]:not(:first-child)):not(br_br)]:mt-[calc(var(--glowyx-prose-gap)*1.6)]",
   ]);
   // A rule that asks for a word in a class would find the names of these rules.
   expect(classes().filter((name) => name.includes("[class"))).toEqual([

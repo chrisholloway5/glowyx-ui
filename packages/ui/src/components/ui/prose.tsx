@@ -14,9 +14,13 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
  */
 const rules = [
   // Room is only ever above, so that a text that is still being written never moves what is there.
-  "[:where(&_:is(h1,h2,h3,h4,h5,h6,p,ul,ol,dl,dd,blockquote,figure,pre,hr):not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:m-0",
+  "[:is(h1,h2,h3,h4,h5,h6,p,ul,ol,li,dl,dt,dd,blockquote,figure,pre,table,hr):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mx-0",
+  "[:is(h1,h2,h3,h4,h5,h6,p,ul,ol,li,dl,dt,dd,blockquote,figure,pre,table,hr):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mb-0",
+  "[:is(h1,h2,h3,h4,h5,h6,p,ul,ol,li,dl,dt,dd,blockquote,figure,pre,table,hr):not(br):where(&_:is(:first-child,dd):not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-0",
   "[:is(p,ul,ol,dl,blockquote,figure,pre,table,details):not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-(--glowyx-prose-gap)",
-  "[:where(&>:is(div,section,aside,[data-slot]):not(:first-child)):not(br)]:mt-(--glowyx-prose-gap)",
+  "[:where(&>:is(div,section,aside,img,video,audio,iframe,[data-slot]):not(:first-child)):not(br)]:mt-(--glowyx-prose-gap)",
+  // A heading that is a component of ours stands as a plain one does.
+  "[:where(&>[data-slot$=heading]:not(:first-child)):not(br_br)]:mt-[calc(var(--glowyx-prose-gap)*1.6)]",
   "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*1.6)]",
   "[hr:not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*2)]",
   "[:where(&_:is(h1,h2,h3,h4,h5,h6,[data-slot$=heading])+*:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*0.55)]",
@@ -81,7 +85,7 @@ const rules = [
   "[li:not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))::marker]:text-muted-foreground",
   "[li:not(br):where(&_:has(>input:first-child,>p:first-child>input:first-child):not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:list-none",
   "[input:not(br):where(&_[type=checkbox]:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:me-[0.5em]",
-  "[input:not(br):where(&_[type=checkbox]:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:-ms-[1.5em]",
+  "[:is(li,li>p)>input:not(br):where(&_[type=checkbox]:first-child:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:-ms-[1.5em]",
   "[input:not(br):where(&_[type=checkbox]:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:accent-primary",
   "[input:not(br):where(&_[type=checkbox]:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:align-[-0.1em]",
   // Quotes, tables, pictures and what folds.

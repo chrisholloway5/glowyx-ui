@@ -75,11 +75,59 @@ for (const host of ["none", "reset"] as const) {
     // A heading that is a component stands as close to its text as a plain one.
     const last = prose.getByText("The end.");
     expect(await px(last, "margin-top")).toBeCloseTo(gap * 0.55, 1);
-    expect(await css(prose.getByRole("heading", { level: 3 }).last(), "margin-top")).not.toBe(
-      "0px",
-    );
+    // And as far from the text before it, in parts of its own size.
+    for (const part of await prose.locator("> [data-slot$=heading]").all()) {
+      expect(await px(part, "margin-top")).toBeCloseTo(
+        (await px(part, "font-size")) * 1.15 * 1.6,
+        1,
+      );
+    }
   });
 }
+
+test("an app's own rules for plain elements add no room", async ({ page }) => {
+  const prose = await open(page, "Plain");
+  const room = () =>
+    prose.evaluate((root) =>
+      // Our components have looks of their own.
+      [...root.querySelectorAll("*")]
+        .filter((el) => el.closest("[data-slot]") === root)
+        .map((el) => {
+          const { margin, paddingLeft } = getComputedStyle(el);
+          return `${el.localName} ${margin} ${paddingLeft}`;
+        }),
+    );
+  const before = await room();
+  // As many an app has them, after our styles and in no layer.
+  await page.addStyleTag({
+    content:
+      "h2,h3{margin:0 0 .5rem}p,ul{margin:0 0 1rem}ul{padding-left:2rem}li{margin:2px 0}hr{margin:1rem}",
+  });
+  expect(await room()).toEqual(before);
+});
+
+test("a film and a picture have room above them, and a box to tick stays in the text", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const prose = await open(page, "Bare");
+  for (const part of ["iframe", "img"]) {
+    const gap = await prose
+      .locator(part)
+      .evaluate(
+        (el) =>
+          el.getBoundingClientRect().top -
+          (el.previousElementSibling?.getBoundingClientRect().bottom ?? 0),
+      );
+    expect(gap).toBeGreaterThan(16 * 1.15 - 1);
+  }
+  const start = async (part: Locator) => (await part.boundingBox())?.x ?? 0;
+  const text = await start(prose);
+  expect(await start(prose.getByLabel("I have read the tables"))).toBeGreaterThanOrEqual(text);
+  // In a list it stands where the sign would be.
+  const box = await start(prose.getByLabel("Boots"));
+  expect(box).toBeGreaterThanOrEqual(text);
+  expect(box).toBeLessThan(text + 16 * 1.6);
+});
 
 test("a text in a component is set as any other", async ({ page }) => {
   const looks = (prose: Locator) =>
