@@ -111,6 +111,12 @@ it("writes files as the formatter leaves them", () => {
   expect(fileOf(long as never)).toBe(
     `{\n  "id": "x",\n  "tags": [\n    "${"a".repeat(60)}",\n    "${"b".repeat(60)}"\n  ],\n  "shapes": [{ "part": "file" }]\n}\n`,
   );
+  // A line may be 100 characters long, and the comma counts.
+  const full = { tags: ["a".repeat(86)] };
+  const line = `  "tags": ["${"a".repeat(86)}"]`;
+  expect(line).toHaveLength(100);
+  expect(fileOf(full as never)).toBe(`{\n${line}\n}\n`);
+  expect(fileOf({ ...full, id: "x" } as never)).toContain(`"tags": [\n    "a`);
 });
 
 it("has tables that make good drawings", () => {
