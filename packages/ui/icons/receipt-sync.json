@@ -1,0 +1,14 @@
+{
+  "id": "receipt-sync",
+  "title": "Receipt with round arrow",
+  "category": "billing",
+  "tags": [
+    "refresh receipt",
+    "sync receipt",
+    "update receipt",
+    "renew receipt",
+    "refresh proof of purchase",
+    "sync proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-sync" }]
+}

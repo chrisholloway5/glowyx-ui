@@ -1,0 +1,18 @@
+{
+  "id": "receipt-undo",
+  "title": "Receipt with arrow back",
+  "category": "billing",
+  "tags": [
+    "receipt refund",
+    "restore receipt",
+    "undo receipt",
+    "return receipt",
+    "revert receipt",
+    "restore proof of purchase",
+    "money back",
+    "return",
+    "credit"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "receipt" }, { "part": "badge-undo" }]
+}

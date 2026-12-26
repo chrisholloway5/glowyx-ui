@@ -1,0 +1,57 @@
+{
+  "id": "receipt",
+  "title": "Receipt",
+  "category": "billing",
+  "names": ["receipt", "proof of purchase"],
+  "shapes": [{ "part": "receipt" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "mail",
+    "minus",
+    "camera",
+    "pencil",
+    "undo",
+    "search",
+    "clock",
+    "lock",
+    "user",
+    "down",
+    "up",
+    "share",
+    "question",
+    "star",
+    "info",
+    "sync"
+  ],
+  "own": {
+    "undo": {
+      "tags": [
+        "receipt refund",
+        "restore receipt",
+        "undo receipt",
+        "return receipt",
+        "revert receipt",
+        "restore proof of purchase",
+        "money back",
+        "return",
+        "credit"
+      ]
+    },
+    "share": {
+      "tags": [
+        "expense",
+        "share receipt",
+        "open receipt",
+        "export receipt",
+        "external receipt",
+        "share proof of purchase",
+        "cost",
+        "spending",
+        "receipt"
+      ]
+    }
+  }
+}

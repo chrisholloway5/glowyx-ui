@@ -1,0 +1,14 @@
+{
+  "id": "receipt-lock",
+  "title": "Receipt with lock",
+  "category": "billing",
+  "tags": [
+    "private receipt",
+    "locked receipt",
+    "protected receipt",
+    "secure receipt",
+    "private proof of purchase",
+    "locked proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-lock" }]
+}

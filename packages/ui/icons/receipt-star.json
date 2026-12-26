@@ -1,0 +1,14 @@
+{
+  "id": "receipt-star",
+  "title": "Receipt with star",
+  "category": "billing",
+  "tags": [
+    "favorite receipt",
+    "featured receipt",
+    "best receipt",
+    "rate receipt",
+    "favorite proof of purchase",
+    "featured proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-star" }]
+}

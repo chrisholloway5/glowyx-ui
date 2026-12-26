@@ -1,0 +1,14 @@
+{
+  "id": "receipt-camera",
+  "title": "Receipt with camera",
+  "category": "billing",
+  "tags": [
+    "photo of receipt",
+    "receipt picture",
+    "scan receipt",
+    "receipt snapshot",
+    "photo of proof of purchase",
+    "proof of purchase picture"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-camera" }]
+}

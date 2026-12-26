@@ -1,0 +1,17 @@
+{
+  "id": "receipt-share",
+  "title": "Receipt with arrow out",
+  "category": "billing",
+  "tags": [
+    "expense",
+    "share receipt",
+    "open receipt",
+    "export receipt",
+    "external receipt",
+    "share proof of purchase",
+    "cost",
+    "spending",
+    "receipt"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-arrow-out" }]
+}

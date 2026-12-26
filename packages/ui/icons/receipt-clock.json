@@ -1,0 +1,14 @@
+{
+  "id": "receipt-clock",
+  "title": "Receipt with clock",
+  "category": "billing",
+  "tags": [
+    "receipt history",
+    "recent receipt",
+    "scheduled receipt",
+    "receipt time",
+    "proof of purchase history",
+    "recent proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-clock" }]
+}
