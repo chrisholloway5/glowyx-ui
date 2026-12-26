@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-alert",
+  "title": "Birthday cake with alert",
+  "category": "events",
+  "tags": [
+    "birthday warning",
+    "birthday problem",
+    "birthday error",
+    "check birthday",
+    "celebration warning",
+    "celebration problem"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-alert" }]
+}

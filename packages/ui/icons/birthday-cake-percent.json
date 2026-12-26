@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-percent",
+  "title": "Birthday cake with percent sign",
+  "category": "events",
+  "tags": [
+    "birthday discount",
+    "birthday rate",
+    "birthday offer",
+    "birthday sale",
+    "celebration discount",
+    "celebration rate"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-percent" }]
+}

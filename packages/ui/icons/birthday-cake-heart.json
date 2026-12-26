@@ -1,0 +1,14 @@
+{
+  "id": "birthday-cake-heart",
+  "title": "Birthday cake with heart",
+  "category": "events",
+  "tags": [
+    "loved birthday",
+    "liked birthday",
+    "birthday wishlist",
+    "health birthday",
+    "loved celebration",
+    "liked celebration"
+  ],
+  "shapes": [{ "part": "birthday-cake" }, { "part": "badge-heart" }]
+}
