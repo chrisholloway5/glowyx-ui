@@ -1,0 +1,14 @@
+{
+  "id": "server-chart",
+  "title": "Server with bars",
+  "category": "cloud",
+  "tags": [
+    "host statistics",
+    "host report",
+    "host analytics",
+    "host numbers",
+    "machine statistics",
+    "machine report"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-chart" }]
+}

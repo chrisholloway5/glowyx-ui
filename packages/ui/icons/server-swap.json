@@ -1,0 +1,14 @@
+{
+  "id": "server-swap",
+  "title": "Server with two arrows",
+  "category": "cloud",
+  "tags": [
+    "transfer host",
+    "exchange host",
+    "swap host",
+    "replace host",
+    "transfer machine",
+    "exchange machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-swap" }]
+}

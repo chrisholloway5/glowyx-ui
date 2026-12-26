@@ -1,0 +1,14 @@
+{
+  "id": "server-list",
+  "title": "Server with list",
+  "category": "cloud",
+  "tags": [
+    "host list",
+    "host contents",
+    "all host",
+    "host index",
+    "machine list",
+    "machine contents"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-list" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "server-sparkle",
+  "title": "Server with spark",
+  "category": "cloud",
+  "tags": [
+    "host with ai",
+    "generate host",
+    "smart host",
+    "magic host",
+    "machine with ai",
+    "generate machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-sparkle" }]
+}

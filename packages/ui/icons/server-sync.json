@@ -1,0 +1,14 @@
+{
+  "id": "server-sync",
+  "title": "Server with round arrow",
+  "category": "cloud",
+  "tags": [
+    "refresh host",
+    "sync host",
+    "update host",
+    "renew host",
+    "refresh machine",
+    "sync machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-sync" }]
+}

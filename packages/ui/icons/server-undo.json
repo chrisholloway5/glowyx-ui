@@ -1,0 +1,15 @@
+{
+  "id": "server-undo",
+  "title": "Server with arrow back",
+  "category": "cloud",
+  "tags": [
+    "restore host",
+    "undo host",
+    "return host",
+    "revert host",
+    "restore machine",
+    "undo machine"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "server" }, { "part": "badge-undo" }]
+}

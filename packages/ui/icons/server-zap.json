@@ -1,0 +1,14 @@
+{
+  "id": "server-zap",
+  "title": "Server with bolt",
+  "category": "cloud",
+  "tags": [
+    "fast host",
+    "instant host",
+    "host power",
+    "host automation",
+    "fast machine",
+    "instant machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-bolt" }]
+}

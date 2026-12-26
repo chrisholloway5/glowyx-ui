@@ -1,0 +1,17 @@
+{
+  "id": "server-shield",
+  "title": "Server with shield",
+  "category": "cloud",
+  "tags": [
+    "secure server",
+    "host protection",
+    "safe host",
+    "host security",
+    "insured host",
+    "machine protection",
+    "protected hosting",
+    "hardened",
+    "data center"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-shield" }]
+}

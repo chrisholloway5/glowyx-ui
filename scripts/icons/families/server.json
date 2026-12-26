@@ -1,0 +1,73 @@
+{
+  "id": "server",
+  "title": "Server",
+  "category": "cloud",
+  "names": ["host", "machine"],
+  "shapes": [{ "part": "server" }],
+  "badges": [
+    "plus",
+    "x",
+    "alert",
+    "minus",
+    "search",
+    "lock",
+    "sync",
+    "down",
+    "up",
+    "zap",
+    "user",
+    "clock",
+    "shield",
+    "code",
+    "question",
+    "key",
+    "undo",
+    "share",
+    "pencil",
+    "info",
+    "play",
+    "pause",
+    "stop",
+    "chart",
+    "trend",
+    "swap",
+    "eye",
+    "star",
+    "right",
+    "left",
+    "filter",
+    "list",
+    "flag",
+    "bell",
+    "dollar",
+    "sparkle"
+  ],
+  "own": {
+    "shield": {
+      "tags": [
+        "secure server",
+        "host protection",
+        "safe host",
+        "host security",
+        "insured host",
+        "machine protection",
+        "protected hosting",
+        "hardened",
+        "data center"
+      ]
+    },
+    "code": {
+      "tags": [
+        "backend",
+        "host code",
+        "host source",
+        "embed host",
+        "developer host",
+        "machine code",
+        "server side",
+        "api",
+        "logic"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "server-down",
+  "title": "Server with arrow down",
+  "category": "cloud",
+  "tags": [
+    "download host",
+    "host down",
+    "save host",
+    "lower host",
+    "download machine",
+    "machine down"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-arrow-down" }]
+}

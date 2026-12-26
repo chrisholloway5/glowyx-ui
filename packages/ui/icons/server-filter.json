@@ -1,0 +1,14 @@
+{
+  "id": "server-filter",
+  "title": "Server with funnel",
+  "category": "cloud",
+  "tags": [
+    "filter host",
+    "sort host",
+    "narrow host",
+    "host criteria",
+    "filter machine",
+    "sort machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-filter" }]
+}

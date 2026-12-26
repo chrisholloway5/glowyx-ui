@@ -1,0 +1,7 @@
+{
+  "id": "server-stop",
+  "title": "Server with stop",
+  "category": "cloud",
+  "tags": ["stop host", "end host", "halt host", "host ended", "stop machine", "end machine"],
+  "shapes": [{ "part": "server" }, { "part": "badge-stop" }]
+}

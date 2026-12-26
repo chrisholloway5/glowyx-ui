@@ -1,0 +1,15 @@
+{
+  "id": "server-left",
+  "title": "Server with arrow left",
+  "category": "cloud",
+  "tags": [
+    "previous host",
+    "host back",
+    "incoming host",
+    "receive host",
+    "previous machine",
+    "machine back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "server" }, { "part": "badge-arrow-left" }]
+}
