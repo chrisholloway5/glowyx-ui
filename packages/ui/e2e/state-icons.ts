@@ -67,9 +67,14 @@ export const go = (page: Page, ...states: string[]) =>
 
 /**
  * The first icon goes from every state to every other one, and looks each time like the icon that has
- * been in that state from the start. And no two states look the same.
+ * been in that state from the start. And no two states look the same. `wait` lets the time pass that
+ * an icon takes before it goes on.
  */
-export async function expectEveryChangeToEndWell(page: Page, states: readonly string[]) {
+export async function expectEveryChangeToEndWell(
+  page: Page,
+  states: readonly string[],
+  wait?: () => Promise<void>,
+) {
   const pictures = new Map<string, IconPicture>();
   for (const state of states) pictures.set(state, await picture(page, state));
   for (const [state, own] of pictures) {
@@ -80,8 +85,11 @@ export async function expectEveryChangeToEndWell(page: Page, states: readonly st
   for (const from of states) {
     for (const to of states) {
       if (from === to) continue;
-      await go(page, from);
-      await go(page, to);
+      for (const state of [from, to]) {
+        await go(page, state);
+        await wait?.();
+        if (wait) await go(page);
+      }
       const own = pictures.get(to) as IconPicture;
       expect((await picture(page, "one")).differs(own), `${from} to ${to}`).toBeLessThan(0.002);
     }
