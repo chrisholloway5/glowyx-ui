@@ -401,13 +401,13 @@ describe("SettingsForm", () => {
         title="Profile"
         values={{ name: "Ada" }}
         action={async () => replies.shift()}
-        labels={{ wait: "Try later." }}
+        labels={{ wait: "Try later.", error: "Fehler:" }}
       />,
     );
     await type("name", "Bo");
     await save("Profile");
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("The name is locked for a day."),
+      expect(screen.getByRole("alert")).toHaveTextContent("Fehler: The name is locked for a day."),
     );
     expect(state("Profile")).toBe("error");
     await save("Profile");

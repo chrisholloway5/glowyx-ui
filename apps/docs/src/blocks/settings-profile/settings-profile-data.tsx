@@ -92,6 +92,8 @@ export const labels = {
   failed: "That wasn’t saved. Check your connection and try again. What you typed is still here.",
   wait: "That wasn’t saved. Wait a moment and try again.",
   invalid: "Some fields need a look",
+  /** What a screen reader hears before an error, since it can't see the sign. */
+  error: "Error:",
   changedElsewhere: "This was changed elsewhere while you were typing.",
   takeOver: "Show the new values",
   leaveTitle: "Leave without saving?",

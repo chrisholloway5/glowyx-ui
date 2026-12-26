@@ -301,7 +301,12 @@ export const SettingsPanelBody = forwardRef<HTMLElement, SettingsPanelBodyProps>
             {form && (
               <>
                 {/* A Save Bar says it aloud by itself. */}
-                <InlineMessage tone="error" size="md" live={form.inBar ? false : "assertive"}>
+                <InlineMessage
+                  tone="error"
+                  toneLabel={form.say.error}
+                  size="md"
+                  live={form.inBar ? false : "assertive"}
+                >
                   {form.message}
                 </InlineMessage>
                 {form.hasOffer && (
@@ -569,6 +574,8 @@ export interface SettingsFormLabels {
   changedElsewhere: string;
   /** The button that takes them over. Default `"Show the new values"`. */
   takeOver: string;
+  /** What a screen reader hears before what went wrong. Default `"Error:"`. */
+  error: string;
   /** Asks before somebody leaves. Default `"Leave without saving?"`. */
   leaveTitle: string;
   /** Default `"Your changes on this page will be lost."` */
@@ -588,6 +595,7 @@ const words: SettingsFormLabels = {
   invalid: "Some fields need a look",
   changedElsewhere: "This was changed elsewhere while you were typing.",
   takeOver: "Show the new values",
+  error: "Error:",
   leaveTitle: "Leave without saving?",
   leaveText: "Your changes on this page will be lost.",
   stay: "Keep editing",
