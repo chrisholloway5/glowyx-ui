@@ -57,6 +57,7 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes. The parts **Step by step** and **Before it can go out** go, because they have done their work.
 - after a version with new pieces, its page in `docs/roadmap/` with what came, and `scripts/roadmap/plan.json` without it. What was planned for this version and isn't there moves on to the next one.
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
+- its day in `scripts/release/days.json`, for [the changelog on the site](https://glowyx-ui.com/changelog/) and its feed. If people get the version on another day, write that one.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
