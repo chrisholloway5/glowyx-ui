@@ -165,13 +165,12 @@ A re-run always uses the commit that was tagged. If the code has to change, you 
 
 ### A release without its files
 
-The versions up to 0.2.1 were released before the workflow added any. It can also happen when you approve a version whose run went red. If **Re-run failed jobs** doesn't add them, take the file from npm, with the provenance that npm keeps for it. The version has to be public. In the repository:
+The versions up to 0.2.1 were released before the workflow added any. It can also happen when you approve a version whose run went red. If **Re-run failed jobs** doesn't add them, take the file from npm, with the provenance that npm keeps for it. The version has to be public. Run this in the repository, in Git Bash or in a terminal on macOS or Linux. Windows PowerShell writes the second file in a way that `gh` can't read.
 
 ```bash
 npm pack glowyx-ui@0.2.0
 node scripts/release/npm-provenance.ts glowyx-ui-0.2.0.tgz > glowyx-ui-0.2.0.tgz.intoto.jsonl
-gh attestation verify glowyx-ui-0.2.0.tgz --bundle glowyx-ui-0.2.0.tgz.intoto.jsonl \
-  --digest-alg sha512 --repo chrisholloway5/glowyx-ui
+gh attestation verify glowyx-ui-0.2.0.tgz --bundle glowyx-ui-0.2.0.tgz.intoto.jsonl --digest-alg sha512 --repo chrisholloway5/glowyx-ui
 ```
 
 The last command should end with "Verification succeeded!" and name `release.yml@refs/tags/v0.2.0`. **If it doesn't, stop.** Otherwise add both files, and delete them from the folder:
