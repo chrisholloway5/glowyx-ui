@@ -92,6 +92,8 @@ const NOISE = 1e-9;
 const plain = "not-forced-colors:bg-(--chart-color) not-forced-colors:bg-none";
 const plainSwatches =
   "not-forced-colors:[&_[data-slot=chart-swatch]]:bg-(--chart-color) not-forced-colors:[&_[data-slot=chart-swatch]]:bg-none";
+/** The outer ends are round in the parts too: cut off by the track alone, an outline would be open there. */
+const ends = "first:rounded-s-[inherit] last:rounded-e-[inherit]";
 const restClasses = "bg-muted forced-colors:border forced-colors:border-[CanvasText]";
 
 const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
@@ -212,7 +214,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
       );
     }
     return (
-      <span data-slot={`${slot}-name`} className="flex min-w-0 items-center gap-1.5">
+      <span
+        data-slot={`${slot}-name`}
+        // As high as the names that are buttons.
+        className={cn("flex min-w-0 items-center gap-1.5", canPick && "min-h-6")}
+      >
         <span
           data-slot={`${slot}-swatch`}
           aria-hidden="true"
@@ -315,6 +321,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
               data-dimmed={dimmed ? "" : undefined}
               className={cn(
                 "@container relative flex min-w-1 basis-0 items-center justify-center overflow-hidden",
+                ends,
                 canPick && "cursor-pointer",
               )}
               style={grow(i)}
@@ -324,7 +331,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
                 data-slot={`${slot}-fill`}
                 // A layer of its own: what fades is the colour, never the share that stands on it.
                 className={cn(
-                  "absolute inset-0 transition-opacity duration-150 [print-color-adjust:exact] motion-reduce:transition-none",
+                  "absolute inset-0 rounded-[inherit] transition-opacity duration-150 [print-color-adjust:exact] motion-reduce:transition-none",
                   seriesStyle(i).fill,
                   !patterns && plain,
                 )}
@@ -354,7 +361,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
         {left || slices.length === 0 ? (
           <span
             data-slot={`${slot}-rest`}
-            className={cn("min-w-1 basis-0 [print-color-adjust:exact]", restClasses)}
+            className={cn("min-w-1 basis-0 [print-color-adjust:exact]", ends, restClasses)}
             style={grow(values.length)}
           />
         ) : null}
@@ -372,8 +379,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
         >
           <thead>
             <tr>
-              {heads.map((text) => (
-                <th key={text} scope="col" data-slot={`${slot}-head`} className="p-0">
+              {heads.map((text, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: a header is its column, and two may say the same
+                <th key={i} scope="col" data-slot={`${slot}-head`} className="p-0">
                   <span data-slot={`${slot}-head-text`} className="sr-only">
                     {text}
                   </span>

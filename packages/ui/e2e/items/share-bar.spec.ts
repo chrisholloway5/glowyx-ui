@@ -41,6 +41,24 @@ test("the bar runs from the right in a right-to-left page", async ({ page }) => 
   expect(parts[3]?.left).toBeCloseTo(0, 0);
 });
 
+test("the ends are round in the parts themselves, so that an outline follows them", async ({
+  page,
+}) => {
+  await open(page);
+  const corners = (label: string) =>
+    chart(page, label)
+      .locator('[data-slot="share-bar-fill"], [data-slot="share-bar-rest"]')
+      .evaluateAll((all) =>
+        all.map((el) => {
+          const { borderTopLeftRadius, borderTopRightRadius } = getComputedStyle(el);
+          return [borderTopLeftRadius, borderTopRightRadius].map((r) => Number.parseFloat(r) > 0);
+        }),
+      );
+  const none = [false, false];
+  expect(await corners("Storage")).toEqual([[true, false], none, none, [false, true]]);
+  expect(await corners("From the right")).toEqual([[false, true], none, none, [true, false]]);
+});
+
 test("a share is written on a part only where it fits", async ({ page }) => {
   await page.setViewportSize({ width: 632, height: 600 });
   await open(page);

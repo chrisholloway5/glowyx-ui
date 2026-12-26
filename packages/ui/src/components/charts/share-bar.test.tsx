@@ -138,6 +138,16 @@ describe("ShareBar", () => {
     expect(screen.getByRole("table").parentElement).toHaveClass("sr-only");
   });
 
+  it("has columns apart whose headers say the same, and rows of one height to press", () => {
+    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      bar({ legend: "table", indexLabel: "Size", total: 256, shareLabel: "Size", value: null }),
+    );
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+    expect(screen.getByText("Free").parentElement).toHaveClass("min-h-6");
+  });
+
   it("picks a part by its name, and by a press on it", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
