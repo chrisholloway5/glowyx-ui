@@ -72,21 +72,30 @@ function TextSizes({ item }: { item: Family }) {
   const { text } = own ?? passages[item.about.class];
   const code = item.about.class === "mono";
   return (
-    <dl className={`grid gap-x-10 gap-y-8 ${code ? "" : "sm:grid-cols-2"}`}>
-      {[20, 16, 14, 12].map((size) => (
-        <div key={size} className="flex min-w-0 flex-col gap-2">
-          <dt className="text-muted-foreground text-sm tabular-nums">{size} px</dt>
-          <dd
-            lang={own?.lang}
-            dir={own?.rtl && "rtl"}
-            style={{ fontFamily: stackOf(item.font), fontSize: `${size / 16}rem` }}
-            className={`wrap-anywhere leading-[1.6] ${code ? "whitespace-pre-wrap" : ""}`}
-          >
-            {text}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <dl className={`grid gap-x-10 gap-y-8 ${code ? "" : "sm:grid-cols-2"}`}>
+        {[20, 16, 14, 12].map((size) => (
+          <div key={size} className="flex min-w-0 flex-col gap-2">
+            <dt className="text-muted-foreground text-sm tabular-nums">{size} px</dt>
+            <dd
+              lang={own?.lang}
+              dir={own?.rtl && "rtl"}
+              style={{ fontFamily: stackOf(item.font), fontSize: `${size / 16}rem` }}
+              className={`wrap-anywhere leading-[1.6] ${code ? "whitespace-pre-wrap" : ""}`}
+            >
+              {text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {own ? (
+        <P>
+          The words are from the Universal Declaration of Human Rights. Nobody who reads{" "}
+          {item.about.scripts[0]} has checked this page for us yet. If a letter looks wrong, tell us
+          with &quot;Report a problem&quot; below.
+        </P>
+      ) : null}
+    </>
   );
 }
 
