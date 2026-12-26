@@ -147,8 +147,8 @@ export const labels = {
 
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
-  offline: "No answer came, so nothing went out. Try again.",
-  linkOffline: "No answer came, so nothing has changed. Try again.",
+  offline: "No answer came, so they may not have gone out. Try again.",
+  linkOffline: "No answer came, so it may not have changed. Try again.",
   /** What stands there until `actions` are yours. */
   sample: "This is a sample: no mail was sent, and no link works.",
 };

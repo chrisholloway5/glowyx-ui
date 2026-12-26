@@ -202,7 +202,7 @@ export const labels = {
     save: "Save times",
     saved: "Saved",
     nothing: "Nothing has changed",
-    failed: "No answer came, so nothing was saved. Try again.",
+    failed: "No answer came, so it may not be saved. Try again.",
     leaveTitle: "Leave without saving?",
     leaveText: "Your new times are lost if you do.",
     stay: "Stay here",
@@ -211,7 +211,7 @@ export const labels = {
   /** What a screen reader hears before an error and a warning, since it can't see the signs. */
   error: "Error:",
   warning: "Warning:",
-  offline: "No answer came, so nothing has changed. Try again.",
+  offline: "No answer came, so it may not have changed. Try again.",
   /** What stands there until `actions` are yours. */
   sample: "This is a sample: nothing was saved.",
 };
