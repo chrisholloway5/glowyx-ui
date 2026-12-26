@@ -100,6 +100,13 @@ describe("the way on", () => {
     expect(screen.queryByText(labels.opened)).toBeNull();
   });
 
+  it("offers the last page of this version, whatever was read in another one since", () => {
+    read("/docs/2/start", ["/docs/2/start", "/docs/comments", "/docs/keys"]);
+    render(<DocsHomePage />);
+    const line = screen.getByText(labels.last, { exact: false });
+    expect(within(line).getByRole("link").getAttribute("href")).toBe("/docs/comments");
+  });
+
   it("offers the page that was read last, and ticks the steps that were opened", () => {
     read("/docs/comments", ["/docs/start", "/docs/comments"]);
     render(<DocsHomePage />);
@@ -116,5 +123,12 @@ describe("the search", () => {
     expect(field.name).toBe("q");
     expect(field.form?.getAttribute("action")).toBe("/find");
     expect(field.form?.method).toBe("get");
+  });
+
+  it("keeps what the address of the results asks for already", () => {
+    render(<DocsHomePage results="/find?in=docs" />);
+    const { form } = screen.getByRole("searchbox", { name: labels.search }) as HTMLInputElement;
+    expect(form?.getAttribute("action")).toBe("/find");
+    expect(form && new FormData(form).get("in")).toBe("docs");
   });
 });

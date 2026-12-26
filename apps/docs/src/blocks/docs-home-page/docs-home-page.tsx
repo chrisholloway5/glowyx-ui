@@ -94,6 +94,7 @@ export function DocsHomePage({
     allPages(subject.pages).map(({ title: name, href }) => ({ title: name, href })),
   );
   const minutes = steps.reduce((sum, step) => sum + (step.minutes ?? 0), 0);
+  const [action, asked] = results?.split("?") ?? [];
   const Main = inMain ? "div" : "main";
   const second = Math.min(headingLevel + 1, 6) as 2;
   const third = Math.min(headingLevel + 2, 6) as 3;
@@ -113,10 +114,14 @@ export function DocsHomePage({
         {results && (
           <search>
             <form
-              action={results}
+              action={action}
               method="get"
               className="mt-8 flex max-w-4xl gap-2 @max-[20rem]/home:flex-col print:hidden"
             >
+              {/* A form takes away what stands behind the question mark. */}
+              {[...new URLSearchParams(asked)].map(([name, value]) => (
+                <input key={name} type="hidden" name={name} value={value} />
+              ))}
               <SearchField
                 name="q"
                 required

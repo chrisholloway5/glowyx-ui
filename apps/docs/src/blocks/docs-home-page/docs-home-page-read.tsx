@@ -29,8 +29,10 @@ export interface DocsHomeLastProps {
 
 /** One line for people who come back: the page they read last. It offers it, and opens nothing by itself. */
 export function DocsHomeLast({ pages, label }: DocsHomeLastProps) {
-  const { last } = useRead().value;
-  const page = pages.find(({ href }) => href === last);
+  const { last, seen } = useRead().value;
+  // The newest first. One of another version leads nobody out of this one.
+  const read = [last, ...seen].find((each) => pages.some(({ href }) => href === each));
+  const page = pages.find(({ href }) => href === read);
   return (
     // Its room is there from the start, two lines of it on a narrow phone, so nothing moves when it comes.
     <div className="mt-4 min-h-6 text-muted-foreground @max-[22rem]/home:min-h-12 noscript:hidden">
