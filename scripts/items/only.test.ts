@@ -1,9 +1,17 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadPieces } from "../../packages/ui/e2e/pieces/list.ts";
 import { repo } from "./load.ts";
 import { onlyPieces, specsOf, unitTestsOf } from "./only.ts";
+
+// ci.yml sets it for a pull request, and an undefined list means what it says.
+beforeEach(() => {
+  vi.stubEnv("ONLY_PIECES", undefined);
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("ONLY_PIECES", () => {
   it.each([undefined, "", " ", "all"])("is every piece when it is %j", (asked) => {
