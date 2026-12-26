@@ -559,10 +559,12 @@ export class Drafter {
   }
 
   /** What a clip path leaves of an element, from the corner of the plain box around it. */
-  #cutOf({ box, turned }: RawBox, look: Look): Cut {
+  #cutOf(raw: RawBox, look: Look): Cut {
+    const { box, turned } = raw;
+    const isFull = raw.kids.length + this.#pseudos(raw.key).length > 0;
     const clip = look.of("clip-path");
     if (clip.startsWith("url")) return "whole";
-    const cut = cutOf(clip, turned ? [0, 0, ...turned.size] : box);
+    const cut = cutOf(clip, turned ? [0, 0, ...turned.size] : box, isFull);
     return turned && typeof cut === "object"
       ? { ...cut, data: turnedPath(cut.data, turned, box) }
       : cut;
@@ -677,13 +679,16 @@ export class Drafter {
     this.#strange(raw, look);
     const common = this.#common(look, raw.box, raw.slot ?? raw.tag);
     const veil = this.#veil(raw, look);
-    if (!veil) return this.#filtered(this.#drawn(raw, look, common, root), look);
+    const plain = () => this.#filtered(this.#drawn(raw, look, common, root), look);
+    if (!veil) return plain();
     // What hides it lies around all of it, and has its place in the page.
     const { stack: _, ...rest } = common;
     const inside =
       veil.mask === "none"
         ? []
         : this.#filtered(this.#drawn(raw, look, { ...rest, opacity: 1, loose: true }, false), look);
+    if (veil.cuts && inside.length > 0 && inside.every((one) => holds(veil.box, reachOf(one))))
+      return plain();
     return inside.length > 0 || root ? [{ ...common, is: "box", look, kids: inside, ...veil }] : [];
   }
 
@@ -1096,6 +1101,19 @@ export class Drafter {
 function inkOf({ x, y, width, height, stroke }: KitVector, left: number, top: number): Rect {
   const pen = Number(stroke?.weight ?? 0);
   return [x + left - pen / 2, y + top - pen / 2, width + pen, height + pen];
+}
+
+/** How far something reaches on the page with all that is in it. Shadows don't count. */
+function reachOf(draft: Draft): Rect {
+  if (draft.is === "text") return draft.ink;
+  const [left, top] = draft.box;
+  if (draft.is === "art") {
+    const reach = (part: ArtDraft["parts"][number]) =>
+      "is" in part ? reachOf(part) : inkOf(part, left, top);
+    return union([draft.box, ...draft.parts.map(reach)]);
+  }
+  if (draft.cuts || draft.mask || draft.look.of("overflow-x") !== "visible") return draft.box;
+  return union([draft.box, ...draft.kids.map(reachOf)]);
 }
 
 /** Whether a box holds another, but for less than a pixel that nobody misses. */

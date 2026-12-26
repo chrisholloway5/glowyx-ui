@@ -877,6 +877,19 @@ describe("an element that is hidden in part", () => {
     });
   });
 
+  it("cuts what sticks out of its box, and is no layer where nothing does", async () => {
+    const cut = async (width: number) => {
+      const from = page();
+      const kid = from.box([0, 0, width, 20], { look: fill });
+      const look = { ...fill, "clip-path": "inset(-16px 0px)" };
+      const zoomed = from.box([0, 0, 40, 20], { look }, [kid]);
+      const { kit } = await layersOf(from, from.box([0, 0, 90, 20], {}, [zoomed]));
+      return frame(kit.children[0]);
+    };
+    expect(await cut(60)).toMatchObject({ clips: true, y: -16, width: 40, height: 52 });
+    expect((await cut(40)).clips).toBeUndefined();
+  });
+
   it("isn't there at all when nothing of it is let through", async () => {
     const from = page();
     const none = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))";

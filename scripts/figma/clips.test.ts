@@ -14,6 +14,10 @@ describe("a clip path", () => {
     expect(cutOf("none", box)).toBe("whole");
     expect(cutOf("inset(-16px 0px)", box)).toBe("whole");
   });
+  it("around a full box cuts off what sticks out of it", () => {
+    const cut = cutOf("inset(-16px 0px)", box, true);
+    expect(typeof cut === "object" && rectangleOf(cut)).toEqual([0, -16, 200, 112]);
+  });
   it("of four sides is a rectangle in the box", () => {
     expect(paneOf("inset(10px 20px 30px 40px)")).toEqual([40, 10, 140, 40]);
     expect(

@@ -37,7 +37,7 @@ function roundOf(kind: string, inside: string, [, , width, height]: Rect): Cut {
   return { data: `M ${x + rx} ${y} ${half(-1)} ${half(1)} Z`, rule: "NONZERO" };
 }
 
-function insetOf(inside: string, [, , width, height]: Rect): Cut {
+function insetOf(inside: string, [, , width, height]: Rect, isFull: boolean): Cut {
   const [sides = "", round] = inside.split(/\s+round\s+/);
   const [top = "0", right = top, bottom = top, left = right] = wordsOf(sides);
   const [t, r, b, l] = [
@@ -47,7 +47,7 @@ function insetOf(inside: string, [, , width, height]: Rect): Cut {
     lengthOf(left, width),
   ];
   if (t === undefined || r === undefined || b === undefined || l === undefined) return "strange";
-  if (t <= 0 && r <= 0 && b <= 0 && l <= 0) return "whole";
+  if (!isFull && t <= 0 && r <= 0 && b <= 0 && l <= 0) return "whole";
   const [x, y] = [width - r, height - b];
   const corner = round === undefined ? 0 : lengthOf(round, Math.min(x - l, y - t));
   if (corner === undefined) return "strange";
@@ -63,10 +63,11 @@ function insetOf(inside: string, [, , width, height]: Rect): Cut {
   return { data: `M ${l} ${t} L ${x} ${t} L ${x} ${y} L ${l} ${y} Z`, rule: "NONZERO" };
 }
 
-export function cutOf(css: string, box: Rect): Cut {
+/** A box that is full may have something in it that sticks out, and is cut off where the box isn't. */
+export function cutOf(css: string, box: Rect, isFull = false): Cut {
   if (css === "" || css === "none") return "whole";
   const [, kind, inside = ""] = /^(\w+)\((.*)\)$/s.exec(css) ?? [];
-  if (kind === "inset") return insetOf(inside, box);
+  if (kind === "inset") return insetOf(inside, box, isFull);
   if (kind === "circle" || kind === "ellipse") return roundOf(kind, inside, box);
   const [, word, list = inside] = /^(evenodd|nonzero),\s*(.*)$/s.exec(inside) ?? [];
   const rule = word === "evenodd" ? "EVENODD" : "NONZERO";
