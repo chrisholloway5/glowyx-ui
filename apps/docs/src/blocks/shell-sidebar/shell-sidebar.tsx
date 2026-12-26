@@ -102,11 +102,11 @@ export interface ShellSidebarProps
   help?: { label: string; href: string } | null;
   hint?: typeof ourHint | null;
   /** Called when somebody closes the hint. Remember it, and give `hint={null}` from then on. */
-  onHintClose?: () => void;
+  onHintClose?: (() => void) | undefined;
   notices?: readonly Notice[];
   /** How many have come since the bell was last opened. Default: those that are unread. */
-  unseen?: number;
-  onSeen?: () => void;
+  unseen?: number | undefined;
+  onSeen?: (() => void) | undefined;
   /** How to find out whether your server answers. Without it only the browser says when it is offline. */
   ping?: ConnectionNoticeProps["ping"];
   samplePage?: typeof ourSamplePage;
@@ -371,7 +371,7 @@ function Pages({ path, children }: { path: string; children: ReactNode }) {
 }
 
 interface HintProps extends Pick<ShellSidebarProps, "hint"> {
-  onClose?: () => void;
+  onClose?: (() => void) | undefined;
   /** Names the button that closes it. */
   label: string;
 }

@@ -62,22 +62,22 @@ import { sampleSearch, searchIndex } from "./search-results-page-index";
 
 export interface SearchResultsListProps {
   /** Looks for the words. It is told by `signal` when nobody waits for its answer any more. */
-  search?: Search;
+  search?: Search | undefined;
   /** The query of the address as your server has it, so that its HTML has the words too. */
-  address?: AddressSearch;
+  address?: AddressSearch | undefined;
   /** The answer to that, if your server has it already. */
-  first?: Answer | null;
+  first?: Answer | null | undefined;
   /** The words while the address has none. */
-  startWith?: string;
+  startWith?: string | undefined;
   /** As many as your `search` gives for a page. */
-  perPage?: number;
-  popular?: readonly { label: string; href: string }[];
-  ask?: typeof ourAsk | null;
-  labels?: Partial<typeof ourLabels>;
+  perPage?: number | undefined;
+  popular?: readonly { label: string; href: string }[] | undefined;
+  ask?: typeof ourAsk | null | undefined;
+  labels?: Partial<typeof ourLabels> | undefined;
   /** The language of the numbers and the days. */
-  locale?: string;
+  locale?: string | undefined;
   /** The level of the heading above the results. Their titles are one below. */
-  level?: number;
+  level?: number | undefined;
 }
 
 const icons: Record<Exclude<Kind, "file">, LucideIcon> = {

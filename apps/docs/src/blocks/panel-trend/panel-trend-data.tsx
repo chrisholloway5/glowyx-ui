@@ -6,7 +6,7 @@ export interface TrendPart {
   name: string;
   values: Figures;
   /** What it came to in the time before, all of it. Over the same days, or a running month always falls. */
-  before?: number | null;
+  before?: number | null | undefined;
 }
 
 /** One way to take the total apart. */

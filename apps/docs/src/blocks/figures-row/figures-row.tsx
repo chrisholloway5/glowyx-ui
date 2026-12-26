@@ -24,9 +24,9 @@ export interface FiguresRowProps extends Omit<ComponentPropsWithoutRef<"section"
   /** All of them are on their way. */
   loading?: boolean;
   /** Loads one figure again that failed. Until a promise that this returns is settled, its button works. */
-  onRetry?: (id: string) => unknown;
+  onRetry?: ((id: string) => unknown) | undefined;
   /** Opens more about a figure, on this page. Its name is a button then. */
-  onOpen?: (id: string) => void;
+  onOpen?: ((id: string) => void) | undefined;
   headingLevel?: 1 | 2 | 3 | 4 | 5;
   labels?: Partial<typeof ourLabels>;
   /** The language of the numbers. */

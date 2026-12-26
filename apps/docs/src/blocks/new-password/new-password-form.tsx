@@ -211,7 +211,12 @@ export function NewPasswordForm({
       const { dead, errors, message, retryAfter } = answer;
       if (dead && !options.signal.aborted) setLink({ ok: false, dead });
       setRefused(Boolean(errors?.password));
-      return { ok: false, errors, message, retryAfter: secondsToWait(retryAfter) };
+      return {
+        ok: false,
+        errors: errors?.password ? { password: errors.password } : undefined,
+        message,
+        retryAfter: secondsToWait(retryAfter),
+      };
     },
     {
       onDone: (data) => {

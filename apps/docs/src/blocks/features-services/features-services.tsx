@@ -113,7 +113,13 @@ export function FeaturesServices({
  * A sum, with the words that a language puts around it in smaller letters. Written on the server: a Price
  * runs in the browser, and a server can't hand it a function such as `labels.from`.
  */
-function Sum({ sum, words = (text) => text }: { sum: string; words?: typeof ourLabels.from }) {
+function Sum({
+  sum,
+  words = (text) => text,
+}: {
+  sum: string;
+  words?: typeof ourLabels.from | undefined;
+}) {
   const [before = "", after = ""] = words(sum).split(sum);
   const lesser = "font-normal text-muted-foreground text-sm";
   return (

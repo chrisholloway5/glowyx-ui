@@ -9,9 +9,9 @@ export interface Figure {
   /** How to write it: `Intl.NumberFormat` options, such as a currency or a unit. */
   format?: Intl.NumberFormatOptions;
   /** A rate, such as 0.031 for 3.1%. It changes in points: from 2% to 3% is one point and not 50%. */
-  rate?: boolean;
+  rate?: boolean | undefined;
   /** Which way is good, `"more"` by default. */
-  better?: "more" | "less" | "neither";
+  better?: "more" | "less" | "neither" | undefined;
   /** Its course, oldest first, for the small line. `null` leaves a gap. */
   trend?: readonly (number | null)[];
   /** The page with more about it. */

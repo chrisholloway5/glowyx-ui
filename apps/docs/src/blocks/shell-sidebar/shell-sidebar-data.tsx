@@ -43,7 +43,7 @@ export interface Notice {
   subject: string;
   text: string;
   href: string;
-  unread?: boolean;
+  unread?: boolean | undefined;
 }
 
 export interface Job {
