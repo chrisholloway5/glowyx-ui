@@ -33,7 +33,7 @@ testSectionContract(ProductPage, {
   ].join(),
   later: [
     // What the drawings and the clock are told, and nobody reads.
-    ...product.pictures.flatMap(({ color }) => color ?? []),
+    ...product.pictures.flatMap((photo) => ("color" in photo && photo.color) || []),
     data.timeZone,
     // The other colours' pictures, and what Product Details says of it.
     ...textsIn(product.pictures.slice(5)),
