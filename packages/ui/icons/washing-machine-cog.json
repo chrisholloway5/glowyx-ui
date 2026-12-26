@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-cog",
+  "title": "Washing machine settings",
+  "category": "appliances",
+  "tags": [
+    "washer settings",
+    "configure washer",
+    "manage washer",
+    "washer options",
+    "laundry settings",
+    "configure laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-gear", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

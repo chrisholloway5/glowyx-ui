@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-drop",
+  "title": "Washing machine with drop",
+  "category": "appliances",
+  "tags": [
+    "washer water",
+    "wet washer",
+    "washer moisture",
+    "washer liquid",
+    "laundry water",
+    "wet laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-drop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

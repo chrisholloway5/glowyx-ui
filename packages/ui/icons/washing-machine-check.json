@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-check",
+  "title": "Washing machine with check",
+  "category": "appliances",
+  "tags": [
+    "washer done",
+    "approved washer",
+    "confirmed washer",
+    "washer complete",
+    "laundry done",
+    "approved laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
