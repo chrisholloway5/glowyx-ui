@@ -46,8 +46,9 @@ const rows: PropDocs<CourseOutlineOwnProps> = {
     description: "Shows a field to search, for a long course.",
   },
   renderLink: {
-    type: "(lesson: CourseOutlineLesson) => ReactElement",
-    description: "Your router's link for a lesson. Without it, a link to its href.",
+    type: "(lesson: CourseOutlineLesson) => ReactElement | null",
+    description:
+      "Your router's link for a lesson, or null to only list it. Without renderLink, a link to its href.",
   },
   size: { type: '"sm" | "md"', default: '"md"', description: "The size of the text." },
   density: {
@@ -151,7 +152,7 @@ export default {
   motion:
     "Chapters open and close with a slide, and the line grows. With reduced motion both are at once.",
   size: {
-    limit: 3600,
-    why: "Chapters with sums, five kinds of lessons with their states, marks by hand and a search.",
+    limit: 3900,
+    why: "Chapters with sums, five kinds of lessons with their states, marks by hand, and a search in which typing doesn't wait for the list.",
   },
 } as const satisfies Item;

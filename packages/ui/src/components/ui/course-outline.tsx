@@ -10,7 +10,17 @@ import {
   PlayIcon,
   RadioIcon,
 } from "lucide-react";
-import { forwardRef, type ReactElement, type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  forwardRef,
+  memo,
+  type ReactElement,
+  type ReactNode,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useNow } from "../../hooks/use-now.js";
@@ -212,79 +222,53 @@ function StateMark({
   );
 }
 
-/** The chapters of a course and their lessons: how long each takes, and what is left to do. */
-export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(function CourseOutline(
-  {
-    chapters,
-    current,
-    open: openProp,
-    defaultOpen,
-    onOpenChange,
-    markable = false,
-    marks: marksProp,
-    defaultMarks = {},
-    onMarksChange,
-    search = false,
-    renderLink,
-    size = "md",
-    density = "comfortable",
-    headingLevel,
-    locale: ownLocale,
-    now: serverNow,
-    labels,
-    ...props
-  },
-  ref,
-) {
-  const locale = useFormatLocale(ownLocale);
-  const given = Object.entries(labels ?? {}).filter(([, word]) => word !== undefined);
-  const words: CourseOutlineLabels = { ...english, ...Object.fromEntries(given) };
-  const isLive = chapters.some(({ lessons }) => lessons.some(({ startsAt }) => startsAt != null));
-  const clock = useNow({ every: "minute", now: serverNow, paused: !isLive });
+interface ChaptersProps
+  extends Required<Pick<CourseOutlineOwnProps, "markable" | "size" | "density">>,
+    Pick<CourseOutlineOwnProps, "chapters" | "current" | "renderLink" | "headingLevel"> {
+  /** What a search has left of the chapters, or all of them. */
+  shown: readonly CourseOutlineChapter[];
+  isSearching: boolean;
+  query: string;
+  marks: LessonMarks;
+  setMarks: SetState<LessonMarks, [{ id: string; done: boolean }]>;
+  open: readonly string[];
+  setOpen: SetState<readonly string[]>;
+  shut: readonly string[];
+  setShut: SetState<readonly string[]>;
+  locale: Intl.LocalesArgument | undefined;
+  ownLocale: Intl.LocalesArgument | undefined;
+  clock: number | null;
+  words: CourseOutlineLabels;
+}
+type SetState<T, Details extends unknown[] = []> = (
+  next: T | ((last: T) => T),
+  ...details: Details
+) => void;
 
-  const [marks, setMarks] = useControllableState<LessonMarks, [{ id: string; done: boolean }]>({
-    value: marksProp,
-    defaultValue: defaultMarks,
-    onValueChange: onMarksChange,
-    name: "marks",
-  });
-  const [open, setOpen] = useControllableState<readonly string[]>({
-    value: openProp,
-    defaultValue: () => {
-      const first = chapterToOpen(chapters, current, marksProp ?? defaultMarks);
-      return defaultOpen ?? (first === undefined ? [] : [first]);
-    },
-    onValueChange: onOpenChange,
-    name: "open",
-  });
-  const here = chapters.find(({ lessons }) => lessons.some(({ id }) => id === current))?.id;
-  /** The chapters are on their way, and nobody has said which ones to open. */
-  const isWaiting = useRef(
-    chapters.length === 0 && defaultOpen === undefined && openProp === undefined,
-  );
-  /** The lesson whose chapter has been opened for it. */
-  const arrived = useRef(isWaiting.current ? undefined : current);
-  useEffect(() => {
-    let next = arrived.current === current ? undefined : here;
-    if (isWaiting.current && chapters.length > 0) {
-      isWaiting.current = false;
-      next = chapterToOpen(chapters, current, marks);
-    }
-    if (here !== undefined || current === undefined) arrived.current = current;
-    if (next !== undefined)
-      setOpen((all) => (all.includes(next as string) ? all : [...all, next as string]));
-  }, [chapters, current, here, marks, setOpen]);
-
-  const [query, setQuery] = useState("");
-  /** What somebody has closed of the chapters that a search has opened. */
-  const [shut, setShut] = useState<readonly string[]>([]);
-  const isSearching = search && query.trim() !== "";
-  const shown = isSearching
-    ? searchOutline(chapters, query, typeof locale === "string" ? locale : undefined)
-    : chapters;
+/** Apart from the field, so that a letter typed there doesn't wait for hundreds of lessons. */
+const Chapters = memo(function Chapters({
+  chapters,
+  shown,
+  isSearching,
+  query,
+  marks,
+  setMarks,
+  open,
+  setOpen,
+  shut,
+  setShut,
+  current,
+  markable,
+  renderLink,
+  size,
+  density,
+  headingLevel,
+  locale,
+  ownLocale,
+  clock,
+  words,
+}: ChaptersProps) {
   const ids = shown.map(({ id }) => id);
-  const found = shown.reduce((count, { lessons }) => count + lessons.length, 0);
-
   const lessons = chapters.flatMap((chapter) => chapter.lessons);
   const isFollowed = markable || outlineSum(lessons, marks).isBegun;
   const time = (minutes: number) =>
@@ -386,7 +370,7 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
             className={cn("wrap-anywhere", isCurrent && "font-medium")}
             {...(link ? { render: link } : isLinked ? { href } : {})}
           >
-            <SearchHighlight query={isSearching ? query : ""}>{title}</SearchHighlight>
+            <SearchHighlight query={query}>{title}</SearchHighlight>
           </LinkOverlay>
           {note !== null && (
             <span data-slot="course-outline-note" className={quiet}>
@@ -423,6 +407,170 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
     );
   };
 
+  return (
+    <Accordion
+      multiple
+      render={<ol />}
+      role="list"
+      data-slot="course-outline-chapters"
+      className="m-0 list-none p-0"
+      value={isSearching ? ids.filter((id) => !shut.includes(id)) : [...open]}
+      onValueChange={(next: string[]) => {
+        if (isSearching) setShut(ids.filter((id) => !next.includes(id)));
+        else setOpen(next);
+      }}
+    >
+      {shown.map((chapter) => {
+        // The sums are those of the whole chapter, whatever a search has left of it.
+        const all = chapters.find(({ id }) => id === chapter.id)?.lessons ?? [];
+        const sum = outlineSum(all, marks);
+        const isDone = sum.done === sum.lessons && sum.lessons > 0;
+        const left = sum.minutesLeft === null ? null : time(sum.minutesLeft);
+        const count = sum.isBegun ? words.count(sum.done, sum.lessons) : words.lessons(sum.lessons);
+        return (
+          <AccordionItem
+            key={chapter.id}
+            value={chapter.id}
+            render={<li />}
+            data-slot="course-outline-chapter"
+            data-state={isDone ? "done" : sum.isBegun ? "started" : "new"}
+          >
+            <AccordionTrigger
+              headingLevel={headingLevel}
+              className={cn("min-w-0", density === "compact" ? "py-2.5" : "py-3.5")}
+            >
+              <span data-slot="course-outline-head" className="flex min-w-0 flex-1 flex-col gap-1">
+                <span
+                  data-slot="course-outline-title"
+                  className={isSmall ? "text-[0.8125rem]/5" : "text-sm/5"}
+                >
+                  <SearchHighlight query={query}>{chapter.title}</SearchHighlight>
+                </span>
+                <span
+                  data-slot="course-outline-sum"
+                  className={cn("font-normal tabular-nums", quiet)}
+                >
+                  {isDone
+                    ? words.allDone
+                    : [count, left && (sum.isBegun ? words.left(left) : left)]
+                        .filter(Boolean)
+                        .join(" · ")}
+                </span>
+                {isFollowed && (
+                  <span
+                    aria-hidden="true"
+                    data-slot="course-outline-line"
+                    className="mt-1 h-0.5 overflow-hidden rounded-full bg-muted [print-color-adjust:exact] forced-colors:bg-[GrayText]"
+                  >
+                    <span
+                      data-slot="course-outline-fill"
+                      style={{ width: `${(sum.done / Math.max(1, sum.lessons)) * 100}%` }}
+                      className={cn(
+                        "block h-full rounded-full transition-[width] duration-300 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:bg-[Highlight]",
+                        isDone ? "bg-success" : "bg-primary",
+                      )}
+                    />
+                  </span>
+                )}
+              </span>
+            </AccordionTrigger>
+            <AccordionContent>
+              <ol
+                // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without marks for no list
+                role="list"
+                data-slot="course-outline-lessons"
+                className="m-0 flex list-none flex-col gap-0.5 p-0"
+              >
+                {chapter.lessons.map(lessonRow)}
+              </ol>
+            </AccordionContent>
+          </AccordionItem>
+        );
+      })}
+    </Accordion>
+  );
+});
+
+/** The chapters of a course and their lessons: how long each takes, and what is left to do. */
+export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(function CourseOutline(
+  {
+    chapters,
+    current,
+    open: openProp,
+    defaultOpen,
+    onOpenChange,
+    markable = false,
+    marks: marksProp,
+    defaultMarks = {},
+    onMarksChange,
+    search = false,
+    renderLink,
+    size = "md",
+    density = "comfortable",
+    headingLevel,
+    locale: ownLocale,
+    now: serverNow,
+    labels,
+    ...props
+  },
+  ref,
+) {
+  const locale = useFormatLocale(ownLocale);
+  const words: CourseOutlineLabels = useMemo(() => {
+    const given = Object.entries(labels ?? {}).filter(([, word]) => word !== undefined);
+    return { ...english, ...Object.fromEntries(given) };
+  }, [labels]);
+  const isLive = chapters.some(({ lessons }) => lessons.some(({ startsAt }) => startsAt != null));
+  const clock = useNow({ every: "minute", now: serverNow, paused: !isLive });
+
+  const [marks, setMarks] = useControllableState<LessonMarks, [{ id: string; done: boolean }]>({
+    value: marksProp,
+    defaultValue: defaultMarks,
+    onValueChange: onMarksChange,
+    name: "marks",
+  });
+  const [open, setOpen] = useControllableState<readonly string[]>({
+    value: openProp,
+    defaultValue: () => {
+      const first = chapterToOpen(chapters, current, marksProp ?? defaultMarks);
+      return defaultOpen ?? (first === undefined ? [] : [first]);
+    },
+    onValueChange: onOpenChange,
+    name: "open",
+  });
+  const here = chapters.find(({ lessons }) => lessons.some(({ id }) => id === current))?.id;
+  /** The chapters are on their way, and nobody has said which ones to open. */
+  const isWaiting = useRef(
+    chapters.length === 0 && defaultOpen === undefined && openProp === undefined,
+  );
+  /** The lesson whose chapter has been opened for it. */
+  const arrived = useRef(isWaiting.current ? undefined : current);
+  useEffect(() => {
+    let next = arrived.current === current ? undefined : here;
+    if (isWaiting.current && chapters.length > 0) {
+      isWaiting.current = false;
+      next = chapterToOpen(chapters, current, marks);
+    }
+    if (here !== undefined || current === undefined) arrived.current = current;
+    if (next !== undefined)
+      setOpen((all) => (all.includes(next as string) ? all : [...all, next as string]));
+  }, [chapters, current, here, marks, setOpen]);
+
+  const [query, setQuery] = useState("");
+  /** What somebody has closed of the chapters that a search has opened. */
+  const [shut, setShut] = useState<readonly string[]>([]);
+  // The list may take its time, the field may not.
+  const asked = useDeferredValue(query);
+  const isSearching = search && asked.trim() !== "";
+  const shown = useMemo(
+    () =>
+      isSearching
+        ? searchOutline(chapters, asked, typeof locale === "string" ? locale : undefined)
+        : chapters,
+    [isSearching, chapters, asked, locale],
+  );
+  const found = shown.reduce((count, { lessons }) => count + lessons.length, 0);
+
   return usePart(
     "nav",
     "course-outline",
@@ -434,109 +582,38 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
         <>
           {search && (
             <SearchField
-              size={isSmall ? "sm" : "md"}
+              size={size}
               aria-label={words.search}
               placeholder={words.search}
               value={query}
               resultText={isSearching ? words.found(found) : ""}
               onValueChange={(next) => {
                 setQuery(next);
-                setShut([]);
+                setShut((all) => (all.length > 0 ? [] : all));
               }}
             />
           )}
           {isSearching && found === 0 && (
             <p data-slot="course-outline-none" className="m-0 py-3 text-muted-foreground text-sm">
-              {words.none(query.trim())}
+              {words.none(asked.trim())}
             </p>
           )}
-          <Accordion
-            multiple
-            render={<ol />}
-            role="list"
-            data-slot="course-outline-chapters"
-            className="m-0 list-none p-0"
-            value={isSearching ? ids.filter((id) => !shut.includes(id)) : [...open]}
-            onValueChange={(next: string[]) => {
-              if (isSearching) setShut(ids.filter((id) => !next.includes(id)));
-              else setOpen(next);
+          <Chapters
+            {...{ chapters, shown, isSearching, marks, setMarks, open, setOpen, shut, setShut }}
+            {...{
+              current,
+              markable,
+              renderLink,
+              size,
+              density,
+              headingLevel,
+              locale,
+              clock,
+              words,
             }}
-          >
-            {shown.map((chapter) => {
-              // The sums are those of the whole chapter, whatever a search has left of it.
-              const all = chapters.find(({ id }) => id === chapter.id)?.lessons ?? [];
-              const sum = outlineSum(all, marks);
-              const isDone = sum.done === sum.lessons && sum.lessons > 0;
-              const left = sum.minutesLeft === null ? null : time(sum.minutesLeft);
-              const count = sum.isBegun
-                ? words.count(sum.done, sum.lessons)
-                : words.lessons(sum.lessons);
-              return (
-                <AccordionItem
-                  key={chapter.id}
-                  value={chapter.id}
-                  render={<li />}
-                  data-slot="course-outline-chapter"
-                  data-state={isDone ? "done" : sum.isBegun ? "started" : "new"}
-                >
-                  <AccordionTrigger
-                    headingLevel={headingLevel}
-                    className={cn("min-w-0", density === "compact" ? "py-2.5" : "py-3.5")}
-                  >
-                    <span
-                      data-slot="course-outline-head"
-                      className="flex min-w-0 flex-1 flex-col gap-1"
-                    >
-                      <span
-                        data-slot="course-outline-title"
-                        className={isSmall ? "text-[0.8125rem]/5" : "text-sm/5"}
-                      >
-                        <SearchHighlight query={isSearching ? query : ""}>
-                          {chapter.title}
-                        </SearchHighlight>
-                      </span>
-                      <span
-                        data-slot="course-outline-sum"
-                        className={cn("font-normal tabular-nums", quiet)}
-                      >
-                        {isDone
-                          ? words.allDone
-                          : [count, left && (sum.isBegun ? words.left(left) : left)]
-                              .filter(Boolean)
-                              .join(" · ")}
-                      </span>
-                      {isFollowed && (
-                        <span
-                          aria-hidden="true"
-                          data-slot="course-outline-line"
-                          className="mt-1 h-0.5 overflow-hidden rounded-full bg-muted [print-color-adjust:exact] forced-colors:bg-[GrayText]"
-                        >
-                          <span
-                            data-slot="course-outline-fill"
-                            style={{ width: `${(sum.done / Math.max(1, sum.lessons)) * 100}%` }}
-                            className={cn(
-                              "block h-full rounded-full transition-[width] duration-300 [print-color-adjust:exact] motion-reduce:transition-none forced-colors:bg-[Highlight]",
-                              isDone ? "bg-success" : "bg-primary",
-                            )}
-                          />
-                        </span>
-                      )}
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <ol
-                      // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without marks for no list
-                      role="list"
-                      data-slot="course-outline-lessons"
-                      className="m-0 flex list-none flex-col gap-0.5 p-0"
-                    >
-                      {chapter.lessons.map(lessonRow)}
-                    </ol>
-                  </AccordionContent>
-                </AccordionItem>
-              );
-            })}
-          </Accordion>
+            query={isSearching ? asked : ""}
+            ownLocale={ownLocale}
+          />
         </>
       ),
     },
