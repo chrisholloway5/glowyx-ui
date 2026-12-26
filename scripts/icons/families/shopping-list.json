@@ -1,0 +1,8 @@
+{
+  "id": "shopping-list",
+  "title": "Shopping list",
+  "category": "commerce",
+  "names": ["shopping list", "groceries"],
+  "shapes": [{ "part": "shopping-list" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "search", "home", "clock", "leaf"]
+}

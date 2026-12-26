@@ -1,0 +1,14 @@
+{
+  "id": "shopping-list-alert",
+  "title": "Shopping list with alert",
+  "category": "commerce",
+  "tags": [
+    "shopping list warning",
+    "shopping list problem",
+    "shopping list error",
+    "check shopping list",
+    "groceries warning",
+    "groceries problem"
+  ],
+  "shapes": [{ "part": "shopping-list" }, { "part": "badge-alert" }]
+}
