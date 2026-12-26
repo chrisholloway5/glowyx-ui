@@ -72,6 +72,8 @@ const ofLayer = (layer: StandInText): Stretch[] =>
 /** Knows how large texts are because the browser measured them. */
 export class Ruler {
   readonly #known = new Map<string, { width: number; height: number }[]>();
+  /** The same letters are measured again whenever something around them moves. */
+  readonly #keys = new WeakMap<StandInText["letters"], string>();
 
   note(node: KitNode): void {
     if (node.kind === "frame") for (const child of node.children) this.note(child);
@@ -84,7 +86,9 @@ export class Ruler {
   }
 
   readonly measure: Measure = (text: StandInText, wide) => {
-    const list = this.#known.get(keyOf(ofLayer(text))) ?? [];
+    const key = this.#keys.get(text.letters) ?? keyOf(ofLayer(text));
+    this.#keys.set(text.letters, key);
+    const list = this.#known.get(key) ?? [];
     const [first] = text.letters;
     const size = first?.size ?? 12;
     const line = (first && "value" in first.line ? first.line.value : undefined) ?? size * 1.21;
