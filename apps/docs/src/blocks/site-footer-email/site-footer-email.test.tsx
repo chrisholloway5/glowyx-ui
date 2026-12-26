@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { beforeAll, vi } from "vitest";
+import { cleanup, render } from "@testing-library/react";
+import { beforeAll, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { SiteFooterEmail } from "./site-footer-email";
 import * as data from "./site-footer-email-data";
@@ -16,4 +17,12 @@ testSectionContract(SiteFooterEmail, {
   optional: { title: null, availability: null, place: null, facts: [], legal: [] },
   data,
   later: [data.labels.copied, data.labels.notCopied, data.place?.timeZone ?? ""],
+});
+
+it("takes links whose pages aren't there yet, all with the same address", () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  render(<SiteFooterEmail legal={data.legal.map((link) => ({ ...link, href: "#" }))} />);
+  expect(error).not.toHaveBeenCalled();
+  error.mockRestore();
+  cleanup();
 });

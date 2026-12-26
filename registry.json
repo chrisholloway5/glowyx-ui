@@ -7038,6 +7038,38 @@
       ]
     },
     {
+      "name": "site-header-floating",
+      "type": "registry:block",
+      "title": "Floating Site Header",
+      "description": "A pill above the page that draws together as people scroll, and unrolls on a phone.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-floating/site-header-floating.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-floating/site-header-floating-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-email",
+      "type": "registry:block",
+      "title": "Footer with Email Address",
+      "description": "The end of a page as one address, as large as it fits, to write to or to copy.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-email/site-footer-email.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-email/site-footer-email-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "hero-screen-below",
       "type": "registry:block",
       "title": "Hero with a Screen Below",
@@ -7130,6 +7162,22 @@
       ]
     },
     {
+      "name": "hero-portfolio",
+      "type": "registry:block",
+      "title": "Portfolio Hero",
+      "description": "Somebody's own page: who, what, free from when, and the newest work in a row.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/hero-portfolio/hero-portfolio.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/hero-portfolio/hero-portfolio-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-cards",
       "type": "registry:block",
       "title": "Pricing Cards",
@@ -7173,6 +7221,22 @@
         },
         {
           "path": "apps/docs/src/blocks/questions-accordion/questions-accordion-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-single",
+      "type": "registry:block",
+      "title": "Single Testimonial",
+      "description": "One strong quote alone, large, with the person and their company.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/testimonial-single/testimonial-single.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonial-single/testimonial-single-data.tsx",
           "type": "registry:component"
         }
       ]

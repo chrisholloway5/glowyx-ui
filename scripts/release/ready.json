@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 614,
+    "components": 618,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -228,9 +228,12 @@
       "use-router-links": "useRouterLinks | Lets your router open the plain links of a page, whoever wrote them."
     },
     "sections-heroes": {
-      "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold."
+      "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold.",
+      "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row."
     },
     "sections-frames": {
+      "site-header-floating": "Floating Site Header | A pill above the page that draws together as people scroll, and unrolls on a phone.",
+      "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
@@ -247,6 +250,7 @@
     },
     "sections-proof": {
       "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
+      "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
     },
     "sections-contact": {

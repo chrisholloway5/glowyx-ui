@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (39) ·
 [Commerce](#commerce) (50) ·
 [Templates](#templates) (1) ·
-[Website sections](#website-sections) (19) ·
+[Website sections](#website-sections) (23) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (20) ·
@@ -704,14 +704,18 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
+| [Floating Site Header](https://glowyx-ui.com/docs/blocks/site-header-floating/) | A pill above the page that draws together as people scroll, and unrolls on a phone. |
+| [Footer with Email Address](https://glowyx-ui.com/docs/blocks/site-footer-email/) | The end of a page as one address, as large as it fits, to write to or to copy. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
 | [Legal Page](https://glowyx-ui.com/docs/blocks/legal-page/) | Terms or a privacy notice with numbered clauses, contents and dates of change. |
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
 | [Page Not Found](https://glowyx-ui.com/docs/blocks/not-found-page/) | Says the address leads nowhere, guesses what was meant and offers a search. |
 | [Page Opening](https://glowyx-ui.com/docs/blocks/page-intro-plain/) | The top of an inside page: where people are, its title and one sentence. |
+| [Portfolio Hero](https://glowyx-ui.com/docs/blocks/hero-portfolio/) | Somebody's own page: who, what, free from when, and the newest work in a row. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
 | [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
 | [Questions in One Column](https://glowyx-ui.com/docs/blocks/questions-accordion/) | Six to ten common questions in a centred column, each opening to its answer. |
+| [Single Testimonial](https://glowyx-ui.com/docs/blocks/testimonial-single/) | One strong quote alone, large, with the person and their company. |
 | [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
 | [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
 | [Testimonials in a Grid](https://glowyx-ui.com/docs/blocks/testimonials-grid/) | Three to nine customer quotes in cards of equal height, each with a name and a role. |

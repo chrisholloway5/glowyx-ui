@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 203 finished, 15 being made, 169 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 207 finished, 15 being made, 165 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 332 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 517 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -33,7 +33,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +197 | +13 | **627** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +201 | +13 | **631** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -55,7 +55,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**639 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**643 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 139</summary>
@@ -98,13 +98,13 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for websites: 19</summary>
+<summary>Sections and pages for websites: 23</summary>
 
-- **Heroes:** Hero with a Screen Below
-- **Headers and footers:** Page Opening, Site Footer with Columns, Site Header with Menus
+- **Heroes:** Hero with a Screen Below, Portfolio Hero
+- **Headers and footers:** Floating Site Header, Footer with Email Address, Page Opening, Site Footer with Columns, Site Header with Menus
 - **Features:** Feature Beside a Picture, Features in a Grid, Features in Rows, Features in Tabs
 - **Pricing:** Pricing Cards, Pricing Table
-- **Customers and proof:** Logos in a Row, Testimonials in a Grid
+- **Customers and proof:** Logos in a Row, Single Testimonial, Testimonials in a Grid
 - **Contact and calls to action:** Call to Action in One Row, Centred Call to Action, Contact Form and Facts, Questions in One Column
 - **Articles and docs:** Changelog
 - **Company and small pages:** Legal Page, Page Not Found
@@ -425,7 +425,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 203 finished, 15 being made, 169 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 784 React components.
+**By name:** 207 finished, 15 being made, 165 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 784 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -433,7 +433,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | Charts | 12 | 2 | 0 |
 | Effects | 16 | 0 | 0 |
 | Animated icons | 13 | 5 | 0 |
-| Sections and pages for websites | 19 | 0 | 64 |
+| Sections and pages for websites | 23 | 0 | 60 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
 | Whole templates | 1 | 0 | 9 |
@@ -459,13 +459,13 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for websites: 64</summary>
+<summary>Sections and pages for websites: 60</summary>
 
-- **Heroes:** Full Picture Hero, Portfolio Hero, Statement Hero
+- **Heroes:** Full Picture Hero, Statement Hero
 - **Landing pages:** CV Page
-- **Headers and footers:** Announcement Line, Contact Footer, Directory Footer, Documentation Footer, Documentation Header, Floating Site Header, Footer with Email Address, Footer with Large Name, Full Screen Menu Header, Page Opening with Facts, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Simple Footer, Simple Site Header, Site Header for One Task, Site Header over a Picture
+- **Headers and footers:** Announcement Line, Contact Footer, Directory Footer, Documentation Footer, Documentation Header, Footer with Large Name, Full Screen Menu Header, Page Opening with Facts, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Simple Footer, Simple Site Header, Site Header for One Task, Site Header over a Picture
 - **Features:** Bento: A Place at a Glance, Bento: Picture Mosaic, Features: Selected Work, Features: Services List, Features: Strip of Promises, How It Works: Down the Page, How It Works: Steps in a Row
-- **Customers and proof:** Customer Stories: Cards, Customer Story: Page, Logos: Moving Rows, Numbers: With a Story, Testimonial: Portrait and Results, Testimonial: Single, Testimonials: Slides
+- **Customers and proof:** Customer Stories: Cards, Customer Story: Page, Logos: Moving Rows, Numbers: With a Story, Testimonial: Portrait and Results, Testimonials: Slides
 - **Contact and calls to action:** Call to Action: Over Light, Contact: About a Project, Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One, Questions: Title Beside
 - **Articles and docs:** API Reference Page, Article: About the Author, Article: Ending, Article: Opening, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Titles and Dates, Blog: Topic Page, Documentation Home Page, Documentation Page, Site Search Results
 - **Company and small pages:** Events, Job Page, Team: Few and Large, Team: Portraits, Team: With Free Places
@@ -578,14 +578,14 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 197 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 201 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 594 | 178 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 27,914 | 7,730 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 20 | 19 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 24 | 23 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 663 | 27 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 

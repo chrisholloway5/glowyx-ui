@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { beforeAll, vi } from "vitest";
+import { cleanup, render } from "@testing-library/react";
+import { beforeAll, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { HeroPortfolio } from "./hero-portfolio";
 import * as data from "./hero-portfolio-data";
@@ -24,4 +25,12 @@ testSectionContract(HeroPortfolio, {
   },
   data,
   later: [data.labels.copied, data.labels.notCopied, data.place?.timeZone ?? ""],
+});
+
+it("takes pieces whose pages aren't there yet, all with the same address", () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  render(<HeroPortfolio pieces={data.pieces.map((piece) => ({ ...piece, href: "#" }))} />);
+  expect(error).not.toHaveBeenCalled();
+  error.mockRestore();
+  cleanup();
 });

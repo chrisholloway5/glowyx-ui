@@ -131,7 +131,7 @@ export function HeroPortfolio({
         >
           {pieces.map(({ title: work, detail, href, picture, ratio }) => (
             <li
-              key={href}
+              key={work}
               // The same area for each, whatever its shape: so none is louder than the others.
               style={{ "--piece": Math.sqrt(ratio), "--ratio": ratio } as CSSProperties}
               className="w-[calc(var(--piece)*clamp(12rem,27cqi,22rem))] shrink-0 snap-start"

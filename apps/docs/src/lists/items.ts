@@ -1013,6 +1013,7 @@ import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import helpPanelItem from "../content/items/help-panel.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
+import heroPortfolioItem from "../content/items/hero-portfolio.ts";
 import heroScreenBelowItem from "../content/items/hero-screen-below.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
@@ -1417,6 +1418,8 @@ import signaturePictureItem from "../content/items/signature-picture.ts";
 import signupFormItem from "../content/items/signup-form.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
+import siteFooterEmailItem from "../content/items/site-footer-email.ts";
+import siteHeaderFloatingItem from "../content/items/site-header-floating.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import sizeGuideItem from "../content/items/size-guide.ts";
@@ -1494,6 +1497,7 @@ import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import taskTrayItem from "../content/items/task-tray.ts";
+import testimonialSingleItem from "../content/items/testimonial-single.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
@@ -2346,14 +2350,18 @@ export const items = listOf(
   featuresGridItem,
   featuresRowsItem,
   featuresTabsItem,
+  siteHeaderFloatingItem,
+  siteFooterEmailItem,
   heroScreenBelowItem,
   legalPageItem,
   logosRowItem,
   notFoundPageItem,
   pageIntroPlainItem,
+  heroPortfolioItem,
   pricingCardsItem,
   pricingTableItem,
   questionsAccordionItem,
+  testimonialSingleItem,
   siteFooterColumnsItem,
   siteHeaderMenusItem,
   testimonialsGridItem,

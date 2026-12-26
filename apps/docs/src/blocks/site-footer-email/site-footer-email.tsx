@@ -156,7 +156,7 @@ export function SiteFooterEmail({
       <SiteFooterBar className="mt-10 @2xl:mt-14">
         <p>{rights}</p>
         {legal.map(({ label, href }) => (
-          <SiteFooterLink key={href} href={href}>
+          <SiteFooterLink key={label} href={href}>
             {label}
           </SiteFooterLink>
         ))}
