@@ -76,6 +76,8 @@ export const labels = {
   note: "Tax is in it. Delivery is added on the next page.",
   /** The same once delivery is free. */
   noteFree: "Tax is in it, and nothing is added.",
+  /** In its place when all that is in it is sold out. There is no way to the checkout then. */
+  nothing: "Nothing in it can be ordered now.",
   /** On the button of an empty cart, which closes it. */
   goOn: "Go on looking",
   close: "Close the cart",

@@ -72,6 +72,16 @@ it("adds up what can be ordered, and says how far it is to free delivery", async
   expect(cart.textContent).toContain("€4.50 to free delivery");
 });
 
+it("has no way to the checkout when nothing in it can be ordered", async () => {
+  const user = userEvent.setup();
+  render(<CartDrawer items={[{ ...cup, unavailable: true, note: "Sold out" }]} />);
+  await user.click(opener());
+  const cart = await drawer();
+  expect(within(cart).getByText(data.labels.nothing)).toBeTruthy();
+  expect(within(cart).queryByRole("link", { name: data.checkout.label })).toBeNull();
+  expect(within(cart).getByRole("link", { name: data.whole?.label })).toBeTruthy();
+});
+
 it("takes no more than there is", async () => {
   const user = userEvent.setup();
   render(<CartDrawer openOnAdd="never" goods={[{ ...mug, max: 1 }]} items={[]} />);

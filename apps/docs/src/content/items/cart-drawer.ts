@@ -28,7 +28,7 @@ export default {
       text: "The browser's Back closes the drawer and stays on the page. A link in it leaves no step behind to which Back would lead in vain.",
     },
     {
-      text: "`freeFrom` is the sum from which on sending costs nothing. `null` leaves the line about it out, and so does an empty cart.",
+      text: "`freeFrom` is the sum from which on sending costs nothing. `null` leaves the line about it out, and so does an empty cart. When all that is in it is sold out, it says so and has no way to pay.",
       code: "<CartDrawer freeFrom={null} whole={null} />",
     },
     {

@@ -94,6 +94,8 @@ export function CartDrawerPanel({
 }: CartDrawerPanelProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const goods = goodsIn(cart.items ?? [], currency);
+  const canOrder = cart.items?.some(({ quantity, unavailable }) => quantity > 0 && !unavailable);
+  const note = canOrder === false ? labels.nothing : undefined;
   const isFree =
     freeFrom !== null &&
     Number(sumMoney([goods, multiplyMoney(freeFrom, -1, currency)], currency)) >= 0;
@@ -164,10 +166,12 @@ export function CartDrawerPanel({
           <CartEmpty>
             <DrawerClose className={linkButton("default")}>{labels.goOn}</DrawerClose>
           </CartEmpty>
-          <CartFooter note={isFree ? labels.noteFree : labels.note}>
-            <a href={checkout.href} onClick={follow} className={linkButton("default")}>
-              <span className="min-w-0">{checkout.label}</span>
-            </a>
+          <CartFooter note={note ?? (isFree ? labels.noteFree : labels.note)}>
+            {canOrder && (
+              <a href={checkout.href} onClick={follow} className={linkButton("default")}>
+                <span className="min-w-0">{checkout.label}</span>
+              </a>
+            )}
             {whole && (
               <a href={whole.href} onClick={follow} className={linkButton("ghost")}>
                 <span className="min-w-0">{whole.label}</span>
