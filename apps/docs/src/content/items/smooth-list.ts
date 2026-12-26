@@ -131,6 +131,10 @@ export default {
       inherits: { ...renderNote("div"), text: "Also takes any li attribute. More on render in" },
     },
   ],
+  size: {
+    limit: 3_100,
+    why: "Items that come, go, turn round and glide are one change, and the focus has to go on with them.",
+  },
   // It is a list that looks like yours. What the two variants differ in shows only while an item comes or goes.
   variants: null,
   accessibility:
