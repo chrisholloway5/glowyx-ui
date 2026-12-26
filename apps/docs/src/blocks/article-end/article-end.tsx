@@ -48,13 +48,13 @@ export function ArticleEnd({
   return (
     <Section spacing="sm" width="sm" {...props}>
       {hasLine && (
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 not-last:mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 not-last:mb-6">
           <ArticleTopics topics={topics} look="tags" label={labels.topics} />
           {share && (
             <ShareActions
               {...share}
               // Its icons, and not the edges of their buttons, stand on the line of the text.
-              className={topics.length > 0 ? "ms-auto -me-2" : "-ms-2"}
+              className={topics.length > 0 ? "@max-xs:-ms-2 @xs:-me-2 @xs:ms-auto" : "-ms-2"}
               labels={{
                 group: labels.share,
                 share: labels.shareDevice,
@@ -72,7 +72,11 @@ export function ArticleEnd({
           <ArticleEndQuestion article={article} labels={ownLabels} />
         </div>
       )}
-      <PreviousNext label={labels.more}>
+      {/* In the narrowest places the titles need the room of the pictures. */}
+      <PreviousNext
+        label={labels.more}
+        className="@max-[15rem]:**:data-[slot=page-link-image]:hidden"
+      >
         {older && (
           <PreviousLink
             href={older.href}
