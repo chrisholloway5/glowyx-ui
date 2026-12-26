@@ -52,6 +52,8 @@ export const limits = {
   /** The larger side of a drawing's ink. */
   reach: 18,
   shapes: 12,
+  /** The box around a dot that a badge may take away: a wheel or a light, but not what a thing is known by. */
+  hidden: 10,
   /** Between two shapes that don't touch. */
   gap: 1.25,
   outline: [0.08, 0.31],
@@ -79,6 +81,24 @@ export function inkBox(shapes: readonly Shape[]) {
     }
   }
   return { left, top, right, bottom, width: right - left, height: bottom - top };
+}
+
+/** In the line styles a dot goes whole where a badge touches it, and with it perhaps what the thing is known by. */
+function checkHidden(one: Drawing, shapes: readonly Shape[], report: Report): void {
+  if (!one.shapes.some(isBadge)) return;
+  const seen = new Set(shapes);
+  const hidden = one.shapes.filter((shape) => {
+    if (shape.role !== "dot" || shape.only === "solid" || seen.has(shape)) return false;
+    const { width, height } = inkBox([shape]);
+    return width * height > limits.hidden;
+  });
+  if (hidden.length > 0) {
+    report(
+      "hidden",
+      "mend",
+      "the badge takes a dot away in the line styles: move the dot out of its reach, or leave it out",
+    );
+  }
 }
 
 function checkPlace(one: Drawing, shapes: readonly Shape[], report: Report): void {
@@ -323,6 +343,7 @@ export async function examine(one: Drawing): Promise<Complaint[]> {
     );
   }
   checkPlace(one, shapes, report);
+  checkHidden(one, shapes, report);
   checkPixels(shapes, report);
   checkGaps(shapes, report);
   if (!isLinesOnly(one.shapes)) checkRoles(one.shapes, report);
