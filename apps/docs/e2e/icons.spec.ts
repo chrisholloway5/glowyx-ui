@@ -257,8 +257,12 @@ test("the Back button closes an icon and keeps what was typed and chosen", async
 
 test("from an open icon there is a way to the next one", async ({ page }) => {
   await open(page, `${PAGE}?q=calendar`);
-  const names = await page.locator("[data-icon]").allTextContents();
-  const [first = "", second = ""] = names;
+  const [first = "", second = ""] = await page.locator("[data-icon]").allTextContents();
+  // The last one comes into the page only when somebody goes there.
+  await words(page).press("ArrowDown");
+  await page.keyboard.press("Control+End");
+  const last = (await page.locator("[data-icon]:focus").textContent()) ?? "";
+  await page.keyboard.press("Control+Home");
   await icon(page, first).click();
   const sheet = page.getByRole("dialog");
   await sheet.getByRole("button", { name: `Next: ${second}` }).click();
@@ -267,7 +271,7 @@ test("from an open icon there is a way to the next one", async ({ page }) => {
   await expect(sheet).toHaveAccessibleName(first);
   // Round to the last one.
   await page.keyboard.press("ArrowLeft");
-  await expect(sheet).toHaveAccessibleName(names.at(-1) ?? "");
+  await expect(sheet).toHaveAccessibleName(last);
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-icon]").last()).toBeFocused();
 });
