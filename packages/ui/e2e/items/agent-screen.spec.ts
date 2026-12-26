@@ -55,6 +55,12 @@ test("has the pointer's tip on its pixel at any scale, also from right to left",
   }
 });
 
+test("has a width in a box that shrinks to fit", async ({ page }) => {
+  await render(page);
+  const box = await page.getByRole("group", { name: "In a box that shrinks to fit" }).boundingBox();
+  expect(box?.width).toBeGreaterThan(250);
+});
+
 test("takes keys, presses and the wheel once control has come, and gives them back", async ({
   page,
 }) => {

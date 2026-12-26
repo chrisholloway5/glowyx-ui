@@ -48,6 +48,9 @@ function App() {
       <div data-testid="rtl" dir="rtl" style={{ maxWidth: 700 }}>
         <AgentScreen width={1000} height={500} src={picture("red")} pointer={{ x: 250, y: 400 }} />
       </div>
+      <div data-testid="shrinks" style={{ width: "fit-content" }}>
+        <AgentScreen src={picture("red")} label="In a box that shrinks to fit" />
+      </div>
       <Dialog>
         <DialogTrigger
           render={<AgentScreen variant="thumbnail" src={picture("red")} alt="Small one" />}

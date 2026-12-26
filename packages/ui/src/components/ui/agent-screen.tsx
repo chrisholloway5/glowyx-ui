@@ -557,7 +557,11 @@ export const AgentScreen = forwardRef<HTMLElement, AgentScreenProps>(function Ag
             "block max-w-full cursor-pointer rounded-lg border-0 bg-transparent p-0 text-start",
             thumbnailWidths[size],
           ]
-        : "@container/agent-screen flex w-full flex-col rounded-xl",
+        : [
+            "@container/agent-screen flex w-full flex-col rounded-xl",
+            // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
+            "[contain-intrinsic-inline-size:min(20rem,65vw)]",
+          ],
       variant === "framed" && "border border-border bg-card text-card-foreground shadow-sm",
       variant === "plain" && "gap-2",
       variant === "framed" &&
