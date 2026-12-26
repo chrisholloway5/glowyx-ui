@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
+import { familyOf } from "./draft.ts";
 import type { RawBox } from "./page/read.ts";
 import { type Drawn, layersOf, SmallPage } from "./small-page.ts";
 
@@ -14,6 +15,18 @@ const only = (kit: KitFrame) => {
   expect(kit.children).toHaveLength(1);
   return kit.children[0];
 };
+
+it.each([
+  ["Inter", "sans"],
+  ['"Source Serif 4"', "serif"],
+  ['"JetBrains Mono", monospace', "mono"],
+  ['Charter, "Bitstream Charter", Cambria, serif', "serif"],
+  ['Monaco, "Lucida Console", monospace', "mono"],
+  ['"Gill Sans", Candara, sans-serif', "sans"],
+  ['"Microsoft Sans Serif"', "sans"],
+])("%s is a %s font", (css, kind) => {
+  expect(familyOf(css)).toBe(kind);
+});
 
 describe("the marks round a quotation", () => {
   const quoted = async (look: Drawn["look"] = {}) => {

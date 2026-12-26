@@ -146,10 +146,12 @@ function sideOf({ box, ink, lines, align }: TextDraft, [x, , width]: Rect) {
   return Math.abs(left - right) < 1.2 ? "CENTER" : undefined;
 }
 
-const familyOf = (css: string): KitRun["family"] => {
-  const first = css.split(",")[0]?.trim().toLowerCase() ?? "";
-  if (/mono|consolas|menlo|courier/.test(first)) return "mono";
-  return /serif/.test(first) && !/sans/.test(first) ? "serif" : "sans";
+/** The kind of a font: by its own name, or by the kind that its list ends with, as in `Cambria, serif`. */
+export const familyOf = (css: string): KitRun["family"] => {
+  const names = css.split(",").map((name) => name.trim().toLowerCase());
+  const [first = "", last = first] = [names[0], names.at(-1)];
+  if (/mono|consolas|menlo|courier/.test(first) || last === "monospace") return "mono";
+  return (/serif/.test(first) && !/sans/.test(first)) || last === "serif" ? "serif" : "sans";
 };
 
 /** The boxes of an element that a line breaks in. Where a part of a line reads by itself, it has a box of its own there. */
