@@ -95,6 +95,7 @@ Nobody draws it by hand. `npm run figma:kit` opens the table of variants of ever
 - **The plugin** (`apps/figma/src/`) makes variables, styles, icons and component sets. It marks what it makes, so a second run changes the same layers and leaves a designer's own alone. It has no access to the network.
 - **A stand-in for Figma** (`scripts/figma/stand-in/`) refuses what Figma refuses, such as text in a font that isn't loaded. The tests run the plugin in it, and `npm run figma:check` draws a picture of what the plugin made and lays it beside one of the real component, by day and by night.
 - What Figma can't show, such as a canvas or a video, is left out, and the script says why.
+- **The size** is kept in `scripts/figma/gather.ts`, since a file in Figma has 2 GB of memory: a set has at most 600 layers. On Figma's free plan each set is there twice, by day and by night, and has at most 150. Where a set has fewer combinations of its variants for that, its description says so.
 
 It isn't a part of the npm package. [Figma kit](https://glowyx-ui.com/docs/figma-kit/) is the page for designers.
 
