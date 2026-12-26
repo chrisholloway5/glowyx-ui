@@ -153,7 +153,7 @@ function CustomersAt({
             <div className="sticky top-0 z-10 flex gap-2 border-border border-b bg-background px-4 py-3 lg:ps-6">
               <SearchField
                 aria-label="Search customers"
-                placeholder="Name, town, contact"
+                placeholder="Name or town"
                 size="sm"
                 value={text}
                 onValueChange={(value) => set({ q: value })}
