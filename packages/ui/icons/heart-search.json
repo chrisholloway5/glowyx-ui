@@ -1,0 +1,14 @@
+{
+  "id": "heart-search",
+  "title": "Heart search",
+  "category": "favorites",
+  "tags": [
+    "find like",
+    "look for like",
+    "browse like",
+    "like lookup",
+    "find love",
+    "look for love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-search" }]
+}

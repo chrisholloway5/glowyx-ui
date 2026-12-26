@@ -1,0 +1,7 @@
+{
+  "id": "heart-question",
+  "title": "Heart with question mark",
+  "category": "favorites",
+  "tags": ["like help", "unknown like", "like missing", "which like", "love help", "unknown love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-question" }]
+}

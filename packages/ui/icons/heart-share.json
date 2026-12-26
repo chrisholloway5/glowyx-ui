@@ -1,0 +1,7 @@
+{
+  "id": "heart-share",
+  "title": "Heart with arrow out",
+  "category": "favorites",
+  "tags": ["share like", "open like", "export like", "external like", "share love", "open love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-arrow-out" }]
+}

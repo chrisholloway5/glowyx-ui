@@ -1,0 +1,7 @@
+{
+  "id": "heart-dollar",
+  "title": "Heart with dollar sign",
+  "category": "favorites",
+  "tags": ["like price", "like cost", "paid like", "like payment", "love price", "love cost"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-dollar" }]
+}

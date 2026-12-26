@@ -1,0 +1,14 @@
+{
+  "id": "heart-cog",
+  "title": "Heart settings",
+  "category": "favorites",
+  "tags": [
+    "like settings",
+    "configure like",
+    "manage like",
+    "like options",
+    "love settings",
+    "configure love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-gear" }]
+}

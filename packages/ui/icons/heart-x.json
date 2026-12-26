@@ -1,0 +1,7 @@
+{
+  "id": "heart-x",
+  "title": "Heart with cross",
+  "category": "favorites",
+  "tags": ["delete like", "cancel like", "like failed", "close like", "delete love", "cancel love"],
+  "shapes": [{ "part": "heart" }, { "part": "badge-cross" }]
+}

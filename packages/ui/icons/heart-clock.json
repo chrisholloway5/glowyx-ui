@@ -1,0 +1,14 @@
+{
+  "id": "heart-clock",
+  "title": "Heart with clock",
+  "category": "favorites",
+  "tags": [
+    "like history",
+    "recent like",
+    "scheduled like",
+    "like time",
+    "love history",
+    "recent love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-clock" }]
+}
