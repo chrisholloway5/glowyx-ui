@@ -14,7 +14,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadLibrary } from "../items/library.ts";
 import { readModule } from "../items/modules.ts";
 import { past } from "./past.ts";
-import { changesSince, isOfTheSite, isWords, SHARED, touched } from "./touched.ts";
+import { changesSince, isOfTheSite, isOwn, isWords, SHARED, touched } from "./touched.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const files = execFileSync("git", ["ls-files", "-z"], {
@@ -77,6 +77,15 @@ describe("what a pull request touches", () => {
       because: [path],
     });
   });
+
+  // The tests' helpers stand beside the pieces' own files, and one may have the name of a piece some day.
+  it.each([
+    "packages/ui/e2e/items/card.ts",
+    "packages/ui/test/card.ts",
+    "packages/ui/src/themes/card.css",
+  ])("doesn't take %s for a piece's own file, whatever its name", (path) =>
+    expect(isOwn(path)).toBe(false),
+  );
 
   it("is everything when nobody knows", () => {
     expect(touched([], library)).toMatchObject(all);
