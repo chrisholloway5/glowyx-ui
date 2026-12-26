@@ -16,6 +16,7 @@ import {
 } from "glowyx-ui";
 import { PencilLineIcon, PlusIcon } from "lucide-react";
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from "react";
+import { heard, type Refused } from "./bulk-change-answer";
 import { type Entry, isReady, planOf } from "./bulk-change-apply";
 import {
   type BulkField,
@@ -64,17 +65,20 @@ export interface BulkChangeProps
   records?: readonly BulkRecord[];
   /** What can be changed. */
   fields?: readonly BulkField[];
-  /** Changes the records. Rejects when nothing at all went through. */
+  /**
+   * Changes the records. When nothing at all went through it rejects, or answers with
+   * `{ ok: false, message }`.
+   */
   onChange?: (
     ids: readonly string[],
     changes: readonly Change[],
     options: BulkOptions,
-  ) => Promise<BulkAnswer>;
+  ) => Promise<BulkAnswer | Refused>;
   /**
    * Puts the old values back where the new ones still stand, and answers with the ids of those records.
-   * `null` takes Undo away.
+   * Without it there is no Undo.
    */
-  onUndo?: ((done: readonly Done[]) => Promise<readonly string[]>) | null;
+  onUndo?: ((done: readonly Done[]) => Promise<readonly string[] | Refused>) | null;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   labels?: Partial<typeof ourLabels>;
@@ -86,8 +90,8 @@ interface Row extends Change {
 }
 
 type Phase =
-  | { is: "choosing"; note?: string; wrong?: boolean }
-  | { is: "running"; done: number; of: number }
+  | { is: "choosing"; note?: string | null; wrong?: boolean }
+  | { is: "running"; done: number; entries: readonly Entry[]; isStopping?: boolean }
   | { is: "finished"; outcome: Outcome; busy?: boolean };
 
 const empty: Change = { field: "", verb: "set", value: null };
@@ -98,8 +102,8 @@ export function BulkChange({
   summary = text.summary,
   records = ourRecords,
   fields = ourFields,
-  onChange = sampleChange,
-  onUndo = sampleUndo,
+  onChange: givenChange,
+  onUndo: givenUndo,
   open: givenOpen,
   onOpenChange,
   labels: ownLabels,
@@ -108,16 +112,29 @@ export function BulkChange({
   ...props
 }: BulkChangeProps) {
   const labels = { ...ourLabels, ...ownLabels };
+  const isSample = givenChange === undefined;
+  const onChange = givenChange ?? sampleChange;
+  // An Undo that only pretends has no place beside a change that was made.
+  const onUndo = givenUndo ?? (isSample && givenUndo !== null ? sampleUndo : null);
   const [ownOpen, setOwnOpen] = useState(false);
   const open = givenOpen ?? ownOpen;
   /** The records as they were when the dialog opened: what is ticked meanwhile isn't meant. */
   const [taken, setTaken] = useState(records);
-  const [rows, setRows] = useState<readonly Row[]>([{ ...empty, key: 0 }]);
+  const [given, setRows] = useState<readonly Row[]>([{ ...empty, key: 0 }]);
+  // A field that is gone meanwhile isn't changed either: its row asks for another one.
+  const rows = given.map((row) =>
+    fields.some(({ id }) => id === row.field) ? row : { ...empty, key: row.key },
+  );
   const [phase, setPhase] = useState<Phase>({ is: "choosing" });
+  const isRunning = phase.is === "running";
+  const isUnderWay = isRunning || (phase.is === "finished" && phase.busy === true);
   const [wasOpen, setWasOpen] = useState(open);
+  const [closedAt, setClosedAt] = useState<Phase | null>(null);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) {
+    if (!open) setClosedAt(phase);
+    // The page can close it while it runs. What has come of it since is still to be seen.
+    else if (!isUnderWay && (closedAt === null || phase === closedAt)) {
       setTaken(records);
       setRows([{ ...empty, key: 0 }]);
       setPhase({ is: "choosing" });
@@ -148,23 +165,26 @@ export function BulkChange({
 
   const plan = planOf(taken, rows);
   const { changed } = plan;
+  // On a second try only those are on their way that weren't changed by the first.
+  const seen = phase.is === "running" ? { ...plan, changed: [...phase.entries] } : plan;
   const ready = rows.filter(isReady);
   const changedFields = fields.filter(({ id }) => ready.some(({ field }) => field === id));
   /** Tags can be added and others removed in one go. Any other field has one value to get. */
   const freeFor = (row: Row) =>
     fields.filter(
-      ({ id, kind }) => kind === "tags" || !rows.some((one) => one !== row && one.field === id),
+      ({ id, kind }) =>
+        kind === "tags" || !rows.some((one) => one.key !== row.key && one.field === id),
     );
 
   function change(next: boolean, details?: { cancel: () => void }) {
     // Whoever closes it while it runs could think that it had stopped.
-    if (!next && phase.is === "running") return details?.cancel();
+    if (!next && isUnderWay) return details?.cancel();
     setOwnOpen(next);
     onOpenChange?.(next);
   }
 
   function setRow(row: Row, next: Change) {
-    setRows(rows.map((one) => (one === row ? { ...next, key: row.key } : one)));
+    setRows(rows.map((one) => (one.key === row.key ? { ...next, key: row.key } : one)));
     setPhase({ is: "choosing" });
   }
 
@@ -173,39 +193,45 @@ export function BulkChange({
     const { signal } = control;
     stop.current = control;
     wants.current = "main";
-    setPhase({ is: "running", done: 0, of: entries.length });
-    try {
-      const { done, failed } = await onChange(
-        entries.map(({ record }) => record.id),
-        ready.map(({ field, verb, value }) => ({ field, verb, value })),
-        {
-          signal,
-          // One that comes late would open again what is finished.
-          onProgress: (done) =>
-            stop.current === control && setPhase({ is: "running", done, of: entries.length }),
-        },
-      );
-      stop.current = null;
-      const reasons = new Map(failed.map(({ id, reason }) => [id, reason]));
-      const isDone = new Set(done);
-      wants.current = "heading";
-      setPhase({
-        is: "finished",
-        outcome: {
-          done: [...(last?.done ?? []), ...entries.filter(({ record }) => isDone.has(record.id))],
-          failed: entries.flatMap((entry) => {
-            const reason = reasons.get(entry.record.id);
-            return reason === undefined ? [] : [{ entry, reason }];
-          }),
-          left: entries.filter(({ record: { id } }) => !isDone.has(id) && !reasons.has(id)),
-        },
-      });
-    } catch (reason) {
-      stop.current = null;
-      const note = (reason instanceof Error && reason.message) || labels.failed;
-      wants.current = last ? "heading" : "main";
+    setPhase({ is: "running", done: 0, entries });
+    const result = await heard(
+      () =>
+        onChange(
+          entries.map(({ record }) => record.id),
+          ready.map(({ field, verb, value }) => ({ field, verb, value })),
+          {
+            signal,
+            // One that comes late would open again what is finished.
+            onProgress: (done) => {
+              if (stop.current !== control) return;
+              setPhase((now) => (now.is === "running" ? { ...now, done } : now));
+            },
+          },
+        ),
+      labels.failed,
+    );
+    stop.current = null;
+    wants.current = result.ok || last ? "heading" : "main";
+    if (!result.ok) {
+      const { note } = result;
       setPhase(last ? { is: "finished", outcome: { ...last, note } } : { is: "choosing", note });
+      return;
     }
+    const reasons = new Map(result.answer.failed.map(({ id, reason }) => [id, reason]));
+    // One that is in both lists isn't changed as it should be, and counts once.
+    const isDone = new Set(result.answer.done.filter((id) => !reasons.has(id)));
+    setPhase({
+      is: "finished",
+      outcome: {
+        done: [...(last?.done ?? []), ...entries.filter(({ record }) => isDone.has(record.id))],
+        failed: entries.flatMap((entry) => {
+          const reason = reasons.get(entry.record.id);
+          return reason === undefined ? [] : [{ entry, reason }];
+        }),
+        left: entries.filter(({ record: { id } }) => !isDone.has(id) && !reasons.has(id)),
+        isStopped: signal.aborted,
+      },
+    });
   }
 
   function submit() {
@@ -219,22 +245,25 @@ export function BulkChange({
 
   async function undo(outcome: Outcome) {
     if (!onUndo) return;
-    setPhase({ is: "finished", outcome, busy: true });
-    try {
-      const { done } = outcome;
-      const back = await onUndo(
-        done.map(({ record, after }) => ({ id: record.id, before: record.values, after })),
-      );
-      wants.current = "heading";
-      const undone = { back: back.length, later: done.length - back.length };
-      setPhase({ is: "finished", outcome: { ...outcome, undone } });
-    } catch {
-      setPhase({ is: "finished", outcome: { ...outcome, note: labels.undoFailed } });
+    setPhase({ is: "finished", outcome: { ...outcome, note: null }, busy: true });
+    const { done } = outcome;
+    const result = await heard(
+      () =>
+        onUndo(done.map(({ record, after }) => ({ id: record.id, before: record.values, after }))),
+      labels.undoFailed,
+    );
+    if (!result.ok) {
+      setPhase({ is: "finished", outcome: { ...outcome, note: result.note } });
+      return;
     }
+    wants.current = "heading";
+    const ids = new Set(result.answer);
+    const back = done.filter(({ record }) => ids.has(record.id)).length;
+    const undone = { back, later: done.length - back };
+    setPhase({ is: "finished", outcome: { ...outcome, note: null, undone } });
   }
 
   const isFinished = phase.is === "finished";
-  const isRunning = phase.is === "running";
   const canAdd = freeFor({ ...empty, key: -1 }).length > 0 && rows.length < fields.length + 1;
 
   return (
@@ -272,7 +301,7 @@ export function BulkChange({
               heading={heading}
               labels={labels}
               locale={locale}
-              sampleNote={onChange === sampleChange ? sampleNote : null}
+              sampleNote={isSample ? sampleNote : null}
             />
           ) : (
             <>
@@ -293,7 +322,7 @@ export function BulkChange({
                               ? null
                               : () => {
                                   wants.current = "last";
-                                  setRows(rows.filter((one) => one !== row));
+                                  setRows(rows.filter((one) => one.key !== row.key));
                                   setPhase({ is: "choosing" });
                                 }
                           }
@@ -327,7 +356,7 @@ export function BulkChange({
                       </Button>
                     )}
                   </fieldset>
-                  <ChangeLook plan={plan} fields={changedFields} labels={labels} locale={locale} />
+                  <ChangeLook plan={seen} fields={changedFields} labels={labels} locale={locale} />
                 </div>
               </ResponsiveDialogBody>
               <ResponsiveDialogFooter className="flex-row flex-wrap items-center max-sm:[&>button]:flex-1">
@@ -335,14 +364,24 @@ export function BulkChange({
                   <>
                     <Progress
                       value={phase.done}
-                      max={phase.of}
+                      max={phase.entries.length}
                       locale={locale}
                       className="min-w-40 flex-1"
                     >
                       <ProgressLabel>{labels.running}</ProgressLabel>
                       <ProgressValue />
                     </Progress>
-                    <Button ref={main} variant="outline" onClick={() => stop.current?.abort()}>
+                    <Button
+                      ref={main}
+                      variant="outline"
+                      loading={phase.isStopping ?? false}
+                      onClick={(event) => {
+                        // It stands where Change stood: the second press of a double click isn't meant.
+                        if (event.detail > 1) return;
+                        stop.current?.abort();
+                        setPhase({ ...phase, isStopping: true });
+                      }}
+                    >
                       {labels.stop}
                     </Button>
                   </>

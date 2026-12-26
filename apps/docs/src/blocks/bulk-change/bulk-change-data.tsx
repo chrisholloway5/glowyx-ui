@@ -176,19 +176,24 @@ export const labels = {
   submit: "Change",
   running: "Changing",
   stop: "Stop",
-  failed: "The change didn't go through. Try again.",
+  /** Where nobody has said why. Without an answer nobody knows how far it came. */
+  failed: "It broke off, and some may be changed already. Try again.",
   // Afterwards
   done: (count: number, written: string) => `${articles(count, written)} changed`,
   partly: (count: string, all: string) => `${count} of ${all} articles changed`,
   noneDone: "No article was changed",
   stopped: (count: number, written: string) =>
     `You stopped it. ${articles(count, written)} ${count === 1 ? "is" : "are"} as before.`,
+  /** Your server has said nothing of them, though nobody has pressed Stop. */
+  notReached: (count: number, written: string) =>
+    `${articles(count, written)} ${count === 1 ? "was" : "were"} not reached.`,
   notDone: (count: number, written: string) => `${articles(count, written)} could not be changed`,
   retry: (count: string) => `Try the ${count} again`,
   goOn: (count: string) => `Go on with the ${count}`,
   undo: "Undo",
-  undone: (count: number, written: string) => `${articles(count, written)} as before again`,
+  undone: (count: number, written: string) =>
+    count === 0 ? "No article was put back" : `${articles(count, written)} as before again`,
   later: (count: number, written: string) =>
     `${articles(count, written)} changed by somebody else since, and left alone.`,
-  undoFailed: "The old values could not be put back. Try again.",
+  undoFailed: "The old values may not be back yet. Try again.",
 };

@@ -16,12 +16,14 @@ export interface Outcome {
   done: readonly Entry[];
   /** Those that your server has refused, with why. */
   failed: readonly { entry: Entry; reason: string }[];
-  /** Those that weren't reached before Stop. */
+  /** Those that weren't reached. */
   left: readonly Entry[];
+  /** Whether that is because somebody has pressed Stop. */
+  isStopped: boolean;
   /** After Undo: how many have their old values again, and how many were left alone. */
   undone?: { back: number; later: number };
   /** What went wrong with the last thing that was tried here. */
-  note?: string;
+  note?: string | null;
 }
 
 export interface ChangeDoneProps {
@@ -41,10 +43,11 @@ export interface ChangeDoneProps {
 /** What has become of it: how many are changed, which aren't and why, and the ways on from here. */
 export function ChangeDone(props: ChangeDoneProps) {
   const { outcome, busy, onRest, onUndo, onClose, heading, labels, locale, sampleNote } = props;
-  const { done, failed, left, undone, note } = outcome;
+  const { done, failed, left, isStopped, undone, note } = outcome;
   const written = (count: number) => new Intl.NumberFormat(locale).format(count);
   const rest = failed.length + left.length;
   const isWhole = rest === 0;
+  const ofLeft = isStopped ? labels.stopped : labels.notReached;
 
   return (
     <>
@@ -67,7 +70,7 @@ export function ChangeDone(props: ChangeDoneProps) {
           </ResultTitle>
           <ResultDescription>
             {undone && undone.later > 0 && labels.later(undone.later, written(undone.later))}
-            {!undone && left.length > 0 && labels.stopped(left.length, written(left.length))}
+            {!undone && left.length > 0 && ofLeft(left.length, written(left.length))}
             {sampleNote && ` ${sampleNote}`}
           </ResultDescription>
         </Result>

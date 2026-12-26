@@ -24,14 +24,15 @@ export default {
       text: "A record with `locked` is listed with its reason and left as it is.",
     },
     {
-      text: "`onChange` gets the ids and the changes. Send them in parts, tell `onProgress` how many are done, and begin no further part once `signal` is aborted. Answer with those that are changed and those that were refused. They can be tried again alone.",
+      text: "`onChange` gets the ids and the changes. Send them in parts, tell `onProgress` how many are done, and begin no further part once `signal` is aborted. Answer with those that are changed and those that were refused. They can be tried again alone, and so can those that you name in neither list. When nothing went through, reject with an Error or answer `{ ok: false, message }`.",
       code: `async function change(ids, changes, { signal, onProgress }) {
   const done = [];
   const failed = [];
   for (let at = 0; at < ids.length && !signal.aborted; at += 50) {
     const body = JSON.stringify({ ids: ids.slice(at, at + 50), changes });
-    const answer = await fetch("/api/articles/change", { method: "POST", body });
-    if (!answer.ok) break;
+    const answer = await fetch("/api/articles/change", { method: "POST", body }).catch(() => null);
+    // What is done so far is changed, whatever becomes of the rest.
+    if (!answer?.ok) break;
     const part = await answer.json();
     done.push(...part.done);
     failed.push(...part.failed);
@@ -41,7 +42,7 @@ export default {
 }`,
     },
     {
-      text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so that what a colleague has changed since stays. `null` takes Undo away.",
+      text: "`onUndo` gets the values before and after. `undoTo` in `bulk-change-apply.ts` runs on your server too: it puts the old value back only where the new one still stands, so that what a colleague has changed since stays. The values before are those that the dialog was opened with: if your server keeps what it overwrites, let it put that back. Without `onUndo` there is no Undo.",
     },
   ],
   keyboard: [

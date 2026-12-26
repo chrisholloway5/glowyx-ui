@@ -10,13 +10,14 @@ export function verbsOf({ kind, clearable }: BulkField): Verb[] {
 export const isReady = ({ field, verb, value }: Change) =>
   field !== "" && (verb === "clear" || (value !== null && value.length > 0));
 
+/** An empty text is nothing, as `null` is. */
 const listOf = (value: Value | undefined): readonly string[] =>
-  typeof value === "string" ? [value] : (value ?? []);
+  typeof value === "string" ? (value ? [value] : []) : (value ?? []);
 
 /** Whether two values are the same to a reader. The order of tags says nothing. */
 export function isSame(a: Value | undefined, b: Value | undefined): boolean {
-  const [one, other] = [listOf(a), listOf(b)];
-  return one.length === other.length && one.every((entry) => other.includes(entry));
+  const [one, other] = [new Set(listOf(a)), new Set(listOf(b))];
+  return one.size === other.size && [...one].every((entry) => other.has(entry));
 }
 
 /** A record's values after the changes. Those of the other fields are the ones it had. */

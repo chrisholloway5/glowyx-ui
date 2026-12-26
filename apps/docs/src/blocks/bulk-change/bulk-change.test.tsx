@@ -68,6 +68,16 @@ describe("planOf", () => {
     expect(isSame(["a", "b"], ["b", "a"])).toBe(true);
     expect(isSame([], null)).toBe(true);
   });
+
+  it("counts no record that looks the same afterwards", () => {
+    // Twice the same tag, or an empty text for nothing, as some servers send it.
+    expect(isSame(["a", "a"], ["a", "b"])).toBe(false);
+    expect(isSame(["a", "a"], ["a"])).toBe(true);
+    const some = [{ id: "1", name: "Kite", values: { maker: "", tags: ["New", "New"] } }];
+    expect(planOf(some, [change("maker", "clear")]).changed).toEqual([]);
+    expect(planOf(some, [change("tags", "add", ["New"])]).changed).toEqual([]);
+    expect(countsOf(some, "maker")).toEqual([[null, 1]]);
+  });
 });
 
 describe("undoTo", () => {
@@ -231,6 +241,118 @@ describe("BulkChange", () => {
         ),
     );
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("takes a no that is returned for one, and says why", async () => {
+    const onChange = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, message: "You may not change these." })
+      .mockResolvedValueOnce({ ok: false, canceled: true })
+      .mockResolvedValueOnce({ done: ["1", "3"], failed: [] });
+    const onUndo = vi.fn(async () => ({ ok: false as const, message: "It is too late for that." }));
+    await reduced({ onChange, onUndo });
+    await press(labels.submit);
+    expect(screen.getByText("You may not change these.")).toBeTruthy();
+    // Called off at the question who is there: there is nothing to say.
+    await press(labels.submit);
+    expect(screen.queryByText("You may not change these.")).toBeNull();
+    expect(screen.queryByText(labels.failed)).toBeNull();
+    expect(screen.getByText("Changes 2 of 4")).toBeTruthy();
+    await press(labels.submit);
+    expect(screen.getByText("2 articles changed")).toBeTruthy();
+    await press(labels.undo);
+    expect(screen.getByText("2 articles changed")).toBeTruthy();
+    expect(screen.getByText("It is too late for that.")).toBeTruthy();
+  });
+
+  it("shows no words of the browser's, and doesn't claim that nothing was changed", async () => {
+    await reduced({ onChange: () => Promise.reject(new TypeError("Failed to fetch")) });
+    await press(labels.submit);
+    expect(screen.queryByText("Failed to fetch")).toBeNull();
+    expect(screen.getByText(labels.failed)).toBeTruthy();
+  });
+
+  it("says that somebody has stopped it only when somebody has", async () => {
+    await reduced({ onChange: async () => ({ done: ["1"], failed: [] }) });
+    await press(labels.submit);
+    const { textContent } = screen.getByRole("dialog");
+    expect(textContent).toContain(labels.notReached(1, "1"));
+    expect(textContent).not.toContain("You stopped it");
+  });
+
+  it("offers no Undo that only pretends beside a change that was made", async () => {
+    await reduced({ onChange: async (ids) => ({ done: ids, failed: [] }) });
+    await press(labels.submit);
+    expect(screen.getByText("2 articles changed")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: labels.undo })).toBeNull();
+  });
+
+  it("counts one that is in both lists once, among those that failed", async () => {
+    const failed = [{ id: "3", reason: "Half of it was refused." }];
+    await reduced({ onChange: async () => ({ done: ["1", "3"], failed }) });
+    await press(labels.submit);
+    expect(screen.getByText("1 of 2 articles changed")).toBeTruthy();
+  });
+
+  it("shows on a second try only those that are tried again", async () => {
+    const onChange = vi
+      .fn()
+      .mockResolvedValueOnce({ done: ["1"], failed: [{ id: "3", reason: "Open elsewhere." }] })
+      .mockReturnValueOnce(new Promise(() => {}));
+    await reduced({ onChange });
+    await press(labels.submit);
+    await press("Try the 1 again");
+    const rows = within(look()).getAllByRole("row").slice(1);
+    expect(rows.map((row) => row.textContent)).toEqual(["DrumFull rateReduced rate"]);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuemax")).toBe("1");
+  });
+
+  it("takes no second press of a double click for Stop, and shows that Stop was pressed", async () => {
+    let signal: AbortSignal | undefined;
+    await reduced({
+      onChange: (_ids, _changes, options) => {
+        signal = options.signal;
+        return new Promise(() => {});
+      },
+    });
+    await press(labels.submit);
+    const stop = screen.getByRole("button", { name: labels.stop });
+    await act(async () => void fireEvent.click(stop, { detail: 2 }));
+    expect(signal?.aborted).toBe(false);
+    await act(async () => void fireEvent.click(stop, { detail: 1 }));
+    expect(signal?.aborted).toBe(true);
+    expect(stop.getAttribute("aria-busy")).toBe("true");
+  });
+
+  it("shows what has come of it when the page has closed it meanwhile", async () => {
+    let finish: (answer: BulkAnswer) => void = () => {};
+    const onChange = vi.fn(() => new Promise<BulkAnswer>((done) => (finish = done)));
+    const page = (open: boolean) => <BulkChange records={four} onChange={onChange} open={open} />;
+    const { rerender } = render(page(true));
+    await pick(labels.field, "Tax class");
+    await pick(labels.value, "Reduced rate");
+    await press(labels.submit);
+    rerender(page(false));
+    rerender(page(true));
+    expect(screen.getByRole("progressbar")).toBeTruthy();
+    rerender(page(false));
+    await act(async () => finish({ done: ["1", "3"], failed: [] }));
+    rerender(page(true));
+    expect(screen.getByText("2 articles changed")).toBeTruthy();
+    rerender(page(false));
+    rerender(page(true));
+    expect(screen.getByRole("combobox", { name: labels.field })).toBeTruthy();
+  });
+
+  it("changes nothing in a field that is gone", async () => {
+    const page = (fields: data.BulkField[]) => <BulkChange records={four} fields={fields} />;
+    const { rerender } = render(page([field("tax"), field("group")]));
+    await press(labels.open);
+    await pick(labels.field, "Tax class");
+    await pick(labels.value, "Reduced rate");
+    expect(screen.getByText("Changes 2 of 4")).toBeTruthy();
+    rerender(page([field("group")]));
+    expect(screen.queryByText(/^Changes/)).toBeNull();
   });
 
   it("keeps the choices when nothing went through", async () => {
