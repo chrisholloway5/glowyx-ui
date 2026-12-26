@@ -146,10 +146,10 @@ const boxClasses = {
 
 const linkClasses = {
   base: [
-    "box-border inline-flex min-w-0 max-w-full cursor-pointer select-none items-center justify-center gap-2 rounded-[calc(var(--radius)*4)] border border-transparent py-2 text-center font-medium leading-tight no-underline wrap-anywhere",
+    "box-border inline-flex min-w-0 max-w-full cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center gap-2 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-transparent py-2 text-center font-medium leading-tight no-underline wrap-anywhere",
     // A thin line of the page's colour tells it from whatever lies under it.
     "ring-2 ring-background [print-color-adjust:exact]",
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
     "[&>svg]:size-4 [&>svg]:shrink-0",
   ].join(" "),
   // Never see-through, also under a pointer: the page is right behind it.
