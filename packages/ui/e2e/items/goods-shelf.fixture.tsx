@@ -22,8 +22,9 @@ const goods: [name: string, good: SampleGoodName, width: number, height: number]
 
 const shelf = (props: Pick<GoodsShelfProps, "aria-label" | "arrange">, among: typeof goods) => (
   <GoodsShelf sizes={among.map(([, , width, height]) => ({ width, height }))} {...props}>
-    {among.map(([name, good, width, height]) => (
-      <GoodsShelfItem key={name}>
+    {among.map(([name, good, width, height], at) => (
+      // biome-ignore lint/suspicious/noArrayIndexKey: the longest list has some of them twice.
+      <GoodsShelfItem key={at}>
         <GoodsShelfGood size={{ width, height }}>
           <SampleGood good={good} fit="stand" label="" />
         </GoodsShelfGood>
@@ -38,9 +39,12 @@ const shelf = (props: Pick<GoodsShelfProps, "aria-label" | "arrange">, among: ty
 createRoot(document.getElementById("root") as HTMLElement).render(
   <>
     {shelf({ "aria-label": "Goods" }, goods)}
-    {[2, 4, 5, 6, 7].map((count) => (
+    {[2, 4, 5, 6, 7, 10].map((count) => (
       <section key={count}>
-        {shelf({ "aria-label": `Spread ${count}`, arrange: "spread" }, goods.slice(0, count))}
+        {shelf(
+          { "aria-label": `Spread ${count}`, arrange: "spread" },
+          [...goods, ...goods].slice(0, count),
+        )}
       </section>
     ))}
   </>,

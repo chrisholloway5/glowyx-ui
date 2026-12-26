@@ -84,12 +84,18 @@ const tracks = (kind: "fill" | "fit", width: string) =>
   `repeat(auto-${kind},minmax(min(100%,${width}),1fr))`;
 
 /**
- * All on one board where they fit, else half of them or a third, so that no thing stands alone on the
- * last one: the width of a column is that of the first number of columns that has room.
+ * All on one board where they fit, else on two or more that are equally full: the width of a column is
+ * that of the first number of columns that has room. A number that would leave one thing alone on the
+ * last board is passed over for a smaller one that doesn't. Where none is left it has to be alone: seven
+ * things on three columns, or any odd number on two.
  */
 function spread(count: number): string {
-  const [last = 1, ...more] = [count, Math.ceil(count / 2), Math.ceil(count / 3)]
-    .filter((columns, at, all) => columns > 1 && all.indexOf(columns) === at)
+  const boards = Array.from({ length: Math.ceil(count / 2) }, (_, at) => at + 1);
+  const columns = [...new Set(boards.map((many) => Math.ceil(count / many)))];
+  const isWhole = (each: number) => count % each !== 1;
+  const leastWhole = Math.min(...columns.filter(isWhole));
+  const [last = 1, ...more] = columns
+    .filter((each) => each > 1 && (isWhole(each) || each < leastWhole))
     .reverse();
   // A little less than its share, or a browser that rounds up finds room for one less.
   const share = (columns: number) => `99.9%/${columns}`;

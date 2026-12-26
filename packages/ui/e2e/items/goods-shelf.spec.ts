@@ -47,18 +47,41 @@ test("boards run through, things stand on them, and their sizes hold at every wi
   }
 });
 
-test("a press anywhere on an item opens its link", async ({ page }) => {
+test("a press anywhere on an item opens its link", { tag: "@engines" }, async ({ page }) => {
   await openPage(page);
-  const thing = page.locator("[data-slot=goods-shelf-thing]").nth(1);
-  await thing.click();
-  await expect(page).toHaveURL(/#lamp$/);
+  const list = page.getByRole("list", { name: "Goods" });
+  // Two on a board, so that the next one lies below the tags of the first.
+  await page.setViewportSize({ width: 360, height: 900 });
+  for (const [at, address] of [
+    [1, "lamp"],
+    [2, "bicycle"],
+    [3, "mug"],
+  ] as const) {
+    const item = list.getByRole("listitem").nth(at);
+    await item.scrollIntoViewIfNeeded();
+    for (const part of ["good", "thing", "board", "tag", "pin"]) {
+      await page.evaluate(() => history.replaceState(null, "", "#none"));
+      const { x, y } = await item.evaluate((li, part) => {
+        const area = li.querySelector("[data-slot=goods-shelf-area]")?.getBoundingClientRect();
+        const box = li.querySelector(`[data-slot=goods-shelf-${part}]`)?.getBoundingClientRect();
+        if (!area || !box) throw new Error(`No ${part}`);
+        // The board is longer than the item, and above the thing there is nothing but the wall.
+        if (part === "board") return { x: area.left + 4, y: box.top + box.height / 2 };
+        if (part === "good") return { x: box.left + 4, y: box.top + 4 };
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      }, part);
+      // Not `click()` of the part: the link lies over all of them, and that is what is tried here.
+      await page.mouse.click(x, y);
+      await expect(page, `the ${part} of ${address}`).toHaveURL(new RegExp(`#${address}$`));
+    }
+  }
 });
 
-test("spread over whole boards, no thing stands alone on the last one", async ({ page }) => {
+test("spread over whole boards, a thing stands alone only where it has to", async ({ page }) => {
   await openPage(page);
   for (const width of [320, 500, 640, 768, 900, 1024, 1280, 1600]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const count of [2, 4, 5, 6, 7]) {
+    for (const count of [2, 4, 5, 6, 7, 10]) {
       const boards = await page.getByRole("list", { name: `Spread ${count}` }).evaluate((ul) => {
         const rows = new Map<number, number>();
         for (const board of ul.querySelectorAll("[data-slot=goods-shelf-board]")) {
@@ -67,9 +90,20 @@ test("spread over whole boards, no thing stands alone on the last one", async ({
         }
         return [...rows.values()];
       });
-      // With room for two columns and an odd number, one has to stand alone.
-      if (Math.max(...boards) > 2) expect(boards.at(-1), `${count} at ${width}`).toBeGreaterThan(1);
-      if (width >= 1280) expect(boards, `${count} at ${width}`).toHaveLength(count === 7 ? 2 : 1);
+      const columns = Math.max(...boards);
+      const others = Array.from({ length: columns - 1 }, (_, at) => at + 2);
+      const what = `${count} at ${width}: ${boards.join(" + ")}`;
+      expect(columns, what).toBeGreaterThan(1);
+      if (boards.length > 1 && others.some((each) => count % each !== 1))
+        expect(boards.at(-1), what).toBeGreaterThan(1);
+      const known = {
+        "7 at 640": "3 + 3 + 1",
+        "7 at 1280": "4 + 3",
+        "10 at 640": "2 + 2 + 2 + 2 + 2",
+      };
+      const planned = known[`${count} at ${width}` as keyof typeof known];
+      if (planned) expect(boards.join(" + "), what).toBe(planned);
+      if (width >= 1280 && count < 7) expect(boards, what).toHaveLength(1);
     }
   }
 });
