@@ -1,0 +1,37 @@
+{
+  "id": "road",
+  "title": "Road",
+  "category": "transport",
+  "names": ["road", "street"],
+  "shapes": [{ "part": "road" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "flag",
+    "search",
+    "snow",
+    "clock",
+    "drop",
+    "lock",
+    "camera"
+  ],
+  "own": {
+    "plus": { "category": "roads" },
+    "check": { "category": "roads" },
+    "x": { "category": "roads" },
+    "alert": { "category": "roads" },
+    "pin": { "category": "roads" },
+    "star": { "category": "roads" },
+    "flag": { "category": "roads" },
+    "search": { "category": "roads" },
+    "snow": { "category": "roads" },
+    "clock": { "category": "roads" },
+    "drop": { "category": "roads" },
+    "lock": { "category": "roads" },
+    "camera": { "category": "roads" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "road-check",
+  "title": "Road with check",
+  "category": "roads",
+  "tags": [
+    "road done",
+    "approved road",
+    "confirmed road",
+    "road complete",
+    "street done",
+    "approved street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-check" }]
+}
