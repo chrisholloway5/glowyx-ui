@@ -1780,6 +1780,10 @@
       "types": "./dist/components/charts/progress-ring.d.ts",
       "default": "./dist/components/charts/progress-ring.js"
     },
+    "./progress-sections": {
+      "types": "./dist/components/ui/progress-sections.d.ts",
+      "default": "./dist/components/ui/progress-sections.js"
+    },
     "./prompt-commands": {
       "types": "./dist/components/ui/prompt-commands.d.ts",
       "default": "./dist/components/ui/prompt-commands.js"
@@ -3135,6 +3139,10 @@
     "./waterfall-chart": {
       "types": "./dist/components/charts/waterfall-chart.d.ts",
       "default": "./dist/components/charts/waterfall-chart.js"
+    },
+    "./watermark": {
+      "types": "./dist/components/ui/watermark.d.ts",
+      "default": "./dist/components/ui/watermark.js"
     },
     "./waveform": {
       "types": "./dist/components/ui/waveform.d.ts",

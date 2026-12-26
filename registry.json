@@ -3467,6 +3467,18 @@
       ]
     },
     {
+      "name": "progress-sections",
+      "type": "registry:ui",
+      "title": "Progress Sections",
+      "description": "One whole in its parts: storage by kind, votes, or a sum with a goal.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/progress-sections.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pulse-loader",
       "type": "registry:ui",
       "title": "Pulse Loader",
@@ -3647,6 +3659,18 @@
         }
       ],
       "registryDependencies": ["toast"]
+    },
+    {
+      "name": "watermark",
+      "type": "registry:ui",
+      "title": "Watermark",
+      "description": "Repeats a word such as Draft or Confidential faintly over what it covers.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/watermark.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "adjacency-matrix",

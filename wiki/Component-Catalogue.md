@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->537 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->539 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -17,7 +17,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
-[Feedback](#feedback) (40) ·
+[Feedback](#feedback) (42) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (11) ·
 [Background effects](#background-effects) (7) ·
@@ -363,6 +363,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
 | [Process Steps](https://glowyx-ui.com/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |
 | [Progress](https://glowyx-ui.com/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
+| [Progress Sections](https://glowyx-ui.com/docs/components/progress-sections/) | One whole in its parts: storage by kind, votes, or a sum with a goal. |
 | [Pulse Loader](https://glowyx-ui.com/docs/components/pulse-loader/) | Rings of light that spread from a point while something is found or connected. |
 | [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/) | Leaves a sensitive page at once, for people who must not be seen reading it. |
 | [Result](https://glowyx-ui.com/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
@@ -378,6 +379,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Toast](https://glowyx-ui.com/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
 | [Toast Extras](https://glowyx-ui.com/docs/components/toast-extras/) | Progress, pictures, two buttons and time left for toasts. |
 | [Undo Toast](https://glowyx-ui.com/docs/components/undo-toast/) | Does the thing at once and gives a few seconds to take it back. |
+| [Watermark](https://glowyx-ui.com/docs/components/watermark/) | Repeats a word such as Draft or Confidential faintly over what it covers. |
 
 ## Charts
 
