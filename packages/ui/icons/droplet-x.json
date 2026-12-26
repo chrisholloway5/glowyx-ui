@@ -1,0 +1,17 @@
+{
+  "id": "droplet-x",
+  "title": "Drop with cross",
+  "category": "weather",
+  "tags": [
+    "delete water",
+    "cancel water",
+    "water failed",
+    "close water",
+    "delete liquid",
+    "cancel liquid"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

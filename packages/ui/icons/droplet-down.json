@@ -1,0 +1,17 @@
+{
+  "id": "droplet-down",
+  "title": "Drop with arrow down",
+  "category": "weather",
+  "tags": [
+    "download water",
+    "water down",
+    "save water",
+    "lower water",
+    "download liquid",
+    "liquid down"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
