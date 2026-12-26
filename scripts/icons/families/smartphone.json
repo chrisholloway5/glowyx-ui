@@ -23,7 +23,21 @@
     "user",
     "left",
     "shield",
-    "right"
+    "right",
+    "message",
+    "phone",
+    "bell",
+    "heart",
+    "star",
+    "dollar",
+    "down",
+    "up",
+    "clock",
+    "question",
+    "zap",
+    "sync",
+    "globe",
+    "key"
   ],
   "inside": [12, 12.75, 1.25]
 }

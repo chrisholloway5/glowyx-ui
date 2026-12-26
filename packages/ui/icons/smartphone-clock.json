@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-clock",
+  "title": "Smartphone with clock",
+  "category": "devices",
+  "tags": [
+    "mobile phone history",
+    "recent mobile phone",
+    "scheduled mobile phone",
+    "mobile phone time",
+    "cell phone history",
+    "recent cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}
