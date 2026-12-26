@@ -1,0 +1,7 @@
+{
+  "id": "month-february",
+  "title": "February",
+  "category": "time",
+  "tags": ["feb", "month 2", "calendar page", "winter"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["FEB", 12, 14.25] }]
+}
