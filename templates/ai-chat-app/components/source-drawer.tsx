@@ -14,6 +14,7 @@ import {
 import { fileHref } from "@/content/site";
 import type { Source } from "@/lib/types";
 import { usePaper } from "@/lib/use-paper";
+import { LinkButton } from "./link-button";
 import { PassageText } from "./passage-text";
 
 interface SourceDrawerProps {
@@ -50,9 +51,7 @@ export function SourceDrawer({ source, open, onClose }: SourceDrawerProps) {
         <DrawerFooter>
           <DrawerClose render={<Button variant="ghost" />}>Close</DrawerClose>
           {paper && file && (
-            <Button nativeButton={false} render={<a href={fileHref(file.id, file.at)} />}>
-              Open the whole file
-            </Button>
+            <LinkButton href={fileHref(file.id, file.at)}>Open the whole file</LinkButton>
           )}
         </DrawerFooter>
       </DrawerContent>

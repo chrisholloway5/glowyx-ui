@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   ConversationList,
   ConversationListGroup,
   ConversationListSearch,
@@ -26,6 +25,7 @@ import type { Head } from "@/lib/types";
 import { useFind } from "@/lib/use-find";
 import { Brand } from "./brand";
 import { ChatRow } from "./chat-row";
+import { LinkButton } from "./link-button";
 
 /** So many stand here. The others are on the page with all of them. */
 const LAST = 40;
@@ -54,10 +54,10 @@ export function AppSidebar() {
         >
           <Brand />
         </a>
-        <Button nativeButton={false} render={<a href={pages.start.href} />} className="w-full">
+        <LinkButton href={pages.start.href} className="w-full">
           <Plus aria-hidden="true" />
           {pages.start.title}
-        </Button>
+        </LinkButton>
       </SidebarHeader>
       <SidebarContent>
         {/* Which one is open stands in the address, and only a browser knows that. */}

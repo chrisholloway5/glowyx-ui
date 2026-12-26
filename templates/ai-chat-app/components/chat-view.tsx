@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
@@ -14,6 +13,7 @@ import { pages, site } from "@/content/site";
 import { useChat } from "@/lib/chats";
 import { paint } from "@/lib/paint";
 import { DeskBar } from "./desk-bar";
+import { LinkButton } from "./link-button";
 import { Talk } from "./talk";
 
 /** The conversation that the address names. */
@@ -37,12 +37,10 @@ export function ChatView() {
             browser, or somebody has deleted it.
           </EmptyStateDescription>
           <EmptyStateActions>
-            <Button nativeButton={false} render={<a href={pages.start.href} />}>
-              {pages.start.title}
-            </Button>
-            <Button variant="outline" nativeButton={false} render={<a href={pages.chats.href} />}>
+            <LinkButton href={pages.start.href}>{pages.start.title}</LinkButton>
+            <LinkButton variant="outline" href={pages.chats.href}>
               {pages.chats.title}
-            </Button>
+            </LinkButton>
           </EmptyStateActions>
         </EmptyState>
       </div>

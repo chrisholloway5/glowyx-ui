@@ -1,12 +1,13 @@
 "use client";
 
-import { Button, Skeleton, useDocumentTitle } from "glowyx-ui";
+import { Skeleton, useDocumentTitle } from "glowyx-ui";
 import { ArrowLeft, MessageCircleQuestion } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { pages, site } from "@/content/site";
 import { type Readable, usePaper } from "@/lib/use-paper";
 import { FileList } from "./file-list";
+import { LinkButton } from "./link-button";
 import { PassageText } from "./passage-text";
 import { SheetPage } from "./sheet-page";
 
@@ -44,10 +45,10 @@ export function AllFiles() {
 
 function BackToAll() {
   return (
-    <Button variant="outline" size="sm" nativeButton={false} render={<a href={pages.files.href} />}>
+    <LinkButton variant="outline" size="sm" href={pages.files.href}>
       <ArrowLeft aria-hidden="true" className="rtl:-scale-x-100" />
       All files
-    </Button>
+    </LinkButton>
   );
 }
 
@@ -78,14 +79,10 @@ function OneFile({ paper }: { paper: Readable }) {
       <div className="flex flex-wrap gap-2 print:hidden">
         <BackToAll />
         {isOwn && (
-          <Button
-            size="sm"
-            nativeButton={false}
-            render={<a href={`${pages.start.href}?file=${encodeURIComponent(id)}`} />}
-          >
+          <LinkButton size="sm" href={`${pages.start.href}?file=${encodeURIComponent(id)}`}>
             <MessageCircleQuestion aria-hidden="true" />
             Ask about this file
-          </Button>
+          </LinkButton>
         )}
       </div>
       {passages.length === 0 && <p className="mt-8">There is nothing in it.</p>}

@@ -29,11 +29,15 @@ export function DeskBar({ title, children, actions, size = "page" }: DeskBarProp
           level={1}
           className={
             isLine
-              ? "truncate text-nowrap font-extrabold text-lg"
+              ? "font-extrabold text-lg"
               : "wrap-break-word pt-0.5 font-extrabold text-[min(1.875rem,12vw)] leading-tight tracking-tight sm:text-4xl"
           }
         >
-          {title}
+          {isLine && typeof title === "string" ? (
+            <span className="block truncate">{title}</span>
+          ) : (
+            title
+          )}
         </Heading>
         {children}
       </div>

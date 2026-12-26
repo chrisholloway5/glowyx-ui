@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   ToolApproval,
   ToolApprovalActions,
   ToolApprovalDetail,
@@ -13,6 +12,7 @@ import { fileHref } from "@/content/site";
 import { settle } from "@/lib/chats";
 import { fileOf, keepFiles } from "@/lib/files";
 import type { Answer } from "@/lib/types";
+import { LinkButton } from "./link-button";
 
 interface LeaveToSaveProps {
   chat: string;
@@ -54,15 +54,9 @@ export function LeaveToSave({ chat, answer: { id, request, state } }: LeaveToSav
         <ToolApprovalActions />
       </ToolApproval>
       {file && (
-        <Button
-          size="sm"
-          variant="secondary"
-          nativeButton={false}
-          render={<a href={fileHref(file)} />}
-          className="mt-2"
-        >
+        <LinkButton size="sm" variant="secondary" href={fileHref(file)} className="mt-2">
           Open {name}
-        </Button>
+        </LinkButton>
       )}
     </div>
   );

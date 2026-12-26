@@ -119,6 +119,8 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
   const field = useRef<HTMLTextAreaElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [isNaming, setNaming] = useState(false);
+  /** The question that a key is leading to, by its place. */
+  const goal = useRef<number | null>(null);
 
   const at = Math.max(
     0,
@@ -129,13 +131,19 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
   const go = (question: string, how: { behavior?: "instant"; focus?: boolean } = {}) => {
     setClosed(false);
     window.history.replaceState(null, "", chatHref(id, question));
-    void scrollToMessage(question, { focus: true, ...how });
+    return scrollToMessage(question, { focus: true, ...how });
   };
   const step = (by: 1 | -1) => {
-    // Back leads first to the beginning of what is read, and from there to the one before.
-    const next = by < 0 && reading.isPast ? at : at + by;
+    // Another press on the way there counts on from where it leads. Back leads first to the beginning of what is
+    // read, and from there to the one before.
+    const from = goal.current ?? at;
+    const next = goal.current === null && by < 0 && reading.isPast ? at : from + by;
     const entry = entries[next];
-    if (entry) go(entry.id, { focus: false });
+    if (!entry) return;
+    goal.current = next;
+    void go(entry.id, { focus: false }).then(() => {
+      if (goal.current === next) goal.current = null;
+    });
   };
   const close = () => {
     setClosed(false);

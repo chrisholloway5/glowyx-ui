@@ -27,6 +27,7 @@ import { paint } from "@/lib/paint";
 import type { Head } from "@/lib/types";
 import { useFind } from "@/lib/use-find";
 import { ChatActions } from "./chat-actions";
+import { LinkButton } from "./link-button";
 
 /** So many places of one conversation are shown. The others are counted. */
 const PLACES = 3;
@@ -81,9 +82,7 @@ function None() {
       <EmptyStateTitle>No conversations yet</EmptyStateTitle>
       <EmptyStateDescription>The first question begins one.</EmptyStateDescription>
       <EmptyStateActions>
-        <Button nativeButton={false} render={<a href={pages.start.href} />}>
-          {pages.start.title}
-        </Button>
+        <LinkButton href={pages.start.href}>{pages.start.title}</LinkButton>
         <Button variant="outline" onClick={() => void bringSamples()}>
           Bring the samples back
         </Button>
@@ -130,7 +129,7 @@ function Row({ head, hit, query, place }: RowProps) {
     >
       <div className="min-w-0 flex-1">
         {isNaming ? (
-          <form onSubmit={save} className="flex max-w-xl flex-wrap gap-2">
+          <form onSubmit={save} className="mb-2 flex max-w-xl flex-wrap gap-2">
             <Input
               name="title"
               aria-label={`New title for ${head.title}`}

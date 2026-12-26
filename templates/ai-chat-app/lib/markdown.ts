@@ -290,8 +290,10 @@ export function inlinesOf(text: string, depth = 0): Inline[] {
       // The full stop belongs to the sentence, and a bracket that was opened before it, too.
       let address = found.replace(/[.,;:!?*_~]+$/, "");
       if (address.endsWith(")") && !address.includes("(")) address = address.slice(0, -1);
-      add({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
-      at += address.length;
+      if (address) add({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
+      // Nothing follows the two strokes, so it is a word.
+      else words += letter;
+      at += address.length || 1;
       continue;
     }
 

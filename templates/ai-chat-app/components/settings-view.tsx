@@ -3,6 +3,7 @@
 import {
   Button,
   confirm,
+  DialogHost,
   SegmentedControl,
   SegmentedControlItem,
   Select,
@@ -267,6 +268,8 @@ export function SettingsView() {
           </SettingsRow>
         </SettingsGroup>
       )}
+      {/* Draws the question whether all is to be deleted. */}
+      <DialogHost />
     </SettingsList>
   );
 }
