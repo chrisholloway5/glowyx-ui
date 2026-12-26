@@ -94,7 +94,8 @@ export interface OrderListViewProps {
   headingLevel?: SectionProps["headingLevel"];
 }
 
-const wraps = "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5";
+const wraps =
+  "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 text-center";
 const kinds = ["all", "open", "returns"] as const;
 const fields = {
   q: addressField.text(),
