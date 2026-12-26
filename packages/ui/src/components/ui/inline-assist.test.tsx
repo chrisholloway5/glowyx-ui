@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { createRef, useRef, useState } from "react";
+import { createRef, type Ref, useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
@@ -38,10 +38,12 @@ const commands: InlineAssistCommand[] = [
   { value: "idea", label: "Give me ideas", when: "always" },
 ];
 
+/** React 18 gives a function no `ref`, so it takes that of the part as `partRef`. */
 function Note({
   start = "One two three",
+  partRef,
   ...props
-}: Partial<InlineAssistProps> & { start?: string }) {
+}: Partial<InlineAssistProps> & { start?: string; partRef?: Ref<HTMLDivElement> }) {
   const box = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState(start);
   return (
@@ -52,7 +54,13 @@ function Note({
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
-      <InlineAssist field={box} onRequest={() => "Two"} commands={commands} {...props}>
+      <InlineAssist
+        ref={partRef}
+        field={box}
+        onRequest={() => "Two"}
+        commands={commands}
+        {...props}
+      >
         <InlineAssistTrigger />
       </InlineAssist>
       <button type="button" onClick={() => setText("Another one wrote this")}>
@@ -416,7 +424,7 @@ describe("InlineAssist", () => {
     const ref = createRef<HTMLDivElement>();
     render(
       <Note
-        ref={ref}
+        partRef={ref}
         id="helper"
         className="extra"
         size="sm"
