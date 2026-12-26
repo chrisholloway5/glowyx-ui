@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-up",
+  "title": "Warehouse with arrow up",
+  "category": "logistics",
+  "tags": [
+    "upload warehouse",
+    "warehouse up",
+    "send warehouse",
+    "raise warehouse",
+    "upload stock",
+    "stock up"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-plus",
+  "title": "Warehouse with plus",
+  "category": "logistics",
+  "tags": [
+    "add warehouse",
+    "new warehouse",
+    "create warehouse",
+    "extra warehouse",
+    "add stock",
+    "new stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-plus" }]
+}

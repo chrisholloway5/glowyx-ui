@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-search",
+  "title": "Warehouse search",
+  "category": "logistics",
+  "tags": [
+    "find warehouse",
+    "look for warehouse",
+    "browse warehouse",
+    "warehouse lookup",
+    "find stock",
+    "look for stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-search" }]
+}
