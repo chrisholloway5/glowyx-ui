@@ -1,8 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 import type {} from "./sortable-tree.fixture.js";
 
-const open = fixture("../items/sortable-tree.fixture");
+const { open: openScene } = itemPage("sortable-tree");
+const open = (page: Page) => openScene(page, "Trees");
 const everywhere = { tag: "@engines" };
 
 const handleOf = (within: Locator, item: string) =>
@@ -13,7 +14,12 @@ const boxOf = async (locator: Locator) => {
   if (!box) throw new Error("It has no box");
   return box;
 };
-const treesOf = (page: Page) => page.evaluate(() => window.trees);
+const treesOf = (page: Page) => page.evaluate(() => window.trees ?? []);
+/** Once no row glides any more. */
+const settled = (page: Page) =>
+  page.evaluate(async () => {
+    await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
+  });
 const take = async (page: Page, what: Locator) => {
   const { x, y, width, height } = await boxOf(what);
   const [left, top] = [x + width / 2, y + height / 2];
@@ -54,7 +60,7 @@ test("takes a branch along folded, and shows it whole again", everywhere, async 
   await rowOf(plain, "a1").getByRole("textbox").fill("kept");
   const { x } = await take(page, handleOf(plain, "a"));
   await expect(rowOf(plain, "a1")).toBeHidden();
-  await page.waitForTimeout(250);
+  await settled(page);
   const target = await boxOf(rowOf(plain, "b"));
   await page.mouse.move(x, target.y + target.height - 4, { steps: 5 });
   await page.mouse.up();
@@ -73,7 +79,7 @@ test("is mirrored from right to left", everywhere, async ({ page }) => {
   await page.keyboard.press("Alt+ArrowRight");
   expect((await treesOf(page)).at(-1)).toBe("a(a1 a2) b c(c1) d");
   await expect(handleOf(cards, "b")).toBeFocused();
-  await page.waitForTimeout(250);
+  await settled(page);
 
   const { x, y } = await take(page, handleOf(cards, "b"));
   await page.mouse.move(x - 26, y, { steps: 5 });
@@ -96,7 +102,7 @@ test("opens a closed branch under a pointer that rests", everywhere, async ({ pa
   await cards.scrollIntoViewIfNeeded();
   await cards.getByRole("button", { name: "Inside a", exact: true }).click();
   await expect(rowOf(cards, "a1")).toHaveCount(0);
-  await page.waitForTimeout(250);
+  await settled(page);
   const { x } = await take(page, handleOf(cards, "b"));
   const { y, height } = await boxOf(rowOf(cards, "a"));
   await page.mouse.move(x, y + height / 2 + 4, { steps: 5 });
