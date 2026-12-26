@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->429 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->434 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
-[Typography](#typography) (11) ·
+[Typography](#typography) (16) ·
 [Fonts and pairings](#fonts-and-pairings) (150) ·
 [Hooks](#hooks) (102)
 
@@ -560,8 +560,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Blockquote](https://glowyx-ui.com/docs/components/blockquote/) | A quotation with its source, from a short line to several paragraphs. |
 | [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
 | [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
+| [Heading](https://glowyx-ui.com/docs/components/heading/) | A heading whose level for the page's outline and whose size are chosen apart. |
+| [Icon Text](https://glowyx-ui.com/docs/components/icon-text/) | Puts an icon beside words so that it sits right at any size and on any lines. |
+| [Inline Code](https://glowyx-ui.com/docs/components/inline-code/) | A name, value or command from code inside a sentence. |
 | [Inline List](https://glowyx-ui.com/docs/components/inline-list/) | Names or facts in one line, joined as the language does: Ana, Ben and 3 more. |
 | [Link](https://glowyx-ui.com/docs/components/link/) | A text link with clear looks for reading, menus and pages outside. |
 | [Link Overlay](https://glowyx-ui.com/docs/components/link-overlay/) | Makes a whole card or row open one link, with other links in it still working. |
@@ -570,6 +574,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/) | Lifts a sentence out of an article and shows it large beside the text. |
 | [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |
 | [Sidenote](https://glowyx-ui.com/docs/components/sidenote/) | Notes, pictures and asides in the margin beside the line they belong to. |
+| [Text](https://glowyx-ui.com/docs/components/text/) | A paragraph, line or word in one of the theme's text styles and tones. |
 | [Truncate](https://glowyx-ui.com/docs/components/truncate/) | Shortens a name, path or code to one line and shows all of it on demand. |
 
 ## Fonts and pairings

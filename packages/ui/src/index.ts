@@ -1082,6 +1082,19 @@ export {
   type BannerProps,
 } from "./components/ui/banner.js";
 export {
+  Blockquote,
+  type BlockquoteOwnProps,
+  type BlockquoteProps,
+  BlockquoteSource,
+  type BlockquoteSourceOwnProps,
+  type BlockquoteSourceProps,
+  BlockquoteText,
+  type BlockquoteTextOwnProps,
+  type BlockquoteTextProps,
+  InlineQuote,
+  type InlineQuoteProps,
+} from "./components/ui/blockquote.js";
+export {
   BottomNav,
   BottomNavAction,
   type BottomNavActionOwnProps,
@@ -2199,6 +2212,7 @@ export {
   type GiftWrap,
 } from "./components/ui/gift-options.js";
 export { Grid, type GridOwnProps, type GridProps } from "./components/ui/grid.js";
+export { Heading, type HeadingOwnProps, type HeadingProps } from "./components/ui/heading.js";
 export {
   HoverCard,
   HoverCardActions,
@@ -2229,6 +2243,7 @@ export {
   type IconToggleOwnProps,
   type IconToggleProps,
 } from "./components/ui/icon-button.js";
+export { IconText, type IconTextOwnProps, type IconTextProps } from "./components/ui/icon-text.js";
 export { IconTile, type IconTileOwnProps, type IconTileProps } from "./components/ui/icon-tile.js";
 export {
   Illustration,
@@ -2311,6 +2326,7 @@ export {
   type InfoTipOwnProps,
   type InfoTipProps,
 } from "./components/ui/info-tip.js";
+export { Code, type CodeOwnProps, type CodeProps } from "./components/ui/inline-code.js";
 export {
   InlineEdit,
   InlineEditActions,
@@ -4271,6 +4287,7 @@ export {
   type TagsInputTagProps,
   type TagsInputTagState,
 } from "./components/ui/tags-input.js";
+export { Text, type TextOwnProps, type TextProps } from "./components/ui/text.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
   ThemeProvider,

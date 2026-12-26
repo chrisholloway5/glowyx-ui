@@ -173,6 +173,10 @@
       "types": "./dist/components/effects/beams.d.ts",
       "default": "./dist/components/effects/beams.js"
     },
+    "./blockquote": {
+      "types": "./dist/components/ui/blockquote.d.ts",
+      "default": "./dist/components/ui/blockquote.js"
+    },
     "./blur-text": {
       "types": "./dist/components/effects/blur-text.d.ts",
       "default": "./dist/components/effects/blur-text.js"
@@ -873,6 +877,10 @@
       "types": "./dist/components/effects/grid-pattern.d.ts",
       "default": "./dist/components/effects/grid-pattern.js"
     },
+    "./heading": {
+      "types": "./dist/components/ui/heading.d.ts",
+      "default": "./dist/components/ui/heading.js"
+    },
     "./heatmap": {
       "types": "./dist/components/charts/heatmap.d.ts",
       "default": "./dist/components/charts/heatmap.js"
@@ -920,6 +928,10 @@
     "./icon-swap": {
       "types": "./dist/components/icons/icon-swap.d.ts",
       "default": "./dist/components/icons/icon-swap.js"
+    },
+    "./icon-text": {
+      "types": "./dist/components/ui/icon-text.d.ts",
+      "default": "./dist/components/ui/icon-text.js"
     },
     "./icon-tile": {
       "types": "./dist/components/ui/icon-tile.d.ts",
@@ -976,6 +988,10 @@
     "./info-tip": {
       "types": "./dist/components/ui/info-tip.d.ts",
       "default": "./dist/components/ui/info-tip.js"
+    },
+    "./inline-code": {
+      "types": "./dist/components/ui/inline-code.d.ts",
+      "default": "./dist/components/ui/inline-code.js"
     },
     "./inline-edit": {
       "types": "./dist/components/ui/inline-edit.d.ts",
@@ -1924,6 +1940,10 @@
     "./task-status-icon": {
       "types": "./dist/components/icons/task-status-icon.d.ts",
       "default": "./dist/components/icons/task-status-icon.js"
+    },
+    "./text": {
+      "types": "./dist/components/ui/text.d.ts",
+      "default": "./dist/components/ui/text.js"
     },
     "./text-copies": {
       "types": "./dist/lib/text-copies.d.ts",

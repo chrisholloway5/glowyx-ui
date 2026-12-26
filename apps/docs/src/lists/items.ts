@@ -58,6 +58,7 @@ import barRaceChartRanksItem from "../content/items/bar-race-chart-ranks.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
+import blockquoteItem from "../content/items/blockquote.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
 import bottomNavItem from "../content/items/bottom-nav.ts";
@@ -455,6 +456,7 @@ import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
+import headingItem from "../content/items/heading.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
@@ -473,6 +475,7 @@ import hoverSwapItem from "../content/items/hover-swap.ts";
 import iconButtonItem from "../content/items/icon-button.ts";
 import iconPartsItem from "../content/items/icon-parts.ts";
 import iconSwapItem from "../content/items/icon-swap.ts";
+import iconTextItem from "../content/items/icon-text.ts";
 import iconTileItem from "../content/items/icon-tile.ts";
 import illustrationItem from "../content/items/illustration.ts";
 import imageItem from "../content/items/image.ts";
@@ -488,6 +491,7 @@ import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import imageTrailItem from "../content/items/image-trail.ts";
 import indicatorItem from "../content/items/indicator.ts";
 import infoTipItem from "../content/items/info-tip.ts";
+import inlineCodeItem from "../content/items/inline-code.ts";
 import inlineEditItem from "../content/items/inline-edit.ts";
 import inlineListItem from "../content/items/inline-list.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
@@ -817,6 +821,7 @@ import tagItem from "../content/items/tag.ts";
 import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
+import textItem from "../content/items/text.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
 import textHighlightItem from "../content/items/text-highlight.ts";
 import textHueItem from "../content/items/text-hue.ts";
@@ -1496,6 +1501,7 @@ export const items = listOf(
   fontBebasNeueItem,
   fontBigShouldersItem,
   fontBitterItem,
+  blockquoteItem,
   fontBodoniModaItem,
   fontPairingBookishItem,
   fontBricolageGrotesqueItem,
@@ -1530,10 +1536,13 @@ export const items = listOf(
   fontGoogleSansFlexItem,
   fontGreatVibesItem,
   fontHankenGroteskItem,
+  headingItem,
   fontHeeboItem,
   fontIbmPlexMonoItem,
   fontIbmPlexSansItem,
   fontIbmPlexSansArabicItem,
+  iconTextItem,
+  inlineCodeItem,
   inlineListItem,
   fontInstrumentSansItem,
   fontInstrumentSerifItem,
@@ -1636,6 +1645,7 @@ export const items = listOf(
   fontStixTwoTextItem,
   fontSyneItem,
   fontPairingTechnicalItem,
+  textItem,
   truncateItem,
   fontPairingTwoAlphabetsItem,
   fontUnboundedItem,

@@ -5439,6 +5439,18 @@
       }
     },
     {
+      "name": "blockquote",
+      "type": "registry:ui",
+      "title": "Blockquote",
+      "description": "A quotation with its source, from a short line to several paragraphs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/blockquote.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-bodoni-moda",
       "type": "registry:font",
       "title": "Bodoni Moda",
@@ -5988,6 +6000,18 @@
       }
     },
     {
+      "name": "heading",
+      "type": "registry:ui",
+      "title": "Heading",
+      "description": "A heading whose level for the page's outline and whose size are chosen apart.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-heebo",
       "type": "registry:font",
       "title": "Heebo",
@@ -6051,6 +6075,30 @@
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/ibm-plex-sans-arabic"
       }
+    },
+    {
+      "name": "icon-text",
+      "type": "registry:ui",
+      "title": "Icon Text",
+      "description": "Puts an icon beside words so that it sits right at any size and on any lines.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/icon-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-code",
+      "type": "registry:ui",
+      "title": "Inline Code",
+      "description": "A name, value or command from code inside a sentence.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inline-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "inline-list",
@@ -7652,6 +7700,18 @@
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/geist"
       }
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "A paragraph, line or word in one of the theme's text styles and tones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/text.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "truncate",

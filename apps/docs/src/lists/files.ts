@@ -751,6 +751,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
   ],
+  blockquote: ["components/ui/blockquote", "hooks/use-part", "lib/type-classes", "lib/type-scale"],
   "blur-text": [
     "components/effects/blur-text",
     "hooks/use-attach",
@@ -3541,6 +3542,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
   ],
+  heading: ["components/ui/heading", "hooks/use-part", "lib/type-classes", "lib/type-scale"],
   heatmap: [
     "components/charts/heatmap",
     "components/charts/chart-figure",
@@ -3681,6 +3683,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/unwrap-element",
   ],
   "icon-swap": ["components/icons/icon-swap", "lib/state-icon"],
+  "icon-text": ["components/ui/icon-text", "hooks/use-part", "lib/type-classes", "lib/type-scale"],
   "icon-tile": [
     "components/ui/icon-tile",
     "hooks/use-part",
@@ -3824,6 +3827,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/unwrap-element",
+  ],
+  "inline-code": [
+    "components/ui/inline-code",
+    "hooks/use-part",
+    "lib/status-styles",
+    "lib/tone-styles",
+    "lib/type-classes",
+    "lib/type-scale",
   ],
   "inline-edit": [
     "components/ui/inline-edit",
@@ -7323,6 +7334,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
   ],
+  text: ["components/ui/text", "hooks/use-part", "lib/type-classes", "lib/type-scale"],
   "text-highlight": [
     "components/effects/text-highlight",
     "hooks/use-attach",
