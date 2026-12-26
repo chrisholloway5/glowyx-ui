@@ -338,6 +338,18 @@ describe("MediaPickerBrowser", () => {
     expect(change).toHaveBeenCalledExactlyOnceWith(["a"], [assets[0]]);
   });
 
+  it("doesn't send the form around it with Enter in the search", async () => {
+    const submit = vi.fn((event) => event.preventDefault());
+    render(
+      <form onSubmit={submit}>
+        <Page />
+      </form>,
+    );
+    await userEvent.type(screen.getByRole("searchbox"), "dish{Enter}");
+    expect(names()).toEqual(["dish.jpg"]);
+    expect(submit).not.toHaveBeenCalled();
+  });
+
   it("says what is chosen and no longer there, and takes it away", async () => {
     const change = vi.fn();
     render(<Page multiple defaultValue={["a", "gone"]} onValueChange={change} />);

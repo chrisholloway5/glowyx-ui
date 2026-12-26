@@ -1365,6 +1365,10 @@ function View({ library, search, onUse }: ViewProps) {
           onSearch={isServer ? library.askFor : undefined}
           loading={library.loading && !isWaiting}
           loadingLabel={words.loading}
+          // It would send a form around the library.
+          onKeyDown={(event) => {
+            if (event.key === "Enter") event.preventDefault();
+          }}
           resultText={
             library.isFiltered && !library.loading
               ? words.found((isServer ? library.total : undefined) ?? shown.length)
