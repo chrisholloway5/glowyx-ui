@@ -503,6 +503,9 @@ function oddOf(element: Element, style: CSSStyleDeclaration): string[] {
   ];
 }
 
+/** What a page shows as one space. One that no line breaks at isn't among them. */
+const SPACES = /[ \t\n\r\f]+/g;
+
 /** What stands on each line of a text that takes several. */
 function brokenText(node: Text, range: Range): string[] {
   const lines: string[] = [];
@@ -518,7 +521,7 @@ function brokenText(node: Text, range: Range): string[] {
     const last = lines.pop();
     if (last !== undefined) lines.push(last + node.data[at]);
   }
-  return lines.map((line) => line.replace(/\s+/g, " ").trim());
+  return lines.map((line) => line.replace(SPACES, " ").trim());
 }
 
 /** How wide the spaces are that the page shows at one end of a text. */
@@ -540,15 +543,30 @@ function linedBy(parent: Element): Element | undefined {
   return undefined;
 }
 
+/** Whether it is a space between words that the page doesn't show, for a line ends there. */
+function isBreak(node: Text): boolean {
+  const beside = [node.previousSibling, node.nextSibling].map((one) =>
+    one instanceof Element ? getComputedStyle(one).display : one instanceof Text ? "inline" : "",
+  );
+  return (
+    /^[ \t\n\r\f]+$/.test(node.data) &&
+    beside.every((display) => display.startsWith("inline")) &&
+    beside.includes("inline")
+  );
+}
+
 /** Text as the page shows it, where several spaces are one. */
 function textOf(node: Text, style: CSSStyleDeclaration): RawText | undefined {
   const range = document.createRange();
   range.selectNodeContents(node);
   const lines = Array.from(range.getClientRects(), rectOf).filter(([, , width]) => width > 0);
-  if (lines.length === 0) return undefined;
+  if (lines.length === 0)
+    return isBreak(node)
+      ? { is: "text", key: keyOf(node.parentElement as Element), text: " ", lines }
+      : undefined;
   const isPlain = !style.whiteSpace.startsWith("pre");
   const broken = lines.length > 1 && brokenText(node, range);
-  const whole = isPlain ? node.data.replace(/\s+/g, " ") : node.data;
+  const whole = isPlain ? node.data.replace(SPACES, " ") : node.data;
   const text = broken && breaksWords(style) ? broken.join("\n") : whole;
   const parent = node.parentElement as Element;
   const lead = isPlain && spaceOf(node, range, 0, node.data.search(/\S|$/));

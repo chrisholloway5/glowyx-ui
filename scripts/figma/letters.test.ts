@@ -112,3 +112,44 @@ describe("a picture that is smaller than its place", () => {
     expect(flat(kit).some(({ width, height }) => width === 20 && height === 30)).toBe(true);
   });
 });
+
+it("a space that a line ends at is still one between the words", async () => {
+  const from = new SmallPage();
+  const part = from.box([0, 20, 40, 20], { look: { display: "inline" } }, [
+    from.text("(45 g)", [0, 21, 40]),
+  ]);
+  const gap = { ...from.text(" ", [0, 0, 0]), lines: [] };
+  const words = [from.text("Per portion", [0, 1, 70]), gap, part];
+  const { kit } = await layersOf(from, from.box([0, 0, 70, 40], { look: fill }, words));
+  expect(textsOf(kit)).toEqual(["Per portion (45 g)"]);
+});
+
+describe("a border that can't be seen, over a background that reaches under it", () => {
+  const ringed = async (tint: string) => {
+    const from = new SmallPage();
+    const sides = ["top", "right", "bottom", "left"].flatMap((side) => [
+      [`border-${side}-style`, "solid"],
+      [`border-${side}-width`, "1px"],
+      [`border-${side}-color`, "rgba(0, 0, 0, 0)"],
+    ]);
+    const look = {
+      ...Object.fromEntries(sides),
+      "background-image": `linear-gradient(${tint} 0px, ${tint} 0px), linear-gradient(90deg, rgb(0, 0, 255) 0%, rgb(255, 0, 0) 100%)`,
+      "background-clip": "padding-box, border-box",
+      "background-origin": "padding-box, border-box",
+    };
+    return (await layersOf(from, from.box([0, 0, 40, 20], { look }, [from.text("AI", [5, 1, 20])])))
+      .kit;
+  };
+
+  it("is a line with the colours of what lies under it", async () => {
+    const kit = await ringed("rgb(255, 255, 255)");
+    expect(kit.stroke).toMatchObject({ weight: 1, align: "INSIDE", paint: { kind: "linear" } });
+    expect(kit.fills).toMatchObject([{ kind: "solid", color: [1, 1, 1, 1] }]);
+  });
+
+  it("is no line where the colours shine through all of the box", async () => {
+    const kit = await ringed("rgba(255, 255, 255, 0.5)");
+    expect(kit.fills).toMatchObject([{ kind: "linear" }, { kind: "solid" }]);
+  });
+});

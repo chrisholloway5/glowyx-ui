@@ -31,6 +31,7 @@ const plain: Said = {
   "background-image": "none",
   "background-size": "auto",
   "background-clip": "border-box",
+  "background-origin": "padding-box",
   "box-shadow": "none",
   color: "rgb(0, 0, 0)",
   "font-family": "Inter",

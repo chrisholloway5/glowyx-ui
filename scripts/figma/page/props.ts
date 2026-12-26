@@ -37,6 +37,7 @@ export const PROPS = [
   "background-position",
   "background-repeat",
   "background-clip",
+  "background-origin",
   "box-shadow",
   "color",
   "font-family",

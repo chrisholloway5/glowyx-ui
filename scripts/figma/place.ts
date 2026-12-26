@@ -719,7 +719,7 @@ export class Placer {
     const { look, box } = item;
     if (isPane(item)) return this.#pane(item, sizing, from);
     const [, , width, height] = box;
-    const { fills, patches } = look.ground(box, this.#odd);
+    const { fills, patches, line: edging } = look.ground(box, this.#odd);
     const paint = (one: KitPaint) => {
       if (patches.length === 0) fills.push(one);
       else patches.push({ fill: one });
@@ -729,6 +729,7 @@ export class Placer {
       paint({ kind: "image", picture: item.image, fit });
     }
     let stroke = look.border(box, this.#odd);
+    if (stroke && edging) stroke = { ...stroke, paint: edging };
     const { soft: shadows, rings, style: named } = look.shadows();
     // In CSS a shadow inside the box begins where the border ends, and in Figma at the edge.
     const edge = look.of("border-top-style") === "none" ? 0 : look.px("border-top-width");

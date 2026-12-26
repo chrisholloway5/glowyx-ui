@@ -206,6 +206,8 @@ export class Palette {
 export interface Ground {
   fills: KitPaint[];
   patches: Patch[];
+  /** What shows only under a border that is see-through itself: a line of many colours. */
+  line?: KitPaint;
 }
 
 /** The sides of a box in the order that the sheet and Figma give them in. */
@@ -362,7 +364,13 @@ export class Look {
     const [sizes, places, repeats] = (
       ["background-size", "background-position", "background-repeat"] as const
     ).map((name) => listed(this.of(name))) as [string[], string[], string[]];
-    const around = { inside: this.#inside(box), size: [box[2], box[3]] as const };
+    const [origins, clips] = (["background-origin", "background-clip"] as const).map((name) =>
+      listed(this.of(name)),
+    ) as [string[], string[]];
+    const size = [box[2], box[3]] as const;
+    const whole: Rect = [0, 0, ...size];
+    const inside = this.#inside(box);
+    let under: Patch | undefined;
     for (let at = layers.length - 1; at >= 0; at--) {
       const layer = layers[at] ?? "";
       if (layer === "none") continue;
@@ -371,11 +379,38 @@ export class Look {
       const laid = { size: own(sizes), place: own(places), repeat: own(repeats) };
       const dyed = coats.map(([day, night]) => [day?.[at] ?? "", night?.[at] ?? ""] as const);
       const colours = this.#colours([layer, dark[at] ?? layer], dyed);
-      const patches = patchesOf(layer, laid, around, colours, (paint) => this.thin(paint, 0));
-      if (patches) patches.forEach(lay);
-      else odd("a background that is no plain gradient");
+      const room = { inside: own(origins) === "border-box" ? whole : inside, size };
+      const patches = patchesOf(layer, laid, room, colours, (paint) => this.thin(paint, 0));
+      if (!patches) {
+        odd("a background that is no plain gradient");
+        continue;
+      }
+      const [one, ...more] = patches;
+      const isWhole = one !== undefined && more.length === 0 && !one.part && one.fill !== undefined;
+      if (under) {
+        const { fill } = one ?? {};
+        const covers = isWhole && fill?.kind === "solid" && fill.color[3] > 0.99;
+        if (covers && under.fill) ground.line = under.fill;
+        else lay(under);
+        under = undefined;
+      }
+      const next = clips[(at - 1) % (clips.length || 1)];
+      const isUnder =
+        at > 0 && own(clips) === "border-box" && next === "padding-box" && this.#isOpen();
+      if (isWhole && isUnder) under = one;
+      else patches.forEach(lay);
     }
     return ground;
+  }
+
+  /** Whether it has a border of one width that can't be seen, so that its background shows there. */
+  #isOpen(): boolean {
+    const weights = new Set(this.borders());
+    return (
+      weights.size === 1 &&
+      !weights.has(0) &&
+      SIDES.every((side) => this.colour(`border-${side}-color`) === undefined)
+    );
   }
 
   /** The fills of a box that needs no layers for them. */
