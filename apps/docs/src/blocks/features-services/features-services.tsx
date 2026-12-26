@@ -215,7 +215,7 @@ function Row({ service, priceId, currency, locale, labels }: RowProps) {
     </>
   );
   const row = cn(
-    "flex min-w-0 scroll-mt-[calc(var(--glowyx-inset-top,0px)+1rem)] flex-wrap items-start gap-x-6 gap-y-3 border-border py-7 not-first:border-t @5xl:grid @5xl:grid-cols-12 @5xl:gap-x-8 @5xl:py-10",
+    "flex min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))+1rem)] flex-wrap items-start gap-x-6 gap-y-3 border-border py-7 not-first:border-t @5xl:grid @5xl:grid-cols-12 @5xl:gap-x-8 @5xl:py-10",
   );
   if (!href) {
     return (

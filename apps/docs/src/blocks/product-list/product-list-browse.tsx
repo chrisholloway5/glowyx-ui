@@ -446,7 +446,7 @@ export function ProductListBrowse({
         )}
         <div
           ref={start}
-          className="min-w-0 scroll-mt-(--glowyx-sticky-top,var(--glowyx-inset-top,0px))"
+          className="min-w-0 scroll-mt-[max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))]"
         >
           <div
             className={cn(

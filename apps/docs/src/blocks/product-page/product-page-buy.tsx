@@ -333,7 +333,7 @@ export function ProductPageBuy({
         </div>
         <ImageGallery
           // It is as high as its picture, so that there is a way to go for it beside a longer column.
-          className="@2xl/section:sticky @2xl/section:self-start @2xl/section:top-[calc(var(--glowyx-sticky-top,0px)+1.5rem)] @2xl/section:col-start-1 @2xl/section:row-span-2 @2xl/section:row-start-1"
+          className="@2xl/section:sticky @2xl/section:self-start @2xl/section:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)] @2xl/section:col-start-1 @2xl/section:row-span-2 @2xl/section:row-start-1"
           items={photos.map((photo, i) =>
             toItem(photo, i, Object.values(photo.shows ?? {}).join()),
           )}

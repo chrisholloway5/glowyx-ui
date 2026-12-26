@@ -56,7 +56,10 @@ export function useListStart() {
     const list = start.current;
     if (!isAsked.current || isHeld.current || !list) return;
     isAsked.current = false;
-    const room = Number.parseFloat(getComputedStyle(list).scrollMarginTop) || 0;
+    // The page's scroll padding may hold the room for the bars, and the margin the rest.
+    const room =
+      (Number.parseFloat(getComputedStyle(list).scrollMarginTop) || 0) +
+      (Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
     if (list.getBoundingClientRect().top < room)
       list.scrollIntoView({ block: "start", behavior: "instant" });
   }, []);

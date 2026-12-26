@@ -114,7 +114,7 @@ export function ContactProjectForm(props: ContactProjectFormProps) {
 
 /** Everything in the phone's sticky line's way stops below it, also when the keys go backwards. */
 const belowTheLine =
-  "@max-2xl/section:[&_:is(input,textarea,button,a,[role=radio],[role=checkbox],[data-slot=field])]:scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+5rem)]";
+  "@max-2xl/section:[&_:is(input,textarea,button,a,[role=radio],[role=checkbox],[data-slot=field])]:scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+5rem)]";
 
 const links = "[&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4";
 
@@ -779,7 +779,7 @@ function Answer({
   return (
     <div
       ref={top}
-      className="min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)]"
+      className="min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2rem)]"
     >
       <MessageFormSent
         email={email}
