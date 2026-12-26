@@ -62,6 +62,7 @@ export const entries: readonly (HeaderLink | HeaderGroup)[] = [
     })),
   },
   { label: "Prices", href: pages.pricing.href },
+  { label: "Contact", href: pages.contact.href },
 ];
 
 /** The way in for those who have an account: `{ label: "Sign in", href: "https://app.your-site.com" }`. */

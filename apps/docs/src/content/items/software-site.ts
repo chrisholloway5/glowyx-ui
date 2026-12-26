@@ -45,6 +45,12 @@ export default {
       does: "Tells one thing the product does in full. Each comes from one list.",
       sections: ["page-intro-plain", "features-split", "features-grid", "cta-bar"],
     },
+    {
+      path: "/contact",
+      title: "Contact",
+      does: "Says who answers and when. The form keeps what somebody wrote when it can't be sent, and offers to send it as an email.",
+      sections: ["contact-split"],
+    },
   ],
   look: {
     pairing: "font-pairing-launch",
