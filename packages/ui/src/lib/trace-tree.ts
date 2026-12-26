@@ -221,9 +221,11 @@ export function buildTrace<T extends TraceSpan>(
     let reached = time.start;
     for (const child of node.children) {
       const { start: from, end: to } = timesOf(child);
+      // A child may begin after its parent has ended: then it has no part of the parent's time.
+      const begin = Math.max(from, reached);
       const stop = Math.min(to, time.end);
-      if (stop > reached) {
-        node.ownTime -= stop - Math.max(from, reached);
+      if (stop > begin) {
+        node.ownTime -= stop - begin;
         reached = stop;
       }
       node.errors += child.errors + (child.span.status === "error" ? 1 : 0);

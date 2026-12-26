@@ -118,8 +118,8 @@ const fileEnd =
   /\.(?:md|py|rs|sh|pl|cc|[cm]?[jt]sx?|vue|svelte|go|rb|php|java|kts?|swift|cs|[ch]pp|lua|dart|ipynb|gradle|json|ya?ml|toml|ini|cfg|conf|env|lock|log|bat|exe|xml|html?|s?css|less|csv|sql|txt|tex|pdf|docx?|xlsx?|pptx?|zip|tar|gz|mov|mp[34]|png|jpe?g|gif|svg|webp)$/i;
 /** What can stand in the words without being seen. */
 const unseen = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
-/** The end of a sentence that an address stands in. */
-const sentenceEnd = /[.,;:!?…。，、！？]+$/u;
+/** The end of a sentence that an address stands in. Tried from the first sign of a row, not from each. */
+const sentenceEnd = /(?<![.,;:!?…。，、！？])[.,;:!?…。，、！？]+$/u;
 
 /**
  * The host that a link's words name: the whole text is an address, or a full one with "https://" or

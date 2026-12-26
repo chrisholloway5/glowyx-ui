@@ -133,8 +133,8 @@ const optionOf = (option: string | { value: string; label?: string | undefined }
     ? { value: option, label: option }
     : { value: option.value, label: option.label ?? option.value };
 
-/** On one line, a break in what is pasted is a space. */
-const onOneLine = (text: string) => text.replace(/[^\S\n]*[\r\n]+[^\S\n]*/g, " ");
+/** On one line, a break in what is pasted is a space. A row of spaces is tried from its first only. */
+const onOneLine = (text: string) => text.replace(/(?:(?<![^\S\n])[^\S\n]+)?[\r\n]+[^\S\n]*/g, " ");
 
 const isPromise = (result: unknown): result is PromiseLike<unknown> =>
   typeof (result as PromiseLike<unknown> | undefined)?.then === "function";

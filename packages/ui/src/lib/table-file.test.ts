@@ -77,6 +77,19 @@ describe("toCsv", () => {
     expect(parseCsv(written(text, { formulas: "keep" }))).toEqual([[text]]);
   });
 
+  it("sees a formula behind a byte order mark, which is dropped at the start of a file", () => {
+    const columns = [{ value: () => "\ufeff=1+1" }];
+    const expected = "'\ufeff=1+1\r\n";
+    expect(toCsv([0], columns, { header: false, bom: false })).toBe(expected);
+    expect(toTsv([0], columns, { header: false })).toBe(expected);
+  });
+
+  it("leaves a number behind a byte order mark a number", () => {
+    const columns = [{ value: () => "\ufeff-12.50" }];
+    expect(toTsv([0], columns, { header: false })).not.toContain("'");
+    expect(toCsv([0], columns, { header: false, bom: false })).not.toContain("'");
+  });
+
   it("makes a label harmless too", () => {
     expect(toCsv([], [{ label: "=A1", value: () => 1 }], { bom: false })).toBe("'=A1\r\n");
   });
@@ -245,6 +258,15 @@ describe("a round trip", () => {
       const text = toTsv(table, columnsOf(table), { header: false, formulas: "keep" });
       expect(parseTsv(text)).toEqual(table);
     }
+  });
+});
+
+describe("a byte order mark at the start of the first field", () => {
+  it.each(["\ufeffa", '\ufeff"', "\ufeff"])("is not taken for the file's own in %j", (text) => {
+    const table = [[text, 'b"']];
+    const columns = [0, 1].map((i) => ({ value: (row: string[]) => row[i] }));
+    expect(parseCsv(toCsv(table, columns, { header: false, bom: false }))).toEqual(table);
+    expect(parseTsv(toTsv(table, columns, { header: false }))).toEqual(table);
   });
 });
 

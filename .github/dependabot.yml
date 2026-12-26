@@ -23,6 +23,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-dom-18"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "types-react-18"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "types-react-dom-18"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-dev:
         dependency-type: development

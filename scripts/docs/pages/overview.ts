@@ -25,7 +25,7 @@ export const scenes: Readonly<
 ${drawn
   .filter(plays)
   .map((item) => {
-    const load = `() => import(${quote(`../examples/${exampleOf(item)}`)})`;
+    const load = `() => import("../examples/${exampleOf(item)}")`;
     return `  ${quote(item.id)}: { load: ${load}, fills: ${item.category === "background-effects"} },\n`;
   })
   .join("")}};

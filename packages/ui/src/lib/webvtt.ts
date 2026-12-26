@@ -65,7 +65,7 @@ const plain = (text: string) =>
 
 function contentOf(lines: readonly string[]): Pick<MediaCue, "text" | "speaker"> {
   const raw = lines.join("\n");
-  const voice = /<v(?:\.[^\s<>]*)?[ \t\n]+([^<>]+)>/gi;
+  const voice = /<v(?:\.[^\s<>]*)?[ \t\n]+([^ \t\n<>][^<>]*)>/gi;
   const speakers = [...raw.matchAll(voice)].map(([, name = ""]) => decode(name).trim());
   if (new Set(speakers).size > 1) {
     // One name for all would put words into somebody's mouth.
