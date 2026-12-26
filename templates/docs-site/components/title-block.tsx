@@ -47,9 +47,7 @@ export function TitleBlock({ sheet }: { sheet: Sheet }) {
           </Link>
         </Cell>
       </dl>
-      <div className="border-x border-b px-3 py-2.5 print:hidden">
-        <SheetFeedback key={sheet.href} sheet={sheet.href} />
-      </div>
+      <SheetFeedback key={sheet.href} sheet={sheet.href} />
       <PreviousNext variant="plain" label={words.way} className="mt-8 print:hidden">
         {before && (
           <PreviousLink
