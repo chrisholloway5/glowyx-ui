@@ -1,0 +1,14 @@
+{
+  "id": "fuel-check",
+  "title": "Fuel pump with check",
+  "category": "roads",
+  "tags": [
+    "petrol done",
+    "approved petrol",
+    "confirmed petrol",
+    "petrol complete",
+    "gas station done",
+    "approved gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-check" }]
+}

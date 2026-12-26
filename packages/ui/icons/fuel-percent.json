@@ -1,0 +1,14 @@
+{
+  "id": "fuel-percent",
+  "title": "Fuel pump with percent sign",
+  "category": "roads",
+  "tags": [
+    "petrol discount",
+    "petrol rate",
+    "petrol offer",
+    "petrol sale",
+    "gas station discount",
+    "gas station rate"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-percent" }]
+}

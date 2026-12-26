@@ -3,23 +3,5 @@
   "title": "Fuel pump",
   "category": "transport",
   "tags": ["gas station", "petrol", "gasoline", "diesel", "refuel"],
-  "shapes": [
-    {
-      "role": "body",
-      "points": [[3.75, 20.25], [3.75, 3.75, 3], [14.25, 3.75, 3], [14.25, 20.25]],
-      "close": true
-    },
-    {
-      "role": "line",
-      "line": [2.25, 20.25, 15.75, 20.25]
-    },
-    {
-      "role": "line",
-      "points": [[14.25, 17.25], [20.25, 17.25, 2.25], [20.25, 8.25, 1.5], [17.25, 5.25]]
-    },
-    {
-      "role": "hole",
-      "rect": [6.75, 6.75, 4.5, 4.5, 0.75]
-    }
-  ]
+  "shapes": [{ "part": "fuel" }]
 }

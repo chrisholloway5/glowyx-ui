@@ -1,0 +1,14 @@
+{
+  "id": "fuel-leaf",
+  "title": "Fuel pump with leaf",
+  "category": "roads",
+  "tags": [
+    "green petrol",
+    "eco petrol",
+    "sustainable petrol",
+    "natural petrol",
+    "green gas station",
+    "eco gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-leaf" }]
+}

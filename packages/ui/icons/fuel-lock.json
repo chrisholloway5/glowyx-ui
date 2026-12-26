@@ -1,0 +1,14 @@
+{
+  "id": "fuel-lock",
+  "title": "Fuel pump with lock",
+  "category": "roads",
+  "tags": [
+    "private petrol",
+    "locked petrol",
+    "protected petrol",
+    "secure petrol",
+    "private gas station",
+    "locked gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-lock" }]
+}
