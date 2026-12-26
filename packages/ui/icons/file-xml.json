@@ -3,6 +3,5 @@
   "title": "XML file",
   "category": "files",
   "tags": ["markup", "feed", "data exchange", "tags"],
-  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["XML", 12, 14.25] }],
-  "allow": { "double": "the letters tell the two kinds apart, also at 16 px" }
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["XML", 12, 14.25] }]
 }
