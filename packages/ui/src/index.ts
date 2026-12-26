@@ -612,6 +612,15 @@ export {
   type FlipCardTriggerProps,
 } from "./components/effects/flip-card.js";
 export {
+  type FloatingReaction,
+  type FloatingReactionOptions,
+  FloatingReactions,
+  type FloatingReactionsActions,
+  type FloatingReactionsOwnProps,
+  type FloatingReactionsPlace,
+  type FloatingReactionsProps,
+} from "./components/effects/floating-reactions.js";
+export {
   GlowBorder,
   type GlowBorderOwnProps,
   type GlowBorderProps,
@@ -708,6 +717,11 @@ export {
   ScrollSceneStage,
   type ScrollSceneStageProps,
 } from "./components/effects/scroll-scene.js";
+export {
+  ScrollStage,
+  type ScrollStageOwnProps,
+  type ScrollStageProps,
+} from "./components/effects/scroll-stage.js";
 export {
   SeededArt,
   type SeededArtOwnProps,

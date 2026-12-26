@@ -322,6 +322,7 @@ export const drawings = {
   "scroll-fade": () => import("../variants/scroll-fade.tsx"),
   "scroll-row": () => import("../variants/scroll-row.tsx"),
   "scroll-scene": () => import("../variants/scroll-scene.tsx"),
+  "scroll-stage": () => import("../variants/scroll-stage.tsx"),
   "search-close-icon": () => import("../variants/search-close-icon.tsx"),
   "search-field": () => import("../variants/search-field.tsx"),
   "search-highlight": () => import("../variants/search-highlight.tsx"),

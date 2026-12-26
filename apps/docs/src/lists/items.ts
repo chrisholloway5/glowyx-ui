@@ -313,6 +313,7 @@ import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
 import floatingLabelItem from "../content/items/floating-label.ts";
+import floatingReactionsItem from "../content/items/floating-reactions.ts";
 import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
 import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
@@ -778,6 +779,7 @@ import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollRowItem from "../content/items/scroll-row.ts";
 import scrollSceneItem from "../content/items/scroll-scene.ts";
+import scrollStageItem from "../content/items/scroll-stage.ts";
 import scrollToItem from "../content/items/scroll-to.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchCloseIconItem from "../content/items/search-close-icon.ts";
@@ -1480,6 +1482,7 @@ export const items = listOf(
   expandingCardItem,
   expandingPanelsItem,
   flipCardItem,
+  floatingReactionsItem,
   glowBorderItem,
   hoverFillItem,
   hoverHighlightItem,
@@ -1492,6 +1495,7 @@ export const items = listOf(
   pressRippleItem,
   pulseRingItem,
   scrollSceneItem,
+  scrollStageItem,
   spotlightCardItem,
   tiltCardItem,
   animatedHealthItem,

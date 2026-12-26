@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->470 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->472 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -21,7 +21,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
-[Interactive effects](#interactive-effects) (23) ·
+[Interactive effects](#interactive-effects) (25) ·
 [Animated icons](#animated-icons) (20) ·
 [Chat and AI](#chat-and-ai) (23) ·
 [Commerce](#commerce) (36) ·
@@ -455,6 +455,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Expanding Card](https://glowyx-ui.com/docs/components/expanding-card/) | A card that grows into a full view of itself and back. |
 | [Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/) | A row of panels in which the chosen one grows and the others make room. |
 | [Flip Card](https://glowyx-ui.com/docs/components/flip-card/) | A card with two sides that turns over when it is asked to. |
+| [Floating Reactions](https://glowyx-ui.com/docs/components/floating-reactions/) | Reactions that rise and drift away over a stream or a call. |
 | [Glow Border](https://glowyx-ui.com/docs/components/glow-border/) | A line of coloured light round any element: still, breathing or turning. |
 | [Hover Fill](https://glowyx-ui.com/docs/components/hover-fill/) | Colour that fills a button or row from the side the pointer comes in. |
 | [Hover Highlight](https://glowyx-ui.com/docs/components/hover-highlight/) | A soft pane that glides to the item under the pointer or the focus. |
@@ -467,6 +468,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Press Ripple](https://glowyx-ui.com/docs/components/press-ripple/) | A soft wave of light from the point where something is pressed. |
 | [Pulse Ring](https://glowyx-ui.com/docs/components/pulse-ring/) | Rings that spread from a small thing people should notice. |
 | [Scroll Scene](https://glowyx-ui.com/docs/components/scroll-scene/) | Holds a stage on the screen while scrolling moves what is on it. |
+| [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/) | A screen or video that rises, straightens or grows to full width on scroll. |
 | [Spotlight Card](https://glowyx-ui.com/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
 | [Tilt Card](https://glowyx-ui.com/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
 

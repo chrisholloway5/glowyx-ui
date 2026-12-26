@@ -63,5 +63,5 @@ export const variableGroups: Readonly<Record<string, Group>> = {
   layers: { title: "Layers", count: 13 },
   "code-colors": { title: "Code", count: 17 },
   sidebar: { title: "Sidebar", count: 8 },
-  components: { title: "Components", count: 159 },
+  components: { title: "Components", count: 160 },
 };

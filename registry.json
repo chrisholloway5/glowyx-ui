@@ -4344,6 +4344,18 @@
       ]
     },
     {
+      "name": "floating-reactions",
+      "type": "registry:ui",
+      "title": "Floating Reactions",
+      "description": "Reactions that rise and drift away over a stream or a call.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/floating-reactions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "glow-border",
       "type": "registry:ui",
       "title": "Glow Border",
@@ -4483,6 +4495,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/scroll-scene.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-stage",
+      "type": "registry:ui",
+      "title": "Scroll Stage",
+      "description": "A screen or video that rises, straightens or grows to full width on scroll.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/scroll-stage.tsx",
           "type": "registry:ui"
         }
       ]
