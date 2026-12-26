@@ -4,16 +4,17 @@ import { expect, it } from "vitest";
 import { SiteLink } from "./site-link";
 
 const src = join(import.meta.dirname, "..");
-const files = ["app", "site"].flatMap((folder) =>
-  readdirSync(join(src, folder), { recursive: true, encoding: "utf8" })
-    .map((path) => `${folder}/${path.replaceAll("\\", "/")}`)
-    .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$/.test(path)),
-);
+const files = readdirSync(src, { recursive: true, encoding: "utf8" })
+  .map((path) => path.replaceAll("\\", "/"))
+  .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$/.test(path));
 
-it("is the only file of the site that imports next/link", () => {
-  const others = files.filter((path) =>
-    /from "next\/link"/.test(readFileSync(join(src, path), "utf8")),
-  );
+// Any other would fetch parts of pages that the build leaves out (scripts/docs/remove-segments.ts).
+it("is the only file that imports next/link, of the examples and the guides too", () => {
+  // A guide shows such a line in its code, further down.
+  const others = files.filter((path) => {
+    const [head = ""] = readFileSync(join(src, path), "utf8").split(/^(?:export|const|function) /m);
+    return /^import .*from "next\/link"/m.test(head);
+  });
   expect(others).toEqual(["site/site-link.tsx"]);
 });
 
