@@ -1,0 +1,8 @@
+{
+  "id": "sun",
+  "title": "Sun",
+  "category": "weather",
+  "names": ["sun", "daylight"],
+  "shapes": [{ "part": "sun" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "search", "down"]
+}

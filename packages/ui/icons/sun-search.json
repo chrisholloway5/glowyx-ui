@@ -1,0 +1,14 @@
+{
+  "id": "sun-search",
+  "title": "Sun search",
+  "category": "weather",
+  "tags": [
+    "find sun",
+    "look for sun",
+    "browse sun",
+    "sun lookup",
+    "find daylight",
+    "look for daylight"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-search" }]
+}
