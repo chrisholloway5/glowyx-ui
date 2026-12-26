@@ -578,7 +578,8 @@ export const CartLinePrice = forwardRef<HTMLDivElement, CartLinePriceProps>(func
         // rows, so that a second line in it pushes nothing down.
         density === "compact"
           ? "col-start-4 row-span-3 row-start-1 ps-4"
-          : "col-span-2 col-start-3 row-start-13 mt-2 self-center ps-3 @sm:col-span-1 @sm:col-start-4 @sm:row-span-3 @sm:row-start-1 @sm:mt-0 @sm:self-start @sm:ps-4",
+          : // Beside the quantity, and below it where large text leaves no room for both.
+            "col-span-2 col-start-3 row-start-13 mt-2 self-center ps-3 @max-[13rem]:col-span-full @max-[13rem]:col-start-1 @max-[13rem]:row-start-14 @max-[13rem]:ps-0 @sm:col-span-1 @sm:col-start-4 @sm:row-span-3 @sm:row-start-1 @sm:mt-0 @sm:self-start @sm:ps-4",
         className,
       )}
     >

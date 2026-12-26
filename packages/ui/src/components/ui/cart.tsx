@@ -1244,7 +1244,7 @@ function SavedLine({ item, line }: UsualLineProps) {
             loading={pending}
             aria-label={words.moveToCartName(name)}
             // Its frame begins where the text does, and not its words.
-            className="ms-2.5 me-1"
+            className="ms-2.5 me-1 h-auto min-h-8 min-w-0 shrink whitespace-normal py-1"
             onClick={() => run()}
           >
             {words.moveToCart}
