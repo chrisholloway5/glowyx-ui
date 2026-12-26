@@ -1,0 +1,107 @@
+import { expect, type Page, test } from "@playwright/test";
+import { openPiece } from "./page.js";
+
+const tag = "@engines";
+const slot = "[data-slot=time-slot]";
+
+test.use({ timezoneId: "America/New_York", locale: "en-US" });
+
+/** Monday, January 11, 2027, at noon in New York, while the clock goes on. */
+const open = async (page: Page, props: Readonly<Record<string, unknown>> = {}) => {
+  await page.clock.install({ time: new Date("2027-01-11T17:00:00Z") });
+  await openPiece(page, { id: "contact-booking", show: "block" }, { props });
+};
+
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const isWithin = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+test("a time, then who comes, and the sample says that nothing is booked", { tag }, async ({
+  page,
+}) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    await open(page);
+    const chosen = page.locator(slot).last();
+    const name = (await chosen.textContent())?.trim() ?? "";
+    await chosen.click();
+    await expect(page.getByRole("form")).toHaveCount(0);
+    await button(page, "Next").click();
+
+    const heading = page.locator("[data-chosen]");
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
+    await expect(heading).toContainText(name.replace(/\s*[AP]M$/, ""));
+    await expect(page.getByText(/^New York time \(GMT.5\), .+ in Ghent$/)).toBeVisible();
+    await expect(page.getByText("Nothing is booked yet.")).toBeVisible();
+    expect(await isWithin(page)).toBe(true);
+
+    // Back to the same time, and on again with what was written.
+    await page.getByLabel("Name").fill("Pim Aldercott");
+    await button(page, "Another time").click();
+    await expect(page.locator(slot).and(page.locator("[data-checked]"))).toBeFocused();
+    await button(page, "Next").click();
+    await expect(page.getByLabel("Name")).toHaveValue("Pim Aldercott");
+    await page.getByLabel("Email address").fill("pim@home.example");
+    await button(page, "Book this time").click();
+
+    const title = page.getByRole("heading", { name: "Nothing is booked. This is a sample" });
+    await expect(title).toBeVisible();
+    await expect(title).toBeInViewport();
+    await expect(page.getByText("It is booked")).toHaveCount(0);
+    expect(await isWithin(page)).toBe(true);
+  }
+});
+
+test("the keys alone mark a time and open the form", { tag }, async ({ page }) => {
+  await open(page, { times: ["2027-01-12T15:00:00Z", "2027-01-12T15:30:00Z"] });
+  await page.getByRole("radio").first().focus();
+  await page.keyboard.press("ArrowRight");
+  const second = page.getByRole("radio").nth(1);
+  await expect(second).toBeFocused();
+  await expect(second).toBeChecked();
+  await expect(page.getByRole("form")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(button(page, "Next")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-chosen]")).toBeFocused();
+  await expect(page.locator("[data-chosen]")).toContainText("10:30");
+});
+
+test("another time zone changes the times and the form", { tag }, async ({ page }) => {
+  await open(page, { times: ["2027-01-12T15:00:00Z"] });
+  const zone = page.getByRole("combobox", { name: "Your time zone" });
+  await expect(zone).toHaveValue(/^New York/);
+  await expect(page.locator(slot)).toContainText("10:00");
+  await zone.click();
+  await zone.fill("Brussels");
+  await page.getByRole("option", { name: /Brussels/ }).click();
+  await expect(page.locator(slot)).toContainText("4:00");
+  await page.locator(slot).click();
+  await button(page, "Next").click();
+  // The clock of the studio: there is no second time to name.
+  await expect(page.getByText(/^Brussels time \(GMT.1\)$/)).toBeVisible();
+});
+
+test("a week on a phone and a month beside the times, and nothing sticks out", { tag }, async ({
+  page,
+}) => {
+  await open(page);
+  for (const [width, isMonth] of [
+    [1280, true],
+    [768, true],
+    [390, false],
+    [320, false],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(button(page, isMonth ? "Next month" : "Next days")).toBeVisible();
+    await expect(button(page, isMonth ? "Next days" : "Next month")).toHaveCount(0);
+    expect(await isWithin(page), `${width} px`).toBe(true);
+  }
+});
+
+test("without a free time it says so, and the other way stays", { tag }, async ({ page }) => {
+  await open(page, { times: [] });
+  await expect(page.getByText(/^No free times on /).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Write to Maud" })).toBeVisible();
+});
