@@ -1,0 +1,12 @@
+{
+  "id": "plant-column",
+  "title": "Distillation column",
+  "category": "manufacturing",
+  "tags": ["trays", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 2.25, 10.5, 19.5, 5.25] },
+    { "role": "cut", "line": [6.75, 8.25, 14.25, 8.25] },
+    { "role": "cut", "line": [9.75, 12, 17.25, 12] },
+    { "role": "cut", "line": [6.75, 15.75, 14.25, 15.75] }
+  ]
+}

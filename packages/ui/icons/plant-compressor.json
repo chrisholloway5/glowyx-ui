@@ -1,0 +1,11 @@
+{
+  "id": "plant-compressor",
+  "title": "Compressor",
+  "category": "manufacturing",
+  "tags": ["gas pressure", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "line": [5, 5.25, 21.25, 9] },
+    { "role": "cut", "line": [5, 18.75, 21.25, 15] }
+  ]
+}
