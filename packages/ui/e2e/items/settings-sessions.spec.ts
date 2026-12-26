@@ -12,7 +12,7 @@ test("keeps the focus with the work: the next row, then the row that failed", {
   await page.getByRole("button", { name: "Sign out Phone, Tolmere app" }).click();
   await expect(rows).toHaveCount(4);
   await expect(page.getByRole("button", { name: /^Sign out Studio server/ })).toBeFocused();
-  await expect(page.getByText("This is a sample: nothing was signed out.")).toBeVisible();
+  await expect(page.getByText("This is a sample: nothing was signed out.").first()).toBeVisible();
   const tablet = page.getByRole("button", { name: "Sign out Tablet, Safari" });
   await tablet.click();
   await expect(

@@ -45,5 +45,7 @@ test("moves the focus to the address that waits, and counts until the mail can g
   const again = waiting.getByRole("button", { name: /^Send again/ });
   await expect(again).toHaveAttribute("aria-disabled", "true");
   await expect(again).toContainText(/in 0:[0-3]\d/);
-  await expect(page.getByText("This is a sample: nothing was sent or saved.")).toBeVisible();
+  await expect(
+    page.getByText("This is a sample: nothing was sent or saved.").first(),
+  ).toBeVisible();
 });

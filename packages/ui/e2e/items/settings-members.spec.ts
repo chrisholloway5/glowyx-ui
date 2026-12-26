@@ -15,7 +15,7 @@ test("changes a role from the keyboard, and takes one back that the server refus
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(role).toHaveText("Guest");
-  await expect(page.getByText("This is a sample: nobody was changed.")).toBeVisible();
+  await expect(page.getByText("This is a sample: nobody was changed.").first()).toBeVisible();
   await expect(role).toBeFocused();
 
   const refused = page.getByRole("combobox", { name: /^Role of Wilhelmina/ });

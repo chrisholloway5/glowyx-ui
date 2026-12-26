@@ -12,7 +12,9 @@ test("adds seats and says today's sum on the button", { tag: "@engines" }, async
   await expect(pay).toBeVisible();
   await expect(page.getByText("$132.00 on July 15, 2026")).toBeVisible();
   await pay.click();
-  await expect(page.getByText("This is a sample: nothing was paid or changed.")).toBeVisible();
+  await expect(
+    page.getByText("This is a sample: nothing was paid or changed.").first(),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Change the plan" })).toBeFocused();
 });
 
@@ -37,6 +39,6 @@ test("a refused card keeps the choice and says why", { tag: "@engines" }, async 
   await seats.fill("13");
   await seats.press("Enter");
   await page.getByRole("button", { name: "Pay $43.20 and change" }).click();
-  await expect(page.getByText("Your bank said no")).toBeVisible();
+  await expect(page.getByText("Your bank said no").first()).toBeVisible();
   await expect(seats).toHaveValue("13");
 });

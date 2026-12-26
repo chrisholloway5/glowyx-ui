@@ -19,7 +19,7 @@ test("changes who gets the bill in place, from the keyboard", { tag: "@engines" 
   await page.getByRole("button", { name: "Save" }).click();
   await expect(change).toBeFocused();
   await expect(page.getByText("money@harbour.example")).toBeVisible();
-  await expect(page.getByText("This is a sample: nothing was changed.")).toBeVisible();
+  await expect(page.getByText("This is a sample: nothing was changed.").first()).toBeVisible();
 });
 
 test("asks before typed words are lost", { tag: "@engines" }, async ({ page }) => {

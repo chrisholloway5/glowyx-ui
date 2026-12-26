@@ -14,7 +14,7 @@ test("saves a tick with the keyboard, and keeps the focus on it in the table and
     await tick.focus();
     await page.keyboard.press("Space");
     await expect(tick).toBeChecked({ checked: !was });
-    await expect(page.getByText("This is a sample: nothing was saved.")).toBeVisible();
+    await expect(page.getByText("This is a sample: nothing was saved.").first()).toBeVisible();
     await expect(tick).toBeFocused();
   }
 });
@@ -44,5 +44,5 @@ test("keeps the times of quiet hours, also when their switch goes off and on", {
   await quiet.click();
   await expect(from).toHaveAttribute("aria-valuenow", hour ?? "");
   await page.getByRole("button", { name: "Save times" }).click();
-  await expect(page.getByText("This is a sample: nothing was saved.")).toBeVisible();
+  await expect(page.getByText("This is a sample: nothing was saved.").first()).toBeVisible();
 });
