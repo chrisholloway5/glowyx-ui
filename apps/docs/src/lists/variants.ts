@@ -5,6 +5,7 @@ import type { ComponentType } from "react";
 /** What draws one combination of a piece's variants, for each piece that has some. */
 export const drawings = {
   accordion: () => import("../variants/accordion.tsx"),
+  "action-sheet": () => import("../variants/action-sheet.tsx"),
   "activity-feed": () => import("../variants/activity-feed.tsx"),
   "add-on-picker": () => import("../variants/add-on-picker.tsx"),
   "add-to-cart-button": () => import("../variants/add-to-cart-button.tsx"),
@@ -493,6 +494,8 @@ export const drawings = {
   "weekday-picker": () => import("../variants/weekday-picker.tsx"),
   "wheel-picker": () => import("../variants/wheel-picker.tsx"),
   "wishlist-button": () => import("../variants/wishlist-button.tsx"),
+  wizard: () => import("../variants/wizard.tsx"),
   "workflow-node": () => import("../variants/workflow-node.tsx"),
+  "workspace-switcher": () => import("../variants/workspace-switcher.tsx"),
   "year-calendar": () => import("../variants/year-calendar.tsx"),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType<never> }>>>;

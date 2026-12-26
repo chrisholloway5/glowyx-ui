@@ -82,6 +82,23 @@ export const Side = () => (
   </Page>
 );
 
+/** More steps than the current one is high, and a message without a space in it. */
+export const Tall = () => (
+  <Page>
+    <Wizard
+      {...root}
+      layout="side"
+      steps={Array.from({ length: 9 }, (_, at) => ({ value: `${at}`, title: `Step ${at + 1}` }))}
+    >
+      <WizardProgress />
+      <WizardStep value="0" validate={() => `No answer: https://${"shop".repeat(50)}`}>
+        <WizardTitle />
+      </WizardStep>
+      <WizardActions />
+    </Wizard>
+  </Page>
+);
+
 export const History = () => (
   <Page>
     <Order history />

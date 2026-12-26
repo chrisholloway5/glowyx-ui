@@ -45,8 +45,8 @@ export type WizardStepValues = Readonly<BaseForm.Values>;
 /** The answers by step. A step that nobody has left yet isn't there. */
 export type WizardValues = Readonly<Record<string, WizardStepValues | undefined>>;
 
-/** What is wrong with the fields of a step, by their names. */
-export type WizardErrors = Readonly<Record<string, string | string[]>>;
+/** What is wrong with the fields of a step, by their names. `undefined` says that a field is right. */
+export type WizardErrors = Readonly<Record<string, string | string[] | undefined>>;
 
 /** One step, as data: the progress, the headings and the way through are made of it. */
 export interface WizardStepEntry {
@@ -116,7 +116,9 @@ export interface WizardOwnProps {
    * Gets the answers of all steps that count, by step, once the last one is right. Give back what is wrong,
    * by step and field, or one sentence for the whole. While its promise runs, the button is busy.
    */
-  onComplete?: ((values: WizardValues) => Answer<Record<string, WizardErrors>>) | undefined;
+  onComplete?:
+    | ((values: WizardValues) => Answer<Record<string, WizardErrors | undefined>>)
+    | undefined;
   /** Stands in the place of the steps once `onComplete` is through. Without it the last step stays. */
   done?: ReactNode | undefined;
   /**
@@ -195,7 +197,10 @@ export function useWizard(): UseWizardReturn {
   return useParent("useWizard");
 }
 
-/** Where the history keeps the step. */
+/**
+ * Where the history keeps the step: by the id of the Wizard, as a page may have two. `from` has the id and the
+ * step that an entry was made from.
+ */
 const KEY = "glowyxWizard";
 
 /** The steps that count with these answers. Each is asked with the answers of those before it. */
@@ -222,6 +227,11 @@ const sameValues = (a: WizardStepValues = {}, b: WizardStepValues = {}) =>
 
 const isPromise = (answer: unknown): answer is Promise<unknown> =>
   typeof (answer as PromiseLike<unknown> | null | undefined)?.then === "function";
+
+/** What is really wrong. A field that is right may stand among them too, without a word. */
+const problemsIn = (errors: WizardErrors | null | undefined): WizardErrors =>
+  Object.fromEntries(Object.entries(errors ?? {}).filter(([, problem]) => problem?.length));
+const isEmpty = (record: object) => Object.keys(record).length === 0;
 
 const none: WizardValues = {};
 
@@ -385,9 +395,10 @@ export const Wizard = forwardRef<HTMLElement, WizardProps>(function Wizard(
       // With what the app's router keeps there. The first entry has no step of ours yet, or one from before
       // the page was loaded again.
       const { state } = window.history;
-      if (state?.[KEY]?.step !== step)
-        window.history.replaceState({ ...state, [KEY]: { step } }, "");
-      window.history.pushState({ ...state, [KEY]: { step: to, from: step } }, "");
+      const all = { ...state?.[KEY], from: undefined };
+      if (all[id] !== step)
+        window.history.replaceState({ ...state, [KEY]: { ...all, [id]: step } }, "");
+      window.history.pushState({ ...state, [KEY]: { ...all, [id]: to, from: id + step } }, "");
     }
     setStep(to, { values });
   };
@@ -413,15 +424,17 @@ export const Wizard = forwardRef<HTMLElement, WizardProps>(function Wizard(
   useEffect(() => {
     if (isThrough) end.current?.focus();
   }, [isThrough]);
-  const conclude = useStableCallback((outcome: Outcome<Record<string, WizardErrors>>) => {
+  const conclude = useStableCallback((outcome: Outcome<Context["wrong"]>) => {
     if (typeof outcome === "string") {
       setMessage(outcome || null);
       return;
     }
     const errors = Object.fromEntries(
-      Object.entries(outcome ?? {}).filter(([, problems]) => Object.keys(problems).length > 0),
+      Object.entries(outcome ?? {})
+        .map(([name, problems]) => [name, problemsIn(problems)] as const)
+        .filter(([, problems]) => !isEmpty(problems)),
     );
-    if (Object.keys(errors).length === 0) {
+    if (isEmpty(errors)) {
       setIsThrough(done !== undefined);
       return;
     }
@@ -443,11 +456,14 @@ export const Wizard = forwardRef<HTMLElement, WizardProps>(function Wizard(
       }
       const values = { ...answers, [step]: mine };
       setAnswers(values);
-      if (outcome && Object.keys(outcome).length > 0) {
-        if (typeof outcome === "string") {
-          blame({ [step]: {} });
-          setMessage(outcome);
-        } else blame({ [step]: outcome });
+      if (outcome && typeof outcome === "string") {
+        blame({ [step]: {} });
+        setMessage(outcome);
+        return;
+      }
+      const problems = typeof outcome === "object" ? problemsIn(outcome) : {};
+      if (!isEmpty(problems)) {
+        blame({ [step]: problems });
         return;
       }
       const found = { ...right, [step]: mine };
@@ -502,7 +518,7 @@ export const Wizard = forwardRef<HTMLElement, WizardProps>(function Wizard(
     if (to === undefined || busy === "complete") return;
     origin.current = undefined;
     // The entry before this one is that step, so the browser's own Back leads there too.
-    if (usesHistory && window.history.state?.[KEY]?.from === to) window.history.back();
+    if (usesHistory && window.history.state?.[KEY]?.from === id + to) window.history.back();
     else leave(to);
   });
   const goTo = useStableCallback((to: string) => {
@@ -519,9 +535,10 @@ export const Wizard = forwardRef<HTMLElement, WizardProps>(function Wizard(
   });
 
   const onHistory = useStableCallback(({ state }: PopStateEvent) => {
-    const to = state?.[KEY]?.step;
+    const to = state?.[KEY]?.[id];
     const at = names.indexOf(to);
-    if (at < 0 || at === index || (at > index && !steps.canGoTo(to))) return;
+    // After the end nobody is at a step any more, and a draft would come back.
+    if (isThrough || at < 0 || at === index || (at > index && !steps.canGoTo(to))) return;
     origin.current = undefined;
     leave(to, true);
   });
@@ -660,9 +677,9 @@ export const WizardProgress = forwardRef<HTMLDivElement, WizardProgressProps>(
               status={
                 busy === "check" && step.value === value
                   ? "loading"
-                  : Object.keys(wrong[step.value] ?? {}).length > 0
-                    ? "error"
-                    : undefined
+                  : isEmpty(wrong[step.value] ?? {})
+                    ? undefined
+                    : "error"
               }
             >
               <StepperTrigger>
@@ -875,7 +892,8 @@ export const WizardActions = forwardRef<HTMLElement, WizardActionsProps>(functio
   return usePart(
     "div",
     "wizard-actions",
-    "flex min-w-0 flex-wrap items-center gap-3 border-border border-t pt-5",
+    // At the start: beside a long list of steps there is more room below the step than the buttons take.
+    "flex min-w-0 flex-wrap content-start items-center gap-3 border-border border-t pt-5",
     {
       ...props,
       children: (
@@ -884,7 +902,7 @@ export const WizardActions = forwardRef<HTMLElement, WizardActionsProps>(functio
             <p
               role="alert"
               data-slot="wizard-message"
-              className="m-0 basis-full text-destructive text-sm wrap-break-word"
+              className="m-0 min-w-0 basis-full text-destructive text-sm wrap-break-word"
             >
               {message}
             </p>

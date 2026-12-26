@@ -4,6 +4,7 @@ import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
 import accountDataItem from "../content/items/account-data.ts";
+import actionSheetItem from "../content/items/action-sheet.ts";
 import activityFeedItem from "../content/items/activity-feed.ts";
 import activityGroupsItem from "../content/items/activity-groups.ts";
 import addOnPickerItem from "../content/items/add-on-picker.ts";
@@ -1231,10 +1232,12 @@ import weekdayPickerItem from "../content/items/weekday-picker.ts";
 import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
+import wizardItem from "../content/items/wizard.ts";
 import workHoursItem from "../content/items/work-hours.ts";
 import workflowGraphItem from "../content/items/workflow-graph.ts";
 import workflowNodeItem from "../content/items/workflow-node.ts";
 import workflowNodeContextItem from "../content/items/workflow-node-context.ts";
+import workspaceSwitcherItem from "../content/items/workspace-switcher.ts";
 import worldOutlineItem from "../content/items/world-outline.ts";
 import yearCalendarItem from "../content/items/year-calendar.ts";
 import zoomControlsItem from "../content/items/zoom-controls.ts";
@@ -1463,6 +1466,8 @@ export const items = listOf(
   tableOfContentsItem,
   tabsItem,
   toolbarItem,
+  wizardItem,
+  workspaceSwitcherItem,
   aspectRatioItem,
   backdropItem,
   containerItem,
@@ -1482,6 +1487,7 @@ export const items = listOf(
   stickyBarItem,
   themeProviderItem,
   themeScopeItem,
+  actionSheetItem,
   alertDialogItem,
   bottomSheetItem,
   confirmItem,

@@ -453,6 +453,11 @@ describe("WizardStep's validate", () => {
     expect(title()).toHaveTextContent("Check");
   });
 
+  it("goes on when a field is named without a word, as a check that finds nothing does", async () => {
+    render(<Order person={{ validate: () => ({ name: undefined, news: [] }) }} />);
+    await toAddress();
+  });
+
   it("is busy while it waits, and a second press asks nothing", async () => {
     const answer = later<undefined>();
     const validate = vi.fn(() => answer.promise);
@@ -563,6 +568,14 @@ describe("Wizard's onComplete", () => {
     expect(screen.getByText("Thank you").parentElement).toHaveFocus();
     expect(screen.queryByRole("button")).toBeNull();
     expect(shown()).toBeNull();
+  });
+
+  it("is through when what it names has nothing wrong", async () => {
+    const onComplete = () => ({ person: undefined, address: { zip: undefined, street: "" } });
+    render(<Order onComplete={onComplete} done={<p>Thank you</p>} />);
+    const user = await toCheck();
+    await user.click(button("Finish"));
+    expect(screen.getByText("Thank you")).toBeInTheDocument();
   });
 
   it("leads to the first step with something wrong, and to the field in it", async () => {
@@ -766,17 +779,61 @@ describe("Wizard with history", () => {
     await user.click(button("Back"));
     await act(async () => void (await heard));
     expect(title()).toHaveTextContent("You");
-    expect(window.history.state.glowyxWizard).toEqual({ step: "person" });
+    // The step it is at, and nothing that it came from.
+    const kept = Object.values(window.history.state.glowyxWizard).filter(Boolean);
+    expect(kept).toEqual(["person"]);
     await user.click(button("Next"));
     expect(window.history.length).toBe(length);
   });
 
   it("isn't misled by the entry of a visit before the page was loaded again", async () => {
-    window.history.replaceState({ glowyxWizard: { step: "check", from: "address" } }, "");
-    render(<Order history />);
+    // Out of a server's page it has the same id each time.
+    const load = () => {
+      const container = document.createElement("div");
+      container.innerHTML = renderToString(<Order history />);
+      return render(<Order history />, {
+        container: document.body.appendChild(container),
+        hydrate: true,
+      });
+    };
+    const { unmount } = load();
+    await toCheck();
+    unmount();
+    load();
     await toAddress();
     await back();
     expect(title()).toHaveTextContent("You");
+  });
+
+  it("goes back in the one that went on last, where a page has two", async () => {
+    render(
+      <>
+        <Order history person={{ className: "first" }} />
+        <Order history />
+      </>,
+    );
+    const user = userEvent.setup();
+    const titles = () => screen.getAllByRole("heading", { level: 2 }).map((it) => it.textContent);
+    for (const [i, name] of screen.getAllByLabelText("Name").entries()) {
+      await user.type(name, "Anna");
+      await user.click(screen.getAllByRole("button", { name: "Next" })[i] as HTMLElement);
+    }
+    expect(titles()).toEqual(["Step 2 of 3: Address", "Step 2 of 3: Address"]);
+    await back();
+    expect(titles()).toEqual(["Step 2 of 3: Address", "Step 1 of 3: You"]);
+    await back();
+    expect(titles()).toEqual(["Step 1 of 3: You", "Step 1 of 3: You"]);
+  });
+
+  it("says nothing of a step any more once it is through", async () => {
+    const onStepChange = vi.fn();
+    render(<Order history done={<p>Thank you</p>} onStepChange={onStepChange} />);
+    const user = await toCheck();
+    await user.click(button("Finish"));
+    onStepChange.mockClear();
+    await back();
+    expect(onStepChange).not.toHaveBeenCalled();
+    expect(screen.getByText("Thank you")).toBeInTheDocument();
   });
 
   it("leaves the history alone by default", async () => {

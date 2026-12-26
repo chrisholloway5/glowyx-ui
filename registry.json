@@ -2673,6 +2673,31 @@
       "registryDependencies": ["menu", "scroll-fade", "tooltip", "tooltip-extras"]
     },
     {
+      "name": "wizard",
+      "type": "registry:ui",
+      "title": "Wizard",
+      "description": "Leads through a long form one step at a time and checks each before the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/wizard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workspace-switcher",
+      "type": "registry:ui",
+      "title": "Workspace Switcher",
+      "description": "Shows the team or project one is in and switches to another, with a search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/workspace-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["combobox", "searchable-select", "avatar"]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -2897,6 +2922,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/theme-scope.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-sheet",
+      "type": "registry:ui",
+      "title": "Action Sheet",
+      "description": "A menu on wide screens that is a sheet of large buttons on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/action-sheet.tsx",
           "type": "registry:ui"
         }
       ]

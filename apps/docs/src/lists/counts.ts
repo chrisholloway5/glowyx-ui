@@ -3,9 +3,9 @@
 /** What the library holds. */
 export const counts = {
   /** Components, charts, effects and animated icons. */
-  components: 540,
+  components: 543,
   /** Each of them in each combination of its variants. */
-  looks: 25993,
+  looks: 26063,
   /** Icons. Each counts once, however many styles it has. */
   drawings: 1245,
   /** CSS variables that an app may set. */
@@ -17,7 +17,7 @@ export const counts = {
   /** By sort. What people call a theme is `theme`: colours for everything. */
   themes: { theme: 1, preset: 10, mode: 2, style: 4 },
   kinds: {
-    component: 395,
+    component: 398,
     chart: 68,
     effect: 44,
     icon: 33,
@@ -33,9 +33,9 @@ export const counts = {
     dates: 35,
     "data-display": 45,
     media: 28,
-    navigation: 34,
+    navigation: 36,
     layout: 19,
-    overlays: 22,
+    overlays: 23,
     feedback: 42,
     charts: 68,
     "text-effects": 11,

@@ -32,6 +32,10 @@
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
     },
+    "./action-sheet": {
+      "types": "./dist/components/ui/action-sheet.d.ts",
+      "default": "./dist/components/ui/action-sheet.js"
+    },
     "./activity-feed": {
       "types": "./dist/components/ui/activity-feed.d.ts",
       "default": "./dist/components/ui/activity-feed.js"
@@ -3176,6 +3180,10 @@
       "types": "./dist/components/ui/wishlist-button.d.ts",
       "default": "./dist/components/ui/wishlist-button.js"
     },
+    "./wizard": {
+      "types": "./dist/components/ui/wizard.d.ts",
+      "default": "./dist/components/ui/wizard.js"
+    },
     "./workflow-graph": {
       "types": "./dist/lib/workflow-graph.d.ts",
       "default": "./dist/lib/workflow-graph.js"
@@ -3183,6 +3191,10 @@
     "./workflow-node": {
       "types": "./dist/components/ui/workflow-node.d.ts",
       "default": "./dist/components/ui/workflow-node.js"
+    },
+    "./workspace-switcher": {
+      "types": "./dist/components/ui/workspace-switcher.d.ts",
+      "default": "./dist/components/ui/workspace-switcher.js"
     },
     "./year-calendar": {
       "types": "./dist/components/ui/year-calendar.d.ts",

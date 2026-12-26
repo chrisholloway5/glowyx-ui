@@ -85,7 +85,7 @@ const stepProps: PropDocs<WizardStepOwnProps> = {
   validate: {
     type: "(values, { values, signal }) => void | string | errors | Promise<…>",
     description:
-      'Looks at the answers of this step once its Fields are right. Return what is wrong by field, such as `{ name: "…" }`, or one sentence for the whole. The second argument has the answers of all steps, and a signal that is aborted when people go back.',
+      'Looks at the answers of this step once its Fields are right. Return what is wrong by field, such as `{ name: "…" }`, or one sentence for the whole; a field that is `undefined` there is right. The second argument has the answers of all steps, and a signal that is aborted when people go back.',
   },
   keepMounted: {
     type: "boolean",

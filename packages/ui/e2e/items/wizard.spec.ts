@@ -183,6 +183,30 @@ test("the progress at the side stays in view, and where there is no room it is a
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+for (const width of [320, 1000]) {
+  test(`the buttons stand right below the step and its message, ${width} px wide`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, "Tall");
+    const next = page.getByRole("button", { name: "Next" });
+    /** From the line above the buttons to them, or to the message. */
+    const below = async (part: typeof next) => {
+      const line = await page.locator("[data-slot=wizard-actions]").boundingBox();
+      const box = await part.boundingBox();
+      return (box?.y ?? 0) - (line?.y ?? 0);
+    };
+    expect(await below(next)).toBeLessThan(30);
+    await next.click();
+    const message = page.getByRole("alert");
+    await expect(message).toBeVisible();
+    expect(await below(message)).toBeLessThan(30);
+    const { height = 0 } = (await message.boundingBox()) ?? {};
+    expect((await below(next)) - (await below(message)) - height).toBeLessThan(20);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
 test("a step comes from the side people go to, and with reduced motion it doesn't move", async ({
   page,
 }) => {
