@@ -17,14 +17,14 @@
 [![614 components](https://img.shields.io/badge/components-614-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![68 charts](https://img.shields.io/badge/charts-68-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
 [![52 effects](https://img.shields.io/badge/effects-52-7c3aed)](https://glowyx-ui.com/docs/components/)
-[![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
+[![7,085 icons](https://img.shields.io/badge/icons-7%2C085-7c3aed)](https://glowyx-ui.com/docs/icons/)
 [![38 animated icons](https://img.shields.io/badge/animated%20icons-38-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
 [![532 fonts](https://img.shields.io/badge/fonts-532-7c3aed)](https://glowyx-ui.com/docs/fonts/)
 [![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
 
 <!-- /sync:badges -->
 
-Glowyx UI gives React <!-- sync:components -->614 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->.
+Glowyx UI gives React <!-- sync:components -->614 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->7,085 icons<!-- /sync:icons --> and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->.
 
 Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
 

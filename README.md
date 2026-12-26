@@ -21,7 +21,7 @@
 [![614 components](https://img.shields.io/badge/components-614-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![68 charts](https://img.shields.io/badge/charts-68-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
 [![52 effects](https://img.shields.io/badge/effects-52-7c3aed)](https://glowyx-ui.com/docs/components/)
-[![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
+[![7,085 icons](https://img.shields.io/badge/icons-7%2C085-7c3aed)](https://glowyx-ui.com/docs/icons/)
 [![38 animated icons](https://img.shields.io/badge/animated%20icons-38-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
 [![532 fonts](https://img.shields.io/badge/fonts-532-7c3aed)](https://glowyx-ui.com/docs/fonts/)
 [![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
@@ -71,7 +71,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->614 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, <!-- sync:hooks -->104 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->614 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->104 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -117,7 +117,7 @@ Counted in every variant, size and state you can ask for with props, the library
 
 <!-- /sync:groups -->
 
-The icons aren't in the table: there are <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, each in five styles. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for.
+The icons aren't in the table: there are <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, each in five styles. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for.
 
 **To find a piece,** press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility. The wiki's [catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) has everything in the table on one page, each with a line about what it is.
 

@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 231 finished, 10 being made, 155 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 231 finished, 10 being made, 155 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 326 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 514 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -35,7 +35,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 |:---|---:|---:|---:|---:|---:|:---|:---|
 | **React components**, with sections and pages to copy | 417 | +225 | +8 | **650** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
-| **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
+| **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
 | **CSS variables**: settings for colours, sizes and corners | 636 | +29 | 0 | **665** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
@@ -156,7 +156,7 @@ Finished too, beside these pieces:
 | [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
-| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
+| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 9 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
 | [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 4 of 7 |
@@ -228,17 +228,17 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 
 ### Icons: from 1,245 to 10,000
 
-For 0.3.0 come 6,000 or more, and all of them for 0.5.0. They are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000). [The page on the icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn.
+For 0.3.0 come 6,000 or more, and all of them for 0.5.0. [The page on the icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn.
 
 - [x] More than 7,000 icons are drawn, in the same five styles. Many belong to one of 311 families: a file, a calendar or a person with all the marks that apps need.
 - [x] A check that finds two that look alike, and parts that can't be seen.
 - [x] The docs page for so many is built.
-- [ ] A look at every new drawing: is it right, can it be read when it is small, and does it look like one of the set?
-- [ ] Going through 815 remarks of the check: each is mended, or has a reason to stay.
-- [ ] Search words for all of them, so that people find an icon by what they call it.
-- [ ] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
-- [ ] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
-- [ ] Bringing them together with the rest of 0.3.0.
+- [x] A look at every new drawing, by somebody who hadn't drawn it: is it right, can it be read when it is small, and does it look like one of the set?
+- [x] Going through the remarks of the check: each is mended, or has a reason to stay.
+- [x] Search words for all of them, so that people find an icon by what they call it.
+- [x] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
+- [x] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
+- [x] Bringing them together with the rest of 0.3.0.
 - [ ] The rest up to 10,000.
 
 ### The Figma kit
@@ -400,7 +400,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
-- [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
+- [x] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
 - [ ] **More components,** among them a data table.
@@ -565,12 +565,13 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 225 more React components, 1 more whole template, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 225 more React components, 1 more whole template, 5,840 more icons, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 614 | 198 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 28,827 | 8,643 | Every combination that you can ask for with props |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |

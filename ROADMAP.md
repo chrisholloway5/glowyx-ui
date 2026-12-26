@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 231 finished, 10 being made, 155 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 231 finished, 10 being made, 155 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 326 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 514 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -39,7 +39,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 |:---|---:|---:|---:|---:|---:|:---|:---|
 | **React components**, with sections and pages to copy | 417 | +225 | +8 | **650** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
-| **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
+| **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
 | **CSS variables**: settings for colours, sizes and corners | 636 | +29 | 0 | **665** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
@@ -168,7 +168,7 @@ Finished too, beside these pieces:
 | [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
-| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
+| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 9 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
 | [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 4 of 7 |
@@ -255,8 +255,8 @@ For 0.3.0 come 6,000 or more, and all of them for 0.5.0. [The page on the icons]
 - [x] Going through the remarks of the check: each is mended, or has a reason to stay.
 - [x] Search words for all of them, so that people find an icon by what they call it.
 - [x] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
-- [ ] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
-- [ ] Bringing them together with the rest of 0.3.0.
+- [x] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
+- [x] Bringing them together with the rest of 0.3.0.
 - [ ] The rest up to 10,000.
 
 ### The Figma kit
@@ -589,12 +589,13 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 225 more React components, 1 more whole template, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 225 more React components, 1 more whole template, 5,840 more icons, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 614 | 198 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 28,827 | 8,643 | Every combination that you can ask for with props |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
