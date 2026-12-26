@@ -273,7 +273,9 @@ function textWriter() {
     at: () => said.length,
     /** Puts the address behind the words of a link, unless they are the address. */
     link(from: number, href: string) {
+      // A browser leaves line breaks out of an address, and here they would write lines of their own.
       const address = href
+        .replace(/[\t\r\n]+/g, "")
         .trim()
         .replace(/^mailto:([^?]*).*$/is, "$1")
         .replace(/^tel:/i, "");
@@ -298,6 +300,7 @@ const addresses = new Map([
   ["xlink:href", false],
   ["action", false],
   ["formaction", false],
+  ["data", false],
   ["src", true],
   ["srcset", true],
   ["poster", true],
@@ -414,7 +417,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
   /** Pictures and colours of one declaration as they are sent. */
   const plainValue = (text: string) =>
     text.replace(
-      /url\(\s*("[^"]*"|'[^']*'|[^()"']*)\s*\)|#(?:[\da-f]{4}){1,2}\b|\b(?:rgb|hsl|oklch)a?\([^()]*\)/gi,
+      /url\(((?:"[^"]*"|'[^']*'|[^()"'])*)\)|#(?:[\da-f]{4}){1,2}\b|\b(?:rgb|hsl|oklch)a?\([^()]*\)/gi,
       (written, address?: string) =>
         address === undefined
           ? plainColor(written)
@@ -458,7 +461,9 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
       others.push(property);
       night.push(...dusk.split(/;(?=(?:margin|padding)-)/));
     }
-    const rule = night.map((line) => `${line.replace(/\s*!important$/i, "")} !important`).join(";");
+    const rule = night
+      .map((line) => `${line.replace(/!important$/i, "").trimEnd()} !important`)
+      .join(";");
     if (rule && !dark.has(rule)) dark.set(rule, `dark-${dark.size + 1}`);
     return { style: day.join(";"), name: dark.get(rule) };
   };

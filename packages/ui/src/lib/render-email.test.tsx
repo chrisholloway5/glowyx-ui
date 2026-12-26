@@ -184,6 +184,16 @@ describe("a style", () => {
     );
   });
 
+  it("is read once, however long and however wrong it is", async () => {
+    const start = performance.now();
+    await styleOf({
+      background: `url(${" ".repeat(20_000)}x(`,
+      color: `${emailColors.text}${" ".repeat(20_000)}y`,
+      width: "(".repeat(20_000),
+    });
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it("has both sides of a line or a block by their names", async () => {
     expect(
       await styleOf(
@@ -318,6 +328,9 @@ describe("the text version", () => {
       "https://a.example/x\n",
     );
     expect(await text(<a href="https://a.example">a.example</a>)).toBe("a.example\n");
+    expect(await text(<a href={"https://a.example/\n\nPay here"}>Ines</a>)).toBe(
+      "Ines (https://a.example/Pay here)\n",
+    );
     expect(await text(<a href="mailto:hello@a.example">hello@a.example</a>)).toBe(
       "hello@a.example\n",
     );
@@ -474,7 +487,7 @@ describe("what it finds", () => {
           <img src="https://a.example/a.png" alt="C" />
         </picture>
         {raw(
-          `<form action="${script}"><button formaction=" ${script}">D</button></form><svg><a xlink:href="java&#10;script:alert(1)">E</a></svg><video poster='${script}'></video>`,
+          `<form action="${script}"><button formaction=" ${script}">D</button></form><svg><a xlink:href="java&#10;script:alert(1)">E</a></svg><object data="${script}"></object><video poster='${script}'></video>`,
         )}
       </>,
     );
