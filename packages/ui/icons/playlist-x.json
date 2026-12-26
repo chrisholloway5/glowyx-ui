@@ -1,0 +1,14 @@
+{
+  "id": "playlist-x",
+  "title": "Playlist with cross",
+  "category": "audio",
+  "tags": [
+    "delete playlist",
+    "cancel playlist",
+    "playlist failed",
+    "close playlist",
+    "delete queue",
+    "cancel queue"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-cross" }]
+}

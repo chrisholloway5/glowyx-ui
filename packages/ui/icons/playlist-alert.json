@@ -1,0 +1,14 @@
+{
+  "id": "playlist-alert",
+  "title": "Playlist with alert",
+  "category": "audio",
+  "tags": [
+    "playlist warning",
+    "playlist problem",
+    "playlist error",
+    "check playlist",
+    "queue warning",
+    "queue problem"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-alert" }]
+}

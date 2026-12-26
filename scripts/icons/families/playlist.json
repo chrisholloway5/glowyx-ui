@@ -1,0 +1,8 @@
+{
+  "id": "playlist",
+  "title": "Playlist",
+  "category": "audio",
+  "names": ["playlist", "queue"],
+  "shapes": [{ "part": "playlist" }],
+  "badges": ["x", "alert", "pencil", "search", "music", "clock", "play", "user", "pause"]
+}

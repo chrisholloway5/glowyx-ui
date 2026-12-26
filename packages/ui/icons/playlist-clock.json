@@ -1,0 +1,14 @@
+{
+  "id": "playlist-clock",
+  "title": "Playlist with clock",
+  "category": "audio",
+  "tags": [
+    "playlist history",
+    "recent playlist",
+    "scheduled playlist",
+    "playlist time",
+    "queue history",
+    "recent queue"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-clock" }]
+}
