@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 686,
+    "components": 692,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -294,11 +294,14 @@
       "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
       "site-header-floating": "Floating Site Header | A pill above the page that draws together as people scroll, and unrolls on a phone.",
       "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
+      "site-footer-newsletter": "Footer with Newsletter | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first.",
+      "site-header-one-page": "One-page Header | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
       "site-footer-simple": "Simple Footer | One line: whose site it is, the few links the law wants, and where else to look.",
       "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
+      "site-header-focus": "Site Header for One Task | Only the logo, the step that people are at, somebody to ask and a way out: no other link.",
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
     "sections-features": {
@@ -307,7 +310,8 @@
       "features-grid": "Features in a Grid | Three to nine short features with an icon each, in a calm grid.",
       "features-rows": "Features in Rows | Three or four features in turn, picture and text changing sides from row to row.",
       "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points.",
-      "features-projects": "Features: Selected Work | Finished projects as large pictures with name, year and kind, to filter by kind."
+      "features-projects": "Features: Selected Work | Finished projects as large pictures with name, year and kind, to filter by kind.",
+      "steps-row": "Steps in a Row | Three to five numbered steps on one line, each with the time that it takes."
     },
     "sections-pricing": {
       "pricing-cards": "Pricing Cards | Two to four plans side by side with a switch between monthly and yearly.",
@@ -316,6 +320,7 @@
     "sections-proof": {
       "testimonials-cases": "Customer Stories | Stories of customers as cards: who, what was done, one result, and the way to read it.",
       "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
+      "numbers-row": "Numbers in a Row | Two to five large figures side by side, each with what it counts.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
     },
@@ -335,7 +340,8 @@
     },
     "sections-pages": {
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
-      "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
+      "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
+      "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",

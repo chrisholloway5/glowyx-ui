@@ -60,6 +60,7 @@ Most sections stand on a page with others, such as [Features in Rows](../apps/do
 - **It holds for one entry, for an odd number and for a few too many.** No row leaves one alone.
 - **Sample texts are for made-up companies and people.** A sample quote praises nobody and says that it is one: `sample: true` in Quote Parts.
 - **`testSectionContract`** in its unit test proves what every section does: one element of its role, the levels of the headings, all words from the data file, two of them on a page, no empty box where something is left out, and no change when the script arrives. Name its other looks in `looks`, and what may be left out in `optional`. Tests of your own are for what people do with it.
+- **One that shows little alone** gets a stage: `stage: true` in its entry, and `apps/docs/src/stages/<id>.tsx`, whose default export is a small page with the section in its place. It takes the section's props. The docs, the pictures and the browser tests draw that instead. [One-page Header](../apps/docs/src/stages/site-header-one-page.tsx) has one. Where the section's use takes more than one element inside `main`, write the code into `usage`.
 - **Its browser tests** open it with `openPiece(page, { id, show: "block" }, { props })`, where the props are plain data. Measure there what the picture on its page doesn't show: other widths, other numbers of entries, long words.
 
 ## The order that works
