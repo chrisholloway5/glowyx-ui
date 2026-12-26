@@ -180,6 +180,12 @@ gh release upload v0.2.0 glowyx-ui-0.2.0.tgz glowyx-ui-0.2.0.tgz.intoto.jsonl
 rm glowyx-ui-0.2.0.tgz glowyx-ui-0.2.0.tgz.intoto.jsonl
 ```
 
+If the version is newer than 0.2.1, open the release on GitHub, choose **Edit** and add this line to its description. Otherwise a reader who follows SECURITY.md takes the good file for a changed one:
+
+```markdown
+The provenance here comes from npm: check it with `--digest-alg sha512`.
+```
+
 ### Publish by hand
 
 Only for when staging doesn't work. The version gets no provenance this way, and its GitHub Release no files.
