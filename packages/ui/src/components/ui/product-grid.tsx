@@ -430,7 +430,8 @@ export const ProductGridCount = forwardRef<HTMLElement, ProductGridCountProps>(
     useEffect(() => {
       const before = last.current;
       last.current = { loaded, total };
-      if (text === undefined || before.loaded === loaded) return;
+      // By both numbers: a filter often fills the first page again, and only the total is another.
+      if (text === undefined || (before.loaded === loaded && before.total === total)) return;
       // With none, a ProductGridEmpty says so and what to do. What was loaded in addition is said by
       // the button that did it.
       const isMore = before.loaded !== undefined && Number(loaded) > before.loaded;

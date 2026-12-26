@@ -491,6 +491,13 @@ describe("ProductGridCount", () => {
     expect(said()).toEqual(["7 products"]);
   });
 
+  it("says a filter that fills the first page as well", async () => {
+    const { rerender } = render(count(24, 312));
+    rerender(count(24, 96));
+    await wait(1000);
+    expect(said()).toEqual(["24 of 96 products"]);
+  });
+
   it("leaves to others what they say", async () => {
     const { rerender } = render(count(24, 312));
     // Loaded in addition: the button says so.
