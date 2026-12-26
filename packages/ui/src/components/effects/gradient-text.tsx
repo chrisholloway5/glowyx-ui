@@ -54,7 +54,11 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
       "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-text-colors))] bg-clip-text text-transparent",
       // Room for a slanted letter that leans out: the gradient is only painted inside the box. Any
       // more, and a 72px heading would make a page with 16px at its sides scroll sideways.
-      "-mx-[0.22em] px-[0.22em]",
+      "-ms-[0.22em] me-(--glowyx-gradient-text-end) px-[0.22em]",
+      // Firefox takes that room off the line before the margin gives it back, so in a box that is as wide
+      // as its words the last one went onto a second line. A percentage is nothing while a box looks for
+      // its width: there the box takes the room in, and everywhere else this is -0.22em too.
+      "[--glowyx-gradient-text-end:-0.22em] supports-[-moz-appearance:none]:[--glowyx-gradient-text-end:max(-0.22em,-100%)]",
       // On paper the words take the colour of the text around them: browsers leave backgrounds out,
       // and here the background is the words.
       "print:bg-none print:text-inherit",

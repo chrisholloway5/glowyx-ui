@@ -199,6 +199,16 @@ export function animations(root: Locator) {
 export const states = async (root: Locator) =>
   (await animations(root)).map((animation) => animation.state);
 
+/** On how many lines the words of each element stand. */
+export const linesOf = (elements: Locator): Promise<number[]> =>
+  elements.evaluateAll((all) =>
+    all.map((el) => {
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
+    }),
+  );
+
 /** Pauses a CSS effect a while after its start, and expects it to hold its frame and go on from there. */
 export async function expectGoesOnFromPause(page: Page, root: Locator): Promise<void> {
   await expect.poll(async () => (await animations(root))[0]?.at ?? 0).toBeGreaterThan(300);
