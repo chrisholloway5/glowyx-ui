@@ -63,3 +63,13 @@ test("without scripts it asks nothing, and the links are there", async ({ page, 
   await expect(still.getByText("Did this help?")).toBeHidden();
   await still.context().close();
 });
+
+test("on paper there is what it says of the page, and no links", async ({ page }) => {
+  await openPiece(page, show);
+  await page.emulateMedia({ media: "print" });
+  const footer = page.locator("footer");
+  await expect(footer.locator("time")).toBeVisible();
+  await expect(footer.getByText("Version", { exact: false }).last()).toBeVisible();
+  for (const link of await footer.locator("a, button, input").all())
+    await expect(link).toBeHidden();
+});

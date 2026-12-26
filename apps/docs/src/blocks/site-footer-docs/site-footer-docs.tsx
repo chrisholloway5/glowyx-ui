@@ -121,10 +121,14 @@ export function SiteFooterDocs({
           className={cn(
             "flex flex-wrap items-center justify-between gap-x-10 gap-y-3",
             (hasPages || hasMiddle) && "mt-8 border-border border-t pt-6 print:mt-4",
+            !version && "print:hidden",
           )}
         >
           {links.length > 0 && (
-            <nav aria-label={labels.links} className="min-w-0 max-w-full @max-[30rem]/foot:w-full">
+            <nav
+              aria-label={labels.links}
+              className="min-w-0 max-w-full @max-[30rem]/foot:w-full print:hidden"
+            >
               <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0 @max-[30rem]/foot:grid @max-[30rem]/foot:grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] @max-[30rem]/foot:gap-y-0 @max-[30rem]/foot:*:flex @max-[30rem]/foot:*:min-h-11 @max-[30rem]/foot:*:items-center">
                 {links.map(({ label, href }) => (
                   <li key={label} className="min-w-0">
