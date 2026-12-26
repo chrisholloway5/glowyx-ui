@@ -135,7 +135,7 @@ interface Bill {
   kind: InvoiceKind;
   status: InvoiceStatus | undefined;
   statusWord: string;
-  locale: string;
+  locale: Intl.LocalesArgument;
   words: InvoiceLabels;
   headingLevel: 2 | 3 | 4 | 5 | 6;
   money: (amount: MoneyAmount) => string;
@@ -194,7 +194,7 @@ export interface InvoiceOwnProps {
    * The language of its dates and amounts. It is the bill's own, not that of the page or the visitor.
    * Default `"en"`, as the words have it.
    */
-  locale?: string | undefined;
+  locale?: Intl.LocalesArgument | undefined;
   /** The sheet it stands on. `"none"` is as wide as its place and has no frame. Default `"a4"`. */
   paper?: InvoicePaper | undefined;
   /** The level of the title. Those of the parts are one below it. Default `2`. */
@@ -833,7 +833,7 @@ const Amount = ({ children }: { children: ReactNode }) => (
 );
 
 /** Versions of the locale data differ in the narrow space before the sign, and hydration would notice. */
-function percent(rate: number | string, locale: string): string {
+function percent(rate: number | string, locale: Intl.LocalesArgument): string {
   const share = Number(rate) / 100;
   if (!Number.isFinite(share)) return String(rate);
   return new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 3 })

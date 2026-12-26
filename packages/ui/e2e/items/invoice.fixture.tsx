@@ -57,7 +57,11 @@ export function Long() {
       <Invoice number={wide} status="void" currency="EUR" locale="en-IE">
         <InvoiceHeader>{wide}</InvoiceHeader>
         <InvoiceParties>
-          <InvoiceParty title={wide} address={{ name: wide, line1: wide }} taxId={wide} />
+          <InvoiceParty
+            title={wide}
+            address={{ name: wide, line1: wide, country: "IE" }}
+            taxId={wide}
+          />
         </InvoiceParties>
         <InvoiceFacts issued="2027-09-30" facts={[{ label: wide, value: wide }]} />
         <InvoiceLines

@@ -36,7 +36,7 @@ const root: PropDocs<InvoiceOwnProps> = {
       "A word beside the number. Default: none, or draft without a number. A void one has the word across the sheet too.",
   },
   locale: {
-    type: "string",
+    type: "Intl.LocalesArgument",
     default: '"en"',
     description:
       "The language of its dates, amounts and countries. It is the bill's own, whatever the page around it has.",
