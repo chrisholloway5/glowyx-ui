@@ -95,7 +95,7 @@ export interface ShellSidebarProps
   /** What the person may do. Entries that need another right are left out, and groups without any entry. Default: all. */
   rights?: readonly string[];
   workspaces?: readonly Workspace[];
-  /** The `id` of the one that is open. Default: the first. */
+  /** The `id` of the one that is open. Default: the first, and then the one that somebody chose. */
   workspace?: string;
   onWorkspaceChange?: WorkspaceSwitcherProps["onValueChange"];
   person?: { name: string; email?: string; image?: string };
@@ -209,8 +209,9 @@ export function ShellSidebar({
             <SidebarHeader>
               <WorkspaceSwitcher
                 items={workspaces}
-                {...(onWorkspaceChange
-                  ? { value: workspace ?? workspaces[0]?.id }
+                // Without a word from the page about which one is open, it is the one that was chosen.
+                {...(workspace && onWorkspaceChange
+                  ? { value: workspace }
                   : { defaultValue: workspace ?? workspaces[0]?.id })}
                 onValueChange={onWorkspaceChange}
                 labels={{

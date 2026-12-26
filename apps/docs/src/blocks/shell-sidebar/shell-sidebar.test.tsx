@@ -115,6 +115,24 @@ it("closes the hint for good, and leaves the focus beside it", () => {
   expect(document.activeElement).toBe(within(nav()).getByRole("link", { name: "Settings" }));
 });
 
+it("shows the workshop that was chosen, unless the page says which one is open", async () => {
+  const onWorkspaceChange = vi.fn();
+  const choose = async () => {
+    const trigger = screen.getByRole("combobox", { name: /Workshop/ });
+    await act(async () => fireEvent.click(trigger));
+    fireEvent.click(await screen.findByRole("option", { name: /Hill/ }));
+    await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
+    return trigger.textContent;
+  };
+  render(<ShellSidebar onWorkspaceChange={onWorkspaceChange} />);
+  expect(await choose()).toMatch(/Rosin & Reed Hill/);
+  expect(onWorkspaceChange.mock.calls[0]?.[0]).toBe("hill");
+  cleanup();
+  render(<ShellSidebar workspace="quay" onWorkspaceChange={onWorkspaceChange} />);
+  expect(await choose()).not.toMatch(/Hill/);
+  expect(onWorkspaceChange).toHaveBeenCalledTimes(2);
+});
+
 it("has a plain name in place of a switch where there is one workshop alone", () => {
   render(<ShellSidebar workspaces={data.workspaces.slice(0, 1)} />);
   expect(screen.queryByRole("combobox", { name: /Workshop/ })).toBeNull();
