@@ -116,6 +116,8 @@ export default {
     'export function CreatedFilter() {\n  return <DateFilter label="Created" onValueChange={(created) => loadOrders({ created })} />;\n}',
   usageImports: [{ from: "./api", names: ["loadOrders"] }],
   clientUsage: true,
+  // The usage asks for a file of the reader's own.
+  panel: { example: "date-filter-saved" },
   examples: ["date-filter-table", "date-filter-inline", "date-filter-saved"],
   exampleTitles: {
     "date-filter-table": "Over a table of orders",

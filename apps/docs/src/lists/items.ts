@@ -217,9 +217,11 @@ import dataTablePaginationItem from "../content/items/data-table-pagination.ts";
 import dataTablePartsItem from "../content/items/data-table-parts.ts";
 import dataTableToolbarItem from "../content/items/data-table-toolbar.ts";
 import dataTableViewsItem from "../content/items/data-table-views.ts";
+import dateConditionsItem from "../content/items/date-conditions.ts";
 import dateFieldItem from "../content/items/date-field.ts";
 import dateFieldContextItem from "../content/items/date-field-context.ts";
 import dateFieldPartsItem from "../content/items/date-field-parts.ts";
+import dateFilterItem from "../content/items/date-filter.ts";
 import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
 import datePickerItem from "../content/items/date-picker.ts";
@@ -232,6 +234,7 @@ import dateRangePickerPartsItem from "../content/items/date-range-picker-parts.t
 import dateRangeTextItem from "../content/items/date-range-text.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateStripItem from "../content/items/date-strip.ts";
+import dateTextInputItem from "../content/items/date-text-input.ts";
 import dateTileItem from "../content/items/date-tile.ts";
 import dateTimePickerItem from "../content/items/date-time-picker.ts";
 import dateTimePickerPartsItem from "../content/items/date-time-picker-parts.ts";
@@ -569,6 +572,7 @@ import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
+import looseDateItem from "../content/items/loose-date.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import mapFrameItem from "../content/items/map-frame.ts";
 import marimekkoChartItem from "../content/items/marimekko-chart.ts";
@@ -1203,11 +1207,13 @@ export const items = listOf(
   calendarPartsItem,
   countdownItem,
   dateFieldItem,
+  dateFilterItem,
   datePickerItem,
   datePresetsItem,
   dateRangeFieldItem,
   dateRangePickerItem,
   dateStripItem,
+  dateTextInputItem,
   dateTileItem,
   dateTimePickerItem,
   dayHeadingItem,
@@ -1966,6 +1972,7 @@ export const items = listOf(
   dashboardPartsItem,
   dataTableFilterValuesItem,
   dataTablePartsItem,
+  dateConditionsItem,
   dateFieldContextItem,
   dateFieldPartsItem,
   dateFormatItem,
@@ -2052,6 +2059,7 @@ export const items = listOf(
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
   liveChartMathItem,
+  looseDateItem,
   mapFrameItem,
   marimekkoLayoutItem,
   marimekkoNamesItem,

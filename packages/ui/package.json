@@ -629,9 +629,17 @@
       "types": "./dist/components/ui/data-table-views.d.ts",
       "default": "./dist/components/ui/data-table-views.js"
     },
+    "./date-conditions": {
+      "types": "./dist/lib/date-conditions.d.ts",
+      "default": "./dist/lib/date-conditions.js"
+    },
     "./date-field": {
       "types": "./dist/components/ui/date-field.d.ts",
       "default": "./dist/components/ui/date-field.js"
+    },
+    "./date-filter": {
+      "types": "./dist/components/ui/date-filter.d.ts",
+      "default": "./dist/components/ui/date-filter.js"
     },
     "./date-format": {
       "types": "./dist/lib/date-format.d.ts",
@@ -660,6 +668,10 @@
     "./date-strip": {
       "types": "./dist/components/ui/date-strip.d.ts",
       "default": "./dist/components/ui/date-strip.js"
+    },
+    "./date-text-input": {
+      "types": "./dist/components/ui/date-text-input.d.ts",
+      "default": "./dist/components/ui/date-text-input.js"
     },
     "./date-tile": {
       "types": "./dist/components/ui/date-tile.d.ts",
@@ -1220,6 +1232,10 @@
     "./lollipop-chart": {
       "types": "./dist/components/charts/lollipop-chart.d.ts",
       "default": "./dist/components/charts/lollipop-chart.js"
+    },
+    "./loose-date": {
+      "types": "./dist/lib/loose-date.d.ts",
+      "default": "./dist/lib/loose-date.js"
     },
     "./magnetic": {
       "types": "./dist/components/effects/magnetic.d.ts",

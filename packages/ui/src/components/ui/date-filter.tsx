@@ -452,11 +452,11 @@ export interface DateFilterOwnProps extends SharedProps {
   /** Whether it is open at the start. Default `false`. */
   defaultOpen?: boolean | undefined;
   /** Runs when it opens or closes. */
-  onOpenChange?: BasePopover.Root.Props["onOpenChange"];
+  onOpenChange?: BasePopover.Root.Props["onOpenChange"] | undefined;
   /** Which side of the button it opens on. Default `"bottom"`. */
-  side?: PopoverContentProps["side"];
+  side?: PopoverContentProps["side"] | undefined;
   /** How it lines up with the button. Default `"start"`. */
-  align?: PopoverContentProps["align"];
+  align?: PopoverContentProps["align"] | undefined;
 }
 
 export type DateFilterProps = Omit<

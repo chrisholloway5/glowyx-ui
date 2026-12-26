@@ -73,13 +73,13 @@ export interface DateTextInputOwnProps {
   /** Lists the readings while a text has more than one. Default `true`. */
   suggestions?: boolean | undefined;
   /** Which "Friday" and which "24/12" are meant: the next, the last or the closest. Default `"future"`. */
-  bias?: ParseLooseDateOptions["bias"];
+  bias?: ParseLooseDateOptions["bias"] | undefined;
   /** Reads a time too, "tomorrow at 3pm", and gives date-times. Default `false`. */
   withTime?: boolean | undefined;
   /** The time of a date that was typed without one, with `withTime`. Default `"09:00"`. */
   defaultTime?: PlainTime | undefined;
   /** Reads words of your own, such as "payday". It is asked first, and gives a date or `null`. */
-  parse?: ParseLooseDateOptions["parse"];
+  parse?: ParseLooseDateOptions["parse"] | undefined;
   /** The first date allowed. An earlier one can be typed and is then wrong. */
   min?: string | null | undefined;
   /** The last date allowed. A day counts with all its hours. */

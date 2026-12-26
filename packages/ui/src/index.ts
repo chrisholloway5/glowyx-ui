@@ -1949,6 +1949,15 @@ export {
   type DateFieldProps,
 } from "./components/ui/date-field.js";
 export {
+  DateFilter,
+  DateFilterContent,
+  type DateFilterContentOwnProps,
+  type DateFilterContentProps,
+  type DateFilterLabels,
+  type DateFilterOwnProps,
+  type DateFilterProps,
+} from "./components/ui/date-filter.js";
+export {
   DatePicker,
   DatePickerCalendar,
   type DatePickerCalendarProps,
@@ -2005,6 +2014,13 @@ export {
   type DateStripPage,
   type DateStripProps,
 } from "./components/ui/date-strip.js";
+export {
+  DateTextInput,
+  type DateTextInputLabels,
+  type DateTextInputOwnProps,
+  type DateTextInputProblem,
+  type DateTextInputProps,
+} from "./components/ui/date-text-input.js";
 export {
   DateTile,
   type DateTileOwnProps,
@@ -5970,6 +5986,21 @@ export {
   parseCron,
 } from "./lib/cron.js";
 export {
+  type DateFilterCell,
+  type DateFilterContext,
+  type DateFilterMoments,
+  type DateFilterOperator,
+  type DateFilterSentences,
+  type DateFilterUnit,
+  type DateFilterValue,
+  type DescribeDateFilterOptions,
+  dateFilterDays,
+  dateFilterRange,
+  describeDateFilter,
+  isWholeDateFilter,
+  matchesDateFilter,
+} from "./lib/date-conditions.js";
+export {
   type DateFieldOrderOptions,
   type DateFieldPart,
   type DateFieldToken,
@@ -6226,6 +6257,11 @@ export {
   type Size,
   type Space,
 } from "./lib/layout-props.js";
+export {
+  type LooseDateReading,
+  type ParseLooseDateOptions,
+  parseLooseDate,
+} from "./lib/loose-date.js";
 export {
   type Match,
   type MatchRange,

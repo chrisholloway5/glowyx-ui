@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->475 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->477 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (75) ·
-[Dates and times](#dates-and-times) (30) ·
+[Dates and times](#dates-and-times) (32) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
@@ -123,11 +123,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Calendar Parts](https://glowyx-ui.com/docs/components/calendar-parts/) | The month, its header, its keys and its days: what all calendars here are made of. |
 | [Countdown](https://glowyx-ui.com/docs/components/countdown/) | The time left until a moment in days, hours, minutes and seconds. |
 | [Date Field](https://glowyx-ui.com/docs/components/date-field/) | A date typed part by part, in the order the reader's language writes it. |
+| [Date Filter](https://glowyx-ui.com/docs/components/date-filter/) | A table's date condition: is, before, after, between, in the last or empty. |
 | [Date Picker](https://glowyx-ui.com/docs/components/date-picker/) | A date to type or to pick from a calendar that opens below the field. |
 | [Date Presets](https://glowyx-ui.com/docs/components/date-presets/) | Ready periods such as the last 7 days, as a list or chips beside a calendar. |
 | [Date Range Field](https://glowyx-ui.com/docs/components/date-range-field/) | A start and an end typed into one frame, checked as one range. |
 | [Date Range Picker](https://glowyx-ui.com/docs/components/date-range-picker/) | A first and a last day in one field, with two months and ready periods. |
 | [Date Strip](https://glowyx-ui.com/docs/components/date-strip/) | One row of days to pick from, a week at a time, for phones and narrow places. |
+| [Date Text Input](https://glowyx-ui.com/docs/components/date-text-input/) | One text field that understands dates as people write them, and says what it read. |
 | [Date Tile](https://glowyx-ui.com/docs/components/date-tile/) | A day as a small tile with month and number, for lists of events and tickets. |
 | [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/) | A day and a time in one field, with the time zone when it matters. |
 | [Day Heading](https://glowyx-ui.com/docs/components/day-heading/) | Today, Yesterday or the date, over a chat, a feed or a list grouped by day. |

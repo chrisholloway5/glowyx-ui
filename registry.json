@@ -953,6 +953,18 @@
       ]
     },
     {
+      "name": "date-filter",
+      "type": "registry:ui",
+      "title": "Date Filter",
+      "description": "A table's date condition: is, before, after, between, in the last or empty.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-filter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
@@ -1008,6 +1020,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/date-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-text-input",
+      "type": "registry:ui",
+      "title": "Date Text Input",
+      "description": "One text field that understands dates as people write them, and says what it read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-text-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10737,6 +10761,18 @@
       ]
     },
     {
+      "name": "date-conditions",
+      "type": "registry:lib",
+      "title": "Date Conditions",
+      "description": "Tests a date against a filter such as before, between or in the last 7 days.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "date-field-context",
       "type": "registry:lib",
       "title": "Date Field Context",
@@ -11752,6 +11788,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/live-chart-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "loose-date",
+      "type": "registry:lib",
+      "title": "Loose Date",
+      "description": "Reads dates the way people write them, tomorrow or next friday, in many languages.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/loose-date.ts",
           "type": "registry:lib"
         }
       ]
