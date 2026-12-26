@@ -35,7 +35,7 @@ export function PageHead({ title, text, titleRef, live, children }: PageHeadProp
         {title}
       </h1>
       {text && (
-        <Text className="mt-5 max-w-xl text-pretty text-base text-muted-foreground md:text-lg">
+        <Text className="mt-5 max-w-xl text-balance text-base text-muted-foreground md:text-lg">
           {text}
         </Text>
       )}
