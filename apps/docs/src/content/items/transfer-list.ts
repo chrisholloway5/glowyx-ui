@@ -211,7 +211,11 @@ export default {
     },
     { keys: "Arrow up, Arrow down", action: "In a list, to the entry before or after." },
     { keys: "Space", action: "Ticks the entry. With instant it moves it." },
-    { keys: "Enter", action: "Moves this one entry to the other list, ticked or not." },
+    {
+      keys: "Enter",
+      action:
+        "Moves this one entry to the other list, ticked or not. From the search too, which keeps the focus.",
+    },
     {
       keys: "Shift with Arrow keys, Home, End or Space",
       action: "Ticks all from the last ticked one to here.",

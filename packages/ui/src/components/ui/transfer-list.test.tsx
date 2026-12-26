@@ -170,6 +170,29 @@ describe("TransferList", () => {
     expect(list("Chosen")).toHaveFocus();
   });
 
+  it("leaves the focus in the search, to look for the next one", async () => {
+    render(<Owner searchable />);
+    const search = screen.getByRole("combobox", { name: "Search Available" });
+    await userEvent.type(search, "invite{Enter}");
+    expect(held()).toBe("invite");
+    expect(search).toHaveFocus();
+    await userEvent.clear(search);
+    await userEvent.type(search, "write{Enter}");
+    expect(held()).toBe("write,invite");
+  });
+
+  it("draws the rows of a list again only when that list changes", async () => {
+    const renderItem = vi.fn((item: TransferListItem) => item.label);
+    setup({ defaultValue: ["write", "invite"], searchable: true, renderItem });
+    renderItem.mockClear();
+    await userEvent.click(option("Read articles"));
+    expect(renderItem).not.toHaveBeenCalled();
+    await userEvent.type(screen.getByRole("combobox", { name: "Search Available" }), "r");
+    const drawn = new Set(renderItem.mock.calls.map(([item]) => item.value));
+    expect(drawn).not.toContain("write");
+    expect(drawn).not.toContain("invite");
+  });
+
   it("says each move with the new count", async () => {
     setup({ defaultValue: ["write"] });
     expect(

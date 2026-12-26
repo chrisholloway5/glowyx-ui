@@ -239,10 +239,23 @@ function shift(values: readonly string[], marked: ReadonlySet<string>, steps: 1 
   return steps < 0 ? next : next.reverse();
 }
 
+const inOrder = (values: readonly string[], places: ReadonlyMap<string, number> | null) => {
+  if (!places) return [...values];
+  const placeOf = (each: string) => places.get(each) ?? places.size;
+  return [...values].sort((a, b) => placeOf(a) - placeOf(b));
+};
+
 const isSame = (a: readonly string[], b: readonly string[]) =>
   a.length === b.length && a.every((value, i) => value === b[i]);
 
 const none: readonly string[] = [];
+
+function useVisible(entries: readonly TransferListItem[], query: string) {
+  return useMemo(
+    () => (query.trim() ? entries.filter((item) => matches(item, query)) : entries),
+    [entries, query],
+  );
+}
 
 function TransferListRoot(
   {
@@ -290,38 +303,39 @@ function TransferListRoot(
   const startList = useRef<HTMLDivElement>(null);
   const endList = useRef<HTMLDivElement>(null);
 
-  // What a server finds has no order that would last.
-  const isOrdered = !sortable && !onSearch;
   const places = useMemo(() => new Map(items.map((item, i) => [item.value, i])), [items]);
-  const inOrder = (values: readonly string[]) => {
-    if (!isOrdered) return [...values];
-    const placeOf = (each: string) => places.get(each) ?? items.length;
-    return [...values].sort((a, b) => placeOf(a) - placeOf(b));
-  };
-  const chosen = inOrder([...new Set(current)]);
+  // What a server finds has no order that would last.
+  const order = sortable || onSearch ? null : places;
+  const chosen = useMemo(() => inOrder([...new Set(current)], order), [current, order]);
+  // Each list keeps its rows while only the other one changes.
+  const startEntries = useMemo(() => {
+    const isChosen = new Set(chosen);
+    return items.filter((item) => !isChosen.has(item.value));
+  }, [items, chosen]);
+  const endEntries = useMemo(
+    () =>
+      chosen.map(
+        (each) => items[places.get(each) ?? -1] ?? kept.get(each) ?? { value: each, label: each },
+      ),
+    [items, chosen, places, kept],
+  );
+  // The server has looked already.
+  const startVisible = useVisible(startEntries, onSearch ? "" : startQuery);
+  const endVisible = useVisible(endEntries, endQuery);
 
   const sideOf = (side: TransferListSide): SideState => {
     const isStart = side === "start";
-    const query = isStart ? startQuery : endQuery;
-    const isChosen = new Set(chosen);
-    const entries = isStart
-      ? items.filter((item) => !isChosen.has(item.value))
-      : chosen.map(
-          (each) => items[places.get(each) ?? -1] ?? kept.get(each) ?? { value: each, label: each },
-        );
-    const isFiltered = query.trim() !== "" && !(isStart && onSearch);
-    const visible = isFiltered ? entries.filter((item) => matches(item, query)) : entries;
+    const entries = isStart ? startEntries : endEntries;
+    const visible = isStart ? startVisible : endVisible;
     const marked = new Set(isStart ? startTicked : endTicked);
-    const ticked = entries.filter((item) => marked.has(item.value) && !item.disabled);
+    const isTicked = (item: TransferListItem) => marked.has(item.value) && !item.disabled;
     return {
       title: titles[isStart ? 0 : 1],
       entries,
       visible,
-      ticked: ticked.map((item) => item.value),
-      moving: (isFiltered ? visible.filter((item) => ticked.includes(item)) : ticked).map(
-        (item) => item.value,
-      ),
-      query,
+      ticked: entries.filter(isTicked).map((item) => item.value),
+      moving: visible.filter(isTicked).map((item) => item.value),
+      query: isStart ? startQuery : endQuery,
       titleId: `${id}-${side}`,
     };
   };
@@ -377,7 +391,7 @@ function TransferListRoot(
       return;
     }
     const next = isAdding
-      ? inOrder([...chosen, ...values])
+      ? inOrder([...chosen, ...values], order)
       : chosen.filter((each) => !values.includes(each));
     if (isAdding) {
       const moved = entries.filter((item) => values.includes(item.value));
@@ -387,25 +401,28 @@ function TransferListRoot(
     change(next, values, isAdding ? "add" : "remove", event);
     setSeen({ side: other(from), value: values[0] as string });
     announce(words.moved(values.length, next.length));
-    // The button has nothing left to move, so it can't keep the focus.
-    (isAdding ? startList : endList).current?.focus({ preventScroll: true });
+    // The button has nothing left to move, so it can't keep the focus. The search keeps it.
+    const list = (isAdding ? startList : endList).current;
+    if (!list?.ownerDocument.activeElement?.matches("[role=combobox]")) {
+      list?.focus({ preventScroll: true });
+    }
   };
 
   const visibleEnd = end.visible.map((item) => item.value);
   const shifted = (steps: 1 | -1) => shift(visibleEnd, new Set(end.moving), steps);
   const canSort = (steps: 1 | -1) => !isSame(shifted(steps), visibleEnd);
   const sort = (steps: 1 | -1, event: Event) => {
-    const order = shifted(steps);
+    const moved = shifted(steps);
     // Those that the search hides keep their places.
     const shown = new Set(visibleEnd);
     let at = 0;
-    const next = chosen.map((each) => (shown.has(each) ? (order[at++] as string) : each));
+    const next = chosen.map((each) => (shown.has(each) ? (moved[at++] as string) : each));
     change(next, end.moving, "sort", event);
     const lead = (steps < 0 ? end.moving[0] : end.moving[end.moving.length - 1]) as string;
     setSeen({ side: "end", value: lead });
     announce(words.sorted(next.indexOf(lead) + 1, next.length));
     // At the edge the button goes out of use.
-    if (isSame(shift(order, new Set(end.moving), steps), order)) {
+    if (isSame(shift(moved, new Set(end.moving), steps), moved)) {
       endList.current?.focus({ preventScroll: true });
     }
   };
@@ -595,7 +612,7 @@ export const TransferListPanel = forwardRef<HTMLDivElement, TransferListPanelPro
         "has-[[role=listbox]:focus-visible]:ring-0 has-aria-invalid:ring-0",
         "focus-within:-outline-offset-1",
         // The list is as high without entries, and its message stands in the middle of it.
-        "[&_[data-slot=listbox-body]]:grid [&_[data-slot=listbox-body]]:grid-rows-[auto_minmax(0,1fr)]",
+        "[&_[data-slot=listbox-body]]:grid [&_[data-slot=listbox-body]]:grid-cols-[minmax(0,1fr)] [&_[data-slot=listbox-body]]:grid-rows-[auto_minmax(0,1fr)]",
         "[&_[data-slot=listbox-list]]:[grid-area:2/1] [&_[data-slot=listbox-nothing]]:pointer-events-none [&_[data-slot=listbox-nothing]]:self-center [&_[data-slot=listbox-nothing]]:[grid-area:2/1]",
         "[&_[data-slot=listbox-search]]:p-2 [&_[data-slot=listbox-search]]:pb-1",
       ),
@@ -611,10 +628,10 @@ export const TransferListPanel = forwardRef<HTMLDivElement, TransferListPanelPro
         data-side={side}
         data-invalid={isInvalid ? "" : undefined}
         className={cn(
-          "flex min-w-0 flex-1 flex-col rounded-lg border border-input bg-card text-card-foreground shadow-xs",
+          "flex min-w-0 flex-1 flex-col rounded-(--glowyx-radius-field,--theme(--radius-lg)) border-(length:--glowyx-line,1px) border-input bg-card text-card-foreground shadow-xs",
           "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
-          "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25 forced-colors:data-invalid:border-dashed",
-          "has-[[role=listbox]:focus-visible]:border-ring has-[[role=listbox]:focus-visible]:ring-[3px] has-[[role=listbox]:focus-visible]:ring-ring",
+          "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25 forced-colors:data-invalid:border-dashed",
+          "has-[[role=listbox]:focus-visible]:border-ring has-[[role=listbox]:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[[role=listbox]:focus-visible]:ring-ring",
           "data-invalid:has-[[role=listbox]:focus-visible]:ring-destructive",
           className,
         )}
