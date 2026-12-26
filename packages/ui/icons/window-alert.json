@@ -1,0 +1,14 @@
+{
+  "id": "window-alert",
+  "title": "Window with alert",
+  "category": "interface",
+  "tags": [
+    "browser window warning",
+    "browser window problem",
+    "browser window error",
+    "check browser window",
+    "program warning",
+    "program problem"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -4.5] }]
+}

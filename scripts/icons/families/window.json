@@ -1,0 +1,55 @@
+{
+  "id": "window",
+  "title": "Window",
+  "category": "interface",
+  "names": ["browser window", "program"],
+  "shapes": [{ "part": "window" }],
+  "badges": [
+    "check",
+    "alert",
+    "pencil",
+    "minus",
+    "code",
+    "search",
+    "zap",
+    "clock",
+    "sparkle",
+    "user",
+    "play",
+    "star",
+    "pause",
+    "lock",
+    "stop",
+    "share",
+    "sync"
+  ],
+  "own": {
+    "clock": {
+      "tags": [
+        "coming soon",
+        "browser window history",
+        "recent browser window",
+        "scheduled browser window",
+        "browser window time",
+        "program history",
+        "launch",
+        "waiting list",
+        "countdown"
+      ]
+    },
+    "sparkle": {
+      "tags": [
+        "window clean",
+        "browser window with ai",
+        "generate browser window",
+        "smart browser window",
+        "magic browser window",
+        "program with ai",
+        "glass",
+        "shine",
+        "housekeeping"
+      ]
+    }
+  },
+  "inside": [12, 14.25]
+}
