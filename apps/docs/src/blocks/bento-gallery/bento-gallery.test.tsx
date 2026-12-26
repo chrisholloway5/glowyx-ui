@@ -76,3 +76,11 @@ it("opens all pictures at the one that was pressed, in your words", async () => 
   fireEvent.click(within(dialog).getByRole("button", { name: "Schließen" }));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
+
+it("takes one picture twice, as a stand-in for those that are still missing", () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const [picture] = pictures;
+  render(<BentoGallery pictures={[picture, picture, picture] as typeof pictures} />);
+  expect(log).not.toHaveBeenCalled();
+  log.mockRestore();
+});

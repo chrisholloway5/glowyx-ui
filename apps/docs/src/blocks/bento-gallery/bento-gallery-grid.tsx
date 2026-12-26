@@ -110,7 +110,8 @@ export function BentoGalleryGrid({
         {shown.map((picture, index) => {
           const size = sizes[index] ?? "sm";
           return (
-            <Fragment key={picture.src}>
+            // biome-ignore lint/suspicious/noArrayIndexKey: they keep their places, and one may be there twice
+            <Fragment key={index}>
               <BentoTile
                 size={size}
                 // With three columns the high ones would leave a hole beside them.

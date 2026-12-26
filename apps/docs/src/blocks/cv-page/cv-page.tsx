@@ -195,7 +195,7 @@ export function CvPage({
                 <ol className="m-0 list-none p-0">
                   {told.map((entry) => (
                     <li
-                      key={`${entry.from}${entry.to}`}
+                      key={isGap(entry) ? entry.from : `${entry.from} ${entry.role} ${entry.firm}`}
                       className="grid break-inside-avoid grid-cols-1 gap-x-4 not-last:mb-6 @min-[40rem]/section:grid-cols-[6em_minmax(0,1fr)] print:not-last:mb-4"
                     >
                       <div className="text-muted-foreground tabular-nums">
@@ -236,7 +236,7 @@ export function CvPage({
                     <ol className="m-0 list-none space-y-1 p-0">
                       {earlier.map((post) => (
                         <li
-                          key={`${post.from}${post.to}`}
+                          key={`${post.from} ${post.role} ${post.firm}`}
                           className="grid break-inside-avoid grid-cols-1 gap-x-4 @min-[40rem]/section:grid-cols-[6em_minmax(0,1fr)]"
                         >
                           <span className="text-muted-foreground tabular-nums">
