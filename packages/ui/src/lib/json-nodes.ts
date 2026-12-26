@@ -60,9 +60,8 @@ export interface JsonFault {
 const space = /[ \t\n\r]*/y;
 // Without a group around it: a browser remembers the way back out of each turn of one, and a picture of
 // five megabytes in one text would be too much for it.
-// eslint-disable-next-line -- a text in JSON holds no control sign, so they are what ends it
-// biome-ignore lint/suspicious/noControlCharactersInRegex: as said above
-const plainSigns = /[^"\\\u0000-\u001f]*/y;
+// biome-ignore lint/suspicious/noControlCharactersInRegex: a text in JSON holds no control sign, so they end it.
+const plainSigns = /[^"\\\u0000-\u001f]*/y; // eslint-disable-line -- as said above
 const escaped = /\\(?:["\\/bfnrt]|u[\da-fA-F]{4})/y;
 const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
 const word = /true|false|null/y;
