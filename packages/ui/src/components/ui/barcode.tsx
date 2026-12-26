@@ -75,7 +75,7 @@ interface BarsProps {
   showValue: boolean;
   above: boolean;
   quietZone: boolean;
-  /** Whether some of the plate is seen above and below. */
+  /** Whether there is a plate, which is seen on all sides. */
   padded: boolean;
   turned: boolean;
 }
@@ -139,7 +139,8 @@ function Bars({
       className={cn(
         "select-all font-mono",
         digits
-          ? "whitespace-nowrap leading-none"
+          ? // Behind the last digit is only its letter spacing, which would let the plate scroll.
+            "overflow-clip whitespace-nowrap leading-none [max-inline-size:100%]"
           : "self-center whitespace-pre-wrap wrap-anywhere text-center text-sm",
       )}
       style={
@@ -169,9 +170,10 @@ function Bars({
       data-slot="barcode-code"
       dir="ltr"
       className={cn(
-        "flex flex-col items-start",
+        "box-content flex flex-col items-start",
         !digits && "gap-1",
-        padded && "[padding-block:--spacing(2)]",
+        // The digit beside an EAN would else stand at the very edge of the plate.
+        padded && ["[padding-block:--spacing(2)]", quietZone && "[padding-inline:--spacing(1)]"],
         turned && "[writing-mode:vertical-rl]",
       )}
       style={{ inlineSize: width }}
