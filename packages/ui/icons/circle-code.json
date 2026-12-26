@@ -1,0 +1,17 @@
+{
+  "id": "circle-code",
+  "title": "Circle with angle brackets",
+  "category": "shapes",
+  "tags": [
+    "round code",
+    "round source",
+    "embed round",
+    "developer round",
+    "circle code",
+    "circle source"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-code", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "circle-swap",
+  "title": "Circle with two arrows",
+  "category": "shapes",
+  "tags": [
+    "transfer round",
+    "exchange round",
+    "swap round",
+    "replace round",
+    "transfer circle",
+    "exchange circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "role": "cut", "points": [[8.25, 9.75], [15.75, 9.75], [13.5, 7.5]] },
+    { "role": "cut", "points": [[15.75, 14.25], [8.25, 14.25], [10.5, 16.5]] }
+  ]
+}

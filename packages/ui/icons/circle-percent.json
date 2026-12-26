@@ -1,0 +1,17 @@
+{
+  "id": "circle-percent",
+  "title": "Circle with percent sign",
+  "category": "shapes",
+  "tags": [
+    "round discount",
+    "round rate",
+    "round offer",
+    "round sale",
+    "circle discount",
+    "circle rate"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-percent", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

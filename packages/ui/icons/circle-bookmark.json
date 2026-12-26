@@ -1,0 +1,17 @@
+{
+  "id": "circle-bookmark",
+  "title": "Circle with ribbon",
+  "category": "shapes",
+  "tags": [
+    "saved round",
+    "bookmark round",
+    "keep round",
+    "round for later",
+    "saved circle",
+    "bookmark circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-bookmark", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

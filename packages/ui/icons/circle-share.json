@@ -1,0 +1,17 @@
+{
+  "id": "circle-share",
+  "title": "Circle with arrow out",
+  "category": "shapes",
+  "tags": [
+    "share round",
+    "open round",
+    "export round",
+    "external round",
+    "share circle",
+    "open circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-arrow-out", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

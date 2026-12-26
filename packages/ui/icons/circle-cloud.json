@@ -1,0 +1,17 @@
+{
+  "id": "circle-cloud",
+  "title": "Circle with cloud",
+  "category": "shapes",
+  "tags": [
+    "round in the cloud",
+    "cloud round",
+    "hosted round",
+    "round backup",
+    "circle in the cloud",
+    "cloud circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-cloud", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

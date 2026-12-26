@@ -1,0 +1,17 @@
+{
+  "id": "circle-moon",
+  "title": "Circle with moon",
+  "category": "shapes",
+  "tags": [
+    "round at night",
+    "night round",
+    "sleeping round",
+    "round do not disturb",
+    "circle at night",
+    "night circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-moon", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

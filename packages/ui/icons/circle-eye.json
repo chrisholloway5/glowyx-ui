@@ -1,0 +1,20 @@
+{
+  "id": "circle-eye",
+  "title": "Circle with eye",
+  "category": "shapes",
+  "tags": [
+    "view round",
+    "preview round",
+    "watch round",
+    "visible round",
+    "view circle",
+    "preview circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-eye", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ],
+  "allow": {
+    "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "circle-yen",
+  "title": "Circle with yen sign",
+  "category": "shapes",
+  "tags": [
+    "round in yen",
+    "yuan round",
+    "round price",
+    "round cost",
+    "circle in yen",
+    "yuan circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-yen", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

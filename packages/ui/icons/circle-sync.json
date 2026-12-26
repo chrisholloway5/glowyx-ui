@@ -1,0 +1,17 @@
+{
+  "id": "circle-sync",
+  "title": "Circle with round arrow",
+  "category": "shapes",
+  "tags": [
+    "refresh round",
+    "sync round",
+    "update round",
+    "renew round",
+    "refresh circle",
+    "sync circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-sync", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

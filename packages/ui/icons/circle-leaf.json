@@ -1,0 +1,20 @@
+{
+  "id": "circle-leaf",
+  "title": "Circle with leaf",
+  "category": "shapes",
+  "tags": [
+    "green round",
+    "eco round",
+    "sustainable round",
+    "natural round",
+    "green circle",
+    "eco circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-leaf", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ],
+  "allow": {
+    "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+  }
+}

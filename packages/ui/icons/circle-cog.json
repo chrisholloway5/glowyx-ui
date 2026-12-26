@@ -1,0 +1,17 @@
+{
+  "id": "circle-cog",
+  "title": "Circle settings",
+  "category": "shapes",
+  "tags": [
+    "round settings",
+    "configure round",
+    "manage round",
+    "round options",
+    "circle settings",
+    "configure circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

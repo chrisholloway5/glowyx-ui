@@ -1,0 +1,17 @@
+{
+  "id": "circle-flag",
+  "title": "Circle with flag",
+  "category": "shapes",
+  "tags": [
+    "report round",
+    "mark round",
+    "flagged round",
+    "important round",
+    "report circle",
+    "mark circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-flag", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

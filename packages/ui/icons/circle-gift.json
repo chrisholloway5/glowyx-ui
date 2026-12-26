@@ -1,0 +1,10 @@
+{
+  "id": "circle-gift",
+  "title": "Circle with present",
+  "category": "shapes",
+  "tags": ["round gift", "free round", "round reward", "bonus round", "circle gift", "free circle"],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-gift", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

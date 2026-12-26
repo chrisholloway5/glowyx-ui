@@ -1,0 +1,17 @@
+{
+  "id": "circle-medical",
+  "title": "Circle with medical cross",
+  "category": "shapes",
+  "tags": [
+    "medical round",
+    "health round",
+    "round for patients",
+    "emergency round",
+    "medical circle",
+    "health circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "circle-cart",
+  "title": "Circle with cart",
+  "category": "shapes",
+  "tags": [
+    "buy round",
+    "order round",
+    "round in cart",
+    "shop for round",
+    "buy circle",
+    "order circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-cart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

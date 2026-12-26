@@ -1,0 +1,17 @@
+{
+  "id": "circle-book",
+  "title": "Circle with book",
+  "category": "shapes",
+  "tags": [
+    "round to read",
+    "library round",
+    "round guide",
+    "round manual",
+    "circle to read",
+    "library circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-book", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

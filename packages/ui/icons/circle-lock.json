@@ -1,0 +1,17 @@
+{
+  "id": "circle-lock",
+  "title": "Circle with lock",
+  "category": "shapes",
+  "tags": [
+    "private round",
+    "locked round",
+    "protected round",
+    "secure round",
+    "private circle",
+    "locked circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

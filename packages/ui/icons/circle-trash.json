@@ -1,0 +1,17 @@
+{
+  "id": "circle-trash",
+  "title": "Circle with bin",
+  "category": "shapes",
+  "tags": [
+    "delete round",
+    "throw away round",
+    "remove round",
+    "discard round",
+    "delete circle",
+    "throw away circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-trash", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

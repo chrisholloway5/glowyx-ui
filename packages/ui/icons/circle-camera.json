@@ -1,0 +1,17 @@
+{
+  "id": "circle-camera",
+  "title": "Circle with camera",
+  "category": "shapes",
+  "tags": [
+    "photo of round",
+    "round picture",
+    "scan round",
+    "round snapshot",
+    "photo of circle",
+    "circle picture"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-camera", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

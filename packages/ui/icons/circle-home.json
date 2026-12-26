@@ -1,0 +1,17 @@
+{
+  "id": "circle-home",
+  "title": "Circle with house",
+  "category": "shapes",
+  "tags": [
+    "home round",
+    "round at home",
+    "household round",
+    "house round",
+    "home circle",
+    "circle at home"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
