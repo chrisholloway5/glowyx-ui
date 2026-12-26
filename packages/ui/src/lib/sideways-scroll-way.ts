@@ -197,6 +197,20 @@ export function readSizes(
   return { sizes: { length, room, way: can ? sidewaysWay(place) : null }, spots, place, offset };
 }
 
+/** Calls `onSize` when the track, one of `inner`, or the page or box around them has another size. */
+export function watchSizes(
+  track: Element,
+  inner: readonly (Element | null)[],
+  onSize: () => void,
+): (() => void) | undefined {
+  if (typeof ResizeObserver === "undefined") return undefined;
+  const sizes = new ResizeObserver(onSize);
+  for (const box of [track, ...inner, findScroller(track, "y"), track.ownerDocument.body]) {
+    if (box) sizes.observe(box);
+  }
+  return () => sizes.disconnect();
+}
+
 type TimelineClass = new (options: { source: Element }) => AnimationTimeline;
 /** Written out, because the types of older TypeScripts lack it, as Firefox lacks the thing. */
 const timelineClass = () => (globalThis as { ScrollTimeline?: TimelineClass }).ScrollTimeline;

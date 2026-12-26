@@ -13,7 +13,6 @@ import { useMediaQuery } from "../../hooks/use-media-query.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
-import { findScroller } from "../../lib/scroll-range.js";
 import {
   canBegin,
   homeOf,
@@ -31,6 +30,7 @@ import {
   type Spot,
   shareAt,
   viewOf,
+  watchSizes,
 } from "../../lib/sideways-scroll-way.js";
 
 export interface SidewaysScrollOwnProps {
@@ -55,6 +55,30 @@ export type SidewaysScrollProps = Omit<
   "ref" | keyof SidewaysScrollOwnProps
 > &
   SidewaysScrollOwnProps;
+
+/**
+ * Hears of links to an item, a router's too. Only while the page moves the row: in one that people
+ * swipe the browser finds the item by itself.
+ */
+function Links({ onHash }: { onHash: (hash: string) => void }) {
+  const [hash] = useHash();
+  useEffect(() => {
+    // The browser goes to its own idea of the place first.
+    let frame = requestAnimationFrame(() => onHash(hash));
+    // Nobody else tells of a link to where the address is already.
+    const onClick = ({ target }: Event) => {
+      if ((target as Element).closest?.("a")?.hash !== location.hash) return;
+      onHash("");
+      frame = requestAnimationFrame(() => onHash(hash));
+    };
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      cancelAnimationFrame(frame);
+    };
+  }, [hash, onHash]);
+  return null;
+}
 
 /**
  * A row that goes sideways while the page scrolls down. On a touchscreen, in a small window, and with
@@ -99,7 +123,10 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   /** What the last frame was drawn by. */
   const last = useRef<SidewaysFrame>({ offset: 0, way: null });
   /** What a server drew stays as it is until nobody sees it change. Until then, how it was at first. */
-  const fresh = useRef<{ offset: number; room: number } | boolean>(!useHydrated());
+  const isHydrated = useHydrated();
+  const fresh = useRef<{ offset: number; room: number } | boolean>(!isHydrated);
+  /** The last link that was followed. `null` for that of a page from a server, which the browser follows. */
+  const gone = useRef(isHydrated ? "" : null);
 
   /** How much of its way the row has gone, from 0 to 1. */
   const shareNow = (offset: number) => {
@@ -174,44 +201,17 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   };
   useFocusInSight(track, (target) => placeOf(target, false));
 
-  const [hash] = useHash();
-  const gone = useRef("");
-  const follow = useStableCallback(() => {
-    // The browser finds an item by itself in a row that people swipe.
-    if (fresh.current) gone.current = hash;
-    if (!way || gone.current === hash) return;
+  const follow = useStableCallback((hash: string) => {
+    const known = gone.current;
     gone.current = hash;
-    const target = document.getElementById(hash);
+    const target = known !== null && known !== hash && document.getElementById(hash);
     const top = target && placeOf(target, true);
-    if (top != null) viewOf(target as Element)?.page.scrollTo({ top });
+    if (target && top !== null) viewOf(target)?.page.scrollTo({ top: Number(top) });
   });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: these say when to look again
-  useEffect(() => {
-    // The browser goes to its own idea of the place first.
-    const frame = requestAnimationFrame(follow);
-    return () => cancelAnimationFrame(frame);
-  }, [follow, hash, way]);
 
   const watch = useCallback(
-    (element: HTMLElement) => {
-      const { body } = element.ownerDocument;
-      // Nobody else tells of a link to the place where the address is already.
-      const onClick = ({ target }: Event) => {
-        if ((target as Element).closest?.("a")?.hash !== location.hash) return;
-        gone.current = "";
-        requestAnimationFrame(follow);
-      };
-      body.addEventListener("click", onClick);
-      const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
-      for (const box of [element, stage.current, list.current, findScroller(element, "y"), body]) {
-        if (box) sizes?.observe(box);
-      }
-      return () => {
-        body.removeEventListener("click", onClick);
-        sizes?.disconnect();
-      };
-    },
-    [measure, follow],
+    (element: HTMLElement) => watchSizes(element, [stage.current, list.current], measure),
+    [measure],
   );
   useAttach(track, watch);
 
@@ -276,6 +276,7 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
             </div>
           )}
         </div>
+        {way && <Links onHash={follow} />}
       </div>
     ),
   };
