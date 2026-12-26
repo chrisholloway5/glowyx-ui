@@ -449,10 +449,13 @@ export function completeMarkdown(text: string): string {
   }
   if (arriving && !literal) {
     // A single star may become a point or bold. Below words, a line or two would make a heading of them,
-    // and the mark of a quote alone would end what they have open.
+    // and the marks of a quote alone would end what they have open. All of these at once: a call for each
+    // is too much for a long row of them.
     const held =
       /^[ \t>]*(?=\*$)/.exec(words) ??
-      (apart || list ? null : /^[ \t>]*(?=(?:-{1,2}|={1,2}|>)[ \t]*$)/.exec(words));
+      (apart || list
+        ? null
+        : /^(?:[ \t]*(?=>[ \t>]*$)|[ \t>]*(?=(?:-{1,2}|={1,2})[ \t]*$))/.exec(words));
     if (held) return completeMarkdown(text.slice(0, start + held[0].length));
   }
   return text.slice(0, from) + closeWords(text.slice(from));

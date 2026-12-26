@@ -204,6 +204,12 @@ describe("completeMarkdown", () => {
     expect(completeMarkdown(text)).toBe(text);
   });
 
+  it("holds back the marks of a quote below words, however many there are", () => {
+    for (const marks of [">", "> >", ">>> ", ">".repeat(60_000)]) {
+      expect(completeMarkdown(`*a\n${marks}`)).toBe("*a*\n");
+    }
+  });
+
   it("leaves no mark open wherever the text is cut", () => {
     for (const text of prefixes) {
       expect(leftOver(completeMarkdown(text)), JSON.stringify(text.slice(-60))).not.toMatch(
