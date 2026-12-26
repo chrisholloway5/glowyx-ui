@@ -207,8 +207,10 @@ export const book = {
   people: "How many are you?",
   more: `More than ${tables.most}? Call us, and we push tables together.`,
   day: "Which day?",
-  /** Below the days. The name of the page follows, as a link. */
-  closed: "A day that can't be pressed is one on which we are closed, or one of our",
+  /** Below the days. */
+  closed: "A day that can't be pressed is one on which we are closed",
+  /** Goes on from there, if there are evenings. The name of their page follows, as a link. */
+  orEvening: ", or one of our",
   time: "What time?",
   times: "Times are by the clock of the house.",
   full: "Every table is taken on this day.",
@@ -275,6 +277,8 @@ export const evenings = {
   /** The first line of the letter. */
   letter: (name: string, day: string) => `A chair at ${name}, ${day}`,
   whole: "The house is closed to others then.",
+  /** While content/evenings.ts names none. */
+  none: "Nothing is planned just now. We cook all the same.",
 };
 
 export const way = {

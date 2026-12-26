@@ -21,6 +21,7 @@ import {
 } from "glowyx-ui";
 import dynamic from "next/dynamic";
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import { evenings } from "@/content/evenings";
 import { hours, money, tables } from "@/content/house";
 import { pages, place } from "@/content/site";
 import { book as words } from "@/content/words";
@@ -241,10 +242,15 @@ function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
           size="lg"
         />
         <p className="mt-4 text-center text-muted-foreground text-sm">
-          {words.closed}{" "}
-          <Link href={pages.evenings.href} tone="default">
-            {pages.evenings.title}
-          </Link>
+          {words.closed}
+          {evenings.length > 0 && (
+            <>
+              {words.orEvening}{" "}
+              <Link href={pages.evenings.href} tone="default">
+                {pages.evenings.title}
+              </Link>
+            </>
+          )}
         </p>
       </Question>
 

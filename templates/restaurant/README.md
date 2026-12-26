@@ -18,7 +18,7 @@ Wickersloe doesn't exist, and nor do its street, its town and its suppliers. In 
 3. **Tables:** the same file says how many tables have how many chairs, how long a table is taken, and how far ahead people can book.
 4. **The card:** below that, each dish with its price, what is in it of the fourteen allergens, and whether it goes home. A dish with `home` can be ordered, with the sizes and extras that you name there. Write `contains: []` only where the kitchen has said that none of them are in it.
 5. **What goes home:** `kitchen` in the same file has the minutes for cooking and driving, the price of a delivery, where you drive, how many of one dish an order can have, and the tips to choose from.
-6. **Evenings:** `content/evenings.ts`. Each has a rule, such as the last Thursday of a month, and the pages show its next dates by themselves. One with `wholeHouse` takes every table, so nobody can book the card for then.
+6. **Evenings:** `content/evenings.ts`. Each has a rule, such as the last Thursday of a month, and the pages show its next dates by themselves. One with `wholeHouse` takes every table, so nobody can book the card for then. With none in the list, the first page leaves them out, and their own page says that nothing is planned.
 7. **Where things come from:** `content/larder.ts`.
 8. **All other words:** `content/words.ts`, page by page. For a site in another language, change `locale` in `money` in `content/house.ts` first: the days, the dates, the prices and the `lang` of every page follow. Then translate the files in `content/` and the two that points 11 and 12 name. The components bring words of their own, such as “Open now” and “Remove”. They are English until you give them yours, as `labels` where they stand in `components/`.
 9. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`. The lamp is drawn in `components/lamp.tsx`.
@@ -32,7 +32,7 @@ Three pictures lie in `public/pictures/`, each by night and by day, and each onc
 
 | File | Size | On a phone | Where it is seen |
 |---|---|---|---|
-| `table-dark.webp`, `table-light.webp` | 1920 by 1080 | 780 by 1170 | Behind the first words. Keep its upper half calm, or they can't be read |
+| `table-dark.webp`, `table-light.webp` | 1920 by 1080 | 780 by 1170 | Behind the first words, which are light by night and dark by day. Its upper half has to be calm, and dark in the one and bright in the other, or they can't be read |
 | `laid-dark.webp`, `laid-light.webp` | 1600 by 800 | 780 by 975 | On the first page, above the way to a table |
 | `house-dark.webp`, `house-light.webp` | 1600 by 1000 | 780 by 975 | On the page of the way |
 

@@ -601,8 +601,10 @@ test.describe("an order", () => {
     await open(page, "/order/");
     const press = button(page, "Add Greens and garlic");
     for (let at = 0; at < 22; at++) await press.click();
-    const kept = await page.evaluate(() => localStorage.getItem("restaurant-basket"));
-    expect(JSON.parse(kept ?? "{}").value).toMatchObject([{ dish: "greens", quantity: 20 }]);
+    const kept = () => page.evaluate(() => localStorage.getItem("restaurant-basket"));
+    await expect
+      .poll(async () => JSON.parse((await kept()) ?? "{}").value)
+      .toMatchObject([{ dish: "greens", quantity: 20 }]);
   });
 
   test("goes back a step with the browser's Back", async ({ page }) => {
@@ -755,6 +757,20 @@ test("the bar around the page on a phone follows the lamp", async ({ page }) => 
   await expect(page.locator("html")).not.toHaveClass(/(^| )dark( |$)/);
   await expect.poll(bar).not.toBe(night);
 });
+
+for (const path of ["/", "/menu/", "/order/"]) {
+  test(`${path} stays as wide as a phone with a dish of a long name`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, path);
+    const wider = await page.evaluate(() => {
+      for (const each of document.querySelectorAll("main li span.font-serif")) {
+        each.textContent = "Donaudampfschifffahrtskapitänsbrotzeit";
+      }
+      return document.documentElement.scrollWidth - innerWidth;
+    });
+    expect(wider).toBeLessThanOrEqual(0);
+  });
+}
 
 for (const width of [320, 390, 640, 1280]) {
   test(`a long name stands whole in the header at ${width} px`, async ({ page }) => {

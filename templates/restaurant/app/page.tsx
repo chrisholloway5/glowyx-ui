@@ -16,6 +16,7 @@ import { OpenNow } from "@/components/opening";
 import { Ornament } from "@/components/ornament";
 import { RoomPicture } from "@/components/room-picture";
 import { SupperCard } from "@/components/supper-card";
+import { evenings } from "@/content/evenings";
 import { dishes } from "@/content/house";
 import { larder } from "@/content/larder";
 import { pages } from "@/content/site";
@@ -123,16 +124,18 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section spacing="lg" width="lg">
-        <Ornament className="mb-10" />
-        <SectionHeader align="center">
-          <SectionTitle className="text-4xl md:text-5xl">{home.evenings.title}</SectionTitle>
-        </SectionHeader>
-        <EveningList now={new Date().toISOString()} most={3} short />
-        <p className="mt-10 text-center">
-          <Link href={pages.evenings.href}>{home.evenings.all}</Link>
-        </p>
-      </Section>
+      {evenings.length > 0 && (
+        <Section spacing="lg" width="lg">
+          <Ornament className="mb-10" />
+          <SectionHeader align="center">
+            <SectionTitle className="text-4xl md:text-5xl">{home.evenings.title}</SectionTitle>
+          </SectionHeader>
+          <EveningList now={new Date().toISOString()} most={3} short />
+          <p className="mt-10 text-center">
+            <Link href={pages.evenings.href}>{home.evenings.all}</Link>
+          </p>
+        </Section>
+      )}
     </>
   );
 }

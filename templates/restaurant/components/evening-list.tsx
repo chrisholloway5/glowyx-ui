@@ -68,6 +68,7 @@ export function EveningList({ now: made, most, short = false }: EveningListProps
       </ul>
     );
   }
+  if (kinds.length === 0) return <p className="text-center">{evenings.none}</p>;
   return kinds.map((nights, at) => {
     const [{ id, day, name, about, starts, ends, price, includes, wholeHouse }] = nights;
     return (
