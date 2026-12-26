@@ -1,0 +1,14 @@
+{
+  "id": "scales-heart",
+  "title": "Scales with heart",
+  "category": "law",
+  "tags": [
+    "loved law",
+    "liked law",
+    "law wishlist",
+    "health law",
+    "loved justice",
+    "liked justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-heart" }]
+}

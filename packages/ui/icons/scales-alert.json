@@ -1,0 +1,14 @@
+{
+  "id": "scales-alert",
+  "title": "Scales with alert",
+  "category": "law",
+  "tags": [
+    "law warning",
+    "law problem",
+    "law error",
+    "check law",
+    "justice warning",
+    "justice problem"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-alert" }]
+}

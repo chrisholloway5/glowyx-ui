@@ -1,0 +1,14 @@
+{
+  "id": "scales-ban",
+  "title": "Scales with stop sign",
+  "category": "law",
+  "tags": [
+    "blocked law",
+    "no law",
+    "forbidden law",
+    "not allowed law",
+    "blocked justice",
+    "no justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-ban" }]
+}

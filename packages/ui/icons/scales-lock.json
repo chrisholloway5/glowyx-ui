@@ -1,0 +1,14 @@
+{
+  "id": "scales-lock",
+  "title": "Scales with lock",
+  "category": "law",
+  "tags": [
+    "private law",
+    "locked law",
+    "protected law",
+    "secure law",
+    "private justice",
+    "locked justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-lock" }]
+}

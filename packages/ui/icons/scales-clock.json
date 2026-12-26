@@ -1,0 +1,14 @@
+{
+  "id": "scales-clock",
+  "title": "Scales with clock",
+  "category": "law",
+  "tags": [
+    "law history",
+    "recent law",
+    "scheduled law",
+    "law time",
+    "justice history",
+    "recent justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-clock" }]
+}

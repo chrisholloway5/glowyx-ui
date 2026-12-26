@@ -1,0 +1,14 @@
+{
+  "id": "scales-search",
+  "title": "Scales search",
+  "category": "law",
+  "tags": [
+    "find law",
+    "look for law",
+    "browse law",
+    "law lookup",
+    "find justice",
+    "look for justice"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-search" }]
+}

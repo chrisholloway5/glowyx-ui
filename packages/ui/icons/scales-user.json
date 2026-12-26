@@ -1,0 +1,7 @@
+{
+  "id": "scales-user",
+  "title": "Scales with person",
+  "category": "law",
+  "tags": ["my law", "assigned law", "law owner", "personal law", "my justice", "assigned justice"],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-user" }]
+}

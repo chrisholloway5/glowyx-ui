@@ -1,0 +1,28 @@
+{
+  "id": "scales",
+  "title": "Scales",
+  "category": "law",
+  "names": ["law", "justice"],
+  "shapes": [{ "part": "scales-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "dollar",
+    "star",
+    "user",
+    "heart",
+    "question",
+    "search",
+    "info",
+    "clock",
+    "down",
+    "lock",
+    "up",
+    "cog",
+    "sync",
+    "pin",
+    "ban"
+  ]
+}
