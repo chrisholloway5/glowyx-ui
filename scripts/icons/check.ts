@@ -233,9 +233,14 @@ async function checkPictures(one: Drawing, report: Report): Promise<void> {
   const inOutline = openings(outline);
   const inBold = openings(bold);
   if (inBold.length < inOutline.length) {
-    const lost = inOutline.filter(
-      (a) => !inBold.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < Math.sqrt(a.area)),
-    );
+    // Each opening in bold is the nearest one of the outline style, and of no other.
+    const left = new Set(inOutline);
+    for (const b of inBold) {
+      const away = (a: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+      const [nearest] = [...left].sort((a, other) => away(a) - away(other));
+      if (nearest && away(nearest) < Math.sqrt(nearest.area)) left.delete(nearest);
+    }
+    const lost = [...left];
     // The wider gap around a badge may also open one to the outside, which does no harm.
     const at = (value: number) => Math.min(size - 1, Math.floor((value * size) / 24));
     const closed = lost.filter(({ x, y }) => (bold.ink[at(y) * size + at(x)] as number) > 0.5);

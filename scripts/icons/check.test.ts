@@ -72,6 +72,18 @@ describe("inspect", () => {
     const box = { role: "body", rect: [2.25, 3.75, 19.5, 16.5, 3.75] };
     const half = { role: "cut", line: [2.25, 12.75, 21.75, 12.75] };
     expect(await names([box, half, { part: "badge-plus" }])).toEqual([]);
+    // The same with another opening right above it, the handle of a briefcase.
+    const handle = {
+      role: "line",
+      points: [
+        [8.25, 3.75],
+        [8.25, 0],
+        [15.75, 0],
+        [15.75, 3.75],
+      ],
+    };
+    const shapes = [box, half, handle].map((shape) => ({ ...shape, move: [0, 2.25] }));
+    expect(await names([...shapes, { part: "badge-plus" }])).not.toContain("opening");
   });
 
   it("counts the shapes of a thing without those of its badge", async () => {
