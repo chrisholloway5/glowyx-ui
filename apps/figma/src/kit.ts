@@ -134,6 +134,12 @@ export interface KitRect extends KitBox {
   kind: "rect";
 }
 
+export interface KitUnderline {
+  offset?: number;
+  weight?: number;
+  paint?: KitPaint;
+}
+
 /** One stretch of a text that looks alike. */
 export interface KitRun {
   text: string;
@@ -148,6 +154,8 @@ export interface KitRun {
   fill: KitPaint;
   underline?: true;
   strike?: true;
+  /** How the line under the words is drawn, where the sheet says it. */
+  underlined?: KitUnderline;
   upper?: true;
   /** The variable behind the size. */
   sizeVariable?: string;

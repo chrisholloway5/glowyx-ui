@@ -9,11 +9,13 @@ import type {
   FontName,
   LetterSpacing,
   LineHeight,
+  LineLength,
   NodeField,
   Paint,
   PropertyDefinitions,
   PropertyReferences,
   Sizing,
+  SolidPaint,
   TextField,
   VectorPath,
 } from "../../../apps/figma/src/api.ts";
@@ -855,9 +857,16 @@ export interface Letter {
   line: LineHeight;
   fills: readonly Paint[];
   decoration: "NONE" | "UNDERLINE" | "STRIKETHROUGH";
+  /** How the line under the letter is drawn. Only what is underlined has it. */
+  underline: { offset: LineLength; thickness: LineLength; color: SolidPaint | "AUTO" };
   case: "ORIGINAL" | "UPPER";
 }
 
+const AUTO: Letter["underline"] = {
+  offset: { unit: "AUTO" },
+  thickness: { unit: "AUTO" },
+  color: "AUTO",
+};
 const INTER: FontName = { family: "Inter", style: "Regular" };
 export const mixed = Symbol("mixed");
 
@@ -872,6 +881,7 @@ export class StandInText extends StandInPainted {
     line: { unit: "AUTO" },
     fills: BLACK,
     decoration: "NONE",
+    underline: AUTO,
     case: "ORIGINAL",
   };
   #align: "LEFT" | "CENTER" | "RIGHT" | "JUSTIFIED" = "LEFT";
@@ -998,7 +1008,35 @@ export class StandInText extends StandInPainted {
     this.#range("setRangeFills", start, end, { fills: structuredClone(fills) }, false);
   }
   setRangeTextDecoration(start: number, end: number, decoration: Letter["decoration"]): void {
-    this.#range("setRangeTextDecoration", start, end, { decoration });
+    this.#range("setRangeTextDecoration", start, end, { decoration, underline: AUTO });
+  }
+  #underline(where: string, start: number, end: number, how: Partial<Letter["underline"]>): void {
+    const now = this.letters[start]?.underline ?? AUTO;
+    if (this.letters.slice(start, end).some(({ decoration }) => decoration !== "UNDERLINE"))
+      throw new Refused(where, "the text isn't underlined");
+    this.#range(where, start, end, { underline: { ...now, ...how } });
+  }
+  setRangeTextDecorationOffset(start: number, end: number, offset: LineLength): void {
+    const where = "setRangeTextDecorationOffset";
+    if (offset.unit !== "AUTO") checkNumber(where, offset.value);
+    this.#underline(where, start, end, { offset });
+  }
+  setRangeTextDecorationThickness(start: number, end: number, thickness: LineLength): void {
+    const where = "setRangeTextDecorationThickness";
+    if (thickness.unit !== "AUTO") checkNumber(where, thickness.value, 0);
+    this.#underline(where, start, end, { thickness });
+  }
+  setRangeTextDecorationColor(
+    start: number,
+    end: number,
+    { value }: { value: SolidPaint | "AUTO" },
+  ): void {
+    const where = "setRangeTextDecorationColor";
+    if (value !== "AUTO") {
+      checkPaints(where, [value]);
+      this.document.checkBound(where, [value]);
+    }
+    this.#underline(where, start, end, { color: value });
   }
   setRangeTextCase(start: number, end: number, value: Letter["case"]): void {
     this.#range("setRangeTextCase", start, end, { case: value });

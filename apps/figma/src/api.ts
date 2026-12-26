@@ -237,6 +237,8 @@ export interface RectangleNode extends BoxNode {
   get fills(): readonly unknown[] | symbol;
   set fills(paints: readonly Paint[]);
 }
+/** How far an underline is from its letters, or how thick it is. */
+export type LineLength = { value: number; unit: "PIXELS" | "PERCENT" } | { unit: "AUTO" };
 export interface TextNode extends PaintedNode {
   get fills(): readonly unknown[] | symbol;
   set fills(paints: readonly Paint[]);
@@ -257,6 +259,14 @@ export interface TextNode extends PaintedNode {
     start: number,
     end: number,
     value: "NONE" | "UNDERLINE" | "STRIKETHROUGH",
+  ): void;
+  /** Only where the text is underlined. */
+  setRangeTextDecorationOffset(start: number, end: number, value: LineLength): void;
+  setRangeTextDecorationThickness(start: number, end: number, value: LineLength): void;
+  setRangeTextDecorationColor(
+    start: number,
+    end: number,
+    value: { value: SolidPaint } | { value: "AUTO" },
   ): void;
   setRangeTextCase(start: number, end: number, value: "ORIGINAL" | "UPPER"): void;
   setRangeBoundVariable(

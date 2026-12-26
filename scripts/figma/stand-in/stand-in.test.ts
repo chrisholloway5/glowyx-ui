@@ -30,6 +30,18 @@ describe("the stand-in refuses what Figma refuses", () => {
     expect(() => text.setRangeFontName(0, 4, { ...INTER, style: "Bold" })).toThrow(/unloaded/);
   });
 
+  it("to say how a line is drawn that isn't there", async () => {
+    const { figma } = makeStandIn();
+    const text = figma.createText();
+    await figma.loadFontAsync(INTER);
+    text.characters = "Read more";
+    const away = { value: 4, unit: "PIXELS" } as const;
+    expect(() => text.setRangeTextDecorationOffset(0, 4, away)).toThrow(/isn't underlined/);
+    text.setRangeTextDecoration(0, 4, "UNDERLINE");
+    text.setRangeTextDecorationOffset(0, 4, away);
+    expect(() => text.setRangeTextDecorationOffset(0, 9, away)).toThrow(/isn't underlined/);
+  });
+
   it("a font that isn't there", async () => {
     const { figma } = makeStandIn();
     await expect(figma.loadFontAsync({ family: "Nowhere", style: "Regular" })).rejects.toThrow(

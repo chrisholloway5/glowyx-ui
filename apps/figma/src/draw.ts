@@ -17,7 +17,16 @@ import type {
   VectorNode,
 } from "./api.ts";
 import type { Fonts } from "./fonts.ts";
-import type { Hold, KitFrame, KitNode, KitRect, KitStroke, KitText, KitVector } from "./kit.ts";
+import type {
+  Hold,
+  KitFrame,
+  KitNode,
+  KitRect,
+  KitStroke,
+  KitText,
+  KitUnderline,
+  KitVector,
+} from "./kit.ts";
 import { effectOf, type Light, paintOf, type Supply } from "./paint.ts";
 import type { EffectStyles } from "./styles.ts";
 
@@ -258,6 +267,20 @@ export class Pen {
     }
   }
 
+  /** What isn't said is as the font has it, and in the colour of the letters. */
+  #underline(node: TextNode, start: number, end: number, how: KitUnderline): void {
+    const length = (value: number | undefined) =>
+      value === undefined ? { unit: "AUTO" as const } : { value, unit: "PIXELS" as const };
+    node.setRangeTextDecorationOffset(start, end, length(how.offset));
+    node.setRangeTextDecorationThickness(start, end, length(how.weight));
+    const paint = how.paint && paintOf(this.#supply, how.paint, this.#light);
+    node.setRangeTextDecorationColor(
+      start,
+      end,
+      paint?.type === "SOLID" ? { value: paint } : { value: "AUTO" },
+    );
+  }
+
   async #text(node: TextNode, kit: KitText): Promise<void> {
     if (node.componentPropertyReferences?.characters) node.componentPropertyReferences = null;
     const runs = await Promise.all(
@@ -283,6 +306,7 @@ export class Pen {
         end,
         run.underline ? "UNDERLINE" : run.strike ? "STRIKETHROUGH" : "NONE",
       );
+      if (run.underline) this.#underline(node, start, end, run.underlined ?? {});
       node.setRangeTextCase(start, end, run.upper ? "UPPER" : "ORIGINAL");
       const size = run.sizeVariable && this.#supply.variable(run.sizeVariable, this.#light);
       if (size) node.setRangeBoundVariable(start, end, "fontSize", size);

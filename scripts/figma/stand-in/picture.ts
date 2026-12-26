@@ -4,13 +4,16 @@
  */
 import type {
   Effect,
+  LineLength,
   Paint,
   Rgb1,
   ShadowEffect,
+  SolidPaint,
   VariableAlias,
 } from "../../../apps/figma/src/api.ts";
 import { type Document, weightOf } from "./document.ts";
 import {
+  type Letter,
   type StandInBox,
   StandInFrame,
   type StandInNode,
@@ -70,8 +73,7 @@ export class Picture {
   /** A paint as a value for `fill`, with what has to be defined for it. */
   #paint(paint: Paint, width: number, height: number): { value: string; defs: string } {
     if (paint.type === "SOLID") {
-      const { color, opacity = 1, boundVariables } = paint;
-      return { value: this.#colour({ ...color, a: opacity }, boundVariables), defs: "" };
+      return { value: this.#solid(paint), defs: "" };
     }
     const id = `p${++this.#last}`;
     if (paint.type === "IMAGE") {
@@ -187,6 +189,21 @@ export class Picture {
     );
   }
 
+  #underline({ offset, thickness, color }: Letter["underline"]): string[] {
+    const length = (value: LineLength) =>
+      value.unit === "AUTO" ? "auto" : `${n(value.value)}${value.unit === "PIXELS" ? "px" : "%"}`;
+    return [
+      "text-decoration:underline",
+      `text-underline-offset:${length(offset)}`,
+      `text-decoration-thickness:${length(thickness)}`,
+      ...(color === "AUTO" ? [] : [`text-decoration-color:${this.#solid(color)}`]),
+    ];
+  }
+
+  #solid({ color, opacity = 1, boundVariables }: SolidPaint): string {
+    return this.#colour({ ...color, a: opacity }, boundVariables);
+  }
+
   #text(node: StandInText): string {
     const spans = stretchesOf(node).map(({ look, text }) => {
       const { weight, italic } = weightOf(look.font.style);
@@ -199,10 +216,9 @@ export class Picture {
         `font:${italic ? "italic " : ""}${weight} ${n(look.size)}px "${look.font.family}"`,
         `letter-spacing:${spacing}`,
         "value" in look.line ? `line-height:${n(look.line.value)}px` : "line-height:normal",
-        `color:${fill?.type === "SOLID" ? this.#colour({ ...fill.color, a: fill.opacity ?? 1 }, fill.boundVariables) : "transparent"}`,
-        ...(look.decoration === "NONE"
-          ? []
-          : [`text-decoration:${look.decoration === "UNDERLINE" ? "underline" : "line-through"}`]),
+        `color:${fill?.type === "SOLID" ? this.#solid(fill) : "transparent"}`,
+        ...(look.decoration === "STRIKETHROUGH" ? ["text-decoration:line-through"] : []),
+        ...(look.decoration === "UNDERLINE" ? this.#underline(look.underline) : []),
         ...(look.case === "UPPER" ? ["text-transform:uppercase"] : []),
       ];
       return `<span style='${style.join(";")}'>${escaped(text)}</span>`;
