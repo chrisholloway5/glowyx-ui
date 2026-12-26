@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-check",
+  "title": "Rain cloud with check",
+  "category": "weather",
+  "tags": [
+    "rain done",
+    "approved rain",
+    "confirmed rain",
+    "rain complete",
+    "shower done",
+    "approved shower"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-check" }]
+}
