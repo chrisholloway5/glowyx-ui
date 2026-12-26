@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -15,6 +14,7 @@ import {
 import { useAttach } from "../../hooks/use-attach.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMotionScope } from "../../hooks/use-motion-scope.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 

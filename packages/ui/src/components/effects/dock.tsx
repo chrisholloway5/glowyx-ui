@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -13,10 +12,10 @@ import {
 } from "react";
 import { type PointerFrame, usePointerFollow } from "../../hooks/use-pointer-follow.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { type DockLabel, fit, push, range } from "../../lib/dock-lens.js";
 import { within } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
-import { withoutScript } from "../../lib/script-address.js";
 
 // A rule that undoes one of the classes below starts with [data-glowyx-dock], so that it wins in the
 // prebuilt stylesheet too. A hidden label is shrunk to a dot, because a long one at the edge would
@@ -442,12 +441,11 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
     if (disabled) own.disabled = true;
   }
 
-  const { render: element, ...rest } = withoutScript({ ...mergeProps<"a">(props, own), render });
   const item = useRender({
     defaultTagName: link ? "a" : "button",
-    render: element,
+    render,
     ref,
-    props: rest,
+    props: mergeProps<"a">(props, own),
   });
   return <li className="glowyx flex">{item}</li>;
 });

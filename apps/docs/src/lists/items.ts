@@ -947,6 +947,7 @@ import useRateLimitedItem from "../content/items/use-rate-limited.ts";
 import useRecordsItem from "../content/items/use-records.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRememberedItem from "../content/items/use-remembered.ts";
+import useRenderItem from "../content/items/use-render.ts";
 import useResendItem from "../content/items/use-resend.ts";
 import useResizeHandleItem from "../content/items/use-resize-handle.ts";
 import useResizeObserverItem from "../content/items/use-resize-observer.ts";
@@ -2015,6 +2016,7 @@ export const items = listOf(
   usePartItem,
   usePointerFollowItem,
   useRateLimitedItem,
+  useRenderItem,
   useRevealItem,
   useRevealInvalidItem,
   useRunningItem,

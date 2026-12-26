@@ -321,9 +321,9 @@ function effect(piece: NewPiece): Files {
       ];
   return {
     [`${SOURCES}/components/effects/${id}.tsx`]: `import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { forwardRef } from "react";
+import { useRender } from "../../hooks/use-render.js";
 
 export interface ${name}OwnProps {
   /** Holds it where it is. Default \`false\`. */

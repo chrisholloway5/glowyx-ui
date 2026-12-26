@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { PlusIcon } from "lucide-react";
 import {
@@ -24,6 +23,7 @@ import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFocusWithin } from "../../hooks/use-focus-within.js";
 import { useOverlayBody } from "../../hooks/use-overlay-body.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useRender } from "../../hooks/use-render.js";
 import { within } from "../../lib/effect-numbers.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { isLink } from "../../lib/unwrap-element.js";

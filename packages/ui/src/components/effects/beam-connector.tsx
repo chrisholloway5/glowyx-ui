@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -17,6 +16,7 @@ import {
 import { flushSync } from "react-dom";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import {

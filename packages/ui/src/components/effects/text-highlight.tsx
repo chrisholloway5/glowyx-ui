@@ -1,10 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type AnimationEvent, type CSSProperties, forwardRef, useRef } from "react";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";

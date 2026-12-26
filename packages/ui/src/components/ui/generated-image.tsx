@@ -3,7 +3,6 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   CheckIcon,
@@ -32,12 +31,13 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useRunning } from "../../hooks/use-running.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { choiceClasses } from "../../lib/choice-styles.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";
 import { isActive, type RunStatus, toRunStatus } from "../../lib/run-status.js";
-import { linkTo, withoutScript } from "../../lib/script-address.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 import { IconButton } from "./icon-button.js";
 import { RadioGroup } from "./radio-group.js";
@@ -355,8 +355,11 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         />
       </span>
     );
-    const { render: element, ...link } = withoutScript({
-      ...mergeProps<"a">(
+    const opener = useRender({
+      defaultTagName: "a",
+      render,
+      enabled: opens,
+      props: mergeProps<"a">(
         {
           href,
           className: cn(
@@ -368,13 +371,6 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         { children: pictures },
         { "data-slot": "generated-image-open" } as object,
       ),
-      render,
-    });
-    const opener = useRender({
-      defaultTagName: "a",
-      render: element,
-      enabled: opens,
-      props: link,
     });
 
     const context = useMemo(

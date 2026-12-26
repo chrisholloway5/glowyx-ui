@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -11,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useRender } from "../../hooks/use-render.js";
 import { type RevealState, useReveal } from "../../hooks/use-reveal.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";

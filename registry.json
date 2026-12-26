@@ -12585,6 +12585,18 @@
       ]
     },
     {
+      "name": "use-render",
+      "type": "registry:hook",
+      "title": "useRender",
+      "description": "Base UI's useRender, which draws a link whose address runs a script without that address.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-render.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-reveal",
       "type": "registry:hook",
       "title": "useReveal",

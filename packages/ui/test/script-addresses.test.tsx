@@ -211,6 +211,24 @@ const drawn: Record<string, (link: ReactElement) => ReactElement> = {
   ),
   Badge: (link) => <Ui.Badge render={link}>{name}</Ui.Badge>,
   Card: (link) => <Ui.Card render={link}>{name}</Ui.Card>,
+  GradientText: (link) => <Ui.GradientText render={link}>{name}</Ui.GradientText>,
+  HoverHighlightItem: (link) => (
+    <Ui.HoverHighlight>
+      <Ui.HoverHighlightItem value="a" render={link}>
+        {name}
+      </Ui.HoverHighlightItem>
+    </Ui.HoverHighlight>
+  ),
+  HoverReveal: (link) => <Ui.HoverReveal render={link}>{name}</Ui.HoverReveal>,
+  OrbitItem: (link) => (
+    <Ui.Orbit>
+      <Ui.OrbitRing>
+        <Ui.OrbitItem render={link}>{name}</Ui.OrbitItem>
+      </Ui.OrbitRing>
+    </Ui.Orbit>
+  ),
+  SpotlightCard: (link) => <Ui.SpotlightCard render={link}>{name}</Ui.SpotlightCard>,
+  TiltCard: (link) => <Ui.TiltCard render={link}>{name}</Ui.TiltCard>,
   CartButton: (link) => <Ui.CartButton shape="label" labels={{ cart: name }} render={link} />,
 };
 
@@ -314,7 +332,7 @@ describe("an address that runs a script", () => {
     ["a list", [script]],
     ["a list in a list", [[script]]],
     ["a URL", new URL(script)],
-    ["an object with a text of its own", { toString: () => script }],
+    ["an object with a text of its own", { toString: (): string => script }],
   ])("in %s", (_, address) => {
     const href = address as unknown as string;
     it.each(["Link", "BreadcrumbsLink", "Tag", "PageHeaderAction", "SiteFooterSocial"])(

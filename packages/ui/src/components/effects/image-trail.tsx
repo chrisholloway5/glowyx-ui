@@ -1,10 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, type ReactNode, useEffect, useMemo, useRef } from "react";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useSectionPointer } from "../../hooks/use-section-pointer.js";
 import { safeSeconds, within } from "../../lib/effect-numbers.js";
 import { hash } from "../../lib/seeded-random.js";

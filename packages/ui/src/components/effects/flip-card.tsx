@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   createContext,
@@ -23,6 +22,7 @@ import { useFrame } from "../../hooks/use-frame.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { cardClasses } from "../../lib/card-classes.js";
 import { safeSeconds } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";

@@ -1,7 +1,6 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   Children,
@@ -26,6 +25,7 @@ import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useRender } from "../../hooks/use-render.js";
 import { within } from "../../lib/effect-numbers.js";
 
 const root = "[data-glowyx-expanding-panels]";

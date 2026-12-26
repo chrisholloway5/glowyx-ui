@@ -1,10 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useEffect, useRef } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
+import { useRender } from "../../hooks/use-render.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 
 const root = "[data-glowyx-hover-fill]";

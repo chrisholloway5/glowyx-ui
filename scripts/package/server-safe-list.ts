@@ -83,4 +83,5 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/timeline.js",
   "dist/hooks/use-loader.js",
   "dist/hooks/use-part.js",
+  "dist/hooks/use-render.js",
 ];

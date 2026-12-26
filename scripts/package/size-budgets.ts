@@ -19,6 +19,6 @@ export const limits = {
  */
 export const effects: Readonly<Record<string, number>> = {
   aurora: 1_900,
-  // 1,600 until its words stayed on one line in Firefox, which is 52 bytes: it had 2 to spare.
-  "gradient-text": 1_700,
+  // 1,700 until it looked at the address of a link in `render`, which is 380 bytes.
+  "gradient-text": 2_100,
 };

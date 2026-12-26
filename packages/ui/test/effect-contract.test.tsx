@@ -1,5 +1,4 @@
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -12,6 +11,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useInView } from "../src/hooks/use-in-view.js";
 import { usePageVisible } from "../src/hooks/use-page-visible.js";
+import { useRender } from "../src/hooks/use-render.js";
 import { countListeners, losesItsWords, readCss, testEffectContract } from "./effect-contract.js";
 
 describe("readCss", () => {
