@@ -196,6 +196,7 @@ export const RecordPanelNav = forwardRef<HTMLElement, RecordPanelNavProps>(
                 // Words in another direction than the page's would come out as "of 25 3".
                 dir="auto"
                 className="whitespace-nowrap pe-1 text-muted-foreground text-sm tabular-nums"
+                suppressHydrationWarning
               >
                 {place}
               </span>

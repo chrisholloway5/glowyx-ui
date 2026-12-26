@@ -80,7 +80,7 @@ const columns: DataColumn<Order>[] = [
     header: "Total",
     align: "end",
     sortable: true,
-    cell: ({ total }) => euros.format(total),
+    cell: ({ total }) => <span suppressHydrationWarning>{euros.format(total)}</span>,
   },
 ];
 
@@ -111,7 +111,10 @@ export default function RecordPanelOrder() {
                 size="sm"
                 items={[
                   { term: "Order", value: id, copy: id },
-                  { term: "Total", value: euros.format(total) },
+                  {
+                    term: "Total",
+                    value: <span suppressHydrationWarning>{euros.format(total)}</span>,
+                  },
                   {
                     term: "Goes to",
                     value: (
