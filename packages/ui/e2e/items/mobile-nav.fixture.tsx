@@ -12,7 +12,7 @@ import {
   type MobileNavProps,
   MobileNavTrigger,
 } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const many = Array.from({ length: 12 }, (_, at) => at);
 
@@ -52,6 +52,42 @@ const Site = ({
     <div style={{ height: 2000 }} />
   </main>
 );
+
+/** As an app does without a Route Announcer. */
+function OrdersPage() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+  return (
+    <h1 ref={heading} tabIndex={-1}>
+      Your orders
+    </h1>
+  );
+}
+
+export function App() {
+  const [page, setPage] = useState("home");
+  return (
+    <main>
+      <MobileNav>
+        <MobileNavTrigger />
+        <MobileNavContent>
+          <MobileNavList>
+            <MobileNavLink
+              href="/orders"
+              onClick={(event) => {
+                event.preventDefault();
+                setPage("orders");
+              }}
+            >
+              Orders
+            </MobileNavLink>
+          </MobileNavList>
+        </MobileNavContent>
+      </MobileNav>
+      {page === "orders" && <OrdersPage />}
+    </main>
+  );
+}
 
 export const Side = () => <Site />;
 export const Linked = () => (

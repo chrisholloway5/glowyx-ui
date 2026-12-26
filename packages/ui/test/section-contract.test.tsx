@@ -11,11 +11,13 @@ import {
 import {
   abroad,
   emptyBoxes,
+  lastingTextsOf,
   leftInEnglish,
   mixedUp,
   speakGerman,
   testSectionContract,
   textsIn,
+  textsOf,
   wordsOf,
 } from "./section-contract.js";
 
@@ -94,6 +96,17 @@ describe("wordsOf", () => {
   it("holds the names that only a screen reader gets", () => {
     const html = '<p>One\n  <b>two</b></p><button aria-label="Three"></button><img alt="Four">';
     expect(wordsOf(holds(html))).toBe("One two Three Four");
+  });
+});
+
+describe("lastingTextsOf", () => {
+  it("leaves out a drawing with its name, and a counter, and changes nothing on the page", () => {
+    const root = holds(
+      '<p>Read</p><div role="img" aria-label="A board"><b>Drawn</b></div><img alt="A photo">' +
+        '<span data-slot="character-count">0 of 200</span>',
+    );
+    expect(lastingTextsOf(root)).toEqual(["A photo", "Read"]);
+    expect(textsOf(root)).toEqual(["0 of 200", "A board", "A photo", "Drawn", "Read"]);
   });
 });
 

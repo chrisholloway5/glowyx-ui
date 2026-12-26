@@ -7,7 +7,14 @@ import { type CSSProperties, forwardRef, useEffect, useMemo, useRef } from "reac
 import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
-import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
+import {
+  orderOf,
+  type PieceOrder,
+  placeOfSpace,
+  type TextChildren,
+  textOf,
+  textPieces,
+} from "../../lib/text-pieces.js";
 
 /** Seconds from the first word's start to the last one's, however long the text is. */
 const maxSpread = 0.5;
@@ -39,6 +46,8 @@ const styles = [
 export interface BlurTextOwnProps {
   /** The text to reveal: a string, a number, or a mix such as `Hello {name}`. No elements. */
   children?: TextChildren | undefined;
+  /** Which words come first: those at the start, in the middle, at the end or at both ends, or in a scattered order. Default `"start"`. */
+  order?: PieceOrder | undefined;
   /** The colours the light splits into while it is out of focus: left, then right. Default: the theme's coral glow and its cobalt one, slightly deepened. */
   colors?: readonly string[] | undefined;
   /** How far out of focus a word starts, as a share of the font size, from 0 to 0.5. Default `0.1`. */
@@ -63,6 +72,7 @@ export type BlurTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "chil
 export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText(
   {
     children,
+    order = "start",
     colors,
     softness = 0.1,
     duration = 0.8,
@@ -81,12 +91,12 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
   const { inline, parts } = useMemo(() => textPieces(text), [text]);
   const [left, right] = pickColors(colors, [coral, deepen(cobalt, 90)]);
 
-  // A space takes the number of the word after it.
   let count = 0;
   const pieces = parts.map((part) =>
     typeof part === "string" ? { index: count, gap: part } : { index: count++, text: part.text },
   );
-  const last = count - 1;
+  const places = useMemo(() => orderOf(count, order), [count, order]);
+  const last = Math.max(0, ...places);
   // Whether there is a text: one that arrives late plays, and a changed one appears at once.
   const [state, settle] = useReveal(ref, { replay, subject: text ? 1 : 0 });
 
@@ -94,8 +104,8 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new text is what to look after
   useEffect(() => {
     const words = ref.current?.querySelectorAll("[data-blur-text-word]");
-    if (words?.[words.length - 1]?.getAnimations?.().length === 0) settle();
-  }, [text, settle]);
+    if (words?.[places.indexOf(last)]?.getAnimations?.().length === 0) settle();
+  }, [text, places, last, settle]);
 
   const step = stagger ?? Math.min(defaultStagger, maxSpread / Math.max(last, 1));
 
@@ -125,7 +135,11 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
           className="glowyx [text-decoration:inherit]"
         >
           {pieces.map((piece, i) => {
-            const place = { "--glowyx-blur-text-index": piece.index } as CSSProperties;
+            const at =
+              piece.text === undefined
+                ? placeOfSpace(places, piece.index)
+                : (places[piece.index] ?? 0);
+            const place = { "--glowyx-blur-text-index": at } as CSSProperties;
             return piece.text === undefined ? (
               <span
                 // biome-ignore lint/suspicious/noArrayIndexKey: a word on its way carries on when the text changes
@@ -145,7 +159,7 @@ export const BlurText = forwardRef<HTMLElement, BlurTextProps>(function BlurText
                   !inline && "inline-block max-w-full indent-0",
                 )}
                 style={place}
-                onAnimationEnd={piece.index === last ? settle : undefined}
+                onAnimationEnd={at === last ? settle : undefined}
               >
                 {piece.text}
               </span>

@@ -14,7 +14,23 @@ import { repo } from "../items/load.ts";
 type Settings = TemplateItem["look"]["settings"];
 
 export const TEMPLATES = "templates";
-const BASE = "scripts/templates/base";
+export const BASE = "scripts/templates/base";
+/**
+ * Every file that base/ has or has had. A name stays when its file is renamed or taken away there, so that
+ * sync finds the templates that still have it.
+ */
+export const SHARED_FILES: readonly string[] = [
+  ".gitignore",
+  "app/robots.ts",
+  "app/share/[picture]/route.tsx",
+  "app/sitemap.ts",
+  "components/router-links.tsx",
+  "lib/metadata.ts",
+  "next.config.ts",
+  "postcss.config.mjs",
+  "tsconfig.json",
+];
+
 const LOOK = "content/look.ts";
 const LOOK_CSS = "app/look.css";
 const STAND_INS = "app/font-fallbacks.css";
@@ -134,6 +150,9 @@ const lookOf = (settings: Settings) => `import type { ThemeSettings } from "glow
 /**
  * How it looks: try another value here. Each of these settings has its file in app/look.css, and one more
  * needs its own there. All of them: https://glowyx-ui.com/docs/themes/#presets
+ *
+ * The main colour, \`brand\`, stands in two more places, which don't follow it: \`colour\` in content/site.ts,
+ * for the pictures of shared links and the bar around the page on a phone, and the tab's icon, app/icon.svg.
  */
 export const look = ${JSON.stringify(settings)} satisfies ThemeSettings;
 `;

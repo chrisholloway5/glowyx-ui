@@ -32,3 +32,14 @@ it("says where a mark leads that is a link", () => {
   const first = screen.getByRole("link", { name: "Osterfen, lies hier" });
   expect(first.getAttribute("href")).toBe("#Osterfen");
 });
+
+it("says beside the sentence that its customers are samples, until none of them is", () => {
+  const { rerender } = render(<LogosRow />);
+  expect(screen.getByText("Sample").previousElementSibling?.textContent).toBe(data.text.title);
+  const [first, ...others] = data.logos.map(({ sample, ...real }) => real);
+  if (!first) throw new Error("The data has a customer");
+  rerender(<LogosRow logos={[{ ...first, sample: true }, ...others]} />);
+  expect(screen.getAllByText("Sample")).toHaveLength(1);
+  rerender(<LogosRow logos={[first, ...others]} />);
+  expect(screen.queryByText("Sample")).toBeNull();
+});

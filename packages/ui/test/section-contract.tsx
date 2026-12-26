@@ -29,6 +29,8 @@ export interface SectionContract<Props> {
    * once, so the two copies here may share them. An id that the section writes by itself is no such one.
    */
   addresses?: readonly string[] | undefined;
+  /** Texts of its data that only another state shows. A test of the section's own has to look for them. */
+  later?: readonly string[] | undefined;
 }
 
 function stringsIn(data: unknown): string[] {
@@ -110,10 +112,15 @@ export function leftInEnglish(root: Element, known: readonly string[] = []): str
   );
 }
 
-/** The texts that stay as they are. A counter knows only in the browser how much is typed already. */
-function lastingTextsOf(root: Element): string[] {
+/**
+ * The texts that stay as they are. A counter knows only in the browser how much is typed already. What stands
+ * in a drawing is a picture and no text, and the picture of a closed panel may come with the script: some weigh
+ * more than all the words of their section.
+ */
+export function lastingTextsOf(root: Element): string[] {
   const copy = root.cloneNode(true) as Element;
-  for (const counter of copy.querySelectorAll("[data-slot=character-count]")) counter.remove();
+  for (const part of copy.querySelectorAll("[data-slot=character-count], [role=img]"))
+    part.remove();
   return textsOf(copy);
 }
 
@@ -204,6 +211,7 @@ export function testSectionContract<Props extends object>(
     optional = {},
     data,
     addresses,
+    later = [],
   }: SectionContract<Props> = {},
 ): void {
   const draw = (props: object = {}) => createElement(Section, props as Props);
@@ -266,7 +274,9 @@ export function testSectionContract<Props extends object>(
         if (data && look === all[0]) {
           const words = wordsOf(container);
           const texts = textsIn({ ...data, labels: undefined });
-          expect(texts.filter((text) => !words.includes(oneLine(text)))).toEqual([]);
+          expect(
+            texts.filter((text) => !words.includes(oneLine(text)) && !later.includes(text)),
+          ).toEqual([]);
         }
         const onRecoverableError = vi.fn();
         const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));

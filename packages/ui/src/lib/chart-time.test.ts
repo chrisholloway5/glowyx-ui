@@ -70,8 +70,10 @@ describe("readTime", () => {
     "2026-01-01Z",
     "1767225600000",
     "+999999-01-01",
+    "+491234",
   ])("gives null for %j, never a guess", (text) => {
     expect(readTime(text)).toBeNull();
+    expect(readTime(text, "Europe/Berlin")).toBeNull();
   });
 
   it("passes on milliseconds and dates, and gives null for what is no time", () => {

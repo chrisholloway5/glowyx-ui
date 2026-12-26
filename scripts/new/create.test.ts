@@ -189,6 +189,7 @@ describe("a new piece of every kind", () => {
     "package.json",
     "registry.json",
     "README.md",
+    "ROADMAP.md",
     "tsconfig.base.json",
     "vitest.config.ts",
     "wiki",

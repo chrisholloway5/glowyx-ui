@@ -24,11 +24,11 @@ const asked = process.argv.flatMap((arg, at) => {
 const opensDocs = asked.length === 0 || asked.some((name) => name === "docs" || name.includes("*"));
 
 const only = onlyPieces();
-/** What the pieces prove by themselves: all of it, or the files of those that ONLY_PIECES names. */
-const items = {
-  testDir: "packages/ui/e2e/items",
-  ...(only && { testMatch: specsOf(only).map((name) => `**/e2e/items/${name}`) }),
-};
+/** What each one proves by itself: all of it, or the files of those that ONLY_PIECES names. */
+const own = (folder: "items" | "templates") => ({
+  testDir: `packages/ui/e2e/${folder}`,
+  ...(only && { testMatch: specsOf(only, folder).map((name) => `**/e2e/${folder}/${name}`) }),
+});
 
 /** These show the pieces' app, which is built once for each run. */
 const withApp = { dependencies: ["pieces-app"] };
@@ -42,7 +42,8 @@ const withApp = { dependencies: ["pieces-app"] };
  * tagged @engines run in Firefox and WebKit as well.
  * templates: the whole templates, each page of each as a site (needs npm run build, and then
  * node scripts/templates/build.ts).
- * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two (scripts/items/only.ts).
+ * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two, and a template's id leaves
+ * `templates` with that one (scripts/items/only.ts).
  */
 export default defineConfig({
   // Every test opens its own page, so the tests of one file can run on several workers.
@@ -72,14 +73,14 @@ export default defineConfig({
     { name: "templates-app", testDir: "packages/ui/e2e/templates", testMatch: "app.setup.ts" },
     {
       name: "templates",
-      testDir: "packages/ui/e2e/templates",
+      ...own("templates"),
       dependencies: ["templates-app"],
       use: engine("Desktop Chrome"),
     },
-    { name: "items", ...items, ...withApp, use: engine("Desktop Chrome") },
+    { name: "items", ...own("items"), ...withApp, use: engine("Desktop Chrome") },
     ...(["firefox", "webkit"] as const).map((name) => ({
       name: `items-${name}`,
-      ...items,
+      ...own("items"),
       grep: /@engines/,
       ...withApp,
       use: engine(name === "firefox" ? "Desktop Firefox" : "Desktop Safari"),

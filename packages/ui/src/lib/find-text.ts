@@ -128,27 +128,40 @@ const segmentsOf = (text: string, locale: string | undefined, granularity: "grap
     ? new Intl.Segmenter(locale, { granularity }).segment(text)
     : undefined;
 
+/**
+ * Says where the sign or word around a place begins and ends. It keeps the last one, for the browser hands
+ * over a copy at each question, and one can be as long as the text: base64 is a single word.
+ */
+function segmentAt(segments: Intl.Segments) {
+  let segment = { start: 0, end: 0 };
+  return (at: number) => {
+    if (at < segment.start || at >= segment.end) {
+      const found = segments.containing(at);
+      segment = found
+        ? { start: found.index, end: found.index + found.segment.length }
+        : { start: at, end: at + 1 };
+    }
+    return segment;
+  };
+}
+
 /** Moves a place outwards until it cuts nothing that people see as one sign: é, a flag, a family. */
 function toWholeSigns(text: string, locale: string | undefined) {
   // In plain letters every one stands alone, and there is nothing to ask.
   const signs = plain.test(text) ? undefined : segmentsOf(text, locale, "grapheme");
   if (!signs) return (start: number, end: number) => [start, end] as const;
-  return (start: number, end: number) => {
-    const last = signs.containing(end - 1);
-    return [
-      signs.containing(start)?.index ?? start,
-      last ? last.index + last.segment.length : end,
-    ] as const;
-  };
+  const signAt = segmentAt(signs);
+  return (start: number, end: number) => [signAt(start).start, signAt(end - 1).end] as const;
 }
 
 /** Says whether a place begins and ends where a word does. `\b` knows Latin letters only. */
 function atWords(text: string, locale: string | undefined) {
   const words = segmentsOf(text, locale, "word");
+  const wordAt = words && segmentAt(words);
   const inWord = /[\p{L}\p{M}\p{N}_]{2}/u;
   const isEdge = (at: number) =>
     at === text.length ||
-    (words ? words.containing(at)?.index === at : !inWord.test(text.slice(at - 1, at + 1)));
+    (wordAt ? wordAt(at).start === at : !inWord.test(text.slice(at - 1, at + 1)));
   return (start: number, end: number) => isEdge(start) && isEdge(end);
 }
 

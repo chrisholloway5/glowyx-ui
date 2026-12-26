@@ -48,6 +48,13 @@ describe("parseCron", () => {
     expect(read("* * 1-31 * 1")).toEqual(every);
   });
 
+  it("takes a step beyond the last number for one that is never made", () => {
+    const midnight = parseCron("0 0 1 1 0");
+    for (const step of ["60", "1000", "9".repeat(400)]) {
+      expect(parseCron(`*/${step} */${step} */${step} */${step} */${step}`)).toEqual(midnight);
+    }
+  });
+
   it("names the wrong part of a wrong text", () => {
     expect(parseCron(" ")).toEqual({ error: "empty" });
     expect(parseCron("30 9 *")).toEqual({ error: "fields", field: "month", count: 3 });

@@ -2,7 +2,15 @@
  * Which files of the package an app uses, written down for Tailwind CSS: its stylesheet then holds the
  * classes of those pieces and no others. No dependency and no build: npm runs this file as it is.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, isAbsolute, join, posix, relative, resolve } from "node:path";
 
 const PACKAGE = "glowyx-ui";
@@ -12,9 +20,9 @@ const HEAD = `/*
  */
 `;
 
-const CODE = /\.(?:[cm]?[jt]sx?|mdx|astro)$/;
-/** Folders with what others wrote or a build did. Those that start with a dot are left out too. */
-const NOT_READ = new Set(["node_modules", "dist", "build", "out", "public", "coverage"]);
+const CODE = /\.(?:[cm]?[jt]sx?|mdx?|astro)$/;
+/** In the app's own folder these hold what a build made. Deeper down such a name can be a page's address. */
+const NOT_READ = new Set(["dist", "build", "out", "public", "coverage"]);
 
 /**
  * @typedef {object} Uses What a file, or an app, takes from the package.
@@ -41,22 +49,41 @@ export function usesOf(code) {
     const path = code.slice(at + PACKAGE.length, end);
     if (path !== "" && !/^\/[\w./-]+$/.test(path)) continue;
 
-    const before = withoutLastComments(code.slice(0, at - 1));
-    const how = before.slice(-20).match(/\b(?:from|import|(?:import|require)\s*\()$/)?.[0];
+    const [before, how] = lastWord(code.slice(0, at - 1));
     if (!how) continue;
     if (path) uses.paths.add(path.slice(1));
-    else if (how === "from") addNames(uses, before.slice(0, -how.length));
-    // What a call gives can go anywhere from there.
-    else if (how !== "import") uses.whole = true;
+    else if (how === "from") addNames(uses, before);
+    // What a call gives can go anywhere from there. In a comment, the word before may be another one.
+    else if (how !== "import" || inComment(before)) uses.whole = true;
   }
   return uses;
 }
 
-/** @param {string} code */
-function withoutLastComments(code) {
-  let rest = code.trimEnd();
-  while (rest.endsWith("*/")) rest = rest.slice(0, rest.lastIndexOf("/*")).trimEnd();
-  return rest;
+/**
+ * Whether `code` ends in a `//` comment. The `//` of an address doesn't begin one.
+ * @param {string} code
+ */
+const inComment = (code) => /(?<!:)\/\//.test(code.slice(code.lastIndexOf("\n") + 1));
+
+/**
+ * The word at the end of `code` that makes an import of what follows, and the code before it. Comments may
+ * stand behind the word. Each is taken off only while there is no such word, as `//` is in addresses too.
+ * @param {string} code
+ * @returns {[before: string, word?: string]}
+ */
+function lastWord(code) {
+  let line = code.length; // Where the last line that has ended begins: only there can a `//` comment end.
+  for (let rest = code; ; ) {
+    const text = rest.trimEnd();
+    const word = text.slice(-20).match(/\b(?:from|import|(?:import|require)\s*\()$/)?.[0];
+    if (word) return [text.slice(0, -word.length), word];
+    if (rest.includes("\n", text.length)) line = text.lastIndexOf("\n") + 1;
+    const block = text.endsWith("*/");
+    const from = block ? 0 : line;
+    const comment = text.slice(from).lastIndexOf(block ? "/*" : "//");
+    if (comment < 0) return [text];
+    rest = text.slice(0, from + comment);
+  }
 }
 
 /**
@@ -66,13 +93,16 @@ function withoutLastComments(code) {
  */
 function addNames(uses, code) {
   const word = [...code.matchAll(/\b(?:import|export)\b/g)].pop();
-  const clause = code
-    .slice(word ? word.index + word[0].length : 0)
-    .replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, " ")
-    .trim();
-  if (word && /^type\s*[\w${]/.test(clause)) return;
+  const after = code.slice(word ? word.index + word[0].length : 0);
+  // A comment between the names can hold the word too.
+  if (!word || (after.includes("\n") && inComment(code.slice(0, word.index)))) {
+    uses.whole = true;
+    return;
+  }
+  const clause = after.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, " ").trim();
+  if (/^type(?:\s+[\w$]+|\s*\{[\w$\s,]*\})$/.test(clause)) return;
   const [, list] = clause.match(/^(?:[\w$]+\s*,?\s*)?(?:\{([\w$\s,]*)\})?$/) ?? [];
-  if (!word || (list === undefined && !/^[\w$]+$/.test(clause))) uses.whole = true;
+  if (list === undefined && !/^[\w$]+$/.test(clause)) uses.whole = true;
   for (const each of list?.split(",") ?? []) {
     const [name = "", next = ""] = each.trim().split(/\s+/);
     if (name && (name !== "type" || !next || next === "as")) uses.names.add(name);
@@ -80,15 +110,30 @@ function addNames(uses, code) {
 }
 
 /**
- * Every file with code in a folder and in those below it.
+ * Every file with code in a folder and in those below it, but for packages and names with a dot in front.
  * @param {string} folder
+ * @param {string} app
+ * @param {Set<string>} [linked] The folders that links led to, read under their own path, which may be in the
+ *   app. Each is read once: it may lead back to itself.
  * @returns {string[]}
  */
-function codeFiles(folder) {
+function codeFiles(folder, app, linked = new Set()) {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name.startsWith(".")) return [];
     const path = join(folder, entry.name);
-    if (entry.isDirectory()) return NOT_READ.has(entry.name) ? [] : codeFiles(path);
+    if (/^\.|^node_modules$/.test(entry.name) || NOT_READ.has(relative(app, path))) return [];
+    let real = "";
+    if (entry.isSymbolicLink()) {
+      try {
+        real = realpathSync(path);
+      } catch {
+        return []; // It leads nowhere.
+      }
+    }
+    if (real ? statSync(real).isDirectory() : entry.isDirectory()) {
+      if (linked.has(real)) return [];
+      if (real) linked.add(real);
+      return codeFiles(real || path, app, linked);
+    }
     return CODE.test(entry.name) ? [path] : [];
   });
 }
@@ -179,7 +224,7 @@ export function writeSources({ app, out, from = ["."], all = false }) {
     for (const folder of from) {
       const root = resolve(app, folder);
       if (!existsSync(root)) throw new Error(`There is no folder ${folder}`);
-      for (const file of codeFiles(root)) {
+      for (const file of codeFiles(root, app)) {
         const { names, paths, whole } = usesOf(readFileSync(file, "utf8"));
         for (const name of names) uses.names.add(name);
         for (const path of paths) uses.paths.add(path);

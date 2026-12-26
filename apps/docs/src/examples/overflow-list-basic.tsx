@@ -38,7 +38,7 @@ export default function OverflowListBasic() {
               aria-label={`${hidden.length} more topics`}
               className="min-h-6 cursor-pointer hover:bg-muted"
             >
-              +{hidden.length}
+              <span dir="ltr">+{hidden.length}</span>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-60">
               <PopoverTitle>More topics</PopoverTitle>

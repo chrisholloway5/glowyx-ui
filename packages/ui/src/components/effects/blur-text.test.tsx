@@ -62,7 +62,44 @@ describe("BlurText", () => {
     expect(all("gap").map((el) => value("index", el))).toEqual(["1", "2"]);
   });
 
+  it.each<[NonNullable<BlurTextProps["order"]>, string]>([
+    ["start", "0 1 2 3 4 5"],
+    ["center", "2 1 0 0 1 2"],
+    ["end", "5 4 3 2 1 0"],
+    ["edges", "0 1 2 2 1 0"],
+    ["scattered", "3 1 5 2 0 4"],
+  ])("brings the words into focus in the given order, on the server too: %s", (order, want) => {
+    const text = <BlurText order={order}>a b c d e f</BlurText>;
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(text);
+    document.body.append(container);
+    const places = () =>
+      all("word")
+        .map((el) => value("index", el))
+        .join(" ");
+    expect(places()).toBe(want);
+    render(text, { container, hydrate: true });
+    expect(places()).toBe(want);
+  });
+
+  it("is done after the last word of its order, wherever that stands", () => {
+    render(<BlurText order="end">One two three</BlurText>);
+    expect(all("gap").map((el) => value("index", el))).toEqual(["2", "1"]);
+    end(all("word")[2]);
+    expect(state()).toBeNull();
+    end(all("word")[0]);
+    expect(state()).toBe("done");
+  });
+
+  it("is done when the last word of its order has arrived before the text got shorter", () => {
+    const { rerender } = render(<BlurText order="end">One two three</BlurText>);
+    (all("word")[0] as HTMLElement).getAnimations = () => [];
+    rerender(<BlurText order="end">One two</BlurText>);
+    expect(state()).toBe("done");
+  });
+
   it.each<[string, BlurTextProps, string]>([
+    ["a hundred words from the middle", { children: "a ".repeat(100), order: "center" }, "0.0102s"],
     ["three words", { children: "One two three" }, "0.08s"],
     ["a hundred words", { children: "a ".repeat(100) }, "0.0051s"],
     ["a stagger of its own", { children: "a ".repeat(100), stagger: 0.2 }, "0.2s"],

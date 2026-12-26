@@ -8,10 +8,17 @@ import {
   type CSSProperties,
   Fragment,
   forwardRef,
+  type RefObject,
+  useCallback,
+  useEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
+import { useAttach } from "../../hooks/use-attach.js";
+import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useReveal } from "../../hooks/use-reveal.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
 import { cutInOrder, type TextChildren, textOf } from "../../lib/text-pieces.js";
@@ -108,7 +115,12 @@ const waits = "color:color-mix(in srgb,currentColor .2%,transparent)";
 
 const lightColor = "var(--glowyx-scramble-text-light)";
 const frontColor = "var(--glowyx-scramble-text-front)";
-const ink = `glowyx-scramble-text-ink min(.6s,max(.24s,20 * var(--glowyx-scramble-text-stagger))) ease-out calc(var(--glowyx-scramble-text-at) + var(--glowyx-scramble-text-duration) - .1ms) backwards`;
+const ink =
+  "glowyx-scramble-text-ink min(.6s,max(.24s,20 * var(--glowyx-scramble-text-stagger))) ease-out calc(var(--glowyx-scramble-text-at) + var(--glowyx-scramble-text-duration) - .1ms)";
+const run =
+  "glowyx-scramble-text-run var(--glowyx-scramble-text-duration) step-end var(--glowyx-scramble-text-at)";
+const away =
+  "glowyx-scramble-text-away var(--glowyx-scramble-text-duration) linear var(--glowyx-scramble-text-at)";
 
 /** A row of − or + behind a run, `at` so far in. A background follows the run from line to line. */
 const row = (colour: string, at: number, plus: boolean) => {
@@ -123,6 +135,7 @@ const styles = [
   // The first frame hides the letter by its colour: with opacity it wouldn't count as painted.
   `@keyframes glowyx-scramble-text-ink{0%{${waits};animation-timing-function:step-end}.01%{color:${lightColor}}}`,
   `@keyframes glowyx-scramble-text-run{0%{${stillRow}}.01%{${row(frontColor, 0.35, false)}}33.3%{${row(frontColor, 0.1, true)}}66.7%{${row(frontColor, 0.5, false)}}}`,
+  `@keyframes glowyx-scramble-text-away{from,to{${waits}}}`,
   "@keyframes glowyx-scramble-text-still{from,to{visibility:visible;opacity:.45}}",
   "@keyframes glowyx-scramble-text-lit{from,to{visibility:visible}}",
   "@keyframes glowyx-scramble-text-noise{from{transform:translateY(0)}to{transform:translateY(-100%)}}",
@@ -139,20 +152,67 @@ const styles = [
   "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{content:attr(data-noise);display:block;height:3.6em;transform:translateY(-66.67%)}",
   "@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none){",
   // It starts .1ms before the last mark ends, so that no frame falls between the two.
-  `[data-glowyx-scramble-text] [data-scramble-text-cell]{animation:${ink}}`,
-  `[data-glowyx-scramble-text] [data-scramble-text-run]{animation:${ink},glowyx-scramble-text-run var(--glowyx-scramble-text-duration) step-end var(--glowyx-scramble-text-at) backwards}`,
+  `[data-glowyx-scramble-text] [data-scramble-text-cell]{animation:${ink} backwards}`,
+  `[data-glowyx-scramble-text] [data-scramble-text-run]{animation:${ink} backwards,${run} backwards}`,
   "[data-glowyx-scramble-text] [data-scramble-text-cell]::after{animation:glowyx-scramble-text-still 1ms linear var(--glowyx-scramble-text-at) backwards}",
   "[data-glowyx-scramble-text] [data-scramble-text-noise]{animation:glowyx-scramble-text-lit var(--glowyx-scramble-text-duration) linear var(--glowyx-scramble-text-at)}",
   "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{animation:glowyx-scramble-text-noise var(--glowyx-scramble-text-duration) steps(3) var(--glowyx-scramble-text-at)}",
+  // Under a pointer a letter stays until its turn comes, so that most of the word can be read.
+  `[data-glowyx-scramble-text][data-scramble-text-hover] [data-scramble-text-cell]{animation:${away},${ink}}`,
+  `[data-glowyx-scramble-text][data-scramble-text-hover] [data-scramble-text-run]{animation:${away},${ink},${run}}`,
+  "[data-glowyx-scramble-text][data-scramble-text-hover] [data-scramble-text-cell]::after{animation:none}",
   "[data-glowyx-scramble-text][data-reveal=armed] *,[data-glowyx-scramble-text][data-reveal=armed] *::before,[data-glowyx-scramble-text][data-reveal=armed] *::after,[data-glowyx-scramble-text][data-reveal=done] *,[data-glowyx-scramble-text][data-reveal=done] *::before,[data-glowyx-scramble-text][data-reveal=done] *::after{animation:none!important}",
   `[data-glowyx-scramble-text][data-reveal=armed] [aria-hidden] span{${waits}}`,
   `[data-glowyx-scramble-text][data-reveal=armed] [data-scramble-text-run]{${stillRow}}`,
   "[data-glowyx-scramble-text][data-reveal=armed] [data-scramble-text-cell]::after{visibility:visible;opacity:.45}}",
 ].join("");
 
+/**
+ * Runs `play` when a pointer enters the link or button around the element in `ref`, or that takes
+ * keyboard focus. With none around it, the element itself.
+ */
+function useNear(ref: RefObject<HTMLElement | null>, play: () => void): void {
+  const attach = useCallback(
+    (element: HTMLElement) => {
+      const control = element.closest<HTMLElement>("a,button,summary,[role=button]") ?? element;
+      const page = control.ownerDocument;
+      const start = () => {
+        if (!control.matches(":disabled,[aria-disabled=true]")) play();
+      };
+      // A finger leaves nothing hovered when it goes, and what it pressed has opened by then.
+      const onEnter = (event: PointerEvent) => {
+        if (event.pointerType !== "touch") start();
+      };
+      let focused = false;
+      const onFocus = () => {
+        if (!focused && control.matches(":focus-visible")) start();
+      };
+      // It keeps focus while people look at another window, and gets the event again after that.
+      const onBlur = () => {
+        focused = page.activeElement === control;
+      };
+      control.addEventListener("pointerenter", onEnter);
+      control.addEventListener("focus", onFocus);
+      control.addEventListener("blur", onBlur);
+      return () => {
+        control.removeEventListener("pointerenter", onEnter);
+        control.removeEventListener("focus", onFocus);
+        control.removeEventListener("blur", onBlur);
+      };
+    },
+    [play],
+  );
+  useAttach(ref, attach);
+}
+
 export interface ScrambleTextOwnProps {
   /** The text to resolve: a string, a number, or a mix such as `Hello {name}`. No elements. */
   children?: TextChildren | undefined;
+  /**
+   * When it plays: once it is seen, each time the link or button around it is hovered or takes keyboard
+   * focus, or both. With no link or button around it, the text itself is what is hovered. Default `"view"`.
+   */
+  trigger?: "view" | "hover" | "both" | undefined;
   /**
    * Characters to draw the noise from. Default: `+ × −`, and `· :` for narrow letters. A run that can't be
    * cut into letters and may wrap, such as a line of Thai, shows rows of `+` and `−` instead, and so does
@@ -166,11 +226,11 @@ export interface ScrambleTextOwnProps {
   colors?: readonly string[] | undefined;
   /** Seconds each letter flickers before it resolves. Default `0.18`. */
   duration?: number | undefined;
-  /** Seconds between one letter and the next. Default `0.022`, less in texts of more than 109 letters. */
+  /** Seconds between one letter and the next. Default `0.022`, or `0.008` on hover, and less in a long text. */
   stagger?: number | undefined;
   /** Seconds to wait before the first letter. Default `0`. */
   delay?: number | undefined;
-  /** Play again each time the text comes back into view. Default `false`: once. */
+  /** Play again each time the text comes back into view. Hovering plays it each time anyway. Default `false`: once. */
   replay?: boolean | undefined;
 }
 
@@ -181,6 +241,7 @@ export type ScrambleTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "
 export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function ScrambleText(
   {
     children,
+    trigger = "view",
     characters,
     colors,
     duration = 0.18,
@@ -195,17 +256,28 @@ export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function 
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
+  const nothing = useRef<HTMLElement>(null);
   const text = textOf(children);
-  const [state, settle] = useReveal(ref, { replay, subject: text });
+  const [state, settle] = useReveal(trigger === "hover" ? nothing : ref, { replay, subject: text });
   const { dir, parts, count } = useMemo(() => cellsOf(text, characters), [text, characters]);
   const [front, light] = pickColors(colors, [coral, deepen(cobalt, 90)]);
 
+  // A run that a pointer or keyboard focus began. Somebody is about to press, so it is a short one.
+  const [hovered, setHovered] = useState(false);
+  const reduced = useReducedMotion();
+  const play = useStableCallback(() => {
+    const isFirst = trigger === "both" && (state === "auto" || state === "playing");
+    if (!reduced && !isFirst) setHovered(true);
+  });
+  useNear(trigger === "view" ? nothing : ref, play);
+
+  const [most, spread, ragged, hold] = hovered ? [0.008, 0.3, 0.3, 0] : [0.022, 2.4, 1, 0.08];
   const gap =
-    stagger === undefined ? Math.min(0.022, 2.4 / Math.max(1, count)) : safeSeconds(stagger);
-  const from = safeSeconds(delay) + 0.08;
+    stagger === undefined ? Math.min(most, spread / Math.max(1, count)) : safeSeconds(stagger);
+  const from = safeSeconds(delay) + hold;
   let i = 0;
   const starts = parts.map((part) =>
-    typeof part === "string" ? -1 : from + i++ * gap + part.jitter,
+    typeof part === "string" ? -1 : from + i++ * gap + part.jitter * ragged,
   );
   // Not always the last letter, because of the jitter.
   const latest = starts.reduce((best, at, k) => (at > (starts[best] ?? -1) ? k : best), 0);
@@ -213,9 +285,22 @@ export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function 
     if (event.animationName === "glowyx-scramble-text-ink") settle();
   };
 
+  // A second at least: a pointer that runs up and down a menu would make each word flash all the time.
+  const lasts = Math.max(1, (starts[latest] ?? 0) + safeSeconds(duration) + 0.7);
+  // By the clock, because no browser says that an animation has ended when its element was hidden meanwhile.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another text begins again
+  useEffect(() => {
+    if (!hovered) return;
+    const timer = setTimeout(() => setHovered(false), lasts * 1000);
+    return () => clearTimeout(timer);
+  }, [hovered, lasts, text]);
+
+  const shown = hovered ? "playing" : trigger === "hover" ? "done" : state;
+
   const own: Record<string, unknown> = {
     "data-glowyx-scramble-text": "",
-    "data-reveal": state === "auto" ? undefined : state,
+    "data-reveal": shown === "auto" ? undefined : shown,
+    "data-scramble-text-hover": hovered ? "" : undefined,
     className: cn("glowyx relative", className),
     style: {
       "--glowyx-scramble-text-front": front,

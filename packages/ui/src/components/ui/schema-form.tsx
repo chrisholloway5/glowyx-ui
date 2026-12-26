@@ -11,15 +11,20 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { type FormResult, useFormSubmit } from "../../hooks/use-form-submit.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import {
   builtInKinds,
+  checkOf,
   completeValues,
+  earlyAnswer,
   type FormFieldOption,
   type FormFieldSpec,
   type FormSectionSpec,
@@ -194,32 +199,6 @@ const optionOf = (option: string | FormFieldOption): FormFieldOption =>
 
 const isBox = (kind: string | undefined) => kind === "checkbox" || kind === "switch";
 
-/** The check of what no attribute of the browser says, or says in words that help nobody. */
-function checkOf(
-  { kind, required, min, max, pattern, patternMessage }: FormFieldSpec,
-  labels: FieldWords,
-) {
-  if (kind === "checkboxes") {
-    const least = Math.max(min ?? 0, required ? 1 : 0);
-    return (value: unknown) => {
-      const count = Array.isArray(value) ? value.length : 0;
-      // Nothing at all is an answer when none is asked for.
-      if (count < least && (count > 0 || required)) return labels.atLeast(least);
-      return max !== undefined && count > max ? labels.atMost(max) : null;
-    };
-  }
-  if (!pattern || !patternMessage) return undefined;
-  return (value: unknown) => {
-    try {
-      const whole = new RegExp(`^(?:${pattern})$`, "u");
-      return !value || whole.test(String(value)) ? null : patternMessage;
-    } catch {
-      // As a browser does with a pattern it can't read.
-      return null;
-    }
-  };
-}
-
 interface SpecFieldProps {
   spec: FormFieldSpec;
   value: unknown;
@@ -253,6 +232,17 @@ const SpecField = memo(function SpecField({
   const set = (next: unknown) => change(name, next);
   const text = value === null || value === undefined ? "" : String(value);
   const shared = { required, readOnly };
+
+  const root = useRef<HTMLDivElement>(null);
+  const [isWaking] = useState(!useHydrated());
+  useIsomorphicLayoutEffect(() => {
+    if (!isWaking || Control) return;
+    const typed = root.current?.querySelector<HTMLInputElement>(
+      "select,textarea,input:not([type=checkbox],[type=radio])",
+    );
+    const early = earlyAnswer(type, text, typed);
+    if (early !== undefined) set(early);
+  }, []);
 
   // In one piece, or the mark of a long label would stand beside its lines and not after its end.
   const label = (
@@ -418,6 +408,7 @@ const SpecField = memo(function SpecField({
 
   const field = (
     <Field
+      ref={root}
       name={name}
       disabled={disabled}
       validate={checkOf(spec, labels)}

@@ -200,15 +200,19 @@ const triggerClasses = [
 const contentClasses =
   "print:block! print:h-auto! print:[content-visibility:visible]! noscript:block! noscript:h-auto! noscript:[content-visibility:visible]!";
 
-/** Text as it comes, with or without Tailwind's reset. What stands in `:where()` loses to a class of the caller's. */
+/**
+ * Text as it comes, with or without Tailwind's reset. What stands in `:where()` loses to a class of the
+ * caller's. A gap weighs as much as a tag: a reset for every element weighs nothing, and would take it
+ * away in a page without Tailwind.
+ */
 const answerClasses = cn(
   "wrap-break-word max-w-[65ch]",
   textClasses({ size: "body", tone: "muted", wrap: "pretty" }),
   "[&>:first-child]:mt-0 [&>:last-child]:mb-0",
-  "[:where(&>*+:is(p,ul,ol,dl,pre,blockquote,table,figure))]:mt-3",
-  "[:where(&>:is(ul,ol))]:ps-5 [:where(&>ul)]:list-disc [:where(&>ol)]:list-decimal [:where(&>:is(ul,ol)>li+li)]:mt-1",
+  "[:where(&)>:is(p,ul,ol,dl,pre,blockquote,table,figure):where(:not(:first-child))]:mt-3",
+  "[:where(&)>:is(ul,ol)]:ps-5 [:where(&)>:where(ul)]:list-disc [:where(&)>:where(ol)]:list-decimal [:where(&)>:where(ul,ol)>li:where(:not(:first-child))]:mt-1",
   // A colour alone doesn't show that something is a link.
-  "[:where(&_a:not([data-slot]))]:text-foreground [:where(&_a:not([data-slot]))]:underline [:where(&_a:not([data-slot]))]:underline-offset-4",
+  "[:where(&)_:where(a:not([data-slot]))]:text-foreground [:where(&)_:where(a:not([data-slot]))]:underline [:where(&)_:where(a:not([data-slot]))]:underline-offset-4",
 );
 
 export interface QuestionItemOwnProps {

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { itemPage } from "./page.js";
+import { gapsIn, itemPage } from "./page.js";
 
 const { open } = itemPage("help-panel");
 
@@ -88,4 +88,18 @@ test("keeps the focus and the place when the window gets narrower", async ({ pag
   await expect(page.getByRole("dialog", { name: "Tax number" })).toBeVisible();
   await expect(title(page, "Tax number")).toBeFocused();
   expect(await body.evaluate((element) => element.scrollTop)).toBe(200);
+});
+
+test("its text has its gaps, whatever reset the page has", async ({ page }) => {
+  for (const host of ["none", "reset"] as const) {
+    await open(page, "Text", { host });
+    expect(await gapsIn(page.locator("[data-slot=help-panel-text]")), host).toEqual([
+      "p 0px 0px",
+      "h3 20px 0px",
+      "p 4px 0px",
+      "ul 12px 20px",
+      "li 0px 0px",
+      "li 4px 0px",
+    ]);
+  }
 });

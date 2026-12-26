@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { BillingPeriodProvider } from "glowyx-ui";
 import { afterEach, expect, it } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { PricingCards } from "../pricing-cards/pricing-cards";
 import { PricingTable } from "./pricing-table";
 import * as data from "./pricing-table-data";
 
@@ -41,4 +43,41 @@ it("explains a line in a small window beside its name", async () => {
   await userEvent.click(screen.getByRole("button", { name: "About shifts and swaps" }));
   const dialog = await screen.findByRole("dialog");
   expect(dialog.textContent).toContain("Everybody sees their shifts on the phone");
+});
+
+/** What is chosen in each switch of the page, and where each button to choose House leads. */
+const periods = () => ({
+  chosen: texts(screen.getAllByRole("radio", { checked: true })),
+  leads: screen
+    .getAllByRole("link", { name: "Choose House" })
+    .map((link) => new URL(link.getAttribute("href") ?? "", "https://a.example").search),
+});
+
+it("has a period of its own beside Pricing Cards, and shares it in one provider around both", async () => {
+  const both = (
+    <>
+      <PricingCards />
+      <PricingTable />
+    </>
+  );
+  const { unmount } = render(both);
+  await userEvent.click(screen.getAllByRole("radio", { name: "Yearly" })[0] as HTMLElement);
+  expect(periods()).toEqual({
+    chosen: ["Yearly", "Monthly"],
+    leads: ["?plan=house&period=year", "?plan=house&period=month"],
+  });
+  unmount();
+
+  render(<BillingPeriodProvider>{both}</BillingPeriodProvider>);
+  await userEvent.click(screen.getAllByRole("radio", { name: "Yearly" })[0] as HTMLElement);
+  expect(periods()).toEqual({
+    chosen: ["Yearly", "Yearly"],
+    leads: ["?plan=house&period=year", "?plan=house&period=year"],
+  });
+  // One voice for the page, in the words that the sections bring.
+  await waitFor(() =>
+    expect(texts(screen.getAllByRole("status")).filter(Boolean)).toEqual([
+      data.labels.changed("year"),
+    ]),
+  );
 });

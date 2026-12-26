@@ -2,7 +2,7 @@
 
 Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
-**Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) shows what is planned.
+**Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](ROADMAP.md) shows what is planned.
 
 ## Ways to help
 
@@ -59,6 +59,33 @@ After `npm run docs:build`, `node scripts/docs/limits.ts apps/docs/out` says wha
 `npm run verify` also tests in browsers. Install them once with `npx playwright install chromium firefox webkit`.
 
 Requirements: Node.js 22.18 or newer and npm 10 or newer.
+
+### Fuzz tests
+
+What people type, paste or send can be anything. The code that reads it has rules that hold for every text: it never throws, it is done at once, and it reads back what it wrote itself. The fuzz tests try such rules on inputs that nobody thought of, with [fast-check](https://fast-check.dev). They are in `packages/ui/test/fuzz/` and in `scripts/*.fuzz.ts`.
+
+`npm test` runs them for some seconds, always on the same inputs, so that no pull request fails by chance. Once a week the [Fuzzing workflow](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml) tries other inputs, half a minute for each rule. You can do the same:
+
+```bash
+npx vitest run --project fuzz                                        # as npm test does
+FUZZ_SECONDS=10 FUZZ_SEED=$RANDOM npx vitest run --project fuzz      # other inputs, ten seconds for each rule
+```
+
+In PowerShell, set such a variable first: `$env:FUZZ_SECONDS = 10`.
+
+A rule that breaks names an input for it, made as short as possible, and the line that tries this input again. This is what it says when quotes in a CSV file aren't doubled:
+
+```text
+Error: Property failed after 2 tests
+Counterexample: [[["\"\""]],",",false]
+
+Again:
+FUZZ_SEED=20261226 FUZZ_PATH="1:4:2:2" npx vitest run --project fuzz -t "parseCsv reads whatever toCsv writes"
+```
+
+Mend the code, and put the input into a plain test beside it, so that it stays mended. If the rule asked for too much, say in a comment what it leaves out, and why.
+
+New code that reads a text gets rules too. In `packages/ui/test/fuzz/fuzz.ts`, `reads` tries any text and very long ones, and `holds` takes a rule of your own.
 
 ## Making a change
 

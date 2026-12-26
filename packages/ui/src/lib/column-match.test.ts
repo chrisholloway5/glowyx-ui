@@ -104,9 +104,28 @@ describe("matchColumns", () => {
     expect(matches(["", "#"], [text("a", "–")])).toEqual([[null, "none"]]);
     expect(matches([], [email], [["x", "a@example.com"]])).toEqual([[1, "likely"]]);
   });
+
+  it("is done at once with a letter in the place of a heading, and finds a name at its end", () => {
+    const letter = `${"The boat came back on time. ".repeat(300)}Yours, e-mail`;
+    const began = performance.now();
+    expect(matches([letter, "Fee"], [email, fee])).toEqual([
+      [0, "likely"],
+      [1, "exact"],
+    ]);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
 });
 
 describe("dates", () => {
+  it.each(["1", "24.12.2026 10:30"])(
+    "are read at once with a long row of spaces behind %s",
+    (day) => {
+      const began = performance.now();
+      expect(values(born, [`${day}${" ".repeat(100_000)}a`])).toEqual([null]);
+      expect(performance.now() - began).toBeLessThan(1000);
+    },
+  );
+
   it("reads a whole column day first because of one 25/04", () => {
     expect(values(born, ["03/04/2026", "25/04/2026", "1/2/2026"])).toEqual([
       "2026-04-03",
