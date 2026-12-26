@@ -1,0 +1,7 @@
+{
+  "id": "file-pdf",
+  "title": "PDF file",
+  "category": "files",
+  "tags": ["portable document", "print", "read", "download"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["PDF", 12, 14.25] }]
+}

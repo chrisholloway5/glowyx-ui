@@ -1,0 +1,7 @@
+{
+  "id": "file-js",
+  "title": "JavaScript file",
+  "category": "files",
+  "tags": ["script", "web", "developer", "source"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["JS", 12, 14.25] }]
+}
