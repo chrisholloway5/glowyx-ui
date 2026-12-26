@@ -1,0 +1,29 @@
+{
+  "id": "cpu",
+  "title": "Processor",
+  "category": "hardware",
+  "names": ["processor", "chip"],
+  "shapes": [{ "part": "chip" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "flame",
+    "clock",
+    "snow",
+    "lock",
+    "down",
+    "cog",
+    "up",
+    "off",
+    "sync",
+    "code",
+    "shield",
+    "key",
+    "trend"
+  ],
+  "inside": [12, 12, 1.25]
+}
