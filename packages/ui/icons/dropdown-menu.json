@@ -1,0 +1,14 @@
+{
+  "id": "dropdown-menu",
+  "title": "Dropdown menu",
+  "category": "interface",
+  "tags": ["select", "options", "open list", "navigation"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 12, 7.5, 2.25] },
+    { "role": "cut", "points": [[6, 5], [8.25, 7.25], [10.5, 5]] },
+    { "role": "body", "rect": [2.25, 12.75, 19.5, 9, 2.25] },
+    { "role": "cut", "line": [6, 15.75, 18, 15.75] },
+    { "role": "cut", "line": [6, 18.75, 13.5, 18.75] }
+  ]
+}

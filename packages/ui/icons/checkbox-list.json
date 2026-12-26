@@ -1,0 +1,16 @@
+{
+  "id": "checkbox-list",
+  "title": "Checkbox list",
+  "category": "interface",
+  "tags": ["to do", "select several", "form", "options"],
+  "mirror": true,
+  "shapes": [
+    { "role": "dot", "rect": [1.5, 2.5, 5.5, 5.5, 1.5] },
+    { "role": "dot", "rect": [1.5, 9.25, 5.5, 5.5, 1.5] },
+    { "role": "body", "rect": [2.25, 16.75, 4, 4, 1] },
+    { "role": "hole", "rect": [3, 17.5, 2.5, 2.5, 0.5], "only": "solid" },
+    { "role": "line", "line": [11.25, 5.25, 21.75, 5.25] },
+    { "role": "line", "line": [11.25, 12, 21.75, 12] },
+    { "role": "line", "line": [11.25, 18.75, 18.75, 18.75] }
+  ]
+}

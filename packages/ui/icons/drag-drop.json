@@ -1,0 +1,16 @@
+{
+  "id": "drag-drop",
+  "title": "Drag drop",
+  "category": "interface",
+  "tags": ["move item", "arrange", "kanban", "upload"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 6.75], [3.75, 3.75, 3], [6.75, 3.75]],
+      "repeat": [4, 12, 12]
+    },
+    { "role": "line", "line": [11, 3.75, 13, 3.75], "repeat": [4, 12, 12], "soft": true },
+    { "role": "dot", "rect": [6.75, 6.75, 4.5, 4.5, 1] },
+    { "part": "cursor-mini" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "toast-notification",
+  "title": "Toast notification",
+  "category": "interface",
+  "tags": ["snackbar", "message", "short notice", "feedback"],
+  "mirror": true,
+  "shapes": [
+    { "part": "field" },
+    { "role": "cut", "points": [[5.25, 12], [7.25, 14], [10.75, 10]] },
+    { "role": "cut", "line": [14.25, 12, 17.25, 12] }
+  ]
+}
