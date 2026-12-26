@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-y",
+  "title": "Letter Y in a square",
+  "category": "letters",
+  "tags": ["y", "letter y", "key y", "grade y"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["Y", 12, 8.25, 7.5] }
+  ]
+}

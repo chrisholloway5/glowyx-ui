@@ -1,0 +1,10 @@
+{
+  "id": "letter-square-i",
+  "title": "Letter I in a square",
+  "category": "letters",
+  "tags": ["i", "letter i", "key i", "grade i"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["I", 12, 8.25, 7.5] }
+  ]
+}

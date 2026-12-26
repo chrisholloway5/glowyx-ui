@@ -1,0 +1,10 @@
+{
+  "id": "number-square-nine",
+  "title": "Nine in a square",
+  "category": "letters",
+  "tags": ["9", "number 9", "key 9", "level 9"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "letters": ["9", 12, 8.25, 7.5] }
+  ]
+}

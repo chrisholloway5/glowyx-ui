@@ -1,0 +1,10 @@
+{
+  "id": "number-circle-four",
+  "title": "Four in a circle",
+  "category": "letters",
+  "tags": ["4", "digit", "step", "badge"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["4", 12, 8.25, 7.5] }
+  ]
+}
