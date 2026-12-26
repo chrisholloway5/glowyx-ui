@@ -5,6 +5,7 @@
  */
 import { iconGroups, variableGroups } from "../lists/groups.ts";
 import { categoryHeading, categoryWords, hasWords } from "./category-words.ts";
+import { CHANGELOG, inWords, releases } from "./changelog.ts";
 import { type GuideData, guideHref, guideList } from "./guides.ts";
 import { iconsTitle, iconWord } from "./icon-word.ts";
 import type { DrawnItem, FontItem, Item, PageItem } from "./item.ts";
@@ -28,7 +29,7 @@ export interface SitePage {
   description: string;
   /** What people type for it. */
   names: readonly string[];
-  group: "guides" | "browse" | "tools" | ItemCategory | null;
+  group: "guides" | "browse" | "tools" | "changelog" | ItemCategory | null;
   /** No real page yet: links, search, sitemap and llms.txt leave it out. */
   soon?: true;
 }
@@ -146,6 +147,15 @@ export const ownPages: readonly SitePage[] = [
       "Choose a colour, corners and fonts, see them on real components, and copy the CSS for light and dark mode.",
     names: ["theme generator", "theme editor", "customize", "color picker", "make a theme"],
     group: "tools",
+  },
+  {
+    path: CHANGELOG,
+    title: "Changelog",
+    searchTitle: "Changelog: what each version brought",
+    description:
+      "Every version of Glowyx UI with its day, what is new in it, what it mended, and what to know before you update. With a feed.",
+    names: ["changelog", "releases", "release notes", "what's new", "versions", "updates", "feed"],
+    group: "changelog",
   },
 ];
 
@@ -303,7 +313,23 @@ const variablePages = (): SitePage[] =>
     group: null,
   }));
 
-/** Every page: the site's own, one for each category, icon category and group of variables, and one for each piece. */
+/** A page for each version that npm has, the newest first. */
+const versionPages = (): SitePage[] =>
+  releases().map(({ version, day, path, parts }) => ({
+    path,
+    title: `Version ${version}`,
+    searchTitle: `Version ${version}: what changed`,
+    description: described(
+      `What changed in Glowyx UI ${version}, which came out on ${inWords(day)}.`,
+      parts.length > 0
+        ? [`${someOf(parts.map(({ title }) => title))}.`, "What is new, and what it mended."]
+        : ["What is new, and what it mended."],
+    ),
+    names: [version, `glowyx-ui ${version}`, `changes in ${version}`],
+    group: "changelog",
+  }));
+
+/** Every page: the site's own, one for each category, icon category, group of variables and version, and one for each piece. */
 export function allPages(items: readonly Item[]): readonly SitePage[] {
   const pieces = items.filter(hasPage);
   const folders = new Set(pieces.map(({ kind }) => `/docs/${kinds[kind].page}/`));
@@ -314,6 +340,7 @@ export function allPages(items: readonly Item[]): readonly SitePage[] {
     ...categoryPages(pieces),
     ...iconPages(),
     ...variablePages(),
+    ...versionPages(),
     ...pieces.map(pageOf),
   ];
 }

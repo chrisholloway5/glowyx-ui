@@ -26,6 +26,7 @@
 @import "./styles/icons.css";
 @import "./styles/fonts.css";
 @import "./styles/guides.css";
+@import "./styles/changelog.css";
 
 /* The site's `dark:` classes follow the class that the theme switch sets. */
 @custom-variant dark (&:where(.dark, .dark *));

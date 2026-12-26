@@ -1,5 +1,6 @@
 /** Everything that writes routes or generated/. A new writer is a file here and a line in this list. */
 import { blockPages } from "./block.ts";
+import { changelogPages } from "./changelog.ts";
 import { drawnPages } from "./drawn.ts";
 import { fontPages } from "./font.ts";
 import { guidePages } from "./guides.ts";
@@ -31,5 +32,6 @@ export const pageWriters = {
   font: fontPages,
   icons: iconPages,
   guides: guidePages,
+  changelog: changelogPages,
   pictures: pictureList,
 } as const satisfies Readonly<Record<string, PageWriter>>;

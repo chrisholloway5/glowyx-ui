@@ -78,6 +78,9 @@ export const limits = {
   list: { title: "List", script: 323 * kB, html: 420 * kB, gz: 46 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
   guide: { title: "Guide", script: 260 * kB, html: 240 * kB, gz: 35 * kB },
+  // 0.2.0 names 585 changes: 73 kB of words, which stand in the HTML and in React's data. Words that differ
+  // hardly shrink.
+  changelog: { title: "Changelog", script: 232 * kB, html: 290 * kB, gz: 74 * kB },
   // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
   tool: { title: "Theme maker", script: 423 * kB, html: 252 * kB, gz: 30 * kB },
   // As it goes live, with all its pictures and with what npm has, it is heavier than in a pull request.
@@ -295,6 +298,7 @@ export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind
   if (path === "index.html") return "landing";
   if (/^blocks\/[^/]+\//.test(path)) return "alone";
   if (path.startsWith("theme/")) return "tool";
+  if (path.startsWith("changelog/")) return "changelog";
   if (path.startsWith("docs/icons/")) return "icons";
   if (liveOf(path)) return undefined;
   const item = items.get(path);

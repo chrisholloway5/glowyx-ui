@@ -62,6 +62,7 @@ it("knows a page's kind by its address", () => {
     "docs/icons/arrows/index.html",
     "docs/dark-mode/index.html",
     "theme/index.html",
+    "changelog/0-2-0/index.html",
   ].map((path) => kindOf(path, known));
   expect(kinds).toEqual([
     "landing",
@@ -78,6 +79,7 @@ it("knows a page's kind by its address", () => {
     "icons",
     "guide",
     "tool",
+    "changelog",
   ]);
 });
 
