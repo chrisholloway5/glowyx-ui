@@ -157,7 +157,7 @@ it("names what is missing, keeps what was written and the file, and sends all of
     within(faults)
       .getAllByRole("link")
       .map((link) => link.textContent),
-  ).toEqual(["Enter your email address.", "Write a sentence, or that you don't know yet."]);
+  ).toEqual(["Enter your email address.", "No answer yet: From when could you start?"]);
   expect(onSend).not.toHaveBeenCalled();
   expect(screen.getByText("work.pdf")).toBeDefined();
 

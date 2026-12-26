@@ -269,7 +269,11 @@ function Application({
       >
         <ErrorSummary
           title={labels.check}
-          renderMessage={({ message }) => message}
+          renderMessage={({ label, message }) =>
+            label && message === labels.noAnswer
+              ? fill(labels.noAnswerTo, { question: label })
+              : message
+          }
           className="scroll-mt-24"
         />
         {isLate && (

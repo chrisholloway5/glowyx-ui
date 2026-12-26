@@ -90,6 +90,10 @@ test("a file that is too large is named and not taken, a fault keeps the one tha
   const faults = page.getByRole("group", { name: "Something is still missing" });
   await expect(faults).toBeInViewport();
   await expect(faults.getByRole("link")).toHaveCount(2);
+  // Each says which question it is about.
+  await expect(faults.getByRole("link").last()).toHaveText(
+    "No answer yet: From when could you start?",
+  );
   await expect(page.getByText("work.pdf", { exact: true })).toBeVisible();
   // An answer to this address would never arrive.
   await page.getByRole("button", { name: "Use ama@gmail.com" }).click();

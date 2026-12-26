@@ -265,6 +265,8 @@ export const labels = {
   noEmail: "Enter your email address.",
   wrongEmail: "Check the address. It should look like name@example.com.",
   noAnswer: "Write a sentence, or that you don't know yet.",
+  /** The same in the list above the form, where two of them would read alike. */
+  noAnswerTo: "No answer yet: {question}",
   wrongLink: "Check the link. It should look like example.com/me.",
   failed:
     "Your application wasn't sent. Try again. All that you wrote is still here, and your files too.",
