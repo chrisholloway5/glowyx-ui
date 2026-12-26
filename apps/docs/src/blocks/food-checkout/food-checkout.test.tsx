@@ -1,0 +1,384 @@
+// @vitest-environment jsdom
+import "../../../../../packages/ui/test/setup";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { FoodCheckout, type FoodCheckoutProps } from "./food-checkout";
+import * as data from "./food-checkout-data";
+import type { FoodAnswer, FoodOrder } from "./food-checkout-desk";
+import { noTip, notesFor, sumsOf, timesFor } from "./food-checkout-sums";
+
+testSectionContract(FoodCheckout, {
+  looks: [{ usual: null }, { lines: [] }],
+  level: 1,
+  optional: { description: null, places: [], fees: [], tips: [], collection: null, phone: null },
+  data,
+  later: [
+    // Only for food that is collected.
+    "Rua do Salgueiro 14, 1100-998 Lisbon",
+    "Pay at the counter",
+    // They stand in fields, or are sent along.
+    "Ada Berg",
+    "+351 210 555 077",
+    "Berg",
+    // The name of a clock.
+    "Europe/Lisbon",
+  ],
+});
+
+afterEach(cleanup);
+
+const user = userEvent.setup({ delay: null });
+const done = { ok: true, number: "72", href: "/orders/72" } as const;
+const taking = (...answers: (FoodAnswer | Error)[]) =>
+  vi.fn(async (_order: FoodOrder): Promise<FoodAnswer> => {
+    const next = answers.length > 1 ? answers.shift() : answers[0];
+    if (next instanceof Error) throw next;
+    return next ?? done;
+  });
+const start = (props: FoodCheckoutProps = {}) => {
+  const onOrder = taking(done);
+  const view = render(<FoodCheckout onOrder={onOrder} {...props} />);
+  return { onOrder, ...view };
+};
+const part = (name: string) => within(screen.getByRole("region", { name }));
+/** The sums beside the last button, not the folded dishes above. */
+const sums = () => {
+  const all = document.querySelectorAll<HTMLElement>("[data-slot=order-summary]");
+  return all[all.length - 1] as HTMLElement;
+};
+const button = () => screen.getByRole("button", { name: /^(Order|Ask once more)/ });
+/** The button takes no press that was meant for the sum before. */
+const later = () => act(() => new Promise((ready) => setTimeout(ready, 520)));
+
+describe("FoodCheckout", () => {
+  it("sets no tip beforehand, and says each as a share and a sum", async () => {
+    start();
+    const tip = part("Tip for the rider");
+    expect(tip.getByRole("radio", { name: "No tip" })).toBeChecked();
+    expect(sums()).not.toHaveTextContent("Tip");
+    expect(button()).toHaveAccessibleName("Order, €38.80");
+    await user.click(tip.getByRole("radio", { name: "10%, €3.53" }));
+    expect(sums()).toHaveTextContent("Tip for the rider€3.53");
+    expect(button()).toHaveAccessibleName("Order, €42.33");
+    await user.click(tip.getByRole("radio", { name: "Another sum" }));
+    expect(button()).toHaveAccessibleName("Order, €38.80");
+    await user.type(tip.getByRole("textbox", { name: "Your tip" }), "2");
+    await user.tab();
+    expect(button()).toHaveAccessibleName("Order, €40.80");
+  });
+
+  it("gives a reason for each fee", () => {
+    start();
+    for (const { name, reason } of data.fees) {
+      const row = Array.from(
+        sums().querySelectorAll<HTMLElement>("[data-slot=order-summary-row]"),
+      ).find((one) => one.textContent?.startsWith(name));
+      expect(row).toHaveTextContent(reason);
+    }
+  });
+
+  it("orders the usual again with one press", async () => {
+    const { onOrder } = start();
+    await user.click(button());
+    expect(onOrder).toHaveBeenCalledOnce();
+    expect(onOrder.mock.calls[0]?.[0]).toEqual({
+      id: expect.any(String),
+      way: "delivery",
+      lines: data.lines,
+      place: {
+        street: "Travessa do Moinho 4",
+        floor: "2nd floor",
+        town: "1100-997 Lisbon",
+        bell: "Berg",
+      },
+      name: "Ada Berg",
+      phone: "+351 210 555 077",
+      time: null,
+      tip: "0.00",
+      method: "card",
+      total: "38.80",
+    });
+    const thanks = await screen.findByRole("heading", { name: "The kitchen has your order" });
+    expect(thanks).toHaveFocus();
+    expect(screen.getByText(/It is with you at about 19:25\. Its number is 72\./)).toBeVisible();
+    expect(screen.getByRole("link", { name: "See where it is" })).toHaveAttribute(
+      "href",
+      "/orders/72",
+    );
+    expect(screen.queryByText(/This is a sample/)).toBeNull();
+  });
+
+  it("says that nothing was ordered while nobody takes the order", async () => {
+    render(<FoodCheckout />);
+    await user.click(button());
+    expect(await screen.findByText(/This is a sample/, {}, { timeout: 3000 })).toBeVisible();
+  });
+
+  it("names a dish that is gone and what replaces it, and keeps all the rest", async () => {
+    const cake = { id: "almond-cake", name: "Almond cake", price: "5.80" };
+    const onOrder = taking({ ok: false, gone: [{ line: "oranges", instead: cake }] }, done);
+    start({ onOrder });
+    await user.type(part("Where it goes").getByLabelText(/A note for the rider/), "Ring twice");
+    await user.click(button());
+    const title = await screen.findByRole("heading", { name: "Something changed in the kitchen" });
+    expect(title).toHaveFocus();
+    expect(screen.getByText("Oranges with cinnamon has just run out.")).toBeVisible();
+
+    await user.click(button());
+    expect(onOrder).toHaveBeenCalledOnce();
+    expect(button()).toHaveAccessibleDescription(/what we do about Oranges with cinnamon/);
+    expect(title).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "Take Almond cake, €5.80" }));
+    expect(screen.getByText("Almond cake comes along in its place.")).toHaveFocus();
+    expect(button()).toHaveAccessibleName("Order, €39.40");
+    await later();
+    await user.click(button());
+    const [first, second] = onOrder.mock.calls.map(([order]) => order);
+    expect(second?.lines.map(({ id }) => id)).toEqual([
+      "lentil-soup",
+      "flat-bread",
+      "almond-cake",
+      "lemonade",
+    ]);
+    expect(second?.note).toBe("Ring twice");
+    // It is another order now, and not the same one asked again.
+    expect(second?.id).not.toBe(first?.id);
+  });
+
+  it("leaves a dish out that has run out, and says so when nothing is left", async () => {
+    const onOrder = taking({ ok: false, gone: [{ line: "flat-bread" }] });
+    start({ onOrder, lines: data.lines.slice(1, 2), usual: { ...data.usual, way: "collection" } });
+    await user.click(button());
+    await user.click(
+      await screen.findByRole("button", { name: "Leave Flat bread with herbs out" }),
+    );
+    expect(screen.getByText("Flat bread with herbs is out of your order.")).toHaveFocus();
+    expect(screen.getAllByRole("link", { name: "To the menu" })[0]).toHaveAttribute(
+      "href",
+      "/menu",
+    );
+    await later();
+    await user.click(button());
+    expect(onOrder).toHaveBeenCalledOnce();
+    expect(button()).toHaveAccessibleDescription("There is nothing in your order.");
+    // Nor do boxes cost anything then.
+    expect(button()).toHaveAccessibleName("Order");
+  });
+
+  it("says that a payment was refused, and keeps everything", async () => {
+    const onOrder = taking({ ok: false, declined: true }, done);
+    start({ onOrder });
+    await user.click(part("Tip for the rider").getByRole("radio", { name: /^5%/ }));
+    await later();
+    await user.click(button());
+    expect(await screen.findByRole("alert")).toHaveTextContent(/refused, and nothing was taken/);
+    const pay = part("How you pay");
+    expect(pay.getByText("Refused just now")).toBeVisible();
+    expect(part("Tip for the rider").getByRole("radio", { name: /^5%/ })).toBeChecked();
+    await user.click(pay.getByRole("radio", { name: /Pay with your phone/ }));
+    await user.click(button());
+    expect(onOrder.mock.calls[1]?.[0]).toMatchObject({ method: "phone", tip: "1.77" });
+  });
+
+  it("asks again with the same order when no answer came", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const onOrder = taking(new Error("The line was cut."), done);
+    start({ onOrder });
+    await user.click(button());
+    expect(await screen.findByRole("alert")).toHaveTextContent(/never cooked twice/);
+    await user.click(screen.getByRole("button", { name: "Ask once more" }));
+    await screen.findByRole("heading", { name: "The kitchen has your order" });
+    expect(onOrder.mock.calls[1]?.[0]).toBe(onOrder.mock.calls[0]?.[0]);
+    vi.mocked(console.error).mockRestore();
+  });
+
+  it("doesn't wait for ever, and ends a request that hangs", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const signals: AbortSignal[] = [];
+    start({
+      onOrder: (_, { signal }) => {
+        signals.push(signal);
+        return new Promise(() => {});
+      },
+    });
+    await userEvent.setup({ advanceTimers: vi.advanceTimersByTime }).click(button());
+    await act(() => vi.advanceTimersByTimeAsync(29_000));
+    expect(screen.queryByText(/No answer came/)).toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(2_000));
+    expect(screen.getByRole("alert")).toHaveTextContent(/No answer came/);
+    expect(signals[0]?.aborted).toBe(true);
+    vi.mocked(console.error).mockRestore();
+    vi.useRealTimers();
+  });
+
+  it("leads a first order to what is missing, and sends nothing before", async () => {
+    const { onOrder } = start({ usual: null, places: [] });
+    expect(button()).toHaveAccessibleDescription("Add your address");
+    await user.click(button());
+    expect(onOrder).not.toHaveBeenCalled();
+    const where = part("Where it goes");
+    await waitFor(() => expect(where.getByLabelText("Street and number")).toHaveFocus());
+    expect(where.getByText("Enter the street and the number.")).toBeVisible();
+    await user.keyboard("Rua Nova 7");
+    await user.type(where.getByLabelText("Postcode and town"), "1100-990 Lisbon");
+    expect(button()).toHaveAccessibleDescription("Add your name and number");
+    await user.type(where.getByLabelText("Your name"), "Ines Farrow");
+    await user.type(where.getByLabelText("Phone"), "+351 210 555 078");
+    await user.click(where.getByRole("checkbox", { name: "Leave it at the door" }));
+    await user.type(where.getByLabelText(/Where exactly/), "on the bench");
+    expect(button()).toHaveAccessibleDescription("Choose how you pay");
+    await user.click(button());
+    const card = part("How you pay").getByRole("radio", { name: /Card ending/ });
+    expect(card).toHaveFocus();
+    await user.click(card);
+    await user.click(button());
+    expect(onOrder.mock.calls[0]?.[0]).toMatchObject({
+      place: { street: "Rua Nova 7", town: "1100-990 Lisbon" },
+      name: "Ines Farrow",
+      leaveAt: "on the bench",
+    });
+  });
+
+  it("says how much is missing until it is brought, and lets it be collected", async () => {
+    const { onOrder } = start({ lines: data.lines.slice(2, 3) });
+    expect(button()).toHaveAccessibleDescription(
+      "€9.80 more until we deliver. You can also collect it.",
+    );
+    await user.click(button());
+    expect(onOrder).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("radio", { name: "I collect it" }));
+    await later();
+    await user.click(part("How you pay").getByRole("radio", { name: /Pay at the counter/ }));
+    await user.click(button());
+    expect(onOrder.mock.calls[0]?.[0]).toMatchObject({
+      way: "collection",
+      place: null,
+      method: "counter",
+      // Neither the way nor a tip for whoever would have brought it.
+      tip: "0.00",
+      total: "5.80",
+    });
+    expect(await screen.findByText(/You can collect it at about 19:05/)).toBeVisible();
+  });
+
+  it("says when a chosen time has gone by, and offers the next", async () => {
+    const onOrder = taking(done);
+    const view = render(<FoodCheckout onOrder={onOrder} />);
+    const when = part("When");
+    await user.click(when.getByRole("radio", { name: "At a time of your choice" }));
+    expect(button()).toHaveAccessibleDescription("Choose a time");
+    await user.click(when.getByRole("radio", { name: "19:30" }));
+    expect(button()).not.toHaveAccessibleDescription();
+    view.rerender(<FoodCheckout onOrder={onOrder} at="2026-10-09T19:01:00+01:00" />);
+    expect(when.getByRole("alert")).toHaveTextContent("19:30 can’t be done any more.");
+    await user.click(button());
+    expect(onOrder).not.toHaveBeenCalled();
+    await user.click(when.getByRole("button", { name: "Take 20:00" }));
+    await user.click(button());
+    expect(onOrder.mock.calls[0]?.[0].time).toBe("2026-10-09T19:00:00.000Z");
+  });
+
+  it("says that the kitchen closes soon, and from when a closed one cooks", () => {
+    const view = render(<FoodCheckout at="2026-10-09T21:50:00+01:00" />);
+    const when = part("When");
+    expect(when.getByText(/The kitchen closes at 22:00\./)).toBeVisible();
+    view.rerender(<FoodCheckout at="2026-10-09T23:30:00+01:00" />);
+    expect(when.getByText(/It cooks again from Saturday, 11:30\./)).toBeVisible();
+    expect(when.getByText("at about Saturday, 12:10")).toBeVisible();
+    view.rerender(<FoodCheckout hours={{ ...data.hours, week: {} }} />);
+    expect(when.getByText(/closed for now\. Please ring us/)).toBeVisible();
+    expect(button()).toHaveAccessibleDescription(/closed for now/);
+  });
+
+  it("asks which note there is change for, and asks again when it is too small", async () => {
+    const { onOrder } = start();
+    const pay = part("How you pay");
+    await user.click(pay.getByRole("radio", { name: /Cash at the door/ }));
+    const change = pay.getByRole("radiogroup", { name: "Do you need change?" });
+    expect(within(change).getByRole("radio", { name: "I have it exactly" })).toBeChecked();
+    await user.click(within(change).getByRole("radio", { name: "€40.00" }));
+    await user.click(part("Tip for the rider").getByRole("radio", { name: /^15%/ }));
+    await user.click(part("Tip for the rider").getByRole("radio", { name: "Another sum" }));
+    await user.type(part("Tip for the rider").getByRole("textbox", { name: "Your tip" }), "6");
+    await user.tab();
+    expect(button()).toHaveAccessibleDescription("Choose the note you pay with");
+    await user.click(within(change).getByRole("radio", { name: "€50.00" }));
+    await later();
+    await user.click(button());
+    expect(onOrder.mock.calls[0]?.[0]).toMatchObject({ method: "cash", changeFor: "50.00" });
+  });
+
+  it("reads out a new time only once it is more than five minutes off", async () => {
+    const said = () =>
+      Array.from(document.querySelectorAll("[role=status]"), (one) => one.textContent).join();
+    const view = render(<FoodCheckout />);
+    view.rerender(<FoodCheckout at="2026-10-09T18:50:00+01:00" />);
+    expect(part("When").getByText("at about 19:30")).toBeVisible();
+    await act(() => new Promise((ready) => setTimeout(ready, 300)));
+    expect(said()).not.toContain("19:30");
+    view.rerender(<FoodCheckout at="2026-10-09T18:55:00+01:00" />);
+    await waitFor(() => expect(said()).toContain("The time has moved: at about 19:35 now."));
+  });
+
+  it("says how long the kitchen takes now, before anybody has ordered", async () => {
+    const onOrder = taking({ ok: false, minutes: 65 }, done);
+    start({ onOrder });
+    await user.click(button());
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "The time has moved: at about 19:50 now.",
+    );
+    expect(part("When").getByText("at about 19:50")).toBeVisible();
+    await user.click(button());
+    expect(await screen.findByText(/It is with you at about 19:50/)).toBeVisible();
+  });
+
+  it("holds each part in a button that opens it", async () => {
+    start();
+    const row = part("Where it goes").getByRole("button", {
+      name: "Where it goes Travessa do Moinho 4, 2nd floor",
+    });
+    await user.click(row);
+    const sheet = await screen.findByRole("dialog", { name: "Where it goes" });
+    await user.click(within(sheet).getByRole("radio", { name: /Work/ }));
+    await user.click(within(sheet).getByRole("button", { name: "Done" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(row).toHaveAccessibleName("Where it goes Rua da Palmeira 31");
+  });
+});
+
+describe("the sums", () => {
+  const { lines, fees } = data;
+  const by = { way: "delivery", fees, tip: noTip, currency: "EUR" } as const;
+
+  it("lets a fee go from its sum on, and takes nothing off for a tip below nothing", () => {
+    const many = lines.map((line) => ({ ...line, quantity: 3 }));
+    expect(sumsOf(many, by).fees[0]).toMatchObject({ id: "delivery", isFree: true });
+    expect(sumsOf(many, by).total).toBe("87.00");
+    expect(sumsOf(lines, { ...by, tip: { amount: "-5" } }).total).toBe("38.80");
+  });
+
+  it("offers what people hand over, and never less than the sum", () => {
+    expect(notesFor("35.20", [5, 10, 20, 50, 100], "EUR")).toEqual(["40.00", "50.00", "100.00"]);
+    expect(notesFor("40.00", [5, 10, 20, 50, 100], "EUR")).toEqual(["50.00", "100.00"]);
+  });
+
+  it("offers quarters of an hour until the last order has come", () => {
+    const { later, first } = timesFor(data.hours, 40, Date.parse("2026-10-09T21:02:00+01:00"));
+    expect(new Date(first ?? 0).toISOString()).toBe("2026-10-09T20:45:00.000Z");
+    expect(later[0]).toBe("2026-10-09T21:00:00.000Z");
+    expect(later.at(-1)).toBe("2026-10-09T21:30:00.000Z");
+  });
+
+  it("ends the times of a kitchen that never closes", () => {
+    const week = Object.fromEntries(
+      [0, 1, 2, 3, 4, 5, 6].map((day) => [day, [{ start: "00:00", end: "00:00" }]]),
+    );
+    const { later } = timesFor({ ...data.hours, week }, 40, Date.parse("2026-10-09T21:02:00Z"));
+    expect(later.length).toBeGreaterThan(20);
+    expect(later.length).toBeLessThan(60);
+  });
+});
