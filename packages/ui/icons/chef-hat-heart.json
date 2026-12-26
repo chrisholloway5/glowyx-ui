@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-heart",
+  "title": "Chef hat with heart",
+  "category": "food",
+  "tags": [
+    "loved cooking",
+    "liked cooking",
+    "cooking wishlist",
+    "health cooking",
+    "loved chef",
+    "liked chef"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-heart", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-x",
+  "title": "Chef hat with cross",
+  "category": "food",
+  "tags": [
+    "delete cooking",
+    "cancel cooking",
+    "cooking failed",
+    "close cooking",
+    "delete chef",
+    "cancel chef"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -9] }]
+}

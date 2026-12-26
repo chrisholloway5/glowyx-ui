@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-flame",
+  "title": "Chef hat with flame",
+  "category": "food",
+  "tags": [
+    "hot cooking",
+    "cooking heat",
+    "popular cooking",
+    "trending cooking",
+    "hot chef",
+    "chef heat"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-flame", "inside": true, "move": [-6.75, -9] }]
+}

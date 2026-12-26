@@ -1,0 +1,9 @@
+{
+  "id": "chef-hat",
+  "title": "Chef hat",
+  "category": "food",
+  "names": ["cooking", "chef"],
+  "shapes": [{ "part": "chef-hat" }],
+  "badges": ["plus", "check", "x", "alert", "flame", "star", "leaf", "heart", "user"],
+  "inside": [12, 9.75]
+}
