@@ -20,7 +20,7 @@ import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useRovingFocus } from "../../hooks/use-roving-focus.js";
-import { formatDate, formatTimeOfDay } from "../../lib/date-format.js";
+import { formatDate, formatDateRange, formatTimeOfDay } from "../../lib/date-format.js";
 import {
   addDays,
   daysBetween,
@@ -236,7 +236,8 @@ interface Week {
   hours: Hours;
   /** The whole name of a day. */
   dayName: (date: PlainDate) => string;
-  timeOf: (minute: number) => string;
+  /** From when to when, for one that is on its way. */
+  timesOf: (event: CalendarEvent) => string;
   /** Draws a new event, from a press in an empty place. */
   onPointerDown: ((down: PointerEvent<HTMLElement>) => void) | undefined;
   /** Shows the hours of some events of a day, and goes to the first of them. */
@@ -311,9 +312,8 @@ const LINE = 16;
 
 /** An event among the hours. */
 function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
-  const { calendar, drag, words, hours, timeOf } = week;
+  const { calendar, drag, hours, timesOf } = week;
   const { event, startsBefore, endsAfter, column, columns, span } = box;
-  const { timeZone, hourCycle } = calendar.settings;
   const [isNear, setIsNear] = useState(false);
   const isLifted = drag.lifted?.id === event.id;
 
@@ -321,7 +321,6 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
   const room = (box.height / 60) * hours.px - 2;
   const isLine = room < 2.5 * LINE;
   const lines = Math.floor((room - LINE / 2) / LINE);
-  const { startMinute, endMinute } = eventSpan(event, timeZone);
   const isCovered = span < columns;
   // Only over its own place. So the pointer comes to the events beside it, which it covers.
   const come = ({ currentTarget, clientX, pointerType }: PointerEvent<HTMLElement>) => {
@@ -375,7 +374,7 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
             : "[&_[data-slot=event-calendar-event-time]]:max-w-full [&_[data-slot=event-calendar-event-time]]:truncate [&_[data-slot=event-calendar-event-title]]:line-clamp-(--glowyx-event-calendar-week-lines)",
           // "10:0…" says less than its place among the hours.
           !isLine &&
-            hourCycle === 12 &&
+            calendar.settings.hourCycle === 12 &&
             "@max-[4.25rem]/event:[&_[data-slot=event-calendar-event-time]]:hidden",
           startsBefore && "rounded-t-none",
           endsAfter && "rounded-b-none",
@@ -387,7 +386,7 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
             data-slot="event-calendar-week-times"
             className="shrink-0 whitespace-nowrap tabular-nums"
           >
-            {words.range(timeOf(startMinute), timeOf(endMinute))}
+            {timesOf(event)}
           </bdi>
         )}
       </WeekEvent>
@@ -612,6 +611,18 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
       formatDate(day, { locale, parts: { weekday: "long", day: "numeric", month: "long" } });
     const timeOf = (minute: number) =>
       formatTimeOfDay(minutesToTime(minute), { locale, hourCycle });
+    const timesOf = (event: CalendarEvent) => {
+      const { startMinute, endMinute } = eventSpan(event, zone);
+      if (hourCycle === 24 || endMinute === DAY || endMinute < startMinute) {
+        return words.range(timeOf(startMinute), timeOf(endMinute));
+      }
+      // "9:00–10:30 AM": a clock to 12 says the half of the day once when both ends are in it.
+      const [start = "", end = ""] = [startMinute, endMinute].map(
+        (minute) => `1970-01-01T${minutesToTime(minute)}`,
+      );
+      const parts = { hour: "numeric", minute: "2-digit" } as const;
+      return formatDateRange({ start, end }, { locale, hourCycle, parts });
+    };
 
     // ---- The hours, which open for events outside them until other days are shown.
 
@@ -752,7 +763,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
     };
 
     const week: Week = {
-      ...{ calendar, drag, words, dates, hours, dayName, timeOf },
+      ...{ calendar, drag, words, dates, hours, dayName, timesOf },
       onPointerDown:
         draw &&
         ((down) => {
@@ -844,6 +855,8 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
           "flex max-h-[min(40rem,85dvh)] min-w-0 flex-col",
           // What is in the hand or has the focus lies over its neighbours.
           "[&_[data-slot=time-grid-item]:has([data-raised],:focus-visible,[data-dragging])]:z-[3]",
+          // An event stands inside its slot, which would show the pointer as if it were on both.
+          "[&_[data-slot=time-grid-slot]:has([data-slot=time-grid-item]:hover)]:bg-transparent",
           // TimeGrid marks the slot under a press, also when an event is drawn from there.
           drag.lifted && "[&_[data-slot=time-grid-mark]]:hidden",
           className,

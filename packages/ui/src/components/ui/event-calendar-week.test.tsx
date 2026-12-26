@@ -395,6 +395,21 @@ describe("the keyboard", () => {
     });
   });
 
+  it("writes the times of what is on its way by the clock of the reader", async () => {
+    const late = { ...lunch, start: "2026-12-24T09:00", end: "2026-12-24T11:45" };
+    render(<Frame locale="en-US" events={[late]} onEventChange={vi.fn()} />);
+    const times = () =>
+      grid()
+        .querySelector("[data-slot=event-calendar-week-times]")
+        ?.textContent.replace(/\s/g, " ");
+    act(() => screen.getByRole("button", { name: /^Team lunch/ }).focus());
+    expect(times()).toBeUndefined();
+    await userEvent.keyboard(" ");
+    expect(times()).toBe("9:00–11:45 AM");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(times()).toBe("9:15 AM – 12:00 PM");
+  });
+
   it("makes an event of whole days, and one with hours of it again", async () => {
     const onEventChange = vi.fn();
     const { rerender } = render(
