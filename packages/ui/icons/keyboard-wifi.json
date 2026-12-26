@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-wifi",
+  "title": "Keyboard with wireless signal",
+  "category": "devices",
+  "tags": [
+    "wireless keyboard",
+    "connected keyboard",
+    "smart keyboard",
+    "keyboard online",
+    "wireless typing",
+    "connected typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-wifi" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-down",
+  "title": "Keyboard with arrow down",
+  "category": "devices",
+  "tags": [
+    "download keyboard",
+    "keyboard down",
+    "save keyboard",
+    "lower keyboard",
+    "download typing",
+    "typing down"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-arrow-down" }]
+}

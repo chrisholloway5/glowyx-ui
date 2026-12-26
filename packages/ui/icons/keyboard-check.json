@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-check",
+  "title": "Keyboard with check",
+  "category": "devices",
+  "tags": [
+    "keyboard done",
+    "approved keyboard",
+    "confirmed keyboard",
+    "keyboard complete",
+    "typing done",
+    "approved typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-check" }]
+}

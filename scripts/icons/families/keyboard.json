@@ -1,0 +1,26 @@
+{
+  "id": "keyboard",
+  "title": "Keyboard",
+  "category": "devices",
+  "names": ["keyboard", "typing"],
+  "shapes": [{ "part": "keyboard" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "search",
+    "zap",
+    "clock",
+    "moon",
+    "lock",
+    "sync",
+    "cog",
+    "question",
+    "off",
+    "code",
+    "music",
+    "down"
+  ]
+}

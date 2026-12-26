@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-cog",
+  "title": "Keyboard settings",
+  "category": "devices",
+  "tags": [
+    "keyboard settings",
+    "configure keyboard",
+    "manage keyboard",
+    "keyboard options",
+    "typing settings",
+    "configure typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-gear" }]
+}

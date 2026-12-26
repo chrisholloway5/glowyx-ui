@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-music",
+  "title": "Keyboard with note",
+  "category": "devices",
+  "tags": [
+    "keyboard music",
+    "keyboard song",
+    "keyboard sound",
+    "keyboard audio",
+    "typing music",
+    "typing song"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-music" }]
+}
