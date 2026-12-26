@@ -46,6 +46,13 @@ describe("inspect", () => {
     expect(await names([{ part: "file" }, { part: "badge-plus" }])).toEqual([]);
   });
 
+  it("lets a thing make room for its badge, as long as the two stand in the middle", async () => {
+    const moved = { role: "body", rect: [2.25, 2.25, 16.5, 16.5, 3.75] };
+    expect(await names([moved, { part: "badge-plus" }])).toEqual([]);
+    const small = { role: "body", rect: [2.25, 2.25, 13.5, 13.5, 3.75] };
+    expect(await names([small, { part: "badge-plus", move: [-3, -3] }])).toContain("centre");
+  });
+
   it("wants straight lines on whole pixels", async () => {
     const off = { role: "body", rect: [3, 3, 18, 18, 3.75] };
     const [complaint] = await inspect(make([off]));

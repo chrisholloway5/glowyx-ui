@@ -106,14 +106,16 @@ function checkPlace(one: Drawing, shapes: readonly Shape[], report: Report): voi
       `only ${width.toFixed(1)} × ${height.toFixed(1)}: make it fill a keyline (circle 21, square 18, upright 15 × 21, lying 21 × 15)`,
     );
   }
-  // With a badge, the thing itself stays where it is without one.
+  // With a badge, the thing stays where it is without one, or makes room and the two are in the middle.
   const thing = inkBox(
     one.shapes.filter(
       (shape) => shape.only !== "solid" && !isBadge(shape) && !shape.parts.includes("slash"),
     ),
   );
-  const x = (thing.left + thing.right) / 2 - 12;
-  const y = (thing.top + thing.bottom) / 2 - 12;
+  const nearest = (alone: number, both: number) =>
+    Math.abs(alone / 2 - 12) < Math.abs(both / 2 - 12) ? alone / 2 - 12 : both / 2 - 12;
+  const x = nearest(thing.left + thing.right, left + right);
+  const y = nearest(thing.top + thing.bottom, top + bottom);
   const off = Math.max(Math.abs(x), Math.abs(y));
   if (off > 0.8) {
     report(
