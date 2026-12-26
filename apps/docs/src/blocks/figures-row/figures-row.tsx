@@ -256,6 +256,7 @@ function FigureTile({
   const size = isMain
     ? "[--glowyx-stat-size:1.75rem] @xl/figures:[--glowyx-stat-size:2.5rem]"
     : "[--glowyx-stat-size:1.25rem] @xl/figures:[--glowyx-stat-size:1.75rem]";
+  // Physical sides: text-left text-right. A number reads from the left on every page, but stands at the page's side.
   const amount = (
     <StatValue
       value={value}
