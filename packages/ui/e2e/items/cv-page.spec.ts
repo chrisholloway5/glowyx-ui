@@ -3,8 +3,8 @@ import { pagesWith } from "../../test/pdf.js";
 import { openPiece } from "./page.js";
 
 const tag = "@engines";
-const open = (page: Page, props?: Readonly<Record<string, unknown>>, dark = false) =>
-  openPiece(page, { id: "cv-page", show: "block" }, { props, dark });
+const open = (page: Page, mode?: "dark") =>
+  openPiece(page, { id: "cv-page", show: "block" }, { mode });
 
 const margin = { top: "15mm", right: "15mm", bottom: "15mm", left: "15mm" };
 
@@ -52,7 +52,7 @@ test("prints on two sheets, and no heading stands alone at the end of one", asyn
 test("prints black on white from a dark page, without the buttons and the edges", {
   tag,
 }, async ({ page }) => {
-  await open(page, undefined, true);
+  await open(page, "dark");
   const sheet = page.locator("section [id$=-sheet]");
   await page.emulateMedia({ media: "print" });
   await expect(sheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
