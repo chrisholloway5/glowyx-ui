@@ -5,6 +5,7 @@ import type {
   MediaPickerContentOwnProps,
   MediaPickerLabels,
   MediaPickerOwnProps,
+  MediaPickerTriggerProps,
   MediaUploadTask,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
@@ -184,6 +185,24 @@ const root: PropDocs<Omit<MediaPickerOwnProps, keyof MediaPickerBrowserOwnProps>
 const content: PropDocs<MediaPickerContentOwnProps> = {
   title: { type: "ReactNode", default: '"Choose media"', description: "The title of the window." },
   description: { type: "ReactNode", description: "A line below the title." },
+};
+
+const trigger: PropDocs<Pick<MediaPickerTriggerProps, "children" | "render" | "disabled">> = {
+  children: {
+    type: "ReactNode",
+    default: "labels.trigger",
+    description: "The words on the button, such as Replace once there is a file.",
+  },
+  render: {
+    type: "ReactElement",
+    default: '<Button variant="outline" />',
+    description: "The button itself, or another in its place.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Turns off the button alone. What is chosen is still sent with a form.",
+  },
 };
 
 const asset: PropDocs<MediaAsset> = {
@@ -387,8 +406,19 @@ export default {
   category: "media",
   keywords: ["media library", "asset manager", "image picker", "gallery", "photos", "attachments"],
   imports: ["MediaPicker", "MediaPickerContent", "MediaPickerTrigger"],
-  usage:
-    '<MediaPicker assets={assets} name="cover">\n  <MediaPickerTrigger />\n  <MediaPickerContent />\n</MediaPicker>',
+  usage: `const files = [
+  { id: "17", name: "harbour.jpg", src: "/media/harbour.jpg", alt: "Boats at the quay" },
+  { id: "18", name: "menu.pdf", src: "/media/menu.pdf" },
+];
+
+export function Cover() {
+  return (
+    <MediaPicker assets={files} name="cover">
+      <MediaPickerTrigger />
+      <MediaPickerContent />
+    </MediaPicker>
+  );
+}`,
   examples: [
     "media-picker-basic",
     "media-picker-several",
@@ -442,7 +472,7 @@ export default {
     },
     {
       component: "MediaPickerTrigger",
-      rows: {},
+      rows: trigger,
       inherits: {
         text: "Takes every prop, also handle and payload, of",
         label: "Dialog",

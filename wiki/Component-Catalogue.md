@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->645 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->646 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,7 +13,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (44) ·
 [Data display](#data-display) (56) ·
-[Media](#media) (33) ·
+[Media](#media) (34) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (22) ·
 [Overlays](#overlays) (25) ·
@@ -265,6 +265,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Image Placeholder](https://glowyx-ui.com/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Lightbox](https://glowyx-ui.com/docs/components/lightbox/) | Shows a page's pictures and videos large, one after the other. |
 | [Logo](https://glowyx-ui.com/docs/components/logo/) | Shows your own logo: light or dark, whole or only its sign. |
+| [Media Picker](https://glowyx-ui.com/docs/components/media-picker/) | Chooses pictures and other files from a library, with search, folders and uploads. |
 | [Media Player](https://glowyx-ui.com/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Media Player Options](https://glowyx-ui.com/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
 | [Pan Zoom](https://glowyx-ui.com/docs/components/pan-zoom/) | A frame in which a plan, a diagram or a large picture can be moved and enlarged. |

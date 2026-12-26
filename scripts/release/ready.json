@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 682,
+    "components": 683,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -91,6 +91,7 @@
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
       "image-gallery": "Image Gallery | One large picture with thumbnails to switch it, as on a product page.",
       "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
+      "media-picker": "Media Picker | Chooses pictures and other files from a library, with search, folders and uploads.",
       "pan-zoom": "Pan Zoom | A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
       "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
     },

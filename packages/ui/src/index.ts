@@ -4096,6 +4096,25 @@ export {
 } from "./components/ui/masked-input.js";
 export { Masonry, type MasonryOwnProps, type MasonryProps } from "./components/ui/masonry.js";
 export {
+  type MediaAsset,
+  type MediaFolder,
+  type MediaKind,
+  MediaPicker,
+  MediaPickerBrowser,
+  type MediaPickerBrowserOwnProps,
+  type MediaPickerBrowserProps,
+  MediaPickerContent,
+  type MediaPickerContentOwnProps,
+  type MediaPickerContentProps,
+  type MediaPickerLabels,
+  type MediaPickerOwnProps,
+  type MediaPickerProps,
+  MediaPickerTrigger,
+  type MediaPickerTriggerProps,
+  type MediaPickerValue,
+  type MediaUploadTask,
+} from "./components/ui/media-picker.js";
+export {
   MediaButton,
   type MediaButtonOwnProps,
   type MediaButtonProps,

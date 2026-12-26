@@ -1680,6 +1680,10 @@
       "types": "./dist/components/effects/media-backdrop.d.ts",
       "default": "./dist/components/effects/media-backdrop.js"
     },
+    "./media-picker": {
+      "types": "./dist/components/ui/media-picker.d.ts",
+      "default": "./dist/components/ui/media-picker.js"
+    },
     "./media-player": {
       "types": "./dist/components/ui/media-player.d.ts",
       "default": "./dist/components/ui/media-player.js"

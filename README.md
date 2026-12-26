@@ -18,7 +18,7 @@
 
 <!-- sync:badges -->
 
-[![645 components](https://img.shields.io/badge/components-645-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![646 components](https://img.shields.io/badge/components-646-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![71 charts](https://img.shields.io/badge/charts-71-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
 [![57 effects](https://img.shields.io/badge/effects-57-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![7,085 icons](https://img.shields.io/badge/icons-7%2C085-7c3aed)](https://glowyx-ui.com/docs/icons/)
@@ -71,7 +71,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->645 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->105 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->646 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->7,085 icons<!-- /sync:icons -->, <!-- sync:hooks -->105 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -86,7 +86,7 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->29,407 components and variants<!-- /sync:looks -->. These are its groups:
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->29,455 components and variants<!-- /sync:looks -->. These are its groups:
 
 <!-- sync:groups -->
 
@@ -95,7 +95,7 @@ Counted in every variant, size and state you can ask for with props, the library
 | [Forms&nbsp;and&nbsp;inputs&nbsp;(86)](https://glowyx-ui.com/docs/categories/forms/) | [Button](https://glowyx-ui.com/docs/components/button/), [Input](https://glowyx-ui.com/docs/components/input/), [Select](https://glowyx-ui.com/docs/components/select/), [Combobox](https://glowyx-ui.com/docs/components/combobox/), [Multi Select](https://glowyx-ui.com/docs/components/multi-select/), [Slider](https://glowyx-ui.com/docs/components/slider/), [File Upload](https://glowyx-ui.com/docs/components/file-upload/), [Color Picker](https://glowyx-ui.com/docs/components/color-picker/) |
 | [Dates&nbsp;and&nbsp;times&nbsp;(44)](https://glowyx-ui.com/docs/categories/dates/) | [Calendar](https://glowyx-ui.com/docs/components/calendar/), [Date Picker](https://glowyx-ui.com/docs/components/date-picker/), [Date Range Picker](https://glowyx-ui.com/docs/components/date-range-picker/), [Date Field](https://glowyx-ui.com/docs/components/date-field/), [Time Picker](https://glowyx-ui.com/docs/components/time-picker/), [Year Calendar](https://glowyx-ui.com/docs/components/year-calendar/), [Timer](https://glowyx-ui.com/docs/components/timer/), [Opening Hours](https://glowyx-ui.com/docs/components/opening-hours/) |
 | [Data&nbsp;display&nbsp;(56)](https://glowyx-ui.com/docs/categories/data-display/) | [Table](https://glowyx-ui.com/docs/components/table/), [Virtual List](https://glowyx-ui.com/docs/components/virtual-list/), [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/), [Card](https://glowyx-ui.com/docs/components/card/), [Badge](https://glowyx-ui.com/docs/components/badge/), [Avatar](https://glowyx-ui.com/docs/components/avatar/), [Timeline](https://glowyx-ui.com/docs/components/timeline/), [Code Block](https://glowyx-ui.com/docs/components/code-block/) |
-| [Media&nbsp;(33)](https://glowyx-ui.com/docs/categories/media/) | [Image](https://glowyx-ui.com/docs/components/image/), [Lightbox](https://glowyx-ui.com/docs/components/lightbox/), [Image Cropper](https://glowyx-ui.com/docs/components/image-cropper/), [Image Compare](https://glowyx-ui.com/docs/components/image-compare/), [Video Player](https://glowyx-ui.com/docs/components/video-player/), [Audio Player](https://glowyx-ui.com/docs/components/audio-player/), [Waveform](https://glowyx-ui.com/docs/components/waveform/), [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) |
+| [Media&nbsp;(34)](https://glowyx-ui.com/docs/categories/media/) | [Image](https://glowyx-ui.com/docs/components/image/), [Lightbox](https://glowyx-ui.com/docs/components/lightbox/), [Image Cropper](https://glowyx-ui.com/docs/components/image-cropper/), [Image Compare](https://glowyx-ui.com/docs/components/image-compare/), [Video Player](https://glowyx-ui.com/docs/components/video-player/), [Audio Player](https://glowyx-ui.com/docs/components/audio-player/), [Waveform](https://glowyx-ui.com/docs/components/waveform/), [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) |
 | [Navigation&nbsp;(45)](https://glowyx-ui.com/docs/categories/navigation/) | [Tabs](https://glowyx-ui.com/docs/components/tabs/), [Accordion](https://glowyx-ui.com/docs/components/accordion/), [Navbar](https://glowyx-ui.com/docs/components/navbar/), [Sidebar](https://glowyx-ui.com/docs/components/sidebar/), [Breadcrumbs](https://glowyx-ui.com/docs/components/breadcrumbs/), [Pagination](https://glowyx-ui.com/docs/components/pagination/), [Stepper](https://glowyx-ui.com/docs/components/stepper/), [Command](https://glowyx-ui.com/docs/components/command/) |
 | [Layout&nbsp;(22)](https://glowyx-ui.com/docs/categories/layout/) | [Stack](https://glowyx-ui.com/docs/components/stack/), [Grid](https://glowyx-ui.com/docs/components/grid/), [Container](https://glowyx-ui.com/docs/components/container/), [Resizable Panels](https://glowyx-ui.com/docs/components/resizable-panels/), [Scroll Area](https://glowyx-ui.com/docs/components/scroll-area/), [List and Detail](https://glowyx-ui.com/docs/components/list-detail/), [Overflow List](https://glowyx-ui.com/docs/components/overflow-list/), [Theme Provider](https://glowyx-ui.com/docs/components/theme-provider/) |
 | [Overlays&nbsp;(25)](https://glowyx-ui.com/docs/categories/overlays/) | [Dialog](https://glowyx-ui.com/docs/components/dialog/), [Alert Dialog](https://glowyx-ui.com/docs/components/alert-dialog/), [Drawer](https://glowyx-ui.com/docs/components/drawer/), [Popover](https://glowyx-ui.com/docs/components/popover/), [Tooltip](https://glowyx-ui.com/docs/components/tooltip/), [Menu](https://glowyx-ui.com/docs/components/menu/), [Context Menu](https://glowyx-ui.com/docs/components/context-menu/), [Hover Card](https://glowyx-ui.com/docs/components/hover-card/) |

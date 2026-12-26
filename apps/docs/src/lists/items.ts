@@ -1184,6 +1184,7 @@ import matrixPlotItem from "../content/items/matrix-plot.ts";
 import measureScaleItem from "../content/items/measure-scale.ts";
 import mediaBackdropItem from "../content/items/media-backdrop.ts";
 import mediaCaptionsItem from "../content/items/media-captions.ts";
+import mediaPickerItem from "../content/items/media-picker.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
@@ -2083,6 +2084,7 @@ export const items = listOf(
   imagePlaceholderItem,
   lightboxItem,
   logoItem,
+  mediaPickerItem,
   mediaPlayerItem,
   mediaPlayerOptionsItem,
   panZoomItem,

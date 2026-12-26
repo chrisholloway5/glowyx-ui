@@ -311,6 +311,7 @@ export const drawings = {
   "masked-input": () => import("../variants/masked-input.tsx"),
   masonry: () => import("../variants/masonry.tsx"),
   "media-backdrop": () => import("../variants/media-backdrop.tsx"),
+  "media-picker": () => import("../variants/media-picker.tsx"),
   "media-player": () => import("../variants/media-player.tsx"),
   "media-player-options": () => import("../variants/media-player-options.tsx"),
   "media-text": () => import("../variants/media-text.tsx"),
