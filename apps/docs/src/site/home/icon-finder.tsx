@@ -3,8 +3,9 @@
 import { Button, Input, Label } from "glowyx-ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { iconCategory } from "../../content/icon-word.ts";
-import { findPieces, type NameRow } from "../find-pieces";
+import type { NameRow } from "../find-pieces";
 import { type Art, type IconStyle, iconStyles, inside } from "../icons/art";
+import { findIcons } from "../icons/find-icons";
 import { iconHere, loadIcon, loadNames, loadShapes, loadTags } from "../icons/load";
 import { iconRows, suggestions } from "../icons/rows";
 import { SiteLink } from "../site-link";
@@ -87,7 +88,7 @@ export function IconFinder({ first, sample }: { first: readonly FirstIcon[]; sam
     (async () => {
       const rows = await loadList();
       if (gone) return;
-      const hits = findPieces(rows, asked);
+      const hits = findIcons(rows, asked);
       const icons = await Promise.all(
         hits.slice(0, MOST).map(async ([id, title, , group], at) => {
           const category = iconCategory(group);
