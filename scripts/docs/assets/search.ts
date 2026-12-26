@@ -87,6 +87,7 @@ export const drawingRows = (): readonly NameRow[] =>
 function pageTag({ path, group }: SitePage): string {
   if (group === "guides") return "Guide";
   if (group === "tools") return "Tool";
+  if (group === "changelog") return "Versions";
   if (path.startsWith("/docs/icons/") && path !== "/docs/icons/") return "Icons";
   if (path.startsWith("/docs/variables/") && path !== "/docs/variables/") return "Variables";
   return group === "browse" ? "Gallery" : "Category";

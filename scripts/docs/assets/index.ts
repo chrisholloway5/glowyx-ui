@@ -1,5 +1,6 @@
 /** Everything that writes into apps/docs/public before a build. A new writer is a file here and a line in this list. */
 import type { AssetWriter } from "../pages/types.ts";
+import { changelogFeed } from "./changelog.ts";
 import { codeFiles } from "./code.ts";
 import { fontFiles } from "./fonts.ts";
 import { iconFiles } from "./icons.ts";
@@ -16,4 +17,5 @@ export const assetWriters = {
   icons: iconFiles,
   fonts: fontFiles,
   texts: textFiles,
+  changelog: changelogFeed,
 } as const satisfies Readonly<Record<string, AssetWriter>>;

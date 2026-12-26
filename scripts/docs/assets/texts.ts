@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { releases } from "../../../apps/docs/src/content/changelog.ts";
+import { changelogMarkdown } from "../../../apps/docs/src/content/changelog-text.ts";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
 import {
@@ -63,8 +65,12 @@ function pageDays(pages: readonly SitePage[], pieces: readonly PageItem[]) {
   const ofPiece = new Map(
     pieces.map((item) => [itemHref(item), newest(filesOf(item).map(dayOf))] as const),
   );
+  const versions = releases();
+  const ofVersion = new Map<string, string>(versions.map(({ path, day }) => [path, day]));
   return new Map(
     pages.map((page) => {
+      if (page.group === "changelog")
+        return [page.path, ofVersion.get(page.path) ?? versions[0]?.day] as const;
       const listed = listedOn(page, pieces).map((item) => ofPiece.get(itemHref(item)));
       const slug = page.group === "guides" ? page.path.split("/")[2] : undefined;
       const guide = slug && dayOf(`apps/docs/src/guides/${slug}.tsx`);
@@ -101,6 +107,7 @@ const drawingsAt = (path: string) =>
 /** The Markdown of a page that isn't a piece's. A guide's is made from its finished page (guide-twins.ts). */
 function ownMarkdown(page: SitePage, items: readonly Item[]): string | undefined {
   if (page.group === "guides") return undefined;
+  if (page.group === "changelog") return changelogMarkdown(page);
   if (page.path === "/docs/icons/") return iconsMarkdown(page);
   if (page.path.startsWith("/docs/icons/"))
     return iconCategoryMarkdown(page, drawingsAt(page.path));
@@ -132,9 +139,12 @@ export const textFiles: AssetWriter = async (all, only) => {
   };
   const count = (path: string) =>
     counted[path] ?? (listedOn({ path: path as `/${string}/` }, pieces).length || undefined);
-  // The categories of icons are listed in the twin of all icons.
+  // The categories of icons are listed in the twin of all icons, and the versions in the changelog's.
   const listed = pages.filter(
-    (page) => hasTwin(page) && !ofPieces.has(page.path) && !/^\/docs\/icons\/./.test(page.path),
+    (page) =>
+      hasTwin(page) &&
+      !ofPieces.has(page.path) &&
+      !/^\/(?:docs\/icons|changelog)\/./.test(page.path),
   );
   files.set("llms.txt", llmsText(listed, count));
   files.set("sitemap.xml", sitemap(pages, pieces));

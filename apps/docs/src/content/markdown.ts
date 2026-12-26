@@ -15,6 +15,7 @@ import {
   npmSnippet,
   rulesSnippet,
 } from "../site/fonts/install.ts";
+import { CHANGELOG } from "./changelog.ts";
 import { copiedFrom } from "./copied.ts";
 import type {
   BlockItem,
@@ -619,7 +620,7 @@ export function llmsText(
     "## Elsewhere",
     list([
       `[Source](${GITHUB_URL}): The repository, with the issues and the roadmap.`,
-      `[Changelog](${sourceUrl("packages/ui/CHANGELOG.md")}): What changed in each version.`,
+      `[Changelog](${twinUrl(CHANGELOG)}): What changed in each version.`,
       "[npm](https://www.npmjs.com/package/glowyx-ui): The package.",
     ]),
   ]);
