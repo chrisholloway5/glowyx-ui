@@ -117,7 +117,8 @@ describe("TaskList", () => {
         </TaskListGroup>
       </TaskList>,
     );
-    expect(screen.getByText("2 of 6 parts done")).toBeInTheDocument();
+    // In a page from right to left it would else read "of 6 parts done 2".
+    expect(screen.getByText("2 of 6 parts done").tagName).toBe("BDI");
   });
 
   it("takes the count from the app, and shows none without parts", () => {

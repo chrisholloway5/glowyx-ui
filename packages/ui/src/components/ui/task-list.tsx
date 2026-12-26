@@ -409,7 +409,9 @@ export const TaskListSummary = forwardRef<HTMLElement, TaskListSummaryProps>(
         ...props,
         children: (
           <>
-            <span data-slot="task-list-count">{list.labels.summary(done, total)}</span>
+            <span data-slot="task-list-count">
+              <bdi>{list.labels.summary(done, total)}</bdi>
+            </span>
             <span
               aria-hidden="true"
               data-slot="task-list-bar"
