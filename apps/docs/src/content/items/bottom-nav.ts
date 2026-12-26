@@ -167,8 +167,8 @@ export default {
     { component: "BottomNavAction", rows: actionProps },
   ],
   size: {
-    limit: 3_400,
-    why: "Links and buttons, badges, the raised button, and the scrolling and the keyboard that it gives way to.",
+    limit: 3_500,
+    why: "Links and buttons, badges, the raised button, the scrolling and the keyboard that it gives way to, and a page that stays still when the keys go into it.",
   },
   picture: { end: true },
   variants: {

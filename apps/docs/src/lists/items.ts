@@ -81,6 +81,7 @@ import badgeItem from "../content/items/badge.ts";
 import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
+import barFocusItem from "../content/items/bar-focus.ts";
 import barListItem from "../content/items/bar-list.ts";
 import barRaceChartItem from "../content/items/bar-race-chart.ts";
 import barRaceChartRanksItem from "../content/items/bar-race-chart-ranks.ts";
@@ -3084,6 +3085,7 @@ export const items = listOf(
   axisRangeMathItem,
   backgroundFrameItem,
   barChartAdditionsItem,
+  barFocusItem,
   barRaceChartRanksItem,
   barcodeCheckItem,
   barcodeEncodeItem,

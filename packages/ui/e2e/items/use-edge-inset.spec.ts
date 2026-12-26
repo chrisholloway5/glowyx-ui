@@ -57,3 +57,72 @@ test("a toast stays above the bar, and comes down when it goes", async ({ page }
   await expect.poll(async () => (await box(note)).bottom).toBeGreaterThan(670);
   expect(await page.evaluate(() => document.documentElement.getAttribute("style") ?? "")).toBe("");
 });
+
+for (const scene of [
+  "HeadOfSite",
+  "FloatingHead",
+  "Shell",
+  "Bars",
+  "Contents",
+  "Thumb",
+  "Notice",
+  "Fixed",
+]) {
+  test(`what is in a bar gets focus without moving the page, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await open(page, scene);
+    const inBars = page.locator(":is(a, button):visible");
+    await expect(inBars.first()).toBeVisible();
+    const count = await inBars.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i += 1) {
+      await page.evaluate(() => scrollTo(0, 600));
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(600);
+      await inBars.nth(i).focus();
+      await page.waitForTimeout(100);
+      expect(await page.evaluate(() => scrollY), `the ${i + 1}. of the bars`).toBe(600);
+    }
+  });
+}
+
+test("a list that scrolls within a bar shows what has focus", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await open(page, "Contents");
+  await page.getByRole("button").first().click();
+  const list = page.locator("[data-slot=table-of-contents-list]");
+  for (const i of [0, 30, 29, 28, 20, 5, 4, 3, 2, 1, 0]) {
+    const link = list.getByRole("link").nth(i);
+    await link.focus();
+    await expect
+      .poll(
+        async () => {
+          const [inner, outer] = [await box(link), await box(list)];
+          // In view, or by a part of it: Firefox and WebKit are content with a part.
+          return inner.bottom > outer.y + 8 && inner.y < outer.bottom - 8;
+        },
+        `line ${i + 1}`,
+      )
+      .toBe(true);
+  }
+});
+
+test("the same in a box that scrolls by itself", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === "webkit", "It moves such a box by any focus in what sticks to it");
+  await open(page, "Screen");
+  const screen = page.locator("[data-slot=app-screen-body]");
+  const at = () => screen.evaluate((el) => Math.round(el.scrollTop));
+  for (const name of ["In the bar", "In the bar below"]) {
+    await screen.evaluate((el) => el.scrollTo(0, 500));
+    await expect.poll(at).toBe(500);
+    await screen.getByRole("link", { name, exact: true }).focus();
+    await page.waitForTimeout(100);
+    expect(await at(), name).toBe(500);
+  }
+});

@@ -26,6 +26,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { barFocusBottom } from "../../lib/bar-focus.js";
 import { isCurrentPath } from "../../lib/nav-item-classes.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { scrollerOf, scrollToStart } from "../../lib/scroll-to-start.js";
@@ -236,6 +237,7 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
       // transform would make the page longer than it is. What is sticky keeps no margin to the screen's
       // edge, so the gap is there twice.
       "data-sticky:sticky",
+      sticky && barFocusBottom,
       away
         ? "-bottom-32"
         : "bottom-[calc(var(--glowyx-inset-before,0px)+var(--glowyx-bottom-nav-gap,0px))]",
