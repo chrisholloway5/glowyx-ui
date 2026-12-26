@@ -1,0 +1,11 @@
+{
+  "id": "resistor-box",
+  "title": "Resistor, European sign",
+  "category": "electronics",
+  "tags": ["iec resistor", "circuit symbol", "ohm", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 5.25, 12] },
+    { "role": "body", "rect": [5.25, 8.25, 13.5, 7.5, 0.75] },
+    { "role": "line", "line": [18.75, 12, 21.75, 12] }
+  ]
+}

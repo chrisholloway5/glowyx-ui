@@ -1,0 +1,14 @@
+{
+  "id": "capacitor-polar",
+  "title": "Polarised capacitor",
+  "category": "electronics",
+  "tags": ["electrolytic", "circuit symbol", "farad", "plus side"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 11.25, 12] },
+    { "role": "line", "line": [11.25, 5.25, 11.25, 18.75] },
+    { "role": "line", "arc": [24, 12, 8.25, 125, 235] },
+    { "role": "line", "line": [15.75, 12, 21.75, 12] },
+    { "role": "line", "line": [3, 5.25, 7.5, 5.25] },
+    { "role": "line", "line": [5.25, 3, 5.25, 7.5] }
+  ]
+}
