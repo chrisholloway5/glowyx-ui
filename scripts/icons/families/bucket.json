@@ -1,0 +1,8 @@
+{
+  "id": "bucket",
+  "title": "Bucket",
+  "category": "cleaning",
+  "names": ["bucket", "cleaning"],
+  "shapes": [{ "part": "bucket-beside" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "drop", "search", "leaf"]
+}

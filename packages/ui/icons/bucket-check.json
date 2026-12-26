@@ -1,0 +1,14 @@
+{
+  "id": "bucket-check",
+  "title": "Bucket with check",
+  "category": "cleaning",
+  "tags": [
+    "bucket done",
+    "approved bucket",
+    "confirmed bucket",
+    "bucket complete",
+    "cleaning done",
+    "approved cleaning"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-check" }]
+}
