@@ -437,6 +437,7 @@ export type SmoothListItemProps = SmoothListItemOwnProps &
   Omit<PartProps<"li">, keyof SmoothListItemOwnProps>;
 
 /** One that leaves lies at its old place, whatever the caller's classes and styles say of its size. */
+// Physical sides: right-auto left-(--glowyx-smooth-list-x). Its place was measured from the left.
 const leavingClasses =
   "pointer-events-none absolute! top-(--glowyx-smooth-list-y)! right-auto! bottom-auto! left-(--glowyx-smooth-list-x)! -z-1! m-0! box-border! h-(--glowyx-smooth-list-height)! max-h-none! min-h-0! w-(--glowyx-smooth-list-width)! min-w-0! max-w-none! [grid-area:auto]!";
 
