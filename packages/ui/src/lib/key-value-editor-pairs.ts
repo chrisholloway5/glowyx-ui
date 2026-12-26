@@ -146,9 +146,12 @@ export function mergePairs(
   { isHeader, repeats = false, room, empty, newId }: MergeOptions,
 ): MergedPairs {
   const places = new Map<string, number>();
-  rows.forEach(({ key }, place) => {
+  rows.forEach(({ key, off }, place) => {
     const id = nameKey(key, isHeader);
-    if (!repeats && id && !places.has(id)) places.set(id, place);
+    if (repeats || !id) return;
+    // The one in use goes before one that is switched off, or both would be in use afterwards.
+    const known = rows[places.get(id) ?? -1];
+    if (!known || (known.off && !off)) places.set(id, place);
   });
   const next = [...rows];
   const fresh: PairRow[] = [];

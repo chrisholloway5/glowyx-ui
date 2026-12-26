@@ -273,6 +273,17 @@ describe("mergePairs where names may repeat or are switched off", () => {
     expect(merged.rows).toEqual([{ ...off, off: false, locked: false }]);
     expect(merged.changed).toEqual([off]);
   });
+
+  it("changes the one in use where the same name is also there switched off", () => {
+    const off = row("a", "HOST", "old", { off: true });
+    const used = row("b", "HOST", "new");
+    const merged = mergePairs([off, used], 2, [{ key: "HOST", value: "newer" }], {
+      ...options,
+      isHeader: false,
+    });
+    expect(merged.rows).toEqual([off, { ...used, value: "newer", locked: false }]);
+    expect(merged.changed).toEqual([used]);
+  });
 });
 
 describe("wrongNames", () => {
