@@ -286,7 +286,7 @@ describe("release.yml", () => {
       expect(job(name)).not.toMatch(/^ +(if|continue-on-error):/m);
   });
 
-  it("gives each right to one small job, and only the job that npm trusts its environment", () => {
+  it("gives each job only the rights it needs, and npm's environment only to the job that npm trusts", () => {
     const rights = jobs.flatMap((text) => {
       const [, list = ""] = /^ {4}permissions:\n((?: {6}.+\n)+)/m.exec(text) ?? [];
       return list ? [[text.slice(0, text.indexOf(":")), list.replace(/ *#.*$/gm, "").trim()]] : [];
