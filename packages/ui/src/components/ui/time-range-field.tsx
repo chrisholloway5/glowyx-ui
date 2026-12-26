@@ -316,7 +316,7 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
     });
     /** The range before a part of its start was changed. Each digit moves the end, measured from here. */
     const anchor = useRef<WholeTimes | null>(null);
-    const limits = { allowOvernight, max, maxDuration };
+    const limits = { allowOvernight, min, max, maxDuration };
 
     const tell = () => {
       const { both, resets, known } = live.current;
@@ -543,7 +543,7 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
           }}
           min={min}
           max={from ? lastEnd(from, limits) : max}
-          step={minuteStep >= 5 ? minuteStep : 15}
+          step={granularity === "hour" ? 60 : minuteStep >= 5 ? minuteStep : 15}
           isTimeDisabled={(time) => {
             const long = from && timeRangeLength({ start: from, end: time }, allowOvernight);
             return Boolean(long && minDuration && long.seconds < minDuration * 60);
@@ -690,7 +690,7 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
                     data-slot="time-range-field-next-day"
                     className="-translate-y-1 rounded-sm bg-muted px-1 font-medium text-[0.6875rem]/4 text-muted-foreground tabular-nums forced-colors:border"
                   >
-                    +1
+                    {new Intl.NumberFormat(locale, { signDisplay: "always" }).format(1)}
                   </span>
                 )}
                 {withList && list(side)}

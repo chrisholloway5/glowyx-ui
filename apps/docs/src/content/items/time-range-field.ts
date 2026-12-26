@@ -61,7 +61,7 @@ const rows: PropDocs<TimeRangeFieldOwnProps> = {
     type: "number",
     default: "1",
     description:
-      "How many minutes the arrow keys add. Others can still be typed. From 5 on the lists have these steps too, else they have 15.",
+      "How many minutes the arrow keys add. Others can still be typed. From 5 on the lists have these steps too, else they have 15. When only hours are shown, the lists have whole hours.",
   },
   names: {
     type: "[start: string, end: string]",
@@ -114,7 +114,7 @@ export default {
     {
       id: "moves",
       title: "The end moves along",
-      text: "Once both times are there, another start takes the end along and the length stays, as in a calendar. An end that would come after midnight, or after `max`, stays where it was. Switch this off with `keepDuration={false}`.",
+      text: "Once both times are there, another start takes the end along and the length stays, as in a calendar. An end that would leave `min` and `max`, or come after midnight without `allowOvernight`, stays where it was. Switch this off with `keepDuration={false}`.",
     },
     {
       id: "nine-to-five",

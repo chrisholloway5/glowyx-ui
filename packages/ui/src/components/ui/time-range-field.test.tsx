@@ -290,3 +290,21 @@ it("draws the same on the server", async () => {
   container.remove();
   errors.mockRestore();
 });
+
+it("offers whole hours in its lists when it shows no minutes", async () => {
+  const user = userEvent.setup();
+  render(<Work withList granularity="hour" defaultValue={{ start: "09:00", end: "17:00" }} />);
+  await user.click(screen.getByRole("button", { name: "Choose the end" }));
+  const [first, second] = await screen.findAllByRole("option");
+  expect(first).toHaveAccessibleName(/^10:00, 1 hr$/);
+  expect(second).toHaveAccessibleName(/^11:00, 2 hrs?$/);
+});
+
+it("writes the mark of the next day in the reader's digits and direction", () => {
+  const night = { start: "21:00", end: "06:15" };
+  const { rerender } = render(<Work locale="ar-EG" allowOvernight defaultValue={night} />);
+  expect(slot("next-day")).toHaveTextContent("+١");
+  // Without the mark of direction it would read "1+".
+  rerender(<Work locale="he" allowOvernight defaultValue={night} />);
+  expect(slot("next-day")?.textContent).toBe("\u200e+1");
+});
