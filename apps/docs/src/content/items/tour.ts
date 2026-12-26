@@ -204,7 +204,9 @@ export default {
       component: "TourHeader, TourTitle, TourDescription, TourProgress, TourActions",
       rows: { className: classNameRow, render: renderRow },
       inherits: {
-        text: "What you put in them takes the place of the step's own words and buttons.",
+        text: "What you put in them takes the place of the step's own words and buttons. They also take the props of the parts of a popover. See",
+        label: "Popover",
+        href: "/docs/components/popover/",
       },
     },
     {

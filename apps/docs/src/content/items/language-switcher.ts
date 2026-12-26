@@ -1,13 +1,14 @@
 import type {
   LanguageSwitcherLabels,
   LanguageSwitcherLanguage,
+  LanguageSwitcherOwnProps,
   LanguageSwitcherProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
 import { classNameRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
-const own: PropDocs<LanguageSwitcherProps> = {
+const own: PropDocs<LanguageSwitcherOwnProps & Pick<LanguageSwitcherProps, "className">> = {
   languages: {
     type: "(string | LanguageSwitcherLanguage)[]",
     required: true,

@@ -459,7 +459,9 @@ describe("the whole", () => {
 
   it("hands its attributes and its ref on", () => {
     const ref = createRef<HTMLElement>();
-    const { container } = render(<Switcher ref={ref} id="languages" className="ms-auto" />);
+    const { container } = render(
+      <LanguageSwitcher ref={ref} languages={eight} id="languages" className="ms-auto" />,
+    );
     expect(ref.current).toBe(container.firstChild);
     expect(ref.current).toHaveAttribute("id", "languages");
     expect(ref.current).toHaveClass("ms-auto");
