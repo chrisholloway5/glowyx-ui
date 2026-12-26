@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   Badge,
   buttonVariants,
@@ -39,13 +40,16 @@ export default function Home() {
             <p className="text-muted-foreground">
               {words.handbook} <span className="font-mono">{newest.name}</span>
             </p>
-            <h1 className="lettering mt-2 text-balance text-[clamp(3.25rem,13vw,5.75rem)]/[0.86]">
+            <h1 className="lettering mt-2 wrap-break-word text-balance text-[clamp(3.25rem,13vw,5.75rem)]/[0.86]">
               {pages.home.title}
             </h1>
             <p className="mt-6 max-w-md text-pretty text-lg/7 text-muted-foreground">{home.lead}</p>
             <a
               href={startOf().href}
-              className={`${buttonVariants({ size: "lg" })} mt-8 h-auto min-h-10 max-w-full whitespace-normal py-2`}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-8 h-auto min-h-10 max-w-full whitespace-normal py-2",
+              )}
             >
               {home.begin}
               <ArrowRightIcon aria-hidden="true" />

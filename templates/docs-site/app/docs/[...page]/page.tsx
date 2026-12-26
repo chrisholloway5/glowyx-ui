@@ -85,7 +85,7 @@ export default async function SheetPage(props: Props) {
           <p className="text-muted-foreground">
             <span className="font-mono">{sheet.number}</span> {sheet.chapter}
           </p>
-          <h1 className="lettering mt-1 text-balance text-[clamp(2.75rem,9vw,4.25rem)]/[0.9]">
+          <h1 className="lettering mt-1 wrap-break-word text-balance text-[clamp(2.75rem,9vw,4.25rem)]/[0.9]">
             {sheet.title}
           </h1>
           <p className="mt-5 mb-10 text-pretty border-b pb-8 text-lg/7 text-muted-foreground">

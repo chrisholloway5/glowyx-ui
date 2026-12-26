@@ -17,7 +17,7 @@ export function PlottedSheet({ label }: { label: string }) {
       <svg
         viewBox={`0 0 ${width} ${height}`}
         aria-hidden="true"
-        className="drawing overflow-visible"
+        className="drawing h-auto w-full overflow-visible"
       >
         <path
           d={
