@@ -416,10 +416,10 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
       children: (
         <>
           {children}
-          {/* Physical sides: left-0. It is moved from there by what the browser has measured. */}
           <div
             ref={origin}
             data-slot="ask-selection-place"
+            // Physical sides: left-0. It is moved from there by what the browser has measured.
             className="absolute top-0 left-0 z-50 size-0 select-none print:hidden"
           >
             {isShown && (
