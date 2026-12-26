@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-alert",
+  "title": "Cash register with alert",
+  "category": "payments",
+  "tags": [
+    "checkout warning",
+    "checkout problem",
+    "checkout error",
+    "check checkout",
+    "till warning",
+    "till problem"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-sync",
+  "title": "Cash register with round arrow",
+  "category": "payments",
+  "tags": [
+    "refresh checkout",
+    "sync checkout",
+    "update checkout",
+    "renew checkout",
+    "refresh till",
+    "sync till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-sync" }]
+}

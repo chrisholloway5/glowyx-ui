@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-clock",
+  "title": "Cash register with clock",
+  "category": "payments",
+  "tags": [
+    "checkout history",
+    "recent checkout",
+    "scheduled checkout",
+    "checkout time",
+    "till history",
+    "recent till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-clock" }]
+}

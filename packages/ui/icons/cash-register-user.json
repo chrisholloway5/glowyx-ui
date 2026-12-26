@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-user",
+  "title": "Cash register with person",
+  "category": "payments",
+  "tags": [
+    "my checkout",
+    "assigned checkout",
+    "checkout owner",
+    "personal checkout",
+    "my till",
+    "assigned till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-user" }]
+}
