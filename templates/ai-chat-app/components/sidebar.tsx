@@ -40,8 +40,14 @@ const menu = [
 export function AppSidebar() {
   const path = addressOf(usePathname());
   return (
-    <Sidebar label="Conversations and pages" variant="inset" width="17.5rem" drawerBelow="lg">
-      <SidebarHeader className="gap-3 max-lg:bg-desk">
+    <Sidebar
+      label="Conversations and pages"
+      variant="inset"
+      width="17.5rem"
+      drawerBelow="lg"
+      className="print:hidden [&_[data-slot=sidebar-panel]]:bg-desk"
+    >
+      <SidebarHeader className="gap-3">
         <a
           href={pages.start.href}
           className="flex h-10 w-fit items-center rounded-md px-1.5 focus-visible:outline-2 focus-visible:outline-ring"
@@ -53,13 +59,13 @@ export function AppSidebar() {
           {pages.start.title}
         </Button>
       </SidebarHeader>
-      <SidebarContent className="max-lg:bg-desk">
+      <SidebarContent>
         {/* Which one is open stands in the address, and only a browser knows that. */}
         <Suspense>
           <LastChats />
         </Suspense>
       </SidebarContent>
-      <SidebarFooter className="max-lg:bg-desk">
+      <SidebarFooter>
         <NavList label="Pages" size="sm" path={path}>
           {menu.map(({ page, icon }) => (
             <NavListItem key={page.href}>

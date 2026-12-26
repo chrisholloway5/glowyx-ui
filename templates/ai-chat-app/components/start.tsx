@@ -32,7 +32,7 @@ export function Start() {
         </Heading>
         <ul aria-label="Questions to begin with" className="flex list-none flex-col p-0">
           {starters.map(({ tab, question }, place) => (
-            <li key={tab} style={paint(place)} className="-mb-3 flex flex-col">
+            <li key={tab} style={paint(place)} className="-mb-7 flex flex-col">
               <button
                 type="button"
                 onClick={() => ask(question)}
@@ -44,7 +44,7 @@ export function Start() {
                 >
                   {tab}
                 </span>
-                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-6 font-semibold leading-snug group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
+                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-11 font-semibold leading-snug group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
                   {question}
                 </span>
               </button>

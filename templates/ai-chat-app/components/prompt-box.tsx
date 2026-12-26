@@ -17,11 +17,15 @@ import {
   type PromptInputTextareaProps,
   PromptInputToolbar,
 } from "glowyx-ui";
+import { Lightbulb, Zap } from "lucide-react";
 import { type RefObject, useState } from "react";
 import { site } from "@/content/site";
 import { isWay, ways } from "@/content/ways";
 import { accepted, takeFiles, useFiles } from "@/lib/files";
 import { set, useSettings } from "@/lib/settings";
+
+const marks = { quick: <Zap />, thorough: <Lightbulb /> };
+const models = ways.map((way) => ({ ...way, mark: marks[way.id] }));
 
 interface PromptBoxProps
   extends Pick<PromptInputProps, "draftKey" | "onStop" | "label">,
@@ -123,7 +127,7 @@ export function PromptBox({
         <PromptInputToolbar>
           <PromptInputAttach tooltip="Attach, drop or paste files of text" />
           <ModelPicker
-            models={ways}
+            models={models}
             value={way}
             onValueChange={(id) => isWay(id) && set({ way: id })}
             disabled={isBusy}

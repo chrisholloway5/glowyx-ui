@@ -186,7 +186,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
           actions={
             <div className="flex shrink-0 items-center gap-0.5 md:pe-12 xl:pe-52">
               {chat.sample && (
-                <Badge variant="outline" className="me-1 max-sm:hidden">
+                <Badge variant="outline" className="me-1 border-current max-sm:hidden">
                   Sample
                 </Badge>
               )}

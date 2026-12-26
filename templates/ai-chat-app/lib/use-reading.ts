@@ -30,7 +30,11 @@ export function useReading(viewport: RefObject<HTMLElement | null>, count: numbe
         if ((cards[middle]?.getBoundingClientRect().top ?? 0) - top <= LINE) from = middle + 1;
         else to = middle;
       }
-      const card = cards[Math.max(0, from - 1)];
+      // At the end nothing more can come up to the line, so there it is the last one, if that can be seen.
+      const last = cards[cards.length - 1];
+      const isEnd = box.scrollHeight - box.clientHeight - box.scrollTop < 2;
+      const isSeen = isEnd && last && last.getBoundingClientRect().top >= top;
+      const card = isSeen ? last : cards[Math.max(0, from - 1)];
       const id = card?.dataset.messageId ?? null;
       const isPast = card ? card.getBoundingClientRect().bottom < top + 8 : false;
       setReading((last) => (last.id === id && last.isPast === isPast ? last : { id, isPast }));

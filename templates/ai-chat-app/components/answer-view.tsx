@@ -97,9 +97,11 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
         {isSilent && !thought && <ThinkingIndicator label="Reading the question" />}
         {text && (
           <MessageContent>
-            <Prose measure="none" className="max-w-[44rem]">
-              <StreamingText text={text} streaming={isRunning} renderMarkdown={draw} />
-            </Prose>
+            <Prose
+              measure="none"
+              className="max-w-[44rem]"
+              render={<StreamingText text={text} streaming={isRunning} renderMarkdown={draw} />}
+            />
           </MessageContent>
         )}
         {request && <LeaveToSave chat={chat} answer={answer} />}

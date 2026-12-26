@@ -7,6 +7,7 @@ import {
   AttachmentMedia,
   IconButton,
   Message,
+  MessageActions,
   MessageContent,
   MessageEditor,
   MessageVersions,
@@ -46,12 +47,6 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
       style={paint(place)}
       className="mt-0! bg-(--paint) px-4 py-4 text-ink sm:px-8 sm:py-5 lg:ps-20 lg:pe-12"
     >
-      <span
-        aria-hidden="true"
-        className="absolute top-5 start-8 font-extrabold font-heading text-2xl tabular-nums leading-tight max-lg:hidden"
-      >
-        {place + 1}
-      </span>
       {isEditing ? (
         <MessageEditor
           variant="card"
@@ -68,7 +63,13 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
           className="w-full max-w-2xl text-foreground"
         />
       ) : (
-        <div className="flex w-full items-start gap-2">
+        <div className="flex w-full items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="shrink-0 font-extrabold font-heading text-xl tabular-nums leading-tight sm:text-2xl lg:-ms-12 lg:w-9"
+          >
+            {place + 1}
+          </span>
           <MessageContent
             variant="plain"
             aria-hidden={isShort || undefined}
@@ -110,16 +111,18 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
         </AttachmentList>
       )}
       {questions.length > 1 && !isEditing && (
-        <MessageVersions
-          count={questions.length}
-          index={questions.indexOf(id)}
-          onIndexChange={(index) => look(chat, question.after ?? ROOT, questions[index] ?? id)}
-          label="Ways it was put"
-          previousLabel="The way it was put before"
-          nextLabel="The way it was put next"
-          describe={(index, count) => `Put in other words, ${index + 1} of ${count}`}
-          className="-ms-2 text-ink"
-        />
+        <MessageActions label="Ways it was put" size="sm" className="-ms-2">
+          <MessageVersions
+            count={questions.length}
+            index={questions.indexOf(id)}
+            onIndexChange={(index) => look(chat, question.after ?? ROOT, questions[index] ?? id)}
+            label="Ways it was put"
+            previousLabel="The way it was put before"
+            nextLabel="The way it was put next"
+            describe={(index, count) => `Put in other words, ${index + 1} of ${count}`}
+            className="text-ink"
+          />
+        </MessageActions>
       )}
     </Message>
   );
