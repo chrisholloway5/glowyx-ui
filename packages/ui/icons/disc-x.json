@@ -1,0 +1,14 @@
+{
+  "id": "disc-x",
+  "title": "Disc with cross",
+  "category": "audio",
+  "tags": [
+    "delete record",
+    "cancel record",
+    "record failed",
+    "close record",
+    "delete album",
+    "cancel album"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-cross" }]
+}
