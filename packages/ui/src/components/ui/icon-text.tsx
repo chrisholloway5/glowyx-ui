@@ -79,7 +79,8 @@ export const IconText = forwardRef<HTMLElement, IconTextProps>(function IconText
 ) {
   const hasIcon = icon != null && typeof icon !== "boolean" && icon !== "";
   const inline = layout === "inline";
-  if (hasIcon && Children.toArray(children).every((child) => child === "")) warnOfNoWords();
+  // An empty text is what a value reads as before it has come. Nothing at all is a slip in the code.
+  if (hasIcon && !iconLabel && Children.toArray(children).length === 0) warnOfNoWords();
 
   const drawing = hasIcon && (
     <span

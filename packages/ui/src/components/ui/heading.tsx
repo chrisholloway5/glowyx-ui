@@ -116,7 +116,8 @@ export const Heading = forwardRef<HTMLElement, HeadingProps>(function Heading(
     !isEmpty(other?.props.children) ||
     props.dangerouslySetInnerHTML;
   if (!drawsItself && isEmpty(children)) {
-    warnOfNoWords(level);
+    // An empty text is what a value reads as before it has come. Nothing at all is a slip in the code.
+    if (children !== "") warnOfNoWords(level);
     return null;
   }
   return heading;

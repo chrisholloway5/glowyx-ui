@@ -122,5 +122,5 @@ export default {
     },
   },
   accessibility:
-    "A real h1 to h6. With render on another plain element, such as a div, it gets role=\"heading\" and aria-level. A component in render has to draw a heading itself. What lines cuts stays in the heading's name. Without words it isn't drawn, since a screen reader would stop at a heading that says nothing; in development the console says so.",
+    "A real h1 to h6. With render on another plain element, such as a div, it gets role=\"heading\" and aria-level. A component in render has to draw a heading itself. What lines cuts stays in the heading's name. Without words it isn't drawn, since a screen reader would stop at a heading that says nothing; in development the console says so, unless it is an empty text, which may still be on its way.",
 } as const satisfies Item;

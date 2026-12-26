@@ -53,9 +53,11 @@ it("is tied to the word beside it inside a sentence", () => {
 it("warns once when there are no words", () => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   const { rerender } = render(<IconText />);
+  rerender(<IconText icon={<ClockIcon />}>{""}</IconText>);
+  rerender(<IconText icon={<ClockIcon />} iconLabel="Opens at eight" />);
   expect(warn).not.toHaveBeenCalled();
   rerender(<IconText icon={<ClockIcon />} />);
-  rerender(<IconText icon={<ClockIcon />}>{""}</IconText>);
+  rerender(<IconText icon={<ClockIcon />}>{null}</IconText>);
   expect(warn).toHaveBeenCalledOnce();
 });
 

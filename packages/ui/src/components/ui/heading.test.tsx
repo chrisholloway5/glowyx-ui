@@ -61,7 +61,11 @@ describe("another element", () => {
 describe("without words", () => {
   it("draws nothing, and says so once in development", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const { container, rerender } = render(<Heading level={3} />);
+    const { container, rerender } = render(<Heading level={3}>{""}</Heading>);
+    expect(container).toBeEmptyDOMElement();
+    // A name that is still on its way is no mistake.
+    expect(warn).not.toHaveBeenCalled();
+    rerender(<Heading level={3} />);
     expect(container).toBeEmptyDOMElement();
     rerender(<Heading>{[" ", null, false]}</Heading>);
     expect(container).toBeEmptyDOMElement();
