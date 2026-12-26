@@ -1854,6 +1854,18 @@
       ]
     },
     {
+      "name": "link-preview",
+      "type": "registry:ui",
+      "title": "Link Preview",
+      "description": "Shows what a web address leads to: site, title, a line of text and a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2065,6 +2077,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Things inside things: folders, categories, places, with choosing and ticking.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree-view.tsx",
           "type": "registry:ui"
         }
       ]
@@ -21392,6 +21416,18 @@
       ]
     },
     {
+      "name": "link-preview-address",
+      "type": "registry:lib",
+      "title": "Link Preview Address",
+      "description": "Writes a web address in the few letters that people read, with its real site.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/link-preview-address.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "live-chart-math",
       "type": "registry:lib",
       "title": "Live Chart Math",
@@ -23415,6 +23451,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tree-select-options.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-view-search",
+      "type": "registry:lib",
+      "title": "Tree View Search",
+      "description": "Finds the names in a tree, and leaves of it what they are in and what is in them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-view-search.ts",
           "type": "registry:lib"
         }
       ]

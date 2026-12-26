@@ -1476,6 +1476,14 @@
       "types": "./dist/components/ui/link-overlay.d.ts",
       "default": "./dist/components/ui/link-overlay.js"
     },
+    "./link-preview": {
+      "types": "./dist/components/ui/link-preview.d.ts",
+      "default": "./dist/components/ui/link-preview.js"
+    },
+    "./link-preview-address": {
+      "types": "./dist/lib/link-preview-address.d.ts",
+      "default": "./dist/lib/link-preview-address.js"
+    },
     "./liquid-gauge": {
       "types": "./dist/components/charts/liquid-gauge.d.ts",
       "default": "./dist/components/charts/liquid-gauge.js"
@@ -2879,6 +2887,10 @@
     "./tree-select": {
       "types": "./dist/components/ui/tree-select.d.ts",
       "default": "./dist/components/ui/tree-select.js"
+    },
+    "./tree-view": {
+      "types": "./dist/components/ui/tree-view.d.ts",
+      "default": "./dist/components/ui/tree-view.js"
     },
     "./truncate": {
       "types": "./dist/components/ui/truncate.d.ts",

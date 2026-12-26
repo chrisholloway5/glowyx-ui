@@ -21,9 +21,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 222 finished, 10 being made, 160 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 329 to come |
-| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 515 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 224 finished, 10 being made, 160 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 328 to come |
+| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 514 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -37,11 +37,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +216 | +8 | **641** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +218 | +8 | **643** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +27 | 0 | **663** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +29 | 0 | **665** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
@@ -63,14 +63,14 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**658 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**660 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 145</summary>
+<summary>Components: 147</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
-- **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Kanban, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions, Vote
+- **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Kanban, Link Preview, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions, Tree View, Vote
 - **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Logo, Pan Zoom, Photo Grid
 - **Navigation:** Back Link, Command Palette, Language Switcher, Mega Menu, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, Task List, User Menu, Wizard, Workspace Switcher
 - **Layout:** Backdrop, Bento Grid, Masonry, Section Parts
@@ -434,11 +434,11 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 222 finished, 10 being made, 160 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 789 React components.
+**By name:** 224 finished, 10 being made, 160 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 791 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 145 | 5 | 29 |
+| Components | 147 | 5 | 29 |
 | Charts | 12 | 2 | 0 |
 | Effects | 16 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
@@ -591,25 +591,25 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 216 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 218 more React components, 1 more whole template, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 605 | 189 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 28,601 | 8,417 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 607 | 191 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 28,707 | 8,523 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 663 | 27 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 665 | 29 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 605 by group</summary>
+<summary>The 607 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 85 | 19 | Message Form, Repeater, Filter Bar, Unit Input, Schema Form, Signup Form |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 39 | 18 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 50 | 17 | Kanban, Quote Parts, Person Parts, Vote, Barcode, Diff Viewer |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 52 | 19 | Kanban, Tree View, Quote Parts, Person Parts, Vote, Barcode |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 31 | 7 | Carousel, Photo Grid, Logo, Pan Zoom, Image Cover, File Preview |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 42 | 14 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 21 | 4 | Backdrop, Bento Grid, Masonry, Section Parts |
@@ -641,11 +641,11 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 329 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,085 React components.
+**By name:** 1 being made, 328 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,086 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 1 | 77 |
+| Components | 0 | 1 | 76 |
 | Charts | 0 | 0 | 8 |
 | Effects | 0 | 0 | 28 |
 | Sections and pages for websites | 0 | 0 | 87 |
@@ -658,11 +658,11 @@ Each of them goes through the same steps:
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 77</summary>
+<summary>Components: 76</summary>
 
 - **Forms and inputs:** Account Number Field, Alt Text Field, Checklist Editor, Declaration, Fill in the Blanks, Guest Picker, Hand-in, Leave Request, Linked Numbers, Match Pairs, Place Search, Query Builder, Quiz Question, Reply Composer, Rubric, Scan Field, Trip Search
 - **Dates and times:** Event Form, Event Tray, Focus Timer, Interval Timer, Recurrence Editor, Resource Scheduler, Session Planner
-- **Data display:** Access List, Approval Chain, Certificate, Check Answers, Data Grid, Data Grid Editing, Data Table Details, Data Table Groups, Data Table Resize, Device Tile, Escalation Policy, File Grid, File Tree, Flash Cards, Gantt, Gantt Editing, Gradebook, Job Card, Leaderboard, Milestone Track, Place Card, Queue Status, Quiz Review, Recipe Ingredients, Recovery Codes, Release Notes, Salary Range, Scoreboard, Sticky Note, Task Links, Tree View, Weather Forecast
+- **Data display:** Access List, Approval Chain, Certificate, Check Answers, Data Grid, Data Grid Editing, Data Table Details, Data Table Groups, Data Table Resize, Device Tile, Escalation Policy, File Grid, File Tree, Flash Cards, Gantt, Gantt Editing, Gradebook, Job Card, Leaderboard, Milestone Track, Place Card, Queue Status, Quiz Review, Recipe Ingredients, Recovery Codes, Release Notes, Salary Range, Scoreboard, Sticky Note, Task Links, Weather Forecast
 - **Media:** Media Playlist, Scene Frame, Street Map
 - **Navigation:** Course Outline, Exam Navigator, Mini Map
 - **Layout:** Area Select, Transform Box, Whiteboard
@@ -801,11 +801,11 @@ Course, Event, Help Desk, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 515 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
+**By name:** 514 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 0 | 202 |
+| Components | 0 | 0 | 201 |
 | Charts | 0 | 0 | 24 |
 | Effects | 0 | 0 | 60 |
 | Animated icons | 0 | 0 | 31 |
@@ -816,11 +816,11 @@ Course, Event, Help Desk, Project Tool
 Still to come in 0.5.0:
 
 <details>
-<summary>Components: 202</summary>
+<summary>Components: 201</summary>
 
 - **Forms and inputs:** Allocation Editor, Amount per Period, Calculator, Cascader, Coordinate Field, Drawing Pad, Emoji Picker, Evidence List, Expense Lines, Field Mapper, Filter Input, Formula Bar, Icon Picker, Interest Picker, Interview Scorecard, Light Control, Lock Control, Parcel Size, Password Maker, Paste Table, Priority Matrix, Proof of Delivery, Props Panel, Quick Entry, Radius Picker, Redactor, Rich Text Toolbar, Rollout Control, RSVP Card, Score Sheet, Screen Keyboard, Set Logger, Slug Field, Text Checker, Thermostat, Time Clock
 - **Dates and times:** Availability Editor, Availability Grid, Clock, Cycle Calendar, Date Parts Field, Elapsed Time, Event Calendar Resources, Event Details, Schedule Menu
-- **Data display:** Achievement List, Air Quality, Audience Questions, Budget List, Business Letter, Calc Sheet, Call Board, Candidate Card, Column Summary, Conflict Resolver, Consent List, Cooking Steps, Custom Icon, Data Grid Clipboard, Data Table Column Menu, Data Table Edit, Data Table Reorder, Departure Board, Deployment Card, Error Group, Experience Timeline, Habit Grid, Holdings, Icon Corner, Idea Matrix, Lab Results, Layer List, League Table, Link Preview, Log Viewer, Medication Plan, Meeting Agenda, Mind Map, Money Illustrations, Name Badge, Objective Tree, Org Chart, Permission Illustrations, Permission List, Pick List, Pipeline View, Queue Ticket, Recurring Payments, Response Viewer, Roadmap, Route Options, Route Steps, Savings Goal, Seating Plan, Share Preview, Shift Card, Shopping List, Stock Level, Stop List, Swimlane Board, Terminal, Thread Summary, Transit Line, Tree Table, Trip Itinerary, Virtual Table, Work Illustrations, Workload Grid
+- **Data display:** Achievement List, Air Quality, Audience Questions, Budget List, Business Letter, Calc Sheet, Call Board, Candidate Card, Column Summary, Conflict Resolver, Consent List, Cooking Steps, Custom Icon, Data Grid Clipboard, Data Table Column Menu, Data Table Edit, Data Table Reorder, Departure Board, Deployment Card, Error Group, Experience Timeline, Habit Grid, Holdings, Icon Corner, Idea Matrix, Lab Results, Layer List, League Table, Log Viewer, Medication Plan, Meeting Agenda, Mind Map, Money Illustrations, Name Badge, Objective Tree, Org Chart, Permission Illustrations, Permission List, Pick List, Pipeline View, Queue Ticket, Recurring Payments, Response Viewer, Roadmap, Route Options, Route Steps, Savings Goal, Seating Plan, Share Preview, Shift Card, Shopping List, Stock Level, Stop List, Swimlane Board, Terminal, Thread Summary, Transit Line, Tree Table, Trip Itinerary, Virtual Table, Work Illustrations, Workload Grid
 - **Media:** Area Editor, Audio Visualizer, Call Bar, Camera Tile, Document Viewer Panels, Email Viewer, Episode List, Focal Point Picker, Image Hotspots, Image Regions, Live Captions, Map Layers, Marker Cluster, Output Picker, Photo Field, Sign Video, Sleep Timer, Video Dialog, Voice Message
 - **Navigation:** Column Browser, Environment Switch, Follow Bar, Learning Path, Letter Index, Navbar Search, Scroll Marks
 - **Layout:** Colour Vision Preview, Margin Comments, Paged Document, Whiteboard Links, Whiteboard Shapes

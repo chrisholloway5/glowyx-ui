@@ -137,7 +137,7 @@ function Words({
   children,
 }: {
   lines: number;
-  className?: string;
+  className?: string | undefined;
   children: ReactNode;
 }) {
   return (

@@ -26,12 +26,6 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: ["file tree"],
-    note: "There’s no file tree yet. A Tree View shows folders and files too: treeFromPaths makes its nodes.",
-    href: "/docs/components/tree-view/",
-    title: "Tree View",
-  },
-  {
     names: [
       "login",
       "login form",

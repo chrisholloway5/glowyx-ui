@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 633,
+    "components": 635,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
-    "variables": 663,
+    "variables": 665,
     "hooks": 104,
     "themes": 1,
     "kits": 0
@@ -64,11 +64,13 @@
       "error-illustrations": "Error Illustrations | Pictures for pages not found, broken, offline, closed or forbidden.",
       "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
       "kanban": "Kanban | A board of columns with cards that move from one to the next.",
+      "link-preview": "Link Preview | Shows what a web address leads to: site, title, a line of text and a picture.",
       "person-parts": "Person Parts | A colleague's picture, name, role and links, for team pages of every shape.",
       "question-list": "Question List | Questions that open to their answers, with an address for each one.",
       "quote-parts": "Quote Parts | A customer's words with who said them, where and when, and a mark on sample text.",
       "sortable-tree": "Sortable Tree | A nested list people arrange by dragging, from a menu or with the keyboard.",
       "swipe-actions": "Swipe Actions | Actions behind a row that a swipe brings out, and the same ones in a menu.",
+      "tree-view": "Tree View | Things inside things: folders, categories, places, with choosing and ticking.",
       "vote": "Vote | Votes up, or up and down, with their sum, for ideas, answers and comments."
     },
     "media": {

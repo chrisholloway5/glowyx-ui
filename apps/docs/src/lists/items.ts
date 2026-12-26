@@ -1102,6 +1102,8 @@ import linkItem from "../content/items/link.ts";
 import linkClickItem from "../content/items/link-click.ts";
 import linkGuardItem from "../content/items/link-guard.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
+import linkPreviewItem from "../content/items/link-preview.ts";
+import linkPreviewAddressItem from "../content/items/link-preview-address.ts";
 import liquidGaugeItem from "../content/items/liquid-gauge.ts";
 import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
@@ -1583,6 +1585,8 @@ import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
 import treeSelectItem from "../content/items/tree-select.ts";
 import treeSelectOptionsItem from "../content/items/tree-select-options.ts";
+import treeViewItem from "../content/items/tree-view.ts";
+import treeViewSearchItem from "../content/items/tree-view-search.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
@@ -1938,6 +1942,7 @@ export const items = listOf(
   itemListItem,
   kanbanItem,
   kbdItem,
+  linkPreviewItem,
   meterItem,
   personPartsItem,
   pollItem,
@@ -1956,6 +1961,7 @@ export const items = listOf(
   tableItem,
   tagItem,
   timelineItem,
+  treeViewItem,
   virtualListItem,
   voteItem,
   audioPlayerItem,
@@ -3340,6 +3346,7 @@ export const items = listOf(
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
   linkClickItem,
+  linkPreviewAddressItem,
   liveChartMathItem,
   looseDateItem,
   mapFrameItem,
@@ -3509,6 +3516,7 @@ export const items = listOf(
   treeDataItem,
   treeLayoutItem,
   treeSelectOptionsItem,
+  treeViewSearchItem,
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
