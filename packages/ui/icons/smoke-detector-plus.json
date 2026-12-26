@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-plus",
+  "title": "Smoke detector with plus",
+  "category": "security",
+  "tags": [
+    "add smoke alarm",
+    "new smoke alarm",
+    "create smoke alarm",
+    "extra smoke alarm",
+    "add fire alarm",
+    "new fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-plus" }]
+}

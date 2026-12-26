@@ -1,0 +1,14 @@
+{
+  "id": "smoke-detector-zap",
+  "title": "Smoke detector with bolt",
+  "category": "security",
+  "tags": [
+    "fast smoke alarm",
+    "instant smoke alarm",
+    "smoke alarm power",
+    "smoke alarm automation",
+    "fast fire alarm",
+    "instant fire alarm"
+  ],
+  "shapes": [{ "part": "smoke-detector-beside" }, { "part": "badge-bolt" }]
+}
