@@ -878,14 +878,18 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
   const onKeyDown = (event: KeyboardEvent) => {
     // The page's own shortcuts, and a dialog around it that Escape closes, are not meant.
     event.stopPropagation();
-    if (event.ctrlKey && event.altKey && event.key === "Escape") {
+    // Some Linux desktops keep the one with Alt for themselves, and Windows the one with Shift.
+    if (event.ctrlKey && (event.altKey || event.shiftKey) && event.key === "Escape") {
       event.preventDefault();
       release();
       (button.current ?? root.current)?.focus();
       return;
     }
-    // These come as text.
-    if (event.nativeEvent.isComposing || unknownKeys.has(event.key)) return;
+    // Windows says Ctrl first, which would stay down over there while an @ is written.
+    if (event.key === "AltGraph") return release();
+    // These come as text. Safari marks the Enter that ends a word only by 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229 || unknownKeys.has(event.key))
+      return;
     const isPaste =
       (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "v";
     if (isPaste) return;
@@ -933,6 +937,8 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
       onPaste={(event) => {
         event.preventDefault();
         const text = event.clipboardData.getData("text/plain");
+        // The Ctrl or Command of the shortcut isn't meant for the other side.
+        release();
         if (text) send({ type: "text", text });
       }}
       onDrop={(event) => event.preventDefault()}
@@ -944,6 +950,8 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
         event.currentTarget.focus({ preventScroll: true });
       }}
       onPointerDown={(event) => {
+        // A phone's keyboard may still hold the last word, which belongs to the field before.
+        takeText(event.currentTarget);
         onPointer(event);
         // A drag goes on outside of the screen, up to its edge.
         if (event.isPrimary) event.currentTarget.setPointerCapture?.(event.pointerId);

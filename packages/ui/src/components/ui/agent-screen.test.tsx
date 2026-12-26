@@ -321,6 +321,49 @@ describe("AgentScreen", () => {
     expect(document.body.textContent).not.toMatch(/hunter2|correct horse/);
   });
 
+  it("lets go of what is held before it passes on what is pasted or written with AltGr", async () => {
+    const sent: AgentScreenInput[] = [];
+    render(<AgentScreen control="person" onInput={(input) => sent.push(input)} />);
+    const input = field();
+    act(() => input.focus());
+    fireEvent.keyDown(input, { key: "Control", code: "ControlLeft", ctrlKey: true });
+    await userEvent.paste("correct horse");
+    fireEvent.keyUp(input, { key: "Control", code: "ControlLeft" });
+    expect(short(sent)).toEqual(["keydown Control", "keyup Control", "text correct horse"]);
+    sent.length = 0;
+    // Windows sends a Control of its own before AltGr.
+    fireEvent.keyDown(input, { key: "Control", code: "ControlLeft", ctrlKey: true });
+    fireEvent.keyDown(input, { key: "AltGraph", code: "AltRight", ctrlKey: true, altKey: true });
+    fireEvent.keyDown(input, { key: "@", code: "KeyQ" });
+    expect(short(sent)).toEqual(["keydown Control", "keyup Control", "keydown @"]);
+  });
+
+  it("sends a word that is still being composed before the press that leaves its field", () => {
+    const sent: AgentScreenInput[] = [];
+    render(<AgentScreen control="person" onInput={(input) => sent.push(input)} />);
+    const input = field();
+    fireEvent.compositionStart(input);
+    fireEvent.input(input, { target: { value: "mira" }, isComposing: true });
+    fireEvent.pointerDown(input, { isPrimary: true, clientX: 0, clientY: 0 });
+    fireEvent.compositionEnd(input);
+    expect(short(sent)).toEqual(["text mira", "pointerdown 0,0"]);
+  });
+
+  it("doesn't send the Enter that ends a composed word, which Safari marks by 229 alone", () => {
+    const sent: AgentScreenInput[] = [];
+    render(<AgentScreen control="person" onInput={(input) => sent.push(input)} />);
+    fireEvent.keyDown(field(), { key: "Enter", code: "Enter", keyCode: 229 });
+    expect(sent).toEqual([]);
+  });
+
+  it("has a second way out, for desktops that keep Ctrl+Alt+Escape for themselves", async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Take over" }));
+    await user.keyboard("{Control>}{Shift>}{Escape}{/Shift}{/Control}");
+    expect(screen.getByRole("button", { name: "Hand back" })).toHaveFocus();
+  });
+
   it("shows an earlier action in place of the live screen, without letting anything out", async () => {
     const onValueChange = vi.fn();
     render(<App actions={actions} onValueChange={onValueChange} />);

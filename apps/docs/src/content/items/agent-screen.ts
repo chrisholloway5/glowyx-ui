@@ -171,7 +171,7 @@ export default {
     {
       id: "input",
       title: "What onInput gets",
-      text: "Places are pixels of the remote screen, whatever size it is drawn at: `pointerdown`, `pointermove`, `pointerup` and `wheel`. Keys come as `keydown` and `keyup` with the browser's `key` and `code`. What has no keys comes as `text`: the clipboard, input methods and most phone keyboards. The browser keeps a few shortcuts for itself, such as the one that closes a tab.",
+      text: "Places are pixels of the remote screen, whatever size it is drawn at: `pointerdown`, `pointermove`, `pointerup` and `wheel`. Keys come as `keydown` and `keyup` with the browser's `key` and `code`. What has no keys comes as `text`: what is pasted, input methods and most phone keyboards. Ctrl+V pastes from the person's own clipboard, not from the one over there. The browser keeps a few shortcuts for itself, such as the one that closes a tab.",
       code: 'function send(input: AgentScreenInput) {\n  if (input.type === "text") return insertText(input.text);\n  if (input.type === "keydown") return pressKey(input.key, input.code);\n  if (input.type === "pointerdown") return pressAt(input.x, input.y);\n}',
     },
     {
@@ -235,8 +235,9 @@ export default {
   keyboard: [
     { keys: "Enter, Space", action: "On Take over, asks for control and then goes to the screen." },
     {
-      keys: "Ctrl + Alt + Escape",
-      action: "Leaves the remote screen for the button that hands control back.",
+      keys: "Ctrl + Alt + Escape, Ctrl + Shift + Escape",
+      action:
+        "Leaves the remote screen for the button that hands control back. Some Linux desktops keep the first for themselves, and Windows the second.",
     },
     {
       keys: "Any other key",
