@@ -25,6 +25,8 @@ export default function AppointmentPickerVariant({
 }: CombinationOf<typeof item>) {
   return (
     <AppointmentPicker
+      // Until the answer has failed, this is all that tells it from the one still on its way.
+      data-fails={state === "error" ? "" : undefined}
       aria-label="Eye test"
       className={layout === "columns" ? "w-144 max-w-full" : "w-80 max-w-full"}
       layout={layout}
