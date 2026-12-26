@@ -45,7 +45,7 @@ export function Header() {
       code: '{ id: "2.8", note: "Security fixes until March 2027", isOld: true, folder: "/docs/2", pages: ["start", "install"] }',
     },
     {
-      text: "`isOld` puts a sign on the version, and a line in the second row that leads to the same page of the newest. Both stay in sight, for people who come from a search into the middle of a page.",
+      text: "`isOld` puts a sign on the version, and a line in the second row that leads to the same page of the newest. Both stay in sight, for people who come from a search into the middle of a page. A preview of the next version stands after the one that people should read, or old pages would lead to it.",
     },
     {
       text: "The search looks through `index` of the version. Give it the address of a file, which is then fetched when somebody searches: a list of `title`, `href` and, if you like, `trail`, `heading` and `text`.",

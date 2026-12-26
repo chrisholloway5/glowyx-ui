@@ -16,13 +16,14 @@ function Keys() {
   return (
     <span
       aria-hidden="true"
-      dir="ltr"
       // Where there is only a finger there are no keys to press.
       className="ms-auto grid shrink-0 justify-items-end ps-2 not-any-pointer-fine:hidden"
     >
       {(["other", "apple"] as const).map((system) => (
         <span
           key={system}
+          // Ctrl stands before K in every language.
+          dir="ltr"
           className={cn(
             "flex gap-1 [grid-area:1/1]",
             (system === "apple") !== isMac && "invisible",

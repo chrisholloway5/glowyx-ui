@@ -59,7 +59,7 @@ describe("the version", () => {
     // Gone from the newest: its first page.
     const gone = [versions[0], { ...old, pages: ["start", "gone"] }] as data.DocsVersion[];
     rerender(<SiteHeaderDocs versions={gone} path="/docs/2/gone" />);
-    expect(out().textContent).toBe("Go to 3.2");
+    expect(out().textContent).toBe("Go to 3.2, where this page is gone");
     expect(out().getAttribute("href")).toBe("/docs/start");
     rerender(<SiteHeaderDocs path="/docs/write-together" />);
     expect(screen.queryByText(/This page in|Go to/)).toBeNull();
@@ -117,6 +117,16 @@ describe("the search", () => {
     await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     fireEvent.keyDown(document.body, { key: "k", ctrlKey: true });
     expect(await screen.findByRole("dialog", { name: labels.search })).toBeDefined();
+  });
+
+  it("adds the words to an address of results that asks for something already", async () => {
+    installObserverMocks();
+    render(<SiteHeaderDocs path="/docs/start" results="/search?in=docs" />);
+    fireEvent.click(screen.getByRole("button", { name: labels.search }));
+    const field = await screen.findByRole("combobox", { name: labels.search });
+    fireEvent.change(field, { target: { value: "together" } });
+    const all = await screen.findByRole("link", { name: "All results for “together”" });
+    expect(all.getAttribute("href")).toBe("/search?in=docs&q=together");
   });
 
   it("fetches the file of a version once somebody searches, and tries again", async () => {

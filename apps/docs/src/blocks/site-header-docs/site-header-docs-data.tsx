@@ -30,7 +30,7 @@ export interface DocsVersion {
   id: string;
   /** What becomes of it, in a few words. */
   note?: string;
-  /** Whether people should better read another one. The header then leads to the first. */
+  /** Whether people should better read another one. The header then leads to the first that isn't old. */
   isOld?: boolean;
   /** Where its pages lie: "/docs", "/docs/2". */
   folder: string;
@@ -53,7 +53,7 @@ export const labels = {
   lacksPage: "Without this page, so it opens at the start",
   /** Leads out of an old version: to the same page, or to the first one where that is gone. */
   samePage: (id: string) => `This page in ${id}`,
-  goTo: (id: string) => `Go to ${id}`,
+  goTo: (id: string) => `Go to ${id}, where this page is gone`,
   /** The button that opens the sheet on a phone, and the one that closes it. */
   menu: "Menu",
   close: "Close",

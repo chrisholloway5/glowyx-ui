@@ -133,7 +133,7 @@ export function DocsPalette({ open, onOpenChange, index, results, labels }: Docs
         {results && words && (
           <CommandFooter>
             <Link
-              href={`${results}?q=${encodeURIComponent(words)}`}
+              href={`${results}${results.includes("?") ? "&" : "?"}q=${encodeURIComponent(words)}`}
               standalone
               variant="quiet"
               icon={<ArrowRightIcon className="rtl:-scale-x-100" />}
