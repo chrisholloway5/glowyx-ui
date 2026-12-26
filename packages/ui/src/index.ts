@@ -580,6 +580,11 @@ export {
   type DockProps,
 } from "./components/effects/dock.js";
 export {
+  EnterExit,
+  type EnterExitOwnProps,
+  type EnterExitProps,
+} from "./components/effects/enter-exit.js";
+export {
   ExpandingCard,
   ExpandingCardClose,
   type ExpandingCardCloseOwnProps,
@@ -787,6 +792,11 @@ export {
   type ShimmerTextProps,
 } from "./components/effects/shimmer-text.js";
 export {
+  ShineSweep,
+  type ShineSweepOwnProps,
+  type ShineSweepProps,
+} from "./components/effects/shine-sweep.js";
+export {
   SidewaysScroll,
   SidewaysScrollItem,
   type SidewaysScrollItemOwnProps,
@@ -851,6 +861,11 @@ export {
   type WaveTextProps,
 } from "./components/effects/wave-text.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
+export {
+  WeightText,
+  type WeightTextOwnProps,
+  type WeightTextProps,
+} from "./components/effects/weight-text.js";
 export {
   type AnimatedActionIconProps,
   AnimatedCheckIcon,

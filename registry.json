@@ -5175,6 +5175,18 @@
       ]
     },
     {
+      "name": "weight-text",
+      "type": "registry:ui",
+      "title": "Weight Text",
+      "description": "Letters of a variable font that grow bolder and lighter without moving the line.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/weight-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora",
       "type": "registry:ui",
       "title": "Aurora",
@@ -5362,6 +5374,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "enter-exit",
+      "type": "registry:ui",
+      "title": "Enter and Exit",
+      "description": "Lets something come in softly, and leave softly before it is taken out of the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/enter-exit.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5590,6 +5614,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/scroll-story.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shine-sweep",
+      "type": "registry:ui",
+      "title": "Shine Sweep",
+      "description": "One band of light that passes over a button, a badge, a card or a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/shine-sweep.tsx",
           "type": "registry:ui"
         }
       ]
