@@ -43,6 +43,14 @@ it("every cache is found again: one key, one list of folders", () => {
   for (const [key, paths] of kept) expect([...paths], key).toHaveLength(1);
 });
 
+// Whoever is first to keep a key keeps it for good, so it has to be the job that needs all that is in it.
+it("ci.yml lets nobody keep the fonts but the docs site, which shows them all", () => {
+  const isKeeping = (step: string) =>
+    /uses: actions\/cache(?:\/save)?@/.test(step) && step.includes("key: glowyx-fonts-");
+  const jobs = [...jobsOf("ci.yml")].filter(([, job]) => stepsOf(job).some(isKeeping));
+  expect(jobs.map(([id]) => id)).toEqual(["docs"]);
+});
+
 describe("the docs site's address", () => {
   // docs.yml runs after a merge, so ci.yml has to try the same build before one.
   it.each(["docs.yml", "ci.yml"])("is the package's homepage in %s", (name) => {
