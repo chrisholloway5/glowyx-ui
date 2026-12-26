@@ -378,14 +378,18 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
       "div",
       "order-card-header",
       cn(
-        "flex min-w-0 items-start justify-between gap-4",
+        // With large text on a small phone the total goes below.
+        "flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-1",
         isRow && "@min-[30rem]:flex-1 @min-[30rem]:basis-48 @min-[30rem]:items-center",
       ),
       {
         ...props,
         children: (
           <>
-            <div data-slot="order-card-main" className="flex min-w-0 flex-col gap-1">
+            <div
+              data-slot="order-card-main"
+              className="flex min-w-0 flex-1 basis-32 flex-col gap-1"
+            >
               {children}
               <p
                 data-slot="order-card-meta"
@@ -423,7 +427,10 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                 locale={locale}
                 free={false}
                 size="sm"
-                className={cn("shrink-0 font-semibold", isSmall ? "leading-5" : "leading-6")}
+                className={cn(
+                  "max-w-full shrink-0 font-semibold",
+                  isSmall ? "leading-5" : "leading-6",
+                )}
               />
             )}
           </>
