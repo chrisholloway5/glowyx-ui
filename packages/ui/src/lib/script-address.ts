@@ -28,13 +28,9 @@ export const linkTo = (
 ): { href?: string | undefined; role?: "link"; "aria-disabled"?: "true" } =>
   runsScript(href) ? nowhere : { href };
 
-interface LinkLike {
-  href?: unknown;
-  to?: unknown;
-  /** What `href` was called inside a drawing. Browsers still follow it there. */
-  xlinkHref?: unknown;
-  render?: unknown;
-  children?: ReactNode;
+/** A router may call the place `to`. Inside a drawing it was `xlink:href`, and browsers still follow that. */
+interface LinkLike extends Partial<Record<"href" | "to" | "xlinkHref" | "render", unknown>> {
+  children?: ReactNode | undefined;
 }
 
 /**
