@@ -1,0 +1,14 @@
+{
+  "id": "parking-clock",
+  "title": "Parking with clock",
+  "category": "roads",
+  "tags": [
+    "parking lot history",
+    "recent parking lot",
+    "scheduled parking lot",
+    "parking lot time",
+    "car park history",
+    "recent car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-clock" }]
+}

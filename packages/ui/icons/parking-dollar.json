@@ -1,0 +1,14 @@
+{
+  "id": "parking-dollar",
+  "title": "Parking with dollar sign",
+  "category": "roads",
+  "tags": [
+    "parking lot price",
+    "parking lot cost",
+    "paid parking lot",
+    "parking lot payment",
+    "car park price",
+    "car park cost"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-dollar" }]
+}

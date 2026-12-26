@@ -1,0 +1,14 @@
+{
+  "id": "parking-alert",
+  "title": "Parking with alert",
+  "category": "roads",
+  "tags": [
+    "parking lot warning",
+    "parking lot problem",
+    "parking lot error",
+    "check parking lot",
+    "car park warning",
+    "car park problem"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-alert" }]
+}
