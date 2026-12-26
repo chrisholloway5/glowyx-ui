@@ -258,12 +258,15 @@ describe("once it has come", () => {
   it("takes stars for the food and for the way", async () => {
     const onRate = vi.fn(async () => ({ ok: true }) as const);
     track({ status: here, onRate });
+    // The place is there before the words, or a screen reader wouldn't read them.
+    const news = screen.getByRole("alert");
+    expect(news).toBeEmptyDOMElement();
     await user.click(screen.getByRole("button", { name: "Send" }));
-    expect(screen.getByText("Choose a star first.")).toBeVisible();
+    expect(news).toHaveTextContent("Choose a star first.");
     expect(onRate).not.toHaveBeenCalled();
     await user.click(star("The food", "5 stars"));
     await user.click(star("The way here", "1 star"));
-    expect(screen.queryByText("Choose a star first.")).toBeNull();
+    expect(news).toBeEmptyDOMElement();
     await user.click(screen.getByRole("button", { name: "Send" }));
     expect(onRate).toHaveBeenCalledWith({ food: 5, way: 1 }, expect.anything());
     expect(await screen.findByText("Thank you. The kitchen reads it.")).toHaveFocus();

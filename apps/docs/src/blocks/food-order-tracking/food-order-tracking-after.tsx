@@ -69,13 +69,19 @@ export function FoodAfter({ order, onRate, onMissing, level, labels }: FoodAfter
     if (isOpen) first.current?.focus();
   }, [isOpen]);
 
-  const alert = (message: string | null) => (
-    <div role="alert" className="empty:hidden">
-      {message && (
-        <InlineMessage tone="error" toneLabel={null} size="md">
-          {message}
-        </InlineMessage>
-      )}
+  // The place for what went wrong is there from the start, or a screen reader wouldn't read what comes into it.
+  const end = (message: string | null, pending: boolean, words: string) => (
+    <div className="grid min-w-0 grid-cols-1 justify-items-start">
+      <div role="alert" className="min-w-0 not-empty:pb-4">
+        {message && (
+          <InlineMessage tone="error" toneLabel={null} size="md">
+            {message}
+          </InlineMessage>
+        )}
+      </div>
+      <Button type="submit" loading={pending} className={wraps}>
+        {words}
+      </Button>
     </div>
   );
 
@@ -119,10 +125,7 @@ export function FoodAfter({ order, onRate, onMissing, level, labels }: FoodAfter
                 </div>
               ))}
           </div>
-          {alert(hint === "stars" ? labels.noStars : rate.message)}
-          <Button type="submit" loading={rate.pending} className={`${wraps} self-start`}>
-            {labels.send}
-          </Button>
+          {end(hint === "stars" ? labels.noStars : rate.message, rate.pending, labels.send)}
         </Form>
       )}
       {tell.done ? (
@@ -158,10 +161,11 @@ export function FoodAfter({ order, onRate, onMissing, level, labels }: FoodAfter
               </Field>
             ))}
           </Fieldset>
-          {alert(hint === "missing" ? labels.noMissing : tell.message)}
-          <Button type="submit" loading={tell.pending} className={`${wraps} self-start`}>
-            {labels.missingSend}
-          </Button>
+          {end(
+            hint === "missing" ? labels.noMissing : tell.message,
+            tell.pending,
+            labels.missingSend,
+          )}
         </Form>
       ) : (
         <Button
