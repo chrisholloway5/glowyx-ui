@@ -11,6 +11,8 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 | [Releasing](releasing.md) | How a version gets from `main` to npm |
 | [Getting Glowyx UI seen](visibility-plan.md) | Where the library is listed, and where it could be |
 
+[`.bestpractices.json`](../.bestpractices.json) has our answers to the questions of the [OpenSSF Best Practices badge](https://www.bestpractices.dev/en/criteria). The badge's site takes them over the first time that the maintainer opens its form. After that, an answer that is no longer true has to be put right in both places.
+
 ## Records
 
 The library was designed and planned in these documents on 22 and 23 December 2026. The plans are finished. The documents stay as they were written, because they give the reasons for many decisions, so numbers, names and addresses in them can be out of date. The wiki says how things are today: [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap), [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) and [Design principles](https://github.com/chrisholloway5/glowyx-ui/wiki/Design-Principles).
