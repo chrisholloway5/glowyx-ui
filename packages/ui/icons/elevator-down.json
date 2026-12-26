@@ -1,0 +1,18 @@
+{
+  "id": "elevator-down",
+  "title": "Elevator with arrow down",
+  "category": "buildings",
+  "tags": [
+    "download lift",
+    "lift down",
+    "save lift",
+    "lower lift",
+    "download elevator",
+    "elevator down"
+  ],
+  "shapes": [
+    { "part": "elevator-doors" },
+    { "role": "line", "line": [19.5, 6.75, 19.5, 17.25] },
+    { "role": "line", "points": [[17.25, 15], [19.5, 17.25], [21.75, 15]] }
+  ]
+}

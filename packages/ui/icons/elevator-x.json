@@ -1,0 +1,14 @@
+{
+  "id": "elevator-x",
+  "title": "Elevator with cross",
+  "category": "buildings",
+  "tags": [
+    "delete lift",
+    "cancel lift",
+    "lift failed",
+    "close lift",
+    "delete elevator",
+    "cancel elevator"
+  ],
+  "shapes": [{ "part": "elevator" }, { "part": "badge-cross" }]
+}
