@@ -19,7 +19,10 @@ export interface CssGradient {
   /** Where each of them lies, as a share of the way. */
   at: readonly number[];
   transform: Way;
-  /** How it goes in the pixels of the box: from one point to another, or round one as far as two sides are long. */
+  /**
+   * How it goes in the pixels of the box: from one point to another, round one as far as two sides are
+   * long, or round one from where another lies.
+   */
   from: Spot;
   to: Spot;
 }
@@ -271,7 +274,9 @@ export function gradientOf(css: string, width: number, height: number): CssGradi
     if (angle === undefined || !from || !at || Math.min(...at) < 0 || Math.max(...at) > 1)
       return undefined;
     const transform = rounded(turning(angle, from, box));
-    return { kind: "angular", repeats, colours, at, transform, from, to: from };
+    const turn = (angle * Math.PI) / 180;
+    const to: Spot = [from[0] + Math.sin(turn), from[1] - Math.cos(turn)];
+    return { kind: "angular", repeats, colours, at, transform, from, to };
   }
   if (kind === "linear") {
     const angle = angleOf(way, width, height);

@@ -21,7 +21,9 @@ const half = (points: readonly Spot[], side: (point: Spot) => number): Spot[] =>
   });
 
 function pathOf(shape: readonly Spot[]): string | undefined {
-  const [start, ...rest] = shape.map(([x, y]) => `${short(x)} ${short(y)}`);
+  const [start, ...rest] = shape
+    .map(([x, y]) => `${short(x)} ${short(y)}`)
+    .filter((point, at, points) => point !== points.at(at - 1));
   // Two corners alone are a line without a width, just at the edge.
   if (new Set([start, ...rest]).size < 3) return undefined;
   return `M ${start} ${rest.map((point) => `L ${point}`).join(" ")} Z`;
@@ -122,6 +124,78 @@ export function tilesOf(
     return [{ colour: before, data: shapes.join(" ") }];
   });
   return found.includes(undefined) ? undefined : (found as Stripes[]);
+}
+
+/** As much of a turn as a sheet takes to smooth an edge between two colours. */
+const EDGE = 1.5 / 360;
+
+/**
+ * Colours round a point that lie in a box again and again, from the corner of the first: a shape for each
+ * stretch of one colour, such as the teeth of a torn edge. Nothing where one turns into the next.
+ */
+export function wedgesOf(
+  { kind, repeats, at, colours, from, to }: CssGradient,
+  [x, y, wide, high]: Rect,
+  [width, height]: Spot,
+): Stripes[] | undefined {
+  if (kind !== "angular" || repeats || wide <= 0 || high <= 0) return undefined;
+  const count = Math.ceil(width / wide + 1) * Math.ceil(height / high + 1);
+  if (count * at.length > MOST) return undefined;
+  const places = [0, ...at, 1];
+  const stretches: { colour: number; begins: number; ends: number }[] = [];
+  for (const [index, ends] of places.slice(1).entries()) {
+    const begins = places[index] ?? 0;
+    const [before, after] = [Math.max(0, index - 1), Math.min(index, colours.length - 1)];
+    if (colours[before] === colours[after]) stretches.push({ colour: before, begins, ends });
+    else if (ends - begins > EDGE) return undefined;
+    else {
+      const middle = (begins + ends) / 2;
+      stretches.push({ colour: before, begins, ends: middle });
+      stretches.push({ colour: after, begins: middle, ends });
+    }
+  }
+  const first = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  /** Whether a point lies further round than a share of the turn. */
+  const past =
+    (share: number, [px, py]: Spot) =>
+    ([ax, ay]: Spot) => {
+      const angle = first + share * 2 * Math.PI;
+      return Math.cos(angle) * (ay - py) - Math.sin(angle) * (ax - px);
+    };
+  const starts = (corner: number, step: number, whole: number) => {
+    const begins = (((corner % step) + step) % step) - step;
+    return Array.from(
+      { length: Math.ceil((whole - begins) / step) },
+      (_, turn) => begins + turn * step,
+    );
+  };
+  const tiles = starts(x, wide, width).flatMap((left) =>
+    starts(y, high, height).map((top) => [left, top] as const),
+  );
+  const shapes = stretches.flatMap(({ colour, begins, ends }) => {
+    if (ends - begins < 1e-6) return [];
+    // Two sides cut out a wedge of half a turn at most.
+    const parts = Math.ceil((ends - begins) / 0.45);
+    const step = (ends - begins) / parts;
+    return tiles.flatMap(([left, top]) => {
+      const middle: Spot = [left + from[0], top + from[1]];
+      const [l, t] = [Math.max(0, left), Math.max(0, top)];
+      const [r, b] = [Math.min(width, left + wide), Math.min(height, top + high)];
+      const corners: Spot[] = [[l, t] as const, [r, t] as const, [r, b] as const, [l, b] as const];
+      return Array.from({ length: parts }, (_, part) => {
+        const isBefore = past(begins + (part + 1) * step, middle);
+        const wedge = half(corners, past(begins + part * step, middle));
+        return { colour, path: pathOf(half(wedge, (point) => -isBefore(point))) };
+      });
+    });
+  });
+  // One shape for each colour, or a hair would be seen where two of one colour meet.
+  const kinds = new Set(shapes.map(({ colour }) => colours.indexOf(colours[colour] ?? "")));
+  return [...kinds].flatMap((colour) => {
+    const own = shapes.filter((shape) => colours[shape.colour] === colours[colour]);
+    const data = own.flatMap(({ path }) => path ?? []).join(" ");
+    return data ? [{ colour, data }] : [];
+  });
 }
 
 /** A pattern as lines in dashes. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gradientOf, type Spot } from "./gradients.ts";
-import { chequersOf, dotsOf, stripesOf, tilesOf } from "./patterns.ts";
+import { chequersOf, dotsOf, stripesOf, tilesOf, wedgesOf } from "./patterns.ts";
 import { boundsOf, moved } from "./shapes.ts";
 
 const stripes = (css: string, width: number, height: number) => {
@@ -76,6 +76,28 @@ describe("a small straight gradient that lies there again and again", () => {
   it("is nothing for shapes when its colours turn into one another, or when there are too many", () => {
     expect(tiles("linear-gradient(red, lime)", [5, 5])).toBeUndefined();
     expect(tiles("linear-gradient(red 1px, lime 1px)", [5, 5], [5, 4000])).toBeUndefined();
+  });
+});
+
+describe("a cone of colours that lies there again and again", () => {
+  const cones = (css: string, size: Spot, box: Spot) => {
+    const gradient = gradientOf(css, ...size);
+    return gradient && wedgesOf(gradient, [0, 0, ...size], box);
+  };
+  it("is a wedge in each tile, cut off at its sides", () => {
+    const teeth =
+      "conic-gradient(from -45deg at 50% 100%, red, lime 0deg, lime 90deg, red 90deg, red)";
+    const found = cones(teeth, [10, 20], [20, 20]);
+    expect(found).toHaveLength(2);
+    expect(found?.find(({ colour }) => colour === 1)?.data).toBe(
+      "M 0 0 L 10 0 L 10 15 L 5 20 L 0 15 Z M 10 0 L 20 0 L 20 15 L 15 20 L 10 15 Z",
+    );
+  });
+  it("may have edges that are smoothed, but no colours that turn into one another", () => {
+    const smooth = (degrees: number) =>
+      `conic-gradient(red, lime ${degrees}deg, lime ${90 - degrees}deg, red 90deg)`;
+    expect(cones(smooth(1), [10, 10], [20, 10])).toHaveLength(2);
+    expect(cones(smooth(10), [10, 10], [20, 10])).toBeUndefined();
   });
 });
 

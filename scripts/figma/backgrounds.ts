@@ -12,7 +12,7 @@ import { sameColour } from "./colours.ts";
 import { type CssGradient, gradientOf, type Spot, spotOf } from "./gradients.ts";
 import { lengthOf, wordsOf } from "./lengths.ts";
 import type { Rect } from "./page/read.ts";
-import { chequersOf, dotsOf, stripesOf, tilesOf } from "./patterns.ts";
+import { chequersOf, dotsOf, stripesOf, tilesOf, wedgesOf } from "./patterns.ts";
 import { boundsOf, moved, pathData } from "./shapes.ts";
 
 /** Something that a background shows. */
@@ -139,11 +139,13 @@ export function patchesOf(
   }
   const from: Rect = [x - inside[0], y - inside[1], width, height];
   const room: Spot = [inside[2], inside[3]];
-  if (gradient?.kind === "linear" && /^(?:(?:repeat|round)\b ?)+$/.test(laid.repeat)) {
-    return tilesOf(gradient, from, room)?.flatMap(({ colour, data }) => {
-      const fill = colours[colour];
-      return fill && data ? [{ part: inside, fill, data }] : [];
-    });
+  if (gradient && /^(?:(?:repeat|round)\b ?)+$/.test(laid.repeat)) {
+    const shapes = tilesOf(gradient, from, room) ?? wedgesOf(gradient, from, room);
+    if (shapes || gradient.kind === "linear")
+      return shapes?.flatMap(({ colour, data }) => {
+        const fill = colours[colour];
+        return fill && data ? [{ part: inside, fill, data }] : [];
+      });
   }
   const lines = gradient && !isRound ? dotsOf(gradient, from, room) : chequersOf(css, from, room);
   const paint = lines && colours[lines.colour];
