@@ -110,6 +110,13 @@ export interface ItemVariable {
   default: string;
   /** One sentence: what it changes. */
   description: string;
+  /**
+   * The `data-slot` of what the sentence speaks of, or of each such part. Default: the id, which is the
+   * root of the piece. A thing without a slot of its own is "<slot>><tag>", such as "seat-picker-seat>circle",
+   * and ">div" where nothing around it has one.
+   * A test sets the variable, and each part has to change in what the last word of the name says.
+   */
+  part?: string | Filled<string>;
 }
 
 interface Drawn extends WithPage, WithUsage {

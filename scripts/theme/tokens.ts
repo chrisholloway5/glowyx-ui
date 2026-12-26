@@ -72,6 +72,8 @@ export interface Token {
   edge?: readonly string[];
   utility?: false;
   switch?: true;
+  /** Of a component's own: the `data-slot` of each part that it changes. */
+  parts?: readonly string[];
 }
 
 export interface TokenGroup {
@@ -153,13 +155,16 @@ export function componentGroups(items: readonly Item[]): TokenGroup[] {
   return items.flatMap((item) => {
     const variables = "variables" in item ? (item.variables ?? []) : [];
     if (variables.length === 0) return [];
-    const tokens = variables.map(({ name, type = "size", default: derives, description }) => ({
-      name: name.slice(2),
-      group: item.id,
-      type,
-      description,
-      derives,
-    }));
+    const tokens = variables.map(
+      ({ name, type = "size", default: derives, description, part = item.id }) => ({
+        name: name.slice(2),
+        group: item.id,
+        type,
+        description,
+        derives,
+        parts: [part].flat(),
+      }),
+    );
     const { id, title } = item;
     return [{ id, title, description: `Set by ${title}.`, tokens, utilities: {} }];
   });
