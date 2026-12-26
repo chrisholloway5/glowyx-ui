@@ -24,7 +24,7 @@ export function ApiCode({ title, label, choice, tabs }: ApiCodeProps) {
           variant="line"
           size="sm"
           aria-label={label}
-          className="border-b-0 print:hidden noscript:hidden"
+          className="-mb-px w-auto print:hidden noscript:hidden"
         >
           {names.map((name) => (
             <TabsTrigger key={name} value={name}>
@@ -58,8 +58,11 @@ export function ApiCode({ title, label, choice, tabs }: ApiCodeProps) {
       ))}
     </>
   );
-  const frame =
-    "min-w-0 gap-0 overflow-hidden rounded-(--glowyx-radius-card,--theme(--radius-xl)) border border-border bg-card [--glowyx-code-frame-background:var(--card)] print:break-inside-avoid";
+  const frame = cn(
+    // Dark on a light page too, and ink on paper.
+    "dark min-w-0 gap-0 overflow-hidden rounded-(--glowyx-radius-card,--theme(--radius-xl)) border border-border bg-card text-card-foreground [--glowyx-code-frame-background:var(--card)]",
+    "print:break-inside-avoid print:border-[#aaa] print:bg-transparent print:[&_*]:border-[#aaa]! print:[&_*]:text-black!",
+  );
   return choice ? (
     <TabsSync syncKey={choice} values={names} className={frame}>
       {content}

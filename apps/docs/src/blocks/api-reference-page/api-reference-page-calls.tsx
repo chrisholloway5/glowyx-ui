@@ -36,7 +36,7 @@ export interface ApiCallsProps {
   title: string;
   /** Where the link that skips the list leads. */
   skipTo: string;
-  labels: { calls: string; skipCalls: string; close: string };
+  labels: { calls: string; skipCalls: string; close: string; isGone: string };
 }
 
 /** Up to here all calls are in sight, and more than these fold up by resource. */
@@ -46,10 +46,12 @@ function List({
   groups,
   active,
   label,
+  gone,
   onChoose,
 }: Pick<ApiCallsProps, "groups"> & {
   active: string | null;
   label: string;
+  gone: string;
   onChoose?: () => void;
 }) {
   const folds = groups.reduce((sum, { entries }) => sum + entries.length, 0) > MOST_OPEN;
@@ -91,7 +93,11 @@ function List({
                 >
                   {name}
                 </span>
-                {method && <ApiMethodSign method={method} size="sm" />}
+                {isGone ? (
+                  <span className="shrink-0 text-xs/5">{gone}</span>
+                ) : (
+                  method && <ApiMethodSign method={method} size="sm" />
+                )}
               </NavListLink>
             </NavListItem>
           ))}
@@ -134,7 +140,7 @@ export function ApiCalls({ groups, title, skipTo, labels }: ApiCallsProps) {
         >
           {labels.skipCalls}
         </a>
-        <List groups={groups} active={active} label={labels.calls} />
+        <List groups={groups} active={active} label={labels.calls} gone={labels.isGone} />
       </div>
       <div
         ref={inset}
@@ -170,6 +176,7 @@ export function ApiCalls({ groups, title, skipTo, labels }: ApiCallsProps) {
                 groups={groups}
                 active={active}
                 label={labels.calls}
+                gone={labels.isGone}
                 // After the browser has set off.
                 onChoose={() => setTimeout(() => setIsShown(false))}
               />

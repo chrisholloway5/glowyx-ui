@@ -59,6 +59,9 @@ export interface ApiReferencePageProps extends Omit<ContainerProps, "title" | "c
   labels?: Partial<typeof ourLabels>;
 }
 
+/** An address stops a little below the header. The heading's own margin would count that a second time. */
+const landing = "[&>:is(h1,h2,h3,h4,h5,h6)]:scroll-mt-5!";
+
 type Level = 1 | 2 | 3 | 4 | 5 | 6;
 
 /** Every call of an interface: what goes in and what comes back, with the code beside it. */
@@ -127,7 +130,12 @@ export function ApiReferencePage({
           groups={groups}
           title={title}
           skipTo={`#${mainId}`}
-          labels={{ calls: labels.calls, skipCalls: labels.skipCalls, close: labels.close }}
+          labels={{
+            calls: labels.calls,
+            skipCalls: labels.skipCalls,
+            close: labels.close,
+            isGone: labels.isGone,
+          }}
         />
       )}
       <Main id={mainId} className="block min-w-0 pt-8 pb-12 [container:api/inline-size] xl:pt-10">
@@ -176,6 +184,7 @@ export function ApiReferencePage({
               level={levelOf(1)}
               size="title-lg"
               id={resource.id}
+              className={landing}
               copyLabel={labels.copyLink}
               copiedLabel={labels.copied}
               errorLabel={labels.notCopied}
@@ -234,6 +243,7 @@ function Call({ call, base, credential, languages, labels, level, partLevel }: C
           level={level}
           size="title-md"
           id={id}
+          className={landing}
           copyLabel={labels.copyLink}
           copiedLabel={labels.copied}
           errorLabel={labels.notCopied}

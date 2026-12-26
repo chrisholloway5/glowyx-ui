@@ -4,8 +4,10 @@ import { cn } from "cn";
 const tones: Record<string, string> = {
   GET: "text-info",
   POST: "text-success",
-  PUT: "text-warning",
-  PATCH: "text-warning",
+  // Amber alone is too pale to read on white.
+  PUT: "text-[color-mix(in_oklab,var(--warning)_calc(45%+var(--glow-dark,0)*55%),var(--foreground))]",
+  PATCH:
+    "text-[color-mix(in_oklab,var(--warning)_calc(45%+var(--glow-dark,0)*55%),var(--foreground))]",
   DELETE: "text-destructive",
 };
 

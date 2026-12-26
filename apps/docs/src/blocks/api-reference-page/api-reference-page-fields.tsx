@@ -47,7 +47,7 @@ export function ApiFields({ fields, at, labels }: ApiFieldsProps) {
           <li
             key={name}
             id={id}
-            className="min-w-0 border-border border-t py-3 first:border-t-0 target:shadow-[inset_2px_0_var(--primary)] target:[&>p:first-child]:ps-3"
+            className="min-w-0 border-border border-t py-3 first:border-t-0 target:ps-3 target:shadow-[inset_2px_0_var(--primary)] rtl:target:shadow-[inset_-2px_0_var(--primary)] forced-colors:target:border-s-2"
           >
             <p className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <a
@@ -61,7 +61,7 @@ export function ApiFields({ fields, at, labels }: ApiFieldsProps) {
               </a>
               <span className="text-muted-foreground text-xs">{type}</span>
               {isRequired && <span className="font-medium text-xs">{labels.required}</span>}
-              {deprecated && <Badge variant="warning">{labels.deprecated}</Badge>}
+              {deprecated && <Badge variant="outline">{labels.deprecated}</Badge>}
             </p>
             {text && (
               <p className="mt-1 text-pretty text-sm/6 wrap-break-word">

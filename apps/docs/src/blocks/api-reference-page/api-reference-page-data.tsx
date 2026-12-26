@@ -539,7 +539,8 @@ export const labels = {
   values: "One of",
   deprecated: "Deprecated",
   instead: "Use",
-  gone: (since: string) => `This call is gone since version ${since}.`,
+  gone: (since: string) => `Gone since version ${since}.`,
+  /** The same in the list of calls, in place of the method. */
   isGone: "Gone",
   /** Unfolds what is in a field. */
   fieldsOf: (count: number, name: string) =>
