@@ -58,6 +58,8 @@ for (const dir of ["ltr", "rtl"] as const) {
       // A bleed goes to the edge at every width, a panel on a phone only.
       expect(await start("#bleed"), `the bleed at ${width}`).toBe(0);
       expect(await start("#panel"), `the panel at ${width}`).toBe(width < 672 ? 0 : logo);
+      // What stands in the panel keeps to the line all the same.
+      if (width < 672) await expect(page.locator("#panel")).toHaveCSS("padding-left", `${logo}px`);
       if (width >= 1024) {
         const media = await box(page, "#hero-media");
         expect(Math.round(dir === "ltr" ? media.right : width - media.x)).toBe(width);

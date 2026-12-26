@@ -382,8 +382,9 @@ export const SectionPanel = forwardRef<HTMLElement, SectionPanelProps>(function 
       "relative isolate min-w-0 overflow-clip rounded-(--glowyx-section-parts-panel-radius,calc(var(--radius)*1.75)) forced-colors:border",
       panelTones[tone],
       panelSizes[size],
+      // What is in it begins on the same line as what stands above and below it.
       bleed &&
-        "@max-2xl/section:mx-[calc(-1*var(--glowyx-container-reach,0px))] @max-2xl/section:rounded-none @max-2xl/section:border-x-0",
+        "@max-2xl/section:px-[max(1rem,var(--glowyx-container-reach,0px))] @max-2xl/section:mx-[calc(-1*var(--glowyx-container-reach,0px))] @max-2xl/section:rounded-none @max-2xl/section:border-x-0",
     ),
     props,
     ref,
