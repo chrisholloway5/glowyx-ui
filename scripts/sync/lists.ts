@@ -24,7 +24,17 @@ import { fill, pageParts } from "./front-pages.ts";
 import { barrel, packageExports, serverSafeList } from "./package-lists.ts";
 import { Problems, problemsOf } from "./problems.ts";
 import { registryItems } from "./registry-items.ts";
-import { READY, ROADMAP, readyList, roadmapParts, WIKI_ROADMAP, wikiRoadmap } from "./roadmap.ts";
+import {
+  isRoadmapPage,
+  READY,
+  ROADMAP,
+  readyList,
+  roadmapFiles,
+  roadmapPages,
+  roadmapParts,
+  WIKI_ROADMAP,
+  wikiRoadmap,
+} from "./roadmap.ts";
 
 const FIRST_LINE = "// Written by `npm run sync` from the pieces' own files. Don't edit it.";
 
@@ -62,6 +72,7 @@ export const written = [
   ROADMAP,
   WIKI_ROADMAP,
   READY,
+  ...roadmapFiles(),
 ];
 
 /** The text of a JSON file with another value for a key, in its place. */
@@ -86,7 +97,7 @@ const keys: Readonly<Record<string, string>> = { [MANIFEST]: "exports", [REGISTR
 export function byHand(path: string, text: string): string {
   if (!written.includes(path)) return text;
   if (Object.hasOwn(whole, path) || Object.hasOwn(sheets, path)) return "";
-  if (path === WIKI_ROADMAP || path === READY) return "";
+  if (path === WIKI_ROADMAP || path === READY || isRoadmapPage(path)) return "";
   const key = keys[path];
   if (key === undefined) {
     return text.replace(/(<!-- *sync:(.*?) *-->)[\s\S]*?(<!-- *\/sync:\2 *-->)/g, "$1$3");
@@ -128,7 +139,7 @@ export async function lists(root = repo): Promise<Lists> {
     return [path, page.text] as const;
   });
   const roadmap = pages.find(([path]) => path === ROADMAP)?.[1] ?? "";
-  pages.push([WIKI_ROADMAP, wikiRoadmap(roadmap)]);
+  pages.push([WIKI_ROADMAP, wikiRoadmap(roadmap)], ...Object.entries(roadmapPages(library)));
   if (problems.length > 0) throw new Problems(problems.join("\n"));
 
   const code = [
