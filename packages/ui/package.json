@@ -973,6 +973,10 @@
       "types": "./dist/components/ui/help-panel.d.ts",
       "default": "./dist/components/ui/help-panel.js"
     },
+    "./hero-parts": {
+      "types": "./dist/components/ui/hero-parts.d.ts",
+      "default": "./dist/components/ui/hero-parts.js"
+    },
     "./hierarchy-data": {
       "types": "./dist/lib/hierarchy-data.d.ts",
       "default": "./dist/lib/hierarchy-data.js"
@@ -1437,6 +1441,10 @@
       "types": "./dist/lib/path-pulse.d.ts",
       "default": "./dist/lib/path-pulse.js"
     },
+    "./pause-motion": {
+      "types": "./dist/components/effects/pause-motion.d.ts",
+      "default": "./dist/components/effects/pause-motion.js"
+    },
     "./pay-button": {
       "types": "./dist/components/ui/pay-button.d.ts",
       "default": "./dist/components/ui/pay-button.js"
@@ -1484,6 +1492,10 @@
     "./pie-chart": {
       "types": "./dist/components/charts/pie-chart.d.ts",
       "default": "./dist/components/charts/pie-chart.js"
+    },
+    "./plan-parts": {
+      "types": "./dist/components/ui/plan-parts.d.ts",
+      "default": "./dist/components/ui/plan-parts.js"
     },
     "./play-pause-icon": {
       "types": "./dist/components/icons/play-pause-icon.d.ts",
@@ -1757,6 +1769,22 @@
       "types": "./dist/lib/safe-url.d.ts",
       "default": "./dist/lib/safe-url.js"
     },
+    "./sample-logo": {
+      "types": "./dist/components/ui/sample-logo.d.ts",
+      "default": "./dist/components/ui/sample-logo.js"
+    },
+    "./sample-people": {
+      "types": "./dist/components/ui/sample-people.d.ts",
+      "default": "./dist/components/ui/sample-people.js"
+    },
+    "./sample-pictures": {
+      "types": "./dist/components/ui/sample-pictures.d.ts",
+      "default": "./dist/components/ui/sample-pictures.js"
+    },
+    "./sample-scenes": {
+      "types": "./dist/components/ui/sample-scenes.d.ts",
+      "default": "./dist/components/ui/sample-scenes.js"
+    },
     "./save-bar": {
       "types": "./dist/components/ui/save-bar.d.ts",
       "default": "./dist/components/ui/save-bar.js"
@@ -1828,6 +1856,10 @@
     "./seat-picker": {
       "types": "./dist/components/ui/seat-picker.d.ts",
       "default": "./dist/components/ui/seat-picker.js"
+    },
+    "./section-parts": {
+      "types": "./dist/components/ui/section-parts.d.ts",
+      "default": "./dist/components/ui/section-parts.js"
     },
     "./seeded-art": {
       "types": "./dist/components/effects/seeded-art.d.ts",

@@ -651,6 +651,7 @@ import partitionLayoutItem from "../content/items/partition-layout.ts";
 import passkeyJsonItem from "../content/items/passkey-json.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
+import pauseMotionItem from "../content/items/pause-motion.ts";
 import payButtonItem from "../content/items/pay-button.ts";
 import paymentCardItem from "../content/items/payment-card.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
@@ -788,6 +789,7 @@ import searchHighlightItem from "../content/items/search-highlight.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
 import seatPickerItem from "../content/items/seat-picker.ts";
 import seatPlanItem from "../content/items/seat-plan.ts";
+import sectionPartsItem from "../content/items/section-parts.ts";
 import seededArtItem from "../content/items/seeded-art.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
@@ -1327,6 +1329,7 @@ export const items = listOf(
   scrollAreaItem,
   scrollFadeItem,
   scrollRowItem,
+  sectionPartsItem,
   separatorItem,
   splitLayoutItem,
   stackItem,
@@ -1471,6 +1474,7 @@ export const items = listOf(
   beamsItem,
   gridPatternItem,
   particlesItem,
+  pauseMotionItem,
   seededArtItem,
   wavesItem,
   animatedListItem,

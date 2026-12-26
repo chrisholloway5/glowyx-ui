@@ -691,6 +691,13 @@ export {
   type ParticlesProps,
 } from "./components/effects/particles.js";
 export {
+  MotionScope,
+  type MotionScopeProps,
+  PauseMotionButton,
+  type PauseMotionButtonOwnProps,
+  type PauseMotionButtonProps,
+} from "./components/effects/pause-motion.js";
+export {
   PressRipple,
   type PressRippleOwnProps,
   type PressRippleProps,
@@ -2445,6 +2452,27 @@ export {
   useHelpPanel,
 } from "./components/ui/help-panel.js";
 export {
+  Hero,
+  HeroActions,
+  type HeroActionsProps,
+  HeroCopy,
+  type HeroCopyProps,
+  HeroEyebrow,
+  type HeroEyebrowProps,
+  HeroMedia,
+  type HeroMediaOwnProps,
+  type HeroMediaProps,
+  HeroNote,
+  type HeroNoteProps,
+  type HeroOwnProps,
+  type HeroProps,
+  HeroText,
+  type HeroTextProps,
+  HeroTitle,
+  type HeroTitleOwnProps,
+  type HeroTitleProps,
+} from "./components/ui/hero-parts.js";
+export {
   HoverCard,
   HoverCardActions,
   type HoverCardActionsProps,
@@ -3465,6 +3493,25 @@ export {
   type PickupReady,
 } from "./components/ui/pickup-picker.js";
 export {
+  type BillingPeriod,
+  BillingPeriodProvider,
+  type BillingPeriodProviderOwnProps,
+  type BillingPeriodProviderProps,
+  BillingPeriodSwitch,
+  type BillingPeriodSwitchOwnProps,
+  type BillingPeriodSwitchProps,
+  PlanAction,
+  type PlanActionOwnProps,
+  type PlanActionProps,
+  PlanFeatures,
+  type PlanFeaturesOwnProps,
+  type PlanFeaturesProps,
+  PlanPrice,
+  type PlanPriceLabels,
+  type PlanPriceOwnProps,
+  type PlanPriceProps,
+} from "./components/ui/plan-parts.js";
+export {
   Poll,
   type PollChoice,
   PollFooter,
@@ -4027,6 +4074,47 @@ export {
   type ReviewListProps,
 } from "./components/ui/review-card.js";
 export {
+  SampleLogo,
+  type SampleLogoData,
+  type SampleLogoOwnProps,
+  type SampleLogoProps,
+  SampleMark,
+  type SampleMarkOwnProps,
+  type SampleMarkProps,
+  sampleLogos,
+} from "./components/ui/sample-logo.js";
+export {
+  PersonLine,
+  type PersonLineOwnProps,
+  type PersonLineProps,
+  personById,
+  type SamplePerson,
+  samplePeople,
+} from "./components/ui/sample-people.js";
+export {
+  type Picture,
+  SamplePicture,
+  type SamplePictureOwnProps,
+  type SamplePictureProps,
+  type SampleScene,
+} from "./components/ui/sample-pictures.js";
+export {
+  type PhoneSceneProps,
+  SceneBoard,
+  SceneCalendar,
+  SceneChart,
+  SceneChat,
+  SceneChecklist,
+  SceneEditor,
+  SceneFlow,
+  SceneInbox,
+  SceneMap,
+  type SceneOwnProps,
+  SceneProfile,
+  type SceneProps,
+  SceneTable,
+} from "./components/ui/sample-scenes.js";
+export {
   SaveBar,
   SaveBarActions,
   type SaveBarActionsProps,
@@ -4133,6 +4221,30 @@ export {
   type SeatStatus,
   seatBlock,
 } from "./components/ui/seat-picker.js";
+export {
+  Section,
+  SectionActions,
+  type SectionActionsOwnProps,
+  type SectionActionsProps,
+  SectionDescription,
+  type SectionDescriptionProps,
+  SectionEyebrow,
+  type SectionEyebrowProps,
+  SectionHeader,
+  type SectionHeaderOwnProps,
+  type SectionHeaderProps,
+  SectionItemTitle,
+  type SectionItemTitleOwnProps,
+  type SectionItemTitleProps,
+  type SectionOwnProps,
+  SectionPanel,
+  type SectionPanelOwnProps,
+  type SectionPanelProps,
+  type SectionProps,
+  SectionTitle,
+  type SectionTitleOwnProps,
+  type SectionTitleProps,
+} from "./components/ui/section-parts.js";
 export {
   SegmentedControl,
   SegmentedControlItem,

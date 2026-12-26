@@ -2481,6 +2481,18 @@
       ]
     },
     {
+      "name": "section-parts",
+      "type": "registry:ui",
+      "title": "Section Parts",
+      "description": "The width, space, ground and heading that every section of a website shares.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/section-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
@@ -4207,6 +4219,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/particles.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pause-motion",
+      "type": "registry:ui",
+      "title": "Pause Motion",
+      "description": "One button that stops everything moving on the page, and remembers it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/pause-motion.tsx",
           "type": "registry:ui"
         }
       ]

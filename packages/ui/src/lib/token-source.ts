@@ -590,6 +590,8 @@ export const tokenNames = [
   "--glowyx-tabs-line",
   "--glowyx-scroll-area-bar-size",
   "--glowyx-scroll-area-thumb-radius",
+  "--glowyx-section-parts-rhythm",
+  "--glowyx-section-parts-panel-radius",
   "--glowyx-separator-size",
   "--glowyx-separator-color",
   "--glowyx-dialog-radius",

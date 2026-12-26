@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->472 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->474 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -15,12 +15,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
-[Layout](#layout) (17) ·
+[Layout](#layout) (18) ·
 [Overlays](#overlays) (22) ·
 [Feedback](#feedback) (35) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (9) ·
-[Background effects](#background-effects) (6) ·
+[Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (25) ·
 [Animated icons](#animated-icons) (20) ·
 [Chat and AI](#chat-and-ai) (23) ·
@@ -270,6 +270,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Scroll Area](https://glowyx-ui.com/docs/components/scroll-area/) | A scrolling region with a slim scrollbar drawn in the theme. |
 | [Scroll Fade](https://glowyx-ui.com/docs/components/scroll-fade/) | Fades the edge of a scrolling area where there is more to see. |
 | [Scroll Row](https://glowyx-ui.com/docs/components/scroll-row/) | A row that scrolls sideways, with arrows and snapping: cards, filters, pictures. |
+| [Section Parts](https://glowyx-ui.com/docs/components/section-parts/) | The width, space, ground and heading that every section of a website shares. |
 | [Separator](https://glowyx-ui.com/docs/components/separator/) | A thin line between sections, across or down. |
 | [Split Layout](https://glowyx-ui.com/docs/components/split-layout/) | A main part with a narrower one beside it, which goes below when space runs out. |
 | [Stack](https://glowyx-ui.com/docs/components/stack/) | Lines things up in a row or a column, with a gap, padding, alignment and wrapping. |
@@ -439,6 +440,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Beams](https://glowyx-ui.com/docs/components/beams/) | Three beams of light that hang above a section and swing slowly across it. |
 | [Grid Pattern](https://glowyx-ui.com/docs/components/grid-pattern/) | A sheet of dots or lines, lit from behind by a passing light. |
 | [Particles](https://glowyx-ui.com/docs/components/particles/) | Dust in a beam of light: specks glow as the light passes over them, then cool. |
+| [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/) | One button that stops everything moving on the page, and remembers it. |
 | [Seeded Art](https://glowyx-ui.com/docs/components/seeded-art/) | A small picture made from a name, for covers and avatars that have none. |
 | [Waves](https://glowyx-ui.com/docs/components/waves/) | Slow swells of light along the bottom of a section. |
 
