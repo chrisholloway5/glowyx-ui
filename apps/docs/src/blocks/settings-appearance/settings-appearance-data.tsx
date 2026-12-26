@@ -118,7 +118,10 @@ export const labels = {
   error: "Error:",
   /** The page keeps the look, so nothing goes back. */
   notSaved: "It looks like this here, but that wasn’t saved.",
+  /** When your server asks to be left alone for a while. */
+  wait: "It looks like this here, but that wasn’t saved. Wait a while, and save it again.",
   again: "Save again",
+  saved: "Now it is saved.",
   /** What stands there until `onChange` is yours. */
   sample: "This is a sample: only the small window follows, and nothing was saved.",
 };

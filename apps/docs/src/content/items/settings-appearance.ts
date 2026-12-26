@@ -20,8 +20,12 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Give each choice to the ThemeProvider around your app, and the page itself changes at once. `settingsOf`, in the file with the small window, turns the choices into its settings.",
-      code: '"use client";\n\nconst { setMode, setSettings } = useTheme();\n\n<SettingsAppearance\n  appearance={saved}\n  onChange={(next, { isEverywhere }) => {\n    setMode(next.mode);\n    setSettings(settingsOf(next));\n    return isEverywhere ? saveAppearance(next) : undefined;\n  }}\n/>',
+      text: "Give each choice to the ThemeProvider around your app, and the page itself changes at once. `settingsOf` and `lookOf`, in the file with the small window, turn the choices into its settings and back. Read the look from `useTheme` as well: then the section follows a button for light and dark elsewhere on the page, and another tab.",
+      code: '"use client";\n\nconst { mode, settings, setMode, setSettings } = useTheme();\n\n<SettingsAppearance\n  appearance={{ ...saved, ...lookOf(settings), mode: mode ?? saved.mode }}\n  onChange={(next, { isEverywhere, change }) => {\n    setMode(next.mode);\n    setSettings(settingsOf(next));\n    return isEverywhere ? saveAppearance(change) : keepInBrowser(change);\n  }}\n/>',
+    },
+    {
+      text: "Save the `change` and nothing else. It holds what was chosen here and what an earlier answer refused. The rest of the page may be older than what another device has saved meanwhile, and would undo it.",
+      code: '// { brand: "teal" }\nawait db.appearance.update({ where: { userId }, data: change });',
     },
     {
       text: "Put ThemeScript into the head of your page. It sets the stored choice before anything is drawn, so nobody who chose dark sees a white flash.",

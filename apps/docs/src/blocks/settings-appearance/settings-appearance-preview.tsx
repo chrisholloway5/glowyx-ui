@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { Badge, buttonVariants, ThemeScope, useMediaQuery } from "glowyx-ui";
+import { Badge, buttonVariants, ThemeScope, type ThemeSettings, useMediaQuery } from "glowyx-ui";
 import type { Look, preview as ourPreview } from "./settings-appearance-data";
 
 /** What a look is for `useTheme` and for a ThemeScope. What stays as in your theme is left out. */
@@ -13,6 +13,16 @@ export const settingsOf = ({ brand, text, density, hasMoreContrast, hasLessMotio
   // Never more than the device allows: this only takes away.
   motion: hasLessMotion ? ("none" as const) : ("normal" as const),
 });
+
+/** The other way round: the choices that the settings of `useTheme` stand for now. */
+export const lookOf = ({ brand, text, density, contrast, motion }: ThemeSettings) =>
+  ({
+    brand: brand ?? null,
+    text: text ?? "normal",
+    density: density === "compact" || density === "touch" ? density : "normal",
+    hasMoreContrast: contrast === "more",
+    hasLessMotion: motion === "none",
+  }) satisfies Omit<Look, "mode">;
 
 /** A picture of the app that follows each choice, also where the page itself doesn't. */
 export function LookPreview({

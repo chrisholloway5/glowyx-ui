@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { SettingsAppearance } from "./settings-appearance";
 import * as data from "./settings-appearance-data";
-import { settingsOf } from "./settings-appearance-preview";
+import { lookOf, settingsOf } from "./settings-appearance-preview";
 
 const { appearance, brands, labels } = data;
 
@@ -101,14 +101,26 @@ describe("saving", () => {
     await user.click(radio(/^Light/));
     expect(onChange).toHaveBeenLastCalledWith(
       { ...appearance, mode: "light" },
-      { isEverywhere: true },
+      { isEverywhere: true, change: { mode: "light" } },
     );
     await user.click(screen.getByRole("switch", { name: labels.where }));
-    expect(onChange).toHaveBeenLastCalledWith(
-      { ...appearance, mode: "light" },
-      { isEverywhere: false },
-    );
+    // It moves to another place, so all of it is new there.
+    const all = { ...appearance, mode: "light" };
+    expect(onChange).toHaveBeenLastCalledWith(all, { isEverywhere: false, change: all });
     expect(screen.getByText(labels.whereOff)).toBeInTheDocument();
+  });
+
+  it("sends with the next choice what the server hasn't taken yet, and no more once it has", async () => {
+    const onChange = vi.fn().mockResolvedValueOnce({ ok: false }).mockResolvedValue({ ok: true });
+    render(<SettingsAppearance onChange={onChange} />);
+    const user = userEvent.setup();
+    await user.click(radio(/^Dark/));
+    await screen.findByText(labels.notSaved);
+    await user.click(radio("Teal"));
+    expect(onChange.mock.lastCall?.[1].change).toEqual({ mode: "dark", brand: "teal" });
+    await waitFor(() => expect(screen.queryByText(labels.notSaved)).toBeNull());
+    await user.click(radio(labels.texts.large));
+    expect(onChange.mock.lastCall?.[1].change).toEqual({ text: "large" });
   });
 
   it("keeps the look when the server didn't, says so, and tries again", async () => {
@@ -129,8 +141,40 @@ describe("saving", () => {
     await waitFor(() => expect(screen.queryByText(labels.notSaved)).not.toBeInTheDocument());
     expect(onChange).toHaveBeenLastCalledWith(
       { ...appearance, mode: "dark" },
-      { isEverywhere: true },
+      { isEverywhere: true, change: { mode: "dark" } },
     );
+  });
+
+  it("keeps the button there while it saves again, then says that it worked", async () => {
+    let answer = (_: { ok: true }) => {};
+    const onChange = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false })
+      .mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+    render(<SettingsAppearance onChange={onChange} />);
+    const user = userEvent.setup();
+    await user.click(radio(/^Dark/));
+    const again = await screen.findByRole("button", { name: labels.again });
+    await user.click(again);
+    expect(again).toBeInTheDocument();
+    expect(again).toHaveFocus();
+    await user.click(again);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    await act(async () => answer({ ok: true }));
+    expect(await screen.findByText(labels.saved)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: labels.again })).toBeNull();
+    // Not on "Back to how it was at first", where one more Enter would undo it all.
+    expect(screen.getByRole("region", { name: labels.where })).toHaveFocus();
+  });
+
+  it.each([
+    [{ ok: false, message: "The account is closed." }, "The account is closed."],
+    [{ ok: false, errors: { timeZone: "No such zone." } }, "No such zone."],
+    [{ ok: false, retryAfter: 30 }, labels.wait],
+  ])("says why it wasn't kept: %o", async (answer, why) => {
+    render(<SettingsAppearance onChange={vi.fn().mockResolvedValue(answer)} />);
+    await userEvent.setup().click(radio(/^Dark/));
+    expect(await screen.findByText(why)).toBeInTheDocument();
   });
 
   it("goes by the last choice when an earlier answer comes late", async () => {
@@ -153,6 +197,79 @@ describe("saving", () => {
     expect(radio(/^Like the device/)).toBeChecked();
     expect(screen.getByText(labels.wasReset)).toBeInTheDocument();
   });
+
+  it("goes all the way back, also where another tab has changed what this one doesn't know", async () => {
+    const onChange = vi.fn();
+    render(<SettingsAppearance onChange={onChange} />);
+    await userEvent.setup().click(screen.getByRole("button", { name: labels.reset }));
+    expect(onChange.mock.lastCall?.[1].change).toEqual(appearance);
+  });
+});
+
+describe("a change that comes from elsewhere", () => {
+  it("is shown, and what was chosen here of something else stays", async () => {
+    const { rerender } = render(<SettingsAppearance onChange={vi.fn()} />);
+    const user = userEvent.setup();
+    await user.click(radio("Teal"));
+    // The button for light and dark at the top of the page, or another tab.
+    rerender(
+      <SettingsAppearance onChange={vi.fn()} appearance={{ ...appearance, mode: "dark" }} />,
+    );
+    expect(radio(/^Dark/)).toBeChecked();
+    expect(radio("Teal")).toBeChecked();
+  });
+
+  it("isn't taken back by the next choice here", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<SettingsAppearance onChange={onChange} />);
+    const user = userEvent.setup();
+    await user.click(radio(/^Light/));
+    rerender(
+      <SettingsAppearance onChange={onChange} appearance={{ ...appearance, mode: "dark" }} />,
+    );
+    await user.click(radio("Teal"));
+    expect(onChange).toHaveBeenLastCalledWith(
+      { ...appearance, mode: "dark", brand: "teal" },
+      { isEverywhere: true, change: { brand: "teal" } },
+    );
+  });
+
+  it("counts for good: an old choice doesn't come back with old values", async () => {
+    const { rerender } = render(<SettingsAppearance onChange={vi.fn()} />);
+    await userEvent.setup().click(radio(/^Light/));
+    rerender(
+      <SettingsAppearance onChange={vi.fn()} appearance={{ ...appearance, mode: "dark" }} />,
+    );
+    rerender(<SettingsAppearance onChange={vi.fn()} appearance={appearance} />);
+    expect(radio(/^Like the device/)).toBeChecked();
+  });
+
+  it("is only one when it says something else, not when the page draws itself again", async () => {
+    const { rerender } = render(<SettingsAppearance onChange={vi.fn()} />);
+    await userEvent.setup().click(radio(/^Light/));
+    rerender(<SettingsAppearance onChange={vi.fn()} appearance={{ ...appearance }} />);
+    expect(radio(/^Light/)).toBeChecked();
+  });
+
+  it("reads what the theme of the page is now", () => {
+    const chosen = { ...appearance, brand: "teal", text: "large", hasLessMotion: true } as const;
+    expect({ ...appearance, ...lookOf(settingsOf(chosen)) }).toEqual(chosen);
+    expect(lookOf({})).toEqual(lookOf(settingsOf(appearance)));
+  });
+});
+
+it("offers a language that was chosen elsewhere, by its name, and survives one that nobody knows", () => {
+  const { rerender } = render(
+    <SettingsAppearance appearance={{ ...appearance, language: "it-IT" }} />,
+  );
+  expect(screen.getByRole("combobox", { name: labels.language })).toHaveTextContent(/italiano/i);
+  rerender(
+    <SettingsAppearance
+      appearance={{ ...appearance, language: "en_US", timeZone: "Mars/Olympus" }}
+    />,
+  );
+  // As the browser writes it by itself.
+  expect(screen.getByText(/^They look like this: .*2026/)).toBeInTheDocument();
 });
 
 it("writes the example as it was chosen", async () => {

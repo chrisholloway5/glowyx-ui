@@ -10,7 +10,6 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-  type FormResult,
   InlineMessage,
   RadioCard,
   RadioGroup,
@@ -30,7 +29,8 @@ import {
   Switch,
   useMediaQuery,
 } from "glowyx-ui";
-import { type ComponentPropsWithoutRef, useRef, useState } from "react";
+import { type ComponentPropsWithoutRef, useEffect, useRef } from "react";
+import { useChoices } from "./settings-appearance-choices";
 import {
   type Appearance,
   type Look,
@@ -44,18 +44,17 @@ import {
 import { FormatsPanel } from "./settings-appearance-formats";
 import { LookPreview, ModePicture } from "./settings-appearance-preview";
 
-/** What your server said. Nothing in return counts as a success. */
-// biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing is a success
-type Answer = Promise<FormResult<never> | void> | void;
-
 export interface SettingsAppearanceProps
   extends Omit<ComponentPropsWithoutRef<"div">, "children" | "onChange"> {
-  /** What is chosen now. */
+  /** What is chosen now. What comes in later than a choice here is newer, and counts. */
   appearance?: Appearance;
   /** What "back to how it was at first" goes back to. */
   defaults?: Appearance;
-  /** Runs with everything that is chosen, at once. Without it the section says that it is a sample. */
-  onChange?: (next: Appearance, where: { isEverywhere: boolean }) => Answer;
+  /**
+   * Runs at once with everything that is chosen, and with the `change` alone, which is what to save.
+   * Without it the section says that it is a sample.
+   */
+  onChange?: Parameters<typeof useChoices>[0]["onChange"];
   /** Whether it is kept in the account. `null` is for somebody who isn't signed in. */
   isEverywhere?: boolean | null;
   brands?: typeof ourBrands;
@@ -89,43 +88,20 @@ export function SettingsAppearance({
   const labels = { ...ourLabels, ...ownLabels };
   const Heading = `h${headingLevel}` as "h2";
 
-  // What was chosen here counts until the page hears of something newer.
-  const [last, setLast] = useState({ of: appearance, is: appearance });
-  const known = last.of === appearance ? last.is : appearance;
-  const [everywhere, setEverywhere] = useState({ of: givenEverywhere, is: givenEverywhere });
-  const isEverywhere = everywhere.of === givenEverywhere ? everywhere.is : givenEverywhere;
+  const choices = useChoices({
+    appearance,
+    isEverywhere: givenEverywhere,
+    onChange,
+    labels,
+  });
+  const { known, isEverywhere, said, problem, isAgain, saved, choose: change } = choices;
 
-  const [said, setSaid] = useState("");
-  const [problem, setProblem] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const turn = useRef(0);
-  const save = async (next: Appearance, where: boolean | null, words = "") => {
-    setLast({ of: appearance, is: next });
-    setEverywhere({ of: givenEverywhere, is: where });
-    setProblem(null);
-    if (!onChange) {
-      setSaid(labels.sample);
-      return;
-    }
-    setSaid(words);
-    turn.current += 1;
-    const mine = turn.current;
-    setIsSaving(true);
-    let answer: Awaited<Answer>;
-    try {
-      answer = await onChange(next, { isEverywhere: where === true });
-    } catch {
-      answer = { ok: false };
-    }
-    // Another choice has been made meanwhile, and its answer is the one that counts.
-    if (mine !== turn.current) return;
-    setIsSaving(false);
-    if (answer && !answer.ok) {
-      setSaid("");
-      setProblem(answer.message ?? labels.notSaved);
-    }
-  };
-  const change = (part: Partial<Appearance>) => save({ ...known, ...part }, isEverywhere);
+  // "Save again" is gone once it has worked. Its neighbour would undo everything with one more Enter.
+  const end = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const { activeElement, body } = document;
+    if (saved > 0 && (!activeElement || activeElement === body)) end.current?.focus();
+  }, [saved]);
 
   const wantsContrast = useMediaQuery("(prefers-contrast: more)");
   const wantsStill = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -265,7 +241,7 @@ export function SettingsAppearance({
             Heading={Heading}
           />
 
-          <SettingsPanel aria-label={labels.where}>
+          <SettingsPanel ref={end} tabIndex={-1} aria-label={labels.where}>
             <SettingsPanelBody>
               <SettingsList variant="plain">
                 <SettingsRow name="isEverywhere">
@@ -281,7 +257,7 @@ export function SettingsAppearance({
                     <Switch
                       checked={isEverywhere === true}
                       disabled={isEverywhere === null}
-                      onCheckedChange={(on) => save(known, on)}
+                      onCheckedChange={choices.keepIn}
                     />
                   </SettingsRowControl>
                 </SettingsRow>
@@ -294,21 +270,20 @@ export function SettingsAppearance({
                   tone={problem ? "error" : onChange ? "success" : "info"}
                   toneLabel={problem ? labels.error : undefined}
                   live="polite"
-                  className="empty:hidden"
                 >
                   {problem ?? said}
                 </InlineMessage>
               }
             >
-              {problem && (
-                <Button size="sm" loading={isSaving} onClick={() => change({})} className={breaks}>
+              {(problem || isAgain) && (
+                <Button size="sm" loading={isAgain} onClick={choices.again} className={breaks}>
                   {labels.again}
                 </Button>
               )}
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => save(defaults, isEverywhere, labels.wasReset)}
+                onClick={() => choices.startOver(defaults)}
                 className={breaks}
               >
                 {labels.reset}

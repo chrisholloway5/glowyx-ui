@@ -65,6 +65,23 @@ function Choice({
   );
 }
 
+/** Its own name for itself, for one that was chosen elsewhere and isn't in your list. */
+const nameOf = (language: string) => {
+  try {
+    return new Intl.DisplayNames([language], { type: "language" }).of(language) ?? language;
+  } catch {
+    return language;
+  }
+};
+
+const isKnown = (language: string | undefined, timeZone?: string) => {
+  try {
+    return Boolean(new Intl.DateTimeFormat(language, { timeZone }));
+  } catch {
+    return false;
+  }
+};
+
 const optionsOf = (names: Readonly<Record<string, string>>, order: readonly string[]) =>
   order.map((value) => ({ value, label: names[value] ?? value }));
 
@@ -78,25 +95,31 @@ export function FormatsPanel({
   Heading,
 }: FormatsPanelProps) {
   const { language, timeZone, clock, weekStartsOn } = formats;
-  const date = new Intl.DateTimeFormat(language, {
+  // What this browser doesn't know, such as an old name, is left to it: no page falls over that.
+  const locale = isKnown(language) ? language : undefined;
+  const zone = isKnown(undefined, timeZone) ? timeZone : undefined;
+  const date = new Intl.DateTimeFormat(locale, {
     weekday: "long",
     year: "numeric",
     month: "long",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
-    timeZone,
+    timeZone: zone,
     hourCycle: clock === "12" ? "h12" : clock === "24" ? "h23" : undefined,
   }).format(new Date(example.at));
-  const sum = new Intl.NumberFormat(language, {
+  const sum = new Intl.NumberFormat(locale, {
     style: "currency",
     currency: example.currency,
   }).format(example.sum);
+  const isListed = languages.some(({ value }) => value === language);
   return (
     <SettingsPanel id="formats">
       <SettingsPanelHeader>
         <SettingsPanelTitle render={<Heading />}>{labels.formats}</SettingsPanelTitle>
-        <SettingsPanelDescription>{labels.looksLike(date, sum)}</SettingsPanelDescription>
+        <SettingsPanelDescription suppressHydrationWarning>
+          {labels.looksLike(date, sum)}
+        </SettingsPanelDescription>
       </SettingsPanelHeader>
       <SettingsPanelBody>
         <SettingsList variant="separated">
@@ -105,7 +128,11 @@ export function FormatsPanel({
             <SettingsRowControl>
               <Choice
                 value={language}
-                options={languages}
+                options={
+                  isListed
+                    ? languages
+                    : [{ value: language, label: nameOf(language) }, ...languages]
+                }
                 onChange={(next) => onChange({ language: next })}
               />
             </SettingsRowControl>
@@ -115,10 +142,10 @@ export function FormatsPanel({
             <SettingsRowDescription>{labels.zoneText}</SettingsRowDescription>
             <SettingsRowControl>
               <TimeZoneSelect
-                value={timeZone}
+                value={zone ?? null}
                 onValueChange={(next) => next !== null && onChange({ timeZone: next })}
                 at={example.at}
-                locale={language}
+                locale={locale}
                 showTime={false}
                 placeholder={labels.findZone}
                 triggerLabel={labels.openZones}
