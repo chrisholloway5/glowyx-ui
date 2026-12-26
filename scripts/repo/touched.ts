@@ -236,15 +236,16 @@ export function changesSince(before: string, root = repo): Changes {
   };
 }
 
+/** What HEAD touches against another commit. */
+export function touchedSince(before: string, library: Library, root = repo): Touched {
+  const { paths, written, fonts } = changesSince(before, root);
+  return touched(paths, library, written, fonts);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [before = "HEAD^1"] = process.argv.slice(2);
-  const changes = changesSince(before);
-  const { pieces, site, only, templates, because } = touched(
-    changes.paths,
-    await loadLibrary(),
-    changes.written,
-    changes.fonts,
-  );
+  const library = await loadLibrary();
+  const { pieces, site, only, templates, because } = touchedSince(before, library);
   console.log(`the whole library: ${pieces}\nthe docs site: ${site}`);
   if (only === "all")
     console.log(`every piece, because of:\n${because.join("\n") || "nothing known"}`);

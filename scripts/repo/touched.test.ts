@@ -15,7 +15,15 @@ import { loadLibrary } from "../items/library.ts";
 import { entry, folderOf, shell } from "../items/made-up.ts";
 import { readModule } from "../items/modules.ts";
 import { past } from "./past.ts";
-import { changesSince, isOfTheSite, isOwn, isWords, SHARED, touched } from "./touched.ts";
+import {
+  changesSince,
+  isOfTheSite,
+  isOwn,
+  isWords,
+  SHARED,
+  touched,
+  touchedSince,
+} from "./touched.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const files = execFileSync("git", ["ls-files", "-z"], {
@@ -279,6 +287,14 @@ describe("what changed since another commit", () => {
     write("scripts/docs/font-files.json", pinned({ same: "1.0.0", other: "1.0.1", new: "1.0.0" }));
     commit();
     expect([...changesSince("HEAD^1", root).fonts].sort()).toEqual(["gone", "new", "other"]);
+  });
+
+  it("touches a whole template by another version of a font of its own", () => {
+    for (const version of ["1.0.0", "1.0.1"]) {
+      write("scripts/docs/font-files.json", JSON.stringify({ "@fonts/font-plain": { version } }));
+      commit();
+    }
+    expect(touchedSince("HEAD^1", withTemplates, root).templates).toEqual(["shop"]);
   });
 
   it("knows the files in which only what sync writes is another", () => {
