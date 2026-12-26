@@ -13,7 +13,6 @@ import {
   follow as ourFollow,
   type labels as ourLabels,
   locale as ourLocale,
-  releases as ourReleases,
   type Release,
   text,
 } from "./changelog-page-data";
@@ -23,7 +22,7 @@ export interface ChangelogPageProps extends Omit<SectionProps, "title" | "childr
   title?: ReactNode;
   description?: ReactNode;
   follow?: readonly FollowLink[];
-  /** The newest first. */
+  /** The newest first. Default: those of the data file, which the list brings by itself. */
   releases?: readonly Release[];
   /** How many are in sight at first, and how many the button brings. */
   first?: number;
@@ -38,7 +37,7 @@ export function ChangelogPage({
   title = text.title,
   description = text.description,
   follow = ourFollow,
-  releases = ourReleases,
+  releases,
   first = 5,
   locale = ourLocale,
   labels,

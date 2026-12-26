@@ -18,7 +18,12 @@ import {
   useAddressState,
 } from "glowyx-ui";
 import { memo, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
-import { type ChangeKind, labels as ourLabels, type Release } from "./changelog-page-data";
+import {
+  type ChangeKind,
+  labels as ourLabels,
+  releases as ourReleases,
+  type Release,
+} from "./changelog-page-data";
 
 const kinds = ["new", "better", "fixed"] as const;
 const dots = { new: "bg-success", better: "bg-info", fixed: "bg-muted-foreground" };
@@ -164,7 +169,8 @@ const Entry = memo(function Entry({
 });
 
 export interface ChangelogPageListProps {
-  releases: readonly Release[];
+  /** Your own. The default ones aren't sent by the server, or the page would hold all of them twice. */
+  releases: readonly Release[] | undefined;
   first: number;
   locale: string;
   labels: Partial<Labels> | undefined;
@@ -172,7 +178,7 @@ export interface ChangelogPageListProps {
 
 /** The releases with their search and their filter: the part of the page that runs in the browser. */
 export function ChangelogPageList({
-  releases,
+  releases = ourReleases,
   first,
   locale,
   labels: ownLabels,
