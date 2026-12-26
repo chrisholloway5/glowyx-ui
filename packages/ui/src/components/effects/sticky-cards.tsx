@@ -41,7 +41,7 @@ const light = `var(${own("rim")},color-mix(in oklab,${cobalt} calc(40% + 30%*var
 const styles = [
   // In a column the second space means nothing. The script reads all three there, in px.
   `[data-glowyx-sticky-cards]{gap:var(${own("gap")},3rem) var(${own("peek")},1rem)}`,
-  `${card}{scroll-margin-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)) + var(${own("top")},1.5rem))}`,
+  `${card}{${own("from")}:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)) + var(${own("top")},1.5rem));scroll-margin-top:var(${own("from")})}`,
   `${card},${face}{display:grid;grid-template-columns:minmax(0,1fr)}`,
   `${face}{position:relative;transform-origin:50% 0}`,
   "[data-sticky-cards-edge],[data-sticky-cards-shade]{position:absolute;inset:0;pointer-events:none;border-radius:var(--glowyx-sticky-cards-radius)}",
@@ -49,7 +49,8 @@ const styles = [
   `[data-sticky-cards-edge]{box-shadow:inset 0 1px 0 ${light},0 -.5rem 1.25rem -.75rem rgb(0 0 0/.2)}`,
   "[data-sticky-cards-shade]{background:oklch(.2 .05 265);opacity:0}",
   "@media screen{",
-  `${card}[data-held]{position:sticky;top:var(${own("at")});margin-block:var(${own("above")}) var(${own("below")})}`,
+  // Counted from the bars in CSS, so a card goes along with one that comes later, or leaves.
+  `${card}[data-held]{position:sticky;top:calc(var(${own("from")}) + var(${own("at")}));margin-block:var(${own("above")}) var(${own("below")})}`,
   `${card}[data-held] ${face}{clip-path:var(${own("cut")})}}`,
   "@media print,(forced-colors:active){[data-sticky-cards-edge],[data-sticky-cards-shade]{display:none}}",
 ].join("");
@@ -66,8 +67,8 @@ interface Pile {
   view: number;
   /** The whole way of the list, from the lower edge of the view to the upper one. */
   way: number;
-  /** What a box that scrolls keeps free at its top: things stick below it. */
-  inset: number;
+  /** Where the first card is held. */
+  from: number;
 }
 
 interface PileContextValue {
@@ -105,9 +106,12 @@ function pileOf(list: HTMLElement): Pile | null {
   if (!scroller && !mediaStore(roomy).matches()) return null;
 
   const view = (scroller ?? pageOf(list)).clientHeight;
-  const inset = scroller ? read(getComputedStyle(scroller).paddingTop) : 0;
   const style = getComputedStyle(list);
   const styles = found.map((card) => getComputedStyle(card));
+  // Things stick below the padding of a box that scrolls.
+  const from =
+    (scroller ? read(getComputedStyle(scroller).paddingTop) : 0) +
+    read(styles[0]?.scrollMarginTop ?? "");
   const corners = found.map((card) => {
     const held = card.firstElementChild?.firstElementChild;
     return (held && getComputedStyle(held).borderRadius) || "0px";
@@ -119,7 +123,7 @@ function pileOf(list: HTMLElement): Pile | null {
       styles.map(({ height }) => read(height)),
       {
         view,
-        top: inset + read(styles[0]?.scrollMarginTop ?? ""),
+        top: from,
         peek: read(style.columnGap),
         gap: read(style.rowGap),
         before: read(style.borderTopWidth) + read(style.paddingTop),
@@ -129,7 +133,7 @@ function pileOf(list: HTMLElement): Pile | null {
     radius: Math.max(...corners.map(read)),
     view,
     way: view + read(style.height),
-    inset,
+    from,
   };
 }
 
@@ -342,7 +346,7 @@ export const StickyCard = forwardRef<HTMLElement, StickyCardProps>(function Stic
     style: {
       ...(pile &&
         card && {
-          [own("at")]: px(card.top - pile.inset),
+          [own("at")]: px(card.top - pile.from),
           [own("above")]: px(-(pile.cards[index - 1]?.below ?? 0)),
           [own("below")]: px(card.below),
           [own("radius")]: pile.corners[index],
