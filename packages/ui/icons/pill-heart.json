@@ -1,0 +1,14 @@
+{
+  "id": "pill-heart",
+  "title": "Pill with heart",
+  "category": "medicine",
+  "tags": [
+    "loved medicine",
+    "liked medicine",
+    "medicine wishlist",
+    "health medicine",
+    "loved tablet",
+    "liked tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-heart" }]
+}

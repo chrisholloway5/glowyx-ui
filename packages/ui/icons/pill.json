@@ -3,24 +3,6 @@
   "title": "Pill",
   "category": "health",
   "tags": ["medicine", "medication", "drug", "tablet", "pharmacy"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [1.5, 7.5, 21, 9, 4.5],
-      "turn": -45
-    },
-    {
-      "role": "cut",
-      "line": [12, 7.5, 12, 16.5],
-      "turn": -45
-    },
-    {
-      "role": "cut",
-      "line": [15, 10.5, 17.25, 10.5],
-      "turn": -45
-    }
-  ],
-  "allow": {
-    "lucide": "a capsule on a diagonal is plain geometry; the glint is this set's own"
-  }
+  "shapes": [{ "part": "pill" }],
+  "allow": { "lucide": "a capsule on a diagonal is plain geometry; the glint is this set's own" }
 }

@@ -1,0 +1,17 @@
+{
+  "id": "pill-clock",
+  "title": "Pill with clock",
+  "category": "medicine",
+  "tags": [
+    "medicine time",
+    "medicine history",
+    "recent medicine",
+    "scheduled medicine",
+    "tablet history",
+    "dose reminder",
+    "pill",
+    "clock",
+    "schedule"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-clock" }]
+}
