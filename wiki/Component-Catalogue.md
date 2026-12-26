@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->628 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->631 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -19,9 +19,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Overlays](#overlays) (25) ·
 [Feedback](#feedback) (44) ·
 [Charts](#charts) (68) ·
-[Text effects](#text-effects) (14) ·
+[Text effects](#text-effects) (15) ·
 [Background effects](#background-effects) (8) ·
-[Interactive effects](#interactive-effects) (32) ·
+[Interactive effects](#interactive-effects) (34) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (42) ·
 [Commerce](#commerce) (55) ·
@@ -516,6 +516,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Text Ring](https://glowyx-ui.com/docs/components/text-ring/) | A round seal of slowly turning text, with an icon or a button in its middle. |
 | [Typewriter](https://glowyx-ui.com/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |
 | [Wave Text](https://glowyx-ui.com/docs/components/wave-text/) | A soft wave that runs through the letters, for waiting or for play. |
+| [Weight Text](https://glowyx-ui.com/docs/components/weight-text/) | Letters of a variable font that grow bolder and lighter without moving the line. |
 
 ## Background effects
 
@@ -542,6 +543,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Confetti](https://glowyx-ui.com/docs/components/confetti/) | Paper and streamers for a moment worth celebrating, once and gone. |
 | [Curtain Reveal](https://glowyx-ui.com/docs/components/curtain-reveal/) | The page slides up off a footer that waited below it, or over a title. |
 | [Dock](https://glowyx-ui.com/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
+| [Enter and Exit](https://glowyx-ui.com/docs/components/enter-exit/) | Lets something come in softly, and leave softly before it is taken out of the page. |
 | [Expanding Card](https://glowyx-ui.com/docs/components/expanding-card/) | A card that grows into a full view of itself and back. |
 | [Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/) | A row of panels in which the chosen one grows and the others make room. |
 | [Flip Card](https://glowyx-ui.com/docs/components/flip-card/) | A card with two sides that turns over when it is asked to. |
@@ -561,6 +563,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Scroll Scene](https://glowyx-ui.com/docs/components/scroll-scene/) | Holds a stage on the screen while scrolling moves what is on it. |
 | [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/) | A screen or video that rises, straightens or grows to full width on scroll. |
 | [Scroll Story](https://glowyx-ui.com/docs/components/scroll-story/) | Steps of text scroll past a picture that stays and follows along. |
+| [Shine Sweep](https://glowyx-ui.com/docs/components/shine-sweep/) | One band of light that passes over a button, a badge, a card or a picture. |
 | [Sideways Scroll](https://glowyx-ui.com/docs/components/sideways-scroll/) | A row of panels that goes sideways while the page scrolls down. |
 | [Smooth List](https://glowyx-ui.com/docs/components/smooth-list/) | A list or grid whose items glide to their new places when it is sorted or filtered. |
 | [Spotlight Card](https://glowyx-ui.com/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
