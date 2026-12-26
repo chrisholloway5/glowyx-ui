@@ -80,8 +80,8 @@ interface View {
   anchor: PlainDate;
   day: PlainDate | null;
   /** What a search has gone through and found nothing in. */
-  empty?: AppointmentSpan;
-  opening?: PlainDate;
+  empty?: AppointmentSpan | undefined;
+  opening?: PlainDate | undefined;
 }
 
 interface Search {

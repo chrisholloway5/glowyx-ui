@@ -146,7 +146,6 @@ export default {
     "schedule",
     "upcoming events",
     "next events",
-    "programme",
     "tour dates",
     "what's on",
     "timetable",

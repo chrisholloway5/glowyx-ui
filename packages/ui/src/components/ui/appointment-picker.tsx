@@ -862,7 +862,7 @@ export interface AppointmentPickerSummaryOwnProps
   /** The time to write. Default: the one of the picker around it. */
   value?: Appointment | null | undefined;
   /** Your own words, where no picker is around it. */
-  labels?: AppointmentPickerProps["labels"];
+  labels?: AppointmentPickerProps["labels"] | undefined;
   /** What stands behind the words, such as a button to change the time. */
   children?: ReactNode | undefined;
 }
