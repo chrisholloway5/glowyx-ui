@@ -49,22 +49,31 @@ export function usesOf(code) {
     const path = code.slice(at + PACKAGE.length, end);
     if (path !== "" && !/^\/[\w./-]+$/.test(path)) continue;
 
-    const before = withoutLastComments(code.slice(0, at - 1));
-    const how = before.slice(-20).match(/\b(?:from|import|(?:import|require)\s*\()$/)?.[0];
+    const [before, how] = lastWord(code.slice(0, at - 1));
     if (!how) continue;
     if (path) uses.paths.add(path.slice(1));
-    else if (how === "from") addNames(uses, before.slice(0, -how.length));
+    else if (how === "from") addNames(uses, before);
     // What a call gives can go anywhere from there.
     else if (how !== "import") uses.whole = true;
   }
   return uses;
 }
 
-/** @param {string} code */
-function withoutLastComments(code) {
-  let rest = code.trimEnd();
-  while (rest.endsWith("*/")) rest = rest.slice(0, rest.lastIndexOf("/*")).trimEnd();
-  return rest;
+/**
+ * The word at the end of `code` that makes an import of what follows, and the code before it. Comments may
+ * stand behind the word. Each is taken off only while there is no such word, as `//` is in addresses too.
+ * @param {string} code
+ * @returns {[before: string, word?: string]}
+ */
+function lastWord(code) {
+  for (let rest = code.trimEnd(); ; ) {
+    const word = rest.slice(-20).match(/\b(?:from|import|(?:import|require)\s*\()$/)?.[0];
+    if (word) return [rest.slice(0, -word.length), word];
+    const block = rest.endsWith("*/");
+    const comment = rest.lastIndexOf(block ? "/*" : "//");
+    if (comment < 0 || (!block && comment < rest.lastIndexOf("\n"))) return [rest];
+    rest = rest.slice(0, comment).trimEnd();
+  }
 }
 
 /**
@@ -74,13 +83,16 @@ function withoutLastComments(code) {
  */
 function addNames(uses, code) {
   const word = [...code.matchAll(/\b(?:import|export)\b/g)].pop();
-  const clause = code
-    .slice(word ? word.index + word[0].length : 0)
-    .replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, " ")
-    .trim();
-  if (word && /^type\s*[\w${]/.test(clause)) return;
+  const after = code.slice(word ? word.index + word[0].length : 0);
+  // A comment between the names can hold the word too. The `//` of an address doesn't begin one.
+  if (!word || (after.includes("\n") && /(?<!:)\/\/.*$/.test(code.slice(0, word.index)))) {
+    uses.whole = true;
+    return;
+  }
+  const clause = after.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, " ").trim();
+  if (/^type(?:\s+[\w$]+|\s*\{[\w$\s,]*\})$/.test(clause)) return;
   const [, list] = clause.match(/^(?:[\w$]+\s*,?\s*)?(?:\{([\w$\s,]*)\})?$/) ?? [];
-  if (!word || (list === undefined && !/^[\w$]+$/.test(clause))) uses.whole = true;
+  if (list === undefined && !/^[\w$]+$/.test(clause)) uses.whole = true;
   for (const each of list?.split(",") ?? []) {
     const [name = "", next = ""] = each.trim().split(/\s+/);
     if (name && (name !== "type" || !next || next === "as")) uses.names.add(name);

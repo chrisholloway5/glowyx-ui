@@ -82,6 +82,8 @@ describe("usesOf", () => {
     ['import { importMap, exportCsv } from "glowyx-ui"', ["importMap", "exportCsv"]],
     ['import{Button}from"glowyx-ui"', ["Button"]],
     ['import {\n  // Card,\n  Button, /* the main one */\n} from /* us */ "glowyx-ui"', ["Button"]],
+    ['const at = "https://a.b"; import { Button } from // us\n  "glowyx-ui"', ["Button"]],
+    ['// import { Card } from "glowyx-ui"', ["Card"]],
     [
       'import { useState } from "react";\nimport { Button } from "glowyx-ui";\nimport { Card } from "glowyx-ui";',
       ["Button", "Card"],
@@ -95,6 +97,11 @@ describe("usesOf", () => {
     ['const Chart = lazy(() => import("glowyx-ui/line-chart"));', ["line-chart"]],
     ['import(/* webpackChunkName: "chart" */ "glowyx-ui/line-chart")', ["line-chart"]],
     ["const { HeartIcon } = require('glowyx-ui/icons/heart')", ["icons/heart"]],
+    ['import(\n  // @ts-expect-error\n  "glowyx-ui/button")', ["button"]],
+    [
+      'const at = "https://a.b"; import( // see https://a.b\r\n  /* here */ // too\r\n  "glowyx-ui/button")',
+      ["button"],
+    ],
     ['import "glowyx-ui/theme.css"', ["theme.css"]],
   ])("finds the paths in %j", (code, paths) => {
     expect(uses(code)).toEqual({ ...none, paths });
@@ -107,6 +114,10 @@ describe("usesOf", () => {
     'const all = require("glowyx-ui")',
     'Take the button from "glowyx-ui"',
     'import {\n  // import { Card }\n  Button } from "glowyx-ui"',
+    'import {\n  Button,\n  // import types from the package too\n  Card,\n} from "glowyx-ui"',
+    'import {\n  Button, /* import types too */\n  Card } from "glowyx-ui"',
+    'import {\n  Button,\n  // import type {\n  Card,\n} from "glowyx-ui"',
+    'import {\n  Button,\n  // import {\n  Card,\n} from "glowyx-ui"',
     'import { "a name" as Button } from "glowyx-ui"',
   ])("takes %j for the whole package", (code) => {
     expect(uses(code)).toEqual({ ...none, whole: true });
@@ -115,6 +126,9 @@ describe("usesOf", () => {
   it.each([
     'import type { ButtonProps } from "glowyx-ui"',
     'export type { ButtonProps } from "glowyx-ui"',
+    'import type {\n  // The button\n  ButtonProps,\n} from "glowyx-ui"',
+    'import type{ButtonProps}from"glowyx-ui"',
+    'fetch("https://a.b", "glowyx-ui")',
     'import "glowyx-ui"',
     'export default { transpilePackages: ["glowyx-ui"] }',
     'import { Button } from "glowyx-ui-extras"',
