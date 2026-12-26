@@ -24,10 +24,10 @@ export interface RowFocus {
 }
 
 /** The row of the table itself, and not of one that stands in a cell. */
-function rowIn(root: Element, target: Element): HTMLElement | undefined {
+function rowIn(root: Element, target: Element, rows: string): HTMLElement | undefined {
   let row: HTMLElement | undefined;
   for (let at: Element | null = target; at && at !== root; at = at.parentElement) {
-    if (at.matches("tbody>tr")) row = at as HTMLElement;
+    if (at.matches(rows)) row = at as HTMLElement;
   }
   return row;
 }
@@ -37,7 +37,7 @@ function rowIn(root: Element, target: Element): HTMLElement | undefined {
  * alone it would fall to the page, and the next Tab would start at the top. It goes to the same cell of
  * the row that has taken the place, else to the row before, else to the first button of the table. It
  * holds for a row's menu as well, which goes together with the row. Where somebody has left the table,
- * nothing happens.
+ * nothing happens. `rows` finds the rows in CSS, where they aren't those of a table.
  *
  * ```ts
  * const [focus] = useState(rowFocus);
@@ -45,7 +45,7 @@ function rowIn(root: Element, target: Element): HTMLElement | undefined {
  * <div {...focus.handlers}>
  * ```
  */
-export function rowFocus(): RowFocus {
+export function rowFocus(rows = "tbody>tr"): RowFocus {
   let place: Place | undefined;
   let isHere = false;
   return {
@@ -55,7 +55,7 @@ export function rowFocus(): RowFocus {
         isHere = true;
         // In a menu or a dialog that a row has opened. The row stays the one that the focus belongs to.
         if (!root.contains(element)) return;
-        const row = rowIn(root, element);
+        const row = rowIn(root, element, rows);
         const body = row?.parentElement;
         place = undefined;
         if (!row || !body) return;
@@ -81,8 +81,8 @@ export function rowFocus(): RowFocus {
       // What else goes in the same moment, and who takes the focus then, is known only after it.
       queueMicrotask(() => {
         if (page.activeElement !== page.body) return;
-        const rows = [body.children[at], body.children[at - 1]];
-        for (const box of [...rows.flatMap((next) => [next?.children[cell], next]), root]) {
+        const near = [body.children[at], body.children[at - 1]];
+        for (const box of [...near.flatMap((next) => [next?.children[cell], next]), root]) {
           const next = box && tabbableIn(box)[0];
           if (next) return next.focus();
         }
