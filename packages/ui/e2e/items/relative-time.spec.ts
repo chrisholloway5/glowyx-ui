@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { expectFitted } from "./page.js";
 
 const open = fixture("../items/relative-time.fixture");
 
@@ -37,6 +38,15 @@ test("keeps its own direction in a right-to-left page", { tag: "@engines" }, asy
       });
     });
   expect(number).toBeLessThan(word ?? 0);
+});
+
+test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date("2026-12-24T13:00:00Z") });
+  await open(page);
+  await expect(page.getByTestId("tooltip")).toHaveText("3 hours ago");
+  await expectFitted(page);
 });
 
 test("shows the full date on focus and hides it on Escape", async ({ page }) => {
