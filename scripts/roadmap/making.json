@@ -4,15 +4,8 @@
     "forms": {
       "key-value-editor": "Key Value Editor | Pairs of a name and a value, for variables, headers and labels, pasted as a whole."
     },
-    "media": {
-      "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
-      "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
-    },
     "navigation": {
       "scroll-progress": "Scroll Progress | A thin line or ring that shows how far one has read."
-    },
-    "layout": {
-      "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle."
     },
     "feedback": {
       "notification-list": "Notification List | Rows of what happened: who, what, when, read or not, and what to do about it."
@@ -27,9 +20,11 @@
     "typography": {
       "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
       "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
+      "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up.",
       "prose": "Prose | Styles a whole text from Markdown or a CMS, and leaves components inside it alone."
     },
     "sections-pages": {
+      "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
     },
     "fonts-sans": {
@@ -141,7 +136,6 @@
       "font-petrona": "Petrona | A compact text serif with playful, brush-like endings.",
       "font-piazzolla": "Piazzolla | A tight, angular serif that saves space in newspapers.",
       "font-platypi": "Platypi | A text serif with sharp, heavy wedges, as odd a mix as the platypus.",
-      "font-playfair": "Playfair | The younger Playfair, with an optical-size axis from footnotes to posters.",
       "font-prata": "Prata | A sharp didone with drop-shaped endings, for large elegant titles.",
       "font-pt-serif": "PT Serif | The reading partner of PT Sans, with sturdy slabs for Cyrillic and Latin.",
       "font-quattrocento": "Quattrocento | A sober, wide roman after Renaissance lettering, clear at small sizes.",
@@ -480,8 +474,8 @@
       "font-pairing-scoreboard": "Scoreboard Pairing | Tall, square Teko for the score, and Barlow from the road signs for the rest.",
       "font-pairing-siblings": "Siblings Pairing | Roboto three times on one skeleton: with slabs, without, and at a fixed width.",
       "font-pairing-tamil": "Tamil Pairing | Noto Serif with its Tamil, which has a slanted style where Latin has an italic.",
-      "font-pairing-tavern": "Tavern Pairing | A blackletter that stays readable, over a book face from an older print shop.",
-      "font-pairing-telugu": "Telugu Pairing | Nunito with Mandali, a news face whose Latin letters came from Nunito.",
+      "font-pairing-tavern": "Tavern Pairing | A blackletter with open, roman-like letters, over an old-style book face.",
+      "font-pairing-telugu": "Telugu Pairing | Open Sans with Hind Guntur, two open and even faces, both with a true bold.",
       "font-pairing-terminal": "Terminal Pairing | Letters of a 1980s terminal over Plex, which remembers the typewriter.",
       "font-pairing-thai": "Thai Pairing | IBM Plex with its own Thai, whose loops help the eye in small text."
     }
@@ -489,7 +483,8 @@
   "begun": {
     "forms": {
       "filter-bar": "Filter Bar | Conditions as chips above a list: add one, change its value, take it away.",
-      "rich-text-editor": "Rich Text Editor | Formatted text with headings, lists and links, for comments, articles and mails."
+      "rich-text-editor": "Rich Text Editor | Formatted text with headings, lists and links, for comments, articles and mails.",
+      "tree-select": "Tree Select | Chooses one or several entries of a tree in a dropdown, with search."
     },
     "dates": {
       "due-date": "Due Date | Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
@@ -506,6 +501,9 @@
     },
     "navigation": {
       "language-switcher": "Language Switcher | Lets people read the same page in another language, each named in itself."
+    },
+    "layout": {
+      "masonry": "Masonry | Packs cards of different heights into columns without holes between them."
     },
     "overlays": {
       "floating-window": "Floating Window | A window over the page that can be moved, resized and folded, while work goes on.",
@@ -528,13 +526,11 @@
       "plan-picker": "Plan Picker | Chooses or changes a subscription inside an app, and shows what the change costs."
     },
     "typography": {
-      "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up."
+      "font-pairing-picker": "Font Pairing Picker | Shows headings and text in matched fonts to choose from, as small page samples.",
+      "font-specimen": "Font Specimen | A page about one font: its weights, sizes, letters and a line to type in."
     },
     "hooks": {
       "use-web-font": "useWebFont | Loads a font when it is first needed and says when it is there."
-    },
-    "sections-pages": {
-      "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change."
     },
     "templates": {
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
@@ -547,13 +543,13 @@
   "icons": {
     "accessibility": 9,
     "ai": 66,
-    "animals": 62,
+    "animals": 82,
     "appliances": 121,
     "arrows": 83,
     "audio": 118,
-    "aviation": 51,
-    "bathroom": 52,
-    "beauty": 18,
+    "aviation": 53,
+    "bathroom": 53,
+    "beauty": 20,
     "billing": 40,
     "buildings": 96,
     "business": 104,
@@ -568,25 +564,28 @@
     "data": 55,
     "design": 130,
     "development": 119,
-    "devices": 166,
+    "devices": 168,
     "diagrams": 63,
-    "drinks": 45,
+    "drinks": 48,
     "education": 122,
     "electronics": 66,
+    "emotions": 1,
     "energy": 86,
-    "events": 27,
+    "events": 29,
     "fantasy": 12,
-    "fashion": 67,
+    "fashion": 68,
     "favorites": 89,
     "files": 241,
-    "food": 122,
+    "food": 126,
     "furniture": 76,
-    "games": 163,
+    "games": 165,
+    "garden": 2,
     "gestures": 9,
     "hardware": 141,
     "health": 56,
     "home": 80,
     "interface": 268,
+    "kitchen": 2,
     "law": 66,
     "layout": 76,
     "letters": 112,
@@ -594,32 +593,33 @@
     "mail": 90,
     "manufacturing": 91,
     "maps": 158,
-    "marine": 26,
+    "marine": 27,
     "marketing": 32,
     "math": 91,
     "media": 78,
-    "medicine": 128,
+    "medicine": 131,
     "music": 22,
     "nature": 25,
     "offers": 109,
     "outdoors": 21,
     "payments": 201,
-    "people": 147,
-    "photography": 50,
-    "plants": 37,
+    "people": 148,
+    "photography": 51,
+    "plants": 38,
+    "produce": 9,
     "rail": 39,
     "roads": 103,
     "science": 78,
-    "security": 161,
+    "security": 162,
     "shapes": 217,
     "signs": 90,
     "social": 5,
     "space": 54,
-    "sports": 75,
+    "sports": 79,
     "status": 25,
-    "text": 146,
+    "text": 147,
     "time": 176,
-    "tools": 53,
+    "tools": 54,
     "transport": 88,
     "travel": 95,
     "video": 73,

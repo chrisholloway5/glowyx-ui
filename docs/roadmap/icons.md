@@ -2,7 +2,7 @@
 
 # The way to 10,000 icons
 
-An icon counts once, however many styles it has. **7,120** are drawn, and 1,245 of them are in the library. The others wait for a second look. Counted on 26 December 2026. The list has 3,980 more names. That is more than are needed, because some fall away when they are drawn: they look like another one, or can't be read when they are small. [Back to the roadmap](../../ROADMAP.md)
+An icon counts once, however many styles it has. **7,187** are drawn, and 1,245 of them are in the library. The others wait for a second look. Counted on 26 December 2026. The list has 3,980 more names. That is more than are needed, because some fall away when they are drawn: they look like another one, or can't be read when they are small. [Back to the roadmap](../../ROADMAP.md)
 
 ## By category
 
@@ -10,13 +10,13 @@ An icon counts once, however many styles it has. **7,120** are drawn, and 1,245 
 |:---|---:|---:|
 | Accessibility | 9 | 59 |
 | Ai | 66 | 36 |
-| Animals | 62 | 129 |
+| Animals | 82 | 129 |
 | Appliances | 121 | 30 |
 | Arrows | 83 | 0 |
 | Audio | 118 | 43 |
-| Aviation | 51 | 30 |
-| Bathroom | 52 | 35 |
-| Beauty | 18 | 36 |
+| Aviation | 53 | 30 |
+| Bathroom | 53 | 35 |
+| Beauty | 20 | 36 |
 | Billing | 40 | 50 |
 | Buildings | 96 | 0 |
 | Business | 104 | 61 |
@@ -32,29 +32,29 @@ An icon counts once, however many styles it has. **7,120** are drawn, and 1,245 
 | Data | 55 | 28 |
 | Design | 130 | 95 |
 | Development | 119 | 85 |
-| Devices | 166 | 48 |
+| Devices | 168 | 48 |
 | Diagrams | 63 | 0 |
-| Drinks | 45 | 80 |
+| Drinks | 48 | 80 |
 | Education | 122 | 0 |
 | Electronics | 66 | 0 |
 | Emergency | 0 | 41 |
-| Emotions | 0 | 68 |
+| Emotions | 1 | 68 |
 | Energy | 86 | 33 |
-| Events | 27 | 73 |
+| Events | 29 | 73 |
 | Fantasy | 12 | 39 |
-| Fashion | 67 | 118 |
+| Fashion | 68 | 118 |
 | Favorites | 89 | 0 |
 | Files | 241 | 0 |
-| Food | 122 | 164 |
+| Food | 126 | 164 |
 | Furniture | 76 | 46 |
-| Games | 163 | 90 |
-| Garden | 0 | 52 |
+| Games | 165 | 90 |
+| Garden | 2 | 52 |
 | Gestures | 9 | 39 |
 | Hardware | 141 | 98 |
 | Health | 56 | 91 |
 | Home | 80 | 49 |
 | Interface | 268 | 0 |
-| Kitchen | 0 | 83 |
+| Kitchen | 2 | 83 |
 | Landmarks | 0 | 65 |
 | Law | 66 | 37 |
 | Layout | 76 | 0 |
@@ -63,35 +63,35 @@ An icon counts once, however many styles it has. **7,120** are drawn, and 1,245 
 | Mail | 90 | 0 |
 | Manufacturing | 91 | 0 |
 | Maps | 158 | 38 |
-| Marine | 26 | 52 |
+| Marine | 27 | 52 |
 | Marketing | 32 | 0 |
 | Math | 91 | 0 |
 | Media | 78 | 0 |
-| Medicine | 128 | 95 |
+| Medicine | 131 | 95 |
 | Music | 22 | 89 |
 | Nature | 25 | 30 |
 | Offers | 109 | 23 |
 | Outdoors | 21 | 26 |
 | Payments | 201 | 59 |
-| People | 147 | 39 |
-| Photography | 50 | 68 |
+| People | 148 | 39 |
+| Photography | 51 | 68 |
 | Places | 0 | 71 |
-| Plants | 37 | 61 |
-| Produce | 0 | 78 |
+| Plants | 38 | 61 |
+| Produce | 9 | 78 |
 | Professions | 0 | 85 |
 | Rail | 39 | 19 |
 | Roads | 103 | 11 |
 | Science | 78 | 0 |
-| Security | 161 | 57 |
+| Security | 162 | 57 |
 | Shapes | 217 | 0 |
 | Signs | 90 | 0 |
 | Social | 5 | 0 |
 | Space | 54 | 74 |
-| Sports | 75 | 155 |
+| Sports | 79 | 155 |
 | Status | 25 | 15 |
-| Text | 146 | 0 |
+| Text | 147 | 0 |
 | Time | 176 | 0 |
-| Tools | 53 | 90 |
+| Tools | 54 | 90 |
 | Toys | 0 | 34 |
 | Transport | 88 | 77 |
 | Travel | 95 | 53 |

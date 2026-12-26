@@ -20,6 +20,8 @@ export const pageOf = (version: string) => `${PAGES}/${version}.md`;
 
 const FIRST_LINE = "<!-- Written by `npm run sync` from scripts/roadmap. Don't edit it. -->";
 const number = (value: number) => value.toLocaleString("en-US");
+/** With a small first letter, for the middle of a line. */
+const lower = (text: string) => text.replace(/^./, (first) => first.toLowerCase());
 /** Keeps what looks like a tag in sight. */
 const plain = (text: string) => text.replaceAll("<", "&lt;");
 export const day = (date: string) =>
@@ -188,8 +190,7 @@ type Shelf = ReturnType<typeof onShelves>[number];
 const linesOf = ({ groups }: Shelf) =>
   groups.flatMap(({ group, own }) =>
     own.map(
-      ({ name, words }) =>
-        `- **${plain(name)}** (${groupTitle(group).toLowerCase()}): ${plain(words)}`,
+      ({ name, words }) => `- **${plain(name)}** (${lower(groupTitle(group))}): ${plain(words)}`,
     ),
   );
 const listByGroup = (pieces: readonly Piece[]) =>
@@ -249,7 +250,7 @@ function templateText(
   const is = { ready: " (finished)", built: " (being made)", begun: " (being made)", planned: "" };
   return [
     `### ${own.title}${state ? is[state] : ""}`,
-    `For: ${plain(own.for.replace(/^./, (first) => first.toLowerCase()))}`,
+    `For: ${plain(lower(own.for))}`,
     Object.entries(own.pages)
       .map(([page, does]) => `- **${plain(page)}:** ${plain(does)}`)
       .join("\n"),
