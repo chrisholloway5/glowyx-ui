@@ -833,18 +833,24 @@ function goTo(box: HTMLElement, { row: id, part }: Place) {
 }
 
 /** One of the two. When it goes with the focus in it, the other one takes the focus over. */
-function Shown({ place, children }: { place: { current: Place | null }; children: ReactNode }) {
+function Shown({
+  placeRef,
+  children,
+}: {
+  placeRef: { current: Place | null };
+  children: ReactNode;
+}) {
   const box = useRef<HTMLDivElement>(null);
   useIsomorphicLayoutEffect(() => {
     const element = box.current;
     if (!element) return;
-    if (place.current) goTo(element, place.current);
-    place.current = null;
+    if (placeRef.current) goTo(element, placeRef.current);
+    placeRef.current = null;
     return () => {
       // It is still in the page here.
-      place.current = placeIn(element);
+      placeRef.current = placeIn(element);
     };
-  }, [place]);
+  }, [placeRef]);
   return (
     <div ref={box} data-slot="data-table-layout-view" className="min-w-0">
       {children}
@@ -877,7 +883,7 @@ export const DataTableLayout = forwardRef<HTMLElement, DataTableLayoutProps>(
     const words = { ...layoutLabels, ...labels };
     const root = useRef<HTMLElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
-    const place = useRef<Place | null>(null);
+    const placeRef = useRef<Place | null>(null);
     const [chosen, setChosen] = useState(defaultView);
     const view = ownView ?? chosen;
 
@@ -935,7 +941,7 @@ export const DataTableLayout = forwardRef<HTMLElement, DataTableLayoutProps>(
                 )}
               </div>
             )}
-            <Shown key={shown} place={place}>
+            <Shown key={shown} placeRef={placeRef}>
               {shown === "table" ? table : cards}
             </Shown>
           </>
