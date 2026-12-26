@@ -2,12 +2,17 @@
 
 /** What screen readers and browsers take the site for. */
 export const language = "en";
+/** "rtl" for one that is written from the right, such as Arabic: the pages turn round by themselves. */
+export const direction: "ltr" | "rtl" = "ltr";
 /** How a day is written: "November 8, 2026". */
 export const locale = "en-US";
 
 export const words = {
   /** The name of the menu, for a screen reader. */
   menu: "Main",
+
+  /** At the foot of every page, while `isSample` in site.ts is true. */
+  sample: "A sample. This person, the works and those they were made for are invented.",
 
   lately: "Lately",
   allWorks: "All works",
