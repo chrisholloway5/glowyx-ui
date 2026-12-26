@@ -1013,6 +1013,18 @@
       ]
     },
     {
+      "name": "date-tile",
+      "type": "registry:ui",
+      "title": "Date Tile",
+      "description": "A day as a small tile with month and number, for lists of events and tickets.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-time-picker",
       "type": "registry:ui",
       "title": "Date Time Picker",
@@ -1020,6 +1032,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/date-time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "day-heading",
+      "type": "registry:ui",
+      "title": "Day Heading",
+      "description": "Today, Yesterday or the date, over a chat, a feed or a list grouped by day.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/day-heading.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1145,6 +1169,30 @@
       ]
     },
     {
+      "name": "time-range-field",
+      "type": "registry:ui",
+      "title": "Time Range Field",
+      "description": "From and to in one field, with the length in between and nights that end next day.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-range-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-slots",
+      "type": "registry:ui",
+      "title": "Time Slots",
+      "description": "Free times of one day as buttons, in groups for morning, afternoon and evening.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-slots.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "time-zone-select",
       "type": "registry:ui",
       "title": "Time Zone Select",
@@ -1176,6 +1224,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/week-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "weekday-picker",
+      "type": "registry:ui",
+      "title": "Weekday Picker",
+      "description": "Seven small buttons to choose days of the week, for alarms, shifts and repeats.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/weekday-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -13108,6 +13168,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/time-grid-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "time-range-text",
+      "type": "registry:lib",
+      "title": "Time Range Text",
+      "description": "Reads two times out of one text, and says how long it is between them, for Time Range Field.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/time-range-text.ts",
           "type": "registry:lib"
         }
       ]

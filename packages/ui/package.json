@@ -653,6 +653,10 @@
       "types": "./dist/components/ui/date-strip.d.ts",
       "default": "./dist/components/ui/date-strip.js"
     },
+    "./date-tile": {
+      "types": "./dist/components/ui/date-tile.d.ts",
+      "default": "./dist/components/ui/date-tile.js"
+    },
     "./date-time-picker": {
       "types": "./dist/components/ui/date-time-picker.d.ts",
       "default": "./dist/components/ui/date-time-picker.js"
@@ -660,6 +664,10 @@
     "./date-utils": {
       "types": "./dist/lib/date-utils.d.ts",
       "default": "./dist/lib/date-utils.js"
+    },
+    "./day-heading": {
+      "types": "./dist/components/ui/day-heading.d.ts",
+      "default": "./dist/components/ui/day-heading.js"
     },
     "./decimal-text": {
       "types": "./dist/lib/decimal-text.d.ts",
@@ -2133,6 +2141,14 @@
       "types": "./dist/components/ui/time-picker.d.ts",
       "default": "./dist/components/ui/time-picker.js"
     },
+    "./time-range-field": {
+      "types": "./dist/components/ui/time-range-field.d.ts",
+      "default": "./dist/components/ui/time-range-field.js"
+    },
+    "./time-slots": {
+      "types": "./dist/components/ui/time-slots.d.ts",
+      "default": "./dist/components/ui/time-slots.js"
+    },
     "./time-zone": {
       "types": "./dist/lib/time-zone.d.ts",
       "default": "./dist/lib/time-zone.js"
@@ -2776,6 +2792,10 @@
     "./week-picker": {
       "types": "./dist/components/ui/week-picker.d.ts",
       "default": "./dist/components/ui/week-picker.js"
+    },
+    "./weekday-picker": {
+      "types": "./dist/components/ui/weekday-picker.d.ts",
+      "default": "./dist/components/ui/weekday-picker.js"
     },
     "./wheel-picker": {
       "types": "./dist/components/ui/wheel-picker.d.ts",

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->460 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->465 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (75) ·
-[Dates and times](#dates-and-times) (25) ·
+[Dates and times](#dates-and-times) (30) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
@@ -128,7 +128,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Date Range Field](https://glowyx-ui.com/docs/components/date-range-field/) | A start and an end typed into one frame, checked as one range. |
 | [Date Range Picker](https://glowyx-ui.com/docs/components/date-range-picker/) | A first and a last day in one field, with two months and ready periods. |
 | [Date Strip](https://glowyx-ui.com/docs/components/date-strip/) | One row of days to pick from, a week at a time, for phones and narrow places. |
+| [Date Tile](https://glowyx-ui.com/docs/components/date-tile/) | A day as a small tile with month and number, for lists of events and tickets. |
 | [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/) | A day and a time in one field, with the time zone when it matters. |
+| [Day Heading](https://glowyx-ui.com/docs/components/day-heading/) | Today, Yesterday or the date, over a chat, a feed or a list grouped by day. |
 | [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/) | The frame of a full calendar: its events, its views, its heading and its days. |
 | [Local Time](https://glowyx-ui.com/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |
 | [Month Picker](https://glowyx-ui.com/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |
@@ -139,9 +141,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Time Field](https://glowyx-ui.com/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
 | [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) | Columns of days or people against the hours: the ground for week views and planners. |
 | [Time Picker](https://glowyx-ui.com/docs/components/time-picker/) | A time to type or to pick, from a list of steps or from columns. |
+| [Time Range Field](https://glowyx-ui.com/docs/components/time-range-field/) | From and to in one field, with the length in between and nights that end next day. |
+| [Time Slots](https://glowyx-ui.com/docs/components/time-slots/) | Free times of one day as buttons, in groups for morning, afternoon and evening. |
 | [Time Zone Select](https://glowyx-ui.com/docs/components/time-zone-select/) | Find a time zone by city, country, short name or offset, with its time right now. |
 | [Timer](https://glowyx-ui.com/docs/components/timer/) | A stopwatch or a set time that runs down, with start, pause and laps. |
 | [Week Picker](https://glowyx-ui.com/docs/components/week-picker/) | Pick a whole week by any of its days, by ISO number or by the reader's own weeks. |
+| [Weekday Picker](https://glowyx-ui.com/docs/components/weekday-picker/) | Seven small buttons to choose days of the week, for alarms, shifts and repeats. |
 | [Wheel Picker](https://glowyx-ui.com/docs/components/wheel-picker/) | Columns that roll and snap to a value, for dates and times on a phone. |
 | [Year Calendar](https://glowyx-ui.com/docs/components/year-calendar/) | Twelve small months at once, with days marked by kind, for holidays and leave. |
 

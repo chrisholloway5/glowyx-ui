@@ -230,10 +230,12 @@ import dateRangePickerPartsItem from "../content/items/date-range-picker-parts.t
 import dateRangeTextItem from "../content/items/date-range-text.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateStripItem from "../content/items/date-strip.ts";
+import dateTileItem from "../content/items/date-tile.ts";
 import dateTimePickerItem from "../content/items/date-time-picker.ts";
 import dateTimePickerPartsItem from "../content/items/date-time-picker-parts.ts";
 import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
+import dayHeadingItem from "../content/items/day-heading.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
 import densityChartItem from "../content/items/density-chart.ts";
@@ -891,6 +893,9 @@ import timeFieldItem from "../content/items/time-field.ts";
 import timeGridItem from "../content/items/time-grid.ts";
 import timeGridRowsItem from "../content/items/time-grid-rows.ts";
 import timePickerItem from "../content/items/time-picker.ts";
+import timeRangeFieldItem from "../content/items/time-range-field.ts";
+import timeRangeTextItem from "../content/items/time-range-text.ts";
+import timeSlotsItem from "../content/items/time-slots.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import timeZoneSelectItem from "../content/items/time-zone-select.ts";
 import timeZoneSelectDataItem from "../content/items/time-zone-select-data.ts";
@@ -1095,6 +1100,7 @@ import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
 import weekPickerItem from "../content/items/week-picker.ts";
+import weekdayPickerItem from "../content/items/weekday-picker.ts";
 import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
@@ -1192,7 +1198,9 @@ export const items = listOf(
   dateRangeFieldItem,
   dateRangePickerItem,
   dateStripItem,
+  dateTileItem,
   dateTimePickerItem,
+  dayHeadingItem,
   eventCalendarItem,
   localTimeItem,
   monthPickerItem,
@@ -1203,9 +1211,12 @@ export const items = listOf(
   timeFieldItem,
   timeGridItem,
   timePickerItem,
+  timeRangeFieldItem,
+  timeSlotsItem,
   timeZoneSelectItem,
   timerItem,
   weekPickerItem,
+  weekdayPickerItem,
   wheelPickerItem,
   yearCalendarItem,
   avatarItem,
@@ -2149,6 +2160,7 @@ export const items = listOf(
   tileMapLayoutsItem,
   tileMapTilesItem,
   timeGridRowsItem,
+  timeRangeTextItem,
   timeZoneItem,
   timeZoneSelectDataItem,
   timelineSpansItem,

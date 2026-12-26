@@ -105,7 +105,7 @@ const isSame = (a: readonly Weekday[], b: readonly Weekday[]) =>
   String(sorted(a)) === String(sorted(b));
 
 const dayClasses = [
-  "relative inline-flex cursor-pointer select-none items-center justify-center whitespace-nowrap rounded-full border border-input bg-background font-medium text-foreground shadow-xs",
+  "relative inline-flex cursor-(--glowyx-cursor-action,pointer) select-none items-center justify-center whitespace-nowrap rounded-full border border-input bg-background font-medium text-foreground shadow-xs",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[&:not(:disabled,[data-disabled],[data-readonly],[data-pressed],[data-checked])]:hover:bg-muted",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -114,7 +114,7 @@ const dayClasses = [
   "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(45%_*_var(--glow-dark,0)),transparent)]",
   "data-readonly:cursor-default [&[data-readonly]:not([data-pressed],[data-checked])]:bg-muted [&[data-readonly]:not([data-pressed],[data-checked])]:text-muted-foreground",
   "group-data-invalid/days:border-destructive group-data-invalid/days:focus-visible:ring-destructive forced-colors:group-data-invalid/days:border-2 forced-colors:group-data-invalid/days:border-dashed",
-  "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
   // Forced colours take the fill away, which is all that says that a day is on.
   "forced-colors:[&:is([data-pressed],[data-checked])]:border-[Highlight] forced-colors:[&:is([data-pressed],[data-checked])]:bg-[Highlight] forced-colors:[&:is([data-pressed],[data-checked])]:text-[HighlightText] forced-colors:[&:is([data-pressed],[data-checked])]:forced-color-adjust-none forced-colors:[&:is([data-pressed],[data-checked])]:outline-[CanvasText]",
   "forced-colors:[&:is(:disabled,[data-disabled])]:border-[GrayText] forced-colors:[&:is(:disabled,[data-disabled])]:text-[GrayText] forced-colors:[&:is(:disabled,[data-disabled])]:opacity-100",

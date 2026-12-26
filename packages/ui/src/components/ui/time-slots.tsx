@@ -175,7 +175,7 @@ export type TimeSlotsSelection =
       defaultValue?: readonly string[] | undefined;
       /** Called with the starts, the earliest first. */
       onValueChange?: ((value: string[]) => void) | undefined;
-      onConfirm?: undefined;
+      onConfirm?: undefined | undefined;
     };
 
 export type TimeSlotsProps = TimeSlotsOwnProps &
@@ -300,7 +300,7 @@ const ghost =
   "pointer-events-none animate-pulse border-transparent bg-muted shadow-none *:invisible motion-reduce:animate-none forced-colors:border-[GrayText]";
 
 const slotClasses = [
-  "relative inline-flex min-w-0 cursor-pointer select-none flex-col items-center justify-center rounded-md border border-input bg-background py-1 text-center font-medium text-foreground shadow-xs",
+  "relative inline-flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none flex-col items-center justify-center rounded-md border border-input bg-background py-1 text-center font-medium text-foreground shadow-xs",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[&:not(:disabled,[data-disabled],[data-readonly],[data-pressed],[data-checked])]:hover:bg-muted",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -309,7 +309,7 @@ const slotClasses = [
   "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(45%_*_var(--glow-dark,0)),transparent)]",
   "data-readonly:cursor-default [&[data-readonly]:not([data-pressed],[data-checked])]:bg-muted",
   "group-data-invalid/slots:border-destructive group-data-invalid/slots:focus-visible:ring-destructive forced-colors:group-data-invalid/slots:border-2 forced-colors:group-data-invalid/slots:border-dashed",
-  "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
   // Forced colours take the fill away, which is all that says that it is chosen.
   "forced-colors:[&:is([data-pressed],[data-checked])]:border-[Highlight] forced-colors:[&:is([data-pressed],[data-checked])]:bg-[Highlight] forced-colors:[&:is([data-pressed],[data-checked])]:text-[HighlightText] forced-colors:[&:is([data-pressed],[data-checked])]:forced-color-adjust-none forced-colors:[&:is([data-pressed],[data-checked])]:outline-[CanvasText]",
   "forced-colors:[&:is(:disabled,[data-disabled])]:border-[GrayText] forced-colors:[&:is(:disabled,[data-disabled])]:text-[GrayText] forced-colors:[&:is(:disabled,[data-disabled])]:opacity-100",

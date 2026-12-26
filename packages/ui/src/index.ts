@@ -1963,6 +1963,12 @@ export {
   type DateStripProps,
 } from "./components/ui/date-strip.js";
 export {
+  DateTile,
+  type DateTileOwnProps,
+  type DateTilePart,
+  type DateTileProps,
+} from "./components/ui/date-tile.js";
+export {
   DateTimePicker,
   DateTimePickerContent,
   type DateTimePickerContentOwnProps,
@@ -1977,6 +1983,12 @@ export {
   type DateTimePickerTriggerOwnProps,
   type DateTimePickerTriggerProps,
 } from "./components/ui/date-time-picker.js";
+export {
+  DayHeading,
+  type DayHeadingLabels,
+  type DayHeadingOwnProps,
+  type DayHeadingProps,
+} from "./components/ui/day-heading.js";
 export {
   type DeliveryStepStatus,
   DeliveryTracker,
@@ -4630,6 +4642,30 @@ export {
   type TimePickerTriggerProps,
 } from "./components/ui/time-picker.js";
 export {
+  type TimeRange,
+  TimeRangeField,
+  type TimeRangeFieldLabels,
+  type TimeRangeFieldOwnProps,
+  type TimeRangeFieldProblem,
+  type TimeRangeFieldProps,
+  type TimeRangeSide,
+} from "./components/ui/time-range-field.js";
+export {
+  TimeSlot,
+  TimeSlotGroup,
+  type TimeSlotGroupOwnProps,
+  type TimeSlotGroupProps,
+  type TimeSlotOption,
+  type TimeSlotOwnProps,
+  type TimeSlotProps,
+  TimeSlots,
+  type TimeSlotsLabels,
+  type TimeSlotsLayout,
+  type TimeSlotsOwnProps,
+  type TimeSlotsProps,
+  type TimeSlotsSelection,
+} from "./components/ui/time-slots.js";
+export {
   type TimeZoneGroup,
   type TimeZoneGroupsOptions,
   type TimeZoneOption,
@@ -4997,6 +5033,13 @@ export {
   type WeekPickerTriggerProps,
   type WeekPickerWeek,
 } from "./components/ui/week-picker.js";
+export {
+  WeekdayPicker,
+  type WeekdayPickerLabels,
+  type WeekdayPickerOwnProps,
+  type WeekdayPickerProps,
+  type WeekdayPickerSelection,
+} from "./components/ui/weekday-picker.js";
 export {
   DateWheel,
   type DateWheelOwnProps,
