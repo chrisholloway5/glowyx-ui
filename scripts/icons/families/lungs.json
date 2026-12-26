@@ -1,0 +1,8 @@
+{
+  "id": "lungs",
+  "title": "Lungs",
+  "category": "medicine",
+  "names": ["breathing", "respiration"],
+  "shapes": [{ "part": "lungs" }],
+  "badges": ["plus", "check", "x", "alert", "zap", "heart", "down", "search", "up", "clock"]
+}

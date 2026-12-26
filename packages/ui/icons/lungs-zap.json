@@ -1,0 +1,14 @@
+{
+  "id": "lungs-zap",
+  "title": "Lungs with bolt",
+  "category": "medicine",
+  "tags": [
+    "fast breathing",
+    "instant breathing",
+    "breathing power",
+    "breathing automation",
+    "fast respiration",
+    "instant respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-bolt" }]
+}

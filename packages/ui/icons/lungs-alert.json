@@ -1,0 +1,14 @@
+{
+  "id": "lungs-alert",
+  "title": "Lungs with alert",
+  "category": "medicine",
+  "tags": [
+    "breathing warning",
+    "breathing problem",
+    "breathing error",
+    "check breathing",
+    "respiration warning",
+    "respiration problem"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-alert" }]
+}

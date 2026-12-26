@@ -1,0 +1,14 @@
+{
+  "id": "lungs-x",
+  "title": "Lungs with cross",
+  "category": "medicine",
+  "tags": [
+    "delete breathing",
+    "cancel breathing",
+    "breathing failed",
+    "close breathing",
+    "delete respiration",
+    "cancel respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-cross" }]
+}

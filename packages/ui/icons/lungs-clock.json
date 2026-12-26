@@ -1,0 +1,14 @@
+{
+  "id": "lungs-clock",
+  "title": "Lungs with clock",
+  "category": "medicine",
+  "tags": [
+    "breathing history",
+    "recent breathing",
+    "scheduled breathing",
+    "breathing time",
+    "respiration history",
+    "recent respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-clock" }]
+}
