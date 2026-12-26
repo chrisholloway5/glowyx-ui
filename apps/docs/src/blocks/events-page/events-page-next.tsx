@@ -2,14 +2,7 @@ import { cn } from "cn";
 import { buttonVariants, SectionPanel } from "glowyx-ui";
 import type { featured as ourFeatured } from "./events-page-data";
 import type { EventDate } from "./events-page-dates";
-import {
-  BookLink,
-  EventFacts,
-  type EventWords,
-  sayDay,
-  sayPrice,
-  sayTime,
-} from "./events-page-list";
+import { BookLink, EventFacts, type EventWords, sayPrice, sayWhen } from "./events-page-list";
 
 /** The one that nobody should miss, until it is over. */
 export function EventsPageNext({
@@ -23,7 +16,7 @@ export function EventsPageNext({
   words: EventWords;
   level: number;
 }) {
-  const { labels, locale, today, now } = words;
+  const { labels, now } = words;
   const date = dates.find(
     ({ event, to }) => event.id === featured?.id && !event.cancelled && to > now,
   );
@@ -40,19 +33,20 @@ export function EventsPageNext({
       )}
     >
       {picture && (
-        <div className="relative min-h-48 min-w-0 overflow-hidden @3xl/section:order-last @3xl/section:min-h-80 *:absolute *:inset-0 *:size-full *:object-cover">
+        <div className="relative min-h-32 min-w-0 @lg/section:min-h-48 overflow-hidden @3xl/section:order-last @3xl/section:min-h-80 *:absolute *:inset-0 *:size-full *:object-cover">
           {picture}
         </div>
       )}
-      <div className="flex min-w-0 flex-col items-start gap-3 p-6 @3xl/section:justify-center @3xl/section:p-10">
+      <div className="flex min-w-0 flex-col items-start gap-3 p-6 @max-3xs/section:p-4 @3xl/section:justify-center @3xl/section:p-10">
         <p className="m-0 font-medium text-sm">{labels.next}</p>
         <Heading className="wrap-anywhere m-0 text-balance font-semibold text-3xl tracking-tight @3xl/section:text-4xl">
           {event.title}
         </Heading>
-        <p className="m-0 font-medium">
-          {sayDay(date.day, locale, today)}, {sayTime(date, words)}
-        </p>
-        {description && <p className="m-0 max-w-prose text-pretty">{description}</p>}
+        <p className="m-0 font-medium">{sayWhen(date, words)}</p>
+        {/* On a phone the list below is what counts, and the sentence stands on the event's own page. */}
+        {description && (
+          <p className="m-0 max-w-prose text-pretty @max-lg/section:hidden">{description}</p>
+        )}
         <p className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-muted-foreground text-sm">
           <EventFacts date={date} words={words} />
           {price && <span>{price}</span>}
@@ -62,7 +56,11 @@ export function EventsPageNext({
           {event.href && (
             <a
               href={event.href}
-              className={buttonVariants({ variant: "outline", size: "lg" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className: "h-auto min-h-11 max-w-full whitespace-normal py-2",
+              })}
               aria-label={`${labels.details}: ${event.title}`}
             >
               {labels.details}

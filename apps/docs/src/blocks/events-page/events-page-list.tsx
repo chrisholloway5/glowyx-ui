@@ -60,6 +60,18 @@ export function sayTime(date: EventDate, { labels, locale, zone, now }: EventWor
   return event.online ? `${text}, ${timeZoneLabel(from, zone, locale, "generic")}` : text;
 }
 
+/** The day and the time by the calendar, for where no heading has the day: half past midnight is the next day's. */
+export function sayWhen(date: EventDate, words: EventWords): string {
+  const { labels, locale, today, now } = words;
+  const { start, day, lastDay, from, to, event } = date;
+  const time = sayTime(date, words);
+  if (from <= now && now < to && !event.cancelled) return time;
+  if (!start.includes("T") && lastDay > day) {
+    return labels.time(sayDay(day, locale, today), sayDay(lastDay, locale, today));
+  }
+  return `${sayDay(start.slice(0, 10), locale, today)}, ${time}`;
+}
+
 export function sayPrice(
   { price, priceFrom }: EventDate["event"],
   { labels, locale, currency }: EventWords,
@@ -134,18 +146,17 @@ export function BookLink({
   words: EventWords;
   large?: boolean;
 }) {
-  const { labels, locale, today, now } = words;
+  const { labels, today, now } = words;
   const { title, book, waitlist, full, cancelled, onSale, online } = date.event;
   const href = full ? waitlist : book;
   if (!href || cancelled || date.to <= now || (onSale && onSale > today)) return null;
   const action = full ? labels.waitlist : online ? labels.join : labels.book;
-  const when = `${sayDay(date.day, locale)}, ${sayTime(date, words)}`;
   return (
     <a
       href={href}
-      aria-label={labels.linkFor(action, title, when)}
+      aria-label={labels.linkFor(action, title, sayWhen(date, words))}
       className={buttonVariants({
-        variant: large ? "primary" : "outline",
+        variant: large ? "default" : "outline",
         size: large ? "lg" : "sm",
         className: "shrink-0 @max-2xl/section:min-h-11",
       })}
@@ -173,7 +184,6 @@ function EventRow({ date, words }: { date: EventDate; words: EventWords }) {
   const { labels, locale } = words;
   const { event, start, day } = date;
   const price = !event.cancelled && sayPrice(event, words);
-  const time = sayTime(date, words);
   const isNight = start.includes("T") && start.slice(0, 10) > day;
   return (
     <li
@@ -181,7 +191,7 @@ function EventRow({ date, words }: { date: EventDate; words: EventWords }) {
       className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-1 border-border border-t py-4 first:border-t-0 @2xl/section:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
     >
       <p className="m-0 font-medium text-sm/6 tabular-nums">
-        {time}
+        {sayTime(date, words)}
         {isNight && (
           <span className="block font-normal text-muted-foreground text-xs/5">
             {labels.night(formatDate(start.slice(0, 10), { locale, parts: { weekday: "long" } }))}
@@ -190,7 +200,7 @@ function EventRow({ date, words }: { date: EventDate; words: EventWords }) {
       </p>
       <div className="grid min-w-0 content-start gap-1">
         <p className="m-0">
-          <EventTitle event={event} when={`${sayDay(day, locale)}, ${time}`} />
+          <EventTitle event={event} when={sayWhen(date, words)} />
         </p>
         <p className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-muted-foreground text-sm/5">
           <EventFacts date={date} words={words} />
@@ -199,9 +209,9 @@ function EventRow({ date, words }: { date: EventDate; words: EventWords }) {
           <State date={date} words={words} />
         </p>
       </div>
-      <div className="flex min-w-0 items-center justify-between gap-4 empty:hidden @2xl/section:justify-end @2xl/section:self-start">
+      <div className="flex min-w-0 items-center justify-between gap-4 empty:hidden @2xl/section:has-[a]:-mt-1 @2xl/section:justify-end @2xl/section:self-start">
         {(price || (event.priceNote && !event.cancelled)) && (
-          <p className="m-0 min-w-0 text-sm/5 @2xl/section:max-w-40 @2xl/section:text-end">
+          <p className="wrap-anywhere m-0 min-w-0 text-sm/6 @2xl/section:max-w-40 @2xl/section:text-end">
             {price && <span className="font-medium tabular-nums">{price}</span>}
             {event.priceNote && (
               <span className="block text-muted-foreground text-xs/5">{event.priceNote}</span>
@@ -253,11 +263,11 @@ export function EventsDay({
         <span aria-hidden="true" className="block @2xl/section:mt-1">
           <span className="block font-semibold">{near ?? part({ weekday: "long" })}</span>
           <span className="block text-muted-foreground">
-            {part({
-              ...(near && { weekday: "short" }),
-              month: near ? "short" : "long",
-              ...(!isThisYear && { year: "numeric" }),
-            })}
+            {part(
+              near
+                ? { weekday: "long" }
+                : { month: "long", ...(!isThisYear && { year: "numeric" }) },
+            )}
           </span>
         </span>
       </Heading>
@@ -304,7 +314,7 @@ const NAMED = 4;
 export function EventPiece({ dates, words }: { dates: readonly EventDate[]; words: EventWords }) {
   const [isOpen, setOpen] = useState(false);
   const list = useRef<HTMLUListElement>(null);
-  const { labels, locale, today } = words;
+  const { labels } = words;
   const [first] = dates;
   useEffect(() => {
     // The button is gone, and the focus goes to the first date that it has brought.
@@ -313,6 +323,7 @@ export function EventPiece({ dates, words }: { dates: readonly EventDate[]; word
   if (!first) return null;
   const { event } = first;
   const price = sayPrice(event, words);
+  const count = dates.filter(({ event }) => !event.cancelled).length;
   return (
     <li
       data-event={event.id}
@@ -325,7 +336,7 @@ export function EventPiece({ dates, words }: { dates: readonly EventDate[]; word
         <p className="m-0 flex flex-wrap gap-x-4 gap-y-0.5 text-muted-foreground text-sm/5">
           <EventFacts date={first} words={words} />
           {price && <span className="tabular-nums">{price}</span>}
-          <span>{labels.dates(dates.filter(({ event }) => !event.cancelled).length)}</span>
+          {count > 1 && <span>{labels.dates(count)}</span>}
         </p>
       </div>
       <div className="min-w-0">
@@ -337,9 +348,7 @@ export function EventPiece({ dates, words }: { dates: readonly EventDate[]; word
               className="flex min-h-9 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm/5 outline-none focus-visible:underline"
             >
               <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="tabular-nums">
-                  {sayDay(date.day, locale, today)}, {sayTime(date, words)}
-                </span>
+                <span className="tabular-nums">{sayWhen(date, words)}</span>
                 <State date={date} words={words} />
               </span>
               <BookLink date={date} words={words} />

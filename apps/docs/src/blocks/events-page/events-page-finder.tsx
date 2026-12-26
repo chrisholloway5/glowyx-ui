@@ -49,6 +49,7 @@ import {
   datesOf,
   daysOf,
   type EventChoice,
+  type EventDate,
   type EventEntry,
   fits,
   pastDays,
@@ -185,9 +186,10 @@ export function EventsPageFinder({
       )
     : [];
   const shown = when ? everyDay : everyDay.slice(0, first * (more + 1));
-  const counted = (isByEvent ? everyDay : shown)
-    .flatMap(({ events }) => events)
-    .filter(({ event }) => !event.cancelled).length;
+  const isOn = ({ event }: EventDate) => !event.cancelled;
+  const counted = isByEvent
+    ? pieces.filter((dates) => dates.some(isOn)).length
+    : shown.flatMap(({ events }) => events).filter(isOn).length;
   const lastShown = shown[shown.length - 1]?.day;
   const isNarrow = kind.length > 0 || place !== "" || free || need.length > 0;
   const isAsked = isNarrow || when !== null || span.first > today;
@@ -271,36 +273,25 @@ export function EventsPageFinder({
             </div>
           ) : (
             <div className="mb-6 grid min-w-0 grid-cols-1 gap-4 noscript:hidden print:hidden">
-              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-                <ChoiceChips
-                  multiple
-                  aria-label={labels.quick}
-                  value={quick}
-                  onValueChange={(next) => {
-                    // Of today and the weekend, the one that was pressed last.
-                    const asked = next.filter((each) => each !== "free");
-                    const newest = asked.find((each) => each !== when) ?? asked[0];
-                    change({
-                      when: newest === "today" || newest === "weekend" ? newest : null,
-                      free: next.includes("free"),
-                      day: null,
-                    });
-                  }}
-                >
-                  <ChoiceChip value="today">{labels.today}</ChoiceChip>
-                  <ChoiceChip value="weekend">{labels.weekend}</ChoiceChip>
-                  <ChoiceChip value="free">{labels.free}</ChoiceChip>
-                </ChoiceChips>
-                <Button
-                  variant="outline"
-                  className="@5xl/section:hidden"
-                  aria-haspopup="dialog"
-                  onClick={() => setOpen(true)}
-                >
-                  <SlidersHorizontalIcon />
-                  {labels.filtersSet(kind.length + need.length + (place ? 1 : 0))}
-                </Button>
-              </div>
+              <ChoiceChips
+                multiple
+                aria-label={labels.quick}
+                value={quick}
+                onValueChange={(next) => {
+                  // Of today and the weekend, the one that was pressed last.
+                  const asked = next.filter((each) => each !== "free");
+                  const newest = asked.find((each) => each !== when) ?? asked[0];
+                  change({
+                    when: newest === "today" || newest === "weekend" ? newest : null,
+                    free: next.includes("free"),
+                    day: null,
+                  });
+                }}
+              >
+                <ChoiceChip value="today">{labels.today}</ChoiceChip>
+                <ChoiceChip value="weekend">{labels.weekend}</ChoiceChip>
+                <ChoiceChip value="free">{labels.free}</ChoiceChip>
+              </ChoiceChips>
               <DateStrip
                 aria-label={labels.calendar}
                 className="@5xl/section:hidden"
@@ -318,15 +309,26 @@ export function EventsPageFinder({
                       ? labels.countOn(counted)
                       : labels.count(counted, sayDay(lastShown, locale, today)))}
                 </p>
-                <SegmentedControl
-                  aria-label={labels.order}
-                  size="sm"
-                  value={by ?? "day"}
-                  onValueChange={(value) => change({ by: value === "event" ? "event" : null })}
-                >
-                  <SegmentedControlItem value="day">{labels.byDay}</SegmentedControlItem>
-                  <SegmentedControlItem value="event">{labels.byEvent}</SegmentedControlItem>
-                </SegmentedControl>
+                <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 @max-lg/section:grow">
+                  <SegmentedControl
+                    aria-label={labels.order}
+                    size="sm"
+                    value={by ?? "day"}
+                    onValueChange={(value) => change({ by: value === "event" ? "event" : null })}
+                  >
+                    <SegmentedControlItem value="day">{labels.byDay}</SegmentedControlItem>
+                    <SegmentedControlItem value="event">{labels.byEvent}</SegmentedControlItem>
+                  </SegmentedControl>
+                  <Button
+                    variant="outline"
+                    className="@5xl/section:hidden"
+                    aria-haspopup="dialog"
+                    onClick={() => setOpen(true)}
+                  >
+                    <SlidersHorizontalIcon />
+                    {labels.filtersSet(kind.length + need.length + (place ? 1 : 0))}
+                  </Button>
+                </div>
               </div>
             </div>
           )}

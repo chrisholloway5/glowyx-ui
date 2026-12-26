@@ -136,6 +136,11 @@ it("puts all dates of an event together on request", () => {
   expect(new Set(all).size).toBe(all.length);
   expect(all).toHaveLength(events.length);
   const cafe = document.querySelector<HTMLElement>("li[data-event=repair]") as HTMLElement;
+  expect(within(cafe).getByText("26 dates")).toBeTruthy();
+  expect(screen.queryByText(/^[01] dates?$/)).toBeNull();
+  expect(screen.getByText(labels.countOn(events.length - 1))).toBeTruthy();
+  // No heading has its day here, so half past midnight has the date of the calendar.
+  expect(screen.getByText("Saturday 13 March, 00:30 to 02:10")).toBeTruthy();
   expect(within(cafe).getAllByRole("listitem")).toHaveLength(4);
   fireEvent.click(within(cafe).getByRole("button"));
   expect(within(cafe).getAllByRole("listitem").length).toBeGreaterThan(20);
@@ -169,10 +174,11 @@ it.each(["by=event", "past=1", "place=Nowhere", "day=2027-04-06", "need=signed&w
   async (query) => {
     ask(query);
     const { container } = render(<EventsPage search={query} />);
-    await expectNoA11yViolations(container);
+    // Before the empty list is read out, which writes its words a second time for a screen reader.
     const client = container.textContent;
     const served = document.createElement("div");
     served.innerHTML = renderToString(<EventsPage search={query} />);
     expect(served.textContent).toBe(client);
+    await expectNoA11yViolations(container);
   },
 );

@@ -45,6 +45,12 @@ export function EventsPage({
   labels,
   ...props
 }: EventsPageProps) {
+  const inCalendar = feed && (
+    <a href={feed} className={buttonVariants({ variant: "outline" })}>
+      <CalendarPlusIcon />
+      {labels?.feed ?? ourLabels.feed}
+    </a>
+  );
   return (
     <Section headingLevel={headingLevel} {...props}>
       <div className="mb-8 flex flex-col gap-x-12 gap-y-6 @3xl:flex-row @3xl:items-end @3xl:justify-between @5xl:mb-12">
@@ -52,12 +58,9 @@ export function EventsPage({
           <SectionTitle size="lg">{title}</SectionTitle>
           {description && <SectionDescription>{description}</SectionDescription>}
         </SectionHeader>
-        {feed && (
-          <SectionActions className="not-first:mt-0 @3xl:w-auto @3xl:shrink-0 print:hidden">
-            <a href={feed} className={buttonVariants({ variant: "outline" })}>
-              <CalendarPlusIcon />
-              {labels?.feed ?? ourLabels.feed}
-            </a>
+        {inCalendar && (
+          <SectionActions className="not-first:mt-0 @max-3xl:hidden @3xl:w-auto @3xl:shrink-0 print:hidden">
+            {inCalendar}
           </SectionActions>
         )}
       </div>
@@ -66,6 +69,8 @@ export function EventsPage({
         {...{ events, featured, kinds, access, state, onRetry, days, ahead, back }}
         {...{ timeZone, locale, currency, at, now, search, labels }}
       />
+      {/* On a phone the list comes first, and this at its end. */}
+      {inCalendar && <div className="mt-6 @3xl:hidden print:hidden">{inCalendar}</div>}
     </Section>
   );
 }

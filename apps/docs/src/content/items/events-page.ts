@@ -34,6 +34,9 @@ export default {
       text: "`feed` is the address of all events as a calendar. `toIcs` writes one from the same records, and with `webcal:` in front a phone subscribes to it. `feed={null}` takes the button away.",
     },
     {
+      text: "Search engines want each event on a page of its own, with its Structured Data there. This list writes none.",
+    },
+    {
       text: "`featured` names the one that stands large on top. It goes away by itself once it is over.",
     },
     {
