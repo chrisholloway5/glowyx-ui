@@ -283,7 +283,8 @@ export function ReturnRequestSteps({
     });
     if ("error" in answer) {
       change({ id: null });
-      if (answer.refund === undefined) return answer.error;
+      // The sum of a gift is the business of the one who paid, so it isn't said here.
+      if (answer.refund === undefined || isGift) return answer.error || labels.summary.refused;
       setCorrected(answer.refund);
       return answer.error || labels.summary.changed(money(answer.refund));
     }

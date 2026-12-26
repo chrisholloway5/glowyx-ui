@@ -349,6 +349,31 @@ it("shows no price of a gift, and says who gets the money", async () => {
   expect(document.body.textContent).not.toMatch(/€|4021/);
 });
 
+it("never says the sum of a gift, also when the server names one", async () => {
+  const user = userEvent.setup();
+  const onSend = vi
+    .fn<(request: ReturnRequestValues) => Promise<ReturnRequestAnswer>>()
+    .mockResolvedValueOnce({ error: "", refund: "119.00" })
+    .mockResolvedValue({ number: "R-1" });
+  // What is a gift needs no prices from your server either.
+  const free = {
+    ...order,
+    isGift: true,
+    lines: order.lines.map((l) => ({ ...l, price: "0", total: "0" })),
+  };
+  show({
+    order: { ...free, amounts: { ...order.amounts, discount: undefined, total: "0" } },
+    onSend,
+  });
+  await goThrough(user);
+  await user.click(button("Send the request"));
+  expect((await screen.findAllByText(labels.summary.refused)).length).toBeGreaterThan(0);
+  expect(document.body.textContent).not.toMatch(/€|119/);
+  await user.click(button("Send the request"));
+  await heading(labels.done.title);
+  expect(onSend.mock.lastCall?.[0].refund).toBeNull();
+});
+
 it("says what holds for an order that hasn't come, or of which nothing is left", () => {
   show({ order: { ...order, status: "shipped", returns: [], shipments: [] } });
   expect(screen.getByRole("heading", { name: labels.notArrived })).toBeTruthy();

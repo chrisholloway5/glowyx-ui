@@ -252,6 +252,9 @@ export const labels = {
     note: "It is what you paid, with your discount taken into account.",
     changed: (sum: string) =>
       `We have worked it out once more: it is ${sum}. Please look at it, and send the request again.`,
+    /** When your server gives no reason. */
+    refused:
+      "It couldn't be registered like this. Please look through it once more, or write to us.",
   },
 
   done: {

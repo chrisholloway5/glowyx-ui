@@ -15,7 +15,7 @@ export default {
     },
     {
       text: "`onSend` registers the return and gives back its `number`, with the `label`, a `code` and the last day in `sendBy`. All that it gets comes from a browser: look up the prices and the days again. When your sum is another one, give back `{ error, refund }` and register nothing: the page shows it, and people send it once more. Without `onSend` nothing is registered, and the page says so at its end.",
-      code: 'async function registerReturn(request) {\n  const refund = await refundOf(request);\n  if (refund !== request.refund) return { error: "", refund };\n  const { number, code } = await register(request);\n  return { number, code, label: { href: labelOf(number) }, sendBy: "2026-01-26" };\n}',
+      code: 'async function registerReturn(request) {\n  const refund = await refundOf(request);\n  // A gift comes without a sum, since the page shows none.\n  if (request.refund !== null && refund !== request.refund) return { error: "", refund };\n  const { number, code } = await register(request);\n  return { number, code, label: { href: labelOf(number) }, sendBy: "2026-01-26" };\n}',
     },
     {
       text: "Keep the `id` of the request, and register no second one with the same. It stays the same when an answer was lost, also after a reload, and is a new one after a refusal or a change.",
@@ -33,8 +33,8 @@ export default {
       code: 'ways={[\n  { value: "point", title: "Leave it at a parcel shop", text: "They print the label.", price: "0" },\n  { value: "pickup", title: "We fetch it", text: "On a day you choose.", price: "4.90" },\n]}',
     },
     {
-      text: "With `isGift` the page shows no price. It offers credit and an exchange before the money, and says that the money goes to the one who paid. Write to them only then.",
-      code: "<ReturnRequest order={{ ...order, isGift: true }} />",
+      text: "With `isGift` the page shows no price. It offers credit and an exchange before the money, and says that the money goes to the one who paid. Write to them only then. What was sent can be read by everybody, so leave the prices and the card out on your server.",
+      code: 'const gift = {\n  ...order,\n  isGift: true,\n  lines: order.lines.map((line) => ({ ...line, price: "0", total: "0" })),\n  returns: order.returns?.map(({ refund, ...rest }) => rest),\n  amounts: { goods: "0", shipping: "0", total: "0", taxes: [] },\n  payment: { ...order.payment, last4: undefined },\n};\n\nreturn <ReturnRequest order={gift} />;',
     },
     {
       text: "What was entered is kept in the browser until the tab is closed, so that a reload loses nothing. `keepAs` is the start of its name, and `null` keeps nothing.",
