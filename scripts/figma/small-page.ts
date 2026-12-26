@@ -2,7 +2,7 @@
 import type { KitVariable } from "../../apps/figma/src/kit.ts";
 import type { Token } from "../theme/tokens.ts";
 import { type Dyes, makeDyes } from "./dyes.ts";
-import type { Reading } from "./open.ts";
+import type { PseudoBox, Reading } from "./open.ts";
 import { MAPPED, PROPS, type Prop } from "./page/props.ts";
 import type { RawBox, RawLabel, RawShape, RawText, Rect, Styles } from "./page/read.ts";
 import { Palette } from "./paints.ts";
@@ -82,6 +82,7 @@ export interface Drawn {
 
 export class SmallPage {
   readonly #drawn = new Map<string, Drawn>();
+  readonly #pseudos: Record<string, PseudoBox> = {};
   #last = 0;
 
   box(box: Rect, drawn: Drawn, kids: RawBox["kids"] = [], more: Partial<RawBox> = {}): RawBox {
@@ -90,6 +91,14 @@ export class SmallPage {
     // Text has the style of the element it stands in.
     const own = kids.map((kid) => (kid.is === "text" && kid.key === "" ? { ...kid, key } : kid));
     return { is: "box", key, tag: "div", box, kids: own, ...more };
+  }
+
+  /** What a sheet puts into a box before all else. */
+  before(box: RawBox, about: PseudoBox, look: Said): RawBox {
+    const key = `${box.key}::before`;
+    this.#drawn.set(key, { look });
+    this.#pseudos[key] = about;
+    return box;
   }
 
   /** Words on one line, whose letters are as high as a browser finds Inter's at 14 pixels. */
@@ -127,7 +136,7 @@ export class SmallPage {
         ]),
       );
     return {
-      ...{ roots, pseudos: {}, gradients: {}, scales: {}, ...more },
+      ...{ roots, pseudos: this.#pseudos, gradients: {}, scales: {}, ...more },
       light: styles(({ look }) => [look]),
       dark: styles(({ look, night }) => [look, night]),
       coats: [0, 1].map((at) => ({

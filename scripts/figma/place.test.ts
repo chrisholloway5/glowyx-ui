@@ -554,6 +554,19 @@ describe("words", () => {
   });
 });
 
+it("words that a sheet writes end in dots where they don't fit", async () => {
+  const from = page();
+  const look = { "overflow-x": "clip", "text-overflow": "ellipsis", "white-space": "pre" };
+  const about = {
+    box: [0, 0, 40, 20] as const,
+    words: { text: "photos/2026", lines: [[0, 1, 78, 17]] as const },
+  };
+  const root = from.before(from.box([0, 0, 90, 20], { look: fill }), about, look);
+  const { kit } = await layersOf(from, root);
+  expect(kit.children).toHaveLength(1);
+  expect(kit.children[0]).toMatchObject({ kind: "text", width: 40, cut: 1 });
+});
+
 describe("a drawing", () => {
   const ink = { fill: "none", stroke: "rgb(0, 0, 255)", "stroke-width": "2px" };
   const drawn = async (shape: (from: SmallPage) => RawBox["kids"], more: Drawn["look"] = {}) => {

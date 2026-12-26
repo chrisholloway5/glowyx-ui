@@ -433,15 +433,14 @@ export class Drafter {
       // In a box that is wider than its words they lie at the side that the sheet says.
       const isWider =
         room[2] > union(words.lines)[2] + 0.6 && !/flex|grid/.test(look.of("display"));
+      const isCut = look.of("overflow-x") !== "visible" && look.of("text-overflow") === "ellipsis";
       const text = this.#paragraph(
         [{ is: "text", key, text: words.text, lines: [...words.lines] }],
         look,
-        isWider ? room : undefined,
+        isWider || isCut ? room : undefined,
       );
       if (!text) return [];
       if (this.paints(look, box)) return [{ ...common, is: "box", look, kids: [text] }];
-      const isCut = look.of("overflow-x") !== "visible" && look.of("text-overflow") === "ellipsis";
-      if (isCut && union(words.lines)[2] > room[2] + 0.6) text.cut = 1;
       return [{ ...text, ...(stack && { stack }), ...(loose && { loose }) }];
     }
     if (width < 0.05 || height < 0.05 || !this.paints(look, box)) return [];
