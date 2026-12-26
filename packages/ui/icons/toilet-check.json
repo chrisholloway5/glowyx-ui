@@ -1,0 +1,18 @@
+{
+  "id": "toilet-check",
+  "title": "Toilet with check",
+  "category": "bathroom",
+  "tags": [
+    "toilet done",
+    "approved toilet",
+    "confirmed toilet",
+    "toilet complete",
+    "wc done",
+    "approved wc"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

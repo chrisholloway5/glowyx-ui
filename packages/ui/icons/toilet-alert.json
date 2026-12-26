@@ -1,0 +1,18 @@
+{
+  "id": "toilet-alert",
+  "title": "Toilet with alert",
+  "category": "bathroom",
+  "tags": [
+    "toilet warning",
+    "toilet problem",
+    "toilet error",
+    "check toilet",
+    "wc warning",
+    "wc problem"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
