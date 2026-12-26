@@ -13,7 +13,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | Version | Where it stands |
 |:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 8 points finished |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 16 points finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned |
@@ -30,7 +30,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->600<!-- /sync:components-ready --> | 621 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->1<!-- /sync:templates-ready --> | 1 | 10 or more | 0.3.0 |
 | **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | **7,131** | 10,000 or more | 0.5.0 |
-| **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->532<!-- /sync:fonts-ready --> | 533 | 500 or more | 0.3.0 |
+| **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->532<!-- /sync:fonts-ready --> | 532 | 500 or more | 0.3.0 |
 | **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->660<!-- /sync:variables-ready --> | 644 | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | being made | one | 0.3.0 |
 | **Themes**: ready-made looks | <!-- sync:themes-released -->1<!-- /sync:themes-released --> | <!-- sync:themes-ready -->1<!-- /sync:themes-ready --> | 1 | 60 or more | 0.6.0 |
@@ -38,7 +38,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 - **Released** is what the newest version has.
 - **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
-- **With what is being made** also has what is built or drawn on a branch and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are 26 components, one template, 5,886 icons and 403 fonts.
+- **With what is being made** also has what is built or drawn on a branch and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are 26 components, one template and 5,886 icons.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
 ## Started, not finished
@@ -64,9 +64,9 @@ After it come the other nine: Portfolio, Accounts and Billing, Agency, Restauran
 
 For 0.3.0.
 
-- [x] 403 new fonts and 34 new pairings are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
-- [ ] A second look by somebody who didn't add them.
-- [ ] Bringing them together with the rest of 0.3.0, without making the docs pages heavier.
+- [x] 402 new fonts and 34 new pairings, each with its page.
+- [x] A second look by somebody who didn't add them: every licence and every address, the letters that each font has, the descriptions and the pairings.
+- [x] Bringing them together with the rest of 0.3.0. Every page of the docs stays under its limit of weight.
 
 ### Icons: from 1,245 to 10,000
 
@@ -150,7 +150,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **Ten whole templates:** Software Product, Portfolio, Documentation, Agency, Magazine, Restaurant, Accounts and Billing, Admin Panel, Online Shop and AI Chat. Each will be a finished website or app with 5 to 10 pages, to start with one command or to download.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
-- [ ] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
+- [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
 - [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
