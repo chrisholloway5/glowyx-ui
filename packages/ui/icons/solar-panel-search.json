@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-search",
+  "title": "Solar panel search",
+  "category": "energy",
+  "tags": [
+    "find solar power",
+    "look for solar power",
+    "browse solar power",
+    "solar power lookup",
+    "find photovoltaic",
+    "look for photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-search" }]
+}

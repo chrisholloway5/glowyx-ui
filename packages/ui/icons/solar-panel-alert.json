@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-alert",
+  "title": "Solar panel with alert",
+  "category": "energy",
+  "tags": [
+    "solar power warning",
+    "solar power problem",
+    "solar power error",
+    "check solar power",
+    "photovoltaic warning",
+    "photovoltaic problem"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-alert" }]
+}

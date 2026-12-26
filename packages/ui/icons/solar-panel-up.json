@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-up",
+  "title": "Solar panel with arrow up",
+  "category": "energy",
+  "tags": [
+    "upload solar power",
+    "solar power up",
+    "send solar power",
+    "raise solar power",
+    "upload photovoltaic",
+    "photovoltaic up"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-arrow-up" }]
+}

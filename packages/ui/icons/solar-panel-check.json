@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-check",
+  "title": "Solar panel with check",
+  "category": "energy",
+  "tags": [
+    "solar power done",
+    "approved solar power",
+    "confirmed solar power",
+    "solar power complete",
+    "photovoltaic done",
+    "approved photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-check" }]
+}

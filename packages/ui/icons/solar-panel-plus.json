@@ -1,0 +1,14 @@
+{
+  "id": "solar-panel-plus",
+  "title": "Solar panel with plus",
+  "category": "energy",
+  "tags": [
+    "add solar power",
+    "new solar power",
+    "create solar power",
+    "extra solar power",
+    "add photovoltaic",
+    "new photovoltaic"
+  ],
+  "shapes": [{ "part": "solar-panel" }, { "part": "badge-plus" }]
+}
