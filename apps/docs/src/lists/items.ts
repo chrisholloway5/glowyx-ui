@@ -425,6 +425,7 @@ import fieldTriggerStylesItem from "../content/items/field-trigger-styles.ts";
 import fieldVariantProviderItem from "../content/items/field-variant-provider.ts";
 import fieldVariantsItem from "../content/items/field-variants.ts";
 import figureItem from "../content/items/figure.ts";
+import figuresRowItem from "../content/items/figures-row.ts";
 import fileItemItem from "../content/items/file-item.ts";
 import fileKindItem from "../content/items/file-kind.ts";
 import filePreviewItem from "../content/items/file-preview.ts";
@@ -1486,6 +1487,7 @@ import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchCloseIconItem from "../content/items/search-close-icon.ts";
 import searchFieldItem from "../content/items/search-field.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
+import searchResultsPageItem from "../content/items/search-results-page.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
 import seatPickerItem from "../content/items/seat-picker.ts";
 import seatPlanItem from "../content/items/seat-plan.ts";
@@ -1510,6 +1512,7 @@ import shareBarItem from "../content/items/share-bar.ts";
 import shareFrameItem from "../content/items/share-frame.ts";
 import shareMenuItem from "../content/items/share-menu.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
+import shellSidebarItem from "../content/items/shell-sidebar.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shineSweepItem from "../content/items/shine-sweep.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
@@ -2591,11 +2594,14 @@ export const items = listOf(
   siteFooterColumnsItem,
   siteHeaderFocusItem,
   siteHeaderMenusItem,
+  searchResultsPageItem,
   heroStatementItem,
   stepsRowItem,
   teamGridItem,
   testimonialsGridItem,
   analyticsDashboardItem,
+  figuresRowItem,
+  shellSidebarItem,
   categoryTilesItem,
   productDetailsItem,
   productListItem,

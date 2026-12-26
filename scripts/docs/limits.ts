@@ -100,8 +100,8 @@ export const exceptions: Readonly<
     why: "A whole enquiry: files to upload, chips, nine answers to choose from and what was left out. Half of its HTML is the class names of those controls.",
   },
   "/blocks/shell-sidebar/": {
-    script: 420 * kB,
-    why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, a search over all pages and the list of notices.",
+    script: 385 * kB,
+    why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, and a search over all pages. The list of notices comes with the first press on the bell.",
   },
   "/blocks/team-grid/": {
     html: 200 * kB,

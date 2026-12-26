@@ -70,6 +70,8 @@ export const blocks = {
     import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
       default: file.FeaturesTabs,
     })),
+  "figures-row": () =>
+    import("../blocks/figures-row/figures-row.tsx").then((file) => ({ default: file.FiguresRow })),
   "hero-portfolio": () =>
     import("../blocks/hero-portfolio/hero-portfolio.tsx").then((file) => ({
       default: file.HeroPortfolio,
@@ -139,6 +141,14 @@ export const blocks = {
   "questions-split": () =>
     import("../blocks/questions-split/questions-split.tsx").then((file) => ({
       default: file.QuestionsSplit,
+    })),
+  "search-results-page": () =>
+    import("../blocks/search-results-page/search-results-page.tsx").then((file) => ({
+      default: file.SearchResultsPage,
+    })),
+  "shell-sidebar": () =>
+    import("../blocks/shell-sidebar/shell-sidebar.tsx").then((file) => ({
+      default: file.ShellSidebar,
     })),
   "shop-campaign": () =>
     import("../blocks/shop-campaign/shop-campaign.tsx").then((file) => ({

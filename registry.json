@@ -8374,6 +8374,30 @@
       ]
     },
     {
+      "name": "search-results-page",
+      "type": "registry:block",
+      "title": "Site Search Results",
+      "description": "Results of a website's search with the words marked, kinds to filter and a way on.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/search-results-page/search-results-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/search-results-page/search-results-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/search-results-page/search-results-page-index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/search-results-page/search-results-page-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Statement Hero",
@@ -8449,6 +8473,46 @@
         },
         {
           "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "figures-row",
+      "type": "registry:block",
+      "title": "Figures in a Row",
+      "description": "Three to six key figures side by side, each with its change and a small line.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/figures-row/figures-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/figures-row/figures-row-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/figures-row/figures-row-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shell-sidebar",
+      "type": "registry:block",
+      "title": "Sidebar Shell",
+      "description": "An app's frame with a sidebar: workspace, grouped pages, search, account and content.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/shell-sidebar/shell-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/shell-sidebar/shell-sidebar-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/shell-sidebar/shell-sidebar-notices.tsx",
           "type": "registry:component"
         }
       ]

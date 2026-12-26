@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 712,
+    "components": 715,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -355,6 +355,7 @@
     "sections-pages": {
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
+      "search-results-page": "Site Search Results | Results of a website's search with the words marked, kinds to filter and a way on.",
       "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid."
     },
     "sections-shop": {
@@ -364,6 +365,12 @@
       "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
+    },
+    "sections-dashboards": {
+      "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
+    },
+    "sections-work": {
+      "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",

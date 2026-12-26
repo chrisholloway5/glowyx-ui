@@ -26,8 +26,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (60) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (48) ·
-[App sections](#app-sections) (1) ·
+[Website sections](#website-sections) (49) ·
+[App sections](#app-sections) (3) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -804,6 +804,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
 | [Site Header for One Task](https://glowyx-ui.com/docs/blocks/site-header-focus/) | Only the logo, the step that people are at, somebody to ask and a way out: no other link. |
 | [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
+| [Site Search Results](https://glowyx-ui.com/docs/blocks/search-results-page/) | Results of a website's search with the words marked, kinds to filter and a way on. |
 | [Statement Hero](https://glowyx-ui.com/docs/blocks/hero-statement/) | One sentence as large as the page, with small pictures between its words. |
 | [Steps in a Row](https://glowyx-ui.com/docs/blocks/steps-row/) | Three to five numbered steps on one line, each with the time that it takes. |
 | [Team Portraits](https://glowyx-ui.com/docs/blocks/team-grid/) | Everybody with a portrait, a name and what they do, in an even grid. |
@@ -814,6 +815,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
+| [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
+| [Sidebar Shell](https://glowyx-ui.com/docs/blocks/shell-sidebar/) | An app's frame with a sidebar: workspace, grouped pages, search, account and content. |
 
 ## Shop sections
 
