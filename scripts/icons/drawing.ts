@@ -189,6 +189,11 @@ export interface Shape {
   /** Whether it was placed by a turn that leaves the grid. */
   turned: boolean;
 }
+
+/** Whether a shape is a badge's: a small sign that says more about the thing it stands at. */
+export const isBadge = ({ parts }: Pick<Shape, "parts">) =>
+  parts.some((part) => part.startsWith("badge-"));
+
 export interface Drawing extends Omit<DrawingSource, "shapes"> {
   shapes: Shape[];
   /** Everything wrong with the file, each with what to do about it. */

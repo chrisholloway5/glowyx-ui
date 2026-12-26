@@ -15,6 +15,7 @@ import {
   drawing,
   drawingIds,
   iconsFolder,
+  isBadge,
   readDrawing,
   type Shape,
 } from "./drawing.ts";
@@ -62,7 +63,6 @@ export const limits = {
 /** A name for a shape in a complaint, such as `shape 2 (cut, part "file")`. */
 const nameOf = ({ group, role, parts }: Shape) =>
   `shape ${group + 1} (${role}${parts.length > 0 ? `, part "${parts.at(-1)}"` : ""})`;
-const isBadge = ({ parts }: Shape) => parts.some((part) => part.startsWith("badge-"));
 const place = ([x, y]: Point) => `${x.toFixed(1)},${y.toFixed(1)}`;
 const percent = (share: number) => `${Math.round(share * 100)} %`;
 
