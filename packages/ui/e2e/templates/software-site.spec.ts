@@ -14,7 +14,7 @@ import {
 } from "../../../../templates/software-site/content/prices.ts";
 import { site } from "../../../../templates/software-site/content/site.ts";
 import { serve } from "../pieces/page.ts";
-import { openTemplate } from "./page.ts";
+import { needsBuild, openTemplate } from "./page.ts";
 
 const id = "software-site";
 const open = (page: Page, show: string) => openTemplate(page, { id, show });
@@ -119,7 +119,8 @@ test("begins with the free plan, also for a plan that nobody has heard of", asyn
 });
 
 test("keeps an address that was typed before the scripts were there", async ({ page }) => {
-  const origin = await serve(page, SITE);
+  needsBuild(id);
+  const origin = await serve(page, SITE, undefined);
   let arrive = () => {};
   const arrived = new Promise<void>((done) => {
     arrive = done;
