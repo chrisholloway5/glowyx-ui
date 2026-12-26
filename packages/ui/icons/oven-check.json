@@ -1,0 +1,17 @@
+{
+  "id": "oven-check",
+  "title": "Oven with check",
+  "category": "appliances",
+  "tags": [
+    "oven done",
+    "approved oven",
+    "confirmed oven",
+    "oven complete",
+    "stove done",
+    "approved stove"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -3] }
+  ]
+}

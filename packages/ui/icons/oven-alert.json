@@ -1,0 +1,17 @@
+{
+  "id": "oven-alert",
+  "title": "Oven with alert",
+  "category": "appliances",
+  "tags": [
+    "oven warning",
+    "oven problem",
+    "oven error",
+    "check oven",
+    "stove warning",
+    "stove problem"
+  ],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-alert", "inside": true, "move": [-6.75, -3] }
+  ]
+}

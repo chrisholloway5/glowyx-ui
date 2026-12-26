@@ -1,0 +1,10 @@
+{
+  "id": "oven-down",
+  "title": "Oven with arrow down",
+  "category": "appliances",
+  "tags": ["download oven", "oven down", "save oven", "lower oven", "download stove", "stove down"],
+  "shapes": [
+    { "part": "oven-blank" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -3] }
+  ]
+}
