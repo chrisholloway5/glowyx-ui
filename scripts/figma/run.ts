@@ -22,14 +22,17 @@ import { type Library, loadLibrary, SOURCES } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { componentGroups } from "../theme/tokens.ts";
 import { type Gathered, gather } from "./gather.ts";
-import { readIcons } from "./icons.ts";
+import { type IconCategory, readIcons } from "./icons.ts";
 import { buildPlugin, OUT } from "./plugin.ts";
 import { readAll } from "./read-all.ts";
-import { readKept, readKeptVariables } from "./store.ts";
+import { keepIcons, readKept, readKeptIcons, readKeptVariables } from "./store.ts";
 
 const HERE = "scripts/figma";
 /** What comes after a piece was read. A change to one of these reads nothing again. */
-const LATER = ["check", "compare", "gather", "icons", "plugin", "run", "small-kit", "small-page"];
+const LATER = [
+  ...["check", "check-icons", "compare", "gather", "icons", "picture", "plugin", "run"],
+  ...["small-kit", "small-page"],
+];
 /** What reads a piece, with the pen that tries it out. A change to one of these reads every piece again. */
 const READERS = [
   ...[HERE, `${HERE}/page`, `${HERE}/stand-in`].flatMap((folder) =>
@@ -55,6 +58,35 @@ export function kitHashes(library: Library): (item: DrawnItem) => string {
       JSON.stringify(item),
       ...item.examples.map((name) => library.read(`apps/docs/src/examples/${name}.tsx`)),
     ]);
+}
+
+/** All icons. To work out the five styles of each takes most of a minute. */
+function allIcons(library: Library): IconCategory[] {
+  const ids = drawingIds();
+  const scripts = readdirSync(join(repo, "scripts", "icons"))
+    .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
+    .map((name) => `scripts/icons/${name}`);
+  const paths = [
+    ...ids.map((id) => `packages/ui/icons/${id}.json`),
+    ...scripts,
+    ...["icons", "shapes"].map((name) => `${HERE}/${name}.ts`),
+  ];
+  const hash = short(paths.map((path) => library.read(path)));
+  const kept = readKeptIcons();
+  if (kept?.hash === hash) return kept.icons;
+  const icons = readIcons(ids);
+  keepIcons({ hash, icons });
+  return icons;
+}
+
+/** Only so many of them. */
+function someIcons(all: readonly IconCategory[], most: number): IconCategory[] {
+  let left = most;
+  return all.flatMap((category) => {
+    const icons = category.icons.slice(0, left);
+    left -= icons.length;
+    return icons.length > 0 ? [{ ...category, icons }] : [];
+  });
 }
 
 /** The state of the variables: of the sheets, of what reads them, and of what components have of their own. */
@@ -106,14 +138,13 @@ export async function makeKitData(
     variables = read.variables;
     failed = read.failed;
   }
-  const drawings = drawingIds().slice(0, icons);
   return {
     failed,
     ...gather({
       items,
       version: version(),
       variables,
-      icons: readIcons(drawings),
+      icons: icons > 0 ? someIcons(allIcons(library), icons) : [],
       // What was read before a change that can't be read now is no part of this kit.
       kept: (id) => {
         const kept = readKept(id);

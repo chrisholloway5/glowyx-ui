@@ -8,6 +8,7 @@ import type {
   KitVariable,
 } from "../../apps/figma/src/kit.ts";
 import { repo } from "../items/load.ts";
+import type { IconCategory } from "./icons.ts";
 import type { Spot } from "./piece.ts";
 
 /** In no commit: it can always be made again. */
@@ -62,8 +63,18 @@ function write(name: string, value: unknown, folder: string): void {
 export const readKept = (id: string, folder = STORE) => read<Kept>(id, folder);
 export const keep = (id: string, kept: Kept, folder = STORE) => write(id, kept, folder);
 
+/** The drawings of the icons, by category. */
+export interface KeptIcons {
+  hash: string;
+  icons: IconCategory[];
+}
+
 /** No piece is called so. */
 const VARIABLES = "_variables";
 export const readKeptVariables = (folder = STORE) => read<KeptVariables>(VARIABLES, folder);
 export const keepVariables = (kept: KeptVariables, folder = STORE) =>
   write(VARIABLES, kept, folder);
+
+const ICONS = "_icons";
+export const readKeptIcons = (folder = STORE) => read<KeptIcons>(ICONS, folder);
+export const keepIcons = (kept: KeptIcons, folder = STORE) => write(ICONS, kept, folder);
