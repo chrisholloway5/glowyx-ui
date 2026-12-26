@@ -46,8 +46,12 @@ describe("FilePreview", () => {
     expect(preview().querySelector("video")).toHaveAttribute("src", "/bay.mp4");
     rerender(<FilePreview data-testid="preview" file={{ name: "bay.mp3", url: "/bay.mp3" }} />);
     expect(preview().querySelector("audio")).toHaveAttribute("src", "/bay.mp3");
-    rerender(<FilePreview data-testid="preview" file={{ name: "bay.pdf", url: "/bay.pdf" }} />);
-    expect(preview().querySelector("object")).toHaveAttribute("data", "/bay.pdf");
+    rerender(
+      <FilePreview data-testid="preview" file={{ name: "bay.pdf", url: "blob:x.test/1" }} />,
+    );
+    await waitFor(() =>
+      expect(preview().querySelector("object")).toHaveAttribute("data", "blob:x.test/1"),
+    );
     rerender(<FilePreview data-testid="preview" file={new File(["Low tide"], "bay.txt")} />);
     expect(await screen.findByText("Low tide")).toHaveAttribute("data-slot", "file-preview-text");
     rerender(<FilePreview data-testid="preview" file={{ name: "bay.zip", url: "/bay.zip" }} />);
@@ -81,20 +85,60 @@ describe("FilePreview", () => {
     expect(made.get(url)?.type).toBe("application/pdf");
   });
 
+  it("fetches a PDF of its own site, so that a page sent in its place is one to nobody", async () => {
+    const answer = later();
+    const fetch = vi.fn((_url: string, _init?: RequestInit) => answer.promise);
+    vi.stubGlobal("fetch", fetch);
+    const { rerender } = show({ file: { name: "report.pdf", url: "/files/1" } });
+    expect(preview()).toHaveAttribute("data-state", "loading");
+    expect(preview().querySelector("object")).toBeNull();
+    const page = { headers: { "Content-Type": "text/html" } };
+    await act(async () => answer.answer(new Response("<script>1</script>", page)));
+    await waitFor(() => expect(preview().querySelector("object")).not.toBeNull());
+    const url = preview().querySelector("object")?.getAttribute("data") ?? "";
+    expect(made.get(url)?.type).toBe("application/pdf");
+    expect(preview()).toHaveAttribute("data-state", "ready");
+
+    // A page of another site can't reach this one, and that site may not let anybody read the file.
+    rerender(
+      <FilePreview data-testid="preview" file={{ name: "b.pdf", url: "https://x.test/b" }} />,
+    );
+    await waitFor(() =>
+      expect(preview().querySelector("object")).toHaveAttribute("data", "https://x.test/b"),
+    );
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers the download when a PDF of its own site doesn't come", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 404 })),
+    );
+    show({ file: { name: "Lease.pdf", url: "/lease.pdf" } });
+    await waitFor(() => expect(preview()).toHaveAttribute("data-state", "error"));
+    expect(preview()).toHaveTextContent("This file can't be shown here.");
+    expect(preview().querySelector("object")).toBeNull();
+  });
+
   it("offers the download where there is no viewer for a PDF", async () => {
-    show({ file: { name: "Lease.pdf", url: "/lease.pdf" }, head: "none" });
+    show({ file: { name: "Lease.pdf", url: "https://x.test/lease.pdf" }, head: "none" });
+    await waitFor(() => expect(preview().querySelector("object")).not.toBeNull());
     const inside = preview().querySelector("object") as HTMLElement;
     expect(within(inside).getByRole("link", { name: "Download Lease.pdf" })).toHaveAttribute(
       "href",
-      "/lease.pdf",
+      "https://x.test/lease.pdf",
     );
   });
 
   it("asks a browser that has no viewer for no PDF", () => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
     Object.defineProperty(navigator, "pdfViewerEnabled", { value: false, configurable: true });
     show({ file: { name: "Lease.pdf", url: "/lease.pdf" } });
     expect(preview().querySelector("object")).toBeNull();
     expect(preview()).toHaveTextContent("This file can't be shown here.");
+    expect(preview()).toHaveAttribute("data-state", "error");
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("cuts a text at the limit, says so, and breaks no character", async () => {

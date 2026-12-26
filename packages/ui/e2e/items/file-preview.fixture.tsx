@@ -29,6 +29,11 @@ export function Late() {
   );
 }
 
+/** A stranger's page under the name of a PDF, on the page's own site. */
+export function FalsePdf() {
+  return <FilePreview file={{ name: "report.pdf", url: "/files/report.pdf" }} height={200} />;
+}
+
 export function LongName() {
   return (
     <div style={{ width: 260 }}>

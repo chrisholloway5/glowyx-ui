@@ -225,11 +225,33 @@ const tall = "h-(--glowyx-file-preview-height)";
  * A page that calls itself report.pdf would run in the viewer's place, as a page of yours. With this
  * type the browser takes it for a PDF or for nothing.
  */
+const asPdf = (blob: Blob) => blob.slice(0, blob.size, "application/pdf");
+
 function useSafe(blob: File | undefined, isPdf: boolean): Blob | undefined {
-  return useMemo(
-    () => (blob && isPdf ? blob.slice(0, blob.size, "application/pdf") : blob),
-    [blob, isPdf],
-  );
+  return useMemo(() => (blob && isPdf ? asPdf(blob) : blob), [blob, isPdf]);
+}
+
+/** What to show for a PDF's address. One of another site stays as it is: a page there can't reach yours. */
+async function readPdf(address: string, signal: AbortSignal): Promise<Blob | string> {
+  if (new URL(address, document.baseURI).origin !== window.location.origin) return address;
+  const response = await fetch(address, { signal });
+  if (!response.ok) throw new Error(String(response.status));
+  return asPdf(await response.blob());
+}
+
+/** The PDF at `address`, nothing while it is on its way, and `null` when it doesn't come. */
+function usePdf(address: string | undefined): Blob | string | null | undefined {
+  const [answer, setAnswer] = useState<{ address: string; pdf: Blob | string | null }>();
+  useEffect(() => {
+    if (address === undefined) return;
+    const end = new AbortController();
+    const say = (pdf: Blob | string | null) => {
+      if (!end.signal.aborted) setAnswer({ address, pdf });
+    };
+    readPdf(address, end.signal).then(say, () => say(null));
+    return () => end.abort();
+  }, [address]);
+  return answer?.address === address ? answer?.pdf : undefined;
 }
 
 /** Shows what is in a file: a picture, a film, a sound, a PDF or a text. Anything else can be saved. */
@@ -262,18 +284,23 @@ export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function
   const isRead = viewer === "text" && !renderer;
   const isEmpty = size === 0;
 
+  const isPdf = viewer === "pdf" && !renderer && !isEmpty;
+  const pdfRefused = usePdfRefused() && isPdf;
+  const pdf = usePdf(isPdf && !pdfRefused ? given : undefined);
   const safe = useSafe(blob, viewer === "pdf");
   const isShown = !isEmpty && !isRead && (viewer !== "other" || renderer !== undefined);
-  const made = useObjectUrl(isShown ? safe : undefined);
-  const url = blob ? made : given;
+  const url = useObjectUrl(isShown ? (blob ? safe : isPdf ? pdf : given) : undefined);
 
   const source = isRead && !isEmpty ? (blob ?? given ?? null) : null;
   const start = useStart(source, Math.max(1, textLimit));
   const [broken, setBroken] = useState<string>();
-  const pdfRefused = usePdfRefused();
 
   const isUnknown = (viewer === "other" && !renderer) || start === "binary";
-  const isFailed = start === "failed" || (url !== undefined && broken === url && !renderer);
+  const isFailed =
+    start === "failed" ||
+    pdfRefused ||
+    pdf === null ||
+    (url !== undefined && broken === url && !renderer);
   const isLoading =
     !isEmpty && !isUnknown && !isFailed && (isRead ? start === undefined : url === undefined);
   const text = typeof start === "object" ? start : undefined;
@@ -447,8 +474,7 @@ export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function
         />
       </div>
     );
-  } else if (pdfRefused) content = instead(labels.failed);
-  else {
+  } else {
     content = (
       <object
         key={url}

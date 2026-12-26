@@ -22,6 +22,30 @@ test("a page of HTML is read and not run, and scrolls by key in both directions"
   expect(await page.evaluate(() => "ran" in window)).toBe(false);
 });
 
+test("a page that a stranger named report.pdf reaches the viewer as a PDF, though the server sends it as a page", {
+  tag: "@engines",
+}, async ({ page }) => {
+  // Some browsers have no viewer when nobody sees them, and then the preview would ask for nothing.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "pdfViewerEnabled", { get: () => true });
+  });
+  let asked = 0;
+  await page.route("**/files/report.pdf", (route) => {
+    asked += 1;
+    return route.fulfill({ contentType: "text/html", body: "<script>window.ran = true</script>" });
+  });
+  await open(page, "FalsePdf");
+  // With its own address, or as a page, the browser would run it.
+  const viewer = page.locator("object");
+  await expect(viewer).toHaveAttribute("data", /^blob:/);
+  expect(
+    await viewer.evaluate(
+      async (it: HTMLObjectElement) => (await (await fetch(it.data)).blob()).type,
+    ),
+  ).toBe("application/pdf");
+  expect(asked).toBeGreaterThan(0);
+});
+
 test("nothing moves when the address comes, and a small picture stays small", async ({ page }) => {
   await open(page, "Late");
   const top = async () => (await page.getByTestId("after").boundingBox())?.y;
