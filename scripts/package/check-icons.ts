@@ -25,7 +25,9 @@ function symbolsOf(folder: string, name: keyof typeof pages): number {
   const tsc = join(root, "node_modules", "typescript", "lib", "tsc.js");
   const options = "--noEmit --strict --module esnext --moduleResolution bundler --jsx react-jsx";
   const types = ["--types", "react", "--extendedDiagnostics"];
+  // From the page's own folder: beside a tsconfig.json, TypeScript takes no file by its name.
   const run = spawnSync(process.execPath, [tsc, ...options.split(" "), ...types, file], {
+    cwd: folder,
     encoding: "utf8",
   });
   if (run.status !== 0) throw new Error(`TypeScript doesn't take ${pages[name]}\n${run.stdout}`);
