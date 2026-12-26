@@ -91,6 +91,10 @@ export default {
       text: "The site runs without a server. Only the question whether a sheet helped needs one: put your request into `lib/feedback.ts`.",
     },
   ],
+  size: {
+    limit: 335_000,
+    why: "A sheet has a search, tabs for its code, a list that follows the reading and, on a phone, a menu.",
+  },
   accessibility:
     "Each page has one h1 and a title of its own, and begins with a link to its content. Drawings say in words what they show. The line that the pen draws beside the list of headings says nothing that the list doesn't say too.",
   motion:
