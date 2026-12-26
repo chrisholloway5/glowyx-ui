@@ -1,7 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/date-text-input.fixture");
+
+/** A Thursday. On a Saturday "next friday" has one reading only, since the coming one is in the next week. */
+const onThursday = (page: Page) => page.clock.setFixedTime("2026-12-24T12:00:00Z");
 
 test("typed from the label, the first Enter takes the date and the second sends it", {
   tag: "@engines",
@@ -21,6 +24,7 @@ test("typed from the label, the first Enter takes the date and the second sends 
 test("a text with two readings lists both, and the arrows choose", { tag: "@engines" }, async ({
   page,
 }) => {
+  await onThursday(page);
   await open(page);
   const input = page.getByRole("combobox", { name: "Due date" });
   await input.fill("next friday");
@@ -49,6 +53,7 @@ test("nothing below moves while somebody types", async ({ page }) => {
 test("in a dialog, Escape closes the list first and then the dialog", {
   tag: "@engines",
 }, async ({ page }) => {
+  await onThursday(page);
   await open(page);
   await page.getByRole("button", { name: "Edit" }).click();
   const input = page.getByRole("combobox", { name: "Start" });
