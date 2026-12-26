@@ -198,6 +198,16 @@ export default {
       text: "Pass `live={false}` to the notices of a conversation that is opened again, or a screen reader reads them all out. One that was in your server's HTML is never read out.",
     },
   ],
+  panel: {
+    controls: {
+      ChatNotice: {
+        // The one for a lost connection comes only when there is none.
+        kind: { options: ["error", "stopped", "limit", "declined", "cut-off", "info"] },
+        live: false,
+        defaultOpen: false,
+      },
+    },
+  },
   picture: { example: "chat-notice-details", press: "Details", after: 400, end: true },
   props: [
     { component: "ChatNotice", rows: root, inherits: partsNote },
