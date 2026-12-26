@@ -1,3 +1,4 @@
+import { BillingPeriodProvider } from "glowyx-ui";
 import { CtaBar } from "@/components/cta-bar/cta-bar";
 import { PricingCards } from "@/components/pricing-cards/pricing-cards";
 import { PricingTable } from "@/components/pricing-table/pricing-table";
@@ -10,7 +11,8 @@ export const metadata = metadataOf(pages.pricing);
 
 export default function Pricing() {
   return (
-    <>
+    // One choice of monthly or yearly for cards and table. All sections are inside, so their distance stays.
+    <BillingPeriodProvider>
       <PricingCards headingLevel={1} />
       <PricingTable />
       <QuestionsAccordion />
@@ -21,6 +23,6 @@ export default function Pricing() {
         action={{ label: "Start for nothing", href: prices.room.href }}
         secondAction={null}
       />
-    </>
+    </BillingPeriodProvider>
   );
 }
