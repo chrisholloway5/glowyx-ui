@@ -93,7 +93,8 @@ test("an icon far from the window gets the focus back", async ({ page }) => {
   expect(await focused(page)).not.toBe(first);
   await page.keyboard.press("Enter");
   const sheet = page.getByRole("dialog");
-  await expect(sheet).toBeVisible();
+  // Until the focus is inside, an arrow key still belongs to the list.
+  await expect(sheet.getByRole("button", { name: "Copy component" })).toBeFocused();
   // Round to the first one, whose button is far above.
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
@@ -257,6 +258,7 @@ test("the Back button closes an icon and keeps what was typed and chosen", async
 
 test("from an open icon there is a way to the next one", async ({ page }) => {
   await open(page, `${PAGE}?q=calendar`);
+  await expect(found(page)).toHaveText(/ of /);
   const [first = "", second = ""] = await page.locator("[data-icon]").allTextContents();
   // The last one comes into the page only when somebody goes there.
   await words(page).press("ArrowDown");
