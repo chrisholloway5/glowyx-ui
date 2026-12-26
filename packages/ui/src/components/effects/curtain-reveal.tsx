@@ -45,7 +45,6 @@ const styles = [
   // What drifts must not make the page longer.
   "[data-glowyx-curtain-reveal][data-depth]{overflow:clip}",
   `${back}{scroll-margin-top:${bar}}`,
-  `${shade}{display:none}`,
   "@media screen{",
   edgeOf("bottom", 1),
   edgeOf("top", -1),
@@ -55,16 +54,14 @@ const styles = [
   `${back}[data-at=top][data-held=yes]{position:sticky;top:min(${bar},var(--glowyx-curtain-reveal-room))}`,
   // Until the script is there. The browser takes one that is held for one in view, and a link to it goes nowhere.
   `${back}:not([data-held]):target,${back}:not([data-held]):has(:target){position:relative;top:auto;bottom:auto}`,
-  `${shade}{display:block;position:absolute;inset:calc(-1*${radius}) 0;z-index:1;background:oklch(.06 .03 265);opacity:0;pointer-events:none}}`,
+  `${shade}{inset:calc(-1*${radius}) 0;background:oklch(.06 .03 265)}}`,
   // A colour of the system paints all of them, so a line has to part the two.
-  `@media (forced-colors:active){${shade}{display:none}${back}{border-color:Canvas}${front}[data-at=bottom]::after{border-bottom:1px solid}${front}[data-at=top]::after{border-top:1px solid}}`,
+  `@media (forced-colors:active){${back}{border-color:Canvas}${front}[data-at=bottom]::after{border-bottom:1px solid}${front}[data-at=top]::after{border-top:1px solid}}`,
 ].join("");
 
 /** How far the content drifts in all, and how much light it lacks while it is covered. */
 const DRIFT = "min(12%,5rem)";
 const SHADE = 0.4;
-
-const read = (value: string) => Number.parseFloat(value) || 0;
 
 interface Curtain {
   at: "bottom" | "top";
@@ -122,7 +119,7 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
     const room = view - height;
     under.style.setProperty("--glowyx-curtain-reveal-room", `${room}px`);
     // The room for bars is written there, and what `hold` has added.
-    const top = read(getComputedStyle(under).scrollMarginTop) - away.current;
+    const top = (Number.parseFloat(getComputedStyle(under).scrollMarginTop) || 0) - away.current;
     const all = view + place.box.size;
     const from = at === "bottom" ? place.box.size - height : view - Math.min(top, room);
     const to = at === "bottom" ? from + view - Math.max(top, room) : view + height;
@@ -274,7 +271,12 @@ export const CurtainRevealBack = forwardRef<HTMLElement, CurtainRevealBackProps>
       children: (
         <>
           {curtain?.depth && (
-            <span ref={curtain.shade} data-curtain-reveal-shade="" aria-hidden="true" />
+            <span
+              ref={curtain.shade}
+              data-curtain-reveal-shade=""
+              aria-hidden="true"
+              className="glowyx pointer-events-none absolute z-1 opacity-0 forced-colors:hidden print:hidden"
+            />
           )}
           {children}
         </>
