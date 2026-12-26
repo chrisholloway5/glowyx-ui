@@ -1,0 +1,14 @@
+{
+  "id": "speaker-pause",
+  "title": "Speaker with pause",
+  "category": "audio",
+  "tags": [
+    "pause loudspeaker",
+    "loudspeaker on hold",
+    "hold loudspeaker",
+    "suspended loudspeaker",
+    "pause sound box",
+    "sound box on hold"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-pause" }]
+}
