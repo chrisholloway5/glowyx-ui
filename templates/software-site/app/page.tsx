@@ -4,6 +4,8 @@ import { FeaturesRows } from "@/components/features-rows/features-rows";
 import { FeaturesTabs } from "@/components/features-tabs/features-tabs";
 import { HeroScreenBelow } from "@/components/hero-screen-below/hero-screen-below";
 import { LogosRow } from "@/components/logos-row/logos-row";
+import { StartForm } from "@/components/start-form";
+import { TestimonialsGrid } from "@/components/testimonials-grid/testimonials-grid";
 import { pages, site } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
@@ -19,7 +21,10 @@ export default function Home() {
       <LogosRow />
       <FeaturesTabs />
       <FeaturesRows id="example" look="connected" />
-      <CtaCentered id="start" />
+      <TestimonialsGrid />
+      <CtaCentered id="start" note={null}>
+        <StartForm />
+      </CtaCentered>
     </>
   );
 }

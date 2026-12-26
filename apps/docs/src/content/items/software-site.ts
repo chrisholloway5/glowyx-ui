@@ -23,10 +23,12 @@ export default {
       title: "Home",
       does: "Shows what the product does, on a screen that stands up as people scroll and in tabs that change what is seen.",
       sections: [
+        "site-header-menus",
         "hero-screen-below",
         "logos-row",
         "features-tabs",
         "features-rows",
+        "testimonials-grid",
         "cta-centered",
         "site-footer-columns",
       ],
@@ -34,8 +36,8 @@ export default {
     {
       path: "/pricing",
       title: "Prices",
-      does: "Compares the plans. Monthly or yearly turns every price, and the table says what is in each.",
-      sections: ["pricing-cards", "pricing-table"],
+      does: "Compares the plans. Monthly or yearly turns every price, the table says what is in each, and below stand the questions that keep people from buying.",
+      sections: ["pricing-cards", "pricing-table", "questions-accordion"],
     },
     {
       path: "/features/board",
