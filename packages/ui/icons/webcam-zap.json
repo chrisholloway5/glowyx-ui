@@ -1,0 +1,14 @@
+{
+  "id": "webcam-zap",
+  "title": "Webcam with bolt",
+  "category": "video",
+  "tags": [
+    "fast webcam",
+    "instant webcam",
+    "webcam power",
+    "webcam automation",
+    "fast video call",
+    "instant video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-bolt" }]
+}

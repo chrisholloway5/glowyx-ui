@@ -1,0 +1,14 @@
+{
+  "id": "webcam-clock",
+  "title": "Webcam with clock",
+  "category": "video",
+  "tags": [
+    "webcam history",
+    "recent webcam",
+    "scheduled webcam",
+    "webcam time",
+    "video call history",
+    "recent video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-clock" }]
+}

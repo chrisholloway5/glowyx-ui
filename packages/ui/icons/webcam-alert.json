@@ -1,0 +1,14 @@
+{
+  "id": "webcam-alert",
+  "title": "Webcam with alert",
+  "category": "video",
+  "tags": [
+    "webcam warning",
+    "webcam problem",
+    "webcam error",
+    "check webcam",
+    "video call warning",
+    "video call problem"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-alert" }]
+}

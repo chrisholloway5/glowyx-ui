@@ -1,0 +1,14 @@
+{
+  "id": "webcam-ban",
+  "title": "Webcam with stop sign",
+  "category": "video",
+  "tags": [
+    "blocked webcam",
+    "no webcam",
+    "forbidden webcam",
+    "not allowed webcam",
+    "blocked video call",
+    "no video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-ban" }]
+}

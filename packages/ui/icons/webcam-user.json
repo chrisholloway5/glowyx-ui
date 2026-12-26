@@ -1,0 +1,14 @@
+{
+  "id": "webcam-user",
+  "title": "Webcam with person",
+  "category": "video",
+  "tags": [
+    "my webcam",
+    "assigned webcam",
+    "webcam owner",
+    "personal webcam",
+    "my video call",
+    "assigned video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-user" }]
+}

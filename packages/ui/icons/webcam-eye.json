@@ -1,0 +1,14 @@
+{
+  "id": "webcam-eye",
+  "title": "Webcam with eye",
+  "category": "video",
+  "tags": [
+    "view webcam",
+    "preview webcam",
+    "watch webcam",
+    "visible webcam",
+    "view video call",
+    "preview video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-eye" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "webcam-search",
+  "title": "Webcam search",
+  "category": "video",
+  "tags": [
+    "find webcam",
+    "look for webcam",
+    "browse webcam",
+    "webcam lookup",
+    "find video call",
+    "look for video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-search" }]
+}

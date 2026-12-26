@@ -1,0 +1,14 @@
+{
+  "id": "webcam-play",
+  "title": "Webcam with play",
+  "category": "video",
+  "tags": [
+    "start webcam",
+    "run webcam",
+    "play webcam",
+    "resume webcam",
+    "start video call",
+    "run video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-play" }]
+}

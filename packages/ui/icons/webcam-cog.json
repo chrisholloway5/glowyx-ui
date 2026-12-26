@@ -1,0 +1,14 @@
+{
+  "id": "webcam-cog",
+  "title": "Webcam settings",
+  "category": "video",
+  "tags": [
+    "webcam settings",
+    "configure webcam",
+    "manage webcam",
+    "webcam options",
+    "video call settings",
+    "configure video call"
+  ],
+  "shapes": [{ "part": "webcam" }, { "part": "badge-gear" }]
+}
