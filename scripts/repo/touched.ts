@@ -17,8 +17,12 @@ import { ENTRIES, repo } from "../items/load.ts";
 import { usersIn } from "../items/users.ts";
 import { byHand, written } from "../sync/lists.ts";
 
-/** What people read on GitHub. Only unit tests open it, and no job leaves those out. */
+/**
+ * What people read on GitHub, and our answers for the badge's site. Only unit tests open these files, and
+ * no job leaves those out.
+ */
 const WORDS: readonly string[] = [
+  ".bestpractices.json",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
   "SECURITY.md",

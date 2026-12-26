@@ -93,7 +93,7 @@ export default {
     {
       id: "no-address",
       title: "Without an address",
-      text: "Leave out `href` for a page that isn't there yet. The words stay, and nobody can follow them or reach them with Tab. The same happens to an address that begins with `javascript:`, so that one which somebody typed can't run in your page. Check such addresses on your server as well.",
+      text: "Leave out `href` for a page that isn't there yet. The words stay, and nobody can follow them or reach them with Tab. The same happens to an address that begins with `javascript:`, in `href` or in your router's link, so that one which somebody typed can't run in your page. Check such addresses on your server as well.",
       code: "<Link>Handbook (in June)</Link>",
     },
     {
