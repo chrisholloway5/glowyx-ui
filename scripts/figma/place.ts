@@ -19,14 +19,12 @@ import type {
   KitText,
   Sizing,
 } from "../../apps/figma/src/kit.ts";
-import { type Patch, shared } from "./backgrounds.ts";
-import { cropped } from "./clips.ts";
+import { layersOf, type Patch } from "./backgrounds.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
 import { union } from "./draft.ts";
 import { Order } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
-import { boundsOf, moved, pathData } from "./shapes.ts";
 
 /** Less than anybody sees, and more than rounding makes. */
 const NEAR = 0.6;
@@ -818,35 +816,11 @@ export class Placer {
     const isRound = radius.some((corner) => corner > 0);
     // Round corners cut it off, and the dots at an edge are only half there.
     const isCut = isRound || patches.some(({ stroke }) => stroke);
-    const [dx, dy] = isCut ? [left, top] : [0, 0];
-    const place = ([x, y, width, height]: Rect, hold: readonly [Hold, Hold]) => ({
-      ...{ x: round(x - dx), y: round(y - dy), width: round(width), height: round(height) },
-      ...{ across: "FIXED" as const, down: "FIXED" as const, loose: true as const, hold },
-    });
-    const nodes = patches.flatMap(({ part, fill, data, stroke }): KitNode[] => {
-      const seen = part ? shared(part, inside) : inside;
-      const fills = fill && {
-        fills: [part || !fill ? fill : cropped(fill, inside, [0, 0, width, height])],
-      };
-      if (data === undefined) {
-        const hold = part ? (["SCALE", "SCALE"] as const) : (["STRETCH", "STRETCH"] as const);
-        return seen[2] < 0.05 || seen[3] < 0.05
-          ? []
-          : [{ kind: "rect", name: "background", ...place(seen, hold), ...fills }];
-      }
-      const [x = 0, y = 0] = part ?? [];
-      const subpaths = moved(data, [1, 0, 0, 1, x, y]);
-      const at = boundsOf(subpaths);
-      const box: Rect = [at.left, at.top, at.right - at.left, at.bottom - at.top];
-      const paths = [{ data: pathData(subpaths, -at.left, -at.top), rule: "NONZERO" as const }];
-      return [
-        {
-          ...{ kind: "vector", name: "pattern", ...place(box, ["SCALE", "SCALE"]), ...fills },
-          paths: fill ? paths : paths.map(({ data }) => ({ data, rule: "NONE" as const })),
-          ...(stroke && { stroke }),
-        },
-      ];
-    });
+    const nodes = layersOf(
+      patches,
+      { inside, size: [width, height] },
+      isCut ? [left, top] : [0, 0],
+    );
     if (!isCut) return nodes;
     const corners = radius.map((corner, at) => {
       const [across, down] = [at === 0 || at === 3 ? left : right, at < 2 ? top : bottom];
@@ -854,9 +828,9 @@ export class Placer {
     }) as [number, number, number, number];
     return [
       {
-        ...{ kind: "frame", name: "background", clips: true },
-        ...place([...inside], ["STRETCH", "STRETCH"]),
-        ...{ x: round(left), y: round(top) },
+        ...{ kind: "frame", name: "background", clips: true, x: round(left), y: round(top) },
+        ...{ width: round(inside[2]), height: round(inside[3]), across: "FIXED", down: "FIXED" },
+        ...{ loose: true, hold: ["STRETCH", "STRETCH"] },
         ...(isRound && { radius: corners }),
         children: nodes,
       },

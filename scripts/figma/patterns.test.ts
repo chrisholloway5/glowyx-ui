@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { gradientOf } from "./gradients.ts";
-import { chequersOf, dotsOf, stripesOf } from "./patterns.ts";
+import { gradientOf, type Spot } from "./gradients.ts";
+import { chequersOf, dotsOf, stripesOf, tilesOf } from "./patterns.ts";
 import { boundsOf, moved } from "./shapes.ts";
 
 const stripes = (css: string, width: number, height: number) => {
@@ -47,6 +47,35 @@ describe("the stripes of a gradient that begins again", () => {
     expect(stripes("repeating-linear-gradient(90deg, red 0px, lime 6px)", 20, 20)).toBeUndefined();
     const fine = "repeating-linear-gradient(90deg, red 0px, red 1px, lime 1px, lime 2px)";
     expect(stripes(fine, 4000, 20)).toBeUndefined();
+  });
+});
+
+describe("a small straight gradient that lies there again and again", () => {
+  const tiles = (css: string, [wide, high]: Spot, room: Spot = [20, 10]) => {
+    const gradient = gradientOf(css, wide, high);
+    return gradient && tilesOf(gradient, [0, 0, wide, high], room);
+  };
+  it("is a shape for each stretch of a colour in each tile", () => {
+    const dashes = "linear-gradient(90deg, lime 25%, red 25%, red 75%, lime 75%)";
+    const found = tiles(dashes, [8, 10]);
+    expect(found?.map(({ colour }) => colour)).toEqual([0, 1, 3]);
+    expect(reaches(found?.[1]?.data ?? "")).toEqual([
+      [2, 0, 6, 10],
+      [10, 0, 14, 10],
+      [18, 0, 20, 10],
+    ]);
+  });
+  it("goes on through the tiles beside it where it doesn't change", () => {
+    const lines = "linear-gradient(red 1px, lime 1px)";
+    const [first] = tiles(lines, [5, 5]) ?? [];
+    expect(reaches(first?.data ?? "")).toEqual([
+      [0, 0, 20, 1],
+      [0, 5, 20, 6],
+    ]);
+  });
+  it("is nothing for shapes when its colours turn into one another, or when there are too many", () => {
+    expect(tiles("linear-gradient(red, lime)", [5, 5])).toBeUndefined();
+    expect(tiles("linear-gradient(red 1px, lime 1px)", [5, 5], [5, 4000])).toBeUndefined();
   });
 });
 

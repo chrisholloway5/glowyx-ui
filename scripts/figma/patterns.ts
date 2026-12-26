@@ -20,6 +20,13 @@ const half = (points: readonly Spot[], side: (point: Spot) => number): Spot[] =>
     return a >= 0 ? [point, ...crossing] : crossing;
   });
 
+function pathOf(shape: readonly Spot[]): string | undefined {
+  const [start, ...rest] = shape.map(([x, y]) => `${short(x)} ${short(y)}`);
+  // Two corners alone are a line without a width, just at the edge.
+  if (new Set([start, ...rest]).size < 3) return undefined;
+  return `M ${start} ${rest.map((point) => `L ${point}`).join(" ")} Z`;
+}
+
 export interface Stripes {
   /** Which of the gradient's colours they have. */
   colour: number;
@@ -52,14 +59,69 @@ export function stripesOf(
         half(corners, (point) => share(point) - low),
         (point) => high - share(point),
       );
-      const [start, ...rest] = shape.map(([x, y]) => `${short(x)} ${short(y)}`);
-      // Two corners alone are a line without a width, just at the edge.
-      if (new Set([start, ...rest]).size > 2)
-        shapes.push(`M ${start} ${rest.map((point) => `L ${point}`).join(" ")} Z`);
+      const path = pathOf(shape);
+      if (path) shapes.push(path);
     }
     found.push({ colour: index, data: shapes.join(" ") });
   }
   return found;
+}
+
+/**
+ * A straight gradient that lies in a box again and again, from the corner of the first: a shape for each
+ * stretch of one colour, for each of its colours. Nothing where one turns into the next.
+ */
+export function tilesOf(
+  { kind, repeats, at, colours, from, to }: CssGradient,
+  [x, y, wide, high]: Rect,
+  [width, height]: Spot,
+): Stripes[] | undefined {
+  if (kind !== "linear" || repeats || wide <= 0 || high <= 0) return undefined;
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+  const long = dx * dx + dy * dy || 1;
+  // Where the colours don't change along a side, all tiles beside one another are one.
+  const starts = (corner: number, step: number, whole: number, changes: boolean) => {
+    if (!changes) return [[0, whole] as const];
+    const first = (((corner % step) + step) % step) - step;
+    return Array.from(
+      { length: Math.ceil((whole - first) / step) },
+      (_, turn) => [first + turn * step, step] as const,
+    );
+  };
+  const columns = starts(x, wide, width, Math.abs(dx) > 0.01);
+  const rows = starts(y, high, height, Math.abs(dy) > 0.01);
+  if (columns.length * rows.length * at.length > MOST) return undefined;
+  const places = [0, ...at, 1];
+  const found = places.slice(1).flatMap((ends, index): Stripes[] | undefined => {
+    const begins = places[index] ?? 0;
+    // Before the first of its colours and after the last there is no other.
+    const [before, after] = [Math.max(0, index - 1), Math.min(index, colours.length - 1)];
+    if (ends - begins < 1e-6) return [];
+    if (colours[before] !== colours[after]) return undefined;
+    const shapes = columns.flatMap(([left, across]) =>
+      rows.flatMap(([top, down]) => {
+        const share = ([px, py]: Spot) =>
+          ((px - (dx ? left : 0) - from[0]) * dx + (py - (dy ? top : 0) - from[1]) * dy) / long;
+        const [l, t] = [Math.max(0, left), Math.max(0, top)];
+        const [r, b] = [Math.min(width, left + across), Math.min(height, top + down)];
+        if (r - l < 1e-3 || b - t < 1e-3) return [];
+        const corners: Spot[] = [
+          [l, t] as const,
+          [r, t] as const,
+          [r, b] as const,
+          [l, b] as const,
+        ];
+        const shape = half(
+          half(corners, (point) => share(point) - begins),
+          (point) => ends - share(point),
+        );
+        const path = pathOf(shape);
+        return path ? [path] : [];
+      }),
+    );
+    return [{ colour: before, data: shapes.join(" ") }];
+  });
+  return found.includes(undefined) ? undefined : (found as Stripes[]);
 }
 
 /** A pattern as lines in dashes. */

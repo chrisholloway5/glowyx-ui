@@ -86,6 +86,15 @@ describe("a picture of a background", () => {
     ]);
   });
 
+  it("is a shape for each stretch of a colour when it is a small gradient of plain colours", () => {
+    const dashes = "linear-gradient(90deg, red 50%, transparent 50%)";
+    // It is made a little narrower, so that a whole number of them lies there.
+    const laid = { size: "11px 100%", repeat: "round" };
+    const [only, ...others] = show(dashes, [red, undefined], laid) ?? [];
+    expect(others).toEqual([]);
+    expect(only?.data).toMatch(/^M 0 0 L 5.556 0 L 5.556 40 L 0 40 Z M 11.111 0 /);
+  });
+
   it("can't be shown when it is something else", () => {
     expect(show("conic-gradient(red, blue)", [red, blue])).toBeUndefined();
     expect(show('url("a.png")', [])).toBeUndefined();

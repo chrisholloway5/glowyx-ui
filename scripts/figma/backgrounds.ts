@@ -1,11 +1,19 @@
 /** What one picture of a background draws in its box: a gradient all over it, a part of it, or a pattern. */
-import type { GradientPaint, KitPaint, KitStroke, SolidPaint } from "../../apps/figma/src/kit.ts";
+import type {
+  GradientPaint,
+  Hold,
+  KitNode,
+  KitPaint,
+  KitStroke,
+  SolidPaint,
+} from "../../apps/figma/src/kit.ts";
 import { cropped } from "./clips.ts";
 import { sameColour } from "./colours.ts";
 import { type CssGradient, gradientOf, type Spot, spotOf } from "./gradients.ts";
 import { lengthOf, wordsOf } from "./lengths.ts";
 import type { Rect } from "./page/read.ts";
-import { chequersOf, dotsOf, stripesOf } from "./patterns.ts";
+import { chequersOf, dotsOf, stripesOf, tilesOf } from "./patterns.ts";
+import { boundsOf, moved, pathData } from "./shapes.ts";
 
 /** Something that a background shows. */
 export interface Patch {
@@ -14,6 +22,8 @@ export interface Patch {
   fill?: KitPaint;
   /** The shapes that have the fill or the line, from the corner of the part. Without it, all of the part. */
   data?: string;
+  /** Set when a shape inside another is a hole in it. */
+  rule?: "EVENODD";
   stroke?: KitStroke;
 }
 
@@ -25,15 +35,19 @@ export interface Laid {
 }
 
 /** The place of a picture in the room where it is laid out. */
-function tileOf({ size, place }: Laid, [x, y, width, height]: Rect): Rect | undefined {
+function tileOf({ size, place, repeat }: Laid, [x, y, width, height]: Rect): Rect | undefined {
   const [across = "auto", down = "auto"] = wordsOf(size);
+  const [byRow = "", byColumn = byRow] = wordsOf(repeat);
   // A gradient has no size of its own, so these words all mean the whole room.
   const [wide, high] = (
     [
-      [across, width],
-      [down, height],
+      [across, width, byRow],
+      [down, height, byColumn],
     ] as const
-  ).map(([word, whole]) => (/^(?:auto|cover|contain)$/.test(word) ? whole : lengthOf(word, whole)));
+  ).map(([word, whole, way]) => {
+    const long = /^(?:auto|cover|contain)$/.test(word) ? whole : lengthOf(word, whole);
+    return way === "round" && long ? whole / Math.max(1, Math.round(whole / long)) : long;
+  });
   if (wide === undefined || high === undefined) return undefined;
   const spot = spotOf(place || "0% 0%", [width - wide, height - high]);
   return spot && [x + spot[0], y + spot[1], wide, high];
@@ -124,6 +138,12 @@ export function patchesOf(
   }
   const from: Rect = [x - inside[0], y - inside[1], width, height];
   const room: Spot = [inside[2], inside[3]];
+  if (gradient?.kind === "linear" && /^(?:(?:repeat|round)\b ?)+$/.test(laid.repeat)) {
+    return tilesOf(gradient, from, room)?.flatMap(({ colour, data }) => {
+      const fill = colours[colour];
+      return fill && data ? [{ part: inside, fill, data }] : [];
+    });
+  }
   const lines = gradient ? dotsOf(gradient, from, room) : chequersOf(css, from, room);
   const paint = lines && colours[lines.colour];
   if (!lines || !paint) return undefined;
@@ -133,4 +153,42 @@ export function patchesOf(
     ...(ground ? [{ part: inside, fill: ground }] : []),
     { part: inside, data, stroke: { paint, weight, align: "CENTER", dash, cap } },
   ];
+}
+
+const round = (x: number) => Math.round(x * 100) / 100 + 0;
+
+/** The layers that show patches in a box of this size, from the point `from` in it. */
+export function layersOf(
+  patches: readonly Patch[],
+  { inside, size: [width, height] }: { inside: Rect; size: Spot },
+  [dx, dy]: Spot = [0, 0],
+): KitNode[] {
+  const place = ([x, y, width, height]: Rect, hold: readonly [Hold, Hold]) => ({
+    ...{ x: round(x - dx), y: round(y - dy), width: round(width), height: round(height) },
+    ...{ across: "FIXED" as const, down: "FIXED" as const, loose: true as const, hold },
+  });
+  return patches.flatMap(({ part, fill, data, rule, stroke }): KitNode[] => {
+    const seen = part ? shared(part, inside) : inside;
+    const fills = fill && {
+      fills: [part || !fill ? fill : cropped(fill, inside, [0, 0, width, height])],
+    };
+    if (data === undefined) {
+      const hold = part ? (["SCALE", "SCALE"] as const) : (["STRETCH", "STRETCH"] as const);
+      return seen[2] < 0.05 || seen[3] < 0.05
+        ? []
+        : [{ kind: "rect", name: "background", ...place(seen, hold), ...fills }];
+    }
+    const [x = 0, y = 0] = part ?? [];
+    const subpaths = moved(data, [1, 0, 0, 1, x, y]);
+    const at = boundsOf(subpaths);
+    const box: Rect = [at.left, at.top, at.right - at.left, at.bottom - at.top];
+    const path = pathData(subpaths, -at.left, -at.top);
+    return [
+      {
+        ...{ kind: "vector", name: "pattern", ...place(box, ["SCALE", "SCALE"]), ...fills },
+        paths: [{ data: path, rule: fill ? (rule ?? "NONZERO") : "NONE" }],
+        ...(stroke && { stroke }),
+      },
+    ];
+  });
 }
