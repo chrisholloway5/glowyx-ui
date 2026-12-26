@@ -1,0 +1,7 @@
+{
+  "id": "calendar-quarter-1",
+  "title": "First quarter",
+  "category": "time",
+  "tags": ["q1", "quarter 1", "report", "financial year"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["Q1", 12, 12.75] }]
+}
