@@ -24,7 +24,6 @@ import {
 import { iconTitle, iconWord } from "../../content/icon-word.ts";
 import { counts } from "../../lists/counts";
 import { iconGroups } from "../../lists/groups";
-import { findPieces } from "../find-pieces";
 import { focusFilter, type Press } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
 import { LoadFailed } from "../load-failed";
@@ -40,6 +39,7 @@ import {
   type Shapes,
   SIZES,
 } from "./art";
+import { findIcons } from "./find-icons";
 import { IconGrid, type IconGroup } from "./icon-grid";
 import type { IconSheetProps } from "./icon-sheet";
 import { ColorSettings, SizeSlider, StyleSwitch } from "./look-settings";
@@ -155,7 +155,7 @@ export function IconFinder({ category: only, names, first, sample, onNpm }: Icon
       );
       return { groups: all, elsewhere: 0 };
     }
-    const found = findPieces(rows, words).flatMap(([id]) => byId.get(id) ?? []);
+    const found = findIcons(rows, words).flatMap(([id]) => byId.get(id) ?? []);
     const here = found.filter((one) => !category || one.category === category);
     const best: IconGroup = {
       id: "found",
@@ -242,7 +242,7 @@ export function IconFinder({ category: only, names, first, sample, onNpm }: Icon
                 cell.focus();
               } else if (event.key === "Enter" && q.trim()) {
                 // The list may still be a letter behind.
-                const [best] = findPieces(rows, q).filter(
+                const [best] = findIcons(rows, q).filter(
                   ([id]) => !category || byId.get(id)?.category === category,
                 );
                 if (best) open(best[0]);

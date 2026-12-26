@@ -1,5 +1,6 @@
 import { type SectionLetter, sections } from "../../content/sections";
 import { findPieces, type NameRow, readyList } from "../find-pieces";
+import { findIcons } from "../icons/find-icons";
 import {
   type Ask,
   askOf,
@@ -434,7 +435,8 @@ export function rank(library: Library, query: string): readonly HitGroup[] {
     .filter(({ hits }) => hits.length > 0)
     .map(({ folder, hits }) => {
       const query_ = reading.kinds[folder]?.text ?? query.trim();
-      const count = findPieces(library.rows[folder] ?? [], query_).length;
+      const find = folder === "icons" ? findIcons : findPieces;
+      const count = find(library.rows[folder] ?? [], query_).length;
       return {
         folder,
         hits,
