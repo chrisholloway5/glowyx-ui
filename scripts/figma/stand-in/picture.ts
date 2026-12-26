@@ -201,8 +201,23 @@ export class Picture {
     const { value, defs } = this.#paint(stroke, width, height);
     const [t, r, b, l] = weights;
     if (node.dashPattern.length > 0) {
-      const middle = rounded(l / 2, t / 2, width - (l + r) / 2, height - (t + b) / 2, corners);
-      return `${defs}<path d="${middle}" fill="none" stroke="${value}" stroke-width="${n(t)}" stroke-dasharray="${node.dashPattern.map(n).join(" ")}"/>`;
+      const inner = corners.map((corner) => Math.max(0, corner - t / 2)) as Four;
+      const lines = weights.every((weight) => weight === t)
+        ? [{ way: rounded(t / 2, t / 2, width - t, height - t, inner), weight: t }]
+        : [
+            { way: `M0 ${n(t / 2)}H${n(width)}`, weight: t },
+            { way: `M${n(width - r / 2)} 0V${n(height)}`, weight: r },
+            { way: `M${n(width)} ${n(height - b / 2)}H0`, weight: b },
+            { way: `M${n(l / 2)} ${n(height)}V0`, weight: l },
+          ];
+      const pen = `fill="none" stroke="${value}" stroke-dasharray="${node.dashPattern.map(n).join(" ")}"`;
+      return (
+        defs +
+        lines
+          .filter(({ weight }) => weight > 0)
+          .map(({ way, weight }) => `<path d="${way}" ${pen} stroke-width="${n(weight)}"/>`)
+          .join("")
+      );
     }
     const sides = [Math.min(t, l), Math.min(t, r), Math.min(b, r), Math.min(b, l)];
     const own = rounded(0, 0, width, height, corners);
@@ -247,10 +262,14 @@ export class Picture {
     return this.#colour({ ...color, a: opacity }, boundVariables);
   }
 
+  #ink(letter?: Letter): string {
+    const [fill] = letter?.fills ?? [];
+    return fill?.type === "SOLID" ? this.#solid(fill) : "transparent";
+  }
+
   #text(node: StandInText): string {
     const spans = stretchesOf(node).map(({ look, text }) => {
       const { weight, italic } = weightOf(look.font.style);
-      const [fill] = look.fills;
       const spacing =
         look.spacing.unit === "PIXELS"
           ? `${n(look.spacing.value)}px`
@@ -259,7 +278,7 @@ export class Picture {
         `font:${italic ? "italic " : ""}${weight} ${n(look.size)}px "${look.font.family}"`,
         `letter-spacing:${spacing}`,
         "value" in look.line ? `line-height:${n(look.line.value)}px` : "line-height:normal",
-        `color:${fill?.type === "SOLID" ? this.#solid(fill) : "transparent"}`,
+        `color:${this.#ink(look)}`,
         ...(look.decoration === "STRIKETHROUGH" ? ["text-decoration:line-through"] : []),
         ...(look.decoration === "UNDERLINE" ? this.#underline(look.underline) : []),
         ...(look.case === "UPPER" ? ["text-transform:uppercase"] : []),
@@ -273,6 +292,7 @@ export class Picture {
     const style = [
       // The letters of a line stand on it as in a browser, whatever the font of the page is.
       `font:${n(first?.size ?? 12)}px/${line} "${first?.font.family}"`,
+      `color:${this.#ink(first)}`,
       `text-align:${node.textAlignHorizontal.toLowerCase()}`,
       `white-space:${hugs ? "pre" : "pre-wrap"}`,
       `text-wrap-style:${node.textWrapStyle.toLowerCase()}`,

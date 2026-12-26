@@ -393,12 +393,16 @@ function fieldOf(element: Element, style: CSSStyleDeclaration): RawBox["field"] 
     text = element.selectedOptions[0]?.label ?? "";
   } else return undefined;
   if (text === "") return undefined;
-  const lines = element instanceof HTMLTextAreaElement && linesOf(text, element, style);
-  return { text, placeholder, ...sizeOf(text, style), ...(lines && { lines }) };
+  const broken = element instanceof HTMLTextAreaElement && linesOf(text, element, style);
+  return { text, placeholder, ...sizeOf(text, style), ...broken };
 }
 
-/** How many lines some words take in a field of several. */
-function linesOf(text: string, field: HTMLTextAreaElement, style: CSSStyleDeclaration): number {
+/** How many lines some words take in a field of several, and the words where they break in a word. */
+function linesOf(
+  text: string,
+  field: HTMLTextAreaElement,
+  style: CSSStyleDeclaration,
+): { lines: number; text?: string } {
   const probe = document.createElement("div");
   // A line that is still empty has its height too.
   probe.textContent = text.replace(/\n$/, "\n ");
@@ -410,9 +414,14 @@ function linesOf(text: string, field: HTMLTextAreaElement, style: CSSStyleDeclar
   probe.style.lineHeight = "20px";
   document.body.append(probe);
   const lines = Math.max(1, Math.round(probe.getBoundingClientRect().height / 20));
+  const broken =
+    breaksWords(style) && brokenText(probe.firstChild as Text, document.createRange()).join("\n");
   probe.remove();
-  return lines;
+  return { lines, ...(broken && { text: broken }) };
 }
+
+/** Whether a line may end within any word. Figma has no word for it, so the text says where it does. */
+const breaksWords = ({ wordBreak }: CSSStyleDeclaration) => wordBreak === "break-all";
 
 /** Controls whose parts are the browser's own, unless a sheet takes them away. */
 const drawn = ["checkbox", "radio", "range", "color", "file"];
@@ -486,9 +495,10 @@ function textOf(node: Text, style: CSSStyleDeclaration): RawText | undefined {
   const lines = Array.from(range.getClientRects(), rectOf).filter(([, , width]) => width > 0);
   if (lines.length === 0) return undefined;
   const isPlain = !style.whiteSpace.startsWith("pre");
-  const text = isPlain ? node.data.replace(/\s+/g, " ") : node.data;
-  const parent = node.parentElement as Element;
   const broken = lines.length > 1 && brokenText(node, range);
+  const whole = isPlain ? node.data.replace(/\s+/g, " ") : node.data;
+  const text = broken && breaksWords(style) ? broken.join("\n") : whole;
+  const parent = node.parentElement as Element;
   const lead = isPlain && spaceOf(node, range, 0, node.data.search(/\S|$/));
   const tail = isPlain && spaceOf(node, range, node.data.trimEnd().length, node.length);
   const lined = linedBy(parent);
