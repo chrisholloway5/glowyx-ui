@@ -284,6 +284,32 @@ function rounded(
 
 const isFlex = (look: Look) => /flex/.test(look.of("display"));
 const isGrid = (look: Look) => /grid/.test(look.of("display"));
+/** A row of a table or a group of them. They have lines only where those of the cells are shared. */
+const isRow = (look: Look) => /^table-(row|header|footer)/.test(look.of("display"));
+
+/** Whether something in a row of a table has a ground of its own. */
+const hasGround = (kids: readonly Draft[]): boolean =>
+  kids.some(
+    (kid) =>
+      kid.is === "box" &&
+      ((!isPane(kid) && (kid.look.colour("background-color")?.color[3] ?? 0) > 0) ||
+        hasGround(kid.kids)),
+  );
+
+/** The lines of a box as a layer over what is in it. */
+function over(
+  stroke: KitStroke,
+  bound: Record<string, string>,
+  [width, height]: readonly [number, number],
+): KitRect {
+  const own = Object.entries(bound).filter(([field]) => field.startsWith("stroke"));
+  for (const [field] of own) delete bound[field];
+  return {
+    ...{ kind: "rect", name: "line", x: 0, y: 0, width: round(width), height: round(height) },
+    ...{ across: "FIXED", down: "FIXED", loose: true, hold: ["STRETCH", "STRETCH"], stroke },
+    ...(own.length > 0 && { bound: Object.fromEntries(own) }),
+  };
+}
 
 function hintsOf(look: Look): Hints {
   if (!isFlex(look) && !isGrid(look)) return { gap: 0, between: false, cells: false };
@@ -756,6 +782,9 @@ export class Placer {
     });
     const behind = this.#behind(patches, box, stroke, radius);
     stroke ??= extra.stroke;
+    // The lines between the rows of a table lie over the grounds of its cells.
+    const line = stroke && isRow(look) && hasGround(item.kids) ? stroke : undefined;
+    if (line) stroke = undefined;
     const blur = /blur\(([\d.]+)px\)/.exec(look.of("backdrop-filter"))?.[1];
     const row = this.#row(item);
     const base = this.#base(item, sizing, from);
@@ -771,7 +800,7 @@ export class Placer {
     };
     const loose = isFilled ? [] : soft;
     const [under, dents] = [loose.filter((one) => !one.inner), loose.filter((one) => one.inner)];
-    const { outlines } = extra;
+    const outlines = [...extra.outlines, ...(line ? [over(line, bound, [width, height])] : [])];
     const outer: KitNode[] = [
       ...(under.length > 0 ? [cast(under, style, [width, height], radius)] : []),
       ...extra.outer,

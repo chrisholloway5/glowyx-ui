@@ -898,6 +898,27 @@ describe("an element that is hidden in part", () => {
   });
 });
 
+describe("the line under a row of a table", () => {
+  const row = async (look?: Drawn["look"]) => {
+    const from = page();
+    const line = { "border-bottom-style": "solid", "border-bottom-width": "1px" };
+    const cell = from.box([0, 0, 40, 20], { look: { display: "table-cell", ...look } }, [
+      from.text("Paid", [0, 1, 24]),
+    ]);
+    const root = from.box([0, 0, 40, 21], { look: { display: "table-row", ...line } }, [cell]);
+    return (await layersOf(from, root)).kit;
+  };
+  it("is the line of the row, unless a cell has a ground that would cover it", async () => {
+    expect((await row()).stroke).toMatchObject({ weight: [0, 0, 1, 0] });
+    const kit = await row(fill);
+    expect(kit.stroke).toBeUndefined();
+    expect(kit.children.at(-1)).toMatchObject({
+      ...{ kind: "rect", name: "line", hold: ["STRETCH", "STRETCH"] },
+      stroke: { weight: [0, 0, 1, 0] },
+    });
+  });
+});
+
 describe("the shadow of a box without a fill", () => {
   const shadowed = async (shadow: string, more: Drawn["look"] = {}) => {
     const from = page();
