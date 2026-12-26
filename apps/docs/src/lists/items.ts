@@ -1134,6 +1134,7 @@ import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
 import intervalPlanItem from "../content/items/interval-plan.ts";
 import intervalTimerItem from "../content/items/interval-timer.ts";
+import inviteAcceptItem from "../content/items/invite-accept.ts";
 import invoiceItem from "../content/items/invoice.ts";
 import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
@@ -1551,6 +1552,7 @@ import signaturePadItem from "../content/items/signature-pad.ts";
 import signaturePictureItem from "../content/items/signature-picture.ts";
 import signupFormItem from "../content/items/signup-form.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
+import siteFooterAppItem from "../content/items/site-footer-app.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import siteFooterDirectoryItem from "../content/items/site-footer-directory.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
@@ -1731,6 +1733,8 @@ import treeViewItem from "../content/items/tree-view.ts";
 import treeViewSearchItem from "../content/items/tree-view-search.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
+import twoStepChallengeItem from "../content/items/two-step-challenge.ts";
+import twoStepSetupItem from "../content/items/two-step-setup.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
 import typewriterItem from "../content/items/typewriter.ts";
@@ -2628,6 +2632,7 @@ export const items = listOf(
   heroPortfolioItem,
   pricingCardsItem,
   pricingTableItem,
+  siteFooterAppItem,
   siteFooterPublicationItem,
   siteHeaderPublicationItem,
   questionsAccordionItem,
@@ -2646,6 +2651,7 @@ export const items = listOf(
   teamHiringItem,
   testimonialSplitItem,
   testimonialsGridItem,
+  inviteAcceptItem,
   analyticsDashboardItem,
   checkInboxItem,
   figuresRowItem,
@@ -2654,6 +2660,8 @@ export const items = listOf(
   shellSidebarItem,
   signInCardItem,
   signUpCardItem,
+  twoStepChallengeItem,
+  twoStepSetupItem,
   verifyCodeItem,
   categoryTilesItem,
   productDetailsItem,

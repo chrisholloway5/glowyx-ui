@@ -238,7 +238,8 @@ describe("the recovery codes", () => {
     await user.click(within(dialog).getByRole("button", { name: labels.leave.cancel }));
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     await user.click(screen.getByRole("checkbox", { name: labels.saved }));
-    expect(screen.queryByText(labels.notSaved)).toBeNull();
+    // It fades away first.
+    await waitFor(() => expect(screen.queryByText(labels.notSaved)).toBeNull());
     await user.click(button(labels.finish));
     expect(onDone.mock.calls).toEqual([["/orders"]]);
     // Whoever comes back with the back button doesn't find them again.

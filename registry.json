@@ -8494,6 +8494,26 @@
       ]
     },
     {
+      "name": "site-footer-app",
+      "type": "registry:block",
+      "title": "Product Footer",
+      "description": "A slim row under a web app: how the service is, what version is running, help, and light or dark.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-app/site-footer-app.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-app/site-footer-app-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-app/site-footer-app-parts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-footer-publication",
       "type": "registry:block",
       "title": "Publication Footer",
@@ -8802,6 +8822,30 @@
       ]
     },
     {
+      "name": "invite-accept",
+      "type": "registry:block",
+      "title": "Accept an Invitation",
+      "description": "Says who invites whom into what, with a way for the wrong account and a dead link.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/invite-accept/invite-accept.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-accept/invite-accept-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-accept/invite-accept-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/invite-accept/invite-accept-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",
@@ -8973,6 +9017,58 @@
         },
         {
           "path": "apps/docs/src/blocks/sign-up-card/sign-up-card-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "two-step-challenge",
+      "type": "registry:block",
+      "title": "Two-step Challenge",
+      "description": "Asks for the second step after a password, with every other way when that one is lost.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/two-step-challenge/two-step-challenge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-challenge/two-step-challenge-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-challenge/two-step-challenge-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-challenge/two-step-challenge-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "two-step-setup",
+      "type": "registry:block",
+      "title": "Two-step Setup",
+      "description": "Switches on the second step: an app, a passkey or messages, one try, and codes to save.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/two-step-setup/two-step-setup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-setup/two-step-setup-codes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-setup/two-step-setup-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-setup/two-step-setup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/two-step-setup/two-step-setup-sample.ts",
           "type": "registry:component"
         }
       ]
