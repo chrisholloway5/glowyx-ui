@@ -6,6 +6,7 @@ import { RouterLinks } from "@/components/router-links";
 import { Shell } from "@/components/shell";
 import { look } from "@/content/look";
 import { site } from "@/content/site";
+import { preloadFonts } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 const theme = { defaultSettings: look } satisfies ThemeScriptOptions;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preloadFonts();
   return (
     // The script sets day or night before the first paint, so React finds another class than it wrote.
     <html lang="en" className={themeClasses(look)} suppressHydrationWarning>

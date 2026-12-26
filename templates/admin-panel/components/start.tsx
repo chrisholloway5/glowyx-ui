@@ -117,7 +117,8 @@ function Piles() {
                   {viewNotes[view.id] ?? "A view of your own"}
                 </p>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-x-4 @xl/piles:flex-row-reverse @xl/piles:items-center">
+              {/* On a phone it has the room of both its lines before they come, so that nothing moves. */}
+              <div className="flex shrink-0 flex-col items-end justify-center gap-x-4 @max-xl/piles:min-h-12 @max-xl/piles:min-w-34 @xl/piles:flex-row-reverse @xl/piles:items-center">
                 <span className="min-w-12 text-end font-mono text-xl tabular-nums leading-7">
                   {pile ? (
                     <span className={pile.count === 0 ? "text-muted-foreground" : ""}>
