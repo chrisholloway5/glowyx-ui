@@ -255,6 +255,15 @@ describe("a round trip", () => {
   });
 });
 
+describe("a byte order mark at the start of the first field", () => {
+  it.each(["\ufeffa", '\ufeff"', "\ufeff"])("is not taken for the file's own in %j", (text) => {
+    const table = [[text, 'b"']];
+    const columns = [0, 1].map((i) => ({ value: (row: string[]) => row[i] }));
+    expect(parseCsv(toCsv(table, columns, { header: false, bom: false }))).toEqual(table);
+    expect(parseTsv(toTsv(table, columns, { header: false }))).toEqual(table);
+  });
+});
+
 describe("toTsv", () => {
   it("writes tabs between fields, and no byte order mark", () => {
     expect(toTsv([{ customer: "Lund, Zoë", total: 3 }], columns)).toBe(
