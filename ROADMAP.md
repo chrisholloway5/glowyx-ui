@@ -21,8 +21,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 244 finished, 6 being made, 151 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 323 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 247 finished, 6 being made, 151 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 320 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 512 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +237 | +5 | **659** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +240 | +5 | **662** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -63,13 +63,13 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**680 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**683 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 161</summary>
+<summary>Components: 164</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Query Builder, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
-- **Dates and times:** Add to Calendar, Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Event Tray, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
+- **Dates and times:** Add to Calendar, Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Event Form, Event Tray, Interval Timer, Period Stepper, Recurrence Editor, Time Grid, Time Range Field, Time Slots, Weekday Picker
 - **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Kanban, Link Preview, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions, Tree View, Vote
 - **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Image Gallery, Logo, Pan Zoom, Photo Grid
 - **Navigation:** Back Link, Command Palette, Language Switcher, Mega Menu, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, Task List, User Menu, Wizard, Workspace Switcher
@@ -431,11 +431,11 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 244 finished, 6 being made, 151 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 798 React components.
+**By name:** 247 finished, 6 being made, 151 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 801 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 161 | 2 | 23 |
+| Components | 164 | 2 | 23 |
 | Charts | 12 | 2 | 0 |
 | Effects | 18 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
@@ -585,12 +585,12 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 237 more React components, 1 more whole template, 5,840 more icons, 402 more fonts, 249 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 240 more React components, 1 more whole template, 5,840 more icons, 402 more fonts, 249 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 623 | 207 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 28,980 | 8,796 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 626 | 210 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 29,045 | 8,861 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 31 | 30 | Parts of a page and whole pages, to copy |
@@ -598,12 +598,12 @@ Each of them goes through the same steps:
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 885 | 249 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 623 by group</summary>
+<summary>The 626 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 86 | 20 | Message Form, Repeater, Filter Bar, Unit Input, Schema Form, Signup Form |
-| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 41 | 20 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
+| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 44 | 23 | Countdown, Event Calendar, Event Form, Date Text Input, Date Time Picker, Event Calendar Week |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 52 | 19 | Kanban, Tree View, Quote Parts, Person Parts, Vote, Barcode |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 32 | 8 | Carousel, Photo Grid, Logo, Pan Zoom, Image Cover, File Preview |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 42 | 14 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
@@ -636,11 +636,11 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 323 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,088 React components.
+**By name:** 1 being made, 320 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,088 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 1 | 73 |
+| Components | 0 | 1 | 70 |
 | Charts | 0 | 0 | 8 |
 | Effects | 0 | 0 | 26 |
 | Sections and pages for websites | 0 | 0 | 87 |
@@ -653,10 +653,10 @@ Each of them goes through the same steps:
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 73</summary>
+<summary>Components: 70</summary>
 
 - **Forms and inputs:** Account Number Field, Alt Text Field, Checklist Editor, Declaration, Fill in the Blanks, Guest Picker, Hand-in, Leave Request, Linked Numbers, Match Pairs, Place Search, Quiz Question, Reply Composer, Rubric, Scan Field, Trip Search
-- **Dates and times:** Event Form, Focus Timer, Interval Timer, Recurrence Editor, Resource Scheduler, Session Planner
+- **Dates and times:** Focus Timer, Resource Scheduler, Session Planner
 - **Data display:** Access List, Approval Chain, Certificate, Check Answers, Data Grid, Data Grid Editing, Data Table Details, Data Table Groups, Data Table Resize, Device Tile, Escalation Policy, File Grid, File Tree, Flash Cards, Gantt, Gantt Editing, Gradebook, Job Card, Leaderboard, Milestone Track, Place Card, Queue Status, Quiz Review, Recipe Ingredients, Recovery Codes, Release Notes, Salary Range, Scoreboard, Sticky Note, Task Links, Weather Forecast
 - **Media:** Media Playlist, Scene Frame, Street Map
 - **Navigation:** Course Outline, Exam Navigator, Mini Map

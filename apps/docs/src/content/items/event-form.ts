@@ -156,7 +156,7 @@ export default {
     {
       id: "scope",
       title: "One date, or all of them",
-      text: "Give an event that repeats its `rule`, and `seriesStart` when it isn't the first. After a change the form asks what it is for. With `this`, save the event by itself and leave `details.occurrence` out of the series. With `following`, the old series gets the rule in `details.before`, and the event is a new series. With `all`, the event is the first of the series, moved as far as this one. If the rule itself was changed, “Only this one” isn't offered.",
+      text: "Give an event that repeats its `rule`, and `seriesStart` when it isn't the first. After a change the form asks what it is for. With `this`, save the event by itself and leave `details.occurrence` out of the series. With `following`, the old series gets the rule in `details.before`, and the event is a new series. With `all`, the event is the first of the series, moved as far as this one. It isn't offered when one day of several in a week was moved, as the others stay where they are. If the rule itself was changed, “Only this one” isn't offered.",
     },
     {
       id: "drag",

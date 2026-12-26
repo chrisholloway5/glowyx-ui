@@ -1052,6 +1052,10 @@
       "types": "./dist/components/ui/event-calendar-week.d.ts",
       "default": "./dist/components/ui/event-calendar-week.js"
     },
+    "./event-form": {
+      "types": "./dist/components/ui/event-form.d.ts",
+      "default": "./dist/components/ui/event-form.js"
+    },
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"
@@ -1423,6 +1427,10 @@
     "./input-group": {
       "types": "./dist/components/ui/input-group.d.ts",
       "default": "./dist/components/ui/input-group.js"
+    },
+    "./interval-timer": {
+      "types": "./dist/components/ui/interval-timer.d.ts",
+      "default": "./dist/components/ui/interval-timer.js"
     },
     "./invoice": {
       "types": "./dist/components/ui/invoice.d.ts",
@@ -2219,6 +2227,14 @@
     "./recurrence": {
       "types": "./dist/lib/recurrence.d.ts",
       "default": "./dist/lib/recurrence.js"
+    },
+    "./recurrence-editor": {
+      "types": "./dist/components/ui/recurrence-editor.d.ts",
+      "default": "./dist/components/ui/recurrence-editor.js"
+    },
+    "./recurrence-split": {
+      "types": "./dist/lib/recurrence-split.d.ts",
+      "default": "./dist/lib/recurrence-split.js"
     },
     "./region-data": {
       "types": "./dist/lib/region-data.d.ts",

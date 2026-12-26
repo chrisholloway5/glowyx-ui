@@ -3009,6 +3009,39 @@ export {
   type EventCalendarWeekProps,
 } from "./components/ui/event-calendar-week.js";
 export {
+  EventForm,
+  type EventFormActions,
+  EventFormCalendar,
+  type EventFormCalendarProps,
+  type EventFormDetails,
+  type EventFormEvent,
+  EventFormFooter,
+  type EventFormFooterProps,
+  type EventFormLabels,
+  EventFormNotes,
+  type EventFormNotesProps,
+  type EventFormOwnProps,
+  EventFormPlace,
+  type EventFormPlaceProps,
+  type EventFormProps,
+  EventFormReminder,
+  type EventFormReminderProps,
+  EventFormRepeat,
+  type EventFormRepeatProps,
+  EventFormRow,
+  type EventFormRowOwnProps,
+  type EventFormRowProps,
+  EventFormTime,
+  type EventFormTimeProps,
+  EventFormTitle,
+  type EventFormTitleProps,
+  type RepeatScope,
+  RepeatScopeDialog,
+  type RepeatScopeDialogOwnProps,
+  type RepeatScopeDialogProps,
+  type RepeatScopeLabels,
+} from "./components/ui/event-form.js";
+export {
   EventTray,
   type EventTrayLabels,
   type EventTrayOwnProps,
@@ -3570,6 +3603,19 @@ export {
   type InputGroupTextOwnProps,
   type InputGroupTextProps,
 } from "./components/ui/input-group.js";
+export {
+  IntervalTimer,
+  type IntervalTimerCues,
+  type IntervalTimerLabels,
+  type IntervalTimerOwnProps,
+  type IntervalTimerPhase,
+  type IntervalTimerPhaseDetails,
+  IntervalTimerPlan,
+  type IntervalTimerPlanOwnProps,
+  type IntervalTimerPlanProps,
+  type IntervalTimerProps,
+  type IntervalTimerSounds,
+} from "./components/ui/interval-timer.js";
 export {
   Invoice,
   type InvoiceColumn,
@@ -5412,6 +5458,16 @@ export {
   type ReasoningTriggerOwnProps,
   type ReasoningTriggerProps,
 } from "./components/ui/reasoning.js";
+export {
+  RecurrenceEditor,
+  type RecurrenceEditorLabels,
+  type RecurrenceEditorOwnProps,
+  type RecurrenceEditorProps,
+  RecurrenceSelect,
+  type RecurrenceSelectOwnProps,
+  type RecurrenceSelectProps,
+  type RecurrenceValueProps,
+} from "./components/ui/recurrence-editor.js";
 export {
   RelativeTime,
   type RelativeTimeOwnProps,
@@ -8356,6 +8412,11 @@ export {
   type RecurrenceTextOptions,
   type UnsupportedRecurrence,
 } from "./lib/recurrence.js";
+export {
+  type SplitRecurrence,
+  type SplitRecurrenceOptions,
+  splitRecurrence,
+} from "./lib/recurrence-split.js";
 export {
   type CountryCode,
   type CurrencyCode,

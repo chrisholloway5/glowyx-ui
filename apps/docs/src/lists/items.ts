@@ -372,6 +372,8 @@ import eventCalendarMonthItem from "../content/items/event-calendar-month.ts";
 import eventCalendarPartsItem from "../content/items/event-calendar-parts.ts";
 import eventCalendarWeekItem from "../content/items/event-calendar-week.ts";
 import eventDragMathItem from "../content/items/event-drag-math.ts";
+import eventFormItem from "../content/items/event-form.ts";
+import eventFormDraftItem from "../content/items/event-form-draft.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
 import eventTrayItem from "../content/items/event-tray.ts";
@@ -1082,6 +1084,8 @@ import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
+import intervalPlanItem from "../content/items/interval-plan.ts";
+import intervalTimerItem from "../content/items/interval-timer.ts";
 import invoiceItem from "../content/items/invoice.ts";
 import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
@@ -1364,6 +1368,9 @@ import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import reasoningItem from "../content/items/reasoning.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
+import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
+import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
+import recurrenceSplitItem from "../content/items/recurrence-split.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
 import regionSearchItem from "../content/items/region-search.ts";
@@ -1593,6 +1600,7 @@ import toggleItem from "../content/items/toggle.ts";
 import toggleGroupItem from "../content/items/toggle-group.ts";
 import toggleStyleItem from "../content/items/toggle-style.ts";
 import tokenSourceItem from "../content/items/token-source.ts";
+import toneFileItem from "../content/items/tone-file.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import toolApprovalItem from "../content/items/tool-approval.ts";
 import toolApprovalTextItem from "../content/items/tool-approval-text.ts";
@@ -1932,13 +1940,16 @@ export const items = listOf(
   eventCalendarAgendaItem,
   eventCalendarMonthItem,
   eventCalendarWeekItem,
+  eventFormItem,
   eventTrayItem,
+  intervalTimerItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
   periodPickerItem,
   periodStepperItem,
   rangeCalendarItem,
+  recurrenceEditorItem,
   relativeTimeItem,
   timeFieldItem,
   timeGridItem,
@@ -3343,6 +3354,7 @@ export const items = listOf(
   useEventCalendarDragItem,
   eventCalendarPartsItem,
   eventDragMathItem,
+  eventFormDraftItem,
   eventLayoutItem,
   eventTimeTextItem,
   eventTrayTimeItem,
@@ -3391,6 +3403,7 @@ export const items = listOf(
   imageMarksItem,
   imageMarkupEditItem,
   inputGroupContextItem,
+  intervalPlanItem,
   invoiceCheckItem,
   journeyMapMoodItem,
   journeyTimesItem,
@@ -3484,6 +3497,8 @@ export const items = listOf(
   rangeBarMathItem,
   readSpamTrapItem,
   recurrenceItem,
+  recurrenceChoicesItem,
+  recurrenceSplitItem,
   regionDataItem,
   regionListItem,
   regionSearchItem,
@@ -3575,6 +3590,7 @@ export const items = listOf(
   toastStoreItem,
   toggleStyleItem,
   tokenSourceItem,
+  toneFileItem,
   toneStylesItem,
   toolApprovalTextItem,
   toolCallTextItem,

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->623 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->626 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (86) ·
-[Dates and times](#dates-and-times) (41) ·
+[Dates and times](#dates-and-times) (44) ·
 [Data display](#data-display) (52) ·
 [Media](#media) (32) ·
 [Navigation](#navigation) (42) ·
@@ -154,13 +154,16 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Event Calendar Agenda](https://glowyx-ui.com/docs/components/event-calendar-agenda/) | Events as a list under the day they are on: the view that works on every phone. |
 | [Event Calendar Month](https://glowyx-ui.com/docs/components/event-calendar-month/) | A month of events, with long ones running over its days and the rest behind a count. |
 | [Event Calendar Week](https://glowyx-ui.com/docs/components/event-calendar-week/) | A week, some days or one day of events against the hours, with an all-day row. |
+| [Event Form](https://glowyx-ui.com/docs/components/event-form/) | Makes or changes a calendar event: title, times, all day, repeats and place. |
 | [Event Tray](https://glowyx-ui.com/docs/components/event-tray/) | What has no time yet, beside a calendar, to drag onto its day or place by keyboard. |
+| [Interval Timer](https://glowyx-ui.com/docs/components/interval-timer/) | Runs through rounds of work and rest, and shows and says what comes next. |
 | [Local Time](https://glowyx-ui.com/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |
 | [Month Picker](https://glowyx-ui.com/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |
 | [Opening Hours](https://glowyx-ui.com/docs/components/opening-hours/) | Whether a place is open now, when that changes, and its hours of the week. |
 | [Period Picker](https://glowyx-ui.com/docs/components/period-picker/) | A report's period with its comparison: last 30 days against the 30 days before. |
 | [Period Stepper](https://glowyx-ui.com/docs/components/period-stepper/) | Go to the previous or next day, week, month or year, with the period between. |
 | [Range Calendar](https://glowyx-ui.com/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
+| [Recurrence Editor](https://glowyx-ui.com/docs/components/recurrence-editor/) | Says how something repeats: every weekday, or monthly on the last Friday. |
 | [Relative Time](https://glowyx-ui.com/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
 | [Time Field](https://glowyx-ui.com/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
 | [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) | Columns of days or people against the hours: the ground for week views and planners. |

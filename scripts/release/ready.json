@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 654,
+    "components": 657,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
@@ -48,8 +48,11 @@
       "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone.",
       "event-calendar-month": "Event Calendar Month | A month of events, with long ones running over its days and the rest behind a count.",
       "event-calendar-week": "Event Calendar Week | A week, some days or one day of events against the hours, with an all-day row.",
+      "event-form": "Event Form | Makes or changes a calendar event: title, times, all day, repeats and place.",
       "event-tray": "Event Tray | What has no time yet, beside a calendar, to drag onto its day or place by keyboard.",
+      "interval-timer": "Interval Timer | Runs through rounds of work and rest, and shows and says what comes next.",
       "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
+      "recurrence-editor": "Recurrence Editor | Says how something repeats: every weekday, or monthly on the last Friday.",
       "time-grid": "Time Grid | Columns of days or people against the hours: the ground for week views and planners.",
       "time-range-field": "Time Range Field | From and to in one field, with the length in between and nights that end next day.",
       "time-slots": "Time Slots | Free times of one day as buttons, in groups for morning, afternoon and evening.",

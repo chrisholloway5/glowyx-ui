@@ -1302,6 +1302,18 @@
       ]
     },
     {
+      "name": "event-form",
+      "type": "registry:ui",
+      "title": "Event Form",
+      "description": "Makes or changes a calendar event: title, times, all day, repeats and place.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-tray",
       "type": "registry:ui",
       "title": "Event Tray",
@@ -1309,6 +1321,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/event-tray.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "interval-timer",
+      "type": "registry:ui",
+      "title": "Interval Timer",
+      "description": "Runs through rounds of work and rest, and shows and says what comes next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/interval-timer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1382,6 +1406,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/range-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recurrence-editor",
+      "type": "registry:ui",
+      "title": "Recurrence Editor",
+      "description": "Says how something repeats: every weekday, or monthly on the last Friday.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/recurrence-editor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20981,6 +21017,18 @@
       ]
     },
     {
+      "name": "event-form-draft",
+      "type": "registry:lib",
+      "title": "Event Form Draft",
+      "description": "What an Event Form works on, and the event and rules it gives back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-form-draft.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "event-layout",
       "type": "registry:lib",
       "title": "Event Layout",
@@ -21552,6 +21600,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/input-group-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "interval-plan",
+      "type": "registry:lib",
+      "title": "Interval Plan",
+      "description": "All phases of an Interval Timer one after the other, and which one it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/interval-plan.ts",
           "type": "registry:lib"
         }
       ]
@@ -22673,6 +22733,30 @@
       ]
     },
     {
+      "name": "recurrence-choices",
+      "type": "registry:lib",
+      "title": "Recurrence Choices",
+      "description": "What a repeat rule can be for a start, and how it moves along with it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recurrence-choices.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "recurrence-split",
+      "type": "registry:lib",
+      "title": "Recurrence Split",
+      "description": "Cuts a repeat rule in two, for a change to one date and all that follow.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/recurrence-split.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "region-data",
       "type": "registry:lib",
       "title": "Region Data",
@@ -23760,6 +23844,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/token-source.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tone-file",
+      "type": "registry:lib",
+      "title": "Tone File",
+      "description": "Makes a short tone as the address of a sound, so that no file has to be loaded.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tone-file.ts",
           "type": "registry:lib"
         }
       ]
