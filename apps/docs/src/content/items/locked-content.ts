@@ -113,7 +113,7 @@ export default {
     {
       id: "size-of-the-content",
       title: "Long and low content",
-      text: "In a table that is longer than the window, the message follows and stays in view. Over something lower than 160 pixels it turns into one line: the icon, the title and a small button. The description is then for screen readers only, so the title has to be enough.",
+      text: "In a table that is longer than the window, the message follows and stays in view. Over something lower than 16rem it leaves its icon out. Over something lower than 11rem it turns into one line: the icon, the title and a small button. The description is then for screen readers only, so the title has to be enough. A message that is still too long for its place makes the place higher.",
     },
     {
       id: "one-button",

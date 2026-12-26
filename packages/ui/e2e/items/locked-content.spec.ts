@@ -48,6 +48,33 @@ test("low content has a message of one line, no higher than itself", {
   expect((await box.boundingBox())?.height).toBe(before);
 });
 
+for (const scene of ["Low", "Middling", "Long"]) {
+  test(`nothing moves when the page is hydrated: ${scene}`, async ({ page }) => {
+    const sizes = async () => [
+      await page.locator("[data-slot=locked-content]").boundingBox(),
+      await page.locator("[data-slot=locked-content-message]").boundingBox(),
+    ];
+    await open(page, scene, { hydrate: "never" });
+    const before = await sizes();
+    await open(page, scene);
+    expect(await sizes()).toEqual(before);
+  });
+}
+
+test("a message that is too long for its place gets the room", async ({ page }) => {
+  await open(page, "Wordy");
+  const outer = page.locator("[data-slot=locked-content]");
+  const message = page.getByRole("region");
+  await expect
+    .poll(async () => {
+      const [box, card] = [await outer.boundingBox(), await message.boundingBox()];
+      if (!box || !card) return "missing";
+      return card.y >= box.y && card.y + card.height <= box.y + box.height ? "inside" : "outside";
+    })
+    .toBe("inside");
+  await expect(message).toContainText("They come with the plan");
+});
+
 test("opening shows all of it, and the focus goes to its start", {
   tag: "@engines",
 }, async ({ page }) => {

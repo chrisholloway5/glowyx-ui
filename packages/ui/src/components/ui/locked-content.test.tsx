@@ -150,13 +150,24 @@ describe("LockedContent", () => {
     expect(screen.getByRole("textbox")).toHaveFocus();
   });
 
-  it("turns the message into one line in a low place, but not under a fade", () => {
-    sized(600, 90);
+  it("is as high as a message that needs more than the content, but not under a fade or once open", () => {
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.dataset.slot === "locked-content-message" ? 300 : 200;
+    });
     const { rerender } = render(<Locked variant="blur" />);
-    expect(part("-message")).toHaveAttribute("data-compact");
-    expect(screen.getByText("It costs nothing.")).toHaveClass("sr-only");
+    expect(part("").style.minHeight).toBe("300px");
     rerender(<Locked variant="fade" />);
-    expect(part("-message")).not.toHaveAttribute("data-compact");
+    expect(part("").style.minHeight).toBe("");
+    rerender(<Locked variant="blur" locked={false} />);
+    expect(part("").style.minHeight).toBe("");
+  });
+
+  it("leaves the height to the content when the message fits", () => {
+    sized(600, 90);
+    render(<Locked variant="blur" />);
+    expect(part("").style.minHeight).toBe("");
   });
 
   it("puts a veil over what is too large to blur", () => {
@@ -164,7 +175,6 @@ describe("LockedContent", () => {
     render(<Locked variant="blur" />);
     expect(part("")).toHaveAttribute("data-variant", "veil");
     expect(part("-preview").className).not.toContain("blur");
-    expect(part("-message")).not.toHaveAttribute("data-compact");
   });
 
   it("takes the height of the preview in px or as a length", () => {

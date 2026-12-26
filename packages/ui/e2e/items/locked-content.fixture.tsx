@@ -44,4 +44,27 @@ export const Long = () => (
   </>
 );
 export const Low = () => <Locked variant="veil" rows={2} />;
+export const Middling = () => <Locked variant="veil" rows={5} />;
+/** A message that its place is too low for. */
+export const Wordy = () => (
+  <div style={{ width: 280 }}>
+    <Locked
+      variant="veil"
+      rows={5}
+      message={
+        <LockedContentMessage>
+          <LockedContentTitle>All the orders of the last ten years, by month</LockedContentTitle>
+          <LockedContentDescription>
+            They come with the plan for teams, which costs a little more than yours and can be tried
+            for a month. Whoever pays your bill can change it.
+          </LockedContentDescription>
+          <LockedContentActions>
+            <Button>Compare plans</Button>
+            <Button variant="outline">Ask for it</Button>
+          </LockedContentActions>
+        </LockedContentMessage>
+      }
+    />
+  </div>
+);
 export const Fade = () => <Locked rows={12} />;
