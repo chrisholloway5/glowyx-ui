@@ -1,0 +1,15 @@
+{
+  "id": "circuit-switch-changeover",
+  "title": "Changeover switch",
+  "category": "electronics",
+  "tags": ["two way switch", "circuit symbol", "selector", "schematic"],
+  "shapes": [
+    { "role": "line", "circle": [6.75, 12, 2.25] },
+    { "role": "line", "line": [2.25, 12, 4.5, 12] },
+    { "role": "line", "circle": [17.25, 5.25, 2.25] },
+    { "role": "line", "line": [19.5, 5.25, 21.75, 5.25] },
+    { "role": "line", "circle": [17.25, 18.75, 2.25] },
+    { "role": "line", "line": [19.5, 18.75, 21.75, 18.75] },
+    { "role": "line", "line": [8.75, 11, 15.25, 6.5] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ohmmeter",
+  "title": "Ohmmeter",
+  "category": "electronics",
+  "tags": ["measure resistance", "omega", "circuit symbol", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 4.5, 12] },
+    { "role": "body", "circle": [12, 12, 7.5] },
+    { "role": "line", "line": [19.5, 12, 21.75, 12] },
+    { "role": "cut", "path": "M9 15.25H10.75V14.5a3.25 3.25 0 1 1 2.5 0V15.25H15" }
+  ]
+}

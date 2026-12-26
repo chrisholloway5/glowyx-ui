@@ -1,0 +1,11 @@
+{
+  "id": "circuit-crossing",
+  "title": "Crossing wires",
+  "category": "electronics",
+  "tags": ["no connection", "bridge", "jump", "schematic"],
+  "shapes": [
+    { "role": "line", "path": "M2.25 12H7.5a4.5 4.5 0 0 1 9 0H21.75" },
+    { "role": "line", "line": [12, 2.25, 12, 4.5] },
+    { "role": "line", "line": [12, 11.25, 12, 21.75] }
+  ]
+}
