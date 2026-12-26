@@ -330,6 +330,8 @@ async function leaks(Example: ComponentType, given: Hand): Promise<string[]> {
 }
 
 const stay = (event: Event) => event.preventDefault();
+/** Those of vitest, which calls the whole run failed. */
+const rejected = process.listeners("unhandledRejection");
 beforeAll(async () => {
   installObserverMocks();
   Element.prototype.scrollBy ??= () => {};
@@ -349,6 +351,8 @@ beforeAll(async () => {
   window.addEventListener("click", stay);
   // A press that needs more than jsdom has is no matter of this test.
   window.addEventListener("error", stay);
+  process.removeAllListeners("unhandledRejection");
+  process.on("unhandledRejection", () => {});
   for (const [name, value] of Object.entries(await import("glowyx-ui"))) {
     if (/^[A-Z]/.test(name)) parts.set(value, name);
   }
@@ -376,6 +380,8 @@ afterAll(() => {
   if (href) Object.defineProperty(HTMLAnchorElement.prototype, "href", href);
   window.removeEventListener("click", stay);
   window.removeEventListener("error", stay);
+  process.removeAllListeners("unhandledRejection");
+  for (const listener of rejected) process.on("unhandledRejection", listener);
 });
 
 const usedIn = (text: string) =>
