@@ -1,0 +1,7 @@
+{
+  "id": "presentation-plus",
+  "title": "Presentation with plus",
+  "category": "work",
+  "tags": ["add slides", "new slides", "create slides", "extra slides", "add pitch", "new pitch"],
+  "shapes": [{ "part": "board" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -9] }]
+}

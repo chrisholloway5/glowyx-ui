@@ -1,0 +1,14 @@
+{
+  "id": "presentation-minus",
+  "title": "Presentation with minus",
+  "category": "work",
+  "tags": [
+    "remove slides",
+    "take away slides",
+    "fewer slides",
+    "less slides",
+    "remove pitch",
+    "take away pitch"
+  ],
+  "shapes": [{ "part": "board" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "presentation-down",
+  "title": "Presentation with arrow down",
+  "category": "work",
+  "tags": [
+    "download slides",
+    "slides down",
+    "save slides",
+    "lower slides",
+    "download pitch",
+    "pitch down"
+  ],
+  "shapes": [
+    { "part": "board" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -9] }
+  ]
+}
