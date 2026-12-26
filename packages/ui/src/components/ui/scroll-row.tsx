@@ -502,8 +502,8 @@ export const ScrollRowItem = forwardRef<HTMLElement, ScrollRowItemProps>(
 const sideClasses = {
   base: "absolute top-1/2 z-1 inline-flex -translate-y-1/2 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-popover text-popover-foreground shadow-md focus-visible:outline-hidden transition-[opacity,background-color] duration-150 hover:bg-muted focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none [@media(hover:none)]:hidden",
   size: {
-    sm: "size-8 [&_svg]:size-4",
-    md: "size-10 [&_svg]:size-4.5",
+    sm: "size-(--glowyx-scroll-row-button-size,--spacing(8)) [&_svg]:size-4",
+    md: "size-(--glowyx-scroll-row-button-size,--spacing(10)) [&_svg]:size-4.5",
   },
   // A little over the edge of the content, and still inside the margin of a phone's page.
   place: {

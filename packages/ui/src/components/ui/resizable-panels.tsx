@@ -629,11 +629,11 @@ export type ResizableHandleProps = ResizableHandleOwnProps & Omit<PartProps<"div
 const handleClasses: Record<Orientation, Record<"line" | "gap", string>> = {
   horizontal: {
     line: "-mx-1 w-[9px] before:inset-x-1 before:inset-y-0 pointer-coarse:-mx-3 pointer-coarse:w-[25px] pointer-coarse:before:inset-x-3",
-    gap: "w-2 before:inset-0 before:m-auto before:h-8 before:w-1 before:rounded-full pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-inset-x-2",
+    gap: "w-(--glowyx-resizable-panels-gap,--spacing(2)) before:inset-0 before:m-auto before:h-8 before:w-1 before:rounded-full pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-inset-x-2",
   },
   vertical: {
     line: "-my-1 h-[9px] before:inset-x-0 before:inset-y-1 pointer-coarse:-my-3 pointer-coarse:h-[25px] pointer-coarse:before:inset-y-3",
-    gap: "h-2 before:inset-0 before:m-auto before:h-1 before:w-8 before:rounded-full pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2",
+    gap: "h-(--glowyx-resizable-panels-gap,--spacing(2)) before:inset-0 before:m-auto before:h-1 before:w-8 before:rounded-full pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2",
   },
 };
 const activeLine: Record<Orientation, string> = {
@@ -643,16 +643,16 @@ const activeLine: Record<Orientation, string> = {
     "hover:before:inset-y-[3px] focus-visible:before:inset-y-[3px] data-dragging:before:inset-y-[3px] pointer-coarse:hover:before:inset-y-3 pointer-coarse:focus-visible:before:inset-y-[11px] pointer-coarse:data-dragging:before:inset-y-[11px]",
 };
 const activeClasses = [
-  "hover:before:bg-primary focus-visible:before:bg-ring data-dragging:before:bg-primary",
+  "hover:before:bg-(--glowyx-resizable-panels-fill,--theme(--color-primary)) focus-visible:before:bg-ring data-dragging:before:bg-(--glowyx-resizable-panels-fill,--theme(--color-primary))",
   "hover:before:shadow-[0_0_10px_color-mix(in_oklch,var(--primary)_45%,transparent)] focus-visible:before:shadow-[0_0_10px_color-mix(in_oklch,var(--ring)_60%,transparent)] data-dragging:before:shadow-[0_0_10px_color-mix(in_oklch,var(--primary)_60%,transparent)]",
   "forced-colors:hover:before:bg-[Highlight] forced-colors:focus-visible:before:bg-[Highlight] forced-colors:data-dragging:before:bg-[Highlight]",
 ].join(" ");
 
 // Out of the Tab order, but the line still parts what stands above and below it.
 const handleStack: Record<Width, string> = {
-  sm: "@max-[36rem]:invisible @max-[36rem]:m-0 @max-[36rem]:h-px @max-[36rem]:w-full @max-[36rem]:before:visible @max-[36rem]:before:inset-0 @max-[36rem]:data-[variant=gap]:h-2 @max-[36rem]:data-[variant=gap]:before:invisible",
-  md: "@max-[44rem]:invisible @max-[44rem]:m-0 @max-[44rem]:h-px @max-[44rem]:w-full @max-[44rem]:before:visible @max-[44rem]:before:inset-0 @max-[44rem]:data-[variant=gap]:h-2 @max-[44rem]:data-[variant=gap]:before:invisible",
-  lg: "@max-[56rem]:invisible @max-[56rem]:m-0 @max-[56rem]:h-px @max-[56rem]:w-full @max-[56rem]:before:visible @max-[56rem]:before:inset-0 @max-[56rem]:data-[variant=gap]:h-2 @max-[56rem]:data-[variant=gap]:before:invisible",
+  sm: "@max-[36rem]:invisible @max-[36rem]:m-0 @max-[36rem]:h-px @max-[36rem]:w-full @max-[36rem]:before:visible @max-[36rem]:before:inset-0 @max-[36rem]:data-[variant=gap]:h-(--glowyx-resizable-panels-gap,--spacing(2)) @max-[36rem]:data-[variant=gap]:before:invisible",
+  md: "@max-[44rem]:invisible @max-[44rem]:m-0 @max-[44rem]:h-px @max-[44rem]:w-full @max-[44rem]:before:visible @max-[44rem]:before:inset-0 @max-[44rem]:data-[variant=gap]:h-(--glowyx-resizable-panels-gap,--spacing(2)) @max-[44rem]:data-[variant=gap]:before:invisible",
+  lg: "@max-[56rem]:invisible @max-[56rem]:m-0 @max-[56rem]:h-px @max-[56rem]:w-full @max-[56rem]:before:visible @max-[56rem]:before:inset-0 @max-[56rem]:data-[variant=gap]:h-(--glowyx-resizable-panels-gap,--spacing(2)) @max-[56rem]:data-[variant=gap]:before:invisible",
 };
 
 const STEP = 10;

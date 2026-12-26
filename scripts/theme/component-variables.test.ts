@@ -213,6 +213,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-save-bar-radius": ["calc(var(--radius) * 2)"],
   "glowyx-scroll-area-bar-size": ["0.5rem"],
   "glowyx-scroll-progress-height": ["0.25rem"],
+  "glowyx-scroll-row-button-size": ["2rem"],
   "glowyx-segmented-control-radius": [
     "calc(var(--radius) * 1.25)",
     "calc(var(--radius) * 0.875)",

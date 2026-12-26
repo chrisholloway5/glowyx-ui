@@ -97,4 +97,12 @@ export default {
     "It has no role of its own: give it one with render, such as a header or a nav with a name. It stays in its place in the document, so Tab gets to it in the order in which it is read. What has the focus never ends up behind it. A bar that has left comes back when the focus gets into it, and one with stuckOnly can't be reached while it isn't shown. A bar higher than half the window, as on a phone on its side or at 400% zoom, scrolls away with the page.",
   motion:
     "The surface fades in over 150 ms, and a bar that leaves slides out in 200 ms. With reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-sticky-bar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.5)",
+      description: "The corner of a bar that floats.",
+    },
+  ],
 } as const satisfies Item;

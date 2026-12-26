@@ -162,4 +162,12 @@ export default {
     'A region with a name and a list in it. The arrows are buttons that read "Next New arrivals". At an end the arrow says that it is unavailable and keeps the focus. All that they lead to can be reached without them. When everything fits there are no arrows, and the row is no stop of Tab.',
   motion:
     "The row glides to where an arrow leads. With reduced motion it jumps there. Nothing moves by itself.",
+  variables: [
+    {
+      name: "--glowyx-scroll-row-button-size",
+      default: "2.5rem",
+      description:
+        "How large a button at the side is. Under a finger it is as large as a finger needs.",
+    },
+  ],
 } as const satisfies Item;

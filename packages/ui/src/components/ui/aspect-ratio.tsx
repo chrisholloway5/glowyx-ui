@@ -45,7 +45,7 @@ const boxClasses = cn(
   // Several children lie on each other in one cell. The column may be narrower than a long word.
   "relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] *:[grid-area:1/1]",
   // Clipped and not hidden: a box with overflow hidden never grows with its content.
-  "wrap-break-word overflow-clip rounded-md bg-muted",
+  "wrap-break-word overflow-clip rounded-(--glowyx-aspect-ratio-radius,--theme(--radius-md)) bg-muted",
   // Safari alone knows this property, and alone keeps a grid from growing out of its shape.
   "supports-[hanging-punctuation:first]:min-h-fit",
   // Around the box and not in it, for when it is rendered as a link or a button.
