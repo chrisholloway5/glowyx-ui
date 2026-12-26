@@ -1744,6 +1744,10 @@
       "types": "./dist/components/ui/message-form.d.ts",
       "default": "./dist/components/ui/message-form.js"
     },
+    "./message-form-sent": {
+      "types": "./dist/components/ui/message-form-sent.d.ts",
+      "default": "./dist/components/ui/message-form-sent.js"
+    },
     "./message-state-icon": {
       "types": "./dist/components/icons/message-state-icon.d.ts",
       "default": "./dist/components/icons/message-state-icon.js"
@@ -3355,6 +3359,10 @@
     "./use-merged-refs": {
       "types": "./dist/hooks/use-merged-refs.d.ts",
       "default": "./dist/hooks/use-merged-refs.js"
+    },
+    "./use-message-form": {
+      "types": "./dist/hooks/use-message-form.d.ts",
+      "default": "./dist/hooks/use-message-form.js"
     },
     "./use-money": {
       "types": "./dist/hooks/use-money.d.ts",

@@ -15,18 +15,27 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import { useConnection } from "../../hooks/use-connection.js";
 import { useDraft } from "../../hooks/use-draft.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
-import { type FormResult, useFormSubmit } from "../../hooks/use-form-submit.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import {
+  type MessageFormSend,
+  type MessageFormState,
+  type MessageFormValues,
+  useMessageForm,
+} from "../../hooks/use-message-form.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { countText } from "../../lib/count-text.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { messageFormMail } from "../../lib/message-form-mail.js";
+import {
+  messageFormLinks,
+  messageFormSentLabels,
+  messageNotSent,
+} from "../../lib/message-form-parts.js";
 import { Alert } from "./alert.js";
-import { Button } from "./button.js";
 import { CharacterCount } from "./character-count.js";
 import { Checkbox } from "./checkbox.js";
 import { ErrorSummary } from "./error-summary.js";
@@ -34,194 +43,17 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Form, type FormProps } from "./form.js";
 import { FieldMark, FormActions, FormGrid, FormGridItem } from "./form-layout.js";
 import { Input } from "./input.js";
+import {
+  MessageFormSent,
+  type MessageFormSentLabels,
+  type MessageFormSentOwnProps,
+} from "./message-form-sent.js";
 import { NativeSelect, NativeSelectOption } from "./native-select.js";
-import { Result, ResultActions, ResultDescription, ResultIcon, ResultTitle } from "./result.js";
 import { SpamTrap } from "./spam-trap.js";
 import { StatusButton } from "./status-button.js";
 import { Textarea } from "./textarea.js";
 
-export type MessageFormStatus = "idle" | "pending" | "error" | "done";
-
-/** What the fields hold, by their names. */
-export interface MessageFormValues {
-  name?: string | undefined;
-  /** The address the answer goes to, without the spaces around it. */
-  email?: string | undefined;
-  phone?: string | undefined;
-  company?: string | undefined;
-  topic?: string | undefined;
-  message?: string | undefined;
-  /** The files as the form sends them: files, or the texts that a control of your own has for them. */
-  files?: unknown | undefined;
-  /** Fields of your own. */
-  [name: string]: unknown;
-}
-
-/**
- * What your server said. Nothing when the message has arrived, or else what is wrong: with single
- * fields, by their names, and with the whole.
- */
-export type MessageFormAnswer =
-  // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing has sent it
-  void | {
-    ok?: boolean | undefined;
-    errors?: Record<string, string> | undefined;
-    message?: string | undefined;
-  };
-
-/**
- * Sends one message. `signal` is aborted when nobody waits for the answer any more. `formData` is all
- * that the form holds, for a server that takes a form.
- */
-export type MessageFormSend = (
-  values: MessageFormValues,
-  details: { signal: AbortSignal; formData: FormData },
-) => MessageFormAnswer | Promise<MessageFormAnswer>;
-
-export interface MessageFormState {
-  /** Default `"idle"`. */
-  status?: MessageFormStatus | undefined;
-  /** What was sent, for the fields and for the answer. */
-  values?: MessageFormValues | undefined;
-  /** What is wrong with single fields, by their names. */
-  errors?: Record<string, string> | undefined;
-  /** What is wrong with the whole. */
-  message?: string | undefined;
-}
-
-export interface UseMessageFormOptions {
-  /** Where it stands at the start, such as after a page that was sent without a script. */
-  defaultState?: MessageFormState | undefined;
-  /** Runs once a message has arrived. */
-  onSent?: ((values: MessageFormValues) => void) | undefined;
-  /** Runs with what `onSend` threw. Without it, that goes to the console. */
-  onError?: ((error: unknown) => void) | undefined;
-  /**
-   * The `message` when no answer came. Default `"Your message wasn't sent. Check your connection and
-   * try again. What you wrote is still here."`
-   */
-  failedMessage?: string | undefined;
-}
-
-export interface UseMessageFormReturn {
-  status: MessageFormStatus;
-  /** What was sent last. */
-  values: MessageFormValues;
-  /** What is wrong with single fields, for Form's `errors`. */
-  errors: Record<string, string>;
-  /** What is wrong with the whole. `null` while nothing is, and during a request. */
-  message: string | null;
-  /**
-   * Sends the values, for Form's `onFormSubmit`. It does nothing while a request is under way. With
-   * Form's second argument `formData` is that of the form, and else it is made of the values.
-   */
-  submit: (values: MessageFormValues, details?: { event?: Event | undefined }) => void;
-  /** Begins anew: drops what was said, and a request under way. */
-  reset: () => void;
-}
-
-const FAILED =
-  "Your message wasn't sent. Check your connection and try again. What you wrote is still here.";
-
-/** One object, since Form takes a new one for a new reply and moves the focus. */
-const none: Record<string, string> = {};
-const isFilled = (record: object | undefined) => Object.keys(record ?? {}).length > 0;
-
-const begin = ({ status = "idle", errors, message }: MessageFormState = {}) => ({
-  status,
-  errors: errors ?? none,
-  message: message ?? null,
-});
-
-/** The values as a form would send them. */
-function dataOf(values: MessageFormValues): FormData {
-  const data = new FormData();
-  for (const [name, value] of Object.entries(values)) {
-    for (const one of Array.isArray(value) ? value : [value]) {
-      if (one instanceof Blob) data.append(name, one);
-      else if (one != null && one !== false) data.append(name, one === true ? "on" : String(one));
-    }
-  }
-  return data;
-}
-
-/** What is wrong, or nothing where the message has arrived. */
-function refusalOf(answer: MessageFormAnswer, sent: MessageFormValues): FormResult | undefined {
-  if (!answer || answer.ok) return undefined;
-  const errors: Record<string, string> = {};
-  const rest = [answer.message];
-  for (const [name, text] of Object.entries(answer.errors ?? {})) {
-    // One for a field that isn't there would be said nowhere.
-    if (Object.hasOwn(sent, name)) errors[name] = text;
-    else rest.push(text);
-  }
-  const message = rest.filter(Boolean).join(" ");
-  const isRefused = answer.ok === false || message || isFilled(errors);
-  return isRefused ? { ok: false, errors, message } : undefined;
-}
-
-/** The state of a message, for a layout of your own: one request at a time, and an answer to it. */
-export function useMessageForm(
-  onSend: MessageFormSend | undefined,
-  { defaultState, onSent, onError, failedMessage = FAILED }: UseMessageFormOptions = {},
-): UseMessageFormReturn {
-  /** What was so before anything was sent. */
-  const [first, setFirst] = useState(() => begin(defaultState));
-  const [values, setValues] = useState<MessageFormValues>(defaultState?.values ?? none);
-
-  const request = useFormSubmit<{ values: MessageFormValues; formData: FormData }>(
-    async ({ values, formData }, { signal }) => {
-      setValues(values);
-      try {
-        return refusalOf(await onSend?.(values, { signal, formData }), values);
-      } finally {
-        // Not before there is a reply: Form moves the focus at the first change after a submit.
-        setFirst(begin());
-      }
-    },
-    {
-      onError,
-      offlineMessage: failedMessage,
-      onDone: (_, { values }) => onSent?.(values),
-    },
-  );
-  const { pending, done, submit } = request;
-  const errors = isFilled(request.errors) ? request.errors : first.errors;
-  const message = request.message ?? first.message;
-
-  return {
-    status: pending
-      ? "pending"
-      : done
-        ? "done"
-        : message || isFilled(errors)
-          ? "error"
-          : first.status,
-    values,
-    errors,
-    message: pending ? null : message,
-    submit: useStableCallback((given, details) => {
-      const form = details?.event?.target as HTMLFormElement | null | undefined;
-      const formData = form?.elements ? new FormData(form) : dataOf(given);
-      const values = { ...given };
-      if (typeof values.email === "string") values.email = values.email.trim();
-      for (const name of Object.keys(values)) {
-        const sent = formData.getAll(name);
-        // A Field knows only the names of its files, and an input that nobody used sends an empty one.
-        if (name === "files" || sent.some((one) => typeof one !== "string")) {
-          values[name] = sent.filter((one) => typeof one === "string" || one.name || one.size);
-        }
-      }
-      submit({ values, formData });
-    }),
-    reset: useStableCallback(() => {
-      request.reset();
-      setFirst(begin());
-    }),
-  };
-}
-
-export interface MessageFormLabels {
+export interface MessageFormLabels extends MessageFormSentLabels {
   /** Default `"Name"`. */
   name: string;
   /** Default `"Email address"`. */
@@ -267,12 +99,6 @@ export interface MessageFormLabels {
   subject: string;
   /** Stands in it where a long text was cut. Default `"[The rest had no room here. Copy it from the form.]"` */
   cut: string;
-  /** The title of the answer. Default `"We have your message"`. */
-  sent: string;
-  /** Default "The answer goes to ines@example.com." */
-  answer: (email: ReactNode) => ReactNode;
-  /** The button that brings an empty form. Default `"Send another"`. */
-  again: string;
 }
 
 const missing: Record<string, string> = {
@@ -288,6 +114,7 @@ const missing: Record<string, string> = {
 };
 
 const defaultLabels: MessageFormLabels = {
+  ...messageFormSentLabels,
   name: "Name",
   email: "Email address",
   phone: "Phone number",
@@ -302,14 +129,11 @@ const defaultLabels: MessageFormLabels = {
   invalid: "Check the address. It should look like name@example.com.",
   tooLong: "This is too long. Shorten it to send it.",
   sending: "Sending…",
-  failed: FAILED,
+  failed: messageNotSent,
   offline: "You're offline. Go on writing, and send it when you're connected again.",
   mail: (address) => <>Or send it by email to {address}. Your text goes along.</>,
   subject: "Message",
   cut: "[The rest had no room here. Copy it from the form.]",
-  sent: "We have your message",
-  answer: (email) => <>The answer goes to {email}.</>,
-  again: "Send another",
 };
 
 /** The fields that it knows by name. */
@@ -415,9 +239,6 @@ export type MessageFormFieldsProps = MessageFormFieldsOwnProps &
   Omit<PartProps<"div">, "children" | keyof MessageFormFieldsOwnProps>;
 
 /** Links in a sentence of the caller's. */
-const links =
-  "[:where(&)_:where(a)]:rounded-xs [:where(&)_:where(a)]:underline [:where(&)_:where(a)]:underline-offset-4 [:where(&)_:where(a)]:outline-ring [:where(&)_:where(a)]:focus-visible:outline-(length:--glowyx-ring-width,3px) [:where(&)_:where(a)]:focus-visible:outline-offset-2";
-
 const isWide = ({ kind, span }: Drawn) =>
   span ? span === "full" : kind === "textarea" || kind === "files" || kind === "checkbox";
 
@@ -589,7 +410,7 @@ const MessageField = memo(function MessageField({
   };
 
   const title = (
-    <span data-slot="message-form-label" className={cn("min-w-0 wrap-anywhere", links)}>
+    <span data-slot="message-form-label" className={cn("min-w-0 wrap-anywhere", messageFormLinks)}>
       {label}
       {/* A box that may stay empty is no question left open. */}
       {!required && kind !== "checkbox" && (
@@ -636,11 +457,15 @@ const MessageField = memo(function MessageField({
           {draw()}
         </>
       )}
-      {description && <FieldDescription className={links}>{description}</FieldDescription>}
+      {description && (
+        <FieldDescription className={messageFormLinks}>{description}</FieldDescription>
+      )}
       <FieldError />
     </Field>
   );
 });
+
+const none: MessageFormValues = {};
 
 /** What was typed, whoever keeps it, and what changes it. */
 function useValues<E extends Element>(
@@ -765,102 +590,6 @@ export const MessageFormFields = forwardRef<HTMLElement, MessageFormFieldsProps>
       },
       useMergedRefs(own, ref),
       { "data-layout": layout, "data-size": size },
-    );
-  },
-);
-
-export interface MessageFormSentOwnProps {
-  /** The address the answer goes to. Without it that sentence isn't there. */
-  email?: string | undefined;
-  /** What happens next, and when. */
-  reply?: ReactNode | undefined;
-  /** Brings an empty form. Without it there is no button. */
-  onAgain?: (() => void) | undefined;
-  /**
-   * Moves the focus to the title once it is there, so that it is read out. For an answer that takes the
-   * place of a form. Leave it off on a page that was loaded. Default `false`.
-   */
-  focusOnMount?: boolean | undefined;
-  /** The level of its title as a heading. Default `2`. */
-  headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
-  /** The words, for another language: `sent`, `answer` and `again`. */
-  labels?: Partial<MessageFormLabels> | undefined;
-  /** More under the sentences, such as the text that was sent. */
-  children?: ReactNode | undefined;
-}
-
-export type MessageFormSentProps = MessageFormSentOwnProps &
-  Omit<PartProps<"div">, keyof MessageFormSentOwnProps>;
-
-/** Says that the message has arrived, where the answer goes to and what comes next. */
-export const MessageFormSent = forwardRef<HTMLElement, MessageFormSentProps>(
-  function MessageFormSent(
-    {
-      email,
-      reply,
-      onAgain,
-      focusOnMount,
-      headingLevel = 2,
-      labels,
-      className,
-      children,
-      ...props
-    },
-    ref,
-  ) {
-    const words = useWords(labels);
-    const Heading = `h${headingLevel}` as "h2";
-    const answer = useRef<HTMLElement>(null);
-    // The button was at the foot of the form, and the answer is where the form began.
-    // biome-ignore lint/correctness/useExhaustiveDependencies: only once, as it appears
-    useEffect(() => {
-      if (!focusOnMount) return;
-      const frame = requestAnimationFrame(() =>
-        answer.current?.scrollIntoView?.({ block: "nearest" }),
-      );
-      return () => cancelAnimationFrame(frame);
-      // eslint-disable-next-line -- what it depends on is chosen on purpose
-    }, []);
-    return (
-      <Result
-        ref={useMergedRefs(answer, ref)}
-        data-slot="message-form-sent"
-        size="md"
-        // The title says it already.
-        statusLabel={null}
-        focusOnMount={focusOnMount}
-        className={cn("mx-0 max-w-none items-start text-start", className)}
-        {...props}
-      >
-        <ResultIcon />
-        <ResultTitle render={<Heading />} className="mt-4 px-0">
-          {words.sent}
-        </ResultTitle>
-        {(email || reply) && (
-          <ResultDescription className={links}>
-            {email &&
-              words.answer(
-                <bdi data-slot="message-form-email" className="wrap-anywhere text-foreground">
-                  {email}
-                </bdi>,
-              )}
-            {email && reply && " "}
-            {reply}
-          </ResultDescription>
-        )}
-        {children && (
-          <div data-slot="message-form-details" className="mt-4 w-full min-w-0 text-sm">
-            {children}
-          </div>
-        )}
-        {onAgain && (
-          <ResultActions className="mt-5 justify-start">
-            <Button variant="outline" onClick={onAgain}>
-              {words.again}
-            </Button>
-          </ResultActions>
-        )}
-      </Result>
     );
   },
 );
@@ -1114,7 +843,7 @@ export const MessageForm = forwardRef<HTMLFormElement, MessageFormProps>(functio
             appearance="soft"
             size="sm"
             data-slot="message-form-problem"
-            className={cn(status === "pending" && "invisible", links)}
+            className={cn(status === "pending" && "invisible", messageFormLinks)}
           >
             <p data-slot="message-form-message">{problem}</p>
             {mailTo && (
@@ -1141,7 +870,7 @@ export const MessageForm = forwardRef<HTMLFormElement, MessageFormProps>(functio
               data-slot="message-form-note"
               className={cn(
                 "wrap-break-word min-w-0 flex-1 basis-56 text-pretty text-muted-foreground text-sm max-sm:basis-auto",
-                links,
+                messageFormLinks,
               )}
             >
               {reply}

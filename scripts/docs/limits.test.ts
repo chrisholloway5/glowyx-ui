@@ -294,7 +294,8 @@ it("gives a limit of its own only to a page there is, and only above its kind's"
   const known = byPage((await loadLibrary()).items);
   for (const [address, { why, ...own }] of Object.entries(exceptions)) {
     const path = `${address.slice(1)}index.html`;
-    expect(known.has(path), address).toBe(true);
+    // A section's page alone is known by the one that the docs have about it.
+    expect(known.has(path.replace(/^blocks\//, "docs/blocks/")), address).toBe(true);
     const usual = limits[kindOf(path, known) ?? "guide"];
     for (const key of ["script", "html", "gz"] as const) {
       if (own[key]) expect(own[key], `${address} ${key}`).toBeGreaterThan(usual[key]);

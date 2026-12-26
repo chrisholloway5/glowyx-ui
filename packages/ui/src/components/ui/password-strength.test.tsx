@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, Profiler } from "react";
+import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -31,16 +31,14 @@ function NewPassword(props: PasswordStrengthProps) {
   );
 }
 
-/** Tells when it is drawn, and when the strength in it is. */
-function Counted({ around, own }: { around: () => void; own: () => void }) {
+/** Tells when it is drawn, and when the strength in it is, which asks for the words of its rule each time. */
+function Counted({ around, own }: { around: () => void; own: (min: number) => string }) {
   around();
   return (
     <Field name="password">
       <FieldLabel>New password</FieldLabel>
       <PasswordField />
-      <Profiler id="strength" onRender={own}>
-        <PasswordStrength />
-      </Profiler>
+      <PasswordStrength labels={{ length: own }} />
     </Field>
   );
 }
@@ -182,7 +180,7 @@ describe("PasswordStrength", () => {
 
   it("draws only itself for a letter, and nothing around it", async () => {
     const around = vi.fn();
-    const own = vi.fn();
+    const own = vi.fn((min: number) => `At least ${min} characters`);
     render(<Counted around={around} own={own} />);
     around.mockClear();
     own.mockClear();
@@ -191,7 +189,7 @@ describe("PasswordStrength", () => {
     await userEvent.paste("correct horse battery staple");
     expect(level()).toBe("Strong");
     expect(around).not.toHaveBeenCalled();
-    expect(own.mock.calls.length).toBeLessThanOrEqual(2);
+    expect(own).toHaveBeenCalledTimes(1);
   });
 
   it("has a bar, two columns, or neither meter nor rules", () => {

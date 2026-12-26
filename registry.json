@@ -22633,6 +22633,30 @@
       ]
     },
     {
+      "name": "message-form-parts",
+      "type": "registry:lib",
+      "title": "Message Form Parts",
+      "description": "Words and the look of links that Message Form, its hook and its answer share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/message-form-parts.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "message-form-sent",
+      "type": "registry:component",
+      "title": "Message Form Sent",
+      "description": "The answer that takes the place of a Message Form.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-form-sent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "money",
       "type": "registry:lib",
       "title": "Money",
@@ -24992,6 +25016,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-map-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-message-form",
+      "type": "registry:hook",
+      "title": "useMessageForm",
+      "description": "One message under way at a time, and what a server said to it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-message-form.ts",
           "type": "registry:hook"
         }
       ]

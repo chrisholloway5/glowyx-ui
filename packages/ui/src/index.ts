@@ -4328,7 +4328,6 @@ export {
 } from "./components/ui/message-editor.js";
 export {
   MessageForm,
-  type MessageFormAnswer,
   type MessageFormControlProps,
   type MessageFormField,
   type MessageFormFieldName,
@@ -4338,17 +4337,13 @@ export {
   type MessageFormLabels,
   type MessageFormOwnProps,
   type MessageFormProps,
-  type MessageFormSend,
+} from "./components/ui/message-form.js";
+export {
   MessageFormSent,
+  type MessageFormSentLabels,
   type MessageFormSentOwnProps,
   type MessageFormSentProps,
-  type MessageFormState,
-  type MessageFormStatus,
-  type MessageFormValues,
-  type UseMessageFormOptions,
-  type UseMessageFormReturn,
-  useMessageForm,
-} from "./components/ui/message-form.js";
+} from "./components/ui/message-form-sent.js";
 export {
   MessageVersions,
   type MessageVersionsOwnProps,
@@ -7767,6 +7762,16 @@ export {
   useMediaTime,
 } from "./hooks/use-media-state.js";
 export { useMergedRefs } from "./hooks/use-merged-refs.js";
+export {
+  type MessageFormAnswer,
+  type MessageFormSend,
+  type MessageFormState,
+  type MessageFormStatus,
+  type MessageFormValues,
+  type UseMessageFormOptions,
+  type UseMessageFormReturn,
+  useMessageForm,
+} from "./hooks/use-message-form.js";
 export {
   MoneyProvider,
   type MoneyProviderProps,

@@ -1205,6 +1205,8 @@ import messageActionsItem from "../content/items/message-actions.ts";
 import messageEditorItem from "../content/items/message-editor.ts";
 import messageFormItem from "../content/items/message-form.ts";
 import messageFormMailItem from "../content/items/message-form-mail.ts";
+import messageFormPartsItem from "../content/items/message-form-parts.ts";
+import messageFormSentItem from "../content/items/message-form-sent.ts";
 import messageStateIconItem from "../content/items/message-state-icon.ts";
 import messageVersionsItem from "../content/items/message-versions.ts";
 import meterItem from "../content/items/meter.ts";
@@ -1771,6 +1773,7 @@ import useMapFrameItem from "../content/items/use-map-frame.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
 import useMediaStateItem from "../content/items/use-media-state.ts";
 import useMergedRefsItem from "../content/items/use-merged-refs.ts";
+import useMessageFormItem from "../content/items/use-message-form.ts";
 import useMoneyItem from "../content/items/use-money.ts";
 import useMotionScopeItem from "../content/items/use-motion-scope.ts";
 import useNowItem from "../content/items/use-now.ts";
@@ -3541,6 +3544,8 @@ export const items = listOf(
   mentionsInputTextItem,
   mergeClassNameItem,
   messageFormMailItem,
+  messageFormPartsItem,
+  messageFormSentItem,
   moneyItem,
   multiSelectItemsItem,
   navCollapsedItem,
@@ -3738,6 +3743,7 @@ export const items = listOf(
   useListPlaceItem,
   useLoaderItem,
   useMapFrameItem,
+  useMessageFormItem,
   usePartItem,
   usePointerFollowItem,
   useRateLimitedItem,

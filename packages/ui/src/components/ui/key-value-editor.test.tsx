@@ -1,4 +1,12 @@
-import { act, createEvent, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  createEvent,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -71,6 +79,8 @@ function Owned({
 }
 
 afterEach(() => {
+  // React takes its own things away first: an open list of names is one of the body's children.
+  cleanup();
   document.body.replaceChildren();
   vi.restoreAllMocks();
 });

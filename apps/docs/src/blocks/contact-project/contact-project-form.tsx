@@ -28,9 +28,7 @@ import {
   Input,
   type MessageFormSend,
   MessageFormSent,
-  MonthPicker,
-  MonthPickerContent,
-  MonthPickerField,
+  NativeSelect,
   RadioGroup,
   RadioGroupItem,
   StatusButton,
@@ -219,7 +217,9 @@ function Enquiry({
       ],
       [
         labels.when,
-        asksMonth(given.when) && given.month ? formatDate(given.month, { locale }) : time?.label,
+        asksMonth(given.when) && given.month
+          ? formatDate(given.month, { locale, dateStyle: "long" })
+          : time?.label,
       ],
       [labels.budget, sums.find(({ value }) => value === given.budget)?.label],
       [labels.name, given.name],
@@ -359,6 +359,7 @@ function Enquiry({
                   kept.services = kept.services.filter(isThere(services));
                   if (!isThere(times)(kept.when)) kept.when = "";
                   if (!isThere(sums)(kept.budget)) kept.budget = "";
+                  if (!comingMonths().includes(kept.month)) kept.month = "";
                   const parts = partsOf(kept);
                   setValues(kept);
                   setFilled(parts);
@@ -419,17 +420,18 @@ function Enquiry({
                   {asksMonth(values.when) && (
                     <Field name="month" className="ps-6" validate={() => faultAt("month")}>
                       <FieldLabel>{labels.month}</FieldLabel>
-                      <MonthPicker
+                      <NativeSelect
                         required
-                        locale={locale}
-                        value={values.month || null}
-                        onValueChange={(month) => set({ month: month ?? "" })}
-                        min={today().slice(0, 7)}
-                        labels={labels.months}
+                        placeholder={labels.chooseMonth}
+                        value={values.month}
+                        onValueChange={(month) => set({ month })}
                       >
-                        <MonthPickerField />
-                        <MonthPickerContent />
-                      </MonthPicker>
+                        {comingMonths().map((month) => (
+                          <option key={month} value={month}>
+                            {formatDate(month, { locale, dateStyle: "long" })}
+                          </option>
+                        ))}
+                      </NativeSelect>
                       <FieldError />
                     </Field>
                   )}
@@ -594,6 +596,15 @@ function today(): string {
   const now = new Date();
   const two = (part: number) => String(part).padStart(2, "0");
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+
+/** This month and those of the next two years, as `2027-03`. What is further off fits into the message. */
+function comingMonths(): string[] {
+  const [year = 0, month = 0] = today().split("-").map(Number);
+  return Array.from({ length: 25 }, (_, i) => {
+    const at = month - 1 + i;
+    return `${year + Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, "0")}`;
+  });
 }
 
 /** The steps of a budget as answers, with "I don't know yet" as one like the others. */
