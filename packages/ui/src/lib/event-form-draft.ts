@@ -10,10 +10,11 @@ import {
   type PlainDate,
   type PlainTime,
   timeToMinutes,
+  type Weekday,
 } from "./date-utils.js";
 import type { CalendarEvent } from "./event-layout.js";
 import { formatRecurrence, parseRecurrence, type RecurrenceRule } from "./recurrence.js";
-import { isSameRule, moveRule } from "./recurrence-choices.js";
+import { isSameRule, moveRule, weekdayOf } from "./recurrence-choices.js";
 import { splitRecurrence } from "./recurrence-split.js";
 import { type TimeZoneId, toInstant, toWallTime } from "./time-zone.js";
 
@@ -143,33 +144,59 @@ export function withStart(draft: EventDraft, start: EventMoment): EventDraft {
   return { ...draft, start, end, rule };
 }
 
+/** The end of a rule is written as its event is, as a day or as a moment, and stays on its day. */
+function withRuleOf(before: EventDraft, draft: EventDraft): EventDraft {
+  const rule = before.rule ? readRule(before.rule, ruleZoneOf(before)) : null;
+  const zone = ruleZoneOf(draft);
+  if (!rule?.until || zone === ruleZoneOf(before)) return draft;
+  return { ...draft, rule: formatRecurrence(rule, { timeZone: zone }) };
+}
+
 /** Switches between days and times. What the other one says is kept. */
 export function withAllDay(draft: EventDraft, allDay: boolean): EventDraft {
   const { start, end } = draft;
   // One that is over at midnight isn't on the day that begins then.
-  if (allDay && end.time === "00:00" && end.day > start.day) {
-    return { ...draft, allDay, end: { ...end, day: addDays(end.day, -1) } };
-  }
-  if (!allDay && minutesBetween(start, end) <= 0) {
-    return { ...draft, allDay, end: { ...end, day: addDays(end.day, 1) } };
-  }
-  return { ...draft, allDay };
+  const isOverAtMidnight = allDay && end.time === "00:00" && end.day > start.day;
+  const isEmpty = !allDay && minutesBetween(start, end) <= 0;
+  const day = addDays(end.day, isOverAtMidnight ? -1 : isEmpty ? 1 : 0);
+  return withRuleOf(draft, { ...draft, allDay, end: { ...end, day } });
 }
+
+/** The same times on the clock of another zone. */
+export const withTimeZone = (draft: EventDraft, timeZone: TimeZoneId): EventDraft =>
+  withRuleOf(draft, { ...draft, timeZone });
 
 /** Whether it is over before it begins. */
 export const isBackwards = ({ allDay, start, end }: EventDraft) =>
   allDay ? end.day < start.day : minutesBetween(start, end) < 0;
 
+/** The clock that an event had before anything was changed. */
+const clockOf = (event: EventFormEvent, { timeZone }: EventFormAround): TimeZoneId =>
+  event.timeZone ?? timeZone;
+
 /** The day on which this date of the event was, before anything was changed. */
-export const occurrenceOf = (event: EventFormEvent, { timeZone }: EventFormAround): PlainDate =>
-  readAt(event.start, event.timeZone ?? timeZone).day;
+export const occurrenceOf = (event: EventFormEvent, place: EventFormAround): PlainDate =>
+  readAt(event.start, clockOf(event, place)).day;
+
+/** The first day of the whole series, before anything was changed. */
+const firstDayOf = (event: EventFormEvent, place: EventFormAround): PlainDate =>
+  readAt(event.seriesStart ?? event.start, clockOf(event, place)).day;
+
+/** The days of a rule that names several of a week. Moving one of them moves none of the others. */
+function severalDaysOf(draft: EventDraft): readonly Weekday[] | null {
+  const { weekdays = [] } = (draft.rule && readRule(draft.rule, ruleZoneOf(draft))) || {};
+  return weekdays.length > 1 ? weekdays : null;
+}
+
+/** Whether this date was moved to another day of the week. */
+const isMoved = (event: EventFormEvent, draft: EventDraft, place: EventFormAround) =>
+  daysBetween(occurrenceOf(event, place), draft.start.day) % 7 !== 0;
 
 /** The rule was changed by somebody, and hasn't only moved along with its date. */
 function isRuleChanged(event: EventFormEvent, draft: EventDraft, place: EventFormAround): boolean {
   if (event.rule === draft.rule) return false;
   if (!event.rule || !draft.rule) return true;
-  const zone = event.timeZone ?? place.timeZone;
-  const before = readRule(event.rule, isMoment(event.start) ? zone : undefined);
+  const before = readRule(event.rule, isMoment(event.start) ? clockOf(event, place) : undefined);
   const now = readRule(draft.rule, ruleZoneOf(draft));
   const { day } = draft.start;
   return (
@@ -184,12 +211,13 @@ export function scopesOf(
   place: EventFormAround,
 ): RepeatScope[] {
   if (!event.rule) return [];
-  const { seriesStart, rule } = event;
-  const day = occurrenceOf(event, place);
-  const isFirst = !seriesStart || readAt(seriesStart, event.timeZone ?? place.timeZone).day >= day;
-  const scopes: RepeatScope[] = isRuleChanged(event, draft, place) ? [] : ["this"];
-  if (!isFirst && readRule(rule, undefined)) scopes.push("following");
-  scopes.push("all");
+  const isFirst = firstDayOf(event, place) >= occurrenceOf(event, place);
+  const isChanged = isRuleChanged(event, draft, place);
+  const scopes: RepeatScope[] = isChanged ? [] : ["this"];
+  if (!isFirst && readRule(event.rule, undefined)) scopes.push("following");
+  // Every Monday and Thursday stays that, wherever one of the Thursdays goes.
+  const isOneOfSeveral = !isFirst && !isChanged && isMoved(event, draft, place);
+  if (!isOneOfSeveral || !severalDaysOf(draft)) scopes.push("all");
   return scopes;
 }
 
@@ -215,7 +243,14 @@ export function resultOf<Data>(
   const occurrence = occurrenceOf(event, place);
   const { seriesStart = event.start, reminders, ...rest } = event;
   /** With "all" it is the first of the series that is saved. It moves by as many days as this one has. */
-  const shift = scope === "all" ? daysBetween(occurrence, readAt(seriesStart, timeZone).day) : 0;
+  let shift = scope === "all" ? daysBetween(occurrence, firstDayOf(event, place)) : 0;
+  const several = shift === 0 ? null : severalDaysOf(draft);
+  if (several && isMoved(event, draft, place)) {
+    // Not with several days in a week: it begins on the first that the rule names now.
+    let first = firstDayOf(event, place);
+    while (!several.includes(weekdayOf(first))) first = addDays(first, 1);
+    shift = daysBetween(draft.start.day, first);
+  }
   const write = (moment: EventMoment, before: string | undefined) => {
     const at = { ...moment, day: addDays(moment.day, shift) };
     if (allDay) return at.day;
@@ -228,18 +263,16 @@ export function resultOf<Data>(
   let rule = scope === "this" ? null : draft.rule;
   let before: string | null = null;
   if (scope === "following" && event.rule) {
-    const cut = splitRecurrence(event.rule, { start: seriesStart, at: occurrence, timeZone });
+    // The old series keeps its clock.
+    const zone = clockOf(event, place);
+    const cut = splitRecurrence(event.rule, { start: seriesStart, at: occurrence, timeZone: zone });
     before = cut?.before ?? null;
     // Untouched, it goes on for as often as it had left. One that was changed says so itself.
-    if (cut && !isRuleChanged(event, draft, place)) {
-      rule = movedRule(cut.after, ruleZoneOf(draft), occurrence, draft.start.day);
+    const left = cut && readRule(cut.after, isMoment(event.start) ? zone : undefined);
+    if (left && !isRuleChanged(event, draft, place)) {
+      const moved = moveRule(left, occurrence, draft.start.day);
+      rule = formatRecurrence(moved, { timeZone: ruleZoneOf(draft) });
     }
-  }
-  // The end of a rule is written as its event is: as a day, or as a moment.
-  const wasAllDay = isPlainDate(event.start);
-  if (rule && allDay !== wasAllDay) {
-    const read = readRule(rule, timeZone);
-    if (read) rule = formatRecurrence(read, { timeZone: ruleZoneOf(draft) });
   }
   const text = (name: "place" | "notes") => {
     const written = draft[name].trim();
@@ -249,7 +282,7 @@ export function resultOf<Data>(
     event: {
       ...rest,
       title: draft.title.trim(),
-      start: write(draft.start, event.start),
+      start: write(draft.start, scope === "all" ? seriesStart : event.start),
       end: write(draft.end, event.end),
       rule,
       ...(draft.calendarId && { calendarId: draft.calendarId }),

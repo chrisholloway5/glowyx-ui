@@ -44,6 +44,7 @@ import {
   wallOf,
   withAllDay,
   withStart,
+  withTimeZone,
 } from "../../lib/event-form-draft.js";
 import { eventTimeText } from "../../lib/event-time-text.js";
 import { describeRecurrence, parseRecurrence } from "../../lib/recurrence.js";
@@ -473,7 +474,8 @@ function EventFormFrame(
   const inside: Inside = {
     event,
     draft,
-    edit: (change) => setEdited(change(draft)),
+    // Two changes at once, such as a day and what it takes along, both count.
+    edit: (change) => setEdited((last) => change(last ?? base)),
     words,
     settings,
     place,
@@ -748,7 +750,7 @@ export const EventFormTime = forwardRef<HTMLElement, EventFormTimeProps>(
                   readOnly={isBusy}
                   value={timeZone}
                   onValueChange={(zone) => {
-                    if (zone) edit((now) => ({ ...now, timeZone: zone }));
+                    if (zone) edit((now) => withTimeZone(now, zone));
                   }}
                 />
               </Field>

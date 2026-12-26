@@ -10,6 +10,7 @@ import {
   scopesOf,
   withAllDay,
   withStart,
+  withTimeZone,
 } from "./event-form-draft.js";
 
 const place: EventFormAround = { timeZone: "Europe/Berlin", zoned: true };
@@ -160,6 +161,74 @@ describe("a change to an event that repeats", () => {
       end: "2026-12-25T20:00",
       rule: "FREQ=WEEKLY;BYDAY=FR;COUNT=10",
     });
+  });
+
+  const evening = {
+    id: "e",
+    title: "Call",
+    seriesStart: "2026-12-24T17:00:00Z",
+    start: "2027-01-14T17:00:00Z",
+    end: "2027-01-14T18:00:00Z",
+    rule: "FREQ=WEEKLY;BYDAY=TH;UNTIL=20270311T225959Z",
+  };
+  it.each([
+    ["Asia/Tokyo", "09", "20270311T145959Z"],
+    ["America/New_York", "23", "20270312T045959Z"],
+  ])("counts the days by the clock it had when its zone becomes %s", (zone, hour, end) => {
+    const change = (now: EventDraft) => withTimeZone(now, zone);
+    const rule = `FREQ=WEEKLY;BYDAY=TH;UNTIL=${end}`;
+    expect(scopes(evening, change)).toEqual(["this", "following", "all"]);
+    expect(save(evening, change, "all").event).toMatchObject({
+      start: `2026-12-24T${hour}:00:00.000Z`,
+      rule,
+    });
+    // The old series keeps its own clock, and ends with its day in Berlin.
+    expect(save(evening, change, "following")).toMatchObject({
+      event: { start: `2027-01-14T${hour}:00:00.000Z`, rule },
+      before: "FREQ=WEEKLY;BYDAY=TH;UNTIL=20270113T225959Z",
+    });
+  });
+
+  it("goes on in summer with the hours of winter", () => {
+    const april = { ...evening, start: "2027-04-01T16:00:00Z", end: "2027-04-01T17:00:00Z" };
+    expect(save(april, undefined, "all").event).toMatchObject({
+      start: evening.seriesStart,
+      end: "2026-12-24T18:00:00.000Z",
+    });
+  });
+
+  it("moves no other day of a rule that names several", () => {
+    const three = {
+      ...evening,
+      seriesStart: "2026-12-07T17:00:00Z",
+      start: "2027-01-13T17:00:00Z",
+      end: "2027-01-13T18:00:00Z",
+      rule: "FREQ=WEEKLY;BYDAY=MO,WE,FR",
+    };
+    const toThursday = (now: EventDraft) => withStart(now, { day: "2027-01-14", time: "18:00" });
+    // All of them can't be a day later while the rule says the same.
+    expect(scopes(three, toThursday)).toEqual(["this", "following"]);
+    expect(scopes(three)).toEqual(["this", "following", "all"]);
+    const byHand = (now: EventDraft) => ({
+      ...toThursday(now),
+      rule: "FREQ=WEEKLY;BYDAY=MO,TH,FR",
+    });
+    expect(scopes(three, byHand)).toEqual(["following", "all"]);
+    expect(save(three, byHand, "all").event.start).toBe("2026-12-07T17:00:00Z");
+    const noMonday = (now: EventDraft) => ({ ...byHand(now), rule: "FREQ=WEEKLY;BYDAY=TH,FR" });
+    expect(save(three, noMonday, "all").event.start).toBe("2026-12-10T17:00:00.000Z");
+  });
+
+  it("says the same end in days while it is all day", () => {
+    const at: EventFormAround = { timeZone: "America/New_York", zoned: true };
+    const event = {
+      start: "2026-12-24T17:00:00Z",
+      end: "2026-12-24T18:00:00Z",
+      rule: "FREQ=DAILY;UNTIL=20270111T045959Z",
+    };
+    const there = withAllDay(draftOf(event, at, 60), true);
+    expect(there.rule).toBe("FREQ=DAILY;UNTIL=20270110");
+    expect(withAllDay(there, false).rule).toBe(event.rule);
   });
 
   it("writes the end of the rule as the event is written", () => {
