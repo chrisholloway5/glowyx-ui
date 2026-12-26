@@ -72,6 +72,10 @@ const MOST_OPENED = 24;
 
 /** Parts that only show when something is opened, beside the component itself. */
 const parts: Readonly<Record<string, { id: string; name: string; show: string; slot: string }>> = {
+  "async-combobox": {
+    ...{ id: "list", name: "Async combobox list", show: "async-combobox-basic" },
+    slot: "combobox-content",
+  },
   "avatar-group": {
     ...{ id: "people", name: "Avatar group people", show: "avatar-group-basic" },
     slot: "avatar-group-popover-content",
@@ -113,6 +117,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     ...{ id: "conflict", name: "Edit notice conflict", show: "edit-notice-conflict" },
     slot: "dialog-content",
   },
+  "generated-label": {
+    ...{ id: "details", name: "Generated label details", show: "generated-label-details" },
+    slot: "generated-label-content",
+  },
   menubar: { id: "menu", name: "Menubar menu", show: "menubar-basic", slot: "menu-content" },
   "model-picker": {
     ...{ id: "list", name: "Model picker list", show: "model-picker-basic" },
@@ -143,6 +151,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     ...{ id: "actions", name: "Speed dial actions", show: "speed-dial-basic" },
     slot: "speed-dial-content",
   },
+  "theme-toggle": {
+    ...{ id: "menu", name: "Theme toggle menu", show: "theme-toggle-menu" },
+    slot: "menu-content",
+  },
   "time-picker": {
     ...{ id: "list", name: "Time picker list", show: "time-picker-basic" },
     slot: "popover-content",
@@ -154,6 +166,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
   "tool-picker": {
     ...{ id: "list", name: "Tool picker list", show: "tool-picker-basic" },
     slot: "tool-picker-content",
+  },
+  "user-menu": {
+    ...{ id: "menu", name: "User menu list", show: "user-menu-basic" },
+    slot: "user-menu-content",
   },
   "voice-picker": {
     ...{ id: "list", name: "Voice picker list", show: "voice-picker-basic" },
