@@ -624,8 +624,8 @@ export const InlineEditInput = forwardRef<HTMLTextAreaElement, InlineEditInputPr
         ...edit.props,
         onChange: (event: FormEvent<HTMLTextAreaElement>) => {
           const next = event.currentTarget.value;
-          // Pasted from a letter, a title may bring line breaks.
-          edit.setValue(multiline ? next : next.replace(/\s*\n\s*/g, " "));
+          // Pasted from a letter, a title may bring line breaks. A row of spaces is tried from its first.
+          edit.setValue(multiline ? next : next.replace(/(?<!\s)\s*\n\s*/g, " "));
         },
         onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => {
           if (event.key !== "Enter" || event.defaultPrevented) return;
