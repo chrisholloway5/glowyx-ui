@@ -121,3 +121,15 @@ test("in a bar with very large text nothing lies on anything else", async ({ pag
     }
   });
 });
+
+test("a high head and foot leave the body a place to read in", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  const drawer = await show(page, "Tight");
+  const body = drawer.locator("[data-slot=drawer-body]");
+  await expect.poll(async () => (await box(body)).height).toBeCloseTo(128, 0);
+  const done = drawer.getByRole("button", { name: "Done" });
+  await done.scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await box(done)).bottom).toBeLessThanOrEqual(480);
+});

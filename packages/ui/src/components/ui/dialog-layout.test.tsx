@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { defaultClasses } from "../../../test/default-classes.js";
+import { overlayFrameClasses } from "../../lib/overlay-frame.js";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle } from "./alert-dialog.js";
 import {
   Dialog,
@@ -116,7 +117,10 @@ describe("DialogBody", () => {
     expect(slot("dialog-body")).not.toHaveClass("overflow-y-auto");
     unmount();
     render(<Terms scroll="body" />);
-    expect(slot("dialog-body")).toHaveClass("overflow-y-auto", "min-h-0");
+    expect(slot("dialog-body")).toHaveClass(
+      "overflow-y-auto",
+      ...overlayFrameClasses.leastBody.split(" "),
+    );
     expect(slot("dialog-content")).toHaveClass("p-0", "gap-0");
     expect(slot("dialog-content")).not.toHaveClass("p-6");
     // Clear of the close button in the corner.

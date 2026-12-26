@@ -11,8 +11,10 @@ import { DrawerTitle } from "./drawer.js";
 export type DrawerBodyProps = PartProps<"div">;
 
 const ScrollingBody = forwardRef<HTMLElement, DrawerBodyProps>(function ScrollingBody(props, ref) {
-  const body = useDialogBody(ref);
-  return usePart("div", "drawer-body", frame.body, props, body.ref, { ...body.bodyProps });
+  const body = useDialogBody(ref, { measured: true });
+  return usePart("div", "drawer-body", cn(frame.body, frame.leastBody), props, body.ref, {
+    ...body.bodyProps,
+  });
 });
 
 const PlainBody = forwardRef<HTMLElement, DrawerBodyProps>(function PlainBody(props, ref) {
