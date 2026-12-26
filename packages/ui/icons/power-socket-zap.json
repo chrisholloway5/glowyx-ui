@@ -1,0 +1,14 @@
+{
+  "id": "power-socket-zap",
+  "title": "Power socket with bolt",
+  "category": "energy",
+  "tags": [
+    "fast outlet",
+    "instant outlet",
+    "outlet power",
+    "outlet automation",
+    "fast wall socket",
+    "instant wall socket"
+  ],
+  "shapes": [{ "part": "power-socket" }, { "part": "badge-bolt" }]
+}
