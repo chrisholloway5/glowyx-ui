@@ -2928,6 +2928,18 @@
       "registryDependencies": ["toast"]
     },
     {
+      "name": "adjacency-matrix",
+      "type": "registry:ui",
+      "title": "Adjacency Matrix",
+      "description": "A dense network as a table: a filled cell where row and column are connected.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/adjacency-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "arc-diagram",
       "type": "registry:ui",
       "title": "Arc Diagram",
@@ -3216,6 +3228,18 @@
       ]
     },
     {
+      "name": "correlation-matrix",
+      "type": "registry:ui",
+      "title": "Correlation Matrix",
+      "description": "How strongly each pair of measures moves together, from -1 to 1.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/correlation-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "density-chart",
       "type": "registry:ui",
       "title": "Density Chart",
@@ -3391,6 +3415,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/lollipop-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marimekko-chart",
+      "type": "registry:ui",
+      "title": "Marimekko Chart",
+      "description": "Shares inside columns whose width shows how big each column is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/marimekko-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3619,6 +3655,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/trace-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "venn-diagram",
+      "type": "registry:ui",
+      "title": "Venn Diagram",
+      "description": "Two or three groups and what they have in common.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/venn-diagram.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9165,6 +9213,18 @@
       ]
     },
     {
+      "name": "adjacency-matrix-view",
+      "type": "registry:lib",
+      "title": "Adjacency Matrix View",
+      "description": "Orders the nodes of a network, and finds the link from a row to a column.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/adjacency-matrix-view.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "agent-plan-tasks",
       "type": "registry:lib",
       "title": "Agent Plan Tasks",
@@ -10060,6 +10120,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/copy-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "correlations",
+      "type": "registry:lib",
+      "title": "Correlations",
+      "description": "How strongly measures move together, worked out from rows of data.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/correlations.ts",
           "type": "registry:lib"
         }
       ]
@@ -11133,6 +11205,42 @@
       ]
     },
     {
+      "name": "marimekko-layout",
+      "type": "registry:lib",
+      "title": "Marimekko Layout",
+      "description": "Divides an area among columns and their parts, and finds places for their names.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/marimekko-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "marimekko-names",
+      "type": "registry:component",
+      "title": "Marimekko Names",
+      "description": "The names of columns of different widths, and the scale beside them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/marimekko-names.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marimekko-tiles",
+      "type": "registry:component",
+      "title": "Marimekko Tiles",
+      "description": "The parts of columns of different widths, which CSS lays down in a narrow place.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/marimekko-tiles.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mark-action",
       "type": "registry:component",
       "title": "Mark Action",
@@ -11188,6 +11296,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/matrix-cells.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "matrix-plot",
+      "type": "registry:component",
+      "title": "Matrix Plot",
+      "description": "Cells with a cursor, a tooltip and a button to pick one, for matrices of pairs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/matrix-plot.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12765,6 +12885,18 @@
       ]
     },
     {
+      "name": "use-active-place",
+      "type": "registry:hook",
+      "title": "Use Active Place",
+      "description": "Where the active mark of a chart is in its plot, for the tooltip.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-active-place.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-heatmap-place",
       "type": "registry:hook",
       "title": "Use Heatmap Place",
@@ -13132,6 +13264,54 @@
       "files": [
         {
           "path": "packages/ui/src/lib/variant-options.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "venn-circles",
+      "type": "registry:lib",
+      "title": "Venn Circles",
+      "description": "Finds circles with true areas and overlaps, and the shapes between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/venn-circles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "venn-labels",
+      "type": "registry:lib",
+      "title": "Venn Labels",
+      "description": "Finds places for the names and numbers of circles that overlap.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/venn-labels.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "venn-plot",
+      "type": "registry:component",
+      "title": "Venn Plot",
+      "description": "The circles of a Venn diagram with their names and numbers.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/venn-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "venn-sets",
+      "type": "registry:lib",
+      "title": "Venn Sets",
+      "description": "Counts what is in exactly these sets, and cuts numbers that can't be.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/venn-sets.ts",
           "type": "registry:lib"
         }
       ]

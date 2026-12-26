@@ -11,6 +11,8 @@ import addressCheckItem from "../content/items/address-check.ts";
 import addressCheckDiffItem from "../content/items/address-check-diff.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
+import adjacencyMatrixItem from "../content/items/adjacency-matrix.ts";
+import adjacencyMatrixViewItem from "../content/items/adjacency-matrix-view.ts";
 import agentPlanItem from "../content/items/agent-plan.ts";
 import agentPlanTasksItem from "../content/items/agent-plan-tasks.ts";
 import alertItem from "../content/items/alert.ts";
@@ -184,6 +186,8 @@ import copyButtonItem from "../content/items/copy-button.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyFieldItem from "../content/items/copy-field.ts";
 import copyTextItem from "../content/items/copy-text.ts";
+import correlationMatrixItem from "../content/items/correlation-matrix.ts";
+import correlationsItem from "../content/items/correlations.ts";
 import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
 import countrySelectItem from "../content/items/country-select.ts";
@@ -538,6 +542,10 @@ import localTimeItem from "../content/items/local-time.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import mapFrameItem from "../content/items/map-frame.ts";
+import marimekkoChartItem from "../content/items/marimekko-chart.ts";
+import marimekkoLayoutItem from "../content/items/marimekko-layout.ts";
+import marimekkoNamesItem from "../content/items/marimekko-names.ts";
+import marimekkoTilesItem from "../content/items/marimekko-tiles.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
 import marqueeItem from "../content/items/marquee.ts";
@@ -546,6 +554,7 @@ import maskPainterDrawingItem from "../content/items/mask-painter-drawing.ts";
 import maskedInputItem from "../content/items/masked-input.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import matrixCellsItem from "../content/items/matrix-cells.ts";
+import matrixPlotItem from "../content/items/matrix-plot.ts";
 import measureScaleItem from "../content/items/measure-scale.ts";
 import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
@@ -887,6 +896,7 @@ import undoToastItem from "../content/items/undo-toast.ts";
 import unitDataItem from "../content/items/unit-data.ts";
 import unitInputItem from "../content/items/unit-input.ts";
 import unwrapElementItem from "../content/items/unwrap-element.ts";
+import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
@@ -1025,6 +1035,11 @@ import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import variantPickerItem from "../content/items/variant-picker.ts";
+import vennCirclesItem from "../content/items/venn-circles.ts";
+import vennDiagramItem from "../content/items/venn-diagram.ts";
+import vennLabelsItem from "../content/items/venn-labels.ts";
+import vennPlotItem from "../content/items/venn-plot.ts";
+import vennSetsItem from "../content/items/venn-sets.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
@@ -1299,6 +1314,7 @@ export const items = listOf(
   toastItem,
   toastExtrasItem,
   undoToastItem,
+  adjacencyMatrixItem,
   arcDiagramItem,
   areaChartItem,
   barChartItem,
@@ -1323,6 +1339,7 @@ export const items = listOf(
   cohortChartItem,
   commitGraphItem,
   controlChartItem,
+  correlationMatrixItem,
   densityChartItem,
   differenceChartItem,
   donutChartItem,
@@ -1338,6 +1355,7 @@ export const items = listOf(
   liquidGaugeItem,
   liveChartItem,
   lollipopChartItem,
+  marimekkoChartItem,
   mirrorBarChartItem,
   paretoChartItem,
   pieChartItem,
@@ -1357,6 +1375,7 @@ export const items = listOf(
   timelineChartItem,
   tornadoChartItem,
   traceChartItem,
+  vennDiagramItem,
   violinChartItem,
   waffleChartItem,
   waterfallChartItem,
@@ -1767,6 +1786,7 @@ export const items = listOf(
   addOnRulesItem,
   addressCheckDiffItem,
   addressFormatsItem,
+  adjacencyMatrixViewItem,
   agentPlanTasksItem,
   answerCallsItem,
   arcDiagramLayoutItem,
@@ -1842,6 +1862,7 @@ export const items = listOf(
   controlChartSignalsItem,
   conversationListGroupsItem,
   copyTextItem,
+  correlationsItem,
   countTextItem,
   createIconItem,
   partContextItem,
@@ -1932,11 +1953,15 @@ export const items = listOf(
   linearGaugeTextsItem,
   liveChartMathItem,
   mapFrameItem,
+  marimekkoLayoutItem,
+  marimekkoNamesItem,
+  marimekkoTilesItem,
   markActionItem,
   markStepsItem,
   maskPainterDrawingItem,
   matchScoreItem,
   matrixCellsItem,
+  matrixPlotItem,
   measureScaleItem,
   mediaCaptionsItem,
   mediaStoreItem,
@@ -2068,6 +2093,7 @@ export const items = listOf(
   typeScaleItem,
   unitDataItem,
   unwrapElementItem,
+  useActivePlaceItem,
   useHeatmapPlaceItem,
   useAttachItem,
   useBrowserDictationItem,
@@ -2099,6 +2125,10 @@ export const items = listOf(
   useThemeScopeItem,
   useTightRowItem,
   variantOptionsItem,
+  vennCirclesItem,
+  vennLabelsItem,
+  vennPlotItem,
+  vennSetsItem,
   waffleCellsItem,
   waterfallStepsItem,
   webvttItem,

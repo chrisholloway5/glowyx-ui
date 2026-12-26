@@ -84,6 +84,13 @@ describe("MarimekkoChart", () => {
     expect(screen.getAllByText("None", { selector: "bdi" }).length).toBeGreaterThan(0);
   });
 
+  it("says neither all nor nothing of a part that is almost either", () => {
+    render(<MarimekkoChart {...base} data={[{ device: "Phones", a: 999, b: 1, c: 0 }]} />);
+    expect(slots("number").map((number) => number.textContent)).toEqual(["99.9%", "0.1%"]);
+    // The only column is all there is.
+    expect(slots("share")[0]).toHaveTextContent("100%");
+  });
+
   it("takes widths from another field, and heights from the values", () => {
     const fruit = [
       { name: "Apples", price: 2, tonnes: 300 },

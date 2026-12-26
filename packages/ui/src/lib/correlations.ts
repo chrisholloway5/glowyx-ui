@@ -25,7 +25,7 @@ export interface Correlations {
   /** How many rows have both values. */
   counts: number[][];
   /** Only with `test`: false where the pair may be chance. */
-  significant?: (boolean | null)[][];
+  significant?: (boolean | null)[][] | undefined;
 }
 
 /** The place of each value among all, from 1. Equal values share the middle of their places. */

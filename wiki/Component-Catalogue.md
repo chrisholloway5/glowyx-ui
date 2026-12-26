@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->436 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->440 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (19) ·
 [Feedback](#feedback) (29) ·
-[Charts](#charts) (61) ·
+[Charts](#charts) (65) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
 [Interactive effects](#interactive-effects) (23) ·
@@ -322,6 +322,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Adjacency Matrix](https://glowyx-ui.com/docs/components/adjacency-matrix/) | A dense network as a table: a filled cell where row and column are connected. |
 | [Arc Diagram](https://glowyx-ui.com/docs/components/arc-diagram/) | A row of names with arcs between those that belong together. |
 | [Area Chart](https://glowyx-ui.com/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://glowyx-ui.com/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
@@ -346,6 +347,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Cohort Chart](https://glowyx-ui.com/docs/components/cohort-chart/) | How many of each month's new customers are still there later. |
 | [Commit Graph](https://glowyx-ui.com/docs/components/commit-graph/) | The history of a project as a list of changes, with its branches as lines beside it. |
 | [Control Chart](https://glowyx-ui.com/docs/components/control-chart/) | Watches a process against its usual limits and marks what is out of the ordinary. |
+| [Correlation Matrix](https://glowyx-ui.com/docs/components/correlation-matrix/) | How strongly each pair of measures moves together, from -1 to 1. |
 | [Density Chart](https://glowyx-ui.com/docs/components/density-chart/) | Smooth curves of how values are spread, or of the share at or below each value. |
 | [Difference Chart](https://glowyx-ui.com/docs/components/difference-chart/) | Two lines with the space between them coloured by which one is ahead. |
 | [Donut Chart](https://glowyx-ui.com/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
@@ -361,6 +363,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Liquid Gauge](https://glowyx-ui.com/docs/components/liquid-gauge/) | A vessel filled to its level: a tank, a battery, a glass of water. |
 | [Live Chart](https://glowyx-ui.com/docs/components/live-chart/) | A line that moves on by itself as new measurements arrive, and can be held. |
 | [Lollipop Chart](https://glowyx-ui.com/docs/components/lollipop-chart/) | Dots on thin stems, or alone: a light ranking of many rows. |
+| [Marimekko Chart](https://glowyx-ui.com/docs/components/marimekko-chart/) | Shares inside columns whose width shows how big each column is. |
 | [Mirror Bar Chart](https://glowyx-ui.com/docs/components/mirror-bar-chart/) | Two sides growing out from a shared middle, such as age groups or money in and out. |
 | [Pareto Chart](https://glowyx-ui.com/docs/components/pareto-chart/) | Sorted bars with a rising line of their share, to find the few causes that matter. |
 | [Pie Chart](https://glowyx-ui.com/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
@@ -380,6 +383,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Timeline Chart](https://glowyx-ui.com/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 | [Tornado Chart](https://glowyx-ui.com/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
 | [Trace Chart](https://glowyx-ui.com/docs/components/trace-chart/) | Nested steps of a request or a run on one time axis, to find where the time went. |
+| [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/) | Two or three groups and what they have in common. |
 | [Violin Chart](https://glowyx-ui.com/docs/components/violin-chart/) | Shows the full shape of each group's spread, with its median and middle half. |
 | [Waffle Chart](https://glowyx-ui.com/docs/components/waffle-chart/) | A share as filled squares out of a hundred, easier to read than an angle. |
 | [Waterfall Chart](https://glowyx-ui.com/docs/components/waterfall-chart/) | Explains how a starting value becomes an end value, step by step. |

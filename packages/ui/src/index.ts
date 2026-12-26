@@ -1,6 +1,11 @@
 // Written by `npm run sync` from the pieces' own files. Don't edit it.
 
 export {
+  AdjacencyMatrix,
+  type AdjacencyMatrixOwnProps,
+  type AdjacencyMatrixProps,
+} from "./components/charts/adjacency-matrix.js";
+export {
   ArcDiagram,
   type ArcDiagramOwnProps,
   type ArcDiagramProps,
@@ -237,6 +242,12 @@ export {
   type ControlChartProps,
 } from "./components/charts/control-chart.js";
 export {
+  CorrelationMatrix,
+  type CorrelationMatrixOwnProps,
+  type CorrelationMatrixProps,
+  type CorrelationPair,
+} from "./components/charts/correlation-matrix.js";
+export {
   DensityChart,
   type DensityChartMarker,
   type DensityChartOwnProps,
@@ -337,6 +348,12 @@ export {
   type LollipopChartOwnProps,
   type LollipopChartProps,
 } from "./components/charts/lollipop-chart.js";
+export {
+  MarimekkoChart,
+  type MarimekkoChartOwnProps,
+  type MarimekkoChartProps,
+  type MarimekkoTile,
+} from "./components/charts/marimekko-chart.js";
 export {
   MirrorBarChart,
   type MirrorBarChartOwnProps,
@@ -457,6 +474,14 @@ export {
   type TraceChartToolbarOwnProps,
   type TraceChartToolbarProps,
 } from "./components/charts/trace-chart.js";
+export {
+  VennDiagram,
+  type VennDiagramOwnProps,
+  type VennDiagramProps,
+  type VennOverlap,
+  type VennPart,
+  type VennSet,
+} from "./components/charts/venn-diagram.js";
 export {
   ViolinChart,
   type ViolinChartOwnProps,
@@ -5399,6 +5424,12 @@ export {
   groupByDate,
 } from "./lib/conversation-list-groups.js";
 export { type CopySource, copyText } from "./lib/copy-text.js";
+export {
+  type CorrelationKey,
+  type Correlations,
+  type CorrelationsOptions,
+  correlations,
+} from "./lib/correlations.js";
 export { countText, type TextUnit } from "./lib/count-text.js";
 export {
   type CronLabels,

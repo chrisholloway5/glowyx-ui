@@ -173,8 +173,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MarimekkoChart(
   const sizeFormat = exactFormat(sizes ?? [], locale);
   const whole = new Intl.NumberFormat(locale, { style: "percent" });
   const fine = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
-  /** What the chart itself writes: whole numbers, but never a 0% for what is there. */
-  const short = (share: number) => (share < 0.01 ? fine : whole).format(share);
+  /** What the chart itself writes: whole numbers, but never a 0% for what is there, or 100% for what isn't all. */
+  const short = (share: number) => (share < 0.01 || share > 0.99 ? fine : whole).format(share);
   const nameAt = (column: number) => names[column] as string;
   const ofAll = (share: string) => fillTemplate(ofAllLabel, { share });
 

@@ -45,6 +45,10 @@
       "types": "./dist/components/ui/address-display.d.ts",
       "default": "./dist/components/ui/address-display.js"
     },
+    "./adjacency-matrix": {
+      "types": "./dist/components/charts/adjacency-matrix.d.ts",
+      "default": "./dist/components/charts/adjacency-matrix.js"
+    },
     "./agent-plan": {
       "types": "./dist/components/ui/agent-plan.d.ts",
       "default": "./dist/components/ui/agent-plan.js"
@@ -536,6 +540,14 @@
     "./copy-text": {
       "types": "./dist/lib/copy-text.d.ts",
       "default": "./dist/lib/copy-text.js"
+    },
+    "./correlation-matrix": {
+      "types": "./dist/components/charts/correlation-matrix.d.ts",
+      "default": "./dist/components/charts/correlation-matrix.js"
+    },
+    "./correlations": {
+      "types": "./dist/lib/correlations.d.ts",
+      "default": "./dist/lib/correlations.js"
     },
     "./count-text": {
       "types": "./dist/lib/count-text.d.ts",
@@ -1128,6 +1140,10 @@
     "./magnetic": {
       "types": "./dist/components/effects/magnetic.d.ts",
       "default": "./dist/components/effects/magnetic.js"
+    },
+    "./marimekko-chart": {
+      "types": "./dist/components/charts/marimekko-chart.d.ts",
+      "default": "./dist/components/charts/marimekko-chart.js"
     },
     "./marquee": {
       "types": "./dist/components/effects/marquee.d.ts",
@@ -2592,6 +2608,10 @@
     "./variant-picker": {
       "types": "./dist/components/ui/variant-picker.d.ts",
       "default": "./dist/components/ui/variant-picker.js"
+    },
+    "./venn-diagram": {
+      "types": "./dist/components/charts/venn-diagram.d.ts",
+      "default": "./dist/components/charts/venn-diagram.js"
     },
     "./video-embed": {
       "types": "./dist/components/ui/video-embed.d.ts",
