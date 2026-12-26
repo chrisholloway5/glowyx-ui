@@ -11,7 +11,7 @@ import {
 } from "../../../apps/docs/src/content/markdown.ts";
 import { allPages, type SitePage } from "../../../apps/docs/src/content/pages.ts";
 import { SITE_SHARE } from "../../../apps/docs/src/content/share.ts";
-import { SITE_URL } from "../../../apps/docs/src/content/site.ts";
+import { INDEX_NOW_KEY, SITE_URL } from "../../../apps/docs/src/content/site.ts";
 import { sourceOf } from "../../../apps/docs/src/content/source-file.ts";
 import { hasTwin } from "../../../apps/docs/src/content/twins.ts";
 import { counts } from "../../../apps/docs/src/lists/counts.ts";
@@ -141,5 +141,6 @@ export const textFiles: AssetWriter = async (all, only) => {
   files.set("sitemap.xml", sitemap(pages, pieces));
   const robots = robotsTxt(SITE_URL);
   if (robots) files.set("robots.txt", robots);
+  files.set(`${INDEX_NOW_KEY}.txt`, INDEX_NOW_KEY);
   return files;
 };

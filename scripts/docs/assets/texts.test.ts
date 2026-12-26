@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { Item } from "../../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref } from "../../../apps/docs/src/content/kinds.ts";
 import { allPages } from "../../../apps/docs/src/content/pages.ts";
-import { SITE_URL } from "../../../apps/docs/src/content/site.ts";
+import { INDEX_NOW_KEY, SITE_URL } from "../../../apps/docs/src/content/site.ts";
 import { loadItems } from "../../items/load.ts";
 import { lastChanges } from "../last-changes.ts";
 import { robotsTxt, textFiles } from "./texts.ts";
@@ -58,6 +58,13 @@ describe("the texts of the site", () => {
   it("are those of the asked pieces alone in development", async () => {
     const some = await textFiles(items, new Set(["button"]));
     expect([...some.keys()]).toEqual(["docs/components/button/index.md", "glowyx-ui.jpg"]);
+  });
+});
+
+describe("the key for IndexNow", () => {
+  it("lies at the root, in a file that is named after it", () => {
+    expect(INDEX_NOW_KEY).toMatch(/^[a-f0-9]{32}$/);
+    expect(text(`${INDEX_NOW_KEY}.txt`)).toBe(INDEX_NOW_KEY);
   });
 });
 
