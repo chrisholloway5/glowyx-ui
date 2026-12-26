@@ -532,8 +532,12 @@ describe("MessageForm", () => {
     render(<Router onSend={onSend} onValuesChange={(values) => seen.push(values)} />);
     await userEvent.type(field(/Order number/), "77");
     await userEvent.type(field("Message"), "Hello");
-    await userEvent.selectOptions(screen.getByRole("combobox"), "Other");
+    const topic = screen.getByRole("combobox");
+    topic.focus();
+    await userEvent.selectOptions(topic, "Other");
     expect(screen.queryByRole("textbox", { name: /Order number/ })).toBeNull();
+    // It stands alone in its row now, and somebody is still in it.
+    expect(topic).toHaveFocus();
     expect(field("Message")).toHaveValue("Hello");
     await userEvent.selectOptions(screen.getByRole("combobox"), "Order");
     expect(field(/Order number/)).toHaveValue("77");
@@ -572,10 +576,12 @@ describe("MessageForm", () => {
         key="upload"
         onSend={onSend}
         controls={{ files: FileUpload }}
-        fields={["message", { name: "files", props: { maxFiles: 3 } }]}
+        fields={["message", "files"]}
       />,
     );
     expect(document.querySelector("[data-slot=file-upload]")).toBeVisible();
+    // As many as the browser's own field takes.
+    expect(document.querySelector("[data-slot=file-upload-picker]")).toHaveAttribute("multiple");
     await fill({ message: ines.message });
     await userEvent.click(button());
     expect(onSend.mock.calls[1]?.[0]).toEqual({ message: ines.message, files: [] });

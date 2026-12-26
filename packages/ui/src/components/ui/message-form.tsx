@@ -354,6 +354,8 @@ export interface MessageFormControlProps {
   required: boolean | undefined;
   size: FieldSize;
   placeholder?: string | undefined;
+  /** Only for `"files"`, whose value is a list. */
+  multiple?: true | undefined;
 }
 
 const known: Record<MessageFormFieldName, Omit<MessageFormField, "name">> = {
@@ -494,6 +496,7 @@ const MessageField = memo(function MessageField({
           required={required}
           size={size}
           {...(placeholder !== undefined && { placeholder })}
+          {...(kind === "files" && { multiple: true })}
           {...field.props}
         />
       );
@@ -548,8 +551,9 @@ const MessageField = memo(function MessageField({
             )}
           />
           {maxLength !== undefined && (
-            // It takes no room until it has something to say.
-            <CharacterCount max={maxLength} threshold={0.8} className="not-data-near:absolute" />
+            // It takes no room until it has something to say. In forced colours even text that can't be
+            // seen gets a ground of its own, so it is clipped too.
+            <CharacterCount max={maxLength} threshold={0.8} className="not-data-near:sr-only" />
           )}
         </>
       );
@@ -720,24 +724,22 @@ export const MessageFormFields = forwardRef<HTMLElement, MessageFormFieldsProps>
     return usePart(
       "div",
       "message-form-fields",
-      "min-w-0 [--message-form-gap:var(--glowyx-form-gap,--spacing(5))] empty:hidden",
+      // relative holds what only a screen reader reads, or it would escape a box that scrolls.
+      "relative min-w-0 [--message-form-gap:var(--glowyx-form-gap,--spacing(5))] empty:hidden",
       {
         ...props,
         children: wide ? (
-          // Two of them and the gap between are 28rem wide.
+          // Two of them with a gap for each are 28rem wide.
           <FormGrid
-            minField="13.5rem"
+            minField="13rem"
             className="[&>[data-slot=form-grid-cells]]:gap-y-(--message-form-gap)"
           >
-            {cells.map((cell, i) =>
-              wide.has(drawn[i]?.name ?? "") ? (
-                <FormGridItem key={cell.key} span="full">
-                  {cell}
-                </FormGridItem>
-              ) : (
-                cell
-              ),
-            )}
+            {cells.map((cell, i) => (
+              // Around every field, or one that gets a row to itself would lose the focus.
+              <FormGridItem key={cell.key} span={wide.has(drawn[i]?.name ?? "") ? "full" : 1}>
+                {cell}
+              </FormGridItem>
+            ))}
           </FormGrid>
         ) : (
           <div
