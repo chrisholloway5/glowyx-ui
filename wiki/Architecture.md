@@ -70,7 +70,7 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 - Each component also has a path of its own, such as `glowyx-ui/button`.
 - `glowyx-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
 - `glowyx-ui/theme.css` is for Tailwind CSS v4 apps. It holds the theme tokens and tells Tailwind to scan the package for class names.
-- `glowyx-ui/theme-only.css` holds the tokens without that.
+- `glowyx-ui/theme-only.css` holds the tokens without that. The package's command, `glowyx-ui sources`, writes the lines that tell Tailwind which files an app uses. It is plain JavaScript in `packages/ui/bin`.
 - More stylesheets come with it: the colour scales (`glowyx-ui/colors.css`), the themes (`glowyx-ui/themes/<name>.css`) and the tokens for design tools (`glowyx-ui/tokens.json`).
 
 ## Route 2: the copy registry

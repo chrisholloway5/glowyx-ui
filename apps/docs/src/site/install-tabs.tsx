@@ -4,12 +4,11 @@ import { copied } from "../content/copied.ts";
 import { withAllItNeeds } from "../content/copied-file.ts";
 import { type GuideSlug, guideHref } from "../content/guides.ts";
 import type { DrawnItem, HookItem } from "../content/item.ts";
-import { hasPage, isDrawn } from "../content/kinds.ts";
+import { hasPage } from "../content/kinds.ts";
 import { notOnNpm, onNpm } from "../content/on-npm.ts";
 import { readRepo, repoRoot } from "../content/repo.ts";
 import { REGISTRY_URL, sourceUrl } from "../content/site.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
-import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { codeFile } from "./code/code-file";
@@ -38,9 +37,9 @@ function importedOn(item: DrawnItem | HookItem) {
   const packages = new Set<string>();
   for (const code of [usageSnippet(item), ...sceneOf(item.id), ...item.examples.map(readExample)]) {
     for (const name of importedNames(code, "glowyx-ui")) pieces.add(pieceWith(name).id);
-    // "./api" is a file of the reader's own.
+    // "./api" is a file of the reader's own, and whoever imports from "next/navigation" has Next.js.
     for (const [, from = ""] of code.matchAll(/^import [^"]* from "([^"]+)";/gm))
-      if (from !== "glowyx-ui" && from !== "react" && !from.startsWith(".")) packages.add(from);
+      if (!/^(?:glowyx-ui|react|next)(?:\/|$)|^\./.test(from)) packages.add(from);
   }
   return { pieces: [...pieces], packages: [...packages] };
 }
@@ -57,11 +56,22 @@ function repoPath(target: string): string {
   return `packages/ui/src/${sources.get(stem) ?? target.replace(/\.tsx?$/, "")}${ending}`;
 }
 
-function ThemeNote() {
+/** `light` adds how to get no more CSS than an app needs, which a copied file does by itself. */
+function ThemeNote({ light = false }: { light?: boolean }) {
   return (
     <P>
       For the first piece in an app, add the theme too:{" "}
       <TextLink href="/docs/getting-started/">Getting started</TextLink> shows how.
+      {light ? (
+        <>
+          {" "}
+          With Tailwind, a command there keeps your stylesheet to{" "}
+          <GuideLink slug="getting-started" to="only-what-you-use">
+            only what you use
+          </GuideLink>
+          .
+        </>
+      ) : null}
     </P>
   );
 }
@@ -100,44 +110,6 @@ function CliNeeds() {
   );
 }
 
-/** For apps that would rather name what they use than have a class for everything in the package. */
-function LightWay({ item, others }: { item: DrawnItem; others: readonly string[] }) {
-  // Without their lines, the trigger of Tooltip's own example would be a button without styles.
-  const drawn = others.filter((id) => items.some((one) => one.id === id && isDrawn(one)));
-  const lineFor = (id: string) => sourceLine(filesByPiece[id] ?? []);
-  return (
-    <details className="group/light text-sm">
-      <summary className="cursor-pointer self-start rounded-sm py-1 text-muted-foreground underline decoration-border underline-offset-4 focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring">
-        For a smaller stylesheet
-      </summary>
-      <div className="flex flex-col gap-3 pt-2">
-        <p className="leading-6">
-          With <InlineCode>glowyx-ui/theme-only.css</InlineCode> in place of{" "}
-          <InlineCode>theme.css</InlineCode>, your stylesheet holds only the classes of the
-          components it names. The line for {item.title}:
-        </p>
-        <CodeBlock lang="css" code={lineFor(item.id)} />
-        {drawn.length > 0 ? (
-          <>
-            <p className="leading-6">
-              The code on this page also needs <ComponentLinks slugs={drawn} />:
-            </p>
-            <CodeBlock lang="css" code={drawn.map(lineFor).join("\n")} />
-          </>
-        ) : null}
-        <p className="leading-6">
-          The paths suit a stylesheet in a folder beside <InlineCode>node_modules</InlineCode>, such
-          as <InlineCode>src</InlineCode> or <InlineCode>app</InlineCode>.{" "}
-          <GuideLink slug="getting-started" to="only-what-you-use">
-            Getting started
-          </GuideLink>{" "}
-          shows the whole stylesheet.
-        </p>
-      </div>
-    </details>
-  );
-}
-
 /** Package / CLI / Manual install instructions for one piece that is a file of its own. */
 export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
   const copying = withAllItNeeds([item.id], readItem);
@@ -172,8 +144,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                 choice
               />
               <CodeBlock lang="tsx" code={statement} />
-              {item.kind === "hook" ? null : <ThemeNote />}
-              {item.kind === "hook" ? null : <LightWay item={item} others={others} />}
+              {item.kind === "hook" ? null : <ThemeNote light />}
             </div>
           ),
         },
