@@ -281,7 +281,8 @@ export const CorrelationMatrix = forwardRef<HTMLElement, CorrelationMatrixProps>
       cellSizes[size],
       written ? roomFor((digits > 0 ? 3 : 2) + digits + (mayBeChance ? 1 : 0)) : 0,
     );
-    const cells = round(n * (cell + 0.125));
+    // With the gaps between them, and the room around the matrix for the outline of a cell.
+    const cells = round(n * (cell + 0.125) + 0.25);
 
     return (
       <ChartFigure
