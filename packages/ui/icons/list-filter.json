@@ -1,0 +1,15 @@
+{
+  "id": "list-filter",
+  "title": "List with funnel",
+  "category": "text",
+  "tags": [
+    "filter list",
+    "sort list",
+    "narrow list",
+    "list criteria",
+    "filter items",
+    "sort items"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-filter" }]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "list",
+  "title": "List",
+  "category": "text",
+  "names": ["list", "items"],
+  "mirror": true,
+  "shapes": [{ "part": "list" }],
+  "badges": ["check", "alert", "pencil", "minus", "filter", "search", "sparkle", "clock", "sync"]
+}
