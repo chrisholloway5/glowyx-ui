@@ -43,7 +43,7 @@ const schedule: PropDocs<PaymentScheduleOwnProps> = {
     type: '"auto" | "horizontal" | "vertical"',
     default: '"auto"',
     description:
-      "Payments beside each other or below each other. auto puts up to six beside each other where there is room.",
+      "Payments beside each other or below each other. auto puts up to six beside each other where there is room; horizontal does it with any number and in any room.",
   },
   variant: {
     type: '"line" | "table"',
@@ -54,7 +54,7 @@ const schedule: PropDocs<PaymentScheduleOwnProps> = {
   now: {
     type: "string | number | Date",
     description:
-      "The time on the server. Without it, what depends on today comes once the page is hydrated.",
+      "The time on the server. Without it, what depends on today comes once the page is hydrated, into a place that is kept free for it.",
   },
   timeZone: {
     type: "string",
@@ -158,6 +158,10 @@ export default {
       inherits: renderNote("div"),
     },
   ],
+  size: {
+    limit: 4000,
+    why: "It holds the schedule as a line and as a table, and the teaser with its popover.",
+  },
   variants: {
     axes: {
       orientation: ["horizontal", "vertical"],
