@@ -776,6 +776,11 @@ function useLibrary(
     find,
     filesOf,
     missing,
+    /** For a window that opens anew. */
+    begin() {
+      setOnly(null);
+      uploading.forgetRefused();
+    },
   };
 }
 
@@ -1799,13 +1804,16 @@ export function MediaPicker<Multiple extends boolean = false>(props: MediaPicker
   const actions: DialogProps["actionsRef"] = useRef(null);
 
   const [draft, setDraft] = useState(ids);
+  const library = useLibrary(options, draft, isOpen, setDraft);
   const [wasOpen, setWasOpen] = useState(isOpen);
   if (wasOpen !== isOpen) {
     setWasOpen(isOpen);
     // Each time it starts from what is in use, whatever was left behind the last time.
-    if (isOpen) setDraft(ids);
+    if (isOpen) {
+      setDraft(ids);
+      library.begin();
+    }
   }
-  const library = useLibrary(options, draft, isOpen, setDraft);
 
   const commit = (next: readonly string[]) => {
     const isSame = next.length === ids.length && next.every((id, index) => id === ids[index]);

@@ -151,6 +151,23 @@ describe("MediaPicker", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
+  it("begins with all files each time, and not with those that were chosen before", async () => {
+    render(<Picker multiple defaultValue={["a"]} />);
+    await open();
+    await userEvent.click(option(/^dish/));
+    await press("Show chosen");
+    expect(names()).toEqual(["harbour.jpg", "dish.jpg"]);
+    await press("Cancel");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await open();
+    expect(screen.getByRole("button", { name: "Show chosen" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(names()).toHaveLength(5);
+    expect(chosen()).toEqual(["a"]);
+  });
+
   it("speaks another language", async () => {
     render(
       <Picker
