@@ -16,7 +16,11 @@ function Scene() {
         </div>
       </StickyBar>
     ) : (
-      <StickyBar data-testid="first" hideOnScroll={scene === "hide" || scene === "both"}>
+      <StickyBar
+        data-testid="first"
+        hideOnScroll={scene === "hide" || scene === "both"}
+        stuckOnly={scene === "only"}
+      >
         <div style={{ height: scene === "tall" ? 400 : 60 }}>
           <button type="button">In the bar</button>
         </div>
@@ -25,7 +29,7 @@ function Scene() {
   return (
     <>
       <div style={{ height: 100 }}>
-        {["two", "hide", "both", "tall"].map((name) => (
+        {["two", "hide", "both", "tall", "only"].map((name) => (
           <button key={name} type="button" onClick={() => setScene(name)}>
             {name}
           </button>

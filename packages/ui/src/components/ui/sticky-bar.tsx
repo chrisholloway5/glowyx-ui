@@ -340,8 +340,13 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
         ? cn(
             at.inPlace,
             "transition-[opacity,visibility,translate] duration-150 motion-reduce:transition-none",
-            // Hidden, it is out of the Tab order too.
-            stuck ? "visible opacity-100" : cn("invisible opacity-0", at.hidden),
+            // Hidden, it is out of the Tab order too. With the focus in it, it waits: that would be nowhere.
+            stuck
+              ? "visible opacity-100"
+              : cn(
+                  "invisible opacity-0 has-focus-visible:visible has-focus-visible:translate-y-0 has-focus-visible:opacity-100",
+                  at.hidden,
+                ),
           )
         : cn(sticks, holds && (away ? at.away : at.held)),
       variants[variant],
