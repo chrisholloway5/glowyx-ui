@@ -87,6 +87,18 @@ describe("BlogTopic", () => {
     expect(within(nav).getAllByRole("link")[0]?.getAttribute("href")).toBe(home);
   });
 
+  it("stays among its pages, whatever number an address holds", () => {
+    const first = render(<BlogTopic pageSize={3} />).container.textContent;
+    for (const page of [0, -2, Number.NaN, 0.5]) {
+      cleanup();
+      expect(render(<BlogTopic page={page} pageSize={3} />).container.textContent).toBe(first);
+    }
+    cleanup();
+    render(<BlogTopic page={99} pageSize={3} />);
+    expect(screen.getByText("Page 2 of 2", { selector: "p" })).toBeTruthy();
+    expect(titles()).toEqual(["She has a name. Don't paint over it"]);
+  });
+
   it("leads to the other pages with addresses of your own", () => {
     render(<BlogTopic pageSize={3} pageHref="/topics/boats/{page}" />);
     const nav = screen.getByRole("navigation", { name: labels.pages });

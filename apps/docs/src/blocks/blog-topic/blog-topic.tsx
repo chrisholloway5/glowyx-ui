@@ -54,7 +54,10 @@ export interface BlogTopicProps extends Omit<SectionProps, "title" | "children">
   picks?: readonly { id: string; why: string }[];
   parts?: readonly TopicPart[];
   near?: readonly Topic[];
-  /** Which page of the list by date it is. Only the first has the introduction, the picks and the parts. */
+  /**
+   * Which page of the list by date it is. Only the first has the introduction, the picks and the parts.
+   * One beyond the last shows the last.
+   */
   page?: number;
   /** How many of the list by date stand on a page. */
   pageSize?: number;
@@ -82,7 +85,7 @@ export function BlogTopic({
   picks = ourPicks,
   parts = ourParts,
   near = ourNear,
-  page = 1,
+  page: askedPage = 1,
   pageSize = 20,
   home = ourHome,
   pageHref = ourPageHref,
@@ -118,8 +121,10 @@ export function BlogTopic({
         .filter((part) => part.pieces.length > 0);
   const rest = [...free.values()];
   const pages = Math.max(1, Math.ceil(rest.length / pageSize));
-  const isFirst = page <= 1;
-  const shown = rest.slice((Math.max(1, page) - 1) * pageSize).slice(0, pageSize);
+  // It mostly comes out of an address, where anything may stand.
+  const page = Math.min(pages, Math.max(1, Math.trunc(askedPage) || 1));
+  const isFirst = page === 1;
+  const shown = rest.slice((page - 1) * pageSize).slice(0, pageSize);
   const oldest = sorted.at(-1);
   /** Whether something stands above the list by date. */
   const hasOrder = isFirst && begin.length + chapters.length > 0;

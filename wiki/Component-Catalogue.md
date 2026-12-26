@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (60) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (53) ·
+[Website sections](#website-sections) (59) ·
 [App sections](#app-sections) (9) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -762,8 +762,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Article Opening](https://glowyx-ui.com/docs/blocks/article-header/) | Topic, title, summary, byline and picture: the top of an article in four layouts. |
 | [Article: Ending](https://glowyx-ui.com/docs/blocks/article-end/) | Topics, sharing, a short "Was this useful?" and the way to the piece before and after. |
+| [Article: Read Next](https://glowyx-ui.com/docs/blocks/article-related/) | What to read after an article, chosen by subject and series, with the reason beside it. |
+| [Author: Page](https://glowyx-ui.com/docs/blocks/blog-author/) | One writer with a picture, a few words, what they are on, and everything they wrote. |
 | [Bento: Picture Mosaic](https://glowyx-ui.com/docs/blocks/bento-gallery/) | Pictures of mixed sizes with short captions, for places, projects and events. |
+| [Blog: By Year](https://glowyx-ui.com/docs/blocks/blog-archive/) | Every piece you ever published in one line each, by year and month, with a search. |
 | [Blog: Titles and Dates](https://glowyx-ui.com/docs/blocks/blog-list/) | Articles as plain lines with date, title and a sentence, without any pictures. |
+| [Blog: Topic Page](https://glowyx-ui.com/docs/blocks/blog-topic/) | Everything on one subject: what it is about, where to begin, its parts, then the rest. |
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Call to Action: Over Light](https://glowyx-ui.com/docs/blocks/cta-light/) | A dark panel with moving light behind one large sentence, for the end of a showy page. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
@@ -797,6 +801,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Portfolio Hero](https://glowyx-ui.com/docs/blocks/hero-portfolio/) | Somebody's own page: who, what, free from when, and the newest work in a row. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
 | [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
+| [Publication Footer](https://glowyx-ui.com/docs/blocks/site-footer-publication/) | The newest pieces first, then the letter, the subjects and who answers for it all. |
+| [Publication Header](https://glowyx-ui.com/docs/blocks/site-header-publication/) | The name large at first, then the sections, and a slim bar once the name has gone. |
 | [Questions in One Column](https://glowyx-ui.com/docs/blocks/questions-accordion/) | Six to ten common questions in a centred column, each opening to its answer. |
 | [Questions with a Person](https://glowyx-ui.com/docs/blocks/questions-split/) | Questions at one side, and at the other the title and somebody to ask, who stays in view. |
 | [Simple Footer](https://glowyx-ui.com/docs/blocks/site-footer-simple/) | One line: whose site it is, the few links the law wants, and where else to look. |

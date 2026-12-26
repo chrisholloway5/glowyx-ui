@@ -14,12 +14,24 @@ export const blocks = {
     import("../blocks/article-header/article-header.tsx").then((file) => ({
       default: file.ArticleHeader,
     })),
+  "article-related": () =>
+    import("../blocks/article-related/article-related.tsx").then((file) => ({
+      default: file.ArticleRelated,
+    })),
   "bento-gallery": () =>
     import("../blocks/bento-gallery/bento-gallery.tsx").then((file) => ({
       default: file.BentoGallery,
     })),
+  "blog-archive": () =>
+    import("../blocks/blog-archive/blog-archive.tsx").then((file) => ({
+      default: file.BlogArchive,
+    })),
+  "blog-author": () =>
+    import("../blocks/blog-author/blog-author.tsx").then((file) => ({ default: file.BlogAuthor })),
   "blog-list": () =>
     import("../blocks/blog-list/blog-list.tsx").then((file) => ({ default: file.BlogList })),
+  "blog-topic": () =>
+    import("../blocks/blog-topic/blog-topic.tsx").then((file) => ({ default: file.BlogTopic })),
   "category-tiles": () =>
     import("../blocks/category-tiles/category-tiles.tsx").then((file) => ({
       default: file.CategoryTiles,
@@ -192,6 +204,10 @@ export const blocks = {
     import("../blocks/site-footer-newsletter/site-footer-newsletter.tsx").then((file) => ({
       default: file.SiteFooterNewsletter,
     })),
+  "site-footer-publication": () =>
+    import("../blocks/site-footer-publication/site-footer-publication.tsx").then((file) => ({
+      default: file.SiteFooterPublication,
+    })),
   "site-footer-simple": () =>
     import("../blocks/site-footer-simple/site-footer-simple.tsx").then((file) => ({
       default: file.SiteFooterSimple,
@@ -211,6 +227,10 @@ export const blocks = {
   "site-header-one-page": () =>
     import("../blocks/site-header-one-page/site-header-one-page.tsx").then((file) => ({
       default: file.SiteHeaderOnePage,
+    })),
+  "site-header-publication": () =>
+    import("../blocks/site-header-publication/site-header-publication.tsx").then((file) => ({
+      default: file.SiteHeaderPublication,
     })),
   "site-header-simple": () =>
     import("../blocks/site-header-simple/site-header-simple.tsx").then((file) => ({

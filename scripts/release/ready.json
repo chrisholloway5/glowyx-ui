@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 725,
+    "components": 731,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -307,6 +307,8 @@
       "site-header-one-page": "One-page Header | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
+      "site-footer-publication": "Publication Footer | The newest pieces first, then the letter, the subjects and who answers for it all.",
+      "site-header-publication": "Publication Header | The name large at first, then the sections, and a slim bar once the name has gone.",
       "site-footer-simple": "Simple Footer | One line: whose site it is, the few links the law wants, and where else to look.",
       "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
@@ -351,7 +353,11 @@
     "sections-writing": {
       "article-header": "Article Opening | Topic, title, summary, byline and picture: the top of an article in four layouts.",
       "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
+      "article-related": "Article: Read Next | What to read after an article, chosen by subject and series, with the reason beside it.",
+      "blog-author": "Author: Page | One writer with a picture, a few words, what they are on, and everything they wrote.",
+      "blog-archive": "Blog: By Year | Every piece you ever published in one line each, by year and month, with a search.",
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
+      "blog-topic": "Blog: Topic Page | Everything on one subject: what it is about, where to begin, its parts, then the rest.",
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
     },
     "sections-pages": {

@@ -64,6 +64,7 @@ import articleDataItem from "../content/items/article-data.ts";
 import articleEndItem from "../content/items/article-end.ts";
 import articleHeaderItem from "../content/items/article-header.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
+import articleRelatedItem from "../content/items/article-related.ts";
 import artifactItem from "../content/items/artifact.ts";
 import askSelectionItem from "../content/items/ask-selection.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
@@ -113,7 +114,10 @@ import bentoGalleryItem from "../content/items/bento-gallery.ts";
 import bentoGridItem from "../content/items/bento-grid.ts";
 import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
+import blogArchiveItem from "../content/items/blog-archive.ts";
+import blogAuthorItem from "../content/items/blog-author.ts";
 import blogListItem from "../content/items/blog-list.ts";
+import blogTopicItem from "../content/items/blog-topic.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
 import bottomNavItem from "../content/items/bottom-nav.ts";
@@ -1542,11 +1546,13 @@ import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import siteFooterDirectoryItem from "../content/items/site-footer-directory.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
 import siteFooterNewsletterItem from "../content/items/site-footer-newsletter.ts";
+import siteFooterPublicationItem from "../content/items/site-footer-publication.ts";
 import siteFooterSimpleItem from "../content/items/site-footer-simple.ts";
 import siteHeaderFloatingItem from "../content/items/site-header-floating.ts";
 import siteHeaderFocusItem from "../content/items/site-header-focus.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import siteHeaderOnePageItem from "../content/items/site-header-one-page.ts";
+import siteHeaderPublicationItem from "../content/items/site-header-publication.ts";
 import siteHeaderSimpleItem from "../content/items/site-header-simple.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import sizeGuideItem from "../content/items/size-guide.ts";
@@ -2564,8 +2570,12 @@ export const items = listOf(
   softwareSiteItem,
   articleHeaderItem,
   articleEndItem,
+  articleRelatedItem,
+  blogAuthorItem,
   bentoGalleryItem,
+  blogArchiveItem,
   blogListItem,
+  blogTopicItem,
   ctaBarItem,
   ctaLightItem,
   ctaCenteredItem,
@@ -2599,6 +2609,8 @@ export const items = listOf(
   heroPortfolioItem,
   pricingCardsItem,
   pricingTableItem,
+  siteFooterPublicationItem,
+  siteHeaderPublicationItem,
   questionsAccordionItem,
   questionsSplitItem,
   siteFooterSimpleItem,

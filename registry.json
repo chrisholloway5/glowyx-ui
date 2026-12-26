@@ -7654,6 +7654,46 @@
       ]
     },
     {
+      "name": "article-related",
+      "type": "registry:block",
+      "title": "Article: Read Next",
+      "description": "What to read after an article, chosen by subject and series, with the reason beside it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/article-related/article-related.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-related/article-related-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-author",
+      "type": "registry:block",
+      "title": "Author: Page",
+      "description": "One writer with a picture, a few words, what they are on, and everything they wrote.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/blog-author/blog-author.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-author/blog-author-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-author/blog-author-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-author/blog-author-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bento-gallery",
       "type": "registry:block",
       "title": "Bento: Picture Mosaic",
@@ -7678,6 +7718,26 @@
       ]
     },
     {
+      "name": "blog-archive",
+      "type": "registry:block",
+      "title": "Blog: By Year",
+      "description": "Every piece you ever published in one line each, by year and month, with a search.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/blog-archive/blog-archive.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-archive/blog-archive-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-archive/blog-archive-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-list",
       "type": "registry:block",
       "title": "Blog: Titles and Dates",
@@ -7689,6 +7749,26 @@
         },
         {
           "path": "apps/docs/src/blocks/blog-list/blog-list-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-topic",
+      "type": "registry:block",
+      "title": "Blog: Topic Page",
+      "description": "Everything on one subject: what it is about, where to begin, its parts, then the rest.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/blog-topic/blog-topic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-topic/blog-topic-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-topic/blog-topic-pages.tsx",
           "type": "registry:component"
         }
       ]
@@ -8261,6 +8341,46 @@
         },
         {
           "path": "apps/docs/src/blocks/pricing-table/pricing-table-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-publication",
+      "type": "registry:block",
+      "title": "Publication Footer",
+      "description": "The newest pieces first, then the letter, the subjects and who answers for it all.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-publication/site-footer-publication.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-publication/site-footer-publication-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-publication/site-footer-publication-letter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-publication",
+      "type": "registry:block",
+      "title": "Publication Header",
+      "description": "The name large at first, then the sections, and a slim bar once the name has gone.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-publication/site-header-publication.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-publication/site-header-publication-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-publication/site-header-publication-data.tsx",
           "type": "registry:component"
         }
       ]
