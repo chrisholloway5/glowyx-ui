@@ -89,7 +89,11 @@ export default {
     },
   ],
   props: [
-    { component: "GoodsShelf", rows: props, inherits: renderNote("ul") },
+    {
+      component: "GoodsShelf",
+      rows: props,
+      inherits: { ...renderNote("div"), text: "Also takes any ul attribute. More on render in" },
+    },
     { component: "GoodsShelfGood", rows: goodProps, inherits: partsNote },
     { component: "GoodsShelfName", rows: nameProps },
   ],
