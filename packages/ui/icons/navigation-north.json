@@ -1,0 +1,10 @@
+{
+  "id": "navigation-north",
+  "title": "Navigation north",
+  "category": "maps",
+  "tags": ["orientation", "up", "map", "arrow"],
+  "shapes": [
+    { "role": "line", "points": [[6.75, 8.25], [12, 3], [17.25, 8.25]] },
+    { "role": "line", "letters": ["N", 12, 12.75, 7.5] }
+  ]
+}

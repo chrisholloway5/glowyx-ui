@@ -1,0 +1,12 @@
+{
+  "id": "navigation-straight",
+  "title": "Navigation straight",
+  "category": "maps",
+  "tags": ["drive", "continue", "ahead", "street"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 3.75, 3.75, 20.25] },
+    { "role": "line", "line": [20.25, 3.75, 20.25, 20.25] },
+    { "role": "line", "line": [12, 20.25, 12, 3.75] },
+    { "role": "line", "points": [[8.25, 7.5], [12, 3.75], [15.75, 7.5]] }
+  ]
+}
