@@ -772,6 +772,7 @@ import slashToggleIconsItem from "../content/items/slash-toggle-icons.ts";
 import sliderItem from "../content/items/slider.ts";
 import sliderMathItem from "../content/items/slider-math.ts";
 import sliderScaleItem from "../content/items/slider-scale.ts";
+import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
@@ -865,6 +866,7 @@ import traceTreeItem from "../content/items/trace-tree.ts";
 import transcriptItem from "../content/items/transcript.ts";
 import transferCodeItem from "../content/items/transfer-code.ts";
 import transferDetailsItem from "../content/items/transfer-details.ts";
+import transferListItem from "../content/items/transfer-list.ts";
 import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
@@ -874,6 +876,8 @@ import typeClassesItem from "../content/items/type-classes.ts";
 import typeScaleItem from "../content/items/type-scale.ts";
 import typewriterItem from "../content/items/typewriter.ts";
 import undoToastItem from "../content/items/undo-toast.ts";
+import unitDataItem from "../content/items/unit-data.ts";
+import unitInputItem from "../content/items/unit-input.ts";
 import unwrapElementItem from "../content/items/unwrap-element.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
@@ -1112,6 +1116,8 @@ export const items = listOf(
   textareaItem,
   toggleItem,
   toggleGroupItem,
+  transferListItem,
+  unitInputItem,
   calendarItem,
   calendarPartsItem,
   dateFieldItem,
@@ -2000,6 +2006,7 @@ export const items = listOf(
   sitePageItem,
   skipLinkTargetItem,
   sliderMathItem,
+  slugifyItem,
   smallMultiplesDataItem,
   sphereItem,
   springItem,
@@ -2043,6 +2050,7 @@ export const items = listOf(
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
+  unitDataItem,
   unwrapElementItem,
   useHeatmapPlaceItem,
   useAttachItem,

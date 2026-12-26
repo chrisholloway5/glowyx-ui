@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const openPage = fixture("../items/transfer-list.fixture");
+const { open } = itemPage("transfer-list");
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();
@@ -12,7 +12,7 @@ const boxOf = async (locator: Locator) => {
 test("the lists stand beside each other, and below each other in a narrow place", async ({
   page,
 }) => {
-  await openPage(page);
+  await open(page, "Lists");
   const wide = page.getByRole("group", { name: "Letters" });
   const start = await boxOf(wide.locator('[data-side="start"]'));
   const end = await boxOf(wide.locator('[data-side="end"]'));
@@ -36,8 +36,16 @@ test("the lists stand beside each other, and below each other in a narrow place"
   expect(await turnOf(wide)).toBe("0deg");
 });
 
+test("the search stays in its panel, however narrow", async ({ page }) => {
+  await open(page, "Lists");
+  const tiny = page.getByRole("group", { name: "Tiny" });
+  const panel = await boxOf(tiny.locator('[data-side="start"]'));
+  const search = await boxOf(tiny.locator('[data-slot="listbox-search"]').first());
+  expect(search.x + search.width).toBeLessThanOrEqual(panel.x + panel.width);
+});
+
 test("what has moved scrolls into sight in its list, and the page stays", async ({ page }) => {
-  await openPage(page);
+  await open(page, "Lists");
   const list = page.getByRole("group", { name: "Narrow" });
   const available = list.getByRole("listbox", { name: "Available" });
   const chosen = list.getByRole("listbox", { name: "Chosen" });
@@ -62,7 +70,7 @@ test("what has moved scrolls into sight in its list, and the page stays", async 
 });
 
 test("the keyboard alone ticks, moves and searches", async ({ page }) => {
-  await openPage(page);
+  await open(page, "Lists");
   const list = page.getByRole("group", { name: "Letters" });
   await list.getByRole("combobox", { name: "Search Available" }).focus();
   await page.keyboard.type("letter q");
@@ -86,7 +94,7 @@ test("the keyboard alone ticks, moves and searches", async ({ page }) => {
 });
 
 test("2,000 entries tick and move at once", async ({ page }) => {
-  await openPage(page);
+  await open(page, "Lists");
   const list = page.getByRole("group", { name: "Many" });
   await list.getByRole("checkbox", { name: "Tick all in Available" }).click();
   await list.getByRole("button", { name: "Move 2000 to Chosen" }).click();

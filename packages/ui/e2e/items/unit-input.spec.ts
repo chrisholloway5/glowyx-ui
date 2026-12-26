@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const openPage = fixture("../items/unit-input.fixture");
+const { open } = itemPage("unit-input");
 
 test("a typed unit is taken when the field is left, and Enter sends it", async ({ page }) => {
-  await openPage(page);
+  await open(page, "Parcel");
   const height = page.getByRole("spinbutton", { name: "Height" });
   await height.click();
   await page.keyboard.type("180cm");
@@ -18,7 +18,7 @@ test("a typed unit is taken when the field is left, and Enter sends it", async (
 });
 
 test("another unit converts the amount, and nothing moves", async ({ page }) => {
-  await openPage(page);
+  await open(page, "Parcel");
   const weight = page.getByRole("spinbutton", { name: "Weight" });
   const unit = page.getByRole("combobox", { name: "Unit" }).last();
   const before = [await weight.boundingBox(), await unit.boundingBox()];
@@ -39,7 +39,7 @@ test("another unit converts the amount, and nothing moves", async ({ page }) => 
 test("the browser holds back what is over the most, and the field gets the focus", async ({
   page,
 }) => {
-  await openPage(page);
+  await open(page, "Parcel");
   const weight = page.getByRole("spinbutton", { name: "Weight" });
   await weight.fill("40");
   await page.getByRole("button", { name: "Send" }).click();

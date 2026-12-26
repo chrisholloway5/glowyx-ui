@@ -1,8 +1,7 @@
 import { UnitInput, unitSets } from "glowyx-ui";
 import { useState } from "react";
-import { createRoot } from "react-dom/client";
 
-function App() {
+export function Parcel() {
   const [sent, setSent] = useState("");
   return (
     <form
@@ -31,6 +30,3 @@ function App() {
     </form>
   );
 }
-
-const root = document.getElementById("root");
-if (root) createRoot(root).render(<App />);

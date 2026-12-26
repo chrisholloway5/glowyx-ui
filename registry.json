@@ -821,6 +821,30 @@
       ]
     },
     {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "Transfer List",
+      "description": "Moves entries between two lists: what is there and what is chosen.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "unit-input",
+      "type": "registry:ui",
+      "title": "Unit Input",
+      "description": "A number with its unit: weight, length, storage or time, converted when asked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/unit-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
@@ -12093,6 +12117,18 @@
       ]
     },
     {
+      "name": "slugify",
+      "type": "registry:lib",
+      "title": "Slugify",
+      "description": "Makes a readable web address part from a title, in any language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/slugify.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "small-multiples-data",
       "type": "registry:lib",
       "title": "Small Multiples Data",
@@ -12604,6 +12640,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/type-scale.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "unit-data",
+      "type": "registry:lib",
+      "title": "Unit Data",
+      "description": "Units of mass, length, volume, storage, time and heat, and how to convert them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/unit-data.ts",
           "type": "registry:lib"
         }
       ]

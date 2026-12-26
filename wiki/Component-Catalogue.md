@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->427 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->429 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (68) ·
+[Forms and inputs](#forms-and-inputs) (70) ·
 [Dates and times](#dates-and-times) (21) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (24) ·
@@ -107,6 +107,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Textarea](https://glowyx-ui.com/docs/components/textarea/) | A multi-line text field that can grow with its content. |
 | [Toggle](https://glowyx-ui.com/docs/components/toggle/) | A button that stays pressed until it is pressed again. |
 | [Toggle Group](https://glowyx-ui.com/docs/components/toggle-group/) | A row of toggles where one or several can be pressed. |
+| [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/) | Moves entries between two lists: what is there and what is chosen. |
+| [Unit Input](https://glowyx-ui.com/docs/components/unit-input/) | A number with its unit: weight, length, storage or time, converted when asked. |
 
 ## Dates and times
 

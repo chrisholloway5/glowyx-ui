@@ -1,5 +1,4 @@
 import { TransferList } from "glowyx-ui";
-import { createRoot } from "react-dom/client";
 
 const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => ({
   value: letter.toLowerCase(),
@@ -7,7 +6,7 @@ const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => ({
 }));
 const many = Array.from({ length: 2000 }, (_, i) => ({ value: `${i + 1}`, label: `Row ${i + 1}` }));
 
-function App() {
+export function Lists() {
   return (
     <div style={{ display: "grid", gap: 24 }}>
       <div style={{ width: 640 }}>
@@ -16,6 +15,9 @@ function App() {
       <div style={{ width: 300 }}>
         <TransferList aria-label="Narrow" items={letters} height={120} />
       </div>
+      <div style={{ width: 200 }}>
+        <TransferList aria-label="Tiny" items={letters} height={120} searchable />
+      </div>
       <div style={{ width: 640 }}>
         <TransferList aria-label="Many" items={many} />
       </div>
@@ -23,6 +25,3 @@ function App() {
     </div>
   );
 }
-
-const root = document.getElementById("root");
-if (root) createRoot(root).render(<App />);

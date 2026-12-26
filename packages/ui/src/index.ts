@@ -4499,6 +4499,20 @@ export {
   type TransferRow,
   type TransferStatus,
 } from "./components/ui/transfer-details.js";
+export {
+  TransferList,
+  TransferListActions,
+  type TransferListActionsProps,
+  type TransferListChangeDetails,
+  type TransferListItem,
+  type TransferListLabels,
+  type TransferListOwnProps,
+  TransferListPanel,
+  type TransferListPanelOwnProps,
+  type TransferListPanelProps,
+  type TransferListProps,
+  type TransferListSide,
+} from "./components/ui/transfer-list.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
   toastUndo,
@@ -4512,6 +4526,14 @@ export {
   type UseUndoableReturn,
   useUndoable,
 } from "./components/ui/undo-toast.js";
+export {
+  UnitInput,
+  type UnitInputChangeDetails,
+  type UnitInputLabels,
+  type UnitInputOwnProps,
+  type UnitInputProps,
+  type UnitInputValue,
+} from "./components/ui/unit-input.js";
 export {
   VariantMatrix,
   type VariantMatrixChange,
@@ -5793,6 +5815,7 @@ export type {
   SequenceStep,
 } from "./lib/sequence-diagram-rows.js";
 export type { SliderScale } from "./lib/slider-math.js";
+export { type SlugifyOptions, slugify } from "./lib/slugify.js";
 export {
   iconSizes,
   iconWeights,
@@ -5926,6 +5949,14 @@ export {
   typeScaleCss,
   typeScales,
 } from "./lib/type-scale.js";
+export {
+  convertUnit,
+  formatUnit,
+  type UnitDefinition,
+  type UnitPlurals,
+  unitLabel,
+  unitSets,
+} from "./lib/unit-data.js";
 export {
   type ChosenOptions,
   findVariant,

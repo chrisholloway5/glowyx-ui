@@ -1777,6 +1777,10 @@
       "types": "./dist/components/ui/slider-scale.d.ts",
       "default": "./dist/components/ui/slider-scale.js"
     },
+    "./slugify": {
+      "types": "./dist/lib/slugify.d.ts",
+      "default": "./dist/lib/slugify.js"
+    },
     "./small-multiples": {
       "types": "./dist/components/charts/small-multiples.d.ts",
       "default": "./dist/components/charts/small-multiples.js"
@@ -2077,6 +2081,10 @@
       "types": "./dist/components/ui/transfer-details.d.ts",
       "default": "./dist/components/ui/transfer-details.js"
     },
+    "./transfer-list": {
+      "types": "./dist/components/ui/transfer-list.d.ts",
+      "default": "./dist/components/ui/transfer-list.js"
+    },
     "./transfer-progress-icon": {
       "types": "./dist/components/icons/transfer-progress-icon.d.ts",
       "default": "./dist/components/icons/transfer-progress-icon.js"
@@ -2104,6 +2112,14 @@
     "./undo-toast": {
       "types": "./dist/components/ui/undo-toast.d.ts",
       "default": "./dist/components/ui/undo-toast.js"
+    },
+    "./unit-data": {
+      "types": "./dist/lib/unit-data.d.ts",
+      "default": "./dist/lib/unit-data.js"
+    },
+    "./unit-input": {
+      "types": "./dist/components/ui/unit-input.d.ts",
+      "default": "./dist/components/ui/unit-input.js"
     },
     "./use-address-state": {
       "types": "./dist/hooks/use-address-state.d.ts",
