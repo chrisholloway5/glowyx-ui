@@ -69,6 +69,8 @@ export interface KnownFace {
   status: "loading" | "ready" | "error";
   /** The font's name on this page. */
   name: string;
+  /** Whether there was a source to ask. */
+  hadSource: boolean;
   done: Promise<string>;
 }
 
@@ -233,12 +235,21 @@ async function fetchFace({ request, range }: Face, source: WebFontSource): Promi
     throw new Error(`Glowyx UI: the stylesheet ${address} has no font ${quoted(family)}.`);
 }
 
-/** Begins to load a file, unless somebody has. What failed stays so until it is asked for with `again`. */
+/**
+ * Begins to load a file, unless somebody has. What failed stays so until it is asked for with `again`, or
+ * with a source when there was none.
+ */
 export function begin(face: Face, source: WebFontSource | undefined, again: boolean): KnownFace {
   const before = look(face);
-  if (before && !(again && before.status === "error")) return before;
+  const canTry = again || (source && !before?.hadSource);
+  if (before && !(canTry && before.status === "error")) return before;
   const { request } = face;
-  const now: KnownFace = { status: "loading", name: request.family, done: Promise.resolve("") };
+  const now: KnownFace = {
+    status: "loading",
+    name: request.family,
+    hadSource: Boolean(source),
+    done: Promise.resolve(""),
+  };
   const settle = (status: KnownFace["status"]) => {
     now.status = status;
     for (const listener of [...listeners]) listener();

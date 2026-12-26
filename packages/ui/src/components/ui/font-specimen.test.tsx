@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -146,6 +146,18 @@ describe("FontGlyphs", () => {
     expect(onValueChange).toHaveBeenLastCalledWith("f");
   });
 
+  it("begins again with the first letter of another font, unless one was chosen", async () => {
+    const code = () => document.querySelector("[data-slot=font-glyphs-code]")?.textContent;
+    const greek: WebFont = { ...bookish, scripts: ["Greek"] };
+    const { rerender } = render(<FontGlyphs font={{ ...bookish, scripts: ["Latin"] }} />);
+    expect(code()).toBe("U+0041");
+    rerender(<FontGlyphs font={greek} />);
+    expect(code()).toBe("U+0391");
+    await userEvent.click(screen.getByRole("gridcell", { name: /^Ω, / }));
+    rerender(<FontGlyphs font={bookish} />);
+    expect(code()).toBe("U+03A9");
+  });
+
   it("leaves the large letter to its owner", async () => {
     render(<FontGlyphs fontFamily="Georgia" sets={["ab"]} value="a" />);
     await userEvent.click(screen.getByRole("gridcell", { name: /^b,/ }));
@@ -169,6 +181,9 @@ describe("FontGlyphs", () => {
     expect(cell).toHaveAttribute("data-missing");
     expect(cell.style.fontFamily).toBe("");
     expect(screen.getByText("Not in this font")).toBeInTheDocument();
+    // Nor is a letter from outside the table passed off as the font's.
+    render(<FontGlyphs fontFamily="Georgia, sans" sets={["b"]} defaultValue="ő" />);
+    await waitFor(() => expect(screen.getAllByText("Not in this font")).toHaveLength(2));
   });
 
   it("draws only the rows near the window when there are thousands", () => {
@@ -200,6 +215,22 @@ describe("FontTester", () => {
     expect(field).toHaveValue("Bold");
     await userEvent.keyboard("{Enter}!");
     expect(onValueChange).toHaveBeenLastCalledWith("Bold!");
+  });
+
+  it("changes its first text with the font, and keeps what somebody has written", async () => {
+    const arabic: WebFont = { ...bookish, scripts: ["Arabic", "Latin"] };
+    const { rerender } = render(<FontTester font={bookish} />);
+    const field = screen.getByRole("textbox");
+    const english = (field as HTMLInputElement).value;
+    rerender(<FontTester font={arabic} />);
+    expect(field).toHaveAttribute("dir", "rtl");
+    expect((field as HTMLInputElement).value).toMatch(/^\p{Script=Arabic}/u);
+    await userEvent.clear(field);
+    expect(field).toHaveValue("");
+    await userEvent.type(field, "Mine");
+    rerender(<FontTester font={bookish} />);
+    expect(field).toHaveValue("Mine");
+    expect(field).toHaveAttribute("placeholder", english);
   });
 
   it("takes several lines as a block, with their height", async () => {

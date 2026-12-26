@@ -239,4 +239,37 @@ describe("applyFontPairing", () => {
     undoFast();
     expect(element.style.length).toBe(0);
   });
+
+  it("can still take a pairing off when the next one didn't come", async () => {
+    const element = document.createElement("div");
+    const fonts = listed();
+    const undo = await applyFontPairing(pairings[0] as never, element, { fonts });
+    await expect(
+      applyFontPairing(pairings[1] as never, element, { fonts, source: () => null }),
+    ).rejects.toThrow("no address");
+    expect(element.style.getPropertyValue("--font-heading")).toMatch(/^"Harbour/);
+    undo();
+    expect(element.style.length).toBe(0);
+  });
+
+  it("gives back what the element had before the first pairing", async () => {
+    const element = document.createElement("div");
+    element.style.setProperty("--font-sans", "Verdana");
+    element.style.setProperty("--font-mono", "Courier");
+    const fonts = listed();
+    const read = (name: string) => element.style.getPropertyValue(name);
+    const undoFirst = await applyFontPairing(pairings[0] as never, element, { fonts });
+    const undo = await applyFontPairing(pairings[1] as never, element, { fonts, mono: false });
+    expect(read("--font-sans")).toMatch(/^"Quay/);
+    expect(read("--font-mono")).toBe("Courier");
+    undoFirst();
+    expect(read("--font-sans")).toMatch(/^"Quay/);
+    undo();
+    undo();
+    expect([read("--font-sans"), read("--font-mono"), read("--font-heading")]).toEqual([
+      "Verdana",
+      "Courier",
+      "",
+    ]);
+  });
 });

@@ -458,12 +458,20 @@ export interface ApplyFontPairingOptions
 }
 
 const variables = ["--font-heading", "--font-sans", "--font-serif", "--font-mono"] as const;
-/** What was asked for last, for each element: an earlier pairing may take longer to come. */
-const latest = new WeakMap<HTMLElement, object>();
+interface Dressed {
+  /** What was asked for last: an earlier pairing may take longer to come. */
+  asked: object;
+  /** What the element wears, which stays when the next one fails. */
+  worn?: object | undefined;
+  /** Its own values, from before the first pairing. */
+  own: Partial<Record<(typeof variables)[number], string>>;
+}
+const dressed = new WeakMap<HTMLElement, Dressed>();
 
 /**
  * Sets the fonts of a pairing on an element, for the variables that Tailwind and this library read. With a
- * `source` it loads them first, and changes nothing when one fails. Gives back a function that takes them off.
+ * `source` it loads them first, and changes nothing when one fails. Gives back a function that takes them
+ * off, and puts back what the element had before the first pairing.
  */
 export async function applyFontPairing(
   pairing: FontPairing,
@@ -471,7 +479,9 @@ export async function applyFontPairing(
   { source, fonts, mono: hasMono = true }: ApplyFontPairingOptions,
 ): Promise<() => void> {
   const turn = {};
-  latest.set(element, turn);
+  const state: Dressed = dressed.get(element) ?? { asked: turn, own: {} };
+  state.asked = turn;
+  dressed.set(element, state);
   const stackOf = async (id: string, weights: readonly number[], fallback?: string) => {
     const font = fontOf(fonts, id);
     if (source || font.source === "system") return loadWebFont(font, { source, weights, fallback });
@@ -494,11 +504,16 @@ export async function applyFontPairing(
     "--font-serif": isSerif ? body : null,
     "--font-mono": mono,
   };
-  if (latest.get(element) === turn)
-    for (const name of variables) element.style.setProperty(name, values[name]);
+  const { style } = element;
+  if (state.asked === turn) {
+    if (!state.worn) for (const name of variables) state.own[name] = style.getPropertyValue(name);
+    state.worn = turn;
+    // An empty value takes a variable off.
+    for (const name of variables) style.setProperty(name, values[name] ?? state.own[name] ?? "");
+  }
   return () => {
-    if (latest.get(element) !== turn) return;
-    latest.delete(element);
-    for (const name of variables) element.style.removeProperty(name);
+    if (state.worn !== turn) return;
+    state.worn = undefined;
+    for (const name of variables) style.setProperty(name, state.own[name] ?? "");
   };
 }

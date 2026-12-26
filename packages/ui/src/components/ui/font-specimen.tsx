@@ -558,11 +558,13 @@ export const FontGlyphs = forwardRef<HTMLDivElement, FontGlyphsProps>(function F
     const [sets, scripts] = JSON.parse(wanted) as [string[], string[] | null];
     return lettersOf(sets, scripts ?? undefined);
   }, [wanted]);
-  const [chosen, setChosen] = useControllableState({
+  // Until somebody chooses one, it is the first letter of whichever font is shown.
+  const [choice, setChoice] = useControllableState<string | undefined>({
     value,
-    defaultValue: defaultValue ?? letters[0] ?? "",
-    onValueChange,
+    defaultValue,
+    onValueChange: (letter = "") => onValueChange?.(letter),
   });
+  const chosen = choice ?? letters[0] ?? "";
 
   // The browser decides how many fit into a row, and is asked for the number once it has.
   const [columns, setColumns] = useState(8);
@@ -595,7 +597,7 @@ export const FontGlyphs = forwardRef<HTMLDivElement, FontGlyphsProps>(function F
   });
   const choose = (cell: CellPosition) => {
     const letter = letters[cell.row * columns + cell.column];
-    if (letter !== undefined) setChosen(letter);
+    if (letter !== undefined) setChoice(letter);
   };
   const grid = useGridCells({
     rowCount,
@@ -625,8 +627,8 @@ export const FontGlyphs = forwardRef<HTMLDivElement, FontGlyphsProps>(function F
   const from = drawn[0]?.index ?? 0;
   const to = (drawn[drawn.length - 1]?.index ?? 0) + 1;
   const inView = useMemo(
-    () => (isLong ? letters.slice(from * columns, to * columns) : letters),
-    [letters, isLong, from, to, columns],
+    () => [chosen, ...(isLong ? letters.slice(from * columns, to * columns) : letters)],
+    [chosen, letters, isLong, from, to, columns],
   );
   const missing = useMissing(specimen, inView);
 
@@ -841,7 +843,13 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
   );
   const { font, labels, sample, fontFamily, isLoading } = specimen;
   const start = defaultValue ?? sample.text;
-  const [text, setText] = useControllableState({ value, defaultValue: start, onValueChange });
+  // Until somebody writes, it is the sentence for whichever font is shown.
+  const [written, setText] = useControllableState<string | undefined>({
+    value,
+    defaultValue,
+    onValueChange: (text = "") => onValueChange?.(text),
+  });
+  const text = written ?? start;
 
   const weights = useMemo(() => [...(font.weights ?? [])].sort((a, b) => a - b), [font.weights]);
   const width = font.axes?.find(({ tag }) => tag === "wdth");

@@ -196,6 +196,18 @@ describe("useWebFont", () => {
     expect(statuses()).toEqual(["error"]);
   });
 
+  it("asks a source for what couldn't be had without one", async () => {
+    const { rerender } = render(<Sample font="Late Source" />);
+    await settle();
+    expect(statuses()).toEqual(["error"]);
+    rerender(<Sample font="Late Source" source={() => "/late.woff2"} />);
+    await settle();
+    expect(statuses()).toEqual(["loading"]);
+    FakeFace.all[0]?.arrive();
+    await settle();
+    expect(statuses()).toEqual(["ready"]);
+  });
+
   it("uses a stack of system fonts as it is, on a server too", () => {
     const font: WebFont = { family: "System Code", source: "system", stack: "Consolas, monospace" };
     expect(renderToString(<Sample font={font} />)).toContain("Consolas, monospace");

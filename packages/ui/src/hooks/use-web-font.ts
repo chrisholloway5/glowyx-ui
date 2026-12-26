@@ -72,10 +72,11 @@ export function useWebFont(
     for (const face of faces) begin(face, options.source, again);
   });
   const keys = faces.map(({ key }) => key).join();
+  const hasSource = Boolean(options.source);
   // Before the paint: a font that is there already never shows its fallback. Other keys are another font.
   useIsomorphicLayoutEffect(() => {
     if (when) start(false);
-  }, [when, keys, start]);
+  }, [when, keys, hasSource, start]);
   const retry = useStableCallback(() => start(true));
 
   if (isSystem) return { status: "ready", fontFamily: wanted.stack ?? fallback, retry };
