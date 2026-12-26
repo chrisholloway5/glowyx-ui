@@ -229,6 +229,19 @@ for (const [what, host] of [
   });
 }
 
+test("another search or folder begins at the top", async ({ page }) => {
+  await open(page);
+  await start(page, "Photos");
+  const top = () =>
+    dialog(page)
+      .locator("[data-slot=media-picker-scroller]")
+      .evaluate((scroller) => scroller.scrollTop);
+  await file(page, 100).scrollIntoViewIfNeeded();
+  await expect.poll(top).toBeGreaterThan(300);
+  await dialog(page).getByRole("searchbox").fill("photo");
+  await expect.poll(top).toBe(0);
+});
+
 test("a long name is cut at its end, whichever way it and the page are read", async ({ page }) => {
   for (const dir of ["ltr", "rtl"] as const) {
     await open(page, { dir });

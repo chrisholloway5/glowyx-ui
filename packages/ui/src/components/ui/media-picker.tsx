@@ -768,6 +768,8 @@ function useLibrary(
     only: only !== null,
     setOnly: (on: boolean) => setOnly(on ? chosen : null),
     shown,
+    /** Another one stands for other files. */
+    place,
     limit: drawn.place === place ? drawn.limit : STEP,
     drawMore: () => setDrawn({ place, limit: drawn.limit + STEP }),
     chosen,
@@ -1378,6 +1380,14 @@ function View({ library, search, onUse }: ViewProps) {
   const isWaiting = library.loading && shown.length === 0;
   const isCut = !library.only && shown.length > library.limit;
   const choose = () => input.current?.click();
+  const { place } = library;
+  const lastPlace = useRef(place);
+  // What another search or folder shows is new, and is read from its beginning.
+  useIsomorphicLayoutEffect(() => {
+    if (lastPlace.current === place) return;
+    lastPlace.current = place;
+    if (scroller.current) scroller.current.scrollTop = 0;
+  }, [place]);
   // It opens where the chosen file is, and not always at the top.
   useIsomorphicLayoutEffect(() => {
     const box = scroller.current;
