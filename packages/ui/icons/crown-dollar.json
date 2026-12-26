@@ -1,0 +1,14 @@
+{
+  "id": "crown-dollar",
+  "title": "Crown with dollar sign",
+  "category": "favorites",
+  "tags": [
+    "crown price",
+    "crown cost",
+    "paid crown",
+    "crown payment",
+    "premium price",
+    "premium cost"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-dollar" }]
+}

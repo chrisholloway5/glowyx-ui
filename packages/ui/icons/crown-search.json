@@ -1,0 +1,14 @@
+{
+  "id": "crown-search",
+  "title": "Crown search",
+  "category": "favorites",
+  "tags": [
+    "find crown",
+    "look for crown",
+    "browse crown",
+    "crown lookup",
+    "find premium",
+    "look for premium"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-search" }]
+}

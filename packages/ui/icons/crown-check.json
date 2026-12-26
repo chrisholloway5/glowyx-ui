@@ -1,0 +1,14 @@
+{
+  "id": "crown-check",
+  "title": "Crown with check",
+  "category": "favorites",
+  "tags": [
+    "crown done",
+    "approved crown",
+    "confirmed crown",
+    "crown complete",
+    "premium done",
+    "approved premium"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-check" }]
+}
