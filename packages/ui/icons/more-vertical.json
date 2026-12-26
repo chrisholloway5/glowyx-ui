@@ -2,7 +2,7 @@
   "id": "more-vertical",
   "title": "More, vertical",
   "category": "interface",
-  "tags": ["kebab", "options", "overflow", "actions", "three dots"],
+  "tags": ["kebab", "three dots", "kebab menu", "options", "overflow", "actions"],
   "shapes": [
     { "part": "bead", "move": [0, -7.25] },
     { "part": "bead", "move": [0, 0] },

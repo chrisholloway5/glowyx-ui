@@ -27,6 +27,18 @@
     "shield"
   ],
   "own": {
+    "check": {
+      "tags": [
+        "invoice paid",
+        "paid invoice",
+        "bill done",
+        "approved bill",
+        "confirmed bill",
+        "bill complete",
+        "invoice done",
+        "approved invoice"
+      ]
+    },
     "minus": {
       "tags": [
         "credit note",
