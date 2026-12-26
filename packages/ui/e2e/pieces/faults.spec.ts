@@ -64,6 +64,7 @@ const soundPages = [
   "sound-loading",
   "sound-marquee",
   "sound-no-room",
+  "sound-numbered",
   "sound-squeezed",
   "sound-ticker",
 ];
