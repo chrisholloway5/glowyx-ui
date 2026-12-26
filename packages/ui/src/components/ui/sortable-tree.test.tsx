@@ -224,6 +224,17 @@ describe("SortableTree", () => {
     await vi.waitFor(() => expect(handle("A2")).toHaveFocus());
   });
 
+  it("makes no move that has become impossible while the menu was open", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+    const { rerender } = render(<Tree value={pages} onValueChange={onValueChange} />);
+    await user.click(handle("B"));
+    const up = await screen.findByRole("menuitem", { name: "Move up" });
+    rerender(<Tree value={pages} onValueChange={onValueChange} canMove={() => false} />);
+    await user.click(up);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("says where the node is now", () => {
     vi.useFakeTimers();
     render(<Tree />);
@@ -308,6 +319,40 @@ describe("SortableTree", () => {
     expect(slot("line")).toBeNull();
     drop();
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("draws only the rows in which something changes", () => {
+    const drawn: string[] = [];
+    const draw = (page: Page) => {
+      drawn.push(page.label);
+      return <span data-testid="name">{page.label}</span>;
+    };
+    const since = () => new Set(drawn.splice(0)).size;
+    render(
+      <SortableTree<Page> label="Pages" collapsible defaultValue={pages}>
+        {draw}
+      </SortableTree>,
+    );
+    expect(since()).toBe(6);
+    drag("C1", [10, 10]);
+    drawn.length = 0;
+    // The line goes to another place, and nothing else.
+    pointer("pointermove", window, 10, 100);
+    pointer("pointermove", window, 40, 150);
+    expect(slot("line")).not.toBeNull();
+    expect(since()).toBe(0);
+    pointer("pointercancel", window, 0, 0);
+    since();
+    // The two that change places.
+    alt("A2", "Up");
+    expect(read()).toBe("a(a2 a1) b c(c1)");
+    expect(drawn).not.toContain("B");
+    expect(drawn).not.toContain("C1");
+    since();
+    window.dispatchEvent(new Event("pointerdown"));
+    fireEvent.click(screen.getByRole("button", { name: "Inside C" }));
+    expect(read()).toBe("a(a2 a1) b c");
+    expect(since()).toBe(1);
   });
 
   it("moves nothing while it is disabled", () => {

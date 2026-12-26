@@ -7,10 +7,12 @@ import {
   type ForwardedRef,
   forwardRef,
   type KeyboardEvent,
+  memo,
   type ReactElement,
   type ReactNode,
   type RefAttributes,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -22,14 +24,17 @@ import { useLayoutMotion } from "../../hooks/use-layout-motion.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type TreeDragPoint, useSortableTreeDrag } from "../../hooks/use-sortable-tree-drag.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import {
   choicesFor,
   countBelow,
+  hasChoice,
   mapTree,
   placeBetween,
   rowsWithout,
   rulesFor,
   type TreeMoveChoice,
+  type TreeMoveKey,
   type TreePlace,
 } from "../../lib/sortable-tree-places.js";
 import { flattenTree, moveNode, type TreeRow } from "../../lib/tree-data.js";
@@ -222,6 +227,30 @@ interface Dragged {
   top: number;
 }
 
+/** A node with all that its row shows, so that a row in which nothing changes isn't drawn again. */
+interface View extends Omit<SortableTreeState, "open" | "dragging"> {
+  node: SortableTreeNode;
+  isOpen: boolean;
+  /** Whether there is nowhere for it to go. */
+  isIdle: boolean;
+  /** Only while it is dragged. */
+  drag: { height: number; isRefused: boolean } | undefined;
+  /** What stands in it while it is open. */
+  below: readonly View[];
+}
+
+const isSameView = (a: View, b: View): boolean =>
+  a.node === b.node &&
+  a.level === b.level &&
+  a.position === b.position &&
+  a.parent === b.parent &&
+  a.isOpen === b.isOpen &&
+  a.isIdle === b.isIdle &&
+  a.drag?.height === b.drag?.height &&
+  a.drag?.isRefused === b.drag?.isRefused &&
+  a.below.length === b.below.length &&
+  a.below.every((view, i) => isSameView(view, b.below[i] as View));
+
 const nameOf = (node: SortableTreeNode) => {
   const { label } = node as { label?: unknown };
   return typeof label === "string" ? label : node.id;
@@ -246,7 +275,7 @@ function useTree(
   }: SortableTreeOwnProps,
   root: { current: HTMLElement | null },
 ) {
-  const labels = { ...defaultLabels, ...ownLabels };
+  const labels = useMemo(() => ({ ...defaultLabels, ...ownLabels }), [ownLabels]);
   const [nodes, setNodes] = useControllableState<readonly SortableTreeNode[]>({
     value,
     defaultValue,
@@ -260,9 +289,14 @@ function useTree(
     name: "expanded",
   });
   const expanded: readonly string[] | true = collapsible ? (ownExpanded ?? true) : true;
-  const map = mapTree(nodes);
+  const map = useMemo(() => mapTree(nodes), [nodes]);
   const rows = flattenTree(nodes, { expanded });
-  const rules = { maxDepth, canMove };
+  const rules = useMemo(() => ({ maxDepth, canMove }), [maxDepth, canMove]);
+  const idle = useMemo(
+    () =>
+      new Set(disabled ? [] : [...map.keys()].filter((id) => !hasChoice(nodes, map, id, rules))),
+    [nodes, map, rules, disabled],
+  );
   const labelOf = (id: string) => getItemLabel((map.get(id) as TreeRow<SortableTreeNode>).node);
 
   const [dragged, setDragged] = useState<Dragged | null>(null);
@@ -335,7 +369,7 @@ function useTree(
   };
 
   const choices = (id: string): TreeMoveChoice[] =>
-    disabled ? [] : choicesFor(nodes, map, id, rules);
+    disabled || !map.has(id) ? [] : choicesFor(nodes, map, id, rules);
   const wordsFor = ({ key, of }: TreeMoveChoice) =>
     key === "in" || key === "to"
       ? of === undefined
@@ -344,6 +378,11 @@ function useTree(
       : key === "out"
         ? labels.outOf(labelOf(of as string))
         : labels[key];
+  /** Makes one of them, as long as it is still possible: the menu may have been open for a while. */
+  const choose = (id: string, key: TreeMoveKey, of?: string) => {
+    const choice = choices(id).find((each) => each.key === key && (!of || each.of === of));
+    if (choice) commit(id, choice.place, true);
+  };
 
   // ---- Dragging.
 
@@ -481,22 +520,51 @@ function useTree(
     (event as { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
     if (dragged) return;
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
-    const key =
+    choose(
+      id,
       arrow === "Up"
         ? "up"
         : arrow === "Down"
           ? "down"
           : (arrow === "Right") === rtl
             ? "out"
-            : "in";
-    const choice = choices(id).find((each) => each.key === key);
-    if (choice) commit(id, choice.place, true);
+            : "in",
+    );
   };
 
-  return {
-    ...{ nodes, map, rows, labels, labelOf, elements, dragged, region, expanded },
-    ...{ setOpen, commit, choices, wordsFor, press, onKeyDown, measure },
-  };
+  // ---- What the rows show, and what they call.
+
+  const open = expanded === true ? undefined : new Set(expanded);
+  const viewsOf = (list: readonly SortableTreeNode[]): View[] =>
+    list.flatMap((node) => {
+      const row = map.get(node.id);
+      // Of two nodes with one id only the first is in the tree.
+      if (row?.node !== node) return [];
+      const { id, level, position, parent, hasChildren } = row;
+      const isOpen = hasChildren && (!open || open.has(id));
+      return {
+        ...{ node, level, position, parent, hasChildren, isOpen, isIdle: idle.has(id) },
+        drag:
+          dragged?.id === id ? { height: dragged.height, isRefused: !dragged.place } : undefined,
+        below: isOpen ? viewsOf(node.children ?? []) : [],
+      };
+    });
+
+  const onPress = useStableCallback(press);
+  const onKey = useStableCallback(onKeyDown);
+  const onChoose = useStableCallback(choose);
+  const onToggle = useStableCallback((id: string, isOpen: boolean) => {
+    measure();
+    setOpen(id, isOpen);
+  });
+  const movesOf = useStableCallback((id: string) =>
+    choices(id).map((choice) => ({ ...choice, words: wordsFor(choice) })),
+  );
+  const calls = useMemo(
+    () => ({ onPress, onKey, onChoose, onToggle, movesOf }),
+    [onPress, onKey, onChoose, onToggle, movesOf],
+  );
+  return { views: viewsOf(nodes), labels, elements, dragged, region, calls };
 }
 
 type Tree = ReturnType<typeof useTree>;
@@ -516,50 +584,44 @@ function useElement(elements: Map<string, HTMLElement>, id: string) {
   return own;
 }
 
-function Handle({
-  tree,
-  id,
-  size,
-  quiet,
-  disabled,
-}: {
-  tree: Tree;
-  id: string;
-  size: Size;
-  quiet: boolean;
-  disabled: boolean;
-}) {
-  const { labels, labelOf, choices, wordsFor, commit, press, onKeyDown } = tree;
-  const moves = choices(id);
-  const idle = moves.length === 0 && !disabled;
+function Handle({ view: { node, isIdle }, look }: { view: View; look: Look }) {
+  const { labels, getItemLabel, calls, size, grab, disabled } = look;
+  const { id } = node;
+  // Worked out as the menu opens: for all handles at each step of a drag, they would hold it up.
+  const [moves, setMoves] = useState<ReturnType<typeof calls.movesOf>>([]);
   return (
     <Menu
       onOpenChange={(open, details) => {
-        if (open && idle) details.cancel();
+        if (open && isIdle) details.cancel();
+        else if (open) setMoves(calls.movesOf(id));
       }}
     >
       <MenuTrigger
-        aria-label={labels.handle(labelOf(id))}
+        aria-label={labels.handle(getItemLabel(node))}
         onPointerDown={(event) => {
-          if (!idle) press(event, id, true);
+          if (!isIdle) calls.onPress(event, id, true);
           // A menu that opens as soon as the button goes down would be open before anybody drags.
           // Without these two events it opens with the click, which a drag swallows.
           event.preventBaseUIHandler();
         }}
         onMouseDown={(event) => event.preventBaseUIHandler()}
-        onKeyDown={(event) => onKeyDown(event, id)}
+        onKeyDown={(event) => calls.onKey(event, id)}
         disabled={disabled}
         // One that has nowhere to go keeps the focus all the same: it may have just come.
-        {...(idle && { "aria-disabled": true })}
+        {...(isIdle && { "aria-disabled": true })}
         data-slot="sortable-tree-handle"
-        className={cn(handleClasses.base, handleClasses.size[size], quiet && handleClasses.quiet)}
+        className={cn(
+          handleClasses.base,
+          handleClasses.size[size],
+          grab === "item" && handleClasses.quiet,
+        )}
       >
         <GripVerticalIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuContent align="start">
-        {moves.map((move) => (
-          <MenuItem key={`${move.key} ${move.of}`} onClick={() => commit(id, move.place, true)}>
-            {wordsFor(move)}
+        {moves.map(({ key, of, words }) => (
+          <MenuItem key={`${key} ${of}`} onClick={() => calls.onChoose(id, key, of)}>
+            {words}
           </MenuItem>
         ))}
       </MenuContent>
@@ -567,9 +629,10 @@ function Handle({
   );
 }
 
-interface Look {
-  tree: Tree;
+/** What all rows know. It stays the same while a row is dragged. */
+interface Look extends Pick<Tree, "labels" | "elements" | "calls"> {
   draw: (node: SortableTreeNode, state: SortableTreeState) => ReactNode;
+  getItemLabel: (node: SortableTreeNode) => string;
   variant: "lines" | "separated";
   size: Size;
   grab: "handle" | "item";
@@ -578,24 +641,25 @@ interface Look {
   disabled: boolean;
 }
 
-function Item({ row, look }: { row: TreeRow<SortableTreeNode>; look: Look }) {
-  const { tree, draw, variant, size, grab, indent, collapsible, disabled } = look;
-  const { id, node, level, position, parent, hasChildren } = row;
-  const { dragged, labels, labelOf, press, setOpen, measure, expanded } = tree;
-  const element = useElement(tree.elements, id);
-  const isOpen = hasChildren && (expanded === true || expanded.includes(id));
-  const isDragged = dragged?.id === id;
+const isSameRow = (a: { view: View; look: Look }, b: { view: View; look: Look }) =>
+  a.look === b.look && isSameView(a.view, b.view);
+
+const Item = memo(function Item({ view, look }: { view: View; look: Look }) {
+  const { labels, getItemLabel, calls, draw, variant, size, grab, indent } = look;
+  const { collapsible, disabled } = look;
+  const { node, level, position, parent, hasChildren, isOpen, drag } = view;
+  const { id } = node;
+  const element = useElement(look.elements, id);
+  const isDragged = drag !== undefined;
   const below = isDragged ? countBelow(node) : 0;
   const isHeld = grab === "item" && !disabled;
   const isJoined = variant === "lines";
   const { handle: atHandle, text: atText } = starts[size];
-  const handle = (
-    <Handle tree={tree} id={id} size={size} quiet={grab === "item"} disabled={disabled} />
-  );
+  const handle = <Handle view={view} look={look} />;
   return (
     <li
       data-slot="sortable-tree-item"
-      style={isDragged ? { height: dragged.height } : undefined}
+      style={drag && { height: drag.height }}
       className={cn(
         "relative min-w-0",
         !isJoined && [
@@ -615,8 +679,8 @@ function Item({ row, look }: { row: TreeRow<SortableTreeNode>; look: Look }) {
         data-motion-key={id}
         data-level={level}
         data-dragging={isDragged ? "" : undefined}
-        data-refused={isDragged && !dragged.place ? "" : undefined}
-        onPointerDown={isHeld ? (event) => press(event, id, false) : undefined}
+        data-refused={drag?.isRefused ? "" : undefined}
+        onPointerDown={isHeld ? (event) => calls.onPress(event, id, false) : undefined}
         style={{
           paddingInlineStart: `calc(${grab === "handle" || collapsible ? atHandle : atText} + ${isJoined && !isDragged ? (level - 1) * indent : 0}px)`,
           ...(isHeld && { WebkitTouchCallout: "none" }),
@@ -638,11 +702,8 @@ function Item({ row, look }: { row: TreeRow<SortableTreeNode>; look: Look }) {
               type="button"
               data-slot="sortable-tree-arrow"
               aria-expanded={isOpen && !isDragged}
-              aria-label={labels.children(labelOf(id))}
-              onClick={() => {
-                measure();
-                setOpen(id, !isOpen);
-              }}
+              aria-label={labels.children(getItemLabel(node))}
+              onClick={() => calls.onToggle(id, !isOpen)}
               className={cn(buttonClasses, "size-6 cursor-(--glowyx-cursor-action,pointer)")}
             >
               <ChevronRightIcon
@@ -673,46 +734,50 @@ function Item({ row, look }: { row: TreeRow<SortableTreeNode>; look: Look }) {
       </div>
       {isOpen && (
         // Hidden while it is dragged and not gone, so that what is in its rows is still there after.
-        <List nodes={node.children ?? []} of={id} hidden={isDragged} look={look} />
+        <List
+          views={view.below}
+          label={labels.children(getItemLabel(node))}
+          isInside
+          hidden={isDragged}
+          look={look}
+        />
       )}
     </li>
   );
-}
+}, isSameRow);
 
 function List({
-  nodes,
-  of,
+  views,
+  label,
+  isInside = false,
   hidden,
   look,
-  label,
 }: {
-  nodes: readonly SortableTreeNode[];
-  of?: string;
+  views: readonly View[];
+  label: string;
+  isInside?: boolean;
   hidden?: boolean;
   look: Look;
-  label?: string;
 }) {
-  const { tree, variant, size, indent } = look;
+  const { variant, size, indent } = look;
   const isJoined = variant === "lines";
   return (
     <ul
       data-slot="sortable-tree-list"
       // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without marks for no list.
       role="list"
-      aria-label={of === undefined ? label : tree.labels.children(tree.labelOf(of))}
+      aria-label={label}
       hidden={hidden}
-      style={of !== undefined && !isJoined ? { marginInlineStart: indent } : undefined}
+      style={isInside && !isJoined ? { marginInlineStart: indent } : undefined}
       className={cn(
         "relative m-0 min-w-0 list-none p-0",
         !hidden && "flex flex-col",
-        !isJoined && [gaps[size], of !== undefined && nestedGaps[size]],
+        !isJoined && [gaps[size], isInside && nestedGaps[size]],
       )}
     >
-      {nodes.map((node) => {
-        const row = tree.map.get(node.id);
-        // Of two nodes with one id only the first is in the tree.
-        return row?.node === node && <Item key={node.id} row={row} look={look} />;
-      })}
+      {views.map((view) => (
+        <Item key={view.node.id} view={view} look={look} />
+      ))}
     </ul>
   );
 }
@@ -753,15 +818,33 @@ const Root = forwardRef<HTMLDivElement, SortableTreeProps>(function SortableTree
     },
     root,
   );
-  const { nodes, dragged, region } = tree;
-  const look = { tree, draw, variant, size, grab: handle, indent, collapsible, disabled };
+  const { views, dragged, region, elements, calls, labels: words } = tree;
+  const look = useMemo<Look>(
+    () => ({
+      ...{ labels: words, elements, calls, draw, getItemLabel, variant, size, grab: handle },
+      ...{ indent, collapsible, disabled },
+    }),
+    [
+      words,
+      elements,
+      calls,
+      draw,
+      getItemLabel,
+      variant,
+      size,
+      handle,
+      indent,
+      collapsible,
+      disabled,
+    ],
+  );
   return usePart(
     "div",
     "sortable-tree",
     cn(
       "relative w-full min-w-0",
       variant === "lines" &&
-        nodes.length > 0 &&
+        views.length > 0 &&
         "rounded-md border-(length:--glowyx-line,1px) border-border bg-card",
     ),
     {
@@ -776,8 +859,8 @@ const Root = forwardRef<HTMLDivElement, SortableTreeProps>(function SortableTree
       } as CSSProperties,
       children: (
         <>
-          <List nodes={nodes} label={label} look={look} />
-          {nodes.length === 0 && empty !== undefined && (
+          <List views={views} label={label} look={look} />
+          {views.length === 0 && empty !== undefined && (
             <div
               data-slot="sortable-tree-empty"
               className="flex min-h-14 items-center justify-center rounded-md border border-input border-dashed px-3 py-2 text-center text-muted-foreground text-sm wrap-anywhere"

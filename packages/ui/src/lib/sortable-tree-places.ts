@@ -133,13 +133,13 @@ export interface TreeMoveChoice {
   of?: string | undefined;
 }
 
-/** The moves that are possible without a pointer. Those the rules forbid are passed over. */
-export function choicesFor<Node extends Branch>(
+/** The moves of `choicesFor`, one at a time: many handles only ask whether there is any. */
+function* findChoices<Node extends Branch>(
   nodes: readonly Node[],
   map: TreeMap<Node>,
   id: string,
   rules: TreeRules<Node>,
-): TreeMoveChoice[] {
+): Generator<TreeMoveChoice, void> {
   const { row, from, isAllowed } = rulesFor(map, id, rules);
   const { parent, index } = from;
   const siblings = idsIn(nodes, map, parent);
@@ -150,34 +150,50 @@ export function choicesFor<Node extends Branch>(
     }
     return undefined;
   };
-  const choices: TreeMoveChoice[] = [];
-  let refused = false;
-  const add = (key: TreeMoveKey, place: TreePlace, of?: string) => {
-    if (isAllowed(place)) choices.push({ key, place, of });
-    else refused = true;
-  };
+  let [found, refused, changesLevel] = [false, false, false];
+  function* offer(key: TreeMoveKey, place: TreePlace, of?: string) {
+    if (isAllowed(place)) {
+      found = true;
+      if (key === "in" || key === "out") changesLevel = true;
+      yield { key, place, of };
+    } else refused = true;
+  }
   const up = steps(index - 1, -1);
+  if (up !== undefined) yield* offer("up", { parent, index: up });
   const down = steps(index + 1, 1);
-  if (up !== undefined) add("up", { parent, index: up });
-  if (down !== undefined) add("down", { parent, index: down });
+  if (down !== undefined) yield* offer("down", { parent, index: down });
   const above = siblings[index - 1];
   if (above !== undefined) {
-    add("in", { parent: above, index: idsIn(nodes, map, above).length }, above);
+    yield* offer("in", { parent: above, index: idsIn(nodes, map, above).length }, above);
   }
   if (parent !== null) {
     const around = map.get(parent) as TreeRow<Node>;
-    add("out", { parent: around.parent, index: around.position }, parent);
+    yield* offer("out", { parent: around.parent, index: around.position }, parent);
   }
   // From the second place the start is only one step away.
-  if (row.position > 2 && up !== 0) add("first", { parent, index: 0 });
-  if (index < last - 1 && down !== last) add("last", { parent, index: last });
+  if (row.position > 2 && up !== 0) yield* offer("first", { parent, index: 0 });
+  if (index < last - 1 && down !== last) yield* offer("last", { parent, index: last });
   // Where the next steps are refused, one by one leads nowhere: all that take it are named instead.
-  const changesLevel = choices.some(({ key }) => key === "in" || key === "out");
-  if (!changesLevel && (refused || choices.length === 0)) {
+  if (!changesLevel && (refused || !found)) {
     for (const to of [null, ...map.keys()]) {
       if (to === parent || (to !== null && isWithin(map, to, id))) continue;
-      add("to", { parent: to, index: idsIn(nodes, map, to).length }, to ?? undefined);
+      yield* offer("to", { parent: to, index: idsIn(nodes, map, to).length }, to ?? undefined);
     }
   }
-  return choices;
 }
+
+type AboutNode<Node> = [
+  nodes: readonly Node[],
+  map: TreeMap<Node>,
+  id: string,
+  rules: TreeRules<Node>,
+];
+
+/** The moves that are possible without a pointer. Those the rules forbid are passed over. */
+export const choicesFor = <Node extends Branch>(...about: AboutNode<Node>): TreeMoveChoice[] => [
+  ...findChoices(...about),
+];
+
+/** Whether a node can move at all. */
+export const hasChoice = <Node extends Branch>(...about: AboutNode<Node>): boolean =>
+  !findChoices(...about).next().done;

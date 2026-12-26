@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   choicesFor,
   countBelow,
+  hasChoice,
   heightOf,
   mapTree,
   placeBetween,
@@ -115,5 +116,12 @@ describe("choicesFor", () => {
       "up top 0",
     ]);
     expect(read("b", { canMove: () => false })).toEqual([]);
+  });
+
+  it("tells whether there is any, and asks no further than the first", () => {
+    const canMove = vi.fn(() => true);
+    expect(hasChoice(nodes, map, "b", { canMove })).toBe(true);
+    expect(canMove).toHaveBeenCalledTimes(2);
+    expect(hasChoice(nodes, map, "b", { canMove: () => false })).toBe(false);
   });
 });
