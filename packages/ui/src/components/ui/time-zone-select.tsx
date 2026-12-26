@@ -158,11 +158,13 @@ function cityOf(id: TimeZoneId): string {
   return zoneCountries.has(zone) ? middle : middle ? zone : first;
 }
 
-const newIds = new Set(renamedZones.values());
+let ownList: ReadonlySet<TimeZoneId> | undefined;
 
 function isKnown(zone: TimeZoneId): boolean {
-  // Trying each would cost as much as the whole list, and only the new names can be missing.
-  if (zoneCountries.has(zone) && !newIds.has(zone)) return true;
+  // Trying each would cost as much as the whole list. What isn't on the browser's own list may be a
+  // new name for one that is, or a zone that is newer than the browser.
+  ownList ??= new Set(timeZones());
+  if (ownList.has(zone)) return true;
   try {
     return Boolean(zone && new Intl.DateTimeFormat("en", { timeZone: zone }));
   } catch {
