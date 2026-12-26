@@ -233,6 +233,13 @@ export class Look {
   dark(name: Prop): string {
     return get(this.#reading.dark[this.key], name);
   }
+  /** What the element shows of itself. Where that is another share by night, its colours have it in them. */
+  opacity(): number {
+    const [day = 1, night = 1] = [this.of("opacity"), this.dark("opacity")].map((css) =>
+      Number(css || 1),
+    );
+    return Math.abs(day - night) > 0.01 ? 1 : day;
+  }
   /** A length in pixels as it is shown, which is another than the sheet's in a box that is made smaller. */
   px(name: Prop): number {
     return px(this.light, name) * this.scale;

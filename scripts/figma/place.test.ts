@@ -373,7 +373,10 @@ describe("a background that is no fill of Figma's", () => {
 });
 
 describe("a frame with round corners that cuts off what is in it", () => {
-  const cut = async (corner: string) => {
+  const cut = async (
+    corner: string,
+    within = (_: SmallPage, picture: RawBox): RawBox => picture,
+  ) => {
     const from = page();
     const round = (length: string) =>
       Object.fromEntries(
@@ -384,11 +387,20 @@ describe("a frame with round corners that cuts off what is in it", () => {
       );
     const picture = from.box([0, 0, 40, 40], { look: { ...fill, ...round(corner) } });
     const look = { "overflow-x": "hidden", ...round("8px") };
-    return (await layersOf(from, from.box([0, 0, 40, 40], { look }, [picture]))).kit;
+    return (await layersOf(from, from.box([0, 0, 40, 40], { look }, [within(from, picture)]))).kit;
   };
   it("cuts a picture that fills it, but not one that is as round as it", async () => {
     expect((await cut("0px")).clips).toBe(true);
     expect((await cut("8px")).clips).toBeUndefined();
+  });
+  it("cuts one that lies in a frame with square corners, which cuts it too", async () => {
+    const wide = await cut("0px", (from, picture) => {
+      const [x, y, width, height] = picture.box;
+      const wider = { ...picture, box: [x - 5, y, width + 10, height] as Rect };
+      return from.box([0, 0, 40, 40], { look: { "overflow-x": "hidden" } }, [wider]);
+    });
+    expect(frame(wide.children[0]).clips).toBe(true);
+    expect(wide.clips).toBe(true);
   });
 });
 
@@ -831,6 +843,22 @@ describe("a filter", () => {
     expect(frame(kit.children[0]).children[0]).toMatchObject({ runs: [{ fill: { color: grey } }] });
     expect(kit.children[1]).toMatchObject({ fills: [{ color: [0, 0, 1, 1] }] });
     expect(pictures).toMatchObject([{ filter: "grayscale(1)", width: 20 }]);
+  });
+
+  it("isn't needed for an opacity that is another by night: the colours have that in them", async () => {
+    const from = page();
+    const glow = (day: string, night: string) =>
+      from.box([0, 0, 40, 20], {
+        look: { ...fill, opacity: day },
+        night: { opacity: night },
+      });
+    const { kit } = await layersOf(from, from.box([0, 0, 90, 20], {}, [glow("0.25", "0.5")]));
+    expect(kit.children[0]).toMatchObject({
+      fills: [{ color: [0, 0, 1, 0.25], variable: "mixed-0000ff40-0000ff80" }],
+    });
+    expect(kit.children[0]).not.toHaveProperty("opacity");
+    const same = await layersOf(from, from.box([0, 0, 90, 20], {}, [glow("0.5", "0.5")]));
+    expect(same.kit.children[0]).toMatchObject({ opacity: 0.5, fills: [{ color: [0, 0, 1, 1] }] });
   });
 
   it("on a group of a drawing is one of a frame with its shapes", async () => {

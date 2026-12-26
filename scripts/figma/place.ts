@@ -239,6 +239,13 @@ function uncut(node: KitNode): KitNode {
 
 const NO_CORNERS = [0, 0, 0, 0] as const;
 
+/** Whether anything is painted in a layer or on it. */
+const isPainted = (node: KitNode): boolean =>
+  node.kind === "text" ||
+  (node.fills?.length ?? 0) > 0 ||
+  node.stroke !== undefined ||
+  (node.kind === "frame" && node.children.some(isPainted));
+
 /** Whether a round corner of a frame cuts something off that is painted in it: a picture, a bar along its edge. */
 function rounded(
   node: KitNode,
@@ -252,7 +259,11 @@ function rounded(
   if (node.kind === "frame" && !node.clips) {
     if (node.children.some((child) => rounded(child, [width, height], corners, x, y))) return true;
   }
-  const painted = (node.fills?.length ?? 0) > 0 || (node.kind !== "vector" && node.stroke);
+  const painted =
+    (node.fills?.length ?? 0) > 0 ||
+    (node.kind !== "vector" && node.stroke) ||
+    // What it cuts off at its own edge goes as far as that.
+    (node.kind === "frame" && node.clips && isPainted(node));
   if (!painted) return false;
   const own = node.kind === "vector" ? NO_CORNERS : (node.radius ?? NO_CORNERS);
   const [right, bottom] = [width - x - node.width, height - y - node.height];

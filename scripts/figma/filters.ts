@@ -2,7 +2,7 @@
 import type { Rgba } from "../../apps/figma/src/kit.ts";
 import { type CssShadow, shadowsOf } from "./colours.ts";
 
-const changes = ["grayscale", "saturate", "brightness", "contrast", "invert"] as const;
+const changes = ["grayscale", "saturate", "brightness", "contrast", "invert", "opacity"] as const;
 type Change = (typeof changes)[number];
 
 /** What becomes of a colour, one change after another. */
@@ -60,7 +60,8 @@ export function tinted(colour: Rgba, tint: Tint): Rgba {
     [r, g, b] = [r, g, b].map((part) => held(change(part))) as [number, number, number];
   };
   for (const [change, amount] of tint) {
-    if (change === "brightness") each((part) => part * amount);
+    if (change === "opacity") a = held(a * Math.min(1, amount));
+    else if (change === "brightness") each((part) => part * amount);
     else if (change === "contrast") each((part) => part * amount + (1 - amount) / 2);
     else if (change === "invert") {
       const all = Math.min(1, amount);

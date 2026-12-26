@@ -51,5 +51,6 @@ describe("a colour behind a filter", () => {
     expect(tinted(blue, [["brightness", 4]])).toEqual([0.8, 1, 1, 0.5]);
     expect(tinted(blue, [["contrast", 0.5]])).toEqual([0.35, 0.45, 0.75, 0.5]);
     expect(tinted(blue, [["invert", 1]])).toEqual([0.8, 0.6, 0, 0.5]);
+    expect(tinted(blue, [["opacity", 0.5]])).toEqual([0.2, 0.4, 1, 0.25]);
   });
 });

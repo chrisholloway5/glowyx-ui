@@ -177,13 +177,20 @@ export class Drafter {
     return look;
   }
 
-  /** What an element's own filter does to colours, after those of the elements around it. */
+  /**
+   * What an element's own filter does to colours, after those of the elements around it. An opacity that is
+   * another by night does the same: a layer of Figma has one, and a colour has two values.
+   */
   #tinted(key: string, [day, night]: Tints): Tints {
-    const own = ({ [key]: style }: Reading["light"]): Tint =>
-      style ? filterOf(get(style, "filter")).tint : [];
+    const { light, dark } = this.#reading;
+    const own = (style: readonly string[] | undefined): Tint => filterOf(get(style, "filter")).tint;
+    const [seen, seenByNight] = [light[key], dark[key]].map((style) =>
+      Number(get(style, "opacity") || 1),
+    ) as [number, number];
+    const isOther = Math.abs(seen - seenByNight) > 0.01;
     return [
-      [...own(this.#reading.light), ...day],
-      [...own(this.#reading.dark), ...night],
+      [...own(light[key]), ...(isOther ? [["opacity", seen] as const] : []), ...day],
+      [...own(dark[key]), ...(isOther ? [["opacity", seenByNight] as const] : []), ...night],
     ];
   }
 
@@ -219,7 +226,7 @@ export class Drafter {
       grows: Number(look.of("flex-grow")) > 0,
       pushed: [margin("top"), margin("right"), margin("bottom"), margin("left")],
       look,
-      opacity: Number(look.of("opacity") || 1),
+      opacity: look.opacity(),
       stack: stackOf(look),
       ...(loose && { loose: true as const }),
     };
@@ -280,7 +287,7 @@ export class Drafter {
     const apart = (side: "left" | "right") => Number.parseFloat(said(look.light, `margin-${side}`));
     if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
     if (look.colour("background-color") || look.of("background-image") !== "none") return false;
-    if (this.#pseudos(kid.key).length > 0 || Number(look.of("opacity")) < 1) return false;
+    if (this.#pseudos(kid.key).length > 0 || look.opacity() < 1) return false;
     if (has(look.filtered(() => {}))) return false;
     return kid.kids.every((inner) => this.#isPlain(inner));
   }
@@ -795,10 +802,7 @@ export class Drafter {
     const run = this.#run(raw.key, raw.text);
     const { line: _, ...rest } = run;
     const fill = look.colour("fill");
-    const opacity = raw.within.reduce(
-      (all, key) => all * Number(this.look(key).of("opacity") || 1),
-      Number(look.of("opacity") || 1),
-    );
+    const opacity = raw.within.reduce((all, key) => all * this.look(key).opacity(), look.opacity());
     return {
       is: "text",
       name: this.#slots.get(raw.key) ?? "label",
@@ -906,8 +910,8 @@ export class Drafter {
     const drawn = line !== undefined && pen > 0;
     if (!fill && !drawn) return undefined;
     const opacity = shape.within.reduce(
-      (all, key) => all * Number(this.look(key).of("opacity") || 1),
-      Number(look.of("opacity") || 1),
+      (all, key) => all * this.look(key).opacity(),
+      look.opacity(),
     );
     const dashes = shape.dashes && {
       pattern: shape.dashes.pattern.map((dash) => dash * stretch),
