@@ -19,23 +19,34 @@ async function place(page: Page, name: string, angle: number, away = 0.85) {
   };
 }
 
+/** The nearest whole pixel, since some browsers tell a page no parts of one, and the angle it is at. */
+async function pixelAt(page: Page, name: string, angle: number) {
+  const { x, y } = await place(page, name, angle);
+  const box = await area(page, name).boundingBox();
+  if (!box) throw new Error("not drawn");
+  const at = { x: Math.round(x), y: Math.round(y) };
+  const turn = Math.atan2(at.x - box.x - box.width / 2, box.y + box.height / 2 - at.y);
+  return { ...at, angle: Math.round((turn * 180) / Math.PI) };
+}
+
 for (const dir of ["ltr", "rtl"] as const) {
   test(`the thumb stays under the mouse, ${dir}`, { tag: "@engines" }, async ({ page }) => {
     await open(page, "Dials", { dir });
     const direction = slider(page, "Direction");
-    const [from, to] = [await place(page, "Direction", 60), await place(page, "Direction", 100)];
+    const from = await pixelAt(page, "Direction", 60);
+    const to = await pixelAt(page, "Direction", 100);
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
     await page.mouse.move(to.x, to.y, { steps: 4 });
-    await expect(direction).toHaveAttribute("aria-valuenow", "100");
+    await expect(direction).toHaveAttribute("aria-valuenow", String(to.angle));
     const thumb = await direction.boundingBox();
-    const on = await place(page, "Direction", 100, 0.72);
+    const on = await place(page, "Direction", to.angle, 0.72);
     expect((thumb?.x ?? 0) + (thumb?.width ?? 0) / 2).toBeCloseTo(on.x, 0);
     expect((thumb?.y ?? 0) + (thumb?.height ?? 0) / 2).toBeCloseTo(on.y, 0);
     await page.mouse.up();
     // The keys go on from there.
     await page.keyboard.press("ArrowRight");
-    await expect(direction).toHaveAttribute("aria-valuenow", "101");
+    await expect(direction).toHaveAttribute("aria-valuenow", String(to.angle + 1));
   });
 }
 
