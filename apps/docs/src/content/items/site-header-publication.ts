@@ -24,6 +24,9 @@ export default {
       code: '<SiteHeaderPublication article={{ id: "ferry", title: "The ferry will stop here again" }} />',
     },
     {
+      text: "On every other page, such as a subject's or the archive, `slim` gives the same bar without the title and the line.",
+    },
+    {
       text: "While something is going on, `breaking` puts one line with a link above everything.",
     },
   ],

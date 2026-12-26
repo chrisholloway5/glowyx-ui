@@ -14,6 +14,7 @@ testSectionContract(SiteHeaderPublication, {
   level: 0,
   looks: [
     { article },
+    { slim: true },
     { breaking: { label: "Just in", text: "The harbour road is closed", href: "#road" } },
     { name: "The Lower Varrow Valley Gazette" },
   ],
@@ -51,4 +52,13 @@ it("takes lettering of your own, and still says the name", () => {
   render(<SiteHeaderPublication lettering={<svg aria-hidden="true" />} />);
   const [first] = screen.getAllByRole("link", { name: "Varrowby, Front page" });
   expect(first?.querySelector("svg")).toBeTruthy();
+});
+
+it("is slim from the start on a page that is neither the front nor an article", () => {
+  render(<SiteHeaderPublication slim path="#garden" />);
+  // Once, and not a second time in a bar that waits.
+  expect(screen.getAllByRole("link", { name: "Garden" })).toHaveLength(1);
+  expect(screen.getAllByRole("link", { name: "Varrowby, Front page" })).toHaveLength(1);
+  expect(screen.queryByText(data.motto)).toBeNull();
+  expect(screen.queryByRole("progressbar")).toBeNull();
 });

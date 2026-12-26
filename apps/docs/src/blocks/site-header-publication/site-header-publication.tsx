@@ -52,6 +52,8 @@ export interface SiteHeaderPublicationProps extends Omit<NavbarProps, "children"
   isFront?: boolean;
   /** The slim bar from the start, with this article's title and a line that fills as one reads. */
   article?: { id: string; title: string } | null;
+  /** The slim bar from the start on every other page that isn't the front: a subject, the archive. */
+  slim?: boolean;
   motto?: ReactNode;
   /** The day of the paper, from the build or the server. */
   date?: PlainDate | null;
@@ -109,6 +111,7 @@ export function SiteHeaderPublication({
   home = "/",
   isFront = false,
   article = null,
+  slim = false,
   motto = ourMotto,
   date = ourDate,
   ears = ourEars,
@@ -211,19 +214,23 @@ export function SiteHeaderPublication({
     </NavbarBrand>
   );
 
-  if (article) {
+  if (article || slim) {
     return (
       <Navbar variant="line" path={path} {...props} className={cn("@container/bar", className)}>
         {small}
-        <ArticleMiddle id={article.id} title={article.title}>
-          {menuOfSections}
-        </ArticleMiddle>
+        {article ? (
+          <ArticleMiddle id={article.id} title={article.title}>
+            {menuOfSections}
+          </ArticleMiddle>
+        ) : (
+          menuOfSections
+        )}
         <NavbarActions>
           {searchInBar}
           {(signIn || subscribe) && <span className="contents max-sm:hidden">{buttons}</span>}
           {menu}
         </NavbarActions>
-        <ReadingLine id={article.id} />
+        {article && <ReadingLine id={article.id} />}
       </Navbar>
     );
   }
