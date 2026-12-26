@@ -79,6 +79,9 @@ import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
 import barListItem from "../content/items/bar-list.ts";
 import barRaceChartItem from "../content/items/bar-race-chart.ts";
 import barRaceChartRanksItem from "../content/items/bar-race-chart-ranks.ts";
+import barcodeItem from "../content/items/barcode.ts";
+import barcodeCheckItem from "../content/items/barcode-check.ts";
+import barcodeEncodeItem from "../content/items/barcode-encode.ts";
 import barsLoaderItem from "../content/items/bars-loader.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
@@ -323,9 +326,11 @@ import effectShadowsItem from "../content/items/effect-shadows.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
 import emojiEnItem from "../content/items/emoji-en.ts";
+import emptyIllustrationsItem from "../content/items/empty-illustrations.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
+import errorIllustrationsItem from "../content/items/error-illustrations.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventCalendarItem from "../content/items/event-calendar.ts";
 import eventCalendarMonthItem from "../content/items/event-calendar-month.ts";
@@ -1372,6 +1377,7 @@ export const items = listOf(
   avatarItem,
   avatarGroupItem,
   badgeItem,
+  barcodeItem,
   cardItem,
   codeBlockItem,
   commandSnippetItem,
@@ -1385,6 +1391,8 @@ export const items = listOf(
   dataTableViewsItem,
   descriptionListItem,
   diffViewerItem,
+  emptyIllustrationsItem,
+  errorIllustrationsItem,
   feedItem,
   fileItemItem,
   fileTypeIconItem,
@@ -2117,6 +2125,8 @@ export const items = listOf(
   backgroundFrameItem,
   barChartAdditionsItem,
   barRaceChartRanksItem,
+  barcodeCheckItem,
+  barcodeEncodeItem,
   beamConnectorPathItem,
   boxGeometryItem,
   bumpChartPathsItem,

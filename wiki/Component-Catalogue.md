@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->549 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->552 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (80) ·
 [Dates and times](#dates-and-times) (35) ·
-[Data display](#data-display) (45) ·
+[Data display](#data-display) (48) ·
 [Media](#media) (28) ·
 [Navigation](#navigation) (36) ·
 [Layout](#layout) (19) ·
@@ -170,6 +170,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Avatar](https://glowyx-ui.com/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) | The first few avatars of a group, a number for the rest, and a list of everybody. |
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
+| [Barcode](https://glowyx-ui.com/docs/components/barcode/) | Draws a barcode for a product, a parcel or a ticket, with its check digit. |
 | [Card](https://glowyx-ui.com/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
@@ -183,6 +184,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Data Table Views](https://glowyx-ui.com/docs/components/data-table-views/) | Named views of a table: a set of filters, sorting and columns to come back to. |
 | [Description List](https://glowyx-ui.com/docs/components/description-list/) | Names and values of one thing, such as an order's number, date and address. |
 | [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/) | Shows what changed between two texts, side by side or in one column. |
+| [Empty Illustrations](https://glowyx-ui.com/docs/components/empty-illustrations/) | Pictures for lists, searches, inboxes and carts with nothing in them. |
+| [Error Illustrations](https://glowyx-ui.com/docs/components/error-illustrations/) | Pictures for pages not found, broken, offline, closed or forbidden. |
 | [Feed](https://glowyx-ui.com/docs/components/feed/) | A stream of posts or news that grows as people read, with a notice of new ones. |
 | [File Item](https://glowyx-ui.com/docs/components/file-item/) | A file with its kind, name, size and state, as a row, a tile or a chip. |
 | [File Type Icon](https://glowyx-ui.com/docs/components/file-type-icon/) | A sheet that shows what kind of file something is. |

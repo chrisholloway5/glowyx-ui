@@ -1320,6 +1320,16 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/status-styles",
   ],
+  barcode: [
+    "components/ui/barcode",
+    "components/ui/barcode-check",
+    "components/ui/inline-message",
+    "components/ui/spinner",
+    "hooks/use-part",
+    "lib/barcode-encode",
+    "lib/effect-numbers",
+    "lib/status-styles",
+  ],
   "bars-loader": ["components/ui/bars-loader", "hooks/use-loader", "hooks/use-part"],
   "beam-connector": [
     "components/effects/beam-connector",
@@ -4610,6 +4620,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
   ],
+  "empty-illustrations": ["components/ui/empty-illustrations", "components/ui/illustration"],
   "empty-state": [
     "components/ui/empty-state",
     "components/ui/empty-state-announcer",
@@ -4659,6 +4670,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tone-styles",
     "lib/unwrap-element",
   ],
+  "error-illustrations": ["components/ui/error-illustrations", "components/ui/illustration"],
   "error-summary": ["components/ui/error-summary", "hooks/use-part", "lib/status-styles"],
   "event-calendar": [
     "components/ui/event-calendar",

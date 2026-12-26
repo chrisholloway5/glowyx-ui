@@ -1446,6 +1446,18 @@
       ]
     },
     {
+      "name": "barcode",
+      "type": "registry:ui",
+      "title": "Barcode",
+      "description": "Draws a barcode for a product, a parcel or a ticket, with its check digit.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/barcode.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1597,6 +1609,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-illustrations",
+      "type": "registry:ui",
+      "title": "Empty Illustrations",
+      "description": "Pictures for lists, searches, inboxes and carts with nothing in them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/empty-illustrations.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "error-illustrations",
+      "type": "registry:ui",
+      "title": "Error Illustrations",
+      "description": "Pictures for pages not found, broken, offline, closed or forbidden.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/error-illustrations.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11086,6 +11122,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/bar-race-chart-ranks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "barcode-check",
+      "type": "registry:component",
+      "title": "Barcode Check",
+      "description": "Says in development when a barcode is wider than its box.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/barcode-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "barcode-encode",
+      "type": "registry:lib",
+      "title": "Barcode Encode",
+      "description": "Turns a number or a text into the bars of six kinds of barcode.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/barcode-encode.ts",
           "type": "registry:lib"
         }
       ]

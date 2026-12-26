@@ -126,7 +126,7 @@ export default {
     {
       id: "scan",
       title: "So that it can be scanned",
-      text: "Blurred bars can't be read, so each is a whole number of pixels wide, and the code never shrinks. In a box that is too narrow it scrolls, and in development the console says so: take a `moduleWidth` of 1 or a shorter value there. Keep the empty edges. On paper 1px is 0.26 mm, the least that the standard allows for a product, and 2px suits products and parcels. The light of many scanners is red, and to them red bars are pale: on a red theme take the tone `ink`.",
+      text: "Blurred bars can't be read, so each is a whole number of pixels wide, and the code never shrinks. In a box that is too narrow it scrolls, and in development the console says so: take a `moduleWidth` of 1 or a shorter value there. Keep the empty edges. On paper 1px is 0.26 mm, the least that the standard allows for a product, and 2px suits products and parcels. On a computer's screen a page that is zoomed out loses some of the bars that are 1px wide, so take 2px for a code that is scanned from there. The light of many scanners is red, and to them red bars are pale: on a red theme take the tone `ink`.",
     },
     {
       id: "own-drawing",

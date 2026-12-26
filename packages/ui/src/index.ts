@@ -1492,6 +1492,7 @@ export {
   type BannerOwnProps,
   type BannerProps,
 } from "./components/ui/banner.js";
+export { Barcode, type BarcodeOwnProps, type BarcodeProps } from "./components/ui/barcode.js";
 export {
   BarsLoader,
   type BarsLoaderOwnProps,
@@ -2617,6 +2618,22 @@ export {
   type EmailFieldProps,
 } from "./components/ui/email-field.js";
 export {
+  EmptyCartIllustration,
+  type EmptyIllustrationProps,
+  EmptyInboxIllustration,
+  EmptyListIllustration,
+  NoDataIllustration,
+  NoEventsIllustration,
+  NoFavoritesIllustration,
+  NoFilesIllustration,
+  NoImagesIllustration,
+  NoMembersIllustration,
+  NoMessagesIllustration,
+  NoNotificationsIllustration,
+  NoOrdersIllustration,
+  NoResultsIllustration,
+} from "./components/ui/empty-illustrations.js";
+export {
   EmptyState,
   EmptyStateActions,
   type EmptyStateActionsProps,
@@ -2644,6 +2661,19 @@ export {
   type UseErrorBoundaryReturn,
   useErrorBoundary,
 } from "./components/ui/error-boundary.js";
+export {
+  type ErrorIllustrationProps,
+  ExpiredIllustration,
+  ForbiddenIllustration,
+  MaintenanceIllustration,
+  NotFoundIllustration,
+  OfflineIllustration,
+  PaymentFailedIllustration,
+  ServerErrorIllustration,
+  TimeoutIllustration,
+  TooManyRequestsIllustration,
+  UnsupportedIllustration,
+} from "./components/ui/error-illustrations.js";
 export {
   ErrorSummary,
   type ErrorSummaryEntry,
@@ -6838,6 +6868,12 @@ export {
   type WeeklyHours,
 } from "./lib/availability-utils.js";
 export { initialsOf } from "./lib/avatar-initials.js";
+export {
+  type BarcodeFormat,
+  checkDigit,
+  type EncodedBarcode,
+  encodeBarcode,
+} from "./lib/barcode-encode.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export {
   type CanvasPoint,
