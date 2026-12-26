@@ -1,0 +1,8 @@
+{
+  "id": "list-sync",
+  "title": "List with round arrow",
+  "category": "text",
+  "tags": ["refresh list", "sync list", "update list", "renew list", "refresh items", "sync items"],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-sync" }]
+}

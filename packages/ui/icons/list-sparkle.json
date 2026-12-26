@@ -1,0 +1,15 @@
+{
+  "id": "list-sparkle",
+  "title": "List with spark",
+  "category": "text",
+  "tags": [
+    "list with ai",
+    "generate list",
+    "smart list",
+    "magic list",
+    "items with ai",
+    "generate items"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-sparkle" }]
+}

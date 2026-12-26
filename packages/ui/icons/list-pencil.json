@@ -1,0 +1,8 @@
+{
+  "id": "list-pencil",
+  "title": "List edit",
+  "category": "text",
+  "tags": ["edit list", "change list", "rename list", "write list", "edit items", "change items"],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-pencil" }]
+}

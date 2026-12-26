@@ -1,0 +1,15 @@
+{
+  "id": "list-search",
+  "title": "List search",
+  "category": "text",
+  "tags": [
+    "find list",
+    "look for list",
+    "browse list",
+    "list lookup",
+    "find items",
+    "look for items"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "list" }, { "part": "badge-search" }]
+}
