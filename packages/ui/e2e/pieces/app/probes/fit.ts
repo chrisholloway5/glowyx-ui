@@ -115,6 +115,27 @@ const map = (box: Element, text: Element) => {
 };
 
 /**
+ * Whether it is the end of a longer text that fades out at the foot of its box, right above a link to all of it, as
+ * the first lines of a letter do. That is an ellipsis for several paragraphs. Without the link nobody could go on
+ * reading, and a side that cuts it off cuts words in two.
+ */
+function fades(text: Element, by: Element, box: DOMRect): boolean {
+  const clip = by.getBoundingClientRect();
+  if (box.left < clip.left - 1 || box.right > clip.right + 1 || box.top < clip.top - 1)
+    return false;
+  const next = by.nextElementSibling;
+  if (!next || !(next.matches("a[href]") || next.querySelector("a[href]")) || !shows(next))
+    return false;
+  for (let el: Element | null = text; el; el = el === by ? null : el.parentElement) {
+    // "to bottom" is what a gradient does without a word, so a browser leaves it out.
+    const { maskImage } = getComputedStyle(el);
+    const last = maskImage.match(/rgba?\([^)]*\)/g)?.at(-1);
+    if (/^linear-gradient\((?!to |-?[\d.]+deg)/.test(maskImage) && last && clear(last)) return true;
+  }
+  return false;
+}
+
+/**
  * Whether a text that a box cuts off only waits its turn there: the rest of a folded text, a part of
  * a map, a slide that can't be reached yet, a line of a marquee that runs, or a part of a row that a
  * transform moves, wholly outside while another part shows. When nothing of the row shows, it was moved
@@ -123,6 +144,7 @@ const map = (box: Element, text: Element) => {
 function waits(text: Element, by: Element, box: DOMRect): boolean {
   if (text.closest("[inert]") || folded(by) || map(by, text)) return true;
   const clip = by.getBoundingClientRect();
+  if (fades(text, by, box)) return true;
   const outside =
     box.right <= clip.left + 1 ||
     box.left >= clip.right - 1 ||
