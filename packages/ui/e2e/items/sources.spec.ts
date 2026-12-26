@@ -3,7 +3,7 @@ import { itemPage } from "./page.js";
 
 const { open } = itemPage("sources");
 
-test("many tiles stand in one row that scrolls by itself, also with the keys", {
+test("many tiles stand in one row that scrolls, and the page doesn't", {
   tag: "@engines",
 }, async ({ page }) => {
   await page.setViewportSize({ width: 500, height: 600 });
@@ -15,6 +15,11 @@ test("many tiles stand in one row that scrolls by itself, also with the keys", {
   await page.getByRole("link", { name: /Page of i/ }).focus();
   await expect(page.getByRole("link", { name: /Page of i/ })).toBeInViewport({ ratio: 1 });
   await expect.poll(left).toBeGreaterThan(500);
+  // The row itself takes the focus too, and the arrow keys.
+  await row.focus();
+  const before = await left();
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(left).toBeLessThan(before);
 });
 
 test("the whole tile is the link, and nobody is asked for an icon", {
@@ -27,6 +32,8 @@ test("the whole tile is the link, and nobody is asked for an icon", {
   await expect(page.getByRole("listitem")).toHaveCount(9);
   expect(asked.filter((url) => url.includes(".example"))).toEqual([]);
   // On the passage, far from the title.
-  await page.getByText("Low water comes").nth(1).click();
+  const passage = await page.getByText("Low water comes").nth(1).boundingBox();
+  if (!passage) throw new Error("There is no second passage");
+  await page.mouse.click(passage.x + 10, passage.y + 8);
   await expect(page).toHaveURL("https://b.example/page");
 });

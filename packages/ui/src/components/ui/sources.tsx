@@ -286,19 +286,17 @@ export const SourcesList = forwardRef<HTMLElement, SourcesListProps>(function So
     { role: "list" },
   );
   return (
-    // The room at its sides is for the focus ring, which it would cut off while it moves.
-    <CollapsibleContent data-slot="sources-content" className="-mx-0.5">
+    <CollapsibleContent data-slot="sources-content">
       {scrolls ? (
-        // The padding is room for the focus ring, which the box would cut off.
         <ScrollBox
           label={labels.count(items.length)}
           data-slot="sources-row"
-          className="-mx-1 rounded-lg px-1 pt-3 pb-2 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
+          className="rounded-lg pt-3 pb-2 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
         >
           {list}
         </ScrollBox>
       ) : (
-        <div data-slot="sources-room" className="px-0.5 pt-3 pb-1">
+        <div data-slot="sources-room" className="pt-3 pb-1">
           {list}
         </div>
       )}
@@ -499,8 +497,8 @@ export const SourceItem = forwardRef<HTMLElement, SourceItemProps>(
                   className={cn(
                     "group/source-link m-0 cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 font-[inherit] text-inherit focus-visible:outline-hidden",
                     cards
-                      ? // The whole tile is the link, and shows its focus.
-                        "w-full after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:rounded-lg focus-visible:after:ring-(length:--glowyx-ring-width,3px) focus-visible:after:ring-ring"
+                      ? // The whole tile is the link, and shows its focus: inside, or a row that scrolls would cut it off.
+                        "w-full after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:rounded-lg focus-visible:after:ring-(length:--glowyx-ring-width,3px) focus-visible:after:ring-ring focus-visible:after:ring-inset"
                       : "w-fit focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     linkClasses,
                   )}
