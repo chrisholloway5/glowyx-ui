@@ -212,7 +212,7 @@ holds(
     const [first] = nextCronRuns(schedule, { from, timeZone, count: 1 });
     const end = Date.parse(first ?? "");
     expect(end).toBeGreaterThan(from);
-    // A day on which the clocks change has rules of its own, and a week of minutes is enough.
+    // A day on which the clocks change has rules of its own, and two days of minutes are enough.
     fc.pre(timeZoneOffset(from - DAY, timeZone) === timeZoneOffset(end + DAY, timeZone));
     fc.pre(end - from < 2 * DAY);
     const offset = timeZoneOffset(from, timeZone) * 60_000;
@@ -228,7 +228,6 @@ holds(
     while (!isOn(next)) next += 60_000;
     expect(first).toBe(new Date(next).toISOString());
   },
-  { runs: 100 },
 );
 
 const nth = fc.record({

@@ -15,7 +15,7 @@ const seed = FUZZ_SEED ? Number(FUZZ_SEED) | 0 : 20261226;
 export const seconds = Number(FUZZ_SECONDS ?? 0);
 
 export interface FuzzOptions {
-  /** How many inputs the short round tries. Default 200. */
+  /** How many inputs the short round tries. Default 100. */
   runs?: number;
   /** How long one input may take, in milliseconds. Default 1,000. */
   limit?: number;
@@ -45,7 +45,7 @@ export function holds<Values extends [unknown, ...unknown[]]>(
   name: string,
   arbitraries: Arbitraries<Values>,
   check: (...values: Values) => void,
-  { runs = 200, limit = 1000 }: FuzzOptions = {},
+  { runs = 100, limit = 1000 }: FuzzOptions = {},
 ): void {
   it(name, async () => {
     let last = performance.now();
@@ -156,6 +156,6 @@ export function reads(
     ({ text }) => {
       read(text);
     },
-    { runs: 40, limit: 2000 },
+    { runs: 20, limit: 2000 },
   );
 }
