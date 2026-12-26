@@ -271,6 +271,24 @@ describe("SmoothList", () => {
       expect(screen.getByTestId("list")).toHaveFocus();
     });
 
+    it("goes on to the next item where the items are buttons themselves", () => {
+      const list = (names: string[]) => (
+        <SmoothList render={<div />}>
+          {names.map((name) => (
+            <SmoothListItem key={name} render={<button type="button" />}>
+              {name}
+            </SmoothListItem>
+          ))}
+        </SmoothList>
+      );
+      const { rerender } = render(list(["Oak", "Elm", "Ash"]));
+      act(() => button("Elm").focus());
+      rerender(list(["Oak", "Ash"]));
+      expect(button("Ash")).toHaveFocus();
+      rerender(list(["Oak"]));
+      expect(button("Oak")).toHaveFocus();
+    });
+
     it("is left where the page has put it", () => {
       const { rerender } = render(
         <>

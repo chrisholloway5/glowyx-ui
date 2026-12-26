@@ -25,7 +25,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds } from "../../lib/effect-numbers.js";
-import { tabbableIn } from "../../lib/tabbable.js";
+import { isFocusable, tabbableIn } from "../../lib/tabbable.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 
 /** More items than this change at once: that many moving things show nobody what went where. */
@@ -172,11 +172,14 @@ function hold(list: HTMLElement, items: HTMLElement[]): void {
   });
 }
 
+/** Where the focus can be in an item, which may be a button itself. */
+const stopsOf = (item: HTMLElement) => [...(isFocusable(item) ? [item] : []), ...tabbableIn(item)];
+
 /** The item with the focus, if one has it. */
 function focusIn(items: HTMLElement[]): Past["focus"] {
   const active = items[0]?.ownerDocument.activeElement;
   const item = active && items.find((el) => el.contains(active));
-  return item ? { item, at: tabbableIn(item).indexOf(active as HTMLElement) } : null;
+  return item ? { item, at: stopsOf(item).indexOf(active as HTMLElement) } : null;
 }
 
 /** Gives the focus of an item that has gone to the next one, at the same stop, or to the list. */
@@ -189,7 +192,7 @@ function handOn(list: HTMLElement, { items, focus }: Past): void {
   const near = [...items.slice(at + 1), ...items.slice(0, at).reverse()].find(
     (el) => el.isConnected && !el.hasAttribute(LEAVING),
   );
-  const stops = near ? tabbableIn(near) : [];
+  const stops = near ? stopsOf(near) : [];
   const next = stops[focus.at] ?? stops[0] ?? list;
   if (next === list && !list.hasAttribute("tabindex")) list.tabIndex = -1;
   next.focus();
