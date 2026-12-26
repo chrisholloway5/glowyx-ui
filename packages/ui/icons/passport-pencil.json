@@ -1,0 +1,17 @@
+{
+  "id": "passport-pencil",
+  "title": "Passport edit",
+  "category": "travel",
+  "tags": [
+    "edit passport",
+    "change passport",
+    "rename passport",
+    "write passport",
+    "edit travel document",
+    "change travel document"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-pencil" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

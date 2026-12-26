@@ -1,0 +1,17 @@
+{
+  "id": "passport-camera",
+  "title": "Passport with camera",
+  "category": "travel",
+  "tags": [
+    "photo of passport",
+    "passport picture",
+    "scan passport",
+    "passport snapshot",
+    "photo of travel document",
+    "travel document picture"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-camera" }],
+  "allow": {
+    "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+  }
+}

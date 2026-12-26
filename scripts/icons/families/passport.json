@@ -1,0 +1,69 @@
+{
+  "id": "passport",
+  "title": "Passport",
+  "category": "travel",
+  "names": ["passport", "travel document"],
+  "shapes": [{ "part": "passport" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "user",
+    "star",
+    "pencil",
+    "search",
+    "down",
+    "clock",
+    "camera",
+    "lock",
+    "sync"
+  ],
+  "own": {
+    "alert": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "camera": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "clock": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "lock": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "pencil": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "search": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "star": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "sync": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    },
+    "user": {
+      "allow": {
+        "weight": "a passport is known by its globe, and the globe stays clear beside the badge at 16 px"
+      }
+    }
+  }
+}
