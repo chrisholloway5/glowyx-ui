@@ -155,7 +155,10 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     const seen = track.current && viewOf(track.current);
     if (!seen || !frame.current || !list.current || length === 0) return;
     const share = shareAt(spots.current, mark.current, length);
-    if (!way) frame.current.scrollLeft = (isRtl(list.current) ? -1 : 1) * share * over;
+    // A row that was swiped before has kept its place by itself.
+    if (!way && last.current.way) {
+      frame.current.scrollLeft = (isRtl(list.current) ? -1 : 1) * share * over;
+    }
     const top = homeOf(seen, last.current, way, share);
     if (top !== null) seen.page.scrollTo({ top, behavior: "instant" });
     tell();
@@ -189,7 +192,11 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     if (typeof top === "number") viewOf(target as Element)?.page.scrollTo({ top });
   });
   // biome-ignore lint/correctness/useExhaustiveDependencies: these say when to look again
-  useEffect(() => follow(false), [follow, hash, way]);
+  useEffect(() => {
+    // The browser goes to its own idea of the place first.
+    const frame = requestAnimationFrame(() => follow(false));
+    return () => cancelAnimationFrame(frame);
+  }, [follow, hash, way]);
 
   const watch = useCallback(
     (element: HTMLElement) => {
@@ -218,7 +225,7 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     "data-glowyx-sideways-scroll": "",
     "data-moved": way ? "" : undefined,
     "aria-label": label,
-    className: cn("glowyx relative block min-w-0", className),
+    className: cn("glowyx relative box-border block min-w-0", className),
     children: (
       <div ref={track} className="glowyx min-w-0 print:h-auto!" style={{ height: way?.height }}>
         <div
@@ -238,10 +245,10 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
             onScroll={tell}
             // Both paddings are taken back by a margin: they are there for focus rings and shadows.
             className={cn(
-              "glowyx @container mx-[calc(-1*var(--glowyx-sideways-scroll-bleed,0.375rem))] -my-2 py-2 print:overflow-visible",
+              "glowyx @container box-border mx-[calc(-1*var(--glowyx-sideways-scroll-bleed,0.375rem))] -my-2 py-2 print:overflow-visible",
               way
                 ? "overflow-x-clip"
-                : "snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-[var(--glowyx-sideways-scroll-bleed,0.375rem)] outline-ring [scrollbar-width:none] focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px] [&::-webkit-scrollbar]:hidden",
+                : "overflow-x-auto pointer-coarse:snap-x pointer-coarse:snap-proximity overflow-y-hidden overscroll-x-contain scroll-px-[var(--glowyx-sideways-scroll-bleed,0.375rem)] outline-ring [scrollbar-width:none] focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px] [&::-webkit-scrollbar]:hidden",
             )}
           >
             <ul
