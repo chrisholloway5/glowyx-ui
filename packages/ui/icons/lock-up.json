@@ -1,0 +1,14 @@
+{
+  "id": "lock-up",
+  "title": "Lock with arrow up",
+  "category": "security",
+  "tags": [
+    "upload password",
+    "password up",
+    "send password",
+    "raise password",
+    "upload access",
+    "access up"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-arrow-up" }]
+}

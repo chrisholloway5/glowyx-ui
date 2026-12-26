@@ -1,0 +1,14 @@
+{
+  "id": "lock-star",
+  "title": "Lock with star",
+  "category": "security",
+  "tags": [
+    "favorite password",
+    "featured password",
+    "best password",
+    "rate password",
+    "favorite access",
+    "featured access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-star" }]
+}

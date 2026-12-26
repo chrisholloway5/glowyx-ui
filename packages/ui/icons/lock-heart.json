@@ -1,0 +1,14 @@
+{
+  "id": "lock-heart",
+  "title": "Lock with heart",
+  "category": "security",
+  "tags": [
+    "loved password",
+    "liked password",
+    "password wishlist",
+    "health password",
+    "loved access",
+    "liked access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-heart" }]
+}

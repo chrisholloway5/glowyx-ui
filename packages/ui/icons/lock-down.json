@@ -1,0 +1,14 @@
+{
+  "id": "lock-down",
+  "title": "Lock with arrow down",
+  "category": "security",
+  "tags": [
+    "download password",
+    "password down",
+    "save password",
+    "lower password",
+    "download access",
+    "access down"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-arrow-down" }]
+}

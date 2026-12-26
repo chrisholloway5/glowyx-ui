@@ -1,0 +1,14 @@
+{
+  "id": "lock-zap",
+  "title": "Lock with bolt",
+  "category": "security",
+  "tags": [
+    "fast password",
+    "instant password",
+    "password power",
+    "password automation",
+    "fast access",
+    "instant access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-bolt" }]
+}

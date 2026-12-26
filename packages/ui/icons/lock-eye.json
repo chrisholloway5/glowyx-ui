@@ -1,0 +1,14 @@
+{
+  "id": "lock-eye",
+  "title": "Lock with eye",
+  "category": "security",
+  "tags": [
+    "view password",
+    "preview password",
+    "watch password",
+    "visible password",
+    "view access",
+    "preview access"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-eye" }]
+}

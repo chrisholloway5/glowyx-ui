@@ -1,0 +1,14 @@
+{
+  "id": "lock-info",
+  "title": "Lock with info",
+  "category": "security",
+  "tags": [
+    "about password",
+    "password details",
+    "password information",
+    "more about password",
+    "about access",
+    "access details"
+  ],
+  "shapes": [{ "part": "lock" }, { "part": "badge-info" }]
+}
