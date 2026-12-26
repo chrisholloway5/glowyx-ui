@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-clock",
+  "title": "Weighing scale with clock",
+  "category": "health",
+  "tags": [
+    "weight history",
+    "recent weight",
+    "scheduled weight",
+    "weight time",
+    "scale history",
+    "recent scale"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-clock" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

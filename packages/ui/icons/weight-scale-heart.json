@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-heart",
+  "title": "Weighing scale with heart",
+  "category": "health",
+  "tags": [
+    "loved weight",
+    "liked weight",
+    "weight wishlist",
+    "health weight",
+    "loved scale",
+    "liked scale"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-heart" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

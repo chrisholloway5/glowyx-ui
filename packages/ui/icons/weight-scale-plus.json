@@ -1,0 +1,8 @@
+{
+  "id": "weight-scale-plus",
+  "title": "Weighing scale with plus",
+  "category": "health",
+  "tags": ["add weight", "new weight", "create weight", "extra weight", "add scale", "new scale"],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-plus" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

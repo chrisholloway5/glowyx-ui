@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-search",
+  "title": "Weighing scale search",
+  "category": "health",
+  "tags": [
+    "find weight",
+    "look for weight",
+    "browse weight",
+    "weight lookup",
+    "find scale",
+    "look for scale"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-search" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}

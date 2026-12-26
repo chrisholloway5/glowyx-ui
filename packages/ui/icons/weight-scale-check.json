@@ -1,0 +1,15 @@
+{
+  "id": "weight-scale-check",
+  "title": "Weighing scale with check",
+  "category": "health",
+  "tags": [
+    "weight done",
+    "approved weight",
+    "confirmed weight",
+    "weight complete",
+    "scale done",
+    "approved scale"
+  ],
+  "shapes": [{ "part": "weight-scale" }, { "part": "badge-check" }],
+  "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
+}
