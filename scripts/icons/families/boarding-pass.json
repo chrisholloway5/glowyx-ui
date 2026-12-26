@@ -1,0 +1,37 @@
+{
+  "id": "boarding-pass",
+  "title": "Boarding pass",
+  "category": "travel",
+  "names": ["boarding pass", "flight ticket"],
+  "shapes": [{ "part": "boarding-pass" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "user",
+    "star",
+    "down",
+    "heart",
+    "zap",
+    "search",
+    "crown",
+    "clock",
+    "dollar"
+  ],
+  "own": {
+    "plus": { "category": "aviation" },
+    "check": { "category": "aviation" },
+    "x": { "category": "aviation" },
+    "alert": { "category": "aviation" },
+    "user": { "category": "aviation" },
+    "star": { "category": "aviation" },
+    "down": { "category": "aviation" },
+    "heart": { "category": "aviation" },
+    "zap": { "category": "aviation" },
+    "search": { "category": "aviation" },
+    "crown": { "category": "aviation" },
+    "clock": { "category": "aviation" },
+    "dollar": { "category": "aviation" }
+  }
+}
