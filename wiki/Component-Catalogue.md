@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->516 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->517 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (76) ·
+[Forms and inputs](#forms-and-inputs) (77) ·
 [Dates and times](#dates-and-times) (35) ·
 [Data display](#data-display) (43) ·
 [Media](#media) (27) ·
@@ -95,6 +95,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Range Filter](https://glowyx-ui.com/docs/components/range-filter/) | From and to: two fields, a slider and bars that show how many results lie where. |
 | [Ranking List](https://glowyx-ui.com/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |

@@ -4362,6 +4362,20 @@ export {
   type RelativeTimeProps,
 } from "./components/ui/relative-time.js";
 export {
+  Repeater,
+  RepeaterAdd,
+  type RepeaterAddOwnProps,
+  type RepeaterAddProps,
+  type RepeaterChange,
+  RepeaterItem,
+  type RepeaterItemOwnProps,
+  type RepeaterItemProps,
+  type RepeaterLabels,
+  type RepeaterOwnProps,
+  type RepeaterProps,
+  type RepeaterTools,
+} from "./components/ui/repeater.js";
+export {
   type PanelSize,
   type PanelSizes,
   ResizableHandle,

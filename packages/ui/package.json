@@ -1873,6 +1873,10 @@
       "types": "./dist/components/icons/repeat-mode-icon.d.ts",
       "default": "./dist/components/icons/repeat-mode-icon.js"
     },
+    "./repeater": {
+      "types": "./dist/components/ui/repeater.d.ts",
+      "default": "./dist/components/ui/repeater.js"
+    },
     "./resizable-panels": {
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"

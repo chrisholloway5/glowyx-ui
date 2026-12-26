@@ -342,6 +342,7 @@ export const drawings = {
   reactions: () => import("../variants/reactions.tsx"),
   "relative-time": () => import("../variants/relative-time.tsx"),
   "repeat-mode-icon": () => import("../variants/repeat-mode-icon.tsx"),
+  repeater: () => import("../variants/repeater.tsx"),
   "resizable-panels": () => import("../variants/resizable-panels.tsx"),
   "resizable-textarea": () => import("../variants/resizable-textarea.tsx"),
   "response-comparison": () => import("../variants/response-comparison.tsx"),

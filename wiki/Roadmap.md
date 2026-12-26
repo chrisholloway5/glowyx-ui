@@ -80,14 +80,14 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 516
+## 0.3.0: from 416 components to 517
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 516 | 100 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 25,339 | 5,155 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 517 | 101 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 25,371 | 5,187 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/), [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) |
 | [Templates](https://glowyx-ui.com/docs/blocks/) | 9 | 8 | Sections and whole pages to copy |
@@ -97,11 +97,11 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 | [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 642 | 6 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The 516 by group:
+The 517 by group:
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 76 | 10 | [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/), [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/), [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/), [Floating Label](https://glowyx-ui.com/docs/components/floating-label/) |
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 77 | 11 | [Repeater](https://glowyx-ui.com/docs/components/repeater/), [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/), [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/), [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/) |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 35 | 14 | [Countdown](https://glowyx-ui.com/docs/components/countdown/), [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/), [Date Text Input](https://glowyx-ui.com/docs/components/date-text-input/), [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/), [Event Calendar Week](https://glowyx-ui.com/docs/components/event-calendar-week/), [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 43 | 10 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/), [Person Parts](https://glowyx-ui.com/docs/components/person-parts/), [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Question List](https://glowyx-ui.com/docs/components/question-list/), [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 27 | 3 | [Logo](https://glowyx-ui.com/docs/components/logo/), [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |

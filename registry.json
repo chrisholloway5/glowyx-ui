@@ -664,6 +664,18 @@
       ]
     },
     {
+      "name": "repeater",
+      "type": "registry:ui",
+      "title": "Repeater",
+      "description": "A group of fields people can add, remove and put in order, as often as needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/repeater.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable-textarea",
       "type": "registry:ui",
       "title": "Resizable Textarea",
@@ -12074,6 +12086,18 @@
         {
           "path": "packages/ui/src/lib/form-data.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form-names-context",
+      "type": "registry:hook",
+      "title": "Form Names Context",
+      "description": "Tells the parts of a Form when they may give its fields other names.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/form-names-context.ts",
+          "type": "registry:hook"
         }
       ]
     },

@@ -504,6 +504,7 @@ import formItem from "../content/items/form.ts";
 import formChangesItem from "../content/items/form-changes.ts";
 import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
+import formNamesContextItem from "../content/items/form-names-context.ts";
 import formValueItem from "../content/items/form-value.ts";
 import formatUsageItem from "../content/items/format-usage.ts";
 import freeShippingMeterItem from "../content/items/free-shipping-meter.ts";
@@ -801,6 +802,7 @@ import relativeFormatItem from "../content/items/relative-format.ts";
 import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
+import repeaterItem from "../content/items/repeater.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resizableTextareaItem from "../content/items/resizable-textarea.ts";
 import responseComparisonItem from "../content/items/response-comparison.ts";
@@ -1251,6 +1253,7 @@ export const items = listOf(
   rangeFilterItem,
   rankingListItem,
   ratingItem,
+  repeaterItem,
   resizableTextareaItem,
   saveStatusItem,
   schemaFormItem,
@@ -2148,6 +2151,7 @@ export const items = listOf(
   forceLayoutItem,
   formChangesItem,
   formDataItem,
+  formNamesContextItem,
   formValueItem,
   formatUsageItem,
   funnelChartStepsItem,
