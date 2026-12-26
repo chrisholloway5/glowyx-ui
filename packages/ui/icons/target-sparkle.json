@@ -1,0 +1,14 @@
+{
+  "id": "target-sparkle",
+  "title": "Target with spark",
+  "category": "charts",
+  "tags": [
+    "goal with ai",
+    "generate goal",
+    "smart goal",
+    "magic goal",
+    "objective with ai",
+    "generate objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-sparkle" }]
+}

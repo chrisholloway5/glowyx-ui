@@ -1,0 +1,14 @@
+{
+  "id": "target-heart",
+  "title": "Target with heart",
+  "category": "charts",
+  "tags": [
+    "loved goal",
+    "liked goal",
+    "goal wishlist",
+    "health goal",
+    "loved objective",
+    "liked objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-heart" }]
+}

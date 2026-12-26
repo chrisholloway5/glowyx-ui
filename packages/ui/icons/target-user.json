@@ -1,0 +1,17 @@
+{
+  "id": "target-user",
+  "title": "Target with person",
+  "category": "charts",
+  "tags": [
+    "target audience",
+    "my goal",
+    "assigned goal",
+    "goal owner",
+    "personal goal",
+    "my objective",
+    "segment",
+    "personas",
+    "campaign"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-user" }]
+}

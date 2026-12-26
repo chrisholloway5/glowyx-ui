@@ -1,0 +1,14 @@
+{
+  "id": "target-alert",
+  "title": "Target with alert",
+  "category": "charts",
+  "tags": [
+    "goal warning",
+    "goal problem",
+    "goal error",
+    "check goal",
+    "objective warning",
+    "objective problem"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-alert" }]
+}
