@@ -124,7 +124,10 @@ describe("FoodCheckout", () => {
     await user.click(button());
     const title = await screen.findByRole("heading", { name: "Something changed in the kitchen" });
     expect(title).toHaveFocus();
-    expect(screen.getByText("Oranges with cinnamon has just run out.")).toBeVisible();
+    // Once to see, and once to hear, which comes a moment later.
+    const words = "Oranges with cinnamon has just run out.";
+    expect(screen.getByText(words, { ignore: "[role=status]" })).toBeVisible();
+    expect(await screen.findByText(words, { selector: "[role=status]" })).toBeInTheDocument();
 
     await user.click(button());
     expect(onOrder).toHaveBeenCalledOnce();
