@@ -1,0 +1,14 @@
+{
+  "id": "milk-check",
+  "title": "Milk with check",
+  "category": "drinks",
+  "tags": [
+    "milk done",
+    "approved milk",
+    "confirmed milk",
+    "milk complete",
+    "dairy done",
+    "approved dairy"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-check" }]
+}

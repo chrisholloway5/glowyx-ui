@@ -1,0 +1,14 @@
+{
+  "id": "milk-ban",
+  "title": "Milk with stop sign",
+  "category": "drinks",
+  "tags": [
+    "blocked milk",
+    "no milk",
+    "forbidden milk",
+    "not allowed milk",
+    "blocked dairy",
+    "no dairy"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-ban" }]
+}
