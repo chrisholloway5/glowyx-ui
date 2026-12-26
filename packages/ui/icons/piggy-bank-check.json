@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-check",
+  "title": "Piggy bank with check",
+  "category": "payments",
+  "tags": [
+    "savings done",
+    "approved savings",
+    "confirmed savings",
+    "savings complete",
+    "money box done",
+    "approved money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-check" }]
+}

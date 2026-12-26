@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-dollar",
+  "title": "Piggy bank with dollar sign",
+  "category": "payments",
+  "tags": [
+    "savings price",
+    "savings cost",
+    "paid savings",
+    "savings payment",
+    "money box price",
+    "money box cost"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-dollar" }]
+}

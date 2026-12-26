@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-share",
+  "title": "Piggy bank with arrow out",
+  "category": "payments",
+  "tags": [
+    "share savings",
+    "open savings",
+    "export savings",
+    "external savings",
+    "share money box",
+    "open money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-arrow-out" }]
+}

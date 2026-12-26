@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-minus",
+  "title": "Piggy bank with minus",
+  "category": "payments",
+  "tags": [
+    "remove savings",
+    "take away savings",
+    "fewer savings",
+    "less savings",
+    "remove money box",
+    "take away money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-minus" }]
+}

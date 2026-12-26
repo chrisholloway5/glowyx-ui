@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-chart",
+  "title": "Piggy bank with bars",
+  "category": "payments",
+  "tags": [
+    "savings statistics",
+    "savings report",
+    "savings analytics",
+    "savings numbers",
+    "money box statistics",
+    "money box report"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-chart" }]
+}
