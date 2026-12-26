@@ -7820,6 +7820,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-sample.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/blog-magazine/blog-magazine-zones.ts",
           "type": "registry:component"
         }
@@ -8298,6 +8302,10 @@
         {
           "path": "apps/docs/src/blocks/newsletter-topics/newsletter-topics-data.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-topics/newsletter-topics-sample.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -8318,6 +8326,10 @@
         {
           "path": "apps/docs/src/blocks/newsletter-inline/newsletter-inline-form.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-inline/newsletter-inline-sample.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -8337,6 +8349,10 @@
         },
         {
           "path": "apps/docs/src/blocks/newsletter-preview/newsletter-preview-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/newsletter-preview/newsletter-preview-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -8529,6 +8545,10 @@
         },
         {
           "path": "apps/docs/src/blocks/site-footer-publication/site-footer-publication-letter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-publication/site-footer-publication-sample.ts",
           "type": "registry:component"
         }
       ]

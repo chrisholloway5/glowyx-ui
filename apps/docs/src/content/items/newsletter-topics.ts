@@ -30,7 +30,7 @@ export default {
       text: "A letter that can't be chosen now has the reason in `closed`.",
     },
     {
-      text: "Both requests are samples and send nothing. Put your own into `subscribe` and `save` in `newsletter-topics-choice.tsx`, then take `sample` out of the labels.",
+      text: "Both requests are samples and send nothing. Put your own into `subscribe` and `save` in `newsletter-topics-sample.ts`, then take `sample` out of the labels.",
     },
   ],
   keyboard: [

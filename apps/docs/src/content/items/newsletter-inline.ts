@@ -14,7 +14,7 @@ export default {
       code: '<NewsletterInline rhythm={{ often: "Every Thursday", length: "Three minutes" }} />',
     },
     {
-      text: "The form is a sample and sends nothing. Put your own request into `subscribe` in `newsletter-inline-form.tsx`, then take `sample` out of the labels.",
+      text: "The form is a sample and sends nothing. Put your own request into `subscribe` in `newsletter-inline-sample.ts`, then take `sample` out of the labels.",
     },
     {
       text: "Pass `consent` with a sentence if people have to tick a box first. The button can be pressed all the same, and says what is missing.",

@@ -1,18 +1,9 @@
 "use client";
 
-import { SignupForm, type SignupFormSubscribe } from "glowyx-ui";
+import { SignupForm } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { labels as ourLabels } from "./newsletter-preview-data";
-
-/**
- * Stands in for your server, and sends nothing. Put your own request here. Return nothing when all is done,
- * `{ confirm: true }` when a link in a mail comes first, and `{ error }` with a sentence for people.
- * Then take `sample` out of the labels.
- */
-const subscribe: SignupFormSubscribe = async () => {
-  await new Promise((done) => setTimeout(done, 900));
-  return { confirm: true };
-};
+import { subscribe } from "./newsletter-preview-sample";
 
 export interface NewsletterPreviewFormProps {
   note: ReactNode;

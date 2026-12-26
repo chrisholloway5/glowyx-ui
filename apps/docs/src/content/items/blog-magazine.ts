@@ -31,7 +31,7 @@ export default {
       code: '<BlogMagazine now={new Date().toISOString()} timeZone="Europe/London" pieces={pieces} />',
     },
     {
-      text: "Every two minutes the page asks how much has come out since. That request is a sample and finds nothing: put your own into `countSince` in `blog-magazine-fresh.tsx`.",
+      text: "Every two minutes the page asks how much has come out since. That request is a sample and finds nothing: put your own into `countSince` in `blog-magazine-sample.ts`.",
     },
     {
       text: "Below Header: Publication, which has the date already, write the time alone.",

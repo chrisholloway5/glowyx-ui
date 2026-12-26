@@ -3,15 +3,10 @@
 import { Button, useInterval } from "glowyx-ui";
 import { type ReactNode, useState } from "react";
 import { labels as ourLabels } from "./blog-magazine-data";
+import { countSince } from "./blog-magazine-sample";
 
 /** Every two minutes, and not while the tab is hidden. */
 const EVERY = 120_000;
-
-/**
- * How many pieces have come out since then. A sample that finds none: ask your own server, such as
- * `fetch("/api/pieces/count?since=" + since)`.
- */
-const countSince: (since: string) => Promise<number> = async () => 0;
 
 export interface BlogMagazineFreshProps {
   /** When the page was put together, and the same as people read it. */

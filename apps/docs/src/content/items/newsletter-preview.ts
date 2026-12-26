@@ -20,7 +20,7 @@ export default {
       text: "`earlier` takes the ones before it, the newest first. Four are enough: the others belong into an archive.",
     },
     {
-      text: "The form is a sample and sends nothing. Put your own request into `subscribe` in `newsletter-preview-form.tsx`, then take `sample` out of the labels.",
+      text: "The form is a sample and sends nothing. Put your own request into `subscribe` in `newsletter-preview-sample.ts`, then take `sample` out of the labels.",
     },
   ],
   accessibility:

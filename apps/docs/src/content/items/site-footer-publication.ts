@@ -17,7 +17,7 @@ export default {
       code: '<SiteFooterPublication reading="back-in-the-water" />',
     },
     {
-      text: "The field for the letter sends nothing yet and says so. Your request goes into `subscribe` in `site-footer-publication-letter.tsx`; then take `sample` out of the labels.",
+      text: "The field for the letter sends nothing yet and says so. Your request goes into `subscribe` in `site-footer-publication-sample.ts`; then take `sample` out of the labels.",
     },
     {
       text: 'If your pieces have a time beside their day, pass the paper\'s own `timeZone`, such as `"Europe/London"`.',
