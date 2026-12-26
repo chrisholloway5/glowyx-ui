@@ -1,0 +1,14 @@
+{
+  "id": "kettle-zap",
+  "title": "Kettle with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast kettle",
+    "instant kettle",
+    "kettle power",
+    "kettle automation",
+    "fast boiling water",
+    "instant boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-bolt" }]
+}

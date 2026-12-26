@@ -1,0 +1,14 @@
+{
+  "id": "kettle-plus",
+  "title": "Kettle with plus",
+  "category": "appliances",
+  "tags": [
+    "add kettle",
+    "new kettle",
+    "create kettle",
+    "extra kettle",
+    "add boiling water",
+    "new boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-plus" }]
+}

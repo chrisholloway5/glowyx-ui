@@ -1,0 +1,20 @@
+{
+  "id": "kettle",
+  "title": "Kettle",
+  "category": "appliances",
+  "names": ["kettle", "boiling water"],
+  "shapes": [{ "part": "kettle-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "flame",
+    "heart",
+    "wifi",
+    "clock",
+    "zap",
+    "lock",
+    "drop"
+  ]
+}

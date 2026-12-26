@@ -1,0 +1,14 @@
+{
+  "id": "kettle-clock",
+  "title": "Kettle with clock",
+  "category": "appliances",
+  "tags": [
+    "kettle history",
+    "recent kettle",
+    "scheduled kettle",
+    "kettle time",
+    "boiling water history",
+    "recent boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-clock" }]
+}
