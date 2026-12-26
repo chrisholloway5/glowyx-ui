@@ -1,0 +1,9 @@
+{
+  "id": "salad",
+  "title": "Salad",
+  "category": "food",
+  "names": ["salad", "healthy food"],
+  "shapes": [{ "part": "salad-beside" }],
+  "badges": ["plus", "check", "x", "alert", "drop", "star", "heart", "minus", "clock"],
+  "corner": "top"
+}

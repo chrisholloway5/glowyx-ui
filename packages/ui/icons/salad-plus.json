@@ -1,0 +1,17 @@
+{
+  "id": "salad-plus",
+  "title": "Salad with plus",
+  "category": "food",
+  "tags": [
+    "add salad",
+    "new salad",
+    "create salad",
+    "extra salad",
+    "add healthy food",
+    "new healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

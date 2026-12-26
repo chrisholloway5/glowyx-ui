@@ -1,0 +1,17 @@
+{
+  "id": "salad-heart",
+  "title": "Salad with heart",
+  "category": "food",
+  "tags": [
+    "loved salad",
+    "liked salad",
+    "salad wishlist",
+    "health salad",
+    "loved healthy food",
+    "liked healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

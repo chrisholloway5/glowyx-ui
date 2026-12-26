@@ -1,0 +1,17 @@
+{
+  "id": "salad-x",
+  "title": "Salad with cross",
+  "category": "food",
+  "tags": [
+    "delete salad",
+    "cancel salad",
+    "salad failed",
+    "close salad",
+    "delete healthy food",
+    "cancel healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

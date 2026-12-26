@@ -1,0 +1,17 @@
+{
+  "id": "salad-alert",
+  "title": "Salad with alert",
+  "category": "food",
+  "tags": [
+    "salad warning",
+    "salad problem",
+    "salad error",
+    "check salad",
+    "healthy food warning",
+    "healthy food problem"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

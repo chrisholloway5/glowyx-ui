@@ -1,0 +1,17 @@
+{
+  "id": "salad-check",
+  "title": "Salad with check",
+  "category": "food",
+  "tags": [
+    "salad done",
+    "approved salad",
+    "confirmed salad",
+    "salad complete",
+    "healthy food done",
+    "approved healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
