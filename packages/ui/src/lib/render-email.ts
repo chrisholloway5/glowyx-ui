@@ -158,18 +158,27 @@ function openAt(stack: readonly Open[], tag: string): number {
   return -1;
 }
 
-/** Tables for Outlook on Windows, which knows no max-width and puts no boxes beside each other. */
-function forOutlook(what: string): readonly [before: string, after: string] {
+/**
+ * Tables for Outlook on Windows, which knows no max-width and puts no boxes beside each other. A row stands
+ * where the text around it does, and a cell in it on the height that its style says.
+ */
+function forOutlook(
+  what: string,
+  align: string,
+  style: string,
+): readonly [before: string, after: string] {
   // It shows a picture that has display:none.
   if (what === "none") return ["<!--[if !mso]><!-->", "<!--<![endif]-->"];
   const [, kind, width] = /^(box|row|cell)(?::(\d+))?$/.exec(what) ?? [];
   if (!kind) return ["", ""];
   const wide = width ? ` width="${width}"` : "";
-  const table = `<table role="presentation" align="center"${wide} cellpadding="0" cellspacing="0" border="0"><tr>`;
+  const middle = kind === "box" || align === "center" ? ' align="center"' : "";
+  const table = `<table role="presentation"${middle}${wide} cellpadding="0" cellspacing="0" border="0"><tr>`;
+  const height = /vertical-align:\s*middle/.test(style) ? "middle" : "top";
   const [open, close] = {
     box: [`${table}<td>`, "</td></tr></table>"],
     row: [table, "</tr></table>"],
-    cell: [`<td valign="top"${wide}>`, "</td>"],
+    cell: [`<td valign="${height}"${wide}>`, "</td>"],
   }[kind as "box" | "row" | "cell"] as [string, string];
   return [`<!--[if mso]>${open}<![endif]-->`, `<!--[if mso]>${close}<![endif]-->`];
 }
@@ -534,7 +543,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
     const own = take("data-email-text");
     const said = take("data-email-problem");
     for (const problem of said ? said.split("\n") : []) problems.add(problem);
-    const [before, after] = forOutlook(take("data-email-outlook") ?? "");
+    const outlook = take("data-email-outlook") ?? "";
     for (const key of [...attributes.keys()]) {
       if (key.startsWith("on")) problems.add(NO_SCRIPT);
       if (/^(data-|on)/.test(key)) attributes.delete(key);
@@ -568,6 +577,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
         style = `text-align:${align};${style ?? ""}`;
       }
     }
+    const [before, after] = forOutlook(outlook, align, style ?? "");
     if (style !== undefined) {
       const { style: sent, name: night } = plain(style, dir);
       attributes.set("style", sent.replace(/&/g, "&amp;"));
