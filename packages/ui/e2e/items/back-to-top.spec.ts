@@ -73,12 +73,26 @@ test("it stays above the footer and makes the page no longer", {
     .toBe(16);
 });
 
-test("a wheel stops the ride", async ({ page }) => {
+test("a wheel stops the ride", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   await turnRound(page, 1100);
   await page.mouse.move(400, 300);
   await button(page).evaluate((el) => (el as HTMLElement).click());
-  await page.mouse.wheel(0, 400);
+  await page.waitForFunction(() => scrollY < 1100);
+  await page.evaluate(() =>
+    addEventListener(
+      "wheel",
+      () => {
+        document.title = String(Math.round(scrollY));
+      },
+      { capture: true, once: true },
+    ),
+  );
+  await page.mouse.wheel(0, 40);
+  await expect(page).toHaveTitle(/^\d+$/);
+  const ended = Number(await page.title());
   await page.waitForTimeout(1200);
   expect(await place(page)).toBeGreaterThan(0);
+  // The wheel itself may still move it by its 40 px. Firefox used to ride on to the start.
+  expect(Math.abs((await place(page)) - ended)).toBeLessThan(60);
 });

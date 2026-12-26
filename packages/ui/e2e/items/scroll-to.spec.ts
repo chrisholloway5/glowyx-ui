@@ -57,14 +57,23 @@ test("moves the box and the page to bring a row to the middle", async ({ page })
   expect(row).toBeLessThan(700);
 });
 
-test("a wheel on the way ends it", async ({ page }) => {
+test("a wheel on the way ends it", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Page");
   await page.mouse.move(100, 500);
-  const way = page.evaluate(() => window.go("terms", { focus: true }));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await page.evaluate(() => {
+    void window.go("terms", { focus: true }).then((arrived) => {
+      document.title = `${arrived} ${Math.round(scrollY)}`;
+    });
+  });
+  // By the frame: Safari's glide is over soon.
+  await page.waitForFunction(() => scrollY > 0);
   await page.mouse.wheel(0, -40);
-  expect(await way).toBe(false);
+  await expect(page).toHaveTitle(/^false /);
+  const ended = Number((await page.title()).split(" ")[1]);
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  // It stays ended: Firefox used to glide on to the place all the same.
+  await page.waitForTimeout(900);
+  expect(Math.abs((await page.evaluate(() => scrollY)) - ended)).toBeLessThan(60);
   expect(await top(page, "terms")).toBeGreaterThan(700);
 });
 

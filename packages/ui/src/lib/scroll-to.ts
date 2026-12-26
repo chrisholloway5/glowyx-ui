@@ -2,6 +2,7 @@
  * Scrolls to an element and tells when it is there. Kept free of "use client" so any module can import
  * it, but it needs a page: call it in an event or an effect.
  */
+import { haltScroll } from "./halt-scroll.js";
 import { findScroller, pageOf, placeInView } from "./scroll-range.js";
 import { focusTarget } from "./skip-link-target.js";
 
@@ -131,8 +132,6 @@ function plan(
   return moves;
 }
 
-const halt = (box: Element) => box.scrollTo({ top: box.scrollTop, behavior: "instant" });
-
 /** Scrolls, and calls `then` when every box is there or has stopped. Returns what gives up waiting. */
 function go(moves: readonly Move[], smooth: boolean, then: () => void): () => void {
   for (const { box, top } of moves) box.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
@@ -218,7 +217,7 @@ export function scrollToElement(
     const ride: Ride = {
       boxes,
       end: (others = []) => {
-        for (const box of boxes) if (!others.includes(box)) halt(box);
+        for (const box of boxes) if (!others.includes(box)) haltScroll(box);
         finish(false);
       },
     };
@@ -226,7 +225,7 @@ export function scrollToElement(
     const move = () => {
       const moves = element.isConnected ? plan(element, boxes, block, offset) : null;
       // One that gets a new place goes there without a stop. The others would glide on to the old one.
-      for (const box of gliding) if (!moves?.some((each) => each.box === box)) halt(box);
+      for (const box of gliding) if (!moves?.some((each) => each.box === box)) haltScroll(box);
       gliding.clear();
       if (!moves) return finish(false);
       if (moves.length === 0 || turns === GOES) return finish(true);
