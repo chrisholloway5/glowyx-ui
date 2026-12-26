@@ -25,7 +25,7 @@ Report it privately through GitHub instead:
 - An assessment and a planned fix date within **10 working days**.
 - Credit in the release notes and the published advisory, unless you'd rather stay anonymous.
 
-If the report is confirmed, we fix it in a private branch, publish a patched version and then publish a GitHub Security Advisory.
+If the report is confirmed, we fix it in a private branch, publish a patched version whose release notes name the weakness, with its CVE if it has one, and then publish a GitHub Security Advisory.
 
 ## Scope
 
