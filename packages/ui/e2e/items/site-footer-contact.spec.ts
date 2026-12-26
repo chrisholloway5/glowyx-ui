@@ -5,7 +5,7 @@ import { withoutScripts } from "./without-scripts.js";
 const tag = "@engines";
 const show = { id: "site-footer-contact", show: "block" };
 
-const footer = (page: Page) => page.getByRole("contentinfo");
+const footer = (page: Page) => page.locator("footer");
 const heading = (page: Page, name: string) => page.getByRole("heading", { name });
 const pin = (page: Page) => page.getByRole("button", { name: /Wexcombe Electrics/ });
 const ring = (page: Page) => page.getByRole("link", { name: "Ring +44 1632 960 118" });

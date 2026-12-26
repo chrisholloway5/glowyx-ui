@@ -34,9 +34,10 @@ test("shows two and a half cards, and the count says seven at the end", { tag },
   await expect(slide(page, 4)).not.toBeInViewport();
   await expect(count(page, "1 of 7")).toBeVisible();
   await expect(previous(page)).toHaveAttribute("aria-disabled", "true");
+  await next(page).focus();
   for (let press = 0; press < 7; press++) {
     if ((await next(page).getAttribute("aria-disabled")) === "true") break;
-    await next(page).click();
+    await page.keyboard.press("Enter");
   }
   await expect(slide(page, 7)).toBeInViewport({ ratio: 1 });
   await expect(count(page, "7 of 7")).toBeVisible();
