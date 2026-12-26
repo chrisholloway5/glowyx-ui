@@ -31,3 +31,19 @@ export const prices = {
     href: startWith("town"),
   },
 } satisfies Record<string, Price>;
+
+export type PlanId = keyof typeof prices;
+
+export type Period = "month" | "year";
+
+/** A price in a sentence: "free", "$48 a month", or "$480 a year". */
+export function priceText(id: PlanId, period: Period = "month"): string {
+  const price: Price = prices[id];
+  if (!price.prices) return "free";
+  const sum = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  });
+  return `${sum.format(price.prices[period])} a ${period}`;
+}
