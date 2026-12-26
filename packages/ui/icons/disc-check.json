@@ -1,0 +1,14 @@
+{
+  "id": "disc-check",
+  "title": "Disc with check",
+  "category": "audio",
+  "tags": [
+    "record done",
+    "approved record",
+    "confirmed record",
+    "record complete",
+    "album done",
+    "approved album"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-check" }]
+}

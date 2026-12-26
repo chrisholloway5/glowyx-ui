@@ -1,0 +1,14 @@
+{
+  "id": "disc-star",
+  "title": "Disc with star",
+  "category": "audio",
+  "tags": [
+    "favorite record",
+    "featured record",
+    "best record",
+    "rate record",
+    "favorite album",
+    "featured album"
+  ],
+  "shapes": [{ "part": "record" }, { "part": "badge-star" }]
+}
