@@ -203,7 +203,7 @@ describe("the brand's colour as a ground", () => {
     for (const token of ["background", "foreground", "primary", "primary-foreground", "ring"]) {
       expect(classes).toContain(`*:[--${token}:`);
     }
-    expect(classes).toContain("_10%,var(--glowyx-section-ground))");
+    expect(classes).toContain("_10%,var(--glowyx-section-brand))");
     expect(classes).toContain("*:[--input:color-mix(in_oklab,var(--glowyx-section-ink)_60%");
   });
 });

@@ -119,6 +119,47 @@ for (const dark of [false, true]) {
   });
 }
 
+for (const dark of [false, true]) {
+  test(`every ground is told as the colour that is seen, ${dark ? "dark" : "light"}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 1800 });
+    await open(page, "Grounds", { dark });
+    const patches = await page.getByTestId("patch").evaluateAll((all) =>
+      all.map((patch) => {
+        const { x, y } = patch.getBoundingClientRect();
+        return { x, y: y + 20 };
+      }),
+    );
+    expect(patches).toHaveLength(10);
+    const png = (await page.screenshot({ scale: "css" })).toString("base64");
+    // 6 px on this side of its edge and 6 px on that one.
+    const steps = await page.evaluate(
+      async ([base64, places]) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${base64}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = [image.width, image.height];
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("There is no canvas");
+        context.drawImage(image, 0, 0);
+        const { data } = context.getImageData(0, 0, image.width, image.height);
+        const at = (x: number, y: number) => {
+          const first = (Math.round(y) * image.width + Math.round(x)) * 4;
+          return [...data.subarray(first, first + 3)];
+        };
+        return places.map(({ x, y }) => {
+          const beside = at(x - 6, y);
+          return Math.max(...at(x + 6, y).map((value, i) => Math.abs(value - (beside[i] ?? 0))));
+        });
+      },
+      [png, patches] as const,
+    );
+    expect(Math.max(...steps)).toBeLessThanOrEqual(1);
+  });
+}
+
 test("what is sticky in a section sticks to the window", async ({ page }) => {
   await open(page, "Sticky");
   await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));

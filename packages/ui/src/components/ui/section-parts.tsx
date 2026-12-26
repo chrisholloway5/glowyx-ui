@@ -36,33 +36,36 @@ const heading = (level: number) => `h${Math.min(level, 6)}` as keyof JSX.Intrins
  * 10% of the text colour in a fill leaves the text on it 4.9:1 in the theme where it is faintest.
  */
 const onPrimary = [
-  "bg-primary text-primary-foreground [print-color-adjust:exact]",
-  "[--glowyx-section-ground:var(--primary)] [--glowyx-section-ink:var(--primary-foreground)]",
-  "*:[--background:var(--glowyx-section-ground)] *:[--foreground:var(--glowyx-section-ink)]",
-  "*:[--card:var(--glowyx-section-ground)] *:[--card-foreground:var(--glowyx-section-ink)]",
-  "*:[--primary:var(--glowyx-section-ink)] *:[--primary-foreground:var(--glowyx-section-ground)] *:[--primary-hover:initial]",
-  "*:[--secondary:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-ground))] *:[--secondary-foreground:var(--glowyx-section-ink)]",
-  "*:[--muted:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-ground))] *:[--muted-foreground:var(--glowyx-section-ink)]",
-  "*:[--accent:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-ground))] *:[--accent-foreground:var(--glowyx-section-ink)]",
-  "*:[--border:color-mix(in_oklab,var(--glowyx-section-ink)_30%,var(--glowyx-section-ground))] *:[--input:color-mix(in_oklab,var(--glowyx-section-ink)_60%,var(--glowyx-section-ground))] *:[--ring:var(--glowyx-section-ink)]",
+  "bg-primary text-primary-foreground [--glowyx-section-ground:var(--primary)] [print-color-adjust:exact]",
+  "[--glowyx-section-brand:var(--primary)] [--glowyx-section-ink:var(--primary-foreground)]",
+  "*:[--background:var(--glowyx-section-brand)] *:[--foreground:var(--glowyx-section-ink)]",
+  "*:[--card:var(--glowyx-section-brand)] *:[--card-foreground:var(--glowyx-section-ink)]",
+  "*:[--primary:var(--glowyx-section-ink)] *:[--primary-foreground:var(--glowyx-section-brand)] *:[--primary-hover:initial]",
+  "*:[--secondary:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-brand))] *:[--secondary-foreground:var(--glowyx-section-ink)]",
+  "*:[--muted:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-brand))] *:[--muted-foreground:var(--glowyx-section-ink)]",
+  "*:[--accent:color-mix(in_oklab,var(--glowyx-section-ink)_10%,var(--glowyx-section-brand))] *:[--accent-foreground:var(--glowyx-section-ink)]",
+  "*:[--border:color-mix(in_oklab,var(--glowyx-section-ink)_30%,var(--glowyx-section-brand))] *:[--input:color-mix(in_oklab,var(--glowyx-section-ink)_60%,var(--glowyx-section-brand))] *:[--ring:var(--glowyx-section-ink)]",
   // Red on blue can't be read. The icon and the words say what is wrong.
-  "*:[--destructive:var(--glowyx-section-ink)] *:[--destructive-foreground:var(--glowyx-section-ground)]",
-  "*:[--success:var(--glowyx-section-ink)] *:[--success-foreground:var(--glowyx-section-ground)]",
+  "*:[--destructive:var(--glowyx-section-ink)] *:[--destructive-foreground:var(--glowyx-section-brand)]",
+  "*:[--success:var(--glowyx-section-ink)] *:[--success-foreground:var(--glowyx-section-brand)]",
 ].join(" ");
 
 /**
  * The space between two sections belongs to the second: where both have the same ground, the first gives
  * its own up. With two spaces the page would have a hole between them that is twice as high as the space
  * at the edge of a band. Through a variable, so that a `pb-` class of the caller's still wins.
+ *
+ * Each says its ground as one plain colour too, for what sticks in it and covers the lines that go by.
  */
 const tones: Readonly<Record<NonNullable<SectionOwnProps["tone"]>, string>> = {
   default:
-    "not-data-separate:has-[+[data-slot=section][data-tone=default]:not([data-separate])]:[--glowyx-section-below:0px]",
+    "[--glowyx-section-ground:var(--background)] not-data-separate:has-[+[data-slot=section][data-tone=default]:not([data-separate])]:[--glowyx-section-below:0px]",
   muted:
-    "bg-muted/50 not-data-separate:has-[+[data-slot=section][data-tone=muted]:not([data-separate])]:[--glowyx-section-below:0px]",
-  outlined: "border-y border-border has-[+[data-slot=section][data-tone=outlined]]:border-b-0",
+    "bg-muted/50 [--glowyx-section-ground:color-mix(in_srgb,var(--muted)_50%,var(--background))] not-data-separate:has-[+[data-slot=section][data-tone=muted]:not([data-separate])]:[--glowyx-section-below:0px]",
+  outlined:
+    "border-y border-border [--glowyx-section-ground:var(--background)] has-[+[data-slot=section][data-tone=outlined]]:border-b-0",
   inverse:
-    "dark bg-card text-foreground not-data-separate:has-[+[data-slot=section][data-tone=inverse]:not([data-separate])]:[--glowyx-section-below:0px]",
+    "dark bg-card text-foreground [--glowyx-section-ground:var(--card)] not-data-separate:has-[+[data-slot=section][data-tone=inverse]:not([data-separate])]:[--glowyx-section-below:0px]",
   primary: `${onPrimary} not-data-separate:has-[+[data-slot=section][data-tone=primary]:not([data-separate])]:[--glowyx-section-below:0px]`,
 };
 
@@ -346,9 +349,10 @@ export type SectionPanelProps = SectionPanelOwnProps & PartProps<"div">;
 
 const panelTones: Readonly<Record<NonNullable<SectionPanelOwnProps["tone"]>, string>> = {
   // Stronger than the band of the same name: a pale surface this small would have no edge.
-  muted: "bg-muted",
-  outlined: "border border-border bg-card text-card-foreground",
-  inverse: "dark bg-card text-foreground",
+  muted: "bg-muted [--glowyx-section-ground:var(--muted)]",
+  outlined:
+    "border border-border bg-card text-card-foreground [--glowyx-section-ground:var(--card)]",
+  inverse: "dark bg-card text-foreground [--glowyx-section-ground:var(--card)]",
   primary: onPrimary,
 };
 

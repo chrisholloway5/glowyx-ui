@@ -128,6 +128,32 @@ export function OnPrimary() {
   );
 }
 
+/** A patch in the colour that each one gives as its ground. It can't be seen. */
+export function Grounds() {
+  const patch = (
+    <div data-testid="patch" style={{ height: 40, background: "var(--glowyx-section-ground)" }} />
+  );
+  return (
+    <div style={{ width: "100%" }}>
+      {(["default", "muted", "outlined", "inverse", "primary"] as const).map((tone) => (
+        <Section key={tone} tone={tone} spacing="sm">
+          {patch}
+        </Section>
+      ))}
+      <Section>
+        {(["muted", "outlined", "inverse", "primary"] as const).map((tone) => (
+          <SectionPanel key={tone} tone={tone}>
+            {patch}
+          </SectionPanel>
+        ))}
+        <SectionPanel tone="primary">
+          <SectionPanel tone="outlined">{patch}</SectionPanel>
+        </SectionPanel>
+      </Section>
+    </div>
+  );
+}
+
 export function Sticky() {
   return (
     <div style={{ width: "100%" }}>
