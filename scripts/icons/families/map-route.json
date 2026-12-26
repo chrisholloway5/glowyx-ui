@@ -1,0 +1,22 @@
+{
+  "id": "map-route",
+  "title": "Route",
+  "category": "maps",
+  "names": ["route", "directions"],
+  "shapes": [{ "part": "route-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "zap",
+    "heart",
+    "user",
+    "search",
+    "swap",
+    "clock",
+    "sync"
+  ]
+}
