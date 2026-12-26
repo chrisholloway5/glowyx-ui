@@ -1,0 +1,14 @@
+{
+  "id": "tag-shield",
+  "title": "Tag with shield",
+  "category": "offers",
+  "tags": [
+    "label protection",
+    "safe label",
+    "label security",
+    "insured label",
+    "price tag protection",
+    "safe price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-shield" }]
+}

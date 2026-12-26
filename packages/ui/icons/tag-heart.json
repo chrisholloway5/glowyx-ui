@@ -1,0 +1,14 @@
+{
+  "id": "tag-heart",
+  "title": "Tag with heart",
+  "category": "offers",
+  "tags": [
+    "loved label",
+    "liked label",
+    "label wishlist",
+    "health label",
+    "loved price tag",
+    "liked price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-heart" }]
+}

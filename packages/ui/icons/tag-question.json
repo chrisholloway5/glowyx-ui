@@ -1,0 +1,14 @@
+{
+  "id": "tag-question",
+  "title": "Tag with question mark",
+  "category": "offers",
+  "tags": [
+    "label help",
+    "unknown label",
+    "label missing",
+    "which label",
+    "price tag help",
+    "unknown price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-question" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tag-crown",
+  "title": "Tag with crown",
+  "category": "offers",
+  "tags": [
+    "premium label",
+    "vip label",
+    "label leader",
+    "top label",
+    "premium price tag",
+    "vip price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-crown" }]
+}

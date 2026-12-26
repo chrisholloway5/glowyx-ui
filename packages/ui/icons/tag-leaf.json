@@ -1,0 +1,14 @@
+{
+  "id": "tag-leaf",
+  "title": "Tag with leaf",
+  "category": "offers",
+  "tags": [
+    "green label",
+    "eco label",
+    "sustainable label",
+    "natural label",
+    "green price tag",
+    "eco price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-leaf" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tag-undo",
+  "title": "Tag with arrow back",
+  "category": "offers",
+  "tags": [
+    "restore label",
+    "undo label",
+    "return label",
+    "revert label",
+    "restore price tag",
+    "undo price tag"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "tag" }, { "part": "badge-undo" }]
+}

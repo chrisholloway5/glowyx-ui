@@ -1,0 +1,14 @@
+{
+  "id": "tag-check",
+  "title": "Tag with check",
+  "category": "offers",
+  "tags": [
+    "label done",
+    "approved label",
+    "confirmed label",
+    "label complete",
+    "price tag done",
+    "approved price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-check" }]
+}

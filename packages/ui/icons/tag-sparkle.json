@@ -1,0 +1,14 @@
+{
+  "id": "tag-sparkle",
+  "title": "Tag with spark",
+  "category": "offers",
+  "tags": [
+    "label with ai",
+    "generate label",
+    "smart label",
+    "magic label",
+    "price tag with ai",
+    "generate price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-sparkle" }]
+}

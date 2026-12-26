@@ -1,0 +1,14 @@
+{
+  "id": "tag-pencil",
+  "title": "Tag edit",
+  "category": "offers",
+  "tags": [
+    "edit label",
+    "change label",
+    "rename label",
+    "write label",
+    "edit price tag",
+    "change price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-pencil" }]
+}

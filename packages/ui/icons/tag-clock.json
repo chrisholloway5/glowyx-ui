@@ -1,0 +1,14 @@
+{
+  "id": "tag-clock",
+  "title": "Tag with clock",
+  "category": "offers",
+  "tags": [
+    "label history",
+    "recent label",
+    "scheduled label",
+    "label time",
+    "price tag history",
+    "recent price tag"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-clock" }]
+}

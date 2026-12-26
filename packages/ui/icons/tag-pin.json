@@ -1,0 +1,14 @@
+{
+  "id": "tag-pin",
+  "title": "Tag with map pin",
+  "category": "offers",
+  "tags": [
+    "label location",
+    "label place",
+    "nearby label",
+    "track label",
+    "price tag location",
+    "price tag place"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-pin" }]
+}

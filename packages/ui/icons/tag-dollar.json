@@ -1,0 +1,17 @@
+{
+  "id": "tag-dollar",
+  "title": "Tag with dollar sign",
+  "category": "offers",
+  "tags": [
+    "price tag",
+    "label price",
+    "label cost",
+    "paid label",
+    "label payment",
+    "price tag price",
+    "cost",
+    "label",
+    "sale"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-dollar" }]
+}

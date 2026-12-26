@@ -1,0 +1,17 @@
+{
+  "id": "tag-up",
+  "title": "Tag with arrow up",
+  "category": "offers",
+  "tags": [
+    "price rise",
+    "upload label",
+    "label up",
+    "send label",
+    "raise label",
+    "upload price tag",
+    "more expensive",
+    "increase",
+    "inflation"
+  ],
+  "shapes": [{ "part": "tag" }, { "part": "badge-arrow-up" }]
+}
