@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-plus",
+  "title": "Bathtub with plus",
+  "category": "bathroom",
+  "tags": ["add bath", "new bath", "create bath", "extra bath", "add tub", "new tub"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

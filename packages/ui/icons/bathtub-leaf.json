@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-leaf",
+  "title": "Bathtub with leaf",
+  "category": "bathroom",
+  "tags": ["green bath", "eco bath", "sustainable bath", "natural bath", "green tub", "eco tub"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-leaf", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

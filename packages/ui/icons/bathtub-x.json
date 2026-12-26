@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-x",
+  "title": "Bathtub with cross",
+  "category": "bathroom",
+  "tags": ["delete bath", "cancel bath", "bath failed", "close bath", "delete tub", "cancel tub"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

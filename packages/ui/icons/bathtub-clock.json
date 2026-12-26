@@ -1,0 +1,17 @@
+{
+  "id": "bathtub-clock",
+  "title": "Bathtub with clock",
+  "category": "bathroom",
+  "tags": [
+    "bath history",
+    "recent bath",
+    "scheduled bath",
+    "bath time",
+    "tub history",
+    "recent tub"
+  ],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

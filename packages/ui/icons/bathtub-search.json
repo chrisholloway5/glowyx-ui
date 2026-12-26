@@ -1,0 +1,10 @@
+{
+  "id": "bathtub-search",
+  "title": "Bathtub search",
+  "category": "bathroom",
+  "tags": ["find bath", "look for bath", "browse bath", "bath lookup", "find tub", "look for tub"],
+  "shapes": [
+    { "part": "bathtub" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
