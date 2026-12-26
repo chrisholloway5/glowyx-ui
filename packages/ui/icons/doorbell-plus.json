@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-plus",
+  "title": "Doorbell with plus",
+  "category": "security",
+  "tags": [
+    "add doorbell",
+    "new doorbell",
+    "create doorbell",
+    "extra doorbell",
+    "add ring",
+    "new ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-plus" }]
+}

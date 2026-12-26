@@ -4,25 +4,10 @@
   "category": "home",
   "tags": ["ring", "visitor", "intercom", "smart home"],
   "shapes": [
-    {
-      "role": "body",
-      "rect": [6.75, 2.25, 10.5, 19.5, 3]
-    },
-    {
-      "role": "cut",
-      "circle": [12, 8.25, 2.25]
-    },
-    {
-      "role": "dot",
-      "circle": [12, 16.5, 1.75]
-    },
-    {
-      "role": "line",
-      "arc": [12, 12, 9.75, -22, 22]
-    },
-    {
-      "role": "line",
-      "arc": [12, 12, 9.75, 158, 202]
-    }
+    { "role": "body", "rect": [6.75, 2.25, 10.5, 19.5, 3] },
+    { "role": "cut", "circle": [12, 8.25, 2.25] },
+    { "role": "dot", "circle": [12, 16.5, 1.75] },
+    { "role": "line", "arc": [12, 12, 9.75, -22, 22] },
+    { "role": "line", "arc": [12, 12, 9.75, 158, 202] }
   ]
 }

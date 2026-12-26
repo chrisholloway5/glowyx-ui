@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-x",
+  "title": "Doorbell with cross",
+  "category": "security",
+  "tags": [
+    "delete doorbell",
+    "cancel doorbell",
+    "doorbell failed",
+    "close doorbell",
+    "delete ring",
+    "cancel ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-cross" }]
+}

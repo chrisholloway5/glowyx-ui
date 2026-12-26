@@ -1,0 +1,20 @@
+{
+  "id": "doorbell",
+  "title": "Doorbell",
+  "category": "security",
+  "names": ["doorbell", "ring"],
+  "shapes": [{ "part": "doorbell-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "heart",
+    "camera",
+    "search",
+    "user",
+    "clock",
+    "moon"
+  ]
+}

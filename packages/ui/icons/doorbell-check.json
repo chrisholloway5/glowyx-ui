@@ -1,0 +1,14 @@
+{
+  "id": "doorbell-check",
+  "title": "Doorbell with check",
+  "category": "security",
+  "tags": [
+    "doorbell done",
+    "approved doorbell",
+    "confirmed doorbell",
+    "doorbell complete",
+    "ring done",
+    "approved ring"
+  ],
+  "shapes": [{ "part": "doorbell-beside" }, { "part": "badge-check" }]
+}
