@@ -143,6 +143,7 @@ describe("asking", () => {
     await userEvent.type(box(), "When?{Enter}");
     expect(ask).toHaveBeenCalledWith("kept", "When?");
     expect(box().value).toBe("When?");
+    expect(screen.getByText(data.labels.notSent)).toBeTruthy();
   });
 
   it("puts a chat first in the sample, which says that no model has read it", async () => {

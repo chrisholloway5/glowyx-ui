@@ -263,6 +263,14 @@ describe("the files", () => {
     expect(ask).toHaveBeenCalledWith("When?", ["gate"]);
   });
 
+  it("stay ticked and the words stay when a question couldn't be sent, and that is said", async () => {
+    const ask = () => Promise.reject(new Error("offline"));
+    render(<AiDocuments desk={deskWith({ ask })} draftKey="not-sent" />);
+    await userEvent.type(box(), "When?{Enter}");
+    expect(await screen.findByText(data.labels.notSent)).toBeTruthy();
+    expect(box().value).toBe("When?");
+  });
+
   it("have to be ticked: without one nothing is sent, and the words stay", async () => {
     const ask = vi.fn();
     render(<AiDocuments desk={deskWith({ ask })} draftKey="none-ticked" />);

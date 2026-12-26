@@ -165,6 +165,16 @@ describe("an answer", () => {
     expect(chat.send).toHaveBeenCalledWith("Go on from where you stopped.", []);
   });
 
+  it("that broke off in the middle goes on too, and one without a word can't", () => {
+    const chat = chatWith([asked, turn({ status: "error" })], { status: "error" });
+    const { rerender } = render(<AiChat chat={chat} />);
+    fireEvent.click(screen.getByRole("button", { name: "Go on" }));
+    expect(chat.send).toHaveBeenCalledWith("Go on from where you stopped.", []);
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+    rerender(<AiChat chat={chatWith([asked, turn({ status: "error", parts: [] })])} />);
+    expect(screen.queryByRole("button", { name: "Go on" })).toBeNull();
+  });
+
   it("that failed can be tried again, and one that was refused asked in other words", () => {
     const failed = chatWith([asked, turn({ status: "error", parts: [] })], { status: "error" });
     const { rerender } = render(<AiChat chat={failed} />);
@@ -214,10 +224,16 @@ describe("the box", () => {
     expect(document.activeElement).toBe(box());
   });
 
-  it("gives the words back that couldn't be sent", async () => {
-    render(<AiChat chat={chatWith([], { send: () => false })} />);
+  it.each([
+    ["no", () => false],
+    ["no, later", () => Promise.resolve(false)],
+    ["an error", () => Promise.reject(new Error("offline"))],
+  ])("gives the words back that couldn't be sent, and says so, with %s", async (how, send) => {
+    // Each conversation keeps its own words.
+    render(<AiChat chat={chatWith([], { send, chatId: how })} />);
     await userEvent.type(box(), "Is it?{Enter}");
     expect(box().value).toBe("Is it?");
+    expect(screen.getByText(data.labels.notSent)).toBeTruthy();
   });
 
   it("refuses a file in words, and sends none that can't be read", async () => {

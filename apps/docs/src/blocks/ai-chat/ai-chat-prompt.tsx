@@ -183,14 +183,13 @@ export function Prompt({
       text,
       files.map(({ file }) => file),
     );
-    if (sent instanceof Promise) {
-      return sent.then((answer: unknown) => {
-        if (answer !== false) clear();
-        return answer;
-      });
-    }
-    if (sent !== false) clear();
-    return sent;
+    const end = (answer: unknown) => {
+      if (answer === false) say(labels.notSent);
+      else clear();
+      return answer;
+    };
+    // An error is one more way to say that it wasn't sent.
+    return sent instanceof Promise ? sent.then(end, () => end(false)) : end(sent);
   }
 
   return (

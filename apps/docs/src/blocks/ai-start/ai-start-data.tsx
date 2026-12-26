@@ -95,6 +95,8 @@ export const now = "2026-06-18T10:30:00Z";
 export const labels = {
   box: "Your question",
   placeholder: "Ask something",
+  /** Said when a question comes back into the box. */
+  notSent: "That wasn't sent. Your words are still here.",
   keys: "Enter sends, Shift and Enter begin a new line.",
   send: "Ask",
   stop: "Stop the answer",

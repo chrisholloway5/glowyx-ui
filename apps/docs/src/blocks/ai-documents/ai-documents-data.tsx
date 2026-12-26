@@ -126,6 +126,8 @@ export const labels = {
   send: "Ask",
   stop: "Stop the answer",
   noneTicked: "Tick at least one file to ask in.",
+  /** Said when a question comes back into the box. */
+  notSent: "That wasn't sent. Your words are still here.",
   noneReady: "There is no file yet that can be asked.",
   noUploads: "Files can't be added here. Your company has switched that off.",
   /** Why a file wasn't taken. `most` is a size such as "20 MB", or how many. */

@@ -90,6 +90,7 @@ export function OneProject({
   labels,
 }: OneProjectProps) {
   const [trouble, setTrouble] = useState("");
+  const [isBack, setBack] = useState(false);
   const box = useRef<UsePromptInputReturn>(null);
   const instructions = useRef<HTMLHeadingElement>(null);
   const shelf = useRef<HTMLHeadingElement>(null);
@@ -155,6 +156,17 @@ export function OneProject({
     });
     setTrouble(said.join(" "));
     if (added.length > 0) addFiles(id, added);
+  }
+
+  function ask(question: string): unknown {
+    const end = (answer: unknown) => {
+      setBack(answer === false);
+      return answer;
+    };
+    setBack(false);
+    const sent = space.ask(id, question);
+    // An error is one more way to say that it wasn't sent.
+    return sent instanceof Promise ? sent.then(end, () => end(false)) : end(sent);
   }
 
   const hasMenu = onEdit || onPutAway || onBringBack || onDelete;
@@ -244,7 +256,7 @@ export function OneProject({
                   onFiles={(chosen, { rejected }) => take(chosen, rejected)}
                   dropOnPage
                   size="lg"
-                  onSubmit={({ text }) => space.ask(id, text)}
+                  onSubmit={({ text }) => ask(text)}
                 >
                   <Reach box={box} />
                   <PromptInputTextarea
@@ -285,6 +297,12 @@ export function OneProject({
                   )}
                 </div>
               </div>
+              <p
+                role="status"
+                className="wrap-anywhere m-0 px-4 text-destructive text-sm not-empty:pt-2"
+              >
+                {isBack ? labels.notSent : ""}
+              </p>
               <p className="wrap-anywhere m-0 px-4 pt-2 text-muted-foreground text-xs/5">
                 {notice}
               </p>

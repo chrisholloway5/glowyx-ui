@@ -53,6 +53,8 @@ export const labels = {
   /** The box. */
   box: "Your question",
   placeholder: "Ask in this project",
+  /** Said when a question comes back into the box. */
+  notSent: "That wasn't sent. Your words are still here.",
   keys: "Enter sends, Shift and Enter begin a new line.",
   send: "Ask",
   /** What goes along with a question. */

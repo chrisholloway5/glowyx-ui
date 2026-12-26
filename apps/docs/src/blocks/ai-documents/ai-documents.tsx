@@ -205,7 +205,13 @@ function Page({
       return false;
     }
     setTrouble("");
-    return desk.ask(question, ticked);
+    const end = (answer: unknown) => {
+      if (answer === false) setTrouble(labels.notSent);
+      return answer;
+    };
+    const sent = desk.ask(question, ticked);
+    // An error is one more way to say that it wasn't sent.
+    return sent instanceof Promise ? sent.then(end, () => end(false)) : end(sent);
   }
 
   return (

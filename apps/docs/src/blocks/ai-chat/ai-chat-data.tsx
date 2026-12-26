@@ -210,7 +210,7 @@ export const labels = {
   },
   goOn: "Go on",
   otherWords: "Ask in other words",
-  /** Sent as a question when an answer had reached its greatest length. */
+  /** Sent as a question when an answer had reached its greatest length, or broke off. */
   goOnWords: "Go on from where you stopped.",
   tryAgain: "Try again",
   offline: "There is no connection",
@@ -245,6 +245,8 @@ export const labels = {
       duplicate: `${name} is there already.`,
     })[problem],
   noFiles: "Files can't be sent here. Your company has switched that off.",
+  /** Said when a question comes back into the box. */
+  notSent: "That wasn't sent. Your words are still here.",
   waitForFiles: "A file is still being read. Ask as soon as it is ready.",
   brokenFile: (name: string) => `${name} can't go along. Take it out or try it again, then ask.`,
   model: {

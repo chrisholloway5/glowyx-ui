@@ -120,6 +120,8 @@ export function AiStart({
   /** Which text was held back once for a blank. */
   const [warned, setWarned] = useState<string | null>(null);
   const [passed, setPassed] = useState<number | null>(null);
+  /** Whether the last question came back. */
+  const [isBack, setBack] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
   const { ref: keyboard } = useKeyboardInset();
   const titleId = useId();
@@ -175,13 +177,17 @@ export function AiStart({
       return;
     }
     const sent = onAsk(text);
+    setBack(sent === false);
     if (sent === false) return false;
     setQuestion("");
     if (sent instanceof Promise) {
-      sent.then(
-        (answer: unknown) => answer === false && setQuestion((typed) => typed || text),
-        () => setQuestion((typed) => typed || text),
-      );
+      const comeBack = () => {
+        setBack(true);
+        setQuestion((typed) => typed || text);
+      };
+      sent.then((answer: unknown) => {
+        if (answer === false) comeBack();
+      }, comeBack);
     }
   }
 
@@ -265,7 +271,7 @@ export function AiStart({
               </PromptInputToolbar>
             </PromptInput>
             <p role="status" className="wrap-anywhere m-0 px-3 text-sm not-empty:pt-2">
-              {isWarning ? labels.stillOpen(nameOf(stillOpen)) : ""}
+              {isWarning ? labels.stillOpen(nameOf(stillOpen)) : isBack ? labels.notSent : ""}
             </p>
             <p className="wrap-anywhere m-0 px-3 pt-2 text-muted-foreground text-xs/5">{notice}</p>
           </div>

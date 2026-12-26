@@ -466,10 +466,19 @@ function Notice({
       </ChatNoticeCountdown>
     );
   } else {
+    // What has come already needn't be written once more.
+    const canGoOn = kind === "error" && isLast && wordsIn(turn).trim() !== "";
     actions = (
-      <Button size="sm" variant="secondary" onClick={again}>
-        {labels.tryAgain}
-      </Button>
+      <>
+        {canGoOn && (
+          <Button size="sm" variant="secondary" onClick={() => send(labels.goOnWords, [])}>
+            {labels.goOn}
+          </Button>
+        )}
+        <Button size="sm" variant={canGoOn ? "ghost" : "secondary"} onClick={again}>
+          {labels.tryAgain}
+        </Button>
+      </>
     );
   }
   return (

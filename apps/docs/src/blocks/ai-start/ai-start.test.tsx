@@ -92,10 +92,15 @@ describe("asking", () => {
     const { rerender } = render(<AiStart onAsk={() => false} />);
     await userEvent.type(box(), "Is it?{Enter}");
     expect(box().value).toBe("Is it?");
-    rerender(<AiStart onAsk={() => Promise.resolve(false)} />);
+    expect(screen.getByText(data.labels.notSent)).toBeTruthy();
+    rerender(<AiStart onAsk={() => Promise.reject(new Error("offline"))} />);
     await userEvent.type(box(), "{Enter}");
     await act(async () => {});
     expect(box().value).toBe("Is it?");
+    expect(screen.getByText(data.labels.notSent)).toBeTruthy();
+    rerender(<AiStart onAsk={() => {}} />);
+    await userEvent.type(box(), "{Enter}");
+    expect(screen.queryByText(data.labels.notSent)).toBeNull();
   });
 
   it("sends nothing while no model is there, and keeps the words", async () => {
