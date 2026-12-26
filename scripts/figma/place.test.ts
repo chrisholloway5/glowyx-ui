@@ -24,7 +24,7 @@ async function layersOf(from: SmallPage, root: RawBox, more: Partial<Reading> = 
   const ruler = new Ruler();
   ruler.note(node);
   const { kit, gave } = await settle(await makeBench(ruler), node);
-  return { kit, gave, odd };
+  return { kit, gave, odd, pictures: [...drafter.pictures.values()] };
 }
 const frame = (node: KitNode | undefined): KitFrame => {
   if (node?.kind !== "frame") throw new Error(`a ${node?.kind} is no frame`);
@@ -753,19 +753,56 @@ describe("an element that is hidden in part", () => {
   });
 });
 
-describe("what Figma has nothing for", () => {
-  it("isn't a glow that only shows in the dark", async () => {
+describe("a filter", () => {
+  const glow = "drop-shadow(rgb(0, 0, 255) 0px 0px 5px)";
+
+  it("gives a box a shadow or a blur, and one that only wraps another gives them to that", async () => {
     const from = page();
-    const glow = (alpha: number) => `drop-shadow(rgba(0, 0, 255, ${alpha}) 0px 0px 5px)`;
-    const oddOf = async (day: number) => {
-      const look = { ...fill, filter: glow(day) };
-      const box = from.box([0, 0, 40, 20], { look, night: { filter: glow(0.4) } });
-      return (await layersOf(from, box)).odd;
-    };
-    expect(await oddOf(0)).toEqual(["a glow by night"]);
-    expect(await oddOf(0.4)).toEqual(["a filter"]);
+    const lamp = from.box([10, 0, 20, 20], { look: { ...fill, filter: glow } });
+    const wrap = from.box([40, 0, 20, 20], { look: { filter: "blur(3px)" } }, [
+      from.box([40, 0, 20, 20], { look: fill }),
+    ]);
+    const { kit, odd } = await layersOf(from, from.box([0, 0, 90, 20], {}, [lamp, wrap]));
+    expect(odd).toEqual([]);
+    expect(kit.children).toMatchObject([
+      { kind: "rect", drops: [{ blur: 10, color: [0, 0, 1, 1] }] },
+      { kind: "rect", fills: [{}], blur: 6 },
+    ]);
   });
 
+  it("changes the colours of all that is in it, words and pictures too", async () => {
+    const from = page();
+    const words = from.box([0, 0, 32, 20], { look: { color: "rgb(0, 0, 255)" } }, [
+      from.text("Sold", [0, 1, 32]),
+    ]);
+    const photo = from.box([40, 0, 20, 20], {}, [], { tag: "img", image: "data:image/png,x" });
+    const sold = from.box([0, 0, 60, 20], { look: { filter: "grayscale(1)" } }, [words, photo]);
+    const root = from.box([0, 0, 90, 20], {}, [sold, from.box([70, 0, 20, 20], { look: fill })]);
+    const { kit, pictures, odd } = await layersOf(from, root);
+    expect(odd).toEqual([]);
+    const grey = [0.0722, 0.0722, 0.0722, 1];
+    expect(frame(kit.children[0]).children[0]).toMatchObject({ runs: [{ fill: { color: grey } }] });
+    expect(kit.children[1]).toMatchObject({ fills: [{ color: [0, 0, 1, 1] }] });
+    expect(pictures).toMatchObject([{ filter: "grayscale(1)", width: 20 }]);
+  });
+
+  it("on a group of a drawing is one of a frame with its shapes", async () => {
+    const from = page();
+    const svg = from.box([0, 0, 20, 20], {}, [], { tag: "svg" });
+    const group = from.box([0, 0, 20, 20], { look: { filter: "blur(2px)" } });
+    const line = (y: number, within: string[]) =>
+      from.shape(`M0 ${y}H20V${y + 2}H0Z`, [0, 0], fill, { within });
+    const kids = [line(0, []), line(5, [group.key]), line(10, [group.key]), line(15, [])];
+    const { kit } = await layersOf(from, from.box([0, 0, 90, 20], {}, [{ ...svg, kids }]));
+    expect(frame(kit.children[0]).children).toMatchObject([
+      { kind: "vector" },
+      { kind: "frame", blur: 4, children: [{ kind: "vector" }, { kind: "vector" }] },
+      { kind: "vector" },
+    ]);
+  });
+});
+
+describe("what Figma has nothing for", () => {
   it("is said, so that the component is left out", async () => {
     const from = page();
     const canvas = from.box([0, 0, 40, 20], { look: fill }, [], { tag: "canvas" });
@@ -774,7 +811,7 @@ describe("what Figma has nothing for", () => {
     });
     const { odd } = await layersOf(
       from,
-      from.box([0, 0, 40, 20], { look: { filter: "blur(4px)" } }, [canvas, slider]),
+      from.box([0, 0, 40, 20], { look: { filter: "hue-rotate(90deg)" } }, [canvas, slider]),
     );
     expect(odd.sort()).toEqual(["a canvas", "a control that the browser draws", "a filter"]);
   });

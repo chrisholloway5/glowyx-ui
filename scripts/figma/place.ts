@@ -209,10 +209,11 @@ function pokesOut(node: KitNode, width: number, height: number, dx = 0, dy = 0):
   }
   const line =
     "stroke" in node && node.stroke?.align === "OUTSIDE" ? Number(node.stroke.weight) : 0;
-  const shadows = ("shadows" in node && node.shadows) || [];
+  const shadows = [...(("shadows" in node && node.shadows) || []), ...(node.drops ?? [])];
   const reach = (side: "x" | "y", way: 1 | -1) =>
     Math.max(
       line,
+      node.blur ?? 0,
       ...shadows.map((one) => (one.inner ? 0 : one.blur + one.spread + way * one[side])),
     );
   return (
@@ -450,7 +451,7 @@ export class Placer {
   }
 
   #base(
-    item: { name: string; box: Rect; opacity: number },
+    item: Pick<Draft, "name" | "box" | "opacity" | "drops" | "blur">,
     sizing: readonly [Sizing, Sizing],
     from: Rect,
   ) {
@@ -464,6 +465,8 @@ export class Placer {
       across: sizing[0],
       down: sizing[1],
       ...(item.opacity < 0.999 && { opacity: round(item.opacity) }),
+      ...(item.drops && { drops: item.drops }),
+      ...(item.blur && { blur: round(item.blur) }),
     };
   }
 

@@ -5,11 +5,11 @@
 import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
 import { rect } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
-import { rgbaOf, shadowsOf } from "./colours.ts";
+import { filterOf, type Tint } from "./filters.ts";
 import { type Mask, maskOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
-import { said } from "./page/props.ts";
+import { get, said } from "./page/props.ts";
 import type {
   RawBox,
   RawKid,
@@ -20,7 +20,7 @@ import type {
   Rect,
   Turned,
 } from "./page/read.ts";
-import { Look, type Palette, svgGradient } from "./paints.ts";
+import { Look, type Palette, svgGradient, type Tints } from "./paints.ts";
 import { boundsOf, closeAll, dashed, moved, pathData } from "./shapes.ts";
 
 export type Axis = 0 | 1;
@@ -42,6 +42,9 @@ interface Common {
   stack?: Stack;
   look?: Look;
   opacity: number;
+  /** What a filter does to all of it. */
+  drops?: KitVector["drops"];
+  blur?: number;
 }
 
 export interface TextDraft extends Common {
@@ -74,7 +77,8 @@ export interface BoxDraft extends Common {
 
 /** What hides a part of something: a frame that cuts, or a mask. */
 type Veil = Pick<BoxDraft, "box" | "cuts" | "mask">;
-type PartVeil = Veil & { by: string };
+/** What lies around some parts of a drawing: what hides some of them, or a group with a filter. */
+type Around = Veil & Filtered & { by: string };
 
 export type Draft = TextDraft | ArtDraft | BoxDraft;
 
@@ -86,6 +90,18 @@ export interface Drafting {
   /** What the names of its pictures begin with. */
   names?: string;
 }
+
+/** A picture as it is shown: its source, its size, and the filter over it as the sheet writes it. */
+export interface Picture {
+  source: string;
+  width: number;
+  height: number;
+  filter: string;
+}
+
+/** What a filter gives a layer beside another colour. */
+type Filtered = Pick<Common, "drops" | "blur">;
+const has = ({ drops, blur }: Filtered) => drops !== undefined || blur !== undefined;
 
 const NONE: readonly [boolean, boolean, boolean, boolean] = [false, false, false, false];
 /** How words are shared out between the lines, by the sheet's word for it. */
@@ -138,10 +154,12 @@ export class Drafter {
   readonly #palette: Palette;
   readonly #odd: (what: string) => void;
   readonly #looks = new Map<string, Look>();
+  /** What the filters around each element do to its colours. */
+  readonly #tints = new Map<string, Tints>();
   /** The part of the component that each element is, or is in. */
   readonly #slots = new Map<string, string>();
   /** The pictures it met: their names, and how large they are shown. */
-  readonly pictures = new Map<string, { source: string; width: number; height: number }>();
+  readonly pictures = new Map<string, Picture>();
 
   readonly #names: string;
 
@@ -153,9 +171,40 @@ export class Drafter {
   }
 
   look(key: string): Look {
-    const look = this.#looks.get(key) ?? new Look(this.#reading, this.#palette, key);
+    const look =
+      this.#looks.get(key) ?? new Look(this.#reading, this.#palette, key, this.#tintsOf(key));
     this.#looks.set(key, look);
     return look;
+  }
+
+  /** What an element's own filter does to colours, after those of the elements around it. */
+  #tinted(key: string, [day, night]: Tints): Tints {
+    const own = ({ [key]: style }: Reading["light"]): Tint =>
+      style ? filterOf(get(style, "filter")).tint : [];
+    return [
+      [...own(this.#reading.light), ...day],
+      [...own(this.#reading.dark), ...night],
+    ];
+  }
+
+  #tintsOf(key: string): Tints {
+    const [element = key, part] = key.split("::");
+    const tints = this.#tints.get(element) ?? [[], []];
+    return part ? this.#tinted(key, tints) : tints;
+  }
+
+  /** Hands the filters of an element on to all in it, for each colour in it is another behind them. */
+  #handOn(kids: readonly RawKid[], around: Tints): void {
+    for (const kid of kids) {
+      // Words have the style of the element that they stand in.
+      if (kid.is === "other" || kid.is === "text") continue;
+      let tints = around;
+      for (const key of kid.is === "box" ? [kid.key] : [...kid.within, kid.key]) {
+        tints = this.#tinted(key, tints);
+        this.#tints.set(key, tints);
+      }
+      if (kid.is === "box") this.#handOn(kid.kids, tints);
+    }
   }
 
   #common(look: Look, box: Rect, name: string): Common & { look: Look } {
@@ -232,6 +281,7 @@ export class Drafter {
     if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
     if (look.colour("background-color") || look.of("background-image") !== "none") return false;
     if (this.#pseudos(kid.key).length > 0 || Number(look.of("opacity")) < 1) return false;
+    if (has(look.filtered(() => {}))) return false;
     return kid.kids.every((inner) => this.#isPlain(inner));
   }
 
@@ -344,9 +394,13 @@ export class Drafter {
 
   /** A `::before` or `::after`. */
   #pseudo(key: string): Draft[] {
+    const look = this.look(key);
+    return this.#filtered(this.#pseudoDrawn(key, look), look);
+  }
+
+  #pseudoDrawn(key: string, look: Look): Draft[] {
     const about = this.#reading.pseudos[key];
     if (!about) return [];
-    const look = this.look(key);
     const { box, turned, words } = about;
     const [, , width, height] = box;
     const common = this.#common(look, box, key.replace(/^.*::/, ""));
@@ -458,23 +512,10 @@ export class Drafter {
     return [{ ...common, is: "art", parts: [vector] }];
   }
 
-  /** Lines glow a little in the dark, which is a filter that shows nothing by day and is hardly missed. */
-  #filtered(look: Look): void {
-    const shows = (css: string) =>
-      (css.match(/[a-z-]+\((?:[^()]|\([^()]*\))*\)/g) ?? []).some((filter) => {
-        const inside = /^drop-shadow\((.*)\)$/s.exec(filter)?.[1];
-        const [shadow] = inside ? shadowsOf(inside) : [];
-        return !shadow || rgbaOf(shadow.colour)[3] > 0.01;
-      });
-    if (shows(look.of("filter"))) this.#odd("a filter");
-    else if (shows(look.dark("filter"))) this.#odd("a glow by night");
-  }
-
   #strange(raw: RawBox, look: Look): void {
     if (raw.tag === "canvas") this.#odd("a canvas");
     if (raw.tag === "video" || raw.tag === "iframe") this.#odd(`a ${raw.tag}`);
     if (raw.turned && raw.kids.length > 0) this.#odd("a turned box");
-    this.#filtered(look);
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
     if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
     if (look.of("writing-mode") !== "horizontal-tb") this.#odd("upright text");
@@ -530,8 +571,24 @@ export class Drafter {
     return { box: raw.box, mask: mask === "all" ? shape : { is: "both", of: [shape, mask] } };
   }
 
+  /** Gives what is drawn of an element the shadows and the blur that its filter gives all of it. */
+  #filtered(drafts: Draft[], look: Look): Draft[] {
+    const { drops = [], blur = 0 } = look.filtered(this.#odd);
+    if (drops.length + blur === 0) return drafts;
+    // One that only wraps another is no layer, and the other may have a filter too.
+    return drafts.map((draft) => {
+      const [shadows, soft] = [[...(draft.drops ?? []), ...drops], (draft.blur ?? 0) + blur];
+      return {
+        ...draft,
+        ...(shadows.length > 0 && { drops: shadows }),
+        ...(soft > 0 && { blur: soft }),
+      };
+    });
+  }
+
   /** What an element is as something to draw: often one thing, several when it is only a wrapper. */
   draft(raw: RawBox, root = false, part?: string): Draft[] {
+    if (root) this.#handOn([raw], [[], []]);
     const look = this.look(raw.key);
     const own = raw.slot ?? part;
     if (own) this.#slots.set(raw.key, own);
@@ -541,13 +598,13 @@ export class Drafter {
     this.#strange(raw, look);
     const common = this.#common(look, raw.box, raw.slot ?? raw.tag);
     const veil = this.#veil(raw, look);
-    if (!veil) return this.#drawn(raw, look, common, root);
+    if (!veil) return this.#filtered(this.#drawn(raw, look, common, root), look);
     // What hides it lies around all of it, and has its place in the page.
     const { stack: _, ...rest } = common;
     const inside =
       veil.mask === "none"
         ? []
-        : this.#drawn(raw, look, { ...rest, opacity: 1, loose: true }, false);
+        : this.#filtered(this.#drawn(raw, look, { ...rest, opacity: 1, loose: true }, false), look);
     return inside.length > 0 || root ? [{ ...common, is: "box", look, kids: inside, ...veil }] : [];
   }
 
@@ -559,17 +616,14 @@ export class Drafter {
     if (typeof cut === "object" && this.#isFill(raw, look))
       return this.#cut(cut, raw, look, common);
     if (raw.image) {
-      const known = [...this.pictures].find(([, { source }]) => source === raw.image)?.[0];
-      const name = known ?? `${this.#names}-${this.pictures.size}`;
       const [, , width, height] = raw.box;
       if (width < 0.5 || height < 0.5) return [];
-      const before = this.pictures.get(name);
-      this.pictures.set(name, {
-        source: raw.image,
-        width: Math.max(width, before?.width ?? 0),
-        height: Math.max(height, before?.height ?? 0),
-      });
-      return [{ ...common, is: "box", look, kids: [], image: name }];
+      const [filter = "", night] = look.tints.map((tint) =>
+        tint.map(([change, amount]) => `${change}(${amount})`).join(" "),
+      );
+      if (night !== filter) this.#odd("a filter");
+      const image = this.#picture({ source: raw.image, width, height, filter });
+      return [{ ...common, is: "box", look, kids: [], image }];
     }
     const room = this.room(look, raw.box);
     const kids = raw.field ? this.#field(raw, look, room) : this.#kids(raw, look, room);
@@ -720,6 +774,20 @@ export class Drafter {
     return [{ ...draft, said: ["full", "auto"], ...(!area && width > wide + 0.6 && { cut: 1 }) }];
   }
 
+  /** The name of a picture. One that is shown in several sizes is kept in the largest. */
+  #picture(picture: Picture): string {
+    const same = ([, { source, filter }]: [string, Picture]) =>
+      source === picture.source && filter === picture.filter;
+    const [name = `${this.#names}-${this.pictures.size}`, before = picture] =
+      [...this.pictures].find(same) ?? [];
+    this.pictures.set(name, {
+      ...picture,
+      width: Math.max(picture.width, before.width),
+      height: Math.max(picture.height, before.height),
+    });
+    return name;
+  }
+
   /** The words that stand in an SVG. */
   #label(raw: RawLabel): TextDraft | undefined {
     if (raw.turned) this.#odd("turned text in a drawing");
@@ -742,6 +810,7 @@ export class Drafter {
       opacity,
       lines: 1,
       runs: [{ ...rest, size: run.size * raw.scale, ...(fill && { fill }) }],
+      ...look.filtered(this.#odd),
     };
   }
 
@@ -749,11 +818,11 @@ export class Drafter {
     const [left, top, width, height] = raw.box;
     if (width < 0.05 || height < 0.05) return [];
     const all: ArtDraft["parts"] = [];
-    /** What is hidden in part, by what hides it. */
-    let hiding: { by: string; parts: ArtDraft["parts"] } | undefined;
+    /** What lies around the last part, from the outside in, with the parts in it. */
+    const open: { by: string; parts: ArtDraft["parts"] }[] = [];
     for (const kid of raw.kids) {
       if (kid.is !== "shape" && kid.is !== "label") {
-        hiding = undefined;
+        open.length = 0;
         if (kid.is === "other") this.#odd(`a drawing with <${kid.tag}>`);
         else if (kid.is === "box") all.push(...this.draft(kid, false, raw.slot));
         continue;
@@ -761,14 +830,27 @@ export class Drafter {
       const part = kid.is === "shape" ? this.#vector(kid, left, top) : this.#label(kid);
       if (!part) continue;
       const veil = this.#partVeil(kid, "kind" in part ? inkOf(part, left, top) : part.box, raw);
-      if (veil && hiding?.by !== veil.by) {
+      const around = [...(veil ? [veil] : []), ...this.#groups(kid.within, raw.box)];
+      const same = around.findIndex(({ by }, at) => open[at]?.by !== by);
+      open.length = same < 0 ? around.length : same;
+      for (const { by, cuts, mask, ...more } of around.slice(open.length)) {
         const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
         const art: ArtDraft = { ...plain, is: "art", parts: [] };
-        const { by, ...hides } = veil;
-        all.push({ ...plain, name: "place", is: "box", kids: [art], ...hides });
-        hiding = { by, parts: art.parts };
-      } else if (!veil) hiding = undefined;
-      const parts = hiding?.parts ?? all;
+        const into = open.at(-1)?.parts ?? all;
+        if (cuts || mask)
+          into.push({
+            ...plain,
+            name: "place",
+            is: "box",
+            kids: [art],
+            ...more,
+            ...(cuts && { cuts }),
+            ...(mask && { mask }),
+          });
+        else into.push(Object.assign(art, more));
+        open.push({ by, parts: art.parts });
+      }
+      const parts = open.at(-1)?.parts ?? all;
       const before = parts.at(-1);
       // Lines that are drawn alike are one layer: an icon is then one thing to colour.
       const joined =
@@ -782,12 +864,19 @@ export class Drafter {
     return [{ ...common, name, is: "art", parts: all, said: ["set", "set"] }];
   }
 
+  /** The groups of a drawing whose filter gives all in them a shadow or a blur. */
+  #groups(within: readonly string[], box: Rect): Around[] {
+    return within.flatMap((key) => {
+      const filtered = this.look(key).filtered(this.#odd);
+      return has(filtered) ? [{ by: key, box, ...filtered }] : [];
+    });
+  }
+
   #vector(shape: RawShape, left: number, top: number): KitVector | undefined {
     const look = this.look(shape.key);
     const [a, b, c, d, e, f] = shape.matrix;
     const subpaths = moved(shape.data, [a, b, c, d, e - left, f - top]);
     if (subpaths.length === 0) return undefined;
-    this.#filtered(look);
     const { left: x, top: y, right, bottom } = boundsOf(subpaths);
     const [width, height] = [right - x, bottom - y];
     const box: Rect = [x + left, y + top, width, height];
@@ -799,8 +888,8 @@ export class Drafter {
       const id = /^url\("?#([^")]+)"?\)/.exec(look.of(name))?.[1];
       if (id !== undefined) {
         const gradient = this.#reading.gradients[id];
-        if (gradient)
-          return svgGradient(gradient, (key) => this.look(key), { own, box, matrix: shape.matrix });
+        const stop = (key: string) => new Look(this.#reading, this.#palette, key, look.tints);
+        if (gradient) return svgGradient(gradient, stop, { own, box, matrix: shape.matrix });
         this.#odd("a pattern in a drawing");
         return undefined;
       }
@@ -849,6 +938,7 @@ export class Drafter {
       down: "FIXED",
       paths,
       ...(opacity < 0.999 && { opacity }),
+      ...look.filtered(this.#odd),
       ...(fill && { fills: [fill] }),
       ...(drawn && {
         stroke: {
@@ -873,12 +963,12 @@ export class Drafter {
     };
   }
 
-  /** What hides some of a part of a drawing that lies in the box `ink` of the page, with a word to tell it by. */
+  /** What hides some of a part of a drawing that lies in the box `ink` of the page. */
   #partVeil(
     { clips = [], mask }: Pick<RawShape, "clips" | "mask">,
     ink: Rect,
     raw: RawBox,
-  ): PartVeil | undefined {
+  ): Around | undefined {
     const [left, top, width, height] = raw.box;
     if (clips.includes("strange")) this.#odd("a clip path");
     if (mask === "strange") this.#odd("a mask");
@@ -949,7 +1039,7 @@ const shared = (a: Rect, b: Rect): Rect => {
 /** Two vectors as one, when they are drawn with the same pen and the same fill. */
 function together(a: KitVector, b: KitVector): KitVector | undefined {
   const alike = (one: KitVector) => JSON.stringify([one.fills, one.stroke, one.opacity]);
-  if (alike(a) !== alike(b)) return undefined;
+  if (alike(a) !== alike(b) || has(a) || has(b)) return undefined;
   // A gradient runs across the box of its own shape.
   if (
     [...(a.fills ?? []), ...(a.stroke ? [a.stroke.paint] : [])].some(({ kind }) => kind !== "solid")

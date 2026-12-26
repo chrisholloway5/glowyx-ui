@@ -171,6 +171,58 @@ describe("a shadow", () => {
   });
 });
 
+describe("a filter", () => {
+  const glow = (colour: string, size = 5) => `drop-shadow(${colour} 0px 0px ${size}px)`;
+
+  it("gives a shadow the colour of a variable, and one that only shows by night is clear by day", () => {
+    const { look, palette, odd, hear } = lookOf({
+      look: { filter: glow("rgba(0, 0, 255, 0)") },
+      night: { filter: glow("rgba(153, 153, 255, 0.45)") },
+    });
+    expect(look.filtered(hear)).toMatchObject({
+      drops: [{ blur: 10, spread: 0, color: [0, 0, 1, 0], variable: "mixed-0000ff00-9999ff73" }],
+    });
+    expect(palette.made.get("mixed-0000ff00-9999ff73")?.dark).toEqual([0.6, 0.6, 1, 0.45]);
+    const same = lookOf({
+      look: { filter: glow("rgb(0, 0, 255)") },
+      night: { filter: glow("rgb(153, 153, 255)") },
+      dyed: [{ colours: { filter: glow(dyeOf("primary")) } }],
+    });
+    expect(same.look.filtered(hear)).toMatchObject({ drops: [{ variable: "primary" }] });
+    expect(odd).toEqual([]);
+  });
+
+  it("may have its size only by night, where that is when it shows", () => {
+    const { look, odd, hear } = lookOf({
+      look: { filter: glow("rgba(0, 0, 0, 0)", 0) },
+      night: { filter: glow("rgb(0, 0, 255)", 2.5) },
+    });
+    expect(look.filtered(hear)).toMatchObject({ drops: [{ blur: 5 }] });
+    expect(odd).toEqual([]);
+    const both = lookOf({
+      look: { filter: glow("rgb(0, 0, 0)", 1) },
+      night: { filter: glow("rgb(0, 0, 255)", 2.5) },
+    });
+    both.look.filtered(both.hear);
+    expect(both.odd).toEqual(["a filter"]);
+  });
+
+  it("changes each colour, and one that stays as it is keeps its variable", () => {
+    const page = new SmallPage();
+    const root = page.box(box, {
+      look: { ...blue, color: "rgb(255, 255, 255)" },
+      night: { ...pale, color: "rgb(0, 0, 0)" },
+      dyed: [{ colours: { "background-color": dyeOf("primary"), color: dyeOf("card") } }],
+    });
+    const grey = [["grayscale", 1]] as const;
+    const look = new Look(page.reading(root), smallPalette(), root.key, [grey, grey]);
+    expect(look.colour("color")).toMatchObject({ variable: "card" });
+    const paint = look.colour("background-color");
+    expect(paint?.color).toEqual([0.0722, 0.0722, 0.0722, 1]);
+    expect(paint?.variable).toMatch(/^mixed-121212-/);
+  });
+});
+
 describe("a length", () => {
   it("is the variable that gave it in both runs", () => {
     const { look } = lookOf({

@@ -3,6 +3,7 @@
  * scripts/figma/open.ts and put on `window.figmaRead`.
  */
 import { cutOf } from "../clips.ts";
+import type { Picture } from "../draft.ts";
 import { MAPPED, PROPS } from "./props.ts";
 
 export type Rect = readonly [x: number, y: number, width: number, height: number];
@@ -732,7 +733,7 @@ export function resolve(asked: readonly (readonly [property: string, value: stri
 }
 
 /** Reads an image as a PNG in base64, twice as large as it is shown, but a photograph no larger than it is. */
-export async function picture(source: string, width: number, height: number): Promise<string> {
+export async function picture({ source, width, height, filter }: Picture): Promise<string> {
   const image = new Image();
   image.src = source;
   await image.decode();
@@ -744,7 +745,9 @@ export async function picture(source: string, width: number, height: number): Pr
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round((image.naturalWidth || width) * scale));
   canvas.height = Math.max(1, Math.round((image.naturalHeight || height) * scale));
-  canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const pen = canvas.getContext("2d");
+  if (pen && filter !== "") pen.filter = filter;
+  pen?.drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/png").replace(/^data:image\/png;base64,/, "");
 }
 

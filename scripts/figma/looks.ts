@@ -137,14 +137,8 @@ export async function readLooks(
     for (const each of why) more(gave, each);
     found.push({ ...one, node: kit });
   }
-  for (const [name, { source, width, height }] of drafter.pictures)
-    pictures.set(
-      name,
-      await page.evaluate(
-        ([source, width, height]) => window.figmaRead.picture(source, width, height),
-        [source, width, height] as const,
-      ),
-    );
+  for (const [name, picture] of drafter.pictures)
+    pictures.set(name, await page.evaluate((one) => window.figmaRead.picture(one), picture));
   return found;
 }
 

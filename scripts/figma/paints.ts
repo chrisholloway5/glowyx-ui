@@ -2,6 +2,7 @@
 import type {
   GradientPaint,
   KitEffectStyle,
+  KitFrame,
   KitPaint,
   KitShadow,
   KitStroke,
@@ -10,8 +11,9 @@ import type {
   SolidPaint,
 } from "../../apps/figma/src/kit.ts";
 import { type Patch, patchesOf } from "./backgrounds.ts";
-import { rgbaOf, sameColour, shadowsOf } from "./colours.ts";
+import { type CssShadow, rgbaOf, sameColour, shadowsOf } from "./colours.ts";
 import type { Dyes, FoundColour } from "./dyes.ts";
+import { filterOf, type Tint, tinted } from "./filters.ts";
 import { alongAngle, coloursOf, isColour, type ShapePlace, svgWay } from "./gradients.ts";
 import { listed } from "./lengths.ts";
 import type { Reading } from "./open.ts";
@@ -32,6 +34,10 @@ const round4 = (x: number) => Math.round(x * 1e4) / 1e4;
 
 /** A dyed value by day and by night. */
 export type Pair = readonly [day: string, night: string];
+
+/** What filters make of the colours of an element, by day and by night. */
+export type Tints = readonly [day: Tint, night: Tint];
+const CLEAR = "rgba(0, 0, 0, 0)";
 
 const isSameShadow = (one: KitShadow, other: KitShadow) =>
   one.inner === other.inner &&
@@ -139,6 +145,20 @@ export class Palette {
     return made && [made.light as Rgba, made.dark as Rgba];
   }
 
+  /** The same paint behind filters. One that they leave as it is keeps its variable. */
+  tint(paint: SolidPaint, [day, night]: Tints): SolidPaint {
+    if (day.length + night.length === 0) return paint;
+    const { variable, color } = paint;
+    const own = variable
+      ? (this.#known.get(variable) ?? this.#both(this.made.get(variable)))
+      : undefined;
+    const [light, dark] = own ?? [color, color];
+    const [byDay, byNight] = [tinted(light, day), tinted(dark, night)];
+    if (sameColour(light, byDay) && sameColour(dark, byNight)) return paint;
+    if (sameColour(byDay, byNight)) return { kind: "solid", color: byDay };
+    return { kind: "solid", color: byDay, variable: this.#make(byDay, byNight) };
+  }
+
   /** Whether a colour is so many percent of a variable. */
   #isPartOf({ name, alpha }: FoundColour, day: Rgba, night: Rgba): boolean {
     const own = this.#known.get(name);
@@ -193,11 +213,14 @@ export class Look {
   readonly #palette: Palette;
   readonly key: string;
   readonly scale: number;
+  /** What the filters of the element and of all around it do to its colours. */
+  readonly tints: Tints;
 
-  constructor(reading: Reading, palette: Palette, key: string) {
+  constructor(reading: Reading, palette: Palette, key: string, tints: Tints = [[], []]) {
     this.#reading = reading;
     this.#palette = palette;
     this.key = key;
+    this.tints = tints;
     this.scale = reading.scales[key.replace(/::.*$/, "")] ?? 1;
   }
 
@@ -245,7 +268,12 @@ export class Look {
     const [light, dark] = [this.of(name), this.dark(name)];
     if (!light || light === "none" || light.startsWith("url") || light.startsWith("context"))
       return undefined;
-    return this.#palette.paint(light, dark || light, this.#dyed(name));
+    return this.#paint(light, dark || light, this.#dyed(name));
+  }
+
+  #paint(light: string, dark: string, coats: readonly Pair[]): SolidPaint | undefined {
+    const paint = this.#palette.paint(light, dark, coats);
+    return paint && this.#palette.tint(paint, this.tints);
   }
 
   thin(paint: SolidPaint, opacity: number): SolidPaint {
@@ -306,7 +334,7 @@ export class Look {
     return light.map((colour, index) => {
       const same = (list: readonly string[]) => list[index] ?? colour;
       const pairs = dyed.map(([day, night]) => [same(day), same(night)] as const);
-      return isColour(colour) ? this.#palette.paint(colour, same(dark), pairs) : undefined;
+      return isColour(colour) ? this.#paint(colour, same(dark), pairs) : undefined;
     });
   }
 
@@ -377,6 +405,50 @@ export class Look {
     return { ...line, paint };
   }
 
+  #shadow(css: CssShadow, colours: Pair, dyed: readonly Pair[]): KitShadow | undefined {
+    const paint = this.#paint(colours[0], colours[1], dyed);
+    if (!paint) return undefined;
+    const [x, y, blur, spread] = [css.x, css.y, css.blur, css.spread].map(
+      (length) => length * this.scale,
+    ) as [number, number, number, number];
+    return {
+      ...{ inner: css.inner, x, y, blur, spread, color: paint.color },
+      ...(paint.variable && { variable: paint.variable }),
+    };
+  }
+
+  /**
+   * The shadows and the blur that a filter gives all there is to see of the element. A shadow that is only
+   * there by night is one that can't be seen by day. `odd` hears of what Figma can't show.
+   */
+  filtered(odd: (what: string) => void): Pick<KitFrame, "drops" | "blur"> {
+    const [day, night] = [filterOf(this.of("filter")), filterOf(this.dark("filter"))];
+    if (day.strange || night.strange || Math.abs(day.blur - night.blur) > 0.01) odd("a filter");
+    const coats = this.#dyed("filter").map(([a, b]) => [filterOf(a), filterOf(b)] as const);
+    const alike = coats.filter(
+      ([a, b]) => a.drops.length === day.drops.length && b.drops.length === night.drops.length,
+    );
+    const count = Math.max(day.drops.length, night.drops.length);
+    const drops = Array.from({ length: count }, (_, at) => {
+      const both = [day.drops[at], night.drops[at]] as const;
+      const [byDay, byNight] = both.map((one) =>
+        one && rgbaOf(one.colour)[3] > 0.002 ? one : undefined,
+      );
+      const seen = byDay ?? byNight;
+      if (!seen) return undefined;
+      const parts = ["x", "y", "blur"] as const;
+      if (byDay && byNight && parts.some((part) => Math.abs(byDay[part] - byNight[part]) > 0.01))
+        odd("a filter");
+      const colour = (one: CssShadow | undefined) => one?.colour ?? CLEAR;
+      const dyed = alike.map(([a, b]) => [colour(a.drops[at]), colour(b.drops[at])] as const);
+      return this.#shadow(seen, [colour(both[0]), colour(both[1])], dyed);
+    }).filter((one) => one !== undefined);
+    return {
+      ...(drops.length > 0 && { drops }),
+      ...(day.blur > 0 && { blur: day.blur * this.scale }),
+    };
+  }
+
   /** The shadows, the topmost first as in CSS, with the rings among them apart. */
   shadows(): { soft: KitShadow[]; rings: KitShadow[]; style?: string } {
     const [light, dark] = [shadowsOf(this.of("box-shadow")), shadowsOf(this.dark("box-shadow"))];
@@ -391,19 +463,8 @@ export class Look {
           ? [[day[at]?.colour ?? "#0000", night[at]?.colour ?? "#0000"] as const]
           : [],
       );
-      const paint = this.#palette.paint(shadow.colour, other.colour, dyed);
-      if (!paint) return [];
-      const { inner } = shadow;
-      const [x, y, blur, spread] = [shadow.x, shadow.y, shadow.blur, shadow.spread].map(
-        (length) => length * this.scale,
-      ) as [number, number, number, number];
-      if (x === 0 && y === 0 && blur === 0 && spread === 0) return [];
-      return [
-        {
-          ...{ inner, x, y, blur, spread, color: paint.color },
-          ...(paint.variable && { variable: paint.variable }),
-        },
-      ];
+      const drawn = this.#shadow(shadow, [shadow.colour, other.colour], dyed);
+      return drawn && (drawn.x || drawn.y || drawn.blur || drawn.spread) ? [drawn] : [];
     });
     const isRing = ({ x, y, blur, spread }: KitShadow) => !x && !y && !blur && spread > 0;
     const soft = shown.filter((shadow) => !isRing(shadow));
