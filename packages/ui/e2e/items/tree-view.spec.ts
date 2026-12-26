@@ -2,6 +2,19 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("tree-view");
+
+const errors: string[] = [];
+test.beforeEach(({ page }) => {
+  errors.length = 0;
+  page.removeAllListeners("console");
+  page.on("console", (message) => {
+    // Firefox says so of anything that changes the page while it scrolls, as rows that are drawn on the way do.
+    if (/scroll-linked positioning effect/.test(message.text())) return;
+    if (["error", "warning"].includes(message.type())) errors.push(message.text());
+  });
+});
+test.afterEach(() => expect(errors).toEqual([]));
+
 const everywhere = { tag: "@engines" };
 
 const rows = (page: Page) => page.getByRole("treeitem");

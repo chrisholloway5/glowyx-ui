@@ -202,7 +202,7 @@ export function Places() {
   examples: [
     "tree-view-basic",
     "tree-view-ticks",
-    "tree-view-search",
+    "tree-view-find",
     "tree-view-menu",
     "tree-view-loaded-later",
     "tree-view-own-rows",
@@ -210,7 +210,7 @@ export function Places() {
   exampleTitles: {
     "tree-view-basic": "The categories of a shop",
     "tree-view-ticks": "Rights in groups",
-    "tree-view-search": "Finding a name",
+    "tree-view-find": "Finding a name",
     "tree-view-menu": "A menu on every row",
     "tree-view-loaded-later": "Branches from a server",
     "tree-view-own-rows": "Links with a number",
