@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-25",
+  "title": "25th of the month",
+  "category": "time",
+  "tags": ["25", "day 25", "date 25", "25th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["25", 12, 12.75] }]
+}

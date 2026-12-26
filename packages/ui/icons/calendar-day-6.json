@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-6",
+  "title": "6th of the month",
+  "category": "time",
+  "tags": ["6", "day 6", "date 6", "6th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["6", 12, 12.75] }]
+}

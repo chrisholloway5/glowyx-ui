@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-27",
+  "title": "27th of the month",
+  "category": "time",
+  "tags": ["27", "day 27", "date 27", "27th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["27", 12, 12.75] }]
+}

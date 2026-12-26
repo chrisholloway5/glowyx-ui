@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-14",
+  "title": "14th of the month",
+  "category": "time",
+  "tags": ["14", "day 14", "date 14", "14th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["14", 12, 12.75] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-21",
+  "title": "21st of the month",
+  "category": "time",
+  "tags": ["21", "day 21", "date 21", "21st day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["21", 12, 12.75] }]
+}

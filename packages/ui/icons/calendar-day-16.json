@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-16",
+  "title": "16th of the month",
+  "category": "time",
+  "tags": ["16", "day 16", "date 16", "16th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["16", 12, 12.75] }]
+}

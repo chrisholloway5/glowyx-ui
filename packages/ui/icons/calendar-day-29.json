@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-29",
+  "title": "29th of the month",
+  "category": "time",
+  "tags": ["29", "day 29", "date 29", "29th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["29", 12, 12.75] }]
+}
