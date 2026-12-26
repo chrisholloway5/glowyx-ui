@@ -143,7 +143,7 @@ describe("MotionScope", () => {
   });
 
   it("knows a remembered pause as soon as React has started", async () => {
-    localStorage.setItem("motion", encodeRemembered(true));
+    localStorage.setItem("motion", encodeRemembered(true, undefined));
     const page = (
       <MotionScope storageKey="motion">
         <PauseMotionButton />

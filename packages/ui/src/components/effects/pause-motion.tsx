@@ -7,8 +7,8 @@ import { MotionScopeContext, type MotionScopeValue } from "../../hooks/use-motio
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useRemembered } from "../../hooks/use-remembered.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { Button, type ButtonProps } from "./button.js";
-import { IconButton } from "./icon-button.js";
+import { Button, type ButtonProps } from "../ui/button.js";
+import { IconButton } from "../ui/icon-button.js";
 
 export interface MotionScopeProps {
   children?: ReactNode | undefined;

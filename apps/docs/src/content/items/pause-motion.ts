@@ -56,7 +56,7 @@ const buttonProps: PropDocs<PauseMotionButtonOwnProps> = {
 };
 
 export default {
-  kind: "component",
+  kind: "effect",
   id: "pause-motion",
   title: "Pause Motion",
   description: "One button that stops everything moving on the page, and remembers it.",
