@@ -657,7 +657,8 @@ test.describe("a long conversation", () => {
     await keep(page, [long(250)], "/chat/?c=long");
     await expect(cards(page)).toHaveCount(250);
     await expect(answer(page)).toBeInViewport();
-    expect(Date.now() - start).toBeLessThan(8_000);
+    // It takes two to three seconds, and three times as long on a computer that does ten other things.
+    expect(Date.now() - start).toBeLessThan(15_000);
     await page.waitForTimeout(500);
     await page.evaluate(() => {
       (window as unknown as { longest: { ms: number } }).longest.ms = 0;
