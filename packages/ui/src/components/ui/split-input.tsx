@@ -373,7 +373,9 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
   };
 
   const isStill = (line: SplitLine) => readOnly || alone || line.locked;
-  const firstFree = lines.findIndex((line) => !isStill(line));
+  /** A slider with no way to go. The field beside it can still be filled in. */
+  const isStuck = (line: SplitLine) => isStill(line) || line.max <= line.min;
+  const firstFree = lines.findIndex((line) => !isStuck(line));
   const widest = Math.max(...[total, ...lines.map(({ max }) => max)].map((n) => write(n).length));
   const hasLocks = linked ? !readOnly && !alone : locked.length > 0;
   const tooMuch = !linked && rest < 0;
@@ -401,7 +403,7 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
       className={cn(
         "@container/split relative flex w-full min-w-0 flex-col gap-3 text-foreground text-sm",
         // It dims as a whole, so its parts don't dim themselves again.
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:[&_[data-slot]]:opacity-100",
+        "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-disabled:[&_[data-slot]]:opacity-100",
         "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
         className,
       )}
@@ -410,7 +412,7 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
         <div
           aria-hidden="true"
           data-slot="split-input-bar"
-          className="mt-1 flex h-1.5 gap-0.5 overflow-hidden rounded-[calc(var(--radius)*4)] [print-color-adjust:exact]"
+          className="mt-1 flex h-1.5 gap-0.5 overflow-hidden rounded-(--glowyx-radius-control,calc(var(--radius)*4)) [print-color-adjust:exact]"
         >
           {items.map((item, i) =>
             amounts[i] ? (
@@ -500,7 +502,8 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
                     {...names}
                     value={(amount ?? 0) / unit}
                     min={line.min / unit}
-                    max={(line.max || 1) / unit}
+                    // A slider wants some way to go, also where there is none.
+                    max={Math.max(line.max, line.min + 1) / unit}
                     step={step / unit}
                     largeStep={(step * 10) / unit}
                     // In words: "35 percent".
@@ -509,12 +512,12 @@ export const SplitInput = forwardRef<HTMLDivElement, SplitInputProps>(function S
                     }
                     locale={locale}
                     inputRef={i === firstFree ? firstSlider : undefined}
-                    disabled={group.disabled || still}
+                    disabled={group.disabled || isStuck(line)}
                     onValueChange={(next, { event }) => change(i, next, detailsOf("slider", event))}
                     onValueCommitted={(_, { event }) => commit(detailsOf("slider", event))}
                     className={cn(
                       "col-span-full row-start-2 @md/split:col-span-1 @md/split:col-start-2 @md/split:row-start-1",
-                      still && !group.disabled && stillSlider,
+                      isStuck(line) && !group.disabled && stillSlider,
                     )}
                   />
                 </BaseField.Root>

@@ -284,6 +284,26 @@ describe("SplitInput, in general", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("draws a line that can only have one amount", () => {
+    const said = ["error", "warn"].map((each) =>
+      vi.spyOn(console, each as "error").mockImplementation(() => {}),
+    );
+    render(
+      <SplitInput
+        aria-label="Budget"
+        locale="en-US"
+        items={[{ value: "fixed", label: "Fixed", min: 10, max: 10 }, ...items]}
+      />,
+    );
+    expect(slider("Fixed")).toBeDisabled();
+    expect(field("Fixed")).not.toHaveAttribute("readonly");
+    expect(slider("Design")).toBeEnabled();
+    for (const each of said) {
+      expect(each).not.toHaveBeenCalled();
+      each.mockRestore();
+    }
+  });
+
   it("can be read but not changed", () => {
     draw({ readOnly: true, mode: "linked" });
     expect(field("Design")).toHaveAttribute("readonly");

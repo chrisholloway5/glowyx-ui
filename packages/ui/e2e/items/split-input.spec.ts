@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const open = fixture("../items/split-input.fixture");
+const { open } = itemPage("split-input");
 
 const mix = (page: Page) => page.getByRole("group", { name: "Mix" });
 const values = (page: Page) =>
@@ -13,7 +13,7 @@ for (const dir of ["ltr", "rtl"] as const) {
   test(`one drag to the end and back leaves the others as they were, ${dir}`, {
     tag: "@engines",
   }, async ({ page }) => {
-    await open(page, { dir });
+    await open(page, dir === "rtl" ? "SharesRtl" : "Shares", { dir });
     const track = await mix(page).locator("[data-slot=slider-track]").first().boundingBox();
     const thumb = await mix(page).locator("[data-slot=slider-thumb]").first().boundingBox();
     if (!track || !thumb) throw new Error("not drawn");
@@ -34,7 +34,7 @@ for (const dir of ["ltr", "rtl"] as const) {
 test("the slider goes below its label where it is narrow, and nothing overlaps", async ({
   page,
 }) => {
-  await open(page);
+  await open(page, "Shares");
   const line = mix(page).locator("[data-slot=split-input-line]").last();
   const boxes = async () => {
     const [name, slider, end] = await Promise.all(
@@ -59,7 +59,7 @@ test("the slider goes below its label where it is narrow, and nothing overlaps",
 test("a sum that is wrong brings the focus to the first slider when it is sent", async ({
   page,
 }) => {
-  await open(page);
+  await open(page, "Shares");
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByText("This has to add up to 100%. It is 20% now.").first()).toBeVisible();
   const slider = page.getByRole("group", { name: "Hours" }).getByRole("slider").first();
