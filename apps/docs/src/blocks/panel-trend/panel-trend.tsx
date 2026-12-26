@@ -126,7 +126,8 @@ export function PanelTrend({
   const [splitId, setSplit] = useState(defaultSplit ?? none);
   const [chosenStep, setStep] = useState(defaultStep);
   const [asShares, setAsShares] = useState(false);
-  const [hidden, setHidden] = useState<readonly string[]>([]);
+  /** By their ids, as newer figures may put the parts in another order. */
+  const [hiddenIds, setHiddenIds] = useState<readonly string[]>([]);
 
   const steps = stepsOf(trend);
   // Other figures may not have the step that was chosen for the last ones.
@@ -161,6 +162,9 @@ export function PanelTrend({
     : { layers: [], others: [] };
   // The place of a part is its name in the rows: an id may be anything.
   const keys = layers.map((_, at) => `p${at}`);
+  const hidden = keys.filter((_, at) => hiddenIds.includes(layers[at]?.id ?? ""));
+  const setHidden = (next: readonly string[]) =>
+    setHiddenIds(layers.filter((_, at) => next.includes(`p${at}`)).map(({ id }) => id));
   const series = layers.map(({ name, color }, at) => ({ key: `p${at}`, label: name, color }));
   const lines = [
     { key: "now", label: current, color: "var(--primary)" },
@@ -251,7 +255,7 @@ export function PanelTrend({
 
   function choose(next: string) {
     setSplit(next);
-    setHidden([]);
+    setHiddenIds([]);
   }
 
   return (
@@ -318,7 +322,7 @@ export function PanelTrend({
             {splits.length > 0 && (
               <Choice
                 label={labels.splitBy}
-                value={splitId}
+                value={split?.id ?? none}
                 onChange={choose}
                 options={[
                   { value: none, label: labels.unsplit },

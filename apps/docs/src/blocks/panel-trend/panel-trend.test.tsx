@@ -200,6 +200,31 @@ describe("PanelTrend", () => {
     expect(farms().getAttribute("aria-pressed")).toBe("true");
   });
 
+  it("keeps the same part hidden when newer figures put the parts in another order", async () => {
+    const trend = (parts: data.TrendPart[]): data.Trend => ({
+      start: "2026-06-01",
+      values: Array.from({ length: 7 }, () => 9),
+      splits: [{ id: "s", name: "Shop", parts }],
+    });
+    const page = (parts: data.TrendPart[]) => <PanelTrend defaultSplit="s" trend={trend(parts)} />;
+    const { rerender } = render(page([part("a", 4), part("b", 5)]));
+    const shown = (id: string) =>
+      screen.getByRole("button", { name: `Place ${id}` }).getAttribute("aria-pressed");
+    fireEvent.click(screen.getByRole("button", { name: "Place b" }));
+    expect([shown("a"), shown("b")]).toEqual(["true", "false"]);
+    rerender(page([part("b", 5), part("a", 4)]));
+    expect([shown("a"), shown("b")]).toEqual(["true", "false"]);
+  });
+
+  it("shows no split by name when newer figures don't have the one that was chosen", () => {
+    const { rerender } = render(<PanelTrend defaultSplit="customer" />);
+    const { splits = [] } = data.trend;
+    rerender(
+      <PanelTrend defaultSplit="customer" trend={{ ...data.trend, splits: splits.slice(0, 1) }} />,
+    );
+    expect(screen.getByRole("combobox", { name: "Split by" }).textContent).toBe("No split");
+  });
+
   it("says nothing of small changes, and nothing where nothing is compared", () => {
     const { rerender } = render(
       <PanelTrend
