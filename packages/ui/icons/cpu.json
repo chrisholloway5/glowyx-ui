@@ -3,5 +3,10 @@
   "title": "Processor",
   "category": "devices",
   "tags": ["chip", "processor", "hardware", "computing"],
-  "shapes": [{ "part": "cpu" }]
+  "shapes": [
+    { "role": "line", "line": [9.75, 2.25, 9.75, 5.25], "repeat": [4, 12, 12] },
+    { "role": "line", "line": [14.25, 2.25, 14.25, 5.25], "repeat": [4, 12, 12] },
+    { "role": "body", "rect": [5.25, 5.25, 13.5, 13.5, 3] },
+    { "role": "hole", "rect": [9.75, 9.75, 4.5, 4.5, 0.75] }
+  ]
 }
