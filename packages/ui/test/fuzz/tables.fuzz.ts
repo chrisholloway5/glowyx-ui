@@ -19,7 +19,13 @@ import {
 } from "../../src/lib/query-conditions.js";
 import { tableFromSearch, tableToSearch } from "../../src/lib/table-address.js";
 import { parseCsv, parseTsv, toCsv, toTsv } from "../../src/lib/table-file.js";
-import { type DataTableState, defaultTableState } from "../../src/lib/table-model.js";
+import {
+  compareValues,
+  type DataTableState,
+  type DataValue,
+  defaultTableState,
+  sortRows,
+} from "../../src/lib/table-model.js";
 import { holds, reads, textOf, wholeText } from "./fuzz.js";
 
 const signs = [..."\",;\t|\r\n'=+-@ a1.", '""', "\r\n", "sep=;", "\ufeff", "＝", "-5", "1,5"];
@@ -103,6 +109,45 @@ reads("matchColumns", written, (text) => {
   const used = found.flatMap(({ column }) => column ?? []);
   expect(new Set(used).size).toBe(used.length);
 });
+/** A heading with a cell below it. Some have the name of a field, or one that holds it. */
+const column = fc.tuple(
+  fc.oneof(
+    textOf(written, 4),
+    fc.constantFrom("FULL NAME", "e_mail address", "Birth: date of birth", "Count", "Fee", "boats"),
+  ),
+  textOf(written, 4),
+);
+holds(
+  "matchColumns finds the same columns, whatever order they stand in",
+  [
+    fc
+      .array(column, { minLength: 1, maxLength: 8 })
+      .chain((all) =>
+        fc.tuple(fc.constant(all), fc.shuffledSubarray(all, { minLength: all.length })),
+      ),
+  ],
+  ([columns, others]) => {
+    const found = (all: typeof columns) => {
+      const [headings, cells] = [0, 1].map((row) => all.map((each) => each[row as 0]));
+      const matches = matchColumns(headings ?? [], [cells ?? []], imported);
+      return matches.map(({ column }) => (column === null ? null : all[column]));
+    };
+    expect(found(others)).toEqual(found(columns));
+  },
+);
+holds(
+  "matchColumns gives each field the column with its name",
+  [fc.shuffledSubarray(imported, { minLength: 1 }), textOf(written, 4)],
+  (named, cell) => {
+    const headings = named.map(({ label }) => ` ${label.toUpperCase().replace(/ /g, "_")}:`);
+    const matches = matchColumns(headings, [named.map(() => cell)], imported);
+    for (const [i, { id }] of named.entries())
+      expect(matches.find(({ fieldId }) => fieldId === id)).toMatchObject({
+        column: i,
+        sure: "exact",
+      });
+  },
+);
 holds(
   "checkRows loses no cell: each is a value or a problem",
   [fc.array(fc.array(textOf(written, 5), { maxLength: 8 }), { maxLength: 6 })],
@@ -407,5 +452,59 @@ holds(
     const own = matchScore(text, text);
     expect(own).not.toBeNull();
     expect(matchScore(other, text)?.score ?? 0).toBeLessThanOrEqual(own?.score ?? 0);
+  },
+);
+
+const value: fc.Arbitrary<DataValue> = fc.oneof(
+  textOf(["a", "B", "é", "e", "10", "9", " ", "-", "ß", "ss", "2026-01-31"], 4),
+  fc.integer({ min: -3, max: 3 }),
+  fc.double(),
+  fc.boolean(),
+  fc.date({ min: new Date(0), max: new Date(5) }),
+  fc.constantFrom(null, undefined, "", " ", -0),
+);
+holds("compareValues puts any three values in one order", [value, value, value], (a, b, c) => {
+  const order = (one: DataValue, other: DataValue) => Math.sign(compareValues(one, other));
+  expect(order(a, a)).toBe(0);
+  expect(order(a, b) + order(b, a)).toBe(0);
+  if (order(a, b) <= 0 && order(b, c) <= 0) expect(order(a, c)).toBeLessThanOrEqual(0);
+});
+holds(
+  "sortRows keeps every row, sorts by one column after the other, and leaves equal rows in their order",
+  [
+    fc.array(fc.record({ one: value, two: value }), { maxLength: 12 }),
+    fc.array(
+      fc.record({
+        column: fc.constantFrom("one" as const, "two" as const),
+        direction: fc.constantFrom("ascending" as const, "descending" as const),
+      }),
+      { maxLength: 2 },
+    ),
+  ],
+  (rows, sort) => {
+    const sorted = sortRows(
+      rows,
+      [
+        { id: "one", header: "One" },
+        { id: "two", header: "Two" },
+      ],
+      sort,
+    );
+    expect(new Set(sorted)).toEqual(new Set(rows));
+    expect(sorted).toHaveLength(rows.length);
+    const isEmpty = (each: DataValue) => compareValues(each, undefined) === 0;
+    for (const [i, row] of sorted.entries()) {
+      const before = sorted[i - 1];
+      if (!before) continue;
+      const orders = sort.map(({ column, direction }) => {
+        const [one, other] = [before[column], row[column]];
+        // What is empty stands at the end in both directions.
+        const isTurned = direction === "descending" && !isEmpty(one) && !isEmpty(other);
+        return Math.sign(compareValues(one, other)) * (isTurned ? -1 : 1);
+      });
+      const first = orders.find((order) => order !== 0) ?? 0;
+      expect(first).toBeLessThanOrEqual(0);
+      if (first === 0) expect(rows.indexOf(before)).toBeLessThan(rows.indexOf(row));
+    }
   },
 );
