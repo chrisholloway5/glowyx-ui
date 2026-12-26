@@ -237,9 +237,11 @@ function Foot({
   return (
     <div className="col-span-full flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 text-sm">
       {address.length > 0 && (
-        <address className="flex min-w-0 flex-wrap gap-x-3 text-muted-foreground not-italic">
+        <address className="flex min-w-0 max-w-full flex-wrap gap-x-3 text-muted-foreground not-italic">
           {address.map((line) => (
-            <span key={line}>{line}</span>
+            <span key={line} className="min-w-0">
+              {line}
+            </span>
           ))}
         </address>
       )}

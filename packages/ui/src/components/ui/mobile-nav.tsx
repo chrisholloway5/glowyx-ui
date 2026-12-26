@@ -709,6 +709,7 @@ export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(
 );
 
 const LooseLink = forwardRef<HTMLElement, MobileNavLinkProps>(function LooseLink(
+  // eslint-disable-next-line -- `match` is only kept out of the rest
   { current, match: _match, icon, children, ...props },
   ref,
 ) {
