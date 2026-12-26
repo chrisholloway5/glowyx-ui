@@ -241,6 +241,10 @@ export default {
       },
     ],
   },
+  size: {
+    limit: 3500,
+    why: "It is three parts: the filter, the marks of a dish, and the key to their letters.",
+  },
   accessibility:
     "The allergens and the diets are two groups of checkboxes with names of their own. How many dishes fit is read out after each choice, but not when the page opens. The marks are a list with a name. Each says its word, also where only letters are seen, and one that stands out says “you leave this out”: it isn't told by its colour alone. After Clear the focus goes to the first checkbox.",
   motion: "Nothing moves by itself. Chips and checkboxes change as they do elsewhere.",
