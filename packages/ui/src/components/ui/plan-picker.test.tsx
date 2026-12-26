@@ -190,6 +190,61 @@ describe("PlanPicker", () => {
     expect(radio("Team")).not.toBeChecked();
   });
 
+  it("has nothing chosen while the chosen plan holds too few, and the plan again once it is enough", () => {
+    const page = (quantity: number) => (
+      <form aria-label="Plan form">
+        {picker({
+          plans: [team, { ...studio, unit: "person" }],
+          defaultValue: "team",
+          quantity,
+          name: "plan",
+          periodName: "period",
+          children: <PlanPickerChange dueNow="1.00" />,
+        })}
+      </form>
+    );
+    const { rerender } = render(page(5));
+    const sent = () => [
+      ...new FormData(screen.getByRole<HTMLFormElement>("form", { name: "Plan form" })),
+    ];
+    const all = [
+      ["plan", "team"],
+      ["period", "month"],
+    ];
+    expect(sent()).toEqual(all);
+    rerender(page(6));
+    expect(within(group()).queryByRole("radio", { checked: true })).toBeNull();
+    expect(slot("plan-picker-change")).toBeNull();
+    expect(sent()).toEqual([]);
+    rerender(page(4));
+    expect(radio("Team")).toBeChecked();
+    expect(sent()).toEqual(all);
+  });
+
+  it("sends no period of a plan that can't be had, and not the only plan either", () => {
+    const { rerender } = render(
+      <form aria-label="Plan form">
+        {picker({
+          defaultValue: "studio",
+          disabledPlans: { studio: "No longer sold." },
+          name: "plan",
+          periodName: "period",
+        })}
+      </form>,
+    );
+    const sent = () => [
+      ...new FormData(screen.getByRole<HTMLFormElement>("form", { name: "Plan form" })),
+    ];
+    expect(radio("Studio")).toBeChecked();
+    expect(sent()).toEqual([]);
+    rerender(
+      <form aria-label="Plan form">
+        {picker({ plans: [team], quantity: 6, name: "plan", periodName: "period" })}
+      </form>,
+    );
+    expect(sent()).toEqual([]);
+  });
+
   it("disables what you say, with a reason of yours", () => {
     render(picker({ disabledPlans: { starter: "You have 12 projects." } }));
     expect(radio("Starter")).toHaveAttribute("aria-disabled", "true");
@@ -259,8 +314,7 @@ describe("PlanPicker", () => {
       ["period", "month"],
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
-    await act(() => new Promise((done) => setTimeout(done, 20)));
-    expect(sent()).toEqual([]);
+    await waitFor(() => expect(sent()).toEqual([]));
     expect(chargeOf("studio")).toBe("Billed monthly, cancel any time");
   });
 
@@ -392,6 +446,11 @@ describe("PlanPicker", () => {
 });
 
 describe("PlanPickerChange", () => {
+  it("waits for a choice when the figures are there already", () => {
+    render(withChange({ dueNow: "12.00", credit: "3.00" }, { value: null }));
+    expect(slot("plan-picker-change")).toBeNull();
+  });
+
   it("draws nothing without a choice, and says when nothing changes", () => {
     const { rerender } = render(withChange({}, { value: null }));
     expect(slot("plan-picker-change")).toBeNull();

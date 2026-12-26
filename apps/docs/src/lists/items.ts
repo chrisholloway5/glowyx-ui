@@ -609,6 +609,8 @@ import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
+import invoiceItem from "../content/items/invoice.ts";
+import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
 import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
@@ -785,6 +787,7 @@ import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
 import planPartsItem from "../content/items/plan-parts.ts";
+import planPickerItem from "../content/items/plan-picker.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import polarGridItem from "../content/items/polar-grid.ts";
@@ -1830,6 +1833,7 @@ export const items = listOf(
   deliveryTrackerItem,
   freeShippingMeterItem,
   giftOptionsItem,
+  invoiceItem,
   nutritionTableItem,
   orderCardItem,
   orderSummaryItem,
@@ -1840,6 +1844,7 @@ export const items = listOf(
   paymentMethodPickerItem,
   paymentScheduleItem,
   pickupPickerItem,
+  planPickerItem,
   priceItem,
   priceTiersItem,
   productCardItem,
@@ -2368,6 +2373,7 @@ export const items = listOf(
   imageMarksItem,
   imageMarkupEditItem,
   inputGroupContextItem,
+  invoiceCheckItem,
   journeyMapMoodItem,
   keepOpenOnToastPressItem,
   keyValueEditorPairsItem,

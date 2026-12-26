@@ -54,7 +54,7 @@ const root: PropDocs<PlanPickerOwnProps> = {
   disabledPlans: {
     type: "Record<string, ReactNode>",
     description:
-      "The plans that can't be had now, by their ids, each with its reason. One whose limit is below the quantity is among them by itself.",
+      "The plans that can't be had now, by their ids, each with its reason. One whose limit is below the quantity is among them by itself, and isn't chosen any more until the quantity fits again.",
   },
   layout: {
     type: '"cards" | "rows"',
@@ -144,7 +144,7 @@ const change: PropDocs<PlanPickerChangeOwnProps> = {
   losses: {
     type: "readonly string[]",
     description:
-      "What goes with the change. Default: the features that a plan with a lower price lacks, by their texts. An empty list says nothing.",
+      "What goes with the change. Default: the features that a plan with a lower price lacks, by their texts. Give your own where a text stands for a whole plan, as “Everything in Studio” does. An empty list says nothing.",
   },
   loading: {
     type: "boolean",
@@ -206,7 +206,7 @@ export default {
     {
       id: "change",
       title: "What a change costs",
-      text: "The figures in PlanPickerChange are yours, since only your server knows what has been paid. Set `loading` while it works them out: the last ones stay, faded, and nothing is read out until the new ones are there. What goes with a cheaper plan is worked out from the texts of the features: one that isn't in the new plan word for word is listed.",
+      text: "The figures in PlanPickerChange are yours, since only your server knows what has been paid. Set `loading` while it works them out: the last ones stay, faded, and nothing is read out until the new ones are there. What goes with a cheaper plan is worked out from the texts of the features: one that isn't in the new plan word for word is listed. So name each feature in every plan that has it: “Everything in Studio” would be listed as lost on the way to Studio. Or hand over `losses` of your own.",
     },
     {
       id: "custom",

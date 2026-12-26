@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->580 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->582 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (28) ·
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (37) ·
-[Commerce](#commerce) (48) ·
+[Commerce](#commerce) (50) ·
 [Templates](#templates) (1) ·
 [Website sections](#website-sections) (19) ·
 [App sections](#app-sections) (1) ·
@@ -639,6 +639,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
+| [Invoice](https://glowyx-ui.com/docs/components/invoice/) | A bill people can read, print and check, with several tax rates and any currency. |
 | [Nutrition Table](https://glowyx-ui.com/docs/components/nutrition-table/) | What is in a food by 100 g and by portion, with its ingredients and allergens. |
 | [Order Card](https://glowyx-ui.com/docs/components/order-card/) | One past order in a list: its state, day, goods, total and what can be done. |
 | [Order Summary](https://glowyx-ui.com/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
@@ -649,6 +650,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Payment Method Picker](https://glowyx-ui.com/docs/components/payment-method-picker/) | Chooses how to pay: a saved card, a new one, a bank, a wallet or later. |
 | [Payment Schedule](https://glowyx-ui.com/docs/components/payment-schedule/) | Shows what is due when: instalments, a deposit and the rest, or coming renewals. |
 | [Pickup Picker](https://glowyx-ui.com/docs/components/pickup-picker/) | Finds a shop or a parcel station near by, with its hours, distance and stock. |
+| [Plan Picker](https://glowyx-ui.com/docs/components/plan-picker/) | Chooses or changes a subscription inside an app, and shows what the change costs. |
 | [Price](https://glowyx-ui.com/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://glowyx-ui.com/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Product Card](https://glowyx-ui.com/docs/components/product-card/) | One product in a list: picture, name, price, stars, colours and a quick add. |

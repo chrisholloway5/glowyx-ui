@@ -191,6 +191,9 @@ function together(plan: Plan, quantity: number): Plan {
   };
 }
 
+const isTooSmall = (plan: Plan, quantity: number) =>
+  plan.limit !== undefined && plan.limit < quantity;
+
 /** What is paid each month. `null` for what has no such price. */
 const perMonth = (plan: Plan, period: PlanPeriod, quantity: number) =>
   priceFor(plan, period, { quantity })?.perMonth ?? null;
@@ -228,7 +231,7 @@ export interface PlanPickerOwnProps {
   recommended?: { plan: string; reason: ReactNode } | undefined;
   /**
    * The plans that can't be had now, by their ids, each with its reason. One whose `limit` is below the
-   * quantity is among them by itself.
+   * quantity is among them by itself, and isn't chosen any more until the quantity fits again.
    */
   disabledPlans?: Readonly<Record<string, ReactNode>> | undefined;
   /**
@@ -312,7 +315,10 @@ export const PlanPicker = forwardRef<HTMLDivElement, PlanPickerProps>(function P
   const has = (each: BillingPeriod) => plans.some((plan) => plan.prices?.[each] !== undefined);
   const isSwitched = has("month") && has("year");
   const isOnly = plans.length === 1;
-  const chosen = plans.find(({ id }) => id === (isOnly ? plans[0]?.id : value));
+  const wanted = plans.find(({ id }) => id === (isOnly ? plans[0]?.id : value));
+  // What is marked is what a form sends. A plan that has become too small is neither, until it is large enough again.
+  const chosen = wanted && !isTooSmall(wanted, quantity) ? wanted : undefined;
+  const sent = chosen && !Object.hasOwn(disabledPlans, chosen.id) ? chosen : undefined;
   const names = ariaLabelledBy
     ? { "aria-labelledby": ariaLabelledBy }
     : { "aria-label": ariaLabel ?? words.name };
@@ -352,7 +358,7 @@ export const PlanPicker = forwardRef<HTMLDivElement, PlanPickerProps>(function P
         </BaseField.Root>
       )}
       {isOnly ? (
-        <FormValue value={plans[0]?.id ?? null} name={name} disabled={disabled} focusRef={rootRef}>
+        <FormValue value={sent?.id ?? null} name={name} disabled={disabled} focusRef={rootRef}>
           {(field) => (
             // biome-ignore lint/a11y/useSemanticElements: a fieldset has a look and a least width of its own
             <div
@@ -377,7 +383,7 @@ export const PlanPicker = forwardRef<HTMLDivElement, PlanPickerProps>(function P
           name={name}
           required={required}
           disabled={disabled}
-          value={value}
+          value={chosen?.id ?? null}
           onValueChange={(next) => {
             if (next === null) return;
             setValue(next);
@@ -388,11 +394,11 @@ export const PlanPicker = forwardRef<HTMLDivElement, PlanPickerProps>(function P
           {cards}
         </RadioGroup>
       )}
-      {periodName && chosen && !disabled && (
+      {periodName && sent && !disabled && (
         <input
           type="hidden"
           name={periodName}
-          value={periodOf(chosen, period)}
+          value={periodOf(sent, period)}
           data-slot="plan-picker-period"
         />
       )}
@@ -478,7 +484,7 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
   const isCustom = plan.price === "custom";
   const isCurrent = current?.plan === plan.id;
   const isOther = isCurrent && current.period !== undefined && current.period !== own;
-  const isSmall = plan.limit !== undefined && plan.limit < quantity;
+  const isSmall = isTooSmall(plan, quantity);
   const isDisabled = Object.hasOwn(picker.disabledPlans, plan.id) || isSmall;
   const reason =
     picker.disabledPlans[plan.id] ??
@@ -695,8 +701,8 @@ export interface PlanPickerChangeOwnProps {
   /** What is charged next, and when. */
   next?: { amount: MoneyAmount; date: PlanPickerDay } | null | undefined;
   /**
-   * What goes with the change. Default: the features that a plan with a lower price lacks, by their texts. An
-   * empty list says nothing.
+   * What goes with the change. Default: the features that a plan with a lower price lacks, by their texts. Give
+   * your own where a text stands for a whole plan, as "Everything in Studio" does. An empty list says nothing.
    */
   losses?: readonly string[] | undefined;
   /** Your server is still working it out. The last figures stay, faded. Default `false`. */
@@ -758,15 +764,16 @@ export const PlanPickerChange = forwardRef<HTMLElement, PlanPickerChangeProps>(
       const parts = { day: "numeric", month: "long", year: "numeric" } as const;
       return formatDate(plain as PlainDate, { locale: dates.locale, parts });
     };
-    const price = (amount: MoneyAmount) =>
-      money.format(amount, chosen && { currency: chosen.currency });
+    // Without a plan there is no currency either, and nothing is drawn.
+    const currency = chosen?.currency;
+    const price = (amount: MoneyAmount) => (currency ? money.format(amount, { currency }) : "");
     const isGiven = <T,>(amount: T | null | undefined): amount is T =>
       amount !== null && amount !== undefined;
     const fresh = [
       isGiven(credit) && {
         id: "credit",
         label: words.credit,
-        value: price(multiplyMoney(credit, -1, chosen?.currency ?? "EUR")),
+        value: price(multiplyMoney(credit, -1, currency ?? "EUR")),
       },
       isGiven(dueNow) && { id: "due", label: words.dueNow, value: price(dueNow) },
       isGiven(next) && {

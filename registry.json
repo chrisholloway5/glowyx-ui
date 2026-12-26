@@ -6350,6 +6350,18 @@
       ]
     },
     {
+      "name": "invoice",
+      "type": "registry:ui",
+      "title": "Invoice",
+      "description": "A bill people can read, print and check, with several tax rates and any currency.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/invoice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "nutrition-table",
       "type": "registry:ui",
       "title": "Nutrition Table",
@@ -6465,6 +6477,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/pickup-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan-picker",
+      "type": "registry:ui",
+      "title": "Plan Picker",
+      "description": "Chooses or changes a subscription inside an app, and shows what the change costs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/plan-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -13494,6 +13518,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/input-group-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "invoice-check",
+      "type": "registry:lib",
+      "title": "Invoice Check",
+      "description": "Finds out whether the lines, the taxes and the total of a bill agree.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/invoice-check.ts",
           "type": "registry:lib"
         }
       ]
