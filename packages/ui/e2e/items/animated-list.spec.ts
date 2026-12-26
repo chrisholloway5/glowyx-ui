@@ -40,13 +40,18 @@ const follow = (item: Locator, button: string, frames = 40) =>
     { button, frames },
   );
 
-/** Every animation of the page has ended. */
-const atRest = (page: Page) =>
-  expect
+/**
+ * Every animation of the page has ended, and a frame has shown it. In WebKit they end by the clock:
+ * until the next frame everything stands where the last one drew it, and no animationend has come.
+ */
+const atRest = async (page: Page) => {
+  await expect
     .poll(() =>
       page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length),
     )
     .toBe(0);
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+};
 
 /**
  * Clicks `button`, which adds an item, waits until React has drawn it, and stops every animation there:
