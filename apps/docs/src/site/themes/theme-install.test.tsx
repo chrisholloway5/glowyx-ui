@@ -2,6 +2,7 @@ import { text } from "node:stream/consumers";
 import { renderToStaticMarkup } from "react-dom/server";
 import { prerenderToNodeStream } from "react-dom/static";
 import { afterEach, expect, it, vi } from "vitest";
+import { betweenTags } from "../../../../../scripts/docs/html.ts";
 import { items } from "../../lists/items.ts";
 import { ThemePage } from "../pages/theme-page";
 import { NpmNote } from "./theme-install";
@@ -9,7 +10,7 @@ import { NpmNote } from "./theme-install";
 afterEach(() => vi.unstubAllEnvs());
 
 const note = (id: string, title: string) =>
-  renderToStaticMarkup(<NpmNote item={{ id, title }} />).replace(/<[^>]+>/g, "");
+  betweenTags(renderToStaticMarkup(<NpmNote item={{ id, title }} />));
 
 it("says which theme npm doesn't have yet, by the file that the package would hand out", () => {
   vi.stubEnv("NPM_VERSION", "0.2.0");

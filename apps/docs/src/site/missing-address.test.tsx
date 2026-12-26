@@ -3,6 +3,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { betweenTags } from "../../../../scripts/docs/html.ts";
 import { MissingAddress } from "./missing-address.tsx";
 import { closestPage } from "./search/closest.ts";
 import { openSearch } from "./search/open.ts";
@@ -27,7 +28,7 @@ afterEach(() => {
 
 describe("the address that has no page", () => {
   it("is unknown to the server, which has one file for all of them", () => {
-    expect(renderToString(<MissingAddress />).replace(/<[^>]*>/g, "")).toBe("Nothing here");
+    expect(betweenTags(renderToString(<MissingAddress />))).toBe("Nothing here");
   });
 
   it("is shown as people read it, without the site's own path", async () => {

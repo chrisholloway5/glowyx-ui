@@ -1,5 +1,6 @@
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { betweenTags } from "../../../../scripts/docs/html.ts";
 import { Moved, movedMetadata } from "./moved.tsx";
 import { pageMetadata } from "./page-metadata.ts";
 
@@ -12,7 +13,7 @@ describe("an address that leads on", () => {
     expect(html).toContain(
       '<meta http-equiv="refresh" content="0;url=/glowyx-ui/docs/getting-started/"',
     );
-    expect(html.replace(/<[^>]*>/g, "")).toBe("Getting startedThis page is at Getting started.");
+    expect(betweenTags(html)).toBe("Getting startedThis page is at Getting started.");
   });
 
   it("counts as the page it leads to", () => {

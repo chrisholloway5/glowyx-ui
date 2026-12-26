@@ -62,7 +62,8 @@ describe("what a page tells search engines", () => {
 
   it("can't end the script it stands in", () => {
     const html = renderToString(<StructuredData path="/docs/components/dialog/" />);
-    expect(html).toMatch(/^<script type="application\/ld\+json">[^<]+<\/script>$/);
-    expect(JSON.parse(html.replace(/<[^>]*>/g, ""))).toHaveProperty("@graph");
+    const [, json = ""] =
+      /^<script type="application\/ld\+json">([^<]+)<\/script>$/.exec(html) ?? [];
+    expect(JSON.parse(json)).toHaveProperty("@graph");
   });
 });
