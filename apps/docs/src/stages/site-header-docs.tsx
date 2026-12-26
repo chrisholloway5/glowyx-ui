@@ -15,7 +15,7 @@ export default function Header(props: SiteHeaderDocsProps) {
       <SiteHeaderDocs
         path="/docs/write-together"
         results="/search"
-        tools={<ThemeToggle onValueChange={setMode} />}
+        tools={<ThemeToggle className="noscript:hidden" onValueChange={setMode} />}
         {...props}
       />
       <Prose className="mx-auto max-w-3xl px-4 py-12">
