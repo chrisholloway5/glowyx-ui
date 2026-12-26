@@ -35,6 +35,8 @@ export interface Booking extends Guest {
   start: string;
   table: number;
   note: string;
+  /** How often it was moved, so that a calendar takes the newer file for the newer one. */
+  moves: number;
   cancelled: boolean;
 }
 
@@ -158,8 +160,16 @@ export async function bookTable(request: BookingRequest, code?: string): Promise
     ({ start }) => new Date(start).getTime() === wanted,
   );
   if (!free) return null;
-  const booking = { ...request, code: code ?? newCode(), table: free.table, cancelled: false };
-  write(BOOKINGS, [...read<Booking>(BOOKINGS).filter((each) => each.code !== code), booking]);
+  const all = read<Booking>(BOOKINGS);
+  const before = all.find((each) => each.code === code);
+  const booking: Booking = {
+    ...request,
+    code: code ?? newCode(),
+    table: free.table,
+    moves: before ? before.moves + 1 : 0,
+    cancelled: false,
+  };
+  write(BOOKINGS, [...all.filter((each) => each !== before), booking]);
   return booking;
 }
 

@@ -285,6 +285,11 @@ test.describe("a table", () => {
     await button(later, "Move it to this time").click();
     await expect(title(later)).toHaveText("Moved. The table is yours");
     await expect(later.locator("main time")).toHaveText("18:30");
+    // The same entry in the calendar, and newer than the one that is there.
+    const moved = await savedBy(later, () => button(later, "Into my calendar").click());
+    const line = (from: string, name: string) => new RegExp(`^${name}:.*$`, "m").exec(from)?.[0];
+    expect(line(moved.text, "UID")).toBe(line(text, "UID"));
+    expect(line(moved.text, "SEQUENCE")?.trim()).toBe("SEQUENCE:1");
     expect(new URL(later.url()).search).toBe(new URL(link).search);
 
     await button(later, "Give the table back").click();
