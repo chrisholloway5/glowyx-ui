@@ -197,9 +197,7 @@ export function ProductShelf({
                           {isSoldOut ? (
                             <Badge variant="secondary">{labels.soldOut}</Badge>
                           ) : was ? (
-                            <Badge>
-                              <PriceSaving now={value} was={was} label={labels.saving} />
-                            </Badge>
+                            <PriceSaving now={value} was={was} label={labels.saving} />
                           ) : (
                             <Badge variant="secondary">{labels.isNew}</Badge>
                           )}
