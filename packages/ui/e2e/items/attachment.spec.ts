@@ -29,6 +29,26 @@ test("a tile keeps its size while its file is uploaded and read @engines", async
   }
 });
 
+test("a short name stands in the middle of its tile, as a link too", async ({ page }) => {
+  await open(page, "Short");
+  for (const name of ["a.md", "b.md"]) {
+    const tile = page.getByRole("listitem").filter({ hasText: name });
+    const { x, right } = await boxOf(tile);
+    const words = await tile
+      .locator("[data-slot=truncate]")
+      .getByText(name, { exact: true })
+      .first()
+      .evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const box = range.getBoundingClientRect();
+        return { x: box.x, right: box.right };
+      });
+    expect(words.right - words.x, name).toBeLessThan(40);
+    expect(Math.abs(words.x - x - (right - words.right)), name).toBeLessThan(2);
+  }
+});
+
 test("draws a picture that was chosen, and runs nothing in it @engines", async ({ page }) => {
   await open(page, "Chosen");
   await page.getByRole("button", { name: "Choose" }).click();
@@ -165,8 +185,9 @@ test("nothing sticks out of a narrow column, and no reason is cut off @engines",
       item.getByText("This file is larger than the 20 MB that can be sent"),
     );
     const { y, bottom } = await boxOf(item);
-    expect(reason.y).toBeGreaterThanOrEqual(y);
-    expect(reason.bottom).toBeLessThanOrEqual(bottom);
+    // With a little room, so that no letter touches the red line.
+    expect(reason.y).toBeGreaterThanOrEqual(y + 4);
+    expect(reason.bottom).toBeLessThanOrEqual(bottom - 4);
     expect(reason.width).toBeGreaterThan(60);
   }
 });

@@ -106,6 +106,16 @@ export function Opens() {
   );
 }
 
+/** A name with room beside it, as a link and as plain text. */
+export const Short = () => (
+  <Column width={400}>
+    <AttachmentList>
+      <Attachment name="a.md" href="#a" />
+      <Attachment name="b.md" />
+    </AttachmentList>
+  </Column>
+);
+
 /** Every form and state with long words, in a column as narrow as on a small phone with large letters. */
 export const Narrow = () => (
   <Column width={220}>

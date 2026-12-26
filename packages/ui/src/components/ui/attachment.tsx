@@ -583,6 +583,7 @@ export const AttachmentInfo = forwardRef<HTMLElement, AttachmentInfoProps>(funct
             >
               {name}
             </Truncate>,
+            square ? "text-center" : undefined,
           )}
           <span data-slot="attachment-facts" className="sr-only">
             {facts}
@@ -624,7 +625,12 @@ export const AttachmentInfo = forwardRef<HTMLElement, AttachmentInfoProps>(funct
     "attachment-info",
     alone
       ? "sr-only"
-      : cn("flex min-w-0 items-center gap-1", square ? "w-full px-1" : !chip && "flex-1"),
+      : cn(
+          "flex min-w-0 items-center gap-1",
+          square ? "w-full px-1" : !chip && "flex-1",
+          // The picture beside it reaches both edges, so the tile itself has no room above and below.
+          variant === "tile" && failed && "py-1",
+        ),
     { ...props, children: alone ? facts : lines },
     ref,
   );
