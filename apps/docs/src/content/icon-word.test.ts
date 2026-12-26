@@ -5,6 +5,7 @@ import { iconCategory, iconsTitle, iconTitle, iconWord } from "./icon-word.ts";
 it("gives each category a title that leads back to it", () => {
   expect(iconTitle("ai")).toBe("AI");
   expect(iconTitle("arrows")).toBe("Arrows");
+  expect(iconTitle("favorites")).toBe("Favourites");
   for (const category of categories) expect(iconCategory(iconTitle(category))).toBe(category);
 });
 
