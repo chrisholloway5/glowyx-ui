@@ -1,0 +1,14 @@
+{
+  "id": "leaf-sun",
+  "title": "Leaf with sun",
+  "category": "plants",
+  "tags": [
+    "nature by day",
+    "sunny nature",
+    "summer nature",
+    "daylight nature",
+    "organic by day",
+    "sunny organic"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-sun" }]
+}
