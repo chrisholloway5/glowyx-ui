@@ -124,13 +124,13 @@ test("it opens at what is chosen, and the page stays where it is", everywhere, a
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(100);
   await press(page);
-  expect(await inSight(page, "Bed 34")).toBe(true);
+  await expect.poll(() => inSight(page, "Bed 34")).toBe(true);
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
   await page.keyboard.press("ArrowDown");
   await expect(row(page, "Bed 34")).toBeFocused();
   await page.keyboard.press("End");
   await expect(row(page, "Bed 40")).toBeFocused();
-  expect(await inSight(page, "Bed 40")).toBe(true);
+  await expect.poll(() => inSight(page, "Bed 40")).toBe(true);
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
@@ -138,19 +138,19 @@ test("ten thousand options are only drawn where they are seen", everywhere, asyn
   await open(page, "Thousands");
   await press(page);
   await expect(row(page, "Seed 7777")).toBeVisible();
-  expect(await inSight(page, "Seed 7777")).toBe(true);
+  await expect.poll(() => inSight(page, "Seed 7777")).toBe(true);
   expect(await page.getByRole("treeitem").count()).toBeLessThan(60);
   await page.keyboard.press("ArrowDown");
   await expect(row(page, "Seed 7777")).toBeFocused();
   for (let step = 0; step < 15; step++) await page.keyboard.press("ArrowDown");
   await expect(row(page, "Seed 7792")).toBeFocused();
-  expect(await inSight(page, "Seed 7792")).toBe(true);
+  await expect.poll(() => inSight(page, "Seed 7792")).toBe(true);
   await page.keyboard.press("Home");
   await expect(row(page, "Drawer 1")).toBeFocused();
   await expect(row(page, "Drawer 1")).toHaveAttribute("aria-setsize", "100");
   await page.keyboard.press("End");
   await expect(row(page, "Seed 10000")).toBeFocused();
-  expect(await inSight(page, "Seed 10000")).toBe(true);
+  await expect.poll(() => inSight(page, "Seed 10000")).toBe(true);
   // A search shows what is worth reading, and says that there is more.
   await page.keyboard.type("seed");
   await expect(popup(page)).toContainText("100 of 10,000 shown");

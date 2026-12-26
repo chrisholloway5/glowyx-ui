@@ -94,6 +94,9 @@ export type NavigationMenuProps = NavigationMenuOwnProps &
   Omit<BaseNavigationMenu.Root.Props, keyof NavigationMenuOwnProps | "orientation" | "actionsRef"> &
   Pick<BaseNavigationMenu.Portal.Props, "container">;
 
+/** How far a panel goes: as far as it needs, along the bar, or across the window. */
+type Reach = "content" | "bar" | "screen";
+
 interface Bar {
   variant: "soft" | "line" | "plain";
   size: "sm" | "md" | "lg";
@@ -104,6 +107,8 @@ interface Bar {
   open: string | null;
   /** An item says whether it is in the bar or has no room there. Returns how it takes that back. */
   settle: (value: string, place: "bar" | "away") => () => void;
+  /** A panel says that it goes further than it needs. */
+  widen: (value: string, reach: Reach) => () => void;
   /** A trigger tells which pointer is on it. */
   meet: (pointerType: string) => void;
   mayHover: () => boolean;
@@ -206,6 +211,40 @@ function staysPut(element: Element | null): boolean {
   return false;
 }
 
+/** What a wide panel stands under: the header around the menu, along its row or across the window. */
+function boxUnder(menu: HTMLElement, reach: Reach) {
+  const header = menu.closest("header") ?? menu;
+  const { top, bottom, height } = header.getBoundingClientRect();
+  // Without the scrollbar, which 100vw would count.
+  let [left, right] = [0, menu.ownerDocument.documentElement.clientWidth];
+  if (reach === "bar") {
+    const row = (menu.closest("[data-slot=navbar-row]") ?? header).getBoundingClientRect();
+    left = Math.max(left + EDGE, row.left);
+    right = Math.min(right - EDGE, row.right);
+  }
+  return { x: left, y: top, top, bottom, left, right, height, width: right - left };
+}
+
+/**
+ * What the parts say of themselves, by the value of their item. `say` returns how they take it back.
+ */
+function useSaid<T>() {
+  const [said, setSaid] = useState<ReadonlyMap<string, T>>(() => new Map());
+  const say = useCallback((item: string, what: T) => {
+    setSaid((now) => new Map(now).set(item, what));
+    return () =>
+      setSaid((now) => {
+        const rest = new Map(now);
+        rest.delete(item);
+        return rest;
+      });
+  }, []);
+  return [said, say] as const;
+}
+
+/** The least room between a panel and the edges of the window, in px. */
+const EDGE = 16;
+
 const popupLook = cn(
   popupClasses.surface,
   "box-border h-(--popup-height) w-(--popup-width) rounded-(--glowyx-radius-popup,--theme(--radius-xl)) p-0",
@@ -243,19 +282,15 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
   const [own, setOwn] = useState(defaultValue);
   const value = valueProp === undefined ? own : valueProp;
 
-  const [places, setPlaces] = useState<ReadonlyMap<string, "bar" | "away">>(() => new Map());
-  const settle = useCallback((item: string, place: "bar" | "away") => {
-    setPlaces((now) => new Map(now).set(item, place));
-    return () =>
-      setPlaces((now) => {
-        const rest = new Map(now);
-        rest.delete(item);
-        return rest;
-      });
-  }, []);
+  const [places, settle] = useSaid<"bar" | "away">();
+  const [reaches, widen] = useSaid<Reach>();
   // An item without room has its links under More. One that isn't there would leave an empty panel.
   const place = value === null ? undefined : places.get(value);
   const open = place === "bar" ? value : place === "away" ? MORE : null;
+  // A panel that closes stays where it is until it is gone.
+  const [reach, setReach] = useState<Reach>("content");
+  const next = open === null ? reach : (reaches.get(open) ?? "content");
+  if (next !== reach) setReach(next);
 
   /** What the last pointer on a trigger was, and whether it alone has opened the panel. */
   const pointer = useRef("mouse");
@@ -296,11 +331,22 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
     if (open !== null) setFixed(staysPut(root.current));
   }, [open]);
 
+  const under = useMemo(
+    () => ({
+      getBoundingClientRect: () => boxUnder(root.current as HTMLElement, reach),
+      get contextElement() {
+        return root.current as HTMLElement;
+      },
+    }),
+    [reach],
+  );
+
   const bar = useMemo<Bar>(
     () => ({
       links,
       open,
       settle,
+      widen,
       meet,
       mayHover,
       pin,
@@ -311,9 +357,11 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
       panel,
       moreLabel,
     }),
-    [links, open, settle, meet, mayHover, pin, follow, variant, size, panel, moreLabel],
+    [links, open, settle, widen, meet, mayHover, pin, follow, variant, size, panel, moreLabel],
   );
   const shared = panel === "shared";
+  const isWide = reach !== "content";
+  const isAcross = reach === "screen";
   return (
     <BarContext.Provider value={bar}>
       <BaseNavigationMenu.Root
@@ -338,13 +386,15 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
         <BaseNavigationMenu.Portal keepMounted container={container} className={useThemeScope()}>
           <BaseNavigationMenu.Positioner
             data-slot="navigation-menu-positioner"
-            align={align}
-            sideOffset={sideOffset}
-            collisionPadding={16}
+            anchor={isWide ? under : undefined}
+            align={isWide ? "center" : align}
+            sideOffset={isAcross ? 0 : sideOffset}
+            collisionPadding={isAcross ? 0 : EDGE}
             positionMethod={isFixed ? "fixed" : "absolute"}
             className={cn(
               popupClasses.positioner,
-              "h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)",
+              "h-(--positioner-height) w-(--positioner-width)",
+              !isWide && "max-w-(--available-width)",
               // Base UI places it by left and right. Only these glide, as the page may scroll.
               shared && ["transition-[left,right] data-instant:transition-none", glide],
             )}
@@ -357,12 +407,12 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
               className={cn(
                 popupLook,
                 shared && ["transition-[opacity,scale,width,height]", glide],
+                isWide && "max-w-none",
+                isAcross &&
+                  "rounded-none border-x-0 border-t-0 data-ending-style:scale-100 data-starting-style:scale-100",
               )}
             >
-              <BaseNavigationMenu.Viewport
-                data-slot="navigation-menu-viewport"
-                className="relative size-full overflow-clip rounded-[inherit]"
-              />
+              <Viewport under={isWide ? under : null} open={open} />
             </BaseNavigationMenu.Popup>
           </BaseNavigationMenu.Positioner>
         </BaseNavigationMenu.Portal>
@@ -370,6 +420,38 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
     </BarContext.Provider>
   );
 });
+
+/**
+ * Holds the panels, and tells a wide one how wide it is. As a part of its own it does so before Base UI
+ * measures the panel: the effects of what is inside come first.
+ */
+function Viewport({
+  under,
+  open,
+}: {
+  under: { getBoundingClientRect: () => { width: number } } | null;
+  open: string | null;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useIsomorphicLayoutEffect(() => {
+    if (!under || open === null) return;
+    const fit = () =>
+      ref.current?.style.setProperty(
+        "--glowyx-navigation-menu-width",
+        `${under.getBoundingClientRect().width}px`,
+      );
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [under, open]);
+  return (
+    <BaseNavigationMenu.Viewport
+      ref={ref}
+      data-slot="navigation-menu-viewport"
+      className="relative size-full overflow-clip rounded-[inherit]"
+    />
+  );
+}
 
 export type NavigationMenuListProps = BaseNavigationMenu.List.Props;
 
@@ -684,6 +766,12 @@ const widths = { 1: "w-80", 2: "w-136", 3: "w-192" };
 export interface NavigationMenuContentOwnProps {
   /** How many links stand beside each other, as long as there is room. Default 1. */
   columns?: 1 | 2 | 3 | undefined;
+  /**
+   * How wide the panel is: "content" is as wide as its columns and stands under its trigger, "bar" as
+   * wide as the header around the menu, and "screen" goes from one edge of the window to the other.
+   * Both of these stand under the header. Default "content".
+   */
+  width?: "content" | "bar" | "screen" | undefined;
 }
 export type NavigationMenuContentProps = NavigationMenuContentOwnProps &
   Omit<BaseNavigationMenu.Content.Props, "keepMounted">;
@@ -693,46 +781,66 @@ export type NavigationMenuContentProps = NavigationMenuContentOwnProps &
  * to edge and brings its own padding.
  */
 export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuContentProps>(
-  function NavigationMenuContent({ columns = 1, className, children, ...props }, ref) {
-    const { panel } = useBar("NavigationMenuContent");
+  function NavigationMenuContent(props, ref) {
     const heading = useContext(HeadingContext);
     const place = useContext(PlaceContext).in;
     if (place === "away") return null;
-    if (place === "more") return <PanelParts labelledBy={heading}>{children}</PanelParts>;
-    return (
-      <BaseNavigationMenu.Content
-        ref={ref}
-        // The links are in the page from the start, for search engines and to find the current one.
-        keepMounted
-        data-slot="navigation-menu-content"
-        className={mergeClassName(
-          cn(
-            "box-border max-h-[calc(var(--available-height)-2px)] max-w-[calc(var(--available-width)-2px)] overflow-y-auto overscroll-contain scroll-py-2 text-start [scrollbar-color:var(--input)_transparent]",
-            widths[columns],
-            "transition-opacity duration-150 data-ending-style:opacity-0 motion-reduce:transition-none",
-            panel === "own"
-              ? // The next one has taken its place, and is there at once.
-                "[[data-slot=navigation-menu-popup]:not([data-ending-style])_&]:data-ending-style:hidden"
-              : // It slides the way that Base UI has measured, in left and right.
-                [
-                  "transition-[opacity,translate]",
-                  glide,
-                  "data-activation-direction:data-starting-style:opacity-0",
-                  "data-[activation-direction=left]:data-ending-style:translate-x-12 data-[activation-direction=left]:data-starting-style:-translate-x-12",
-                  "data-[activation-direction=right]:data-ending-style:-translate-x-12 data-[activation-direction=right]:data-starting-style:translate-x-12",
-                ],
-          ),
-          className,
-        )}
-        {...props}
-      >
-        <PlaceContext.Provider value={inPanel}>
-          <PanelParts>{children}</PanelParts>
-        </PlaceContext.Provider>
-      </BaseNavigationMenu.Content>
-    );
+    if (place === "more") return <PanelParts labelledBy={heading}>{props.children}</PanelParts>;
+    return <Panel {...props} ref={ref} />;
   },
 );
+
+const reachWidths = {
+  content: "max-w-[calc(var(--available-width)-2px)]",
+  // Its lines at the sides are of the panel, which is as wide as the bar.
+  bar: "w-[calc(var(--glowyx-navigation-menu-width)-2px)] max-w-none",
+  screen: "w-(--glowyx-navigation-menu-width) max-w-none",
+};
+
+const Panel = forwardRef<HTMLDivElement, NavigationMenuContentProps>(function Panel(
+  { columns = 1, width = "content", className, children, ...props },
+  ref,
+) {
+  const { panel, widen } = useBar("NavigationMenuContent");
+  const { value } = useItem("NavigationMenuContent");
+  useIsomorphicLayoutEffect(
+    () => (width === "content" ? undefined : widen(value, width)),
+    [widen, value, width],
+  );
+  return (
+    <BaseNavigationMenu.Content
+      ref={ref}
+      // The links are in the page from the start, for search engines and to find the current one.
+      keepMounted
+      data-slot="navigation-menu-content"
+      className={mergeClassName(
+        cn(
+          "box-border max-h-[calc(var(--available-height)-2px)] overflow-y-auto overscroll-contain scroll-py-2 text-start [scrollbar-color:var(--input)_transparent]",
+          widths[columns],
+          reachWidths[width],
+          "transition-opacity duration-150 data-ending-style:opacity-0 motion-reduce:transition-none",
+          panel === "own"
+            ? // The next one has taken its place, and is there at once.
+              "[[data-slot=navigation-menu-popup]:not([data-ending-style])_&]:data-ending-style:hidden"
+            : // It slides the way that Base UI has measured, in left and right.
+              [
+                "transition-[opacity,translate]",
+                glide,
+                "data-activation-direction:data-starting-style:opacity-0",
+                "data-[activation-direction=left]:data-ending-style:translate-x-12 data-[activation-direction=left]:data-starting-style:-translate-x-12",
+                "data-[activation-direction=right]:data-ending-style:-translate-x-12 data-[activation-direction=right]:data-starting-style:translate-x-12",
+              ],
+        ),
+        className,
+      )}
+      {...props}
+    >
+      <PlaceContext.Provider value={inPanel}>
+        <PanelParts>{children}</PanelParts>
+      </PlaceContext.Provider>
+    </BaseNavigationMenu.Content>
+  );
+});
 
 export interface NavigationMenuLinkOwnProps {
   /** Whether it is the current page. It wins over the menu's `path`. */

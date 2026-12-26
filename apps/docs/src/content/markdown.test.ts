@@ -5,6 +5,7 @@ import { hasPage, isDrawn, themeSort } from "./kinds.ts";
 import { fence, listMarkdown, llmsText, neededFor, pieceMarkdown } from "./markdown.ts";
 import { allPages } from "./pages.ts";
 import { REGISTRY_URL, SITE_URL } from "./site.ts";
+import { startCommand } from "./templates.ts";
 import { hasTwin } from "./twins.ts";
 
 const pieces = items.filter(hasPage);
@@ -74,10 +75,11 @@ describe("a piece's page as Markdown", () => {
         .split(`${REGISTRY_URL}/`)
         .slice(1)
         .flatMap((rest) => /^([\w-]+)\.json/.exec(rest)?.[1] ?? []);
+    // A template is an app of its own and not in the registry: one command starts it.
+    const isNamed = (text: string, item: PageItem) =>
+      item.kind === "template" ? text.includes(startCommand(item)) : named(text).includes(item.id);
     expect(
-      wrong(
-        (text, { id }) => !named(text).includes(id) || named(text).some((each) => !ids.has(each)),
-      ),
+      wrong((text, item) => !isNamed(text, item) || named(text).some((each) => !ids.has(each))),
     ).toEqual([]);
     expect(
       neededFor("dialog", [

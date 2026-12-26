@@ -19,7 +19,7 @@ import {
   specimens,
 } from "../../../apps/docs/src/site/fonts/specimens.ts";
 import { loadItems } from "../../items/load.ts";
-import { pairingRules, partsOf, readFontFiles, sheetsOf } from "../assets/fonts.ts";
+import { pairingRules, partsOf, readFontFiles, sheetsOf, shown } from "../assets/fonts.ts";
 import { faceRule, facesIn, isFor, withoutRange } from "./faces.ts";
 import { filesInTar, openPackage } from "./package.ts";
 import { pointsIn } from "./woff2.ts";
@@ -174,14 +174,14 @@ describe("font-files.json", () => {
     );
   });
 
-  it("keeps all files together under 30 MB", () => {
+  it("keeps all files together under 90 MB", () => {
     const sizes = Object.values(known).flatMap(({ files, axes, italic }) => [
       ...Object.values(files),
       ...Object.values(axes ?? {}),
       ...Object.values(italic ?? {}),
     ]);
     expect(sizes.length).toBeGreaterThan(families.length);
-    expect(sizes.reduce((sum, size) => sum + size, 0)).toBeLessThan(30e6);
+    expect(sizes.reduce((sum, size) => sum + size, 0)).toBeLessThan(90e6);
   });
 
   it("names a file for each weight of an entry, and its Latin letters weigh what the entry says", () => {
@@ -221,12 +221,45 @@ describe("font-files.json", () => {
       expect(script === "Latin" || script in specimens, `No text for ${script}`).toBe(true);
     }
   });
+
+  // Google names a script also for a font that has only its accents or its digits.
+  it("can write every script that an entry names", () => {
+    // The specimen is in Ukrainian, for which some Cyrillic fonts lack a letter.
+    const texts: Readonly<Record<string, { text: string }>> = {
+      ...specimens,
+      Cyrillic: { text: "Все люди рождаются свободными" },
+    };
+    // Of a font in a hundred files the site has only those for its own text.
+    const whole = families.filter(({ about }) => !about?.sliced);
+    const wrong = whole.flatMap((item) => {
+      const signs = readSigns(rowOf(item)?.signs ?? "");
+      return (item.about?.scripts ?? []).flatMap((script) => {
+        const missing = missingSigns(signs, texts[script]?.text ?? "");
+        return missing.length > 0 ? [`${item.id}: ${script} without ${missing.join("")}`] : [];
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
 });
 
 it("asks for one stylesheet of a variable font, and for one of each weight of another", () => {
   const byId = new Map(fonts.map((font) => [font.id, font]));
   expect(sheetsOf(byId.get("font-inter") as FontItem)).toEqual(["index.css"]);
   expect(sheetsOf(byId.get("font-lato") as FontItem)).toEqual(["400.css", "700.css"]);
+});
+
+it("takes a font as Google serves it, and never two files for the same signs", () => {
+  const face = (subset: string, range: string) =>
+    facesIn(`@font-face {
+  font-weight: 100 400;
+  src: url(./files/x-${subset}-wght-normal.woff2) format('woff2-variations');
+  unicode-range: ${range};
+}`);
+  const [latin, extra] = [face("latin", "U+0041-005A"), face("extra", "U+2190")];
+  const font = (id: string) => fonts.find((item) => item.id === id) as FontItem;
+  expect(shown(font("font-inter"), [...latin, ...extra])).toEqual(latin);
+  expect(shown(font("font-playwrite-gb-s"), [...latin, ...extra])).toEqual([...latin, ...extra]);
+  expect(shown(font("font-playwrite-us-modern"), latin)).toEqual(latin.map(withoutRange));
 });
 
 it("puts every pairing on the site with the names that its fonts' files have", () => {

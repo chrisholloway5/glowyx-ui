@@ -164,6 +164,26 @@ test("scrolls the list near its edge", async ({ page }) => {
   await expect(page.getByTestId("l0")).toBeInViewport();
 });
 
+test("keeps an item that a key moves in view", everywhere, async ({ page }) => {
+  await open(page);
+  const list = page.getByTestId("left");
+  await handleOf(page, "l0").focus();
+  const isInside = () =>
+    page.getByTestId("l0").evaluate((item) => {
+      const [inner, outer] = [item, item.parentElement as Element].map((one) =>
+        one.getBoundingClientRect(),
+      ) as [DOMRect, DOMRect];
+      const isStill = item.getAnimations().length === 0;
+      return isStill && inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+    });
+  for (let press = 1; press <= 6; press += 1) {
+    await page.keyboard.press("Alt+ArrowDown");
+    // Once it has arrived, and not where it came from.
+    await expect.poll(isInside).toBe(true);
+  }
+  expect(await list.evaluate(({ scrollTop }) => scrollTop)).toBeGreaterThan(100);
+});
+
 test("goes with the page when that is scrolled during a drag", async ({ page }) => {
   await open(page);
   const { x, y } = await take(page, handleOf(page, "a0"));

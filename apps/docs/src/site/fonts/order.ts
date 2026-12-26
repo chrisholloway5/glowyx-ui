@@ -35,6 +35,10 @@ export function mixed(families: readonly Family[]): Family[] {
     .map(({ item }) => item);
 }
 
+/** Fonts for other scripts: those for the same one stand together. Within a script the order stays. */
+export const byScript = (families: readonly Family[]): Family[] =>
+  [...families].sort((a, b) => a.about.scripts[0].localeCompare(b.about.scripts[0], "en"));
+
 /** The scripts that these fonts write, those that most of them do first. */
 export function scriptsOf(families: readonly Family[]): string[] {
   const count = new Map<string, number>();

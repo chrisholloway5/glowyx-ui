@@ -68,7 +68,7 @@ export function fontUses(
   byId: ReadonlyMap<string, FontItem>,
 ): FontUse[] {
   if (!pairing) return [{ font, selector: font.selector ?? usual[font.variable] ?? "body" }];
-  const { heading, body, mono, arabic } = pairing;
+  const { heading, body, mono, arabic, script } = pairing;
   const own = (id?: string) => (id ? byId.get(id)?.font : undefined);
   const use = (found: Font | undefined, selector = found?.selector ?? "body") =>
     found ? [{ font: found, selector }] : [];
@@ -77,6 +77,7 @@ export function fontUses(
     ...use(own(body), "body"),
     ...use(own(mono)),
     ...use(own(arabic)),
+    ...use(own(script)),
   ];
 }
 
