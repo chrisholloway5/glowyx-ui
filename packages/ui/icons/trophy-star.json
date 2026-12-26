@@ -1,0 +1,14 @@
+{
+  "id": "trophy-star",
+  "title": "Trophy with star",
+  "category": "sports",
+  "tags": [
+    "favorite trophy",
+    "featured trophy",
+    "best trophy",
+    "rate trophy",
+    "favorite winner",
+    "featured winner"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-star" }]
+}

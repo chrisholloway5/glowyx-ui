@@ -1,0 +1,14 @@
+{
+  "id": "trophy-percent",
+  "title": "Trophy with percent sign",
+  "category": "sports",
+  "tags": [
+    "trophy discount",
+    "trophy rate",
+    "trophy offer",
+    "trophy sale",
+    "winner discount",
+    "winner rate"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-percent" }]
+}

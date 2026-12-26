@@ -1,0 +1,14 @@
+{
+  "id": "trophy-check",
+  "title": "Trophy with check",
+  "category": "sports",
+  "tags": [
+    "trophy done",
+    "approved trophy",
+    "confirmed trophy",
+    "trophy complete",
+    "winner done",
+    "approved winner"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-check" }]
+}
