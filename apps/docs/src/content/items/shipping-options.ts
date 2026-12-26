@@ -4,8 +4,13 @@ import type {
   ShippingOptionsOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { everyPropOf } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
+
+const divNote = {
+  text: "Also takes any div attribute. See",
+  label: "HTML's global attributes",
+  href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes",
+};
 
 const root: PropDocs<ShippingOptionsOwnProps> = {
   value: {
@@ -184,7 +189,7 @@ export default {
     },
   ],
   props: [
-    { component: "ShippingOptions", rows: root, inherits: everyPropOf("div") },
+    { component: "ShippingOptions", rows: root, inherits: divNote },
     {
       component: "ShippingOption",
       rows: option,
@@ -194,7 +199,7 @@ export default {
         href: "/docs/components/choice-card/",
       },
     },
-    { component: "ShippingOptionsGroup", rows: group, inherits: everyPropOf("div") },
+    { component: "ShippingOptionsGroup", rows: group, inherits: divNote },
   ],
   variants: {
     axes: {
