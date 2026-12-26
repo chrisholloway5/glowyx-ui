@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { placesOnScreen } from "./engines.js";
 
 const open = fixture("../items/zoom-controls.fixture");
 const button = (page: Page, name: string) => page.getByRole("button", { name });
@@ -11,6 +12,7 @@ const view = async (page: Page) =>
   };
 
 test("a plain wheel scrolls the page and says which key zooms", async ({ page }) => {
+  await placesOnScreen(page);
   await open(page);
   const box = await page.getByTestId("around").boundingBox();
   if (!box) throw new Error("The drawing has no box");
