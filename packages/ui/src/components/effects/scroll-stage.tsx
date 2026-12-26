@@ -17,7 +17,7 @@ const root = "[data-glowyx-scroll-stage]";
 const frame = "[data-scroll-stage-frame]";
 const light = "[data-scroll-stage-light]";
 const own = (name: string) => `--glowyx-scroll-stage-${name}`;
-const radius = `var(${own("radius")},calc(var(--radius,1rem)*1.5))`;
+const radius = "var(--glowyx-scroll-stage-radius,calc(var(--radius,1rem)*1.5))";
 /** The part of the way that somebody sees before the script knows better. */
 const range = `animation-timeline:${own("way")};animation-range:cover 0% cover var(${own("to")},50%)`;
 
