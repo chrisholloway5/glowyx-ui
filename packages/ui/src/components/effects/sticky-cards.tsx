@@ -50,8 +50,7 @@ const styles = [
   "[data-sticky-cards-shade]{background:oklch(.2 .05 265);opacity:0}",
   "@media screen{",
   // Counted from the bars in CSS, so a card goes along with one that comes later, or leaves.
-  `${card}[data-held]{position:sticky;top:calc(var(${own("from")}) + var(${own("at")}));margin-block:var(${own("above")}) var(${own("below")})}`,
-  `${card}[data-held] ${face}{clip-path:var(${own("cut")})}}`,
+  `${card}[data-held]{position:sticky;top:calc(var(${own("from")}) + var(${own("at")}));margin-block:var(${own("above")}) var(${own("below")});clip-path:var(${own("cut")})}}`,
   "@media print,(forced-colors:active){[data-sticky-cards-edge],[data-sticky-cards-shade]{display:none}}",
 ].join("");
 
