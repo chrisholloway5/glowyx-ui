@@ -44,6 +44,14 @@ describe("Hero", () => {
     await expectNoA11yViolations(container);
   });
 
+  it("prints a dark ground, since paper would leave it out and keep the pale words", () => {
+    for (const tone of ["inverse", "over-media"] as const) {
+      const { container, unmount } = render(<Hero tone={tone} />);
+      expect(container.firstChild).toHaveClass("dark", "[print-color-adjust:exact]");
+      unmount();
+    }
+  });
+
   it("says align, size, height and tone in data attributes, which its parts read", () => {
     const { container, rerender } = render(<Hero />);
     expect(slot(container, "hero")?.dataset).toMatchObject({
