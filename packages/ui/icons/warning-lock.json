@@ -1,0 +1,10 @@
+{
+  "id": "warning-lock",
+  "title": "Security warning",
+  "category": "signs",
+  "tags": ["breach", "locked account", "risk", "protection"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-lock", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

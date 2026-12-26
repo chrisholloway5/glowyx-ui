@@ -1,0 +1,10 @@
+{
+  "id": "warning-code",
+  "title": "Unsafe code",
+  "category": "signs",
+  "tags": ["vulnerability", "exploit", "lint", "bug"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-code", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "warning-dollar",
+  "title": "Fraud warning",
+  "category": "signs",
+  "tags": ["scam", "money", "payment risk", "swindle"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-dollar", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

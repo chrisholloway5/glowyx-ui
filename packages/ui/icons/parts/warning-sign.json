@@ -1,0 +1,11 @@
+{
+  "title": "Triangle of a warning",
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 0.75], [23.25, 20.25], [0.75, 20.25]],
+      "r": 2.25,
+      "close": true
+    }
+  ]
+}
