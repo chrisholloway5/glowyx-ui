@@ -3,27 +3,5 @@
   "title": "Drive",
   "category": "files",
   "tags": ["hard disk", "storage", "disk space", "volume"],
-  "shapes": [
-    {
-      "role": "body",
-      "points": [
-        [2.25, 18.75],
-        [2.25, 12.75, 2],
-        [5.5, 5.25],
-        [18.5, 5.25],
-        [21.75, 12.75, 2],
-        [21.75, 18.75]
-      ],
-      "r": 3,
-      "close": true
-    },
-    {
-      "role": "cut",
-      "line": [2.25, 12.75, 21.75, 12.75]
-    },
-    {
-      "role": "dot",
-      "circle": [17.25, 15.75, 1]
-    }
-  ]
+  "shapes": [{ "part": "drive" }]
 }

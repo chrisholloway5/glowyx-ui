@@ -1,0 +1,14 @@
+{
+  "id": "drive-key",
+  "title": "Drive with key",
+  "category": "hardware",
+  "tags": [
+    "hard drive access",
+    "hard drive permission",
+    "unlock hard drive",
+    "hard drive credentials",
+    "disk access",
+    "disk permission"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-key" }]
+}
