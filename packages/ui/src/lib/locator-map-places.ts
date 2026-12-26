@@ -210,20 +210,27 @@ export function joinPins(
   const groups = points.flatMap((point, index): PinGroup[] =>
     point ? [{ ...point, members: [index] }] : [],
   );
-  for (let i = 0; i < groups.length; i++) {
-    for (let j = i + 1; j < groups.length; j++) {
-      const [a, b] = [groups[i] as PinGroup, groups[j] as PinGroup];
-      const far = Math.hypot((a.x - b.x) * size.width, (a.y - b.y) * size.height);
-      if (far >= least) continue;
-      const members = [...a.members, ...b.members].sort((one, other) => one - other);
-      const middle = (one: number, other: number) =>
-        (one * a.members.length + other * b.members.length) / members.length;
-      groups[i] = { x: middle(a.x, b.x), y: middle(a.y, b.y), members };
-      groups.splice(j, 1);
-      // It stands elsewhere now, so everything is looked at again.
-      i = -1;
-      break;
+  // All before this one are far from every other.
+  let at = 0;
+  while (at < groups.length) {
+    const { x, y } = groups[at] as PinGroup;
+    const near = groups.findIndex(
+      (other, index) =>
+        index !== at && Math.hypot((other.x - x) * size.width, (other.y - y) * size.height) < least,
+    );
+    if (near < 0) {
+      at++;
+      continue;
     }
+    const last = Math.max(at, near);
+    at = Math.min(at, near);
+    const [a, b] = [groups[at] as PinGroup, groups[last] as PinGroup];
+    const members = [...a.members, ...b.members].sort((one, other) => one - other);
+    const middle = (one: number, other: number) =>
+      (one * a.members.length + other * b.members.length) / members.length;
+    // It stands elsewhere now, so it is the next one to be looked at.
+    groups[at] = { x: middle(a.x, b.x), y: middle(a.y, b.y), members };
+    groups.splice(last, 1);
   }
   return groups.sort((a, b) => (a.members[0] as number) - (b.members[0] as number));
 }

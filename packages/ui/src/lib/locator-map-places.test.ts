@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   frameOf,
   joinPins,
@@ -164,6 +164,18 @@ describe("pins that lie on each other", () => {
     }
     const members = groups.flatMap((group) => group.members).sort((a, b) => a - b);
     expect(members).toEqual(points.map((_, index) => index));
+  });
+
+  it("measures few enough distances for the shops of a whole country, at each step of a zoom", () => {
+    const measure = vi.spyOn(Math, "hypot");
+    const points = Array.from({ length: 300 }, (_, i) => ({
+      x: ((i * 7919) % 1009) / 1009,
+      y: ((i * 104729) % 997) / 997,
+    }));
+    const groups = joinPins(points, { width: 640, height: 400 }, 28);
+    expect(groups.length).toBeLessThan(150);
+    expect(measure.mock.calls.length).toBeLessThan(300 * 300 * 2);
+    measure.mockRestore();
   });
 });
 
