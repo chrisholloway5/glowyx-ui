@@ -105,7 +105,7 @@ export function SiteFooterEmail({
           <a
             href={`mailto:${email}`}
             translate="no"
-            className="rounded-sm text-foreground decoration-[0.04em] underline-offset-[0.14em] outline-hidden transition-colors duration-150 hover:text-primary hover:underline focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none"
+            className="rounded-sm text-foreground decoration-[0.04em] underline-offset-[0.14em] transition-colors duration-150 hover:text-primary hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none"
           >
             {email.slice(0, at)}
             <wbr />
