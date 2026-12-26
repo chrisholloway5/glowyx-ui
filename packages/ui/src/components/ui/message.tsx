@@ -75,6 +75,10 @@ const authors: Record<From, string> = { user: "You", assistant: "Assistant", sys
 /** The states that a reader has to see. Of the others a screen reader alone is told. */
 const shown: readonly RunStatus[] = ["waiting", "error", "stopped"];
 
+/** A ChatNotice in the message says more of it, unless it is about something else. */
+const besideNotice =
+  "group-has-[>[data-slot=chat-notice]:not([data-kind=info],[data-kind=cut-off])]/message:sr-only";
+
 const defaultHeading = (author: string) => `${author} said`;
 
 /**
@@ -149,7 +153,10 @@ export const Message = forwardRef<HTMLElement, MessageProps>(function Message(
               data-slot="message-status"
               className={
                 isShown
-                  ? "order-1 flex max-w-full items-start gap-1.5 text-[0.8125rem] text-muted-foreground leading-5"
+                  ? cn(
+                      "order-1 flex max-w-full items-start gap-1.5 text-[0.8125rem] text-muted-foreground leading-5",
+                      status !== "waiting" && besideNotice,
+                    )
                   : "sr-only"
               }
             >
