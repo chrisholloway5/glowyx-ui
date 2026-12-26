@@ -1,0 +1,14 @@
+{
+  "id": "hand-clock",
+  "title": "Hand with clock",
+  "category": "gestures",
+  "tags": [
+    "hand history",
+    "recent hand",
+    "scheduled hand",
+    "hand time",
+    "palm history",
+    "recent palm"
+  ],
+  "shapes": [{ "part": "hand" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "hand",
+  "title": "Hand",
+  "category": "gestures",
+  "names": ["hand", "palm"],
+  "shapes": [{ "part": "hand" }],
+  "badges": ["plus", "check", "x", "alert", "medical", "star", "drop", "dollar", "clock"],
+  "own": {
+    "star": {
+      "tags": [
+        "hand holding star",
+        "favorite hand",
+        "featured hand",
+        "best hand",
+        "rate hand",
+        "favorite palm",
+        "favourite",
+        "reward",
+        "rate"
+      ]
+    },
+    "drop": {
+      "tags": [
+        "hand holding water",
+        "hand water",
+        "wet hand",
+        "hand moisture",
+        "hand liquid",
+        "palm water",
+        "save water",
+        "drop",
+        "care"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hand-star",
+  "title": "Hand with star",
+  "category": "gestures",
+  "tags": [
+    "hand holding star",
+    "favorite hand",
+    "featured hand",
+    "best hand",
+    "rate hand",
+    "favorite palm",
+    "favourite",
+    "reward",
+    "rate"
+  ],
+  "shapes": [{ "part": "hand" }, { "part": "badge-star" }]
+}

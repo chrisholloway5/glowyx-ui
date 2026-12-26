@@ -1,0 +1,14 @@
+{
+  "id": "hand-alert",
+  "title": "Hand with alert",
+  "category": "gestures",
+  "tags": [
+    "hand warning",
+    "hand problem",
+    "hand error",
+    "check hand",
+    "palm warning",
+    "palm problem"
+  ],
+  "shapes": [{ "part": "hand" }, { "part": "badge-alert" }]
+}

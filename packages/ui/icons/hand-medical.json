@@ -1,0 +1,14 @@
+{
+  "id": "hand-medical",
+  "title": "Hand with medical cross",
+  "category": "gestures",
+  "tags": [
+    "medical hand",
+    "health hand",
+    "hand for patients",
+    "emergency hand",
+    "medical palm",
+    "health palm"
+  ],
+  "shapes": [{ "part": "hand" }, { "part": "badge-medical" }]
+}

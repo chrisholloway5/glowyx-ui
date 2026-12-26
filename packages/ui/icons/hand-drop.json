@@ -1,0 +1,17 @@
+{
+  "id": "hand-drop",
+  "title": "Hand with drop",
+  "category": "gestures",
+  "tags": [
+    "hand holding water",
+    "hand water",
+    "wet hand",
+    "hand moisture",
+    "hand liquid",
+    "palm water",
+    "save water",
+    "drop",
+    "care"
+  ],
+  "shapes": [{ "part": "hand" }, { "part": "badge-drop" }]
+}

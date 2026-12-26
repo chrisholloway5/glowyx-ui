@@ -1,0 +1,7 @@
+{
+  "id": "hand-plus",
+  "title": "Hand with plus",
+  "category": "gestures",
+  "tags": ["add hand", "new hand", "create hand", "extra hand", "add palm", "new palm"],
+  "shapes": [{ "part": "hand" }, { "part": "badge-plus" }]
+}
