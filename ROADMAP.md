@@ -419,7 +419,7 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 - [ ] Four small screens of the product, made from real components, in place of drawn scenes.
 - [ ] The same trial in a browser, with a press on each form and button.
 - [ ] A small fault: a free plan that holds a single event says "1 events a year".
-- [ ] A page on the docs site with a preview and a download.
+- [x] A page on the docs site with a preview and a download.
 
 ### From 2,000 to 6,000 React components
 
@@ -484,7 +484,7 @@ For 0.3.0.
 
 - [x] The command `glowyx-ui sources`, for apps with Tailwind CSS, and how to use it in the docs.
 - [x] Repairs after a review: folders with names such as `public` or `build`, linked folders, Markdown files, comments inside an import, and an app that lives in `src`.
-- [ ] Bringing these repairs together with the rest of 0.3.0.
+- [x] Bringing these repairs together with the rest of 0.3.0.
 - [ ] A trial on Linux, and one with pnpm.
 
 ### Files that prove where they come from
@@ -596,7 +596,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
 - [x] **7,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
-- [ ] **1,250 or more CSS variables,** to change single components and not only the whole theme. The goal was 1,450 until 26 December. Many components take their whole look from the theme, and a variable that nobody would set doesn't count.
+- [x] **1,250 or more CSS variables,** to change single components and not only the whole theme. The goal was 1,450 until 26 December. Many components take their whole look from the theme, and a variable that nobody would set doesn't count.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
 - [ ] **More components,** among them a record panel and a support table.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
@@ -688,9 +688,9 @@ Accounts and Billing, Agency, Magazine, Online Shop
 
 - [x] The first 17, with the parts they share and tests that hold for every section.
 - [ ] A look at these side by side: do they belong together, and is one worth the work it takes?
-- [ ] What several templates share: a plain header and footer, the opening of a page, legal texts, and the head of an article.
+- [x] What several templates share: a plain header and footer, the opening of a page, legal texts, and the head of an article.
 - [ ] Sign-in, sign-up and settings.
-- [ ] Product, cart and checkout.
+- [x] Product, cart and checkout.
 - [ ] Dashboards, and the rest by name above.
 
 **The whole templates.** [The page on 0.3.0](docs/roadmap/0.3.0.md#whole-templates) has the pages of each, and says how many of its parts are there.
@@ -698,7 +698,7 @@ Accounts and Billing, Agency, Magazine, Online Shop
 - [x] What all ten share: how one is built, checked, and kept in step with its sections.
 - [ ] [Software Product](#the-first-whole-template-software-product) is finished first, and the way to build one is mended by it.
 - [x] Portfolio and Documentation, which lacked the fewest parts.
-- [ ] AI Chat.
+- [x] AI Chat.
 - [x] Restaurant.
 - [ ] Magazine and Agency.
 - [x] Admin Panel.
@@ -725,11 +725,11 @@ Each of them goes through the same steps:
 **The CSS variables.** They will be settings for one component at a time, such as its corners and the space inside.
 
 - [x] Rules for what gets a variable, nine names that mean the same everywhere, and [a list](docs/roadmap/0.3.0.md#css-variables-for-components-that-are-there) by component.
-- [ ] Fields and buttons.
-- [ ] Windows, menus and navigation.
-- [ ] Cards, lists and charts.
-- [ ] A test that nothing looks different as long as nobody sets one.
-- [ ] New components bring theirs from the start.
+- [x] Fields and buttons.
+- [x] Windows, menus and navigation.
+- [x] Cards, lists and charts.
+- [x] Pictures before and after, in three browsers: nothing looks different as long as nobody sets one.
+- [x] New components bring theirs from the start.
 
 **Speed:**
 
@@ -751,8 +751,8 @@ Each of them goes through the same steps:
 - [ ] Ten whole templates, or fewer with the rest named in 0.4.0, and each tried from its first command to a running website.
 - [ ] 800 React components, 500 fonts, 7,000 icons and 1,250 CSS variables, each with its second look. If a number changes, it is changed on this page first.
 - [ ] The Figma kit made once more from what is in the version, and published.
-- [ ] The repairs of 0.2.2 brought together with it: they ask for another style rule in eleven of the new components.
-- [ ] All of it through GitHub's checks in three browser engines, which has not happened yet.
+- [x] The repairs of 0.2.2 brought together with it: they ask for another style rule in eleven of the new components.
+- [ ] All of it through GitHub's checks in three browser engines. Three whole runs on 26 December found what is being mended: 42 of about 100 parts were red in the first, 21 in the second, and about as many in the third, most of them for one small thing each.
 - [ ] The docs built with all pages, and weighed.
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
