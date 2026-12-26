@@ -53,6 +53,14 @@
       "types": "./dist/components/ui/agent-plan.d.ts",
       "default": "./dist/components/ui/agent-plan.js"
     },
+    "./agent-question": {
+      "types": "./dist/components/ui/agent-question.d.ts",
+      "default": "./dist/components/ui/agent-question.js"
+    },
+    "./agent-run-list": {
+      "types": "./dist/components/ui/agent-run-list.d.ts",
+      "default": "./dist/components/ui/agent-run-list.js"
+    },
     "./alert": {
       "types": "./dist/components/ui/alert.d.ts",
       "default": "./dist/components/ui/alert.js"

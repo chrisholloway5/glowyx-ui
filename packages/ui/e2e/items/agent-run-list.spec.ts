@@ -48,3 +48,12 @@ test("the line of a card stands at its lower edge, beside a higher one too", asy
   };
   expect(Math.abs((await bottom(card)) - (await bottom(line)))).toBeLessThanOrEqual(2);
 });
+
+test("a button with long words stays whole in a narrow list", async ({ page }) => {
+  await open(page);
+  const list = page.getByRole("list", { name: "Narrow" });
+  const outer = await list.boundingBox();
+  const button = await list.getByRole("button").boundingBox();
+  if (!outer || !button) throw new Error("no button");
+  expect(button.x + button.width).toBeLessThan(outer.x + outer.width);
+});

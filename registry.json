@@ -4848,6 +4848,30 @@
       ]
     },
     {
+      "name": "agent-question",
+      "type": "registry:ui",
+      "title": "Agent Question",
+      "description": "Lets the assistant ask back: a few choices or your own words, then a line with the answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/agent-question.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-run-list",
+      "type": "registry:ui",
+      "title": "Agent Run List",
+      "description": "Agents at work side by side: what each does, how far it is, and who waits for you.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/agent-run-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation-list",
       "type": "registry:ui",
       "title": "Conversation List",

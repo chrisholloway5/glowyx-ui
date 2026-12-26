@@ -45,6 +45,15 @@ function Page() {
           activity={"Which of the two should it take? ".repeat(6)}
         />
       </AgentRunList>
+      <AgentRunList
+        label="Narrow"
+        labels={{ retry: "Noch einmal versuchen" }}
+        style={{ width: 220 }}
+      >
+        <AgentRun value="mail" title="Post" status="error">
+          <AgentRunActions onRetry={() => add("retry Post")} />
+        </AgentRun>
+      </AgentRunList>
     </main>
   );
 }

@@ -830,6 +830,9 @@ export interface AgentRunActionsOwnProps {
 
 export type AgentRunActionsProps = AgentRunActionsOwnProps & PartProps<"div">;
 
+/** Long words in another language wrap in a narrow list, whose edge would cut them off. */
+const actionClasses = "h-auto min-h-8 max-w-full whitespace-normal py-1";
+
 /**
  * The buttons of a run, those that fit its state. A handler that returns a promise keeps its button
  * busy meanwhile. Children stand before them.
@@ -883,6 +886,7 @@ export const AgentRunActions = forwardRef<HTMLElement, AgentRunActionsProps>(
               <Button
                 {...named("answer")}
                 size="sm"
+                className={actionClasses}
                 loading={busy === "answer"}
                 onClick={() => press("answer", onAnswer)}
               >
@@ -895,6 +899,7 @@ export const AgentRunActions = forwardRef<HTMLElement, AgentRunActionsProps>(
                 {...named("main")}
                 size="sm"
                 variant="outline"
+                className={actionClasses}
                 loading={stop ? isStopping : busy === "retry"}
                 onClick={() => press(mainKind, main)}
               >

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->477 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->479 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -23,7 +23,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (25) ·
 [Animated icons](#animated-icons) (20) ·
-[Chat and AI](#chat-and-ai) (23) ·
+[Chat and AI](#chat-and-ai) (25) ·
 [Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -507,6 +507,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Agent Plan](https://glowyx-ui.com/docs/components/agent-plan/) | The tasks an agent means to do, ticked off as it goes, for people to check or change. |
+| [Agent Question](https://glowyx-ui.com/docs/components/agent-question/) | Lets the assistant ask back: a few choices or your own words, then a line with the answer. |
+| [Agent Run List](https://glowyx-ui.com/docs/components/agent-run-list/) | Agents at work side by side: what each does, how far it is, and who waits for you. |
 | [Conversation List](https://glowyx-ui.com/docs/components/conversation-list/) | The list of past chats: by day, with search, rename, pin and delete. |
 | [Conversation Marker](https://glowyx-ui.com/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
 | [Generated Image](https://glowyx-ui.com/docs/components/generated-image/) | Keeps the place of a picture that a model is making, then shows it sharp. |
