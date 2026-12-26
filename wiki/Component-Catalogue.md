@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->416 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->418 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (66) ·
+[Forms and inputs](#forms-and-inputs) (68) ·
 [Dates and times](#dates-and-times) (21) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (24) ·
@@ -91,11 +91,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
+| [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |
 | [Search Field](https://glowyx-ui.com/docs/components/search-field/) | A search input with a clear button, a loading state and a shortcut to reach it. |
 | [Searchable Select](https://glowyx-ui.com/docs/components/searchable-select/) | A select whose popup has a search field: looks like a button, finds like a combobox. |
 | [Segmented Control](https://glowyx-ui.com/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
 | [Select](https://glowyx-ui.com/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://glowyx-ui.com/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
+| [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/) | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture. |
 | [Slider](https://glowyx-ui.com/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
 | [Slider Scale](https://glowyx-ui.com/docs/components/slider-scale/) | Adds marks, labels, a value bubble and a number field to a slider. |
 | [Spam Trap](https://glowyx-ui.com/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |

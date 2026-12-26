@@ -628,6 +628,18 @@
       ]
     },
     {
+      "name": "schema-form",
+      "type": "registry:ui",
+      "title": "Schema Form",
+      "description": "Draws a whole form from a list of its fields, with your own controls where needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/schema-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search Field",
@@ -684,6 +696,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/settings-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "Signs by finger, pen or mouse, or by typing a name, and gives a clean picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/signature-pad.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11589,6 +11613,18 @@
       ]
     },
     {
+      "name": "schema-form-fields",
+      "type": "registry:lib",
+      "title": "Schema Form Fields",
+      "description": "What a Schema Form is made of, and which of its fields are asked for.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/schema-form-fields.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "screen-parts",
       "type": "registry:component",
       "title": "Screen Parts",
@@ -11764,6 +11800,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/shop-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "signature-ink",
+      "type": "registry:lib",
+      "title": "Signature Ink",
+      "description": "Turns the way of a pen into a line whose width follows the hand.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/signature-ink.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "signature-picture",
+      "type": "registry:lib",
+      "title": "Signature Picture",
+      "description": "Makes a clean picture of a drawn, typed or photographed signature.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/signature-picture.ts",
           "type": "registry:lib"
         }
       ]

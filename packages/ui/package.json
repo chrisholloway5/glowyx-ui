@@ -1605,6 +1605,14 @@
       "types": "./dist/components/ui/save-status.d.ts",
       "default": "./dist/components/ui/save-status.js"
     },
+    "./schema-form": {
+      "types": "./dist/components/ui/schema-form.d.ts",
+      "default": "./dist/components/ui/schema-form.js"
+    },
+    "./schema-form-fields": {
+      "types": "./dist/lib/schema-form-fields.d.ts",
+      "default": "./dist/lib/schema-form-fields.js"
+    },
     "./scramble-text": {
       "types": "./dist/components/effects/scramble-text.d.ts",
       "default": "./dist/components/effects/scramble-text.js"
@@ -1708,6 +1716,10 @@
     "./sidenote": {
       "types": "./dist/components/ui/sidenote.d.ts",
       "default": "./dist/components/ui/sidenote.js"
+    },
+    "./signature-pad": {
+      "types": "./dist/components/ui/signature-pad.d.ts",
+      "default": "./dist/components/ui/signature-pad.js"
     },
     "./site-footer": {
       "types": "./dist/components/ui/site-footer.d.ts",

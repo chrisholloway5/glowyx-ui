@@ -79,9 +79,9 @@ export interface SchemaFormControlProps {
   disabled: boolean | undefined;
   readOnly: boolean | undefined;
   size: FieldSize;
-  placeholder?: string;
+  placeholder?: string | undefined;
   /** Set while the field is wrong. */
-  "aria-invalid"?: true;
+  "aria-invalid"?: true | undefined;
 }
 
 export type SchemaFormControls = Readonly<

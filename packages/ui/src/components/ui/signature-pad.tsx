@@ -30,7 +30,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
-import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
+import { type FieldLook, type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { observeSize, type SizeEntry } from "../../lib/observe-size.js";
 import {
   type InkStroke,
@@ -192,7 +192,7 @@ interface Pad {
   typedFonts: readonly string[];
   size: FieldSize;
   height: number | undefined;
-  variant: FieldVariant;
+  variant: FieldLook;
   labels: SignaturePadLabels;
   input: RefObject<HTMLInputElement>;
   problem: string | null;
@@ -585,7 +585,7 @@ function Frame({
 }: ComponentPropsWithoutRef<"div"> & {
   /** Its data-slot. */
   area: string;
-  line?: boolean;
+  line?: boolean | undefined;
   forwardedRef: Ref<HTMLDivElement>;
 }) {
   const { variant, size, height, readOnly, field, picture, labels, penColor } = usePad("Its area");
@@ -600,17 +600,18 @@ function Frame({
       className={cn(
         "relative isolate overflow-hidden",
         fieldClasses.box,
+        fieldClasses.area,
         fieldVariants[variant],
         heights[size],
-        "group-focus-visible/signature-pad:outline-hidden group-focus-visible/signature-pad:border-ring group-focus-visible/signature-pad:ring-[3px] group-focus-visible/signature-pad:ring-ring",
-        "has-[>input:focus-visible]:outline-hidden has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-[3px] has-[>input:focus-visible]:ring-ring",
-        "group-data-invalid/signature-pad:border-destructive group-data-invalid/signature-pad:ring-[3px] group-data-invalid/signature-pad:ring-destructive/25",
+        "group-focus-visible/signature-pad:outline-hidden group-focus-visible/signature-pad:border-ring group-focus-visible/signature-pad:ring-(length:--glowyx-ring-width,3px) group-focus-visible/signature-pad:ring-ring",
+        "has-[>input:focus-visible]:outline-hidden has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>input:focus-visible]:ring-ring",
+        "group-data-invalid/signature-pad:border-destructive group-data-invalid/signature-pad:ring-(length:--glowyx-ring-width,3px) group-data-invalid/signature-pad:ring-destructive/25",
         "group-data-invalid/signature-pad:has-[>input:focus-visible]:ring-destructive group-focus-visible/signature-pad:group-data-invalid/signature-pad:ring-destructive",
         // Forced colours paint over the red and draw no ring.
         "forced-colors:group-data-invalid/signature-pad:border-2 forced-colors:group-data-invalid/signature-pad:border-dashed",
         "data-readonly:[--field-bg:var(--muted)]",
         field.disabled &&
-          "cursor-not-allowed opacity-50 [--field-edge:transparent] forced-colors:border-[GrayText] forced-colors:text-[GrayText] forced-colors:opacity-100",
+          "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50 [--field-edge:transparent] forced-colors:border-[GrayText] forced-colors:text-[GrayText] forced-colors:opacity-100",
         className,
       )}
       style={{ height, "--signature-pen": penColor, ...style } as CSSProperties}
@@ -894,7 +895,7 @@ function WritingArea({
           readOnly={readOnly}
           value={drafts.name}
           onChange={(event) => write(event.target.value, drafts.font)}
-          className="absolute start-9 end-4 bottom-[calc(28%-0.5em)] h-[1.6em] min-w-0 border-0 bg-transparent p-0 text-(--signature-pen) leading-[1.6] focus-visible:outline-hidden disabled:cursor-not-allowed"
+          className="absolute start-9 end-4 bottom-[calc(28%-0.5em)] h-[1.6em] min-w-0 border-0 bg-transparent p-0 text-(--signature-pen) leading-[1.6] focus-visible:outline-hidden disabled:cursor-(--glowyx-cursor-disabled,not-allowed)"
           style={{ fontFamily: typedFonts[drafts.font % typedFonts.length] }}
         />
       )}

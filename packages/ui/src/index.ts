@@ -3675,6 +3675,17 @@ export {
   type UseAutosaveReturn,
   useAutosave,
 } from "./components/ui/save-status.js";
+export {
+  SchemaForm,
+  type SchemaFormControlProps,
+  type SchemaFormControls,
+  SchemaFormFields,
+  type SchemaFormFieldsOwnProps,
+  type SchemaFormFieldsProps,
+  type SchemaFormLabels,
+  type SchemaFormOwnProps,
+  type SchemaFormProps,
+} from "./components/ui/schema-form.js";
 export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
 export { ScrollBox, type ScrollBoxProps } from "./components/ui/scroll-box.js";
 export {
@@ -3881,6 +3892,26 @@ export {
   type SidenoteOwnProps,
   type SidenoteProps,
 } from "./components/ui/sidenote.js";
+export {
+  type Signature,
+  type SignatureBlobOptions,
+  type SignatureMode,
+  SignaturePad,
+  SignaturePadActions,
+  type SignaturePadActionsProps,
+  SignaturePadCanvas,
+  type SignaturePadCanvasProps,
+  type SignaturePadHandle,
+  type SignaturePadLabels,
+  SignaturePadModes,
+  type SignaturePadModesProps,
+  type SignaturePadOwnProps,
+  type SignaturePadProps,
+  SignaturePadType,
+  type SignaturePadTypeProps,
+  SignaturePadUpload,
+  type SignaturePadUploadProps,
+} from "./components/ui/signature-pad.js";
 export {
   SiteFooter,
   SiteFooterBar,
@@ -5660,6 +5691,14 @@ export {
   withReturnPath,
 } from "./lib/safe-return-path.js";
 export { type SafeUrl, type SafeUrlOptions, safeUrl, sourceHost } from "./lib/safe-url.js";
+export {
+  type FormFieldOption,
+  type FormFieldSpec,
+  type FormSectionSpec,
+  type FormSpec,
+  type SchemaFormValues,
+  shownFormFields,
+} from "./lib/schema-form-fields.js";
 export { findScroller, rangeProgress, type ScrollEdge } from "./lib/scroll-range.js";
 export { type ScrollToElementOptions, scrollToElement } from "./lib/scroll-to.js";
 export type {

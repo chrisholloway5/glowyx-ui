@@ -703,6 +703,8 @@ import sampleTasksItem from "../content/items/sample-tasks.ts";
 import sankeyLayoutItem from "../content/items/sankey-layout.ts";
 import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
+import schemaFormItem from "../content/items/schema-form.ts";
+import schemaFormFieldsItem from "../content/items/schema-form-fields.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import screenPartsItem from "../content/items/screen-parts.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
@@ -740,6 +742,9 @@ import shopQueryItem from "../content/items/shop-query.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
 import sidenoteItem from "../content/items/sidenote.ts";
+import signatureInkItem from "../content/items/signature-ink.ts";
+import signaturePadItem from "../content/items/signature-pad.ts";
+import signaturePictureItem from "../content/items/signature-picture.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
@@ -1069,11 +1074,13 @@ export const items = listOf(
   ratingItem,
   resizableTextareaItem,
   saveStatusItem,
+  schemaFormItem,
   searchFieldItem,
   searchableSelectItem,
   segmentedControlItem,
   selectItem,
   settingsListItem,
+  signaturePadItem,
   sliderItem,
   sliderScaleItem,
   spamTrapItem,
@@ -1931,6 +1938,7 @@ export const items = listOf(
   sampleSeriesItem,
   sampleTasksItem,
   sankeyLayoutItem,
+  schemaFormFieldsItem,
   screenPartsItem,
   scrollBoxItem,
   scrollRangeItem,
@@ -1946,6 +1954,8 @@ export const items = listOf(
   sheetHeightsItem,
   shopDataItem,
   shopQueryItem,
+  signatureInkItem,
+  signaturePictureItem,
   sitePageItem,
   skipLinkTargetItem,
   sliderMathItem,

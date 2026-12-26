@@ -57,7 +57,7 @@ export interface FormFieldSpec {
   /** Asks for it only when the other answers meet these conditions. Their `field` is a name. */
   showIf?: QueryNode | undefined;
   /** What it begins with, unless the form's own values say something else. */
-  defaultValue?: unknown;
+  defaultValue?: unknown | undefined;
   disabled?: boolean | undefined;
   /** More props for a control of your own, such as `{ "defaultCountry": "GB" }`. */
   props?: Readonly<Record<string, unknown>> | undefined;
