@@ -283,7 +283,10 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
           data-slot="slider-mark-label"
           data-current={isCurrent ? "" : undefined}
           onClick={press}
-          style={vertical || (at > 0 && at < 1) ? place : undefined}
+          // Beside an edge by a margin: moved from where it would stand, Firefox lets the page scroll to that place.
+          style={
+            vertical ? place : at > 0 && at < 1 ? { marginInlineStart: sliderPoint(at) } : undefined
+          }
           className={cn(
             "pointer-events-auto relative w-max max-w-full cursor-(--glowyx-cursor-action,pointer) select-none wrap-break-word",
             "group-data-current/mark:text-foreground data-crowded:pointer-events-none data-crowded:invisible",
