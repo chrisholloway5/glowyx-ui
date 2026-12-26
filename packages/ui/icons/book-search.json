@@ -1,0 +1,14 @@
+{
+  "id": "book-search",
+  "title": "Book search",
+  "category": "education",
+  "tags": [
+    "find book",
+    "look for book",
+    "browse book",
+    "book lookup",
+    "find manual",
+    "look for manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-search" }]
+}

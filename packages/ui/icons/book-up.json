@@ -1,0 +1,7 @@
+{
+  "id": "book-up",
+  "title": "Book with arrow up",
+  "category": "education",
+  "tags": ["upload book", "book up", "send book", "raise book", "upload manual", "manual up"],
+  "shapes": [{ "part": "book" }, { "part": "badge-arrow-up" }]
+}

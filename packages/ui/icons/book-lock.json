@@ -1,0 +1,14 @@
+{
+  "id": "book-lock",
+  "title": "Book with lock",
+  "category": "education",
+  "tags": [
+    "private book",
+    "locked book",
+    "protected book",
+    "secure book",
+    "private manual",
+    "locked manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-lock" }]
+}
