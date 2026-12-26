@@ -480,6 +480,22 @@ test("prints a sheet without what is only for a screen, and with all of its text
   }
 });
 
+test("reads slanted and strong words written with _, and a bare address, but no name with _ in it", async () => {
+  test.skip(!existsSync(join(repo, "packages/ui/dist/index.js")), "The package isn't built.");
+  const { readInline } = await import("../../../../templates/docs-site/lib/markdown.ts");
+  const kinds = (text: string) => readInline(text).map(({ kind }) => kind);
+  expect(kinds("_slanted_ and __strong__")).toEqual(["em", "text", "strong"]);
+  expect(kinds("on_pen_change and ein _größer_es Wort")).toEqual(["text"]);
+  expect(kinds("[on_pen_up](1-a.md)")).toEqual(["link"]);
+  expect(readInline("<https://a.example/x_y_z>")).toEqual([
+    {
+      kind: "link",
+      href: "https://a.example/x_y_z",
+      inside: [{ kind: "text", text: "https://a.example/x_y_z" }],
+    },
+  ]);
+});
+
 test("stops the build at a mistake in a sheet, and says where it is", async () => {
   // It takes the ids of headings from the package.
   test.skip(!existsSync(join(repo, "packages/ui/dist/index.js")), "The package isn't built.");
@@ -489,6 +505,8 @@ test("stops the build at a mistake in a sheet, and says where it is", async () =
     ["```js\nconst a = 1;", /one\.md:7/],
     ["Text\n\n![](a.svg)", /one\.md:9/],
     ["```js colour=red\nx\n```", /one\.md:7.*colour/],
+    ["Text\n\nA | B\n--|--\n1 | 2", /one\.md:9.*begins and ends/],
+    ["A [word][a].\n\n[a]: https://a.example", /one\.md:9.*behind its words/],
   ];
   for (const [text, says] of cases) {
     expect(() => readMarkdown(head + text, "one.md"), text).toThrow(says);

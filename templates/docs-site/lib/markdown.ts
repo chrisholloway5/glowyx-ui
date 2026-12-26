@@ -11,7 +11,8 @@ import { headingId } from "glowyx-ui/heading-id";
  *   > [!NOTE] Title     a note; also TIP, WARNING and CAUTION. Without a mark it is a quotation
  *   | a | b |           a table
  *   ![What](a.png "…")  a picture from public/pictures/, or a drawing: ![What](drawing:name "…")
- *   [words](2-x.md#y)   a link to another sheet, by its file
+ *   [words](2-x.md#y)   a link to another sheet, by its file; <https://…> is one that shows its address
+ *   **strong**, *slanted* and `code`, the first two also with _
  */
 
 export type Inline =
@@ -69,10 +70,14 @@ const INLINE = new RegExp(
     /\*\*(?=\S)([\s\S]*?\S)\*\*/, // 4: strong
     /\*(?=[^\s*])([\s\S]*?[^\s*])\*(?!\*)/, // 5: emphasis
     /\[((?:\\.|`[^`]*`|[^\]\\`])+)\]\(([^()\s]+)\)/, // 6, 7: a link
+    /<(https?:\/\/[^\s<>]+)>/, // 8: an address that is its own words
+    // The same with _, but not inside a name such as on_pen_change.
+    /(?<![\p{L}\p{N}_])__(?=[^\s_])([\s\S]*?[^\s_])__(?![\p{L}\p{N}_])/u, // 9: strong
+    /(?<![\p{L}\p{N}_])_(?=[^\s_])([\s\S]*?[^\s_])_(?![\p{L}\p{N}_])/u, // 10: emphasis
   ]
     .map(({ source }) => source)
     .join("|"),
-  "g",
+  "gu",
 );
 
 export function readInline(text: string): Inline[] {
@@ -85,7 +90,8 @@ export function readInline(text: string): Inline[] {
   };
   let from = 0;
   for (const match of text.matchAll(INLINE)) {
-    const [all, sign, , code, strong, em, words, href] = match;
+    const [all, sign, , code, star, slant, words, href, address, line, low] = match;
+    const [strong, em] = [star ?? line, slant ?? low];
     add(text.slice(from, match.index));
     from = match.index + all.length;
     if (sign) add(sign);
@@ -93,6 +99,9 @@ export function readInline(text: string): Inline[] {
     else if (strong) found.push({ kind: "strong", inside: readInline(strong) });
     else if (em) found.push({ kind: "em", inside: readInline(em) });
     else if (words && href) found.push({ kind: "link", href, inside: readInline(words) });
+    else if (address) {
+      found.push({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
+    }
   }
   add(text.slice(from));
   return found;
@@ -269,6 +278,10 @@ export function readBlocks(
     if (/^\s*<[a-z!/]/i.test(line)) stop("HTML isn't read here");
     if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line))
       stop("a heading parts a sheet, and no line does");
+    if (/^\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+$/.test(lineAt(at + 1)))
+      stop("a row of a table begins and ends with |");
+    if (/^\[[^\]]+\]:\s/.test(line))
+      stop("write the address of a link behind its words: [words](address)");
     const from = at;
     const begins = (text: string) =>
       !text.trim() || FENCE.test(text) || HEADING.test(text) || /^>/.test(text) || POINT.test(text);
