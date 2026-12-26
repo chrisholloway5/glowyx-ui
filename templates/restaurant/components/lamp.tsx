@@ -77,7 +77,12 @@ export function Lamp({ className }: { className?: string }) {
 export function LampSwitch() {
   const { isLit, press } = useLamp();
   return (
-    <Button variant="outline" size="sm" onClick={(event) => press(event.currentTarget)}>
+    <Button
+      variant="outline"
+      size="sm"
+      className="noscript:hidden"
+      onClick={(event) => press(event.currentTarget)}
+    >
       {isLit ? lamp.putOut : lamp.light}
     </Button>
   );

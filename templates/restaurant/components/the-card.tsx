@@ -45,7 +45,7 @@ export function TheCard() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 md:px-6">
-      <Collapsible className="mb-8 text-center">
+      <Collapsible className="mb-8 text-center noscript:hidden">
         <CollapsibleTrigger render={<Button variant="ghost" />} className="group">
           {chosen > 0 ? menu.chosen(chosen) : menu.without}
           <ChevronDown
@@ -132,7 +132,7 @@ export function TheCard() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-        <Button variant="outline" onClick={() => print()}>
+        <Button variant="outline" className="noscript:hidden" onClick={() => print()}>
           <Printer aria-hidden="true" />
           {menu.print}
         </Button>
