@@ -1205,6 +1205,8 @@ export const tokenNames = [
   "--glowyx-sticky-buy-bar-picture-size",
   "--glowyx-stock-status-dot-size",
   "--glowyx-store-credit-gap",
+  "--glowyx-transaction-list-in",
+  "--glowyx-transaction-list-ground",
   "--glowyx-transfer-details-radius",
   "--glowyx-transfer-details-pad",
   "--glowyx-transfer-details-code-size",

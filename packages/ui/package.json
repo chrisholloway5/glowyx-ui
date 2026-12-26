@@ -2364,6 +2364,10 @@
       "types": "./dist/lib/region-data.d.ts",
       "default": "./dist/lib/region-data.js"
     },
+    "./region-picker": {
+      "types": "./dist/components/ui/region-picker.d.ts",
+      "default": "./dist/components/ui/region-picker.js"
+    },
     "./relative-format": {
       "types": "./dist/lib/relative-format.d.ts",
       "default": "./dist/lib/relative-format.js"
@@ -3111,6 +3115,10 @@
     "./trace-tree": {
       "types": "./dist/lib/trace-tree.d.ts",
       "default": "./dist/lib/trace-tree.js"
+    },
+    "./transaction-list": {
+      "types": "./dist/components/ui/transaction-list.d.ts",
+      "default": "./dist/components/ui/transaction-list.js"
     },
     "./transcript": {
       "types": "./dist/components/ui/transcript.d.ts",

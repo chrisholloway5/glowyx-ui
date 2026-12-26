@@ -1,6 +1,6 @@
 import { type Author, type Person, SamplePortrait } from "glowyx-ui";
 
-/** Somebody who writes. An `Author` of your articles will do as he is. */
+/** Somebody who writes. An `Author` of your articles will do as it is. */
 export interface Writer extends Omit<Author, "picture" | "links"> {
   /** The address of a portrait, or an element that fills a square. Without one: the initials. */
   picture?: Person["picture"];

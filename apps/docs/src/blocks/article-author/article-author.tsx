@@ -125,8 +125,7 @@ export function ArticleAuthor({
   const labels = { ...ourLabels, ...ownLabels };
   if (authors.length === 0) return null;
   const { name, role, date, href } = checker ?? {};
-  // "Checked", but not by whom, as what or when, is worth nothing.
-  const isChecked = Boolean(name && role && date);
+  const day = date && articleDay(date);
   return (
     <Section spacing="sm" width="sm" render={<aside />} {...props}>
       <div className="border-border border-y py-6">
@@ -138,7 +137,8 @@ export function ArticleAuthor({
             <AboutOne key={writer.id} writer={writer} more={labels.more(writer.name)} />
           ))}
         </ul>
-        {isChecked && date && (
+        {/* "Checked", but not by whom, as what or when, is worth nothing. */}
+        {name && role && day && (
           <p className="mt-6 flex min-w-0 gap-2 border-border border-t pt-4 text-sm">
             <CircleCheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
             <span className="wrap-break-word min-w-0">
@@ -154,7 +154,7 @@ export function ArticleAuthor({
               )}{" "}
               <span className="text-muted-foreground">
                 · <bdi>{role}</bdi> ·{" "}
-                <time dateTime={articleDay(date)}>{formatArticleDate(date, { locale })}</time>
+                <time dateTime={day}>{formatArticleDate(day, { locale })}</time>
               </span>
             </span>
           </p>

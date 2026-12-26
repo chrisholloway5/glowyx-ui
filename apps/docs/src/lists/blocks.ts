@@ -8,6 +8,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "article-author": () =>
+    import("../blocks/article-author/article-author.tsx").then((file) => ({
+      default: file.ArticleAuthor,
+    })),
   "article-end": () =>
     import("../blocks/article-end/article-end.tsx").then((file) => ({ default: file.ArticleEnd })),
   "article-header": () =>

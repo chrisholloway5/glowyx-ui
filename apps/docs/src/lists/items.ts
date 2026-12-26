@@ -60,6 +60,7 @@ import arcDiagramLooksItem from "../content/items/arc-diagram-looks.ts";
 import arcDiagramTextItem from "../content/items/arc-diagram-text.ts";
 import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
+import articleAuthorItem from "../content/items/article-author.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articleEndItem from "../content/items/article-end.ts";
 import articleHeaderItem from "../content/items/article-header.ts";
@@ -1440,6 +1441,8 @@ import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
 import recurrenceSplitItem from "../content/items/recurrence-split.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
+import regionPickerItem from "../content/items/region-picker.ts";
+import regionPickerChoiceItem from "../content/items/region-picker-choice.ts";
 import regionSearchItem from "../content/items/region-search.ts";
 import relativeFormatItem from "../content/items/relative-format.ts";
 import relativeTimeItem from "../content/items/relative-time.ts";
@@ -1712,6 +1715,8 @@ import tourItem from "../content/items/tour.ts";
 import traceChartItem from "../content/items/trace-chart.ts";
 import traceChartRowsItem from "../content/items/trace-chart-rows.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
+import transactionListItem from "../content/items/transaction-list.ts";
+import transactionListDaysItem from "../content/items/transaction-list-days.ts";
 import transcriptItem from "../content/items/transcript.ts";
 import transferCodeItem from "../content/items/transfer-code.ts";
 import transferDetailsItem from "../content/items/transfer-details.ts";
@@ -2552,6 +2557,7 @@ export const items = listOf(
   productGridItem,
   quantityStepperItem,
   ratingSummaryItem,
+  regionPickerItem,
   returnsPickerItem,
   reviewCardItem,
   reviewFormItem,
@@ -2563,6 +2569,7 @@ export const items = listOf(
   storeCreditItem,
   subscriptionOptionsItem,
   taxIdFieldItem,
+  transactionListItem,
   transferDetailsItem,
   variantMatrixItem,
   variantPickerItem,
@@ -2574,6 +2581,7 @@ export const items = listOf(
   restaurantItem,
   softwareSiteItem,
   articleHeaderItem,
+  articleAuthorItem,
   articleEndItem,
   articleRelatedItem,
   articlePageItem,
@@ -3699,6 +3707,7 @@ export const items = listOf(
   recurrenceSplitItem,
   regionDataItem,
   regionListItem,
+  regionPickerChoiceItem,
   regionSearchItem,
   relativeFormatItem,
   rememberedItem,
@@ -3800,6 +3809,7 @@ export const items = listOf(
   toolCallTextItem,
   traceChartRowsItem,
   traceTreeItem,
+  transactionListDaysItem,
   transferCodeItem,
   treeDataItem,
   treeLayoutItem,

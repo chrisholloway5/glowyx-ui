@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->657 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->659 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,9 +24,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (35) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
-[Commerce](#commerce) (60) ·
+[Commerce](#commerce) (62) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (64) ·
+[Website sections](#website-sections) (65) ·
 [App sections](#app-sections) (9) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -729,6 +729,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Product Grid](https://glowyx-ui.com/docs/components/product-grid/) | A list of products in columns that fit, with loading, none found and load more. |
 | [Quantity Stepper](https://glowyx-ui.com/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://glowyx-ui.com/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
+| [Region Picker](https://glowyx-ui.com/docs/components/region-picker/) | Sets the country to deliver to, the language and the currency in one place. |
 | [Returns Picker](https://glowyx-ui.com/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |
 | [Review Card](https://glowyx-ui.com/docs/components/review-card/) | One customer's review: stars, words, pictures, what they bought and a reply. |
 | [Review Form](https://glowyx-ui.com/docs/components/review-form/) | Lets a customer give stars, words and pictures, and saves what was begun. |
@@ -740,6 +741,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Store Credit](https://glowyx-ui.com/docs/components/store-credit/) | Pays a part with a gift card, credit or points, and says what is left to pay. |
 | [Subscription Options](https://glowyx-ui.com/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
 | [Tax ID Field](https://glowyx-ui.com/docs/components/tax-id-field/) | A company's VAT or tax number in its country's shape, checked by your server. |
+| [Transaction List](https://glowyx-ui.com/docs/components/transaction-list/) | Money in and out by day: from whom, how much, and whether it has gone through. |
 | [Transfer Details](https://glowyx-ui.com/docs/components/transfer-details/) | What to type for a bank transfer, each part to copy, with a code for the bank's app. |
 | [Variant Matrix](https://glowyx-ui.com/docs/components/variant-matrix/) | Orders many variants at once: sizes across, colours down, a number in each cell. |
 | [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |
@@ -761,6 +763,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Article Opening](https://glowyx-ui.com/docs/blocks/article-header/) | Topic, title, summary, byline and picture: the top of an article in four layouts. |
+| [Article: About the Author](https://glowyx-ui.com/docs/blocks/article-author/) | Who wrote this: a face, a few lines, their website and what else they wrote. |
 | [Article: Ending](https://glowyx-ui.com/docs/blocks/article-end/) | Topics, sharing, a short "Was this useful?" and the way to the piece before and after. |
 | [Article: Read Next](https://glowyx-ui.com/docs/blocks/article-related/) | What to read after an article, chosen by subject and series, with the reason beside it. |
 | [Article: Whole Page](https://glowyx-ui.com/docs/blocks/article-page/) | A long read from its title to the next part, with contents, notes and corrections. |

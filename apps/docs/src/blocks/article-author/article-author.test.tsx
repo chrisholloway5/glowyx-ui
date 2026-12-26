@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { ArticleAuthor } from "./article-author";
 import * as data from "./article-author-data";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 const [ines] = data.authors;
 if (!ines) throw new Error("no author");
@@ -58,6 +61,11 @@ it("leaves out a checker without a name, a role or a date", () => {
     rerender(<ArticleAuthor checker={{ ...whole, [missing]: undefined }} />);
     expect(screen.queryByText(data.labels.checked, { exact: false })).toBeNull();
   }
+  // Nor with a day that can't be read, which is an error only where one builds: readers would see
+  // an empty place after the role.
+  vi.stubEnv("NODE_ENV", "production");
+  rerender(<ArticleAuthor checker={{ ...whole, date: "last spring" }} />);
+  expect(screen.queryByText(data.labels.checked, { exact: false })).toBeNull();
 });
 
 it("is nothing without an author", () => {

@@ -7426,6 +7426,18 @@
       ]
     },
     {
+      "name": "region-picker",
+      "type": "registry:ui",
+      "title": "Region Picker",
+      "description": "Sets the country to deliver to, the language and the currency in one place.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/region-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "returns-picker",
       "type": "registry:ui",
       "title": "Returns Picker",
@@ -7558,6 +7570,18 @@
       ]
     },
     {
+      "name": "transaction-list",
+      "type": "registry:ui",
+      "title": "Transaction List",
+      "description": "Money in and out by day: from whom, how much, and whether it has gone through.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/transaction-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "transfer-details",
       "type": "registry:ui",
       "title": "Transfer Details",
@@ -7629,6 +7653,22 @@
         },
         {
           "path": "apps/docs/src/blocks/article-header/article-header-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "article-author",
+      "type": "registry:block",
+      "title": "Article: About the Author",
+      "description": "Who wrote this: a face, a few lines, their website and what else they wrote.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/article-author/article-author.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-author/article-author-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -24229,6 +24269,18 @@
       ]
     },
     {
+      "name": "region-picker-choice",
+      "type": "registry:lib",
+      "title": "Region Picker Choice",
+      "description": "What can be read and paid with in a country, and what stays when it changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/region-picker-choice.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "region-search",
       "type": "registry:lib",
       "title": "Region Search",
@@ -25436,6 +25488,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/trace-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "transaction-list-days",
+      "type": "registry:lib",
+      "title": "Transaction List Days",
+      "description": "Which payments stand under which day, and what a day moved, to the cent.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/transaction-list-days.ts",
           "type": "registry:lib"
         }
       ]
