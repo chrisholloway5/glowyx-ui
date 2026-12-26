@@ -1,0 +1,56 @@
+{
+  "id": "helicopter",
+  "title": "Helicopter",
+  "category": "transport",
+  "names": ["helicopter", "chopper"],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "medical",
+    "search",
+    "camera",
+    "clock",
+    "user",
+    "lock",
+    "zap"
+  ],
+  "own": {
+    "plus": { "category": "aviation" },
+    "check": { "category": "aviation" },
+    "x": { "category": "aviation" },
+    "alert": { "category": "aviation" },
+    "pin": { "category": "aviation" },
+    "star": { "category": "aviation" },
+    "medical": {
+      "category": "aviation",
+      "tags": [
+        "rescue helicopter",
+        "medical helicopter",
+        "health helicopter",
+        "helicopter for patients",
+        "emergency helicopter",
+        "medical chopper",
+        "air ambulance",
+        "emergency",
+        "mountain"
+      ]
+    },
+    "search": { "category": "aviation" },
+    "camera": { "category": "aviation" },
+    "clock": { "category": "aviation" },
+    "user": { "category": "aviation" },
+    "lock": {
+      "category": "aviation",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "zap": { "category": "aviation" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-user",
+  "title": "Helicopter with person",
+  "category": "aviation",
+  "tags": [
+    "my helicopter",
+    "assigned helicopter",
+    "helicopter owner",
+    "personal helicopter",
+    "my chopper",
+    "assigned chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-user" }]
+}

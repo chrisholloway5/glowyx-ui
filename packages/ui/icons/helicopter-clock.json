@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-clock",
+  "title": "Helicopter with clock",
+  "category": "aviation",
+  "tags": [
+    "helicopter history",
+    "recent helicopter",
+    "scheduled helicopter",
+    "helicopter time",
+    "chopper history",
+    "recent chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-clock" }]
+}

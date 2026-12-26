@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-alert",
+  "title": "Helicopter with alert",
+  "category": "aviation",
+  "tags": [
+    "helicopter warning",
+    "helicopter problem",
+    "helicopter error",
+    "check helicopter",
+    "chopper warning",
+    "chopper problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-alert" }]
+}

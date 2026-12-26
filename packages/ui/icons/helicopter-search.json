@@ -1,0 +1,15 @@
+{
+  "id": "helicopter-search",
+  "title": "Helicopter search",
+  "category": "aviation",
+  "tags": [
+    "find helicopter",
+    "look for helicopter",
+    "browse helicopter",
+    "helicopter lookup",
+    "find chopper",
+    "look for chopper"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-search" }]
+}
