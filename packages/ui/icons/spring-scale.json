@@ -1,0 +1,13 @@
+{
+  "id": "spring-scale",
+  "title": "Spring scale",
+  "category": "science",
+  "tags": ["newton meter", "force", "weigh", "dynamometer"],
+  "shapes": [
+    { "role": "line", "circle": [12, 4, 1.75] },
+    { "role": "body", "rect": [8.25, 5.75, 7.5, 9.25, 1.5] },
+    { "role": "cut", "line": [8.25, 8.75, 12, 8.75] },
+    { "role": "cut", "line": [8.25, 12, 12, 12] },
+    { "role": "line", "path": "M12 15v2.25a2.25 2.25 0 1 1-2.25 2.25" }
+  ]
+}

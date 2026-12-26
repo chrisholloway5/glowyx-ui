@@ -1,0 +1,12 @@
+{
+  "id": "magnet-field",
+  "title": "Magnet field",
+  "category": "science",
+  "tags": ["poles", "physics", "force lines", "attraction"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 9.75, 10.5, 4.5, 0.75] },
+    { "role": "cut", "line": [12, 9.75, 12, 14.25] },
+    { "role": "line", "path": "M3.75 9.75c0-9 16.5-9 16.5 0" },
+    { "role": "line", "path": "M3.75 14.25c0 9 16.5 9 16.5 0" }
+  ]
+}

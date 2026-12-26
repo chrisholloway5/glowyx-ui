@@ -1,0 +1,12 @@
+{
+  "id": "lens-convex",
+  "title": "Lens convex",
+  "category": "science",
+  "tags": ["focus", "optics", "rays", "physics"],
+  "shapes": [
+    { "role": "body", "path": "M12 2.75c3.5 5.5 3.5 13 0 18.5c-3.5-5.5-3.5-13 0-18.5z" },
+    { "role": "line", "line": [2.25, 8.25, 6.25, 8.25] },
+    { "role": "line", "line": [2.25, 15.75, 6.25, 15.75] },
+    { "role": "line", "points": [[17.25, 8.75], [21.75, 12], [17.25, 15.25]] }
+  ]
+}
