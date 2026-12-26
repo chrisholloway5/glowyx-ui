@@ -33,20 +33,20 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +159 | +39 | **615** | 2,000 or more | 0.6.0 | `██▒░░░░░░░` 28 % |
-| **Whole templates**: a finished website or app to start from | 0 | 0 | +1 | **1** | 10 or more | 0.3.0 | `▒░░░░░░░░░` 0 % |
-| **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,875 | **7,120** | 10,000 or more | 0.5.0 | `█▒▒▒▒▒▒░░░` 12 % |
-| **Fonts**, without the pairings | 130 | 0 | +403 | **533** | 500 or more | 0.3.0 | `██▒▒▒▒▒▒▒▒` 26 % |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +8 | 0 | **644** | 2,000 or more | 0.6.0 | `███░░░░░░░` 32 % |
-| **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | `▒▒▒▒▒▒▒▒▒▒` 0 % |
-| **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | `░░░░░░░░░░` 1 % |
-| **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | `█████░░░░░` 52 % |
+| **React components**, with sections and pages to copy | 417 | +159 | +39 | **615** | 2,000 or more | 0.6.0 | 28 % `■■▨□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 0 | 0 | +1 | **1** | 10 or more | 0.3.0 | 0 % `▨□□□□□□□□□` |
+| **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,875 | **7,120** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
+| **Fonts**, without the pairings | 130 | 0 | +403 | **533** | 500 or more | 0.3.0 | 26 % `■■▨▨▨▨▨▨▨▨` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +8 | 0 | **644** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
+| **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
+| **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
+| **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.3.0** is new and checked, and waits for that version. You can't install it yet.
 - **Being made** is begun, built or drawn, and not checked. Some of it won't pass, or will be made anew. [Which steps it lacks](#started-not-finished) stands below.
 - **Together** is all three.
-- **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each grey one a tenth that is being made.
+- **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
 - A component counts once: the same one in another size or colour isn't a new one, and neither is a helper that only other components use. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 - An icon counts once too, not once for each of its five styles. Pairings, which are fonts that go well together, don't count as fonts.
 - A script counts all of this from the files. What is being made was last counted on 26 December 2026.
@@ -140,7 +140,7 @@ Finished too, in what you have already:
 | [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 3 of 6 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
 
-A step that turns up later is added here. The branches change every day, so what they hold may not work yet.
+A tick in this part means that the step is done. The whole is checked when it has all of its ticks. A step that turns up later is added here, and the branches change every day, so what they hold may not work yet.
 
 ### Repairs for 0.2.2
 

@@ -116,12 +116,12 @@ export interface Goal {
   version: string;
 }
 
-/** Ten squares: full ones for what is finished, grey ones for what is being made. */
+/** Ten squares: full ones for what is finished, striped ones for what is being made. */
 function bar({ ready, made, goal }: Goal): string {
   const squares = (count: number) => Math.min(10, Math.floor((count / goal) * 10));
   const full = squares(ready);
-  const grey = squares(Math.max(ready, made)) - full;
-  return `${"█".repeat(full)}${"▒".repeat(grey)}${"░".repeat(10 - full - grey)}`;
+  const striped = squares(Math.max(ready, made)) - full;
+  return `${"■".repeat(full)}${"▨".repeat(striped)}${"□".repeat(10 - full - striped)}`;
 }
 
 /** The goals, each with how far it is. */
@@ -140,7 +140,7 @@ export const goalsTable = (goals: readonly Goal[], next: string): string =>
         `**${number(Math.max(ready, made))}**`,
         goal === 1 ? "1" : `${number(goal)} or more`,
         version || "not set",
-        `\`${bar(one)}\` ${Math.floor((ready / goal) * 100)} %`,
+        `${Math.floor((ready / goal) * 100)}\u00a0% \`${bar(one)}\``,
       ];
       return `| ${cells.join(" | ")} |`;
     }),
