@@ -419,7 +419,8 @@ export const IntervalTimer = forwardRef<HTMLElement, IntervalTimerProps>(functio
   );
 
   const goTo = (elapsed: number) => {
-    asked.current = "skip";
+    // Back at the very beginning of a phase brings no other one. The next comes by the time then.
+    if (elapsed >= total || stepAt(steps, elapsed) !== index) asked.current = "skip";
     const next = { startedAt: isRunning ? new Date().toISOString() : null, elapsed };
     setState(next);
     onStateChange?.({ ...next, running: isRunning, laps: [] });

@@ -230,6 +230,16 @@ describe("IntervalTimer", () => {
     expect(label()).toBe("Rest");
   });
 
+  it("gives the time as the reason after a way back that led nowhere", () => {
+    const onPhaseChange = vi.fn();
+    render(<Made onPhaseChange={onPhaseChange} />);
+    press("Start");
+    press("Previous phase");
+    // At once, as after a sleep.
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onPhaseChange).toHaveBeenLastCalledWith(work, { round: 1, reason: "time" });
+  });
+
   it("is done when the last phase is skipped", () => {
     const onEnd = vi.fn();
     render(<Made countIn={0} rounds={1} onEnd={onEnd} />);
