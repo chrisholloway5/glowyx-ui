@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-minus",
+  "title": "Dashboard with minus",
+  "category": "layout",
+  "tags": [
+    "remove overview",
+    "take away overview",
+    "fewer overview",
+    "less overview",
+    "remove widgets",
+    "take away widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-minus" }]
+}

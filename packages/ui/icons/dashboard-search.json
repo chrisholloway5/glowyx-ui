@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-search",
+  "title": "Dashboard search",
+  "category": "layout",
+  "tags": [
+    "find overview",
+    "look for overview",
+    "browse overview",
+    "overview lookup",
+    "find widgets",
+    "look for widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-search" }]
+}

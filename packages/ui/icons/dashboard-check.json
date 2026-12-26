@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-check",
+  "title": "Dashboard with check",
+  "category": "layout",
+  "tags": [
+    "overview done",
+    "approved overview",
+    "confirmed overview",
+    "overview complete",
+    "widgets done",
+    "approved widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-check" }]
+}

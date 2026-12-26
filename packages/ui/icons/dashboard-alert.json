@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-alert",
+  "title": "Dashboard with alert",
+  "category": "layout",
+  "tags": [
+    "overview warning",
+    "overview problem",
+    "overview error",
+    "check overview",
+    "widgets warning",
+    "widgets problem"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-alert" }]
+}

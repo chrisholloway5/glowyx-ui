@@ -1,0 +1,14 @@
+{
+  "id": "dashboard-sparkle",
+  "title": "Dashboard with spark",
+  "category": "layout",
+  "tags": [
+    "overview with ai",
+    "generate overview",
+    "smart overview",
+    "magic overview",
+    "widgets with ai",
+    "generate widgets"
+  ],
+  "shapes": [{ "part": "dashboard" }, { "part": "badge-sparkle" }]
+}
