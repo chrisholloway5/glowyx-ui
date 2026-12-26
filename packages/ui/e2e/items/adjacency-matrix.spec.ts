@@ -26,3 +26,19 @@ test("a large network scrolls inside itself, and the tooltip follows the cell", 
   expect(tooltip.y + tooltip.height).toBeGreaterThan(at.y - 60);
   expect(tooltip.y).toBeLessThan(at.y + at.height + 60);
 });
+
+test("an upright name shows whole letters, also below the line", async ({ page }) => {
+  await open(page);
+  const cut = await page
+    .locator('[data-slot="adjacency-matrix-column-name"]:not([data-hidden])')
+    .evaluateAll((names) =>
+      names.map((name) => {
+        const letters = (name.firstElementChild as Element).getBoundingClientRect();
+        const box = name.getBoundingClientRect();
+        // The left side is under the letters: they run from the bottom to the top. A hair more is rounding.
+        return Math.max(box.left - letters.left, letters.right - box.right) > 0.5;
+      }),
+    );
+  expect(cut.length).toBeGreaterThan(5);
+  expect(cut).not.toContain(true);
+});
