@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->635 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->638 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (44) ·
-[Data display](#data-display) (53) ·
+[Data display](#data-display) (56) ·
 [Media](#media) (32) ·
 [Navigation](#navigation) (44) ·
 [Layout](#layout) (21) ·
@@ -192,7 +192,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
 | [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
+| [Data Table](https://glowyx-ui.com/docs/components/data-table/) | A table that sorts, selects, pins and pages your rows, from a list of columns. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
+| [Data Table Columns](https://glowyx-ui.com/docs/components/data-table-columns/) | A panel where people choose which columns a table shows, their order and pins. |
 | [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) | A menu to download or copy a table's rows, or to print them all. |
 | [Data Table Filters](https://glowyx-ui.com/docs/components/data-table-filters/) | Filters for a table's columns: buttons with tick lists, ranges and what is active. |
 | [Data Table Pagination](https://glowyx-ui.com/docs/components/data-table-pagination/) | The line below a table: rows selected, rows shown, rows per page and the page buttons. |
@@ -233,6 +235,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Timeline](https://glowyx-ui.com/docs/components/timeline/) | Events in order along a line: an order's journey, a history, a plan. |
 | [Tree View](https://glowyx-ui.com/docs/components/tree-view/) | Things inside things: folders, categories, places, with choosing and ticking. |
 | [Virtual List](https://glowyx-ui.com/docs/components/virtual-list/) | Shows thousands of rows smoothly by drawing only those near the view. |
+| [Virtual Table](https://glowyx-ui.com/docs/components/virtual-table/) | Lets a Data Table hold a hundred thousand rows by drawing only those in view. |
 | [Vote](https://glowyx-ui.com/docs/components/vote/) | Votes up, or up and down, with their sum, for ideas, answers and comments. |
 
 ## Media

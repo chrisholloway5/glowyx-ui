@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 666,
+    "components": 669,
     "templates": 3,
     "icons": 7085,
     "fonts": 532,
@@ -64,6 +64,8 @@
       "avatar-group": "Avatar Group | The first few avatars of a group, a number for the rest, and a list of everybody.",
       "barcode": "Barcode | Draws a barcode for a product, a parcel or a ticket, with its check digit.",
       "contact-details": "Contact Details | Phone, email, address and hours as facts people can press, copy and read.",
+      "data-table": "Data Table | A table that sorts, selects, pins and pages your rows, from a list of columns.",
+      "data-table-columns": "Data Table Columns | A panel where people choose which columns a table shows, their order and pins.",
       "data-table-export": "Data Table Export | A menu to download or copy a table's rows, or to print them all.",
       "diff-viewer": "Diff Viewer | Shows what changed between two texts, side by side or in one column.",
       "empty-illustrations": "Empty Illustrations | Pictures for lists, searches, inboxes and carts with nothing in them.",
@@ -78,6 +80,7 @@
       "sortable-tree": "Sortable Tree | A nested list people arrange by dragging, from a menu or with the keyboard.",
       "swipe-actions": "Swipe Actions | Actions behind a row that a swipe brings out, and the same ones in a menu.",
       "tree-view": "Tree View | Things inside things: folders, categories, places, with choosing and ticking.",
+      "virtual-table": "Virtual Table | Lets a Data Table hold a hundred thousand rows by drawing only those in view.",
       "vote": "Vote | Votes up, or up and down, with their sum, for ideas, answers and comments."
     },
     "media": {

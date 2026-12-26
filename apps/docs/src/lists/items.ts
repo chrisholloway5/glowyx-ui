@@ -277,7 +277,9 @@ import curtainRevealItem from "../content/items/curtain-reveal.ts";
 import cvPageItem from "../content/items/cv-page.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
+import dataTableItem from "../content/items/data-table.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
+import dataTableColumnsItem from "../content/items/data-table-columns.ts";
 import dataTableExportItem from "../content/items/data-table-export.ts";
 import dataTableExportRowsItem from "../content/items/data-table-export-rows.ts";
 import dataTableFilterValuesItem from "../content/items/data-table-filter-values.ts";
@@ -1407,6 +1409,7 @@ import reviewFormItem from "../content/items/review-form.ts";
 import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import routeAnnouncerItem from "../content/items/route-announcer.ts";
+import rowFocusItem from "../content/items/row-focus.ts";
 import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
@@ -1555,6 +1558,7 @@ import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableAddressItem from "../content/items/table-address.ts";
 import tableFileItem from "../content/items/table-file.ts";
+import tableHeaderRowsItem from "../content/items/table-header-rows.ts";
 import tableModelItem from "../content/items/table-model.ts";
 import tableOfContentsItem from "../content/items/table-of-contents.ts";
 import tableTotalsItem from "../content/items/table-totals.ts";
@@ -1816,6 +1820,7 @@ import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
 import violinChartItem from "../content/items/violin-chart.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
+import virtualTableItem from "../content/items/virtual-table.ts";
 import voiceInputItem from "../content/items/voice-input.ts";
 import voiceOrbItem from "../content/items/voice-orb.ts";
 import voicePickerItem from "../content/items/voice-picker.ts";
@@ -1991,7 +1996,9 @@ export const items = listOf(
   commandSnippetItem,
   commentItem,
   contactDetailsItem,
+  dataTableItem,
   dataTableBulkBarItem,
+  dataTableColumnsItem,
   dataTableExportItem,
   dataTableFiltersItem,
   dataTablePaginationItem,
@@ -2032,6 +2039,7 @@ export const items = listOf(
   timelineItem,
   treeViewItem,
   virtualListItem,
+  virtualTableItem,
   voteItem,
   audioPlayerItem,
   audioRecorderItem,
@@ -3539,6 +3547,7 @@ export const items = listOf(
   relativeFormatItem,
   rememberedItem,
   retryItem,
+  rowFocusItem,
   runStatusItem,
   safeReturnPathItem,
   safeUrlItem,
@@ -3600,6 +3609,7 @@ export const items = listOf(
   tabbableItem,
   tableAddressItem,
   tableFileItem,
+  tableHeaderRowsItem,
   tableModelItem,
   tableTotalsItem,
   tabsRowItem,

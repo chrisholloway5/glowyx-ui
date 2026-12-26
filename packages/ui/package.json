@@ -804,9 +804,17 @@
       "types": "./dist/components/effects/curtain-reveal.d.ts",
       "default": "./dist/components/effects/curtain-reveal.js"
     },
+    "./data-table": {
+      "types": "./dist/components/ui/data-table.d.ts",
+      "default": "./dist/components/ui/data-table.js"
+    },
     "./data-table-bulk-bar": {
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
       "default": "./dist/components/ui/data-table-bulk-bar.js"
+    },
+    "./data-table-columns": {
+      "types": "./dist/components/ui/data-table-columns.d.ts",
+      "default": "./dist/components/ui/data-table-columns.js"
     },
     "./data-table-export": {
       "types": "./dist/components/ui/data-table-export.d.ts",
@@ -3539,6 +3547,10 @@
     "./virtual-list": {
       "types": "./dist/components/ui/virtual-list.d.ts",
       "default": "./dist/components/ui/virtual-list.js"
+    },
+    "./virtual-table": {
+      "types": "./dist/components/ui/virtual-table.d.ts",
+      "default": "./dist/components/ui/virtual-table.js"
     },
     "./voice-input": {
       "types": "./dist/components/ui/voice-input.d.ts",

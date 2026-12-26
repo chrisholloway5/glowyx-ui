@@ -2,6 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/virtual-table.fixture");
+const everywhere = { tag: "@engines" };
 
 const table = (page: Page, name: string) => page.getByRole("table", { name });
 const boxOf = (page: Page, name: string) => table(page, name).locator("..");
@@ -57,27 +58,31 @@ test("draws few of many rows, without a hole wherever it is scrolled to", async 
   }
 });
 
-test("keeps the widths of the columns and each row's stripe while it scrolls", async ({ page }) => {
-  await open(page);
-  const box = boxOf(page, "Long");
-  const first = await widths(page, "Long");
-  const fills = new Map<number, string>();
-  for (let i = 0; i < 12; i++) {
-    for (const { id, fill } of await seen(page, "Long")) {
-      expect(fills.get(id) ?? fill, `row ${id}`).toBe(fill);
-      fills.set(id, fill);
+test(
+  "keeps the widths of the columns and each row's stripe while it scrolls",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    const box = boxOf(page, "Long");
+    const first = await widths(page, "Long");
+    const fills = new Map<number, string>();
+    for (let i = 0; i < 12; i++) {
+      for (const { id, fill } of await seen(page, "Long")) {
+        expect(fills.get(id) ?? fill, `row ${id}`).toBe(fill);
+        fills.set(id, fill);
+      }
+      await scrollBy(box, 170);
     }
-    await scrollBy(box, 170);
-  }
-  await scrollBy(box, 60_000);
-  for (const { id, fill } of await seen(page, "Long")) {
-    expect(fill, `row ${id}`).toBe(fills.get(id % 2));
-  }
-  expect(fills.get(0)).not.toBe(fills.get(1));
-  expect(await widths(page, "Long")).toEqual(first);
-});
+    await scrollBy(box, 60_000);
+    for (const { id, fill } of await seen(page, "Long")) {
+      expect(fill, `row ${id}`).toBe(fills.get(id % 2));
+    }
+    expect(fills.get(0)).not.toBe(fills.get(1));
+    expect(await widths(page, "Long")).toEqual(first);
+  },
+);
 
-test("keeps the widths below a header of two rows, too", async ({ page }) => {
+test("keeps the widths below a header of two rows, too", everywhere, async ({ page }) => {
   await open(page);
   const place = (locator: Locator) =>
     locator.evaluateAll((all) =>
@@ -100,7 +105,7 @@ test("keeps the widths below a header of two rows, too", async ({ page }) => {
   expect(await cells()).toEqual(first);
 });
 
-test("takes the widths again when its box gets another one", async ({ page }) => {
+test("takes the widths again when its box gets another one", everywhere, async ({ page }) => {
   await open(page);
   const outer = page.locator("#long");
   await outer.evaluate((el) => {
@@ -127,7 +132,9 @@ test("keeps the focus on a row that scrolls out of sight", async ({ page }) => {
   await scrollBy(boxOf(page, "Long"), 20_000);
   await expect(checkbox).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("checkbox", { name: "Select 5", exact: true })).toBeFocused();
+  await expect(
+    table(page, "Long").getByRole("checkbox", { name: "Select 5", exact: true }),
+  ).toBeFocused();
 });
 
 test("goes to a row that was never drawn", async ({ page }) => {

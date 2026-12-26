@@ -2591,6 +2591,22 @@ export {
   type CurrencyInputProps,
 } from "./components/ui/currency-input.js";
 export {
+  DataTable,
+  DataTableBody,
+  type DataTableBodyOwnProps,
+  type DataTableBodyProps,
+  DataTableFooter,
+  type DataTableFooterProps,
+  DataTableHeader,
+  type DataTableHeaderProps,
+  type DataTableLabels,
+  type DataTableOwnProps,
+  type DataTableProps,
+  DataTableRow,
+  type DataTableRowOwnProps,
+  type DataTableRowProps,
+} from "./components/ui/data-table.js";
+export {
   DataTableBulkBar,
   type DataTableBulkBarLabels,
   type DataTableBulkBarOwnProps,
@@ -2598,6 +2614,15 @@ export {
   type DataTableBulkResult,
   type DataTableBulkSelection,
 } from "./components/ui/data-table-bulk-bar.js";
+export {
+  ColumnList,
+  type ColumnListOwnProps,
+  type ColumnListProps,
+  DataTableColumns,
+  type DataTableColumnsLabels,
+  type DataTableColumnsOwnProps,
+  type DataTableColumnsProps,
+} from "./components/ui/data-table-columns.js";
 export {
   DataTableExport,
   type DataTableExportLabels,
@@ -7122,6 +7147,11 @@ export {
   type VirtualListScrollOptions,
 } from "./components/ui/virtual-list.js";
 export {
+  type UseVirtualTableOptions,
+  useVirtualTable,
+  type VirtualTableHandle,
+} from "./components/ui/virtual-table.js";
+export {
   VoiceInput,
   VoiceInputBar,
   type VoiceInputBarOwnProps,
@@ -8625,6 +8655,8 @@ export {
   toTsv,
 } from "./lib/table-file.js";
 export {
+  arrangeColumns,
+  columnGroups,
   columnLabel,
   compareValues,
   type DataColumn,
@@ -8638,6 +8670,7 @@ export {
   type TableCellContext,
   type TableEntry,
   type TableFeature,
+  type TablePlace,
   type TableSnapshot,
   type TableTextOptions,
 } from "./lib/table-model.js";

@@ -704,12 +704,17 @@ export const examples = {
   "curtain-reveal-depth": () => import("../examples/curtain-reveal-depth.tsx"),
   "curtain-reveal-footer": () => import("../examples/curtain-reveal-footer.tsx"),
   "curtain-reveal-title": () => import("../examples/curtain-reveal-title.tsx"),
+  "data-table-basic": () => import("../examples/data-table-basic.tsx"),
   "data-table-bulk-bar-all-matching": () =>
     import("../examples/data-table-bulk-bar-all-matching.tsx"),
   "data-table-bulk-bar-floating": () => import("../examples/data-table-bulk-bar-floating.tsx"),
   "data-table-bulk-bar-some-failed": () =>
     import("../examples/data-table-bulk-bar-some-failed.tsx"),
   "data-table-bulk-bar-toolbar": () => import("../examples/data-table-bulk-bar-toolbar.tsx"),
+  "data-table-columns-basic": () => import("../examples/data-table-columns-basic.tsx"),
+  "data-table-columns-in-a-drawer": () => import("../examples/data-table-columns-in-a-drawer.tsx"),
+  "data-table-columns-order-and-pins": () =>
+    import("../examples/data-table-columns-order-and-pins.tsx"),
   "data-table-export-basic": () => import("../examples/data-table-export-basic.tsx"),
   "data-table-export-from-a-server": () =>
     import("../examples/data-table-export-from-a-server.tsx"),
@@ -723,6 +728,12 @@ export const examples = {
   "data-table-pagination-sticky": () => import("../examples/data-table-pagination-sticky.tsx"),
   "data-table-pagination-unknown-total": () =>
     import("../examples/data-table-pagination-unknown-total.tsx"),
+  "data-table-pinned": () => import("../examples/data-table-pinned.tsx"),
+  "data-table-row-links": () => import("../examples/data-table-row-links.tsx"),
+  "data-table-row-menu": () => import("../examples/data-table-row-menu.tsx"),
+  "data-table-select-rows": () => import("../examples/data-table-select-rows.tsx"),
+  "data-table-server": () => import("../examples/data-table-server.tsx"),
+  "data-table-together": () => import("../examples/data-table-together.tsx"),
   "data-table-toolbar-full": () => import("../examples/data-table-toolbar-full.tsx"),
   "data-table-toolbar-many-actions": () =>
     import("../examples/data-table-toolbar-many-actions.tsx"),
@@ -733,6 +744,7 @@ export const examples = {
     import("../examples/data-table-views-in-the-address.tsx"),
   "data-table-views-menu": () => import("../examples/data-table-views-menu.tsx"),
   "data-table-views-tabs": () => import("../examples/data-table-views-tabs.tsx"),
+  "data-table-with-totals": () => import("../examples/data-table-with-totals.tsx"),
   "date-field-basic": () => import("../examples/date-field-basic.tsx"),
   "date-field-date-and-time": () => import("../examples/date-field-date-and-time.tsx"),
   "date-field-limits": () => import("../examples/date-field-limits.tsx"),
@@ -2991,6 +3003,8 @@ export const examples = {
   "virtual-list-grid": () => import("../examples/virtual-list-grid.tsx"),
   "virtual-list-groups": () => import("../examples/virtual-list-groups.tsx"),
   "virtual-list-newest-below": () => import("../examples/virtual-list-newest-below.tsx"),
+  "virtual-table-basic": () => import("../examples/virtual-table-basic.tsx"),
+  "virtual-table-endless": () => import("../examples/virtual-table-endless.tsx"),
   "voice-input-denied": () => import("../examples/voice-input-denied.tsx"),
   "voice-input-dictate": () => import("../examples/voice-input-dictate.tsx"),
   "voice-input-hold-to-talk": () => import("../examples/voice-input-hold-to-talk.tsx"),

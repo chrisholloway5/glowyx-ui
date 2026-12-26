@@ -1699,6 +1699,18 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A table that sorts, selects, pins and pages your rows, from a list of columns.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table-bulk-bar",
       "type": "registry:ui",
       "title": "Data Table Bulk Bar",
@@ -1706,6 +1718,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/data-table-bulk-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table-columns",
+      "type": "registry:ui",
+      "title": "Data Table Columns",
+      "description": "A panel where people choose which columns a table shows, their order and pins.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-columns.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2186,6 +2210,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/virtual-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "virtual-table",
+      "type": "registry:ui",
+      "title": "Virtual Table",
+      "description": "Lets a Data Table hold a hundred thousand rows by drawing only those in view.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/virtual-table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -22997,6 +23033,18 @@
       ]
     },
     {
+      "name": "row-focus",
+      "type": "registry:lib",
+      "title": "Row Focus",
+      "description": "Keeps the focus in a table when the row that holds it goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/row-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "run-status",
       "type": "registry:lib",
       "title": "Run Status",
@@ -23724,6 +23772,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/table-file.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-header-rows",
+      "type": "registry:lib",
+      "title": "Table Header Rows",
+      "description": "Lays out the header of a table whose columns share headers, in rows of cells.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/table-header-rows.ts",
           "type": "registry:lib"
         }
       ]

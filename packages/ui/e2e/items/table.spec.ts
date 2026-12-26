@@ -148,7 +148,7 @@ test("the header stays in the box, with a shadow while rows lie under it", async
   expect((await rect(head)).top).toBeCloseTo(top, 0);
 });
 
-test("the shadow goes along below all of a header of two rows", async ({ page }) => {
+test("the shadow goes along below all of a header of two rows", everywhere, async ({ page }) => {
   await open(page, "TwoRows");
   const box = boxOf(page, "two-rows");
   await scrollBox(box, 0, 100);
