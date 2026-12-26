@@ -1,0 +1,14 @@
+{
+  "id": "shower-leaf",
+  "title": "Shower with leaf",
+  "category": "bathroom",
+  "tags": [
+    "green shower",
+    "eco shower",
+    "sustainable shower",
+    "natural shower",
+    "green bathroom",
+    "eco bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-leaf", "clear": 0, "move": [-4.5, 0] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shower-alert",
+  "title": "Shower with alert",
+  "category": "bathroom",
+  "tags": [
+    "shower warning",
+    "shower problem",
+    "shower error",
+    "check shower",
+    "bathroom warning",
+    "bathroom problem"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-alert", "clear": 0, "move": [-4.5, 0] }]
+}
