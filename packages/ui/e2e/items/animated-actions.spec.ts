@@ -48,28 +48,35 @@ test("in a menu they play when the arrow keys get to their item", async ({ page 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("menuitem", { name: "Rename" })).toBeFocused();
   const item = page.getByRole("menuitem", { name: "Delete" });
-  const moving = () => item.evaluate((element) => element.getAnimations({ subtree: true }).length);
-  expect(await moving()).toBe(0);
+  // Noted where it begins: on a slow computer the movement may be over before anybody looks.
+  await item.evaluate((element) => {
+    const { animate } = Element.prototype;
+    Element.prototype.animate = function (...how) {
+      if (element.contains(this)) element.setAttribute("data-played", "");
+      return animate.apply(this, how);
+    };
+  });
+  await expect(item).not.toHaveAttribute("data-played");
   await page.keyboard.press("ArrowDown");
   await expect(item).toBeFocused();
-  expect(await moving()).toBeGreaterThan(0);
+  await expect(item).toHaveAttribute("data-played");
 });
 
 test("the bin's lid turns round its hinge at the right", async ({ page }) => {
   await open(page);
   const ends = await page.getByTestId("AnimatedTrashIcon").evaluate((icon: Element) => {
     const lid = icon.querySelector("path") as SVGPathElement;
-    // The lid's line is the first 16 units of its drawing.
+    // The lid's line is the first 15 units of its drawing. At the very end of it, Firefox is at the handle.
     const at = (length: number) =>
       lid.getPointAtLength(length).matrixTransform(lid.getScreenCTM() as DOMMatrix).y;
-    const shut = [at(0), at(16)];
+    const shut = [at(0), at(14.9)];
     icon.dispatchEvent(new PointerEvent("pointerenter"));
     for (const animation of icon.getAnimations({ subtree: true })) {
       animation.pause();
       animation.currentTime = 240;
     }
-    return [at(0) - (shut[0] ?? 0), at(16) - (shut[1] ?? 0)].map(Math.round);
+    return [at(0) - (shut[0] ?? 0), at(14.9) - (shut[1] ?? 0)].map(Math.round);
   });
   expect(ends[0]).toBeLessThan(-5);
-  expect(ends[1]).toBe(0);
+  expect(ends[1]).toBeCloseTo(0);
 });

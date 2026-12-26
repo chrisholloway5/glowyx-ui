@@ -1,5 +1,3 @@
-"use client";
-
 import { forwardRef } from "react";
 import {
   drawOn,
@@ -32,25 +30,28 @@ const line = (d: string, motion?: IconMotion): IconPart => ({
 const closed = (d: string, motion?: IconMotion): IconPart => ({ ...line(d, motion), fill: true });
 
 const bubble =
-  "M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z";
+  "M7.25 3.25h9.5A4.25 4.25 0 0 1 21 7.5v5a4.25 4.25 0 0 1-4.25 4.25h-3.9a.75.75 0 0 0-.53.22l-3.3 3.2a.75.75 0 0 1-1.27-.54v-2.38a.5.5 0 0 0-.5-.5A4.25 4.25 0 0 1 3 12.5v-5a4.25 4.25 0 0 1 4.25-4.25z";
 const receiver =
-  "M8.5 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3.5l-5-2-2 2.5a13 13 0 0 1-6-6L10.5 8z";
+  "M19.24 18.55c-3.72 3.72-8.49 2.12-12.2-1.59-3.71-3.71-5.31-8.48-1.59-12.2L6.51 3.7a1.5 1.5 0 0 1 2.12 0l2.47 2.48a1.5 1.5 0 0 1 0 2.12L9.87 9.54a1.5 1.5 0 0 0-.36 1.77c.53 1.23 1.95 2.65 3.18 3.18a1.5 1.5 0 0 0 1.77-.36l1.24-1.23a1.5 1.5 0 0 1 2.12 0l2.48 2.47a1.5 1.5 0 0 1 0 2.12z";
 
 export const AnimatedBellIcon = /* @__PURE__ */ create("AnimatedBellIcon", () => [
-  closed("M6.5 9a5.5 5.5 0 0 1 11 0c0 5 2 7.5 2 7.5h-15s2-2.5 2-7.5z", swing(14, 700, [12, 3])),
+  closed(
+    "M6.25 9.25a5.75 5.75 0 0 1 11.5 0v2.9l1.35 2.4a1.5 1.5 0 0 1-1.3 2.2H6.2a1.5 1.5 0 0 1-1.3-2.2l1.35-2.4z",
+    swing(14, 700, [12, 3]),
+  ),
   // The clapper: later than the bell, and further.
-  line("M10 20a2.2 2.2 0 0 0 4 0", { ...swing(20, 700, [12, 3]), delay: 70 }),
+  line("M10 20c.55.5 1.2.75 2 .75s1.45-.25 2-.75", { ...swing(20, 700, [12, 3]), delay: 70 }),
 ]);
 
 export const AnimatedMailIcon = /* @__PURE__ */ create(
   "AnimatedMailIcon",
   (): readonly IconPart[] => [
-    { shape: "rect", attrs: { x: 3, y: 5, width: 18, height: 14, rx: 2 }, fill: true },
-    line("M3.6 6.5 12 12.75l8.4-6.25", {
+    { shape: "rect", attrs: { x: 3, y: 4.5, width: 18, height: 15, rx: 3.75 }, fill: true },
+    line("M6.75 9l4.38 3.13a1.5 1.5 0 0 0 1.74 0L17.25 9", {
       duration: 600,
       easing: "ease-in-out",
       // The fold the flap turns at.
-      origin: [12, 6.5],
+      origin: [12, 9],
       keyframes: [{ scale: "1 1" }, { scale: "1 0.4", offset: 0.45 }, { scale: "1 1" }],
     }),
   ],
@@ -60,7 +61,7 @@ export const AnimatedMessageIcon = /* @__PURE__ */ create("AnimatedMessageIcon",
   closed(bubble, {
     duration: 450,
     // The end of its tail, which is where the words come from.
-    origin: [7, 20.5],
+    origin: [8, 20.25],
     keyframes: [
       { scale: "1", easing: "ease-out" },
       { scale: "0.8", offset: 0.3, easing: "ease-in-out" },
@@ -74,10 +75,11 @@ export const AnimatedMessageTypingIcon = /* @__PURE__ */ create(
   "AnimatedMessageTypingIcon",
   (): readonly IconPart[] => [
     closed(bubble),
-    ...[8, 12, 16].map(
+    ...[7.5, 12, 16.5].map(
       (cx, index): IconPart => ({
         shape: "circle",
-        attrs: { cx, cy: 10.5, r: 0.5, fill: "currentColor" },
+        // Without a line: Chromium leaves a hole in a circle whose line is wider than four times its radius.
+        attrs: { cx, cy: 10, r: 1.25, fill: "currentColor", stroke: "none" },
         motion: { ...nudge(0, -2, 450), delay: index * 130 },
       }),
     ),
@@ -97,7 +99,7 @@ export const AnimatedPhoneIcon = /* @__PURE__ */ create("AnimatedPhoneIcon", () 
 
 export const AnimatedPhoneIncomingIcon = /* @__PURE__ */ create("AnimatedPhoneIncomingIcon", () => [
   closed(receiver),
-  line("M20.5 3.5l-6 6M14.5 5v4.5H19", {
+  line("M20.75 3.25l-5.5 5.5M15.25 4.25v4.5h4.5", {
     duration: 700,
     keyframes: [
       { translate: "0px 0px", opacity: 1, easing: "ease-in" },
@@ -111,11 +113,11 @@ export const AnimatedPhoneIncomingIcon = /* @__PURE__ */ create("AnimatedPhoneIn
 export const AnimatedAtSignIcon = /* @__PURE__ */ create(
   "AnimatedAtSignIcon",
   (): readonly IconPart[] => [
-    { shape: "circle", attrs: { cx: 12, cy: 12, r: 3.75 } },
+    { shape: "circle", attrs: { cx: 12, cy: 12, r: 3.5 } },
     {
       shape: "path",
       attrs: {
-        d: "M15.75 8.25v4.9a2.625 2.625 0 0 0 5.25 0V12a9 9 0 1 0-4.5 7.8",
+        d: "M15.5 8.5v4.25a2.75 2.75 0 0 0 5.5 0V10.5A7.5 7.5 0 0 0 13.5 3h-3A7.5 7.5 0 0 0 3 10.5v3a7.5 7.5 0 0 0 7.5 7.5h5",
         pathLength: 100,
       },
       motion: drawOn(700),
@@ -158,10 +160,12 @@ export const AnimatedMegaphoneIcon = /* @__PURE__ */ create(
 export const AnimatedInboxIcon = /* @__PURE__ */ create(
   "AnimatedInboxIcon",
   (): readonly IconPart[] => [
-    { shape: "rect", attrs: { x: 3, y: 4, width: 18, height: 16, rx: 2 }, fill: true },
-    line("M3 13h5l1.5 2.5h5L16 13h5"),
+    { shape: "rect", attrs: { x: 3, y: 3.75, width: 18, height: 16.5, rx: 3.75 }, fill: true },
+    line(
+      "M3 12.25h4.25a1.25 1.25 0 0 1 1.25 1.25v.25A2.25 2.25 0 0 0 10.75 16h2.5a2.25 2.25 0 0 0 2.25-2.25v-.25a1.25 1.25 0 0 1 1.25-1.25H21",
+    ),
     // The sheet.
-    line("M8 8.5h8", {
+    line("M9 8.25h6", {
       duration: 650,
       keyframes: [
         { translate: "0px 0px", opacity: 1, easing: "ease-in" },

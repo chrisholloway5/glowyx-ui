@@ -1,5 +1,3 @@
-"use client";
-
 import { forwardRef } from "react";
 import { drawOn, type IconMotion, type IconPart, nudge, turn } from "../../lib/icon-parts.js";
 import { AnimatedIcon, type AnimatedIconProps } from "./animated-icon.js";
@@ -68,32 +66,34 @@ export const AnimatedEditIcon = /* @__PURE__ */ create("AnimatedEditIcon", () =>
 export const AnimatedTrashIcon = /* @__PURE__ */ create("AnimatedTrashIcon", () => [
   // Round its hinge at the right end, and no further, or the handle leaves the icon's box.
   line(
-    "M4 6.5h16M9 6.5v-1a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5v1",
-    turn(25, 600, [20, 6.5]),
+    "M4.5 7h15M9 7V6a1.75 1.75 0 0 1 1.75-1.75h2.5A1.75 1.75 0 0 1 15 6v1",
+    turn(20, 600, [19.5, 7]),
   ),
   // Open at the top, or it would have a second lid.
-  closed("M5.75 6.5l.9 12.6A2 2 0 0 0 8.65 21h6.7a2 2 0 0 0 2-1.9l.9-12.6"),
-  line("M10 11v5.5M14 11v5.5"),
+  closed("M5.75 7v10.25A3.75 3.75 0 0 0 9.5 21h5a3.75 3.75 0 0 0 3.75-3.75V7"),
+  line("M10 11.5v5M14 11.5v5"),
 ]);
 
 export const AnimatedCopyIcon = /* @__PURE__ */ create(
   "AnimatedCopyIcon",
   (): readonly IconPart[] => [
-    line("M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"),
+    line("M5.5 16.1A3 3 0 0 1 4 13.5V6a3 3 0 0 1 3-3h5.5a3 3 0 0 1 2.6 1.5"),
     {
       shape: "rect",
-      attrs: { x: 8, y: 8, width: 13, height: 13, rx: 2 },
+      attrs: { x: 8.5, y: 7.5, width: 11.5, height: 13.5, rx: 3 },
       fill: true,
       // As far as the back sheet, which it then covers line for line.
-      motion: nudge(-5, -5, 650),
+      motion: nudge(-4.5, -4.5, 650),
     },
   ],
 );
 
 export const AnimatedSaveIcon = /* @__PURE__ */ create("AnimatedSaveIcon", () => [
-  closed("M5 3h10.5L21 8.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"),
-  line("M7.5 21v-7h9v7"),
-  line("M8 3v5h6.5V3", {
+  closed(
+    "M6.75 3h8.88a1.5 1.5 0 0 1 1.06.44l3.87 3.87A1.5 1.5 0 0 1 21 8.37v8.88A3.75 3.75 0 0 1 17.25 21H6.75A3.75 3.75 0 0 1 3 17.25V6.75A3.75 3.75 0 0 1 6.75 3z",
+  ),
+  line("M7.5 21v-5A1.5 1.5 0 0 1 9 14.5h6a1.5 1.5 0 0 1 1.5 1.5v5"),
+  line("M8 3v3.75a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V3", {
     duration: 500,
     keyframes: [
       { translate: "0px 0px", easing: "ease-in" },

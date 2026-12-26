@@ -1,5 +1,3 @@
-"use client";
-
 import { forwardRef } from "react";
 import { drawOn, type IconMotion, type IconPart, nudge, pop, turn } from "../../lib/icon-parts.js";
 import { AnimatedIcon, type AnimatedIconProps } from "./animated-icon.js";
@@ -24,7 +22,7 @@ const line = (d: string, motion?: IconMotion): IconPart => ({
 });
 const closed = (d: string, motion?: IconMotion): IconPart => ({ ...line(d, motion), fill: true });
 
-const tray = "M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4";
+const tray = "M3.5 14.5v2.25a3.75 3.75 0 0 0 3.75 3.75h9.5a3.75 3.75 0 0 0 3.75-3.75V14.5";
 /** Open below, where the arrow goes in or out. */
 const cloud = "M19 14.46a4 4 0 0 0-2.21-7.45 5.5 5.5 0 0 0-10.6.07A4 4 0 0 0 5 14.46";
 
@@ -49,13 +47,13 @@ const wheel = (degrees: number, ms: number): IconMotion => ({
 });
 
 export const AnimatedDownloadIcon = /* @__PURE__ */ create("AnimatedDownloadIcon", () => [
-  line("M12 3v12M7.5 10.5 12 15l4.5-4.5", nudge(0, 2.5, 550)),
+  line("M12 3.5v11.75M7.5 10.75l4.5 4.5 4.5-4.5", nudge(0, 2.5, 550)),
   // It gives when the arrow lands.
   line(tray, { ...nudge(0, 1, 350), delay: 170 }),
 ]);
 
 export const AnimatedUploadIcon = /* @__PURE__ */ create("AnimatedUploadIcon", () => [
-  line("M12 15.5v-12M7.5 8 12 3.5 16.5 8", {
+  line("M12 15.25V3.5M7.5 8 12 3.5 16.5 8", {
     duration: 600,
     easing: "ease-in-out",
     keyframes: [
@@ -94,10 +92,10 @@ export const AnimatedSendIcon = /* @__PURE__ */ create(
     };
     return [
       closed(
-        "M20.7 4.6 14.9 20a1 1 0 0 1-1.85.05L10 14l-6.05-3.05A1 1 0 0 1 4 9.1l15.4-5.8a1 1 0 0 1 1.3 1.3z",
+        "M19.26 3.14a1.25 1.25 0 0 1 1.6 1.6L15.65 19.3a1.5 1.5 0 0 1-2.74.19l-2.69-5.08a1.5 1.5 0 0 0-.63-.63l-5.08-2.69A1.5 1.5 0 0 1 4.7 8.35z",
         fly,
       ),
-      line("M10 14l4-4", fly),
+      line("M10 14l4.25-4.25", fly),
     ];
   },
   true,
@@ -106,9 +104,9 @@ export const AnimatedSendIcon = /* @__PURE__ */ create(
 export const AnimatedShareIcon = /* @__PURE__ */ create(
   "AnimatedShareIcon",
   (): readonly IconPart[] => {
-    const point = (cx: number, cy: number, delay: number): IconPart => ({
+    const point = (cx: number, cy: number, r: number, delay: number): IconPart => ({
       shape: "circle",
-      attrs: { cx, cy, r: 2.75 },
+      attrs: { cx, cy, r },
       fill: true,
       motion: { ...pop(1.2, 350, [cx, cy]), delay },
     });
@@ -118,11 +116,12 @@ export const AnimatedShareIcon = /* @__PURE__ */ create(
       motion: drawOn(250, 200),
     });
     return [
-      point(6, 12, 0),
-      way("M8.42 10.69l7.16-3.88"),
-      way("M8.42 13.31l7.16 3.88"),
-      point(18, 5.5, 420),
-      point(18, 18.5, 420),
+      // What is shared is the large one, and those who get it are small.
+      point(6.25, 12, 3.5, 0),
+      way("M9.36 10.38l7.39-3.84"),
+      way("M9.36 13.62l7.39 3.84"),
+      point(18.75, 5.5, 2.25, 420),
+      point(18.75, 18.5, 2.25, 420),
     ];
   },
   true,
@@ -131,7 +130,9 @@ export const AnimatedShareIcon = /* @__PURE__ */ create(
 export const AnimatedImportIcon = /* @__PURE__ */ create(
   "AnimatedImportIcon",
   () => [
-    line("M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-2"),
+    line(
+      "M8 7.25v-.5A3.75 3.75 0 0 1 11.75 3h5.5A3.75 3.75 0 0 1 21 6.75v10.5A3.75 3.75 0 0 1 17.25 21h-5.5A3.75 3.75 0 0 1 8 17.25v-.5",
+    ),
     line("M3 12h12.5M11.5 8l4 4-4 4", stride(1.5, 2)),
   ],
   true,
@@ -140,14 +141,16 @@ export const AnimatedImportIcon = /* @__PURE__ */ create(
 export const AnimatedExportIcon = /* @__PURE__ */ create(
   "AnimatedExportIcon",
   () => [
-    line("M14 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"),
+    line(
+      "M14 7.25v-.5A3.75 3.75 0 0 0 10.25 3h-3.5A3.75 3.75 0 0 0 3 6.75v10.5A3.75 3.75 0 0 0 6.75 21h3.5A3.75 3.75 0 0 0 14 17.25v-.5",
+    ),
     line("M8 12h12.5M16.5 8l4 4-4 4", stride(1.5, 2)),
   ],
   true,
 );
 
 export const AnimatedRefreshIcon = /* @__PURE__ */ create("AnimatedRefreshIcon", () => [
-  line("M19.24 13.94A7.5 7.5 0 1 1 17.3 6.7l2.2 2.2M19.5 4.3v4.6h-4.6", wheel(360, 900)),
+  line("M17.3 17.3A7.5 7.5 0 1 1 19.5 12M17 9.5l2.5 2.5L22 9.5", wheel(360, 900)),
 ]);
 
 export const AnimatedSyncIcon = /* @__PURE__ */ create("AnimatedSyncIcon", () => [
