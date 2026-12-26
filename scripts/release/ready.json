@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 705,
+    "components": 721,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1093,
+    "variables": 1133,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -253,6 +253,7 @@
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
       "email-button": "Email Button | A button for a mail that can be pressed anywhere on its face, without a picture.",
       "email-lines": "Email Lines | What was bought with picture, number and price, and the sums beneath, in a mail.",
+      "goods-shelf": "Goods Shelf | Goods on boards from edge to edge, each as large beside the others as it is in life.",
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
       "journey-card": "Journey Card | One connection by train, bus or plane, with its times, its changes and its price.",
       "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
@@ -354,7 +355,30 @@
     "sections-pages": {
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
+      "search-results-page": "Site Search Results | Results of a website's search with the words marked, kinds to filter and a way on.",
       "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid."
+    },
+    "sections-shop": {
+      "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
+      "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
+      "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
+      "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
+      "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
+      "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
+    },
+    "sections-dashboards": {
+      "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
+    },
+    "sections-accounts": {
+      "check-inbox": "Check Your Inbox | Says which mail to look for, sends it again and lets people mend a wrong address.",
+      "forgot-password": "Forgot Password | Asks for the address and sends a link, without telling who has an account.",
+      "new-password": "New Password | Sets a new password from the link in the mail, and says what happens to other devices.",
+      "sign-in-card": "Sign-in Card | Address, password, passkey and two providers in one quiet card: what most apps need.",
+      "sign-up-card": "Sign-up Card | Name, address and one password with honest advice: an account in under a minute.",
+      "verify-code": "Verify Code | Six digits from a mail or a text message, filled in by the phone, a paste or by hand."
+    },
+    "sections-work": {
+      "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",
