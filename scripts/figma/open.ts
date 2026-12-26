@@ -74,6 +74,10 @@ export interface View {
   scale?: number;
 }
 
+/** When and where every page is opened, so that what shows the time looks the same in each run. */
+const NOW = "2026-12-24T09:41:00Z";
+const HERE = { timezoneId: "UTC", locale: "en-US" };
+
 /**
  * The page of a piece in the kit's fonts, with nothing moving, and the reader in it. The page is laid out
  * as Figma will show it: its figures aren't all equally wide, for a plugin can't ask for that.
@@ -91,8 +95,10 @@ html body{font-family:Inter;-webkit-font-smoothing:antialiased}
     viewport: { width, height },
     deviceScaleFactor: scale,
     reducedMotion: "reduce",
+    ...HERE,
   });
   page.setDefaultTimeout(60_000);
+  await page.clock.setFixedTime(NOW);
   await page.addInitScript((css) => {
     document.addEventListener("DOMContentLoaded", () => {
       const style = document.createElement("style");
