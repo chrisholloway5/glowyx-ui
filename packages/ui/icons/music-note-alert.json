@@ -1,0 +1,14 @@
+{
+  "id": "music-note-alert",
+  "title": "Music note with alert",
+  "category": "audio",
+  "tags": [
+    "song warning",
+    "song problem",
+    "song error",
+    "check song",
+    "track warning",
+    "track problem"
+  ],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-alert" }]
+}

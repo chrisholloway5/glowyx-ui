@@ -1,0 +1,7 @@
+{
+  "id": "music-note-down",
+  "title": "Music note with arrow down",
+  "category": "audio",
+  "tags": ["download song", "song down", "save song", "lower song", "download track", "track down"],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-arrow-down" }]
+}
