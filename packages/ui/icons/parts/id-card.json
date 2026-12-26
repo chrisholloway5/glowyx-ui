@@ -1,0 +1,16 @@
+{
+  "title": "ID card",
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    { "role": "cut", "circle": [8.25, 9, 1.75], "only": "lines" },
+    { "role": "cut", "path": "M5.25 15.75a3 2.25 0 0 1 6 0", "only": "lines" },
+    { "role": "dot", "circle": [8.25, 9, 2.25], "only": "solid" },
+    {
+      "role": "dot",
+      "path": "M4.75 15.75a3.5 3 0 0 1 7 0 .75.75 0 0 1-.75.75h-5.5a.75.75 0 0 1-.75-.75z",
+      "only": "solid"
+    },
+    { "role": "cut", "line": [14.25, 9.75, 18, 9.75] },
+    { "role": "cut", "line": [14.25, 14.25, 16.5, 14.25] }
+  ]
+}

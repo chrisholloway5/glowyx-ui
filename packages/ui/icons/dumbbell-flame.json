@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-flame",
+  "title": "Dumbbell with flame",
+  "category": "sports",
+  "tags": [
+    "hot workout",
+    "workout heat",
+    "popular workout",
+    "trending workout",
+    "hot gym",
+    "gym heat"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-flame" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-check",
+  "title": "Dumbbell with check",
+  "category": "sports",
+  "tags": [
+    "workout done",
+    "approved workout",
+    "confirmed workout",
+    "workout complete",
+    "gym done",
+    "approved gym"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-x",
+  "title": "Dumbbell with cross",
+  "category": "sports",
+  "tags": [
+    "delete workout",
+    "cancel workout",
+    "workout failed",
+    "close workout",
+    "delete gym",
+    "cancel gym"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-cross" }]
+}

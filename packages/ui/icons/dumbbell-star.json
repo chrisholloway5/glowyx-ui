@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-star",
+  "title": "Dumbbell with star",
+  "category": "sports",
+  "tags": [
+    "favorite workout",
+    "featured workout",
+    "best workout",
+    "rate workout",
+    "favorite gym",
+    "featured gym"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-star" }]
+}
