@@ -640,6 +640,18 @@
       ]
     },
     {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query Builder",
+      "description": "Builds conditions with all, any and nested groups, for segments and rules.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/query-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "question-flow",
       "type": "registry:ui",
       "title": "Question Flow",
@@ -3799,6 +3811,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "A bell with a count that opens the notifications, as a popover, a sheet on phones, or a drawer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-center.tsx",
           "type": "registry:ui"
         }
       ]
@@ -22299,6 +22323,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/qr-encode.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "query-builder-tree",
+      "type": "registry:lib",
+      "title": "Query Builder Tree",
+      "description": "Adds, removes, moves, groups and copies the rules of Query Builder, and gives a rule another field.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/query-builder-tree.ts",
           "type": "registry:lib"
         }
       ]

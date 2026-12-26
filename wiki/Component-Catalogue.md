@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->612 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->614 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (85) ·
+[Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (41) ·
 [Data display](#data-display) (52) ·
 [Media](#media) (31) ·
 [Navigation](#navigation) (42) ·
 [Layout](#layout) (21) ·
 [Overlays](#overlays) (24) ·
-[Feedback](#feedback) (43) ·
+[Feedback](#feedback) (44) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (14) ·
 [Background effects](#background-effects) (8) ·
@@ -94,6 +94,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Password Field](https://glowyx-ui.com/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
 | [Phone Input](https://glowyx-ui.com/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
 | [Preference Matrix](https://glowyx-ui.com/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
+| [Query Builder](https://glowyx-ui.com/docs/components/query-builder/) | Builds conditions with all, any and nested groups, for segments and rules. |
 | [Question Flow](https://glowyx-ui.com/docs/components/question-flow/) | Asks one question at a time and chooses the next by the answer. |
 | [Question Matrix](https://glowyx-ui.com/docs/components/question-matrix/) | Several statements answered on one scale, as a table, and as cards on a phone. |
 | [Radio Group](https://glowyx-ui.com/docs/components/radio-group/) | A set of options where only one can be chosen. |
@@ -392,6 +393,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) | Shows that something is there but needs a sign-in, a plan or a right to be used. |
+| [Notification Center](https://glowyx-ui.com/docs/components/notification-center/) | A bell with a count that opens the notifications, as a popover, a sheet on phones, or a drawer. |
 | [Notification List](https://glowyx-ui.com/docs/components/notification-list/) | Rows of what happened: who, what, when, read or not, and what to do about it. |
 | [Password Strength](https://glowyx-ui.com/docs/components/password-strength/) | Shows how good a new password is and what would make it better. |
 | [Permission Prompt](https://glowyx-ui.com/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |

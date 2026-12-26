@@ -224,6 +224,8 @@ interface Builder {
     make: (query: QueryNode) => QueryNode,
     focus?: (next: QueryNode) => Target | null | undefined,
   ) => void;
+  /** Tells of a menu that opens. */
+  onMenu: (isOpen: boolean) => void;
   /** What a menu gives the focus to as it closes. */
   afterMenu: () => HTMLElement | true;
 }
@@ -296,7 +298,14 @@ export const QueryBuilder = forwardRef<HTMLElement, QueryBuilderProps>(function 
   const { announce, region } = useAnnounce({ delay: 1000 });
   const write = (next: QueryNode) => queryToText(next, fields, { locale, words }) || labels.empty;
 
-  const wanted = useRef<{ target: Target; isNew: boolean } | null>(null);
+  /** Where the focus goes once a change is there. Its owner may take that later, or not at all. */
+  const wanted = useRef<{
+    target: Target;
+    before: QueryNode;
+    /** What had the focus then. Somebody who has gone elsewhere since stays there. */
+    from: Element | null | undefined;
+    isNew: boolean;
+  } | null>(null);
   const find = ({ id, part }: Target): HTMLElement | null => {
     const elements = root.current?.querySelectorAll<HTMLElement>(`[data-query-${part}]`) ?? [];
     const element = [...elements].find((one) => one.getAttribute(`data-query-${part}`) === id);
@@ -305,18 +314,25 @@ export const QueryBuilder = forwardRef<HTMLElement, QueryBuilderProps>(function 
       : (element ?? null);
   };
   useIsomorphicLayoutEffect(() => {
-    if (!wanted.current?.isNew) return;
+    if (!wanted.current?.isNew || wanted.current.before === query) return;
     wanted.current.isNew = false;
-    find(wanted.current.target)?.focus();
+    const now = root.current?.ownerDocument.activeElement;
+    if (now === wanted.current.from || now?.matches("body, [role=menu], [role=menu] *")) {
+      find(wanted.current.target)?.focus();
+    }
+  });
+  const onMenu = useStableCallback((isOpen: boolean) => {
+    if (isOpen) wanted.current = null;
   });
   const afterMenu = useStableCallback(
-    () => (wanted.current && find(wanted.current.target)) ?? true,
+    () => (wanted.current && !wanted.current.isNew && find(wanted.current.target)) || true,
   );
   const update = useStableCallback(((make, focus) => {
     const next = make(query);
     if (next === query) return;
     const target = focus?.(next);
-    wanted.current = target ? { target, isNew: true } : null;
+    const from = root.current?.ownerDocument.activeElement;
+    wanted.current = target ? { target, before: query, from, isNew: true } : null;
     setQuery(next);
     onValueChange?.(next);
     announce(write(next));
@@ -388,7 +404,7 @@ export const QueryBuilder = forwardRef<HTMLElement, QueryBuilderProps>(function 
     <BuilderProvider
       value={{
         ...{ fields, words, labels, locale, look, size, maxDepth, allowNot, sortable, validate },
-        ...{ readOnly, disabled, marked, update, afterMenu },
+        ...{ readOnly, disabled, marked, update, onMenu, afterMenu },
       }}
     >
       <TreeProvider value={{ query, numbers }}>{element}</TreeProvider>
@@ -600,9 +616,9 @@ function Actions({
   item: QueryItem;
   number: number;
   canWrap: boolean;
-  className?: string;
+  className?: string | undefined;
 }) {
-  const { labels, sortable, disabled, update, afterMenu } = useBuilder("QueryRule");
+  const { labels, sortable, disabled, update, onMenu, afterMenu } = useBuilder("QueryRule");
   const { id } = item;
   const isGroup = isQueryGroup(item);
   const stay = (): Target => ({ id, part: "more" });
@@ -625,7 +641,7 @@ function Actions({
       >
         <XIcon aria-hidden="true" />
       </Button>
-      <Menu>
+      <Menu onOpenChange={onMenu}>
         <MenuTrigger
           render={<Button {...button} />}
           data-query-more={id}
@@ -732,21 +748,34 @@ export const QueryRule = memo(
     const passed = useRef(new Map<string, QueryCondition>());
     /** What it last was with a value, while only the operator has changed since. */
     const valued = useRef<QueryCondition | null>(null);
-    const put = (next: QueryCondition) => update((query) => replaceInQuery(query, rule.id, next));
-    const edit = (value: unknown) => {
+    /** The rule as it was left here. In another query the same id can stand for something else. */
+    const left = useRef(rule);
+    const put = (next: QueryCondition) => {
+      left.current = next;
+      update((query) => replaceInQuery(query, rule.id, next));
+    };
+    const forget = () => {
       passed.current.clear();
       valued.current = null;
+    };
+    const check = () => {
+      if (JSON.stringify(left.current) !== JSON.stringify(rule)) forget();
+    };
+    const edit = (value: unknown) => {
+      forget();
       put(withValue(rule, value));
     };
     const pickField = (id: string) => {
       const next = fields.find((one) => one.id === id);
       if (!next) return;
+      check();
       passed.current.set(rule.field, rule);
       valued.current = null;
       put({ ...(passed.current.get(id) ?? queryRuleWithField(rule, next, field)), id: rule.id });
     };
     const pickOperator = (next: string) => {
       if (!field) return;
+      check();
       if (rule.value !== undefined) valued.current = rule;
       put(queryRuleWithOperator(valued.current ?? rule, field, next));
     };

@@ -1190,6 +1190,7 @@ import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import notFoundPageItem from "../content/items/not-found-page.ts";
+import notificationCenterItem from "../content/items/notification-center.ts";
 import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
@@ -1320,6 +1321,8 @@ import qrCodeItem from "../content/items/qr-code.ts";
 import qrCodeRefreshItem from "../content/items/qr-code-refresh.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
+import queryBuilderItem from "../content/items/query-builder.ts";
+import queryBuilderTreeItem from "../content/items/query-builder-tree.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
 import questionListItem from "../content/items/question-list.ts";
@@ -1850,6 +1853,7 @@ export const items = listOf(
   passwordFieldItem,
   phoneInputItem,
   preferenceMatrixItem,
+  queryBuilderItem,
   questionFlowItem,
   questionMatrixItem,
   radioGroupItem,
@@ -2113,6 +2117,7 @@ export const items = listOf(
   loadStateItem,
   loadingOverlayItem,
   lockedContentItem,
+  notificationCenterItem,
   notificationListItem,
   passwordStrengthItem,
   permissionPromptItem,
@@ -3429,6 +3434,7 @@ export const items = listOf(
   pyramidLayersItem,
   qrCodeRefreshItem,
   qrEncodeItem,
+  queryBuilderTreeItem,
   queryConditionsItem,
   questionListTextItem,
   radarChartLayoutItem,

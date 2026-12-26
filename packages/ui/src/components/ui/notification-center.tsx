@@ -202,9 +202,9 @@ export function NotificationCenter({
 
 export interface NotificationCenterTriggerOwnProps {
   /** Default `"ghost"`. */
-  variant?: ButtonProps["variant"];
+  variant?: ButtonProps["variant"] | undefined;
   /** Default `"icon"`. */
-  size?: ButtonProps["size"];
+  size?: ButtonProps["size"] | undefined;
   /** The highest number that is written out: above it stands `99+`. Default 99. */
   max?: number | undefined;
   /** A dot in place of the number, where the number says little. Default `false`. */

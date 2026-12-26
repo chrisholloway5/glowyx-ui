@@ -52,6 +52,17 @@ function Builder(props: Partial<QueryBuilderProps>) {
   return <QueryBuilder aria-label="Rules" locale="en-US" fields={fields} {...props} />;
 }
 
+/** Its owner takes a change only later, when `accept` is called. */
+function Late({ onAsk }: { onAsk: (accept: () => void) => void }) {
+  const [value, setValue] = useState(nested);
+  return (
+    <>
+      <Builder value={value} onValueChange={(next) => onAsk(() => setValue(next))} />
+      <input aria-label="Elsewhere" />
+    </>
+  );
+}
+
 afterEach(() => vi.useRealTimers());
 
 describe("QueryBuilder", () => {
@@ -176,6 +187,29 @@ describe("QueryBuilder", () => {
     await userEvent.click(button("Remove rule 1"));
     expect(last(onValueChange).rules).toHaveLength(2);
     expect(box("Field of rule 4")).toBeVisible();
+    // Nothing has gone, so nobody is sent on. Not later either.
+    expect(button("Remove rule 1")).toHaveFocus();
+  });
+
+  it("leaves people where they have gone while its owner makes up their mind", async () => {
+    let take = () => {};
+    render(<Late onAsk={(accept) => (take = accept)} />);
+    await userEvent.click(button("Remove rule 1"));
+    await userEvent.click(screen.getByRole("textbox", { name: "Elsewhere" }));
+    act(() => take());
+    expect(screen.queryByRole("combobox", { name: "Field of rule 4" })).toBeNull();
+    expect(screen.getByRole("textbox", { name: "Elsewhere" })).toHaveFocus();
+  });
+
+  it("gives the focus back to the button of a menu in which nothing was chosen", async () => {
+    render(<Builder defaultValue={nested} />);
+    await userEvent.click(button("Remove rule 1"));
+    expect(box("Rules of group 2")).toHaveFocus();
+    await userEvent.click(button("More for rule 3"));
+    await screen.findByRole("menu");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await waitFor(() => expect(button("More for rule 3")).toHaveFocus());
   });
 
   it("shows the rules as text while it is read-only", () => {
@@ -271,6 +305,22 @@ describe("A rule of QueryBuilder", () => {
     await userEvent.type(highest, "9");
     await userEvent.tab();
     expect(last(onValueChange).rules[0]).toMatchObject({ operator: "between", value: [7, 9] });
+  });
+
+  it("brings no value back from a query that was there before", async () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(
+      <Builder value={query(more("a", 7))} onValueChange={onValueChange} />,
+    );
+    await userEvent.selectOptions(box("Operator of rule 1"), "is empty");
+    const empty = { id: "a", field: "total", operator: "empty" };
+    rerender(<Builder value={query(empty)} onValueChange={onValueChange} />);
+    // Another saved one, whose first rule happens to have the same id.
+    rerender(<Builder value={query({ ...empty, field: "name" })} onValueChange={onValueChange} />);
+    await userEvent.selectOptions(box("Operator of rule 1"), "contains");
+    expect(last(onValueChange).rules).toEqual([{ id: "a", field: "name", operator: "contains" }]);
+    await userEvent.selectOptions(box("Field of rule 1"), "Total");
+    expect(last(onValueChange).rules[0]).not.toHaveProperty("value");
   });
 
   it("has a control for each kind of value", async () => {
