@@ -106,7 +106,7 @@
   "crypto_random_status": "N/A",
   "crypto_random_justification": "The library makes no keys and no nonces. Its random numbers are for effects, for waiting times and for telling entries on a page apart.",
   "delivery_mitm_status": "Met",
-  "delivery_mitm_justification": "npm delivers the package over HTTPS, with the registry's signature and a record of where it was built. Copied components come from https://glowyx-ui.com/r/, over HTTPS too. https://registry.npmjs.org/-/npm/v1/attestations/glowyx-ui@0.2.1",
+  "delivery_mitm_justification": "npm delivers the package over HTTPS, with the registry's signature and a record of where it was built. Copied components come over HTTPS too, such as https://glowyx-ui.com/r/button.json. https://registry.npmjs.org/-/npm/v1/attestations/glowyx-ui@0.2.1",
   "delivery_unsigned_status": "Met",
   "delivery_unsigned_justification": "Nothing is fetched over http://. npm compares each package with the SHA-512 sum in the lock file. https://github.com/chrisholloway5/glowyx-ui/blob/main/package-lock.json",
   "vulnerabilities_fixed_60_days_status": "Met",

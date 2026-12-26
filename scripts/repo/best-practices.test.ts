@@ -111,7 +111,7 @@ describe("the answers for the OpenSSF Best Practices badge", () => {
   });
 
   it("name pages that the site has", () => {
-    const pages = ["/", "/r/", "/docs/components/", "/docs/hooks/"];
+    const pages = ["/", "/r/button.json", "/docs/components/", "/docs/hooks/"];
     const known = new Set([...pages, ...guideList.map(({ slug }) => guideHref(slug))]);
     const linked = addresses.filter((address) => address.startsWith(`${site}/`));
     expect(linked.length).toBeGreaterThan(0);
