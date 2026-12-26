@@ -1,0 +1,27 @@
+{
+  "id": "router",
+  "title": "Router",
+  "category": "connectivity",
+  "names": ["router", "hotspot"],
+  "shapes": [{ "part": "router" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "user",
+    "clock",
+    "sync",
+    "lock",
+    "down",
+    "cog",
+    "shield",
+    "off",
+    "key",
+    "question",
+    "home",
+    "wifi"
+  ]
+}

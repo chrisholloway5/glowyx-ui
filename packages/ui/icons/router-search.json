@@ -1,0 +1,14 @@
+{
+  "id": "router-search",
+  "title": "Router search",
+  "category": "connectivity",
+  "tags": [
+    "find router",
+    "look for router",
+    "browse router",
+    "router lookup",
+    "find hotspot",
+    "look for hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-search" }]
+}

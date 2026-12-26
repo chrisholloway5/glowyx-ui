@@ -1,0 +1,14 @@
+{
+  "id": "router-key",
+  "title": "Router with key",
+  "category": "connectivity",
+  "tags": [
+    "router access",
+    "router permission",
+    "unlock router",
+    "router credentials",
+    "hotspot access",
+    "hotspot permission"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-key" }]
+}

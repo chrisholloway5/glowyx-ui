@@ -1,0 +1,14 @@
+{
+  "id": "router-off",
+  "title": "Router off",
+  "category": "connectivity",
+  "tags": [
+    "no router",
+    "router disabled",
+    "turn off router",
+    "without router",
+    "no hotspot",
+    "hotspot disabled"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "slash" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "router-user",
+  "title": "Router with person",
+  "category": "connectivity",
+  "tags": [
+    "my router",
+    "assigned router",
+    "router owner",
+    "personal router",
+    "my hotspot",
+    "assigned hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "router-clock",
+  "title": "Router with clock",
+  "category": "connectivity",
+  "tags": [
+    "router history",
+    "recent router",
+    "scheduled router",
+    "router time",
+    "hotspot history",
+    "recent hotspot"
+  ],
+  "shapes": [{ "part": "router" }, { "part": "badge-clock" }]
+}
