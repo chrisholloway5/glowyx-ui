@@ -828,6 +828,12 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
 
   useEffect(() => enter(field.current), [enter]);
 
+  // Android's keyboards name no key for Backspace, and in an empty field nothing at all would tell of it.
+  const filler = typing ? " " : "";
+  useEffect(() => {
+    if (field.current) field.current.value = filler;
+  }, [filler]);
+
   const placeOf = useStableCallback((event: { clientX: number; clientY: number }) => {
     const box = (field.current as HTMLElement).getBoundingClientRect();
     const pixel = (distance: number, length: number, pixels: number) =>
@@ -899,14 +905,16 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
     if (event.key === "Meta") release();
     else send(keyOf("keyup", event));
   };
-  const takeText = (element: HTMLTextAreaElement) => {
-    const text = element.value;
+  const takeText = ({ currentTarget: element }: { currentTarget: HTMLTextAreaElement }) => {
+    const { value } = element;
     // At once: it may be a password.
-    element.value = "";
-    if (text === "\n") {
-      const enter = { key: "Enter", code: "Enter", repeat: false, ...unmodified };
-      send({ type: "keydown", ...enter });
-      send({ type: "keyup", ...enter });
+    element.value = filler;
+    const text = value.startsWith(filler) ? value.slice(filler.length) : value;
+    const key = text === "\n" ? "Enter" : value === filler || text ? null : "Backspace";
+    if (key) {
+      const press = { key, code: key, repeat: false, ...unmodified };
+      send({ type: "keydown", ...press });
+      send({ type: "keyup", ...press });
     } else if (text) send({ type: "text", text });
   };
 
@@ -928,9 +936,9 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
       onKeyUp={onKeyUp}
       onBlur={release}
       onInput={(event) => {
-        if (!(event.nativeEvent as InputEvent).isComposing) takeText(event.currentTarget);
+        if (!(event.nativeEvent as InputEvent).isComposing) takeText(event);
       }}
-      onCompositionEnd={(event) => takeText(event.currentTarget)}
+      onCompositionEnd={takeText}
       onPaste={(event) => {
         event.preventDefault();
         const text = event.clipboardData.getData("text/plain");
@@ -948,7 +956,7 @@ function RemoteScreen({ describedBy, typing }: { describedBy: string; typing: bo
       }}
       onPointerDown={(event) => {
         // A phone's keyboard may still hold the last word, which belongs to the field before.
-        takeText(event.currentTarget);
+        takeText(event);
         onPointer(event);
         // A drag goes on outside of the screen, up to its edge.
         if (event.isPrimary) event.currentTarget.setPointerCapture?.(event.pointerId);

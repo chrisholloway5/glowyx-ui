@@ -167,5 +167,20 @@ test.describe("on a phone", () => {
     await screen.getByRole("button", { name: "Keyboard" }).tap();
     await expect(field).toHaveAttribute("inputmode", "text");
     await expect(field).toBeFocused();
+    // What a phone's keyboard does on Android: it writes and deletes, and names no key.
+    const count = (await sent(page)).length;
+    await page.keyboard.insertText("mira");
+    await page.evaluate(() => {
+      document.execCommand("delete");
+      document.execCommand("delete");
+    });
+    const typed = (await sent(page)).slice(count);
+    expect(typed.map(({ type, key, text }) => `${type} ${key ?? text}`)).toEqual([
+      "text mira",
+      "keydown Backspace",
+      "keyup Backspace",
+      "keydown Backspace",
+      "keyup Backspace",
+    ]);
   });
 });

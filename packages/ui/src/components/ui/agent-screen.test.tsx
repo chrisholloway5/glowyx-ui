@@ -379,6 +379,27 @@ describe("AgentScreen", () => {
     expect(field()).toHaveAttribute("inputmode", "none");
   });
 
+  it("sends the Backspace of a phone's keyboard, which only takes something out of a field", async () => {
+    const sent: AgentScreenInput[] = [];
+    render(<App sent={sent} />);
+    const user = userEvent.setup();
+    const press = (name: string) => user.click(screen.getByRole("button", { name, hidden: true }));
+    await press("Take over");
+    await press("Keyboard");
+    const input = field() as HTMLTextAreaElement;
+    sent.length = 0;
+    // As such a keyboard writes and deletes: what it finds before the caret, and no key.
+    fireEvent.input(input, { target: { value: `${input.value}42` } });
+    for (const _ of [1, 2]) fireEvent.input(input, { target: { value: input.value.slice(0, -1) } });
+    expect(short(sent)).toEqual([
+      "text 42",
+      "keydown Backspace",
+      "keyup Backspace",
+      "keydown Backspace",
+      "keyup Backspace",
+    ]);
+  });
+
   it("shows an earlier action in place of the live screen, without letting anything out", async () => {
     const onValueChange = vi.fn();
     render(<App actions={actions} onValueChange={onValueChange} />);

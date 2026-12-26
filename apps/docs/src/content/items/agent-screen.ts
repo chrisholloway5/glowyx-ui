@@ -171,7 +171,7 @@ export default {
     {
       id: "input",
       title: "What onInput gets",
-      text: "Places are pixels of the remote screen, whatever size it is drawn at: `pointerdown`, `pointermove`, `pointerup` and `wheel`. Keys come as `keydown` and `keyup` with the browser's `key` and `code`. What has no keys comes as `text`: what is pasted, input methods and most phone keyboards. Ctrl+V pastes from the person's own clipboard, not from the one over there. The browser keeps a few shortcuts for itself, such as the one that closes a tab.",
+      text: "Places are pixels of the remote screen, whatever size it is drawn at: `pointerdown`, `pointermove`, `pointerup` and `wheel`. Keys come as `keydown` and `keyup` with the browser's `key` and `code`. What has no keys comes as `text`: what is pasted, input methods and most phone keyboards, whose Enter and Backspace are keys all the same. Ctrl+V pastes from the person's own clipboard, not from the one over there. The browser keeps a few shortcuts for itself, such as the one that closes a tab.",
       code: 'function send(input: AgentScreenInput) {\n  if (input.type === "text") return insertText(input.text);\n  if (input.type === "keydown") return pressKey(input.key, input.code);\n  if (input.type === "pointerdown") return pressAt(input.x, input.y);\n}',
     },
     {
@@ -249,7 +249,7 @@ export default {
   motion:
     "The agent's pointer glides to its next place in 300ms, and a press sends out one ring. With reduced motion it is there at once, and the ring stands still for a moment.",
   size: {
-    limit: 8000,
-    why: "The live picture, the pointer, the keys and presses of a person, the log and the thumbnail are one piece of work.",
+    limit: 8400,
+    why: "The live picture, the pointer, the keys and presses of a person, also from a phone, the log and the thumbnail are one piece of work.",
   },
 } as const satisfies Item;
