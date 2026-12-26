@@ -19,7 +19,16 @@ import {
   useAddressState,
   useScrollSpy,
 } from "glowyx-ui";
-import { createElement, memo, useDeferredValue, useEffect, useId, useMemo, useRef } from "react";
+import {
+  createElement,
+  memo,
+  useDeferredValue,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   type ArchivePiece,
   gaps as ourGaps,
@@ -29,6 +38,8 @@ import {
 } from "./blog-archive-data";
 
 type Labels = typeof ourLabels;
+/** What stands in each piece, by its id. */
+type Words = Readonly<Record<string, string>>;
 
 /**
  * `?find=oil&topic=workshop`: a link leads others to what somebody has found. Back takes a subject away
@@ -42,12 +53,42 @@ const ring =
   "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 const top = "var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))";
 const idOf = (year: string) => `year-${year}`;
+const has = (text: string, word: string) => findText(text, word, { limit: 1 }).length > 0;
+
+/** The words of all pieces from the file at `address`, asked for once somebody wants them. */
+function useWords(address: string | null, isWanted: boolean) {
+  const [answer, setAnswer] = useState<{ words?: Words; failed?: boolean }>({});
+  const [round, setRound] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another round asks once more
+  useEffect(() => {
+    if (!address || !isWanted) return;
+    const stop = new AbortController();
+    fetch(address, { signal: stop.signal })
+      .then(async (reply) => {
+        if (!reply.ok) throw new Error(`${address} answers ${reply.status}`);
+        setAnswer({ words: await reply.json() });
+      })
+      .catch((error) => {
+        if (stop.signal.aborted) return;
+        console.error(error);
+        setAnswer({ failed: true });
+      });
+    return () => stop.abort();
+  }, [address, isWanted, round]);
+  const retry = () => {
+    setAnswer({});
+    setRound(round + 1);
+  };
+  return { ...answer, retry };
+}
 
 interface YearProps {
   year: string;
   pieces: readonly Article[];
   gap: string | undefined;
   query: string;
+  /** For the place in a piece whose title doesn't have all that somebody looks for. */
+  words: Words | undefined;
   /** One of many answers, and not a chapter of its own. */
   brief: boolean;
   far: boolean;
@@ -62,6 +103,7 @@ const Year = memo(function Year({
   pieces,
   gap,
   query,
+  words,
   brief,
   far,
   headingLevel,
@@ -69,6 +111,7 @@ const Year = memo(function Year({
   timeZone,
   labels,
 }: YearProps) {
+  const asked = query.split(/\s+/).filter(Boolean);
   const months = groupArticles(pieces, "month", { locale, timeZone });
   const first = pieces[0];
   const titleId = useId();
@@ -158,6 +201,13 @@ const Year = memo(function Year({
                     {piece.topics[0].name}
                   </span>
                 )}
+                {words && asked.some((word) => !has(piece.title, word)) && (
+                  <p className="col-start-2 max-w-[70ch] text-pretty text-muted-foreground text-sm/6 @2xl:col-end-4">
+                    <SearchHighlight query={query} excerpt={150}>
+                      {words[piece.id] ?? ""}
+                    </SearchHighlight>
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -172,6 +222,7 @@ export interface BlogArchiveListProps {
   pieces: readonly ArchivePiece[] | undefined;
   topics: readonly Topic[] | undefined;
   gaps: Readonly<Record<string, string>> | undefined;
+  inside: string | null;
   /** That of the page's title: the years are one below it, and the months two. */
   headingLevel: number;
   locale: string;
@@ -184,6 +235,7 @@ export function BlogArchiveList({
   pieces = ourPieces,
   topics = ourTopics,
   gaps = ourGaps,
+  inside,
   headingLevel,
   locale,
   timeZone,
@@ -197,6 +249,8 @@ export function BlogArchiveList({
   // Typing doesn't wait for a long list.
   const query = useDeferredValue(find.trim());
   const asked = query !== "" || chosen !== undefined;
+  const [isOpen, setIsOpen] = useState(false);
+  const { words, failed, retry } = useWords(inside, isOpen || query !== "");
 
   const all = useMemo(() => {
     // The rest of an article isn't needed here, and yours needn't have it.
@@ -211,16 +265,16 @@ export function BlogArchiveList({
 
   const years = useMemo(() => {
     if (!asked) return all;
-    const words = query.split(/\s+/).filter(Boolean);
+    const wanted = query.split(/\s+/).filter(Boolean);
     return all.map((year) => ({
       ...year,
       articles: year.articles.filter(
-        ({ title, topics: about }) =>
-          (!chosen || about.some(({ id }) => id === chosen)) &&
-          words.every((word) => findText(title, word).length > 0),
+        ({ id, title, topics: about }) =>
+          (!chosen || about.some((topic) => topic.id === chosen)) &&
+          wanted.every((word) => has(title, word) || has(words?.[id] ?? "", word)),
       ),
     }));
-  }, [all, asked, query, chosen]);
+  }, [all, asked, query, chosen, words]);
 
   const shown = asked ? years.filter(({ articles }) => articles.length > 0) : years;
   const total = shown.reduce((sum, { articles }) => sum + articles.length, 0);
@@ -238,6 +292,11 @@ export function BlogArchiveList({
     if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
   }, [query, chosen]);
 
+  const fieldName = inside ? labels.findInside : labels.find;
+  const none = words ? labels.noneInside : labels.none;
+  const found = total > 0 ? labels.count(total) : query ? none : labels.empty;
+  const isOpening = inside && query && !words && !failed;
+
   if (pieces.length === 0) return <p className="text-muted-foreground">{labels.empty}</p>;
   return (
     <div
@@ -247,11 +306,12 @@ export function BlogArchiveList({
       <div className="flex min-w-0 flex-col gap-5 @5xl:sticky @5xl:top-[calc(var(--top)+1.5rem)] @5xl:col-start-1 @5xl:row-span-2 @5xl:row-start-1 @5xl:max-h-[calc(100dvh-var(--top)-3rem)] @5xl:self-start">
         <SearchField
           ref={field}
-          aria-label={labels.find}
-          placeholder={labels.find}
+          aria-label={fieldName}
+          placeholder={fieldName}
           clearLabel={labels.clearFind}
           value={find}
           onValueChange={(value) => setAddress({ find: value })}
+          onFocus={() => setIsOpen(true)}
           className="noscript:hidden @2xl:max-w-80 @5xl:max-w-none"
         />
         <nav
@@ -326,8 +386,25 @@ export function BlogArchiveList({
 
       <div ref={list} className="min-w-0 scroll-mt-[calc(var(--top)+2rem)] @5xl:col-start-2">
         <p role="status" className="text-muted-foreground text-sm not-empty:pb-4">
-          {asked && (total > 0 ? labels.count(total) : query ? labels.none : labels.empty)}
+          {asked && (isOpening ? labels.opening : found)}
         </p>
+        {failed && query && (
+          <p className="-mt-2 pb-4 text-pretty text-sm">
+            {labels.failed}{" "}
+            <Button
+              variant="link"
+              size="sm"
+              onClick={({ detail }) => {
+                retry();
+                // As below: the button goes with its press.
+                if (detail === 0) field.current?.focus();
+              }}
+              className="h-auto p-0"
+            >
+              {labels.retry}
+            </Button>
+          </p>
+        )}
         {shown.map(({ key, articles }) => (
           <Year
             key={key}
@@ -335,6 +412,7 @@ export function BlogArchiveList({
             pieces={articles}
             gap={gaps[key]}
             query={query}
+            words={query ? words : undefined}
             brief={asked}
             far={total > MANY}
             headingLevel={headingLevel}

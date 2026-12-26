@@ -12,6 +12,8 @@ export const labels = {
   years: "Years",
   /** The name of the field, and what stands in it as long as it is empty. */
   find: "Find in the titles",
+  /** The same once `inside` leads to the words of the pieces. */
+  findInside: "Find in all pieces",
   clearFind: "Clear the words",
   /** The name of the subjects to choose from, and the first of them. */
   topics: "Subjects",
@@ -20,6 +22,11 @@ export const labels = {
   count: (count: number) => (count === 1 ? "1 piece" : `${count} pieces`),
   /** In place of the list. */
   none: "No title has these words. The text of a piece isn't searched here.",
+  noneInside: "No piece has these words.",
+  /** While the words of the pieces are on their way, and when they didn't come. */
+  opening: "Opening the pieces…",
+  failed: "Only the titles were searched: the pieces themselves didn't load.",
+  retry: "Try again",
   /** Before the first piece, and for a subject without one. */
   empty: "Nothing has come out here yet.",
   /** Takes the words and the subject away. */
@@ -28,6 +35,13 @@ export const labels = {
 
 /** The language of the dates. */
 export const locale = "en-GB";
+
+/**
+ * The address of a file with what stands in the pieces, as `{ "two-new-planks": "The steam box is …" }`: all words
+ * of each piece under its id. The search then finds them too, and shows the place. The browser asks for the file as
+ * soon as somebody goes into the field, and never before. `null`: titles alone.
+ */
+export const inside: string | null = null;
 
 /** An article as the other pages have it. Only this much of it is needed here. */
 export type ArchivePiece = Pick<Article, "id" | "href" | "title" | "published" | "topics">;

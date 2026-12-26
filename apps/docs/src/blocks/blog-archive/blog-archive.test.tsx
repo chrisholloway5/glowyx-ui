@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { BlogArchive } from "./blog-archive";
 import * as data from "./blog-archive-data";
@@ -12,13 +12,24 @@ testSectionContract(BlogArchive, {
   optional: { description: null, topics: [], gaps: {} },
   data,
   addresses: years,
-  later: [data.labels.none, data.labels.empty, data.labels.clear],
+  later: [
+    data.labels.none,
+    data.labels.empty,
+    data.labels.clear,
+    data.labels.findInside,
+    data.labels.noneInside,
+    data.labels.opening,
+    data.labels.failed,
+    data.labels.retry,
+  ],
 });
 
 afterEach(() => {
   // What was typed last is still on its way into the address.
   fireEvent.click(document.body);
   cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   window.history.replaceState(null, "", "/");
 });
 const about = [{ id: "boats", name: "Boats", href: "#boats" }];
@@ -114,5 +125,61 @@ describe("BlogArchive", () => {
     expect(document.getElementById("year-2007")?.tagName).toBe("SECTION");
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "11th" } });
     expect(far()).toBe(0);
+  });
+
+  describe("with the words of the pieces", () => {
+    const pieces = [
+      one("2026-04-09", "Two new planks"),
+      one("2026-06-05", "Back in the water"),
+      one("2016-05-15", "Steam"),
+    ];
+    const words = {
+      "Two new planks": `${"Oak is patient. ".repeat(40)}A box of “steam” makes it bend.`,
+      "Back in the water": "She drank for two days, and then she floated.",
+    };
+    const archive = <BlogArchive pieces={pieces} gaps={{}} inside="/words.json" />;
+    const look = (value: string) =>
+      fireEvent.change(screen.getByRole("searchbox"), { target: { value } });
+
+    it("asks for them once somebody goes into the field, and shows the place", async () => {
+      const fetched = vi.fn(async () => Response.json(words));
+      vi.stubGlobal("fetch", fetched);
+      render(archive);
+      expect(fetched).not.toHaveBeenCalled();
+      const field = screen.getByRole("searchbox", { name: data.labels.findInside });
+      fireEvent.focus(field);
+      look("box steam");
+      expect(screen.getByText(data.labels.opening)).toBeTruthy();
+      expect(await screen.findByText("1 piece", { selector: "[role=status]" })).toBeTruthy();
+      expect(fetched).toHaveBeenCalledTimes(1);
+      const [row] = screen.getAllByRole("listitem").filter((item) => item.querySelector("time"));
+      expect(row?.textContent).toContain("A box of “steam” makes it bend.");
+      expect(Array.from(row?.querySelectorAll("mark") ?? [], (mark) => mark.textContent)).toEqual([
+        "box",
+        "steam",
+      ]);
+      // Two are found by one word, of which the second has it in its title and shows nothing more.
+      look("steam");
+      expect(await screen.findByText("2 pieces", { selector: "[role=status]" })).toBeTruthy();
+      expect(
+        screen.getByRole("link", { name: "Steam" }).closest("li")?.querySelector("p"),
+      ).toBeNull();
+      look("zebra");
+      expect(await screen.findByText(data.labels.noneInside)).toBeTruthy();
+    });
+
+    it("looks in the titles when they don't come, says so, and asks again", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const fetched = vi.fn(async () => new Response(null, { status: 503 }));
+      vi.stubGlobal("fetch", fetched);
+      render(archive);
+      look("steam");
+      expect(await screen.findByText(data.labels.failed, { exact: false })).toBeTruthy();
+      expect(screen.getByText("1 piece", { selector: "[role=status]" })).toBeTruthy();
+      fetched.mockImplementation(async () => Response.json(words));
+      fireEvent.click(screen.getByRole("button", { name: data.labels.retry }));
+      expect(await screen.findByText("2 pieces", { selector: "[role=status]" })).toBeTruthy();
+      expect(screen.queryByText(data.labels.failed, { exact: false })).toBeNull();
+    });
   });
 });

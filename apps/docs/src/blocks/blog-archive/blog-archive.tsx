@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from "react";
 import {
   type ArchivePiece,
+  inside as ourInside,
   type labels as ourLabels,
   locale as ourLocale,
   text,
@@ -23,6 +24,8 @@ export interface BlogArchiveProps extends Omit<SectionProps, "title" | "children
   topics?: readonly Topic[];
   /** What to say of a year without a piece, by its number. */
   gaps?: Readonly<Record<string, string>>;
+  /** The address of a file with the words of every piece by its id, for a search that looks inside them too. */
+  inside?: string | null;
   locale?: string;
   /** Where the paper is, for dates that have a time: "Europe/London". */
   timeZone?: string;
@@ -37,6 +40,7 @@ export function BlogArchive({
   pieces,
   topics,
   gaps,
+  inside = ourInside,
   locale = ourLocale,
   timeZone,
   labels,
@@ -52,6 +56,7 @@ export function BlogArchive({
         pieces={pieces}
         topics={topics}
         gaps={gaps}
+        inside={inside}
         headingLevel={headingLevel}
         locale={locale}
         timeZone={timeZone}

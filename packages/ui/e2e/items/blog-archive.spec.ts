@@ -40,6 +40,37 @@ test("brings back after a reload what somebody had found", async ({ page }) => {
   await expect(page.locator("time")).toHaveCount(129);
 });
 
+test("finds words inside the pieces, and shows the place", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await openPiece(page, show, { props: { inside: "/words.json" } });
+  let asked = 0;
+  await page.route("**/words.json", (route) => {
+    asked++;
+    return asked === 1
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({
+          json: { "two-new-planks": `${"Oak is patient. ".repeat(60)}In “steam” it bends.` },
+        });
+  });
+  const field = page.getByRole("searchbox", { name: "Find in all pieces" });
+  await field.scrollIntoViewIfNeeded();
+  expect(asked).toBe(0);
+  await field.fill("steam patient");
+  await expect(page.getByText("Only the titles were searched")).toBeVisible();
+  await page.getByRole("button", { name: "Try again" }).press("Enter");
+  await expect(field).toBeFocused();
+  await expect(page.getByText("1 piece", { exact: true }).first()).toBeVisible();
+  const row = page.getByRole("listitem").filter({ hasText: "Two new planks" });
+  await expect(row.locator("mark").first()).toHaveText("patient");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  // The place belongs to the row, which is all one link.
+  const place = await row.locator("p").boundingBox();
+  await page.mouse.click((place?.x ?? 0) + 20, (place?.y ?? 0) + 10);
+  await expect(page).toHaveURL(/#two-new-planks$/);
+});
+
 test("shows the first answer to somebody who asks from far down", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openPiece(page, show);
