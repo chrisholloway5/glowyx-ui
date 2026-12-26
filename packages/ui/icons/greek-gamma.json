@@ -1,0 +1,10 @@
+{
+  "id": "greek-gamma",
+  "title": "Gamma, a Greek letter",
+  "category": "math",
+  "tags": ["gamma", "rays", "angle", "brightness"],
+  "shapes": [
+    { "role": "line", "path": "M4.5 3.75c3.25 0 4.5 1.25 5.5 4.5l2 6.75 6.75-11.25" },
+    { "role": "line", "path": "M12 15c-1.75 2-2 5.25 0 5.25s1.75-3.25 0-5.25" }
+  ]
+}
