@@ -1,0 +1,255 @@
+// @vitest-environment jsdom
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { CheckoutValues } from "glowyx-ui";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
+import { CheckoutSteps, type CheckoutStepsProps } from "./checkout-steps";
+import { addressIn, choiceIn, settledBy, sumsOf, waysTo } from "./checkout-steps-answers";
+import * as data from "./checkout-steps-data";
+
+afterEach(cleanup);
+let page = 0;
+beforeEach(() => {
+  sessionStorage.clear();
+  page += 1;
+  history.replaceState(null, "", `/checkout-${page}`);
+});
+
+const { labels, ways, items } = data;
+const ida: CheckoutValues = {
+  email: "ida@example.com",
+  "delivery.name": "Ida Berg",
+  "delivery.line1": "Lindengasse 3",
+  "delivery.postalCode": "1070",
+  "delivery.city": "Vienna",
+  "delivery.country": "AT",
+};
+
+testSectionContract(CheckoutSteps, {
+  looks: [{ known: { ...ida, shipping: "noon" } }],
+  optional: { help: null, terms: null, taxRate: null },
+  data,
+  level: 1,
+  later: [
+    // The ways of the other countries.
+    ...textsIn(ways.slice(1)),
+    // The shops come with the choice to collect it.
+    ...textsIn(ways.map(({ places }) => places)),
+    data.timeZone,
+  ],
+});
+
+const at = (country: string) => waysTo(ways, country);
+
+describe("the answers", () => {
+  it("has the ways of a country, or those for all the others", () => {
+    expect(at("AT").places).toHaveLength(2);
+    expect(at("DE").options.map(({ value }) => value)).toEqual(["standard", "express"]);
+    expect(at("NL")).toBe(ways.at(-1));
+    expect(waysTo([{ countries: ["AT"], options: [] }], "NL").options).toEqual([]);
+  });
+
+  it("begins at the first thing that isn't known", () => {
+    const by = (values: CheckoutValues) => {
+      const address = addressIn(values);
+      const choice = choiceIn(values, at(address.country));
+      return Object.keys(settledBy({ values, address, choice, method: null }));
+    };
+    expect(by({ "delivery.country": "AT" })).toEqual([]);
+    expect(by(ida)).toEqual(["contact"]);
+    expect(by({ ...ida, shipping: "noon" })).toEqual(["contact", "delivery"]);
+    // There is no such way to Germany.
+    expect(by({ ...ida, shipping: "noon", "delivery.country": "DE" })).toEqual(["contact"]);
+    expect(by({ ...ida, way: "pickup", pickup: "hafen" })).toEqual(["contact", "delivery"]);
+    expect(by({ ...ida, way: "pickup" })).toEqual(["contact"]);
+  });
+
+  it("says every choice of the sample, also a size that has no other name than itself", () => {
+    expect(items.map(({ options }) => options?.Size)).toEqual(["M", "41"]);
+    expect(items.flatMap(({ options }) => Object.values(options ?? {}))).not.toContain("");
+  });
+
+  it("adds up exactly, and knows no delivery before it is chosen", () => {
+    const things = [
+      { id: "a", name: "A", quantity: 3, price: "0.10" },
+      { id: "b", name: "B", quantity: 1, price: "0.20" },
+    ];
+    expect(sumsOf(things, {}, "EUR")).toEqual({ goods: "0.50", delivery: null, total: "0.50" });
+    const [, noon] = at("AT").options;
+    expect(sumsOf(things, { option: noon }, "EUR").total).toBe("13.00");
+    const place = at("AT").places?.[0];
+    expect(sumsOf(things, { place }, "EUR")).toMatchObject({ delivery: "0.00", total: "0.50" });
+  });
+
+  it("takes the address that is usual until another one is chosen", () => {
+    const saved = [
+      { id: "home", usual: true, address: { line1: "Lindengasse 3", country: "AT" } },
+      { id: "work", address: { line1: "Hafen 1", country: "DE" } },
+    ];
+    expect(addressIn({}, saved).line1).toBe("Lindengasse 3");
+    expect(addressIn({ "delivery.saved": "work" }, saved).country).toBe("DE");
+    const own = { "delivery.saved": "another", "delivery.line1": "Quay 2" };
+    expect(addressIn(own, saved).line1).toBe("Quay 2");
+  });
+});
+
+const step = (name: string) => screen.getByRole("region", { name: new RegExp(`^\\d, ${name}`) });
+const goOn = (name: string) =>
+  within(step(name)).getByRole("button", { name: labels.next }) as HTMLButtonElement;
+const isOpen = (name: string) => step(name).getAttribute("aria-current") === "step";
+
+function show(props: Partial<CheckoutStepsProps> = {}) {
+  const user = userEvent.setup();
+  render(<CheckoutSteps {...props} />);
+  return user;
+}
+
+describe("the steps", () => {
+  it("say at the fields what is missing, with a button that is never out of use", async () => {
+    const user = show();
+    expect(goOn(labels.contact).disabled).toBe(false);
+    await user.click(goOn(labels.contact));
+    expect(await screen.findByText(labels.fields.emailMissing)).toBeDefined();
+    expect(isOpen(labels.contact)).toBe(true);
+  });
+
+  it("fold to what was entered, and the focus goes to the next heading", async () => {
+    const user = show({ known: ida });
+    // Who is known begins at the delivery.
+    expect(isOpen(labels.delivery)).toBe(true);
+    expect(step(labels.contact).textContent).toContain("ida@example.com");
+    expect(step(labels.contact).textContent).toContain("Lindengasse 3");
+    await user.click(within(step(labels.delivery)).getByRole("radio", { name: /Before noon/ }));
+    expect(screen.getAllByText("€251.50").length).toBeGreaterThan(0);
+    await user.click(goOn(labels.delivery));
+    await waitFor(() => expect(isOpen(labels.payment)).toBe(true));
+    expect(document.activeElement?.textContent).toContain(labels.payment);
+    expect(step(labels.delivery).textContent).toContain("Before noon");
+    expect(location.search).toBe("?step=payment");
+  });
+
+  it("ask for a way to pay before they go on", async () => {
+    const user = show({ known: { ...ida, shipping: "noon" } });
+    expect(isOpen(labels.payment)).toBe(true);
+    await user.click(goOn(labels.payment));
+    expect(await screen.findByText(labels.methodMissing)).toBeDefined();
+    await user.click(screen.getByRole("radio", { name: /^Invoice/ }));
+    await user.click(goOn(labels.payment));
+    await waitFor(() => expect(isOpen(labels.check)).toBe(true));
+    // Once at its own step, and once more in short.
+    const check = step(labels.check).textContent;
+    for (const word of ["Lindengasse 3", "Invoice", "14 January"]) expect(check).toContain(word);
+  });
+
+  it("ask for the delivery again when the country is another, and say why", async () => {
+    const user = show({
+      known: { ...ida, shipping: "noon" },
+      saved: [
+        { id: "home", label: "Home", usual: true, address: { ...addressIn(ida) } },
+        {
+          id: "work",
+          label: "Work",
+          address: {
+            name: "Ida",
+            line1: "Hafen 1",
+            city: "Kiel",
+            postalCode: "24103",
+            country: "DE",
+          },
+        },
+      ],
+    });
+    await user.click(within(step(labels.contact)).getByRole("button", { name: /^Change/ }));
+    await user.click(screen.getByRole("radio", { name: /Work/ }));
+    // At once, and not only when they get there.
+    expect(step(labels.delivery).textContent).toContain(labels.steps.error);
+    expect(screen.queryByText("€251.50")).toBeNull();
+    await user.click(goOn(labels.contact));
+    await waitFor(() => expect(isOpen(labels.delivery)).toBe(true));
+    expect(step(labels.delivery).textContent).toContain(labels.reopened("Germany"));
+    await user.click(within(step(labels.delivery)).getByRole("radio", { name: /Express/ }));
+    await user.click(goOn(labels.delivery));
+    await waitFor(() => expect(isOpen(labels.payment)).toBe(true));
+    expect(screen.queryByText(labels.reopened("Germany"))).toBeNull();
+  });
+
+  it("go back with the browser, and keep what was chosen", async () => {
+    const user = show({ known: ida });
+    await user.click(within(step(labels.delivery)).getByRole("radio", { name: /Before noon/ }));
+    await user.click(goOn(labels.delivery));
+    await waitFor(() => expect(isOpen(labels.payment)).toBe(true));
+    await waitFor(() => expect(location.search).toBe("?step=payment"));
+    act(() => history.back());
+    await waitFor(() => expect(location.search).toBe("?step=delivery"));
+    await waitFor(() => expect(isOpen(labels.delivery)).toBe(true));
+    const noon = within(step(labels.delivery)).getByRole("radio", { name: /Before noon/ });
+    expect(noon.getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("don't follow an address that leads further than the answers", () => {
+    history.replaceState(null, "", `/checkout-${page}?step=check`);
+    show({ known: ida });
+    expect(isOpen(labels.delivery)).toBe(true);
+  });
+
+  it("stay open with the reason when the server objects", async () => {
+    const error = "We can't find this street.";
+    const onStep = vi.fn(async () => ({ error }));
+    const user = show({ known: ida, onStep });
+    await user.click(within(step(labels.contact)).getByRole("button", { name: /^Change/ }));
+    await user.click(goOn(labels.contact));
+    expect(await screen.findByText(error)).toBeDefined();
+    expect(isOpen(labels.contact)).toBe(true);
+    expect(onStep).toHaveBeenCalledWith("contact", expect.objectContaining({ email: ida.email }));
+  });
+});
+
+describe("the order", () => {
+  const ready = { ...ida, shipping: "noon" };
+  const toTheEnd = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(screen.getByRole("radio", { name: /^Invoice/ }));
+    await user.click(goOn(labels.payment));
+    await waitFor(() => expect(isOpen(labels.check)).toBe(true));
+    return screen.getByRole("button", { name: /^Place order/ });
+  };
+
+  it("has the sum of the button, and nothing of the payment but its kind", async () => {
+    const onPlaceOrder = vi.fn(async () => ({ number: "77" }));
+    const user = show({ known: ready, onPlaceOrder });
+    const place = await toTheEnd(user);
+    expect(place.textContent).toContain("€251.50");
+    await user.click(place);
+    const thanks = await screen.findByRole("heading", { name: labels.placed });
+    expect(document.activeElement).toBe(thanks);
+    expect(screen.getByText(/Its number is 77/).textContent).toContain("ida@example.com");
+    expect(onPlaceOrder).toHaveBeenCalledWith({
+      id: expect.any(String),
+      amount: "251.50",
+      values: expect.objectContaining({ email: "ida@example.com", shipping: "noon" }),
+      method: "invoice",
+    });
+    // What was typed is forgotten, and it never held anything of the payment.
+    expect(JSON.stringify({ ...sessionStorage })).not.toMatch(/ida@|invoice|card/);
+  });
+
+  it("leads back to the payment when that is refused", async () => {
+    const error = "Your bank said no.";
+    const user = show({
+      known: ready,
+      onPlaceOrder: async () => ({ error, notCharged: true }),
+    });
+    await user.click(await toTheEnd(user));
+    expect((await screen.findAllByText(new RegExp(error))).length).toBeGreaterThan(0);
+    expect(step(labels.payment).textContent).toContain(labels.steps.error);
+    expect(step(labels.contact).textContent).toContain("ida@example.com");
+    await user.click(within(step(labels.payment)).getByRole("button", { name: /^Change/ }));
+    await waitFor(() => expect(isOpen(labels.payment)).toBe(true));
+  });
+
+  it("counts the pieces of the cart, whatever is in it", () => {
+    show({ items: items.map((item) => ({ ...item, quantity: 2 })), taxRate: null });
+    expect(screen.getAllByText("4 things").length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toContain("tax");
+  });
+});
