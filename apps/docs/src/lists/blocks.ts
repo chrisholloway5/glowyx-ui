@@ -118,6 +118,10 @@ export const blocks = {
     import("../blocks/hero-statement/hero-statement.tsx").then((file) => ({
       default: file.HeroStatement,
     })),
+  "invite-accept": () =>
+    import("../blocks/invite-accept/invite-accept.tsx").then((file) => ({
+      default: file.InviteAccept,
+    })),
   "legal-page": () =>
     import("../blocks/legal-page/legal-page.tsx").then((file) => ({ default: file.LegalPage })),
   "logos-marquee": () =>
@@ -212,6 +216,10 @@ export const blocks = {
     import("../blocks/sign-up-card/sign-up-card.tsx").then((file) => ({
       default: file.SignUpCard,
     })),
+  "site-footer-app": () =>
+    import("../blocks/site-footer-app/site-footer-app.tsx").then((file) => ({
+      default: file.SiteFooterApp,
+    })),
   "site-footer-columns": () =>
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,
@@ -289,6 +297,14 @@ export const blocks = {
   "testimonials-grid": () =>
     import("../blocks/testimonials-grid/testimonials-grid.tsx").then((file) => ({
       default: file.TestimonialsGrid,
+    })),
+  "two-step-challenge": () =>
+    import("../blocks/two-step-challenge/two-step-challenge.tsx").then((file) => ({
+      default: file.TwoStepChallenge,
+    })),
+  "two-step-setup": () =>
+    import("../blocks/two-step-setup/two-step-setup.tsx").then((file) => ({
+      default: file.TwoStepSetup,
     })),
   "verify-code": () =>
     import("../blocks/verify-code/verify-code.tsx").then((file) => ({ default: file.VerifyCode })),

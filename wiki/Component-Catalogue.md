@@ -26,8 +26,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (65) ·
-[App sections](#app-sections) (9) ·
+[Website sections](#website-sections) (66) ·
+[App sections](#app-sections) (12) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -809,6 +809,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Portfolio Hero](https://glowyx-ui.com/docs/blocks/hero-portfolio/) | Somebody's own page: who, what, free from when, and the newest work in a row. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
 | [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
+| [Product Footer](https://glowyx-ui.com/docs/blocks/site-footer-app/) | A slim row under a web app: how the service is, what version is running, help, and light or dark. |
 | [Publication Footer](https://glowyx-ui.com/docs/blocks/site-footer-publication/) | The newest pieces first, then the letter, the subjects and who answers for it all. |
 | [Publication Header](https://glowyx-ui.com/docs/blocks/site-header-publication/) | The name large at first, then the sections, and a slim bar once the name has gone. |
 | [Questions in One Column](https://glowyx-ui.com/docs/blocks/questions-accordion/) | Six to ten common questions in a centred column, each opening to its answer. |
@@ -832,6 +833,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Accept an Invitation](https://glowyx-ui.com/docs/blocks/invite-accept/) | Says who invites whom into what, with a way for the wrong account and a dead link. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
@@ -840,6 +842,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Sidebar Shell](https://glowyx-ui.com/docs/blocks/shell-sidebar/) | An app's frame with a sidebar: workspace, grouped pages, search, account and content. |
 | [Sign-in Card](https://glowyx-ui.com/docs/blocks/sign-in-card/) | Address, password, passkey and two providers in one quiet card: what most apps need. |
 | [Sign-up Card](https://glowyx-ui.com/docs/blocks/sign-up-card/) | Name, address and one password with honest advice: an account in under a minute. |
+| [Two-step Challenge](https://glowyx-ui.com/docs/blocks/two-step-challenge/) | Asks for the second step after a password, with every other way when that one is lost. |
+| [Two-step Setup](https://glowyx-ui.com/docs/blocks/two-step-setup/) | Switches on the second step: an app, a passkey or messages, one try, and codes to save. |
 | [Verify Code](https://glowyx-ui.com/docs/blocks/verify-code/) | Six digits from a mail or a text message, filled in by the phone, a paste or by hand. |
 
 ## Shop sections

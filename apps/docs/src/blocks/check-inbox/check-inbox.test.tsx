@@ -54,7 +54,7 @@ describe("sending again", () => {
     await act(async () => again().click());
     expect(onResend.mock.calls[0]?.[0]).toBe("ada@example.org");
     expect(screen.getByText(labels.resend.sent)).toBeInTheDocument();
-    expect(again()).toHaveAccessibleDescription(labels.resend.wait(60));
+    expect(again()).toHaveAccessibleDescription(labels.resend.wait("60 seconds"));
   });
 
   it("goes on with the wait after a reload, and keeps no address", async () => {

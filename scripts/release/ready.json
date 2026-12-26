@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 739,
+    "components": 743,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -309,6 +309,7 @@
       "site-header-one-page": "One-page Header | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
+      "site-footer-app": "Product Footer | A slim row under a web app: how the service is, what version is running, help, and light or dark.",
       "site-footer-publication": "Publication Footer | The newest pieces first, then the letter, the subjects and who answers for it all.",
       "site-header-publication": "Publication Header | The name large at first, then the sections, and a slim bar once the name has gone.",
       "site-footer-simple": "Simple Footer | One line: whose site it is, the few links the law wants, and where else to look.",
@@ -388,12 +389,17 @@
       "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
     },
     "sections-accounts": {
+      "invite-accept": "Accept an Invitation | Says who invites whom into what, with a way for the wrong account and a dead link.",
       "check-inbox": "Check Your Inbox | Says which mail to look for, sends it again and lets people mend a wrong address.",
       "forgot-password": "Forgot Password | Asks for the address and sends a link, without telling who has an account.",
       "new-password": "New Password | Sets a new password from the link in the mail, and says what happens to other devices.",
       "sign-in-card": "Sign-in Card | Address, password, passkey and two providers in one quiet card: what most apps need.",
       "sign-up-card": "Sign-up Card | Name, address and one password with honest advice: an account in under a minute.",
+      "two-step-challenge": "Two-step Challenge | Asks for the second step after a password, with every other way when that one is lost.",
       "verify-code": "Verify Code | Six digits from a mail or a text message, filled in by the phone, a paste or by hand."
+    },
+    "sections-settings": {
+      "two-step-setup": "Two-step Setup | Switches on the second step: an app, a passkey or messages, one try, and codes to save."
     },
     "sections-work": {
       "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."

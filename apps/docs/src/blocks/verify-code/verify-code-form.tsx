@@ -254,6 +254,7 @@ export function VerifyCodeForm({
         <p className="hidden text-muted-foreground text-sm noscript:block">{labels.noScript}</p>
         <div className="flex flex-col gap-3 noscript:hidden">
           <AuthResend
+            locale={locale}
             id={resendId}
             waits={waits}
             // Once it is the only way on, it is the button that stands out.
@@ -264,6 +265,7 @@ export function VerifyCodeForm({
           />
           {onCall && (
             <AuthResend
+              locale={locale}
               id={resendId && `${resendId}-call`}
               waits={waits}
               startWaiting={false}

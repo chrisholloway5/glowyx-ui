@@ -3,30 +3,43 @@
 import { type ForwardedRef, forwardRef, useId } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type UseResendOptions, useResend } from "../../hooks/use-resend.js";
+import { formatDuration } from "../../lib/duration-format.js";
 import { Button, type ButtonOwnProps } from "./button.js";
 
 export interface AuthResendLabels {
   /** The button. Default `"Send again"`. */
   again: string;
-  /** Beside it while it is too early, to look at. Default `"in 0:24"`. */
-  left: (seconds: number) => string;
-  /** The same for a screen reader, as a sentence. Default `"You can send it again in 24 seconds."` */
-  wait: (seconds: number) => string;
+  /** Beside it while it is too early, to look at. `time` is a clock. Default `"in 0:24"`. */
+  left: (time: string, seconds: number) => string;
+  /**
+   * The same for a screen reader, as a sentence. `time` is in words, such as "24 seconds", and from two
+   * minutes on in minutes, hours and days. Default `"You can send it again in 24 seconds."`
+   */
+  wait: (time: string, seconds: number) => string;
   /** Said once it has gone. Default `"Sent again. Only the newest one works."` */
   sent: string;
 }
 
 const words: AuthResendLabels = {
   again: "Send again",
-  left: (seconds) => `in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
-  wait: (seconds) =>
-    `You can send it again in ${seconds === 1 ? "1 second" : `${seconds} seconds`}.`,
+  left: (time) => `in ${time}`,
+  wait: (time) => `You can send it again in ${time}.`,
   sent: "Sent again. Only the newest one works.",
 };
+
+/** Nobody counts along with "3 minutes 20 seconds" for the ear, and what is rounded up is never too short. */
+const inWords = (seconds: number, locale: string) =>
+  formatDuration(seconds, {
+    units: seconds < 120 ? ["second"] : ["day", "hour", "minute"],
+    round: "up",
+    locale,
+  });
 
 export interface AuthResendOwnProps extends UseResendOptions {
   /** How much the button stands out. Default `"outline"`. */
   variant?: ButtonOwnProps["variant"] | undefined;
+  /** The language in which the length of the wait is written. Default `"en"`, as the words are. */
+  locale?: string | undefined;
   /** The words, for another language. */
   labels?: Partial<AuthResendLabels> | undefined;
 }
@@ -48,6 +61,7 @@ export const AuthResend = forwardRef<HTMLElement, AuthResendProps>(function Auth
     onError,
     offlineMessage,
     variant = "outline",
+    locale = "en",
     labels,
     ...props
   },
@@ -92,10 +106,10 @@ export const AuthResend = forwardRef<HTMLElement, AuthResendProps>(function Auth
                   data-slot="auth-resend-left"
                   className="text-muted-foreground tabular-nums"
                 >
-                  {say.left(seconds)}
+                  {say.left(formatDuration(seconds, { style: "clock" }), seconds)}
                 </span>
                 <span id={waitId} data-slot="auth-resend-wait" className="sr-only">
-                  {say.wait(seconds)}
+                  {say.wait(inWords(seconds, locale), seconds)}
                 </span>
               </>
             )}

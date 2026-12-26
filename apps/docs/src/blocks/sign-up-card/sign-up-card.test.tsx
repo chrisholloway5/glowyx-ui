@@ -24,7 +24,8 @@ testSectionContract(SignUpCard, {
   ],
   optional: { description: null, signIn: null, legal: null, news: null, providers: [] },
   data,
-  later: [...Object.values(data.strength.advice), ...data.strength.levels],
+  // The bars have no name for anybody before something is typed.
+  later: [data.strength.name, ...Object.values(data.strength.advice), ...data.strength.levels],
 });
 
 const name = () => screen.getByRole<HTMLInputElement>("textbox", { name: labels.name });

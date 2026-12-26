@@ -149,6 +149,7 @@ export function ForgotPasswordForm({
         <div className="flex flex-col items-start gap-3 noscript:hidden">
           {email && (
             <AuthResend
+              locale={locale}
               waits={waits}
               offlineMessage={labels.resend.offline}
               send={async (signal) => {

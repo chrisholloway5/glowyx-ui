@@ -123,7 +123,7 @@ describe("a server that has had enough", () => {
     await act(async () => button.click());
     expect(onRequest.mock.calls[0]?.[0]).toEqual({ email: "ada@example.com" });
     expect(screen.getByText(resend.tooMany)).toBeInTheDocument();
-    expect(button).toHaveAccessibleDescription(resend.wait(240));
+    expect(button).toHaveAccessibleDescription(resend.wait("4 minutes"));
   });
 });
 

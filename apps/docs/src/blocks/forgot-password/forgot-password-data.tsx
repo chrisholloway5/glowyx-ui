@@ -86,11 +86,9 @@ export const labels = {
   resend: {
     again: "Send again",
     /** Beside it while it is too early, to look at. */
-    left: (seconds: number) =>
-      `in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
+    left: (time: string) => `in ${time}`,
     /** The same for a screen reader. */
-    wait: (seconds: number) =>
-      `You can send it again in ${seconds === 1 ? "1 second" : `${seconds} seconds`}.`,
+    wait: (time: string) => `You can send it again in ${time}.`,
     sent: "Sent again. Only the newest link works.",
     /** When your server wants a longer pause and gives no reason. */
     tooMany: "That was one mail too many. Look for the ones that are there.",

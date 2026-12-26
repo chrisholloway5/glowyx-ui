@@ -48,11 +48,9 @@ export const labels = {
   resend: {
     again: "Send a new code",
     /** Beside it while it is too early, to look at. */
-    left: (seconds: number) =>
-      `in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
+    left: (time: string) => `in ${time}`,
     /** The same for a screen reader. */
-    wait: (seconds: number) =>
-      `You can have a new one in ${seconds === 1 ? "1 second" : `${seconds} seconds`}.`,
+    wait: (time: string) => `You can have a new one in ${time}.`,
     sent: "A new code is on its way. The old one no longer works.",
     /** When your server wants a longer pause and gives no reason. */
     tooMany: "That was one code too many. Take the newest one that you have.",
