@@ -1,0 +1,14 @@
+{
+  "id": "battery-medical",
+  "title": "Battery with medical cross",
+  "category": "hardware",
+  "tags": [
+    "medical battery",
+    "health battery",
+    "battery for patients",
+    "emergency battery",
+    "medical charge",
+    "health charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-medical" }]
+}
