@@ -1,0 +1,14 @@
+{
+  "id": "star-trend",
+  "title": "Star with line going up",
+  "category": "favorites",
+  "tags": [
+    "favorite growth",
+    "rising favorite",
+    "favorite trend",
+    "favorite performance",
+    "rating growth",
+    "rising rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-trend" }]
+}

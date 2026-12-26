@@ -1,0 +1,14 @@
+{
+  "id": "star-code",
+  "title": "Star with angle brackets",
+  "category": "favorites",
+  "tags": [
+    "favorite code",
+    "favorite source",
+    "embed favorite",
+    "developer favorite",
+    "rating code",
+    "rating source"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-code" }]
+}

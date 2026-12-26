@@ -1,0 +1,14 @@
+{
+  "id": "star-ban",
+  "title": "Star with stop sign",
+  "category": "favorites",
+  "tags": [
+    "blocked favorite",
+    "no favorite",
+    "forbidden favorite",
+    "not allowed favorite",
+    "blocked rating",
+    "no rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-ban" }]
+}

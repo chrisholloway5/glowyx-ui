@@ -1,0 +1,14 @@
+{
+  "id": "star-x",
+  "title": "Star with cross",
+  "category": "favorites",
+  "tags": [
+    "delete favorite",
+    "cancel favorite",
+    "favorite failed",
+    "close favorite",
+    "delete rating",
+    "cancel rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "star-alert",
+  "title": "Star with alert",
+  "category": "favorites",
+  "tags": [
+    "favorite warning",
+    "favorite problem",
+    "favorite error",
+    "check favorite",
+    "rating warning",
+    "rating problem"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-alert" }]
+}

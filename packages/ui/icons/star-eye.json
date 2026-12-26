@@ -1,0 +1,14 @@
+{
+  "id": "star-eye",
+  "title": "Star with eye",
+  "category": "favorites",
+  "tags": [
+    "view favorite",
+    "preview favorite",
+    "watch favorite",
+    "visible favorite",
+    "view rating",
+    "preview rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-eye" }]
+}

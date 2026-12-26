@@ -1,0 +1,14 @@
+{
+  "id": "star-down",
+  "title": "Star with arrow down",
+  "category": "favorites",
+  "tags": [
+    "download favorite",
+    "favorite down",
+    "save favorite",
+    "lower favorite",
+    "download rating",
+    "rating down"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-arrow-down" }]
+}
