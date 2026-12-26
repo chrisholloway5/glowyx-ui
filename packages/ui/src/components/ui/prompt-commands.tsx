@@ -729,7 +729,7 @@ export const PromptCommandsItem = forwardRef<HTMLElement, PromptCommandsItemProp
             <span data-slot="prompt-commands-item-text" className="flex min-w-0 flex-1 flex-col">
               <span
                 data-slot="prompt-commands-item-name"
-                className="font-medium **:data-[slot=match-text-mark]:bg-transparent **:data-[slot=match-text-mark]:text-primary"
+                className="font-medium **:data-[slot=match-text-mark]:bg-transparent not-forced-colors:**:data-[slot=match-text-mark]:text-primary"
               >
                 <MatchText text={label} ranges={ranges} />
               </span>
