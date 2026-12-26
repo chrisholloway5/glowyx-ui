@@ -134,6 +134,12 @@ test("is as wide as it can be in a row", async ({ page }) => {
   expect(width).toBeGreaterThan(600);
 });
 
+test("a parent that shrinks to fit leaves room to read", async ({ page }) => {
+  await open(page, "Shrunk");
+  const { width } = await boxOf(page.locator("[data-slot=event-calendar-agenda]"));
+  expect(width).toBeGreaterThan(200);
+});
+
 test("stands on paper in place of a view, with the days of that view", async ({ page }) => {
   await open(page, "OnPaper");
   await expect(page.getByText("The hours of the week")).toBeVisible();

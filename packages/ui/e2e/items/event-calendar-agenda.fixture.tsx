@@ -87,6 +87,13 @@ export const InRow = () => (
   </Row>
 );
 
+/** Nor does anything here. */
+export const Shrunk = () => (
+  <div style={{ display: "inline-block" }}>
+    <EventCalendarAgenda {...settings} events={talks(0, 1)} />
+  </div>
+);
+
 /** On the screen there is a view, on paper the agenda in place of it. */
 export const OnPaper = () => (
   <>
