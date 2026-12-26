@@ -50,7 +50,8 @@ export function usesOf(code) {
     if (path !== "" && !/^\/[\w./-]+$/.test(path)) continue;
 
     const [before, how] = lastWord(code.slice(0, at - 1));
-    if (!how) continue;
+    // A readme sets the name so in a sentence: "from `glowyx-ui`". An import has quotation marks there.
+    if (!how || (how === "from" && quote === "`")) continue;
     if (path) uses.paths.add(path.slice(1));
     else if (how === "from") addNames(uses, before);
     // What a call gives can go anywhere from there. In a comment, the word before may be another one.
