@@ -450,7 +450,8 @@ export const ScrollRowViewport = forwardRef<HTMLElement, ScrollRowViewportProps>
           const item = [...event.currentTarget.children].find((each) =>
             each.contains(event.target),
           );
-          if (item) reveal(item);
+          // A frame later: Safari scrolls by itself after this, and would stop the row where it is.
+          if (item) requestAnimationFrame(() => item.matches(":focus-within") && reveal(item));
         },
         onLoad: (event) => {
           onLoad?.(event);

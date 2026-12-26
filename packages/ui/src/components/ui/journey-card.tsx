@@ -297,7 +297,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
   const late = (time: JourneyTime) => (time.late > 0 ? length(time.late, "long") : "");
 
   /** The time as it will be, with the one by plan struck out beside it. */
-  const time = (value: JourneyTime, isStruck: boolean, size = "") => (
+  const time = (value: JourneyTime, isStruck: boolean, size = "", extra = 0) => (
     <span data-slot="journey-card-time" className="inline-flex flex-wrap items-baseline gap-x-1.5">
       <bdi
         data-slot="journey-card-expected"
@@ -311,6 +311,15 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
       >
         {clock(value.expected)}
       </bdi>
+      {/* Among what may go to a second line: a wide font leaves no room beside the time. */}
+      {extra !== 0 && (
+        <bdi
+          data-slot="journey-card-days"
+          className="-ms-1 self-start font-medium text-xs tabular-nums"
+        >
+          {plus(extra)}
+        </bdi>
+      )}
       {value.late > 0 && (
         <s
           data-slot="journey-card-planned"
@@ -335,18 +344,21 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
           <bdi>{day(value.expected)}</bdi>
         </span>
       )}
-      <span data-slot="journey-card-clock" className="flex max-w-full items-start gap-0.5">
+      <span
+        data-slot="journey-card-clock"
+        className={cn(
+          "flex max-w-full",
+          which === "arrives" && "*:data-[slot=journey-card-time]:justify-end",
+        )}
+      >
         {time(
           value,
           isCancelled,
-          isCompact
-            ? "text-lg leading-6"
-            : "text-lg leading-6 @min-[22rem]:text-2xl @min-[22rem]:leading-8",
-        )}
-        {extra !== 0 && (
-          <bdi data-slot="journey-card-days" className="font-medium text-xs tabular-nums">
-            {plus(extra)}
-          </bdi>
+          cn(
+            "text-base leading-6 @min-[15rem]:text-lg @min-[15rem]:leading-6",
+            !isCompact && "@min-[22rem]:text-2xl @min-[22rem]:leading-8",
+          ),
+          extra,
         )}
       </span>
       <span

@@ -414,7 +414,9 @@ export const SwipeActions = forwardRef<HTMLElement, SwipeActionsProps>(function 
 
   // ---- The focus of a row that goes.
 
+  /** From when the menu opens until the focus is back from it. */
   const menuHadFocus = useRef(false);
+  const back = useRef<AbortController | null>(null);
   useIsomorphicLayoutEffect(() => {
     const element = root.current;
     if (!element || !join) return undefined;
@@ -427,12 +429,25 @@ export const SwipeActions = forwardRef<HTMLElement, SwipeActionsProps>(function 
     onOpenChange: (isOpen: boolean) => {
       setMenuOpen(isOpen);
       if (isOpen) {
+        back.current?.abort();
         menuHadFocus.current = true;
         if (side) close();
       }
     },
     onOpenChangeComplete: (isOpen: boolean) => {
-      menuHadFocus.current = isOpen;
+      const page = root.current?.ownerDocument;
+      if (isOpen || !page) return;
+      const stop = new AbortController();
+      back.current = stop;
+      const over = () => {
+        menuHadFocus.current = false;
+        stop.abort();
+      };
+      // The button gets it a moment after the menu is gone. A row that goes in that moment had it, too.
+      const { activeElement, body } = page;
+      if (activeElement === body || activeElement?.closest("[role=menu]")) {
+        page.addEventListener("focusin", over, { signal: stop.signal });
+      } else over();
     },
   };
 

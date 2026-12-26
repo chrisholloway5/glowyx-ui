@@ -1,5 +1,5 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { expect, type Locator, test } from "@playwright/test";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/favorite-icons.fixture");
 const names = ["heart", "star", "bookmark", "thumb", "pin"];
@@ -24,12 +24,6 @@ const part = (icon: Locator, name: string) =>
       opacity: Number(getComputedStyle(path).opacity),
     };
   }, name);
-
-const settled = (page: Page) =>
-  page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().map(({ finished }) => finished));
-  });
 
 test("chosen icons are whole when the page opens, and nothing plays", {
   tag: "@engines",

@@ -18,9 +18,12 @@ test("what is in a component looks as it does outside a text", { tag: "@engines"
   await prose.evaluate((el) => {
     const style = getComputedStyle(el);
     const beside = document.querySelector<HTMLElement>("[data-beside]");
-    for (const name of ["font-size", "line-height", "color", "hyphens", "overflow-wrap"]) {
+    for (const name of ["font-size", "color", "hyphens", "overflow-wrap"]) {
       beside?.style.setProperty(name, style.getPropertyValue(name));
     }
+    // A number, as the text has it: a heading in it then gets the height of its own size.
+    const line = Number.parseFloat(style.lineHeight) / Number.parseFloat(style.fontSize);
+    beside?.style.setProperty("line-height", line.toFixed(3));
     // Firefox keeps the smaller size of code in it until it is put in anew.
     if (beside) document.body.append(beside);
   });
@@ -187,6 +190,16 @@ test("on a small phone a long address, a long word and a table stay inside", {
     const box = await part.boundingBox();
     expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width + 0.5);
   }
+  // Where a line of inline code ends depends on its font, so other widths are asked, too.
+  const out = await prose.evaluate((el) => {
+    const code = el.querySelector("p > code") as HTMLElement;
+    return Array.from({ length: 40 }, (_, i) => 281 + i).filter((width) => {
+      (el as HTMLElement).style.width = `${width}px`;
+      const { left } = el.getBoundingClientRect();
+      return [...code.getClientRects()].some(({ right }) => right - left > width + 0.5);
+    });
+  });
+  expect(out).toEqual([]);
   // Code keeps its lines and scrolls in its own box.
   expect(
     await prose.locator("pre").evaluate((el) => el.scrollWidth - el.clientWidth),

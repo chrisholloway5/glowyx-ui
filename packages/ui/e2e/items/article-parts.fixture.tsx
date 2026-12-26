@@ -35,7 +35,7 @@ const short: Article = {
 
 export function Grid() {
   return (
-    <div className="grid w-full max-w-3xl grid-cols-2 gap-6">
+    <div className="glowyx grid w-full max-w-3xl grid-cols-2 gap-6">
       <ArticleCard article={article} data-testid="long" />
       <ArticleCard article={short} data-testid="short" />
     </div>
@@ -44,7 +44,7 @@ export function Grid() {
 
 export function Facts() {
   return (
-    <div className="grid gap-8">
+    <div className="glowyx grid gap-8">
       {[420, 260, 180, 120].map((width) => (
         <div key={width} style={{ width }}>
           <ArticleMeta data-testid="facts">
@@ -61,12 +61,12 @@ export function Facts() {
 
 export function Beside() {
   return (
-    <div className="grid w-full gap-8">
+    <div className="glowyx grid w-full gap-8">
       <ArticleCard article={article} layout="start" size="lg" data-testid="wide" />
-      <div className="w-72">
+      <div className="glowyx w-72">
         <ArticleCard article={article} layout="start" data-testid="narrow" />
       </div>
-      <div className="w-72">
+      <div className="glowyx w-72">
         <ArticleCard article={article} layout="row" data-testid="row" />
       </div>
       <ArticleByline

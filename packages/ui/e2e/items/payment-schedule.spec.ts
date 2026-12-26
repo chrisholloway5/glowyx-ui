@@ -22,10 +22,14 @@ for (const width of [360, 900]) {
   }, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.clock.setFixedTime("2027-02-15T12:00:00Z");
+    // How much wider "Dec 28, 2028" is than "Feb 15, 2027" depends on the font.
+    const font = { content: "body{font-family:Arial,sans-serif}" };
     await open(page, "Undated", { hydrate: "never" });
+    await page.addStyleTag(font);
     await expect(page.locator("time").filter({ hasText: "Feb 15" })).toHaveCount(3);
     const before = await places(page);
     await open(page, "Undated");
+    await page.addStyleTag(font);
     // The first of three parts, the first of thirteen, and one payment in each of the other three.
     await expect(page.locator("time").filter({ hasText: "Feb 15, 2027" })).toHaveCount(5);
     await expect(page.locator("[data-slot=payment-schedule-status][data-status=due]")).toHaveCount(

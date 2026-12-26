@@ -80,6 +80,8 @@ test.describe("readable", () => {
 
   test("with far more words than the shape has room for", { tag: "@engines" }, async ({ page }) => {
     await open(page, "Long");
+    // The height they need depends on the font.
+    await page.addStyleTag({ content: "body{font-family:Arial,sans-serif}" });
     await loaded(page, 3);
     await expectReadable(page);
     for (const cover of ["gradient", "blur"]) {

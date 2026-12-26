@@ -87,8 +87,10 @@ export const Code = forwardRef<HTMLElement, CodeProps>(function Code(
       // What people have to type is shown sign by sign: != stays two, and no line adds a hyphen.
       "normal-case hyphens-none [font-variant-ligatures:none]",
       wrap === "none" ? "whitespace-pre" : "wrap-anywhere min-w-0 whitespace-pre-wrap",
+      // Not with box-decoration-break: clone. Chromium forgets the room at the end of a line that breaks,
+      // so the box would stick out of the text, and a phone's page would scroll sideways.
       variant !== "plain" &&
-        "box-decoration-clone rounded-[min(calc(var(--radius)/2),0.35em)] border px-[0.35em] py-[0.04em]",
+        "rounded-[min(calc(var(--radius)/2),0.35em)] border px-[0.35em] py-[0.04em]",
       tone === "default"
         ? "[--glowyx-tone:currentColor]"
         : [

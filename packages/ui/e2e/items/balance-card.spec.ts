@@ -71,6 +71,8 @@ test("the card opens the account, and what is on it does its own", engines, asyn
 for (const dir of ["ltr", "rtl"] as const) {
   test(`billions and long names fit into 220 pixels, ${dir}`, engines, async ({ page }) => {
     await open(page, "Narrow", { dir });
+    // Of the fonts that are on most computers, the one with the widest letters.
+    await page.addStyleTag({ content: "body{font-family:Verdana,'DejaVu Sans',sans-serif}" });
     const out = await page.locator("#narrow").evaluate((box) => {
       const room = box.getBoundingClientRect();
       return [...box.querySelectorAll<HTMLElement>("*")]

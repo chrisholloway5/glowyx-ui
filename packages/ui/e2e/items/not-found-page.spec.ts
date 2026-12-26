@@ -20,22 +20,27 @@ for (const [look, width] of [
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
+    // The room is for what takes one line in it, which in the widest fonts these pages don't.
+    const show = async (props: Readonly<Record<string, unknown>>) => {
+      await open(page, props);
+      await page.addStyleTag({ content: "body{font-family:Arial,sans-serif}" });
+    };
     // What the server shows, which doesn't know the address.
-    await open(page, { look, address: "/xq/zzkw" });
+    await show({ look, address: "/xq/zzkw" });
     await expect(page.getByText("The address has a typing mistake")).toBeVisible();
     const without = await topOf(page);
 
-    await open(page, { look });
+    await show({ look });
     await expect(page.getByRole("link", { name: "Print the day plan" }).first()).toBeVisible();
     expect(await topOf(page)).toBeCloseTo(without, 0);
 
-    await open(page, { look, address: "/plans/club" });
+    await show({ look, address: "/plans/club" });
     await expect(page.getByRole("link", { name: "The plan House" })).toBeVisible();
     expect(await topOf(page)).toBeCloseTo(without, 0);
 
     // On a phone they need more lines than one.
     if (width < 1000) return;
-    await open(page, { look, address: "/guides/invite", pages: invitations });
+    await show({ look, address: "/guides/invite", pages: invitations });
     await expect(page.getByRole("link", { name: "Invite the press" })).toBeVisible();
     expect(await topOf(page)).toBeCloseTo(without, 0);
   });

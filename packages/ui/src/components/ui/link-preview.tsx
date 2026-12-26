@@ -405,7 +405,7 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
       </>
     );
     const ground =
-      "wrap-anywhere box-decoration-clone rounded-[calc(var(--radius)*0.5)] bg-muted px-[0.35em] py-[0.1em] text-foreground";
+      "wrap-anywhere rounded-[calc(var(--radius)*0.5)] bg-muted px-[0.35em] py-[0.1em] text-foreground";
     content = safe ? (
       <Link {...link} variant="quiet" tone="default" className={ground}>
         {words}

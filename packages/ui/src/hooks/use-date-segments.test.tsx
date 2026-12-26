@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { StrictMode, useState } from "react";
 import { createPortal } from "react-dom";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../test/a11y.js";
@@ -10,6 +11,7 @@ import {
   type DateGranularity,
   dateFieldOrder,
 } from "../lib/date-format.js";
+import { dayHalves } from "../lib/date-segments.js";
 import {
   DateSegment,
   DateSegmentLiteral,
@@ -540,6 +542,24 @@ it("is whole in a server's HTML", () => {
   const html = renderToString(<Parts defaultValue="2026-12-24" />);
   expect(html).toContain('value="24"');
   expect(html).toContain('aria-valuetext="December"');
+});
+
+it("takes over a server's HTML that has another word for AM", async () => {
+  const time = <Parts locale="ko-KR" timeOnly hourCycle={12} defaultValue="09:30" />;
+  const html = renderToString(time);
+  const [am] = dayHalves("ko-KR");
+  expect(html).toContain(`>${am}<`);
+  const container = document.createElement("div");
+  document.body.append(container);
+  container.innerHTML = html.replaceAll(am, "a.m.");
+  const onRecoverableError = vi.fn();
+  const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+  const root = await act(async () => hydrateRoot(container, time, { onRecoverableError }));
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  expect(errors).not.toHaveBeenCalled();
+  await act(async () => root.unmount());
+  container.remove();
+  errors.mockRestore();
 });
 
 it("counts by other rules", async () => {

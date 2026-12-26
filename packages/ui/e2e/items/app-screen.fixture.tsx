@@ -54,7 +54,7 @@ const Composer = () => (
     <input
       aria-label="Message"
       placeholder="Write a message"
-      className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-foreground"
+      className="glowyx h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-foreground"
     />
     <Button>Send</Button>
   </>

@@ -67,7 +67,7 @@ function App() {
           <DialogHeader>
             <DialogTitle>Form</DialogTitle>
           </DialogHeader>
-          <form className="contents">
+          <form className="glowyx contents">
             <DialogBody>{lines(200)}</DialogBody>
             <DialogFooter>
               <Button type="submit">Save</Button>

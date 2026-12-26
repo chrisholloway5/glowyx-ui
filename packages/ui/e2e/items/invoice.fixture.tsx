@@ -104,7 +104,11 @@ export function Growing() {
   const [count, setCount] = useState(13);
   return (
     <>
-      <button type="button" className="print:hidden" onClick={() => setCount((last) => last + 1)}>
+      <button
+        type="button"
+        className="glowyx print:hidden"
+        onClick={() => setCount((last) => last + 1)}
+      >
         One more
       </button>
       <Invoice number="2027-015" currency="EUR" locale="en-IE">

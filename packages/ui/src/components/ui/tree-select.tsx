@@ -819,7 +819,7 @@ const rowClasses = {
   base: [
     "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,--theme(--radius-sm)) py-1 pe-2 wrap-anywhere",
     // Behind some levels the way in stops, or the names would have no room left.
-    "ps-[calc(min(var(--glowyx-tree-select-depth),var(--glowyx-tree-select-most))*var(--glowyx-tree-select-indent,1rem)+0.25rem)] [--glowyx-tree-select-most:4] @xs:[--glowyx-tree-select-most:8]",
+    "ps-[calc(min(var(--glowyx-tree-select-depth),var(--glowyx-tree-select-most))*var(--glowyx-tree-select-indent,1rem)+0.25rem)] [--glowyx-tree-select-most:2] @min-[12rem]:[--glowyx-tree-select-most:4] @xs:[--glowyx-tree-select-most:8]",
     "hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden focus-visible:-outline-offset-2",
     "focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
     "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:hover:bg-transparent",
@@ -969,13 +969,14 @@ const Row = memo(function Row({
           {words.retry}
         </span>
       )}
-      {level > 5 && (
+      {level > 3 && (
         // Where the way in has stopped. Screen readers are told the level anyhow.
         <span
           aria-hidden="true"
           data-slot="tree-select-level"
           className={cn(
             "shrink-0 text-muted-foreground text-xs tabular-nums",
+            level < 6 && "@min-[12rem]:hidden",
             level < 10 && "@xs:hidden",
           )}
         >

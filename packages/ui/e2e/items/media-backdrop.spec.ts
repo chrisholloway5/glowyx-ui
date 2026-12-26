@@ -159,8 +159,9 @@ for (const host of ["none", "reset"] as const) {
       [271, 199],
       [136, 0],
     ] as const) {
-      // White would be 255 everywhere.
-      expect(Math.max(...blurred.at(x, y).slice(0, 2)), `${x}, ${y}`).toBeLessThan(10);
+      // White would be 255 everywhere. The picture goes on for two radii of the blur, and beyond them
+      // lie 2.3% of a bell curve: over the two edges of a corner that lets in 12 of 255 at most.
+      expect(Math.max(...blurred.at(x, y).slice(0, 2)), `${x}, ${y}`).toBeLessThanOrEqual(12);
     }
   });
 }
