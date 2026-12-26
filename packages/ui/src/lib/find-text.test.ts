@@ -127,6 +127,20 @@ describe("findText", () => {
     expect(findText(text, "a")).toHaveLength(10);
   });
 
+  it("finds the same places beside curly quotes and accents as beside straight signs", () => {
+    const straight = 'The "steam"  box,\nand the  mast\'s heel: a cafe by the slip.';
+    const typeset = "The “steam”  box,\nand the  mast’s heel: a café by the slip.";
+    for (const query of ["the", "steam box", "mast's", "cafe", "e", "box, and", " ", "slip."]) {
+      for (const terms of ["any", "phrase"] as const) {
+        const places = findText(straight, query, { terms });
+        expect(findText(typeset, query, { terms }), `${terms} ${query}`).toEqual(places);
+      }
+    }
+    // An accent that follows a plain letter belongs to it.
+    expect(found("slip cafe\u0301s", "cafe")).toEqual(["cafe\u0301"]);
+    expect(found("slip cafe\u0301s", "cafe", { matchAccents: true })).toEqual([]);
+  });
+
   it("stops after a thousand places unless it is told otherwise, and is quick about it", () => {
     const text = "Café and thé. ".repeat(15_000);
     const start = performance.now();
