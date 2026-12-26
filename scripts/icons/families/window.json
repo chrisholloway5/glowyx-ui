@@ -21,7 +21,8 @@
     "lock",
     "stop",
     "share",
-    "sync"
+    "sync",
+    "wrench"
   ],
   "own": {
     "clock": {
@@ -49,6 +50,9 @@
         "shine",
         "housekeeping"
       ]
+    },
+    "wrench": {
+      "tags": ["maintenance page", "under construction", "back soon", "downtime", "site repair"]
     }
   },
   "inside": [12, 14.25]
