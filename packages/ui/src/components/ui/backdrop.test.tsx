@@ -33,9 +33,10 @@ describe("Backdrop", () => {
         <BackdropLayer>
           <Probe />
         </BackdropLayer>
-        <BackdropPause />
+        <BackdropPause className="m-2" />
       </Backdrop>,
     );
+    expect(screen.getByRole("button")).toHaveClass("absolute", "m-2");
     fireEvent.click(screen.getByRole("button", { name: "Pause motion" }));
     expect(screen.getByTestId("probe")).toHaveTextContent("true");
     expect(onPausedChange).toHaveBeenCalledWith(true);

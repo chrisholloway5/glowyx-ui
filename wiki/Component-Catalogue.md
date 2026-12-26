@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->474 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->475 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -15,7 +15,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
-[Layout](#layout) (18) ·
+[Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
 [Feedback](#feedback) (35) ·
 [Charts](#charts) (68) ·
@@ -260,6 +260,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Aspect Ratio](https://glowyx-ui.com/docs/components/aspect-ratio/) | Holds a fixed shape for a picture, video or map, so that the page doesn't jump. |
+| [Backdrop](https://glowyx-ui.com/docs/components/backdrop/) | A part of a page with an effect or a picture behind its content. |
 | [Container](https://glowyx-ui.com/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
 | [Grid](https://glowyx-ui.com/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://glowyx-ui.com/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |

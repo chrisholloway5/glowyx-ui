@@ -178,6 +178,7 @@ export const BackdropPause = forwardRef<HTMLElement, BackdropPauseProps>(functio
       className={mergeClassName(
         // In a fixed one the corner is the window's.
         ["absolute z-10 group-data-fixed/backdrop:fixed", corners[position]],
+        className,
       )}
       {...props}
     />

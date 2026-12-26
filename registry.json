@@ -2360,6 +2360,18 @@
       ]
     },
     {
+      "name": "backdrop",
+      "type": "registry:ui",
+      "title": "Backdrop",
+      "description": "A part of a page with an effect or a picture behind its content.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/backdrop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "container",
       "type": "registry:ui",
       "title": "Container",

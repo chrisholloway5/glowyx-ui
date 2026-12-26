@@ -52,6 +52,7 @@ import avatarUploadItem from "../content/items/avatar-upload.ts";
 import axisRangeItem from "../content/items/axis-range.ts";
 import axisRangeMathItem from "../content/items/axis-range-math.ts";
 import backToTopItem from "../content/items/back-to-top.ts";
+import backdropItem from "../content/items/backdrop.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
 import bannerItem from "../content/items/banner.ts";
@@ -1319,6 +1320,7 @@ export const items = listOf(
   tabsItem,
   toolbarItem,
   aspectRatioItem,
+  backdropItem,
   containerItem,
   gridItem,
   labelledSeparatorItem,

@@ -161,6 +161,10 @@
       "types": "./dist/components/ui/back-to-top.d.ts",
       "default": "./dist/components/ui/back-to-top.js"
     },
+    "./backdrop": {
+      "types": "./dist/components/ui/backdrop.d.ts",
+      "default": "./dist/components/ui/backdrop.js"
+    },
     "./badge": {
       "types": "./dist/components/ui/badge.d.ts",
       "default": "./dist/components/ui/badge.js"

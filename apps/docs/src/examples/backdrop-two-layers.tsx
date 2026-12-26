@@ -14,7 +14,7 @@ export default function BackdropTwoLayers() {
     <Backdrop surface="card" className="w-full rounded-lg border border-border">
       <BackdropLayer>
         <Aurora />
-        <GridPattern quiet="start" />
+        <GridPattern />
       </BackdropLayer>
       <BackdropContent className="max-w-md">
         <Heading level={3} size="title-xl">

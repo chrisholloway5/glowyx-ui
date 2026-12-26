@@ -30,6 +30,7 @@ export const drawings = {
   "avatar-extras": () => import("../variants/avatar-extras.tsx"),
   "avatar-upload": () => import("../variants/avatar-upload.tsx"),
   "back-to-top": () => import("../variants/back-to-top.tsx"),
+  backdrop: () => import("../variants/backdrop.tsx"),
   badge: () => import("../variants/badge.tsx"),
   banner: () => import("../variants/banner.tsx"),
   "bar-chart": () => import("../variants/bar-chart.tsx"),

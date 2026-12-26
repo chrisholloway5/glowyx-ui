@@ -1164,6 +1164,19 @@ export {
   type BackToTopOwnProps,
   type BackToTopProps,
 } from "./components/ui/back-to-top.js";
+export {
+  Backdrop,
+  BackdropContent,
+  type BackdropContentOwnProps,
+  type BackdropContentProps,
+  BackdropLayer,
+  type BackdropLayerProps,
+  type BackdropOwnProps,
+  BackdropPause,
+  type BackdropPauseOwnProps,
+  type BackdropPauseProps,
+  type BackdropProps,
+} from "./components/ui/backdrop.js";
 export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
 export {
   Banner,
