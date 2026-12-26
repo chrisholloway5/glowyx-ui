@@ -181,19 +181,19 @@
 }
 @font-face {
   font-family: "Red Hat Mono Fallback";
-  src: local("Courier New"), local("CourierNewPSMT");
+  src: local("Consolas");
   font-weight: 100 500;
-  size-adjust: 99.98%;
-  ascent-override: 101.82%;
-  descent-override: 30.5%;
+  size-adjust: 109.13%;
+  ascent-override: 93.28%;
+  descent-override: 27.95%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Red Hat Mono Fallback";
-  src: local("Courier New Bold"), local("CourierNewPS-BoldMT");
+  src: local("Consolas Bold"), local("Consolas-Bold");
   font-weight: 600 900;
-  size-adjust: 99.98%;
-  ascent-override: 101.82%;
-  descent-override: 30.5%;
+  size-adjust: 109.13%;
+  ascent-override: 93.28%;
+  descent-override: 27.95%;
   line-gap-override: 0%;
 }
