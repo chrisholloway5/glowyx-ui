@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { fitWindow, keepInside, placeInCorner, type WindowCorner } from "./window-place.js";
+import {
+  cascadePlace,
+  fitWindow,
+  keepInside,
+  placeInCorner,
+  type WindowCorner,
+} from "./window-place.js";
 
 const room = { width: 800, height: 600 };
 const size = { width: 300, height: 200 };
@@ -38,6 +44,33 @@ describe("keepInside", () => {
       x: 0,
       y: 0,
     });
+  });
+});
+
+describe("cascadePlace", () => {
+  it("goes down in steps, and begins again beside them where the room ends", () => {
+    const small = { width: 300, height: 200 };
+    const places = Array.from({ length: 14 }, (_, i) =>
+      cascadePlace(i, small, { width: 1000, height: 700 }),
+    );
+    expect(places.slice(0, 2)).toEqual([
+      { x: 40, y: 40 },
+      { x: 80, y: 80 },
+    ]);
+    expect(places[11]).toEqual({ x: 480, y: 480 });
+    // To the right of all heads that it would cover.
+    expect(places[12]).toEqual({ x: 280, y: 40 });
+    expect(places[13]).toEqual({ x: 320, y: 80 });
+  });
+
+  it("puts them beside each other where there is no room for a second step", () => {
+    const low = { width: 1000, height: 384 };
+    const places = [0, 1, 2].map((i) => cascadePlace(i, { width: 360, height: 320 }, low));
+    expect(places).toEqual([
+      { x: 40, y: 40 },
+      { x: 120, y: 40 },
+      { x: 200, y: 40 },
+    ]);
   });
 });
 

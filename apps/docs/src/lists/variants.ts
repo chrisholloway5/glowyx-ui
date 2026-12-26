@@ -212,6 +212,7 @@ export const drawings = {
   "flip-card": () => import("../variants/flip-card.tsx"),
   "floating-card": () => import("../variants/floating-card.tsx"),
   "floating-label": () => import("../variants/floating-label.tsx"),
+  "floating-window": () => import("../variants/floating-window.tsx"),
   footnotes: () => import("../variants/footnotes.tsx"),
   "form-layout": () => import("../variants/form-layout.tsx"),
   "free-shipping-meter": () => import("../variants/free-shipping-meter.tsx"),

@@ -166,6 +166,7 @@ test("edges and the corner make it larger and smaller", engines, async ({ page }
   await rests(box, 100, 100, 340, 386);
   // Never beyond the room.
   await page.setViewportSize({ width: 800, height: 700 });
+  await expect(width).toHaveAttribute("aria-valuemax", "700");
   await width.focus();
   await page.keyboard.press("End");
   await rests(box, 100, 100, 700, 386);
@@ -285,6 +286,9 @@ test("F6 goes from the page to each window and back", engines, async ({ page }) 
   await show(page, "Three", "One");
   await page.getByRole("button", { name: "Open Two", exact: true }).press("Enter");
   await expect(win(page, "Two")).toBeFocused();
+  // To the button that opened it, as nothing else had the focus since.
+  await page.keyboard.press("F6");
+  await expect(page.getByRole("button", { name: "Open Two", exact: true })).toBeFocused();
   const field = page.getByLabel("Supplier");
   await field.focus();
   await page.keyboard.press("F6");
@@ -351,3 +355,45 @@ test(
     await rests(box, 100, 55);
   },
 );
+
+test("a press brings any of twelve to the front", engines, async ({ page }) => {
+  await open(page, "Twelve");
+  for (const name of ["No. 11", "No. 2", "No. 1", "No. 10"]) {
+    const box = page.getByRole("dialog", { name, exact: true });
+    await grip(box).click({ position: { x: 20, y: 8 } });
+    // Its middle lies under the ones that were in front of it.
+    await expect
+      .poll(() =>
+        box.evaluate((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }),
+      )
+      .toBe(true);
+  }
+});
+
+test("it keeps the focus when what folds it is folded away", engines, async ({ page }) => {
+  const box = await show(page, "FoldsItself", "Search");
+  await box.getByRole("button", { name: "Out of my way" }).click();
+  await expect(box).toHaveAttribute("data-stage", "minimized");
+  await expect(box).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(box).toBeHidden();
+});
+
+test("its name is still read with text of twice the size", engines, async ({ page }) => {
+  const box = await show(page, "Bounded", "Brush");
+  const name = box.locator("[data-slot=floating-window-title]");
+  const head = box.locator("[data-slot=floating-window-header]");
+  await expect.poll(async () => (await boxOf(head))[3]).toBe(44);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await expect.poll(() => name.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  // The buttons stand below it, in the window, and folded it is as high as both.
+  const [x, , width] = await boxOf(box);
+  const [left, , all] = await boxOf(box.locator("[data-slot=floating-window-controls]"));
+  expect(left).toBeGreaterThan(x);
+  expect(left + all).toBeLessThan(x + width);
+  await box.getByRole("button", { name: "Minimize" }).click();
+  await expect.poll(async () => (await boxOf(box))[3] - (await boxOf(head))[3]).toBe(2);
+});

@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 651,
+    "components": 652,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
@@ -110,6 +110,7 @@
     },
     "overlays": {
       "action-sheet": "Action Sheet | A menu on wide screens that is a sheet of large buttons on phones.",
+      "floating-window": "Floating Window | A window over the page that can be moved, resized and folded, while work goes on.",
       "help-panel": "Help Panel | Help beside the work: a panel that any label or heading can open at its own topic.",
       "responsive-popover": "Responsive Popover | A popover on wide screens that is a bottom sheet on phones.",
       "session-timeout": "Session Timeout | Warns before somebody is signed out and lets them stay with one press.",

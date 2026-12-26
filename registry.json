@@ -3432,6 +3432,18 @@
       ]
     },
     {
+      "name": "floating-window",
+      "type": "registry:ui",
+      "title": "Floating Window",
+      "description": "A window over the page that can be moved, resized and folded, while work goes on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/floating-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "help-panel",
       "type": "registry:ui",
       "title": "Help Panel",
@@ -24292,6 +24304,18 @@
       ]
     },
     {
+      "name": "use-window-order",
+      "type": "registry:hook",
+      "title": "useWindowOrder",
+      "description": "Which of the open windows is in front, and F6 between them and the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-window-order.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "variant-options",
       "type": "registry:lib",
       "title": "Variant Options",
@@ -24395,6 +24419,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/window-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "window-place",
+      "type": "registry:lib",
+      "title": "Window Place",
+      "description": "Keeps a window's size and place where people can still take hold of it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/window-place.ts",
           "type": "registry:lib"
         }
       ]

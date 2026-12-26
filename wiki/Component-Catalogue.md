@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->620 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->621 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -16,7 +16,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Media](#media) (32) ·
 [Navigation](#navigation) (42) ·
 [Layout](#layout) (21) ·
-[Overlays](#overlays) (24) ·
+[Overlays](#overlays) (25) ·
 [Feedback](#feedback) (44) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (14) ·
@@ -356,6 +356,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Dialog Layout](https://glowyx-ui.com/docs/components/dialog-layout/) | Sizes for Dialog, and a body that scrolls between a fixed head and foot. |
 | [Drawer](https://glowyx-ui.com/docs/components/drawer/) | A panel that slides in from an edge of the screen and can be swiped away. |
 | [Drawer Layout](https://glowyx-ui.com/docs/components/drawer-layout/) | Fixed heads and feet, sizes, and drawers that leave the page in use. |
+| [Floating Window](https://glowyx-ui.com/docs/components/floating-window/) | A window over the page that can be moved, resized and folded, while work goes on. |
 | [Help Panel](https://glowyx-ui.com/docs/components/help-panel/) | Help beside the work: a panel that any label or heading can open at its own topic. |
 | [Hover Card](https://glowyx-ui.com/docs/components/hover-card/) | Details of a person or thing, on hover, by keyboard and by touch. |
 | [Menu](https://glowyx-ui.com/docs/components/menu/) | A list of actions that opens from a button. |

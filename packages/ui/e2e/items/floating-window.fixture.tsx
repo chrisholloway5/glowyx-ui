@@ -12,6 +12,7 @@ import {
   type FloatingWindowGroupActions,
   FloatingWindowHeader,
   type FloatingWindowProps,
+  type FloatingWindowStage,
   FloatingWindowTitle,
   FloatingWindowTrigger,
 } from "glowyx-ui";
@@ -146,6 +147,40 @@ export function FromTheStart() {
     <Page>
       <Win name="Tips" defaultOpen initialPlacement="bottom-right">
         <FloatingWindowBody>Press a slash to search.</FloatingWindowBody>
+      </Win>
+    </Page>
+  );
+}
+
+export function Twelve() {
+  return (
+    <Page>
+      {Array.from({ length: 12 }, (_, i) => `No. ${i + 1}`).map((name, i) => (
+        <Win
+          key={name}
+          name={name}
+          defaultOpen
+          defaultPosition={{ x: 20 + 30 * i, y: 120 + 30 * i }}
+          defaultSize={{ width: 300, height: 200 }}
+        >
+          <FloatingWindowBody>Order</FloatingWindowBody>
+        </Win>
+      ))}
+    </Page>
+  );
+}
+
+/** What folds it stands in the part that is folded away. */
+export function FoldsItself() {
+  const [stage, setStage] = useState<FloatingWindowStage>("normal");
+  return (
+    <Page>
+      <Win name="Search" stage={stage} onStageChange={setStage}>
+        <FloatingWindowBody>
+          <button type="button" onClick={() => setStage("minimized")}>
+            Out of my way
+          </button>
+        </FloatingWindowBody>
       </Win>
     </Page>
   );

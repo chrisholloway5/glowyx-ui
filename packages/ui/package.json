@@ -1164,6 +1164,10 @@
       "types": "./dist/components/effects/floating-reactions.d.ts",
       "default": "./dist/components/effects/floating-reactions.js"
     },
+    "./floating-window": {
+      "types": "./dist/components/ui/floating-window.d.ts",
+      "default": "./dist/components/ui/floating-window.js"
+    },
     "./font-fallbacks": {
       "types": "./dist/lib/font-fallbacks.d.ts",
       "default": "./dist/lib/font-fallbacks.js"

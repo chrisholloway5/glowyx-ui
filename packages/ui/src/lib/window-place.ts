@@ -43,6 +43,21 @@ export function keepInside(place: WindowPlace, size: WindowSize, room: WindowSiz
   };
 }
 
+/** How far each window of a cascade stands from the one behind it, in px. */
+const STEP = 40;
+
+/**
+ * The place of a window among several that lie on each other in steps, the first at the back. Where the
+ * room ends below, the steps begin again further to the right, beside the heads that they would cover.
+ */
+export function cascadePlace(index: number, size: WindowSize, room: WindowSize): WindowPlace {
+  const rows = Math.max(1, Math.floor((room.height - size.height) / STEP));
+  const covered = Math.min(rows, Math.ceil(size.height / STEP));
+  const row = index % rows;
+  const column = Math.floor(index / rows);
+  return { x: STEP * (row + 1 + column * (covered + 1)), y: STEP * (row + 1) };
+}
+
 /** The place in a corner, or in the middle. */
 export function placeInCorner(
   corner: WindowCorner,

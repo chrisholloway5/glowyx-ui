@@ -37,6 +37,7 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 import { overlayFrameClasses as frame } from "../../lib/overlay-frame.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import {
+  cascadePlace,
   fitWindow,
   keepInside,
   placeInCorner,
@@ -213,7 +214,8 @@ function useWindow(part: string): WindowValue {
 
 interface GroupMember {
   popup: { current: HTMLElement | null };
-  place: (position: WindowPlace) => void;
+  /** Takes its place among the open ones, counted from the back. */
+  stepTo: (index: number) => void;
 }
 const GroupContext = createContext<Set<GroupMember> | null>(null);
 
@@ -225,11 +227,8 @@ export interface FloatingWindowGroupActions {
 export interface FloatingWindowGroupProps {
   /** Gets `cascade()`. */
   actionsRef?: Ref<FloatingWindowGroupActions> | undefined;
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
-
-/** How far each window of a cascade stands from the one behind it, in px. */
-const CASCADE = 40;
 
 /** Several windows that can be put in order together. It draws nothing itself. */
 export function FloatingWindowGroup({ actionsRef, children }: FloatingWindowGroupProps) {
@@ -244,7 +243,7 @@ export function FloatingWindowGroup({ actionsRef, children }: FloatingWindowGrou
           .filter((member) => at(member) >= 0)
           .sort((a, b) => at(a) - at(b))
           .forEach((member, i) => {
-            member.place({ x: CASCADE * (i + 1), y: CASCADE * (i + 1) });
+            member.stepTo(i);
           });
       },
     }),
@@ -307,19 +306,6 @@ export function FloatingWindow<Payload = unknown>({
     setKept((last) => ({ ...last, stage }));
     onStageChange?.(stage);
   });
-
-  const group = useContext(GroupContext);
-  const place = useStableCallback((position: WindowPlace) => {
-    if ((stageProp ?? kept.stage ?? defaultStage) !== "normal") setStage("normal");
-    setPosition(position);
-  });
-  useEffect(() => {
-    const member: GroupMember = { popup, place };
-    group?.add(member);
-    return () => {
-      group?.delete(member);
-    };
-  }, [group, place]);
 
   const value: WindowValue = {
     popup,
@@ -389,8 +375,8 @@ interface FrameValue {
   place: WindowPlace;
   size: WindowSize;
   room: Room;
-  /** Takes a place in the room, with all of the window in it. */
-  moveTo: (place: WindowPlace) => void;
+  /** Takes a place in the room, with all of the window in it. `from` is where it was before a move. */
+  moveTo: (place: WindowPlace, from?: WindowPlace) => void;
   isMovingByKeys: boolean;
   beginKeys: () => void;
   onMoveKey: (event: ReactKeyboardEvent<HTMLElement>) => void;
@@ -524,7 +510,8 @@ export const FloatingWindowContent = forwardRef<HTMLDivElement, FloatingWindowCo
         : stage === "minimized"
           ? { width: Math.min(room.width, FOLDED * room.rem), height: room.head }
           : normal;
-    const [keyed, setKeyed] = useState<WindowPlace | null>(null);
+    /** While the keys move it: where it is, and where that began. */
+    const [keyed, setKeyed] = useState<{ now: WindowPlace; from: WindowPlace } | null>(null);
     // In a corner it folds into the corner. Elsewhere its head stays where it is.
     const first = placeInCorner(
       value.placement,
@@ -534,22 +521,47 @@ export const FloatingWindowContent = forwardRef<HTMLDivElement, FloatingWindowCo
     const place =
       stage === "maximized"
         ? { x: MARGIN, y: MARGIN }
-        : keepInside(keyed ?? value.position ?? first, size, room);
+        : keepInside(keyed?.now ?? value.position ?? first, size, room);
 
-    const moveTo = (next: WindowPlace) => {
+    // Its position may have followed each step already, which is no reason not to tell of the end.
+    const moveTo = (next: WindowPlace, from = value.position) => {
       const near = keepInside(next, size, room);
-      if (!isSamePlace(value.position, near)) value.setPosition(near);
+      if (!isSamePlace(from, near)) value.setPosition(near);
     };
+
+    const { popup, setStage, setPosition } = value;
+    const group = useContext(GroupContext);
+    const stepTo = useStableCallback((index: number) => {
+      if (stage !== "normal") setStage("normal");
+      setPosition(cascadePlace(index, normal, room));
+    });
+    useEffect(() => {
+      const member: GroupMember = { popup, stepTo };
+      group?.add(member);
+      return () => {
+        group?.delete(member);
+      };
+    }, [group, popup, stepTo]);
+
+    // Folding hides what is in it. The focus would go to the page with that, and Escape too.
+    useIsomorphicLayoutEffect(() => {
+      if (!element || stage !== "minimized") return;
+      const active = element.ownerDocument.activeElement;
+      const head = element.querySelector("[data-slot=floating-window-header]");
+      if (active !== element && element.contains(active) && !head?.contains(active))
+        element.focus();
+    }, [element, stage]);
 
     // ---- Moving it with the keys.
     const beginKeys = () => {
-      setKeyed(place);
+      setKeyed({ now: place, from: place });
       announce(words.moving);
     };
     const endKeys = (isKept: boolean) => {
       if (!keyed) return;
       setKeyed(null);
-      if (isKept) moveTo(place);
+      if (isKept) moveTo(place, keyed.from);
+      else if (!isSamePlace(keyed.from, place)) value.onMove(keyed.from);
       announce(isKept ? words.moved : words.movedBack);
     };
     const inside: FrameValue = {
@@ -569,7 +581,7 @@ export const FloatingWindowContent = forwardRef<HTMLDivElement, FloatingWindowCo
             size,
             room,
           );
-          setKeyed(next);
+          setKeyed({ now: next, from: keyed?.from ?? place });
           value.onMove(next);
         } else if (event.key === "Enter" || event.key === "Escape") {
           endKeys(event.key === "Enter");
@@ -746,27 +758,35 @@ export const FloatingWindowHeader = forwardRef<HTMLDivElement, FloatingWindowHea
     const grip = useRef<HTMLDivElement>(null);
     const canMove = draggable && !isSheet && stage !== "maximized";
     const show = ({ x, y }: WindowPlace) => draw(popup.current, { translate: `${x}px ${y}px` });
+    /** Where the drag began. `place` may follow each step of it. */
+    const from = useRef(place);
     useDragGesture(grip, {
       axis: "both",
       threshold: 3,
       disabled: !canMove,
+      onStart() {
+        from.current = place;
+      },
       onMove({ dx, dy }) {
-        const next = keepInside({ x: place.x + dx, y: place.y + dy }, size, room);
+        const { x, y } = from.current;
+        const next = keepInside({ x: x + dx, y: y + dy }, size, room);
         show(next);
         onMove(next);
       },
       onEnd({ dx, dy, canceled }) {
+        const { x, y } = from.current;
         // What React has written there last, so that it writes the new place itself.
         show(place);
-        if (canceled) onMove(place);
-        else moveTo({ x: place.x + dx, y: place.y + dy });
+        if (canceled) onMove(from.current);
+        else moveTo({ x: x + dx, y: y + dy }, from.current);
       },
     });
     return usePart(
       "div",
       "floating-window-header",
       cn(
-        "relative isolate flex min-h-11 shrink-0 items-center gap-2 border-border border-b ps-4 pe-2",
+        // Large text leaves the name no room beside the buttons: they go below it.
+        "relative isolate flex min-h-11 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-border border-b py-1.5 ps-4 pe-2",
         stage === "minimized" && "border-b-transparent",
       ),
       {
@@ -806,7 +826,7 @@ export const FloatingWindowTitle = forwardRef<HTMLHeadingElement, FloatingWindow
         ref={ref}
         data-slot="floating-window-title"
         className={mergeClassName(
-          "pointer-events-none min-w-0 flex-1 select-none truncate font-medium text-sm",
+          "pointer-events-none min-w-0 flex-1 basis-16 select-none truncate font-medium text-sm",
           className,
         )}
         {...props}

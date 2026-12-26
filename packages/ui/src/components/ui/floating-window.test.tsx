@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -65,6 +65,11 @@ const placeOf = (element: HTMLElement) => {
   const { translate, width, height } = element.style;
   return [translate, width, height];
 };
+
+function Live({ onPositionChange }: Pick<FloatingWindowProps, "onPositionChange">) {
+  const [at, setAt] = useState({ x: 100, y: 100 });
+  return <Notes defaultOpen position={at} onMove={setAt} onPositionChange={onPositionChange} />;
+}
 
 let draws = 0;
 function Rows() {
@@ -200,6 +205,62 @@ describe("FloatingWindow", () => {
     fireEvent.pointerUp(grip, { ...at(450), buttons: 0, button: 0, pointerType: "mouse" });
     expect(onPositionChange).toHaveBeenCalledTimes(1);
     expect(draws).toBe(before);
+  });
+
+  it("follows the hand and the keys where each step of a move is its new position", async () => {
+    const onPositionChange = vi.fn();
+    render(<Live onPositionChange={onPositionChange} />);
+    const grip = win().querySelector("[data-slot=floating-window-grip]") as HTMLElement;
+    const at = (clientX: number) => ({ pointerId: 1, isPrimary: true, buttons: 1, clientX });
+    const drag = async () => {
+      fireEvent.pointerDown(grip, { ...at(400), button: 0, pointerType: "mouse" });
+      for (const x of [403, 423, 443, 463]) {
+        fireEvent.pointerMove(grip, { ...at(x), pointerType: "mouse" });
+        await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+      }
+    };
+    await drag();
+    expect(win().style.translate).toBe("160px 100px");
+    fireEvent.pointerUp(grip, { ...at(463), buttons: 0, button: 0, pointerType: "mouse" });
+    expect(win().style.translate).toBe("160px 100px");
+    expect(onPositionChange).toHaveBeenLastCalledWith({ x: 160, y: 100 });
+    await drag();
+    fireEvent.keyDown(grip, { key: "Escape" });
+    expect(win().style.translate).toBe("160px 100px");
+    expect(onPositionChange).toHaveBeenCalledTimes(1);
+
+    const byKeys = async () => {
+      await press("Move window");
+      await userEvent.click(
+        await screen.findByRole("menuitem", { name: "Move with the arrow keys" }),
+      );
+      await waitFor(() =>
+        expect(screen.getByRole("button", { name: "Move window" })).toHaveFocus(),
+      );
+      await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+      expect(win().style.translate).toBe("192px 100px");
+    };
+    await byKeys();
+    await userEvent.keyboard("{Escape}");
+    expect(win().style.translate).toBe("160px 100px");
+    expect(onPositionChange).toHaveBeenCalledTimes(1);
+    await byKeys();
+    await userEvent.keyboard("{Enter}");
+    expect(win().style.translate).toBe("192px 100px");
+    expect(onPositionChange).toHaveBeenLastCalledWith({ x: 192, y: 100 });
+  });
+
+  it("takes the focus itself when what has it is folded away", () => {
+    const { rerender } = render(<Notes defaultOpen stage="normal" />);
+    screen.getByRole("button", { name: "Save" }).focus();
+    rerender(<Notes defaultOpen stage="minimized" />);
+    expect(win()).toHaveFocus();
+    // One in the head stays where it is.
+    const restore = screen.getByRole("button", { name: "Restore" });
+    restore.focus();
+    rerender(<Notes defaultOpen stage="normal" />);
+    rerender(<Notes defaultOpen stage="minimized" />);
+    expect(restore).toHaveFocus();
   });
 
   it("closes by Escape only while the focus is in it", async () => {

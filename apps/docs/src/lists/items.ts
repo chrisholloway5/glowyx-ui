@@ -411,6 +411,7 @@ import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
 import floatingLabelItem from "../content/items/floating-label.ts";
 import floatingReactionsItem from "../content/items/floating-reactions.ts";
+import floatingWindowItem from "../content/items/floating-window.ts";
 import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
 import fontAbeezeeItem from "../content/items/font-abeezee.ts";
 import fontAbhayaLibreItem from "../content/items/font-abhaya-libre.ts";
@@ -1766,6 +1767,7 @@ import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWhyRenderItem from "../content/items/use-why-render.ts";
+import useWindowOrderItem from "../content/items/use-window-order.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import userMenuItem from "../content/items/user-menu.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
@@ -1800,6 +1802,7 @@ import weekPickerItem from "../content/items/week-picker.ts";
 import weekdayPickerItem from "../content/items/weekday-picker.ts";
 import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
+import windowPlaceItem from "../content/items/window-place.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
 import wizardItem from "../content/items/wizard.ts";
 import workHoursItem from "../content/items/work-hours.ts";
@@ -2098,6 +2101,7 @@ export const items = listOf(
   dialogLayoutItem,
   drawerItem,
   drawerLayoutItem,
+  floatingWindowItem,
   helpPanelItem,
   hoverCardItem,
   menuItem,
@@ -3608,6 +3612,7 @@ export const items = listOf(
   useTextOverlayItem,
   useThemeScopeItem,
   useTightRowItem,
+  useWindowOrderItem,
   variantOptionsItem,
   vennCirclesItem,
   vennLabelsItem,
@@ -3617,6 +3622,7 @@ export const items = listOf(
   waterfallStepsItem,
   webvttItem,
   windowLayoutItem,
+  windowPlaceItem,
   workHoursItem,
   workflowGraphItem,
   workflowNodeContextItem,
