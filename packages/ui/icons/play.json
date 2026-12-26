@@ -3,5 +3,7 @@
   "title": "Play",
   "category": "media",
   "tags": ["start", "video", "music", "run", "watch"],
-  "shapes": [{ "part": "play" }]
+  "shapes": [
+    { "role": "body", "points": [[5.25, 1.5], [22.25, 12], [5.25, 22.5]], "r": 2.25, "close": true }
+  ]
 }
