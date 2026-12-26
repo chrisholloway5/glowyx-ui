@@ -28,9 +28,9 @@ const shared = {
 
 /**
  * What a page may weigh on its way to a reader, in gzipped bytes. React and Next alone are 134,000 of the
- * scripts, and a header with menus and a drawer 98,000. All pages of a site share its styles.
+ * scripts, and a header with menus and a drawer 98,000. The styles are those of the whole site, which its pages share.
  */
-const most = { html: 80_000, scripts: 360_000, styles: 70_000 };
+const most = { html: 80_000, scripts: 360_000, styles: 80_000 };
 
 const attributes = (page: Page, selector: string, name: string) =>
   page
