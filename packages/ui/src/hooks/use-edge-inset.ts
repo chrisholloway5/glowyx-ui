@@ -34,8 +34,11 @@ const sides: Record<Edge, WeakMap<HTMLElement, Side>> = {
   bottom: new WeakMap(),
 };
 
-/** Between a bar and what has focus: its ring needs room, and WebKit leaves out a field's border. */
-const CLEAR = "0.5rem";
+/**
+ * Between a bar and what has focus: its ring needs room. Of a field, Firefox and Safari only scroll to the line of
+ * text, so what stands above and below it inside the field, up to 12 px, has to fit in here as well.
+ */
+const CLEAR = "1.25rem";
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 

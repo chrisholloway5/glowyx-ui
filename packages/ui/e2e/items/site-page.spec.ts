@@ -113,9 +113,9 @@ test("the wireframe mode stays grey", async ({ page }) => {
 
 test("a header that measures itself is counted once", async ({ page }) => {
   await open(page, "MeasuredHeader");
-  await expect(root(page)).toHaveCSS("scroll-padding-top", "88px");
+  await expect(root(page)).toHaveCSS("scroll-padding-top", "100px");
   await jump(page, page.getByRole("link", { name: "Prices" }));
-  expect((await box(page.getByRole("heading", { level: 2 }))).y).toBeCloseTo(88, 0);
+  expect((await box(page.getByRole("heading", { level: 2 }))).y).toBeCloseTo(100, 0);
 });
 
 test("two frames have two looks, and the page around them none", async ({ page }) => {
