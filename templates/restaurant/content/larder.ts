@@ -5,6 +5,6 @@ export const larder: readonly { what: string; where: string; way: string }[] = [
   { what: "Lamb and sheep's cheese", where: "The hill farm at Overbeck", way: "4 miles" },
   { what: "Flour", where: "The water mill, stone ground", way: "6 miles" },
   { what: "Trout", where: "Smoked over alder by the river", way: "9 miles" },
-  { what: "Hake and mussels", where: "The morning boat", way: "31 miles" },
+  { what: "Mussels and hake", where: "The morning boat", way: "31 miles" },
   { what: "Wine", where: "One vineyard, and we have met the dog", way: "610 miles" },
 ];

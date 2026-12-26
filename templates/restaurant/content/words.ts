@@ -119,7 +119,7 @@ export const order = {
     when: "When?",
     soon: "As soon as it's ready",
     later: "At a time I choose",
-    laterWhy: "Today, or in the next days",
+    laterWhy: "In the next seven days",
     time: "Time",
     timeChoose: "Choose a time",
     timeMissing: "Which time suits you?",

@@ -35,7 +35,8 @@ export const hours: WeeklyHours = {
     0: [{ start: "12:00", end: "17:00" }],
   },
   overrides: [
-    ...[thisYear, thisYear + 1].flatMap((year) =>
+    // Last year's too: a page that was made in December is still read in January.
+    ...[thisYear - 1, thisYear, thisYear + 1].flatMap((year) =>
       everyYear.map(({ day, ...rest }) => ({ date: `${year}-${day}` as PlainDate, ...rest })),
     ),
     ...once,
