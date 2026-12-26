@@ -57,4 +57,11 @@ describe("WordIndex", () => {
     expect(found("alertd")).toEqual([0]);
     expect(found("alert di")).toEqual([0]);
   });
+
+  it("takes more texts after it has been asked", () => {
+    const grown = new WordIndex([" alert "]);
+    expect([...grown.begins("al")]).toEqual([0]);
+    grown.add([" date ", " album alert "]);
+    expect([...grown.begins("al")].sort()).toEqual([0, 2]);
+  });
 });
