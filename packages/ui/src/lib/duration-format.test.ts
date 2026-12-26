@@ -162,6 +162,12 @@ describe("parseDuration", () => {
     }
   });
 
+  it("is quick with a long row of numbers and colons", () => {
+    const start = performance.now();
+    expect(read(`1${":1".repeat(200_000)}h9`)).toBe("unknown");
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it.each(
     "en-US en-GB de-DE fr-FR es-ES it-IT pt-BR nl-NL pl-PL ru-RU tr-TR da-DK sv-SE fi-FI ar-EG fa-IR he-IL hi-IN ja-JP ko-KR zh-CN th-TH sw-KE hu-HU".split(
       " ",

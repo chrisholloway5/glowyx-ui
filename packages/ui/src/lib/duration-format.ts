@@ -316,7 +316,10 @@ function readIso(text: string): number | undefined {
 
 /** Seconds from "1:30", "1:04:07", and with days before it. */
 function readClock(text: string, smallest: DurationUnit, words: Words): number | undefined {
-  const [, days, time = ""] = /^(.*?)(?<!\d)(\d+:[\d:.,]+)$/.exec(text) ?? [];
+  // The end is cut off first: to look for it from each place in a long text takes too long.
+  const end = text.split(/[^\d:.,]/).at(-1) ?? "";
+  const [, time = ""] = /(?<!\d)(\d+:.+)$/.exec(end) ?? [];
+  const days = time ? text.slice(0, -time.length) : undefined;
   const seconds = parseClock(time);
   if (seconds === undefined) return undefined;
   const isHours = smallest !== "second" && time.split(":").length === 2;
