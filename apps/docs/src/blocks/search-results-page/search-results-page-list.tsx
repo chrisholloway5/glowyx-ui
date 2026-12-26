@@ -94,8 +94,6 @@ const isShort = (words: string) => /^[a-z]$/i.test(words);
 const pathOf = (href: string) =>
   (href.replace(/^https?:\/\//, "").split(/[?#]/)[0] ?? "").split("/").filter(Boolean);
 
-const headingOf = (level: number) => `h${Math.min(level, 6)}` as "h2";
-
 const linkClasses =
   "rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-solid";
 
@@ -111,8 +109,8 @@ export function SearchResultsList({
   locale = ourLocale,
   level = 2,
 }: SearchResultsListProps) {
-  const Heading = headingOf(level);
-  const Title = headingOf(level + 1);
+  const Heading = `h${Math.min(level, 6)}` as "h2";
+  const Title = `h${Math.min(level + 1, 6)}` as "h3";
   const labels = { ...ourLabels, ...ownLabels };
   const kinds = Object.keys(labels.kinds) as Kind[];
   const fieldId = useId();
@@ -146,20 +144,19 @@ export function SearchResultsList({
     const answer = first ?? (search === sampleSearch ? searchIndex(q, kind, page) : null);
     return answer && isAsked ? { key, q, kind, page, answer } : null;
   });
-  const [failed, setFailed] = useState<string | null>(null);
-  const [running, setRunning] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState<{ key: string; attempt: number } | null>(null);
+  // Whoever comes back to words that have failed asks anew.
+  if (failed && failed.key !== key) setFailed(null);
   const isHeld = held?.key === key;
   const latest = useRef(search);
   useEffect(() => {
     latest.current = search;
   });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each attempt asks again
   useEffect(() => {
     if (!isAsked || isHeld) return;
     const stop = new AbortController();
     const { signal } = stop;
-    setRunning(key);
     // In a function of its own, so that a search that throws at once has failed like any other.
     (async () => latest.current(q, { kind, page, signal }))().then(
       (answer) => {
@@ -167,19 +164,17 @@ export function SearchResultsList({
         if (signal.aborted) return;
         setHeld({ key, q, kind, page, answer });
         setFailed(null);
-        setRunning(null);
       },
       () => {
-        if (signal.aborted) return;
-        setFailed(key);
-        setRunning(null);
+        if (!signal.aborted) setFailed({ key, attempt });
       },
     );
     return () => stop.abort();
-  }, [key, isAsked, isHeld, attempt]);
+  }, [key, q, kind, page, isAsked, isHeld, attempt]);
 
-  const hasFailed = isAsked && failed === key && !isHeld;
-  const isLoading = isAsked && !isHeld && (failed !== key || running === key);
+  /** Its message stays while people try again. */
+  const hasFailed = isAsked && failed?.key === key && !isHeld;
+  const isLoading = isAsked && !isHeld && !(hasFailed && failed.attempt === attempt);
   const isSlow = useSteadyPending(isLoading);
 
   const answer = held?.answer;
@@ -208,7 +203,9 @@ export function SearchResultsList({
   useEffect(() => {
     if (isLoading || !toHeading.current) return;
     toHeading.current = false;
-    heading.current?.focus();
+    // Safari leaves the page where it is, at the foot of the results from before.
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView?.({ block: "nearest" });
   }, [isLoading, key]);
 
   /** A real link, for a new tab and for a page whose script isn't there yet. */
@@ -346,7 +343,6 @@ export function SearchResultsList({
                   loading={isLoading}
                   onClick={() => {
                     toHeading.current = true;
-                    setRunning(key);
                     setAttempt((last) => last + 1);
                   }}
                 >
@@ -480,7 +476,7 @@ function Found({
   words: string | readonly string[];
   labels: typeof ourLabels;
   locale: string;
-  as: "h2";
+  as: "h3";
 }) {
   // A kind that the server has and this file doesn't know is a page like any other.
   const Icon = kind === "file" ? null : (icons[kind] ?? FileTextIcon);
@@ -533,7 +529,7 @@ function Best({
 }: {
   best: NonNullable<Answer["best"]>;
   label: string;
-  as: "h2";
+  as: "h3";
 }) {
   return (
     <div className="mt-5 rounded-(--glowyx-radius-card,var(--radius-xl)) border border-border bg-card p-5 text-card-foreground">

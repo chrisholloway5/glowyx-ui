@@ -67,6 +67,9 @@ export const ask = {
   ],
 };
 
+/** Words that somebody has put into quotes get no second ones. */
+const quoted = (words: string) => (/^["“„«].*["“”»]$/.test(words) ? words : `“${words}”`);
+
 export const labels = {
   /** Stands above the field. */
   field: "What are you looking for?",
@@ -85,15 +88,15 @@ export const labels = {
   } as Partial<Record<Kind, { all: string; one: string }>>,
   /** `count` is written already, `number` is for the plural. */
   found: (count: string, words: string, number: number) =>
-    `${count} ${number === 1 ? "result" : "results"} for “${words}”`,
+    `${count} ${number === 1 ? "result" : "results"} for ${quoted(words)}`,
   /** The title of the browser's tab. */
   tab: (words: string) => `${words} – Search – Brindlemoor Council`,
   best: "Best answer",
   file: (kind: string, size: string | null) => (size ? `${kind}, ${size}` : kind),
   empty: "Pages that many people look for",
   short: "Type one letter more",
-  nothing: (words: string) => `Nothing found for “${words}”`,
-  nothingIn: (kind: string, words: string) => `Nothing for “${words}” in ${kind}`,
+  nothing: (words: string) => `Nothing found for ${quoted(words)}`,
+  nothingIn: (kind: string, words: string) => `Nothing for ${quoted(words)} in ${kind}`,
   showAll: (count: string) => `Show all ${count}`,
   near: "These words find something",
   popular: "Or go to a page that many people look for",

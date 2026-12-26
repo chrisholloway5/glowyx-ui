@@ -122,7 +122,9 @@ it("offers three ways on where nothing is found", async () => {
   fireEvent.click(near);
   await waitFor(() => expect(heading()).toBe("34 results for “bins”"));
   expect(field().value).toBe("bins");
-  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 }));
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 })),
+  );
 });
 
 it("asks for nothing without words, or for a single letter", async () => {
@@ -181,10 +183,28 @@ it("says that the search has failed, keeps the words, and tries again", async ()
   expect(heading()).toBe(labels.failed);
   expect(field().value).toBe("bridge");
   fireEvent.click(retry);
+  // It stands, and works, until there is an answer.
+  expect(screen.getByRole("button", { name: labels.retry })).toBe(retry);
   await waitFor(() => expect(heading()).toBe("1 result for “bridge”"));
   expect(search).toHaveBeenCalledTimes(2);
   // The button is gone, and the focus isn't lost with it.
-  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 }));
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 })),
+  );
+});
+
+it("asks anew when people come back to words that have failed", async () => {
+  const search = vi.fn<data.Search>(async (query) => {
+    if (query === "bridge" && search.mock.calls.length === 1) throw new Error("503");
+    return answerWith(query);
+  });
+  render(<SearchResultsPage startWith="" search={search} />);
+  lookFor("bridge");
+  await waitFor(() => expect(heading()).toBe(labels.failed));
+  lookFor("tax");
+  await waitFor(() => expect(heading()).toBe("1 result for “tax”"));
+  lookFor("bridge");
+  await waitFor(() => expect(heading()).toBe("1 result for “bridge”"));
 });
 
 it("takes a search that throws at once for one that has failed", async () => {
@@ -219,7 +239,9 @@ it("goes to another page by a real link, back to the first with other words", as
   fireEvent.click(second);
   await waitFor(() => expect(screen.getAllByRole("article")[0]?.textContent).not.toBe(before));
   expect(location.search).toBe("?page=2");
-  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 }));
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 })),
+  );
   expect(screen.queryByText(labels.best)).toBeNull();
   lookFor("council tax");
   await waitFor(() => expect(heading()).toMatch(/^\d results? for “council tax”$/));
@@ -266,6 +288,11 @@ it("takes what stands in quotes as it is", () => {
     Object.values(counts).reduce((sum, one) => sum + one, 0);
   expect(count(quoted)).toBeGreaterThan(0);
   expect(count(quoted)).toBeLessThan(count(all));
+});
+
+it("puts no quotes round words that have some", () => {
+  render(<SearchResultsPage startWith={'"new bin"'} />);
+  expect(heading()).toBe('2 results for "new bin"');
 });
 
 it("mends a letter, or takes a word out, and never offers what finds nothing", () => {
