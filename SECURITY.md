@@ -40,6 +40,25 @@ Out of scope:
 - Vulnerabilities in third-party dependencies that are already publicly known. Dependabot tracks these. Report them upstream, though a heads-up is still welcome.
 - Problems that need a compromised developer machine or a malicious browser extension.
 
+## What the library does, and what stays yours
+
+The components draw what your app gives them, in the browser or on your server. They guard no secrets and check nobody's rights.
+
+You can count on this:
+
+- **Text stays text.** No component takes HTML from you, so what somebody typed is shown and never run.
+- **Nothing is sent by itself.** There is no tracking. A component asks another server only when you give it an address there, such as that of a picture, a sound or a video.
+- **A `Link` never runs a script.** With an address that begins with `javascript:` its words stay, and nobody can press them.
+- **`toCsv` and `toTsv` keep a spreadsheet from running a cell as a formula**, unless you ask for it.
+- **A Content Security Policy can be on.** The docs say [what it has to allow](https://glowyx-ui.com/docs/content-security-policy/).
+
+This is yours to do:
+
+- **Check everything again on your server.** Required fields, limits and file types help people to get it right. Anybody can go round them.
+- **Check addresses that strangers or a model wrote.** Most components use an address as it is. Ask [`safeUrl`](packages/ui/src/lib/safe-url.ts) first, or put a [Link Guard](https://glowyx-ui.com/docs/components/link-guard/) around the links.
+- **Clean HTML that you put on a page yourself.** The library has nothing for that.
+- **Keep up to date.** Only the latest version gets fixes.
+
 ## How the project protects itself
 
 - Every GitHub Action is pinned to a full commit SHA.
