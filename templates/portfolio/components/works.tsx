@@ -11,6 +11,7 @@ import {
 import { useRef } from "react";
 import { ProjectWall } from "@/components/project-wall";
 import type { Kind } from "@/content/projects";
+import { words } from "@/content/words";
 import type { WallWork } from "@/lib/works";
 
 export interface WorksProps {
@@ -37,25 +38,26 @@ export function Works({ works, kinds }: WorksProps) {
     if (next === kind) return;
     before();
     setState({ kind: next });
-    const count = worksOf(next).length;
-    announce(`${next ? kinds[next] : "Everything"}: ${count} ${count === 1 ? "work" : "works"}`);
+    announce(`${next ? kinds[next] : words.everything}: ${words.works(worksOf(next).length)}`);
   }
 
   return (
     <>
       <ToggleGroup
-        aria-label="Show"
+        aria-label={words.show}
         value={[kind ?? "all"]}
         onValueChange={([next]) => choose(all.find((one) => one === next) ?? null)}
-        className="-mx-2 flex flex-wrap gap-x-3 gap-y-1 noscript:hidden sm:gap-x-6"
+        className="-mx-2 flex flex-wrap gap-x-3 gap-y-1 noscript:hidden sm:gap-x-4"
       >
         {(["all", ...all] as const).map((one) => (
           <Toggle
             key={one}
             value={one}
-            className="display h-auto items-baseline gap-1.5 border-0 px-2 py-1 text-[clamp(1.75rem,1.1rem+2.9vw,3.75rem)] text-muted-foreground decoration-[0.07em] decoration-primary underline-offset-[0.16em] hover:bg-transparent! hover:text-foreground active:bg-transparent! data-pressed:bg-transparent! data-pressed:text-foreground data-pressed:underline"
+            className="group/kind display h-auto items-baseline gap-1.5 border-0 px-2 py-1 text-[clamp(1.75rem,1.1rem+2vw,3.5rem)] text-muted-foreground hover:bg-transparent! hover:text-foreground active:bg-transparent! data-pressed:bg-transparent! data-pressed:text-foreground"
           >
-            {one === "all" ? "Everything" : kinds[one]}
+            <span className="decoration-[0.07em] decoration-primary underline-offset-[0.16em] group-data-pressed/kind:underline">
+              {one === "all" ? words.everything : kinds[one]}
+            </span>
             <span aria-hidden="true" className="note inline-block tracking-normal">
               {worksOf(one === "all" ? null : one).length}
             </span>

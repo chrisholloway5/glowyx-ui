@@ -3,6 +3,7 @@ import { Hang } from "@/components/hang";
 import { LetterForm } from "@/components/letter-form";
 import { budgets, files, sentence, steps, topics } from "@/content/contact";
 import { pages, site } from "@/content/site";
+import { words } from "@/content/words";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.contact);
@@ -19,12 +20,14 @@ export default function Contact() {
       </Hang>
 
       <Hang
-        className="py-0"
+        spacing="sm"
         margin={
           <ContactDetails icons={false} size="sm" className="max-lg:mb-8">
-            <ContactDetail kind="email">{site.email}</ContactDetail>
-            <ContactDetail term="Studio">{site.place}</ContactDetail>
-            <ContactDetail term="Time">{site.free}</ContactDetail>
+            <ContactDetail kind="email" copy={false}>
+              {site.email}
+            </ContactDetail>
+            <ContactDetail term={words.studio}>{site.place}</ContactDetail>
+            <ContactDetail term={words.time}>{site.free}</ContactDetail>
           </ContactDetails>
         }
       >
@@ -33,12 +36,12 @@ export default function Contact() {
             {...{ topics, budgets, files }}
             reply={site.reply}
             mailTo={site.email}
-            privacy={pages.privacy.href}
+            privacy={pages.privacy}
           />
         </div>
       </Hang>
 
-      <Hang margin={<h2 className="note lg:pt-1">And then</h2>}>
+      <Hang margin={<h2 className="note lg:pt-1">{words.andThen}</h2>}>
         <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-3">
           {steps.map(({ title, text }, at) => (
             <li key={title} className="border-border border-t pt-4">

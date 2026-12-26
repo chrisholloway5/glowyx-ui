@@ -5,6 +5,7 @@ import { ProjectPicture } from "@/components/project-picture";
 import { ProjectPictures } from "@/components/project-pictures";
 import { kinds, projects } from "@/content/projects";
 import { pageOf } from "@/content/site";
+import { words } from "@/content/words";
 import { metadataOf } from "@/lib/metadata";
 import { wallWorkOf } from "@/lib/works";
 
@@ -38,7 +39,7 @@ export default async function ProjectPage(props: Props) {
   }));
 
   return (
-    <Lightbox items={items} label={`Pictures of ${project.title}`}>
+    <Lightbox items={items} label={words.picturesOf(project.title)}>
       <Hang
         margin={
           <p className="note lg:pt-4">
@@ -55,7 +56,7 @@ export default async function ProjectPage(props: Props) {
       </Hang>
 
       {opening && (
-        <Section width="xl" className="py-0">
+        <Section width="xl" spacing="sm">
           <ProjectPictures rows={[opening]} first />
         </Section>
       )}
@@ -72,14 +73,14 @@ export default async function ProjectPage(props: Props) {
       </Hang>
 
       {others.length > 0 && (
-        <Section width="xl" className="py-0">
+        <Section width="xl" spacing="sm">
           <ProjectPictures rows={others} from={opening?.length ?? 0} />
         </Section>
       )}
 
       {next !== project && (
-        <Hang margin={<p className="note lg:pt-4">Next</p>}>
-          <LinkArea className="group grid items-end gap-x-10 gap-y-6 sm:grid-cols-[minmax(0,1fr)_14rem]">
+        <Hang margin={<p className="note lg:pt-4">{words.next}</p>}>
+          <LinkArea className="group grid items-start gap-x-10 gap-y-6 sm:grid-cols-[minmax(0,1fr)_14rem]">
             <div>
               <h2 className="display text-[clamp(2.25rem,1.3rem+4.2vw,5rem)]">
                 <LinkOverlay

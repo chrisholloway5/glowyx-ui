@@ -1,4 +1,5 @@
-import { NotFoundIllustration, SamplePicture } from "glowyx-ui";
+import { SamplePicture } from "glowyx-ui";
+import { FallenSheet } from "@/components/fallen-sheet";
 import { allPages, menu, pages as ours, site } from "@/content/site";
 import type { PageLink } from "./not-found-page-guess";
 
@@ -60,7 +61,7 @@ export const action: Action = { label: "To the first page", href: ours.home.href
 /** For somebody who came by a link of yours. A letter begins with both addresses. */
 export const report: Action = { label: "Tell me", href: `mailto:${site.email}` };
 
-export const picture = <NotFoundIllustration className="h-auto w-full" />;
+export const picture = <FallenSheet />;
 /** For `look="picture"`. */
 export const scene = <SamplePicture scene="stage" label="" />;
 

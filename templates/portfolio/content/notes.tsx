@@ -12,6 +12,9 @@ export interface Note {
   text: ReactNode;
 }
 
+/** The large sentence above them. */
+export const sentence = "What I find out on the way.";
+
 /** All notes, in any order: the site puts the newest first. With an empty list the page says that there is none yet. */
 export const notes: readonly Note[] = [
   {

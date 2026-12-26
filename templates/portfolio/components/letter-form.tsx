@@ -1,7 +1,16 @@
 "use client";
 
-import { DateField, Link, MessageForm, type MessageFormControlProps, useToday } from "glowyx-ui";
+import {
+  DateField,
+  FileUpload,
+  Link,
+  MessageForm,
+  type MessageFormControlProps,
+  useToday,
+} from "glowyx-ui";
 import type { files as ourFiles } from "@/content/contact";
+import type { Page } from "@/content/site";
+import { words } from "@/content/words";
 import { isPretend, send } from "@/lib/send";
 
 /** A day from today on. One that has passed can be typed, and the form says what is wrong with it. */
@@ -17,37 +26,40 @@ export interface LetterFormProps {
   reply: string;
   /** Where the letter can go as a mail when sending fails. */
   mailTo: string;
-  /** The address of the privacy notice. */
-  privacy: string;
+  /** The privacy notice. */
+  privacy: Pick<Page, "title" | "href">;
 }
+
+/** Outside of the form: made anew at each render, they would forget what they hold. */
+const controls = { day: DayFromToday, files: FileUpload };
 
 /** The form of the page Contact. What it asks stands here, and what it offers in content/contact.ts. */
 export function LetterForm({ topics, budgets, files, reply, mailTo, privacy }: LetterFormProps) {
   return (
     <MessageForm
-      aria-label="Write to me"
+      aria-label={words.form.name}
       size="lg"
       onSend={send}
       mailTo={mailTo}
       keepDraft="letter"
       topics={topics}
-      controls={{ day: DayFromToday }}
+      controls={controls}
       fields={[
         "name",
         "email",
-        { name: "topic", label: "What is it?" },
-        { name: "budget", label: "Budget", kind: "select", options: budgets },
+        { name: "topic", label: words.form.topic },
+        { name: "budget", label: words.form.budget, kind: "select", options: budgets },
         {
           name: "day",
-          label: "When does it have to be there?",
+          label: words.form.day,
           kind: "day",
-          description: "Leave it empty if there is no hurry.",
+          description: words.form.dayHint,
           span: "full",
         },
-        { name: "message", label: "Your letter" },
+        { name: "message", label: words.form.letter },
         {
           name: "files",
-          label: "Files",
+          label: words.form.files,
           description: files.hint,
           props: {
             accept: files.accept,
@@ -56,11 +68,11 @@ export function LetterForm({ topics, budgets, files, reply, mailTo, privacy }: L
           },
         },
       ]}
-      sendLabel="Send the letter"
+      sendLabel={words.form.send}
       reply={reply}
       privacy={
         <>
-          What you write is only for my answer. <Link href={privacy}>Privacy</Link>
+          {words.form.privacy} <Link href={privacy.href}>{privacy.title}</Link>
         </>
       }
       sentDetails={
@@ -71,7 +83,7 @@ export function LetterForm({ topics, budgets, files, reply, mailTo, privacy }: L
           </>
         )
       }
-      labels={{ sent: "I have your letter" }}
+      labels={{ sent: words.form.sent }}
     />
   );
 }
