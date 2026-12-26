@@ -84,6 +84,45 @@ describe("letters with a line round them", () => {
   });
 });
 
+describe("letters that a background shows through", () => {
+  const through = async (image: string, words: Drawn["look"] = {}) => {
+    const from = new SmallPage();
+    const look = {
+      "background-image": image,
+      "background-clip": "text",
+      "-webkit-text-fill-color": "rgba(0, 0, 0, 0)",
+    };
+    const inner = from.box([20, 0, 30, 20], { look: { display: "inline", ...words } }, [
+      from.text("Tide", [20, 1, 30]),
+    ]);
+    const box = from.box([0, 0, 100, 20], { look }, [inner]);
+    return layersOf(from, box);
+  };
+  const across = "linear-gradient(90deg, rgb(255, 0, 0), rgb(0, 0, 255))";
+
+  it("have the part of its gradient that lies behind them, and the box has none", async () => {
+    const { kit } = await through(across, { "-webkit-text-fill-color": "rgba(0, 0, 0, 0)" });
+    expect(kit.fills).toBeUndefined();
+    const text = only(kit);
+    if (text?.kind !== "text") throw new Error("no text");
+    const [run] = text.runs;
+    if (run?.fill.kind !== "linear") throw new Error("no gradient");
+    const [[scale, , from]] = run.fill.transform;
+    expect(from).toBeCloseTo(text.x / 100);
+    expect(scale).toBeCloseTo(text.width / 100);
+  });
+
+  it("keep a colour of their own", async () => {
+    const { kit } = await through(across, { "-webkit-text-fill-color": "rgb(255, 255, 255)" });
+    expect(only(kit)).toMatchObject({ runs: [{ fill: { color: [1, 1, 1, 1] } }] });
+  });
+
+  it("are named as missing where it is more than one gradient", async () => {
+    const { odd } = await through(`${across}, ${across}`);
+    expect(odd).toContain("letters with a background");
+  });
+});
+
 describe("words that a sheet writes into a box that is cut", () => {
   it("are seen where the cut leaves them", async () => {
     const from = new SmallPage();

@@ -267,6 +267,21 @@ export class Picture {
     return fill?.type === "SOLID" ? this.#solid(fill) : "transparent";
   }
 
+  /** Letters that a gradient runs through: it lies behind the text, and is cut to those that have no colour. */
+  #run({ letters, width, height }: StandInText, hugs: boolean): string[] {
+    const fill = letters.flatMap(({ fills }) => fills).find(({ type }) => type !== "SOLID");
+    if (!fill) return [];
+    const { value, defs } = this.#paint(fill, width, height);
+    const size = `width="${n(width)}" height="${n(height)}"`;
+    const drawing = `<svg xmlns="http://www.w3.org/2000/svg" ${size}><defs>${defs}</defs><rect ${size} fill="${value}"/></svg>`;
+    const source = `data:image/svg+xml;base64,${Buffer.from(drawing).toString("base64")}`;
+    return [
+      `background:url("${source}") 0 0/${n(width)}px ${n(height)}px no-repeat`,
+      "background-clip:text",
+      ...(hugs ? [`min-width:${n(width)}px`] : []),
+    ];
+  }
+
   #text(node: StandInText): string {
     const spans = stretchesOf(node).map(({ look, text }) => {
       const { weight, italic } = weightOf(look.font.style);
@@ -303,6 +318,7 @@ export class Picture {
         : edge
           ? [`-webkit-text-stroke:${n(node.strokeWeight)}px ${edge}`]
           : []),
+      ...this.#run(node, hugs),
       ...(cut === 1 ? ["white-space:pre;overflow:hidden;text-overflow:ellipsis"] : []),
       ...(cut && cut > 1
         ? [

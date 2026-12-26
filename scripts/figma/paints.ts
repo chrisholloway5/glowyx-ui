@@ -350,6 +350,22 @@ export class Look {
 
   /** What fills a box, the lowest first, and what of it needs layers. `odd` hears of what Figma can't show. */
   ground(box: Rect, odd: (what: string) => void): Ground {
+    return this.of("background-clip") === "text"
+      ? { fills: [], patches: [] }
+      : this.#background(box, odd);
+  }
+
+  /** What the letters in a box are filled with, where its background shows only through them. */
+  letters(box: Rect, odd: (what: string) => void): KitPaint | undefined {
+    if (this.of("background-clip") !== "text") return undefined;
+    const { fills, patches } = this.#background(box, () => {});
+    const [paint, ...others] = fills;
+    if (paint && others.length + patches.length === 0) return paint;
+    odd("letters with a background");
+    return undefined;
+  }
+
+  #background(box: Rect, odd: (what: string) => void): Ground {
     const ground: Ground = { fills: [], patches: [] };
     const lay = (patch: Patch) => {
       if (patch.fill && !patch.part && ground.patches.length === 0) ground.fills.push(patch.fill);

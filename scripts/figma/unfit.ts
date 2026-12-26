@@ -12,7 +12,7 @@ const UNFIT = [
   "a filter",
   "a mask",
   "a blend mode",
-  "letters with a gradient",
+  "letters with a background",
   "upright text",
   "a clip path",
   "a control that the browser draws",

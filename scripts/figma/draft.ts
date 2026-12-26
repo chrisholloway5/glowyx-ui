@@ -170,6 +170,8 @@ export class Drafter {
   readonly #slots = new Map<string, string>();
   /** The pictures it met: their names, and how large they are shown. */
   readonly pictures = new Map<string, Picture>();
+  /** What see-through letters show of the element that is being drafted, and where that lies. */
+  #letters: { paint: KitPaint; box: Rect } | undefined;
 
   readonly #names: string;
 
@@ -347,7 +349,7 @@ export class Drafter {
       return false;
     const apart = (side: "left" | "right") => Number.parseFloat(said(look.light, `margin-${side}`));
     if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
-    if (this.paints(look, kid.box)) return false;
+    if (this.paints(look, kid.box) || look.of("background-clip") === "text") return false;
     if (look.opacity() < 1 || has(look.filtered(() => {}))) return false;
     if (!kid.kids.every((inner) => this.#isPlain(inner))) return false;
     return this.#pseudos(kid.key).length === 0 || this.#said(kid) !== undefined;
@@ -432,6 +434,14 @@ export class Drafter {
     const cut = clamp > 0 ? clamp : over && of.of("text-overflow") === "ellipsis" ? 1 : undefined;
     if (cut && over && of.of("direction") === "rtl") this.#odd("dots at the left end of a line");
     const ink: Rect = [over ? (room?.[0] ?? x) : x, top, over ? wide : width, height];
+    const place: Rect = room ? [room[0], top, wide, height] : ink;
+    const filled = this.#letters;
+    if (filled) {
+      const [left, up] = [place[0] - filled.box[0], place[1] - filled.box[1]];
+      const fill = cropped(filled.paint, [left, up, place[2], place[3]], filled.box);
+      for (const run of drawn)
+        if (run.fill.kind === "solid" && run.fill.color[3] < 0.01) run.fill = fill;
+    }
     const align = of.of("text-align");
     const right = align === "right" || align === "end";
     const wrap = wraps[of.of("text-wrap-style")];
@@ -449,7 +459,7 @@ export class Drafter {
       // The part it is, and not its words: Figma keeps what was changed on an instance when another
       // variant is chosen, for layers that have the same name in both.
       name: this.#slots.get(of.key) ?? "text",
-      box: room ? [room[0], top, wide, height] : ink,
+      box: place,
       ink,
       said: ["auto", "auto"],
       grows: false,
@@ -633,7 +643,6 @@ export class Drafter {
     if (raw.turned && (raw.field || raw.kids.some(({ is }) => is === "text")))
       this.#odd("turned words");
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
-    if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
     if (look.of("writing-mode") !== "horizontal-tb") this.#odd("upright text");
     for (const what of raw.odd ?? []) this.#odd(what);
   }
@@ -816,7 +825,11 @@ export class Drafter {
     const outlined = root ? undefined : this.#outlined(raw, look, common);
     if (outlined) return outlined;
     const room = this.room(look, raw.box);
+    const before = this.#letters;
+    const paint = look.letters(raw.box, this.#odd);
+    if (paint) this.#letters = { paint, box: raw.box };
     const kids = raw.field ? this.#field(raw, look, room) : this.#kids(raw, look, room);
+    this.#letters = before;
     if (root) return [{ ...common, is: "box", look, kids }];
 
     const visible = look.of("visibility") !== "hidden" && this.paints(look, raw.box);
