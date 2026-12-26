@@ -53,6 +53,8 @@ const names = () =>
   Array.from(document.querySelectorAll('[data-slot="drill-bar-chart-index-text"]')).map(
     ({ textContent }) => textContent,
   );
+const part = (name: string) =>
+  document.querySelector<HTMLElement>(`[data-slot="drill-bar-chart-${name}"]`);
 const empty = () => document.querySelector<HTMLElement>('[data-slot="drill-bar-chart-empty"]');
 /** A request that the test answers. */
 function request() {
@@ -135,13 +137,60 @@ describe("DrillBarChart", () => {
     expect(fireEvent.keyDown(slider(), { key: "Delete" })).toBe(true);
   });
 
+  it("goes up with Backspace from a step of the path, and keeps the focus in the path", async () => {
+    const user = userEvent.setup();
+    render(chart({ defaultRootId: "/Europe/France" }));
+    act(() => screen.getByRole("button", { name: "Europe" }).focus());
+    for (const steps of [["World", "Europe"], ["World"], ["World"]]) {
+      await user.keyboard("{Backspace}");
+      expect(path()).toEqual(steps);
+      expect(part("here")).toHaveFocus();
+    }
+  });
+
+  it("goes up with Backspace from the button below the chart, and keeps the focus in the chart", async () => {
+    const user = userEvent.setup();
+    render(chart({ defaultRootId: "/Europe" }));
+    act(() => slider().focus());
+    act(() => part("action")?.querySelector("button")?.focus());
+    expect(screen.getByRole("button", { name: "Open France" })).toHaveFocus();
+    await user.keyboard("{Backspace}");
+    expect(path()).toEqual(["World"]);
+    expect(slider()).toHaveFocus();
+    expect(says()).toMatch(/^Europe/);
+  });
+
+  it("goes up with Backspace from the button that asks again", async () => {
+    const user = userEvent.setup();
+    const loadChildren = vi.fn(() => {
+      throw new Error("at once");
+    });
+    render(chart({ data: lazy, loadChildren }));
+    await user.tab();
+    await user.keyboard("{Enter}");
+    act(() => screen.getByRole("button", { name: "Try again" }).focus());
+    await user.keyboard("{Backspace}");
+    expect(path()).toEqual(["World"]);
+    expect(slider()).toHaveFocus();
+  });
+
+  it("hears a key in the figure first, and leaves alone what was used there", () => {
+    const onKeyDown = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+    render(chart({ defaultRootId: "/Europe", onKeyDown }));
+    fireEvent.keyDown(slider(), { key: "Backspace" });
+    expect(onKeyDown).toHaveBeenCalledOnce();
+    expect(path()).toEqual(["World", "Europe"]);
+  });
+
   it("goes up by the path, with the focus on where one is", async () => {
     const user = userEvent.setup();
     render(chart({ defaultRootId: "/Europe/France" }));
     expect(path()).toEqual(["World", "Europe", "France"]);
     await user.click(screen.getByRole("button", { name: "Europe" }));
     expect(path()).toEqual(["World", "Europe"]);
-    expect(screen.getByText("Europe", { selector: "[aria-current]" })).toHaveFocus();
+    expect(part("here")).toHaveTextContent("Europe");
+    expect(part("here")).toHaveAttribute("aria-current");
+    expect(part("here")).toHaveFocus();
     expect(says()).toMatch(/^France/);
   });
 

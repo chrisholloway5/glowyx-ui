@@ -46,14 +46,26 @@ test("one Backspace too many stays on the page", { tag: "@engines" }, async ({ p
   await expect(slider(page)).toHaveAttribute("aria-valuetext", /^A place with a long name/);
   await page.keyboard.press("Backspace");
   await expect(slider(page)).toHaveAttribute("aria-valuetext", /^Europe/);
-  const left = page.waitForEvent("framenavigated", { timeout: 1000 }).then(
-    () => true,
-    () => false,
-  );
-  await page.keyboard.press("Backspace");
-  expect(await left).toBe(false);
-  expect(page.url()).toBe("http://localhost/chart");
+  const backspace = async () => {
+    const left = page.waitForEvent("framenavigated", { timeout: 1000 }).then(
+      () => true,
+      () => false,
+    );
+    await page.keyboard.press("Backspace");
+    expect(await left).toBe(false);
+  };
+  await backspace();
   await expect(slider(page)).toBeFocused();
+  // From the path too, where a press on one of its steps leaves the focus.
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "World" }).focus();
+  const here = page.locator('[data-slot="drill-bar-chart-here"]');
+  for (const _ of ["up", "stay"]) {
+    await backspace();
+    await expect(here).toHaveText("World");
+    await expect(here).toBeFocused();
+  }
+  expect(page.url()).toBe("http://localhost/chart");
 });
 
 test("the bars stay under the pointer, however long a name is", async ({ page }) => {

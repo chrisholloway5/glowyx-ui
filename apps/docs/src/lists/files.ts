@@ -6033,6 +6033,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "components/charts/chart-frame",
     "components/charts/chart-legend",
     "components/charts/chart-tooltip",
+    "components/charts/hierarchy-trail",
     "components/charts/mark-action",
     "components/ui/breadcrumbs",
     "components/ui/button",

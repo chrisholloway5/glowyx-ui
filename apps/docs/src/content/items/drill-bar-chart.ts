@@ -206,7 +206,7 @@ export default {
     {
       keys: "Backspace",
       action:
-        "Goes up to the level around it, to the bar one came from. At the top it does nothing.",
+        "Goes up to the level around it, to the bar one came from, also from the path. At the top it does nothing.",
     },
     { keys: "Escape", action: "Hides the tooltip." },
   ],
