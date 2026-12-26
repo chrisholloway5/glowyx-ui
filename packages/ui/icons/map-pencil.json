@@ -1,0 +1,7 @@
+{
+  "id": "map-pencil",
+  "title": "Map edit",
+  "category": "maps",
+  "tags": ["edit map", "change map", "rename map", "write map", "edit area", "change area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-pencil" }]
+}

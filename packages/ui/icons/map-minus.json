@@ -1,0 +1,7 @@
+{
+  "id": "map-minus",
+  "title": "Map with minus",
+  "category": "maps",
+  "tags": ["remove map", "take away map", "fewer map", "less map", "remove area", "take away area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-minus" }]
+}

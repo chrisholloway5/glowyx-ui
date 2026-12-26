@@ -1,0 +1,7 @@
+{
+  "id": "map-alert",
+  "title": "Map with alert",
+  "category": "maps",
+  "tags": ["map warning", "map problem", "map error", "check map", "area warning", "area problem"],
+  "shapes": [{ "part": "map" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "map-plus",
+  "title": "Map with plus",
+  "category": "maps",
+  "tags": ["add map", "new map", "create map", "extra map", "add area", "new area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-plus" }]
+}
