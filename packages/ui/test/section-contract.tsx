@@ -24,6 +24,11 @@ export interface SectionContract<Props> {
    * list or picture under the name of its prop. `locale` is the language of its prices and dates.
    */
   data?: object | undefined;
+  /**
+   * Ids of its data that are places in the page's address, such as a question's. A page has each of them
+   * once, so the two copies here may share them. An id that the section writes by itself is no such one.
+   */
+  addresses?: readonly string[] | undefined;
 }
 
 function stringsIn(data: unknown): string[] {
@@ -35,8 +40,14 @@ function stringsIn(data: unknown): string[] {
 /** Whether people read it: it has a space in it, or begins with a capital letter and goes on small. */
 const isText = (text: string) => /\S\s+\S|^\p{Lu}.*\p{Ll}/u.test(text);
 
-/** `"The day"` and `"Room"`, and neither `"#start"` nor `"USD"`, `"free"` or `"2026-05-01"`. */
-export const textsIn = (data: unknown) => stringsIn(data).filter(isText);
+/**
+ * `"The day"` and `"Room"`, and neither `"#start"` nor `"USD"`, `"free"` or `"2026-05-01"`. An empty line in
+ * a text begins a new paragraph, which is a text of its own.
+ */
+export const textsIn = (data: unknown) =>
+  stringsIn(data)
+    .flatMap((text) => text.split(/\n\s*\n/))
+    .filter(isText);
 
 /** Each letter as one of another alphabet, so that no two words become the same. */
 const foreign = (text: string) =>
@@ -78,15 +89,19 @@ const hidden = (root: Element) =>
 export const wordsOf = (root: Element) =>
   oneLine([root.textContent ?? "", ...hidden(root)].join(" "));
 
-/** Each text of the element that has an English word in it, but for what is in a `known` one. */
-export function leftInEnglish(root: Element, known: readonly string[] = []): string[] {
+/** Every text of its own in the element, in the order of the alphabet: a panel may lie elsewhere later. */
+export function textsOf(root: Element): string[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const found = hidden(root);
   while (walker.nextNode()) found.push(oneLine(walker.currentNode.textContent ?? ""));
-  return [...new Set(found)].filter(
+  return found.filter(Boolean).sort();
+}
+
+/** Each text of the element that has an English word in it, but for what is in a `known` one. */
+export const leftInEnglish = (root: Element, known: readonly string[] = []) =>
+  [...new Set(textsOf(root))].filter(
     (text) => /[a-z]{2}/i.test(text) && !known.some((one) => one.includes(text)),
   );
-}
 
 const speaks = "img, svg, picture, video, canvas, iframe, input, select, textarea, hr, br";
 
@@ -120,11 +135,13 @@ const levelsIn = (root: Element) =>
 const references = ["aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "for"];
 
 /** An id that is there twice, or a name that leads out of its own copy or to nothing. */
-export function mixedUp(copies: readonly Element[]): string[] {
+export function mixedUp(copies: readonly Element[], addresses: readonly string[] = []): string[] {
   const ids = copies.flatMap((copy) =>
     [copy, ...copy.querySelectorAll("[id]")].flatMap(({ id }) => id || []),
   );
-  const twice = ids.filter((id, index) => ids.indexOf(id) !== index).map((id) => `twice: ${id}`);
+  const twice = ids
+    .filter((id, index) => ids.indexOf(id) !== index && !addresses.includes(id))
+    .map((id) => `twice: ${id}`);
   const lost = copies.flatMap((copy) =>
     references.flatMap((name) =>
       [copy, ...copy.querySelectorAll(`[${name}]`)].flatMap((el) =>
@@ -166,7 +183,14 @@ export function speakGerman(): () => void {
  */
 export function testSectionContract<Props extends object>(
   Section: ComponentType<Props>,
-  { landmark = "region", level = 2, looks = [], optional = {}, data }: SectionContract<Props> = {},
+  {
+    landmark = "region",
+    level = 2,
+    looks = [],
+    optional = {},
+    data,
+    addresses,
+  }: SectionContract<Props> = {},
 ): void {
   const draw = (props: object = {}) => createElement(Section, props as Props);
   const show = (props?: object) => {
@@ -224,14 +248,16 @@ export function testSectionContract<Props extends object>(
         const container = document.createElement("div");
         container.innerHTML = renderToString(app);
         document.body.append(container);
-        const sent = wordsOf(container);
+        const sent = textsOf(container);
         if (data && look === all[0]) {
+          const words = wordsOf(container);
           const texts = textsIn({ ...data, labels: undefined });
-          expect(texts.filter((text) => !sent.includes(oneLine(text)))).toEqual([]);
+          expect(texts.filter((text) => !words.includes(oneLine(text)))).toEqual([]);
         }
         const onRecoverableError = vi.fn();
         const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));
-        expect(wordsOf(container)).toBe(sent);
+        // In the whole page, as a closed panel may have gone to its end.
+        expect(textsOf(document.body)).toEqual(sent);
         // jsdom has a document, so React 18 warns of each layout effect on this server. A real one has none.
         const calls = said
           .flatMap((spy) => spy.mock.calls)
@@ -249,7 +275,8 @@ export function testSectionContract<Props extends object>(
       const same = stringsIn(data).filter((text) => !isText(text));
       for (const look of all) {
         const other = { ...propsFrom(abroad(data) as object), ...look };
-        expect(leftInEnglish(show(other), [...same, ...stringsIn(look)])).toEqual([]);
+        show(other);
+        expect(leftInEnglish(document.body, [...same, ...stringsIn(look)])).toEqual([]);
       }
       // Such as an attribute that no element has: the file has something that is no prop.
       expect(said.mock.calls).toEqual([]);
@@ -264,7 +291,7 @@ export function testSectionContract<Props extends object>(
             {draw(look)}
           </>,
         );
-        expect(mixedUp([...container.children])).toEqual([]);
+        expect(mixedUp([...container.children], addresses)).toEqual([]);
       }
     });
 

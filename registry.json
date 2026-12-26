@@ -472,6 +472,18 @@
       ]
     },
     {
+      "name": "message-form",
+      "type": "registry:ui",
+      "title": "Message Form",
+      "description": "A contact form with its errors, its sending and its answer already thought through.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "multi-select",
       "type": "registry:ui",
       "title": "Multi Select",
@@ -664,6 +676,18 @@
       ]
     },
     {
+      "name": "repeater",
+      "type": "registry:ui",
+      "title": "Repeater",
+      "description": "A group of fields people can add, remove and put in order, as often as needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/repeater.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable-textarea",
       "type": "registry:ui",
       "title": "Resizable Textarea",
@@ -768,6 +792,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signup-form",
+      "type": "registry:ui",
+      "title": "Signup Form",
+      "description": "One email field and one button for newsletters, with an answer that helps.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/signup-form.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1097,6 +1133,30 @@
       ]
     },
     {
+      "name": "event-calendar-month",
+      "type": "registry:ui",
+      "title": "Event Calendar Month",
+      "description": "A month of events, with long ones running over its days and the rest behind a count.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-month.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-week",
+      "type": "registry:ui",
+      "title": "Event Calendar Week",
+      "description": "A week, some days or one day of events against the hours, with an all-day row.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-week.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "local-time",
       "type": "registry:ui",
       "title": "Local Time",
@@ -1143,6 +1203,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "period-stepper",
+      "type": "registry:ui",
+      "title": "Period Stepper",
+      "description": "Go to the previous or next day, week, month or year, with the period between.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/period-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["period-stepper-picker"]
     },
     {
       "name": "range-calendar",
@@ -1301,6 +1374,18 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "type": "registry:ui",
+      "title": "Activity Feed",
+      "description": "Who did what and when: a history of people's actions, grouped by day.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/activity-feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "article-parts",
       "type": "registry:ui",
       "title": "Article Parts",
@@ -1320,6 +1405,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "Avatar Group",
+      "description": "The first few avatars of a group, a number for the rest, and a list of everybody.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/avatar-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3274,6 +3371,18 @@
       ]
     },
     {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "description": "Shows how good a new password is and what would make it better.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/password-strength.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "permission-prompt",
       "type": "registry:ui",
       "title": "Permission Prompt",
@@ -4956,6 +5065,18 @@
       ]
     },
     {
+      "name": "cart-fill-icon",
+      "type": "registry:ui",
+      "title": "Cart Fill Icon",
+      "description": "A cart that fills as things are put in and shakes when one is refused.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/cart-fill-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chevron-toggle-icon",
       "type": "registry:ui",
       "title": "Chevron Toggle Icon",
@@ -4968,6 +5089,18 @@
       ]
     },
     {
+      "name": "cloud-state-icon",
+      "type": "registry:ui",
+      "title": "Cloud State Icon",
+      "description": "A cloud that shows saved, saving, offline or a clash.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/cloud-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "copy-check-icon",
       "type": "registry:ui",
       "title": "Copy Check Icon",
@@ -4975,6 +5108,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/copy-check-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "document-state-icon",
+      "type": "registry:ui",
+      "title": "Document State Icon",
+      "description": "A page that is a draft, in review, signed, published or put away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/document-state-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5040,6 +5185,18 @@
       ]
     },
     {
+      "name": "message-state-icon",
+      "type": "registry:ui",
+      "title": "Message State Icon",
+      "description": "Ticks that tell whether a message was sent, delivered or read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/message-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "open-close-icons",
       "type": "registry:ui",
       "title": "Open Close Icons",
@@ -5047,6 +5204,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/open-close-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "parcel-state-icon",
+      "type": "registry:ui",
+      "title": "Parcel State Icon",
+      "description": "A parcel from packed to on its way to handed over, or on its way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/parcel-state-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5232,6 +5401,30 @@
       ]
     },
     {
+      "name": "chat-notice",
+      "type": "registry:ui",
+      "title": "Chat Notice",
+      "description": "Says in the chat that an answer failed, stopped or hit a limit, and what to do next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/chat-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "Holds the messages of a chat, and follows the answer as it grows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/conversation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation-list",
       "type": "registry:ui",
       "title": "Conversation List",
@@ -5299,6 +5492,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message Actions",
+      "description": "The small buttons under an answer: copy, try again, good, bad, and more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-actions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5964,6 +6169,22 @@
       ]
     },
     {
+      "name": "cta-bar",
+      "type": "registry:block",
+      "title": "Call to Action in One Row",
+      "description": "A slim band with a sentence at one end and the button at the other.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cta-bar/cta-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cta-bar/cta-bar-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-centered",
       "type": "registry:block",
       "title": "Centred Call to Action",
@@ -6076,6 +6297,22 @@
       ]
     },
     {
+      "name": "questions-accordion",
+      "type": "registry:block",
+      "title": "Questions in One Column",
+      "description": "Six to ten common questions in a centred column, each opening to its answer.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/questions-accordion/questions-accordion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/questions-accordion/questions-accordion-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-footer-columns",
       "type": "registry:block",
       "title": "Site Footer with Columns",
@@ -6087,6 +6324,38 @@
         },
         {
           "path": "apps/docs/src/blocks/site-footer-columns/site-footer-columns-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-menus",
+      "type": "registry:block",
+      "title": "Site Header with Menus",
+      "description": "Links that open small panels of pages, each with an icon and a line of text.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-menus/site-header-menus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-menus/site-header-menus-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-grid",
+      "type": "registry:block",
+      "title": "Testimonials in a Grid",
+      "description": "Three to nine customer quotes in cards of equal height, each with a name and a role.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/testimonials-grid/testimonials-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonials-grid/testimonials-grid-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -10193,6 +10462,18 @@
       ]
     },
     {
+      "name": "activity-groups",
+      "type": "registry:lib",
+      "title": "Activity Groups",
+      "description": "Sorts what people did by day, and merges what one of them did again and again.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/activity-groups.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "add-on-rules",
       "type": "registry:lib",
       "title": "Add-on Rules",
@@ -10273,6 +10554,18 @@
         {
           "path": "packages/ui/src/lib/answer-calls.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "app-screen",
+      "type": "registry:component",
+      "title": "App Screen",
+      "description": "The frame of an app template: its height, bars, panes and the level of its titles.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/app-screen.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -10380,6 +10673,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/availability-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-layout",
+      "type": "registry:lib",
+      "title": "Avatar Group Layout",
+      "description": "Whom an Avatar Group shows, how its avatars are cut out, and what its number knows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/avatar-group-layout.ts",
           "type": "registry:lib"
         }
       ]
@@ -11189,6 +11494,18 @@
       ]
     },
     {
+      "name": "conversation-keeper",
+      "type": "registry:lib",
+      "title": "Conversation Keeper",
+      "description": "Keeps what one reads in a chat where it is, and makes room for a question at the top.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/conversation-keeper.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "conversation-list-groups",
       "type": "registry:lib",
       "title": "Conversation List groups",
@@ -11753,6 +12070,30 @@
       ]
     },
     {
+      "name": "use-event-calendar-drag",
+      "type": "registry:hook",
+      "title": "Event Calendar Drag",
+      "description": "What the views of a calendar share while events are moved, drawn and pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-calendar-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-parts",
+      "type": "registry:component",
+      "title": "Event Calendar Parts",
+      "description": "What the week and the month draw alike: an event to move, and the list behind a count.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-drag-math",
       "type": "registry:lib",
       "title": "Event Drag Math",
@@ -11977,6 +12318,18 @@
         {
           "path": "packages/ui/src/lib/form-data.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form-names-context",
+      "type": "registry:hook",
+      "title": "Form Names Context",
+      "description": "Tells the parts of a Form when they may give its fields other names.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/form-names-context.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -12581,6 +12934,18 @@
       ]
     },
     {
+      "name": "member-rules",
+      "type": "registry:lib",
+      "title": "Member Rules",
+      "description": "Says who may change, remove or invite whom, with the reason when it isn't allowed.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/member-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "mentions-input-text",
       "type": "registry:lib",
       "title": "Mentions Input Text",
@@ -12600,6 +12965,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/merge-class-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "message-form-mail",
+      "type": "registry:lib",
+      "title": "Message Form Mail",
+      "description": "Writes what was typed into a form into the address of a prepared email.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/message-form-mail.ts",
           "type": "registry:lib"
         }
       ]
@@ -12845,6 +13222,30 @@
       ]
     },
     {
+      "name": "password-strength-estimate",
+      "type": "registry:lib",
+      "title": "Password Strength Estimate",
+      "description": "Tells how hard a password is to guess, in a browser or on a server.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/password-strength-estimate.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-password-strength-input",
+      "type": "registry:hook",
+      "title": "Password Strength Input",
+      "description": "Reads the password from the input that shares a Field with a Password Strength.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-password-strength-input.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "path-pulse",
       "type": "registry:lib",
       "title": "Path Pulse",
@@ -12864,6 +13265,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/pdf-source.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "period-stepper-picker",
+      "type": "registry:component",
+      "title": "Period Stepper Picker",
+      "description": "The period of a Period Stepper as a button that opens a calendar.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/period-stepper-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "period-stepper-state",
+      "type": "registry:lib",
+      "title": "Period Stepper State",
+      "description": "What a Period Stepper works out and tells its parts, and how it writes a period.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/period-stepper-state.tsx",
           "type": "registry:lib"
         }
       ]
@@ -13313,6 +13738,18 @@
       ]
     },
     {
+      "name": "sample-people-additions",
+      "type": "registry:component",
+      "title": "Sample People: additions",
+      "description": "What social screens need of the sample people: handles, presence, groups and times.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-people-additions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sample-pictures",
       "type": "registry:component",
       "title": "Sample Pictures",
@@ -13752,6 +14189,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/state-icon.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "state-marks",
+      "type": "registry:lib",
+      "title": "State Marks",
+      "description": "What draws the marks of an icon in a state, and cuts out the room they need.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/state-marks.tsx",
           "type": "registry:lib"
         }
       ]

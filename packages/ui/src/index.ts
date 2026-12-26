@@ -907,15 +907,30 @@ export {
   AnimatedWindIcon,
 } from "./components/icons/animated-weather.js";
 export {
+  CartFillIcon,
+  type CartFillIconOwnProps,
+  type CartFillIconProps,
+} from "./components/icons/cart-fill-icon.js";
+export {
   ChevronToggleIcon,
   type ChevronToggleIconOwnProps,
   type ChevronToggleIconProps,
 } from "./components/icons/chevron-toggle-icon.js";
 export {
+  CloudStateIcon,
+  type CloudStateIconOwnProps,
+  type CloudStateIconProps,
+} from "./components/icons/cloud-state-icon.js";
+export {
   CopyCheckIcon,
   type CopyCheckIconOwnProps,
   type CopyCheckIconProps,
 } from "./components/icons/copy-check-icon.js";
+export {
+  DocumentStateIcon,
+  type DocumentStateIconOwnProps,
+  type DocumentStateIconProps,
+} from "./components/icons/document-state-icon.js";
 export {
   BookmarkToggleIcon,
   type BookmarkToggleIconProps,
@@ -967,6 +982,11 @@ export {
   type MenuCloseIconProps,
 } from "./components/icons/menu-close-icon.js";
 export {
+  MessageStateIcon,
+  type MessageStateIconOwnProps,
+  type MessageStateIconProps,
+} from "./components/icons/message-state-icon.js";
+export {
   BookToggleIcon,
   type BookToggleIconProps,
   BoxToggleIcon,
@@ -986,6 +1006,11 @@ export {
   type PlugToggleIconProps,
   type SheetToggleIconOwnProps,
 } from "./components/icons/open-close-icons.js";
+export {
+  ParcelStateIcon,
+  type ParcelStateIconOwnProps,
+  type ParcelStateIconProps,
+} from "./components/icons/parcel-state-icon.js";
 export {
   PlayPauseIcon,
   type PlayPauseIconOwnProps,
@@ -1070,6 +1095,21 @@ export {
   AccordionTrigger,
   type AccordionTriggerProps,
 } from "./components/ui/accordion.js";
+export {
+  ActivityChange,
+  type ActivityChangeOwnProps,
+  type ActivityChangeProps,
+  ActivityFeed,
+  type ActivityFeedLabels,
+  type ActivityFeedOwnProps,
+  type ActivityFeedProps,
+  ActivityGroup,
+  type ActivityGroupOwnProps,
+  type ActivityGroupProps,
+  ActivityItem,
+  type ActivityItemOwnProps,
+  type ActivityItemProps,
+} from "./components/ui/activity-feed.js";
 export {
   AddOnGroup,
   type AddOnGroupOwnProps,
@@ -1348,7 +1388,10 @@ export {
   AvatarFallback,
   type AvatarFallbackProps,
   AvatarGroup,
+  type AvatarGroupOwnProps,
+  type AvatarGroupPerson,
   type AvatarGroupProps,
+  type AvatarGroupRest,
   AvatarImage,
   type AvatarImageProps,
   type AvatarProps,
@@ -1361,6 +1404,11 @@ export {
   type AvatarNameOwnProps,
   type AvatarNameProps,
 } from "./components/ui/avatar-extras.js";
+export {
+  AvatarGroupMore,
+  type AvatarGroupMoreOwnProps,
+  type AvatarGroupMoreProps,
+} from "./components/ui/avatar-group.js";
 export {
   AvatarUpload,
   type AvatarUploadLabels,
@@ -1654,6 +1702,23 @@ export {
   type CharacterCountProps,
   type CharacterCountValue,
 } from "./components/ui/character-count.js";
+export {
+  ChatNotice,
+  ChatNoticeActions,
+  type ChatNoticeActionsProps,
+  ChatNoticeCountdown,
+  type ChatNoticeCountdownOwnProps,
+  type ChatNoticeCountdownProps,
+  ChatNoticeDescription,
+  type ChatNoticeDescriptionProps,
+  type ChatNoticeKind,
+  type ChatNoticeLabels,
+  type ChatNoticeOpenChangeDetails,
+  type ChatNoticeOwnProps,
+  type ChatNoticeProps,
+  ChatNoticeTitle,
+  type ChatNoticeTitleProps,
+} from "./components/ui/chat-notice.js";
 export {
   Checkbox,
   CheckboxGroup,
@@ -1991,6 +2056,25 @@ export {
   ContextMenuTrigger,
   type ContextMenuTriggerProps,
 } from "./components/ui/context-menu.js";
+export {
+  Conversation,
+  ConversationContent,
+  type ConversationContentOwnProps,
+  type ConversationContentProps,
+  ConversationHistory,
+  type ConversationHistoryOwnProps,
+  type ConversationHistoryProps,
+  ConversationJump,
+  type ConversationJumpLabels,
+  type ConversationJumpOwnProps,
+  type ConversationJumpProps,
+  type ConversationLabels,
+  type ConversationOwnProps,
+  type ConversationProps,
+  type ConversationScrollOptions,
+  type UseConversationReturn,
+  useConversation,
+} from "./components/ui/conversation.js";
 export {
   ConversationList,
   ConversationListActions,
@@ -2499,6 +2583,23 @@ export {
   type UseEventCalendarReturn,
   useEventCalendar,
 } from "./components/ui/event-calendar.js";
+export {
+  type EventCalendarDayPressDetails,
+  EventCalendarMonth,
+  type EventCalendarMonthLabels,
+  type EventCalendarMonthOwnProps,
+  type EventCalendarMonthProps,
+} from "./components/ui/event-calendar-month.js";
+export {
+  type EventCalendarBackground,
+  EventCalendarDay,
+  type EventCalendarDayOwnProps,
+  type EventCalendarDayProps,
+  EventCalendarWeek,
+  type EventCalendarWeekLabels,
+  type EventCalendarWeekOwnProps,
+  type EventCalendarWeekProps,
+} from "./components/ui/event-calendar-week.js";
 export {
   ExpandingButton,
   type ExpandingButtonOwnProps,
@@ -3280,10 +3381,50 @@ export {
   type MessageTimeProps,
 } from "./components/ui/message.js";
 export {
+  MessageAction,
+  MessageActionCopy,
+  type MessageActionCopyOwnProps,
+  type MessageActionCopyProps,
+  type MessageActionOwnProps,
+  type MessageActionProps,
+  MessageActionRating,
+  type MessageActionRatingOwnProps,
+  type MessageActionRatingProps,
+  MessageActionRetry,
+  type MessageActionRetryOwnProps,
+  type MessageActionRetryProps,
+  MessageActions,
+  type MessageActionsOwnProps,
+  type MessageActionsProps,
+} from "./components/ui/message-actions.js";
+export {
   MessageEditor,
   type MessageEditorOwnProps,
   type MessageEditorProps,
 } from "./components/ui/message-editor.js";
+export {
+  MessageForm,
+  type MessageFormAnswer,
+  type MessageFormControlProps,
+  type MessageFormField,
+  type MessageFormFieldName,
+  MessageFormFields,
+  type MessageFormFieldsOwnProps,
+  type MessageFormFieldsProps,
+  type MessageFormLabels,
+  type MessageFormOwnProps,
+  type MessageFormProps,
+  type MessageFormSend,
+  MessageFormSent,
+  type MessageFormSentOwnProps,
+  type MessageFormSentProps,
+  type MessageFormState,
+  type MessageFormStatus,
+  type MessageFormValues,
+  type UseMessageFormOptions,
+  type UseMessageFormReturn,
+  useMessageForm,
+} from "./components/ui/message-form.js";
 export {
   Meter,
   MeterLabel,
@@ -3705,6 +3846,18 @@ export {
   type PasswordFieldRevealedDetails,
 } from "./components/ui/password-field.js";
 export {
+  PasswordStrength,
+  type PasswordStrengthLabels,
+  PasswordStrengthMeter,
+  type PasswordStrengthMeterOwnProps,
+  type PasswordStrengthMeterProps,
+  type PasswordStrengthOwnProps,
+  type PasswordStrengthProps,
+  PasswordStrengthRules,
+  type PasswordStrengthRulesOwnProps,
+  type PasswordStrengthRulesProps,
+} from "./components/ui/password-strength.js";
+export {
   type PayAnswer,
   PayButton,
   type PayButtonLabels,
@@ -3775,6 +3928,30 @@ export {
   type PeriodPickerTriggerProps,
   type PeriodPickerValue,
 } from "./components/ui/period-picker.js";
+export {
+  PeriodStepper,
+  type PeriodStepperChangeDetails,
+  PeriodStepperLabel,
+  type PeriodStepperLabelProps,
+  type PeriodStepperLabels,
+  PeriodStepperNext,
+  type PeriodStepperNextProps,
+  type PeriodStepperOwnProps,
+  PeriodStepperPrevious,
+  type PeriodStepperPreviousProps,
+  type PeriodStepperProps,
+  PeriodStepperRow,
+  type PeriodStepperRowProps,
+  PeriodStepperToday,
+  type PeriodStepperTodayProps,
+  PeriodStepperUnits,
+  type PeriodStepperUnitsProps,
+} from "./components/ui/period-stepper.js";
+export {
+  PeriodStepperPicker,
+  type PeriodStepperPickerOwnProps,
+  type PeriodStepperPickerProps,
+} from "./components/ui/period-stepper-picker.js";
 export {
   type PermissionAnswer,
   type PermissionBrowser,
@@ -4313,6 +4490,20 @@ export {
   type RelativeTimeProps,
 } from "./components/ui/relative-time.js";
 export {
+  Repeater,
+  RepeaterAdd,
+  type RepeaterAddOwnProps,
+  type RepeaterAddProps,
+  type RepeaterChange,
+  RepeaterItem,
+  type RepeaterItemOwnProps,
+  type RepeaterItemProps,
+  type RepeaterLabels,
+  type RepeaterOwnProps,
+  type RepeaterProps,
+  type RepeaterTools,
+} from "./components/ui/repeater.js";
+export {
   type PanelSize,
   type PanelSizes,
   ResizableHandle,
@@ -4831,6 +5022,26 @@ export {
   SignaturePadUpload,
   type SignaturePadUploadProps,
 } from "./components/ui/signature-pad.js";
+export {
+  SignupForm,
+  type SignupFormAnswer,
+  SignupFormDone,
+  type SignupFormDoneOwnProps,
+  type SignupFormDoneProps,
+  type SignupFormLabels,
+  SignupFormNote,
+  type SignupFormNoteOwnProps,
+  type SignupFormNoteProps,
+  type SignupFormOwnProps,
+  type SignupFormProps,
+  type SignupFormState,
+  type SignupFormStatus,
+  type SignupFormSubscribe,
+  type SignupFormValues,
+  type UseSignupFormOptions,
+  type UseSignupFormReturn,
+  useSignupForm,
+} from "./components/ui/signup-form.js";
 export {
   SiteFooter,
   SiteFooterBar,
@@ -6225,6 +6436,16 @@ export {
   type WhyRenderChange,
 } from "./hooks/use-why-render.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
+export {
+  type ActivityActor,
+  type ActivityDay,
+  type ActivityEntry,
+  type ActivityFieldChange,
+  type ActivityRun,
+  type ActivityTarget,
+  type GroupActivitiesOptions,
+  groupActivities,
+} from "./lib/activity-groups.js";
 export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
 export { answerCalls } from "./lib/answer-calls.js";
 export type { ArcDiagramText } from "./lib/arc-diagram-text.js";
@@ -6746,6 +6967,17 @@ export {
   paginationRange,
 } from "./lib/pagination-range.js";
 export { type PartialJson, type PartialJsonValue, parsePartialJson } from "./lib/partial-json.js";
+export {
+  estimatePassword,
+  type PasswordEstimate,
+  type PasswordEstimator,
+  type PasswordPolicy,
+  type PasswordRuleOptions,
+  type PasswordScore,
+  type PasswordStrengthRule,
+  type PasswordWeakness,
+  passwordRule,
+} from "./lib/password-strength-estimate.js";
 export { pathMask, pulseAxis, pulseCss } from "./lib/path-pulse.js";
 export {
   createPdfSource,

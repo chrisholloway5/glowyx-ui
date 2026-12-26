@@ -642,6 +642,7 @@ export const tokenNames = [
   "--glowyx-aurora-strength",
   "--glowyx-aurora-blur",
   "--glowyx-scroll-stage-radius",
+  "--glowyx-conversation-width",
   "--glowyx-sidenote-width",
   "--glowyx-sidenote-gap",
 ] as const;

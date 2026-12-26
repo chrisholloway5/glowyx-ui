@@ -547,11 +547,90 @@ export default function ${example}() {
   };
 }
 
-function block(piece: NewPiece): Files {
-  const { id, title, category } = piece;
+/** The entry of a template, with where its texts stand if they have a file of their own. */
+function blockEntry({ id, title, category }: NewPiece, hint = ""): Files {
+  const placed = familyLines(id, readKnown());
+  return {
+    [`${ENTRIES}/${id}.ts`]: `import type { Item } from "../item.ts";
+
+export default {
+  kind: "block",
+  id: "${id}",
+  title: "${title}",
+  ${words.description}
+  category: "${category}",
+  ${placed.length > 0 ? placed.join("\n  ") : "// TODO: name its family, one of content/families.ts, for its place in the gallery."}
+  ${words.keywords}
+  makeItYours: [{ text: "${hint}TODO: say what to change first, and where it stands." }],
+  ${words.accessibility}
+} as const satisfies Item;
+`,
+  };
+}
+
+/**
+ * A section of a website or a shop: in the frame that all of them share, with its words in a file of their
+ * own, and with the test of what every section does.
+ */
+function section(piece: NewPiece): Files {
+  const { id, title } = piece;
   const name = pascal(id);
   const folder = `apps/docs/src/blocks/${id}`;
-  const placed = familyLines(id, readKnown());
+  return {
+    [`${folder}/${id}-data.tsx`]: `/** What people read, by the names of the props. A list or a picture is exported under its prop's name. */
+export const text = {
+  title: "${title}",
+  description: "TODO: write what stands there on a real page. The company is made up.",
+};
+`,
+    [`${folder}/${id}.tsx`]: `import {
+  Section,
+  SectionDescription,
+  SectionHeader,
+  type SectionProps,
+  SectionTitle,
+} from "glowyx-ui";
+import type { ReactNode } from "react";
+import { text } from "./${id}-data";
+
+export interface ${name}Props extends Omit<SectionProps, "title" | "children"> {
+  title?: ReactNode;
+  description?: ReactNode;
+}
+
+/** TODO: make it, and say here what it is. Its columns go by the room it has, with @2xl: and @5xl:, not by the window. */
+export function ${name}({
+  title = text.title,
+  description = text.description,
+  ...props
+}: ${name}Props) {
+  return (
+    <Section {...props}>
+      <SectionHeader>
+        <SectionTitle>{title}</SectionTitle>
+        {description && <SectionDescription>{description}</SectionDescription>}
+      </SectionHeader>
+    </Section>
+  );
+}
+`,
+    [`${folder}/${id}.test.tsx`]: `// @vitest-environment jsdom
+import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { ${name} } from "./${id}";
+import * as data from "./${id}-data";
+
+// TODO: name its other looks and all that may be left out, and prove what somebody does with it.
+testSectionContract(${name}, { looks: [], optional: { description: null }, data });
+`,
+    ...blockEntry(piece, `The texts stand in \`${id}-data.tsx\`. `),
+  };
+}
+
+/** A screen of an app. */
+function screen(piece: NewPiece): Files {
+  const { id, title } = piece;
+  const name = pascal(id);
+  const folder = `apps/docs/src/blocks/${id}`;
   return {
     [`${folder}/${id}.tsx`]: `import { Card, CardContent, CardHeader, CardTitle } from "glowyx-ui";
 
@@ -590,20 +669,7 @@ describe("${name}", () => {
   });
 });
 `,
-    [`${ENTRIES}/${id}.ts`]: `import type { Item } from "../item.ts";
-
-export default {
-  kind: "block",
-  id: "${id}",
-  title: "${title}",
-  ${words.description}
-  category: "${category}",
-  ${placed.length > 0 ? placed.join("\n  ") : "// TODO: name its family, one of content/families.ts, for its place in the gallery."}
-  ${words.keywords}
-  makeItYours: [{ text: "TODO: say what to change first, and where it stands." }],
-  ${words.accessibility}
-} as const satisfies Item;
-`,
+    ...blockEntry(piece),
   };
 }
 
@@ -776,6 +842,9 @@ export default {
 `,
   };
 }
+
+const block = (piece: NewPiece) =>
+  piece.category === "app-templates" ? screen(piece) : section(piece);
 
 /** The default theme's values on a class of its own: `theme-forest` for themes/theme-forest.css. */
 function theme(piece: NewPiece): Files {

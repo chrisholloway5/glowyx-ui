@@ -39,6 +39,13 @@ describe("textsIn", () => {
     };
     expect(textsIn({ plan })).toEqual(["Room", "two a year", "Élan"]);
   });
+
+  it("takes the paragraphs of a text one by one", () => {
+    expect(textsIn({ answer: "Yes, at once.\n\nAnd later too." })).toEqual([
+      "Yes, at once.",
+      "And later too.",
+    ]);
+  });
 });
 
 describe("abroad", () => {
@@ -102,6 +109,7 @@ describe("mixedUp", () => {
 
   it("finds an id that is there twice, and a name that leads into the other copy", () => {
     expect(mixedUp([copy("a", "a"), copy("a", "a")])).toEqual(["twice: a"]);
+    expect(mixedUp([copy("a", "a"), copy("a", "a")], ["a"])).toEqual([]);
     expect(mixedUp([copy("a", "a"), copy("b", "a")])).toEqual([
       "aria-labelledby of a ul finds no a beside it",
     ]);

@@ -448,12 +448,14 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
     if (!slotUnder || !canPick) return;
     if (event.button !== 0 || isOff(slotUnder)) return;
     const page = slotUnder.ownerDocument;
+    const view = page.defaultView ?? window;
     held.current.column = Number(slotUnder.dataset.gridCell?.split(":")[1]);
     setIsDragging(true);
     grid.gridProps.onMouseDown?.(event);
     const stop = () => {
       page.removeEventListener("mouseup", onUp);
       page.removeEventListener("mousemove", onMove);
+      view.removeEventListener("keydown", onKey, true);
       held.current.column = null;
       setIsDragging(false);
     };
@@ -470,8 +472,19 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
       stop();
       mark(null);
     };
+    const onKey = (key: globalThis.KeyboardEvent) => {
+      if (key.key !== "Escape" || key.isComposing) return;
+      key.preventDefault();
+      // It ends the drag, not the dialog around it.
+      key.stopPropagation();
+      stop();
+      mark(null);
+      // useGridCells would follow the pointer until the button comes up. This tells it that it is over.
+      page.dispatchEvent(new Event("pointercancel"));
+    };
     page.addEventListener("mouseup", onUp);
     page.addEventListener("mousemove", onMove);
+    view.addEventListener("keydown", onKey, true);
   }
 
   function onClick(event: MouseEvent<HTMLElement>) {

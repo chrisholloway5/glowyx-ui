@@ -860,8 +860,9 @@ export const MobileNavFooter = forwardRef<HTMLElement, MobileNavFooterProps>(
       "mobile-nav-footer",
       cn(
         "sticky bottom-0 z-1 flex shrink-0 flex-wrap gap-2 border-border border-t px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] *:max-w-full *:flex-auto",
-        // With large text a button is wider than a phone.
-        "[&>[data-slot=button]]:h-auto [&>[data-slot=button]]:min-h-11 [&>[data-slot=button]]:whitespace-normal [&>[data-slot=button]]:py-1.5",
+        // With large text a button is wider than a phone, and so is a link that looks like one.
+        "[&>.glowyx:not([data-slot=icon-button])]:h-auto [&>.glowyx:not([data-slot=icon-button])]:min-h-11 [&>.glowyx:not([data-slot=icon-button])]:py-1.5",
+        "[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere [&>.glowyx:not([data-slot=icon-button])]:whitespace-normal [&>.glowyx:not([data-slot=icon-button])]:text-center",
         from === "side" ? "bg-popover" : "bg-background",
       ),
       props,

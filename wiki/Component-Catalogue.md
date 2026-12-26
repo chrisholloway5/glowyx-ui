@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->512 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->529 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,22 +10,22 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (76) ·
-[Dates and times](#dates-and-times) (32) ·
-[Data display](#data-display) (42) ·
+[Forms and inputs](#forms-and-inputs) (79) ·
+[Dates and times](#dates-and-times) (35) ·
+[Data display](#data-display) (44) ·
 [Media](#media) (27) ·
 [Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
-[Feedback](#feedback) (39) ·
+[Feedback](#feedback) (40) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (11) ·
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
-[Animated icons](#animated-icons) (28) ·
-[Chat and AI](#chat-and-ai) (26) ·
+[Animated icons](#animated-icons) (33) ·
+[Chat and AI](#chat-and-ai) (29) ·
 [Commerce](#commerce) (39) ·
-[Website templates](#website-templates) (8) ·
+[Website templates](#website-templates) (12) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
@@ -79,6 +79,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Masked Input](https://glowyx-ui.com/docs/components/masked-input/) | Shapes a number with a fixed pattern while it is typed: IBAN, tax or licence number. |
 | [Mention Text](https://glowyx-ui.com/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
 | [Mentions Input](https://glowyx-ui.com/docs/components/mentions-input/) | A text area that suggests people, topics or commands after @, # or /. |
+| [Message Form](https://glowyx-ui.com/docs/components/message-form/) | A contact form with its errors, its sending and its answer already thought through. |
 | [Multi Select](https://glowyx-ui.com/docs/components/multi-select/) | Chooses several options from a list and shows them as chips in the field. |
 | [Native Select](https://glowyx-ui.com/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://glowyx-ui.com/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
@@ -95,6 +96,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Range Filter](https://glowyx-ui.com/docs/components/range-filter/) | From and to: two fields, a slider and bars that show how many results lie where. |
 | [Ranking List](https://glowyx-ui.com/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://glowyx-ui.com/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Repeater](https://glowyx-ui.com/docs/components/repeater/) | A group of fields people can add, remove and put in order, as often as needed. |
 | [Resizable Textarea](https://glowyx-ui.com/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Save Status](https://glowyx-ui.com/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Schema Form](https://glowyx-ui.com/docs/components/schema-form/) | Draws a whole form from a list of its fields, with your own controls where needed. |
@@ -104,6 +106,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Select](https://glowyx-ui.com/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://glowyx-ui.com/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
 | [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/) | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture. |
+| [Signup Form](https://glowyx-ui.com/docs/components/signup-form/) | One email field and one button for newsletters, with an answer that helps. |
 | [Slider](https://glowyx-ui.com/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
 | [Slider Scale](https://glowyx-ui.com/docs/components/slider-scale/) | Adds marks, labels, a value bubble and a number field to a slider. |
 | [Spam Trap](https://glowyx-ui.com/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |
@@ -136,10 +139,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/) | A day and a time in one field, with the time zone when it matters. |
 | [Day Heading](https://glowyx-ui.com/docs/components/day-heading/) | Today, Yesterday or the date, over a chat, a feed or a list grouped by day. |
 | [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/) | The frame of a full calendar: its events, its views, its heading and its days. |
+| [Event Calendar Month](https://glowyx-ui.com/docs/components/event-calendar-month/) | A month of events, with long ones running over its days and the rest behind a count. |
+| [Event Calendar Week](https://glowyx-ui.com/docs/components/event-calendar-week/) | A week, some days or one day of events against the hours, with an all-day row. |
 | [Local Time](https://glowyx-ui.com/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |
 | [Month Picker](https://glowyx-ui.com/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |
 | [Opening Hours](https://glowyx-ui.com/docs/components/opening-hours/) | Whether a place is open now, when that changes, and its hours of the week. |
 | [Period Picker](https://glowyx-ui.com/docs/components/period-picker/) | A report's period with its comparison: last 30 days against the 30 days before. |
+| [Period Stepper](https://glowyx-ui.com/docs/components/period-stepper/) | Go to the previous or next day, week, month or year, with the period between. |
 | [Range Calendar](https://glowyx-ui.com/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
 | [Relative Time](https://glowyx-ui.com/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
 | [Time Field](https://glowyx-ui.com/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
@@ -158,8 +164,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/) | Who did what and when: a history of people's actions, grouped by day. |
 | [Article Parts](https://glowyx-ui.com/docs/components/article-parts/) | The card, the byline and the topics that every blog list and article shares. |
 | [Avatar](https://glowyx-ui.com/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
+| [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) | The first few avatars of a group, a number for the rest, and a list of everybody. |
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Card](https://glowyx-ui.com/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
@@ -347,6 +355,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) | Shows that something is there but needs a sign-in, a plan or a right to be used. |
+| [Password Strength](https://glowyx-ui.com/docs/components/password-strength/) | Shows how good a new password is and what would make it better. |
 | [Permission Prompt](https://glowyx-ui.com/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
 | [Process Steps](https://glowyx-ui.com/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |
@@ -512,14 +521,19 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Animated Navigation](https://glowyx-ui.com/docs/components/animated-navigation/) | Home, calendar, map pin, globe, log in and out: icons for getting around. |
 | [Animated Transfers](https://glowyx-ui.com/docs/components/animated-transfers/) | Download, upload, send, share, refresh, undo and the like. |
 | [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) | Sun, moon, rain, snow, storm and wind, for forecasts and travel pages. |
+| [Cart Fill Icon](https://glowyx-ui.com/docs/components/cart-fill-icon/) | A cart that fills as things are put in and shakes when one is refused. |
 | [Chevron Toggle Icon](https://glowyx-ui.com/docs/components/chevron-toggle-icon/) | A chevron that shows whether something is open or closed. |
+| [Cloud State Icon](https://glowyx-ui.com/docs/components/cloud-state-icon/) | A cloud that shows saved, saving, offline or a clash. |
 | [Copy Check Icon](https://glowyx-ui.com/docs/components/copy-check-icon/) | A copy symbol that turns into a tick once something is copied. |
+| [Document State Icon](https://glowyx-ui.com/docs/components/document-state-icon/) | A page that is a draft, in review, signed, published or put away. |
 | [Favourite Icons](https://glowyx-ui.com/docs/components/favorite-icons/) | Heart, star, bookmark, thumb and pin that fill when they are chosen. |
 | [Icon Swap](https://glowyx-ui.com/docs/components/icon-swap/) | Changes one icon for another with a short movement, whatever the icons are. |
 | [Layout Toggle Icons](https://glowyx-ui.com/docs/components/layout-toggle-icons/) | Sidebar, full screen, view and density symbols that show both states. |
 | [Level Icons](https://glowyx-ui.com/docs/components/level-icons/) | Battery, wireless and mobile signal that show how much there is. |
 | [Menu Close Icon](https://glowyx-ui.com/docs/components/menu-close-icon/) | Menu lines that turn into a cross when the menu opens. |
+| [Message State Icon](https://glowyx-ui.com/docs/components/message-state-icon/) | Ticks that tell whether a message was sent, delivered or read. |
 | [Open Close Icons](https://glowyx-ui.com/docs/components/open-close-icons/) | Lock, folder, letter, box, book, link, plug and phone in both states. |
+| [Parcel State Icon](https://glowyx-ui.com/docs/components/parcel-state-icon/) | A parcel from packed to on its way to handed over, or on its way back. |
 | [Play Pause Icon](https://glowyx-ui.com/docs/components/play-pause-icon/) | A play triangle that turns into two pause bars. |
 | [Plus Toggle Icon](https://glowyx-ui.com/docs/components/plus-toggle-icon/) | A plus that turns into a minus, a cross or a tick. |
 | [Repeat Mode Icon](https://glowyx-ui.com/docs/components/repeat-mode-icon/) | Shows whether a player repeats nothing, the whole list or one song. |
@@ -540,12 +554,15 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Agent Question](https://glowyx-ui.com/docs/components/agent-question/) | Lets the assistant ask back: a few choices or your own words, then a line with the answer. |
 | [Agent Run List](https://glowyx-ui.com/docs/components/agent-run-list/) | Agents at work side by side: what each does, how far it is, and who waits for you. |
 | [Agent Screen](https://glowyx-ui.com/docs/components/agent-screen/) | Watches an agent use a browser or a computer, and lets people take over. |
+| [Chat Notice](https://glowyx-ui.com/docs/components/chat-notice/) | Says in the chat that an answer failed, stopped or hit a limit, and what to do next. |
+| [Conversation](https://glowyx-ui.com/docs/components/conversation/) | Holds the messages of a chat, and follows the answer as it grows. |
 | [Conversation List](https://glowyx-ui.com/docs/components/conversation-list/) | The list of past chats: by day, with search, rename, pin and delete. |
 | [Conversation Marker](https://glowyx-ui.com/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
 | [Generated Image](https://glowyx-ui.com/docs/components/generated-image/) | Keeps the place of a picture that a model is making, then shows it sharp. |
 | [Link Guard](https://glowyx-ui.com/docs/components/link-guard/) | Shows where a link in an answer really leads, before people leave your site. |
 | [Mask Painter](https://glowyx-ui.com/docs/components/mask-painter/) | Paint over the part of a picture that should be made anew, and get the mask. |
 | [Message](https://glowyx-ui.com/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |
+| [Message Actions](https://glowyx-ui.com/docs/components/message-actions/) | The small buttons under an answer: copy, try again, good, bad, and more. |
 | [Message Editor](https://glowyx-ui.com/docs/components/message-editor/) | Edits a sent prompt in its place, and says what sending it again will do. |
 | [Microphone Picker](https://glowyx-ui.com/docs/components/microphone-picker/) | Lets people choose a microphone or a speaker by name, and test it. |
 | [Model Mark](https://glowyx-ui.com/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
@@ -611,6 +628,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
@@ -618,7 +636,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
 | [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
+| [Questions in One Column](https://glowyx-ui.com/docs/blocks/questions-accordion/) | Six to ten common questions in a centred column, each opening to its answer. |
 | [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
+| [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
+| [Testimonials in a Grid](https://glowyx-ui.com/docs/blocks/testimonials-grid/) | Three to nine customer quotes in cards of equal height, each with a name and a role. |
 
 ## App templates
 

@@ -24,6 +24,7 @@ const pieces: [Kind, string, string?][] = [
   ["icon", "sample-icon"],
   ["hook", "use-sample"],
   ["block", "sample-page", "app-templates"],
+  ["block", "sample-section", "website-templates"],
   ["theme", "theme-sample"],
   ["font", "sample-font"],
   ["lib", "sample-words"],
@@ -51,6 +52,10 @@ describe("newPiece", () => {
       "apps/docs/src/blocks/sample-page/sample-page.tsx",
       "apps/docs/src/content/items/sample-page.ts",
     ]);
+    // A section has its words in a file of their own.
+    expect(paths["sample-section"]).toContain(
+      "apps/docs/src/blocks/sample-section/sample-section-data.tsx",
+    );
     expect(paths["theme-sample"]).toEqual([
       ".changeset/theme-sample.md",
       "apps/docs/src/content/items/theme-sample.ts",

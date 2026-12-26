@@ -32,6 +32,14 @@
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
     },
+    "./activity-feed": {
+      "types": "./dist/components/ui/activity-feed.d.ts",
+      "default": "./dist/components/ui/activity-feed.js"
+    },
+    "./activity-groups": {
+      "types": "./dist/lib/activity-groups.d.ts",
+      "default": "./dist/lib/activity-groups.js"
+    },
     "./add-on-picker": {
       "types": "./dist/components/ui/add-on-picker.d.ts",
       "default": "./dist/components/ui/add-on-picker.js"
@@ -200,6 +208,10 @@
       "types": "./dist/components/ui/avatar-extras.d.ts",
       "default": "./dist/components/ui/avatar-extras.js"
     },
+    "./avatar-group": {
+      "types": "./dist/components/ui/avatar-group.d.ts",
+      "default": "./dist/components/ui/avatar-group.js"
+    },
     "./avatar-initials": {
       "types": "./dist/lib/avatar-initials.d.ts",
       "default": "./dist/lib/avatar-initials.js"
@@ -340,6 +352,10 @@
       "types": "./dist/components/ui/cart-button.d.ts",
       "default": "./dist/components/ui/cart-button.js"
     },
+    "./cart-fill-icon": {
+      "types": "./dist/components/icons/cart-fill-icon.d.ts",
+      "default": "./dist/components/icons/cart-fill-icon.js"
+    },
     "./cart-line": {
       "types": "./dist/components/ui/cart-line.d.ts",
       "default": "./dist/components/ui/cart-line.js"
@@ -440,6 +456,10 @@
       "types": "./dist/components/charts/chart-zoom.d.ts",
       "default": "./dist/components/charts/chart-zoom.js"
     },
+    "./chat-notice": {
+      "types": "./dist/components/ui/chat-notice.d.ts",
+      "default": "./dist/components/ui/chat-notice.js"
+    },
     "./checkbox": {
       "types": "./dist/components/ui/checkbox.d.ts",
       "default": "./dist/components/ui/checkbox.js"
@@ -483,6 +503,10 @@
     "./click-burst": {
       "types": "./dist/components/effects/click-burst.d.ts",
       "default": "./dist/components/effects/click-burst.js"
+    },
+    "./cloud-state-icon": {
+      "types": "./dist/components/icons/cloud-state-icon.d.ts",
+      "default": "./dist/components/icons/cloud-state-icon.js"
     },
     "./code-block": {
       "types": "./dist/components/ui/code-block.d.ts",
@@ -595,6 +619,10 @@
     "./control-chart-signals": {
       "types": "./dist/lib/control-chart-signals.d.ts",
       "default": "./dist/lib/control-chart-signals.js"
+    },
+    "./conversation": {
+      "types": "./dist/components/ui/conversation.d.ts",
+      "default": "./dist/components/ui/conversation.js"
     },
     "./conversation-list": {
       "types": "./dist/components/ui/conversation-list.d.ts",
@@ -804,6 +832,10 @@
       "types": "./dist/components/effects/dock.d.ts",
       "default": "./dist/components/effects/dock.js"
     },
+    "./document-state-icon": {
+      "types": "./dist/components/icons/document-state-icon.d.ts",
+      "default": "./dist/components/icons/document-state-icon.js"
+    },
     "./document-viewer": {
       "types": "./dist/components/ui/document-viewer.d.ts",
       "default": "./dist/components/ui/document-viewer.js"
@@ -883,6 +915,14 @@
     "./event-calendar": {
       "types": "./dist/components/ui/event-calendar.d.ts",
       "default": "./dist/components/ui/event-calendar.js"
+    },
+    "./event-calendar-month": {
+      "types": "./dist/components/ui/event-calendar-month.d.ts",
+      "default": "./dist/components/ui/event-calendar-month.js"
+    },
+    "./event-calendar-week": {
+      "types": "./dist/components/ui/event-calendar-week.d.ts",
+      "default": "./dist/components/ui/event-calendar-week.js"
     },
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
@@ -1388,9 +1428,21 @@
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
     },
+    "./message-actions": {
+      "types": "./dist/components/ui/message-actions.d.ts",
+      "default": "./dist/components/ui/message-actions.js"
+    },
     "./message-editor": {
       "types": "./dist/components/ui/message-editor.d.ts",
       "default": "./dist/components/ui/message-editor.js"
+    },
+    "./message-form": {
+      "types": "./dist/components/ui/message-form.d.ts",
+      "default": "./dist/components/ui/message-form.js"
+    },
+    "./message-state-icon": {
+      "types": "./dist/components/icons/message-state-icon.d.ts",
+      "default": "./dist/components/icons/message-state-icon.js"
     },
     "./meter": {
       "types": "./dist/components/ui/meter.d.ts",
@@ -1536,6 +1588,10 @@
       "types": "./dist/lib/pagination-range.d.ts",
       "default": "./dist/lib/pagination-range.js"
     },
+    "./parcel-state-icon": {
+      "types": "./dist/components/icons/parcel-state-icon.d.ts",
+      "default": "./dist/components/icons/parcel-state-icon.js"
+    },
     "./pareto-chart": {
       "types": "./dist/components/charts/pareto-chart.d.ts",
       "default": "./dist/components/charts/pareto-chart.js"
@@ -1555,6 +1611,14 @@
     "./password-field": {
       "types": "./dist/components/ui/password-field.d.ts",
       "default": "./dist/components/ui/password-field.js"
+    },
+    "./password-strength": {
+      "types": "./dist/components/ui/password-strength.d.ts",
+      "default": "./dist/components/ui/password-strength.js"
+    },
+    "./password-strength-estimate": {
+      "types": "./dist/lib/password-strength-estimate.d.ts",
+      "default": "./dist/lib/password-strength-estimate.js"
     },
     "./path-pulse": {
       "types": "./dist/lib/path-pulse.d.ts",
@@ -1591,6 +1655,14 @@
     "./period-picker": {
       "types": "./dist/components/ui/period-picker.d.ts",
       "default": "./dist/components/ui/period-picker.js"
+    },
+    "./period-stepper": {
+      "types": "./dist/components/ui/period-stepper.d.ts",
+      "default": "./dist/components/ui/period-stepper.js"
+    },
+    "./period-stepper-picker": {
+      "types": "./dist/components/ui/period-stepper-picker.d.ts",
+      "default": "./dist/components/ui/period-stepper-picker.js"
     },
     "./permission-prompt": {
       "types": "./dist/components/ui/permission-prompt.d.ts",
@@ -1856,6 +1928,10 @@
       "types": "./dist/components/icons/repeat-mode-icon.d.ts",
       "default": "./dist/components/icons/repeat-mode-icon.js"
     },
+    "./repeater": {
+      "types": "./dist/components/ui/repeater.d.ts",
+      "default": "./dist/components/ui/repeater.js"
+    },
     "./resizable-panels": {
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"
@@ -2087,6 +2163,10 @@
     "./signature-pad": {
       "types": "./dist/components/ui/signature-pad.d.ts",
       "default": "./dist/components/ui/signature-pad.js"
+    },
+    "./signup-form": {
+      "types": "./dist/components/ui/signup-form.d.ts",
+      "default": "./dist/components/ui/signup-form.js"
     },
     "./site-footer": {
       "types": "./dist/components/ui/site-footer.d.ts",
