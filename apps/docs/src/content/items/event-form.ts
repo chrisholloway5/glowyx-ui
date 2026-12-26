@@ -149,6 +149,11 @@ export default {
   },
   notes: [
     {
+      id: "rows",
+      title: "Rows of your own",
+      text: "Pass the rows you want as `children`. Each knows the event from the form around it, and `EventFormRow` holds a Field of yours, with an icon. The calendar shows when there are two or more to choose from, the reminder for an event with `reminders`.",
+    },
+    {
       id: "scope",
       title: "One date, or all of them",
       text: "Give an event that repeats its `rule`, and `seriesStart` when it isn't the first. After a change the form asks what it is for. With `this`, save the event by itself and leave `details.occurrence` out of the series. With `following`, the old series gets the rule in `details.before`, and the event is a new series. With `all`, the event is the first of the series, moved as far as this one. If the rule itself was changed, “Only this one” isn't offered.",
@@ -186,21 +191,17 @@ export default {
     },
     {
       component: "EventFormRow",
-      description: "A row with an icon, for a Field of your own.",
       rows: { ...iconRows, render: renderRow },
       inherits: renderNote("div"),
     },
     {
       component:
         "EventFormTitle, EventFormTime, EventFormRepeat, EventFormCalendar, EventFormPlace, EventFormReminder, EventFormNotes, EventFormFooter",
-      description:
-        "The rows of the form, for `children`. Each knows the event from the form around it. The calendar shows with two or more to choose from, the reminder for an event with `reminders`.",
       rows: { render: renderRow },
       inherits: renderNote("div"),
     },
     {
       component: "RepeatScopeDialog",
-      description: "Asks what a change to an event that repeats is for.",
       rows: scopeRows,
       inherits: {
         text: "Every other prop goes to the dialog. It takes the props of",
@@ -229,7 +230,6 @@ export default {
   ],
   accessibility:
     "A form in which each field has a name, though most of them show an icon instead. In a dialog the title takes the focus first. The question of scope is an alert dialog with radio buttons. A field that is wrong says so in its own words, and the first of them gets the focus on Save. Give the popover or dialog around it a name.",
-  motion: null,
   size: {
     limit: 5600,
     why: "Nine rows that can each stand alone, as fields and as text, two questions, and saving that can fail, for events of three forms.",

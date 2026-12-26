@@ -140,7 +140,6 @@ export default {
     },
     {
       component: "RecurrenceSelect",
-      description: "The common rules in a select, and Custom… for the editor in a dialog.",
       rows: { ...value, ...rows },
       inherits: {
         text: "It takes the props of",
@@ -171,7 +170,6 @@ export default {
   ],
   accessibility:
     "A group named “Repeats”, or by your `aria-label`. Each field has its visible label as its name, and each weekday its whole name. After a change the new sentence is said once, half a second later. In a right-to-left page the arrow keys on the weekdays need DirectionProvider around it.",
-  motion: null,
   size: {
     limit: 5200,
     why: "A form of up to six fields, each with what it means for the rule, the short form with its dialog, and rules that move along with their start.",
