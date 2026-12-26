@@ -4,5 +4,5 @@
   "category": "time",
   "names": ["stopwatch", "lap time"],
   "shapes": [{ "part": "stopwatch-beside" }],
-  "badges": ["plus", "check", "x", "alert", "play", "star", "pause", "heart", "stop"]
+  "badges": ["plus", "check", "x", "alert", "play", "star", "pause", "stop"]
 }

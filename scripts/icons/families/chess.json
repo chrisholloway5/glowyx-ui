@@ -4,5 +4,5 @@
   "category": "games",
   "names": ["chess", "strategy"],
   "shapes": [{ "part": "chess" }],
-  "badges": ["plus", "check", "x", "alert", "play", "star", "pause", "heart", "user"]
+  "badges": ["plus", "check", "x", "alert", "play", "star", "pause", "user"]
 }

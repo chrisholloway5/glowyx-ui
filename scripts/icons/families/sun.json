@@ -4,5 +4,5 @@
   "category": "weather",
   "names": ["sun", "daylight"],
   "shapes": [{ "part": "sun" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "search", "down"]
+  "badges": ["plus", "check", "x", "alert", "minus", "zap", "down"]
 }

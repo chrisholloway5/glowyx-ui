@@ -13,5 +13,5 @@
     { "role": "body", "circle": [9, 16.5, 5.25], "clear": 1.5 },
     { "role": "dot", "star": [9, 16.75, 2.75, 1.25, 5], "r": 0.25 }
   ],
-  "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "heart", "flame"]
+  "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "flame"]
 }

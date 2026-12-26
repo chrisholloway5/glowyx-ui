@@ -16,8 +16,7 @@
     "down",
     "user",
     "up",
-    "search",
-    "music"
+    "search"
   ],
   "own": {
     "plus": { "category": "rail" },
@@ -44,7 +43,6 @@
     "down": { "category": "rail" },
     "user": { "category": "rail" },
     "up": { "category": "rail" },
-    "search": { "category": "rail" },
-    "music": { "category": "rail" }
+    "search": { "category": "rail" }
   }
 }

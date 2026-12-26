@@ -4,14 +4,13 @@
   "category": "energy",
   "names": ["outlet", "wall socket"],
   "shapes": [{ "part": "power-socket" }],
-  "badges": ["plus", "check", "x", "alert", "zap", "heart", "wifi", "clock", "leaf"],
+  "badges": ["plus", "check", "x", "alert", "zap", "wifi", "clock", "leaf"],
   "own": {
     "plus": { "category": "energy" },
     "check": { "category": "energy" },
     "x": { "category": "energy" },
     "alert": { "category": "energy" },
     "zap": { "category": "energy" },
-    "heart": { "category": "energy" },
     "wifi": { "category": "energy" },
     "clock": { "category": "energy" },
     "leaf": { "category": "energy" }

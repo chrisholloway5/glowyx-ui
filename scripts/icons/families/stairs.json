@@ -5,7 +5,7 @@
   "names": ["stairs", "steps"],
   "mirror": true,
   "shapes": [{ "part": "stairs-beside" }],
-  "badges": ["plus", "check", "x", "alert", "up", "search", "down", "clock", "ban"],
+  "badges": ["plus", "check", "x", "alert", "up", "search", "down", "ban"],
   "own": {
     "up": {
       "tags": [

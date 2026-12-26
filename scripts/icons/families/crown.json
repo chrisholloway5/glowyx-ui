@@ -4,7 +4,7 @@
   "category": "favorites",
   "names": ["crown", "premium"],
   "shapes": [{ "part": "crown" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "star", "heart", "dollar", "search"],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "dollar"],
   "own": {
     "plus": { "category": "favorites" },
     "check": { "category": "favorites" },
@@ -12,8 +12,6 @@
     "alert": { "category": "favorites" },
     "minus": { "category": "favorites" },
     "star": { "category": "favorites" },
-    "heart": { "category": "favorites" },
-    "dollar": { "category": "favorites" },
-    "search": { "category": "favorites" }
+    "dollar": { "category": "favorites" }
   }
 }

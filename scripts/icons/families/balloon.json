@@ -4,5 +4,5 @@
   "category": "events",
   "names": ["balloon", "party"],
   "shapes": [{ "part": "balloon" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "star", "music", "heart", "gift"]
+  "badges": ["plus", "check", "x", "alert", "star", "music", "heart", "gift"]
 }

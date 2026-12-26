@@ -4,5 +4,5 @@
   "category": "tools",
   "names": ["hammer", "building work"],
   "shapes": [{ "part": "hammer" }],
-  "badges": ["plus", "check", "x", "alert", "home", "star", "user", "heart", "dollar"]
+  "badges": ["plus", "check", "x", "alert", "home", "star", "user", "dollar"]
 }

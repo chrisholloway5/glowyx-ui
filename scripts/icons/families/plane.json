@@ -4,20 +4,7 @@
   "category": "aviation",
   "names": ["flight", "airplane"],
   "shapes": [{ "part": "plane" }],
-  "badges": [
-    "plus",
-    "check",
-    "x",
-    "alert",
-    "moon",
-    "swap",
-    "clock",
-    "percent",
-    "user",
-    "camera",
-    "search",
-    "music"
-  ],
+  "badges": ["plus", "check", "x", "alert", "moon", "swap", "clock", "percent", "user", "search"],
   "own": {
     "plus": { "category": "aviation" },
     "check": { "category": "aviation" },
@@ -54,8 +41,6 @@
     },
     "percent": { "category": "aviation" },
     "user": { "category": "aviation" },
-    "camera": { "category": "aviation" },
-    "search": { "category": "aviation" },
-    "music": { "category": "aviation" }
+    "search": { "category": "aviation" }
   }
 }

@@ -4,6 +4,6 @@
   "category": "weather",
   "names": ["night", "dark mode"],
   "shapes": [{ "part": "moon" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "zap", "heart", "music"],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "music"],
   "corner": "top"
 }

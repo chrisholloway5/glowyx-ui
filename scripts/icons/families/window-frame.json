@@ -4,19 +4,7 @@
   "category": "buildings",
   "names": ["window", "glazing"],
   "shapes": [{ "part": "window-frame" }],
-  "badges": [
-    "plus",
-    "check",
-    "x",
-    "alert",
-    "wifi",
-    "heart",
-    "shield",
-    "clock",
-    "snow",
-    "lock",
-    "sun"
-  ],
+  "badges": ["plus", "check", "x", "alert", "wifi", "shield", "clock", "snow", "lock", "sun"],
   "own": {
     "lock": {
       "allow": {

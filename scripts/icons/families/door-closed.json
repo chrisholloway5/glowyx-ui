@@ -4,17 +4,5 @@
   "category": "buildings",
   "names": ["door", "entrance"],
   "shapes": [{ "part": "door-beside" }],
-  "badges": [
-    "plus",
-    "check",
-    "x",
-    "alert",
-    "minus",
-    "heart",
-    "user",
-    "search",
-    "key",
-    "clock",
-    "wifi"
-  ]
+  "badges": ["plus", "check", "x", "alert", "user", "search", "key", "clock", "wifi"]
 }

@@ -4,19 +4,5 @@
   "category": "maps",
   "names": ["compass", "direction"],
   "shapes": [{ "part": "compass-beside" }],
-  "badges": [
-    "plus",
-    "check",
-    "x",
-    "alert",
-    "pin",
-    "star",
-    "user",
-    "heart",
-    "flag",
-    "search",
-    "home",
-    "clock",
-    "sync"
-  ]
+  "badges": ["plus", "check", "x", "alert", "pin", "star", "user", "flag", "search", "home", "sync"]
 }

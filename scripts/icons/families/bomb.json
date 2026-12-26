@@ -4,5 +4,5 @@
   "category": "games",
   "names": ["bomb", "explosion"],
   "shapes": [{ "part": "bomb" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "search", "flame"]
+  "badges": ["plus", "check", "x", "alert", "minus", "zap", "search", "flame"]
 }

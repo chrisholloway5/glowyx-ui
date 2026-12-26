@@ -4,5 +4,5 @@
   "category": "weather",
   "names": ["snow", "freezing"],
   "shapes": [{ "part": "snowflake" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "search", "down"]
+  "badges": ["plus", "check", "x", "alert", "minus", "zap", "down"]
 }
