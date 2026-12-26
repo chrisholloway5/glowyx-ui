@@ -621,6 +621,39 @@ describe("back into the list", () => {
     expect(heard).toHaveBeenCalledExactlyOnceWith(error, expect.anything());
   });
 
+  it("takes an event once, which stands dimmed in the calendar until that is through", async () => {
+    let done = () => {};
+    onEventUnplace.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        done = resolve;
+      }),
+    );
+    render(<Frame items={[call]} onEventUnplace={onEventUnplace} />);
+    act(() => inGrid("lunch")?.focus());
+    await userEvent.keyboard("{Delete}{Delete}{Backspace}");
+    expect(inGrid("lunch")).toHaveAttribute("data-pending");
+    press(inGrid("lunch") as HTMLElement, 110, 730);
+    move(150, 730);
+    move(60, 300);
+    letGo(60, 300);
+    expect(onEventUnplace).toHaveBeenCalledOnce();
+    await act(async () => done());
+    expect(titles()).toEqual(["Call the bank", "Team lunch"]);
+  });
+
+  it("can take an event again after it didn't work", async () => {
+    hearErrors();
+    onEventUnplace.mockImplementationOnce(() => Promise.reject(new Error("Offline")));
+    render(<Frame items={[call]} onEventUnplace={onEventUnplace} />);
+    act(() => inGrid("lunch")?.focus());
+    await userEvent.keyboard("{Delete}");
+    await waitFor(() => expect(inGrid("lunch")).not.toHaveAttribute("data-pending"));
+    await hears("Team lunch couldn't be saved and was put back");
+    await userEvent.keyboard("{Delete}");
+    expect(onEventUnplace).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(card("Team lunch")).toHaveFocus());
+  });
+
   it("leaves one that can't be moved where it is", () => {
     render(<Frame items={[]} onEventUnplace={onEventUnplace} />);
     press(inGrid("dentist") as HTMLElement, 110, 730);

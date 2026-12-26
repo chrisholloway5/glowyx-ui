@@ -67,7 +67,14 @@ function List({ takes = true, accepts = true }: { takes?: boolean; accepts?: boo
   const { contentRef } = useEventCalendar();
   const ref = useRef<HTMLDivElement>(null);
   const outlet = useMemo(
-    () => ({ ref, onOver, onTake, accepts: () => accepts, hint: "Press Delete to take it out." }),
+    () => ({
+      ref,
+      onOver,
+      onTake,
+      accepts: () => accepts,
+      leaving: [],
+      hint: "Press Delete to take it out.",
+    }),
     [accepts],
   );
   useEventCalendarOutlet(contentRef, takes ? outlet : null);

@@ -56,6 +56,8 @@ export interface EventCalendarOutlet {
   /** Tells a screen reader of the key that takes an event out. */
   hint: string;
   accepts: (event: CalendarEvent) => boolean;
+  /** The ids of those that it has taken, while their promise is open. */
+  leaving: readonly string[];
   /** An event is held over it, at a point of the window. `null` when it is there no longer. */
   onOver: (event: CalendarEvent | null, x: number, y: number) => void;
   /** An event was let go there, or sent there with a key. */
@@ -107,6 +109,8 @@ export interface UseEventCalendarExitReturn {
   isOut: boolean;
   /** Goes with a press in the grid. Call it before useEventDrag hears of the press. */
   follow: (down: PointerEvent) => void;
+  /** A list has taken it, and that is being saved. */
+  isLeaving: (event: CalendarEvent) => boolean;
   /** For the element round the events. */
   onKeyDown: (key: KeyboardEvent<HTMLElement>) => void;
   /** The id of the note that belongs to an event which can be taken out. */
@@ -138,8 +142,12 @@ export function useEventCalendarExit<Data>(
     () => storeOf(contentRef).outlets,
     () => none,
   );
+  const isLeaving = ({ id: own }: CalendarEvent) =>
+    outlets.some(({ leaving }) => leaving.includes(own));
   const outletsFor = (event: CalendarEvent<Data> | undefined) =>
-    event && calendar.canEdit(event) ? outlets.filter(({ accepts }) => accepts(event)) : [];
+    event && !isLeaving(event) && calendar.canEdit(event)
+      ? outlets.filter(({ accepts }) => accepts(event))
+      : [];
 
   /** The event in the hand and the list that it is held over. */
   const heldAt = useStableCallback(({ clientX: x, clientY: y }: PointerEvent) => {
@@ -219,6 +227,7 @@ export function useEventCalendarExit<Data>(
   return {
     isOut,
     follow,
+    isLeaving,
     onKeyDown: (key) => {
       if (preview || key.defaultPrevented || !/^(?:Delete|Backspace)$/.test(key.key)) return;
       if (key.ctrlKey || key.metaKey || key.altKey || key.shiftKey) return;

@@ -28,7 +28,7 @@ export interface UseEventCalendarDragReturn<Data> extends UseEventDragReturn<Dat
   refused: boolean;
   /** Whether it is the one that is on its way, so that only an outline is left in this place. */
   hasLeft: (event: CalendarEvent) => boolean;
-  /** Whether it is new and being saved. */
+  /** Whether it is new and being saved, or on its way out into a list. */
   isSaving: (event: CalendarEvent) => boolean;
   /** Makes a new event of a slot that was pressed, unless the press has done something else. */
   press: (slot: EventSlot, cause: Event) => void;
@@ -134,7 +134,8 @@ export function useEventCalendarDrag<Data>(
     (other) => !events.some(({ id }) => id === other.id),
   );
   const saving = [...made, ...others, ...(guest && guest !== brought ? [guest] : [])];
-  const isSaving = ({ id }: CalendarEvent) => saving.some((event) => event.id === id);
+  const isSaving = (event: CalendarEvent) =>
+    saving.some(({ id }) => id === event.id) || exit.isLeaving(event);
 
   const inPlace = events.flatMap((event) => {
     if (event === brought) return [];
@@ -152,7 +153,7 @@ export function useEventCalendarDrag<Data>(
     getEventProps: (event) => {
       const isBrought = event.id === brought?.id;
       if (isBrought || isSaving(event)) {
-        // It isn't an event of the app yet, so nobody can move it from here.
+        // It isn't an event of the app yet, or not for long, so nobody can move it from here.
         return {
           "data-event-id": event.id,
           "data-dragging": isBrought ? "" : undefined,
@@ -166,6 +167,8 @@ export function useEventCalendarDrag<Data>(
         ? { ...props, "aria-describedby": `${props["aria-describedby"]} ${hint}` }
         : props;
     },
+    getHandleProps: (event, edge) =>
+      isSaving(event) ? { "aria-hidden": true, hidden: true } : drag.getHandleProps(event, edge),
     press,
     rootProps: {
       onPointerDownCapture: (down) => {

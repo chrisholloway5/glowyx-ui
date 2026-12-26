@@ -502,6 +502,8 @@ function TrayWithRef<Data>(
   // ---- Out of it.
 
   const [over, setOver] = useState<CalendarEvent<Data> | null>(null);
+  /** The ids of those that were taken, while their promise is open. */
+  const [leaving, setLeaving] = useState<readonly string[]>([]);
   /** Taken out with a key, which leaves the focus nowhere. */
   const wanted = useRef<string | null>(null);
   const forget = () => {
@@ -513,10 +515,15 @@ function TrayWithRef<Data>(
     const answer = onEventUnplace?.(taken, { item: itemOfEvent(taken, timeZone), event: cause });
     if (!isPromise(answer)) announce(words.taken(taken.title));
     else {
+      setLeaving((all) => [...all, taken.id]);
+      const settle = (what: string) => {
+        setLeaving((all) => all.filter((id) => id !== taken.id));
+        announce(what);
+      };
       answer.then(
-        () => announce(words.taken(taken.title)),
+        () => settle(words.taken(taken.title)),
         (error: unknown) => {
-          announce(words.failed(taken.title));
+          settle(words.failed(taken.title));
           throw error;
         },
       );
@@ -528,11 +535,11 @@ function TrayWithRef<Data>(
     () =>
       takes
         ? {
-            ...{ ref: section, hint, onTake, accepts: () => true },
+            ...{ ref: section, hint, onTake, leaving, accepts: () => true },
             onOver: (event: CalendarEvent | null) => setOver(event as CalendarEvent<Data> | null),
           }
         : null,
-    [takes, hint, onTake],
+    [takes, hint, onTake, leaving],
   );
   useEventCalendarOutlet(contentRef, outlet);
 
