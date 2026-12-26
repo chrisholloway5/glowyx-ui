@@ -90,7 +90,9 @@ export class Order {
       : [];
     if (draft.is === "art") return own;
     const clips =
-      draft.cuts || draft.mask || (draft.look.of("overflow-x") || "visible") !== "visible";
+      draft.cuts ||
+      draft.mask ||
+      (!draft.bare && (draft.look.of("overflow-x") || "visible") !== "visible");
     const inner = draft.kids.flatMap((kid) => this.#about(kid).parts);
     return [
       ...own,

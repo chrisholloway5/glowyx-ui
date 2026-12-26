@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
 import { Drafter } from "./draft.ts";
 import type { Reading } from "./open.ts";
-import type { RawBox, RawKid, RawShape, RawText, Rect } from "./page/read.ts";
+import type { RawBox, RawKid, RawShape, RawText, Rect, Turned } from "./page/read.ts";
 import { Placer } from "./place.ts";
 import { type Drawn, SmallPage, smallPalette } from "./small-page.ts";
 import { makeBench, Ruler, settle } from "./try.ts";
@@ -709,7 +709,56 @@ describe("a box that is turned", () => {
     const root = from.box([0, 0, 40, 40], {}, [
       from.box([0, 0, 30, 30], { look: fill }, [from.text("New", [5, 5, 20])], { turned }),
     ]);
-    expect((await layersOf(from, root)).odd).toEqual(["a turned box"]);
+    expect((await layersOf(from, root)).odd).toEqual(["turned words"]);
+  });
+
+  it("has what is turned back in it over its shape, as it lies there", async () => {
+    const from = page();
+    const dot = from.box([8, 8, 4, 4], { look: fill });
+    const diamond = from.box([3, 3, 14.142, 14.142], { look: fill }, [dot], { turned });
+    const { kit, odd } = await layersOf(from, from.box([0, 0, 40, 20], {}, [diamond]));
+    const [frame] = kit.children;
+    expect(frame).toMatchObject({ kind: "frame", x: 3, y: 3 });
+    expect(frame?.kind === "frame" && [frame.fills, frame.children]).toMatchObject([
+      undefined,
+      [{ name: "surface" }, { kind: "rect", x: 5, y: 5, width: 4, height: 4 }],
+    ]);
+    expect(odd).toEqual([]);
+  });
+
+  it("is no layer when it shows nothing and holds one thing", async () => {
+    const from = page();
+    const dot = from.box([8, 8, 4, 4], { look: fill });
+    const around = from.box([3, 3, 14.142, 14.142], {}, [dot], { turned });
+    const { kit } = await layersOf(from, from.box([0, 0, 40, 20], { look: fill }, [around]));
+    expect(kit.children).toMatchObject([{ kind: "rect", x: 8, y: 8 }]);
+  });
+
+  it("cuts its content off along its own sides", async () => {
+    const from = page();
+    const cutting = (matrix: Turned["matrix"], size: Turned["size"]) => {
+      const long = from.box([0, 0, 40, 4], { look: fill });
+      const look = { ...fill, "overflow-x": "hidden" };
+      return from.box([0, 0, 20, 10], { look }, [long], { turned: { matrix, size } });
+    };
+    const inside = async (box: RawBox) => {
+      const { kit } = await layersOf(from, from.box([0, 0, 60, 60], { look: fill }, [box]));
+      const [frame] = kit.children;
+      return frame?.kind === "frame" ? frame.children[1] : undefined;
+    };
+    const flipped = await inside(cutting([1, 0, 0, -1], [20, 10]));
+    expect(flipped).toMatchObject({ name: "content", clips: true, width: 20, height: 10 });
+    const askew = await inside(cutting([1, 0, 0.5, 1], [15, 10]));
+    expect(askew?.kind === "frame" && askew.children[0]).toMatchObject({ masks: "ALPHA" });
+  });
+
+  it("is cut to a shape that is turned with it", async () => {
+    const from = page();
+    const look = { ...fill, "clip-path": "polygon(0% 0%, 100% 0%, 100% 100%)" };
+    const root = from.box([0, 0, 40, 20], { look: fill }, [
+      from.box([0, 0, 20, 10], { look }, [], { turned: { matrix: [1, 0, 0, -1], size: [20, 10] } }),
+    ]);
+    expect(JSON.stringify((await layersOf(from, root)).kit)).toContain("M 0 10 L 20 10 L 20 0 Z");
   });
 });
 

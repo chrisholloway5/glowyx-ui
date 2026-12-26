@@ -173,10 +173,29 @@ function matrixOf({ display, rotate, scale, transform, zoom }: CSSStyleDeclarati
 
 const near = (a: number, b: number) => Math.abs(a - b) < 0.001;
 
-/** Whether a box is as good as not turned: its place says all, for there are no words in it. */
-const isQuarter = ({ a, b, c, d }: DOMMatrix, element: Element) =>
-  [a, b, c, d].every((each) => near(Math.abs(each), 1) || near(each, 0)) &&
-  !element.textContent?.trim();
+/** How an element is turned in the page, by itself and with what is around it. One that isn't is left out. */
+function turnedOf(
+  element: HTMLElement,
+  matrix: Turned["matrix"],
+  scale: number,
+): Turned | undefined {
+  const [a, b, c, d] = matrix;
+  if (near(a, 1) && near(b, 0) && near(c, 0) && near(d, 1)) return undefined;
+  const { clipPath, maskImage } = getComputedStyle(element);
+  const isQuarter = matrix.every((each) => near(Math.abs(each), 1) || near(each, 0));
+  // Its place says all where nothing in it has a direction: no words, and nothing that is cut off.
+  const isEven = !element.textContent?.trim() && clipPath === "none" && maskImage === "none";
+  if (isQuarter && isEven) return undefined;
+  // The page rounds the size of an element to whole pixels, but not that of the plain box around it.
+  const { width, height } = element.getBoundingClientRect();
+  const [A, B, C, D] = [a, b, c, d].map(Math.abs) as [number, number, number, number];
+  const share = A * D - B * C;
+  const size =
+    Math.abs(share) > 0.3
+      ? ([(D * width - C * height) / share, (A * height - B * width) / share] as const)
+      : ([element.offsetWidth * scale, element.offsetHeight * scale] as const);
+  return { matrix, size };
+}
 
 const number = (value: string) => Number.parseFloat(value) || 0;
 
@@ -357,7 +376,7 @@ function drawings(parent: Element, around: Around, found: RawKid[]): void {
       });
     } else if (element.tagName === "foreignObject") {
       for (const child of element.children) {
-        const box = readBox(child, 1);
+        const box = readBox(child, onPage(element) ?? new DOMMatrix());
         if (box) found.push(box);
       }
     } else if (element.tagName === "g" || element.tagName === "svg" || element.tagName === "a") {
@@ -514,21 +533,19 @@ function textOf(node: Text, style: CSSStyleDeclaration): RawText | undefined {
   };
 }
 
-/** What is drawn of an element, in one that is shown so many times as large as its sheet says. */
-function readBox(element: Element, around: number): RawBox | undefined {
+/** What is drawn of an element, in one that is shown so much larger than its sheet says, or turned so. */
+function readBox(element: Element, around: DOMMatrix): RawBox | undefined {
   const style = getComputedStyle(element);
   if (isGone(element, style)) return undefined;
   const key = keyOf(element);
   const isHtml = element instanceof HTMLElement;
-  const matrix = isHtml ? matrixOf(style) : new DOMMatrix();
+  const matrix = isHtml ? around.multiply(matrixOf(style)) : around;
   const { a, b, c, d } = matrix;
-  const isPlain = a > 0 && near(a, d) && near(b, 0) && near(c, 0);
-  const scale = around * (isPlain ? a : 1);
+  const scale = Math.sqrt(Math.abs(a * d - b * c)) || 1;
   if (isHtml && !near(scale, 1)) scaled[key] = scale;
-  const turned: Turned | undefined =
-    isHtml && !isPlain && !isQuarter(matrix, element)
-      ? { matrix: [a, b, c, d], size: [element.offsetWidth * scale, element.offsetHeight * scale] }
-      : undefined;
+  const turned = isHtml
+    ? turnedOf(element, [a / scale, b / scale, c / scale, d / scale], scale)
+    : undefined;
   const field = fieldOf(element, style);
   const kids: RawKid[] = [];
   if (element instanceof SVGSVGElement) drawings(element, { within: [] }, kids);
@@ -540,7 +557,7 @@ function readBox(element: Element, around: number): RawBox | undefined {
       } else if (child instanceof HTMLBRElement) {
         kids.push({ is: "text", key: keyOf(element), text: "\n", lines: [] });
       } else if (child instanceof Element) {
-        const box = readBox(child, scale);
+        const box = readBox(child, matrix);
         if (box) kids.push(box);
       }
     }
@@ -616,7 +633,10 @@ export const scales = (): Record<string, number> => scaled;
 
 /** What is drawn in the first element that a selector finds, or in every one. */
 export const read = (selector: string): (RawBox | null)[] =>
-  Array.from(document.querySelectorAll(selector), (element) => readBox(element, 1) ?? null);
+  Array.from(
+    document.querySelectorAll(selector),
+    (element) => readBox(element, new DOMMatrix()) ?? null,
+  );
 
 /** The elements with a `::before`, an `::after` or a list's mark, by key, marked so that Node finds them. */
 export function pseudos(): string[] {

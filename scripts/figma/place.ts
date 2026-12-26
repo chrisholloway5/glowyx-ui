@@ -21,7 +21,7 @@ import type {
 } from "../../apps/figma/src/kit.ts";
 import { layersOf, type Patch } from "./backgrounds.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
-import { union } from "./draft.ts";
+import { isPane, union } from "./draft.ts";
 import { type Mask, maskLayer } from "./masks.ts";
 import { Order, wrapped } from "./order.ts";
 import type { Rect } from "./page/read.ts";
@@ -318,7 +318,8 @@ export class Placer {
     this.#odd = odd;
     this.#order = new Order(
       (draft) =>
-        draft.is !== "box" || draft.image !== undefined || drafter.paints(draft.look, draft.box),
+        draft.is !== "box" ||
+        (!isPane(draft) && (draft.image !== undefined || drafter.paints(draft.look, draft.box))),
     );
   }
 
@@ -351,7 +352,7 @@ export class Placer {
   }
 
   #row(box: BoxDraft): Row | undefined {
-    if (box.cuts || box.mask) return undefined;
+    if (isPane(box)) return undefined;
     if (!this.#rows.has(box)) {
       for (const [at, kid] of box.kids.entries()) this.#turns.set(kid, at);
       const items = this.#flow(box);
@@ -689,7 +690,7 @@ export class Placer {
 
   #box(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame | KitRect {
     const { look, box } = item;
-    if (item.cuts || item.mask) return this.#pane(item, sizing, from);
+    if (isPane(item)) return this.#pane(item, sizing, from);
     const [, , width, height] = box;
     const { fills, patches } = look.ground(box, this.#odd);
     const paint = (one: KitPaint) => {
@@ -917,7 +918,7 @@ export class Placer {
     };
   }
 
-  /** A frame that only hides a part of its content: what lies outside it, or what a mask doesn't let through. */
+  /** A frame of which only the content is seen, or what of it lies within the frame or a mask lets through. */
   #pane(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
     const { cuts, mask, box } = item;
     const kids = item.kids.flatMap((kid) => this.#loose(kid, box));

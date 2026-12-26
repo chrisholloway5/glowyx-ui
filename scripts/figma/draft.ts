@@ -7,7 +7,7 @@ import { rect } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import { filterOf, type Tint } from "./filters.ts";
 import { turnedWay } from "./gradients.ts";
-import { type Mask, maskOf, shapeMask } from "./masks.ts";
+import { type Mask, maskOf, plateOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
 import { get, said } from "./page/props.ts";
@@ -21,7 +21,7 @@ import type {
   Rect,
   Turned,
 } from "./page/read.ts";
-import { Look, type Palette, svgGradient, type Tints } from "./paints.ts";
+import { Look, type Palette, SIDES, svgGradient, type Tints } from "./paints.ts";
 import { boundsOf, closeAll, dashed, moved, pathData } from "./shapes.ts";
 
 export type Axis = 0 | 1;
@@ -70,6 +70,8 @@ export interface BoxDraft extends Common {
   look: Look;
   kids: Draft[];
   image?: string;
+  /** Shows nothing of its own, only what is in it. */
+  bare?: true;
   /** Shows nothing of its own, and hides of its content what lies outside it. */
   cuts?: true;
   /** Shows nothing of its own, and of its content only what the mask lets through: a drawing, where it is light. */
@@ -82,6 +84,10 @@ type Veil = Pick<BoxDraft, "box" | "cuts" | "mask">;
 type Around = Veil & Filtered & { by: string };
 
 export type Draft = TextDraft | ArtDraft | BoxDraft;
+
+/** Whether a box shows nothing of its own. */
+export const isPane = ({ bare, cuts, mask }: BoxDraft): boolean =>
+  bare === true || cuts === true || mask !== undefined;
 
 export interface Drafting {
   reading: Reading;
@@ -282,8 +288,7 @@ export class Drafter {
     if (kid.is !== "box" || kid.field || kid.tag === "svg" || kid.image) return false;
     const look = this.look(kid.key);
     if (look.of("display") !== "inline" || /absolute|fixed/.test(look.of("position"))) return false;
-    const sides = ["top", "right", "bottom", "left"] as const;
-    if (sides.some((side) => look.px(`padding-${side}`) + look.px(`border-${side}-width`) > 0))
+    if (SIDES.some((side) => look.px(`padding-${side}`) + look.px(`border-${side}-width`) > 0))
       return false;
     const apart = (side: "left" | "right") => Number.parseFloat(said(look.light, `margin-${side}`));
     if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
@@ -387,10 +392,10 @@ export class Drafter {
 
   /** Where the content of an element goes: its box without its lines and paddings. */
   room(look: Look, [x, y, width, height]: Rect): Rect {
-    const side = (name: "top" | "right" | "bottom" | "left") =>
-      look.px(`padding-${name}`) +
-      (look.of(`border-${name}-style`) === "none" ? 0 : look.px(`border-${name}-width`));
-    const [top, right, bottom, left] = [side("top"), side("right"), side("bottom"), side("left")];
+    const edge = look.borders();
+    const [top, right, bottom, left] = SIDES.map(
+      (side, at) => look.px(`padding-${side}`) + (edge[at] ?? 0),
+    ) as [number, number, number, number];
     return [x + left, y + top, width - left - right, height - top - bottom];
   }
 
@@ -413,6 +418,7 @@ export class Drafter {
     const [, , width, height] = box;
     const common = this.#common(look, box, key.replace(/^.*::/, ""));
     if (words && words.text.trim() !== "") {
+      if (turned) this.#odd("turned words");
       const { loose = key.endsWith("::marker") ? true : undefined, stack } = common;
       const room = this.room(look, box);
       // In a box that is wider than its words they lie at the side that the sheet says.
@@ -530,30 +536,34 @@ export class Drafter {
   #strange(raw: RawBox, look: Look): void {
     if (raw.tag === "canvas") this.#odd("a canvas");
     if (raw.tag === "video" || raw.tag === "iframe") this.#odd(`a ${raw.tag}`);
-    if (raw.turned && raw.kids.length > 0) this.#odd("a turned box");
+    if (raw.turned && raw.image) this.#odd("a turned picture");
+    if (raw.turned && (raw.field || raw.kids.some(({ is }) => is === "text")))
+      this.#odd("turned words");
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
     if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
     if (look.of("writing-mode") !== "horizontal-tb") this.#odd("upright text");
     for (const what of raw.odd ?? []) this.#odd(what);
   }
 
-  /** What a clip path leaves of an element. */
-  #cutOf(look: Look, box: Rect): Cut {
+  /** What a clip path leaves of an element, from the corner of the plain box around it. */
+  #cutOf({ box, turned }: RawBox, look: Look): Cut {
     const clip = look.of("clip-path");
-    return clip.startsWith("url") ? "whole" : cutOf(clip, box);
+    if (clip.startsWith("url")) return "whole";
+    const cut = cutOf(clip, turned ? [0, 0, ...turned.size] : box);
+    return turned && typeof cut === "object"
+      ? { ...cut, data: turnedPath(cut.data, turned, box) }
+      : cut;
   }
 
   /** Whether an element is nothing but a fill, which then has the shape that it is cut to. */
   #isFill = (raw: RawBox, look: Look) =>
     raw.kids.length === 0 && raw.tag !== "svg" && !raw.image && !this.#hasEdge(look, raw.box);
 
-  #mask(look: Look, box: Rect): Mask {
+  #mask(look: Look, box: Rect, isFull: boolean): Mask {
     const image = look.of("mask-image");
     if (image === "none" || image === "") return "all";
     const [x, y, width, height] = box;
-    const side = (name: "top" | "right" | "bottom" | "left") =>
-      look.of(`border-${name}-style`) === "none" ? 0 : look.px(`border-${name}-width`);
-    const [top, right, bottom, left] = [side("top"), side("right"), side("bottom"), side("left")];
+    const [top, right, bottom, left] = look.borders();
     const [roomX, roomY, wide, high] = this.room(look, box);
     const mask = maskOf(
       {
@@ -568,6 +578,8 @@ export class Drafter {
       },
       // Within a round corner its parts are round too, by as much less as they lie further in.
       {
+        // What is in it doesn't have its corners, and is cut off at them by the mask.
+        ...(isFull && { "border-box": look.corners(box) }),
         "padding-box": inner(look.corners(box), [top, right, bottom, left]),
         "content-box": inner(look.corners(box), [
           ...[roomY - y, x + width - roomX - wide, y + height - roomY - high, roomX - x],
@@ -580,17 +592,49 @@ export class Drafter {
 
   /** What hides a part of an element: a frame that cuts, where a rectangle is left of it, or a mask. */
   #veil(raw: RawBox, look: Look): Veil | undefined {
-    const mask = this.#mask(look, raw.box);
-    const cut = this.#cutOf(look, raw.box);
+    const mask = this.#mask(look, raw.box, raw.kids.length + this.#pseudos(raw.key).length > 0);
+    if (raw.turned && mask !== "all") this.#odd("a mask");
+    const cut = this.#cutOf(raw, look);
     if (cut === "strange") this.#odd("a clip path");
-    if (typeof cut === "string" || this.#isFill(raw, look))
+    if (typeof cut === "string" || (this.#isFill(raw, look) && !raw.turned))
       return mask === "all" ? undefined : { box: raw.box, mask };
-    const [x, y, width, height] = raw.box;
-    const pane = rectangleOf(cut);
-    if (pane && mask === "all")
-      return { box: [pane[0] + x, pane[1] + y, pane[2], pane[3]], cuts: true };
+    const veil = veilOf(cut, raw.box);
+    if (mask === "all") return veil;
+    const [, , width, height] = raw.box;
     const shape = shapeMask(cut.data, cut.rule, [0, 0, width, height]);
-    return { box: raw.box, mask: mask === "all" ? shape : { is: "both", of: [shape, mask] } };
+    return { box: raw.box, mask: { is: "both", of: [shape, mask] } };
+  }
+
+  /** What is turned: its own shape, and over that what is in it, where it lies. */
+  #askew(raw: RawBox, turned: Turned, look: Look, common: Common): Draft[] {
+    if (raw.kids.length === 0) return this.#turned(turned, raw.box, look, common);
+    const { stack: _, ...rest } = common;
+    const within = { ...rest, opacity: 1, loose: true as const };
+    const own = this.#turned(turned, raw.box, look, { ...within, name: "surface" });
+    const kids = this.#kids(raw, look, raw.box);
+    if (kids.length === 0) return own.map((part) => ({ ...part, ...common }));
+    let inside = kids;
+    if (look.of("overflow-x") !== "visible") {
+      const edge = look.borders();
+      const [[wide, high], [top, right, bottom, left]] = [turned.size, edge];
+      const room: Rect = [left, top, wide - left - right, high - top - bottom];
+      const plate = plateOf(room, inner(look.corners([0, 0, wide, high]), edge));
+      const cut = { data: turnedPath(plate, turned, raw.box), rule: "NONZERO" as const };
+      inside = [{ ...within, name: "content", is: "box", look, kids, ...veilOf(cut, raw.box) }];
+    }
+    const [kid] = inside;
+    if (own.length > 0 || inside.length > 1 || !kid)
+      return [{ ...common, is: "box", look, kids: [...own, ...inside], bare: true }];
+    // What only turns one thing is no layer.
+    const { loose, stack, opacity } = common;
+    return [
+      {
+        ...kid,
+        ...{ grows: false, pushed: NONE, said: ["set", "set"], opacity: kid.opacity * opacity },
+        ...(stack && { stack: wrapped(stack, kid.stack) }),
+        ...(loose && { loose }),
+      },
+    ];
   }
 
   /** Gives what is drawn of an element the shadows and the blur that its filter gives all of it. */
@@ -633,8 +677,8 @@ export class Drafter {
   #drawn(raw: RawBox, look: Look, common: Common, root: boolean): Draft[] {
     if (look.of("visibility") === "hidden" && raw.kids.length === 0) return [];
     if (raw.tag === "svg") return this.#art(raw, common);
-    if (raw.turned && raw.kids.length === 0) return this.#turned(raw.turned, raw.box, look, common);
-    const cut = this.#cutOf(look, raw.box);
+    if (raw.turned && !raw.image) return this.#askew(raw, raw.turned, look, common);
+    const cut = this.#cutOf(raw, look);
     if (typeof cut === "object" && this.#isFill(raw, look))
       return this.#cut(cut, raw, look, common);
     if (raw.image) {
@@ -812,7 +856,7 @@ export class Drafter {
 
   /** The words that stand in an SVG. */
   #label(raw: RawLabel): TextDraft | undefined {
-    if (raw.turned) this.#odd("turned text in a drawing");
+    if (raw.turned) this.#odd("turned words in a drawing");
     const look = this.look(raw.key);
     const run = this.#run(raw.key, raw.text);
     const { line: _, ...rest } = run;
@@ -1055,6 +1099,22 @@ const inner = ([a, b, c, d]: Four, [top, right, bottom, left]: Four): Four => [
   Math.max(0, c - Math.max(bottom, right)),
   Math.max(0, d - Math.max(bottom, left)),
 ];
+
+/** Where a path of a turned box lies in the plain box around it. */
+function turnedPath(data: string, { matrix, size: [wide, high] }: Turned, box: Rect): string {
+  const [a, b, c, d] = matrix;
+  const [x, y] = [(box[2] - a * wide - c * high) / 2, (box[3] - b * wide - d * high) / 2];
+  return pathData(moved(data, [a, b, c, d, x, y]));
+}
+
+/** What hides all of a box that isn't in a shape of it: a frame that cuts, or a mask. */
+function veilOf(cut: Exclude<Cut, string>, box: Rect): Veil {
+  const [x, y, width, height] = box;
+  const pane = rectangleOf(cut);
+  return pane
+    ? { box: [pane[0] + x, pane[1] + y, pane[2], pane[3]], cuts: true }
+    : { box, mask: shapeMask(cut.data, cut.rule, [0, 0, width, height]) };
+}
 
 /** What two boxes have in common. */
 const shared = (a: Rect, b: Rect): Rect => {

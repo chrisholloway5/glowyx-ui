@@ -7,6 +7,8 @@ const UNFIT = [
   "a video",
   "an iframe",
   "a turned box",
+  "a turned picture",
+  "turned words",
   "a filter",
   "a mask",
   "a blend mode",

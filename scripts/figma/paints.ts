@@ -207,6 +207,9 @@ export interface Ground {
   patches: Patch[];
 }
 
+/** The sides of a box in the order that the sheet and Figma give them in. */
+export const SIDES = ["top", "right", "bottom", "left"] as const;
+
 /** The styles of one element in every light. */
 export class Look {
   readonly #reading: Reading;
@@ -248,6 +251,13 @@ export class Look {
   maybe(name: Prop): number | undefined {
     const value = Number.parseFloat(this.of(name));
     return Number.isNaN(value) ? undefined : value * this.scale;
+  }
+
+  /** How wide the line around its box is on each side. */
+  borders(): [number, number, number, number] {
+    return SIDES.map((side) =>
+      this.of(`border-${side}-style`) === "none" ? 0 : this.px(`border-${side}-width`),
+    ) as [number, number, number, number];
   }
 
   /** How round the corners of its box are: top left, top right, bottom right, bottom left. */
@@ -300,9 +310,7 @@ export class Look {
 
   /** The room inside a box's border, from the corner of the box. A background's pictures are laid out in it. */
   #inside([, , width, height]: Rect): Rect {
-    const [top, right, bottom, left] = (["top", "right", "bottom", "left"] as const).map((side) =>
-      this.of(`border-${side}-style`) === "none" ? 0 : this.px(`border-${side}-width`),
-    ) as [number, number, number, number];
+    const [top, right, bottom, left] = this.borders();
     return [left, top, width - left - right, height - top - bottom];
   }
 
@@ -358,8 +366,9 @@ export class Look {
 
   /** The line around a box, inside its edge as in CSS. One that can't be seen still takes room. */
   border([, , width, height]: Rect, odd: (what: string) => void): KitStroke | undefined {
-    const sides = (["top", "right", "bottom", "left"] as const).map((side) => ({
-      width: this.of(`border-${side}-style`) === "none" ? 0 : this.px(`border-${side}-width`),
+    const edge = this.borders();
+    const sides = SIDES.map((side, at) => ({
+      width: edge[at] ?? 0,
       style: this.of(`border-${side}-style`),
       paint: this.colour(`border-${side}-color`),
     }));
