@@ -14,6 +14,7 @@ import {
   type Ref,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -48,8 +49,8 @@ function useStory(part: string): Story {
   return story;
 }
 
-const draw = (picture: ScrollStoryPicture, value: string, values: readonly string[]) =>
-  typeof picture === "function" ? picture(value, Math.max(0, values.indexOf(value))) : picture;
+const draw = (picture: ScrollStoryPicture, value: string, index: number) =>
+  typeof picture === "function" ? picture(value, Math.max(0, index)) : picture;
 
 interface Parts {
   picture: ScrollStoryPicture;
@@ -134,11 +135,12 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
   });
   const [inline, setInline] = useState<boolean | null>(null);
 
-  /** The step at the line. A new value of ours is told once, however long it takes to come back. */
+  /** The step at the line. */
   const last = useRef<string | undefined>(undefined);
-  const told = useRef(new Set<string>());
-  /** While something else than the reader scrolls, those between aren't visited. */
-  const riding = useRef(false);
+  /** What we have told and not got back yet, however long the owner takes. Any other value is an order. */
+  const told = useRef<string[]>([]);
+  /** What scrolls in place of the reader now. Meanwhile the steps between aren't visited. */
+  const riding = useRef<unknown>(null);
 
   const steps = () => [...(root.current?.querySelectorAll<HTMLElement>(stepMark) ?? [])];
   const viewOf = () => {
@@ -147,26 +149,40 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
     return place && { ...place, box: findScroller(element, "y") ?? pageOf(element) };
   };
 
+  const beside = layout !== "behind";
   const share = within(line, 0, 1, 0.5);
+  /** How much of the view lies under a picture that stays above the steps, on a narrow screen. */
+  const coverOf = (view: number, step: Element) => {
+    const picture = stage.current;
+    const [at, to] = [picture?.getBoundingClientRect(), step.getBoundingClientRect()];
+    if (!beside || !picture || !at?.height || at.right <= to.left || at.left >= to.right) return 0;
+    return Math.min(view, at.height + (Number.parseFloat(getComputedStyle(picture).top) || 0));
+  };
   /** The last step whose top has passed the line, and the first until then. */
   const atLine = () => {
-    const seen = viewOf();
-    if (!seen) return undefined;
+    const [seen, all] = [viewOf(), steps()];
+    const [first] = all;
+    if (!seen || !first) return undefined;
     const { view, offset, box } = seen;
-    const at =
-      view.start + readingLine(share, view.size, offset, box.scrollHeight - box.clientHeight);
-    const all = steps();
+    const cover = coverOf(view.size, first);
+    const range = box.scrollHeight - box.clientHeight;
+    const at = view.start + cover + readingLine(share, view.size - cover, offset, range);
     const passed = all.filter((step) => step.getBoundingClientRect().top <= at + 1);
-    return (passed.at(-1) ?? all[0])?.dataset.value;
+    return (passed.at(-1) ?? first).dataset.value;
   };
   const tell = (next: string, details: ScrollStoryValueChangeDetails) => {
     last.current = next;
-    told.current.add(next);
+    // An owner who doesn't listen won't give it back.
+    if (onValueChange || valueProp === undefined) told.current.push(next);
     setValue(next, details);
   };
-  const land = () => {
-    riding.current = false;
-    last.current = atLine();
+  const land = (ride: unknown, arrived: boolean) => {
+    // Another step was asked for on the way.
+    if (riding.current !== ride) return;
+    riding.current = null;
+    if (arrived) last.current = atLine();
+    // Somebody has stopped it, and reads what is there.
+    else look();
   };
 
   const look = useStableCallback(() => {
@@ -188,31 +204,35 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
   const follow = useStableCallback(() => {
     if (value === before.current) return;
     before.current = value;
-    const ours = told.current.has(value);
-    if (value === last.current) told.current.clear();
-    if (ours) return;
+    const ours = told.current.indexOf(value);
+    told.current = ours < 0 ? [] : told.current.slice(ours + 1);
+    if (ours >= 0) return;
     const step = steps().find(({ dataset }) => dataset.value === value);
     const seen = viewOf();
     if (!step || !seen) return;
-    riding.current = true;
     last.current = value;
-    void scrollToElement(step, {
+    const { size } = seen.view;
+    const cover = coverOf(size, step);
+    const ride = scrollToElement(step, {
       within: seen.box,
-      offset: seen.view.size * share - 1,
-    }).then(land);
+      offset: cover + (size - cover) * share - 1,
+    });
+    riding.current = ride;
+    void ride.then((arrived) => land(ride, arrived));
   });
   useEffect(follow);
 
+  /** What had the focus when the window lost it. It gets it back with the window, wherever the page is. */
+  const left = useRef<EventTarget | null>(null);
   /** Somebody who comes by Tab reads the step they are in, wherever on the screen the browser puts it. */
   const read = useStableCallback((next: string, event: Event) => {
-    if (next === value) return;
-    riding.current = true;
+    if (next === value || event.target === left.current) return;
+    riding.current = event;
     tell(next, { reason: "focus", event });
     // The browser scrolls to it first.
-    requestAnimationFrame(() => requestAnimationFrame(land));
+    requestAnimationFrame(() => requestAnimationFrame(() => land(event, true)));
   });
 
-  const beside = layout !== "behind";
   // A picture inside a component of the caller's can't be copied, so it stays at the top.
   const copies = beside && narrow === "inline" && picture !== null;
   const story: Story = {
@@ -229,7 +249,13 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
     "data-layout": layout,
     "data-side": side,
     "data-narrow": copies ? "inline" : "sticky",
-    className: cn("glowyx group/story @container relative block w-full min-w-0", className),
+    onBlur: ({ target }: FocusEvent) => {
+      left.current = target === target.ownerDocument.activeElement ? target : null;
+    },
+    className: cn(
+      "glowyx group/story @container relative block w-full min-w-0 wrap-break-word",
+      className,
+    ),
     children: (
       <StoryContext.Provider value={story}>
         {/* A container can't ask for its own width, so the columns are a box further in. */}
@@ -265,7 +291,7 @@ export const ScrollStoryStage = forwardRef<HTMLElement, ScrollStoryStageProps>(
     const own: Record<string, unknown> = {
       "data-scroll-story-stage": "",
       className: cn(
-        "glowyx sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] row-start-1",
+        "glowyx sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] row-start-1 print:static",
         beside
           ? [
               surface,
@@ -273,13 +299,16 @@ export const ScrollStoryStage = forwardRef<HTMLElement, ScrollStoryStageProps>(
               "z-1 @3xl:z-0",
               "@3xl:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_2rem)]",
               "group-data-[side=end]/story:@3xl:col-start-2",
-              "group-data-[narrow=inline]/story:@max-3xl:hidden",
+              // Paper is narrow too, and by then the steps have no pictures of their own any more.
+              inline === false
+                ? "group-data-[narrow=inline]/story:not-print:@max-3xl:hidden"
+                : "group-data-[narrow=inline]/story:@max-3xl:hidden",
             ]
           : "col-start-1 h-[calc(var(--glowyx-scroll-story-height,100svh)-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] min-w-0 overflow-clip",
         className,
       ),
       // Not drawn twice once the browser has said which of the two is seen.
-      children: inline ? null : draw(children, value, values),
+      children: inline ? null : draw(children, value, values.indexOf(value)),
     };
     return useRender({
       defaultTagName: "div",
@@ -328,6 +357,13 @@ export const ScrollStoryStep = forwardRef<HTMLElement, ScrollStoryStepProps>(
   function ScrollStoryStep({ value, render, className, children, ...props }, forwardedRef) {
     const story = useStory("ScrollStoryStep");
     const current = story.value === value;
+    const { picture, inline } = story;
+    const index = story.values.indexOf(value);
+    // The same one while the story goes on, or each new step would draw the pictures of all.
+    const copy = useMemo(
+      () => inline !== false && draw(picture, value, index),
+      [inline, picture, value, index],
+    );
     const own: Record<string, unknown> = {
       "data-scroll-story-step": "",
       "data-value": value,
@@ -350,9 +386,9 @@ export const ScrollStoryStep = forwardRef<HTMLElement, ScrollStoryStepProps>(
       children: (
         <>
           {children}
-          {story.inline !== false && (
+          {inline !== false && (
             <div data-scroll-story-picture="" className={cn("glowyx mt-6 @3xl:hidden", surface)}>
-              {draw(story.picture, value, story.values)}
+              {copy}
             </div>
           )}
         </>

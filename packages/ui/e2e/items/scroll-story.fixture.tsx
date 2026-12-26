@@ -24,7 +24,11 @@ const tell = (value: string, details: { reason: string }) => {
 };
 
 /** 300 px of page, then five steps of very different height with 200 between them, then more page. */
-function Page({ after = 900, ...props }: ScrollStoryProps & { after?: number }) {
+function Page({
+  after = 900,
+  words = "",
+  ...props
+}: ScrollStoryProps & { after?: number; words?: string }) {
   return (
     <>
       <p style={{ height: 300, margin: 0 }}>
@@ -44,6 +48,7 @@ function Page({ after = 900, ...props }: ScrollStoryProps & { after?: number }) 
                 <a href={`#${name}`} tabIndex={0} style={link}>
                   Port {name}
                 </a>
+                {words}
               </div>
             </ScrollStoryStep>
           ))}
@@ -63,6 +68,7 @@ function Page({ after = 900, ...props }: ScrollStoryProps & { after?: number }) 
 
 export const Beside = () => <Page />;
 export const Sticky = () => <Page narrow="sticky" />;
+export const LongWord = () => <Page words={"w".repeat(200)} />;
 export const Behind = () => (
   <Page layout="behind" style={{ "--glowyx-scroll-story-height": "700px" } as CSSProperties} />
 );

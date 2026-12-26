@@ -41,7 +41,7 @@ const storyProps: PropDocs<ScrollStoryOwnProps> = {
     type: "number",
     default: "0.5",
     description:
-      "How far down the view a step has to come to be the one that is read, from 0 to 1.",
+      "How far down the view a step has to come to be the one that is read, from 0 to 1. Where the picture stays above the steps, only the room below it counts.",
   },
 };
 
@@ -139,6 +139,10 @@ export function Harvest() {
     },
   ],
   panel: { controls: { ScrollStory: { line: { range: [0.2, 0.8, 0.1] }, value: false } } },
+  size: {
+    limit: 2_800,
+    why: "It tells the reader's own scrolling from that of a new value, of the Tab key and of a window that comes back, and has the picture in three places.",
+  },
   variants: {
     axes: {
       side: ["start", "end"],

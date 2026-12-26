@@ -107,6 +107,59 @@ test("a value from outside scrolls to its step and visits none between", {
   }
 });
 
+test("a value from outside leads back to a step that was read before", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "Held");
+  for (const name of ["d", "a", "d"]) {
+    await page.getByRole("button", { name: `To ${name}` }).click();
+    const step = page.getByTestId(`step-${name}`);
+    await expect
+      .poll(() => step.evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+      .toBe(299);
+    await frames(page);
+    expect(await current(page)).toEqual([name]);
+  }
+  expect(await told(page)).toEqual([]);
+});
+
+test("another value on the way visits no step between either", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Held");
+  await page.getByRole("button", { name: "To d" }).click();
+  await page.waitForFunction(() => scrollY > 700);
+  await page.getByRole("button", { name: "To a" }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(2);
+  await frames(page);
+  expect(await current(page)).toEqual(["a"]);
+  expect(await told(page)).toEqual([]);
+});
+
+test("somebody who stops the way to a step reads the one that is there", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Held");
+  await page.mouse.move(300, 300);
+  await page.getByRole("button", { name: "To d" }).click();
+  await page.waitForFunction(() => scrollY > 300);
+  await page.mouse.wheel(0, -40);
+  // Whichever that is: how far it has come by then is up to the browser.
+  const atLine = () =>
+    page.locator("[data-scroll-story-step]").evaluateAll((all) =>
+      all
+        .filter((el) => el.getBoundingClientRect().top <= 301)
+        .map((el) => (el as HTMLElement).dataset.value)
+        .slice(-1),
+    );
+  await expect
+    .poll(async () => (await current(page)).join() === (await atLine()).join())
+    .toBe(true);
+  await frames(page);
+  expect(await current(page)).toEqual(await atLine());
+});
+
 test("a link that is reached by Tab makes its step the current one", {
   tag: "@engines",
 }, async ({ page }) => {
@@ -150,6 +203,42 @@ test("on a narrow screen the picture can stay at the top", { tag: "@engines" }, 
   expect(
     await page.getByTestId("stage").evaluate((el) => Math.round(el.getBoundingClientRect().top)),
   ).toBe(0);
+});
+
+test("a picture that stays above changes before it covers the step", { tag: "@engines" }, async ({
+  page,
+}) => {
+  // The picture is 122 px high, which is more than half of it.
+  await page.setViewportSize({ width: 390, height: 220 });
+  await open(page, "Sticky");
+  const bottom = await page.getByTestId("stage").evaluate((el) => el.offsetHeight);
+  for (const name of ["b", "c", "d", "e"]) {
+    const step = page.getByTestId(`step-${name}`);
+    const top = await step.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    // Its first line can still be read below the picture.
+    await jump(page, top - bottom - 24);
+    expect(await current(page)).toEqual([name]);
+  }
+});
+
+test("a word without an end breaks", { tag: "@engines" }, async ({ page }) => {
+  for (const width of [320, 1000]) {
+    await page.setViewportSize({ width, height: 600 });
+    await open(page, "LongWord");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("a picture is on paper too, which is narrow", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "Beside");
+  await expect(page.locator("[data-picture]")).toHaveCount(1);
+  await page.emulateMedia({ media: "print" });
+  // Looked at before a script can hear of it, as there is none while the page is printed.
+  const display = await page.locator("[data-glowyx-scroll-story]").evaluate((el) => {
+    (el as HTMLElement).style.width = "600px";
+    return getComputedStyle(el.querySelector("[data-scroll-story-stage]") as Element).display;
+  });
+  expect(display).toBe("block");
 });
 
 test("behind the steps the picture fills the width", { tag: "@engines" }, async ({ page }) => {

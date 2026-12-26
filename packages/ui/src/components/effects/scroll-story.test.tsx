@@ -27,9 +27,10 @@ const Story = (props: ScrollStoryProps) => (
   </div>
 );
 
-function Owner() {
+function Owner({ late = 0 }) {
   const [value, setValue] = useState("a");
-  return <Story value={value} onValueChange={setValue} />;
+  const answer = (next: string) => void setTimeout(() => setValue(next), late);
+  return <Story value={value} onValueChange={late ? answer : setValue} />;
 }
 const Mine = () => <ScrollStorySteps>{steps}</ScrollStorySteps>;
 
@@ -56,7 +57,9 @@ function scrollTo(top: number) {
 
 describe("Scroll Story", () => {
   // A panel of 400 with the line at 200. Each step takes 300, and the first begins at 100.
+  let isNarrow = false;
   beforeEach(() => {
+    isNarrow = false;
     vi.useFakeTimers();
     vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(400);
     vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(3000);
@@ -67,7 +70,8 @@ describe("Scroll Story", () => {
       this: Element,
     ) {
       const { testid, value } = (this as HTMLElement).dataset;
-      if (testid === "panel") return new DOMRect(0, 0, 400, 400);
+      if (testid === "panel") return new DOMRect(0, 0, 900, 400);
+      if (this === stage()) return new DOMRect(isNarrow ? 0 : 500, 0, 400, 300);
       const top = 100 - (this.closest("[data-testid=panel]")?.scrollTop ?? 0);
       if (value) return new DOMRect(0, top + 300 * names.indexOf(value), 400, 250);
       return new DOMRect(0, top, 400, 1200);
@@ -143,11 +147,66 @@ describe("Scroll Story", () => {
     expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(["a"]);
   });
 
-  it("doesn't take its own news for an order", () => {
-    render(<Owner />);
+  it("scrolls back to a step that it was at before", async () => {
+    const { rerender } = render(<Story value="a" onValueChange={() => {}} />);
+    const order = async (value: string) => {
+      rerender(<Story value={value} onValueChange={() => {}} />);
+      await act(async () => void (await vi.advanceTimersByTimeAsync(400)));
+      return panel().scrollTop;
+    };
+    expect(await order("c")).toBe(501);
+    expect(await order("b")).toBe(201);
+    expect(await order("c")).toBe(501);
+    // a begins at 100, which is above the line at the very start.
+    expect(await order("a")).toBe(0);
+  });
+
+  it("obeys an owner who doesn't listen, also for a step that somebody has passed", async () => {
+    const { rerender } = render(<Story value="a" />);
     for (const top of [210, 510, 820]) scrollTo(top);
-    expect(panel().scrollTop).toBe(820);
-    expect(current()).toEqual(["d"]);
+    expect(current()).toEqual(["a"]);
+    rerender(<Story value="b" />);
+    await act(async () => void (await vi.advanceTimersByTimeAsync(400)));
+    expect(panel().scrollTop).toBe(201);
+  });
+
+  it("doesn't take its own news for an order, however late they come back", () => {
+    for (const late of [0, 700]) {
+      const { unmount } = render(<Owner late={late} />);
+      for (const top of [210, 510, 820]) scrollTo(top);
+      for (let i = 0; i < 100; i++) frame();
+      expect(panel().scrollTop, `${late} ms`).toBe(820);
+      expect(current(), `${late} ms`).toEqual(["d"]);
+      unmount();
+    }
+  });
+
+  it("counts the line from below a picture that stays above the steps", () => {
+    isNarrow = true;
+    render(<Story narrow="sticky" />);
+    // Of 400 the picture leaves the lower 100, with the line in the middle of it. b begins at 400.
+    scrollTo(45);
+    expect(current()).toEqual(["a"]);
+    scrollTo(55);
+    expect(current()).toEqual(["b"]);
+  });
+
+  it("draws no picture again that has its own step when another one is read", () => {
+    const pictures = vi.fn(picture);
+    render(
+      <div data-testid="panel" style={{ overflowY: "scroll" }}>
+        <ScrollStory>
+          <ScrollStorySteps>{steps}</ScrollStorySteps>
+          {/* As on a narrow screen. */}
+          <ScrollStoryStage style={{ display: "none" }}>{pictures}</ScrollStoryStage>
+        </ScrollStory>
+      </div>,
+    );
+    expect(document.querySelectorAll("[data-scroll-story-picture]")).toHaveLength(4);
+    pictures.mockClear();
+    scrollTo(210);
+    expect(current()).toEqual(["b"]);
+    expect(pictures).not.toHaveBeenCalled();
   });
 
   it("makes a step current when its link gets the focus from the keyboard", () => {
@@ -167,6 +226,22 @@ describe("Scroll Story", () => {
     frame();
     scrollTo(20);
     expect(current()).toEqual(["c"]);
+  });
+
+  it("stays at its step when the window gets its focus back, and a link further up with it", () => {
+    render(<Story />);
+    const link = screen.getByRole("link", { name: "Port a" });
+    vi.spyOn(link, "matches").mockReturnValue(true);
+    act(() => link.focus());
+    scrollTo(900);
+    // The link keeps the focus of the page meanwhile.
+    fireEvent.blur(link);
+    fireEvent.focus(link);
+    expect(current()).toEqual(["d"]);
+    // Somebody who comes back to it with Tab is there.
+    act(() => link.blur());
+    act(() => link.focus());
+    expect(current()).toEqual(["a"]);
   });
 
   it("draws the copies of the picture only until the browser says that nobody sees them", () => {
