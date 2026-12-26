@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-zap",
+  "title": "Floor lamp with bolt",
+  "category": "furniture",
+  "tags": [
+    "fast lamp",
+    "instant lamp",
+    "lamp power",
+    "lamp automation",
+    "fast reading light",
+    "instant reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-bolt" }]
+}

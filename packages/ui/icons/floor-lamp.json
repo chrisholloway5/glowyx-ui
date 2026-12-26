@@ -3,19 +3,5 @@
   "title": "Floor lamp",
   "category": "home",
   "tags": ["light", "living room", "furniture", "lighting"],
-  "shapes": [
-    {
-      "role": "body",
-      "points": [[8.5, 2.25, 1.5], [15.5, 2.25, 1.5], [18.25, 8.25, 1], [5.75, 8.25, 1]],
-      "close": true
-    },
-    {
-      "role": "line",
-      "line": [12, 8.25, 12, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [8.25, 21.75, 15.75, 21.75]
-    }
-  ]
+  "shapes": [{ "part": "floor-lamp" }]
 }

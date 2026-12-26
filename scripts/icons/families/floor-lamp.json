@@ -1,0 +1,8 @@
+{
+  "id": "floor-lamp",
+  "title": "Floor lamp",
+  "category": "furniture",
+  "names": ["lamp", "reading light"],
+  "shapes": [{ "part": "floor-lamp" }],
+  "badges": ["plus", "check", "x", "alert", "cog", "clock", "wifi", "zap", "leaf", "lock", "star"]
+}
