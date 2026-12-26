@@ -1,0 +1,13 @@
+{
+  "id": "plan-wardrobe",
+  "title": "Wardrobe on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "bedroom", "clothes rail"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 0.75] },
+    { "role": "cut", "line": [2.25, 12, 21.75, 12] },
+    { "role": "cut", "line": [7.5, 9, 6.5, 15] },
+    { "role": "cut", "line": [12, 9, 12, 15] },
+    { "role": "cut", "line": [16.5, 9, 17.5, 15] }
+  ]
+}
