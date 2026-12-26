@@ -30,6 +30,11 @@ test("on a phone the button waits at the foot, leads to the form, and is gone th
   await expect(applyLink(page)).toBeInViewport({ ratio: 1 });
   await page.getByRole("heading", { name: "What you get" }).scrollIntoViewIfNeeded();
   await expect(applyLink(page)).toBeInViewport({ ratio: 1 });
+  // Its bar reaches from edge to edge, and the button ends where the text does.
+  const bar = await page.locator("[data-slot=sticky-bar]").boundingBox();
+  expect([bar?.x, bar?.width]).toEqual([0, 390]);
+  const button = await applyLink(page).boundingBox();
+  expect((button?.x ?? 0) + (button?.width ?? 0)).toBeCloseTo(390 - 16, 0);
   await applyLink(page).click();
   await expect(page.getByRole("heading", { name: "Apply here" })).toBeInViewport({ ratio: 1 });
   await expect(applyLink(page)).toBeHidden();

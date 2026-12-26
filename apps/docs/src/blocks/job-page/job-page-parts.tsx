@@ -123,13 +123,17 @@ export function JobPageBar({
       edge="bottom"
       stuckOnly
       variant="surface"
-      className="mx-[calc(-1*var(--glowyx-container-reach,0px))] px-[var(--glowyx-container-reach,0px)] @5xl/section:hidden print:hidden"
+      className="mx-[calc(-1*var(--glowyx-container-reach,0px))] w-auto px-[var(--glowyx-container-reach,0px)] @5xl/section:hidden print:hidden"
     >
       <div className="flex min-w-0 items-center justify-between gap-4 py-3">
-        {short && <p className="min-w-0 text-pretty text-sm/5">{short}</p>}
+        {/* Large text on a phone needs all the room for the button. */}
+        {short && <p className="min-w-0 text-pretty text-sm/5 @max-2xs/section:hidden">{short}</p>}
         <a
           href="#apply"
-          className={cn(buttonVariants({ size: "lg" }), "h-auto min-h-11 max-w-full shrink-0")}
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            "h-auto min-h-11 max-w-full shrink-0 @max-2xs/section:grow",
+          )}
         >
           {labels.apply}
         </a>

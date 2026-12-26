@@ -47,10 +47,11 @@ const placeOf = (element: Element | null | undefined): Place => {
 
 /**
  * The word and its two lines, for the button that opens and the one that closes. Each keeps the room of the
- * other's word as well, so both are equally wide in every language.
+ * other's word as well, so both are equally wide in every language. Where large text leaves no room, the name
+ * of the company keeps it, and the two lines stand alone.
  */
 const button =
-  "flex-row-reverse px-3 *:last:text-end *:last:after:invisible *:last:after:block *:last:after:h-0 *:last:after:content-(--other-word)";
+  "flex-row-reverse px-3 @max-[17rem]:*:last:sr-only *:last:text-end *:last:after:invisible *:last:after:block *:last:after:h-0 *:last:after:content-(--other-word)";
 const other = (word: string) => ({ "--other-word": JSON.stringify(word) }) as CSSProperties;
 
 /** About how wide a word is, in parts of the font's size: a little too wide, never too narrow. */

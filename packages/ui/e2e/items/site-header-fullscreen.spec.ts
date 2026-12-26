@@ -103,6 +103,11 @@ test("everything is reachable in a window 400 px high, and with text of twice th
       document.documentElement.style.fontSize = to;
     }, size);
     await open(page);
+    // The name of the company is whole, there and on the page.
+    for (const name of await page.locator("[data-slot=sample-logo-name]").all())
+      expect(await name.evaluate((one) => one.scrollWidth - one.clientWidth)).toBeLessThanOrEqual(
+        1,
+      );
     const last = stage(page).getByRole("link", { name: "A letter, four times a year" });
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport({ ratio: 1 });

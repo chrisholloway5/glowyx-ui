@@ -42,7 +42,7 @@ export function SiteHeaderFullscreen({
       height="lg"
       width={width}
       {...props}
-      className={cn("noscript:*:data-[slot=navbar-row]:flex-wrap", className)}
+      className={cn("@container noscript:*:data-[slot=navbar-row]:flex-wrap", className)}
     >
       <NavbarBrand href={home} homeLabel={labels.home}>
         {brand}
