@@ -182,8 +182,7 @@ export default {
   keywords: ["write a review", "product review", "feedback form", "star rating form"],
   imports: ["ReviewForm"],
   usage:
-    'export function WriteReview({ send }: { send: (review: ReviewFormValue) => Promise<void> }) {\n  return <ReviewForm product={{ name: "Oak side table" }} onSubmit={send} />;\n}',
-  usageImports: 'import { ReviewForm, type ReviewFormValue } from "glowyx-ui";',
+    'export function WriteReview() {\n  return (\n    <ReviewForm\n      product={{ name: "Oak side table" }}\n      onSubmit={async ({ rating, text }) => {\n        const body = JSON.stringify({ rating, text });\n        const answer = await fetch("/api/reviews", { method: "POST", body });\n        if (!answer.ok) return { message: "Your review could not be saved. Try again later." };\n      }}\n    />\n  );\n}',
   clientUsage: true,
   examples: ["review-form-basic", "review-form-fit", "review-form-steps", "review-form-draft"],
   exampleTitles: {
