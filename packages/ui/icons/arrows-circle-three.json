@@ -4,7 +4,7 @@
   "category": "arrows",
   "tags": ["recycle", "process", "repeat", "stages"],
   "shapes": [
-    { "role": "line", "arc": [12, 12, 7.5, 282, 360], "repeat": [3, 12, 12] },
-    { "role": "line", "points": [[17.25, 9.75], [19.5, 12], [21.75, 9.75]], "repeat": [3, 12, 12] }
+    { "role": "line", "arc": [11, 11, 7.5, 282, 360], "repeat": [3, 11, 11] },
+    { "role": "line", "points": [[16.25, 8.75], [18.5, 11], [20.75, 8.75]], "repeat": [3, 11, 11] }
   ]
 }
