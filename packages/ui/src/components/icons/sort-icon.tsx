@@ -19,7 +19,9 @@ export interface SortIconOwnProps extends Omit<StateIconOwnProps, "on"> {
   order?: number | null | undefined;
 }
 
-export type SortIconProps = SortIconOwnProps & Omit<ComponentPropsWithoutRef<"svg">, "children">;
+/** Every svg has a `direction` and an `order` of its own, which mean something else. */
+export type SortIconProps = SortIconOwnProps &
+  Omit<ComponentPropsWithoutRef<"svg">, "children" | "direction" | "order">;
 
 /** Two switches, each 0 or 1, from which every part takes its place. */
 const directions = {

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->492 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->497 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,7 +13,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (75) ·
 [Dates and times](#dates-and-times) (32) ·
 [Data display](#data-display) (39) ·
-[Media](#media) (26) ·
+[Media](#media) (27) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
@@ -22,7 +22,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
-[Animated icons](#animated-icons) (21) ·
+[Animated icons](#animated-icons) (25) ·
 [Chat and AI](#chat-and-ai) (26) ·
 [Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
@@ -218,6 +218,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Image Markup](https://glowyx-ui.com/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |
 | [Image Placeholder](https://glowyx-ui.com/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Lightbox](https://glowyx-ui.com/docs/components/lightbox/) | Shows a page's pictures and videos large, one after the other. |
+| [Logo](https://glowyx-ui.com/docs/components/logo/) | Shows your own logo: light or dark, whole or only its sign. |
 | [Media Player](https://glowyx-ui.com/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Media Player Options](https://glowyx-ui.com/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
 | [Photo Collage](https://glowyx-ui.com/docs/components/photo-collage/) | The photos of a post or a message as one tidy block, however many there are. |
@@ -492,9 +493,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Animated Actions](https://glowyx-ui.com/docs/components/animated-actions/) | The verbs of every toolbar: add, edit, delete, save, search and more. |
 | [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/) | Arrows and chevrons that lean the way they point. |
+| [Animated Communication](https://glowyx-ui.com/docs/components/animated-communication/) | Bells, mail, messages, phones and mentions that call for attention. |
 | [Animated Health Icons](https://glowyx-ui.com/docs/components/animated-health/) | Heartbeat, medicine, sport and food for clinics and fitness. |
 | [Animated Icon](https://glowyx-ui.com/docs/components/animated-icon/) | The base of every animated icon, and a way to bring your own drawing to life. |
+| [Animated Transfers](https://glowyx-ui.com/docs/components/animated-transfers/) | Download, upload, send, share, refresh, undo and the like. |
 | [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) | Sun, moon, rain, snow, storm and wind, for forecasts and travel pages. |
 | [Chevron Toggle Icon](https://glowyx-ui.com/docs/components/chevron-toggle-icon/) | A chevron that shows whether something is open or closed. |
 | [Copy Check Icon](https://glowyx-ui.com/docs/components/copy-check-icon/) | A copy symbol that turns into a tick once something is copied. |
@@ -509,6 +513,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Search Close Icon](https://glowyx-ui.com/docs/components/search-close-icon/) | A magnifier that turns into a cross or an arrow while searching. |
 | [Send Stop Icon](https://glowyx-ui.com/docs/components/send-stop-icon/) | A send arrow that turns into a stop square while an answer is written. |
 | [Slash Toggle Icons](https://glowyx-ui.com/docs/components/slash-toggle-icons/) | Eye, microphone, camera, bell and others that are struck through when off. |
+| [Sort Icon](https://glowyx-ui.com/docs/components/sort-icon/) | Shows in a table's heading which way a column is sorted. |
 | [Task Status Icon](https://glowyx-ui.com/docs/components/task-status-icon/) | One icon from waiting to working to done or failed. |
 | [Theme Icon](https://glowyx-ui.com/docs/components/theme-icon/) | A sun that turns into a moon with the theme, without a flash on loading. |
 | [Transfer Progress Icon](https://glowyx-ui.com/docs/components/transfer-progress-icon/) | A download or upload arrow that fills a ring and ends in a tick. |

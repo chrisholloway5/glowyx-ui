@@ -24,10 +24,13 @@ import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import anchoredToastItem from "../content/items/anchored-toast.ts";
 import angleSliderItem from "../content/items/angle-slider.ts";
+import animatedActionsItem from "../content/items/animated-actions.ts";
 import animatedArrowsItem from "../content/items/animated-arrows.ts";
+import animatedCommunicationItem from "../content/items/animated-communication.ts";
 import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
+import animatedTransfersItem from "../content/items/animated-transfers.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import appShellItem from "../content/items/app-shell.ts";
@@ -584,6 +587,7 @@ import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
+import logoItem from "../content/items/logo.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import looseDateItem from "../content/items/loose-date.ts";
 import magneticItem from "../content/items/magnetic.ts";
@@ -856,6 +860,7 @@ import slopeChartLinesItem from "../content/items/slope-chart-lines.ts";
 import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
+import sortIconItem from "../content/items/sort-icon.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
 import sortableTreeItem from "../content/items/sortable-tree.ts";
 import sortableTreePlacesItem from "../content/items/sortable-tree-places.ts";
@@ -1316,6 +1321,7 @@ export const items = listOf(
   imageMarkupItem,
   imagePlaceholderItem,
   lightboxItem,
+  logoItem,
   mediaPlayerItem,
   mediaPlayerOptionsItem,
   photoCollageItem,
@@ -1545,9 +1551,12 @@ export const items = listOf(
   scrollStageItem,
   spotlightCardItem,
   tiltCardItem,
+  animatedActionsItem,
   animatedArrowsItem,
+  animatedCommunicationItem,
   animatedHealthItem,
   animatedIconItem,
+  animatedTransfersItem,
   animatedWeatherItem,
   chevronToggleIconItem,
   copyCheckIconItem,
@@ -1562,6 +1571,7 @@ export const items = listOf(
   searchCloseIconItem,
   sendStopIconItem,
   slashToggleIconsItem,
+  sortIconItem,
   taskStatusIconItem,
   themeIconItem,
   transferProgressIconItem,

@@ -774,6 +774,21 @@ export {
 } from "./components/effects/typewriter.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
+  type AnimatedActionIconProps,
+  AnimatedCheckIcon,
+  AnimatedCloseIcon,
+  AnimatedCopyIcon,
+  AnimatedEditIcon,
+  AnimatedFilterIcon,
+  AnimatedMoreIcon,
+  AnimatedPlusIcon,
+  AnimatedSaveIcon,
+  AnimatedSearchIcon,
+  AnimatedSettingsIcon,
+  AnimatedSlidersIcon,
+  AnimatedTrashIcon,
+} from "./components/icons/animated-actions.js";
+export {
   AnimatedArrowDownIcon,
   type AnimatedArrowIconProps,
   AnimatedArrowLeftIcon,
@@ -788,6 +803,19 @@ export {
   AnimatedCornerDownLeftIcon,
   AnimatedExternalLinkIcon,
 } from "./components/icons/animated-arrows.js";
+export {
+  AnimatedAtSignIcon,
+  AnimatedBellIcon,
+  type AnimatedCommunicationIconProps,
+  AnimatedInboxIcon,
+  AnimatedMailIcon,
+  AnimatedMegaphoneIcon,
+  AnimatedMessageIcon,
+  AnimatedMessageTypingIcon,
+  AnimatedPhoneIcon,
+  AnimatedPhoneIncomingIcon,
+  AnimatedReplyIcon,
+} from "./components/icons/animated-communication.js";
 export {
   AnimatedAppleIcon,
   AnimatedBandageIcon,
@@ -812,6 +840,21 @@ export {
   type IconMotion,
   type IconPart,
 } from "./components/icons/animated-icon.js";
+export {
+  AnimatedCloudDownloadIcon,
+  AnimatedCloudUploadIcon,
+  AnimatedDownloadIcon,
+  AnimatedExportIcon,
+  AnimatedImportIcon,
+  AnimatedRedoIcon,
+  AnimatedRefreshIcon,
+  AnimatedSendIcon,
+  AnimatedShareIcon,
+  AnimatedSyncIcon,
+  type AnimatedTransferIconProps,
+  AnimatedUndoIcon,
+  AnimatedUploadIcon,
+} from "./components/icons/animated-transfers.js";
 export {
   AnimatedCloudIcon,
   AnimatedCloudMoonIcon,
@@ -944,6 +987,11 @@ export {
   SpeakerToggleIcon,
   type SpeakerToggleIconProps,
 } from "./components/icons/slash-toggle-icons.js";
+export {
+  SortIcon,
+  type SortIconOwnProps,
+  type SortIconProps,
+} from "./components/icons/sort-icon.js";
 export {
   TaskStatusIcon,
   type TaskStatusIconOwnProps,
@@ -2993,6 +3041,7 @@ export {
   type LockedContentTitleProps,
   type LockedContentVariant,
 } from "./components/ui/locked-content.js";
+export { Logo, type LogoDrawing, type LogoOwnProps, type LogoProps } from "./components/ui/logo.js";
 export {
   MaskPainter,
   MaskPainterCanvas,

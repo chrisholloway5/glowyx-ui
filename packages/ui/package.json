@@ -85,9 +85,17 @@
       "types": "./dist/components/ui/angle-slider.d.ts",
       "default": "./dist/components/ui/angle-slider.js"
     },
+    "./animated-actions": {
+      "types": "./dist/components/icons/animated-actions.d.ts",
+      "default": "./dist/components/icons/animated-actions.js"
+    },
     "./animated-arrows": {
       "types": "./dist/components/icons/animated-arrows.d.ts",
       "default": "./dist/components/icons/animated-arrows.js"
+    },
+    "./animated-communication": {
+      "types": "./dist/components/icons/animated-communication.d.ts",
+      "default": "./dist/components/icons/animated-communication.js"
     },
     "./animated-health": {
       "types": "./dist/components/icons/animated-health.d.ts",
@@ -100,6 +108,10 @@
     "./animated-list": {
       "types": "./dist/components/effects/animated-list.d.ts",
       "default": "./dist/components/effects/animated-list.js"
+    },
+    "./animated-transfers": {
+      "types": "./dist/components/icons/animated-transfers.d.ts",
+      "default": "./dist/components/icons/animated-transfers.js"
     },
     "./animated-weather": {
       "types": "./dist/components/icons/animated-weather.d.ts",
@@ -1281,6 +1293,10 @@
       "types": "./dist/components/ui/locked-content.d.ts",
       "default": "./dist/components/ui/locked-content.js"
     },
+    "./logo": {
+      "types": "./dist/components/ui/logo.d.ts",
+      "default": "./dist/components/ui/logo.js"
+    },
     "./lollipop-chart": {
       "types": "./dist/components/charts/lollipop-chart.d.ts",
       "default": "./dist/components/charts/lollipop-chart.js"
@@ -2052,6 +2068,10 @@
     "./small-multiples": {
       "types": "./dist/components/charts/small-multiples.d.ts",
       "default": "./dist/components/charts/small-multiples.js"
+    },
+    "./sort-icon": {
+      "types": "./dist/components/icons/sort-icon.d.ts",
+      "default": "./dist/components/icons/sort-icon.js"
     },
     "./sortable-list": {
       "types": "./dist/components/ui/sortable-list.d.ts",

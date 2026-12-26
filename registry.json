@@ -1973,6 +1973,18 @@
       ]
     },
     {
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "Shows your own logo: light or dark, whole or only its sign.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/logo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "media-player",
       "type": "registry:ui",
       "title": "Media Player",
@@ -4728,6 +4740,18 @@
       ]
     },
     {
+      "name": "animated-actions",
+      "type": "registry:ui",
+      "title": "Animated Actions",
+      "description": "The verbs of every toolbar: add, edit, delete, save, search and more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-arrows",
       "type": "registry:ui",
       "title": "Animated Arrows",
@@ -4735,6 +4759,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/animated-arrows.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-communication",
+      "type": "registry:ui",
+      "title": "Animated Communication",
+      "description": "Bells, mail, messages, phones and mentions that call for attention.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-communication.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4759,6 +4795,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/animated-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-transfers",
+      "type": "registry:ui",
+      "title": "Animated Transfers",
+      "description": "Download, upload, send, share, refresh, undo and the like.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-transfers.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4927,6 +4975,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/slash-toggle-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sort-icon",
+      "type": "registry:ui",
+      "title": "Sort Icon",
+      "description": "Shows in a table's heading which way a column is sorted.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/sort-icon.tsx",
           "type": "registry:ui"
         }
       ]
