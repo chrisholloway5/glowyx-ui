@@ -27,6 +27,8 @@ export interface Badge {
   shows: string;
   /** It points in reading direction. */
   mirror?: true;
+  /** A sign or a note that would read backwards in a mirror: a thing that carries it doesn't turn round. */
+  reads?: true;
 }
 export type Badges = Readonly<Record<string, Badge>>;
 
@@ -88,7 +90,7 @@ export function membersOf(family: Family, badges: Badges): DrawingSource[] {
     const badge = badges[name];
     if (!badge) throw new Error(`${family.id}: there is no badge "${name}" in badges.json`);
     const own = family.own?.[name] ?? {};
-    const mirror = family.mirror || badge.mirror;
+    const mirror = badge.mirror || (family.mirror && !badge.reads);
     return {
       id: `${family.id}-${name}`,
       title: `${family.title} ${badge.title}`,

@@ -54,6 +54,14 @@ describe("membersOf", () => {
     expect(larger?.shapes[1]).toMatchObject({ scale: 1.25, move: [-6.75, -6.75] });
   });
 
+  it("turns round in right-to-left text, but not with a sign that would read backwards", () => {
+    const dollar = { ...badges.plus, part: "badge-dollar", reads: true } as Badges[string];
+    const cart: Family = { ...family, mirror: true, badges: ["plus", "dollar"] };
+    const [plus, price] = membersOf(cart, { ...badges, dollar });
+    expect(plus).toHaveProperty("mirror", true);
+    expect(price).not.toHaveProperty("mirror");
+  });
+
   it("puts a badge at the top right of a thing that has its room there", () => {
     const badge = { move: [0, -13.5], clear: { rect: [13.5, 12, 12, 12, 3.75] } };
     const slash = { slash: { ...badges.plus, part: "slash" } } as unknown as Badges;

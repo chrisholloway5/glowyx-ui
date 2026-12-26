@@ -10,5 +10,6 @@
     "green groceries",
     "eco groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-leaf" }]
 }

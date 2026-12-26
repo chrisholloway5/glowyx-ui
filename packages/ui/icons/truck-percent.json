@@ -10,7 +10,6 @@
     "shipping discount",
     "shipping rate"
   ],
-  "mirror": true,
   "shapes": [
     {
       "role": "body",

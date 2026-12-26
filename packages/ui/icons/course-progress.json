@@ -3,6 +3,7 @@
   "title": "Course progress",
   "category": "education",
   "tags": ["learning path", "modules", "percent", "finish"],
+  "mirror": true,
   "shapes": [
     {
       "role": "body",

@@ -10,6 +10,7 @@
     "loved place to sit",
     "liked place to sit"
   ],
+  "mirror": true,
   "shapes": [
     { "part": "seat" },
     { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }

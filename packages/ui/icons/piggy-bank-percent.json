@@ -10,6 +10,5 @@
     "money box discount",
     "money box rate"
   ],
-  "mirror": true,
   "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-percent" }]
 }

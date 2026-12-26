@@ -3,7 +3,6 @@
   "title": "Car with note",
   "category": "transport",
   "tags": ["car music", "car song", "car sound", "car audio", "vehicle music", "vehicle song"],
-  "mirror": true,
   "shapes": [
     {
       "role": "body",

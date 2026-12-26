@@ -3,6 +3,7 @@
   "title": "Watering can",
   "category": "plants",
   "tags": ["plants", "gardening", "water flowers", "grow"],
+  "mirror": true,
   "shapes": [
     { "role": "body", "rect": [6.75, 9.75, 10.5, 11.25, 2.25] },
     { "role": "line", "line": [6.75, 17.25, 3.5, 8.25] },

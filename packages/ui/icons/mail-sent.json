@@ -3,6 +3,7 @@
   "title": "Mail sent",
   "category": "mail",
   "tags": ["delivered", "outgoing", "paper plane", "done"],
+  "mirror": true,
   "shapes": [
     { "role": "body", "rect": [8.25, 5.25, 13.5, 13.5, 3] },
     { "role": "cut", "points": [[12, 10.5], [15, 12.75], [18, 10.5]], "r": 0.75 },

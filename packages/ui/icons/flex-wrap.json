@@ -3,6 +3,7 @@
   "title": "Flex wrap",
   "category": "layout",
   "tags": ["css layout", "next line", "flow", "items"],
+  "mirror": true,
   "shapes": [
     { "role": "body", "rect": [2.25, 3.75, 4.5, 6, 1.5] },
     { "role": "body", "rect": [9.75, 3.75, 4.5, 6, 1.5] },

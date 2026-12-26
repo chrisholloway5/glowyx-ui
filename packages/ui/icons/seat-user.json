@@ -10,6 +10,7 @@
     "my place to sit",
     "assigned place to sit"
   ],
+  "mirror": true,
   "shapes": [
     { "part": "seat" },
     { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }

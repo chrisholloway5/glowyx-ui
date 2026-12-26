@@ -3,6 +3,7 @@
   "title": "Seat",
   "category": "travel",
   "names": ["seat", "place to sit"],
+  "mirror": true,
   "shapes": [{ "part": "seat" }],
   "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "heart", "crown"],
   "own": {

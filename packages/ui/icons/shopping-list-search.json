@@ -10,5 +10,6 @@
     "find groceries",
     "look for groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-search" }]
 }

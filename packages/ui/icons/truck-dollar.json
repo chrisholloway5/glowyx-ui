@@ -10,7 +10,6 @@
     "shipping price",
     "shipping cost"
   ],
-  "mirror": true,
   "shapes": [
     {
       "role": "body",

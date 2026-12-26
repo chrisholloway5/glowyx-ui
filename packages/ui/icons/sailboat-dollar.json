@@ -10,7 +10,6 @@
     "yacht price",
     "yacht cost"
   ],
-  "mirror": true,
   "shapes": [
     { "part": "sailboat-beside" },
     { "part": "badge-dollar", "clear": 0, "move": [-1.5, -10.5] }

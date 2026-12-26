@@ -3,7 +3,6 @@
   "title": "Footnote",
   "category": "text",
   "tags": ["reference", "annotation", "small print", "document"],
-  "mirror": true,
   "shapes": [
     { "role": "line", "line": [2.25, 5.25, 14.25, 5.25] },
     { "role": "line", "line": [2.25, 9.75, 14.25, 9.75] },

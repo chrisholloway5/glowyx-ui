@@ -3,6 +3,7 @@
   "title": "Notification stack",
   "category": "interface",
   "tags": ["several alerts", "messages", "inbox", "group"],
+  "mirror": true,
   "shapes": [
     { "role": "body", "rect": [2.25, 3.75, 19.5, 10.5, 2.25] },
     { "role": "dot", "circle": [6.75, 9, 1.5] },

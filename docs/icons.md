@@ -25,7 +25,7 @@ Calm and exact, with soft corners and light between the parts.
   ]
 }
 ```
-`id`: the thing before the action, `file-plus`. `tags`: four to ten words people search for, without the id's own, the most usual first: the finder ranks by their place. What a thing is called in its family's table belongs there too, so that the plain thing comes before the ones with a badge. `"mirror": true` when it points in reading direction (arrows left and right, a car, a cart). The categories are in `scripts/icons/drawing.ts`: a thing stands in the one of its family's table, and a category needs nine drawings before it gets a page.
+`id`: the thing before the action, `file-plus`. `tags`: four to ten words people search for, without the id's own, the most usual first: the finder ranks by their place. What a thing is called in its family's table belongs there too, so that the plain thing comes before the ones with a badge. `"mirror": true` when it points in reading direction (arrows left and right, a car, a cart). Not when it has a letter, a digit, a $, a % or a note in it: they would read backwards. The categories are in `scripts/icons/drawing.ts`: a thing stands in the one of its family's table, and a category needs nine drawings before it gets a page.
 
 **Roles.** Shapes lie over one another, the first at the back.
 

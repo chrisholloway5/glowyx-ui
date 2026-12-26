@@ -3,7 +3,6 @@
   "title": "Taxi with percent sign",
   "category": "transport",
   "tags": ["cab discount", "cab rate", "cab offer", "cab sale", "ride discount", "ride rate"],
-  "mirror": true,
   "shapes": [
     {
       "role": "body",

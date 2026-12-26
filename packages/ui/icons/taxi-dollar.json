@@ -3,7 +3,6 @@
   "title": "Taxi with dollar sign",
   "category": "transport",
   "tags": ["cab price", "cab cost", "paid cab", "cab payment", "ride price", "ride cost"],
-  "mirror": true,
   "shapes": [
     {
       "role": "body",

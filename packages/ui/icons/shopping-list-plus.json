@@ -10,5 +10,6 @@
     "add groceries",
     "new groceries"
   ],
+  "mirror": true,
   "shapes": [{ "part": "shopping-list" }, { "part": "badge-plus" }]
 }
