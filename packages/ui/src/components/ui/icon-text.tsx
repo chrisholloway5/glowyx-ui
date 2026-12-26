@@ -55,9 +55,10 @@ const iconSizes = {
   own: "",
 } as const;
 
+/** At the drawing and not around the joiner, which is drawn with the words, on whichever side they are. */
 const inlineGaps = {
-  start: { tight: "me-[0.2em]", normal: "me-[0.35em]" },
-  end: { tight: "ms-[0.2em]", normal: "ms-[0.35em]" },
+  start: { tight: "*:me-[0.2em]", normal: "*:me-[0.35em]" },
+  end: { tight: "*:ms-[0.2em]", normal: "*:ms-[0.35em]" },
 } as const;
 
 /** Words with an icon beside them. Size, weight and colour are those of the text around it. */
@@ -103,7 +104,7 @@ export const IconText = forwardRef<HTMLElement, IconTextProps>(function IconText
     >
       {/* A word joiner: no line ends between it and the letter on its other side. */}
       {inline && iconSide === "end" && "\u2060"}
-      {icon}
+      {typeof icon === "object" ? icon : <span>{icon}</span>}
       {inline && iconSide === "start" && "\u2060"}
     </span>
   );
@@ -115,7 +116,9 @@ export const IconText = forwardRef<HTMLElement, IconTextProps>(function IconText
       // Relative for the hidden words, which would otherwise escape a scrolling container.
       "relative",
       inline
-        ? "wrap-break-word"
+        ? // Apart from the order of the words around it: an English name on an Arabic page would otherwise
+          // take the icon to its other side, and leave the gap where it was.
+          "wrap-break-word [unicode-bidi:isolate]"
         : ["flex min-w-0 items-start", gap === "tight" ? "gap-[0.25em]" : "gap-[0.45em]"],
     ),
     {

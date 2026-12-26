@@ -72,6 +72,28 @@ test(
   },
 );
 
+test(
+  "in a sentence the gap lies between the icon and its word, also when they run against the page",
+  everywhere,
+  async ({ page }) => {
+    await open(page, { dir: "rtl" });
+    const gaps = await page.getByTestId("inline").evaluate((sentence) => {
+      sentence.style.width = "900px";
+      return ["start", "end"].map((id) => {
+        const root = sentence.querySelector(`[data-testid=${id}]`) as HTMLElement;
+        const icon = (root.querySelector("svg") as SVGElement).getBoundingClientRect();
+        const text = [...root.childNodes].find((node) => node.nodeType === Node.TEXT_NODE) as Text;
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const words = range.getBoundingClientRect();
+        return Math.max(icon.left - words.right, words.left - icon.right);
+      });
+    });
+    // 0.35 of the size of the text, which is 16px.
+    for (const gap of gaps) expect(gap).toBeGreaterThan(4);
+  },
+);
+
 test("without an icon the words begin at the edge", async ({ page }) => {
   await open(page);
   const gap = await page.getByTestId("none").evaluate((root) => {
