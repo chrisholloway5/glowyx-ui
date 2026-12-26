@@ -45,6 +45,9 @@ export default {
       text: "With one workspace alone its name stands there without a menu. With more, `onWorkspaceChange` gets the `id` that somebody chose. Return a promise, and the new name waits with a spinner.",
     },
     {
+      text: "The bell brings its list with the first press, from `shell-sidebar-notices.tsx`, so no page waits for it. When it doesn't come, that is said, and the next press tries again.",
+    },
+    {
       text: "`ping` is the address that tells whether your server answers. After two seconds without an answer a notice stands above the page.",
       code: '<ShellSidebar ping="/api/health" />',
     },

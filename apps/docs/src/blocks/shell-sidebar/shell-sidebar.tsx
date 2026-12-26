@@ -14,6 +14,7 @@ import {
   BreadcrumbsList,
   BreadcrumbsPage,
   BreadcrumbsSeparator,
+  Button,
   CommandEmpty,
   CommandInput,
   CommandItem,
@@ -25,6 +26,7 @@ import {
   ConnectionNotice,
   type ConnectionNoticeProps,
   IconButton,
+  Indicator,
   MenuLinkItem,
   MenuSeparator,
   NavList,
@@ -33,14 +35,6 @@ import {
   NavListIcon,
   NavListItem,
   NavListLink,
-  NotificationCenter,
-  NotificationCenterBody,
-  NotificationCenterContent,
-  NotificationCenterHeader,
-  NotificationCenterTrigger,
-  NotificationContent,
-  NotificationItem,
-  NotificationList,
   RouteAnnouncer,
   Sidebar,
   SidebarContent,
@@ -53,14 +47,17 @@ import {
   UserMenuSignOut,
   type UserMenuSignOutProps,
   UserMenuTrigger,
+  useAnnounce,
   useSidebar,
+  useSteadyPending,
   WorkspaceSwitcher,
   WorkspaceSwitcherContent,
   type WorkspaceSwitcherProps,
   WorkspaceSwitcherTrigger,
 } from "glowyx-ui";
-import { CircleHelpIcon, UserRoundIcon, XIcon } from "lucide-react";
+import { BellIcon, CircleHelpIcon, UserRoundIcon, XIcon } from "lucide-react";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   type NavEntry,
   type NavGroup,
@@ -77,6 +74,7 @@ import {
   workspaces as ourWorkspaces,
   type Workspace,
 } from "./shell-sidebar-data";
+import type { ShellSidebarNotices } from "./shell-sidebar-notices";
 
 type Labels = typeof ourLabels;
 
@@ -417,46 +415,80 @@ interface BellProps extends Pick<ShellSidebarProps, "unseen" | "onSeen"> {
   labels: Labels;
 }
 
+/**
+ * The number on a bell. The list behind it weighs as much as a third of all else here, and on most days nobody
+ * opens it: it comes with the first press.
+ */
 function Bell({ notices, unseen, onSeen, labels }: BellProps) {
-  const [seen, setSeen] = useState(false);
-  const [read, setRead] = useState<readonly string[]>([]);
-  const isUnread = ({ id, unread = false }: Notice) => unread && !read.includes(id);
-  const count = unseen ?? (seen ? 0 : notices.filter(({ unread }) => unread).length);
+  const [seen, setSeen] = useState<readonly string[]>([]);
+  const [marks, setMarks] = useState<Readonly<Record<string, boolean>>>({});
+  const [List, setList] = useState<typeof ShellSidebarNotices | null>(null);
+  const [isLoading, setLoading] = useState(false);
+  const isSlow = useSteadyPending(isLoading);
+  const button = useRef<HTMLButtonElement>(null);
+  const { announce, region } = useAnnounce();
+  const count = unseen ?? notices.filter(({ id, unread }) => unread && !seen.includes(id)).length;
+
+  const before = useRef(count);
+  useEffect(() => {
+    // The list says it by itself, once it is there.
+    if (!List && count > before.current) announce(labels.noticesCame(count));
+    before.current = count;
+  });
+
+  async function open() {
+    if (isLoading) return;
+    const { activeElement } = document;
+    setLoading(true);
+    try {
+      const loaded = await import("./shell-sidebar-notices");
+      const isStill = document.activeElement === activeElement;
+      const hadFocus = isStill && activeElement === button.current;
+      // Its own bell takes the place of this one, and gets the press.
+      flushSync(() => setList(() => loaded.ShellSidebarNotices));
+      if (hadFocus) button.current?.focus({ preventScroll: true });
+      // Nobody who has gone on to something else is called back.
+      if (isStill) button.current?.click();
+    } catch {
+      // As without a network. The next press tries again.
+      announce(labels.noticesLost);
+      setLoading(false);
+    }
+  }
+
+  if (List) {
+    return (
+      <List
+        button={button}
+        notices={notices.map((one) => ({ ...one, unread: marks[one.id] ?? one.unread }))}
+        count={count}
+        onUnreadChange={(id, unread) => setMarks((last) => ({ ...last, [id]: unread }))}
+        onSeen={() => {
+          setSeen(notices.map(({ id }) => id));
+          onSeen?.();
+        }}
+        labels={labels}
+      />
+    );
+  }
   return (
-    <NotificationCenter
-      unseen={count}
-      onSeen={() => {
-        setSeen(true);
-        onSeen?.();
-      }}
-      labels={{
-        title: labels.notices,
-        trigger: (some) => (some ? labels.noticesNew(some) : labels.notices),
-        arrived: labels.noticesCame,
-        close: labels.closeNotices,
-      }}
-    >
-      <NotificationCenterTrigger />
-      <NotificationCenterContent>
-        <NotificationCenterHeader />
-        <NotificationCenterBody>
-          <NotificationList label={labels.notices} labels={labels.notice}>
-            {notices.map((notice) => (
-              <NotificationItem
-                key={notice.id}
-                href={notice.href}
-                unread={isUnread(notice)}
-                onUnreadChange={() => setRead([...read, notice.id])}
-              >
-                <NotificationContent>
-                  <b>{notice.subject}</b> {notice.text}
-                </NotificationContent>
-              </NotificationItem>
-            ))}
-          </NotificationList>
-        </NotificationCenterBody>
-      </NotificationCenterContent>
-    </NotificationCenter>
+    <>
+      <Indicator label="" count={count}>
+        <Button
+          ref={button}
+          variant="ghost"
+          size="icon"
+          aria-label={count ? labels.noticesNew(count) : labels.notices}
+          aria-haspopup="dialog"
+          aria-expanded={false}
+          loading={isSlow}
+          onClick={open}
+        >
+          <BellIcon />
+        </Button>
+      </Indicator>
+      {region}
+    </>
   );
 }
 

@@ -121,3 +121,44 @@ test("the search goes to a page by its name", async ({ page }) => {
   await dialog.getByRole("combobox").fill("tuba");
   await expect(dialog.getByText("No page is called “tuba”.")).toBeVisible();
 });
+
+const bell = (page: Page) => page.getByRole("button", { name: "Notifications, 2 new" });
+const notices = (page: Page) => page.getByRole("dialog", { name: "Notifications" });
+
+test("the bell brings its list with the first press, and gets the focus back", async ({ page }) => {
+  const parts: string[] = [];
+  page.on("request", (request) => parts.push(request.url()));
+  const isFetched = () => parts.some((url) => url.includes("shell-sidebar-notices"));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  const place = await bell(page).boundingBox();
+  expect(isFetched()).toBe(false);
+  await bell(page).press("Enter");
+  await expect(notices(page)).toBeVisible();
+  expect(isFetched()).toBe(true);
+  const isIn = () => page.evaluate(() => !!document.activeElement?.closest("[role=dialog]"));
+  await expect.poll(isIn).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(notices(page)).toBeHidden();
+  const seen = page.getByRole("button", { name: "Notifications", exact: true });
+  await expect(seen).toBeFocused();
+  // The bell of the list stands where the first one stood.
+  expect(await seen.boundingBox()).toEqual(place);
+});
+
+test("a list of notices that doesn't come is said, and the next press tries again", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  await page.route(/shell-sidebar-notices/, (route) => route.abort());
+  await bell(page).press("Enter");
+  await expect(
+    page.locator("[data-slot=announcer]").filter({ hasText: "Press again" }),
+  ).toHaveCount(1);
+  await expect(bell(page)).toBeFocused();
+  await expect(notices(page)).toBeHidden();
+  await page.unroute(/shell-sidebar-notices/);
+  await bell(page).press("Enter");
+  await expect(notices(page)).toBeVisible();
+});

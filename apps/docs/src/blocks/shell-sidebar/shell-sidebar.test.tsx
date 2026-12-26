@@ -133,6 +133,55 @@ it("shows the workshop that was chosen, unless the page says which one is open",
   expect(onWorkspaceChange).toHaveBeenCalledTimes(2);
 });
 
+const bell = () => screen.getByRole("button", { name: /^Notifications/ });
+
+it("fetches the list behind the bell with the first press, and opens it", async () => {
+  const onSeen = vi.fn();
+  render(<ShellSidebar onSeen={onSeen} />);
+  expect(bell().getAttribute("aria-label")).toBe("Notifications, 2 new");
+  bell().focus();
+  fireEvent.click(bell());
+  const list = await screen.findByRole("dialog", { name: "Notifications" });
+  expect(onSeen).toHaveBeenCalledOnce();
+  expect(within(list).getAllByRole("listitem")).toHaveLength(3);
+  await waitFor(() => expect(list.contains(document.activeElement)).toBe(true));
+  fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  await waitFor(() => expect(document.activeElement).toBe(bell()));
+  expect(bell().getAttribute("aria-label")).toBe("Notifications");
+});
+
+it("doesn't open the list over somebody who has gone on while it was fetched", async () => {
+  render(<ShellSidebar />);
+  bell().focus();
+  fireEvent.click(bell());
+  const link = within(nav()).getByRole("link", { name: "Invoices" });
+  link.focus();
+  const first = bell();
+  await waitFor(() => expect(bell()).not.toBe(first));
+  expect(document.activeElement).toBe(link);
+  expect(bell().getAttribute("aria-expanded")).toBe("false");
+});
+
+it("counts what comes after somebody has looked, and says so before anybody has", async () => {
+  const more = (id: string): data.Notice => ({
+    id,
+    subject: "Jobs",
+    text: id,
+    href: "/",
+    unread: true,
+  });
+  const { rerender } = render(<ShellSidebar />);
+  rerender(<ShellSidebar notices={[more("one"), ...data.notices]} />);
+  await waitFor(() => expect(screen.getByText("3 new notifications")).toBeTruthy());
+  fireEvent.click(bell());
+  await screen.findByRole("dialog", { name: "Notifications" });
+  fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+  await waitFor(() => expect(bell().getAttribute("aria-label")).toBe("Notifications"));
+  rerender(<ShellSidebar notices={[more("two"), more("one"), ...data.notices]} />);
+  expect(bell().getAttribute("aria-label")).toBe("Notifications, 1 new");
+});
+
 it("has a plain name in place of a switch where there is one workshop alone", () => {
   render(<ShellSidebar workspaces={data.workspaces.slice(0, 1)} />);
   expect(screen.queryByRole("combobox", { name: /Workshop/ })).toBeNull();

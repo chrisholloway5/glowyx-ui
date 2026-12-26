@@ -208,13 +208,9 @@ export const labels = {
   noticesNew: (count: number) => `Notifications, ${count} new`,
   noticesCame: (count: number) =>
     count === 1 ? "1 new notification" : `${count} new notifications`,
-  notice: {
-    unread: "Not read yet",
-    more: "More about",
-    markRead: "Mark as read",
-    markUnread: "Mark as not read",
-    empty: "Nothing new",
-  },
+  notice: { unread: "Not read yet", empty: "Nothing new" },
+  /** Said when the list could not be loaded. */
+  noticesLost: "The notifications didn’t load. Press again to try once more.",
   closeNotices: "Close the notifications",
   account: "Your account",
   profile: "Profile",
