@@ -134,12 +134,23 @@ void look(float id, vec3 p, inout vec3 n, out Stuff s){
   else paint(id,p,s); }
 `;
 
+/** White where something of the model is, and black where one sees its sheet. */
+const outline = `
+void look(float id, vec3 p, inout vec3 n, out Stuff s){ s.colour=vec3(0); s.rough=1.; s.shine=0.; s.metal=0.; s.glow=vec3(id<1.5?0.:40.); }
+`;
+
 const eye = ({ from, to, lens }: View) => `
 void eye(vec2 uv, out vec3 from, out vec3 to){ from=${vec(from)}; vec3 f=normalize(${vec(to)}-from), r=normalize(cross(f,vec3(0.,1.,0.))), u=cross(r,f); to=f+(r*uv.x+u*uv.y)*${lens.toFixed(4)}; }
 `;
 
-/** One look at a model, as tracer.ts takes it. */
-export const photograph = (model: Model, view: View, width: number, height: number): Scene => ({
+/** One look at a model, as tracer.ts takes it, or with `shape` only where it is in the picture, to cut it out. */
+export const photograph = (
+  model: Model,
+  view: View,
+  width: number,
+  height: number,
+  shape = false,
+): Scene => ({
   width,
   height,
   exposure: { dark: 1, light: view.exposure ?? 0.62 },
@@ -154,5 +165,5 @@ ${model.code}
 /* The sheet is bent up behind the model, so there is no edge. */
 vec2 map(vec3 p){ vec2 q=vec2(p.y,p.z+BACK); float d=min(q.x,q.y); if(q.x<BEND&&q.y<BEND) d=BEND-length(BEND-min(q,BEND));
   vec2 all=vec2(d,PAPER); model(p,all); return all; }
-${paint(model.paper)}${eye(view)}`,
+${shape ? outline : paint(model.paper)}${eye(view)}`,
 });

@@ -6,10 +6,12 @@
  * gives a quick and grainy one, and `PNG=<folder>` puts them there and leaves the template alone. Look at each before you commit it.
  *
  * They go to templates/agency-site/public/pictures/: beach.webp and the smaller beach-960.webp and beach-480.webp.
+ * The people come once more without anything around them, to stand on the page itself: cut-orla.webp and the like,
+ * where 2.5 pixels are a centimetre.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { chromium } from "@playwright/test";
+import { type Browser, chromium } from "@playwright/test";
 import sharp from "sharp";
 import { repo } from "../../items/load.ts";
 import { draw } from "../restaurant/tracer.ts";
@@ -19,7 +21,7 @@ import { harbourSteps } from "./harbour-steps.ts";
 import { houseStair } from "./house-stair.ts";
 import { type Model, photograph, type View } from "./kit.ts";
 import { ourLane } from "./our-lane.ts";
-import { people, portrait } from "./people.ts";
+import { people, portrait, walkers } from "./people.ts";
 import { readingStair } from "./reading-stair.ts";
 import { schoolSlide } from "./school-slide.ts";
 import { waterTower } from "./water-tower.ts";
@@ -134,15 +136,56 @@ const pictures: Readonly<Record<string, Picture>> = {
   ),
 };
 
+/** Those who are cut out. */
+const cut: Readonly<Record<string, Model>> = Object.fromEntries(
+  Object.entries({ ...people, ...walkers }).map(([name, model]) => [`cut-${name}`, model]),
+);
+const CUT = [1200, 1200] as const;
+/** Pixels to a centimetre: in the picture that is taken, and in the file. */
+const SCALE = [CUT[1] / (2 * portrait.lens * 620), 2.5] as const;
+
+/** Takes somebody twice, once as a white shape on black, and leaves out what isn't they. */
+async function cutOut(browser: Browser, model: Model): Promise<Buffer> {
+  const [width, height] = CUT;
+  const passes = Number(process.env.PASSES ?? 220);
+  const colours = await draw(browser, photograph(model, portrait, width, height), "light", passes);
+  const shape = await draw(browser, photograph(model, portrait, width, height, true), "light", 48);
+  const whole = await sharp(colours).median(3).ensureAlpha().raw().toBuffer();
+  const white = await sharp(shape).extractChannel(0).raw().toBuffer();
+  let [left, top, right, bottom] = [width, height, 0, 0];
+  for (let at = 0; at < width * height; at++) {
+    // An edge that is half paper goes, or everybody would have a grey line around them.
+    const alpha = Math.max(0, Math.min(255, ((white[at] ?? 0) - 90) * 1.7));
+    whole[at * 4 + 3] = alpha;
+    if (alpha < 40) continue;
+    const [x, y] = [at % width, Math.floor(at / width)];
+    [left, right] = [Math.min(left, x), Math.max(right, x + 1)];
+    [top, bottom] = [Math.min(top, y), Math.max(bottom, y + 1)];
+  }
+  return sharp(whole, { raw: { width, height, channels: 4 } })
+    .extract({ left, top, width: right - left, height: bottom - top })
+    .resize({ height: Math.round(((bottom - top) * SCALE[1]) / SCALE[0]) })
+    .webp({ quality: 82, alphaQuality: 90, effort: 6 })
+    .toBuffer();
+}
+
 const wanted = process.argv.slice(2);
-const names = Object.keys(pictures).filter((name) => wanted.length === 0 || wanted.includes(name));
-if (names.length === 0) throw new Error(`name one of these: ${Object.keys(pictures).join(", ")}`);
+const all = [...Object.keys(pictures), ...Object.keys(cut)];
+const names = all.filter((name) => wanted.length === 0 || wanted.includes(name));
+if (names.length === 0) throw new Error(`name one of these: ${all.join(", ")}`);
 mkdirSync(process.env.PNG ?? FOLDER, { recursive: true });
 const browser = await chromium.launch({
   args: ["--use-gl=angle", "--use-angle=gl", "--ignore-gpu-blocklist"],
 });
 try {
   for (const name of names) {
+    if (cut[name]) {
+      const data = await cutOut(browser, cut[name]);
+      const { width, height } = await sharp(data).metadata();
+      writeFileSync(join(process.env.PNG ?? FOLDER, `${name}.webp`), data);
+      console.log(`${name}.webp: ${width} × ${height}, ${data.length} bytes`);
+      continue;
+    }
     const { model, view, size, passes = 220 } = pictures[name] as Picture;
     const [width, height] = size;
     const drawn = await draw(

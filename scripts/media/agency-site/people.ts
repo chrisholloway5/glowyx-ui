@@ -16,6 +16,8 @@ interface Figure {
   with?: string;
   /** How far the feet are apart, and which way they look, in radians. */
   pace?: number;
+  /** How much higher the foot behind stands, in metres, for somebody on a stair. The one in front, if it is less than 0. */
+  behind?: number;
   turn?: number;
   /** A skirt or a long coat down to here, from 0 to 1. */
   hem?: number;
@@ -51,6 +53,7 @@ const figure = (one: Figure): Model => ({
 #define HAIR 24.
 void model(vec3 w, inout vec2 all){
   vec3 p=w; p.xz*=turn(-${(one.turn ?? 1.15).toFixed(3)}); p/=${one.height.toFixed(3)}; float H=${one.height.toFixed(3)}*.85; float pace=${(one.pace ?? 0.12).toFixed(3)};
+  float up=${((one.behind ?? 0) / one.height).toFixed(4)}; vec2 foot=vec2(max(-up,0.),max(up,0.)); p.y-=max(foot.x,foot.y)*.5; foot-=max(foot.x,foot.y)*.5;
   vec2 my=vec2(9.,0.);
   float hem=${(one.hem ?? 0.36).toFixed(3)};
   float d=cone(p,vec3(0.,.50,0.),vec3(.012,.785,0.),.078,.062); d=melt(d,rod(p,vec3(.008,.792,-.082),vec3(.008,.792,.082),.040),.05);
@@ -59,8 +62,8 @@ void model(vec3 w, inout vec2 all){
   vec3 le=mix(vec3(.010,.785,.105),L,.5)+vec3(-.022,-.012,.018), re=mix(vec3(.010,.785,-.105),R,.5)+vec3(-.022,-.012,-.018);
   d=melt(d,min(min(cone(p,vec3(.010,.785,.105),le,.030,.027),cone(p,le,L,.027,.021)),min(cone(p,vec3(.010,.785,-.105),re,.030,.027),cone(p,re,R,.027,.021))),.018); put(my,d,COAT);
   put(my,min(ball(p-L-normalize(L-le)*.018,.020),ball(p-R-normalize(R-re)*.018,.020)),FACE);
-  float legs=min(cone(p,vec3(0.,.42,.036),vec3(pace*.5,.04,.044),.046,.030),cone(p,vec3(0.,.42,-.036),vec3(-pace*.5,.04,-.044),.046,.030)); put(my,legs,LEGS);
-  put(my,max(min(cone(p,vec3(pace*.5-.015,.022,.05),vec3(pace*.5+.062,.016,.056),.026,.020),cone(p,vec3(-pace*.5-.015,.022,-.05),vec3(-pace*.5+.062,.016,-.056),.026,.020)),-p.y+.002),INK);
+  float legs=min(cone(p,vec3(0.,.42,.036),vec3(pace*.5,.04+foot.x,.044),.046,.030),cone(p,vec3(0.,.42,-.036),vec3(-pace*.5,.04+foot.y,-.044),.046,.030)); put(my,legs,LEGS);
+  vec3 one=p-vec3(pace*.5,foot.x,.05), two=p-vec3(-pace*.5,foot.y,-.05); put(my,min(max(cone(one,vec3(-.015,.022,0.),vec3(.062,.016,.006),.026,.020),-one.y+.002),max(cone(two,vec3(-.015,.022,0.),vec3(.062,.016,-.006),.026,.020),-two.y+.002)),INK);
   put(my,rod(p,vec3(.012,.80,0.),vec3(.018,.87,0.),.026),FACE);
   vec3 h=p-vec3(.024,.918,0.); float face=egg(h,vec3(.054,.068,.050)); face=melt(face,ball(h-vec3(.053,-.006,0.),.008),.014); face=min(face,min(ball(h-vec3(-.002,-.004,.051),.011),ball(h-vec3(-.002,-.004,-.051),.011))); put(my,face,FACE);
   put(my,${one.cut},HAIR);
@@ -193,5 +196,46 @@ export const people: Readonly<Record<string, Model>> = {
       [0.0, 0.475, -0.135],
     ],
     with: "{ vec3 q=p-vec3(.05,.40,.165); q.xy*=turn(-.10); float f=min(box(q-vec3(0.,.0,0.),vec3(.52,.012,.006),.003),box(q-vec3(0.,.115,0.),vec3(.52,.012,.006),.003)); float c=clamp(floor(q.x/.1+.5),-4.,4.)*.1; f=min(f,rod(q,vec3(c,0.,0.),vec3(c,.115,0.),.006)); put(all,f,WOOD); }",
+  }),
+};
+
+/** Some who are on their way on a stair of 17 to 29 cm, seen from the side. */
+export const walkers: Readonly<Record<string, Model>> = {
+  down: figure({
+    ...{ height: 1.7, coat: LIME, legs: INK, skin: [0.6, 0.4, 0.29], hair: [0.045, 0.03, 0.022] },
+    cut: cuts.plait,
+    turn: 0.22,
+    pace: 0.171,
+    behind: 0.17,
+  }),
+  child: figure({
+    ...{
+      height: 1.16,
+      coat: FELT,
+      legs: INK,
+      skin: [0.38, 0.21, 0.125],
+      hair: [0.02, 0.018, 0.017],
+    },
+    cut: cuts.curls,
+    turn: 0.3,
+    pace: 0.25,
+    behind: 0.17,
+    hem: 0.42,
+    hands: [
+      [0.13, 0.6, 0.16],
+      [-0.12, 0.56, -0.15],
+    ],
+  }),
+  up: figure({
+    ...{ height: 1.78, coat: INK, legs: GREY, skin: [0.7, 0.48, 0.38], hair: [0.36, 0.2, 0.06] },
+    cut: cuts.short,
+    turn: 0.25,
+    pace: 0.163,
+    behind: -0.17,
+    hands: [
+      [0.12, 0.6, 0.13],
+      [-0.05, 0.475, -0.135],
+    ],
+    with: "put(all,min(rod(p,vec3(-.16,.70,.135),vec3(.22,.60,.125),.022),rod(p,vec3(-.13,.66,.150),vec3(.20,.555,.140),.019)),CARD);",
   }),
 };
