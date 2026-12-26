@@ -39,7 +39,7 @@ const card: PropDocs<BalanceCardOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Shows the whole number, with a button that copies it, while the figures aren't covered.",
+      "Shows the whole number, with a button that copies it, while the figures aren't covered. An IBAN is written by fours and copied without spaces, any other number stays as you give it.",
   },
   updatedAt: {
     type: "string | number | Date",

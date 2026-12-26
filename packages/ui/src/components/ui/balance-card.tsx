@@ -33,7 +33,7 @@ export interface BalanceCardLabels {
   pending: string;
   /** Beside a balance below zero. Default "Overdrawn". */
   overdrawn: string;
-  /** In place of a balance that is `null`. Default "Not available". */
+  /** In place of a balance that is `null`, and of what is no amount. Default "Not available". */
   unknown: string;
   /** The name of the button that covers the figures. Default "Hide amounts". */
   cover: string;
@@ -165,14 +165,13 @@ function timeOf(moment: InstantLike | undefined): number | undefined {
   try {
     return epochOf(moment);
   } catch {
-    // RelativeTime says what is wrong with it.
+    // RelativeTime, which then stands alone, says what is wrong with it.
     return undefined;
   }
 }
 
-/** An IBAN by fours, as it stands on paper, and every other number as it was given. */
-const written = (number: string, plain: string) =>
-  /^[A-Z]{2}\d{2}[A-Z\d]{11,30}$/i.test(plain) ? plain.replace(/.{4}(?=.)/g, "$& ") : number;
+/** An IBAN is written by fours, as it stands on paper. */
+const isIban = (plain: string) => /^[A-Z]{2}\d{2}[A-Z\d]{11,30}$/i.test(plain);
 
 /** An account with its balance and what can be spent of it. Its figures can be covered. */
 export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function BalanceCard(
@@ -217,8 +216,8 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
   // A server doesn't know what the visitor has chosen, and what it sends can be seen before the page wakes up.
   const isCovered = givenCovered ?? (!kept.known || kept.value);
 
-  const time = useNow({ now });
   const updated = timeOf(updatedAt);
+  const time = useNow({ now, paused: updated === undefined });
   const isStale = updated !== undefined && time !== null && time - updated > staleAfter;
 
   const isPrimary = variant === "primary";
@@ -263,6 +262,8 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
 
   const plain = number?.replace(/\s/g, "") ?? "";
   const isWhole = fullNumber && !isCovered;
+  // Two numbers with a space between them, such as a sort code and an account, stay two.
+  const whole = isIban(plain) ? plain.replace(/.{4}(?=.)/g, "$& ") : (number?.trim() ?? "");
   const last = plain.slice(-4);
 
   return (
@@ -373,7 +374,7 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
               data-slot="balance-card-amount"
               className="relative font-medium tabular-nums wrap-anywhere"
             >
-              {isCovered ? cover : <bdi>{text}</bdi>}
+              {isCovered ? cover : <bdi>{text || words.unknown}</bdi>}
             </dd>
           </div>
         ))}
@@ -415,12 +416,13 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
                   {isWhole ? `${words.number} ` : words.numberEnd(last)}
                 </span>
                 <bdi dir="ltr" aria-hidden={isWhole ? undefined : true}>
-                  {isWhole && number ? written(number, plain) : `\u2022\u2022\u2022\u2022 ${last}`}
+                  {isWhole ? whole : `\u2022\u2022\u2022\u2022 ${last}`}
                 </bdi>
               </span>
               {isWhole && (
                 <CopyButton
-                  value={plain}
+                  // Banks take an IBAN without its spaces.
+                  value={isIban(plain) ? plain : whole}
                   size="xs"
                   label={words.copyNumber}
                   className="text-inherit hover:bg-current/10"
@@ -457,6 +459,7 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
           )}
         </div>
       )}
+      {updated === undefined && updatedAt !== undefined && <RelativeTime value={updatedAt} />}
       {children}
     </LinkArea>
   );

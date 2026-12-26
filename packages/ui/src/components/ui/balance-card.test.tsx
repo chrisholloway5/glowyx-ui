@@ -80,6 +80,11 @@ describe("the figures", () => {
     expect(said()).toEqual({ Balance: "€0.00" });
   });
 
+  it("doesn't leave a word without a figure", () => {
+    render(card({ pending: "", figures: [{ label: "This month", amount: "n/a" }] }));
+    expect(said()).toMatchObject({ Pending: "Not available", "This month": "Not available" });
+  });
+
   it("takes its words in another language", () => {
     render(
       card({
@@ -195,8 +200,13 @@ describe("the foot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Copy the account number" }));
     });
     expect(writeText).toHaveBeenCalledWith(iban);
+    // A sort code and an account would be one wrong number without the space between them.
     rerender(card({ number: "12-34-56 7890", fullNumber: true }));
     expect(screen.getByText("12-34-56 7890")).toBeVisible();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Copy the account number" }));
+    });
+    expect(writeText).toHaveBeenLastCalledWith("12-34-56 7890");
     vi.unstubAllGlobals();
   });
 
@@ -212,6 +222,17 @@ describe("the foot", () => {
     expect(line).toHaveAttribute("data-stale");
     vi.useRealTimers();
   });
+});
+
+it("rests without a time to watch, and warns of one that is none", () => {
+  vi.useFakeTimers({ now: new Date(now) });
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const { rerender } = render(card());
+  expect(vi.getTimerCount()).toBe(0);
+  rerender(card({ updatedAt: "yesterday" }));
+  expect(slot("balance-card-foot")).toBeNull();
+  expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('"yesterday"'));
+  vi.useRealTimers();
 });
 
 it("is a link as a whole, with its buttons above", () => {
