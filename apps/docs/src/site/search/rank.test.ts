@@ -52,6 +52,19 @@ describe("rank", () => {
     expect(top(small, "modal")?.via).toBe("modal");
   });
 
+  it("puts a name as it was typed before an earlier one in the plural", () => {
+    const bars: Library = {
+      rows: {
+        components: [
+          row("bars-loader", "Bars Loader", "loading bars"),
+          row("progress", "Progress", "percentage", "loading bar"),
+        ],
+      },
+    };
+    expect(top(bars, "loading bar")?.row[1]).toBe("Progress");
+    expect(top(bars, "loading bars")?.row[1]).toBe("Bars Loader");
+  });
+
   it("wants every word, and says nothing rather than something else", () => {
     expect(rank(small, "date xyzzy")).toEqual([]);
     expect(rank(small, "")).toEqual([]);

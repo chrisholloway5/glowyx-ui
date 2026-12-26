@@ -185,6 +185,14 @@ const rules = {
       "To copy and change.",
     ]),
   }),
+  template: ({ title, description }: PageItem) => ({
+    searchTitle: fitting([`${title}: free Next.js template`, `${title}: Next.js template`, title]),
+    description: described(description, [
+      "A whole Next.js app to start with one command or to download, free and yours to change.",
+      "A Next.js app to start with one command.",
+      "A free Next.js template.",
+    ]),
+  }),
   theme: ({ id, title, description }: PageItem) => {
     const sort = themeSort(id);
     // A theme's title may end in the word already: "Default theme".

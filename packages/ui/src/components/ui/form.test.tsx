@@ -1,10 +1,12 @@
 import type { Form as BaseForm } from "@base-ui/react/form";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { FormNamesContext } from "../../hooks/form-names-context.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
@@ -59,6 +61,63 @@ function SignUp() {
       </Field>
       <Button type="submit">Sign up</Button>
     </Form>
+  );
+}
+
+/** A server that takes a moment, and finds something else wrong each time. */
+function Picky() {
+  const [errors, setErrors] = useState({});
+  const [count, setCount] = useState(0);
+  return (
+    <Form
+      errors={errors}
+      onFormSubmit={async () => {
+        setCount(count + 1);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        setErrors(count === 0 ? { name: "Too short." } : { email: "Taken." });
+      }}
+    >
+      {["name", "email"].map((name) => (
+        <Field key={name} name={name}>
+          <FieldLabel>{name}</FieldLabel>
+          <Input defaultValue="a" />
+          <FieldError />
+        </Field>
+      ))}
+      <Button type="submit">Send</Button>
+    </Form>
+  );
+}
+
+const forTheSecond = { "guests[1]": "Not a guest of ours." };
+
+/** Fields that get their numbers anew with a submit, as those of a Repeater do. */
+function Guests() {
+  const names = useContext(FormNamesContext);
+  const [guests, setGuests] = useState([
+    { id: "Ada", number: 0 },
+    { id: "Bo", number: 1 },
+    { id: "Cy", number: 2 },
+  ]);
+  useEffect(() => {
+    const count = () =>
+      flushSync(() => setGuests((all) => all.map((guest, number) => ({ ...guest, number }))));
+    names?.add(count);
+    return () => void names?.delete(count);
+  }, [names]);
+  return (
+    <>
+      {guests.map(({ id, number }) => (
+        <Field key={id} name={`guests[${number}]`}>
+          <FieldLabel>{id}</FieldLabel>
+          <Input defaultValue={id} />
+          <FieldError />
+        </Field>
+      ))}
+      <button type="button" onClick={() => setGuests((all) => all.filter(({ id }) => id !== "Bo"))}>
+        Remove Bo
+      </button>
+    </>
   );
 }
 
@@ -204,6 +263,48 @@ describe("Form", () => {
     await userEvent.clear(field("Email"));
     await submit();
     expect(field("Email")).toHaveAccessibleDescription("Enter your email.");
+  });
+
+  it("moves the focus to what a server finds wrong, also the second time", async () => {
+    const user = userEvent.setup();
+    render(<Picky />);
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(field("name")).toHaveFocus());
+    expect(field("name")).toBeInvalid();
+    await user.keyboard("Ada");
+    expect(field("name")).toBeValid();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(field("email")).toHaveFocus());
+    expect(field("email")).toBeInvalid();
+    expect(field("name")).toBeValid();
+  });
+
+  it("keeps an error for a field that has gone from the one that takes over its name", async () => {
+    const user = userEvent.setup();
+    const sent = vi.fn();
+    render(
+      <Form
+        errors={forTheSecond}
+        onSubmit={(event) => {
+          event.preventDefault();
+          sent([...new FormData(event.currentTarget)]);
+        }}
+      >
+        <Guests />
+        <Button type="submit">Send</Button>
+      </Form>,
+    );
+    expect(screen.getByRole("textbox", { name: "Bo" })).toBeInvalid();
+    await user.click(screen.getByRole("button", { name: "Remove Bo" }));
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    // Cy is the second now, and that before the form is read.
+    expect(sent).toHaveBeenLastCalledWith([
+      ["guests[0]", "Ada"],
+      ["guests[1]", "Cy"],
+    ]);
+    expect(screen.getByRole("textbox", { name: "Cy" })).toBeValid();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(sent).toHaveBeenCalledTimes(2);
   });
 
   it("starts clean after a reset that gives it a new key and no errors", async () => {

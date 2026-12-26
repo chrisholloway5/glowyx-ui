@@ -118,12 +118,15 @@ describe("Every guide", () => {
     const icon = readRepo("packages/ui/src/lib/create-icon.tsx");
     // Next.js gives its fonts the first two, and Tailwind the others.
     const others = ["--font-geist-sans", "--font-geist-mono", "--font-sans", "--font-mono"];
+    // The options of the package's own command look the same.
+    const command = readRepo("packages/ui/bin/glowyx-ui.js").match(/^ {2}--[a-z]+/gm) ?? [];
+    others.push(...command.map((option) => option.trim()));
     expect(
       wrong(({ page }) => {
         const body = page.body.cloneNode(true) as HTMLElement;
         // Slider's own, which places its thumb.
         for (const script of body.querySelectorAll("script")) script.remove();
-        // The options of commands look the same.
+        // So do those of other commands.
         for (const element of body.querySelectorAll("pre, code")) {
           if (/^(npx|npm) /m.test(element.textContent)) element.remove();
         }

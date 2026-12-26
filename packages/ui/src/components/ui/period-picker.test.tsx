@@ -37,7 +37,9 @@ function Picker({ trigger, ...props }: PeriodPickerProps & { trigger?: PeriodPic
 
 const opener = () => screen.getByRole("combobox", { name: "Period", hidden: true });
 const inPopup = () => within(screen.getByRole("dialog", { name: "Period" }));
-const closed = () => waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+// No longer than a second: people would notice.
+const closed = () =>
+  waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 1000 });
 const button = (name: string | RegExp) => inPopup().getByRole("button", { name });
 const radio = (name: string) => inPopup().getByRole("radio", { name });
 async function open() {

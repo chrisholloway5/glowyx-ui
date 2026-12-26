@@ -1,9 +1,10 @@
 "use client";
 
-import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { wear } from "./looks";
+import { useOpened } from "./tab-opened";
 
 const messages = {
   idle: "",
@@ -28,19 +29,20 @@ async function write(text: string | Promise<string>): Promise<void> {
 export function CopyButton({
   code,
   label = "Copy",
-  className,
+  look = "look-copy",
 }: {
   /** Without it, the code of the `code` box that the button stands in. */
   code?: string | (() => string | Promise<string>);
   /** Names the button where several stand in one list. */
   label?: string;
-  className?: string;
+  look?: "look-copy" | "look-copy-file";
 }) {
   const [status, setStatus] = useState<keyof typeof messages>("idle");
   const button = useRef<HTMLButtonElement>(null);
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(reset.current), []);
+  if (!useOpened()) return null;
 
   const shown = () => button.current?.closest(".code")?.querySelector("pre")?.textContent ?? "";
 
@@ -58,18 +60,7 @@ export function CopyButton({
 
   return (
     <>
-      <Button
-        ref={button}
-        variant="ghost"
-        size="icon"
-        data-needs-script=""
-        aria-label={label}
-        onClick={copy}
-        className={cn(
-          "absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground",
-          className,
-        )}
-      >
+      <Button ref={button} {...wear(look)} data-needs-script="" aria-label={label} onClick={copy}>
         {status === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       </Button>
       <span role="status" className="sr-only">

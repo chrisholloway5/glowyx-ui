@@ -4,8 +4,6 @@ import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
 import { shadcnFiles } from "../content/shadcn-files.ts";
 import { REGISTRY_URL } from "../content/site.ts";
-import { sourceLine } from "../content/source-line.ts";
-import { files } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
@@ -151,24 +149,31 @@ export const guide: Guide = {
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
             never use too: more than 150 kB of CSS, gzipped. <InlineCode>theme-only.css</InlineCode>{" "}
-            has the same theme and leaves the classes to you. It needs Tailwind 4.1. With Button
-            alone, the whole stylesheet is then under 10 kB. Add one line for each component:
+            has the same theme without them, and a command of the package names the ones your app
+            needs. With Button alone, the whole stylesheet is then under 10 kB. It takes Tailwind
+            4.1. Put the command in front of your scripts, in <InlineCode>package.json</InlineCode>:
           </P>
+          <CodeBlock
+            lang="json"
+            code={`"scripts": {
+  "dev": "glowyx-ui sources app/glowyx-ui.css --all && next dev",
+  "build": "glowyx-ui sources app/glowyx-ui.css && next build"
+}`}
+          />
+          <P>Then import the file that it writes, below the theme:</P>
           <CodeBlock
             lang="css"
             code={`@import "tailwindcss";
 @import "glowyx-ui/theme-only.css";
-@source not "../node_modules/glowyx-ui";
-
-/* Button */
-${sourceLine(files.button ?? [])}`}
+@import "./glowyx-ui.css";`}
           />
           <P>
-            The last line names the files that Button needs, itself first. Leave the others as they
-            are. Each component's page has its line, under Installation, in “For a smaller
-            stylesheet”. The paths suit a stylesheet in a folder beside{" "}
-            <InlineCode>node_modules</InlineCode>, such as <InlineCode>src</InlineCode> or{" "}
-            <InlineCode>app</InlineCode>.
+            For a build, the command reads what your code imports from{" "}
+            <InlineCode>glowyx-ui</InlineCode>. While you develop, <InlineCode>--all</InlineCode>{" "}
+            names every component, so one that you add looks right at once. Both scripts write the
+            file anew, so leave it to <InlineCode>.gitignore</InlineCode>. Is some of your code in
+            another folder, as in a monorepo? Name each one:{" "}
+            <InlineCode>--from . --from ../shared</InlineCode>.
           </P>
           <SubHeading id="without-tailwind">Without Tailwind</SubHeading>
           <P>

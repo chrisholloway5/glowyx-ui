@@ -21,6 +21,11 @@ function App() {
         <MeterLabel>Half</MeterLabel>
         <MeterValue />
       </Meter>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Meter key={size} value={100} track="segments" size={size}>
+          <MeterLabel>{`Pieces ${size}`}</MeterLabel>
+        </Meter>
+      ))}
     </main>
   );
 }

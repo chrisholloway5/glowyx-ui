@@ -6,13 +6,13 @@ import { GITHUB_URL, sourceUrl } from "../content/site.ts";
 import { sourceOf } from "../content/source-file.ts";
 import { withBasePath } from "./base-path";
 
-/** A plain link: none of these leads to a page of the site. */
+/**
+ * A plain link: none of these leads to a page of the site. The rest of its look is in app/styles/page.css;
+ * the mode with more contrast underlines what has this class.
+ */
 function FootLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a
-      href={href}
-      className="inline-flex min-h-6 items-center rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-    >
+    <a href={href} className="hover:underline">
       {children}
     </a>
   );
@@ -32,7 +32,7 @@ export function PageFoot({ item }: { item: PageItem }) {
   return (
     <ul
       aria-label="About this page"
-      className="flex flex-wrap gap-x-6 gap-y-2 border-border border-t pt-5 text-muted-foreground text-sm print:hidden"
+      className="page-foot flex flex-wrap gap-x-6 gap-y-2 border-border border-t pt-5 text-muted-foreground text-sm print:hidden"
     >
       <li>
         <FootLink href={withBasePath(`${itemHref(item)}index.md`)}>This page as Markdown</FootLink>

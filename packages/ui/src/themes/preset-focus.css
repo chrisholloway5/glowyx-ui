@@ -75,6 +75,9 @@
       [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
       [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
       [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
+      [class*="has-[>input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        > input:focus-visible
+      ),
       [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
         button:focus-visible
       ),
@@ -109,6 +112,9 @@
       [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
       [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
       [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
+      [class*="has-[>input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        > input:focus-visible
+      ),
       [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
         button:focus-visible
       ),
@@ -141,6 +147,9 @@
       [class*="has-focus-visible:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
       [class*="has-[:focus-visible]:ring-(length:--glowyx-ring-width"]:has(:focus-visible),
       [class*="has-[>:focus-visible]:ring-(length:--glowyx-ring-width"]:has(> :focus-visible),
+      [class*="has-[>input:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
+        > input:focus-visible
+      ),
       [class*="has-[button:focus-visible]:ring-(length:--glowyx-ring-width"]:has(
         button:focus-visible
       ),

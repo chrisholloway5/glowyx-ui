@@ -39,6 +39,16 @@ describe("addressesIn", () => {
     expect(fits('<a href="#prices">', "#anything")).toBe(false);
   });
 
+  it("lets a component add to what stands after the question mark, as Plan Action adds the period", () => {
+    const code = `["/start?plan=house", "/buy", "/buy/more#pay", "#prices"]`;
+    expect(fits(code, "/start?plan=house&period=year")).toBe(true);
+    expect(fits(code, "/buy?period=year")).toBe(true);
+    expect(fits(code, "/buy/more?period=year#pay")).toBe(true);
+    expect(fits(code, "/start?plan=town&period=year")).toBe(false);
+    expect(fits(code, "/buyer?period=year")).toBe(false);
+    expect(fits(code, "?period=year#prices")).toBe(false);
+  });
+
   it("leaves other sites and plain words alone", () => {
     expect(addressesIn(`"//example.com/a" "https://example.com/" "and/or"`)).toEqual([]);
   });
@@ -53,7 +63,9 @@ describe("madeUpLinks", () => {
   const of = madeUpLinks(items, ({ id }) => [`<a href="/${id}/part">`]);
 
   it("knows the page of a piece, and both pages of a template", () => {
-    expect(of("docs/components/tab-nav/index.html")).toEqual([/^\/tab-nav\/part$/]);
+    const [address] = of("docs/components/tab-nav/index.html");
+    expect(address?.test("/tab-nav/part")).toBe(true);
+    expect(address?.test("/shop-home/part")).toBe(false);
     expect(of("docs/blocks/shop-home/index.html")).toHaveLength(1);
     expect(of("blocks/shop-home/index.html")).toHaveLength(1);
   });

@@ -10,6 +10,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
+import { FormNamesContext } from "../../hooks/form-names-context.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 // Base UI's own default for the values: an object that holds anything.
@@ -73,6 +75,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
   // time as a copy in the render that changes the groups.
   const [given, setGiven] = useState({ of: errors, errors });
   if (given.of !== errors) setGiven({ of: errors, errors });
+  const [names] = useState(() => new Set<() => void>());
   const settledErrors = useRef(errors);
   useEffect(() => {
     settledErrors.current = errors;
@@ -98,6 +101,14 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
       }}
       onSubmitCapture={(event) => {
         onSubmitCapture?.(event);
+        // While no field is wrong, what is left of the errors was for fields that have gone. It must
+        // not meet one that takes over a name. At once, or Base UI would take it for the reply.
+        if (!event.currentTarget.querySelector("[data-invalid]")) {
+          if (Object.keys(given.errors ?? {}).length > 0) {
+            flushSync(() => setGiven({ of: errors, errors: undefined }));
+          }
+          for (const rename of names) rename();
+        }
         submittedFrom.current = focusedBeside(event.currentTarget);
         if (spokenRef.current) spokenRef.current.textContent = "";
         speakIfFocusStayed();
@@ -106,7 +117,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
     >
       {/* First, because space-y-* and divide-y give every child but the last a margin or a line. */}
       <span ref={spokenRef} data-slot="form-live-error" aria-live="polite" className="sr-only" />
-      {children}
+      <FormNamesContext.Provider value={names}>{children}</FormNamesContext.Provider>
     </BaseForm>
   );
 }) as <FormValues extends BaseForm.Values = BaseForm.Values>(

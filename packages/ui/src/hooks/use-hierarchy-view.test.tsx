@@ -92,6 +92,14 @@ function Chart({ data = world, ...options }: Options & { data?: HierarchyNode })
   );
 }
 
+/** Only the way to the open branch. It says whenever it is drawn. */
+function Way({ onDraw }: { onDraw: () => void }) {
+  onDraw();
+  const records = hierarchy(world, { sort: "none" });
+  const { path } = useHierarchyView({ records, defaultRootId: "japan", textOf: () => "" });
+  return <p>{path.map(({ name }) => name).join(" / ")}</p>;
+}
+
 /** Something around the chart that draws it again. */
 function Owner() {
   const [count, setCount] = useState(0);
@@ -237,6 +245,14 @@ describe("useHierarchyView", () => {
     act(() => slider().focus());
     press("Backspace", "Enter");
     expect(trail()).toEqual(["World", "Asia"]);
+  });
+
+  // React 18 gives up on a server's page when a state is set while it takes it over.
+  it("knows the way to the open branch at once, without drawing a second time", () => {
+    const onDraw = vi.fn();
+    render(<Way onDraw={onDraw} />);
+    expect(screen.getByText("World / Asia / Japan")).toBeVisible();
+    expect(onDraw).toHaveBeenCalledTimes(1);
   });
 
   it("draws the open branch on a server", () => {

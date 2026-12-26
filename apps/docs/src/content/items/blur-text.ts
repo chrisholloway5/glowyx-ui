@@ -9,6 +9,12 @@ const blurTextProps: PropDocs<BlurTextOwnProps> = {
     description:
       "The text to reveal: a string, a number, or a mix such as Hello {name}. No elements.",
   },
+  order: {
+    type: '"start" | "center" | "end" | "edges" | "scattered"',
+    default: '"start"',
+    description:
+      "Which words come first: those at the start, in the middle, at the end or at both ends, or in a scattered order.",
+  },
   colors: {
     type: "readonly string[]",
     default: "the theme's coral and cobalt glows",
@@ -60,6 +66,12 @@ export default {
       text: "It plays once. Give it a new `key` to play it again on demand, or set `replay` to play it each time it comes back into view. When you raise `duration` or `delay`, keep the whole under five seconds: what moves for longer needs a way to stop it.",
     },
     {
+      id: "order",
+      title: "Where it begins",
+      text: "With `order`, a line can come into focus from its middle outwards, or from both ends. The order goes through the whole text, not through each line. `end` and `scattered` keep people waiting for the sense: use them for a few words.",
+      code: '<BlurText order="center">Every word finds its edge</BlurText>',
+    },
+    {
       id: "size",
       title: "Size",
       text: "Use it at 28 px and up. Below 20 px the two lights overlap and look like bad printing: light a paragraph up with Split Text by word.",
@@ -68,7 +80,7 @@ export default {
   examples: ["blur-text-hero-line", "blur-text-all-at-once"],
   picture: { during: 620 },
   props: [{ component: "BlurText", rows: blurTextProps, inherits: renderNote("span") }],
-  // Its props set colours, softness and pace while it arrives. Once it has, it is plain text.
+  // Its props set colours, softness, order and pace while it arrives. Once it has, it is plain text.
   variants: null,
   accessibility:
     "Screen readers get the whole text once, as ordinary words, and people can select and copy it. Each word is soft for about a third of a second.",

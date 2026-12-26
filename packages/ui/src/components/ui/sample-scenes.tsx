@@ -152,6 +152,21 @@ const sizes = {
   },
 } as const;
 
+/*
+ * What all words and all parts of a drawing have in common stands on the drawing, once: with it on each
+ * of them, half of a picture's HTML was these names.
+ */
+
+/**
+ * Where --glowyx-sample-scenes-bars is 1, words are bars of the same length in their colour, thinned:
+ * in a small picture, and people's names in wireframe mode.
+ */
+const everyWords =
+  "**:data-[slot=sample-scenes-words]:bg-[linear-gradient(currentcolor,currentcolor)] **:data-[slot=sample-scenes-words]:bg-size-[100%_calc(var(--glowyx-sample-scenes-bars)*50%)] **:data-[slot=sample-scenes-words]:bg-center **:data-[slot=sample-scenes-words]:bg-no-repeat **:data-[slot=sample-scenes-words]:opacity-[calc(1-var(--glowyx-sample-scenes-bars)*0.6)] **:data-[slot=sample-scenes-words]:[-webkit-text-fill-color:color-mix(in_srgb,transparent_calc(var(--glowyx-sample-scenes-bars)*100%),currentcolor)]";
+/** The light goes over from one part to the next. */
+const everyPart =
+  "**:data-[slot=sample-scenes-part]:transition-[background-color,border-color,box-shadow,color] **:data-[slot=sample-scenes-part]:duration-300 motion-reduce:**:data-[slot=sample-scenes-part]:transition-none";
+
 /** The picture's box and its name. Every scene is this with a drawing in it. */
 function useScene(scene: Scene, props: PhoneSceneProps, ref: ForwardedRef<HTMLElement>) {
   const {
@@ -193,6 +208,8 @@ function useScene(scene: Scene, props: PhoneSceneProps, ref: ForwardedRef<HTMLEl
           data-slot="sample-scenes-drawing"
           className={cn(
             "[--glowyx-sample-scenes-bars:0] absolute inset-0 flex leading-[1.35] [--radius:min(var(--glowyx-sample-scenes-radius),1.2cqw)]",
+            everyWords,
+            everyPart,
             sizes[phone ? "phone" : "screen"][density],
             !phone &&
               "origin-[var(--glowyx-sample-scenes-x)_var(--glowyx-sample-scenes-y)] scale-[calc(1+var(--glowyx-sample-scenes-crop,0))] rtl:origin-[calc(100%-var(--glowyx-sample-scenes-x))_var(--glowyx-sample-scenes-y)]",
@@ -241,12 +258,6 @@ function Icon({ of: Drawing, className }: { of: LucideIcon; className?: string }
   );
 }
 
-/**
- * Where --glowyx-sample-scenes-bars is 1, words are bars of the same length in their colour, thinned:
- * in a small picture, and people's names in wireframe mode.
- */
-const words =
-  "bg-[linear-gradient(currentcolor,currentcolor)] bg-size-[100%_calc(var(--glowyx-sample-scenes-bars)*50%)] bg-center bg-no-repeat opacity-[calc(1-var(--glowyx-sample-scenes-bars)*0.6)] [-webkit-text-fill-color:color-mix(in_srgb,transparent_calc(var(--glowyx-sample-scenes-bars)*100%),currentcolor)]";
 const nameWords = "in-[.wireframe]:[--glowyx-sample-scenes-bars:1]";
 
 /** One line of words, `name` for a person's. */
@@ -261,7 +272,8 @@ function Words({
 }) {
   return (
     <Box
-      className={cn("w-fit max-w-full truncate text-[0.8em]", words, name && nameWords, className)}
+      data-slot="sample-scenes-words"
+      className={cn("w-fit max-w-full truncate text-[0.8em]", name && nameWords, className)}
     >
       {/* In a page from right to left, English keeps its full stop at its own end. */}
       <bdi>{children}</bdi>
@@ -298,18 +310,18 @@ function Face({ name, className }: { name: string; className?: string }) {
   );
 }
 
-/** What a part looks like when it is lit: a small one is filled, a wide one tinted. */
+/** What the lit part looks like: a small one is filled, a wide one tinted. */
 const glow =
-  "data-lit:shadow-[0_0_2em_color-mix(in_oklab,var(--glow-1,var(--primary))_45%,transparent)] in-[.wireframe]:data-lit:shadow-none forced-colors:data-lit:shadow-none transition-[background-color,border-color,box-shadow,color] duration-300 motion-reduce:transition-none";
+  "shadow-[0_0_2em_color-mix(in_oklab,var(--glow-1,var(--primary))_45%,transparent)] in-[.wireframe]:shadow-none forced-colors:shadow-none";
 const filled = /* @__PURE__ */ cn(
   glow,
-  "data-lit:border-primary data-lit:bg-primary data-lit:text-primary-foreground",
-  "forced-colors:data-lit:border-[Highlight] forced-colors:data-lit:bg-[Highlight] forced-colors:data-lit:text-[HighlightText] forced-colors:data-lit:forced-color-adjust-none",
+  "border-primary bg-primary text-primary-foreground",
+  "forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
 );
 const tinted = /* @__PURE__ */ cn(
   glow,
-  "data-lit:border-primary data-lit:bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))]",
-  "forced-colors:data-lit:border-[Highlight] forced-colors:data-lit:outline-[0.15em] forced-colors:data-lit:outline-[Highlight] forced-colors:data-lit:outline-solid",
+  "border-primary bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))]",
+  "forced-colors:border-[Highlight] forced-colors:outline-[0.15em] forced-colors:outline-[Highlight] forced-colors:outline-solid",
 );
 
 const places: [string, LucideIcon][] = [
@@ -487,7 +499,7 @@ const inbox: Scene = {
               {...part(i)}
               className={cn(
                 "flex min-h-0 flex-1 items-center gap-[0.75em] rounded-lg border border-transparent px-[0.75em]",
-                filled,
+                i === lit && filled,
               )}
             >
               <Face name={name} className="size-[2.25em]" />
@@ -583,7 +595,7 @@ const board: Scene = {
   parts: { standard: [14, 6], wide: [10, 5] },
   start: ["36%", "0%"],
   end: ["100%", "0%"],
-  draw({ ratio, full, count, part }) {
+  draw({ ratio, full, count, lit, part }) {
     const drawn = cards
       .slice(0, count)
       .map(([column, title, who], i) => ({ column, title, who, i }));
@@ -608,7 +620,7 @@ const board: Scene = {
                   {...part(i)}
                   className={cn(
                     "grid gap-[0.6em] rounded-lg border border-border bg-card p-[0.75em]",
-                    filled,
+                    i === lit && filled,
                   )}
                 >
                   {full && ratio === "standard" && (i === 4 || i === 7) && (
@@ -644,7 +656,7 @@ const days: [name: string, height: number, before: number][] = [
 ];
 
 /** Read from left to right on every page, as the charts of the library are. */
-function Bars({ part, before = false }: { part: Look["part"]; before?: boolean }) {
+function Bars({ lit, part, before = false }: Pick<Look, "lit" | "part"> & { before?: boolean }) {
   return (
     <Box dir="ltr" className="relative flex min-h-0 flex-1 flex-col">
       <Box className="relative min-h-0 flex-1">
@@ -666,7 +678,7 @@ function Bars({ part, before = false }: { part: Look["part"]; before?: boolean }
                 {...part(i)}
                 className={cn(
                   "flex-1 rounded-t-sm bg-[color-mix(in_oklab,var(--muted-foreground)_35%,var(--card))] forced-colors:border",
-                  filled,
+                  i === lit && filled,
                 )}
                 style={{ height: `${height}%` }}
               />
@@ -725,14 +737,14 @@ const chart: Scene = {
   parts: { standard: [7, 7], wide: [7, 7], phone: [7, 7] },
   start: ["36%", "50%", "94%"],
   end: ["100%", "50%", "94%"],
-  draw({ ratio, full, part }) {
+  draw({ ratio, full, lit, part }) {
     if (ratio === "phone") {
       return (
         <PhoneScreen at="Reports" head={<PhoneTitle>This week</PhoneTitle>} className="gap-[1em]">
           <Panel className="min-h-0 flex-1">
             <Words className="text-muted-foreground">Visits</Words>
             <Bar className="h-[1.1em] w-[5em] bg-current/60" />
-            <Bars part={part} />
+            <Bars lit={lit} part={part} />
           </Panel>
           {figures.slice(full ? 0 : 1).map((name) => (
             <Panel key={name} className="h-[4em] shrink-0 flex-row items-center">
@@ -763,7 +775,7 @@ const chart: Scene = {
         )}
         <Panel className="min-h-0 flex-1">
           <Words className="font-medium">Visits this week</Words>
-          <Bars part={part} before={full} />
+          <Bars lit={lit} part={part} before={full} />
         </Panel>
         {full && ratio === "standard" && (
           <Box className="flex h-[10em] gap-[1em]">
@@ -810,7 +822,7 @@ const calendar: Scene = {
   parts: { standard: [12, 6], wide: [9, 5], phone: [7, 5] },
   start: ["38%", "0%", "4%"],
   end: ["100%", "0%", "4%"],
-  draw({ ratio, full, count, part }) {
+  draw({ ratio, full, count, lit, part }) {
     const drawn = meetings.slice(0, count);
     if (ratio === "phone") {
       return (
@@ -840,7 +852,7 @@ const calendar: Scene = {
               {...part(i)}
               className={cn(
                 "flex min-h-0 flex-1 items-center gap-[1em] rounded-lg border border-border bg-card px-[1em]",
-                filled,
+                i === lit && filled,
               )}
             >
               <Words className="w-[3em] shrink-0 text-[0.85em]">{`${9 + i}:00`}</Words>
@@ -896,7 +908,7 @@ const calendar: Scene = {
                   {...part(i)}
                   className={cn(
                     "flex h-full flex-col gap-[0.4em] overflow-hidden rounded-md border border-border bg-muted p-[0.45em]",
-                    filled,
+                    i === lit && filled,
                   )}
                 >
                   <Words className="shrink-0 whitespace-normal font-medium text-[0.75em] leading-[1.25]">
@@ -933,7 +945,7 @@ const checklist: Scene = {
   parts: { standard: [9, 6], wide: [7, 4], phone: [8, 6] },
   start: ["36%", "0%"],
   end: ["100%", "0%"],
-  draw({ ratio, full, count, part }) {
+  draw({ ratio, full, count, lit, part }) {
     const phone = ratio === "phone";
     const progress = (
       <Box className="mb-[0.4em] flex shrink-0 items-center gap-[0.75em] text-muted-foreground">
@@ -952,7 +964,7 @@ const checklist: Scene = {
         {...part(i)}
         className={cn(
           "flex min-h-0 flex-1 items-center gap-[0.75em] rounded-lg border border-border bg-card px-[0.9em]",
-          tinted,
+          i === lit && tinted,
         )}
       >
         <Box
@@ -1033,7 +1045,7 @@ const chat: Scene = {
   parts: { standard: [7, 4], wide: [5, 3], phone: [7, 5] },
   start: ["57%", "50%"],
   end: ["100%", "50%"],
-  draw({ ratio, full, count, part }) {
+  draw({ ratio, full, count, lit, part }) {
     const phone = ratio === "phone";
     const thread = talk.slice(0, count).map((text, i) => (
       <Box key={text} className={cn("flex items-end gap-[0.6em]", i % 2 === 1 && "justify-end")}>
@@ -1044,7 +1056,7 @@ const chat: Scene = {
             "max-w-[80%] rounded-xl border border-border px-[0.9em]",
             full || phone ? "py-[0.55em]" : "py-[0.4em]",
             i % 2 ? "rounded-ee-none bg-card" : "rounded-es-none bg-muted",
-            filled,
+            i === lit && filled,
           )}
         >
           <Words className={cn("whitespace-normal", phone ? "text-[1em]" : "text-[0.85em]")}>
@@ -1153,7 +1165,7 @@ const table: Scene = {
   parts: { standard: [10, 6], wide: [7, 4] },
   start: ["36%", "0%"],
   end: ["100%", "0%"],
-  draw({ full, count, part }) {
+  draw({ full, count, lit, part }) {
     const row = "flex items-center gap-[1em] px-[1em]";
     return (
       <Screen
@@ -1181,7 +1193,7 @@ const table: Scene = {
                 className={cn(
                   row,
                   "my-[0.15em] min-h-0 flex-1 rounded-md border border-transparent",
-                  filled,
+                  i === lit && filled,
                 )}
               >
                 <Box className="min-w-0 flex-1">
@@ -1309,7 +1321,7 @@ const map: Scene = {
                 {...part(i)}
                 className={cn(
                   "absolute start-[-1.1em] top-[-1.1em] grid size-[2.2em] place-items-center rounded-full border border-muted-foreground/40 bg-card",
-                  filled,
+                  i === lit && filled,
                 )}
               >
                 <Words className="font-semibold">{String(i + 1)}</Words>
@@ -1349,7 +1361,7 @@ const profile: Scene = {
   parts: { standard: [6, 3], wide: [3, 3] },
   start: ["36%", "20%", "0%"],
   end: ["100%", "60%"],
-  draw({ ratio, full, count, part }) {
+  draw({ ratio, full, count, lit, part }) {
     return (
       <>
         {full && <Side at="People" />}
@@ -1416,7 +1428,7 @@ const profile: Scene = {
                     {...part(i)}
                     className={cn(
                       "flex min-w-0 flex-col gap-[0.5em] rounded-lg border border-border bg-card p-[0.5em]",
-                      filled,
+                      i === lit && filled,
                     )}
                   >
                     <Picture className="min-h-0 flex-1" />
@@ -1452,7 +1464,7 @@ const flow: Scene = {
   parts: { standard: [5, 5], wide: [5, 5] },
   start: ["26%", "30%"],
   end: ["88%", "30%"],
-  draw({ full, part }) {
+  draw({ full, lit, part }) {
     return (
       <>
         {full && (
@@ -1501,7 +1513,7 @@ const flow: Scene = {
                   className={cn(
                     "flex w-full flex-col gap-[0.75em] rounded-lg border border-border bg-card",
                     full ? "p-[0.9em]" : "p-[0.65em]",
-                    filled,
+                    i === lit && filled,
                   )}
                 >
                   <Box className="flex items-center gap-[0.6em]">
@@ -1561,7 +1573,7 @@ function Cursor({ name, className }: { name: string; className: string }) {
           className,
         )}
       >
-        <span data-slot="sample-scenes-box" className={cn("inline-block", words, nameWords)}>
+        <span data-slot="sample-scenes-words" className={cn("inline-block", nameWords)}>
           {name}
         </span>
       </span>
@@ -1577,7 +1589,7 @@ const editor: Scene = {
   parts: { standard: [3, 3], wide: [3, 3] },
   start: ["45%", "20%"],
   end: ["100%", "20%"],
-  draw({ ratio, full, part }) {
+  draw({ ratio, full, lit, part }) {
     return (
       <>
         {full && (
@@ -1636,7 +1648,7 @@ const editor: Scene = {
                 className={cn("leading-[1.75]", full ? "text-[0.95em]" : "text-[0.8em]")}
               >
                 <bdi>
-                  <span data-slot="sample-scenes-box" className={cn("box-decoration-clone", words)}>
+                  <span data-slot="sample-scenes-words" className="box-decoration-clone">
                     {first}
                   </span>
                   {i === 0 && (
@@ -1654,22 +1666,17 @@ const editor: Scene = {
                   <span
                     {...part(i)}
                     className={cn(
-                      "rounded-sm box-decoration-clone transition-colors duration-300 data-lit:bg-primary/15 motion-reduce:transition-none",
-                      "forced-colors:data-lit:bg-[Highlight] forced-colors:data-lit:text-[HighlightText] forced-colors:data-lit:forced-color-adjust-none",
+                      "rounded-sm box-decoration-clone",
+                      i === lit &&
+                        "bg-primary/15 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
                     )}
                   >
-                    <span
-                      data-slot="sample-scenes-box"
-                      className={cn("box-decoration-clone", words)}
-                    >
+                    <span data-slot="sample-scenes-words" className="box-decoration-clone">
                       {marked}
                     </span>
                   </span>
                   {full && (
-                    <span
-                      data-slot="sample-scenes-box"
-                      className={cn("box-decoration-clone", words)}
-                    >
+                    <span data-slot="sample-scenes-words" className="box-decoration-clone">
                       {` ${last}`}
                     </span>
                   )}

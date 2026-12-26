@@ -1,8 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import { onlyPieces, unitTestsOf } from "./scripts/items/only.ts";
 
 /** These read files and start programs, which takes long when other work shares the machine. */
 const patience = { testTimeout: 60_000, hookTimeout: 60_000 };
+
+const only = onlyPieces();
 
 export default defineConfig({
   test: {
@@ -16,7 +19,7 @@ export default defineConfig({
           environment: "jsdom",
           // In this order: React looks for AnimationEvent once, when setup.ts imports it.
           setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
-          include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
+          include: only ? unitTestsOf(only) : ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
         },
       },
       {
@@ -44,6 +47,16 @@ export default defineConfig({
           include: ["src/**/*.test.{ts,tsx}"],
           // Some of the site's files read lists that this writes.
           globalSetup: "../../scripts/docs/write-pages.ts",
+        },
+      },
+      {
+        // Rules for every input, tried on inputs that nobody thought of (packages/ui/test/fuzz/fuzz.ts).
+        test: {
+          name: "fuzz",
+          environment: "node",
+          include: ["packages/ui/test/fuzz/*.fuzz.ts", "scripts/**/*.fuzz.ts"],
+          // Long enough to make what it found as short as it gets.
+          testTimeout: 300_000 + Number(process.env.FUZZ_SECONDS ?? 0) * 1000,
         },
       },
     ],

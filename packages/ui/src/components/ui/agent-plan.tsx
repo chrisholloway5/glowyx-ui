@@ -743,8 +743,8 @@ function Tasks() {
                   autoComplete="off"
                   onKeyDown={onKeyDown}
                   onValueChange={(text) => {
-                    // What is pasted may have several lines.
-                    const title = text.replace(/\s*\n\s*/g, " ");
+                    // What is pasted may have several lines. A row of spaces is tried from its first.
+                    const title = text.replace(/(?<!\s)\s*\n\s*/g, " ");
                     setItems(items.map((it) => (it.id === id ? { ...it, title } : it)));
                   }}
                 />

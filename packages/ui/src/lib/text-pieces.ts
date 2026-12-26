@@ -59,6 +59,35 @@ export function textPieces(text: string): TextPieces {
   return { inline: staysInline.test(text), parts };
 }
 
+/** Which pieces of a text come first. */
+export type PieceOrder = "start" | "center" | "end" | "edges" | "scattered";
+
+// The golden section. Its multiples, without their whole part, spread evenly between 0 and 1, and two
+// that follow each other are never close. That holds for any number of pieces.
+const share = (piece: number) => ((piece + 1) * 0.618033988749895) % 1;
+
+/**
+ * Each piece's place in the sequence, from 0 on. From the middle outwards and from both ends inwards
+ * two pieces share a place. The number of pieces alone decides, so the server and the browser agree.
+ */
+export function orderOf(count: number, order: PieceOrder = "start"): number[] {
+  const places = Array.from({ length: count }, (_, piece) => piece);
+  const last = count - 1;
+  if (order === "end") return places.map((piece) => last - piece);
+  if (order === "edges") return places.map((piece) => Math.min(piece, last - piece));
+  if (order === "center") return places.map((piece) => Math.floor(Math.abs(piece - last / 2)));
+  if (order === "scattered") {
+    const sequence = [...places].sort((a, b) => share(a) - share(b));
+    for (const [place, piece] of sequence.entries()) places[piece] = place;
+  }
+  return places;
+}
+
+/** The place of a space in front of piece `next`. It comes with the later one of its neighbours. */
+export function placeOfSpace(places: readonly number[], next: number): number {
+  return Math.max(places[next - 1] ?? 0, places[next] ?? next);
+}
+
 /** Any right-to-left letter. */
 export const rightToLeft =
   /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;

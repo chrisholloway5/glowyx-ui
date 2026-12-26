@@ -103,7 +103,7 @@ export const npmSnippet = (uses: readonly FontUse[]): string =>
     .map(({ dependency }) => dependency)
     .join(" ")}`;
 
-export const cssSnippet = (uses: readonly FontUse[]): string =>
+export const cssSnippet = (uses: readonly FontUse[], stack: (font: Font) => string = stackOf) =>
   `${fontsIn(uses)
     .flatMap(sheetsFor)
     .map((sheet) => `@import "${sheet}";`)
@@ -111,7 +111,7 @@ export const cssSnippet = (uses: readonly FontUse[]): string =>
 
 :root {
 ${fontsIn(uses)
-  .map((font) => `  ${font.variable}: ${stackOf(font)};`)
+  .map((font) => `  ${font.variable}: ${stack(font)};`)
   .join("\n")}
 }
 

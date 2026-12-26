@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseBarrel } from "../../../../scripts/registry/lib";
@@ -42,6 +43,16 @@ vi.mock("./command", () => ({
   ),
 }));
 
+// What the parts of an open tab ask for, which jsdom doesn't have.
+for (const name of ["IntersectionObserver", "ResizeObserver"])
+  vi.stubGlobal(
+    name,
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+
 /** The registry item that has each name glowyx-ui exports. */
 let itemOf: (name: string) => string;
 /** The ids of the registry's items that bring files. */
@@ -66,6 +77,9 @@ afterAll(() => {
 /** "@base-ui/react/menu" and "@base-ui/react@^1.10.0" → "@base-ui/react" */
 const packageOf = (specifier: string) => /^(?:@[^/]+\/)?[^/@]+/.exec(specifier)?.[0] ?? specifier;
 
+// Nobody is told to install these: whoever uses them has them, in the version of their app.
+const inEveryApp = ["react", "react-dom", "next"];
+
 /** What some code imports: our components' items, other npm packages, and files of the project. */
 function importsOf(sources: string[]) {
   const items = new Set<string>();
@@ -76,9 +90,10 @@ function importsOf(sources: string[]) {
     .matchAll(/^(?:import|export)\b([^"';]*)\bfrom "([^"]+)";/gm);
   for (const [, names = "", from = ""] of statements) {
     if (from === "glowyx-ui")
-      for (const [name] of names.matchAll(/[A-Za-z]\w*(?=\s*[,}]| as )/g)) items.add(itemOf(name));
+      for (const [name] of names.matchAll(/(?<! as )\b[A-Za-z]\w*(?=\s*[,}]| as )/g))
+        items.add(itemOf(name));
     else if (from.startsWith("@/")) files.add(from.slice(2));
-    else if (from !== "react" && from !== "react-dom" && !from.startsWith("."))
+    else if (!from.startsWith(".") && !inEveryApp.includes(packageOf(from)))
       packages.add(packageOf(from));
   }
   return { items: [...items], packages: [...packages], files: [...files] };
@@ -121,10 +136,10 @@ function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual"
   const titles = [...page.querySelectorAll("[role=tab]")].map((tab) => tab.textContent);
   const panel = page.querySelectorAll("[role=tabpanel]")[titles.indexOf(title)] as Element;
   const blocks = [...panel.querySelectorAll("pre")].map((pre) => pre.textContent ?? "");
-  const files = [...panel.querySelectorAll("li")].map((row) => ({
-    title: row.querySelector("summary [dir=ltr]")?.textContent ?? "",
-    // Without script, and before it has loaded, a file is a link to its source.
-    source: row.querySelector("a")?.href ?? "",
+  // In a tab that nobody has opened, and without script, a file is a link to its source.
+  const files = [...panel.querySelectorAll<HTMLAnchorElement>(".file-links a")].map((link) => ({
+    title: link.textContent.replace(/ on GitHub$/, ""),
+    source: link.href,
   }));
   const commands = blocks.flatMap((code) => code.split("\n"));
   const argumentsOf = (command: string) =>
@@ -137,7 +152,6 @@ function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual"
     commands,
     files,
     installed: argumentsOf("npm install"),
-    sources: argumentsOf("@source"),
     added: argumentsOf("npx shadcn@latest add"),
     linked: [...panel.querySelectorAll("a")].flatMap(
       (link) => /\/docs\/(?:components|hooks)\/([\w-]+)\/?$/.exec(link.href)?.[1] ?? [],
@@ -161,23 +175,6 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
     expect(readTab(item, "Package").installed).toEqual(
       expect.arrayContaining(["glowyx-ui", ...needed().packages]),
     );
-  });
-
-  it("names its own file in the line for a stylesheet without the rest", () => {
-    const { sources } = readTab(item, "Package");
-    if (item.kind === "hook") expect(sources).toEqual([]);
-    else expect(sources.join()).toMatch(new RegExp(`[/{]components/\\w+/${item.id}[,.]`));
-  });
-
-  // Without them, the trigger of Tooltip's own example would be a button without styles.
-  it("gives the lines of the other components that its page's code draws", () => {
-    if (item.kind === "hook") return;
-    const { sources, linked } = readTab(item, "Package");
-    const drawn = needed().items.filter((id) => items.some((one) => one.id === id && isDrawn(one)));
-    const missing = drawn.filter((id) => !new RegExp(`/${id}[,.}]`).test(sources.join()));
-    expect(missing).toEqual([]);
-    const brought = withDependencies(item.id).map(({ name }) => name);
-    expect([...brought, ...linked]).toEqual(expect.arrayContaining(drawn));
   });
 
   it("adds what its page imports with the CLI", () => {
@@ -219,6 +216,34 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
   });
 });
 
+describe("the tabs of an installation", () => {
+  const files = (panel: Element) =>
+    [...panel.querySelectorAll("li")].map((row) => ({
+      title: row.querySelector("summary [dir=ltr]")?.textContent,
+      source: row.querySelector("a")?.href,
+      copy: row.querySelector("button")?.ariaLabel,
+    }));
+
+  it("say the same once they are opened, with every file to open and to copy", () => {
+    const item = installed.find(({ id }) => id === "select") as DrawnItem;
+    render(<InstallTabs item={item} />);
+    for (const title of ["CLI", "Manual"] as const) {
+      const before = readTab(item, title);
+      fireEvent.click(screen.getByRole("tab", { name: title }));
+      const panel = screen.getByRole("tabpanel", { name: title });
+      const commands = [...panel.querySelectorAll("pre")].map((pre) => pre.textContent);
+      expect(commands).toEqual(before.blocks);
+      expect(files(panel)).toEqual(
+        before.files.map((file) => ({
+          ...file,
+          copy: `Copy ${file.title.replace(/^.*\//, "")}`,
+        })),
+      );
+    }
+    cleanup();
+  });
+});
+
 describe("the words of an installation", () => {
   const find = (id: string) => {
     const item = installed.find((each) => each.id === id);
@@ -233,6 +258,12 @@ describe("the words of an installation", () => {
     );
     expect(readTab(find("button"), "Package").text).not.toContain("on npm yet");
     vi.unstubAllEnvs();
+  });
+
+  it("leave out what the app is made with, such as Next.js for its router", () => {
+    const { commands, installed } = readTab(find("use-router-links"), "Package");
+    expect(commands.join("\n")).toContain("useRouterLinks");
+    expect(installed).toEqual(["glowyx-ui"]);
   });
 
   it("give the import as it stands after copying", () => {

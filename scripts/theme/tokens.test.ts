@@ -248,7 +248,8 @@ describe("the variables in the sources", () => {
       path.endsWith("lib/field-variants.ts") && name.startsWith("glowyx-fields-");
     const taken = library.sources.flatMap((path) =>
       Array.from(
-        codeOf(path).matchAll(/(?<![\w-])--([\w-]+)["'`]?\]?\s*:/g),
+        // `initial` gives nothing: it takes the role back to what it derives from the colours there.
+        codeOf(path).matchAll(/(?<![\w-])--([\w-]+)["'`]?\]?\s*:(?!initial\b)/g),
         ([, name = ""]) => name,
       )
         .filter((name) => known.has(name) && !takenBack(path, name))

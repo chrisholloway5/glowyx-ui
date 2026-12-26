@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -238,6 +238,17 @@ describe("AgentPlan", () => {
       // Pressed again, it takes the empty one away, and goes to the end of the one before.
       await userEvent.keyboard("{Backspace}!");
       expect(titles()).toEqual(["Read!"]);
+    });
+
+    it("makes one line of what is pasted, at once also of a long row of spaces", () => {
+      render(<Owner status="draft" editable items={[task("Read")]} />);
+      const spaces = " ".repeat(100_000);
+      const began = performance.now();
+      fireEvent.change(screen.getByRole("textbox"), {
+        target: { value: `Read${spaces}all \n of it` },
+      });
+      expect(performance.now() - began).toBeLessThan(1000);
+      expect(titles()).toEqual([`Read${spaces}all of it`]);
     });
 
     it("goes to the next task when the first one is taken away", async () => {

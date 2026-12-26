@@ -191,6 +191,8 @@ describe("the chips", () => {
     render(<Cities defaultValue={["Berlin", "Paris", "Rome"]} maxChips={1} />);
     expect(chips()).toEqual(["Berlin"]);
     const more = screen.getByRole("button", { name: "+2 more: Paris, Rome" });
+    // From right to left a page would write "2+".
+    expect(within(more).getByText("+2")).toHaveAttribute("dir", "ltr");
     await userEvent.click(more);
     expect(options().slice(0, 3)).toEqual(["Berlin", "Paris", "Rome"]);
   });

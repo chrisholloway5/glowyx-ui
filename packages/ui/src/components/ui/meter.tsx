@@ -54,7 +54,11 @@ interface Reading {
 }
 const ReadingContext = createContext<Reading>({ text: "", value: null, band: null });
 
-const heights = { sm: "h-1", md: "h-2", lg: "h-3" } as const;
+const heights = {
+  sm: "h-1 [--meter-half:0.125rem]",
+  md: "h-2 [--meter-half:0.25rem]",
+  lg: "h-3 [--meter-half:0.375rem]",
+} as const;
 
 const headerClasses = [
   "flex items-start justify-between gap-3",
@@ -63,8 +67,15 @@ const headerClasses = [
   "[&>[data-slot=meter-value]:not(:only-child,[class*='w-'],[class*='flex-'],[class*='basis-'],[class*='grow'])]:flex-[1_0_5rem]",
 ].join(" ");
 
+/**
+ * No corner of a piece takes more than half the height: where two at one side don't fit, a browser makes
+ * all four smaller, and the first and the last piece had none left inside the row.
+ */
+const segmentCorners =
+  "rounded-[min(calc(var(--radius)*0.2),var(--meter-half))] first:rounded-s-[min(calc(var(--radius)*4),var(--meter-half))] last:rounded-e-[min(calc(var(--radius)*4),var(--meter-half))]";
+
 const pieceClasses = [
-  "relative min-w-0 flex-1 overflow-hidden rounded-[calc(var(--radius)*0.2)] first:rounded-s-[calc(var(--radius)*4)] last:rounded-e-[calc(var(--radius)*4)]",
+  "relative min-w-0 flex-1 overflow-hidden",
   // The fill is inside, and inherits this: the two colours are the value.
   "[print-color-adjust:exact]",
   "print:border print:border-input forced-colors:border forced-colors:border-[CanvasText]",
@@ -197,7 +208,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
                 // biome-ignore lint/suspicious/noArrayIndexKey: a piece is its place
                 key={i}
                 data-slot="meter-piece"
-                className={`${pieceClasses} ${fraction === null ? unknownClasses : "bg-muted print:bg-transparent"}`}
+                className={`${pieceClasses} ${pieces > 1 ? segmentCorners : "rounded-[calc(var(--radius)*4)]"} ${fraction === null ? unknownClasses : "bg-muted print:bg-transparent"}`}
               >
                 {fraction !== null && fraction * pieces > i ? (
                   <span

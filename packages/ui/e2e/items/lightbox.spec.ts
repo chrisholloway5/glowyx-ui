@@ -76,6 +76,16 @@ test("a picture grows out of the one that was pressed, and the focus comes back"
   await expect(trigger(page, "Red")).toBeFocused();
 });
 
+test("leaves the focus where the page has put it meanwhile", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "LeadsOn");
+  await trigger(page, "Red").click();
+  await page.getByRole("button", { name: "Order a print" }).click();
+  await expect(page.locator("[data-slot=lightbox-content]")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "How many" })).toBeFocused();
+});
+
 test("opened again on its way back, a picture is large again", async ({ page }) => {
   await open(page, "Gallery");
   await show(page, "Red");

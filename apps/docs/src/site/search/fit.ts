@@ -93,13 +93,17 @@ export function askOf(query: string): Ask | undefined {
   return { ...askFrom(text), ...(bare && bare !== text && { bare: askFrom(bare) }) };
 }
 
+/** In the plural, where one was typed, or the other way round. */
+const OTHER_FORM = 0.98;
+
 /**
  * How well it fits, from 0 to 1. A whole name is best, then a whole word of it, its beginning, the
  * beginning of a later word, and every word somewhere in it.
  */
 export function fit({ text, squashed, one }: Name, ask: Ask): number {
   if (squashed === ask.squashed) return 1;
-  if (one === ask.one) return 0.99;
+  // Less than what a name loses by its place, so that the same name further on comes first.
+  if (one === ask.one) return OTHER_FORM;
   const spaced = ` ${text} `;
   if (spaced.startsWith(` ${ask.text} `)) return 0.935;
   if (spaced.includes(` ${ask.text} `)) return 0.93;
@@ -239,7 +243,8 @@ function best(names: Names, ask: Ask, bare: boolean, by: typeof fit): NameScore 
     if (how === 0) continue;
     const place = Math.min(name.at, PLACES);
     let score = TITLE * how;
-    if (name.at > 0) score = how >= 0.99 ? OTHER * how - place + 1 : OTHER_PART * how - place / 2;
+    if (name.at > 0)
+      score = how >= OTHER_FORM ? OTHER * how - place + 1 : OTHER_PART * how - place / 2;
     if (!found || score > found.score) found = { score, at: name.at };
   }
   return found;

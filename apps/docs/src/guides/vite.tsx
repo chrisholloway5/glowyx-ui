@@ -55,7 +55,7 @@ export const guide: Guide = {
             what that one needs. The build keeps what you use and no more, whichever you write.
           </P>
           <P>
-            For a smaller stylesheet too, name the components you use:{" "}
+            For a smaller stylesheet too, let a command name the components you use:{" "}
             <GuideLink to="getting-started" hash="only-what-you-use">
               only what you use
             </GuideLink>

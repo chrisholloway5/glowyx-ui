@@ -183,6 +183,8 @@ describe("completeMarkdown", () => {
     "``a ` b``",
     "a [1]",
     "f[0](x and y)",
+    "f[0](x (and (y",
+    `f[0]${"(".repeat(40)}`,
     "https://a.example/_b_c",
     "<https://a.example/*b>",
     '<a title="*">b</a>',
@@ -202,6 +204,19 @@ describe("completeMarkdown", () => {
     "\n",
   ])("leaves %j as it is", (text) => {
     expect(completeMarkdown(text)).toBe(text);
+  });
+
+  it("holds back the marks of a quote below words, however many there are", () => {
+    for (const marks of [">", "> >", ">>> ", ">".repeat(100_000)]) {
+      expect(completeMarkdown(`*a\n${marks}`)).toBe("*a*\n");
+    }
+  });
+
+  it.each(["[](", "[](a ("])("is quick with %j again and again", (part) => {
+    const text = `${part.repeat(20_000)}a b)c`;
+    const began = performance.now();
+    completeMarkdown(text);
+    expect(performance.now() - began).toBeLessThan(1000);
   });
 
   it("leaves no mark open wherever the text is cut", () => {
@@ -331,4 +346,16 @@ it("both stay quick with a text made to slow them down", () => {
     splitMarkdownBlocks(text);
     expect(performance.now() - start, part).toBeLessThan(1000);
   }
+});
+
+it.each([
+  ["tabs in code", `~~~\n*${"\t".repeat(100_000)}*`],
+  ["backticks", `*${"`".repeat(100_000)}a`],
+  ["spaces in front of an address", `[a]:${" ".repeat(100_000)}b c`],
+  ["spaces behind an address", `[a]: b "${" ".repeat(100_000)}\u2028`],
+])("both are done with a long row of %s", (_, text) => {
+  const start = performance.now();
+  completeMarkdown(text);
+  splitMarkdownBlocks(text);
+  expect(performance.now() - start).toBeLessThan(1000);
 });

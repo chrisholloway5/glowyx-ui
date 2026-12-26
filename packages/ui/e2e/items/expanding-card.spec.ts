@@ -85,6 +85,16 @@ test("flies home to where the card is now, and the focus with it", async ({ page
   await expect(page.getByRole("button", { name: "Story" })).toBeFocused();
 });
 
+test("leaves the focus where the page has put it meanwhile", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "LeadsOn");
+  await press(page);
+  await page.getByRole("button", { name: "Write to us" }).click();
+  await expect(view(page)).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Message" })).toBeFocused();
+});
+
 test("Escape in mid-flight turns it round where it is", async ({ page }) => {
   await open(page, "Plain");
   await film(page);

@@ -62,7 +62,7 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 | Charts | SVG and HTML, with no chart library |
 | Animation | No animation library |
 | Icons inside components | `lucide-react` |
-| Tests | Vitest + Testing Library + axe; Playwright in Chromium, Firefox and WebKit |
+| Tests | Vitest + Testing Library + axe; fast-check for the fuzz tests; Playwright in Chromium, Firefox and WebKit |
 
 ## Route 1: the npm package
 
@@ -70,7 +70,7 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 - Each component also has a path of its own, such as `glowyx-ui/button`.
 - `glowyx-ui/styles.css` is a **prebuilt** stylesheet for apps without Tailwind.
 - `glowyx-ui/theme.css` is for Tailwind CSS v4 apps. It holds the theme tokens and tells Tailwind to scan the package for class names.
-- `glowyx-ui/theme-only.css` holds the tokens without that.
+- `glowyx-ui/theme-only.css` holds the tokens without that. The package's command, `glowyx-ui sources`, writes the lines that tell Tailwind which files an app uses. It is plain JavaScript in `packages/ui/bin`.
 - More stylesheets come with it: the colour scales (`glowyx-ui/colors.css`), the themes (`glowyx-ui/themes/<name>.css`) and the tokens for design tools (`glowyx-ui/tokens.json`).
 
 ## Route 2: the copy registry
@@ -84,23 +84,30 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 
 A static export of Next.js. `npm run docs:build` builds the package, the registry and the files beside it (search, coloured code, share images, `sitemap.xml`, Markdown copies of pages), then the site, and then looks for dead links and other faults. A route for every piece is written before each build and isn't in Git. The pictures in the lists are taken separately, by `scripts/docs/pictures.ts`, and `scripts/docs/limits.ts` says when a kind of page has grown too heavy.
 
+Two things keep a page light. The site's own frame draws the same tabs, buttons and keys on every page, each with 2 kB of the library's class names, so it wears them by one name: `apps/docs/src/site/looks.ts` lists the looks, and `scripts/docs/write-looks.ts` writes the classes behind them before each build. And a tab that nobody has opened holds words, commands and links alone, until the press that opens it (`apps/docs/src/site/tab-opened.ts`).
+
 ## What CI checks
 
-The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request and on `main`, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`). A pull request that touches only the docs site, or only words such as this page, leaves out the jobs that it can't change anything for (`scripts/repo/touched.ts`).
+The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request, on each push to `main` and before a release, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`).
+
+**A pull request checks the pieces that it touches.** Those are the ones with a changed file of their own, and every piece that uses one of them: in its source, its tests, its examples or its variants, and through any number of files between (`scripts/repo/touched.ts`). A file that isn't clearly one piece's own touches every piece: shared test helpers, the theme, the build, the scripts, CI itself. A drawing of the icon set belongs to no piece, so it runs the jobs that look at the library as a whole. A change to the docs site, or only to words such as this page, leaves out the jobs that it can't change anything for. The first job of a run chooses, and says on the run's page what it chose (`scripts/repo/jobs.ts`).
+
+**On `main` and before a release every piece is checked.** So a fault that a pull request missed shows on `main`: the commit gets a red cross, the badge in the README turns red, and GitHub tells whoever merged it. It may have come with an earlier merge than the last one.
 
 | Job | What it does |
 |---|---|
 | Lint and types | Biome and TypeScript |
-| Tests | Unit tests on Node 22 and 24 |
+| Choose the jobs | Finds what a pull request touches, and how many parts each job needs |
+| Tests | Unit tests on Node 22 and 24: those of the touched pieces, and all of the scripts and the site. And the fuzz tests, each on the same inputs every time |
 | Icons | Every drawing against the rules and against the others |
-| Component tests (React 18) | The package's tests and its types with React 18 |
+| Component tests (React 18) | The touched pieces' tests with React 18, and the package's types |
 | Package | Builds and checks the packed file, on Node 22 and 24 |
 | Copy registry | Installs items into fresh apps |
 | Pieces on a server | Renders and hydrates every example with React 18 and 19 |
-| Pieces | The same browser checks for every example, template and table of variants: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
-| Browser tests | The prebuilt stylesheet, and each piece's own tests; some also in Firefox and WebKit |
+| Pieces | The same browser checks for every example, template and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
+| Browser tests | The prebuilt stylesheet, and the touched pieces' own tests; some also in Firefox and WebKit |
 | Docs site, and in a browser | Builds the site as it goes online, weighs it and tests it |
-| CI passed | One result for all of the above |
+| CI passed | One result for all of the above. It is red when a job that had to run failed or was left out (`scripts/repo/passed.ts`) |
 
 ## Other automation
 
@@ -109,6 +116,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 | Docs site | On a push to `main` and once a day: takes the pictures of new and changed pieces, builds and deploys the site, then checks what is live |
 | Guides | Follows each install guide in an empty folder, weekly and when a guide changes |
 | Release | Checks a version and stages it on npm, for the owner to approve |
+| Fuzzing | Tries what reads texts, numbers, dates and files on inputs that nobody thought of, for half an hour each week ([how](https://github.com/chrisholloway5/glowyx-ui/blob/main/CONTRIBUTING.md#fuzz-tests)) |
 | CodeQL | Security scanning of code and workflows |
 | Dependency review | Fails a pull request that adds a vulnerable dependency |
 | OpenSSF Scorecard | Supply-chain security score, weekly and on `main` |
