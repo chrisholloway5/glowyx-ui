@@ -2,6 +2,6 @@
   "id": "router",
   "title": "Router",
   "category": "connectivity",
-  "tags": ["modem", "gateway", "network device", "access point"],
+  "tags": ["modem", "gateway", "network device", "access point", "hotspot"],
   "shapes": [{ "part": "router" }]
 }

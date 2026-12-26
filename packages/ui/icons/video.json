@@ -2,6 +2,6 @@
   "id": "video",
   "title": "Video camera",
   "category": "media",
-  "tags": ["record video", "film", "meeting", "call", "movie"],
+  "tags": ["record video", "film", "meeting", "call", "movie", "video call", "camcorder"],
   "shapes": [{ "part": "video" }]
 }

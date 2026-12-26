@@ -2,6 +2,6 @@
   "id": "id-card",
   "title": "ID card",
   "category": "people",
-  "tags": ["identity", "licence", "license", "badge", "driver"],
+  "tags": ["identity", "licence", "license", "badge", "driver", "identification"],
   "shapes": [{ "part": "id-card" }]
 }

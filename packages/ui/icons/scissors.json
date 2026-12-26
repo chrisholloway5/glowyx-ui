@@ -2,7 +2,7 @@
   "id": "scissors",
   "title": "Scissors",
   "category": "design",
-  "tags": ["cut", "trim", "clip", "coupon"],
+  "tags": ["cut", "trim", "clip", "coupon", "haircut"],
   "shapes": [
     { "role": "body", "circle": [6.75, 18, 3.75] },
     { "role": "body", "circle": [17.25, 18, 3.75] },

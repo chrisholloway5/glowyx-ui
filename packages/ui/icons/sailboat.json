@@ -2,7 +2,7 @@
   "id": "sailboat",
   "title": "Sailboat",
   "category": "transport",
-  "tags": ["sailing", "yacht", "sea", "regatta"],
+  "tags": ["sailing", "yacht", "sea", "regatta", "boat", "sail", "sailing boat"],
   "mirror": true,
   "shapes": [
     {

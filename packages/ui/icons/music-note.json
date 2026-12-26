@@ -2,6 +2,6 @@
   "id": "music-note",
   "title": "Music note",
   "category": "audio",
-  "tags": ["song", "sound", "tone", "melody"],
+  "tags": ["song", "sound", "tone", "melody", "track"],
   "shapes": [{ "part": "music-note" }]
 }

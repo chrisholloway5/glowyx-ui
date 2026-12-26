@@ -2,6 +2,6 @@
   "id": "bank",
   "title": "Bank",
   "category": "business",
-  "tags": ["finance", "institution", "account", "government", "court"],
+  "tags": ["finance", "institution", "account", "government", "court", "financial institution"],
   "shapes": [{ "part": "bank" }]
 }

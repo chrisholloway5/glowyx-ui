@@ -2,6 +2,6 @@
   "id": "bus",
   "title": "Bus",
   "category": "transport",
-  "tags": ["public transport", "coach", "stop", "transit"],
+  "tags": ["public transport", "coach", "stop", "transit", "bus stop"],
   "shapes": [{ "part": "bus" }]
 }

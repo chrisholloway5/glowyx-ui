@@ -2,6 +2,6 @@
   "id": "bomb",
   "title": "Bomb",
   "category": "games",
-  "tags": ["explosive", "danger", "boom", "destroy"],
+  "tags": ["explosive", "danger", "boom", "destroy", "explosion"],
   "shapes": [{ "part": "bomb" }]
 }

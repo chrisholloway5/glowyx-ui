@@ -2,7 +2,7 @@
   "id": "relay",
   "title": "Relay",
   "category": "electronics",
-  "tags": ["switch", "coil", "automation", "electronics"],
+  "tags": ["coil", "automation", "electronics", "switch"],
   "shapes": [
     { "role": "body", "rect": [3.75, 8.25, 6, 7.5, 0.75] },
     { "role": "line", "line": [6.75, 2.25, 6.75, 8.25] },

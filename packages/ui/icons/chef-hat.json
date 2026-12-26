@@ -2,6 +2,6 @@
   "id": "chef-hat",
   "title": "Chef's hat",
   "category": "food",
-  "tags": ["cook", "chef", "restaurant", "recipe", "kitchen"],
+  "tags": ["cook", "chef", "restaurant", "recipe", "kitchen", "cooking"],
   "shapes": [{ "part": "chef-hat" }]
 }

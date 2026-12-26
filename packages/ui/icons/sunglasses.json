@@ -2,7 +2,7 @@
   "id": "sunglasses",
   "title": "Sunglasses",
   "category": "fashion",
-  "tags": ["shades", "summer", "eyewear", "cool"],
+  "tags": ["shades", "summer", "eyewear", "cool", "glasses"],
   "shapes": [
     { "role": "body", "path": "M2.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z" },
     { "role": "body", "path": "M14.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z" },

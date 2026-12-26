@@ -2,6 +2,6 @@
   "id": "scanner",
   "title": "Flatbed scanner",
   "category": "devices",
-  "tags": ["digitize", "digitise", "scan document", "copy"],
+  "tags": ["digitize", "digitise", "scan document", "copy", "scan"],
   "shapes": [{ "part": "scanner" }]
 }

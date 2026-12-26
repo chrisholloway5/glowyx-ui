@@ -2,6 +2,6 @@
   "id": "basket",
   "title": "Basket",
   "category": "commerce",
-  "tags": ["shopping", "groceries", "supermarket", "hamper"],
+  "tags": ["shopping", "groceries", "supermarket", "hamper", "shopping basket"],
   "shapes": [{ "part": "basket" }]
 }

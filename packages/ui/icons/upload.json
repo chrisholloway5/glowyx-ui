@@ -2,6 +2,6 @@
   "id": "upload",
   "title": "Upload",
   "category": "interface",
-  "tags": ["import", "send", "attach", "publish", "arrow up"],
+  "tags": ["import", "send", "attach", "publish", "arrow up", "send file"],
   "shapes": [{ "part": "upload" }]
 }

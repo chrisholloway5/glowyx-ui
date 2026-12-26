@@ -2,7 +2,7 @@
   "id": "headphones",
   "title": "Headphones",
   "category": "media",
-  "tags": ["listen", "audio", "music", "sound"],
+  "tags": ["listen", "audio", "music", "sound", "headset"],
   "shapes": [
     { "role": "line", "path": "M2.25 15v-1.5a9.75 9.75 0 0 1 19.5 0V15", "only": "lines" },
     { "role": "line", "path": "M2.75 14.25v-.75a9.25 9.25 0 0 1 18.5 0v.75", "only": "solid" },

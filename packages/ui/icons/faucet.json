@@ -2,7 +2,7 @@
   "id": "faucet",
   "title": "Faucet",
   "category": "home",
-  "tags": ["tap", "water", "sink", "plumbing", "bathroom"],
+  "tags": ["tap", "water", "sink", "plumbing", "bathroom", "water tap"],
   "shapes": [
     {
       "role": "body",

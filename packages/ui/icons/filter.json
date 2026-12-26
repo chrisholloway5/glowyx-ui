@@ -2,6 +2,6 @@
   "id": "filter",
   "title": "Filter",
   "category": "interface",
-  "tags": ["funnel", "refine", "narrow", "facets", "sort"],
+  "tags": ["funnel", "refine", "narrow", "facets", "sort", "filters"],
   "shapes": [{ "part": "filter" }]
 }

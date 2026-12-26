@@ -2,6 +2,6 @@
   "id": "tv",
   "title": "Television",
   "category": "media",
-  "tags": ["television", "channel", "broadcast", "watch", "series"],
+  "tags": ["television", "channel", "broadcast", "watch", "series", "tv set"],
   "shapes": [{ "part": "tv" }]
 }

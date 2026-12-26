@@ -2,6 +2,6 @@
   "id": "hexagon",
   "title": "Hexagon",
   "category": "design",
-  "tags": ["shape", "geometry", "six sides", "honeycomb"],
+  "tags": ["shape", "geometry", "six sides", "honeycomb", "block"],
   "shapes": [{ "part": "hexagon" }]
 }

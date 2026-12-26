@@ -2,6 +2,14 @@
   "id": "building",
   "title": "Building",
   "category": "buildings",
-  "tags": ["office", "company", "organization", "organisation", "headquarters"],
+  "tags": [
+    "office",
+    "company",
+    "organization",
+    "organisation",
+    "headquarters",
+    "apartment",
+    "skyscraper"
+  ],
   "shapes": [{ "part": "building" }]
 }

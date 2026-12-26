@@ -2,6 +2,6 @@
   "id": "gamepad",
   "title": "Gamepad",
   "category": "games",
-  "tags": ["controller", "video game", "console", "play", "gaming"],
+  "tags": ["controller", "video game", "console", "play", "gaming", "game controller", "games"],
   "shapes": [{ "part": "gamepad" }]
 }

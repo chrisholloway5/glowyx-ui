@@ -2,6 +2,6 @@
   "id": "window-frame",
   "title": "Window frame",
   "category": "buildings",
-  "tags": ["glass", "house window", "glazing", "panes"],
+  "tags": ["glass", "house window", "glazing", "panes", "window"],
   "shapes": [{ "part": "window-frame" }]
 }

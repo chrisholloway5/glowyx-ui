@@ -2,6 +2,6 @@
   "id": "lungs",
   "title": "Lungs",
   "category": "health",
-  "tags": ["breathing", "respiratory", "chest", "oxygen"],
+  "tags": ["breathing", "respiratory", "chest", "oxygen", "respiration"],
   "shapes": [{ "part": "lungs" }]
 }

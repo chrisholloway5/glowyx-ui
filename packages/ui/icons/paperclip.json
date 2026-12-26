@@ -2,6 +2,6 @@
   "id": "paperclip",
   "title": "Paperclip",
   "category": "files",
-  "tags": ["attachment", "attach", "clip", "add file"],
+  "tags": ["attachment", "attach", "clip", "add file", "attached file"],
   "shapes": [{ "part": "paperclip" }]
 }

@@ -2,6 +2,6 @@
   "id": "power-socket",
   "title": "Power socket",
   "category": "home",
-  "tags": ["outlet", "plug", "electricity", "mains"],
+  "tags": ["outlet", "plug", "electricity", "mains", "wall socket"],
   "shapes": [{ "part": "power-socket" }]
 }

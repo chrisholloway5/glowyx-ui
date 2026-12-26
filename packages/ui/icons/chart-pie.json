@@ -2,6 +2,6 @@
   "id": "chart-pie",
   "title": "Pie chart",
   "category": "charts",
-  "tags": ["share", "proportion", "percentage", "segments"],
+  "tags": ["share", "proportion", "percentage", "segments", "share of total"],
   "shapes": [{ "part": "chart-pie" }]
 }

@@ -2,7 +2,7 @@
   "id": "glasses",
   "title": "Glasses",
   "category": "health",
-  "tags": ["spectacles", "reading", "vision", "optician", "eyewear"],
+  "tags": ["spectacles", "reading", "vision", "optician", "eyewear", "reading glasses"],
   "shapes": [
     { "role": "body", "circle": [6, 14.25, 3.75] },
     { "role": "hole", "circle": [6, 14.25, 2], "only": "solid" },

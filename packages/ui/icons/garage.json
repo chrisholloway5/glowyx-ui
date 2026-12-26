@@ -2,7 +2,7 @@
   "id": "garage",
   "title": "Garage",
   "category": "buildings",
-  "tags": ["car", "parking", "storage", "workshop"],
+  "tags": ["car", "parking", "storage", "workshop", "carport"],
   "shapes": [
     {
       "role": "body",

@@ -2,6 +2,6 @@
   "id": "flame",
   "title": "Flame",
   "category": "nature",
-  "tags": ["fire", "hot", "trending", "streak", "burn"],
+  "tags": ["fire", "hot", "trending", "streak", "burn", "gas"],
   "shapes": [{ "part": "flame" }]
 }

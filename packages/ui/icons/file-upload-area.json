@@ -2,7 +2,7 @@
   "id": "file-upload-area",
   "title": "File upload area",
   "category": "interface",
-  "tags": ["drop files", "drag and drop", "attach", "form"],
+  "tags": ["drop files", "drag and drop", "attach", "form", "drop zone"],
   "shapes": [
     {
       "role": "line",

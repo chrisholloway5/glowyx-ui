@@ -2,6 +2,6 @@
   "id": "download",
   "title": "Download",
   "category": "interface",
-  "tags": ["save", "get", "export", "install", "arrow down"],
+  "tags": ["save", "get", "export", "install", "arrow down", "save file"],
   "shapes": [{ "part": "download" }]
 }

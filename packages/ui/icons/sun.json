@@ -2,6 +2,6 @@
   "id": "sun",
   "title": "Sun",
   "category": "weather",
-  "tags": ["sunny", "light mode", "bright", "day", "weather"],
+  "tags": ["sunny", "light mode", "bright", "day", "weather", "daylight"],
   "shapes": [{ "part": "sun" }]
 }

@@ -2,7 +2,7 @@
   "id": "energy-meter",
   "title": "Energy meter",
   "category": "home",
-  "tags": ["consumption", "usage", "electricity bill", "utility"],
+  "tags": ["consumption", "usage", "electricity bill", "utility", "electricity meter"],
   "shapes": [
     {
       "role": "body",

@@ -2,15 +2,6 @@
   "id": "users",
   "title": "Users",
   "category": "people",
-  "tags": ["people", "team", "group", "members", "friends"],
-  "shapes": [
-    {
-      "part": "user-beside",
-      "move": [6, 0]
-    },
-    {
-      "part": "user-beside",
-      "clear": 1.5
-    }
-  ]
+  "tags": ["people", "team", "group", "members", "friends", "participants", "contacts"],
+  "shapes": [{ "part": "user-beside", "move": [6, 0] }, { "part": "user-beside", "clear": 1.5 }]
 }

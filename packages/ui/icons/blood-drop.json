@@ -2,6 +2,6 @@
   "id": "blood-drop",
   "title": "Blood drop",
   "category": "health",
-  "tags": ["blood type", "donation", "blood test", "glucose"],
+  "tags": ["blood type", "donation", "blood test", "glucose", "blood"],
   "shapes": [{ "part": "blood-drop" }]
 }
