@@ -2660,6 +2660,18 @@
       ]
     },
     {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "Scroll Progress",
+      "description": "A thin line or ring that shows how far one has read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shortcuts-help",
       "type": "registry:ui",
       "title": "Shortcuts Help",
@@ -7766,6 +7778,18 @@
       ]
     },
     {
+      "name": "footnotes",
+      "type": "registry:ui",
+      "title": "Footnotes",
+      "description": "Numbered notes in a text, readable in place and listed at the end.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/footnotes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-frank-ruhl-libre",
       "type": "registry:font",
       "title": "Frank Ruhl Libre",
@@ -7933,6 +7957,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heading-anchor",
+      "type": "registry:ui",
+      "title": "Heading Anchor",
+      "description": "A heading with an address of its own and a button that copies the link to it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading-anchor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9206,6 +9242,18 @@
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
       }
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Styles a whole text from Markdown or a CMS, and leaves components inside it alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prose.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "font-pairing-public",
@@ -13150,6 +13198,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/hand-focus-on.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "heading-id",
+      "type": "registry:lib",
+      "title": "Heading Id",
+      "description": "Makes the id of a heading out of its words, in any language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/heading-id.ts",
           "type": "registry:lib"
         }
       ]

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type ReactNode, useState } from "react";
+import { createRef, type ReactNode, Suspense, useState } from "react";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -117,6 +118,7 @@ it("links lead to something", () => {
 });
 
 it("counts anew when a note is put in between, and when one goes", () => {
+  const warn = vi.spyOn(console, "warn");
   render(<Growing />);
   const texts = () =>
     items().map((item) => item.querySelector("[data-slot=footnote-text]")?.textContent?.trim());
@@ -125,6 +127,8 @@ it("counts anew when a note is put in between, and when one goes", () => {
   expect(marks()).toEqual(["1", "2", "3"]);
   expect(texts()).toEqual(["First.", "In between.", "Second."]);
   expect(mark("Note 3").closest("p")).toHaveTextContent("Two");
+  // It has been written, though it was counted only after its first render.
+  expect(warn).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Next" }));
   expect(texts()).toEqual(["First.", "Second."]);
 });
@@ -331,6 +335,30 @@ describe("the list", () => {
     expect(html).toMatch(
       /href="#lamp-far"[^>]*role="doc-noteref"|role="doc-noteref"[^>]*href="#lamp-far"/,
     );
+  });
+
+  it("is taken over from a server without a word, in a part that wakes up later too", async () => {
+    const text = (
+      <Suspense>
+        <Lamp />
+      </Suspense>
+    );
+    const box = document.createElement("div");
+    document.body.append(box);
+    box.innerHTML = renderToString(text);
+    const before = box.innerHTML;
+    const wrong = vi.fn();
+    const error = vi.spyOn(console, "error");
+    let root: Root | undefined;
+    await act(async () => {
+      root = hydrateRoot(box, text, { onRecoverableError: wrong });
+    });
+    await waitFor(() => expect(list()).toBeInTheDocument());
+    expect(box.innerHTML).toBe(before);
+    expect(wrong).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+    act(() => root?.unmount());
+    box.remove();
   });
 
   it("isn't there without notes", () => {

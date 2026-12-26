@@ -114,6 +114,11 @@ export default {
       title: "Several texts on a page",
       text: "Put each into a Footnotes of its own. Each counts from one and has its own list.",
     },
+    {
+      id: "suspense",
+      title: "With Suspense on a server",
+      text: "Put `Suspense` around a whole Footnotes, not around a part of its text that has notes. React wakes such a part up after the rest, so the list would have fewer notes than in the server's HTML, and React would draw the page anew.",
+    },
   ],
   props: [
     { component: "Footnotes", rows: root },

@@ -535,6 +535,7 @@ import fontVictorMonoItem from "../content/items/font-victor-mono.ts";
 import fontWorkSansItem from "../content/items/font-work-sans.ts";
 import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
+import footnotesItem from "../content/items/footnotes.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
 import formItem from "../content/items/form.ts";
 import formChangesItem from "../content/items/form-changes.ts";
@@ -561,6 +562,8 @@ import gridLoaderItem from "../content/items/grid-loader.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
 import handFocusOnItem from "../content/items/hand-focus-on.ts";
 import headingItem from "../content/items/heading.ts";
+import headingAnchorItem from "../content/items/heading-anchor.ts";
+import headingIdItem from "../content/items/heading-id.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import helpPanelItem from "../content/items/help-panel.ts";
@@ -820,6 +823,7 @@ import promptQueueItem from "../content/items/prompt-queue.ts";
 import promptSuggestionsItem from "../content/items/prompt-suggestions.ts";
 import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
+import proseItem from "../content/items/prose.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pullToRefreshItem from "../content/items/pull-to-refresh.ts";
 import pulseLoaderItem from "../content/items/pulse-loader.ts";
@@ -902,6 +906,7 @@ import screenPartsItem from "../content/items/screen-parts.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
+import scrollProgressItem from "../content/items/scroll-progress.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollRowItem from "../content/items/scroll-row.ts";
 import scrollSceneItem from "../content/items/scroll-scene.ts";
@@ -1509,6 +1514,7 @@ export const items = listOf(
   previousNextItem,
   pullToRefreshItem,
   routeAnnouncerItem,
+  scrollProgressItem,
   shortcutsHelpItem,
   sidebarItem,
   siteFooterItem,
@@ -1915,6 +1921,7 @@ export const items = listOf(
   fontFigtreeItem,
   fontFiraCodeItem,
   fitTextItem,
+  footnotesItem,
   fontFrankRuhlLibreItem,
   fontFrauncesItem,
   fontFredokaItem,
@@ -1926,6 +1933,7 @@ export const items = listOf(
   fontGreatVibesItem,
   fontHankenGroteskItem,
   headingItem,
+  headingAnchorItem,
   fontHeeboItem,
   fontIbmPlexMonoItem,
   fontIbmPlexSansItem,
@@ -2007,6 +2015,7 @@ export const items = listOf(
   fontPlusJakartaSansItem,
   fontPoppinsItem,
   fontPairingPosterItem,
+  proseItem,
   fontPairingPublicItem,
   fontPublicSansItem,
   pullQuoteItem,
@@ -2326,6 +2335,7 @@ export const items = listOf(
   gradientCssItem,
   graphDataItem,
   handFocusOnItem,
+  headingIdItem,
   heatmapValuesItem,
   heroPartsItem,
   hierarchyDataItem,

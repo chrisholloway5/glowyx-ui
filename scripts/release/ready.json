@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 589,
+    "components": 593,
     "templates": 0,
     "icons": 1245,
     "fonts": 130,
-    "variables": 655,
+    "variables": 658,
     "hooks": 104,
     "themes": 1
   }

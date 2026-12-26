@@ -132,16 +132,24 @@ function notesIn({ items }: OrderLookup<Use>, { given, marks }: Shared): Map<str
   return notes;
 }
 
-/** Every reference asks for them, and the answer is the same for all until something changes. */
-const answers = new WeakMap<OrderLookup<Use>, { shared: Shared; notes: Map<string, Note> }>();
+interface Answer {
+  shared: Shared;
+  notes: Map<string, Note>;
+  /** Whether a place has been counted yet. One that comes later is so right after its first render. */
+  hasCounted: (use: string) => boolean;
+}
 
-function useNotes(shared: Shared): Map<string, Note> {
+/** Every reference asks for them, and the answer is the same for all until something changes. */
+const answers = new WeakMap<OrderLookup<Use>, Answer>();
+
+function useNotes(shared: Shared): Answer {
   const lookup = useOrderLookup<Use>(KIND);
   const known = answers.get(lookup);
-  if (known?.shared === shared) return known.notes;
+  if (known?.shared === shared) return known;
   const notes = notesIn(lookup, shared);
-  answers.set(lookup, { shared, notes });
-  return notes;
+  const answer = { shared, notes, hasCounted: (use: string) => lookup.get(use) !== undefined };
+  answers.set(lookup, answer);
+  return answer;
 }
 
 function useShared(part: string): Shared {
@@ -336,7 +344,8 @@ export const FootnoteRef = forwardRef<HTMLElement, FootnoteRefProps>(function Fo
   const link = useRef<HTMLElement>(null);
   const setLink = useMergedRefs(ref, link);
   const { ref: place, id: use } = useDocumentOrder<Use>({ kind: KIND, data: { note, content } });
-  const known = useNotes(shared).get(note);
+  const { notes, hasCounted } = useNotes(shared);
+  const known = notes.get(note);
   const jump = useJump();
   const [isOpen, setIsOpen] = useState(false);
   const [wasOpen, setWasOpen] = useState(false);
@@ -344,7 +353,7 @@ export const FootnoteRef = forwardRef<HTMLElement, FootnoteRefProps>(function Fo
   const target = noteId(shared, note);
   const count = known ? known.uses.indexOf(use) + 1 : 0;
 
-  const isMissing = !known;
+  const isMissing = !known && hasCounted(use);
   useEffect(() => {
     if (isMissing && isDevelopment()) {
       console.warn(
@@ -410,7 +419,7 @@ export const FootnoteRef = forwardRef<HTMLElement, FootnoteRefProps>(function Fo
       >
         {/* A word joiner: no line ends between it and the word before. */}
         {"\u2060"}
-        {known ? anchor : isDevelopment() ? "?" : null}
+        {known ? anchor : isMissing && isDevelopment() ? "?" : null}
       </sup>
       {known && wasOpen && (
         <Preview
@@ -466,7 +475,7 @@ export const FootnoteList = forwardRef<HTMLElement, FootnoteListProps>(function 
   const shared = useShared("FootnoteList");
   const titleId = useId();
   const jump = useJump();
-  const notes = [...useNotes(shared).values()];
+  const notes = [...useNotes(shared).notes.values()];
   const hasTitle = title !== null && title !== "";
 
   const list = usePart(

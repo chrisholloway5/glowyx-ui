@@ -1096,6 +1096,10 @@
       "types": "./dist/lib/font-list.d.ts",
       "default": "./dist/lib/font-list.js"
     },
+    "./footnotes": {
+      "types": "./dist/components/ui/footnotes.d.ts",
+      "default": "./dist/components/ui/footnotes.js"
+    },
     "./force-layout": {
       "types": "./dist/lib/force-layout.d.ts",
       "default": "./dist/lib/force-layout.js"
@@ -1167,6 +1171,14 @@
     "./heading": {
       "types": "./dist/components/ui/heading.d.ts",
       "default": "./dist/components/ui/heading.js"
+    },
+    "./heading-anchor": {
+      "types": "./dist/components/ui/heading-anchor.d.ts",
+      "default": "./dist/components/ui/heading-anchor.js"
+    },
+    "./heading-id": {
+      "types": "./dist/lib/heading-id.d.ts",
+      "default": "./dist/lib/heading-id.js"
     },
     "./heatmap": {
       "types": "./dist/components/charts/heatmap.d.ts",
@@ -1904,6 +1916,10 @@
       "types": "./dist/lib/prompt-template-parts.d.ts",
       "default": "./dist/lib/prompt-template-parts.js"
     },
+    "./prose": {
+      "types": "./dist/components/ui/prose.d.ts",
+      "default": "./dist/components/ui/prose.js"
+    },
     "./pull-quote": {
       "types": "./dist/components/ui/pull-quote.d.ts",
       "default": "./dist/components/ui/pull-quote.js"
@@ -2167,6 +2183,10 @@
     "./scroll-fade": {
       "types": "./dist/components/ui/scroll-fade.d.ts",
       "default": "./dist/components/ui/scroll-fade.js"
+    },
+    "./scroll-progress": {
+      "types": "./dist/components/ui/scroll-progress.d.ts",
+      "default": "./dist/components/ui/scroll-progress.js"
     },
     "./scroll-range": {
       "types": "./dist/lib/scroll-range.d.ts",

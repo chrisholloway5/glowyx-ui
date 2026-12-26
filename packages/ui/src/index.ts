@@ -3006,6 +3006,17 @@ export {
   type FloatingLabelOwnProps,
   type FloatingLabelProps,
 } from "./components/ui/floating-label.js";
+export {
+  type FootnoteItem,
+  FootnoteList,
+  type FootnoteListOwnProps,
+  type FootnoteListProps,
+  FootnoteRef,
+  type FootnoteRefOwnProps,
+  type FootnoteRefProps,
+  Footnotes,
+  type FootnotesProps,
+} from "./components/ui/footnotes.js";
 export { Form, type FormProps } from "./components/ui/form.js";
 export {
   FieldMark,
@@ -3086,6 +3097,11 @@ export {
   type GridLoaderProps,
 } from "./components/ui/grid-loader.js";
 export { Heading, type HeadingOwnProps, type HeadingProps } from "./components/ui/heading.js";
+export {
+  AnchorHeading,
+  type AnchorHeadingOwnProps,
+  type AnchorHeadingProps,
+} from "./components/ui/heading-anchor.js";
 export {
   HelpLink,
   type HelpLinkOwnProps,
@@ -4700,6 +4716,13 @@ export {
   type PromptTemplateTextProps,
 } from "./components/ui/prompt-template.js";
 export {
+  Prose,
+  type ProseOwnProps,
+  type ProseProps,
+  ProseSkip,
+  type ProseSkipProps,
+} from "./components/ui/prose.js";
+export {
   PullQuote,
   type PullQuoteOwnProps,
   type PullQuoteProps,
@@ -5176,6 +5199,11 @@ export {
   type ScrollFadeOwnProps,
   type ScrollFadeProps,
 } from "./components/ui/scroll-fade.js";
+export {
+  ScrollProgress,
+  type ScrollProgressOwnProps,
+  type ScrollProgressProps,
+} from "./components/ui/scroll-progress.js";
 export {
   ScrollRow,
   ScrollRowItem,
@@ -7481,6 +7509,7 @@ export {
   projection,
 } from "./lib/geo-projection.js";
 export type { GraphLink, GraphNode } from "./lib/graph-data.js";
+export { headingId } from "./lib/heading-id.js";
 export {
   fromRows,
   type HierarchyKeys,

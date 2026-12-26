@@ -655,6 +655,9 @@ export const tokenNames = [
   "--glowyx-sticky-cards-rim",
   "--glowyx-conversation-width",
   "--glowyx-tool-call-height",
+  "--glowyx-prose-size",
+  "--glowyx-prose-line",
+  "--glowyx-prose-flow",
   "--glowyx-sidenote-width",
   "--glowyx-sidenote-gap",
 ] as const;

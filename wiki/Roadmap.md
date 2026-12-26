@@ -25,11 +25,11 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 589 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 593 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | 1,245 | 1,245 | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | 636 | 655 | 2,000 or more | 0.6.0 |
+| **CSS variables**: settings for colours, sizes and corners | 636 | 658 | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | one | 0.3.0 |
 | **Themes**: ready-made looks | 1 | 1 | 60 or more | 0.6.0 |
 | **Hooks**: small helpers for developers | 102 | 104 | 200 or more | no version yet |
@@ -161,18 +161,18 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 172 more React components, 19 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 176 more React components, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 571 | 155 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,110 | 6,926 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 575 | 159 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,203 | 7,019 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 655 | 19 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 658 | 22 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 571 by group</summary>
+<summary>The 575 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -180,7 +180,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 37 | 16 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 48 | 15 | Quote Parts, Person Parts, Barcode, Diff Viewer, Activity Feed, Article Parts |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 30 | 6 | Carousel, Photo Grid, Logo, Image Cover, File Preview, Audio Recorder |
-| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 37 | 9 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 38 | 10 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 20 | 3 | Backdrop, Bento Grid, Section Parts |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 23 | 4 | Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 42 | 13 | Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice, Status Button |
@@ -191,7 +191,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 48 | 16 | Cart, Voucher, Product Grid, Product Filters, Size Guide, Review Form |
-| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 16 | 5 | Blockquote, Text, Heading, Icon Text, Inline Code |
+| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 19 | 8 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
 </details>
 
