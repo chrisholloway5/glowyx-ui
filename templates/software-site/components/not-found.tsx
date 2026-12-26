@@ -7,6 +7,6 @@ import dynamic from "next/dynamic";
  * only get to know where it is, and it loads when somebody needs it.
  */
 export const NotFound = dynamic(async () => {
-  const { NotFoundPage } = await import("./not-found-page/not-found-page");
+  const { NotFoundPage } = await import("@/components/not-found-page/not-found-page");
   return NotFoundPage;
 });

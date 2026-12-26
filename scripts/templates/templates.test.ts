@@ -307,7 +307,9 @@ describe("the templates of this repository", () => {
       .map((path) => readFileSync(join(repo, path), "utf8"))
       .join("\n");
     for (const section of sectionsOf({ pages })) {
-      expect(code).toContain(`from "@/components/${section}/${section}"`);
+      // `import("…")` is for one that loads only when somebody needs it.
+      const file = `"@/components/${section}/${section}"`;
+      expect(code.includes(`from ${file}`) || code.includes(`import(${file})`), section).toBe(true);
     }
   });
 });
