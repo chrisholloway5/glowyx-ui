@@ -75,7 +75,10 @@ export interface DashboardStartProps
   extends Omit<ComponentPropsWithoutRef<"div">, "title" | "children"> {
   /** What waits for the person who is signed in. A row left out is one that isn't sent to the browser. */
   waiting?: readonly Waiting[];
-  /** Does the next step of a row. If the promise that it returns fails, the row says so and stays open. */
+  /**
+   * Does the next step of a row. If the promise that it returns fails, or comes back with `{ ok: false }`,
+   * the row stays open and says so, in the words of a `message` if there is one. So does `onUndo`.
+   */
   onDone?: (id: string) => unknown;
   /** Takes it back. Without it there is no Undo. */
   onUndo?: (id: string) => unknown;
@@ -87,7 +90,7 @@ export interface DashboardStartProps
   recent?: readonly Recent[];
   firstSteps?: readonly { label: string; text: string; href: string }[];
   places?: readonly Place[];
-  /** The ids of the pinned places at first. */
+  /** The ids of the pinned places, until somebody changes them on the page. */
   pins?: readonly string[];
   /** Called with all of them when somebody pins, takes away or moves one. Keep them for the next visit. */
   onPinsChange?: (ids: string[]) => void;
@@ -169,6 +172,7 @@ export function DashboardStart({
   const isKnown = stateOf("waiting") === "ready" && stateOf("day") === "ready" && plan !== null;
 
   const shortcuts = useRef<HTMLSpanElement>(null);
+  const recentHeading = useRef<HTMLHeadingElement>(null);
   const recentId = useId();
   const [closed, setClosed] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
@@ -313,7 +317,12 @@ export function DashboardStart({
         </DashboardCard>
 
         <div className="min-w-0">
-          <Heading id={recentId} className="mb-3 font-semibold text-lg leading-7">
+          <Heading
+            ref={recentHeading}
+            id={recentId}
+            tabIndex={-1}
+            className="mb-3 rounded-sm font-semibold text-lg leading-7 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+          >
             {recent.length === 0 && stateOf("recent") === "ready" ? labels.begin : labels.recent}
           </Heading>
           <LoadState
@@ -396,7 +405,7 @@ export function DashboardStart({
                 onClick={() => {
                   setClosed(notice.id);
                   onNoticeClose?.(notice.id);
-                  shortcuts.current?.focus();
+                  (shortcuts.current ?? recentHeading.current)?.focus();
                 }}
               >
                 <XIcon />

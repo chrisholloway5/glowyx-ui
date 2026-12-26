@@ -1,5 +1,5 @@
 import { toWallTime } from "glowyx-ui";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Event, Recent, Waiting } from "./dashboard-start-data";
 
 /** By the day it is due, then what has waited longest. What is due on no day comes last. */
@@ -44,68 +44,107 @@ export function planOf(events: readonly Event[], now: number, zone: string): Pla
         return { event, from: null, to: null, phase: "running", day: start, last: end ?? start };
       }
       const [from, to] = [toWallTime(start, zone), end ? toWallTime(end, zone) : null];
+      // What ends at midnight ends with its own day, not on the next.
+      const lastMoment = end ? Math.max(Date.parse(start), Date.parse(end) - 1) : start;
       const phase =
         now >= Date.parse(end ?? start) ? "over" : now >= Date.parse(start) ? "running" : "ahead";
-      return { event, from, to, phase, day: from.slice(0, 10), last: (to ?? from).slice(0, 10) };
+      return {
+        event,
+        from,
+        to,
+        phase,
+        day: from.slice(0, 10),
+        last: toWallTime(lastMoment, zone).slice(0, 10),
+      };
     })
     .filter(({ day, last }) => day <= today && today <= last)
     .sort((a, b) => (a.from ?? "").localeCompare(b.from ?? ""))
     .map(({ event, from, to, phase }) => ({ event, from, to, phase }));
 }
 
+type Phase = "open" | "busy" | "done" | "undoing";
+
 export interface WaitingRow {
   item: Waiting;
-  phase: "open" | "busy" | "done" | "undoing";
+  phase: Phase;
   problem?: string | undefined;
 }
 
-type Deed = Omit<WaitingRow, "problem">;
+/** What became of a press: `problem` is why it didn't work, and `null` where there is nothing to say of it. */
+export type Outcome = { isDone: true } | { isDone: false; problem: string | null };
+
+/**
+ * Does it, and hears the answer. A server says no by a promise that is rejected, or as to the forms of this
+ * library, with `{ ok: false }`: to take that for a yes would be a lie.
+ */
+async function outcomeOf(work: () => unknown, problem: string): Promise<Outcome> {
+  try {
+    const answer = (await work()) as
+      | { ok?: unknown; message?: unknown; canceled?: unknown }
+      | null
+      | undefined;
+    if (answer?.ok !== false) return { isDone: true };
+    // Called off by the person, such as at the question who is there.
+    if (answer.canceled) return { isDone: false, problem: null };
+    return { isDone: false, problem: String(answer.message || problem) };
+  } catch {
+    return { isDone: false, problem };
+  }
+}
+
+const noneReopened = { list: "", ids: [] };
 
 /**
  * The rows, with those that were done here. They keep their place until the page is opened again, also when a
  * newer list leaves them out, so that nothing slips under the pointer.
  */
 export function useWaiting(items: readonly Waiting[]) {
-  const [deeds, setDeeds] = useState<Readonly<Record<string, Deed>>>({});
-  const [problems, setProblems] = useState<Readonly<Record<string, string | undefined>>>({});
+  const [deeds, setDeeds] = useState<Readonly<Record<string, WaitingRow>>>({});
+  /** Rows opened again that the list lacks. Until there is another list they stay. */
+  const [reopened, setReopened] = useState<{ list: string; ids: readonly string[] }>(noneReopened);
   // The state is a render late for a second press.
   const busy = useRef(new Set<string>());
 
-  const kept = Object.values(deeds)
-    .filter(({ item, phase }) => phase !== "open" && !items.some(({ id }) => id === item.id))
-    .map(({ item }) => item);
-  const rows = inOrder([...items, ...kept]).map(
-    (item): WaitingRow => ({
-      item,
-      phase: deeds[item.id]?.phase ?? "open",
-      problem: problems[item.id],
-    }),
-  );
+  const listed = items.map(({ id, since }) => `${id} ${since}`).join("\n");
+  const latest = useRef(listed);
+  useEffect(() => {
+    latest.current = listed;
+  });
+  if (reopened.ids.length > 0 && reopened.list !== listed) setReopened(noneReopened);
 
-  /** Tells whether it worked, or `null` when it is on its way already. */
+  const kept = Object.values(deeds)
+    .filter(
+      ({ item, phase }) =>
+        (phase !== "open" || reopened.ids.includes(item.id)) &&
+        !items.some(({ id }) => id === item.id),
+    )
+    .map(({ item }) => item);
+  const rows = inOrder([...items, ...kept]).map((item): WaitingRow => {
+    const deed = deeds[item.id];
+    // The same thing that waits again later is a new one.
+    return deed?.item.since === item.since ? { ...deed, item } : { item, phase: "open" };
+  });
+
+  /** Tells what became of it. While it is on its way already there is nothing to say. */
   async function run(
     item: Waiting,
-    [during, after, before]: readonly [Deed["phase"], Deed["phase"], Deed["phase"]],
+    [during, after, before]: readonly [Phase, Phase, Phase],
     work: () => unknown,
     problem: string,
-  ): Promise<boolean | null> {
+  ): Promise<Outcome> {
     const { id } = item;
-    if (busy.current.has(id)) return null;
+    if (busy.current.has(id)) return { isDone: false, problem: null };
     busy.current.add(id);
-    const set = (phase: Deed["phase"]) => setDeeds((last) => ({ ...last, [id]: { item, phase } }));
-    setProblems((last) => ({ ...last, [id]: undefined }));
+    const set = (phase: Phase, why?: string | null) =>
+      setDeeds((last) => ({ ...last, [id]: { item, phase, problem: why ?? undefined } }));
     set(during);
-    try {
-      await work();
+    const outcome = await outcomeOf(work, problem);
+    busy.current.delete(id);
+    if (outcome.isDone) {
       set(after);
-      return true;
-    } catch {
-      set(before);
-      setProblems((last) => ({ ...last, [id]: problem }));
-      return false;
-    } finally {
-      busy.current.delete(id);
-    }
+      if (after === "open") setReopened(({ ids }) => ({ list: latest.current, ids: [...ids, id] }));
+    } else set(before, outcome.problem);
+    return outcome;
   }
 
   return {

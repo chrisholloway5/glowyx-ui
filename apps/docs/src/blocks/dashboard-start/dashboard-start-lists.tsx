@@ -14,7 +14,7 @@ import {
   useAnnounce,
 } from "glowyx-ui";
 import { CheckIcon } from "lucide-react";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { labels as ourLabels, Waiting } from "./dashboard-start-data";
 import type { Planned, useWaiting, WaitingRow } from "./dashboard-start-rows";
 
@@ -59,27 +59,45 @@ export function WaitingList({
   const shown = showsAll ? rows : rows.slice(0, limit);
   const hidden = rows.length - shown.length;
 
-  const rowAt = (at: number) => root.current?.children[at] as HTMLElement | undefined;
+  /** By the time an answer comes the rows are others. */
+  const latest = useRef({ rows, shown });
+  useEffect(() => {
+    latest.current = { rows, shown };
+  });
 
-  async function done(row: WaitingRow, at: number) {
-    const isDone = await finish(row.item, () => onDone(row.item.id), labels.notDone);
-    if (isDone === null) return;
-    if (!isDone) return announce(labels.notDone);
-    const isOpen = (one: WaitingRow) => one.phase === "open" && one.item.id !== row.item.id;
-    announce(labels.left(rows.filter(isOpen).length));
+  const elementOf = (id: string | undefined) =>
+    Array.from(root.current?.children ?? []).find(
+      (one) => (one as HTMLElement).dataset.id === id,
+    ) as HTMLElement | undefined;
+  /** Whoever has gone on to something else meanwhile stays there. */
+  const hasGoneOn = (id: string) => {
     const { activeElement } = document;
-    // Whoever has gone on to something else meanwhile stays there.
-    if (activeElement !== document.body && !rowAt(at)?.contains(activeElement)) return;
-    const next = [...shown.keys()].find((one) => one > at && isOpen(shown[one] as WaitingRow));
+    return activeElement !== document.body && !elementOf(id)?.contains(activeElement);
+  };
+
+  async function done({ item: { id }, item }: WaitingRow) {
+    const outcome = await finish(item, () => onDone(id), labels.notDone);
+    if (!outcome.isDone) {
+      if (outcome.problem) announce(outcome.problem);
+      return;
+    }
+    const now = latest.current;
+    const others = now.rows.filter((one) => one.item.id !== id);
+    announce(
+      labels.left(others.filter(({ phase }) => phase === "open" || phase === "busy").length),
+    );
+    if (hasGoneOn(id)) return;
+    const at = now.shown.findIndex((one) => one.item.id === id);
+    const next = now.shown.find((one, place) => place > at && one.phase === "open");
     // The row and not its button: a second press of Enter would do the next thing unread.
-    rowAt(next ?? at)?.focus();
+    elementOf(next?.item.id ?? id)?.focus();
   }
 
-  async function undo(row: WaitingRow, at: number) {
-    const isBack = await reopen(row.item, () => onUndo?.(row.item.id), labels.notUndone);
-    if (isBack === null) return;
-    announce(isBack ? labels.back : labels.notUndone);
-    if (isBack) rowAt(at)?.focus();
+  async function undo({ item: { id }, item }: WaitingRow) {
+    const outcome = await reopen(item, () => onUndo?.(id), labels.notUndone);
+    const said = outcome.isDone ? labels.back : outcome.problem;
+    if (said) announce(said);
+    if (outcome.isDone && !hasGoneOn(id)) elementOf(id)?.focus();
   }
 
   const dueOf = (due: string) => {
@@ -106,13 +124,14 @@ export function WaitingList({
         aria-label={labels.waiting}
         className={list}
       >
-        {shown.map((row, at) => {
+        {shown.map((row) => {
           const { item, phase, problem } = row;
           const isDone = phase === "done" || phase === "undoing";
           const isLate = item.due !== undefined && today !== null && item.due < today;
           return (
             <li
               key={item.id}
+              data-id={item.id}
               tabIndex={-1}
               className={cn(
                 line,
@@ -149,8 +168,8 @@ export function WaitingList({
                 row={row}
                 labels={labels}
                 canAct={canAct}
-                onDone={() => done(row, at)}
-                onUndo={onUndo && (() => undo(row, at))}
+                onDone={() => done(row)}
+                onUndo={onUndo && (() => undo(row))}
               />
             </li>
           );
@@ -163,7 +182,8 @@ export function WaitingList({
           className="mt-1 -ms-2 self-start"
           onClick={() => {
             setShowsAll(true);
-            requestAnimationFrame(() => rowAt(limit)?.focus());
+            const first = rows[limit]?.item.id;
+            requestAnimationFrame(() => elementOf(first)?.focus());
           }}
         >
           {labels.moreWaiting(hidden)}

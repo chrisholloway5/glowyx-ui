@@ -120,11 +120,84 @@ describe("DashboardStart", () => {
     render(<DashboardStart waiting={[waiting("a")]} onDone={onDone} />);
     await press("Do it: a");
     const row = within(rows()[0] as HTMLElement);
-    expect(row.getByText("That didn't work, and nothing has changed.")).toBeTruthy();
+    expect(row.getByText(data.labels.notDone)).toBeTruthy();
     await press("Do it: a");
-    expect(row.queryByText("That didn't work, and nothing has changed.")).toBeNull();
+    expect(row.queryByText(data.labels.notDone)).toBeNull();
     // Nothing takes it back, so nothing offers that.
     expect(screen.queryByRole("button", { name: /Undo/ })).toBeNull();
+  });
+
+  it("takes a no that is returned for one, and says why", async () => {
+    const onDone = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, message: "Mira has taken the offer back." })
+      .mockResolvedValueOnce({ ok: false, canceled: true });
+    render(<DashboardStart waiting={[waiting("a")]} onDone={onDone} />);
+    await press("Do it: a");
+    expect(rows()[0]?.querySelector("s")).toBeNull();
+    expect(
+      within(rows()[0] as HTMLElement).getByText("Mira has taken the offer back."),
+    ).toBeTruthy();
+    expect(await said()).toBe("Mira has taken the offer back.");
+    await press("Do it: a");
+    expect(rows()[0]?.querySelector("s")).toBeNull();
+    expect(screen.queryByText(data.labels.notDone)).toBeNull();
+    expect(await said()).not.toBe(data.labels.notDone);
+  });
+
+  it("opens a row again though the newer list doesn't have it yet", async () => {
+    const page = (list: data.Waiting[]) => (
+      <DashboardStart waiting={list} onDone={() => {}} onUndo={() => {}} />
+    );
+    const { rerender } = render(page([waiting("a"), waiting("b")]));
+    await press("Do it: a");
+    rerender(page([waiting("b")]));
+    await press("Undo: Task a");
+    expect(screen.getByRole("button", { name: "Do it: a" })).toBeTruthy();
+    expect(screen.getByText("2 open")).toBeTruthy();
+    // Back in the list, and then done by somebody else.
+    rerender(page([waiting("a"), waiting("b")]));
+    rerender(page([waiting("b")]));
+    expect(screen.queryByRole("button", { name: "Do it: a" })).toBeNull();
+  });
+
+  it("takes the same thing that waits again for a new one", async () => {
+    const page = (since: string) => (
+      <DashboardStart waiting={[waiting("a", { since })]} onDone={() => {}} />
+    );
+    const { rerender } = render(page("2026-06-17T08:00:00Z"));
+    await press("Do it: a");
+    expect(screen.queryByRole("button", { name: "Do it: a" })).toBeNull();
+    rerender(page("2026-06-18T08:00:00Z"));
+    expect(screen.getByRole("button", { name: "Do it: a" })).toBeTruthy();
+    expect(rows()).toHaveLength(1);
+  });
+
+  it("goes to the right row and counts right when the list has changed meanwhile", async () => {
+    let done = () => {};
+    const onDone = () => new Promise<void>((resolve) => (done = resolve));
+    const page = (list: data.Waiting[]) => <DashboardStart waiting={list} onDone={onDone} />;
+    const { rerender } = render(page([waiting("b"), waiting("c")]));
+    screen.getByRole("button", { name: "Do it: b" }).focus();
+    await press("Do it: b");
+    rerender(page([waiting("a", { due: "2026-06-18" }), waiting("b"), waiting("c")]));
+    await act(async () => done());
+    expect(document.activeElement).toBe(rows()[2]);
+    expect(await said()).toBe("Done. 2 still open.");
+  });
+
+  it("leaves the focus with whoever has gone on while something is taken back", async () => {
+    let done = () => {};
+    const onUndo = () => new Promise<void>((resolve) => (done = resolve));
+    render(
+      <DashboardStart waiting={[waiting("a"), waiting("b")]} onDone={() => {}} onUndo={onUndo} />,
+    );
+    await press("Do it: a");
+    act(() => screen.getByRole("button", { name: "Undo: Task a" }).focus());
+    await press("Undo: Task a");
+    act(() => screen.getByRole("button", { name: "Do it: b" }).focus());
+    await act(async () => done());
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Do it: b" }));
   });
 
   it("does a step once, however often it is pressed", async () => {
@@ -188,6 +261,9 @@ describe("DashboardStart", () => {
       ["running", "running"],
       ["evening", "ahead"],
     ]);
+    // What ended as the day began was yesterday's.
+    const late = event("late", "2026-06-17T20:00:00Z", "2026-06-18T00:00:00Z");
+    expect(planOf([late], now, "UTC")).toEqual([]);
     // In Tokyo the evening of London is tomorrow.
     expect(planOf(events, now, "Asia/Tokyo").map(({ event: { id } }) => id)).not.toContain(
       "evening",
@@ -230,6 +306,24 @@ describe("DashboardStart", () => {
     expect(onPinsChange).toHaveBeenLastCalledWith(["customers", "stock"]);
     expect(screen.getByRole("link", { name: "Customers" })).toBeTruthy();
     expect(movedBy(["a", "b"], "a", -1)).toEqual(["a", "b"]);
+  });
+
+  it("takes in the pins that come later, until somebody changes them", async () => {
+    const page = (pins: string[]) => <DashboardStart pins={pins} />;
+    const { rerender } = render(page([]));
+    rerender(page(["prices"]));
+    expect(screen.getByRole("link", { name: "Price list" })).toBeTruthy();
+    await press("Change");
+    await press("Pin Customers");
+    await press("Finish");
+    rerender(page(["prices"]));
+    expect(screen.getByRole("link", { name: "Customers" })).toBeTruthy();
+  });
+
+  it("keeps the focus in the page when the notice is closed and nothing can be pinned", async () => {
+    render(<DashboardStart places={[]} />);
+    await press("Close");
+    expect(document.activeElement?.textContent).toBe("Go on where you were");
   });
 
   it("closes the notice, says which one, and puts the focus on the heading below it", async () => {

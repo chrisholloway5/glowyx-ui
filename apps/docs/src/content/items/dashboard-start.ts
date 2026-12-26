@@ -22,7 +22,7 @@ export default {
 }`,
     },
     {
-      text: "`onDone` does the step on your server and `onUndo` takes it back. If the promise that `onDone` returns fails, the row stays open and says so. A step that needs more than one press gets an `href` and leads there.",
+      text: "`onDone` does the step on your server and `onUndo` takes it back. If the promise that `onDone` returns fails, or comes back with `{ ok: false, message }`, the row stays open and says so. A step that needs more than one press gets an `href` and leads there.",
       code: `<DashboardStart
   waiting={waiting}
   onDone={(id) => post("/tasks/done", { id })}
@@ -41,7 +41,7 @@ export default {
       text: "Leave out on your server what this person may not see, in every list: what is handed in can be read in the page. Give something that was deleted `isGone`, or leave it out as well.",
     },
     {
-      text: "`day` may hold more than today. Only what is on the person's own today is shown, by `timeZone` or by the browser. Pass `null` where no calendar is linked, and `calendar` leads to where that is done.",
+      text: "`day` may hold more than today. Only what is on the person's own today is shown, by `timeZone` or by the browser. Pass `null` where no calendar is linked, and `calendar` leads to where that is done. The `end` of something that takes whole days is its last day: many calendars send the day after it.",
     },
     {
       text: "Pinned places and a closed notice last as long as the page does. Keep what `onPinsChange` and `onNoticeClose` hand you, and give it back as `pins` and `notice` at the next visit.",

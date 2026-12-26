@@ -34,7 +34,9 @@ export function Shortcuts({
   failed,
   ...card
 }: ShortcutsProps) {
-  const [ids, setIds] = useState(pins);
+  // Those that come later count too, until somebody changes them here.
+  const [own, setOwn] = useState<readonly string[] | null>(null);
+  const ids = own ?? pins;
   const [isChanging, setIsChanging] = useState(false);
   const { announce, region } = useAnnounce();
 
@@ -44,7 +46,7 @@ export function Shortcuts({
   const others = places.filter(({ id }) => !pinned.includes(id));
 
   const change = (next: string[]) => {
-    setIds(next);
+    setOwn(next);
     onPinsChange?.(next);
   };
   const move = (place: Place, by: -1 | 1) => {

@@ -37,6 +37,7 @@ export interface Event {
   title: string;
   /** An ISO text with its zone, or a day such as "2026-06-18" for something without an hour. */
   start: string;
+  /** The same. Of days it is the last one, which counts too: many calendars send the day after it. */
   end?: string;
   place?: string;
   href?: string;
@@ -321,7 +322,8 @@ export const labels = {
   left: (count: number) =>
     count === 0 ? "Done. Nobody waits for you now." : `Done. ${count} still open.`,
   back: "It is open again.",
-  notDone: "That didn't work, and nothing has changed.",
+  /** Without an answer nobody knows what has changed, so it claims nothing. */
+  notDone: "That didn't work. Try again.",
   notUndone: "It could not be taken back.",
 
   day: "Your day",
