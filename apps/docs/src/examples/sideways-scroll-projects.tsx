@@ -32,7 +32,7 @@ export default function SidewaysScrollProjects() {
         header={<h3 className="font-semibold text-3xl tracking-tight">What we have built</h3>}
       >
         {projects.map(({ scene, name, text }) => (
-          <SidewaysScrollItem key={name} className="w-80">
+          <SidewaysScrollItem key={name} className="w-80 max-w-[80cqi]">
             <div className="h-56 overflow-clip rounded-xl border border-border">
               <SamplePicture scene={scene} label="" className="size-full" />
             </div>

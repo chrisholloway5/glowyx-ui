@@ -1,3 +1,4 @@
+import { within } from "./effect-numbers.js";
 import { findScroller, pageOf, placeInView, type Stretch } from "./scroll-range.js";
 
 /** What a script reads off the page, in px. */
@@ -154,10 +155,22 @@ export interface SidewaysReading {
   offset: number;
 }
 
+export interface SidewaysWish {
+  /** Whether the page may move it at all. */
+  able: boolean;
+  minWidth: number;
+  pace: number;
+  /** The way it has now. */
+  way: SidewaysWay | null;
+}
+
+/** Room for a scrollbar, in px. */
+const SCROLLBAR = 24;
+
 /** Measures it all. */
 export function readSizes(
   { track, stage, frame, list }: SidewaysBoxes,
-  { able, minWidth, pace }: { able: boolean; minWidth: number; pace: number },
+  { able, minWidth, pace, way }: SidewaysWish,
 ): SidewaysReading | null {
   const seen = viewOf(track);
   if (!seen) return null;
@@ -176,9 +189,11 @@ export function readSizes(
     from,
     after: page.scrollHeight - from - box.size,
     over: length - room,
-    pace,
+    pace: within(pace, 0.1, 10, 1),
   };
-  const can = able && track.offsetWidth >= minWidth && canHold(track, scroller);
+  // The way may bring a scrollbar, which must not take the width for it away again.
+  const isWide = track.offsetWidth >= minWidth - (way ? SCROLLBAR : 0);
+  const can = able && isWide && canHold(track, scroller);
   return { sizes: { length, room, way: can ? sidewaysWay(place) : null }, spots, place, offset };
 }
 

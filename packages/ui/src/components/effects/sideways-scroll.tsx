@@ -98,9 +98,8 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   const mark = useRef<Mark>([0, 0]);
   /** What the last frame was drawn by. */
   const last = useRef<SidewaysFrame>({ offset: 0, way: null });
-  /** What a server drew stays as it is until nobody sees it change. */
-  const fresh = useRef(!useHydrated());
-  const first = useRef<{ offset: number; room: number } | null>(null);
+  /** What a server drew stays as it is until nobody sees it change. Until then, how it was at first. */
+  const fresh = useRef<{ offset: number; room: number } | boolean>(!useHydrated());
 
   /** How much of its way the row has gone, from 0 to 1. */
   const shareNow = (offset: number) => {
@@ -115,20 +114,15 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
       frame: frame.current,
       list: list.current,
     };
-    const read = readSizes(boxes as SidewaysBoxes, {
-      able,
-      // The way may bring a scrollbar, which must not take the width for it away again.
-      minWidth: minWidth - (way ? 24 : 0),
-      pace: within(pace, 0.1, 10, 1),
-    });
+    const read = readSizes(boxes as SidewaysBoxes, { able, minWidth, pace, way });
     if (!read) return;
     const { sizes: next, place, offset } = read;
     spots.current = read.spots;
-    first.current ??= { offset, room: next.room };
-    if (first.current.room !== next.room) fresh.current = false;
-    if (fresh.current && next.way) {
-      const scrolled = offset !== first.current.offset;
-      if (shareNow(offset) === 0 && canBegin(place, offset, scrolled)) fresh.current = false;
+    if (fresh.current === true) fresh.current = { offset, room: next.room };
+    const first = fresh.current;
+    if (first) {
+      const can = shareNow(offset) === 0 && canBegin(place, offset, offset !== first.offset);
+      if (first.room !== next.room || (next.way ? can : able)) fresh.current = false;
       else next.way = null;
     }
     if (JSON.stringify(next) !== JSON.stringify(sizes)) setSizes(next);
@@ -139,7 +133,7 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   const tell = useStableCallback(() => {
     const seen = track.current && viewOf(track.current);
     if (!seen || !list.current) return;
-    if (fresh.current) measure();
+    if (fresh.current && able) measure();
     const share = shareNow(seen.offset);
     moveRow(list.current, way && share * over);
     if (light.current) moveLight(light.current, share, part);
@@ -182,19 +176,19 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
 
   const [hash] = useHash();
   const gone = useRef("");
-  const follow = useStableCallback((again: boolean) => {
+  const follow = useStableCallback(() => {
     // The browser finds an item by itself in a row that people swipe.
     if (fresh.current) gone.current = hash;
-    if (!way || !hash || (gone.current === hash && !again)) return;
+    if (!way || gone.current === hash) return;
     gone.current = hash;
     const target = document.getElementById(hash);
     const top = target && placeOf(target, true);
-    if (typeof top === "number") viewOf(target as Element)?.page.scrollTo({ top });
+    if (top != null) viewOf(target as Element)?.page.scrollTo({ top });
   });
   // biome-ignore lint/correctness/useExhaustiveDependencies: these say when to look again
   useEffect(() => {
     // The browser goes to its own idea of the place first.
-    const frame = requestAnimationFrame(() => follow(false));
+    const frame = requestAnimationFrame(follow);
     return () => cancelAnimationFrame(frame);
   }, [follow, hash, way]);
 
@@ -203,8 +197,9 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
       const { body } = element.ownerDocument;
       // Nobody else tells of a link to the place where the address is already.
       const onClick = ({ target }: Event) => {
-        const link = (target as Element).closest?.("a");
-        if (link?.hash && link.hash === location.hash) requestAnimationFrame(() => follow(true));
+        if ((target as Element).closest?.("a")?.hash !== location.hash) return;
+        gone.current = "";
+        requestAnimationFrame(follow);
       };
       body.addEventListener("click", onClick);
       const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
@@ -225,14 +220,14 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     "data-glowyx-sideways-scroll": "",
     "data-moved": way ? "" : undefined,
     "aria-label": label,
-    className: cn("glowyx relative box-border block min-w-0", className),
+    className: cn("glowyx relative box-border min-w-0", className),
     children: (
-      <div ref={track} className="glowyx min-w-0 print:h-auto!" style={{ height: way?.height }}>
+      <div ref={track} className="glowyx print:h-auto!" style={{ height: way?.height }}>
         <div
           ref={stage}
           data-sideways-scroll-stage=""
           className={cn(
-            "glowyx min-w-0 scroll-mt-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))]",
+            "glowyx scroll-mt-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))]",
             way && "sticky print:static",
           )}
           style={{ top: way?.top }}

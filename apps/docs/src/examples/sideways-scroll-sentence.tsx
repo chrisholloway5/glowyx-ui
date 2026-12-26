@@ -16,7 +16,7 @@ export default function SidewaysScrollSentence() {
         className="px-6 [--glowyx-sideways-scroll-bleed:1.5rem]"
       >
         <SidewaysScrollItem className="max-w-none">
-          <p className="whitespace-nowrap font-semibold text-7xl tracking-tight sm:text-8xl">
+          <p className="whitespace-nowrap font-semibold text-7xl leading-tight tracking-tight sm:text-8xl sm:leading-tight">
             Nothing that floats is ever really finished.
           </p>
         </SidewaysScrollItem>

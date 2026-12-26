@@ -23,21 +23,22 @@ export default function SidewaysScrollTimeline() {
     >
       <p className="px-6 pt-10 pb-40 text-muted-foreground">Scroll down in this box.</p>
       <SidewaysScroll
-        label="From 1998 to 2026"
+        label="The years"
         minWidth={560}
         gap={48}
         className="px-6 [--glowyx-sideways-scroll-bleed:1.5rem]"
         onIndexChange={setIndex}
         header={
-          <h3 className="font-semibold text-3xl tracking-tight">
-            {/* The years are in the list. This one is for the eye. */}
-            From 1998 to <span aria-hidden="true">{years[index]?.year}</span>
-            <span className="sr-only">2026</span>
-          </h3>
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="font-semibold text-3xl tracking-tight">A sail loft and its years</h3>
+            <p aria-hidden="true" className="shrink-0 text-muted-foreground tabular-nums">
+              {index + 1} of {years.length}
+            </p>
+          </div>
         }
       >
         {years.map(({ year, text }) => (
-          <SidewaysScrollItem key={year} className="w-72 border-border border-s ps-6">
+          <SidewaysScrollItem key={year} className="w-72 max-w-[80cqi] border-border border-s ps-6">
             <p className="font-semibold text-5xl tabular-nums tracking-tight">{year}</p>
             <p className="mt-4 text-lg text-muted-foreground">{text}</p>
           </SidewaysScrollItem>
