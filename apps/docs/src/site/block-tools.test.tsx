@@ -38,7 +38,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("copies the command that brings the template, and says so", async () => {
+it("copies the command that brings the section, and says so", async () => {
   const writeText = vi.fn(async () => {});
   vi.stubGlobal("navigator", Object.assign(Object.create(navigator), { clipboard: { writeText } }));
   render(<CopyInstall command="npx shadcn@latest add x" />);
