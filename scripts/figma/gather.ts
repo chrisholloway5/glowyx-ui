@@ -19,6 +19,16 @@ export const LAYERS = 600;
 export const layersOf = (node: KitNode): number =>
   node.kind === "frame" ? node.children.reduce((sum, child) => sum + layersOf(child), 1) : 1;
 
+/** The names of the variables that anything in something is tied to. */
+function* namesIn(what: unknown): Generator<string> {
+  if (typeof what !== "object" || what === null) return;
+  for (const [key, part] of Object.entries(what)) {
+    if (key === "bound") yield* Object.values(part as Record<string, string>);
+    else if (typeof part === "string" && /variable$/i.test(key)) yield part;
+    else yield* namesIn(part);
+  }
+}
+
 /** The set with as many of its variants as there is room for. */
 function fitted({ about, alone, ...set }: ReadSet, most: number): KitSet {
   const layers = new Map(set.variants.map(({ values, node }) => [values, layersOf(node)]));
@@ -66,6 +76,7 @@ export function gather({
 }: Ingredients): Gathered {
   const parts: Record<string, KitPart> = {};
   const left: Record<string, string> = {};
+  const known = new Set(variables.variables.map(({ name }) => name));
   const made = new Map<string, KitVariable>();
   const used = new Set(variables.made.map(({ name }) => name));
   for (const one of variables.made) made.set(one.name, one);
@@ -81,8 +92,10 @@ export function gather({
     parts[id] = { component: { ...piece.component, sets }, pictures: piece.pictures };
     // Their names say what they are, so two pieces that need the same colour mean the same.
     for (const variable of piece.made) made.set(variable.name, variable);
-    for (const [, word = ""] of JSON.stringify(sets).matchAll(/"([^"\\]+)"/g))
-      if (made.has(word)) used.add(word);
+    for (const name of namesIn(sets)) {
+      if (made.has(name)) used.add(name);
+      else if (!known.has(name)) throw new Error(`${id} has the variable "${name}" of no kit`);
+    }
   }
   // A variant that there is no room for may have had a colour of its own.
   const mixed = [...made.values()]

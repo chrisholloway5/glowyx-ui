@@ -43,15 +43,19 @@ const gathered = (kept: (id: string) => Kept | undefined, layers?: number) =>
 describe("the kit", () => {
   it("has a colour that two components mixed only once, and only one that is there to be seen", () => {
     const fills = [{ kind: "solid" as const, color: grey.light as Rgba, variable: grey.name }];
+    const node = button([words('"glow"'), button([], { fills })]);
     const set: ReadSet = {
       ...{ id: "button", name: "Button", link: "https://example.com/", texts: {}, about: [] },
-      ...{ alone: [], variants: [variant({}, button([], { fills }))] },
+      ...{ alone: [], variants: [variant({}, node)] },
     };
     const component = { id: "button", title: "Button", category: "actions", sets: [set] };
     const other = { ...grey, name: "mixed-101010-101010" };
     const { kit } = gathered((id) => readAs(id, { component, made: [grey, other] }));
     expect(kit.variables.filter(({ made }) => made)).toEqual([grey]);
     expect(kit.variables).toHaveLength(variables.length + 1);
+    expect(() => gathered((id) => readAs(id, { component, made: [] }))).toThrow(
+      /the variable "mixed-808080-808080"/,
+    );
   });
 
   it("names what isn't in it, with the reason, and lists only what is", () => {
