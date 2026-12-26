@@ -1,0 +1,17 @@
+{
+  "id": "seat-user",
+  "title": "Seat with person",
+  "category": "travel",
+  "tags": [
+    "my seat",
+    "assigned seat",
+    "seat owner",
+    "personal seat",
+    "my place to sit",
+    "assigned place to sit"
+  ],
+  "shapes": [
+    { "part": "seat" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

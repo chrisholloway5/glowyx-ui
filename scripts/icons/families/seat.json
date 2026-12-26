@@ -1,0 +1,24 @@
+{
+  "id": "seat",
+  "title": "Seat",
+  "category": "travel",
+  "names": ["seat", "place to sit"],
+  "shapes": [{ "part": "seat" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "heart", "crown"],
+  "own": {
+    "check": {
+      "tags": [
+        "event seat",
+        "seat done",
+        "approved seat",
+        "confirmed seat",
+        "seat complete",
+        "place to sit done",
+        "reserve",
+        "theatre",
+        "row"
+      ]
+    }
+  },
+  "corner": "top"
+}

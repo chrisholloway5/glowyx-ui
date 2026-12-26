@@ -1,0 +1,7 @@
+{
+  "id": "seat",
+  "title": "Seat",
+  "category": "travel",
+  "tags": ["chair", "row", "cinema seat", "reserve"],
+  "shapes": [{ "part": "seat" }]
+}
