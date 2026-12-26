@@ -16,7 +16,7 @@ function Cell({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("min-w-0 grow border-e border-b px-3 pt-1.5 pb-2", className)}>
+    <div className={cn("min-w-0 border-e border-b px-3 pt-1.5 pb-2", className)}>
       <dt className="text-muted-foreground text-xs">{name}</dt>
       <dd className="wrap-anywhere text-[0.9375rem]/snug">{children}</dd>
     </div>
@@ -29,23 +29,19 @@ export function TitleBlock({ sheet }: { sheet: Sheet }) {
   const [before, after] = [all[sheet.place - 2], all[sheet.place]];
   return (
     <footer className="mt-16 border-foreground border-t-2">
-      <dl className="flex flex-wrap border-s">
-        <Cell name={words.sheet} className="basis-28">
+      <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] border-s md:grid-cols-[minmax(0,17fr)_minmax(0,26fr)_minmax(0,9fr)_minmax(0,16fr)_minmax(0,21fr)] print:grid-cols-4">
+        <Cell name={words.sheet}>
           <span className="lettering me-2 text-3xl/none">{sheet.number}</span>
           <span className="text-muted-foreground">{words.sheetOf(sheet.place, all.length)}</span>
         </Cell>
-        <Cell name={words.title} className="basis-52">
-          {sheet.title}
-        </Cell>
-        <Cell name={words.version} className="basis-20">
-          {versions.find(({ id }) => id === sheet.version)?.name}
-        </Cell>
-        <Cell name={words.changed} className="basis-36">
+        <Cell name={words.title}>{sheet.title}</Cell>
+        <Cell name={words.version}>{versions.find(({ id }) => id === sheet.version)?.name}</Cell>
+        <Cell name={words.changed}>
           <time dateTime={sheet.changed}>
             {formatDate(sheet.changed, { locale, dateStyle: "medium" })}
           </time>
         </Cell>
-        <Cell name={words.plainText} className="basis-40 print:hidden">
+        <Cell name={words.plainText} className="max-md:col-span-2 print:hidden">
           <Link href={sheet.textHref} tone="default">
             {words.plainTextLink}
           </Link>

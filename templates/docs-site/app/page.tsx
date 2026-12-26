@@ -33,8 +33,8 @@ export default function Home() {
   const [release] = releases;
   return (
     <main id="main" className="flex-1">
-      <div className="mx-auto max-w-[84rem] px-4 pt-10 pb-20 sm:px-6 lg:px-10 lg:pt-14">
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="mx-auto max-w-[84rem] px-4 pt-10 pb-20 sm:px-6 lg:px-8 lg:pt-14">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="lg:pt-5">
             <p className="text-muted-foreground">
               {words.handbook} <span className="font-mono">{newest.name}</span>
@@ -60,7 +60,7 @@ export default function Home() {
           </figure>
         </div>
 
-        <section className="mt-20 grid gap-x-16 gap-y-6 lg:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <section className="mt-20 grid grid-cols-1 gap-x-16 gap-y-6 lg:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <h2 className="lettering text-[2.75rem]/[0.95]">{home.code.title}</h2>
             <p className="mt-3 max-w-md text-pretty text-muted-foreground">{home.code.text}</p>
@@ -93,7 +93,7 @@ export default function Home() {
                     <LinkArea
                       key={sheet.href}
                       render={<li />}
-                      className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-y-0.5 border-t py-3 hover:bg-accent md:grid-cols-[2.5rem_14rem_minmax(0,1fr)] lg:ps-4 lg:first:border-t-0"
+                      className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-y-0.5 border-t py-3 hover:bg-muted md:grid-cols-[2.5rem_14rem_minmax(0,1fr)] lg:ps-4 lg:first:border-t-0"
                     >
                       <span className="font-mono text-muted-foreground text-sm/6">
                         {sheet.number}

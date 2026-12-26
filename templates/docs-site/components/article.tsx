@@ -112,7 +112,13 @@ function BlockOf({ block }: { block: Block }): ReactNode {
   if (block.kind === "code") {
     const [first, ...others] = block.files;
     if (!first) return null;
-    if (others.length === 0) return <Listing {...first} />;
+    if (others.length === 0) {
+      return (
+        <div>
+          <Listing {...first} />
+        </div>
+      );
+    }
     const tabs = block.files.map((file, i) => ({
       name: file.tab ?? `${i + 1}`,
       code: <Listing {...file} />,

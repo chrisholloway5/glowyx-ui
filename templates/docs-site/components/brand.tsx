@@ -3,7 +3,7 @@ import { name } from "@/content/product";
 /** The sign and the name, in the strip at the top. The browser's tab has the same sign, in app/icon.svg. */
 export function Brand() {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex min-w-0 items-center gap-2.5">
       <svg viewBox="0 0 24 24" className="size-7 shrink-0" fill="none" aria-hidden="true">
         <path
           d="M3 21c5 0 8-1 8-4s-5-3-5 0 4 4 9 4h6"
@@ -17,7 +17,7 @@ export function Brand() {
           strokeLinecap="round"
         />
       </svg>
-      <span className="lettering text-[1.75rem]/none">{name}</span>
+      <span className="lettering truncate py-1 text-[1.75rem]/none">{name}</span>
     </span>
   );
 }
