@@ -163,6 +163,16 @@ export const picks: Readonly<Record<string, readonly string[]>> = {
     "seeded-art",
     "media-backdrop",
   ],
+  "shop-templates": [
+    "product-page",
+    "cart-page",
+    "checkout-steps",
+    "product-list",
+    "cart-drawer",
+    "product-reviews",
+    "product-details",
+    "category-tiles",
+  ],
   "website-templates": [
     "hero-screen-below",
     "site-header-menus",
