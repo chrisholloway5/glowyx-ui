@@ -121,6 +121,12 @@ describe("sync of a template", () => {
     expect(css).not.toContain("preset-density");
   });
 
+  it("names beside the look where else the main colour stands", () => {
+    const [, comment = ""] = /\/\*\*([\s\S]*?)\*\//.exec(read("content/look.ts")) ?? [];
+    expect(comment).toContain("`colour` in content/site.ts");
+    expect(comment).toContain("app/icon.svg");
+  });
+
   it("puts a font of the device in the place of one that is on its way, in the same size", () => {
     expect(read("app/look.css")).toContain('@import "./font-fallbacks.css";');
     expect(read("app/look.css")).toContain('"Inter Variable", "Inter Fallback", ');

@@ -150,6 +150,9 @@ const lookOf = (settings: Settings) => `import type { ThemeSettings } from "glow
 /**
  * How it looks: try another value here. Each of these settings has its file in app/look.css, and one more
  * needs its own there. All of them: https://glowyx-ui.com/docs/themes/#presets
+ *
+ * The main colour, \`brand\`, stands in two more places, which don't follow it: \`colour\` in content/site.ts,
+ * for the pictures of shared links and the bar around the page on a phone, and the tab's icon, app/icon.svg.
  */
 export const look = ${JSON.stringify(settings)} satisfies ThemeSettings;
 `;
