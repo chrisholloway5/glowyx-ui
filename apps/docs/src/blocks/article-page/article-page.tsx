@@ -7,7 +7,6 @@ import {
   Figure,
   FigureCaption,
   FigureCredit,
-  FootnoteList,
   Footnotes,
   formatDate,
   headingId,
@@ -46,6 +45,7 @@ import {
   previous as ourPrevious,
   seriesHref as ourSeriesHref,
 } from "./article-page-data";
+import { ArticlePageNotes } from "./article-page-notes";
 import { ArticlePageProgress } from "./article-page-progress";
 
 export interface ArticlePageProps extends Omit<SectionProps, "title"> {
@@ -173,11 +173,11 @@ export function ArticlePage({
               portraits={portraits || undefined}
               published={published}
               updated={updated}
-              minutes={words ? readingMinutes(words) : undefined}
               locale={locale}
-              labels={{ updated: labels.updated, minutes: labels.minutes }}
+              labels={{ updated: labels.updated }}
               className="mt-6"
             >
+              {words !== undefined && <span>{labels.minutes(readingMinutes(words))}</span>}
               {corrections.length > 0 && (
                 <Link href={`#${id}-corrections`} tone="default">
                   {labels.corrected}
@@ -240,10 +240,10 @@ export function ArticlePage({
                     )}
                   </Prose>
                 )}
-                <FootnoteList
+                <ArticlePageNotes
                   title={labels.notes}
                   headingLevel={below(1)}
-                  backLabel={labels.backToText}
+                  backLabel={ownLabels?.backToText}
                   className="mt-12"
                 />
               </Footnotes>
