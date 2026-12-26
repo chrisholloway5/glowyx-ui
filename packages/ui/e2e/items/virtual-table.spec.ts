@@ -77,6 +77,29 @@ test("keeps the widths of the columns and each row's stripe while it scrolls", a
   expect(await widths(page, "Long")).toEqual(first);
 });
 
+test("keeps the widths below a header of two rows, too", async ({ page }) => {
+  await open(page);
+  const place = (locator: Locator) =>
+    locator.evaluateAll((all) =>
+      all.map((each) => {
+        const { left, width } = each.getBoundingClientRect();
+        return [Math.round(left), Math.round(width)];
+      }),
+    );
+  const cells = () => place(rows(page, "Shared").first().locator("> *"));
+  const first = await cells();
+  const [, number, text, level] = first.map(([, width]) => width ?? 0);
+  // Each as wide as what is in it, as in a table that draws all of its rows.
+  expect(text).toBeGreaterThan(2 * Math.max(number ?? 0, level ?? 0));
+  const head = (name: string) =>
+    place(table(page, "Shared").getByRole("columnheader", { name, exact: true }));
+  expect([...(await head("Number")), ...(await head("Text")), ...(await head("Level"))]).toEqual(
+    first.slice(1),
+  );
+  await scrollBy(boxOf(page, "Shared"), 60_000);
+  expect(await cells()).toEqual(first);
+});
+
 test("takes the widths again when its box gets another one", async ({ page }) => {
   await open(page);
   const outer = page.locator("#long");
@@ -96,7 +119,10 @@ test("takes the widths again when its box gets another one", async ({ page }) =>
 
 test("keeps the focus on a row that scrolls out of sight", async ({ page }) => {
   await open(page);
-  const checkbox = page.getByRole("checkbox", { name: "Select 4", exact: true });
+  const checkbox = table(page, "Long").getByRole("checkbox", {
+    name: "Select 4",
+    exact: true,
+  });
   await checkbox.focus();
   await scrollBy(boxOf(page, "Long"), 20_000);
   await expect(checkbox).toBeFocused();

@@ -61,6 +61,36 @@ function Long() {
   );
 }
 
+const shared: DataColumn<Row>[] = [
+  { id: "id", header: "Number", rowHeader: true },
+  {
+    id: "about",
+    header: "What is known about it",
+    columns: [
+      { id: "text", header: "Text" },
+      { id: "level", header: "Level", align: "end" },
+    ],
+  },
+];
+
+/** One name stands over two of its columns. */
+function Shared() {
+  const [rows] = useState(() => make(0, 5000));
+  const virtual = useVirtualTable<Row>();
+  const table = useDataTable({
+    rows,
+    columns: shared,
+    getRowId: ({ id }) => id,
+    selectionMode: "multiple",
+    defaultState: { pageSize: "all" },
+  });
+  return (
+    <div style={{ width: 460 }}>
+      <DataTable table={table} label="Shared" features={[virtual]} stickyHeader maxHeight={300} />
+    </div>
+  );
+}
+
 function Endless() {
   const [rows, setRows] = useState(() => make(0, 30));
   const [loading, setLoading] = useState(false);
@@ -109,6 +139,7 @@ if (!root) throw new Error("no root");
 createRoot(root).render(
   <div style={{ display: "flex", flexDirection: "column", gap: 24, padding: 16 }}>
     <Long />
+    <Shared />
     <Endless />
     <Page />
   </div>,

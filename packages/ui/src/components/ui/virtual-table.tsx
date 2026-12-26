@@ -60,26 +60,43 @@ const COMING = 3;
 
 const byCount = (added: string, all: string) => `${added} more rows, ${all} in all`;
 
+/** The lowest cell of the header in each column. One may reach down from a row above, beside a shared one. */
+function headOfEach(header: HTMLTableSectionElement | null): HTMLTableCellElement[] {
+  const rows = [...(header?.rows ?? [])];
+  const grid = rows.map((): HTMLTableCellElement[] => []);
+  rows.forEach((row, y) => {
+    let x = 0;
+    for (const cell of row.cells) {
+      while (grid[y]?.[x]) x++;
+      for (const line of grid.slice(y, y + cell.rowSpan)) {
+        for (let i = 0; i < cell.colSpan; i++) line[x + i] = cell;
+      }
+    }
+  });
+  return grid.at(-1) ?? [];
+}
+
 /**
  * Keeps the columns as wide as the first rows made them. Else each row that scrolls into the page would
- * change them. Written past React, since nothing is drawn differently for it.
+ * change them. Written past React, since nothing is drawn differently for it. In `col` elements, as a
+ * browser asks only the first row of a header for widths, and in that one several columns may share a cell.
  */
 function holdWidths(table: HTMLTableElement): () => void {
   // Not shown, as in a tab that isn't open.
   if (table.offsetWidth === 0) return () => {};
-  const heads = [...(table.tHead?.rows[table.tHead.rows.length - 1]?.cells ?? [])];
-  const before = heads.map((head) => head.style.width);
-  const widths = heads.map((head) => head.getBoundingClientRect().width);
-  heads.forEach((head, i) => {
-    head.style.width = `${widths[i]}px`;
-  });
+  const page = table.ownerDocument;
+  const group = page.createElement("colgroup");
+  for (const head of headOfEach(table.tHead)) {
+    const col = page.createElement("col");
+    col.style.width = `${head.getBoundingClientRect().width / head.colSpan}px`;
+    group.append(col);
+  }
+  if (!group.hasChildNodes()) return () => {};
+  table.insertBefore(group, table.tHead);
   table.style.tableLayout = "fixed";
   return () => {
     table.style.tableLayout = "";
-    heads.forEach((head, i) => {
-      // Somebody has set another one since then.
-      if (head.style.width === `${widths[i]}px`) head.style.width = before[i] ?? "";
-    });
+    group.remove();
   };
 }
 
@@ -170,6 +187,7 @@ function VirtualBody({
   // ---- The widths of the columns.
 
   const columns = table.visibleColumns;
+  const { widths } = table.state;
   useIsomorphicLayoutEffect(() => {
     const element = body.current?.closest("table");
     const box = element?.parentElement;
@@ -186,7 +204,7 @@ function VirtualBody({
       stop();
       release();
     };
-  }, [all, columns]);
+  }, [all, columns, widths]);
 
   // ---- More rows at the end.
 
