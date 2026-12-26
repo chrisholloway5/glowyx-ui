@@ -289,6 +289,8 @@ export const LiveValue = forwardRef<HTMLSpanElement, LiveValueProps>(function Li
           <span
             data-slot="live-value-figure"
             data-widest={children === undefined ? longest : undefined}
+            // A server of another age may write a number with other signs. What a caller draws is theirs.
+            suppressHydrationWarning={children === undefined}
             className={cn(
               "inline-grid rounded-sm after:invisible after:content-[attr(data-widest)] *:[grid-area:1/1] after:[grid-area:1/1]",
               align === "end" && "justify-items-end",
