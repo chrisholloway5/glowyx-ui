@@ -510,7 +510,11 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
       data-size={size}
       className={cn(
         "relative box-content shrink-0",
-        { sm: "size-16", md: "size-28", lg: "size-40" }[size],
+        {
+          sm: "size-(--glowyx-angle-slider-size,--spacing(16))",
+          md: "size-(--glowyx-angle-slider-size,--spacing(28))",
+          lg: "size-(--glowyx-angle-slider-size,--spacing(40))",
+        }[size],
         // Room for the words around it, which are short: a number or the point of a compass.
         "has-[[data-slot=angle-slider-mark-label]]:px-9 has-[[data-slot=angle-slider-mark-label]]:py-7",
         "has-[input:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[input:disabled]:opacity-50 forced-colors:has-[input:disabled]:opacity-100",

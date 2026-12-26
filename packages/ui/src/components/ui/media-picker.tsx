@@ -829,7 +829,11 @@ const tileSizes = {
   grid: { sm: "text-xs", md: "text-[0.8125rem]", lg: "text-sm" },
   list: { sm: "min-h-10 text-[0.8125rem]", md: "min-h-12 text-sm", lg: "min-h-14 text-base" },
 };
-const pictureSizes = { sm: "size-8", md: "size-10", lg: "size-12" };
+const pictureSizes = {
+  sm: "size-(--glowyx-media-picker-picture-size,--spacing(8))",
+  md: "size-(--glowyx-media-picker-picture-size,--spacing(10))",
+  lg: "size-(--glowyx-media-picker-picture-size,--spacing(12))",
+};
 // At least two beside each other, however little room there is.
 const gridSizes = {
   sm: "grid-cols-[repeat(auto-fill,minmax(min(49%-0.125rem,5.5rem),1fr))]",
@@ -885,7 +889,7 @@ const Tile = memo(function Tile({
       data-id={asset.id}
       data-selected={isChosen ? "" : undefined}
       className={cn(
-        "group/tile relative flex min-w-0 scroll-m-2 select-none rounded-lg border-2 border-transparent p-1.5",
+        "group/tile relative flex min-w-0 scroll-m-2 select-none rounded-(--glowyx-media-picker-radius,--theme(--radius-lg)) border-2 border-transparent p-1.5",
         "cursor-(--glowyx-cursor-action,pointer) focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         "hover:bg-muted/60 data-selected:border-primary data-selected:bg-primary/8",
         "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:opacity-50 aria-disabled:hover:bg-transparent",

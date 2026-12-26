@@ -86,7 +86,7 @@ export type ExamNavigatorProps = ExamNavigatorOwnProps &
 
 /** Filled for an answer, with a line at its foot. A folded corner for what is marked. */
 const square = [
-  "relative box-border flex shrink-0 items-center justify-center overflow-hidden rounded-sm border border-input bg-background text-foreground tabular-nums [print-color-adjust:exact]",
+  "relative box-border flex shrink-0 items-center justify-center overflow-hidden rounded-(--glowyx-exam-navigator-radius,--theme(--radius-sm)) border border-input bg-background text-foreground tabular-nums [print-color-adjust:exact]",
   "data-answered:border-primary/40 data-answered:bg-primary/12 forced-colors:data-answered:border-[CanvasText]",
   "data-answered:before:absolute data-answered:before:inset-x-[25%] data-answered:before:bottom-0.75 data-answered:before:h-0.5 data-answered:before:rounded-full data-answered:before:bg-primary forced-colors:data-answered:before:bg-[CanvasText]",
   "data-flagged:after:absolute data-flagged:after:end-0 data-flagged:after:top-0 data-flagged:after:size-[40%] data-flagged:after:[background:linear-gradient(to_bottom_left,var(--glowyx-corner)_50%,transparent_50%)] rtl:data-flagged:after:[background:linear-gradient(to_bottom_right,var(--glowyx-corner)_50%,transparent_50%)]",
@@ -177,8 +177,8 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
   const look = cn(
     square,
     size === "sm"
-      ? "min-h-8 min-w-8 px-1 text-xs pointer-coarse:min-h-11 pointer-coarse:min-w-11"
-      : "min-h-10 min-w-10 px-1.5 text-sm pointer-coarse:min-h-11 pointer-coarse:min-w-11",
+      ? "min-h-(--glowyx-exam-navigator-size,--spacing(8)) min-w-(--glowyx-exam-navigator-size,--spacing(8)) px-1 text-xs pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+      : "min-h-(--glowyx-exam-navigator-size,--spacing(10)) min-w-(--glowyx-exam-navigator-size,--spacing(10)) px-1.5 text-sm pointer-coarse:min-h-11 pointer-coarse:min-w-11",
     // A long word in place of a number takes a second line rather than a wider page.
     layout === "grid" ? "max-w-full py-1 wrap-anywhere" : "whitespace-nowrap",
   );
@@ -264,7 +264,7 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
                   aria-labelledby={name === undefined ? undefined : `${id}-${from}`}
                   data-slot="exam-navigator-list"
                   className={cn(
-                    "m-0 flex list-none gap-1.5 p-0 pointer-coarse:gap-2",
+                    "m-0 flex list-none gap-(--glowyx-exam-navigator-gap,--spacing(1.5)) p-0 pointer-coarse:gap-2",
                     layout === "grid" && "flex-wrap",
                   )}
                 >

@@ -102,4 +102,25 @@ export default {
   accessibility:
     "A navigation with a list for each part of the test. Every number is read with its state, as in “Question 7, answered, marked”, and the current one has aria-current. An answer is a fill with a line below the number, a mark a folded corner and the current question a thick border, so none is colour alone. The question that “open” or “marked” has led to is said, as the focus stays on them. The arrow keys stay with the question.",
   motion: "The row glides to the current question. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-exam-navigator-size",
+      default: "2.5rem",
+      description: "How large the place of a number is. Under a finger it is 44px.",
+      part: "exam-navigator-question",
+    },
+    {
+      name: "--glowyx-exam-navigator-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.75)",
+      description: "The corner of a number's place.",
+      part: "exam-navigator-question",
+    },
+    {
+      name: "--glowyx-exam-navigator-gap",
+      default: "0.375rem",
+      description: "The space between two numbers. Under a finger it is 8px.",
+      part: "exam-navigator-list",
+    },
+  ],
 } as const satisfies Item;

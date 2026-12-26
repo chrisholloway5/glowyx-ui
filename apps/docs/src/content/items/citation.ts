@@ -261,4 +261,11 @@ export default {
   accessibility:
     'A link named "Source 1: Opening hours", so that a list of the links on a page makes sense. Several in one mark, and a source without an address, are a button that opens a card with that name, and each step in it is read out. The card opens with the focus too, the pointer may move onto it, and Escape closes it. How well a source backs a sentence is in the name and in words on the card. One that hasn\'t arrived is plain text. The mark is small, and the place that can be pressed is at least 24px high and wide.',
   motion: "The card fades in as Preview Card's does, and is there at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-citation-width",
+      default: "11rem",
+      description: "How wide a `chip` gets at most.",
+    },
+  ],
 } as const satisfies Item;

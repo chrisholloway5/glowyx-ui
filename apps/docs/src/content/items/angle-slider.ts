@@ -202,4 +202,11 @@ export default {
   ],
   accessibility:
     'A slider to a screen reader, which says "45 degrees" or what `format` writes. Name it with FieldLabel in a Field, or with `aria-label`. The words of the marks are for the eye only: put them into `format` where they carry the meaning. An angle isn\'t mirrored on a right-to-left page. The middle and the corners leave a finger to the page, so it can still be scrolled there.',
+  variables: [
+    {
+      name: "--glowyx-angle-slider-size",
+      default: "7rem",
+      description: "How large the dial is.",
+    },
+  ],
 } as const satisfies Item;

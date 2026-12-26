@@ -125,4 +125,17 @@ export default {
   },
   accessibility:
     "It has no live region unless you set live. Then the title and the description are said politely, once for each change. The picture is hidden from screen readers unless something in it has an alt text, a label or an aria-label. The actions come after the text in the reading order. When an action takes the empty state away, move the focus to what stands there now, as the search does above.",
+  variables: [
+    {
+      name: "--glowyx-empty-state-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the `dashed` box.",
+    },
+    {
+      name: "--glowyx-empty-state-pad",
+      default: "1.5rem",
+      description: "The space round all of it.",
+    },
+  ],
 } as const satisfies Item;

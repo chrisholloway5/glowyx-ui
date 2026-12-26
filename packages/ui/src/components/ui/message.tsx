@@ -356,16 +356,16 @@ export const MessageContent = forwardRef<HTMLElement, MessageContentProps>(funct
       hasText(props.children) && "whitespace-pre-wrap [unicode-bidi:plaintext]",
       variant === "plain"
         ? [
-            atEnd ? "w-fit max-w-[80%]" : "w-full",
+            atEnd ? "w-fit max-w-(--glowyx-message-width,80%)" : "w-full",
             from === "system" ? "text-muted-foreground" : "text-foreground",
           ]
         : [
-            "rounded-lg forced-colors:border",
+            "rounded-(--glowyx-message-radius,--theme(--radius-lg)) forced-colors:border",
             size === "sm" ? "px-3 py-2" : "px-4 py-2.5",
             variant === "soft"
               ? "w-full bg-muted text-foreground"
               : [
-                  "w-fit max-w-[80%] bg-secondary text-secondary-foreground",
+                  "w-fit max-w-(--glowyx-message-width,80%) bg-secondary text-secondary-foreground",
                   // The corner next to its author.
                   !grouped &&
                     (atEnd

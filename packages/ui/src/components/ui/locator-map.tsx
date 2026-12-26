@@ -463,7 +463,7 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
               "grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-6",
               list === "beside" &&
                 !isBroken &&
-                "@2xl/locator-map:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] @2xl/locator-map:gap-8",
+                "@2xl/locator-map:grid-cols-[minmax(0,1fr)_minmax(0,var(--glowyx-locator-map-list-width,17rem))] @2xl/locator-map:gap-8",
             )}
           >
             {isBroken ? null : interactive ? (

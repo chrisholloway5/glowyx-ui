@@ -183,4 +183,12 @@ export default {
   },
   motion:
     "A pin grows a little under the pointer. An interactive map glides to a place that is out of view. Neither moves with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-locator-map-list-width",
+      default: "17rem",
+      description: "How wide the list is beside the map.",
+      part: "locator-map-row",
+    },
+  ],
 } as const satisfies Item;

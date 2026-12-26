@@ -172,7 +172,7 @@ const markClasses = {
   // Inline and not a box of its own: only then no line ends between it and the word before.
   number:
     "ms-[0.2em] inline whitespace-nowrap rounded-[0.35em] px-[0.35em] py-[0.15em] align-[0.12em] leading-none tabular-nums",
-  chip: "mx-[0.2em] inline-flex max-w-44 items-center gap-1 rounded-full px-2 py-px align-middle leading-[1.35] [&_img]:size-3 [&_img]:rounded-full [&_svg]:size-3 [&_svg]:shrink-0",
+  chip: "mx-[0.2em] inline-flex max-w-(--glowyx-citation-width,--spacing(44)) items-center gap-1 rounded-full px-2 py-px align-middle leading-[1.35] [&_img]:size-3 [&_img]:rounded-full [&_svg]:size-3 [&_svg]:shrink-0",
   sm: "text-[0.6875rem]",
   md: "text-xs",
   press:

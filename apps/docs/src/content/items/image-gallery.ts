@@ -172,4 +172,19 @@ export default {
     limit: 4000,
     why: "The stage, the thumbnails, videos and both ways to look closer belong to one gallery.",
   },
+  variables: [
+    {
+      name: "--glowyx-image-gallery-thumbnail-size",
+      default: "4rem",
+      description: "How large a small picture is.",
+      part: "image-gallery-thumbnail",
+    },
+    {
+      name: "--glowyx-image-gallery-thumbnail-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a small picture.",
+      part: "image-gallery-thumbnail",
+    },
+  ],
 } as const satisfies Item;

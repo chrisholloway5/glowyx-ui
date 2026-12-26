@@ -518,7 +518,7 @@ const Thumbnail = memo(function Thumbnail(props: ThumbnailProps) {
       data-slot="image-gallery-thumbnail"
       onClick={() => onPress(at)}
       className={cn(
-        "relative box-border block size-16 shrink-0 cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-image-gallery-thumbnail-radius,--theme(--radius-md)) border-0 bg-muted p-0 text-muted-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+        "relative box-border block size-(--glowyx-image-gallery-thumbnail-size,--spacing(16)) shrink-0 cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-image-gallery-thumbnail-radius,--theme(--radius-md)) border-0 bg-muted p-0 text-muted-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         isCurrent
           ? "outline-2 outline-primary outline-offset-2 forced-colors:outline-[Highlight] forced-colors:focus-visible:outline-4 forced-colors:focus-visible:outline-offset-0"
           : "focus-visible:outline-hidden",
@@ -602,7 +602,9 @@ export const ImageGalleryThumbnails = forwardRef<HTMLElement, ImageGalleryThumbn
         // The padding is for the rings, which a box that scrolls would cut off.
         "relative -m-1 flex min-w-0 gap-2 overflow-auto overscroll-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         // As high as the stage and no higher, whatever it holds.
-        isVertical ? "row-start-1 w-18 flex-col [contain:size]" : "row-start-2 mt-2",
+        isVertical
+          ? "row-start-1 w-[calc(var(--glowyx-image-gallery-thumbnail-size,--spacing(16))+--spacing(2))] flex-col [contain:size]"
+          : "row-start-2 mt-2",
         thumbnails === "start" && "col-start-1 me-2",
         thumbnails === "end" && "col-start-2 ms-2",
         !mobileThumbnails && "max-sm:hidden",

@@ -529,7 +529,22 @@ export function Cover() {
   motion:
     "The window fades and grows as every Dialog, and files that are being replaced fade in 150 ms. With reduced motion nothing moves.",
   size: {
-    limit: 10_500,
+    limit: 10_600,
     why: "A whole library behind one button: search, kinds and folders here or on a server, files as tiles or rows with runs and a limit, uploads that go on while the window is closed, the details of a file, three empty states and the words for all of it. The window and the page share every part of it.",
   },
+  variables: [
+    {
+      name: "--glowyx-media-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a file's tile.",
+      part: "media-picker-tile",
+    },
+    {
+      name: "--glowyx-media-picker-picture-size",
+      default: "2.5rem",
+      description: "How large a picture is in the list.",
+      part: "media-picker-picture",
+    },
+  ],
 } as const satisfies Item;
