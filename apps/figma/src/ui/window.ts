@@ -53,7 +53,7 @@ function offer(head: KitHead): void {
 
 function tell({ icons, components, drawn, kept, notes, stopped }: Report): void {
   const made = `${components.toLocaleString("en")} components and ${icons.toLocaleString("en")} icons are up to date.`;
-  const how = `${drawn.toLocaleString("en")} layers were drawn, ${kept.toLocaleString("en")} were right already.`;
+  const how = `Of all their variants, ${drawn.toLocaleString("en")} were drawn and ${kept.toLocaleString("en")} were right already.`;
   byId("summary").textContent =
     `${stopped ? "Stopped. Run it again to go on. " : ""}${made} ${how}`;
   byId("notes").replaceChildren(
