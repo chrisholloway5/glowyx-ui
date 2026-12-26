@@ -97,7 +97,7 @@ const wholeLines = (lines: number) => Math.max(0, Math.round(lines) || 0);
 
 const boxClasses = (layout: Layout, size: Size, surface: "outline" | "muted") =>
   cn(
-    "flex w-full min-w-0 overflow-clip rounded-(--glowyx-link-preview-radius,var(--glowyx-radius-media,--theme(--radius-xl))) border",
+    "flex w-full min-w-0 overflow-clip rounded-(--glowyx-link-preview-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border",
     texts[size],
     surfaces[surface],
     layout === "card" ? "flex-col" : cn("items-center", pads[size], gaps[size]),
@@ -143,7 +143,7 @@ function Words({
   return (
     <div
       data-slot="link-preview-text"
-      className={cn("flex min-w-0 flex-1 flex-col justify-center", className)}
+      className={cn("flex min-w-0 flex-1 flex-col", className)}
       style={{ minHeight: `${lines + 2}lh` }}
     >
       {children}
@@ -178,7 +178,7 @@ function SiteIcon({
       data-slot="link-preview-icon"
       className={cn(
         iconClasses,
-        !own && !drawn && letter && "bg-foreground/10 text-[0.625rem] forced-colors:border",
+        !own && !drawn && letter && "bg-foreground/10 forced-colors:border",
         className,
       )}
     >
@@ -193,8 +193,12 @@ function SiteIcon({
             referrerPolicy="no-referrer"
             draggable={false}
           />
+        ) : letter ? (
+          <span data-slot="link-preview-letter" className="text-[0.65em]">
+            {letter}
+          </span>
         ) : (
-          (letter ?? <LinkIcon />)
+          <LinkIcon />
         ))}
     </span>
   );
@@ -204,28 +208,32 @@ function SiteIcon({
 function Waiting({
   layout,
   size,
+  surface,
   lines,
   image,
 }: {
   layout: Layout;
   size: Size;
+  surface: "outline" | "muted";
   lines: number;
   image: boolean;
 }) {
+  // On a ground of their own colour nobody would see them.
+  const tint = surface === "muted" && "bg-foreground/10";
   const widths = ["w-2/5", "w-4/5", ...Array.from({ length: lines }, () => "w-full")];
   const picture = image && (
     <Picture layout={layout} lines={lines}>
-      <Skeleton className="absolute inset-0 rounded-none" />
+      <Skeleton className={cn("absolute inset-0 rounded-none", tint)} />
     </Picture>
   );
   return (
     <>
       {layout === "card" && picture}
-      <Words lines={lines} className={layout === "card" ? pads[size] : undefined}>
+      <Words lines={lines} className={layout === "card" ? pads[size] : "justify-center"}>
         {widths.map((width, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: bars without a state
-          <div key={i} className="flex h-[1lh] items-center">
-            <Skeleton className={cn("h-[0.6lh]", width)} />
+          <div key={i} data-slot="link-preview-line" className="flex h-[1lh] items-center">
+            <Skeleton className={cn("h-[0.6lh]", width, tint)} />
           </div>
         ))}
       </Words>
@@ -273,7 +281,7 @@ export const LinkPreviewSkeleton = forwardRef<HTMLElement, LinkPreviewSkeletonPr
         {inline ? (
           <Skeleton render={<span />} className={waitingWord} />
         ) : (
-          <Waiting {...{ layout, size, image }} lines={wholeLines(lines)} />
+          <Waiting {...{ layout, size, surface, image }} lines={wholeLines(lines)} />
         )}
       </LinkArea>
     );
@@ -318,20 +326,19 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
   const name = title?.trim() || address;
   // An address of your own site has no name to show. One that isn't safe shows what it is.
   const place = domain || (safe && !/^mailto:/i.test(safe.href) ? "" : address);
+  const inline = layout === "inline";
+  const failed = status === "error";
+  const loading = status === "loading";
+  const hasBox = !inline && !failed;
   const link = {
     href: safe?.href,
     render: linkRender,
     newTab,
     newTabLabel: labels.newTab,
     icon: null,
-    // The place stands beside the link for the eye, and in its name for the ear.
-    "aria-label": title?.trim() && place ? `${name}, ${place}` : undefined,
+    // In a card the place stands beside the link for the eye, and in its name for the ear.
+    "aria-label": hasBox && title?.trim() && place ? `${name}, ${place}` : undefined,
   };
-
-  const inline = layout === "inline";
-  const failed = status === "error";
-  const loading = status === "loading";
-  const hasBox = !inline && !failed;
 
   const src =
     typeof image === "string"
@@ -359,7 +366,7 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
   let content: ReactNode;
   if (failed) {
     content = safe ? (
-      <Link {...link} aria-label={undefined} className="wrap-anywhere min-w-0">
+      <Link {...link} className="wrap-anywhere min-w-0">
         {address}
       </Link>
     ) : (
@@ -369,19 +376,27 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
     content = inline ? (
       <Skeleton render={<span />} className={waitingWord} />
     ) : (
-      <Waiting {...{ layout, size, lines }} image />
+      <Waiting {...{ layout, size, surface, lines }} image />
     );
   } else if (inline) {
     const words = (
       <>
-        <SiteIcon {...{ icon, domain }} className="me-[0.3em] size-[1.1em] align-[-0.2em]" />
+        <SiteIcon
+          {...{ icon, domain }}
+          className="-mt-[0.15em] mx-[0.15em] size-[1.1em] align-middle"
+        />
         {/* A word joiner: no line ends between the icon and the title. */}
-        {"\u2060"}
-        <bdi className="font-medium">{name}</bdi>
+        <span aria-hidden="true">{"\u2060"}</span>
+        <bdi data-slot="link-preview-title" className="font-medium">
+          {name}
+        </bdi>
         {title?.trim() && place && (
-          <span data-slot="link-preview-domain" className="wrap-anywhere text-muted-foreground">
-            {` ${place}`}
-          </span>
+          <>
+            {" "}
+            <span data-slot="link-preview-domain" className="wrap-anywhere text-muted-foreground">
+              {place}
+            </span>
+          </>
         )}
       </>
     );
@@ -400,32 +415,47 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
         {layout === "card" && picture}
         <Words
           lines={lines}
-          className={cn(layout === "card" && pads[size], onRemove && !drawn && "pe-10")}
+          className={cn(
+            layout === "card" ? pads[size] : "justify-center",
+            onRemove && !drawn && "pe-10",
+          )}
         >
-          <span
-            data-slot="link-preview-site"
-            className="flex min-h-[1lh] items-center text-muted-foreground"
-          >
-            <SiteIcon {...{ icon, domain }} className="me-1.5 size-4" />
-            <span className={cn("flex min-w-0 gap-x-1", small[size])}>
-              {site && (
-                <bdi data-slot="link-preview-site-name" className="max-w-1/2 shrink-0 truncate">
-                  {site}
-                </bdi>
-              )}
-              {site && place && <span aria-hidden="true">·</span>}
-              {place && (
-                <span
-                  data-slot="link-preview-domain"
-                  // In the name of the link.
-                  aria-hidden={safe ? true : undefined}
-                  className="wrap-anywhere min-w-0"
-                >
-                  {place}
-                </span>
-              )}
+          {(place || site || icon) && (
+            <span
+              data-slot="link-preview-site"
+              className="flex min-h-[1lh] items-center text-muted-foreground"
+            >
+              <SiteIcon {...{ icon, domain }} className="me-1.5 size-4 text-base" />
+              <span
+                data-slot="link-preview-place"
+                className={cn("flex min-w-0 flex-1 flex-wrap gap-x-1 overflow-clip", small[size])}
+              >
+                {place && (
+                  <span
+                    data-slot="link-preview-domain"
+                    // In the name of the link.
+                    aria-hidden={safe ? true : undefined}
+                    className="wrap-anywhere min-w-0"
+                  >
+                    {place}
+                  </span>
+                )}
+                {site && (
+                  <span
+                    data-slot="link-preview-site-name"
+                    // The address is never cut. Where there is no room beside it, the name goes to a line of
+                    // its own, which has no height and so isn't seen.
+                    className={cn("min-w-0 flex-1", place && "h-0 basis-[5em]")}
+                  >
+                    <span data-slot="link-preview-site-text" className="block truncate">
+                      {place && <span aria-hidden="true">· </span>}
+                      <bdi>{site}</bdi>
+                    </span>
+                  </span>
+                )}
+              </span>
             </span>
-          </span>
+          )}
           <div
             data-slot="link-preview-lines"
             className={cn("wrap-anywhere", textClasses({ lines: lines + 1 }))}

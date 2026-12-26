@@ -262,7 +262,7 @@ export async function readPage(href: string, hops = 3): Promise<string> {
     {
       name: "--glowyx-link-preview-radius",
       type: "radius",
-      default: "var(--glowyx-radius-media, var(--radius-xl))",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corners of a card and of a row.",
     },
   ],
