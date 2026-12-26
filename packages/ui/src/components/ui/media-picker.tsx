@@ -176,6 +176,8 @@ export interface MediaPickerLabels {
   wrongType: string;
   /** Why a file wasn't taken. Default "Film.mov is too large. The limit is 10 MB." */
   refused: (name: string, problem: FileProblem, maxSize: string) => string;
+  /** After the first of them. Default "7 more files were not added." */
+  moreRefused: (count: number) => string;
   /** The name of the files to choose from. Default "Media". */
   list: string;
   /** Default "Loading media". */
@@ -255,6 +257,7 @@ const english: MediaPickerLabels = {
     if (problem === "duplicate") return `${name} is on its way already.`;
     return `${name} is not a type of file that can be added here.`;
   },
+  moreRefused: (count) => `${count} more ${count === 1 ? "file was" : "files were"} not added.`,
   list: "Media",
   loading: "Loading media",
   chosen: (count, max) => {
@@ -295,7 +298,7 @@ const STEP = 120;
 const AT_ONCE = 3;
 /** How long people have to stop typing until a server is asked, in milliseconds. */
 const PAUSE = 300;
-/** Of the files that weren't taken so many are named. */
+/** Of the files that weren't taken so many lines are drawn. With more, the last one counts the rest. */
 const NAMED = 3;
 
 const nobody: readonly string[] = [];
@@ -1363,6 +1366,11 @@ function View({ library, search, onUse }: ViewProps) {
   const [isOpen, setOpen] = useState(false);
   const asset = shown.find(({ id }) => id === active) ?? library.find(library.chosen.at(-1) ?? "");
   const { uploads, refused } = uploading;
+  const named = refused.length > NAMED ? NAMED - 1 : refused.length;
+  const reasons = refused
+    .slice(0, named)
+    .map(({ name, problem }) => words.refused(name, problem, library.maxSize));
+  if (refused.length > named) reasons.push(words.moreRefused(refused.length - named));
   const isWaiting = library.loading && shown.length === 0;
   const isCut = !library.only && shown.length > library.limit;
   const choose = () => input.current?.click();
@@ -1519,11 +1527,11 @@ function View({ library, search, onUse }: ViewProps) {
 
         <div data-slot="media-picker-main" className="flex min-h-0 min-w-0 flex-col gap-2">
           <InlineMessage tone="error" live="polite" className="empty:hidden">
-            {refused.length > 0 &&
-              refused.slice(0, NAMED).map(({ name, problem }, index) => (
+            {reasons.length > 0 &&
+              reasons.map((reason, index) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: two may have the same name, and they only change together
                 <span key={index} data-slot="media-picker-refused" className="block">
-                  {words.refused(name, problem, library.maxSize)}
+                  {reason}
                 </span>
               ))}
           </InlineMessage>

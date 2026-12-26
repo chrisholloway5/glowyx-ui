@@ -558,6 +558,20 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(document.querySelectorAll("[data-slot=media-picker-uploads] > li")).toHaveLength(1);
   });
 
+  it("names the first files that it doesn't take, and counts the others", () => {
+    render(<Page kinds={["image"]} onUpload={byHand().onUpload} />);
+    const refused = () =>
+      [...document.querySelectorAll("[data-slot=media-picker-refused]")].map(
+        (line) => line.textContent,
+      );
+    const papers = ["1", "2", "3", "4", "5"].map((name) => file(`${name}.pdf`, "application/pdf"));
+    choose(...papers.slice(0, 3));
+    expect(refused()).toHaveLength(3);
+    choose(...papers);
+    expect(refused()).toHaveLength(3);
+    expect(refused().at(-1)).toBe("3 more files were not added.");
+  });
+
   it("stops one that is cancelled, and all when the picker goes", () => {
     const { tasks, onUpload } = byHand();
     const { unmount } = render(<Page onUpload={onUpload} />);

@@ -311,6 +311,11 @@ const labels: PropDocs<MediaPickerLabels> = {
     default: '"film.mov is too large. The limit is 10 MB."',
     description: "Why a file wasn't taken.",
   },
+  moreRefused: {
+    type: "(count: number) => string",
+    default: '"7 more files were not added."',
+    description: "After the first of them.",
+  },
   list: {
     type: "string",
     default: '"Media"',
