@@ -91,7 +91,9 @@ test("takes keys, presses and the wheel once control has come, and gives them ba
   // Out of the picture and still held.
   await page.mouse.move(box.x + box.width + 300, box.y + box.height / 2);
   const drag = (await sent(page)).at(-1);
-  expect(drag).toMatchObject({ type: "pointermove", x: 999, y: 250, button: 0 });
+  expect(drag).toMatchObject({ type: "pointermove", x: 999, button: 0 });
+  // One pixel of the page is two over there, and Firefox tells whole ones only.
+  expect(Math.abs((drag?.y ?? 0) - 250)).toBeLessThanOrEqual(2);
   await page.mouse.up();
   await page.mouse.move(box.x + 10, box.y + 10);
   await page.mouse.wheel(0, 100);
