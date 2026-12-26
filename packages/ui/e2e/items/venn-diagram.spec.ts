@@ -42,7 +42,7 @@ for (const width of [900, 340]) {
   test(`names and numbers never lie on each other at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1200 });
     await open(page);
-    for (const label of ["To work", "Thin"]) {
+    for (const label of ["To work", "Thin", "Wide letters"]) {
       const all = [...(await boxes(page, label, "name")), ...(await boxes(page, label, "text"))];
       for (const [i, a] of all.entries()) {
         for (const b of all.slice(i + 1)) {
@@ -56,5 +56,19 @@ for (const width of [900, 340]) {
       }
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+
+  test(`a short name of wide letters is whole at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1200 });
+    await open(page);
+    const names = await page
+      .getByRole("figure", { name: "Wide letters" })
+      .locator('[data-slot="venn-diagram-name"]')
+      .evaluateAll((all) => all.map((el) => [el.textContent, el.scrollWidth - el.clientWidth]));
+    expect(names).toEqual([
+      ["Mammals", 0],
+      ["WWW", 0],
+      ["Gamma", 0],
+    ]);
   });
 }

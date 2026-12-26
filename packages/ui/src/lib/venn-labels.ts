@@ -13,6 +13,7 @@ export interface VennPlot {
 export interface VennPlace {
   x: number;
   y: number;
+  /** The most it may take. */
   width: number;
   line: { x: number; y: number; toX: number; toY: number } | null;
 }
@@ -187,6 +188,19 @@ export function vennPlot({
       xs[k] = Math.min(end - reach, xs[k] as number);
       end = xs[k] - reach - 2 * GAP;
     }
+    /** Half of what a name may take, for it can be wider than it was guessed: to the edge, or half of the way to the next. */
+    const free = xs.map((x, k) =>
+      xs.reduce(
+        (least, other, j) =>
+          j === k
+            ? least
+            : Math.min(
+                least,
+                (Math.abs(other - x) - (half[j] as number) + (half[k] as number) - GAP) / 2,
+              ),
+        Math.min(x, width - x),
+      ),
+    );
     group.forEach((i, k) => {
       const x = xs[k] as number;
       const { x: middle, y, r } = placed[i] as VennCircle;
@@ -210,7 +224,7 @@ export function vennPlot({
       places[i] = {
         x,
         y: at,
-        width: widths[k] as number,
+        width: 2 * (free[k] as number),
         line: near ? null : { x, y: from, toX, toY },
       };
       const own = places[i]?.line;

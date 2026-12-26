@@ -28,5 +28,15 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       label="Thin"
       locale="en-US"
     />
+    <VennDiagram
+      sets={[
+        { id: "a", label: "Mammals", size: 50 },
+        { id: "b", label: "WWW", size: 40 },
+        { id: "c", label: "Gamma", size: 30 },
+      ]}
+      overlaps={[{ sets: ["a", "b"], size: 10 }]}
+      label="Wide letters"
+      locale="en-US"
+    />
   </main>,
 );
