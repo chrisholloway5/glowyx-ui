@@ -392,16 +392,18 @@ function Hint({ hint, onClose, label }: HintProps) {
   return (
     <div
       ref={box}
-      className="wrap-break-word relative mt-auto rounded-lg border border-border bg-card p-3 text-card-foreground text-sm group-data-folded/sidebar:hidden"
+      className="wrap-break-word relative mt-auto rounded-lg border border-border bg-card px-3 py-2.5 text-card-foreground text-sm group-data-folded/sidebar:hidden"
     >
       <p className="pe-7 font-medium">{hint.title}</p>
-      <p className="mt-1 text-pretty text-muted-foreground">{hint.text}</p>
-      <a
-        href={hint.link.href}
-        className="mt-2 inline-block rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2"
-      >
-        {hint.link.label}
-      </a>
+      <p className="mt-1 text-muted-foreground">
+        {hint.text}{" "}
+        <a
+          href={hint.link.href}
+          className="rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2"
+        >
+          {hint.link.label}
+        </a>
+      </p>
       <IconButton label={label} size="sm" onClick={close} className="absolute end-1 top-1">
         <XIcon />
       </IconButton>
