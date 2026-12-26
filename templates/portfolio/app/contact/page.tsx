@@ -1,0 +1,54 @@
+import { ContactDetail, ContactDetails } from "glowyx-ui";
+import { Hang } from "@/components/hang";
+import { LetterForm } from "@/components/letter-form";
+import { budgets, files, sentence, steps, topics } from "@/content/contact";
+import { pages, site } from "@/content/site";
+import { metadataOf } from "@/lib/metadata";
+
+export const metadata = metadataOf(pages.contact);
+
+export default function Contact() {
+  return (
+    <>
+      <Hang
+        margin={
+          <h1 className="font-semibold text-lg tracking-tight lg:pt-3">{pages.contact.title}</h1>
+        }
+      >
+        <p className="display text-[clamp(2.125rem,1.1rem+4.4vw,5.25rem)]">{sentence}</p>
+      </Hang>
+
+      <Hang
+        className="py-0"
+        margin={
+          <ContactDetails icons={false} size="sm" className="max-lg:mb-8">
+            <ContactDetail kind="email">{site.email}</ContactDetail>
+            <ContactDetail term="Studio">{site.place}</ContactDetail>
+            <ContactDetail term="Time">{site.free}</ContactDetail>
+          </ContactDetails>
+        }
+      >
+        <div className="max-w-[42rem]">
+          <LetterForm
+            {...{ topics, budgets, files }}
+            reply={site.reply}
+            mailTo={site.email}
+            privacy={pages.privacy.href}
+          />
+        </div>
+      </Hang>
+
+      <Hang margin={<h2 className="note lg:pt-1">And then</h2>}>
+        <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-3">
+          {steps.map(({ title, text }, at) => (
+            <li key={title} className="border-border border-t pt-4">
+              <span className="note">{at + 1}</span>
+              <h3 className="mt-2 font-semibold text-xl tracking-tight">{title}</h3>
+              <p className="mt-2 text-pretty text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </Hang>
+    </>
+  );
+}

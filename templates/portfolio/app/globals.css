@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Large words are wide and close to each other. They grow with the window and with the reader's text size. */
+@utility display {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* What stands in the margin: a number, a date, a fact. */
+@utility note {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
