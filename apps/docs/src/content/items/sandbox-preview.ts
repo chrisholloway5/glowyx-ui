@@ -173,7 +173,7 @@ export default {
     {
       id: "closed",
       title: "What the page can't do",
-      text: "It has an origin of its own that is nobody's: your page, your cookies and your storage are out of its reach, and there is no prop that opens them. A content policy lets it load and send nothing, but to the origins in `network`, and it can't lead its frame elsewhere. It doesn't learn the address of your page, so the addresses in it have to be whole: `/logo.png` leads nowhere. What it asks of `localStorage` goes to a stand-in in memory, which is empty after a reload.",
+      text: "It has an origin of its own that is nobody's: your page, your cookies and your storage are out of its reach, and there is no prop that opens them. A content policy lets it load and send nothing, but to the origins in `network`, and it can't lead its frame elsewhere. It doesn't learn the address of your page, so the addresses in it have to be whole: `/logo.png` leads nowhere. What it asks of `localStorage` goes to a stand-in in memory, which is empty after a reload. A page from `src` has the closed origin alone: it may use the network, and nothing holds back its focus.",
     },
     {
       id: "open-origins",
