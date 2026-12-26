@@ -379,9 +379,9 @@ export const TransferDetails = forwardRef<HTMLDivElement, TransferDetailsProps>(
       "div",
       "transfer-details",
       cn(
-        "@container/transfer block w-full min-w-0 text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "@container/transfer block w-full min-w-0 text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         variant === "card" &&
-          "rounded-xl border border-border bg-card shadow-foreground/6 shadow-xs print:shadow-none",
+          "rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card shadow-foreground/6 shadow-xs print:shadow-none",
         variant === "card" && (size === "sm" ? "p-3.5" : "p-5"),
       ),
       {

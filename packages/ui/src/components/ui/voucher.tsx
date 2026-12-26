@@ -160,14 +160,14 @@ const layouts: Record<Orientation, { grid: string; value: string; stub: string; 
     // The room above what stands below the line. A cell of its own, whichever part comes first.
     grid: "grid-cols-1 before:col-start-1 before:row-start-2 before:h-4 before:content-[''] [&>[data-slot=voucher-dates]]:row-start-3",
     value: "row-start-1 mb-4",
-    stub: "row-end-2 rounded-ss-xl rounded-se-xl border-b-0 [--a:0_100%] [--b:100%_100%]",
-    body: "row-start-2 rounded-es-xl rounded-ee-xl [border-top-style:dashed] [--a:0_0] [--b:100%_0]",
+    stub: "row-end-2 rounded-ss-(--glowyx-radius-card,--theme(--radius-xl)) rounded-se-(--glowyx-radius-card,--theme(--radius-xl)) border-b-0 [--a:0_100%] [--b:100%_100%]",
+    body: "row-start-2 rounded-es-(--glowyx-radius-card,--theme(--radius-xl)) rounded-ee-(--glowyx-radius-card,--theme(--radius-xl)) [border-top-style:dashed] [--a:0_0] [--b:100%_0]",
   },
   horizontal: {
     grid: "grid-cols-[var(--voucher-stub)_minmax(0,1fr)] grid-rows-[repeat(9,auto)_1fr] [&>:not([data-surface],[data-slot=voucher-value])]:col-start-2 [&>[data-slot=voucher-dates]]:row-start-1",
     value: "col-start-1 row-start-1 row-end-[-1] self-center data-[kind=coupon]:text-center",
-    stub: "col-end-2 rounded-ss-xl rounded-es-xl border-e-0 [--a:100%_0] [--b:100%_100%] rtl:[--a:0_0] rtl:[--b:0_100%]",
-    body: "col-start-2 rounded-se-xl rounded-ee-xl [border-inline-start-style:dashed] [--a:0_0] [--b:0_100%] rtl:[--a:100%_0] rtl:[--b:100%_100%]",
+    stub: "col-end-2 rounded-ss-(--glowyx-radius-card,--theme(--radius-xl)) rounded-es-(--glowyx-radius-card,--theme(--radius-xl)) border-e-0 [--a:100%_0] [--b:100%_100%] rtl:[--a:0_0] rtl:[--b:0_100%]",
+    body: "col-start-2 rounded-se-(--glowyx-radius-card,--theme(--radius-xl)) rounded-ee-(--glowyx-radius-card,--theme(--radius-xl)) [border-inline-start-style:dashed] [--a:0_0] [--b:0_100%] rtl:[--a:100%_0] rtl:[--b:100%_100%]",
   },
   auto: {
     grid: cn(
@@ -178,13 +178,13 @@ const layouts: Record<Orientation, { grid: string; value: string; stub: string; 
     value:
       "row-start-1 mb-4 @min-[24rem]/voucher:col-start-1 @min-[24rem]/voucher:row-end-[-1] @min-[24rem]/voucher:mb-0 @min-[24rem]/voucher:self-center @min-[24rem]/voucher:data-[kind=coupon]:text-center",
     stub: cn(
-      "row-end-2 rounded-ss-xl rounded-se-xl border-b-0 [--a:0_100%] [--b:100%_100%]",
-      "@min-[24rem]/voucher:col-end-2 @min-[24rem]/voucher:row-end-auto @min-[24rem]/voucher:rounded-se-none @min-[24rem]/voucher:rounded-es-xl @min-[24rem]/voucher:border-e-0 @min-[24rem]/voucher:border-b",
+      "row-end-2 rounded-ss-(--glowyx-radius-card,--theme(--radius-xl)) rounded-se-(--glowyx-radius-card,--theme(--radius-xl)) border-b-0 [--a:0_100%] [--b:100%_100%]",
+      "@min-[24rem]/voucher:col-end-2 @min-[24rem]/voucher:row-end-auto @min-[24rem]/voucher:rounded-se-none @min-[24rem]/voucher:rounded-es-(--glowyx-radius-card,--theme(--radius-xl)) @min-[24rem]/voucher:border-e-0 @min-[24rem]/voucher:border-b",
       "@min-[24rem]/voucher:[--a:100%_0] rtl:@min-[24rem]/voucher:[--a:0_0] rtl:@min-[24rem]/voucher:[--b:0_100%]",
     ),
     body: cn(
-      "row-start-2 rounded-es-xl rounded-ee-xl [border-top-style:dashed] [--a:0_0] [--b:100%_0]",
-      "@min-[24rem]/voucher:col-start-2 @min-[24rem]/voucher:row-start-auto @min-[24rem]/voucher:rounded-es-none @min-[24rem]/voucher:rounded-se-xl @min-[24rem]/voucher:[border-inline-start-style:dashed] @min-[24rem]/voucher:[border-top-style:solid]",
+      "row-start-2 rounded-es-(--glowyx-radius-card,--theme(--radius-xl)) rounded-ee-(--glowyx-radius-card,--theme(--radius-xl)) [border-top-style:dashed] [--a:0_0] [--b:100%_0]",
+      "@min-[24rem]/voucher:col-start-2 @min-[24rem]/voucher:row-start-auto @min-[24rem]/voucher:rounded-es-none @min-[24rem]/voucher:rounded-se-(--glowyx-radius-card,--theme(--radius-xl)) @min-[24rem]/voucher:[border-inline-start-style:dashed] @min-[24rem]/voucher:[border-top-style:solid]",
       "@min-[24rem]/voucher:[--b:0_100%] rtl:@min-[24rem]/voucher:[--a:100%_0] rtl:@min-[24rem]/voucher:[--b:100%_100%]",
     ),
   },
@@ -321,7 +321,7 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
     "article",
     "voucher",
     cn(
-      "relative block w-full min-w-0 rounded-xl text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      "relative block w-full min-w-0 rounded-(--glowyx-radius-card,--theme(--radius-xl)) text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
       orientation === "auto" && "@container/voucher",
     ),
     {
@@ -379,7 +379,7 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
                   aria-hidden="true"
                   data-surface=""
                   data-slot="voucher-surface"
-                  className="absolute inset-0 -z-1 rounded-xl border border-border bg-card shadow-foreground/6 shadow-xs"
+                  className="absolute inset-0 -z-1 rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card shadow-foreground/6 shadow-xs"
                 />
               )}
               <Dates from={from} until={until} today={today} />
