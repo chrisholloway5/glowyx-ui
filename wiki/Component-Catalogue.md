@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->558 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->560 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (82) ·
-[Dates and times](#dates-and-times) (35) ·
+[Dates and times](#dates-and-times) (37) ·
 [Data display](#data-display) (48) ·
 [Media](#media) (28) ·
 [Navigation](#navigation) (37) ·
@@ -127,6 +127,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Appointment Picker](https://glowyx-ui.com/docs/components/appointment-picker/) | Pick a day, then a free time, in one's own time zone: booking in one piece. |
 | [Calendar](https://glowyx-ui.com/docs/components/calendar/) | A month to pick a day from, or several days, with keys, limits and marks. |
 | [Calendar Parts](https://glowyx-ui.com/docs/components/calendar-parts/) | The month, its header, its keys and its days: what all calendars here are made of. |
 | [Countdown](https://glowyx-ui.com/docs/components/countdown/) | The time left until a moment in days, hours, minutes and seconds. |
@@ -142,6 +143,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/) | A day and a time in one field, with the time zone when it matters. |
 | [Day Heading](https://glowyx-ui.com/docs/components/day-heading/) | Today, Yesterday or the date, over a chat, a feed or a list grouped by day. |
 | [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/) | The frame of a full calendar: its events, its views, its heading and its days. |
+| [Event Calendar Agenda](https://glowyx-ui.com/docs/components/event-calendar-agenda/) | Events as a list under the day they are on: the view that works on every phone. |
 | [Event Calendar Month](https://glowyx-ui.com/docs/components/event-calendar-month/) | A month of events, with long ones running over its days and the rest behind a count. |
 | [Event Calendar Week](https://glowyx-ui.com/docs/components/event-calendar-week/) | A week, some days or one day of events against the hours, with an all-day row. |
 | [Local Time](https://glowyx-ui.com/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |

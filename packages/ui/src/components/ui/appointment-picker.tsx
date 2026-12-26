@@ -497,7 +497,8 @@ export const AppointmentPicker = forwardRef<HTMLDivElement, AppointmentPickerPro
         data-size={size}
         data-readonly={readOnly ? "" : undefined}
         className={cn(
-          "@container/appointment-picker relative w-full min-w-0 text-foreground",
+          // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
+          "@container/appointment-picker relative w-full min-w-0 text-foreground [contain-intrinsic-inline-size:min(20rem,75vw)]",
           children === undefined && [
             "rounded-lg border border-border bg-card text-card-foreground shadow-xs has-[>[data-invalid]]:border-destructive forced-colors:has-[>[data-invalid]]:border-2 forced-colors:has-[>[data-invalid]]:border-dashed",
             layout === "columns" ? "max-w-xl" : "max-w-md",

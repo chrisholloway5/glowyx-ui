@@ -156,6 +156,10 @@
       "types": "./dist/components/ui/app-store-button.d.ts",
       "default": "./dist/components/ui/app-store-button.js"
     },
+    "./appointment-picker": {
+      "types": "./dist/components/ui/appointment-picker.d.ts",
+      "default": "./dist/components/ui/appointment-picker.js"
+    },
     "./arc-diagram": {
       "types": "./dist/components/charts/arc-diagram.d.ts",
       "default": "./dist/components/charts/arc-diagram.js"
@@ -956,6 +960,10 @@
       "types": "./dist/components/ui/event-calendar.d.ts",
       "default": "./dist/components/ui/event-calendar.js"
     },
+    "./event-calendar-agenda": {
+      "types": "./dist/components/ui/event-calendar-agenda.d.ts",
+      "default": "./dist/components/ui/event-calendar-agenda.js"
+    },
     "./event-calendar-month": {
       "types": "./dist/components/ui/event-calendar-month.d.ts",
       "default": "./dist/components/ui/event-calendar-month.js"
@@ -1207,6 +1215,10 @@
     "./icon-tile": {
       "types": "./dist/components/ui/icon-tile.d.ts",
       "default": "./dist/components/ui/icon-tile.js"
+    },
+    "./ics": {
+      "types": "./dist/lib/ics.d.ts",
+      "default": "./dist/lib/ics.js"
     },
     "./illustration": {
       "types": "./dist/components/ui/illustration.d.ts",

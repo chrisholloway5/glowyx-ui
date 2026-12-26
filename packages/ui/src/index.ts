@@ -1361,6 +1361,27 @@ export {
   type AppStoreSystem,
 } from "./components/ui/app-store-button.js";
 export {
+  type Appointment,
+  AppointmentPicker,
+  type AppointmentPickerActions,
+  AppointmentPickerCalendar,
+  type AppointmentPickerCalendarOwnProps,
+  type AppointmentPickerCalendarProps,
+  type AppointmentPickerLabels,
+  type AppointmentPickerOwnProps,
+  type AppointmentPickerProps,
+  AppointmentPickerSlots,
+  type AppointmentPickerSlotsOwnProps,
+  type AppointmentPickerSlotsProps,
+  AppointmentPickerSummary,
+  type AppointmentPickerSummaryOwnProps,
+  type AppointmentPickerSummaryProps,
+  AppointmentPickerZone,
+  type AppointmentPickerZoneOwnProps,
+  type AppointmentPickerZoneProps,
+  type AppointmentRange,
+} from "./components/ui/appointment-picker.js";
+export {
   ArticleByline,
   type ArticleBylineOwnProps,
   type ArticleBylineProps,
@@ -2739,6 +2760,12 @@ export {
   type UseEventCalendarReturn,
   useEventCalendar,
 } from "./components/ui/event-calendar.js";
+export {
+  EventCalendarAgenda,
+  type EventCalendarAgendaLabels,
+  type EventCalendarAgendaOwnProps,
+  type EventCalendarAgendaProps,
+} from "./components/ui/event-calendar-agenda.js";
 export {
   type EventCalendarDayPressDetails,
   EventCalendarMonth,
@@ -7328,6 +7355,7 @@ export {
   matchesHotkey,
   parseHotkey,
 } from "./lib/hotkey.js";
+export { type IcsEvent, type IcsOptions, type IcsPerson, icsBlob, toIcs } from "./lib/ics.js";
 export { type ImageColor, type ImageColors, imageColors } from "./lib/image-colors.js";
 export {
   adjustMatrix,

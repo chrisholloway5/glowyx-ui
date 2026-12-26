@@ -162,6 +162,11 @@ test("nothing sticks out in a narrow place", everywhere, async ({ page }) => {
   expect(wide).toEqual([]);
 });
 
+test("a parent that shrinks to fit leaves room for the days", async ({ page }) => {
+  await open(page, "Shrunk");
+  expect((await boxOf(slot(page, "appointment-picker"))).width).toBeGreaterThan(300);
+});
+
 test("right to left", everywhere, async ({ page }) => {
   await open(page, "Arabic", { dir: "rtl" });
   const days = await boxOf(slot(page, "appointment-picker-days"));

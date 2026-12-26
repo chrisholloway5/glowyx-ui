@@ -18,6 +18,7 @@ import addressFormFieldsItem from "../content/items/address-form-fields.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import adjacencyMatrixItem from "../content/items/adjacency-matrix.ts";
 import adjacencyMatrixViewItem from "../content/items/adjacency-matrix-view.ts";
+import agendaRowsItem from "../content/items/agenda-rows.ts";
 import agentPlanItem from "../content/items/agent-plan.ts";
 import agentPlanTasksItem from "../content/items/agent-plan-tasks.ts";
 import agentQuestionItem from "../content/items/agent-question.ts";
@@ -43,6 +44,8 @@ import answerCallsItem from "../content/items/answer-calls.ts";
 import appScreenItem from "../content/items/app-screen.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import appStoreButtonItem from "../content/items/app-store-button.ts";
+import appointmentDaysItem from "../content/items/appointment-days.ts";
+import appointmentPickerItem from "../content/items/appointment-picker.ts";
 import arcDiagramItem from "../content/items/arc-diagram.ts";
 import arcDiagramLayoutItem from "../content/items/arc-diagram-layout.ts";
 import arcDiagramLooksItem from "../content/items/arc-diagram-looks.ts";
@@ -335,6 +338,7 @@ import errorBoundaryItem from "../content/items/error-boundary.ts";
 import errorIllustrationsItem from "../content/items/error-illustrations.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventCalendarItem from "../content/items/event-calendar.ts";
+import eventCalendarAgendaItem from "../content/items/event-calendar-agenda.ts";
 import eventCalendarMonthItem from "../content/items/event-calendar-month.ts";
 import eventCalendarPartsItem from "../content/items/event-calendar-parts.ts";
 import eventCalendarWeekItem from "../content/items/event-calendar-week.ts";
@@ -574,6 +578,7 @@ import iconPartsItem from "../content/items/icon-parts.ts";
 import iconSwapItem from "../content/items/icon-swap.ts";
 import iconTextItem from "../content/items/icon-text.ts";
 import iconTileItem from "../content/items/icon-tile.ts";
+import icsItem from "../content/items/ics.ts";
 import illustrationItem from "../content/items/illustration.ts";
 import imageItem from "../content/items/image.ts";
 import imageColorsItem from "../content/items/image-colors.ts";
@@ -1080,6 +1085,8 @@ import unwrapElementItem from "../content/items/unwrap-element.ts";
 import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
+import useAppointmentSlotsItem from "../content/items/use-appointment-slots.ts";
+import useAppointmentViewItem from "../content/items/use-appointment-view.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
 import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
@@ -1346,6 +1353,7 @@ export const items = listOf(
   toggleGroupItem,
   transferListItem,
   unitInputItem,
+  appointmentPickerItem,
   calendarItem,
   calendarPartsItem,
   countdownItem,
@@ -1361,6 +1369,7 @@ export const items = listOf(
   dateTimePickerItem,
   dayHeadingItem,
   eventCalendarItem,
+  eventCalendarAgendaItem,
   eventCalendarMonthItem,
   eventCalendarWeekItem,
   localTimeItem,
@@ -2119,9 +2128,11 @@ export const items = listOf(
   addressFormFieldsItem,
   addressFormatsItem,
   adjacencyMatrixViewItem,
+  agendaRowsItem,
   agentPlanTasksItem,
   answerCallsItem,
   appScreenItem,
+  appointmentDaysItem,
   arcDiagramLayoutItem,
   arcDiagramLooksItem,
   arcDiagramTextItem,
@@ -2293,6 +2304,7 @@ export const items = listOf(
   horizonChartBandsItem,
   hotkeyItem,
   iconPartsItem,
+  icsItem,
   imageColorsItem,
   imageExportItem,
   imageMarksItem,
@@ -2479,6 +2491,8 @@ export const items = listOf(
   useActivePlaceItem,
   useHeatmapPlaceItem,
   useSortableTreeDragItem,
+  useAppointmentSlotsItem,
+  useAppointmentViewItem,
   useAttachItem,
   useBackgroundItem,
   useBrowserDictationItem,

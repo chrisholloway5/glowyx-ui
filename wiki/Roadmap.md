@@ -25,7 +25,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 576 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 578 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | 1,245 | 1,245 | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
@@ -161,23 +161,23 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 159 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 161 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 558 | 142 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 26,899 | 6,715 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 560 | 144 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 26,928 | 6,744 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 644 | 8 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 558 by group</summary>
+<summary>The 560 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 82 | 16 | Message Form, Repeater, Unit Input, Schema Form, Signup Form, Checkbox Tree |
-| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 35 | 14 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
+| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 37 | 16 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 48 | 15 | Quote Parts, Person Parts, Barcode, Diff Viewer, Activity Feed, Article Parts |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 28 | 4 | Logo, Image Cover, File Preview, Audio Recorder |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 37 | 9 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |

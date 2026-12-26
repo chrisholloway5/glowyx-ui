@@ -142,6 +142,13 @@ export const Narrow = () => (
   </div>
 );
 
+/** Nothing around it says how wide it is. */
+export const Shrunk = () => (
+  <div style={{ display: "inline-block" }}>
+    <AppointmentPicker {...london} aria-label="Visit" slots={few} />
+  </div>
+);
+
 export const Arabic = () => (
   <div style={{ width: 600 }}>
     <AppointmentPicker
