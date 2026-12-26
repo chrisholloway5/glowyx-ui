@@ -7610,6 +7610,22 @@
       ]
     },
     {
+      "name": "cta-light",
+      "type": "registry:block",
+      "title": "Call to Action: Over Light",
+      "description": "A dark panel with moving light behind one large sentence, for the end of a showy page.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cta-light/cta-light.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cta-light/cta-light-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-centered",
       "type": "registry:block",
       "title": "Centred Call to Action",
@@ -7826,6 +7842,22 @@
       ]
     },
     {
+      "name": "features-services",
+      "type": "registry:block",
+      "title": "Features: Services List",
+      "description": "What a business offers, one wide row each with a price from and a link.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-services/features-services.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-services/features-services-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-header-floating",
       "type": "registry:block",
       "title": "Floating Site Header",
@@ -7894,6 +7926,22 @@
       ]
     },
     {
+      "name": "steps-timeline",
+      "type": "registry:block",
+      "title": "How It Works: Down the Page",
+      "description": "The steps of something long, one below the other, each with its share of the whole time.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/steps-timeline/steps-timeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/steps-timeline/steps-timeline-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "legal-page",
       "type": "registry:block",
       "title": "Legal Page",
@@ -7930,6 +7978,22 @@
       ]
     },
     {
+      "name": "logos-marquee",
+      "type": "registry:block",
+      "title": "Logos: Moving Rows",
+      "description": "Marks that glide past in one or two rows, with a button that stops them.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/logos-marquee/logos-marquee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/logos-marquee/logos-marquee-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "numbers-row",
       "type": "registry:block",
       "title": "Numbers in a Row",
@@ -7941,6 +8005,22 @@
         },
         {
           "path": "apps/docs/src/blocks/numbers-row/numbers-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "numbers-split",
+      "type": "registry:block",
+      "title": "Numbers: With a Story",
+      "description": "A few figures with a sentence each, beside the words that say why these are counted.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/numbers-split/numbers-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/numbers-split/numbers-split-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -8189,6 +8269,22 @@
         },
         {
           "path": "apps/docs/src/blocks/site-header-menus/site-header-menus-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-statement",
+      "type": "registry:block",
+      "title": "Statement Hero",
+      "description": "One sentence as large as the page, with small pictures between its words.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/hero-statement/hero-statement.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/hero-statement/hero-statement-data.tsx",
           "type": "registry:component"
         }
       ]

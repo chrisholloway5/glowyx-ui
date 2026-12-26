@@ -489,7 +489,7 @@ function ItemText({
 
 /** A row of the sheet. */
 const rowClasses = cn(
-  "flex min-h-12 w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center gap-3 rounded-md px-3 py-2.5 text-start text-base/6 text-foreground no-underline wrap-anywhere",
+  "flex min-h-(--glowyx-action-sheet-item-height,--spacing(12)) w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none items-center gap-3 rounded-(--glowyx-action-sheet-item-radius,--theme(--radius-md)) px-3 py-2.5 text-start text-base/6 text-foreground no-underline wrap-anywhere",
   "transition-[background-color] duration-150 hover:bg-muted active:bg-muted motion-reduce:transition-none",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
   "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:bg-transparent aria-disabled:opacity-50",

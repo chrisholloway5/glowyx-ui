@@ -86,7 +86,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
       {/* Content that is placed and has a ground of its own covers the viewport's outline, which is the ring there. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 hidden rounded-[inherit] border-2 border-[Highlight] forced-colors:peer-focus-visible/viewport:block"
+        className="glowyx pointer-events-none absolute inset-0 z-10 hidden rounded-[inherit] border-2 border-[Highlight] forced-colors:peer-focus-visible/viewport:block"
       />
       {scrollbar !== "hidden" && (
         <>

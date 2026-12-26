@@ -259,4 +259,19 @@ export default {
     limit: 5_500,
     why: "It finds targets that come late, brings them into view, lights them and holds the focus there: a card alone would be a Popover.",
   },
+  variables: [
+    {
+      name: "--glowyx-tour-width",
+      default: "20rem",
+      description: "How wide a step is.",
+      part: "tour-content",
+    },
+    {
+      name: "--glowyx-tour-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The dot of the step that is shown, or the bar.",
+      part: "tour-dot",
+    },
+  ],
 } as const satisfies Item;

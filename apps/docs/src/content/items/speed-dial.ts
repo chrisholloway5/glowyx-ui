@@ -235,4 +235,32 @@ export default {
     "The button opens a menu, and is read as such. It opens on a press only, never under a pointer or with the focus, so that a tap doesn't choose an action by accident. After choosing, or with Escape, the focus goes back to the button. A press beside the actions closes them and presses nothing else. Each action has its name in the page, also when only a tooltip shows it. A button that hides while scrolling stays reachable: the focus brings it back.",
   motion:
     "The actions come out one after another, 30 ms apart, and the icon turns into a cross. With reduced motion they are there at once.",
+  variables: [
+    {
+      name: "--glowyx-speed-dial-size",
+      default: "3rem",
+      description: "How large the round button is.",
+      part: ["speed-dial-trigger", "floating-button"],
+    },
+    {
+      name: "--glowyx-speed-dial-action-size",
+      default: "2.75rem",
+      description: "How large the circle of an action is.",
+      part: "speed-dial-item-icon",
+    },
+    {
+      name: "--glowyx-speed-dial-gap",
+      default: "0.5rem",
+      description: "The space between two actions.",
+      part: "speed-dial-content",
+    },
+    {
+      name: "--glowyx-speed-dial-action-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The circle of the action that the pointer or the keys are on. Its icon stays `--primary-foreground`.",
+      part: "speed-dial-item-icon",
+    },
+  ],
 } as const satisfies Item;

@@ -19,6 +19,7 @@ const faults: Readonly<Record<string, RegExp>> = {
   "narrow-cut": /^at 320px, div "Words that nobody gets to read" is cut off by div/,
   "narrow-spaced": /^at 320px, div "4006381333931" is cut off by div/,
   "narrow-halves": /^at 320px, div "42" is cut off by div/,
+  "narrow-under": /^at 320px, div "42" is cut off by div/,
   "narrow-lifting-card": /^at 320px, p "Everything in Starter.*" is cut off by section/,
   "narrow-lifting-row": /^at 320px, span "€420" is cut off by ul/,
   "large-text-height": /^div "Fits at first" is cut off by div/,

@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 287 finished, 4 being made, 129 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 293 finished, 4 being made, 123 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,079 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 757 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 646 to come |
@@ -37,11 +37,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +275 | +3 | **695** | 6,000 or more | 0.6.0 | 11 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +281 | +3 | **701** | 6,000 or more | 0.6.0 | 11 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 30 or more | 0.6.0 | 16 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +428 | 0 | **1,064** | 6,000 or more | 0.6.0 | 17 % `■□□□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +446 | 0 | **1,082** | 6,000 or more | 0.6.0 | 18 % `■□□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 180 or more | 0.6.0 | 0 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +3 | 0 | **105** | 600 or more | 0.6.0 | 17 % `■□□□□□□□□□` |
@@ -87,10 +87,10 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Background effects | 6 | +3 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
 | Interactive effects | 23 | +12 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
-| Sections and pages for websites | 0 | +42 | 486 | 482 | 1,010 | 4 % `□□□□□□□□□□` |
+| Sections and pages for websites | 0 | +48 | 480 | 482 | 1,010 | 4 % `□□□□□□□□□□` |
 | Sections and pages for apps | 1 | 0 | 459 | 560 | 1,020 | 0 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 0 | 0 | 140 | 120 | 260 | 0 % `□□□□□□□□□□` |
-| **Together** | 417 | +275 | 2,446 | 3,222 | 6,360 | 10 % `■□□□□□□□□□` |
+| **Together** | 417 | +281 | 2,440 | 3,222 | 6,360 | 10 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -233,7 +233,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**723 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**729 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 178</summary>
@@ -276,15 +276,15 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for websites: 42</summary>
+<summary>Sections and pages for websites: 48</summary>
 
-- **Heroes:** Hero with a Screen Below, Portfolio Hero
+- **Heroes:** Hero with a Screen Below, Portfolio Hero, Statement Hero
 - **Landing pages:** CV Page
 - **Headers and footers:** Directory Footer, Floating Site Header, Footer with Email Address, Footer with Newsletter, One-page Header, Page Opening, Page Opening with Facts, Simple Footer, Simple Site Header, Site Footer with Columns, Site Header for One Task, Site Header with Menus
-- **Features:** Bento: Picture Mosaic, Feature Beside a Picture, Features in a Grid, Features in Rows, Features in Tabs, Features: Selected Work, Steps in a Row
+- **Features:** Bento: Picture Mosaic, Feature Beside a Picture, Features in a Grid, Features in Rows, Features in Tabs, Features: Selected Work, Features: Services List, How It Works: Down the Page, Steps in a Row
 - **Pricing:** Pricing Cards, Pricing Table
-- **Customers and proof:** Customer Stories, Logos in a Row, Numbers in a Row, Single Testimonial, Testimonials in a Grid
-- **Contact and calls to action:** Call to Action in One Row, Centred Call to Action, Contact Form and Facts, Contact: About a Project, Questions in One Column, Questions with a Person
+- **Customers and proof:** Customer Stories, Logos in a Row, Logos: Moving Rows, Numbers in a Row, Numbers: With a Story, Single Testimonial, Testimonials in a Grid
+- **Contact and calls to action:** Call to Action in One Row, Call to Action: Over Light, Centred Call to Action, Contact Form and Facts, Contact: About a Project, Questions in One Column, Questions with a Person
 - **Articles and docs:** Article Opening, Article: Ending, Blog: Titles and Dates, Changelog
 - **Company and small pages:** Legal Page, Page Not Found, Team Portraits
 
@@ -580,7 +580,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 287 finished, 4 being made, 129 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 816 React components.
+**By name:** 293 finished, 4 being made, 123 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 816 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -588,7 +588,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Charts | 15 | 0 | 0 |
 | Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
-| Sections and pages for websites | 42 | 0 | 44 |
+| Sections and pages for websites | 48 | 0 | 38 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
 | Whole templates | 5 | 0 | 5 |
@@ -609,13 +609,13 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for websites: 44</summary>
+<summary>Sections and pages for websites: 38</summary>
 
-- **Heroes:** Full Picture Hero, Statement Hero
+- **Heroes:** Full Picture Hero
 - **Headers and footers:** Announcement Line, Contact Footer, Documentation Footer, Documentation Header, Footer with Large Name, Full Screen Menu Header, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Site Header over a Picture
-- **Features:** Bento: A Place at a Glance, Features: Services List, Features: Strip of Promises, How It Works: Down the Page
-- **Customers and proof:** Customer Story: Page, Logos: Moving Rows, Numbers: With a Story, Testimonial: Portrait and Results, Testimonials: Slides
-- **Contact and calls to action:** Call to Action: Over Light, Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One
+- **Features:** Bento: A Place at a Glance, Features: Strip of Promises
+- **Customers and proof:** Customer Story: Page, Testimonial: Portrait and Results, Testimonials: Slides
+- **Contact and calls to action:** Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One
 - **Articles and docs:** API Reference Page, Article: About the Author, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Topic Page, Documentation Home Page, Documentation Page, Site Search Results
 - **Company and small pages:** Events, Job Page, Team: Few and Large, Team: With Free Places
 
@@ -734,7 +734,7 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 275 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 428 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 281 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 446 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -742,9 +742,9 @@ Each of them goes through the same steps:
 | The same in every variant, size and state | 29,537 | 9,353 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 43 | 42 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 49 | 48 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 1,064 | 428 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 1,082 | 446 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
 <summary>The 649 by group</summary>

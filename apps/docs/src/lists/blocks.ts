@@ -38,6 +38,8 @@ export const blocks = {
     import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
       default: file.CtaCentered,
     })),
+  "cta-light": () =>
+    import("../blocks/cta-light/cta-light.tsx").then((file) => ({ default: file.CtaLight })),
   "cv-page": () =>
     import("../blocks/cv-page/cv-page.tsx").then((file) => ({ default: file.CvPage })),
   "features-grid": () =>
@@ -51,6 +53,10 @@ export const blocks = {
   "features-rows": () =>
     import("../blocks/features-rows/features-rows.tsx").then((file) => ({
       default: file.FeaturesRows,
+    })),
+  "features-services": () =>
+    import("../blocks/features-services/features-services.tsx").then((file) => ({
+      default: file.FeaturesServices,
     })),
   "features-split": () =>
     import("../blocks/features-split/features-split.tsx").then((file) => ({
@@ -68,8 +74,16 @@ export const blocks = {
     import("../blocks/hero-screen-below/hero-screen-below.tsx").then((file) => ({
       default: file.HeroScreenBelow,
     })),
+  "hero-statement": () =>
+    import("../blocks/hero-statement/hero-statement.tsx").then((file) => ({
+      default: file.HeroStatement,
+    })),
   "legal-page": () =>
     import("../blocks/legal-page/legal-page.tsx").then((file) => ({ default: file.LegalPage })),
+  "logos-marquee": () =>
+    import("../blocks/logos-marquee/logos-marquee.tsx").then((file) => ({
+      default: file.LogosMarquee,
+    })),
   "logos-row": () =>
     import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
   "not-found-page": () =>
@@ -78,6 +92,10 @@ export const blocks = {
     })),
   "numbers-row": () =>
     import("../blocks/numbers-row/numbers-row.tsx").then((file) => ({ default: file.NumbersRow })),
+  "numbers-split": () =>
+    import("../blocks/numbers-split/numbers-split.tsx").then((file) => ({
+      default: file.NumbersSplit,
+    })),
   "page-intro-facts": () =>
     import("../blocks/page-intro-facts/page-intro-facts.tsx").then((file) => ({
       default: file.PageIntroFacts,
@@ -144,6 +162,10 @@ export const blocks = {
     })),
   "steps-row": () =>
     import("../blocks/steps-row/steps-row.tsx").then((file) => ({ default: file.StepsRow })),
+  "steps-timeline": () =>
+    import("../blocks/steps-timeline/steps-timeline.tsx").then((file) => ({
+      default: file.StepsTimeline,
+    })),
   "team-grid": () =>
     import("../blocks/team-grid/team-grid.tsx").then((file) => ({ default: file.TeamGrid })),
   "testimonial-single": () =>

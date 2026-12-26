@@ -276,6 +276,7 @@ import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import ctaBarItem from "../content/items/cta-bar.ts";
 import ctaCenteredItem from "../content/items/cta-centered.ts";
+import ctaLightItem from "../content/items/cta-light.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import curtainRevealItem from "../content/items/curtain-reveal.ts";
 import cvPageItem from "../content/items/cv-page.ts";
@@ -404,6 +405,7 @@ import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import featuresGridItem from "../content/items/features-grid.ts";
 import featuresProjectsItem from "../content/items/features-projects.ts";
 import featuresRowsItem from "../content/items/features-rows.ts";
+import featuresServicesItem from "../content/items/features-services.ts";
 import featuresSplitItem from "../content/items/features-split.ts";
 import featuresTabsItem from "../content/items/features-tabs.ts";
 import feedItem from "../content/items/feed.ts";
@@ -1061,6 +1063,7 @@ import helpPanelItem from "../content/items/help-panel.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
 import heroPortfolioItem from "../content/items/hero-portfolio.ts";
 import heroScreenBelowItem from "../content/items/hero-screen-below.ts";
+import heroStatementItem from "../content/items/hero-statement.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import hierarchyTrailItem from "../content/items/hierarchy-trail.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
@@ -1161,6 +1164,7 @@ import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
 import logoItem from "../content/items/logo.ts";
+import logosMarqueeItem from "../content/items/logos-marquee.ts";
 import logosRowItem from "../content/items/logos-row.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import looseDateItem from "../content/items/loose-date.ts";
@@ -1242,6 +1246,7 @@ import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import numberedClausesItem from "../content/items/numbered-clauses.ts";
 import numbersRowItem from "../content/items/numbers-row.ts";
+import numbersSplitItem from "../content/items/numbers-split.ts";
 import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
@@ -1564,6 +1569,7 @@ import statusButtonItem from "../content/items/status-button.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
 import stepsRowItem from "../content/items/steps-row.ts";
+import stepsTimelineItem from "../content/items/steps-timeline.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
 import stickyBuyBarItem from "../content/items/sticky-buy-bar.ts";
 import stickyCardsItem from "../content/items/sticky-cards.ts";
@@ -2523,6 +2529,7 @@ export const items = listOf(
   bentoGalleryItem,
   blogListItem,
   ctaBarItem,
+  ctaLightItem,
   ctaCenteredItem,
   changelogPageItem,
   contactSplitItem,
@@ -2535,13 +2542,17 @@ export const items = listOf(
   featuresRowsItem,
   featuresTabsItem,
   featuresProjectsItem,
+  featuresServicesItem,
   siteHeaderFloatingItem,
   siteFooterEmailItem,
   siteFooterNewsletterItem,
   heroScreenBelowItem,
+  stepsTimelineItem,
   legalPageItem,
   logosRowItem,
+  logosMarqueeItem,
   numbersRowItem,
+  numbersSplitItem,
   siteHeaderOnePageItem,
   notFoundPageItem,
   pageIntroPlainItem,
@@ -2557,6 +2568,7 @@ export const items = listOf(
   siteFooterColumnsItem,
   siteHeaderFocusItem,
   siteHeaderMenusItem,
+  heroStatementItem,
   stepsRowItem,
   teamGridItem,
   testimonialsGridItem,

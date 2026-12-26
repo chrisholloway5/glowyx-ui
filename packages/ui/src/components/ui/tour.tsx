@@ -583,7 +583,7 @@ export const TourContent = forwardRef<HTMLDivElement, TourContentProps>(function
         finalFocus={false}
         className={(state) =>
           cn(
-            size === "md" && "w-80",
+            size === "md" && "w-(--glowyx-tour-width,--spacing(80))",
             !element && "max-h-[calc(100dvh-1rem)]",
             typeof className === "function" ? className(state) : className,
           )
@@ -741,7 +741,7 @@ export const TourProgress = forwardRef<HTMLElement, TourProgressProps>(
           key={i}
           data-slot="tour-dot"
           data-active={i === index ? "" : undefined}
-          className="size-1.5 rounded-full bg-input transition-[width,background-color] duration-200 data-active:w-4 data-active:bg-primary motion-reduce:transition-none forced-colors:bg-[GrayText] forced-colors:data-active:bg-[Highlight]"
+          className="size-1.5 rounded-full bg-input transition-[width,background-color] duration-200 data-active:w-4 data-active:bg-(--glowyx-tour-fill,--theme(--color-primary)) motion-reduce:transition-none forced-colors:bg-[GrayText] forced-colors:data-active:bg-[Highlight]"
         />
       )),
       count: labels.step(index + 1, count),
@@ -749,7 +749,7 @@ export const TourProgress = forwardRef<HTMLElement, TourProgressProps>(
         <span
           data-slot="tour-bar"
           style={{ width: `${((index + 1) / count) * 100}%` }}
-          className="h-full rounded-full bg-primary transition-[width] duration-200 motion-reduce:transition-none forced-colors:bg-[Highlight]"
+          className="h-full rounded-full bg-(--glowyx-tour-fill,--theme(--color-primary)) transition-[width] duration-200 motion-reduce:transition-none forced-colors:bg-[Highlight]"
         />
       ),
       none: null,

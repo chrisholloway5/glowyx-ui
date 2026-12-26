@@ -222,14 +222,30 @@ function halved(
   return seen >= box.bottom - 1;
 }
 
+/** Any colour that lets nothing through: neither "rgba(…)" nor one with a part after a slash. */
+const opaque = (color: string) => !/transparent|rgba|\//.test(color);
+
+/** Whether one that comes after it lies on all of it: the half of a number that the next one has replaced. */
+function replaced(box: Element): boolean {
+  const own = box.getBoundingClientRect();
+  for (let el = box.nextElementSibling; el; el = el.nextElementSibling) {
+    const { position, backgroundColor } = getComputedStyle(el);
+    if (position === "static" || !shows(el) || !opaque(backgroundColor)) continue;
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    const isAcross = left <= own.left + 1 && right >= own.right - 1;
+    if (isAcross && top <= own.top + 1 && bottom >= own.bottom - 1) return true;
+  }
+  return false;
+}
+
 function cuts(): Map<Node, string> {
   const found = new Map<Node, string>();
   const all = texts().map((text) => ({ ...text, cut: cutOf(text.parent, text.boxes) }));
   for (const text of all) {
     const { node, parent, boxes, cut } = text;
     if (!cut) continue;
-    if (cut.by && (waits(parent, cut.by, round(boxes)) || away(cut.by) || halved(text, all)))
-      continue;
+    if (cut.by && (waits(parent, cut.by, round(boxes)) || away(cut.by))) continue;
+    if (cut.by && (halved(text, all) || replaced(cut.by))) continue;
     const by = cut.by ? `cut off by ${describe(cut.by)}` : "reaches past the side of the page";
     found.set(node, `${describe(parent)} is ${by}`.replace("is reaches", "reaches"));
   }

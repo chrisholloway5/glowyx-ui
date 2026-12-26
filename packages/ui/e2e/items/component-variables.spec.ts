@@ -207,16 +207,34 @@ const press = async (page: Page) => {
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
 };
+/** Stays over its first trigger until it is there. */
+const hover = (slot: string) => async (page: Page) => {
+  await page.locator(`[data-slot=${slot}-trigger]`).first().hover();
+  await expect(page.locator(`[data-slot=${slot}-content]`)).toBeVisible();
+};
 /** What is there only after a press or a word: the example, and how it opens. */
 const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
 > = {
+  // Where there is room it is a menu, whose variables are Menu's.
+  "action-sheet": [
+    "action-sheet-basic",
+    async (page) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await press(page);
+    },
+  ],
+  "alert-dialog": ["alert-dialog-basic", press],
   "anchored-toast": ["anchored-toast-basic", (page) => page.getByRole("button").first().click()],
   "avatar-group": ["avatar-group-basic", press],
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
+  "bottom-sheet": ["bottom-sheet-basic", press],
   "command-palette": ["command-palette-basic", press],
+  "confirm-popover": ["confirm-popover-basic", press],
   "data-table-filters": ["data-table-filters-buttons", press],
   "date-filter": ["date-filter-table", press],
+  "drawer-layout": ["drawer-layout-bar", press],
+  "hover-card": ["hover-card-basic", hover("hover-card")],
   lightbox: [
     "lightbox-mixed",
     (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
@@ -228,9 +246,18 @@ const opens: Readonly<
   "mobile-nav": ["mobile-nav-basic", press],
   "model-picker": ["model-picker-basic", press],
   "setup-checklist": ["setup-checklist-floating", press],
+  // The keys go to the first action at once.
+  "speed-dial": ["speed-dial-basic", (page) => page.locator("[aria-haspopup]").press("Enter")],
   "task-tray": ["task-tray-uploads", (page) => page.getByRole("button").first().click()],
   "tool-picker": ["tool-picker-basic", press],
   "time-zone-select": ["variants", (page) => page.getByRole("combobox").first().click()],
+  tour: [
+    "tour-basic",
+    async (page) => {
+      await page.getByRole("button").last().click();
+      await expect(page.locator("[data-slot=tour-content]")).toBeVisible();
+    },
+  ],
   "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
   "user-menu": ["user-menu-basic", press],
   "voice-picker": ["voice-picker-basic", press],

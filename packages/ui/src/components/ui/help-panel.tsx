@@ -694,8 +694,8 @@ const besideClasses = {
   root: "flex max-w-full shrink-0 flex-col border-border bg-card text-card-foreground starting:opacity-0 transition-opacity duration-150 motion-reduce:transition-none",
   start: "order-first border-e",
   end: "border-s",
-  sm: "w-80",
-  md: "w-96",
+  sm: "w-(--glowyx-help-panel-width,--spacing(80))",
+  md: "w-(--glowyx-help-panel-width,--spacing(96))",
   inner:
     "sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] flex max-h-[calc(100dvh-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-inset-bottom,0px))] min-h-0 flex-col",
 };

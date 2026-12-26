@@ -36,6 +36,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-agent-question-pad": ["0.75rem"],
   "glowyx-agent-screen-radius": ["var(--radius)"],
   "glowyx-agent-screen-thumb-width": ["12rem", "20rem"],
+  "glowyx-alert-dialog-width": ["22rem"],
   "glowyx-alert-gap": ["0.625rem"],
   "glowyx-alert-pad": ["0.75rem"],
   "glowyx-app-store-button-height": ["2.25rem", "3.25rem"],
@@ -106,6 +107,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-free-shipping-meter-height": ["0.25rem"],
   "glowyx-generated-image-width": ["10rem", "32rem"],
   "glowyx-gift-options-pad": ["0.75rem"],
+  "glowyx-help-panel-width": ["20rem"],
   "glowyx-icon-button-radius": [
     "calc(var(--radius) * 0.375)",
     "calc(var(--radius) * 0.5)",
@@ -223,6 +225,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-slider-track": ["0.25rem", "0.5rem"],
   "glowyx-sortable-list-gap": ["0.375rem", "0.75rem"],
   "glowyx-sortable-list-height": ["2rem", "3.25rem"],
+  "glowyx-speed-dial-size": ["3.5rem"],
   "glowyx-stat-pad": ["1rem", "1.5rem"],
   "glowyx-stat-value-text": ["1.25rem", "2.25rem"],
   "glowyx-status-button-height": ["2rem", "2.75rem"],

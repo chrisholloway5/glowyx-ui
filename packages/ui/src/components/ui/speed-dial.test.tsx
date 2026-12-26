@@ -56,7 +56,7 @@ describe("FloatingButton", () => {
     );
     const button = screen.getByRole("button", { name: "Call" });
     expect(ref.current).toBe(button);
-    expect(button).toHaveClass("fixed", "size-12", "mine");
+    expect(button).toHaveClass("fixed", "size-(--glowyx-speed-dial-size,--spacing(12))", "mine");
     expect(button).toHaveAttribute("data-slot", "floating-button");
     expect(button.getAttribute("style")).toContain("--glowyx-inset-bottom");
     expect(button.style.marginBottom).toContain("6");
