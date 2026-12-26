@@ -1,0 +1,14 @@
+{
+  "id": "flag-trend",
+  "title": "Flag with line going up",
+  "category": "favorites",
+  "tags": [
+    "flag growth",
+    "rising flag",
+    "flag trend",
+    "flag performance",
+    "goal growth",
+    "rising goal"
+  ],
+  "shapes": [{ "part": "flag" }, { "part": "badge-trend" }]
+}

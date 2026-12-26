@@ -1,0 +1,14 @@
+{
+  "id": "flag-check",
+  "title": "Flag with check",
+  "category": "favorites",
+  "tags": [
+    "flag done",
+    "approved flag",
+    "confirmed flag",
+    "flag complete",
+    "goal done",
+    "approved goal"
+  ],
+  "shapes": [{ "part": "flag" }, { "part": "badge-check" }]
+}

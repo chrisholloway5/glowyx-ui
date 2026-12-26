@@ -1,0 +1,14 @@
+{
+  "id": "flag-minus",
+  "title": "Flag with minus",
+  "category": "favorites",
+  "tags": [
+    "remove flag",
+    "take away flag",
+    "fewer flag",
+    "less flag",
+    "remove goal",
+    "take away goal"
+  ],
+  "shapes": [{ "part": "flag" }, { "part": "badge-minus" }]
+}
