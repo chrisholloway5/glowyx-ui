@@ -63,6 +63,25 @@ test("on a very low screen all of the drawer scrolls, and a line can still be re
   await drawer.getByRole("button", { name: "Check out" }).click();
 });
 
+test("large text on a small phone leaves room for the goods, and all of the drawer scrolls", async ({
+  page,
+}) => {
+  // Just above the height at which every window scrolls as a whole.
+  await page.setViewportSize({ width: 320, height: 600 });
+  await openPage(page);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  await page.getByRole("button", { name: /^Cart/ }).click();
+  const drawer = page.getByRole("dialog");
+  const number = drawer.getByRole("textbox", { name: "Quantity, Book 3", exact: true });
+  const goods = await box(drawer.locator("[data-slot=cart-body]"));
+  expect(goods.height).toBeGreaterThan((await box(number)).height * 1.5);
+  await drawer.getByRole("button", { name: "Increase quantity of Book 3", exact: true }).click();
+  await expect(number).toHaveValue("2");
+  await drawer.getByRole("button", { name: "Check out" }).click();
+});
+
 test("Undo takes the place of a line and gets the focus, and gives it back", {
   tag: "@engines",
 }, async ({ page }) => {

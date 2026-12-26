@@ -218,7 +218,7 @@ interface SentenceProps {
   read?: string | undefined;
   /** The part in machine form. */
   time?: string | undefined;
-  partClassName?: string;
+  partClassName?: string | undefined;
 }
 
 /** A sentence with the part that matters set off, wherever a language puts it. */

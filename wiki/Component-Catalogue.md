@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->545 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->548 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (34) ·
-[Commerce](#commerce) (42) ·
+[Commerce](#commerce) (45) ·
 [Website sections](#website-sections) (17) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -604,10 +604,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Address Form](https://glowyx-ui.com/docs/components/address-form/) | Address fields that follow the chosen country: their order, names and what is needed. |
 | [App Store Button](https://glowyx-ui.com/docs/components/app-store-button/) | Leads to your app for a phone or a computer, in a neutral look of its own. |
 | [Bundle Picker](https://glowyx-ui.com/docs/components/bundle-picker/) | Offers things that go together, each to take or leave, with one price for all. |
+| [Cart](https://glowyx-ui.com/docs/components/cart/) | The shopping cart: its lines, what was removed, its total and the way to pay. |
 | [Cart Button](https://glowyx-ui.com/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
 | [Cart Line](https://glowyx-ui.com/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
 | [Checkout Section](https://glowyx-ui.com/docs/components/checkout-section/) | One step of a checkout: open to fill in, then folded to what was entered. |
 | [Coupon Field](https://glowyx-ui.com/docs/components/coupon-field/) | Takes a discount code, checks it, and lists the codes that count. |
+| [Delivery Estimate](https://glowyx-ui.com/docs/components/delivery-estimate/) | Says on the product page when it would arrive, and until when to order for that. |
 | [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
@@ -623,6 +625,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Price](https://glowyx-ui.com/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://glowyx-ui.com/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Product Card](https://glowyx-ui.com/docs/components/product-card/) | One product in a list: picture, name, price, stars, colours and a quick add. |
+| [Product Grid](https://glowyx-ui.com/docs/components/product-grid/) | A list of products in columns that fit, with loading, none found and load more. |
 | [Quantity Stepper](https://glowyx-ui.com/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://glowyx-ui.com/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
 | [Returns Picker](https://glowyx-ui.com/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |

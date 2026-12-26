@@ -352,6 +352,10 @@
       "types": "./dist/components/ui/card.d.ts",
       "default": "./dist/components/ui/card.js"
     },
+    "./cart": {
+      "types": "./dist/components/ui/cart.d.ts",
+      "default": "./dist/components/ui/cart.js"
+    },
     "./cart-button": {
       "types": "./dist/components/ui/cart-button.d.ts",
       "default": "./dist/components/ui/cart-button.js"
@@ -791,6 +795,10 @@
     "./decimal-text": {
       "types": "./dist/lib/decimal-text.d.ts",
       "default": "./dist/lib/decimal-text.js"
+    },
+    "./delivery-estimate": {
+      "types": "./dist/components/ui/delivery-estimate.d.ts",
+      "default": "./dist/components/ui/delivery-estimate.js"
     },
     "./delivery-tracker": {
       "types": "./dist/components/ui/delivery-tracker.d.ts",
@@ -1775,6 +1783,10 @@
     "./product-card": {
       "types": "./dist/components/ui/product-card.d.ts",
       "default": "./dist/components/ui/product-card.js"
+    },
+    "./product-grid": {
+      "types": "./dist/components/ui/product-grid.d.ts",
+      "default": "./dist/components/ui/product-grid.js"
     },
     "./product-illustrations": {
       "types": "./dist/components/ui/product-illustrations.d.ts",

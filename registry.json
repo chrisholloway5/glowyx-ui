@@ -5942,6 +5942,18 @@
       ]
     },
     {
+      "name": "cart",
+      "type": "registry:ui",
+      "title": "Cart",
+      "description": "The shopping cart: its lines, what was removed, its total and the way to pay.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart-button",
       "type": "registry:ui",
       "title": "Cart Button",
@@ -5985,6 +5997,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/coupon-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delivery-estimate",
+      "type": "registry:ui",
+      "title": "Delivery Estimate",
+      "description": "Says on the product page when it would arrive, and until when to order for that.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/delivery-estimate.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6165,6 +6189,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/product-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:ui",
+      "title": "Product Grid",
+      "description": "A list of products in columns that fit, with loading, none found and load more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11175,6 +11211,18 @@
       ]
     },
     {
+      "name": "cart-lines",
+      "type": "registry:lib",
+      "title": "Cart Lines",
+      "description": "What a cart shows and adds up, with what was taken out and what isn't saved yet.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cart-lines.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "change-details",
       "type": "registry:lib",
       "title": "Change Details",
@@ -12118,6 +12166,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/decimal-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "delivery-estimate-time",
+      "type": "registry:lib",
+      "title": "Delivery Estimate Time",
+      "description": "What is true of a delivery at a moment, and how long until that changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/delivery-estimate-time.ts",
           "type": "registry:lib"
         }
       ]

@@ -114,9 +114,11 @@ import candlestickChartItem from "../content/items/candlestick-chart.ts";
 import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
+import cartItem from "../content/items/cart.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
 import cartFillIconItem from "../content/items/cart-fill-icon.ts";
 import cartLineItem from "../content/items/cart-line.ts";
+import cartLinesItem from "../content/items/cart-lines.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
 import changelogPageItem from "../content/items/changelog-page.ts";
@@ -273,6 +275,8 @@ import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts"
 import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
+import deliveryEstimateItem from "../content/items/delivery-estimate.ts";
+import deliveryEstimateTimeItem from "../content/items/delivery-estimate-time.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
 import demoChatItem from "../content/items/demo-chat.ts";
 import densityChartItem from "../content/items/density-chart.ts";
@@ -780,6 +784,7 @@ import pricingTableItem from "../content/items/pricing-table.ts";
 import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
+import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
@@ -1740,10 +1745,12 @@ export const items = listOf(
   addressFormItem,
   appStoreButtonItem,
   bundlePickerItem,
+  cartItem,
   cartButtonItem,
   cartLineItem,
   checkoutSectionItem,
   couponFieldItem,
+  deliveryEstimateItem,
   deliveryTrackerItem,
   freeShippingMeterItem,
   giftOptionsItem,
@@ -1759,6 +1766,7 @@ export const items = listOf(
   priceItem,
   priceTiersItem,
   productCardItem,
+  productGridItem,
   quantityStepperItem,
   ratingSummaryItem,
   returnsPickerItem,
@@ -2118,6 +2126,7 @@ export const items = listOf(
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
+  cartLinesItem,
   changeDetailsItem,
   chartAxisMathItem,
   chartBarsItem,
@@ -2197,6 +2206,7 @@ export const items = listOf(
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
+  deliveryEstimateTimeItem,
   demoChatItem,
   densityChartGroupsItem,
   diagramLinksItem,

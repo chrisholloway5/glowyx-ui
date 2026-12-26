@@ -729,7 +729,14 @@ function PanelBody({ label, children, className }: PanelBodyProps) {
       data-slot="cart-body"
       {...more}
       {...(label !== undefined && tabIndex === 0 && { tabIndex, role, "aria-label": label })}
-      className={cn(frame.body, label === undefined && "overflow-hidden", className)}
+      className={cn(
+        frame.body,
+        // Large text on a small phone: the title and the way to pay would leave no room for the goods.
+        // All of the window scrolls then.
+        "min-h-20",
+        label === undefined && "overflow-hidden",
+        className,
+      )}
     >
       {children}
     </div>
@@ -775,7 +782,7 @@ export const Cart = forwardRef<HTMLElement, CartProps>(function Cart(
   /** What was changed here and hasn't been said yet. */
   const news = useRef<{
     changes: Map<string, { name: string; quantity: number }>;
-    failed?: string;
+    failed?: string | undefined;
   } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   /** What the cart holds, and what of it has been said. */
@@ -1323,7 +1330,7 @@ export const CartEmpty = forwardRef<HTMLElement, CartEmptyProps>(function CartEm
 
 export interface CartStatusOwnProps {
   /** Default `"info"`. */
-  tone?: InlineMessageProps["tone"];
+  tone?: InlineMessageProps["tone"] | undefined;
   /** What is to be said about the whole cart, such as "One price has changed since your last visit." */
   children?: ReactNode | undefined;
 }

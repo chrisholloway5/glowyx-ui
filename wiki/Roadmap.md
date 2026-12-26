@@ -80,14 +80,14 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 545
+## 0.3.0: from 416 components to 548
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 545 | 129 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 26,105 | 5,921 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 548 | 132 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 26,163 | 5,979 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/), [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) |
 | [Templates](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Sections and whole pages to copy |
@@ -97,7 +97,7 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 | [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 644 | 8 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The 545 by group:
+The 548 by group:
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -115,7 +115,7 @@ The 545 by group:
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 26 | 3 | [Preview List](https://glowyx-ui.com/docs/components/preview-list/), [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/), [Floating Reactions](https://glowyx-ui.com/docs/components/floating-reactions/) |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | [Level Icons](https://glowyx-ui.com/docs/components/level-icons/), [Cart Fill Icon](https://glowyx-ui.com/docs/components/cart-fill-icon/), [Animated Alerts](https://glowyx-ui.com/docs/components/animated-alerts/), [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/), [Animated Actions](https://glowyx-ui.com/docs/components/animated-actions/), [Cloud State Icon](https://glowyx-ui.com/docs/components/cloud-state-icon/) |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 34 | 12 | [Tool Call](https://glowyx-ui.com/docs/components/tool-call/), [Agent Question](https://glowyx-ui.com/docs/components/agent-question/), [Reasoning](https://glowyx-ui.com/docs/components/reasoning/), [Chat Notice](https://glowyx-ui.com/docs/components/chat-notice/), [Agent Screen](https://glowyx-ui.com/docs/components/agent-screen/), [Conversation](https://glowyx-ui.com/docs/components/conversation/) |
-| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 42 | 10 | [Voucher](https://glowyx-ui.com/docs/components/voucher/), [Review Form](https://glowyx-ui.com/docs/components/review-form/), [Address Form](https://glowyx-ui.com/docs/components/address-form/), [Store Credit](https://glowyx-ui.com/docs/components/store-credit/), [Address Check](https://glowyx-ui.com/docs/components/address-check/), [Payment Schedule](https://glowyx-ui.com/docs/components/payment-schedule/) |
+| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 45 | 13 | [Cart](https://glowyx-ui.com/docs/components/cart/), [Voucher](https://glowyx-ui.com/docs/components/voucher/), [Product Grid](https://glowyx-ui.com/docs/components/product-grid/), [Review Form](https://glowyx-ui.com/docs/components/review-form/), [Address Form](https://glowyx-ui.com/docs/components/address-form/), [Store Credit](https://glowyx-ui.com/docs/components/store-credit/) |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 16 | 5 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/), [Text](https://glowyx-ui.com/docs/components/text/), [Heading](https://glowyx-ui.com/docs/components/heading/), [Icon Text](https://glowyx-ui.com/docs/components/icon-text/), [Inline Code](https://glowyx-ui.com/docs/components/inline-code/) |
 
 The [Component Catalogue](Component-Catalogue) names them all.
