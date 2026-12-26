@@ -1,0 +1,17 @@
+{
+  "id": "droplet-search",
+  "title": "Drop search",
+  "category": "weather",
+  "tags": [
+    "find water",
+    "look for water",
+    "browse water",
+    "water lookup",
+    "find liquid",
+    "look for liquid"
+  ],
+  "shapes": [
+    { "part": "droplet-blank" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

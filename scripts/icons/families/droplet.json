@@ -1,0 +1,9 @@
+{
+  "id": "droplet",
+  "title": "Drop",
+  "category": "weather",
+  "names": ["water", "liquid"],
+  "shapes": [{ "part": "droplet-blank" }],
+  "badges": ["check", "x", "alert", "minus", "zap", "search", "down", "clock", "up"],
+  "inside": [12, 14.25]
+}
