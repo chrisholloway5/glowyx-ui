@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function ConfettiOrderPlaced() {
   const [orderId, setOrderId] = useState<number>();
   return (
-    <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground">
+    <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground">
       <div className="flex items-baseline justify-between gap-4">
         <span className="font-medium">Oak side table</span>
         <span className="tabular-nums">£149</span>

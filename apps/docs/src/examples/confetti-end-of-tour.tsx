@@ -22,7 +22,7 @@ export default function ConfettiEndOfTour() {
   return (
     <section
       aria-label="Tour"
-      className="flex w-full max-w-sm flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground"
+      className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground"
     >
       <div aria-live="polite" className="flex flex-col gap-1">
         <p className="text-muted-foreground text-sm">{`Step ${step + 1} of ${steps.length}`}</p>
