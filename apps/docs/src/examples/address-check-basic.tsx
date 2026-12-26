@@ -8,13 +8,13 @@ export default function AddressCheckBasic() {
       className="max-w-xl"
       entered={{
         name: "Femke de Vries",
-        line1: "Prinsengracht 263",
+        line1: "Kadeweg 63",
         postalCode: "1001 GV",
         city: "Amsterdam",
         country: "NL",
       }}
       suggested={{
-        line1: "Prinsengracht 263",
+        line1: "Kadeweg 63",
         postalCode: "1016 GV",
         city: "Amsterdam",
         country: "NL",

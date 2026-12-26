@@ -7,7 +7,7 @@ import type addressCheck from "../content/items/address-check.ts";
 type Combination = CombinationOf<typeof addressCheck>;
 
 const typed = {
-  line1: "Prinsengracht 263",
+  line1: "Kadeweg 63",
   postalCode: "1001 GV",
   city: "Amsterdam",
   country: "NL",
