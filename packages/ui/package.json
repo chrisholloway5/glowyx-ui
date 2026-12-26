@@ -885,6 +885,14 @@
       "types": "./dist/components/ui/event-calendar.d.ts",
       "default": "./dist/components/ui/event-calendar.js"
     },
+    "./event-calendar-month": {
+      "types": "./dist/components/ui/event-calendar-month.d.ts",
+      "default": "./dist/components/ui/event-calendar-month.js"
+    },
+    "./event-calendar-week": {
+      "types": "./dist/components/ui/event-calendar-week.d.ts",
+      "default": "./dist/components/ui/event-calendar-week.js"
+    },
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"

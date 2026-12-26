@@ -215,7 +215,7 @@ const todayClasses =
 type Bar = Pick<WeekEventBar, "column" | "span"> &
   Partial<Pick<WeekEventBar, "startsBefore" | "endsAfter">> & {
     id: string;
-    lifted?: boolean;
+    lifted?: boolean | undefined;
     node: ReactNode;
   };
 

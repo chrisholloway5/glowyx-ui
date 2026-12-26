@@ -102,7 +102,6 @@ export function Diary() {
     </EventCalendar>
   );
 }`,
-  clientUsage: true,
   examples: [
     "event-calendar-week-week",
     "event-calendar-week-day",

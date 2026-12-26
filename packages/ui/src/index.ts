@@ -2508,6 +2508,23 @@ export {
   useEventCalendar,
 } from "./components/ui/event-calendar.js";
 export {
+  type EventCalendarDayPressDetails,
+  EventCalendarMonth,
+  type EventCalendarMonthLabels,
+  type EventCalendarMonthOwnProps,
+  type EventCalendarMonthProps,
+} from "./components/ui/event-calendar-month.js";
+export {
+  type EventCalendarBackground,
+  EventCalendarDay,
+  type EventCalendarDayOwnProps,
+  type EventCalendarDayProps,
+  EventCalendarWeek,
+  type EventCalendarWeekLabels,
+  type EventCalendarWeekOwnProps,
+  type EventCalendarWeekProps,
+} from "./components/ui/event-calendar-week.js";
+export {
   ExpandingButton,
   type ExpandingButtonOwnProps,
   type ExpandingButtonProps,

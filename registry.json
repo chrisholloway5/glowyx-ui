@@ -1097,6 +1097,30 @@
       ]
     },
     {
+      "name": "event-calendar-month",
+      "type": "registry:ui",
+      "title": "Event Calendar Month",
+      "description": "A month of events, with long ones running over its days and the rest behind a count.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-month.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-week",
+      "type": "registry:ui",
+      "title": "Event Calendar Week",
+      "description": "A week, some days or one day of events against the hours, with an all-day row.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-week.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "local-time",
       "type": "registry:ui",
       "title": "Local Time",
@@ -11797,6 +11821,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/empty-state-announcer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-event-calendar-drag",
+      "type": "registry:hook",
+      "title": "Event Calendar Drag",
+      "description": "What the views of a calendar share while events are moved, drawn and pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-calendar-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-parts",
+      "type": "registry:component",
+      "title": "Event Calendar Parts",
+      "description": "What the week and the month draw alike: an event to move, and the list behind a count.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-parts.tsx",
           "type": "registry:ui"
         }
       ]
