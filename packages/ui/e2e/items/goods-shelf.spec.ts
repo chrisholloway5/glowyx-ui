@@ -1,15 +1,30 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
 const openPage = fixture("../items/goods-shelf.fixture");
+
+/** A window and the size of its text, which many people set to twice what it was. */
+async function setSizes(page: Page, width: number, text = 100) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.evaluate((text) => {
+    document.documentElement.style.fontSize = `${text}%`;
+  }, text);
+}
 
 test("boards run through, things stand on them, and their sizes hold at every width", async ({
   page,
 }) => {
   await openPage(page);
   const list = page.getByRole("list", { name: "Goods" });
-  for (const width of [320, 768, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const [width, text] of [
+    [320, 100],
+    [320, 200],
+    [768, 100],
+    [768, 200],
+    [1280, 100],
+  ] as const) {
+    await setSizes(page, width, text);
+    const where = `${width} px with ${text} % text`;
     const found = await list.evaluate((ul) => {
       const outer = ul.getBoundingClientRect();
       return [...ul.children].map((li) => {
@@ -32,11 +47,11 @@ test("boards run through, things stand on them, and their sizes hold at every wi
       });
     });
     for (const { name, stands, hangs, isWhole, reaches } of found) {
-      expect(stands, `${name} stands on its board at ${width}`).toBeGreaterThan(0);
-      expect(stands, `${name} stands on its board at ${width}`).toBeLessThan(6);
-      expect(hangs, `the tag of ${name} hangs from it at ${width}`).toBeGreaterThan(4);
-      expect(isWhole, `${name} is whole at ${width}`).toBe(true);
-      expect(reaches, `the board of ${name} runs through at ${width}`).toBe(true);
+      expect(stands, `${name} stands on its board at ${where}`).toBeGreaterThan(0);
+      expect(stands, `${name} stands on its board at ${where}`).toBeLessThan((6 * text) / 100);
+      expect(hangs, `the tag of ${name} hangs from it at ${where}`).toBeGreaterThan(4);
+      expect(isWhole, `${name} is whole at ${where}`).toBe(true);
+      expect(reaches, `the board of ${name} runs through at ${where}`).toBe(true);
     }
     const heights = Object.fromEntries(found.map(({ name, height }) => [name, height]));
     expect(heights["Floor lamp"]).toBeGreaterThan(heights["Reading lamp"] as number);
@@ -47,35 +62,43 @@ test("boards run through, things stand on them, and their sizes hold at every wi
   }
 });
 
-test("a press anywhere on an item opens its link", { tag: "@engines" }, async ({ page }) => {
-  await openPage(page);
-  const list = page.getByRole("list", { name: "Goods" });
-  // Two on a board, so that the next one lies below the tags of the first.
-  await page.setViewportSize({ width: 360, height: 900 });
-  for (const [at, address] of [
-    [1, "lamp"],
-    [2, "bicycle"],
-    [3, "mug"],
-  ] as const) {
-    const item = list.getByRole("listitem").nth(at);
-    await item.scrollIntoViewIfNeeded();
-    for (const part of ["good", "thing", "board", "tag", "pin"]) {
-      await page.evaluate(() => history.replaceState(null, "", "#none"));
-      const { x, y } = await item.evaluate((li, part) => {
-        const area = li.querySelector("[data-slot=goods-shelf-area]")?.getBoundingClientRect();
-        const box = li.querySelector(`[data-slot=goods-shelf-${part}]`)?.getBoundingClientRect();
-        if (!area || !box) throw new Error(`No ${part}`);
-        // The board is longer than the item, and above the thing there is nothing but the wall.
-        if (part === "board") return { x: area.left + 4, y: box.top + box.height / 2 };
-        if (part === "good") return { x: box.left + 4, y: box.top + 4 };
-        return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-      }, part);
-      // Not `click()` of the part: the link lies over all of them, and that is what is tried here.
-      await page.mouse.click(x, y);
-      await expect(page, `the ${part} of ${address}`).toHaveURL(new RegExp(`#${address}$`));
+// Two on a board, so that the next one lies below the tags of the first, and one below the other.
+for (const [width, text] of [
+  [360, 100],
+  [320, 200],
+] as const) {
+  test(`a press anywhere on an item opens its link at ${width} px with ${text} % text`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await openPage(page);
+    const list = page.getByRole("list", { name: "Goods" });
+    await setSizes(page, width, text);
+    for (const [at, address] of (
+      ["lamp", "lamp", "bicycle", "mug", "bowl", "plant", "bottle"] as const
+    ).entries()) {
+      const item = list.getByRole("listitem").nth(at);
+      // Two of them are lamps, and one after the other they would open the same.
+      const link = `${address}-${at}`;
+      await item.getByRole("link").evaluate((a, hash) => a.setAttribute("href", hash), `#${link}`);
+      for (const part of ["good", "thing", "board", "tag", "pin"]) {
+        await page.evaluate(() => history.replaceState(null, "", "#none"));
+        const { x, y } = await item.evaluate((li, part) => {
+          li.querySelector(`[data-slot=goods-shelf-${part}]`)?.scrollIntoView({ block: "center" });
+          const area = li.querySelector("[data-slot=goods-shelf-area]")?.getBoundingClientRect();
+          const box = li.querySelector(`[data-slot=goods-shelf-${part}]`)?.getBoundingClientRect();
+          if (!area || !box) throw new Error(`No ${part}`);
+          // The board is longer than the item, and above the thing there is nothing but the wall.
+          if (part === "board") return { x: area.left + 4, y: box.top + box.height / 2 };
+          if (part === "good") return { x: box.left + 4, y: box.top + 4 };
+          return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        }, part);
+        // Not `click()` of the part: the link lies over all of them, and that is what is tried here.
+        await page.mouse.click(x, y);
+        await expect(page, `the ${part} of ${link}`).toHaveURL(new RegExp(`#${link}$`));
+      }
     }
-  }
-});
+  });
+}
 
 test("spread over whole boards, a thing stands alone only where it has to", async ({ page }) => {
   await openPage(page);
