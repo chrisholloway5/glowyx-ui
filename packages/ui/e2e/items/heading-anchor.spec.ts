@@ -40,8 +40,9 @@ test("the sign shows itself under the mouse and with the focus, and moves nothin
   const button = await boxOf(sign(page));
   await page.mouse.move(button.x + 12, button.y + 12, { steps: 6 });
   await shown(sign(page));
-  expect(button.width).toBeGreaterThanOrEqual(24);
-  expect(button.height).toBeGreaterThanOrEqual(24);
+  // 24 to a hundredth: Firefox counts in sixtieths of a pixel, and says 23.99998 at some places.
+  expect(button.width).toBeGreaterThan(23.99);
+  expect(button.height).toBeGreaterThan(23.99);
   await page.mouse.move(700, 600);
   await hidden(sign(page));
   // Safari's Tab goes to a button only when the system says so.

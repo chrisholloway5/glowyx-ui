@@ -114,7 +114,8 @@ test("the list stands below the sign, and above it where there is no room", {
   let [sign, at] = [await place("mentions-input-place"), await place("mentions-input-list")];
   expect(sign.x).toBeGreaterThan(80);
   expect(at.x).toBeCloseTo(sign.x, 0);
-  expect(at.y - (sign.y + sign.height)).toBeCloseTo(6, 0);
+  // The list stands on whole pixels, and a line of text ends where its font has it end.
+  expect(Math.abs(at.y - (sign.y + sign.height) - 6)).toBeLessThanOrEqual(0.5);
 
   await open(page, "Bottom");
   await box(page).click();
@@ -122,7 +123,7 @@ test("the list stands below the sign, and above it where there is no room", {
   await expect(list(page)).toBeVisible();
   await settle();
   [sign, at] = [await place("mentions-input-place"), await place("mentions-input-list")];
-  expect(sign.y - (at.y + at.height)).toBeCloseTo(6, 0);
+  expect(Math.abs(sign.y - (at.y + at.height) - 6)).toBeLessThanOrEqual(0.5);
 });
 
 test("grows by its lines, then scrolls with the caret", { tag: "@engines" }, async ({ page }) => {
@@ -138,7 +139,8 @@ test("grows by its lines, then scrolls with the caret", { tag: "@engines" }, asy
   expect(await height()).toBeCloseTo(one + 3 * line, 0);
   // The last line is in view with the room below it, though nothing stands in it yet.
   const rest = () => frame.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
-  expect(await rest()).toBeLessThan(1);
+  // The two heights are rounded and the place isn't, so at the very end it may be a whole pixel.
+  expect(await rest()).toBeLessThanOrEqual(1);
   await page.keyboard.press("ControlOrMeta+Home");
   await expect.poll(() => frame.evaluate((el) => el.scrollTop)).toBeLessThan(1);
 });
