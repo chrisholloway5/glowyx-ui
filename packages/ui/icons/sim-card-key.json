@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-key",
+  "title": "SIM card with key",
+  "category": "calls",
+  "tags": [
+    "sim access",
+    "sim permission",
+    "unlock sim",
+    "sim credentials",
+    "mobile plan access",
+    "mobile plan permission"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-key" }]
+}

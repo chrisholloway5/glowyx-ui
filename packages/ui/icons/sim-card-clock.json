@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-clock",
+  "title": "SIM card with clock",
+  "category": "calls",
+  "tags": [
+    "sim history",
+    "recent sim",
+    "scheduled sim",
+    "sim time",
+    "mobile plan history",
+    "recent mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-clock" }]
+}

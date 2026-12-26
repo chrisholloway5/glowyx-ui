@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-down",
+  "title": "SIM card with arrow down",
+  "category": "calls",
+  "tags": [
+    "download sim",
+    "sim down",
+    "save sim",
+    "lower sim",
+    "download mobile plan",
+    "mobile plan down"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-globe",
+  "title": "SIM card with globe",
+  "category": "calls",
+  "tags": [
+    "sim online",
+    "public sim",
+    "world sim",
+    "sim language",
+    "mobile plan online",
+    "public mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-globe" }]
+}

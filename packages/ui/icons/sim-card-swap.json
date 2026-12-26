@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-swap",
+  "title": "SIM card with two arrows",
+  "category": "calls",
+  "tags": [
+    "transfer sim",
+    "exchange sim",
+    "swap sim",
+    "replace sim",
+    "transfer mobile plan",
+    "exchange mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-swap" }]
+}

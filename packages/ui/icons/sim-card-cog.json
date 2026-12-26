@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-cog",
+  "title": "SIM card settings",
+  "category": "calls",
+  "tags": [
+    "sim settings",
+    "configure sim",
+    "manage sim",
+    "sim options",
+    "mobile plan settings",
+    "configure mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-gear" }]
+}
