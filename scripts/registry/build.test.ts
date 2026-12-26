@@ -12,14 +12,17 @@ afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 const read = (name: string) => JSON.parse(readFileSync(join(out, "r", `${name}.json`), "utf8"));
 
-it("lists each item's files in the index at the paths the item serves them at", () => {
+it("lists each item's files in the index at the places the item serves them at", () => {
   const build = join(import.meta.dirname, "build.ts");
   execFileSync(process.execPath, [build, "--out", out], { stdio: "pipe" });
   const { items } = read("registry") as { items: RegistryItem[] };
   expect(items.length).toBeGreaterThan(0);
   for (const { name, files } of items) {
     const served = read(name) as RegistryItem;
-    expect(files.map((file) => file.path)).toEqual(served.files.map((file) => file.path));
+    // The CLI reads the index by the same schema as an item, where a plain file must have a target. One
+    // that lacks it, and the whole index is refused: no search, no list.
+    const places = (all: RegistryItem["files"]) => all.map(({ path, target }) => [path, target]);
+    expect([name, places(files)]).toEqual([name, places(served.files)]);
   }
 });
 

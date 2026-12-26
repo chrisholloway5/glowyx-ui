@@ -13,7 +13,9 @@ describe("the pieces with a share image of their own", () => {
     expect(drawn.length).toBe(Math.min(200, items.filter(isDrawn).length));
   });
 
-  it("begin with what most others are built with", () => {
-    expect(drawn.slice(0, 5).map(({ id }) => id)).toContain("button");
+  it("have all charts and effects among them, then what most others are built with", () => {
+    const looks = items.filter(({ kind }) => kind === "chart" || kind === "effect");
+    expect(new Set(drawn.slice(0, looks.length))).toEqual(new Set(looks));
+    expect(drawn.slice(looks.length, looks.length + 5).map(({ id }) => id)).toContain("button");
   });
 });

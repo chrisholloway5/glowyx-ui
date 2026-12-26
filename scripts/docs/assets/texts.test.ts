@@ -38,8 +38,8 @@ describe("the texts of the site", () => {
     const guides = new Set(
       allPages(items).flatMap(({ group, path }) => (group === "guides" ? [path] : [])),
     );
-    const links = [...text("llms.txt").matchAll(/\((https:[^)]+)\)/g)].map(([, url = ""]) =>
-      url.slice(SITE_URL.length),
+    const links = [...text("llms.txt").matchAll(/\((https:[^)]+)\)/g)].flatMap(([, url = ""]) =>
+      url.startsWith(`${SITE_URL}/`) ? [url.slice(SITE_URL.length)] : [],
     );
     expect(links.length).toBeGreaterThan(4);
     const lost = links.filter(

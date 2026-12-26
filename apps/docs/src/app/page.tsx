@@ -17,6 +17,7 @@ import { InstallCommand } from "../site/install-command";
 import { pageMetadata } from "../site/page-metadata";
 import { SiteHeader } from "../site/site-header";
 import { SiteLink } from "../site/site-link";
+import { StructuredData } from "../site/structured-data";
 import "./home.css";
 
 export const metadata = pageMetadata("/");
@@ -103,6 +104,7 @@ function MadeOf() {
 export default function Home() {
   return (
     <>
+      <StructuredData path="/" />
       <SiteHeader tools={<MotionToggle />} />
       <main id="content" tabIndex={-1} className="home outline-none">
         <HomeScript />
