@@ -136,4 +136,13 @@ describe("findText", () => {
       2000,
     );
   });
+
+  it.each([
+    ["word", "a", { wholeWords: true }, []],
+    ["sign", "\u1100", {}, [{ start: 0, end: 100_000, term: "\u1100" }]],
+  ])("is done at once with a %s as long as the text", (_, letter, options, places) => {
+    const began = performance.now();
+    expect(findText(letter.repeat(100_000), letter, options)).toEqual(places);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
 });
