@@ -212,8 +212,11 @@ const Row = memo(function Row({ id, place, label, selected, marked, disabled, co
       aria-disabled={disabled || undefined}
       aria-hidden={copy || undefined}
       className={cn(rowClasses)}
+      // A server and a browser can know a language's AM, or a month, by two names.
+      suppressHydrationWarning
     >
       <span
+        suppressHydrationWarning
         // "8 in" keeps its order on a page that runs from right to left.
         dir="auto"
         data-slot="wheel-picker-item-text"
@@ -656,6 +659,8 @@ const columnProps = ({ partProps }: Pick<UseFieldGroupReturn, "partProps">, name
   "aria-label": name,
   "aria-required": partProps["aria-required"],
   "data-field-group-part": "",
+  // The name of the column for AM and PM has both words in it.
+  suppressHydrationWarning: true,
 });
 
 /** The wheel and the form's side of it. */

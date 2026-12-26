@@ -689,6 +689,8 @@ export const DateSegment = forwardRef<HTMLSpanElement, DateSegmentProps>(functio
           "data-slot": "date-segment-room",
           "aria-hidden": true,
           className: dateSegmentClasses.room,
+          // A server and a browser can know a language's AM by two names.
+          suppressHydrationWarning: true,
         },
         widest,
       ),
@@ -699,6 +701,7 @@ export const DateSegment = forwardRef<HTMLSpanElement, DateSegmentProps>(functio
       key: "input",
       "data-slot": "date-segment-input",
       className: dateSegmentClasses.input,
+      suppressHydrationWarning: true,
     }),
   );
 });
