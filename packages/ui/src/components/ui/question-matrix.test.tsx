@@ -246,6 +246,48 @@ describe("QuestionMatrix", () => {
     );
   });
 
+  it("takes no error for one, where a condition gave false or an empty text", () => {
+    render(
+      <QuestionMatrix
+        rows={rows}
+        columns={columns}
+        errors={{ price: false, staff: "", wait: null }}
+      />,
+    );
+    for (const each of screen.getAllByRole("radiogroup")) {
+      expect(each).not.toHaveAttribute("aria-invalid", "true");
+    }
+  });
+
+  it("names everything where the values have spaces in them", () => {
+    const spaced = [{ value: "a b", label: "The price is fair" }];
+    const scale = [
+      { value: "strongly agree", label: "Strongly agree" },
+      { value: "agree", label: "Agree" },
+    ];
+    const { unmount } = render(<QuestionMatrix rows={spaced} columns={scale} />);
+    row("The price is fair").getByRole("radio", { name: "Strongly agree" });
+    unmount();
+    render(<QuestionMatrix type="text" rows={spaced} columns={scale} />);
+    group("The price is fair").getByRole("textbox", { name: "Agree, The price is fair" });
+  });
+
+  it("forgets what was missing when its form starts again", async () => {
+    const { container } = render(
+      <Form>
+        <QuestionMatrix rows={rows} columns={columns} required />
+        <Button type="submit">Send</Button>
+        <button type="reset">Reset</button>
+      </Form>,
+    );
+    await submit();
+    const count = () => container.querySelector("[data-slot=question-matrix-summary]");
+    expect(count()).not.toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await waitFor(() => expect(count()).toBeNull());
+    expect(screen.queryByText("This needs an answer")).toBeNull();
+  });
+
   it("takes several answers for each row", async () => {
     const onValueChange = vi.fn();
     const { container } = render(

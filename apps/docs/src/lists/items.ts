@@ -136,6 +136,7 @@ import chartUtilsItem from "../content/items/chart-utils.ts";
 import chartZoomItem from "../content/items/chart-zoom.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import checkboxListItem from "../content/items/checkbox-list.ts";
+import checkboxTreeItem from "../content/items/checkbox-tree.ts";
 import checkoutSectionItem from "../content/items/checkout-section.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
@@ -452,6 +453,7 @@ import giftOptionsItem from "../content/items/gift-options.ts";
 import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
 import glowBorderItem from "../content/items/glow-border.ts";
+import gradientCssItem from "../content/items/gradient-css.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
@@ -674,6 +676,7 @@ import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
+import questionMatrixItem from "../content/items/question-matrix.ts";
 import radarChartItem from "../content/items/radar-chart.ts";
 import radarChartLayoutItem from "../content/items/radar-chart-layout.ts";
 import radialBarChartItem from "../content/items/radial-bar-chart.ts";
@@ -1059,6 +1062,7 @@ export const items = listOf(
   characterCountItem,
   checkboxItem,
   checkboxListItem,
+  checkboxTreeItem,
   choiceCardItem,
   choiceChipsItem,
   codeFieldItem,
@@ -1099,6 +1103,7 @@ export const items = listOf(
   phoneInputItem,
   preferenceMatrixItem,
   questionFlowItem,
+  questionMatrixItem,
   radioGroupItem,
   rangeFilterItem,
   rankingListItem,
@@ -1898,6 +1903,7 @@ export const items = listOf(
   geoProjectionItem,
   globeLandItem,
   glowItem,
+  gradientCssItem,
   graphDataItem,
   heatmapValuesItem,
   heroPartsItem,

@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const open = fixture("../items/question-matrix.fixture");
+const { open } = itemPage("question-matrix");
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();
@@ -10,7 +10,7 @@ const boxOf = async (locator: Locator) => {
 };
 
 test("a press anywhere in a cell chooses, below the word that the head shows", async ({ page }) => {
-  await open(page);
+  await open(page, "Work");
   const work = page.getByRole("group", { name: "Work" });
   const agree = work
     .getByRole("radiogroup", { name: "Statement 2", exact: true })
@@ -27,7 +27,7 @@ test("a press anywhere in a cell chooses, below the word that the head shows", a
 });
 
 test("turning the page keeps the answers, the focus and the names", async ({ page }) => {
-  await open(page);
+  await open(page, "Work");
   const heads = page.locator("[data-slot=question-matrix-head]");
   await expect(heads.first()).toBeVisible();
   const third = page.getByRole("radiogroup", { name: "Statement 3", exact: true });
@@ -53,7 +53,7 @@ test("turning the page keeps the answers, the focus and the names", async ({ pag
 test("the head stays, and the first row that isn't answered is in view below it", async ({
   page,
 }) => {
-  await open(page);
+  await open(page, "Work");
   for (const name of ["Statement 1", "Statement 2"]) {
     await page
       .getByRole("radiogroup", { name, exact: true })
@@ -78,4 +78,11 @@ test("the head stays, and the first row that isn't answered is in view below it"
   await page.keyboard.press("ArrowRight");
   await expect(third.getByRole("radio", { name: "Disagree", exact: true })).toBeChecked();
   await expect(third).not.toHaveAttribute("aria-invalid", "true");
+});
+
+test("a long word in a row of fields stays out of the fields", async ({ page }) => {
+  await open(page, "Hours");
+  const statement = page.locator("[data-slot=question-matrix-statement]");
+  const [inside, room] = await statement.evaluate((each) => [each.scrollWidth, each.clientWidth]);
+  expect(inside).toBeLessThanOrEqual(room as number);
 });

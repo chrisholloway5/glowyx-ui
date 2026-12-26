@@ -361,6 +361,10 @@
       "types": "./dist/components/ui/checkbox-list.d.ts",
       "default": "./dist/components/ui/checkbox-list.js"
     },
+    "./checkbox-tree": {
+      "types": "./dist/components/ui/checkbox-tree.d.ts",
+      "default": "./dist/components/ui/checkbox-tree.js"
+    },
     "./checkout-section": {
       "types": "./dist/components/ui/checkout-section.d.ts",
       "default": "./dist/components/ui/checkout-section.js"
@@ -1504,6 +1508,10 @@
     "./question-flow": {
       "types": "./dist/components/ui/question-flow.d.ts",
       "default": "./dist/components/ui/question-flow.js"
+    },
+    "./question-matrix": {
+      "types": "./dist/components/ui/question-matrix.d.ts",
+      "default": "./dist/components/ui/question-matrix.js"
     },
     "./radar-chart": {
       "types": "./dist/components/charts/radar-chart.d.ts",

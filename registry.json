@@ -76,6 +76,18 @@
       ]
     },
     {
+      "name": "checkbox-tree",
+      "type": "registry:ui",
+      "title": "Checkbox Tree",
+      "description": "Nested checkboxes on the page, for rights and scopes, where parents tick children.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/checkbox-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "choice-card",
       "type": "registry:ui",
       "title": "Choice Card",
@@ -551,6 +563,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/question-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question-matrix",
+      "type": "registry:ui",
+      "title": "Question Matrix",
+      "description": "Several statements answered on one scale, as a table, and as cards on a phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/question-matrix.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10756,6 +10780,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/glow.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "gradient-css",
+      "type": "registry:lib",
+      "title": "Gradient CSS",
+      "description": "Reads and writes linear, radial and conic gradients as CSS.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/gradient-css.ts",
           "type": "registry:lib"
         }
       ]

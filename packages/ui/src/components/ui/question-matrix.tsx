@@ -140,21 +140,21 @@ export interface QuestionMatrixOneProps extends Answers<string>, Away {
 
 export interface QuestionMatrixSeveralProps extends Answers<string[], readonly string[]>, Away {
   type: "checkbox";
-  uniqueColumns?: undefined;
+  uniqueColumns?: undefined | undefined;
 }
 
 export interface QuestionMatrixTextProps
   extends Answers<Record<string, string>, Readonly<Record<string, string>>> {
   type: "text";
-  notApplicable?: undefined;
-  uniqueColumns?: undefined;
+  notApplicable?: undefined | undefined;
+  uniqueColumns?: undefined | undefined;
 }
 
 export interface QuestionMatrixNumberProps
   extends Answers<Record<string, number>, Readonly<Record<string, number>>> {
   type: "number";
-  notApplicable?: undefined;
-  uniqueColumns?: undefined;
+  notApplicable?: undefined | undefined;
+  uniqueColumns?: undefined | undefined;
 }
 
 type OwnProps = QuestionMatrixCommonProps &
@@ -384,14 +384,14 @@ export const QuestionMatrix = forwardRef<HTMLDivElement, QuestionMatrixProps>(
       }
     };
 
-    const drawChoice = (rowId: string, column: QuestionMatrixColumn, control: ReactNode) => (
+    const drawChoice = (wordId: string, column: QuestionMatrixColumn, control: ReactNode) => (
       // The whole cell is the target.
       // biome-ignore lint/a11y/noLabelWithoutControl: the control inside is named by the word beside it
       <label
         key={column.value}
         data-slot="question-matrix-cell"
         className={cn(
-          "relative flex min-h-11 cursor-pointer items-center gap-3 border-border border-t px-4 py-2 has-data-disabled:cursor-not-allowed has-data-readonly:cursor-default",
+          "relative flex min-h-11 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 border-border border-t px-4 py-2 has-data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) has-data-readonly:cursor-default",
           !isStill && "hover:bg-muted",
           column === away && "text-muted-foreground",
           at.choice,
@@ -401,7 +401,7 @@ export const QuestionMatrix = forwardRef<HTMLDivElement, QuestionMatrixProps>(
         {/* In a Field, Base UI gives every control the Field's own label and id. This keeps them to the group. */}
         <BaseField.Root render={contentsOnly}>{control}</BaseField.Root>
         <span
-          id={`${rowId}-${column.value}`}
+          id={wordId}
           data-slot="question-matrix-word"
           className={cn(
             "min-w-0 wrap-break-word peer-data-disabled:opacity-50 forced-colors:peer-data-disabled:text-[GrayText] forced-colors:peer-data-disabled:opacity-100",
@@ -454,13 +454,13 @@ export const QuestionMatrix = forwardRef<HTMLDivElement, QuestionMatrixProps>(
             readOnly={readOnly}
             className={boxClasses}
           >
-            {scale.map((column) =>
+            {scale.map((column, place) =>
               drawChoice(
-                rowId,
+                `${rowId}-${place}`,
                 column,
                 <RadioGroupItem
                   value={column.value}
-                  aria-labelledby={`${rowId}-${column.value}`}
+                  aria-labelledby={`${rowId}-${place}`}
                   className={markClasses}
                 />,
               ),
@@ -494,16 +494,16 @@ export const QuestionMatrix = forwardRef<HTMLDivElement, QuestionMatrixProps>(
               onBlur={field.onBlur}
               className={boxClasses}
             >
-              {scale.map((column) =>
+              {scale.map((column, place) =>
                 drawChoice(
-                  rowId,
+                  `${rowId}-${place}`,
                   column,
                   <Checkbox
                     checked={ticked.includes(column.value)}
                     disabled={field.disabled}
                     data-invalid={field["aria-invalid"]}
                     readOnly={readOnly}
-                    aria-labelledby={`${rowId}-${column.value}`}
+                    aria-labelledby={`${rowId}-${place}`}
                     className={markClasses}
                     onCheckedChange={(isOn, details) => {
                       const others = ticked.filter((each) => each !== column.value);
@@ -523,15 +523,17 @@ export const QuestionMatrix = forwardRef<HTMLDivElement, QuestionMatrixProps>(
     };
 
     const drawRow = (row: QuestionMatrixRow, index: number) => {
-      const rowId = `${id}-${row.value}`;
+      // Not by the values: an id with a space in it is two to whatever refers to it.
+      const rowId = `${id}-${index}`;
       const formName =
         typeof name === "function" ? name(row.value) : name ? `${name}.${row.value}` : row.value;
       const error = errors?.[row.value];
-      const isWrong = error !== undefined && error !== null;
+      // `errors={{ price: isLow && "Too low" }}` says false where nothing is wrong.
+      const isWrong = Boolean(error);
       const isRequired =
         !readOnly && (typeof required === "boolean" ? required : required.includes(row.value));
       const rowClasses = cn(
-        "relative flex flex-col gap-0 overflow-clip rounded-xl border border-border bg-card shadow-foreground/6 shadow-xs",
+        "relative flex flex-col gap-0 overflow-clip rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card shadow-foreground/6 shadow-xs",
         "has-data-invalid:before:absolute has-data-invalid:before:z-1 has-data-invalid:before:inset-y-3 has-data-invalid:before:start-0 has-data-invalid:before:border-destructive has-data-invalid:before:border-s-2",
         tracks,
         at.row,
@@ -684,6 +686,8 @@ export const QuestionMatrix = forwardRef<HTMLDivElement, QuestionMatrixProps>(
     const isNamed = props["aria-label"] !== undefined || props["aria-labelledby"] !== undefined;
     return (
       <div
+        // A reset begins anew: nobody has left out anything yet.
+        key={resets}
         ref={ref}
         role={isNamed ? "group" : undefined}
         data-slot="question-matrix"
@@ -783,7 +787,7 @@ function FieldsRow({
           <p
             id={`${rowId}-description`}
             data-slot="question-matrix-description"
-            className="text-[0.8125rem] text-muted-foreground"
+            className="wrap-break-word text-[0.8125rem] text-muted-foreground"
           >
             {row.description}
           </p>
@@ -793,7 +797,7 @@ function FieldsRow({
           <p
             aria-hidden="true"
             data-slot="question-matrix-error"
-            className="font-medium text-[0.8125rem] text-destructive forced-colors:font-semibold"
+            className="wrap-break-word font-medium text-[0.8125rem] text-destructive forced-colors:font-semibold"
           >
             {text}
           </p>

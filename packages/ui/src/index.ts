@@ -1358,6 +1358,16 @@ export {
   type CheckboxListProps,
 } from "./components/ui/checkbox-list.js";
 export {
+  CheckboxTree,
+  type CheckboxTreeChangeDetails,
+  type CheckboxTreeLabels,
+  type CheckboxTreeLevel,
+  type CheckboxTreeOption,
+  type CheckboxTreeOwnProps,
+  type CheckboxTreeProps,
+  type CheckboxTreeTicks,
+} from "./components/ui/checkbox-tree.js";
+export {
   Checkout,
   type CheckoutLabels,
   type CheckoutOwnProps,
@@ -3504,6 +3514,19 @@ export {
   type UseQuestionFlowReturn,
   useQuestionFlow,
 } from "./components/ui/question-flow.js";
+export {
+  QuestionMatrix,
+  type QuestionMatrixChangeDetails,
+  type QuestionMatrixColumn,
+  type QuestionMatrixCommonProps,
+  type QuestionMatrixLabels,
+  type QuestionMatrixNumberProps,
+  type QuestionMatrixOneProps,
+  type QuestionMatrixProps,
+  type QuestionMatrixRow,
+  type QuestionMatrixSeveralProps,
+  type QuestionMatrixTextProps,
+} from "./components/ui/question-matrix.js";
 export {
   RadioGroup,
   RadioGroupItem,

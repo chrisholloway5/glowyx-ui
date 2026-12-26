@@ -1,5 +1,4 @@
 import { Button, Fieldset, FieldsetLegend, Form, QuestionMatrix } from "glowyx-ui";
-import { createRoot } from "react-dom/client";
 
 const rows = Array.from({ length: 20 }, (_, i) => ({
   value: `row-${i + 1}`,
@@ -9,7 +8,7 @@ const columns = ["Strongly disagree", "Disagree", "Neither", "Agree", "Strongly 
   (label, i) => ({ value: `${i + 1}`, label }),
 );
 
-function App() {
+export function Work() {
   return (
     <Form style={{ padding: 16 }} onSubmit={(event) => event.preventDefault()}>
       <Fieldset>
@@ -29,5 +28,17 @@ function App() {
   );
 }
 
-// biome-ignore lint/style/noNonNullAssertion: the test puts it in the page.
-createRoot(document.getElementById("root")!).render(<App />);
+export function Hours() {
+  const word = "Donaudampfschifffahrtsgesellschaftskapitänsversammlungen";
+  return (
+    <div style={{ width: 600 }}>
+      <QuestionMatrix
+        aria-label="Hours"
+        type="text"
+        rows={[{ value: "a", label: word, description: word }]}
+        columns={columns.slice(0, 2)}
+        errors={{ a: word }}
+      />
+    </div>
+  );
+}

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->434 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->436 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (70) ·
+[Forms and inputs](#forms-and-inputs) (72) ·
 [Dates and times](#dates-and-times) (21) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (24) ·
@@ -45,6 +45,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Character Count](https://glowyx-ui.com/docs/components/character-count/) | Says how many characters or words are left in a field, and when it is too many. |
 | [Checkbox](https://glowyx-ui.com/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
 | [Checkbox List](https://glowyx-ui.com/docs/components/checkbox-list/) | Checkboxes with select all, none of these, a limit and more on demand. |
+| [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/) | Nested checkboxes on the page, for rights and scopes, where parents tick children. |
 | [Choice Card](https://glowyx-ui.com/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
 | [Choice Chips](https://glowyx-ui.com/docs/components/choice-chips/) | Short options as chips to pick one or several, with counts and icons. |
 | [Code Field](https://glowyx-ui.com/docs/components/code-field/) | A field for JSON, CSS or a formula with line numbers, checks and tidy indents. |
@@ -85,6 +86,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Phone Input](https://glowyx-ui.com/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
 | [Preference Matrix](https://glowyx-ui.com/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Question Flow](https://glowyx-ui.com/docs/components/question-flow/) | Asks one question at a time and chooses the next by the answer. |
+| [Question Matrix](https://glowyx-ui.com/docs/components/question-matrix/) | Several statements answered on one scale, as a table, and as cards on a phone. |
 | [Radio Group](https://glowyx-ui.com/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Range Filter](https://glowyx-ui.com/docs/components/range-filter/) | From and to: two fields, a slider and bars that show how many results lie where. |
 | [Ranking List](https://glowyx-ui.com/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
