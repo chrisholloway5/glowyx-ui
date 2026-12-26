@@ -120,12 +120,12 @@ export default {
     {
       id: "secrets",
       title: "Secrets",
-      text: "Tokens and passwords are covered, and so are headers and fields of a form whose names say that they hold one, such as `Authorization`, `Cookie` or `api_key`. The lock beside a row changes that. Copied text has `<secret>` in their place and names what is missing; a second button copies all of it. A secret in the address gets a warning, since servers and browsers write addresses down. Nothing is stored. `onValueChange` hands you the secrets as they are, so keep them out of an address and out of `localStorage`.",
+      text: "Tokens and passwords are covered, and so are headers and fields of a form whose names say that they hold one, such as `Authorization`, `Cookie` or `api_key`. The lock beside a row changes that. Copied text has `<secret>` in their place and names what is missing; a second button copies all of it. A secret in the address gets a warning, since servers and browsers write addresses down. It goes by the names alone: a secret under another name, or in a body of plain text, is copied as it is. Nothing is stored. `onValueChange` hands you the secrets as they are, so keep them out of an address and out of `localStorage`.",
     },
     {
       id: "variables",
       title: "Variables",
-      text: "`{{host}}` stands for `variables.host` in every field. One without a value is named below the address and sent as it is written. A variable with `secret` is filled in only when the request is sent.",
+      text: "`{{host}}` stands for `variables.host` in every field. One without a value is named below the address and sent as it is written. A variable with `secret` is filled in only when the request is sent, and so is any other where a secret belongs, such as a token.",
     },
     {
       id: "sending",
