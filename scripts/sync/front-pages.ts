@@ -76,7 +76,7 @@ function badge({ words }: { words: string }, page: string): string {
 const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("<", "&lt;");
 
 /** The address that GitHub gives a heading, on its own page. */
-const anchor = (title: string) =>
+export const anchor = (title: string) =>
   `#${title
     .toLowerCase()
     .replace(/[^\w\s-]/g, "")

@@ -6,7 +6,7 @@ import { entry, example, folderOf, shell } from "../items/made-up.ts";
 import { writeFiles } from "./files.ts";
 import { fill } from "./front-pages.ts";
 import { lists } from "./lists.ts";
-import { recordRelease, roadmapParts } from "./roadmap.ts";
+import { READY, readyList, recordRelease, roadmapParts } from "./roadmap.ts";
 
 const docs = "https://glowyx-ui.com/docs";
 const released = (version: string, pieces: object, counts = {}) => ({
@@ -40,29 +40,28 @@ describe("the roadmap's section on the version that is being built", () => {
           "@utility edge-dots {\n}\n@utility edge-dashes {\n}\n@utility rule-dots {\n}\n",
       },
     );
-    const { release, next } = roadmapParts(library);
-    const heading = "## 0.5.0: from 2 components to 3";
+    const { next = {} } = roadmapParts(library);
     const body = `| In 0.5.0 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](${docs}/components/) | 3 | 2 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 4 |  | Every combination that you can ask for with props |
 | [Icons](${docs}/icons/) | 2 | 1 | Each in 5 styles: outline, thin, bold, solid and duotone |
-| [Hooks](${docs}/hooks/) | 2 | 1 | Among the new ones: [useUndo](${docs}/hooks/use-undo/) |
+| [Hooks](${docs}/hooks/) | 2 | 1 | Among the new ones: useUndo |
 | [Fonts](${docs}/fonts/) | 2 | 2 | 1 typefaces, and 1 pairings of them |
 | [Ready-made styles](${docs}/themes/) | 3 | 3 | 2 [edges](${docs}/themes/effect-lines/) and 1 [dividers](${docs}/themes/effect-lines/) |
 | [CSS variables to set](${docs}/variables/) | 2 |  | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The 3 by group:
+<details>
+<summary>The 3 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](${docs}/categories/forms/) | 2 | 1 | [Dial](${docs}/components/dial/) |
-| [Charts](${docs}/categories/charts/) | 1 | 1 | [Bar Chart](${docs}/components/bar-chart/) |
+| [Forms and inputs](${docs}/categories/forms/) | 2 | 1 | Dial |
+| [Charts](${docs}/categories/charts/) | 1 | 1 | Bar Chart |
 
-The [Component Catalogue](Component-Catalogue) names them all.`;
-    expect(textOf(release)).toBe(`${heading}\n\n${body}`);
+</details>`;
     expect(textOf(next)).toBe(
-      `${heading}\n\n**Not released yet.** Until it is, \`npm install glowyx-ui\` gives you 0.4.2.\n\n${body}`,
+      `**Ready so far, and not released yet: 1 more React component, 1 more icon, 1 more font, 2 more CSS variables and 1 more hook.** Until it is out, \`npm install glowyx-ui\` gives you 0.4.2.\n\n${body}`,
     );
   });
 
@@ -72,12 +71,12 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
       entry("component", "field", { variants: { axes: { size: ["sm", "md"] } } }),
     );
     const parts = roadmapParts(library);
-    expect(parts).toEqual({ release: { lines: "" }, next: { lines: "" } });
+    expect(parts.next).toEqual({ lines: "" });
     const page = "<!-- sync:next -->\n<!-- /sync:next -->\n";
     expect(fill(page, parts)).toEqual({ text: page, problems: [] });
   });
 
-  it("says in its heading what is new when no component is", async () => {
+  it("says what is new when no component is", async () => {
     const library = await made(
       released(
         "0.4.2",
@@ -94,17 +93,16 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
       entry("theme", "mode-print", { title: "Print mode" }),
       { "packages/ui/icons/arrow.json": "{}" },
     );
-    const text = textOf(roadmapParts(library).release);
+    const text = textOf(roadmapParts(library).next ?? {});
     expect(text).toMatch(
-      /^## 0\.5\.0: more icons, hooks, templates, theme presets and theme modes\n/,
+      /^\*\*Ready so far, and not released yet: 1 more React component, 1 more icon, 2 more CSS variables and 1 more hook\.\*\*/,
     );
-    expect(text).toContain(`| [Templates](${docs}/blocks/) | 2 | 1 | `);
-    expect(text).toContain(
-      `| [Theme presets](${docs}/themes/#presets) | 2 | 2 | One trait at a time, over any theme: [Night presets](${docs}/themes/preset-night/), [Text size presets](${docs}/themes/preset-text/) |
-| [Theme modes](${docs}/themes/#modes) | 1 | 1 | Each a class that goes over any theme: [Print mode](${docs}/themes/mode-print/) |`,
-    );
-    // The default theme alone, which was there before, is no "Themes".
+    expect(text).toContain(`| [Sections](${docs}/blocks/) | 2 | 1 | `);
+    expect(text).toContain(`| [Theme presets](${docs}/themes/#presets) | 2 | 2 | `);
+    expect(text).toContain(`| [Theme modes](${docs}/themes/#modes) | 1 | 1 | `);
+    // Nothing is new in these.
     expect(text).not.toContain("| [Themes](");
+    expect(text).not.toContain("| [Components, charts");
     expect(text).not.toContain("| Group |");
   });
 
@@ -112,26 +110,18 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
     const field = (id: string, examples = 1) =>
       entry("component", id, { title: id, examples: Array.from({ length: examples }, () => id) });
     const library = await made(
-      released("0.4.2", { component: ["button", "menu"], hook: ["use-open", "use-undo"] }),
+      released("0.4.2", { component: ["button", "menu"] }),
       ...[field("button"), field("slider"), field("input"), field("long-name"), field("short")],
       ...[field("three", 3), field("two", 2), field("longest-name"), field("tiny")],
       entry("component", "menu", { category: "overlays" }),
-      entry("hook", "use-open", { title: "useOpen" }),
-      entry("hook", "use-undo", { title: "useUndo" }),
     );
-    const text = textOf(roadmapParts(library).release);
-    const names = ["input", "slider", "three", "two", "tiny", "short"];
-    const links = names.map((id) => `[${id}](${docs}/components/${id}/)`).join(", ");
-    // No hook is new, so any of them will do.
+    const text = textOf(roadmapParts(library).next ?? {});
     expect(text).toContain(
-      `| 2 | 0 | Such as [useUndo](${docs}/hooks/use-undo/), [useOpen](${docs}/hooks/use-open/) |`,
-    );
-    expect(text).toContain(
-      `The groups with something new:
+      `<summary>The groups with something new</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](${docs}/categories/forms/) | 9 | 8 | ${links} |
+| [Forms and inputs](${docs}/categories/forms/) | 9 | 8 | input, slider, three, two, tiny, short |
 
 `,
     );
@@ -145,8 +135,125 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
   });
 });
 
+describe("the numbers beside the goals", () => {
+  it("are those of the last version, and those of the library as it is", async () => {
+    const pieces = {
+      component: ["field"],
+      block: ["price-list"],
+      theme: ["theme", "preset-night"],
+      font: ["inter", "inter-lora"],
+    };
+    const library = await made(
+      released("0.4.2", pieces, { looks: 1, icons: 0, styles: 0, variables: 1 }),
+      entry("component", "field"),
+      entry("chart", "bar-chart", { title: "Bar Chart" }),
+      entry("block", "price-list"),
+      entry("block", "team-list"),
+      entry("hook", "use-open", { title: "useOpen" }),
+      entry("theme", "theme"),
+      entry("theme", "theme-night", { title: "Night" }),
+      entry("theme", "preset-night", { title: "Night presets" }),
+      entry("font", "inter"),
+      entry("font", "inter-lora", { pairing: {} }),
+      { "packages/ui/icons/arrow.json": "{}" },
+    );
+    const parts = roadmapParts(library);
+    const words = Object.entries(parts).flatMap(([name, part]) =>
+      "words" in part ? [[name, part.words]] : [],
+    );
+    expect(Object.fromEntries(words)).toEqual({
+      version: "0.4.2",
+      "next-version": "0.5.0",
+      "components-released": "2",
+      "components-ready": "4",
+      "templates-released": "0",
+      "templates-ready": "0",
+      "icons-released": "0",
+      "icons-ready": "1",
+      "fonts-released": "1",
+      "fonts-ready": "1",
+      "variables-released": "1",
+      "variables-ready": "2",
+      "hooks-released": "0",
+      "hooks-ready": "1",
+      "themes-released": "1",
+      "themes-ready": "2",
+    });
+  });
+
+  it("are noted where the next version gathers, and shown where nothing of it is", async () => {
+    const last = released("0.4.2", { component: ["field"], hook: [] }, { icons: 0, styles: 0 });
+    const field = entry("component", "field");
+    const gathering = await made(last, field, entry("block", "price-list"));
+    const noted = JSON.parse(readyList(gathering));
+    expect(noted).toMatchObject({ version: "0.5.0", counts: { components: 2, hooks: 0 } });
+
+    const withNote = (note: string) => made(last, field, { [READY]: note });
+    const main = await withNote(JSON.stringify(noted));
+    expect(readyList(main)).toBe(JSON.stringify(noted));
+    const parts = roadmapParts(main);
+    expect(parts["components-released"]).toEqual({ words: "1" });
+    expect(parts["components-ready"]).toEqual({ words: "2" });
+    expect(textOf(parts.next ?? {})).toBe(
+      "**Ready so far, and not released yet: 1 more React component and 2 more CSS variables.** Until it is out, `npm install glowyx-ui` gives you 0.4.2.\n\nThey wait on a branch of their own, `pieces`, and [the roadmap there](https://github.com/chrisholloway5/glowyx-ui/blob/pieces/ROADMAP.md) names many of them.",
+    );
+
+    // A note from before the last release says nothing about the next one.
+    const old = roadmapParts(await withNote(JSON.stringify({ ...noted, version: "0.4.0" })));
+    expect(old["components-ready"]).toEqual({ words: "1" });
+    expect(old.next).toEqual({ lines: "" });
+
+    const torn = await withNote("<<<<<<< HEAD\n{}");
+    expect(() => roadmapParts(torn)).toThrow(
+      "scripts/release/ready.json: isn't JSON any more. Take the side with the higher numbers, and run npm run sync.",
+    );
+  });
+});
+
+describe("the list of versions", () => {
+  it("says of each one where it stands", async () => {
+    const page = `## What comes next
+
+### 0.5.0: lamps
+
+- [x] A lamp
+
+### 0.6.0: more, and trees
+
+- [x] A dial
+- [ ] A tree
+
+### 0.7.0: birds
+
+- [ ] A bird
+
+### Without a version yet
+
+- [ ] A fish
+
+## What is out
+
+### 0.4.2: fixes
+
+- A door
+
+### 0.4.0: doors
+`;
+    const { versions = {} } = roadmapParts(
+      await made(released("0.4.2", {}), { "ROADMAP.md": page }),
+    );
+    expect(textOf(versions)).toBe(`| Version | Where it stands |
+|:---|:---|
+| [0.5.0: lamps](#050-lamps) | finished, not released yet |
+| [0.6.0: more, and trees](#060-more-and-trees) | 1 of 2 points finished |
+| [0.7.0: birds](#070-birds) | planned |
+| [0.4.2: fixes](#042-fixes) | **out, the newest** |
+| [0.4.0: doors](#040-doors) | out |`);
+  });
+});
+
 describe("a release", () => {
-  const ROADMAP = "wiki/Roadmap.md";
+  const ROADMAP = "ROADMAP.md";
   const RELEASED = "scripts/release/released.json";
   const EMPTY = "<!-- sync:next -->\n<!-- /sync:next -->";
   const piece = (id: string, name: string) => ({
@@ -161,51 +268,111 @@ describe("a release", () => {
     ...piece("dial", "Dial"),
     [ROADMAP]: `# Roadmap
 
-## 0.1.0: the first release
+Out now: <!-- sync:version -->0.1.0<!-- /sync:version -->
+
+<!-- sync:versions -->
+<!-- /sync:versions -->
+
+## What comes next
+
+Nothing here is released.
+
+### 0.1.1: fixes
+
+**Goal:** repairs.
+
+- [x] A lamp
+
+### 0.2.0: more parts
+
+**Goal:** 2 components.
+
+- [x] A dial
+
+<!-- sync:next -->
+<!-- /sync:next -->
+
+### 0.3.0: trees
+
+- [ ] A tree
+
+### Something missing?
+
+Tell us.
+
+## What is out
+
+See [the log](packages/ui/CHANGELOG.md) and [the wiki](https://github.com/chrisholloway5/glowyx-ui/wiki/Home).
+
+### 0.1.0: the first release
 
 One component
-
-<!-- sync:release -->
-<!-- /sync:release -->
-
-### New docs
-
-Words by hand
-
-## What is planned
-
-- A tree
 `,
   };
   const read = (root: string, path: string) => readFileSync(join(root, path), "utf8");
   const sync = async (root: string) => writeFiles((await lists(root)).outOfDate, root);
 
-  it("makes the version's numbers plain text, and room below them for the next version", async () => {
+  it("moves the version to those that are out, and makes room for the numbers of the next", async () => {
     const root = folderOf(files);
     await sync(root);
     const built = read(root, ROADMAP);
     expect(built).toContain(
-      "\n\n<!-- sync:release -->\n\n## 0.2.0: from 1 components to 2\n\n| In",
+      "\n| [0.2.0: more parts](#020-more-parts) | finished, not released yet |\n",
     );
+    const [, body = ""] =
+      built.match(/<!-- sync:next -->\n\n.+? 0\.1\.0\.\n\n([\s\S]+)\n\n<!-- \/sync:next -->/) ?? [];
+    expect(body).toMatch(/^\| In 0\.2\.0 \|/);
+    expect(body).toContain(" | Dial |\n");
 
     const written = recordRelease(await loadLibrary(root), "0.2.0");
     expect(written.map(([path]) => path)).toEqual([ROADMAP, RELEASED]);
     writeFiles(written, root);
-    const out = read(root, ROADMAP);
-    expect(out).toBe(
-      built
-        .replace("<!-- sync:release -->\n\n", "")
-        .replace("\n\n<!-- /sync:release -->", "")
-        .replace("## What is planned", `${EMPTY}\n\n## What is planned`),
-    );
     expect(JSON.parse(read(root, RELEASED))).toEqual({
       version: "0.2.0",
       pieces: { component: ["dial", "field"] },
       counts: { looks: 2, icons: 0, styles: 0, variables: 2 },
     });
-    expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
+    await sync(root);
+    const out = read(root, ROADMAP);
+    expect(out).toContain("Out now: <!-- sync:version -->0.2.0<!-- /sync:version -->");
+    expect(out.slice(out.indexOf("## What comes next"))).toBe(`## What comes next
 
-    // The next piece changes nothing but the section on its own version.
+Nothing here is released.
+
+### 0.1.1: fixes
+
+**Goal:** repairs.
+
+- [x] A lamp
+
+### 0.3.0: trees
+
+- [ ] A tree
+
+${EMPTY}
+
+### Something missing?
+
+Tell us.
+
+## What is out
+
+See [the log](packages/ui/CHANGELOG.md) and [the wiki](https://github.com/chrisholloway5/glowyx-ui/wiki/Home).
+
+### 0.2.0: from 1 components to 2
+
+- A dial
+
+${body.replace(" | Dial |\n", ` | [Dial](${docs}/components/dial/) |\n`)}
+
+The [Component Catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) names them all.
+
+### 0.1.0: the first release
+
+One component
+`);
+
+    // The next piece changes nothing but the part on its own version.
     writeFiles(Object.entries(piece("knob", "Knob")), root);
     await sync(root);
     const [above = "", below = ""] = out.split(EMPTY);
@@ -213,33 +380,75 @@ Words by hand
     expect(later.startsWith(above)).toBe(true);
     expect(later.endsWith(below)).toBe(true);
     expect(later.slice(above.length)).toMatch(
-      /^<!-- sync:next -->\n\n## 0\.3\.0: from 2 components to 3\n\n\*\*Not released yet\.\*\* .* gives you 0\.2\.0\.\n/,
+      /^<!-- sync:next -->\n\n\*\*Ready so far, and not released yet: 1 more React component\.\*\* .* gives you 0\.2\.0\.\n/,
     );
   });
 
-  it("takes the version that it is given, and a page that ends with the section", async () => {
-    const page = "# Roadmap\n\n<!-- sync:next --><!-- /sync:next -->\n";
-    const library = await loadLibrary(folderOf({ ...files, [ROADMAP]: page }));
-    const [[, text = ""] = []] = recordRelease(library, "1.0.0");
-    expect(text).toMatch(/^# Roadmap\n\n## 1\.0\.0: from 1 components to 2\n/);
-    expect(text.endsWith(`names them all.\n\n${EMPTY}\n`)).toBe(true);
-  });
-
-  it("leaves the page alone when it brings nothing new", async () => {
-    const pieces = { component: ["dial", "field"] };
-    const same = released("0.2.0", pieces, { looks: 2, icons: 0, styles: 0, variables: 2 });
+  it("moves a version that only repairs things, and leaves a page without it alone", async () => {
+    const same = released("0.1.0", { component: ["dial", "field"] }, { icons: 0, styles: 0 });
     const library = await loadLibrary(folderOf({ ...files, ...same }));
-    expect(recordRelease(library, "0.2.1")).toEqual([
-      [RELEASED, expect.stringContaining('"version": "0.2.1"')],
-    ]);
+    const [[path, text = ""] = [], ...others] = recordRelease(library, "0.1.1");
+    expect(path).toBe(ROADMAP);
+    expect(text).toContain("\n\n### 0.1.1: fixes\n\n- A lamp\n\n### 0.1.0: the first release\n");
+    expect(text).toContain(
+      `### 0.2.0: more parts\n\n**Goal:** 2 components.\n\n- [x] A dial\n\n${EMPTY}`,
+    );
+    expect(others.map(([path]) => path)).toEqual([RELEASED]);
+    expect(recordRelease(library, "0.1.2").map(([path]) => path)).toEqual([RELEASED]);
     // Run again, it has nothing to do.
-    expect(recordRelease(library, "0.2.0")).toEqual([]);
+    expect(recordRelease(library, "0.1.0")).toEqual([]);
   });
 
   it("says what the page lacks", async () => {
-    const library = await loadLibrary(folderOf({ ...files, [ROADMAP]: "# Roadmap\n" }));
-    expect(() => recordRelease(library, "0.2.0")).toThrow(
-      `wiki/Roadmap.md: has no part for 0.2.0. Put this where its section goes:\n${EMPTY}`,
+    const page = files[ROADMAP];
+    const without = async (part: string, instead = "") => {
+      const text = page.replace(part, instead);
+      const library = await loadLibrary(folderOf({ ...files, [ROADMAP]: text }));
+      return () => recordRelease(library, "0.2.0");
+    };
+    expect(await without("### 0.2.0: more parts\n")).toThrow(
+      'ROADMAP.md: has no section on 0.2.0. Put one below "## What comes next".',
     );
+    expect(await without("### 0.3.0: trees", "### 0.4.0: trees")).toThrow(
+      'ROADMAP.md: has no section on 0.3.0. Put one below "## What comes next".',
+    );
+    expect(await without(EMPTY)).toThrow(
+      `ROADMAP.md: has no place for the numbers of 0.2.0. End its section with this:\n${EMPTY}`,
+    );
+    expect(await without("## What is out")).toThrow(
+      'ROADMAP.md: needs a heading "## What is out" below the plans.',
+    );
+    expect(await without("- [x] A dial", "- [ ] A dial\n- [x] A lamp")).toThrow(
+      "ROADMAP.md: 0.2.0 has entries without a tick. Tick what is in it, and move the rest to a later version:\n- [ ] A dial",
+    );
+  });
+
+  it("gives the wiki the same page, with its own links and without the marks", async () => {
+    const root = folderOf(files);
+    await sync(root);
+    const page = read(root, "wiki/Roadmap.md");
+    expect(page).toMatch(
+      /^<!-- Written by `npm run sync` from ROADMAP\.md\. Don't edit it\. -->\n\n# Roadmap\n\nOut now: 0\.1\.0\n\n\| Version \|/,
+    );
+    expect(page).toContain(
+      "See [the log](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) and [the wiki](Home).",
+    );
+    expect(page).not.toContain("sync:");
+    expect(page).not.toContain("\n\n\n");
+
+    // Whoever changes one of the two alone hears of it.
+    const outOfDate = async () => [...(await lists(root)).outOfDate.keys()];
+    expect(await outOfDate()).toEqual([]);
+    writeFiles([["wiki/Roadmap.md", page.replace("A tree", "Two trees")]], root);
+    expect(await outOfDate()).toEqual(["wiki/Roadmap.md"]);
+    const text = read(root, ROADMAP).replace("A tree", "Three trees");
+    writeFiles(
+      [
+        [ROADMAP, text],
+        ["wiki/Roadmap.md", page],
+      ],
+      root,
+    );
+    expect(await outOfDate()).toEqual(["wiki/Roadmap.md"]);
   });
 });

@@ -25,9 +25,12 @@ const WORDS: readonly string[] = [
   ".bestpractices.json",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
+  "ROADMAP.md",
   "SECURITY.md",
   "SUPPORT.md",
   "docs/",
+  // How far the next version is, which the roadmap shows.
+  "scripts/release/ready.json",
   "wiki/",
 ];
 
