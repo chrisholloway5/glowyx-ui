@@ -1,0 +1,17 @@
+{
+  "id": "coupon-mail",
+  "title": "Coupon with envelope",
+  "category": "offers",
+  "tags": [
+    "voucher by mail",
+    "email voucher",
+    "voucher newsletter",
+    "send voucher by post",
+    "promo code by mail",
+    "email promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-mail", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

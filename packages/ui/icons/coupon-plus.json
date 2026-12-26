@@ -1,0 +1,17 @@
+{
+  "id": "coupon-plus",
+  "title": "Coupon with plus",
+  "category": "offers",
+  "tags": [
+    "add voucher",
+    "new voucher",
+    "create voucher",
+    "extra voucher",
+    "add promo code",
+    "new promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

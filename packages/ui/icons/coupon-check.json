@@ -1,0 +1,17 @@
+{
+  "id": "coupon-check",
+  "title": "Coupon with check",
+  "category": "offers",
+  "tags": [
+    "voucher done",
+    "approved voucher",
+    "confirmed voucher",
+    "voucher complete",
+    "promo code done",
+    "approved promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

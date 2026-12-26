@@ -1,0 +1,17 @@
+{
+  "id": "coupon-minus",
+  "title": "Coupon with minus",
+  "category": "offers",
+  "tags": [
+    "remove voucher",
+    "take away voucher",
+    "fewer voucher",
+    "less voucher",
+    "remove promo code",
+    "take away promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
