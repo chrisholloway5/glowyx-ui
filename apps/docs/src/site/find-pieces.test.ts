@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPieces, type NameRow } from "./find-pieces";
+import { findPieces, type NameRow, readyInSteps } from "./find-pieces";
 
 const row = (title: string, ...words: string[]): NameRow => [
   title,
@@ -48,5 +48,44 @@ describe("findPieces", () => {
   it("puts the best first: the name itself, its beginning, a word in it, then other names", () => {
     expect(found("dialog")).toEqual(["Dialog", "Alert Dialog"]);
     expect(found("picker")).toEqual(["Date Picker", "Select", "Dialog"]);
+  });
+});
+
+describe("readyInSteps", () => {
+  const many = Array.from({ length: 1000 }, (_, at) => row(`Thing ${at}`, `number ${at}`));
+  const all = findPieces([...many], "thing 99");
+
+  it("rests before each step, and finds the same", async () => {
+    const list = [...many];
+    let rests = 0;
+    await readyInSteps(list, async () => {
+      rests += 1;
+    });
+    expect(rests).toBe(3);
+    expect(findPieces(list, "thing 99")).toEqual(all);
+  });
+
+  it("lets a search in between do the rest", async () => {
+    const list = [...many];
+    let found: readonly NameRow[] = [];
+    let rests = 0;
+    await readyInSteps(list, async () => {
+      rests += 1;
+      if (rests === 2) found = findPieces(list, "thing 99");
+    });
+    expect(found).toEqual(all);
+    expect(findPieces(list, "thing 99")).toEqual(all);
+  });
+
+  it("ends when nobody waits any more", async () => {
+    let rests = 0;
+    await readyInSteps(
+      [...many],
+      async () => {
+        rests += 1;
+      },
+      () => rests === 2,
+    );
+    expect(rests).toBe(2);
   });
 });

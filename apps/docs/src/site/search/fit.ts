@@ -163,26 +163,33 @@ export const beginsIn = (all: string, { stems, squashed, one }: Ask): boolean =>
  * each with the numbers of its texts. A keystroke then looks at a few texts and not at thousands.
  */
 export class WordIndex {
-  readonly #words: readonly string[];
-  readonly #texts: ReadonlyMap<string, readonly number[]>;
+  /** In order, once somebody has asked for one. */
+  #words: readonly string[] | undefined;
+  readonly #texts = new Map<string, number[]>();
+  #size = 0;
 
   /** Each text as `Names.all` is: normalised, with a space on either side of a word. */
-  constructor(texts: readonly string[]) {
-    const found = new Map<string, number[]>();
-    texts.forEach((text, at) => {
+  constructor(texts: readonly string[] = []) {
+    this.add(texts);
+  }
+
+  /** More texts, which are numbered from the last one on. */
+  add(texts: readonly string[]): void {
+    for (const text of texts) {
       for (const word of new Set(text.split(" "))) {
         if (!word) continue;
-        const known = found.get(word);
-        if (known) known.push(at);
-        else found.set(word, [at]);
+        const known = this.#texts.get(word);
+        if (known) known.push(this.#size);
+        else this.#texts.set(word, [this.#size]);
       }
-    });
-    this.#texts = found;
-    this.#words = [...found.keys()].sort();
+      this.#size += 1;
+    }
+    this.#words = undefined;
   }
 
   /** The texts with a word that starts like this. */
   begins(start: string): Set<number> {
+    this.#words ??= [...this.#texts.keys()].sort();
     const words = this.#words;
     let from = 0;
     for (let to = words.length; from < to; ) {
@@ -241,12 +248,16 @@ const better = (a: NameScore | undefined, b: NameScore | undefined) =>
 
 /** A list of names, ready to be searched. */
 export class NameList {
-  readonly #names: readonly Names[];
-  readonly words: WordIndex;
+  readonly #names: Names[] = [];
+  readonly words = new WordIndex();
 
-  constructor(names: readonly Names[]) {
-    this.#names = names;
-    this.words = new WordIndex(names.map(({ all }) => all));
+  constructor(names: readonly Names[] = []) {
+    this.add(names);
+  }
+
+  add(names: readonly Names[]): void {
+    for (const one of names) this.#names.push(one);
+    this.words.add(names.map(({ all }) => all));
   }
 
   /** Every word of all names of one page, with a space on either side. */
