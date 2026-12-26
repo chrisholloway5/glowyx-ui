@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-minus",
+  "title": "Thermometer with minus",
+  "category": "medicine",
+  "tags": [
+    "remove temperature",
+    "take away temperature",
+    "fewer temperature",
+    "less temperature",
+    "remove fever",
+    "take away fever"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-minus" }]
+}

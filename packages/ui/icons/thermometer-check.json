@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-check",
+  "title": "Thermometer with check",
+  "category": "medicine",
+  "tags": [
+    "temperature done",
+    "approved temperature",
+    "confirmed temperature",
+    "temperature complete",
+    "fever done",
+    "approved fever"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-check" }]
+}
