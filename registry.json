@@ -5258,6 +5258,18 @@
       ]
     },
     {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Paper and streamers for a moment worth celebrating, once and gone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/confetti.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "curtain-reveal",
       "type": "registry:ui",
       "title": "Curtain Reveal",
@@ -5517,6 +5529,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/sideways-scroll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "smooth-list",
+      "type": "registry:ui",
+      "title": "Smooth List",
+      "description": "A list or grid whose items glide to their new places when it is sorted or filtered.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/smooth-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20967,6 +20991,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/find-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fire-confetti",
+      "type": "registry:lib",
+      "title": "Fire Confetti",
+      "description": "Throws the confetti, on one canvas that all shots share and that goes with the last piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/fire-confetti.ts",
           "type": "registry:lib"
         }
       ]

@@ -197,3 +197,27 @@ test("is there at once with reduced motion", everywhere, async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await expect(page.locator("output")).toHaveText("1");
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(
+    `the focus goes on from an item that its own menu takes out, motion: ${reducedMotion}`,
+    everywhere,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await open(page, "Menus");
+      const more = (name: string) => page.getByRole("button", { name: `More on ${name}` });
+      for (const [name, next] of [
+        ["Elm", "Ash"],
+        ["Ash", "Oak"],
+      ] as const) {
+        await more(name).focus();
+        await page.keyboard.press("Enter");
+        await expect(page.getByRole("menuitem", { name: "Remove" })).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect(more(next)).toBeFocused();
+        await expect(more(name)).toHaveCount(0);
+        await expect(more(next)).toBeFocused();
+      }
+    },
+  );
+}

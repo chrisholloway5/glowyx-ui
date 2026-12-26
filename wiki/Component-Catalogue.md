@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->616 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->618 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -21,7 +21,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (14) ·
 [Background effects](#background-effects) (8) ·
-[Interactive effects](#interactive-effects) (30) ·
+[Interactive effects](#interactive-effects) (32) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (42) ·
 [Commerce](#commerce) (53) ·
@@ -533,6 +533,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Beam Connector](https://glowyx-ui.com/docs/components/beam-connector/) | Lines between any elements, with light that runs along them. |
 | [Border Beam](https://glowyx-ui.com/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://glowyx-ui.com/docs/components/click-burst/) | A small burst of light from the point you click. |
+| [Confetti](https://glowyx-ui.com/docs/components/confetti/) | Paper and streamers for a moment worth celebrating, once and gone. |
 | [Curtain Reveal](https://glowyx-ui.com/docs/components/curtain-reveal/) | The page slides up off a footer that waited below it, or over a title. |
 | [Dock](https://glowyx-ui.com/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
 | [Expanding Card](https://glowyx-ui.com/docs/components/expanding-card/) | A card that grows into a full view of itself and back. |
@@ -555,6 +556,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/) | A screen or video that rises, straightens or grows to full width on scroll. |
 | [Scroll Story](https://glowyx-ui.com/docs/components/scroll-story/) | Steps of text scroll past a picture that stays and follows along. |
 | [Sideways Scroll](https://glowyx-ui.com/docs/components/sideways-scroll/) | A row of panels that goes sideways while the page scrolls down. |
+| [Smooth List](https://glowyx-ui.com/docs/components/smooth-list/) | A list or grid whose items glide to their new places when it is sorted or filtered. |
 | [Spotlight Card](https://glowyx-ui.com/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
 | [Sticky Cards](https://glowyx-ui.com/docs/components/sticky-cards/) | Cards that are held at the top and pile up while people scroll. |
 | [Tilt Card](https://glowyx-ui.com/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |

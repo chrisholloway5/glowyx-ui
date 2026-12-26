@@ -6,6 +6,7 @@ import {
   Component,
   cloneElement,
   createContext,
+  type FocusEvent,
   Fragment,
   forwardRef,
   isValidElement,
@@ -138,8 +139,8 @@ interface Past {
   /** The places of the items, for a change that is one to watch. */
   places: Map<HTMLElement, Place> | null;
   left: Set<HTMLElement>;
-  /** The item with the focus, and at which of its stops that was. */
-  focus: { item: HTMLElement; at: number } | null;
+  /** The item with the focus, at which of its stops that was, and the element itself. */
+  focus: { item: HTMLElement; at: number; active: Element } | null;
 }
 
 const itemsOf = (list: HTMLElement) =>
@@ -172,22 +173,41 @@ function hold(list: HTMLElement, items: HTMLElement[]): void {
   });
 }
 
-/** Where the focus can be in an item, which may be a button itself. */
-const stopsOf = (item: HTMLElement) => [...(isFocusable(item) ? [item] : []), ...tabbableIn(item)];
+/**
+ * Where the focus can be in an item, which may be a button itself. Without the stops that an open menu
+ * puts round its button for as long as it is open.
+ */
+const stopsOf = (item: HTMLElement) =>
+  [...(isFocusable(item) ? [item] : []), ...tabbableIn(item)].filter(
+    (stop) => !stop.hasAttribute("data-base-ui-focus-guard"),
+  );
+
+/** What had the focus last of an item, also in a menu that it opened somewhere else in the page. */
+const reached = new WeakMap<Element, Element>();
 
 /** The item with the focus, if one has it. */
 function focusIn(items: HTMLElement[]): Past["focus"] {
   const active = items[0]?.ownerDocument.activeElement;
-  const item = active && items.find((el) => el.contains(active));
-  return item ? { item, at: stopsOf(item).indexOf(active as HTMLElement) } : null;
+  const item = active && items.find((el) => el.contains(active) || reached.get(el) === active);
+  if (!item) return null;
+  const isInside = item.contains(active);
+  const at = stopsOf(item).findIndex((el) =>
+    isInside ? el === active : el.getAttribute("aria-expanded") === "true",
+  );
+  return { item, at, active };
 }
 
-/** Gives the focus of an item that has gone to the next one, at the same stop, or to the list. */
-function handOn(list: HTMLElement, { items, focus }: Past): void {
-  if (!focus || (focus.item.isConnected && !focus.item.hasAttribute(LEAVING))) return;
+/**
+ * Gives the focus of an item that has gone to the next one, at the same stop, or to the list. `true` while
+ * it is still in a menu of that item, which has to close first.
+ */
+function handOn(list: HTMLElement, { items, focus }: Past): boolean {
+  if (!focus || (focus.item.isConnected && !focus.item.hasAttribute(LEAVING))) return false;
   const { activeElement, body } = list.ownerDocument;
   // The page may have moved it already.
-  if (activeElement && activeElement !== body && !focus.item.contains(activeElement)) return;
+  if (activeElement && activeElement !== body && !focus.item.contains(activeElement)) {
+    return activeElement === focus.active;
+  }
   const at = items.indexOf(focus.item);
   const near = [...items.slice(at + 1), ...items.slice(0, at).reverse()].find(
     (el) => el.isConnected && !el.hasAttribute(LEAVING),
@@ -196,6 +216,7 @@ function handOn(list: HTMLElement, { items, focus }: Past): void {
   const next = stops[focus.at] ?? stops[0] ?? list;
   if (next === list && !list.hasAttribute("tabindex")) list.tabIndex = -1;
   next.focus();
+  return false;
 }
 
 /** Safari drops the role from a list without markers. Any other element says itself what it is. */
@@ -331,7 +352,7 @@ export const SmoothList = forwardRef<HTMLElement, SmoothListProps>(function Smoo
     if (!list || !was) return;
     const items = itemsOf(list);
     const changed = namesOf(items) !== was.names;
-    handOn(list, was);
+    const isOwed = handOn(list, was);
     if (!was.places) {
       for (const fade of fades.current.values()) fade.cancel();
       fades.current.clear();
@@ -385,6 +406,7 @@ export const SmoothList = forwardRef<HTMLElement, SmoothListProps>(function Smoo
         fades.current.delete(item);
         names.add(name);
       }
+      if (isOwed) handOn(list, was);
       if (names.size > 0) drop(names);
       if (clock.current === time) settled();
     };
@@ -459,6 +481,9 @@ export const SmoothListItem = forwardRef<HTMLElement, SmoothListItemProps>(funct
     {
       [ITEM]: name || String(value ?? ""),
       [LEAVING]: leaving ? "" : undefined,
+      // React tells of a menu's focus too, wherever that is in the page.
+      onFocus: ({ currentTarget, target }: FocusEvent<HTMLElement>) =>
+        reached.set(currentTarget, target),
       // A string, for React 18, which knows no such prop.
       inert: leaving ? "inert" : undefined,
     },

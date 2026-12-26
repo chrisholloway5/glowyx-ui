@@ -560,6 +560,7 @@ export {
   type ClickBurstOwnProps,
   type ClickBurstProps,
 } from "./components/effects/click-burst.js";
+export { Confetti, type ConfettiProps } from "./components/effects/confetti.js";
 export { CountUp, type CountUpOwnProps, type CountUpProps } from "./components/effects/count-up.js";
 export {
   CurtainReveal,
@@ -793,6 +794,14 @@ export {
   type SidewaysScrollOwnProps,
   type SidewaysScrollProps,
 } from "./components/effects/sideways-scroll.js";
+export {
+  SmoothList,
+  SmoothListItem,
+  type SmoothListItemOwnProps,
+  type SmoothListItemProps,
+  type SmoothListOwnProps,
+  type SmoothListProps,
+} from "./components/effects/smooth-list.js";
 export {
   SplitText,
   type SplitTextOwnProps,
@@ -7985,6 +7994,12 @@ export {
 } from "./lib/file-rules.js";
 export { type FormatBytesOptions, formatBytes } from "./lib/file-size.js";
 export { type FindTextOptions, findText, type TextRange } from "./lib/find-text.js";
+export {
+  type ConfettiOptions,
+  type ConfettiPreset,
+  type ConfettiShape,
+  fireConfetti,
+} from "./lib/fire-confetti.js";
 export {
   type FontFallback,
   type FontFallbackOptions,

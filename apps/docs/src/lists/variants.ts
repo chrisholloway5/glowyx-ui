@@ -126,6 +126,7 @@ export const drawings = {
   comment: () => import("../variants/comment.tsx"),
   "commit-graph": () => import("../variants/commit-graph.tsx"),
   "conditional-fields": () => import("../variants/conditional-fields.tsx"),
+  confetti: () => import("../variants/confetti.tsx"),
   "confirm-popover": () => import("../variants/confirm-popover.tsx"),
   "contact-details": () => import("../variants/contact-details.tsx"),
   container: () => import("../variants/container.tsx"),

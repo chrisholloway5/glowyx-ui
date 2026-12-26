@@ -672,6 +672,10 @@
       "types": "./dist/components/ui/conditional-fields.d.ts",
       "default": "./dist/components/ui/conditional-fields.js"
     },
+    "./confetti": {
+      "types": "./dist/components/effects/confetti.d.ts",
+      "default": "./dist/components/effects/confetti.js"
+    },
     "./confirm": {
       "types": "./dist/components/ui/confirm.d.ts",
       "default": "./dist/components/ui/confirm.js"
@@ -1135,6 +1139,10 @@
     "./find-text": {
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
+    },
+    "./fire-confetti": {
+      "types": "./dist/lib/fire-confetti.d.ts",
+      "default": "./dist/lib/fire-confetti.js"
     },
     "./fit-text": {
       "types": "./dist/components/ui/fit-text.d.ts",
@@ -2523,6 +2531,10 @@
     "./small-multiples": {
       "types": "./dist/components/charts/small-multiples.d.ts",
       "default": "./dist/components/charts/small-multiples.js"
+    },
+    "./smooth-list": {
+      "types": "./dist/components/effects/smooth-list.d.ts",
+      "default": "./dist/components/effects/smooth-list.js"
     },
     "./sort-icon": {
       "types": "./dist/components/icons/sort-icon.d.ts",

@@ -232,6 +232,7 @@ import commitGraphItem from "../content/items/commit-graph.ts";
 import commitGraphLanesItem from "../content/items/commit-graph-lanes.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
+import confettiItem from "../content/items/confetti.ts";
 import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
@@ -401,6 +402,7 @@ import fileUploadItem from "../content/items/file-upload.ts";
 import filterBarItem from "../content/items/filter-bar.ts";
 import filterBarConditionsItem from "../content/items/filter-bar-conditions.ts";
 import findTextItem from "../content/items/find-text.ts";
+import fireConfettiItem from "../content/items/fire-confetti.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
@@ -1468,6 +1470,7 @@ import slopeChartLinesItem from "../content/items/slope-chart-lines.ts";
 import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
+import smoothListItem from "../content/items/smooth-list.ts";
 import softwareSiteItem from "../content/items/software-site.ts";
 import sortIconItem from "../content/items/sort-icon.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
@@ -2239,6 +2242,7 @@ export const items = listOf(
   beamConnectorItem,
   borderBeamItem,
   clickBurstItem,
+  confettiItem,
   curtainRevealItem,
   dockItem,
   expandingCardItem,
@@ -2261,6 +2265,7 @@ export const items = listOf(
   scrollStageItem,
   scrollStoryItem,
   sidewaysScrollItem,
+  smoothListItem,
   spotlightCardItem,
   stickyCardsItem,
   tiltCardItem,
@@ -3323,6 +3328,7 @@ export const items = listOf(
   fileSizeItem,
   filterBarConditionsItem,
   findTextItem,
+  fireConfettiItem,
   focusAfterMenuItem,
   fontFallbacksItem,
   fontListItem,

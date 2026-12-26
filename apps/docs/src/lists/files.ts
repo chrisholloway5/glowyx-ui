@@ -3323,6 +3323,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/tabbable",
   ],
+  confetti: [
+    "components/effects/confetti",
+    "hooks/use-stable-callback",
+    "lib/effect-numbers",
+    "lib/fire-confetti",
+    "lib/glow",
+  ],
   confirm: [
     "components/ui/confirm",
     "components/ui/alert",
@@ -12339,6 +12346,18 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/small-multiples-data",
     "lib/status-styles",
+  ],
+  "smooth-list": [
+    "components/effects/smooth-list",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-layout-motion",
+    "hooks/use-merged-refs",
+    "hooks/use-part",
+    "hooks/use-reduced-motion",
+    "hooks/use-stable-callback",
+    "lib/effect-numbers",
+    "lib/tabbable",
+    "lib/unwrap-element",
   ],
   "sort-icon": ["components/icons/sort-icon", "lib/state-icon"],
   "sortable-list": [

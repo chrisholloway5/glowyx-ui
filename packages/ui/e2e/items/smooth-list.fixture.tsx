@@ -1,4 +1,12 @@
-import { SmoothList, SmoothListItem, type SmoothListProps } from "glowyx-ui";
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+  SmoothList,
+  SmoothListItem,
+  type SmoothListProps,
+} from "glowyx-ui";
 import { type CSSProperties, useState } from "react";
 
 const names = ["Oak", "Elm", "Ash", "Fir", "Yew", "Lime"];
@@ -71,6 +79,27 @@ export const Size = () => <Stage steps={[names, names, names]} wide={[1]} size s
 export const Emptying = () => (
   <Stage steps={[["Oak", "Elm"], [], ["Oak"]]} empty={<li style={card}>Nothing here</li>} />
 );
+/** Items with a menu that takes them out. */
+export const Menus = () => {
+  const [left, setLeft] = useState(names.slice(0, 3));
+  return (
+    <SmoothList>
+      {left.map((name) => (
+        <SmoothListItem key={name}>
+          <button type="button">{name}</button>
+          <Menu>
+            <MenuTrigger>{`More on ${name}`}</MenuTrigger>
+            <MenuContent>
+              <MenuItem onClick={() => setLeft(left.filter((other) => other !== name))}>
+                Remove
+              </MenuItem>
+            </MenuContent>
+          </Menu>
+        </SmoothListItem>
+      ))}
+    </SmoothList>
+  );
+};
 /** A long list between other things, whose first items go to its end. */
 export const Long = () => {
   const many = Array.from({ length: 60 }, (_, i) => `Tree ${i}`);

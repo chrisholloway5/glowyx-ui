@@ -132,13 +132,13 @@ export default {
     },
   ],
   size: {
-    limit: 3_100,
-    why: "Items that come, go, turn round and glide are one change, and the focus has to go on with them.",
+    limit: 3_200,
+    why: "Items that come, go, turn round and glide are one change, and the focus has to go on with them, also out of a menu.",
   },
   // It is a list that looks like yours. What the two variants differ in shows only while an item comes or goes.
   variants: null,
   accessibility:
-    "An ordinary list, whose order in the page is the new one from the start, so keys and screen readers are never behind the picture. An item that leaves can't be pressed or reached any more. The focus stays on the item that had it, wherever that goes. When that item leaves, the focus goes to the same button of the next one, or to the list.",
+    "An ordinary list, whose order in the page is the new one from the start, so keys and screen readers are never behind the picture. An item that leaves can't be pressed or reached any more. The focus stays on the item that had it, wherever that goes. When that item leaves, the focus goes to the same button of the next one, or to the list, also when a menu of the item took it out.",
   motion:
     "All items are measured in one read before the change and one after it, and then moved by the browser with `translate`, `scale` and `opacity` alone. A change in mid-flight goes on from what is on the screen. With reduced motion everything is in its place at once.",
 } as const satisfies Item;
