@@ -1,0 +1,8 @@
+{
+  "id": "dice",
+  "title": "Dice",
+  "category": "games",
+  "names": ["dice", "chance"],
+  "shapes": [{ "part": "dice" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "sync", "heart", "user"]
+}
