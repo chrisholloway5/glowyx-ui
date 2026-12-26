@@ -57,7 +57,7 @@ If the version isn't the one you expect, look at the notes: one `minor` makes 0.
 
 If it stops with "0.2.0 has entries without a tick", the plan in `ROADMAP.md` doesn't fit what you release. Run `git restore .`, tick what is in the version, move the rest to a later one, commit that, and repeat the command.
 
-Read the new section of the changelog as someone who uses the library, and edit it until it reads well. Do the same with the version's section in `ROADMAP.md`, then run `npm run sync`.
+Read the new section of the changelog as someone who uses the library, and edit it until it reads well. Do the same with the version's section in `ROADMAP.md`, take what the version brings out of **Started, not finished** there, which no command does, and run `npm run sync`.
 
 - Up to twelve notes are a plain list. More of them get headings: **Before you update** for the notes that start with "Breaking:", **New** by group, and **Changes and fixes**.
 - Replace the line `### Minor Changes` with a few sentences of your own: what this version is, and what somebody who updates has to know that no note says, such as a stylesheet that has grown a lot.

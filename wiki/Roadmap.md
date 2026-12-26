@@ -12,7 +12,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.2.2: fixes](#022-fixes) | 5 of 8 points finished |  |
+| [0.2.2: fixes](#022-fixes) | 6 of 9 points finished |  |
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished | 161 finished, 36 being made, 176 to come, 437 fonts and pairings being made |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 10 being made, 335 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 518 to come |
@@ -35,9 +35,9 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | **Hooks**: small helpers for developers | 102 | +2 | 0 | **104** | 200 or more | not set | `█████░░░░░` 52 % |
 
 - **Released** is what the newest version has.
-- **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
-- **With what is being made** also has what is built or drawn on a branch and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are 50 components, one template, 5,886 icons and 403 fonts.
-- Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
+- **Ready** is all of that, and what is finished for the next version that brings new parts. You can't install those yet. They are counted from time to time, so there can be more by now.
+- **With what is being made** also has what is built or drawn and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are some 50 components, one template, 5,886 icons and 403 fonts. [Which steps they lack](#started-not-finished) is said below.
+- A component counts once: the same one in another size or colour isn't a new one, and neither is a helper that only other components use. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
 ## Finished and waiting
 
@@ -105,7 +105,7 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 
 ## Started, not finished
 
-What somebody has begun and what is still missing, step by step. A tick means that the step is finished. Nothing in this part is released yet, and a step that turns up later is added here.
+What somebody has begun and what is still missing, step by step. A tick means that the step is finished. Unless it says so, nothing in this part is released yet. A step that turns up later is added here.
 
 ### Pieces that are being made
 
@@ -191,13 +191,22 @@ A website for a software product, to change into your own. For 0.3.0. It gathers
 - [x] The front page, the prices, four pages about features, and a page to get in touch.
 - [x] A form to sign up that knows which plan somebody chose.
 - [x] A readme that says how to make it yours, and what to do before it goes online.
-- [ ] **Repairs:** a trial like a stranger's found 32 faults. The worst one stopped the finished website from building.
+- [ ] **Repairs, under way:** a review and a trial from scratch found 32 faults, in the template and in what builds it. The worst one stopped the finished website from building.
 - [ ] A page with news about the product, and pages for terms and privacy.
 - [ ] Pictures of the product instead of placeholders.
 - [ ] A second trial outside this repository, from the first command to a website that runs.
 - [ ] A page on the docs site with a preview and a download.
 
 After it come the other nine: Portfolio, Accounts and Billing, Agency, Restaurant, Documentation, Admin Panel, Online Shop, AI Chat and Magazine. None of them is begun.
+
+### Some 50 more components
+
+For 0.3.0, as far as they are finished by then. They come to GitHub when they are checked.
+
+- [x] A first version of each: a carousel, a photo grid, a filter bar, an invoice, an appointment picker, a viewer for JSON and more.
+- [ ] Tests, examples and docs for those that still lack them.
+- [ ] A second look at each, by somebody who didn't build it.
+- [ ] Bringing them together with the rest of 0.3.0.
 
 ### Fonts: from 130 to more than 500
 
@@ -212,9 +221,9 @@ For 0.3.0.
 6,000 or more for 0.3.0, all of them for 0.5.0.
 
 - [x] 7,131 icons are drawn, 5,886 of them new, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
+- [x] A docs page that stays quick with 10,000 of them.
 - [ ] A look at every new drawing: is it right, and does it look like one of the set?
 - [ ] Search words for all of them, so that people find an icon by what they call it.
-- [ ] A docs page that stays quick with that many.
 - [ ] The rest up to 10,000.
 
 ### The Figma kit
@@ -223,25 +232,26 @@ For 0.3.0.
 
 - [x] A script on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/figma-kit) that reads the components in a browser and writes down their boxes, colours, sizes and variants.
 - [x] A plugin that draws the kit from it.
+- [x] A page for the docs that says how to make the kit and how to use it.
 - [ ] A check of every component in Figma itself, light and dark.
-- [ ] Publishing it to Figma's Community.
-- [ ] A page in the docs that says how to use it.
+- [ ] Publishing it to Figma's Community, so that designers get it without the plugin.
 
-### Pages with long tables
+### Repairs for 0.2.2
 
-For 0.2.2.
+They gather on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/light-styles). What has a tick here gets one in [0.2.2](#022-fixes) too, once it has had its second look.
 
-- [x] Typing beside a table of 1,000 rows took the browser more than a second for each letter. Now it takes less than a thousandth of one.
+- [x] Long tables: typing beside one of 1,000 rows took the browser more than a second for each letter. With the repair it takes less than a thousandth of one.
 - [x] Tests that refuse the kind of style rule that caused it.
-- [ ] Gradient Text breaks onto a second line in Firefox, as Shimmer Text did.
+- [x] Description List without Tailwind CSS, and Shimmer Text in Firefox.
+- [ ] Gradient Text and Text Highlight, which break onto a second line in Firefox too. That is mended for 0.3.0, and not in this version yet.
 - [ ] A second look at 249 changed rules, so that nothing looks different by accident.
 
 ### Files that prove where they come from
 
 For the next release.
 
-- [x] Every version on npm is signed with where and how it was built.
-- [x] A long round of tests with inputs that nobody thought of, every week.
+- [x] **There already:** every version on npm since 0.1.0 is signed with where and how it was built.
+- [x] **There already:** once a week, a long round of tests with inputs that nobody thought of.
 - [ ] The package and its proof as files of each release on GitHub, also for the three that are out.
 - [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered, its questions aren't answered yet.
 
@@ -252,14 +262,14 @@ For 0.4.0.
 - [x] A first version with its docs, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/w-t1-014-rich-text-editor). Its own tests pass.
 - [ ] A review: nobody but its builder has looked at it.
 - [ ] A way to install it without making the library heavier for everybody, because it needs seven more packages.
-- [ ] Tests in Firefox and WebKit, and bringing it together with what has changed since.
+- [ ] Tests in Firefox and in the engine of Safari, and bringing it together with what has changed since.
 
 ### What nobody has tried yet
 
-The tests run in Chromium, Firefox and WebKit on a computer. These are still open, and [a report](https://github.com/chrisholloway5/glowyx-ui/issues/new/choose) from somebody who tries one helps:
+The tests run on a computer, in Firefox and in the engines of Chrome and Safari. These are still open, and [a report](https://github.com/chrisholloway5/glowyx-ui/issues/new/choose) from somebody who tries one helps:
 
 - [ ] Real phones and tablets, with iOS and with Android.
-- [ ] Safari itself, and not only the engine it is made of.
+- [ ] Safari itself, and not only its engine.
 - [ ] Screen readers: NVDA, JAWS, VoiceOver and TalkBack.
 - [ ] Installing with pnpm, Yarn and Bun: the docs have the commands, but no test runs them for each version.
 
@@ -276,8 +286,9 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Heatmap:** its cells are always drawn when the names of its columns stand upright, and no letter of the names is cut off.
 - [x] **Time Zone Select:** it also opens in a browser that is older than one of the time zones.
 - [x] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
-- [x] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has.
+- [x] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has. One with a log scale no longer stays empty.
 - [x] **Trace Chart:** the time that a step waited no longer counts as its own work.
+- [x] **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
 - [ ] **Speed:** typing, opening a menu and adding a row stay quick on a page with a long table.
 - [ ] **Description List:** it has its lines and its spacing without Tailwind CSS too.
 - [ ] **Shimmer Text:** several words stay on one line in Firefox.
@@ -392,7 +403,7 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 
 ### 0.4.0: boards, data grids, effects and colour themes
 
-**Goal:** 1,050 or more React components, 14 whole templates, 8,000 or more icons, 1,600 or more CSS variables and 12 themes.
+**Goal:** 1,050 or more React components, 14 whole templates, 8,000 or more icons, 1,590 or more CSS variables and 12 themes.
 
 - [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
@@ -514,7 +525,7 @@ Course, Event, Help Desk, Project Tool
 
 ### 0.5.0: maps, networks and 10,000 icons
 
-**Goal:** 1,550 or more React components, 10,000 or more icons, 1,900 or more CSS variables and 40 or more themes.
+**Goal:** 1,550 or more React components, 10,000 or more icons, 1,890 or more CSS variables and 40 or more themes.
 
 - [ ] **All 10,000 icons.**
 - [ ] **About 150 more sections for websites,** for many trades and in more shapes.
@@ -618,6 +629,7 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 - [ ] **About 180 components** for media, games and single trades, among them a pivot table, an image editor, a video recorder, a crossword and a boarding pass.
 - [ ] **About 25 charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
 - [ ] **About 30 effects,** and about 30 sets of icons that move.
+- [ ] **About 20 more themes.**
 
 **By name:** 572 to come. [The page on 0.6.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,104 React components.
 
