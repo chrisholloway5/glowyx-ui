@@ -1,0 +1,14 @@
+{
+  "id": "laptop-pencil",
+  "title": "Laptop edit",
+  "category": "devices",
+  "tags": [
+    "edit notebook computer",
+    "change notebook computer",
+    "rename notebook computer",
+    "write notebook computer",
+    "edit computer",
+    "change computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-pencil", "inside": true, "move": [-6.75, -9] }]
+}

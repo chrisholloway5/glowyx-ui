@@ -1,0 +1,14 @@
+{
+  "id": "laptop-music",
+  "title": "Laptop with note",
+  "category": "devices",
+  "tags": [
+    "notebook computer music",
+    "notebook computer song",
+    "notebook computer sound",
+    "notebook computer audio",
+    "computer music",
+    "computer song"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-music", "inside": true, "move": [-6.75, -9] }]
+}
