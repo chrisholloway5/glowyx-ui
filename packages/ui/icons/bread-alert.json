@@ -1,0 +1,17 @@
+{
+  "id": "bread-alert",
+  "title": "Bread with alert",
+  "category": "food",
+  "tags": [
+    "bread warning",
+    "bread problem",
+    "bread error",
+    "check bread",
+    "bakery warning",
+    "bakery problem"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-alert", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bread-percent",
+  "title": "Bread with percent sign",
+  "category": "food",
+  "tags": [
+    "bread discount",
+    "bread rate",
+    "bread offer",
+    "bread sale",
+    "bakery discount",
+    "bakery rate"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-percent", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

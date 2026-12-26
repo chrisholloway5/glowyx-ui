@@ -1,0 +1,17 @@
+{
+  "id": "bread-star",
+  "title": "Bread with star",
+  "category": "food",
+  "tags": [
+    "favorite bread",
+    "featured bread",
+    "best bread",
+    "rate bread",
+    "favorite bakery",
+    "featured bakery"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

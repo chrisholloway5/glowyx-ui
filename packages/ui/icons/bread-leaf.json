@@ -1,0 +1,17 @@
+{
+  "id": "bread-leaf",
+  "title": "Bread with leaf",
+  "category": "food",
+  "tags": [
+    "green bread",
+    "eco bread",
+    "sustainable bread",
+    "natural bread",
+    "green bakery",
+    "eco bakery"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-leaf", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

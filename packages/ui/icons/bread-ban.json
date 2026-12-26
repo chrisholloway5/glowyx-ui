@@ -1,0 +1,17 @@
+{
+  "id": "bread-ban",
+  "title": "Bread with stop sign",
+  "category": "food",
+  "tags": [
+    "blocked bread",
+    "no bread",
+    "forbidden bread",
+    "not allowed bread",
+    "blocked bakery",
+    "no bakery"
+  ],
+  "shapes": [
+    { "part": "bread-blank" },
+    { "part": "badge-ban", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
