@@ -180,7 +180,9 @@ export function gradientFill(
   const [across, down] = tiles
     ? size.split(" ").map((word) => Number.parseFloat(word))
     : [box.width, box.height];
-  const area = { x: box.x, y: box.y, width: across ?? 0, height: down ?? 0 };
+  // What is in a tile counts from the tile's own corner.
+  const [startX, startY] = tiles ? [0, 0] : [box.x, box.y];
+  const area = { x: startX, y: startY, width: across ?? 0, height: down ?? 0 };
   const [middleX, middleY] = [area.x + area.width / 2, area.y + area.height / 2];
 
   const way = angles[/^to (?:top|right|bottom|left)/.exec(how)?.[0] ?? ""];
@@ -226,11 +228,10 @@ export function gradientFill(
         drawn,
       );
   if (!tiles) return ` fill="url(#${id})"`;
-  const sizes = `${place("x", area.x)}${place("y", area.y)}${place("width", area.width)}${place("height", area.height)}`;
+  const sizes = `${place("width", area.width)}${place("height", area.height)}`;
   const tile = define(
     "pattern",
-    // A pattern counts from its own corner, and the gradient in it from the drawing's.
-    `patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse"${sizes}`,
+    `patternUnits="userSpaceOnUse"${place("x", box.x)}${place("y", box.y)}${sizes}`,
     `<rect${sizes} fill="url(#${id})"/>`,
   );
   return ` fill="url(#${tile})"`;
