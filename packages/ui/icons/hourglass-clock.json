@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-clock",
+  "title": "Hourglass with clock",
+  "category": "time",
+  "tags": [
+    "waiting history",
+    "recent waiting",
+    "scheduled waiting",
+    "waiting time",
+    "time left history",
+    "recent time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-clock" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}

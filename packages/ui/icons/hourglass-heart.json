@@ -1,0 +1,15 @@
+{
+  "id": "hourglass-heart",
+  "title": "Hourglass with heart",
+  "category": "time",
+  "tags": [
+    "loved waiting",
+    "liked waiting",
+    "waiting wishlist",
+    "health waiting",
+    "loved time left",
+    "liked time left"
+  ],
+  "shapes": [{ "part": "hourglass-beside" }, { "part": "badge-heart" }],
+  "allow": { "line": "the caps reach past the glass on both sides, and that shows in solid" }
+}
