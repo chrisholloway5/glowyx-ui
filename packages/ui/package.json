@@ -2000,6 +2000,10 @@
       "types": "./dist/components/ui/review-card.d.ts",
       "default": "./dist/components/ui/review-card.js"
     },
+    "./review-form": {
+      "types": "./dist/components/ui/review-form.d.ts",
+      "default": "./dist/components/ui/review-form.js"
+    },
     "./ridgeline-chart": {
       "types": "./dist/components/charts/ridgeline-chart.d.ts",
       "default": "./dist/components/charts/ridgeline-chart.js"
@@ -2335,6 +2339,10 @@
     "./stock-status": {
       "types": "./dist/components/ui/stock-status.d.ts",
       "default": "./dist/components/ui/stock-status.js"
+    },
+    "./store-credit": {
+      "types": "./dist/components/ui/store-credit.d.ts",
+      "default": "./dist/components/ui/store-credit.js"
     },
     "./streaming-text": {
       "types": "./dist/components/ui/streaming-text.d.ts",

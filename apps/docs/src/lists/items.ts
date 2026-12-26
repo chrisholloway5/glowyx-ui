@@ -844,6 +844,7 @@ import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
 import returnsPickerItem from "../content/items/returns-picker.ts";
 import reviewCardItem from "../content/items/review-card.ts";
+import reviewFormItem from "../content/items/review-form.ts";
 import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import routeAnnouncerItem from "../content/items/route-announcer.ts";
@@ -961,6 +962,7 @@ import stepperItem from "../content/items/stepper.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
 import stickyBuyBarItem from "../content/items/sticky-buy-bar.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
+import storeCreditItem from "../content/items/store-credit.ts";
 import streamingTextItem from "../content/items/streaming-text.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
@@ -1761,10 +1763,12 @@ export const items = listOf(
   ratingSummaryItem,
   returnsPickerItem,
   reviewCardItem,
+  reviewFormItem,
   seatPickerItem,
   shippingOptionsItem,
   stickyBuyBarItem,
   stockStatusItem,
+  storeCreditItem,
   subscriptionOptionsItem,
   transferDetailsItem,
   variantMatrixItem,

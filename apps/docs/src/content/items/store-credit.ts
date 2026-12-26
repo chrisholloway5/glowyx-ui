@@ -201,7 +201,7 @@ export default {
       inherits: {
         text: "className and style go to its frame, and to the checkbox every other prop of",
         label: "Checkbox",
-        href: "/docs/components/checkbox",
+        href: "/docs/components/checkbox/",
       },
     },
     {

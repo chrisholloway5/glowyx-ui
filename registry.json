@@ -6218,6 +6218,18 @@
       ]
     },
     {
+      "name": "review-form",
+      "type": "registry:ui",
+      "title": "Review Form",
+      "description": "Lets a customer give stars, words and pictures, and saves what was begun.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/review-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "seat-picker",
       "type": "registry:ui",
       "title": "Seat Picker",
@@ -6261,6 +6273,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/stock-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "store-credit",
+      "type": "registry:ui",
+      "title": "Store Credit",
+      "description": "Pays a part with a gift card, credit or points, and says what is left to pay.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/store-credit.tsx",
           "type": "registry:ui"
         }
       ]
