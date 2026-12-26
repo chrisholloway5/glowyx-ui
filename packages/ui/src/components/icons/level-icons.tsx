@@ -1,6 +1,7 @@
 import { cn } from "cn";
-import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, type ReactNode } from "react";
 import { iconWeights, type StateIconOwnProps, stateIconProps } from "../../lib/state-icon.js";
+import { MarksOver } from "../../lib/state-marks.js";
 
 export interface LevelIconOwnProps extends Omit<StateIconOwnProps, "on"> {
   /**
@@ -48,9 +49,6 @@ const known = (level: unknown) =>
 
 const round = (units: number) => Math.round(units * 100) / 100;
 
-/** So much wider are the lines of a mark where they are cut out: 1.25 units of air on each side. */
-const air = 2.5;
-
 /** Forced colours leave an svg its own colour, which their background may swallow. */
 const alarm = "text-destructive forced-colors:text-inherit";
 
@@ -74,7 +72,6 @@ const Frame = forwardRef<SVGSVGElement, FrameProps>(function Frame(
   { slot, marks, size, weight, label, className, children, ...props },
   ref,
 ) {
-  const mask = `${useId()}-mask`;
   return (
     // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
     <svg
@@ -83,15 +80,7 @@ const Frame = forwardRef<SVGSVGElement, FrameProps>(function Frame(
       data-on={undefined}
       {...props}
     >
-      {/* The room is cut out and not painted, so what is behind the icon shows in it. */}
-      <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-        <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
-        <g fill="#000" stroke="#000">
-          {marks(air)}
-        </g>
-      </mask>
-      <g mask={`url(#${mask})`}>{children}</g>
-      <g fill="currentColor">{marks(0)}</g>
+      <MarksOver marks={marks}>{children}</MarksOver>
     </svg>
   );
 });
