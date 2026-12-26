@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-info",
+  "title": "Hard hat with info",
+  "category": "construction",
+  "tags": [
+    "about safety helmet",
+    "safety helmet details",
+    "safety helmet information",
+    "more about safety helmet",
+    "about construction site",
+    "construction site details"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-info" }]
+}

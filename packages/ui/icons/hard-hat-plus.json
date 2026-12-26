@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-plus",
+  "title": "Hard hat with plus",
+  "category": "construction",
+  "tags": [
+    "add safety helmet",
+    "new safety helmet",
+    "create safety helmet",
+    "extra safety helmet",
+    "add construction site",
+    "new construction site"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-plus" }]
+}
