@@ -101,7 +101,7 @@ export function filesList(library: Library): string {
 export const files: Readonly<Record<string, readonly string[]>> = ${object(rows)};`;
 }
 
-const ICONS = "packages/ui/icons";
+export const ICONS = "packages/ui/icons";
 
 /** The file of each icon. The folder parts/ holds shapes that several of them share. */
 export const drawingFiles = ({ files }: Pick<Library, "files">) =>
