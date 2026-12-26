@@ -262,3 +262,17 @@ it("takes the password out of a page that comes back from the browser's memory",
   expect(password()).toHaveValue("");
   expect(username()).toHaveValue("ada@example.com");
 });
+
+it("tries again with another address and the same password", async () => {
+  const onSignIn = answering({ ok: false });
+  render(<SignInCard onSignIn={onSignIn} />);
+  const user = await signIn("ada@exmaple.com");
+  await waitFor(() => expect(password()).toHaveAccessibleDescription(labels.wrong));
+  await user.clear(username());
+  await user.type(username(), "ada@example.com{Enter}");
+  expect(onSignIn).toHaveBeenCalledTimes(2);
+  expect(onSignIn.mock.calls[1]?.[0]).toMatchObject({
+    username: "ada@example.com",
+    password: "three words here",
+  });
+});

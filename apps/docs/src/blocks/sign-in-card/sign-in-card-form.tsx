@@ -219,8 +219,9 @@ export function SignInCardForm({
             method="post"
             action={action}
             errors={errors}
-            // What is typed after the press is about another pair.
-            onChange={() => pending && !done && reset()}
+            // What is typed after the press is about another pair, and so is what was said of the last one:
+            // left at the password, it would hold the form back while only the address is mended.
+            onChange={() => ((pending && !done) || errors.password) && reset()}
             onFormSubmit={(_, { event }) => {
               if (waiting || keys.pending) return;
               // From the page itself: a password manager may have filled it in before the script was there.
