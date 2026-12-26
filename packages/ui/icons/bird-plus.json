@@ -1,0 +1,8 @@
+{
+  "id": "bird-plus",
+  "title": "Bird with plus",
+  "category": "animals",
+  "tags": ["add bird", "new bird", "create bird", "extra bird", "add wildlife", "new wildlife"],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-plus" }]
+}

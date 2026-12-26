@@ -1,0 +1,15 @@
+{
+  "id": "bird-x",
+  "title": "Bird with cross",
+  "category": "animals",
+  "tags": [
+    "delete bird",
+    "cancel bird",
+    "bird failed",
+    "close bird",
+    "delete wildlife",
+    "cancel wildlife"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-cross" }]
+}

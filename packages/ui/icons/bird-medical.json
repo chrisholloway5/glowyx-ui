@@ -1,0 +1,15 @@
+{
+  "id": "bird-medical",
+  "title": "Bird with medical cross",
+  "category": "animals",
+  "tags": [
+    "medical bird",
+    "health bird",
+    "bird for patients",
+    "emergency bird",
+    "medical wildlife",
+    "health wildlife"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-medical" }]
+}

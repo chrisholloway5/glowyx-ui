@@ -1,0 +1,15 @@
+{
+  "id": "bird-check",
+  "title": "Bird with check",
+  "category": "animals",
+  "tags": [
+    "bird done",
+    "approved bird",
+    "confirmed bird",
+    "bird complete",
+    "wildlife done",
+    "approved wildlife"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-check" }]
+}

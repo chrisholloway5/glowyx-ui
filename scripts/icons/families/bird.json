@@ -1,0 +1,9 @@
+{
+  "id": "bird",
+  "title": "Bird",
+  "category": "animals",
+  "names": ["bird", "wildlife"],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }],
+  "badges": ["plus", "check", "x", "alert", "medical", "star", "pin", "heart", "home"]
+}

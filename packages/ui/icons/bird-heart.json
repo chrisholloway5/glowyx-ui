@@ -1,0 +1,15 @@
+{
+  "id": "bird-heart",
+  "title": "Bird with heart",
+  "category": "animals",
+  "tags": [
+    "loved bird",
+    "liked bird",
+    "bird wishlist",
+    "health bird",
+    "loved wildlife",
+    "liked wildlife"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-heart" }]
+}
