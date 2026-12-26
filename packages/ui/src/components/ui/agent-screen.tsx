@@ -385,7 +385,7 @@ const positive = (value: number, otherwise: number) => (value > 0 ? value : othe
 const thumbnailWidths: Record<Size, string> = { sm: "w-48", md: "w-64", lg: "w-80" };
 
 const focusRing =
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /** Yellow has 1.6:1 on white, so a line in it is a darker amber in light mode. */
 const amber =
@@ -551,7 +551,7 @@ export const AgentScreen = forwardRef<HTMLElement, AgentScreenProps>(function Ag
       focusRing,
       isThumbnail
         ? [
-            "block max-w-full cursor-pointer rounded-lg border-0 bg-transparent p-0 text-start",
+            "block max-w-full cursor-(--glowyx-cursor-action,pointer) rounded-lg border-0 bg-transparent p-0 text-start",
             thumbnailWidths[size],
           ]
         : [
@@ -1356,7 +1356,7 @@ const ActionRow = memo(function ActionRow({
           data-slot="agent-screen-action-button"
           className={cn(
             row,
-            "cursor-pointer border-0 bg-transparent text-inherit hover:bg-muted focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent text-inherit hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
             isShown &&
               "bg-muted font-medium inset-ring inset-ring-input forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:outline-solid",
           )}
@@ -1434,7 +1434,7 @@ export const AgentScreenLog = forwardRef<HTMLDivElement, AgentScreenLogProps>(
           disabled={actions.length === 0}
           data-slot="agent-screen-log-trigger"
           className={cn(
-            "group/agent-screen-log flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[inherit] px-3.5 py-2.5 text-start",
+            "group/agent-screen-log flex w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) items-center gap-3 rounded-[inherit] px-3.5 py-2.5 text-start",
             "focus-visible:ring-inset disabled:cursor-default data-disabled:cursor-default data-disabled:opacity-100",
           )}
         >
