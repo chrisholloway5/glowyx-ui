@@ -1,0 +1,9 @@
+{
+  "id": "oven",
+  "title": "Oven",
+  "category": "appliances",
+  "names": ["oven", "stove"],
+  "shapes": [{ "part": "oven-blank" }],
+  "badges": ["plus", "check", "x", "alert", "down", "cog", "up", "clock", "lock", "wifi", "zap"],
+  "inside": [12, 15.75]
+}
