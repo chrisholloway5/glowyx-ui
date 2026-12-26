@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the lamp and not the device: whoever puts it out gets the pictures of the day. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `font-serif` is the letter of the headings, for the names of dishes too. */
+@theme inline {
+  --font-serif: var(--font-heading);
+}
+
+/* Raleway's own figures hang below the line, which suits a sentence and no price. */
+body {
+  font-variant-numeric: lining-nums;
+}
+
+/* Fine letters at a large size, a little heavier where they are small. */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-weight: 400;
+}
+
+/* The light of the lamp on what hangs below it. By day it is out. */
+.dark .lamplight {
+  background: radial-gradient(
+    ellipse min(34rem, 90%) 22rem at 50% 9rem,
+    oklch(0.62 0.12 65 / 0.3),
+    oklch(0.45 0.09 60 / 0.14) 45%,
+    transparent 75%
+  );
+}
