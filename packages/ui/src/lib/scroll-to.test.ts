@@ -180,6 +180,19 @@ describe("scrollToElement", () => {
     expect(byId("prices").hasAttribute("tabindex")).toBe(false);
   });
 
+  it("leaves the focus with somebody who went into a field on the way", async () => {
+    const field = document.body.appendChild(document.createElement("textarea"));
+    byId("buy").focus();
+    const way = go("prices", { focus: true });
+    field.focus();
+    expect(await way).toBe(true);
+    expect(document.activeElement).toBe(field);
+    // Whoever was in it before, and asks to go elsewhere, is taken there.
+    await go("prices", { focus: true });
+    expect(document.activeElement).toBe(byId("prices"));
+    field.remove();
+  });
+
   it("says false for an unknown id, and for what isn't drawn or in the page", async () => {
     expect(await go("nowhere")).toBe(false);
     expect(await go("gone")).toBe(false);

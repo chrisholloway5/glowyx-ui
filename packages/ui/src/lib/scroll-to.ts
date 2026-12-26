@@ -185,6 +185,13 @@ export function scrollToElement(
     ride.end(boxes);
   }
 
+  const before = document.activeElement;
+  /** Whether somebody has gone into a field on the way: the focus would be taken from them in the middle of a word. */
+  const isWriting = () => {
+    const now = document.activeElement;
+    return now !== before && now?.matches("input, textarea, select, [contenteditable]") === true;
+  };
+
   return new Promise((resolve) => {
     const isStill = () =>
       !smooth ||
@@ -198,7 +205,7 @@ export function scrollToElement(
       giveUp();
       listening.abort();
       rides.delete(ride);
-      if (arrived && focus) focusTarget(element as HTMLElement);
+      if (arrived && focus && !isWriting()) focusTarget(element as HTMLElement);
       resolve(arrived);
     };
     const ride: Ride = {
