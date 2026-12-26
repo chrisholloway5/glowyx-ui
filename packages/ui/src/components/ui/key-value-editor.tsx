@@ -29,7 +29,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { fieldClasses } from "../../lib/field-styles.js";
-import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
+import { type FieldLook, type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { fieldName } from "../../lib/form-data.js";
 import {
   isEmptyPair,
@@ -295,7 +295,7 @@ interface RowProps {
   hasSuggestions: boolean;
   multiline: boolean;
   size: "sm" | "md";
-  variant: FieldVariant;
+  variant: FieldLook;
   form: string | undefined;
   readOnly: boolean;
   disabled: boolean;
@@ -457,7 +457,7 @@ const Row = memo(function Row({
             <AutocompleteInput
               {...nameProps}
               size={size}
-              variant={variant}
+              variant={variant === "page" ? undefined : variant}
               className={cn(
                 "[&_input]:font-mono @md/pairs:[&_input]:placeholder:text-transparent",
                 nameClasses,
