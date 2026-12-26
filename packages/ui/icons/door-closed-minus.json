@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-minus",
+  "title": "Door with minus",
+  "category": "buildings",
+  "tags": [
+    "remove door",
+    "take away door",
+    "fewer door",
+    "less door",
+    "remove entrance",
+    "take away entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-minus" }]
+}

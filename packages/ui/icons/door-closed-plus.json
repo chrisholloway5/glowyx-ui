@@ -1,0 +1,7 @@
+{
+  "id": "door-closed-plus",
+  "title": "Door with plus",
+  "category": "buildings",
+  "tags": ["add door", "new door", "create door", "extra door", "add entrance", "new entrance"],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-plus" }]
+}

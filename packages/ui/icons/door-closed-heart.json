@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-heart",
+  "title": "Door with heart",
+  "category": "buildings",
+  "tags": [
+    "loved door",
+    "liked door",
+    "door wishlist",
+    "health door",
+    "loved entrance",
+    "liked entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-heart" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-search",
+  "title": "Door search",
+  "category": "buildings",
+  "tags": [
+    "find door",
+    "look for door",
+    "browse door",
+    "door lookup",
+    "find entrance",
+    "look for entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-search" }]
+}

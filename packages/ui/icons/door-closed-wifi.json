@@ -1,0 +1,14 @@
+{
+  "id": "door-closed-wifi",
+  "title": "Door with wireless signal",
+  "category": "buildings",
+  "tags": [
+    "wireless door",
+    "connected door",
+    "smart door",
+    "door online",
+    "wireless entrance",
+    "connected entrance"
+  ],
+  "shapes": [{ "part": "door-beside" }, { "part": "badge-wifi" }]
+}
