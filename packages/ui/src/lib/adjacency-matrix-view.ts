@@ -11,8 +11,8 @@ export type AdjacencyMatrixOrder = "data" | "name" | "links" | "groups";
 export interface AdjacencyView {
   /** In the order that is asked for. */
   nodes: readonly LinkedNode[];
-  /** Links between the same two nodes are one. */
-  links: readonly DrawnLink[];
+  /** Links between the same two nodes are one. Each has the names of its ends. */
+  links: readonly (DrawnLink & { from: string; to: string })[];
   /** Neighbours of one group, with how many they are. Empty in any other order. */
   blocks: readonly { group: string | null; span: number }[];
   /** The groups in the order of the data. */
@@ -75,13 +75,18 @@ export function readAdjacency(
     }
   }
 
+  const nameOf = (number: number) => (read.nodes[number] as LinkedNode).name;
   const size = read.nodes.length;
   const found = new Map(read.links.map((link) => [link.source * size + link.target, link]));
   const between = (from: number, to: number) =>
     found.get(from * size + to) ?? (directed ? undefined : found.get(to * size + from));
   return {
     nodes: numbers.map((number) => read.nodes[number] as LinkedNode),
-    links: read.links,
+    links: read.links.map((link) => ({
+      ...link,
+      from: nameOf(link.source),
+      to: nameOf(link.target),
+    })),
     blocks,
     groups: [...groups].map(([name, color]) => ({ name, color })),
     weighted: read.links.some(({ value }) => value !== read.links[0]?.value),

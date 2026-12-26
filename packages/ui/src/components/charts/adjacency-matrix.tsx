@@ -274,11 +274,7 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
         })}
         table={{
           head: [fromLabel, toLabel, valueLabel],
-          rows: links.map(({ rows, value }) => {
-            const { source, target } = givenLinks[rows[0] as number] as GraphLink;
-            const nameOf = (id: string) => nodes.find((node) => node.id === id)?.name ?? id;
-            return { header: nameOf(source), cells: [nameOf(target), write(value)] };
-          }),
+          rows: links.map(({ from, to, value }) => ({ header: from, cells: [to, write(value)] })),
         }}
         handle={{
           label: props.label,
@@ -384,7 +380,7 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
           }
           pointer={pointer}
         />
-        {!legend ? null : colorBy === "group" && groups.length > 0 ? (
+        {!legend ? null : colorBy === "group" ? (
           <ChartLegend
             swatch="cell"
             series={[

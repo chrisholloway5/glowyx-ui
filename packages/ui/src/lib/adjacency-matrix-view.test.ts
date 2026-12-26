@@ -52,6 +52,20 @@ it("finds the link from a row to a column, and adds double ones", () => {
   expect(cycles).toBe(1);
 });
 
+it("names the ends of a link as the data has them", () => {
+  const ends = (directed: boolean) =>
+    read("name", directed).links.map(({ from, to }) => [from, to]);
+  expect(ends(true)).toEqual([
+    ["Zoo", "Bee"],
+    ["Bee", "Zoo"],
+    ["Bee", "Bee"],
+  ]);
+  expect(ends(false)).toEqual([
+    ["Zoo", "Bee"],
+    ["Bee", "Bee"],
+  ]);
+});
+
 it("has a link without a direction in both halves", () => {
   const { linkAt, cycles } = read("data", false);
   expect(linkAt(0, 2)?.value).toBe(6);
