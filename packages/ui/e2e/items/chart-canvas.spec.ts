@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { computedColor, fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/chart-canvas.fixture");
 
@@ -84,7 +85,8 @@ test("draws 10,000 points in 50ms, and finds one in far less than a frame", asyn
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
 
-  test("draws in the system's colour for text", async ({ page }) => {
+  test("draws in the system's colour for text", async ({ page, browserName }) => {
+    needs("forced colours", browserName);
     await open(page);
     await expect(page.locator("canvas")).toHaveAttribute("data-draws", /\d/);
     expect(await pixel(page, 40, 50)).toEqual(await painted(page, "CanvasText"));

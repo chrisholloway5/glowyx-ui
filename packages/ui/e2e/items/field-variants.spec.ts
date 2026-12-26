@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { computedColor, fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/field-variants.fixture");
 const looks = ["outline", "soft", "plain"];
@@ -43,13 +44,19 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
 
   for (const look of looks) {
-    test(`every state has its border: ${look}`, async ({ page }) => {
+    test(`every state has its border: ${look}`, async ({ page, browserName }) => {
+      needs("forced colours", browserName);
       await open(page);
       const text = await computedColor(page, "CanvasText");
+      // Firefox gives the edge of a field the system's colour for that.
+      const edges = [text, await computedColor(page, "ButtonBorder")];
       const gray = await computedColor(page, "GrayText");
       for (const kind of ["box", "frame"]) {
         await expect(boxOf(page, `${look} ${kind}`)).toHaveCSS("border-top-style", "solid");
-        await expect(boxOf(page, `${look} ${kind}`)).toHaveCSS("border-top-color", text);
+        const edge = boxOf(page, `${look} ${kind}`).evaluate(
+          (box) => getComputedStyle(box).borderTopColor,
+        );
+        expect(edges).toContain(await edge);
         await expect(boxOf(page, `${look} ${kind} wrong`)).toHaveCSS("border-top-style", "dashed");
         await expect(boxOf(page, `${look} ${kind} off`)).toHaveCSS("border-top-color", gray);
       }

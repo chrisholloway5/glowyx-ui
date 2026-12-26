@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("thinking-indicator");
@@ -134,7 +135,8 @@ test("comes from a server unseen, and shows itself with its time once the page i
   await expect(page.getByRole("status")).toHaveText("Thinking");
 });
 
-test("in forced colours the orb is a plain dot", async ({ page }) => {
+test("in forced colours the orb is a plain dot", async ({ page, browserName }) => {
+  needs("forced colours", browserName);
   await page.emulateMedia({ forcedColors: "active" });
   await open(page, "Changes");
   const orb = page.locator("[data-slot=thinking-indicator-orb]");
