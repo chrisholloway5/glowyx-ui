@@ -137,6 +137,10 @@ export interface TwoStepSetupFormProps {
 /** So long after the first press on a link, in ms, another one leaves without the answer. */
 const PATIENCE = 3000;
 
+/** The moment so many seconds from now. */
+const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+const hasRunOut = (since: number) => performance.now() - since > PATIENCE;
+
 /** One try too many always has a time to wait, also when the server names none. */
 const withWait = <Answer extends { ok: true } | Refusal>(answer: Answer): Answer =>
   answer.ok ? answer : { ...answer, retryAfter: secondsToWait(answer.retryAfter) };
@@ -308,7 +312,7 @@ export function TwoStepSetupForm({
           return { ok: true };
         }
         const retryAfter = secondsToWait(answer.retryAfter);
-        if (retryAfter) setKeyRetryAt(Date.now() + retryAfter * 1000);
+        if (retryAfter) setKeyRetryAt(inSeconds(retryAfter));
         return { ok: false, message: answer.message, canceled: Boolean(retryAfter) };
       } finally {
         setIsHandedOver(false);
@@ -337,10 +341,9 @@ export function TwoStepSetupForm({
   const heldSince = useRef(0);
   const { proceed } = useLeaveGuard(isSwitching, {
     onAttempt: () => {
-      const now = performance.now();
       // A server that says nothing keeps nobody here for good.
-      if (heldSince.current && now - heldSince.current > PATIENCE) proceed();
-      else heldSince.current ||= now;
+      if (heldSince.current && hasRunOut(heldSince.current)) proceed();
+      else heldSince.current ||= performance.now();
     },
   });
   useEffect(() => {

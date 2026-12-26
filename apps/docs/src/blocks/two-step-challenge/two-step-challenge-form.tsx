@@ -129,6 +129,9 @@ export type TwoStepTap = (
   options: { signal: AbortSignal; show: (number: string) => void },
 ) => Promise<TwoStepAnswer>;
 
+/** The moment so many seconds from now. */
+const inSeconds = (seconds: number) => Date.now() + seconds * 1000;
+
 export interface TwoStepChallengeFormProps {
   /** Who is signing in. */
   account: string;
@@ -335,7 +338,7 @@ export function TwoStepChallengeForm({
       }
       const retryAfter = secondsToWait(answer.retryAfter);
       if (!retryAfter) return answer;
-      setKeyRetryAt(Date.now() + retryAfter * 1000);
+      setKeyRetryAt(inSeconds(retryAfter));
       // Below the button it says when it goes on, and not that this passkey is no good.
       return { ...answer, canceled: !answer.message };
     },
