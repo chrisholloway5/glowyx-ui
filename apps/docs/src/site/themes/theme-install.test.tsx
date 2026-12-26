@@ -29,7 +29,8 @@ it("offers a theme in the words of every package manager, and says before the fi
   // Its code is coloured on the way, so the page takes a moment.
   const page = await text((await prerenderToNodeStream(<ThemePage item={item} />)).prelude);
   // It stands in a tab that is closed at first: the choice comes with the press that opens it.
-  expect(page.replace(/<[^>]+>/g, "")).toMatch(/npx shadcn@latest add \S+\/theme\.json/);
+  const words = page.split(/<[^>]+>/).join("");
+  expect(words).toMatch(/npx shadcn@latest add \S+\/theme\.json/);
   const command = renderToStaticMarkup(<ThemeCommand item={item} />);
   expect(command).toContain('aria-label="Package manager"');
   expect(page).toMatch(/The package isn(?:'|&#x27;)t on npm yet/);
