@@ -74,21 +74,20 @@ test("text can be marked, and then has the browser's own menu", { tag: "@engines
   page,
 }) => {
   await open(page, "Small");
-  await page.evaluate(() => {
-    window.addEventListener("contextmenu", (event) => {
-      document.title = event.defaultPrevented ? "ours" : "the browser's";
-    });
-  });
+  /** Whether the browser is left to open its own menu. */
+  const isLeft = (line: Locator) =>
+    line.evaluate((element) =>
+      element.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true })),
+    );
   const value = row(page, 'name: "Ana Silva", text').locator("[data-slot=json-viewer-value]");
-  await value.dblclick();
+  // Past the quote, on the first word.
+  await value.dblclick({ position: { x: 18, y: 7 } });
   const marked = () => page.evaluate(() => document.getSelection()?.toString().trim());
-  expect(await marked()).toMatch(/^"?(Ana|Silva)"?$/);
-  await value.dispatchEvent("contextmenu", { bubbles: true, cancelable: true });
-  await expect(page).toHaveTitle("the browser's");
+  expect(await marked()).toBe("Ana");
+  expect(await isLeft(value)).toBe(true);
 
   await page.evaluate(() => document.getSelection()?.removeAllRanges());
-  await value.dispatchEvent("contextmenu", { bubbles: true, cancelable: true });
-  await expect(page).toHaveTitle("ours");
+  expect(await isLeft(value)).toBe(false);
   await expect(page.getByRole("menuitem", { name: "Copy path" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menu")).toHaveCount(0);
@@ -116,7 +115,8 @@ test("scrolls to where a long text breaks", { tag: "@engines" }, async ({ page }
   await open(page, "Broken");
   const text = page.getByRole("region", { name: "Settings" });
   const mark = page.locator("[data-slot=json-viewer-break]");
-  await expect(mark).toHaveText("n");
+  // The n could still be the start of null.
+  await expect(mark).toHaveText("o");
   expect(await isInside(mark, text)).toBe(true);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
