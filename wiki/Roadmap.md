@@ -85,14 +85,14 @@ Two more are being finished:
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 485
+## 0.3.0: from 416 components to 486
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.0.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 485 | 69 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 23,549 | 3,365 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 486 | 70 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 23,557 | 3,373 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 103 | 1 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/) |
 | [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 0 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
@@ -107,7 +107,7 @@ The groups with something new:
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 75 | 9 | [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/), [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/), [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/), [Floating Label](https://glowyx-ui.com/docs/components/floating-label/) |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 32 | 11 | [Countdown](https://glowyx-ui.com/docs/components/countdown/), [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/), [Date Text Input](https://glowyx-ui.com/docs/components/date-text-input/), [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/), [Time Grid](https://glowyx-ui.com/docs/components/time-grid/), [Time Slots](https://glowyx-ui.com/docs/components/time-slots/) |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 37 | 4 | [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/), [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 38 | 5 | [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Feed](https://glowyx-ui.com/docs/components/feed/), [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/), [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 26 | 2 | [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 31 | 3 | [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/), [Command Palette](https://glowyx-ui.com/docs/components/command-palette/), [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 19 | 2 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/), [Section Parts](https://glowyx-ui.com/docs/components/section-parts/) |

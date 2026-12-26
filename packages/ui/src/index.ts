@@ -2372,6 +2372,18 @@ export {
   type ExpandingButtonProps,
 } from "./components/ui/expanding-button.js";
 export {
+  Feed,
+  FeedItem,
+  type FeedItemOwnProps,
+  type FeedItemProps,
+  type FeedLabels,
+  FeedNew,
+  type FeedNewOwnProps,
+  type FeedNewProps,
+  type FeedOwnProps,
+  type FeedProps,
+} from "./components/ui/feed.js";
+export {
   type FeedbackAnswer,
   FeedbackComment,
   type FeedbackCommentProps,

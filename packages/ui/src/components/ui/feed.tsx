@@ -503,7 +503,7 @@ const Stream = forwardRef(function Feed<Item>(
               ref={nothing}
               tabIndex={-1}
               data-slot="feed-empty"
-              className="py-10 text-center text-muted-foreground outline-hidden"
+              className="py-10 text-center text-muted-foreground focus-visible:outline-hidden"
             >
               {empty ?? emptyLabel}
             </div>

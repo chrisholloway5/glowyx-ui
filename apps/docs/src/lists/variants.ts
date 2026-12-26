@@ -152,6 +152,7 @@ export const drawings = {
   "expanding-card": () => import("../variants/expanding-card.tsx"),
   "expanding-panels": () => import("../variants/expanding-panels.tsx"),
   "favorite-icons": () => import("../variants/favorite-icons.tsx"),
+  feed: () => import("../variants/feed.tsx"),
   "feedback-prompt": () => import("../variants/feedback-prompt.tsx"),
   field: () => import("../variants/field.tsx"),
   "field-trigger": () => import("../variants/field-trigger.tsx"),

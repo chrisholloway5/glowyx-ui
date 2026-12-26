@@ -304,6 +304,7 @@ import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
+import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
 import feedbackPromptItem from "../content/items/feedback-prompt.ts";
 import fieldItem from "../content/items/field.ts";
@@ -1267,6 +1268,7 @@ export const items = listOf(
   dataTableViewsItem,
   descriptionListItem,
   diffViewerItem,
+  feedItem,
   fileItemItem,
   fileTypeIconItem,
   iconTileItem,

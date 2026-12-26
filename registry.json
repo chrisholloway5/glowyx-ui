@@ -1469,6 +1469,18 @@
       ]
     },
     {
+      "name": "feed",
+      "type": "registry:ui",
+      "title": "Feed",
+      "description": "A stream of posts or news that grows as people read, with a notice of new ones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/feed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-item",
       "type": "registry:ui",
       "title": "File Item",

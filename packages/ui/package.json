@@ -865,6 +865,10 @@
       "types": "./dist/components/icons/favorite-icons.d.ts",
       "default": "./dist/components/icons/favorite-icons.js"
     },
+    "./feed": {
+      "types": "./dist/components/ui/feed.d.ts",
+      "default": "./dist/components/ui/feed.js"
+    },
     "./feedback-prompt": {
       "types": "./dist/components/ui/feedback-prompt.d.ts",
       "default": "./dist/components/ui/feedback-prompt.js"
