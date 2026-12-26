@@ -334,22 +334,25 @@ function Video({ item, isCurrent, ratio, fit }: VideoProps) {
 interface OwnPictureProps {
   ratio: number;
   fit: "contain" | "cover";
+  /** Default: that of its place. */
+  width?: string;
+  /** Where a button around it has the name already. */
+  "aria-hidden"?: true;
   children: ReactElement;
 }
 
 /** A picture that is drawn and no file, in the same box as the others. */
-function OwnPicture({ ratio, fit, children }: OwnPictureProps) {
+function OwnPicture({ ratio, fit, width, ...props }: OwnPictureProps) {
   return (
     <span
       data-slot="image-gallery-own"
       className={cn(
-        "block w-full overflow-hidden *:size-full",
+        "block w-full overflow-hidden rounded-[inherit] *:size-full",
         fit === "cover" ? "*:object-cover" : "*:object-contain",
       )}
-      style={{ aspectRatio: ratio }}
-    >
-      {children}
-    </span>
+      style={{ aspectRatio: ratio, width }}
+      {...props}
+    />
   );
 }
 
@@ -508,15 +511,13 @@ export const ImageGalleryStage = forwardRef<HTMLElement, ImageGalleryStageProps>
                       // As large as the window has room for, in the proportions of the stage.
                       return (
                         own && (
-                          <span
-                            data-slot="image-gallery-large"
-                            className="block"
-                            style={{ width: `min(90vw, 60rem, ${70 * ratio}dvh)` }}
+                          <OwnPicture
+                            ratio={ratio}
+                            fit="contain"
+                            width={`min(90vw, 60rem, ${70 * ratio}dvh)`}
                           >
-                            <OwnPicture ratio={ratio} fit="contain">
-                              {own}
-                            </OwnPicture>
-                          </span>
+                            {own}
+                          </OwnPicture>
                         )
                       );
                     }}
@@ -581,14 +582,9 @@ const Thumbnail = memo(function Thumbnail(props: ThumbnailProps) {
       )}
     >
       {item.picture ? (
-        // The button has the name already.
-        <span
-          aria-hidden="true"
-          data-slot="image-gallery-thumbnail-own"
-          className="block size-full overflow-hidden rounded-[inherit] *:size-full *:object-cover"
-        >
+        <OwnPicture ratio={1} fit="cover" aria-hidden>
           {item.picture}
-        </span>
+        </OwnPicture>
       ) : (
         src && (
           <Image
