@@ -1,0 +1,29 @@
+{
+  "id": "link-heart",
+  "title": "Link with heart",
+  "category": "interface",
+  "tags": [
+    "loved url",
+    "liked url",
+    "url wishlist",
+    "health url",
+    "loved web address",
+    "liked web address"
+  ],
+  "shapes": [
+    { "role": "line", "path": "M10 11A3.75 3.75 0 0 1 12.75 9.75H19", "turn": -45 },
+    {
+      "role": "line",
+      "rect": [1.25, 6.75, 13.75, 7.5, 3.75],
+      "turn": -45,
+      "clear": { "circle": [15, 10, 2.5] }
+    },
+    {
+      "role": "line",
+      "path": "M19 9.75a3.75 3.75 0 0 1 0 7.5H12.75A3.75 3.75 0 0 1 10 11",
+      "turn": -45,
+      "clear": { "circle": [9, 14, 2.5] }
+    },
+    { "part": "badge-heart" }
+  ]
+}

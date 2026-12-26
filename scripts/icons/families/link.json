@@ -1,0 +1,47 @@
+{
+  "id": "link",
+  "title": "Link",
+  "category": "interface",
+  "names": ["url", "web address"],
+  "shapes": [
+    { "role": "line", "path": "M10 11A3.75 3.75 0 0 1 12.75 9.75H19", "turn": -45 },
+    {
+      "role": "line",
+      "rect": [1.25, 6.75, 13.75, 7.5, 3.75],
+      "turn": -45,
+      "clear": { "circle": [15, 10, 2.5] }
+    },
+    {
+      "role": "line",
+      "path": "M19 9.75a3.75 3.75 0 0 1 0 7.5H12.75A3.75 3.75 0 0 1 10 11",
+      "turn": -45,
+      "clear": { "circle": [9, 14, 2.5] }
+    }
+  ],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "code",
+    "sparkle",
+    "clock",
+    "user",
+    "zap",
+    "star",
+    "sync",
+    "lock",
+    "right",
+    "share",
+    "down",
+    "heart",
+    "cog",
+    "up",
+    "eye",
+    "dollar",
+    "bell",
+    "ban"
+  ]
+}
