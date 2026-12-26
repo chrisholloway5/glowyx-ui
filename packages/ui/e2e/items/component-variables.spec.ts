@@ -51,7 +51,7 @@ const follows: Readonly<Record<string, readonly string[]>> = {
 /** A value that no piece has by itself. */
 function sample({ name, type }: Token): string {
   if (type === "color") return "rgb(1, 2, 3)";
-  if (type === "radius") return "3px";
+  if (type === "radius") return "3.5px";
   if (type === "shadow") return "0 0 0 5px rgb(1, 2, 3)";
   if (type === "time") return "9s";
   if (type === "keyword") return "wait";
@@ -216,6 +216,16 @@ const hover = (slot: string) => async (page: Page) => {
   await page.locator(`[data-slot=${slot}-trigger]`).first().hover();
   await expect(page.locator(`[data-slot=${slot}-content]`)).toBeVisible();
 };
+/** Holds the mouse down over a plot, half way through a drag. */
+const drag = async (page: Page) => {
+  const box = await page.locator("[data-slot$=-plot]").first().boundingBox();
+  if (!box) throw new Error("There is no plot to drag over.");
+  const at = (share: number) => [box.x + box.width * share, box.y + box.height * share] as const;
+  await page.mouse.move(...at(0.3));
+  await page.mouse.down();
+  await page.mouse.move(...at(0.7), { steps: 4 });
+  await expect(page.locator("[data-slot=chart-zoom-box]")).toBeVisible();
+};
 /** What is there only after a press or a word: the example, and how it opens. */
 const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
@@ -233,6 +243,7 @@ const opens: Readonly<
   "avatar-group": ["avatar-group-basic", press],
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
   "bottom-sheet": ["bottom-sheet-basic", press],
+  "chart-zoom": ["chart-zoom-select", drag],
   "command-palette": ["command-palette-basic", press],
   "confirm-popover": ["confirm-popover-basic", press],
   "data-table-filters": ["data-table-filters-buttons", press],
