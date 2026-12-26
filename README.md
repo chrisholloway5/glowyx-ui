@@ -121,7 +121,9 @@ The icons aren't in the table: there are <!-- sync:icons -->7,085 icons<!-- /syn
 
 **To find a piece,** press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility. The wiki's [catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) has everything in the table on one page, each with a line about what it is.
 
-**Templates** are whole pages and sections made of these components. The first is the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/). It isn't in the package: copy it with `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
+**Sections** are parts of a page, and whole pages, made of these components, such as the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/). They aren't in the package: copy that one with `npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json`. The CLI brings our Card, Table and the rest with it, and asks before it replaces files of the same names from shadcn/ui: the dashboard needs ours.
+
+**Templates** are whole sites to start from, with their pages linked and their words in place. [Look at them live](https://glowyx-ui.com/docs/templates/), at phone, tablet and desktop width.
 
 ## What makes it different
 

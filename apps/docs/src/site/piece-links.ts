@@ -39,7 +39,7 @@ export function builtWith(id: string): PageItem[] {
 
 let users: Map<string, PageItem[]> | undefined;
 
-/** The pieces that a piece is part of, in the order of the lists: components and hooks, then templates. */
+/** The pieces that a piece is part of, in the order of the lists: components and hooks, then sections. */
 export function usedIn(id: string): PageItem[] {
   if (!users) {
     users = new Map();

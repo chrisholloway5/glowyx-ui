@@ -10,10 +10,10 @@ import { Tabs } from "./tabs";
 
 const Start = () => <TextLink href="/docs/getting-started/">Getting started</TextLink>;
 
-/** Brings a template into an app, and needs nothing set up before. */
+/** Brings a section into an app, and needs nothing set up before. */
 export const addCommand = (id: string) => `npx shadcn@latest add ${REGISTRY_URL}/${id}.json`;
 
-/** Three ways to get a template. Its files are yours to change with each, so the CLI, which brings them all, comes first. */
+/** Three ways to get a section. Its files are yours to change with each, so the CLI, which brings them all, comes first. */
 export function BlockInstallTabs({
   block: { id },
   files,
@@ -38,14 +38,14 @@ export function BlockInstallTabs({
               </P>
               <Command what="the short command" command={`npx shadcn@latest add @glowyx/${id}`} />
               <P>
-                The CLI puts the template&apos;s files in <InlineCode>components/{id}/</InlineCode>{" "}
+                The CLI puts the section&apos;s files in <InlineCode>components/{id}/</InlineCode>{" "}
                 and the components they use in your <InlineCode>ui</InlineCode> folder, and installs
                 their packages.
               </P>
               <P>
                 If your project already has a file of the same name as one of those, such as
                 shadcn/ui&apos;s <InlineCode>card.tsx</InlineCode> or{" "}
-                <InlineCode>table.tsx</InlineCode>, the CLI asks before replacing it. The template
+                <InlineCode>table.tsx</InlineCode>, the CLI asks before replacing it. The section
                 needs ours, and doesn&apos;t compile with yours. To keep yours, use the Package tab
                 instead.{" "}
                 <TextLink href="/docs/getting-started/#coming-from-shadcn-ui">
@@ -61,7 +61,7 @@ export function BlockInstallTabs({
           content: (
             <div className="flex flex-col gap-3">
               <P>
-                The template&apos;s layout is Tailwind utilities, so add{" "}
+                The section&apos;s layout is Tailwind utilities, so add{" "}
                 <InlineCode>glowyx-ui/theme.css</InlineCode> to your Tailwind CSS, as <Start />{" "}
                 shows.
               </P>

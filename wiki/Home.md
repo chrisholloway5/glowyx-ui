@@ -27,7 +27,7 @@ Until 1.0, names and props may change between minor versions, such as 0.2 and 0.
 
 - [Docs](https://glowyx-ui.com/): a page for every component, with its code, its props and notes on accessibility
 - [Theme maker](https://glowyx-ui.com/theme/): a whole theme from one colour
-- [Component Catalogue](Component-Catalogue): every component, hook, template, theme and font on one page, with what it is
+- [Component Catalogue](Component-Catalogue): every component, hook, section, template, theme and font on one page, with what it is
 - [Roadmap](Roadmap): what each release holds, and what comes next
 - [FAQ](FAQ): how Glowyx UI compares with shadcn/ui and MUI, and other questions
 - [Design Principles](Design-Principles): the rules every component follows

@@ -14,7 +14,7 @@ async function readPictures(): Promise<Pictures> {
   return (list as { pictures: Pictures } | undefined)?.pictures ?? {};
 }
 
-/** templates.json: every template as the gallery knows it, fetched by whoever chooses among them. */
+/** templates.json: every section as the gallery knows it, fetched by whoever chooses among them. */
 export const templateRows: AssetWriter = async (all) => {
   const templates = all.filter((item) => item.kind === "block");
   if (templates.length === 0) return new Map();

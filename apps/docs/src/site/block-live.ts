@@ -25,7 +25,7 @@ export function chooseLive<T extends Place>(near: readonly T[], most: number): S
   return new Set(nearest.filter(({ live }) => live || loading++ < LOADING));
 }
 
-/** How many templates run at once in this window. None on a phone, or where data is saved. */
+/** How many sections run at once in this window. None on a phone, or where data is saved. */
 export function mostLive(most = 6): number {
   const { connection } = navigator as { connection?: { saveData?: boolean } };
   if (!matchMedia("(min-width: 48rem)").matches) return 0;

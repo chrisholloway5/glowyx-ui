@@ -12,7 +12,7 @@
   }
 }
 
-/* A picture has the colours of our theme for good. A template that runs has no colour of its own here. */
+/* A picture has the colours of our theme for good. A section that runs has no colour of its own here. */
 .wireframe [data-template-screen] img {
   filter: grayscale(1);
 }

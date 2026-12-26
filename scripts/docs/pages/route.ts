@@ -32,14 +32,14 @@ export interface Route {
   /** Code before the page's component. */
   before?: string;
   page: string;
-  /** For a template where it stands alone. */
+  /** For a section where it stands alone. */
   full?: true;
 }
 
 export function route({ path, imports, before, page, full }: Route): string {
   const name = full ? "fullPageMetadata" : "pageMetadata";
   const all = [...imports, `import { ${name} } from "@/site/page-metadata";`];
-  // Where it stands alone a template is left out of search engines, so there is nothing to tell them.
+  // Where it stands alone a section is left out of search engines, so there is nothing to tell them.
   if (!full) all.push(`import { StructuredData } from "@/site/structured-data";`);
   const drawn = full
     ? page

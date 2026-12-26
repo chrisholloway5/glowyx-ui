@@ -27,7 +27,7 @@ const show = (address = "/docs/blocks/") => {
       counts={countKinds(rows)}
       trades={["fitness", "retail"]}
     >
-      <p>Every template by name</p>
+      <p>Every section by name</p>
     </BlockGallery>,
   );
 };
@@ -64,21 +64,21 @@ afterEach(() => {
 it("shows its first cards without asking for the others", () => {
   show();
   expect(cards()).toHaveLength(PAGE);
-  expect(status()).toBe("30 templates");
+  expect(status()).toBe("30 sections");
   expect(fetch).not.toHaveBeenCalled();
 });
 
 it("shows what its address asks for, and takes the list by name away", async () => {
   show("/docs/blocks/?kind=pricing");
-  await waitFor(() => expect(status()).toBe("2 of 30 templates"));
+  await waitFor(() => expect(status()).toBe("2 of 30 sections"));
   expect(cards().map((card) => card.dataset.card)).toEqual(["plans-1", "plans-2"]);
   expect(screen.getByRole("button", { name: /^Pricing 2$/ }).ariaPressed).toBe("true");
-  expect(screen.getByText("Every template by name").parentElement?.hidden).toBe(true);
+  expect(screen.getByText("Every section by name").parentElement?.hidden).toBe(true);
 });
 
 it("shows everything for an address with words it doesn't know", () => {
   show("/docs/blocks/?kind=prices&trade=wizards&size=watch");
-  expect(status()).toBe("30 templates");
+  expect(status()).toBe("30 sections");
   expect(cards()).toHaveLength(PAGE);
 });
 
@@ -151,15 +151,15 @@ it("finds the best title first, and everything without words", () => {
 
 it("counts in each kind what a press on it would show", async () => {
   show("/docs/blocks/?q=gym");
-  await waitFor(() => expect(status()).toBe("1 of 30 templates"));
+  await waitFor(() => expect(status()).toBe("1 of 30 sections"));
   expect(screen.getByRole("button", { name: /^Pricing 1$/ })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /^Dashboards 0$/ }));
-  await waitFor(() => expect(status()).toBe("0 of 30 templates"));
+  await waitFor(() => expect(status()).toBe("0 of 30 sections"));
   fireEvent.click(screen.getByRole("button", { name: "Show the 1 of other kinds" }));
   await waitFor(() => expect(cards()).toHaveLength(1));
 });
 
-it("leads on to a template on the screen that was chosen here", async () => {
+it("leads on to a section on the screen that was chosen here", async () => {
   show();
   const hrefs = () => new Set(cards().map((card) => card.querySelector("a")?.search));
   expect(hrefs()).toEqual(new Set([""]));

@@ -51,7 +51,7 @@ import { useMotionPaused, useStill } from "./motion";
 import { TextLink } from "./prose";
 import { useVisitTheme } from "./theme/apply";
 
-/** From this many templates on, choosing among them helps more than it is in the way. */
+/** From this many sections on, choosing among them helps more than it is in the way. */
 const CHOOSE_FROM = 12;
 
 /** A kind or a family. Without an edge until it is chosen: there are too many for a box each. */
@@ -62,7 +62,7 @@ const icons = { desktop: Monitor, tablet: Tablet, phone: Smartphone };
 
 let asked: Promise<readonly TemplateRow[]> | undefined;
 
-/** The rows of all templates, fetched once a visit. After a failure they may be asked for again. */
+/** The rows of all sections, fetched once a visit. After a failure they may be asked for again. */
 function loadRows(): Promise<readonly TemplateRow[]> {
   asked ??= fetch(withBasePath(`/${ROWS}`)).then((answer) => {
     if (!answer.ok) throw new Error(`${ROWS}: ${answer.status}`);
@@ -85,7 +85,7 @@ function useRows() {
   return { rows, failed, load };
 }
 
-/** The templates that fit the words, the best first. */
+/** The sections that fit the words, the best first. */
 export function matching(rows: readonly TemplateRow[], q: string): readonly TemplateRow[] {
   if (!q.trim()) return rows;
   const byId = new Map(rows.map((row) => [row.id, row]));
@@ -247,7 +247,7 @@ function Screens({
 }
 
 /**
- * Every template on the screen of your choice: a desktop, a tablet or a phone. The server draws the
+ * Every section on the screen of your choice: a desktop, a tablet or a phone. The server draws the
  * first cards, and in `children` a link to each of the others. Whoever chooses or asks for more gets
  * the rest from a file of its own.
  */
@@ -261,9 +261,9 @@ export function BlockGallery({
   first: readonly TemplateRow[];
   total: number;
   counts: KindCounts;
-  /** Those that some template is made for. */
+  /** Those that some section is made for. */
   trades: readonly Trade[];
-  /** Every template as a link. It gives way while something is chosen. */
+  /** Every section as a link. It gives way while something is chosen. */
   children: ReactNode;
 }) {
   const [{ q, values, shown }, change] = useListQuery(NAMES);
@@ -271,7 +271,7 @@ export function BlockGallery({
   const wide = useMediaQuery("(min-width: 48rem)");
   const large = useMediaQuery("(min-width: 64rem)");
   const still = useStill();
-  // Paused, the cards are pictures again: that stops whatever a template may do.
+  // Paused, the cards are pictures again: that stops whatever a section may do.
   const paused = useMotionPaused();
   const theme = useVisitTheme();
   const list = useRef<HTMLUListElement>(null);
@@ -378,7 +378,7 @@ export function BlockGallery({
               type="search"
               size="sm"
               autoComplete="off"
-              aria-label="Filter templates"
+              aria-label="Filter sections"
               placeholder="A page or a job, such as booking"
               value={q}
               onValueChange={(next) => choose({ q: next })}
@@ -416,8 +416,8 @@ export function BlockGallery({
           {count === undefined
             ? ""
             : choosing
-              ? `${count} of ${total} templates`
-              : `${total} ${total === 1 ? "template" : "templates"}`}
+              ? `${count} of ${total} sections`
+              : `${total} ${total === 1 ? "section" : "sections"}`}
         </p>
         {choosing ? (
           <Button
@@ -491,7 +491,7 @@ function NothingFound({
   return (
     <div className="flex flex-col items-start gap-3 py-6">
       <p className="max-w-prose">
-        {q ? `No template here fits “${q}”.` : "No template is both of these."}{" "}
+        {q ? `No section here fits “${q}”.` : "No section is both of these."}{" "}
         {others > 0 ? null : (
           <>
             Try a shorter word, or{" "}

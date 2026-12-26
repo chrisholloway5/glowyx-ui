@@ -42,9 +42,9 @@ export const notHere: readonly NotHere[] = [
   },
   {
     names: ["team section", "profile page"],
-    note: "There’s no such section to copy yet. Templates shows those that are there.",
+    note: "There’s no such section to copy yet. Sections shows those that are there.",
     href: "/docs/blocks/",
-    title: "Templates",
+    title: "Sections",
   },
   {
     names: ["zod", "yup", "react hook form", "formik"],

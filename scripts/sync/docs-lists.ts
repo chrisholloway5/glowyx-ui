@@ -97,7 +97,7 @@ export function filesList(library: Library): string {
     .map(([id, files]) => [id, JSON.stringify(files)] as const);
   return `/**
  * Every file of the package that a piece needs, itself first, then by path: from packages/ui/src,
- * without an ending. A template's own files aren't in the package, so it has only what they import.
+ * without an ending. A section's own files aren't in the package, so it has only what they import.
  */
 export const files: Readonly<Record<string, readonly string[]>> = ${object(rows)};`;
 }

@@ -1,4 +1,4 @@
-/** The screens on which templates are shown and photographed. */
+/** The screens on which sections are shown and photographed. */
 export const screens = {
   desktop: { title: "Desktop", width: 1280, height: 800 },
   tablet: { title: "Tablet", width: 768, height: 1024 },
