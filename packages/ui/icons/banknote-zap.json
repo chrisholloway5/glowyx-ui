@@ -1,0 +1,14 @@
+{
+  "id": "banknote-zap",
+  "title": "Banknote with bolt",
+  "category": "payments",
+  "tags": [
+    "fast cash",
+    "instant cash",
+    "cash power",
+    "cash automation",
+    "fast bill",
+    "instant bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-bolt" }]
+}

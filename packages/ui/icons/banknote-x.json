@@ -1,0 +1,7 @@
+{
+  "id": "banknote-x",
+  "title": "Banknote with cross",
+  "category": "payments",
+  "tags": ["delete cash", "cancel cash", "cash failed", "close cash", "delete bill", "cancel bill"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-cross" }]
+}

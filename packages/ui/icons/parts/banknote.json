@@ -1,0 +1,9 @@
+{
+  "title": "Banknote",
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "hole", "circle": [12, 12, 3] },
+    { "role": "dot", "circle": [6, 12, 1] },
+    { "role": "dot", "circle": [18, 12, 1] }
+  ]
+}

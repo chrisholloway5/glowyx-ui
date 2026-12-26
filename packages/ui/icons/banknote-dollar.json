@@ -1,0 +1,7 @@
+{
+  "id": "banknote-dollar",
+  "title": "Banknote with dollar sign",
+  "category": "payments",
+  "tags": ["cash price", "cash cost", "paid cash", "cash payment", "bill price", "bill cost"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-dollar" }]
+}

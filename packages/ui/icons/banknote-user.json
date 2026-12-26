@@ -1,0 +1,7 @@
+{
+  "id": "banknote-user",
+  "title": "Banknote with person",
+  "category": "payments",
+  "tags": ["my cash", "assigned cash", "cash owner", "personal cash", "my bill", "assigned bill"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-user" }]
+}

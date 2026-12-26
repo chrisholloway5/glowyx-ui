@@ -1,0 +1,7 @@
+{
+  "id": "banknote-up",
+  "title": "Banknote with arrow up",
+  "category": "payments",
+  "tags": ["upload cash", "cash up", "send cash", "raise cash", "upload bill", "bill up"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-arrow-up" }]
+}

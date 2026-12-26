@@ -1,0 +1,14 @@
+{
+  "id": "banknote-chart",
+  "title": "Banknote with bars",
+  "category": "payments",
+  "tags": [
+    "cash statistics",
+    "cash report",
+    "cash analytics",
+    "cash numbers",
+    "bill statistics",
+    "bill report"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-chart" }]
+}
