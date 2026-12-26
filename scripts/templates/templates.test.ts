@@ -40,9 +40,9 @@ const shop = (more: object = {}) =>
 
 const files = {
   ...shell,
-  ...font("font-plain", "@fontsource-variable/plain"),
+  ...font("font-inter", "@fontsource-variable/plain"),
   ...font("font-pairing-plain", "@fontsource-variable/plain", {
-    pairing: { heading: "font-plain", body: "font-plain", mono: "font-plain" },
+    pairing: { heading: "font-inter", body: "font-inter", mono: "font-inter" },
   }),
   ...entry("block", "hero"),
   ...entry("block", "foot"),
@@ -119,6 +119,12 @@ describe("sync of a template", () => {
     expect(css).not.toContain("preset-density");
   });
 
+  it("puts a font of the device in the place of one that is on its way, in the same size", () => {
+    expect(read("app/look.css")).toContain('@import "./font-fallbacks.css";');
+    expect(read("app/look.css")).toContain('"Inter Variable", "Inter Fallback", ');
+    expect(read("app/font-fallbacks.css")).toContain('font-family: "Inter Fallback";');
+  });
+
   it("names the packages that the files import, in the versions of this repository", () => {
     const { name, scripts, dependencies } = JSON.parse(read("package.json"));
     expect(name).toBe("shop");
@@ -137,6 +143,7 @@ describe("sync of a template", () => {
     for (const path of [
       "package.json",
       "content/look.ts",
+      "app/font-fallbacks.css",
       "components/hero/hero.tsx",
       ".gitignore",
     ])

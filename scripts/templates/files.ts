@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { FontItem, TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { cssSnippet, fontUses } from "../../apps/docs/src/site/fonts/install.ts";
+import { fontFallbackCss } from "../../packages/ui/src/lib/font-fallbacks.ts";
 import { BLOCKS, blockFiles, byPath, type Library } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 
@@ -16,6 +17,7 @@ export const TEMPLATES = "templates";
 const BASE = "scripts/templates/base";
 const LOOK = "content/look.ts";
 const LOOK_CSS = "app/look.css";
+const STAND_INS = "app/font-fallbacks.css";
 const MANIFEST = "package.json";
 
 /** Where the versions stand that this repository uses and tests, the nearest first. */
@@ -78,7 +80,7 @@ export function filesIn(root: string, folder: string): string[] {
 export function isWritten(path: string, root = repo): boolean {
   const [, inside] = /^templates\/[^/]+\/(.+)$/.exec(path) ?? [];
   if (!inside) return false;
-  if ([LOOK, LOOK_CSS, MANIFEST].includes(inside)) return true;
+  if ([LOOK, LOOK_CSS, STAND_INS, MANIFEST].includes(inside)) return true;
   const [, section] = /^components\/(.+\/.+)$/.exec(inside) ?? [];
   if (section) return !isData(section) && existsSync(join(root, BLOCKS, section));
   return existsSync(join(repo, BASE, inside));
@@ -116,6 +118,7 @@ export function templateFiles(library: Library, item: TemplateItem): Written {
   const pairing = library.byId.get(item.look.pairing);
   if (pairing?.kind === "font") {
     made.set(`${folder}/${LOOK_CSS}`, lookCss(library, item.look.settings, pairing));
+    made.set(`${folder}/${STAND_INS}`, standInsCss(library, pairing));
   }
   made.set(`${folder}/${LOOK}`, lookOf(item.look.settings));
 
@@ -135,14 +138,30 @@ const lookOf = (settings: Settings) => `import type { ThemeSettings } from "glow
 export const look = ${JSON.stringify(settings)} satisfies ThemeSettings;
 `;
 
-function lookCss(library: Library, settings: Settings, pairing: FontItem): string {
+/** The fonts of a pairing with what each is for, and with the font of the device that stands in for it at first. */
+function fontsOf(library: Library, pairing: FontItem) {
   const fonts = library.items.filter((item) => item.kind === "font");
   const uses = fontUses(pairing, new Map(fonts.map((font) => [font.id, font])));
+  const idOf = ({ dependency }: FontItem["font"]) =>
+    fonts.find((each) => !each.pairing && each.font.dependency === dependency)?.id ?? "";
+  const standIns = new Map(uses.map(({ font }) => [font, fontFallbackCss(idOf(font))]));
+  return { uses, standIns };
+}
+
+const standInsCss = (library: Library, pairing: FontItem) => `/*
+ * Fonts that the device has, stretched to the size of those that are on their way, so that no line breaks
+ * anew when they arrive. For another font, fontFallbackCss() from glowyx-ui gives you its rules.
+ */
+${[...fontsOf(library, pairing).standIns.values()].map(({ css }) => css).join("")}`;
+
+function lookCss(library: Library, settings: Settings, pairing: FontItem): string {
+  const { uses, standIns } = fontsOf(library, pairing);
   const sheets = Object.keys(settings).flatMap((key) => SHEETS[key as keyof typeof SHEETS] ?? []);
   return `/* Every value of the settings in content/look.ts. */
 ${sheets.map((sheet) => `@import "glowyx-ui/themes/${sheet}.css";\n`).join("")}
 /* The fonts, ${pairing.title}. Others: https://glowyx-ui.com/docs/fonts/ */
-${cssSnippet(uses)}
+@import "./font-fallbacks.css";
+${cssSnippet(uses, (font) => standIns.get(font)?.fontFamily ?? font.fallback)}
 `;
 }
 
