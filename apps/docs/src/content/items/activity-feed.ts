@@ -226,7 +226,7 @@ export default {
     "history",
     "timeline",
     "recent activity",
-    "changelog",
+    "change history",
     "notifications",
   ],
   imports: ["ActivityFeed"],
