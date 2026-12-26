@@ -1,0 +1,14 @@
+{
+  "id": "film-pause",
+  "title": "Film with pause",
+  "category": "video",
+  "tags": [
+    "pause movie",
+    "movie on hold",
+    "hold movie",
+    "suspended movie",
+    "pause film",
+    "film on hold"
+  ],
+  "shapes": [{ "part": "film" }, { "part": "badge-pause" }]
+}

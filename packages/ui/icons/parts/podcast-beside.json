@@ -1,0 +1,10 @@
+{
+  "title": "Microphone with its waves, for a badge",
+  "shapes": [
+    { "role": "body", "rect": [9.75, 3.75, 4.5, 10.5, 2.25] },
+    { "role": "line", "path": "M6.75 12a5.25 5.25 0 0 0 5.25 5.25" },
+    { "role": "line", "line": [12, 17.25, 12, 21.75] },
+    { "role": "line", "arc": [12, 12, 9.75, 140, 220] },
+    { "role": "line", "arc": [12, 12, 9.75, 320, 400] }
+  ]
+}

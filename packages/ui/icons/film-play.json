@@ -1,0 +1,7 @@
+{
+  "id": "film-play",
+  "title": "Film with play",
+  "category": "video",
+  "tags": ["start movie", "run movie", "play movie", "resume movie", "start film", "run film"],
+  "shapes": [{ "part": "film" }, { "part": "badge-play" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "film-plus",
+  "title": "Film with plus",
+  "category": "video",
+  "tags": ["add movie", "new movie", "create movie", "extra movie", "add film", "new film"],
+  "shapes": [{ "part": "film" }, { "part": "badge-plus" }]
+}

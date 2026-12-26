@@ -1,0 +1,7 @@
+{
+  "id": "film-stop",
+  "title": "Film with stop",
+  "category": "video",
+  "tags": ["stop movie", "end movie", "halt movie", "movie ended", "stop film", "end film"],
+  "shapes": [{ "part": "film" }, { "part": "badge-stop" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "film-alert",
+  "title": "Film with alert",
+  "category": "video",
+  "tags": [
+    "movie warning",
+    "movie problem",
+    "movie error",
+    "check movie",
+    "film warning",
+    "film problem"
+  ],
+  "shapes": [{ "part": "film" }, { "part": "badge-alert" }]
+}

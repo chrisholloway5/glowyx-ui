@@ -1,0 +1,21 @@
+{
+  "title": "Sunglasses from the front, for a badge above",
+  "shapes": [
+    { "role": "body", "path": "M2.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z", "move": [0, 2.25] },
+    { "role": "body", "path": "M14.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z", "move": [0, 2.25] },
+    {
+      "role": "dot",
+      "path": "M2.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z",
+      "only": "lines",
+      "move": [0, 2.25]
+    },
+    {
+      "role": "dot",
+      "path": "M14.25 12h7.5v1.5a3.75 3.75 0 0 1-7.5 0z",
+      "only": "lines",
+      "move": [0, 2.25]
+    },
+    { "role": "line", "line": [9.75, 12, 14.25, 12], "only": "lines", "move": [0, 2.25] },
+    { "role": "line", "line": [9.75, 12.5, 14.25, 12.5], "only": "solid", "move": [0, 2.25] }
+  ]
+}

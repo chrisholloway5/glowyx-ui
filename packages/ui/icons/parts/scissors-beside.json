@@ -1,0 +1,11 @@
+{
+  "title": "Scissors that point down, for a badge",
+  "shapes": [
+    { "role": "body", "circle": [6.75, 6, 3.75] },
+    { "role": "body", "circle": [17.25, 6, 3.75] },
+    { "role": "hole", "circle": [6.75, 6, 1.5], "only": "solid" },
+    { "role": "hole", "circle": [17.25, 6, 1.5], "only": "solid" },
+    { "role": "line", "line": [8.75, 9.25, 16.5, 21.75] },
+    { "role": "line", "line": [15.25, 9.25, 7.5, 21.75] }
+  ]
+}

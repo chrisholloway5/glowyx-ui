@@ -1,0 +1,14 @@
+{
+  "id": "film-minus",
+  "title": "Film with minus",
+  "category": "video",
+  "tags": [
+    "remove movie",
+    "take away movie",
+    "fewer movie",
+    "less movie",
+    "remove film",
+    "take away film"
+  ],
+  "shapes": [{ "part": "film" }, { "part": "badge-minus" }]
+}
