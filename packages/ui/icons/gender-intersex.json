@@ -1,0 +1,13 @@
+{
+  "id": "gender-intersex",
+  "title": "Intersex",
+  "category": "people",
+  "tags": ["both", "androgynous", "diverse", "gender identity"],
+  "shapes": [
+    { "role": "line", "circle": [10.5, 10.5, 5.25] },
+    { "role": "line", "line": [14.25, 6.75, 18.75, 2.25] },
+    { "role": "line", "points": [[14.25, 2.25], [18.75, 2.25], [18.75, 6.75]], "r": 0.25 },
+    { "role": "line", "line": [10.5, 15.75, 10.5, 21.75] },
+    { "role": "line", "line": [6.75, 18.75, 14.25, 18.75] }
+  ]
+}

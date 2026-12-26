@@ -1,0 +1,11 @@
+{
+  "id": "gender-male",
+  "title": "Male",
+  "category": "people",
+  "tags": ["man", "boy", "men", "mars"],
+  "shapes": [
+    { "role": "line", "circle": [9.75, 14.25, 6] },
+    { "role": "line", "line": [14, 10, 21.75, 2.25] },
+    { "role": "line", "points": [[15, 2.25], [21.75, 2.25], [21.75, 9]], "r": 0.25 }
+  ]
+}
