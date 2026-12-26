@@ -1050,15 +1050,19 @@ import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
+import keyValueEditorItem from "../content/items/key-value-editor.ts";
+import keyValueEditorPairsItem from "../content/items/key-value-editor-pairs.ts";
 import labelItem from "../content/items/label.ts";
 import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
 import landDotsItem from "../content/items/land-dots.ts";
 import languageStylesItem from "../content/items/language-styles.ts";
+import languageSwitcherItem from "../content/items/language-switcher.ts";
 import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
 import layoutToggleIconsItem from "../content/items/layout-toggle-icons.ts";
+import legalPageItem from "../content/items/legal-page.ts";
 import levelIconsItem from "../content/items/level-icons.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
@@ -1146,11 +1150,14 @@ import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
+import notFoundPageItem from "../content/items/not-found-page.ts";
+import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
 import numberScrubItem from "../content/items/number-scrub.ts";
 import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
+import numberedClausesItem from "../content/items/numbered-clauses.ts";
 import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
@@ -1405,6 +1412,7 @@ import slopeChartLinesItem from "../content/items/slope-chart-lines.ts";
 import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
+import softwareSiteItem from "../content/items/software-site.ts";
 import sortIconItem from "../content/items/sort-icon.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
 import sortableTreeItem from "../content/items/sortable-tree.ts";
@@ -1519,6 +1527,7 @@ import toolbarItem from "../content/items/toolbar.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
+import tourItem from "../content/items/tour.ts";
 import traceChartItem from "../content/items/trace-chart.ts";
 import traceChartRowsItem from "../content/items/trace-chart-rows.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
@@ -1763,6 +1772,7 @@ export const items = listOf(
   inlineEditItem,
   inputItem,
   inputGroupItem,
+  keyValueEditorItem,
   labelItem,
   likeButtonItem,
   listboxItem,
@@ -1935,6 +1945,7 @@ export const items = listOf(
   collapsibleItem,
   commandItem,
   commandPaletteItem,
+  languageSwitcherItem,
   loadMoreItem,
   menubarItem,
   mobileNavItem,
@@ -2007,6 +2018,7 @@ export const items = listOf(
   speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
+  tourItem,
   alertItem,
   alertActionsItem,
   anchoredToastItem,
@@ -2027,6 +2039,7 @@ export const items = listOf(
   loadStateItem,
   loadingOverlayItem,
   lockedContentItem,
+  notificationListItem,
   passwordStrengthItem,
   permissionPromptItem,
   presenceItem,
@@ -2285,6 +2298,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  softwareSiteItem,
   ctaBarItem,
   ctaCenteredItem,
   changelogPageItem,
@@ -2294,7 +2308,9 @@ export const items = listOf(
   featuresRowsItem,
   featuresTabsItem,
   heroScreenBelowItem,
+  legalPageItem,
   logosRowItem,
+  notFoundPageItem,
   pageIntroPlainItem,
   pricingCardsItem,
   pricingTableItem,
@@ -2728,6 +2744,7 @@ export const items = listOf(
   fontNotoSerifThaiItem,
   fontNotoSerifTibetanItem,
   numberTextItem,
+  numberedClausesItem,
   fontNunitoItem,
   fontNunitoSansItem,
   fontNuosuSilItem,
@@ -3225,6 +3242,7 @@ export const items = listOf(
   inputGroupContextItem,
   journeyMapMoodItem,
   keepOpenOnToastPressItem,
+  keyValueEditorPairsItem,
   labelClassesItem,
   landDotsItem,
   languageStylesItem,

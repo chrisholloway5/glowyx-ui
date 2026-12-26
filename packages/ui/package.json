@@ -1340,6 +1340,10 @@
       "types": "./dist/components/ui/kbd.d.ts",
       "default": "./dist/components/ui/kbd.js"
     },
+    "./key-value-editor": {
+      "types": "./dist/components/ui/key-value-editor.d.ts",
+      "default": "./dist/components/ui/key-value-editor.js"
+    },
     "./label": {
       "types": "./dist/components/ui/label.d.ts",
       "default": "./dist/components/ui/label.js"
@@ -1351,6 +1355,10 @@
     "./language-styles": {
       "types": "./dist/lib/language-styles.d.ts",
       "default": "./dist/lib/language-styles.js"
+    },
+    "./language-switcher": {
+      "types": "./dist/components/ui/language-switcher.d.ts",
+      "default": "./dist/components/ui/language-switcher.js"
     },
     "./layered-layout": {
       "types": "./dist/lib/layered-layout.d.ts",
@@ -1608,6 +1616,10 @@
       "types": "./dist/lib/near-control.d.ts",
       "default": "./dist/lib/near-control.js"
     },
+    "./notification-list": {
+      "types": "./dist/components/ui/notification-list.d.ts",
+      "default": "./dist/components/ui/notification-list.js"
+    },
     "./number-field": {
       "types": "./dist/components/ui/number-field.d.ts",
       "default": "./dist/components/ui/number-field.js"
@@ -1623,6 +1635,10 @@
     "./number-text": {
       "types": "./dist/components/ui/number-text.d.ts",
       "default": "./dist/components/ui/number-text.js"
+    },
+    "./numbered-clauses": {
+      "types": "./dist/components/ui/numbered-clauses.d.ts",
+      "default": "./dist/components/ui/numbered-clauses.js"
     },
     "./nutrition-table": {
       "types": "./dist/components/ui/nutrition-table.d.ts",
@@ -2719,6 +2735,10 @@
     "./tornado-chart": {
       "types": "./dist/components/charts/tornado-chart.d.ts",
       "default": "./dist/components/charts/tornado-chart.js"
+    },
+    "./tour": {
+      "types": "./dist/components/ui/tour.d.ts",
+      "default": "./dist/components/ui/tour.js"
     },
     "./trace-chart": {
       "types": "./dist/components/charts/trace-chart.d.ts",

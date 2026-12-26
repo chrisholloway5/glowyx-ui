@@ -19,8 +19,12 @@ import { byHand, isBySync } from "../sync/lists.ts";
 import { folderOf } from "../templates/files.ts";
 import { usesOf } from "../templates/uses.ts";
 
-/** What people read on GitHub. Only unit tests open it, and no job leaves those out. */
+/**
+ * What people read on GitHub, and our answers for the badge's site. Only unit tests open these files, and
+ * no job leaves those out.
+ */
 const WORDS: readonly string[] = [
+  ".bestpractices.json",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
   "ROADMAP.md",

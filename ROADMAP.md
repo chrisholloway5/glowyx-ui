@@ -25,19 +25,20 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 ## The goals
 
-| | Released | Ready for <!-- sync:next-version -->0.3.0<!-- /sync:next-version --> | Goal | Planned for |
-|:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->593<!-- /sync:components-ready --> | 2,000 or more | 0.6.0 |
-| **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->0<!-- /sync:templates-ready --> | 10 or more | 0.3.0 |
-| **Icons**, each in five styles and counted once | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | 10,000 or more | 0.5.0 |
-| **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->532<!-- /sync:fonts-ready --> | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->658<!-- /sync:variables-ready --> | 2,000 or more | 0.6.0 |
-| **A Figma kit** for designers | none | none | one | 0.3.0 |
-| **Themes**: ready-made looks | <!-- sync:themes-released -->1<!-- /sync:themes-released --> | <!-- sync:themes-ready -->1<!-- /sync:themes-ready --> | 60 or more | 0.6.0 |
-| **Hooks**: small helpers for developers | <!-- sync:hooks-released -->102<!-- /sync:hooks-released --> | <!-- sync:hooks-ready -->104<!-- /sync:hooks-ready --> | 200 or more | no version yet |
+| | Released | Ready for <!-- sync:next-version -->0.3.0<!-- /sync:next-version --> | With what is being made | Goal | Planned for |
+|:---|---:|---:|---:|---:|:---|
+| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->600<!-- /sync:components-ready --> | 621 | 2,000 or more | 0.6.0 |
+| **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->1<!-- /sync:templates-ready --> | 1 | 10 or more | 0.3.0 |
+| **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | **7,131** | 10,000 or more | 0.5.0 |
+| **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->532<!-- /sync:fonts-ready --> | 533 | 500 or more | 0.3.0 |
+| **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->660<!-- /sync:variables-ready --> | 644 | 2,000 or more | 0.6.0 |
+| **A Figma kit** for designers | none | none | being made | one | 0.3.0 |
+| **Themes**: ready-made looks | <!-- sync:themes-released -->1<!-- /sync:themes-released --> | <!-- sync:themes-ready -->1<!-- /sync:themes-ready --> | 1 | 60 or more | 0.6.0 |
+| **Hooks**: small helpers for developers | <!-- sync:hooks-released -->102<!-- /sync:hooks-released --> | <!-- sync:hooks-ready -->104<!-- /sync:hooks-ready --> | 104 | 200 or more | no version yet |
 
 - **Released** is what the newest version has.
 - **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
+- **With what is being made** also has what is built or drawn on a branch and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are 26 components, one template, 5,886 icons and 403 fonts.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
 ## Started, not finished
@@ -63,7 +64,7 @@ After it come the other nine: Portfolio, Accounts and Billing, Agency, Restauran
 
 For 0.3.0.
 
-- [x] More than 500 fonts are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
+- [x] 403 new fonts and 34 new pairings are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
 - [ ] A second look by somebody who didn't add them.
 - [ ] Bringing them together with the rest of 0.3.0, without making the docs pages heavier.
 
@@ -71,7 +72,7 @@ For 0.3.0.
 
 6,000 or more for 0.3.0, all of them for 0.5.0.
 
-- [x] More than 7,000 icons are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
+- [x] 7,131 icons are drawn, 5,886 of them new, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
 - [ ] A look at every new drawing: is it right, and does it look like one of the set?
 - [ ] Search words for all of them, so that people find an icon by what they call it.
 - [ ] A docs page that stays quick with that many.
@@ -165,30 +166,30 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 176 more React components, 402 more fonts, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 183 more React components, 1 more whole template, 402 more fonts, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 575 | 159 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,203 | 7,019 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 580 | 164 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,326 | 7,142 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 20 | 19 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 658 | 22 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 660 | 24 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 575 by group</summary>
+<summary>The 580 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 82 | 16 | Message Form, Repeater, Unit Input, Schema Form, Signup Form, Checkbox Tree |
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 83 | 17 | Message Form, Repeater, Unit Input, Schema Form, Signup Form, Checkbox Tree |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 37 | 16 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 48 | 15 | Quote Parts, Person Parts, Barcode, Diff Viewer, Activity Feed, Article Parts |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 30 | 6 | Carousel, Photo Grid, Logo, Image Cover, File Preview, Audio Recorder |
-| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 38 | 10 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 39 | 11 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 20 | 3 | Backdrop, Bento Grid, Section Parts |
-| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 23 | 4 | Help Panel, Action Sheet, Session Timeout, Responsive Popover |
-| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 42 | 13 | Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice, Status Button |
+| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 24 | 5 | Tour, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
+| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 43 | 14 | Notification List, Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
@@ -196,7 +197,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 48 | 16 | Cart, Voucher, Product Grid, Product Filters, Size Guide, Review Form |
-| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 19 | 8 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
+| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 20 | 9 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
 </details>
 

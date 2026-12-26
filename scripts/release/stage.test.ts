@@ -1,38 +1,46 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { runJob } from "./run-job.ts";
 
 const script = join(import.meta.dirname, "stage.ts");
 const hash = (name: string, text: string, encoding: "hex" | "base64") =>
   createHash(name).update(text).digest(encoding);
 const integrityOf = (text: string) => `sha512-${hash("sha512", text, "base64")}`;
 
+let temp: string;
 let folder: string;
 beforeEach(() => {
-  folder = mkdtempSync(join(tmpdir(), "glowyx-stage-"));
+  temp = mkdtempSync(join(tmpdir(), "glowyx-stage-"));
+  folder = join(temp, "package");
+  mkdirSync(folder);
   // A stand-in for npm. It says that it is new enough, writes down what it was asked to do, and prints
-  // a line for each file of a large package.
+  // a line for each file of a large package. With a file named refusal beside it, it fails with those words.
   writeFileSync(
-    join(folder, "npm.mjs"),
-    `import { writeFileSync } from "node:fs";
+    join(temp, "npm.mjs"),
+    `import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const args = process.argv.slice(2);
-if (args[0] === "--version") console.log("11.21.3");
+const [version, asked, refusal] = ${JSON.stringify(["version", "asked.json", "refusal"].map((name) => join(temp, name)))};
+if (args[0] === "--version") console.log(existsSync(version) ? readFileSync(version, "utf8") : "11.21.3");
 else {
-  writeFileSync(${JSON.stringify(join(folder, "asked.json"))}, JSON.stringify(args));
+  writeFileSync(asked, JSON.stringify(args));
   console.error("npm notice 1.2kB dist/button.js\\n".repeat(50_000));
-  console.log("+ glowyx-ui@0.1.0 (staged with id 1234-5678)");
+  if (existsSync(refusal)) {
+    console.error(readFileSync(refusal, "utf8"));
+    process.exitCode = 1;
+  } else console.log("+ glowyx-ui@0.1.0 (staged with id 1234-5678)");
 }
 `,
   );
-  writeFileSync(join(folder, "npm.cmd"), '@node "%~dp0npm.mjs" %*\r\n');
-  writeFileSync(join(folder, "npm"), '#!/bin/sh\nexec node "$(dirname "$0")/npm.mjs" "$@"\n', {
+  writeFileSync(join(temp, "npm.cmd"), '@node "%~dp0npm.mjs" %*\r\n');
+  writeFileSync(join(temp, "npm"), '#!/bin/sh\nexec node "$(dirname "$0")/npm.mjs" "$@"\n', {
     mode: 0o755,
   });
 });
-afterEach(() => rmSync(folder, { recursive: true, force: true }));
+afterEach(() => rmSync(temp, { recursive: true, force: true }));
 
 /** Fills the folder as `package:check -- --out` does, for a tarball with this content. */
 function pack(content: string, changes: object = {}) {
@@ -51,76 +59,134 @@ function pack(content: string, changes: object = {}) {
   writeFileSync(join(folder, "pack.json"), JSON.stringify(packed));
 }
 
-function run(...args: string[]) {
+/** What a command gets to work with on GitHub, and what it leaves there. */
+function environment() {
   const { PATH, Path, ...rest } = process.env;
-  const env = {
-    ...rest,
-    PATH: `${folder}${delimiter}${PATH ?? Path}`,
-    GITHUB_OUTPUT: join(folder, "output"),
-    GITHUB_STEP_SUMMARY: join(folder, "summary"),
-  };
-  const { status } = spawnSync(process.execPath, [script, folder, ...args], {
-    env,
-    stdio: "ignore",
-  });
-  const read = (name: string) =>
-    existsSync(join(folder, name)) ? readFileSync(join(folder, name), "utf8") : "";
-  const asked = read("asked.json");
   return {
-    status,
-    output: read("output"),
-    summary: read("summary"),
-    asked: asked && JSON.parse(asked),
+    ...rest,
+    PATH: `${temp}${delimiter}${PATH ?? Path}`,
+    RUNNER_TEMP: temp,
+    GITHUB_OUTPUT: join(temp, "output"),
+    GITHUB_STEP_SUMMARY: join(temp, "summary"),
   };
 }
+const left = (name: string) =>
+  existsSync(join(temp, name)) ? readFileSync(join(temp, name), "utf8") : "";
 
+function run(...args: string[]) {
+  const { status } = spawnSync(process.execPath, [script, folder, ...args], {
+    env: environment(),
+    stdio: "ignore",
+  });
+  return { status, output: left("output"), summary: left("summary") };
+}
+
+const tarball = () => join(folder, "glowyx-ui-0.1.0.tgz");
 const expected = ["--tag=v0.1.0", `--integrity=${integrityOf("the package")}`];
 
 describe("stage.ts", () => {
-  it("without --stage, describes the file and hands on its checksum", () => {
+  it("describes the file and hands on its name and checksums", () => {
     pack("the package");
-    const { status, output, summary, asked } = run();
+    const { status, output, summary } = run();
     expect(status).toBe(0);
-    expect(output).toBe(`integrity=${integrityOf("the package")}\n`);
+    expect(output.split("\n")).toEqual([
+      "file=glowyx-ui-0.1.0.tgz",
+      `digest=sha256:${hash("sha256", "the package", "hex")}`,
+      `integrity=${integrityOf("the package")}`,
+      "",
+    ]);
     expect(summary).toContain(hash("sha1", "the package", "hex"));
-    expect(asked).toBe("");
   });
 
+  it("--check lets the file through that was checked, and hands on where it is", () => {
+    pack("the package");
+    expect(run("--check", ...expected)).toEqual({
+      status: 0,
+      output: `tarball=${tarball()}\n`,
+      summary: "",
+    });
+  });
+
+  it("--check refuses another file, even one that its own pack.json describes", () => {
+    pack("something else");
+    const { status, output, summary } = run("--check", ...expected);
+    expect(status).toBe(1);
+    expect(output).toBe("");
+    expect(summary).toContain("isn't the file that was checked");
+  });
+
+  it("--check refuses a file when nobody says which one was checked", () => {
+    pack("the package");
+    expect(run("--check", "--tag=v0.1.0", "--integrity=")).toMatchObject({ status: 1, output: "" });
+  });
+
+  it.each([{ version: "9.9.9" }, { name: "other" }, { filename: "pack.json" }])(
+    "--check refuses a pack.json with %j",
+    (changes) => {
+      pack("the package", changes);
+      expect(run("--check", ...expected)).toMatchObject({ status: 1, output: "" });
+    },
+  );
+
+  it("--check refuses an npm that can't stage", () => {
+    pack("the package");
+    writeFileSync(join(temp, "version"), "11.14.9");
+    const { status, output, summary } = run("--check", ...expected);
+    expect(status).toBe(1);
+    expect(output).toBe("");
+    expect(summary).toContain("npm 11.14.9 is too old");
+  });
+
+  it("--said works out the SHASUM from the file, not from pack.json", () => {
+    pack("the package", { shasum: "0000" });
+    writeFileSync(join(temp, "npm.txt"), "");
+    const { summary } = run(`--said=${join(temp, "npm.txt")}`, "--outcome=success");
+    expect(summary).toContain(hash("sha1", "the package", "hex"));
+    expect(summary).not.toContain("0000");
+  });
+
+  it.each(["failure", "cancelled", ""])("--said takes the outcome %j for a failure", (outcome) => {
+    pack("the package");
+    writeFileSync(join(temp, "npm.txt"), "npm error code ETIMEDOUT");
+    const { status, summary } = run(`--said=${join(temp, "npm.txt")}`, `--outcome=${outcome}`);
+    expect(status).toBe(1);
+    expect(summary).toContain("npm error code ETIMEDOUT");
+  });
+});
+
+function stageJob() {
+  const known = {
+    "github.event.release.tag_name": "v0.1.0",
+    "needs.pack.outputs.integrity": integrityOf("the package"),
+  };
+  const outcomes = runJob("stage", known, environment());
+  const asked = left("asked.json");
+  return { outcomes, summary: left("summary"), asked: asked && JSON.parse(asked) };
+}
+
+describe("release.yml's stage job", () => {
   it("stages the file, and never publishes it, so that only the owner can", () => {
     pack("the package");
-    const { status, summary, asked } = run("--stage", ...expected);
-    expect(status).toBe(0);
-    expect(asked.slice(0, 2)).toEqual(["stage", "publish"]);
-    expect(asked[2]).toBe(join(folder, "glowyx-ui-0.1.0.tgz"));
+    const { outcomes, summary, asked } = stageJob();
+    expect(outcomes).toEqual(["success", "success", "success"]);
+    expect(asked).toEqual(["stage", "publish", tarball(), "--loglevel=verbose"]);
     expect(summary).toContain("npm stage approve 1234-5678");
   });
 
-  it("refuses another file, even one that its own pack.json describes", () => {
+  it("asks npm for nothing when a check before it fails", () => {
     pack("something else");
-    const { status, summary, asked } = run("--stage", ...expected);
-    expect(status).toBe(1);
+    const { outcomes, summary, asked } = stageJob();
+    expect(outcomes).toEqual(["failure", "skipped", "skipped"]);
+    expect(asked).toBe("");
     expect(summary).toContain("isn't the file that was checked");
-    expect(asked).toBe("");
   });
 
-  it("refuses to stage without the checksum of the checked file", () => {
+  it("fails when npm does, and still says why", () => {
     pack("the package");
-    const { status, asked } = run("--stage", "--tag=v0.1.0", "--integrity=");
-    expect(status).toBe(1);
-    expect(asked).toBe("");
-  });
-
-  it.each([{ version: "9.9.9" }, { name: "other" }])("refuses a pack.json with %j", (changes) => {
-    pack("the package", changes);
-    const { status, asked } = run("--stage", ...expected);
-    expect(status).toBe(1);
-    expect(asked).toBe("");
-  });
-
-  it("works out the SHASUM from the file, not from pack.json", () => {
-    pack("the package", { shasum: "0000" });
-    const { summary } = run("--stage", ...expected);
-    expect(summary).toContain(hash("sha1", "the package", "hex"));
-    expect(summary).not.toContain("0000");
+    writeFileSync(join(temp, "refusal"), "npm error code E409\nnpm error 409 Conflict");
+    const { outcomes, summary } = stageJob();
+    expect(outcomes).toEqual(["success", "failure", "failure"]);
+    expect(summary).toContain("npm already has a glowyx-ui 0.1.0");
+    expect(summary).toContain("npm error 409 Conflict");
   });
 });

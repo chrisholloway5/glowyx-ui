@@ -1,0 +1,204 @@
+/** What Software Product promises beyond what every template does. */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { repo } from "../../../../scripts/items/load.ts";
+import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
+import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
+import { features } from "../../../../templates/software-site/content/features.ts";
+import {
+  contents,
+  isFree,
+  prices,
+  priceText,
+} from "../../../../templates/software-site/content/prices.ts";
+import { site } from "../../../../templates/software-site/content/site.ts";
+import { serve } from "../pieces/page.ts";
+import { needsBuild, openTemplate } from "./page.ts";
+
+const id = "software-site";
+const open = (page: Page, show: string) => openTemplate(page, { id, show });
+const form = (page: Page) => page.locator("#start form");
+
+/** The files of the template in which a word stands, but for its readme and what comments say. */
+const filesWith = (word: string) =>
+  filesIn(repo, folderOf(id))
+    .filter((path) => !path.endsWith(".md"))
+    .filter((path) => {
+      const text = readFileSync(join(repo, path), "utf8");
+      const code = text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+      return new RegExp(`\\b${word}\\b`).test(code);
+    })
+    .map((path) => path.slice(folderOf(id).length + 1));
+
+test("has its name in one file, and when it answers, so that a change holds everywhere", () => {
+  expect(filesWith(site.name)).toEqual(["content/site.ts"]);
+  expect(filesWith(new URL(site.url).host)).toEqual(["content/site.ts"]);
+  expect(filesWith("working day")).toEqual(["content/site.ts"]);
+});
+
+test("names its plans in one file, so that another name or another plan holds everywhere", () => {
+  for (const { name } of Object.values(prices)) {
+    expect(filesWith(name)).toEqual(["content/prices.ts"]);
+  }
+});
+
+test("names its features in one file, and every menu has them all", async ({ page }) => {
+  for (const { name, title } of Object.values(features)) {
+    expect(filesWith(title)).toEqual(["content/features.ts"]);
+    expect(filesWith(name)).toEqual(["content/features.ts"]);
+  }
+  // A page without links to them of its own.
+  await open(page, "/contact/");
+  await page.getByRole("button", { name: "What it does" }).click();
+  for (const { id, name } of Object.values(features)) {
+    const link = `a[href$="/features/${id}"]`;
+    await expect(page.locator(`footer ${link}`)).toHaveText(name);
+    await expect(page.locator(`${link}:visible:not(footer a)`)).toContainText(name);
+  }
+});
+
+test("a card holds what the table says that its plan has more of", async ({ page }) => {
+  await open(page, "/pricing/");
+  const card = page.locator("main li", { has: page.locator('a[href*="plan=town"]') });
+  await expect(card).toContainText(`Everything in ${prices.house.name}, and`);
+  const added = contents
+    .flatMap(({ lines }) => lines)
+    .filter(({ values }) => values.town && values.town !== values.house);
+  expect(added.length).toBeGreaterThan(3);
+  await expect(card.locator("[data-slot=plan-feature]")).toHaveCount(added.length);
+  for (const { name } of added) await expect(card).toContainText(name);
+});
+
+test("writes a price in one place: cards, table and form say the same", async ({ page }) => {
+  await open(page, "/pricing/");
+  for (const plan of [prices.house, prices.town]) {
+    const month = `$${plan.prices.month}`;
+    await expect(page.locator("main").getByText(month, { exact: true }).first()).toBeVisible();
+    await expect(page.locator("table").getByText(month).first()).toBeVisible();
+  }
+});
+
+test("writes a price in a sentence by the rules of the cards", () => {
+  const { house, room } = prices;
+  expect(priceText(room, "year")).toBe("free");
+  expect(priceText(house)).toBe("$48 a month");
+  expect(priceText(house, "year")).toBe("$480 a year");
+  expect(priceText({ prices: { month: 9.99, year: 99.5 } })).toBe("$9.99 a month");
+  expect(priceText({ prices: { month: 9.99, year: 99.5 } }, "year")).toBe("$99.50 a year");
+  // It has no price for the period that was chosen, so it says the one that it has.
+  expect(priceText({ prices: { year: 540 } })).toBe("$540 a year");
+  expect(priceText({ prices: { month: 0 } })).toBe("free");
+  expect(priceText({ price: "custom" })).toBe("price on request");
+});
+
+test("knows a free plan by its price, and not by the word for it, which may change", () => {
+  expect(Object.values(prices).filter((plan) => isFree(plan))).toEqual([prices.room]);
+  expect(isFree({ prices: { month: 0 } })).toBe(true);
+  expect(isFree({ price: "custom" })).toBe(false);
+});
+
+test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {
+  await open(page, "/pricing/");
+  await page.locator('main a[href*="plan=town"]').first().click();
+  await expect(page).toHaveURL(/\?plan=town&period=month#start$/);
+  await expect(page.locator("#start")).toContainText(`Town, ${priceText(prices.town)}.`);
+  await expect(form(page)).toBeInViewport();
+});
+
+test("takes the yearly price along to the form", async ({ page }) => {
+  await open(page, "/pricing/");
+  await page.getByText("Yearly", { exact: true }).first().click();
+  await page.locator('main a[href*="plan=town"]').first().click();
+  await expect(page.locator("#start")).toContainText(`Town, ${priceText(prices.town, "year")}.`);
+});
+
+test("shares the choice of monthly or yearly between the cards and the table", async ({ page }) => {
+  await open(page, "/pricing/");
+  const yearly = page.getByRole("radio", { name: "Yearly" });
+  await expect(yearly).toHaveCount(2);
+  await page.getByText("Yearly", { exact: true }).first().click();
+  await expect(yearly.first()).toBeChecked();
+  await expect(yearly.last()).toBeChecked();
+  // The button of the table, which stands below the choice that was made at the cards.
+  await page.locator('table a[href*="plan=house"]').first().click();
+  await expect(page).toHaveURL(/\?plan=house&period=year#start$/);
+  await expect(page.locator("#start")).toContainText(`House, ${priceText(prices.house, "year")}.`);
+});
+
+test("begins with the free plan, also for a plan that nobody has heard of", async ({ page }) => {
+  await open(page, "/?plan=castle#start");
+  await expect(page.locator("#start")).toContainText("Room, free.");
+});
+
+test("keeps an address that was typed before the scripts were there", async ({ page }) => {
+  needsBuild(id);
+  const origin = await serve(page, SITE, undefined);
+  let arrive = () => {};
+  const arrived = new Promise<void>((done) => {
+    arrive = done;
+  });
+  await page.route(/\.js$/, async (route) => {
+    await arrived;
+    await route.fallback();
+  });
+  await page.goto(`${origin}${pathOf(id)}/?plan=house#start`, { waitUntil: "commit" });
+  const field = form(page).getByLabel("Your email address");
+  await field.fill("ines@example.com");
+  arrive();
+  await expect(page.locator("#start")).toContainText(`House, ${priceText(prices.house)}.`);
+  // Until then the browser itself says what is missing.
+  await expect(form(page)).toHaveAttribute("novalidate");
+  await expect(field).toHaveValue("ines@example.com");
+  await expect(field).toBeFocused();
+});
+
+test("the form checks an address, says what is wrong, and what happens next", async ({ page }) => {
+  await open(page, "/");
+  const field = form(page).getByLabel("Your email address");
+  const send = form(page).getByRole("button", { name: "Start a plan" });
+  await send.click();
+  await expect(form(page)).toContainText("Enter your email address.");
+  await field.fill("ines@");
+  await send.click();
+  await expect(form(page)).toContainText("Check the address.");
+  await field.fill("taken@example.com");
+  await send.click();
+  await expect(form(page)).toContainText("There is an account for this address already.");
+  await field.fill("ines@example.com");
+  await send.click();
+  // Nobody is behind the form as it comes, and it says so.
+  await expect(form(page)).toContainText(
+    "This is a sample, so nothing was sent to ines@example.com.",
+  );
+});
+
+test("says beside its customers that they are samples, as they don't exist", async ({ page }) => {
+  await open(page, "/");
+  const beside = page.getByText("Houses that plan their evenings with us").locator("..");
+  await expect(beside.getByText("Sample", { exact: true })).toBeVisible();
+});
+
+test("marks the page that is open in the menu", async ({ page }) => {
+  await open(page, "/pricing/");
+  const current = page.locator("header [aria-current=page]");
+  await expect(current).toHaveText("Prices");
+  await expect(current).toHaveAttribute("href", `${pathOf(id)}/pricing`);
+});
+
+test("keeps to one address for mail, and says that the message of a sample goes nowhere", async ({
+  page,
+}) => {
+  await open(page, "/contact/");
+  const mails = await page
+    .locator('a[href^="mailto:"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(mails.length).toBeGreaterThan(1);
+  expect(new Set(mails)).toEqual(new Set([`mailto:${site.email}`]));
+  const message = page.locator("main form");
+  await message.getByLabel("Name").fill("Ines Moreau");
+  await message.getByLabel("Email").fill("ines@example.com");
+  await message.getByLabel("Message").fill("Can we bring our own chairs?");
+  await message.getByRole("button", { name: "Send message" }).click();
+  await expect(page.locator("main")).toContainText("This is a sample, and nothing was sent.");
+});

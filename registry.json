@@ -412,6 +412,18 @@
       ]
     },
     {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "Key Value Editor",
+      "description": "Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/key-value-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -2478,6 +2490,18 @@
       ]
     },
     {
+      "name": "language-switcher",
+      "type": "registry:ui",
+      "title": "Language Switcher",
+      "description": "Lets people read the same page in another language, each named in itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/language-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "load-more",
       "type": "registry:ui",
       "title": "Load More",
@@ -3348,6 +3372,18 @@
       ]
     },
     {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Leads people through a screen, step by step, with a light on each part.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -3583,6 +3619,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-list",
+      "type": "registry:ui",
+      "title": "Notification List",
+      "description": "Rows of what happened: who, what, when, read or not, and what to do about it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6838,6 +6886,26 @@
       ]
     },
     {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal Page",
+      "description": "Terms or a privacy notice with numbered clauses, contents and dates of change.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page-print.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "logos-row",
       "type": "registry:block",
       "title": "Logos in a Row",
@@ -6849,6 +6917,30 @@
         },
         {
           "path": "apps/docs/src/blocks/logos-row/logos-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "type": "registry:block",
+      "title": "Page Not Found",
+      "description": "Says the address leads nowhere, guesses what was meant and offers a search.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-address.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-guess.ts",
           "type": "registry:component"
         }
       ]
@@ -13830,6 +13922,18 @@
       ]
     },
     {
+      "name": "numbered-clauses",
+      "type": "registry:ui",
+      "title": "Numbered Clauses",
+      "description": "Terms and contracts with numbers like 2.1(a), and references that keep up.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/numbered-clauses.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-nunito",
       "type": "registry:font",
       "title": "Nunito",
@@ -20619,6 +20723,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/keep-open-on-toast-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor-pairs",
+      "type": "registry:lib",
+      "title": "Key Value Editor Pairs",
+      "description": "Reads a pasted .env file or a block of headers, puts the pairs among others and finds names that are wrong.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/key-value-editor-pairs.ts",
           "type": "registry:lib"
         }
       ]

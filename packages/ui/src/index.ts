@@ -3342,8 +3342,24 @@ export {
   type ItemTitleProps,
 } from "./components/ui/item-list.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
+export {
+  KeyValueEditor,
+  type KeyValueEditorChange,
+  type KeyValueEditorCounts,
+  type KeyValueEditorLabels,
+  type KeyValueEditorOwnProps,
+  type KeyValueEditorProps,
+  type KeyValuePair,
+} from "./components/ui/key-value-editor.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
+export {
+  LanguageSwitcher,
+  type LanguageSwitcherLabels,
+  type LanguageSwitcherLanguage,
+  type LanguageSwitcherOwnProps,
+  type LanguageSwitcherProps,
+} from "./components/ui/language-switcher.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
 export {
   Lightbox,
@@ -3979,6 +3995,30 @@ export {
   type NavigationMenuTriggerProps,
 } from "./components/ui/navigation-menu.js";
 export {
+  NotificationActions,
+  type NotificationActionsOwnProps,
+  type NotificationActionsProps,
+  NotificationContent,
+  type NotificationContentOwnProps,
+  type NotificationContentProps,
+  NotificationGroup,
+  type NotificationGroupOwnProps,
+  type NotificationGroupProps,
+  NotificationItem,
+  type NotificationItemOwnProps,
+  type NotificationItemProps,
+  NotificationList,
+  type NotificationListLabels,
+  type NotificationListOwnProps,
+  type NotificationListProps,
+  NotificationMedia,
+  type NotificationMediaOwnProps,
+  type NotificationMediaProps,
+  NotificationTime,
+  type NotificationTimeProps,
+  type NotificationUnreadChange,
+} from "./components/ui/notification-list.js";
+export {
   NumberField,
   type NumberFieldOwnProps,
   type NumberFieldProps,
@@ -4007,6 +4047,17 @@ export {
   type NumberTextOwnProps,
   type NumberTextProps,
 } from "./components/ui/number-text.js";
+export {
+  Clause,
+  type ClauseOwnProps,
+  type ClauseProps,
+  ClauseRef,
+  type ClauseRefOwnProps,
+  type ClauseRefProps,
+  Clauses,
+  type ClausesOwnProps,
+  type ClausesProps,
+} from "./components/ui/numbered-clauses.js";
 export {
   type Ingredient,
   IngredientList,
@@ -6244,6 +6295,30 @@ export {
   TooltipTitle,
   type TooltipTitleProps,
 } from "./components/ui/tooltip-extras.js";
+export {
+  Tour,
+  TourActions,
+  type TourActionsProps,
+  TourContent,
+  type TourContentProps,
+  TourDescription,
+  type TourDescriptionProps,
+  TourHeader,
+  type TourHeaderProps,
+  type TourLabels,
+  TourProgress,
+  type TourProgressProps,
+  type TourProps,
+  TourSkip,
+  type TourSkipProps,
+  TourSpotlight,
+  type TourSpotlightProps,
+  type TourStep,
+  TourTitle,
+  type TourTitleProps,
+  type UseTourReturn,
+  useTour,
+} from "./components/ui/tour.js";
 export {
   Transcript,
   TranscriptCue,

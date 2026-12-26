@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   changelogEntry,
   explainFailure,
+  npmProvenance,
   releaseProblems,
   stagedSummary,
   supportsStaging,
@@ -98,6 +99,28 @@ describe("releaseProblems", () => {
   });
 });
 
+describe("npmProvenance", () => {
+  const signed = (predicateType: string, sha512: string) => {
+    const payload = JSON.stringify({ subject: [{ digest: { sha512 } }] });
+    const bundle = { dsseEnvelope: { payload: Buffer.from(payload).toString("base64") } };
+    return { predicateType, bundle };
+  };
+  const slsa = "https://slsa.dev/provenance/v1";
+  const publish = "https://github.com/npm/attestation/tree/main/specs/publish/v0.1";
+
+  it("takes the record of the build, not the one of the publishing, as one line", () => {
+    const built = signed(slsa, "abc");
+    const text = npmProvenance({ attestations: [signed(publish, "abc"), built] }, "abc");
+    expect(text).toBe(`${JSON.stringify(built.bundle)}\n`);
+    expect(text?.split("\n")).toHaveLength(2);
+  });
+
+  it("takes none that is for another file", () => {
+    expect(npmProvenance({ attestations: [signed(slsa, "def")] }, "abc")).toBeUndefined();
+    expect(npmProvenance({ attestations: [] }, "abc")).toBeUndefined();
+  });
+});
+
 describe("supportsStaging", () => {
   it.each([
     ["10.9.9", false],
@@ -189,6 +212,13 @@ describe("stagedSummary", () => {
     expect(text).toContain("npm stage approve 1234-5678");
   });
 
+  // The GitHub Release has the file as soon as it is staged. Whoever rejects it has to know that.
+  it("doesn't say that the file is nowhere yet, only that it isn't on npm", () => {
+    const text = stagedSummary(packed);
+    expect(text).toContain("Nobody can install it from there yet.");
+    expect(text).toMatch(/click \*\*Reject\*\* instead, and delete the GitHub Release/);
+  });
+
   it("leaves out the command when npm gave no id", () => {
     expect(stagedSummary(packed)).not.toContain("npm stage approve");
   });
@@ -206,9 +236,15 @@ describe("release.yml", () => {
     expect(workflow).toContain(`environment: ${TRUSTED_PUBLISHER["Environment name"]}\n`);
   });
 
-  // stage.test.ts checks what the script asks npm to do.
-  it("never publishes by itself", () => {
-    expect(workflow).not.toMatch(/npm publish|changeset publish/);
+  // OpenSSF Scorecard finds the packaging by these very words, in a job that names npm's address. And
+  // whoever reads the file sees that nothing is published here. stage.test.ts runs the job's commands.
+  it("stages with a command that everybody can see, and never publishes by itself", () => {
+    const publishing = workflow.replace(/ *#.*$/gm, "").match(/^.*\bpublish\b.*$/gm);
+    expect(publishing).toEqual([expect.stringMatching(/^ {8}run: npm stage publish "/)]);
+    expect(job("stage")).toContain(`${publishing?.[0]}\n`);
+    expect(job("stage")).toMatch(
+      /uses: actions\/setup-node@.+\n {8}with:\n(?: {10}.+\n)* {10}registry-url: https:\/\/registry\.npmjs\.org\n/,
+    );
   });
 
   it("hands the checksum of the checked file to the stage job", () => {
@@ -226,7 +262,7 @@ describe("release.yml", () => {
   // The limit is six hours otherwise, and no other release can start in that time.
   it("stops a job that hangs", () => {
     const own = jobs.filter((text) => text.includes("    runs-on: "));
-    expect(own.length).toBe(3);
+    expect(own.length).toBe(5);
     for (const text of own) expect(text).toMatch(/^ {4}timeout-minutes: \d\d$/m);
   });
 
@@ -236,5 +272,33 @@ describe("release.yml", () => {
     expect(job("stage")).toContain(
       "\n    if: github.event_name == 'release' && needs.check.outputs.stage == 'true'\n",
     );
+  });
+
+  // attach.test.ts runs the commands of the last one.
+  it("signs the packed file once npm has it, and then adds both files to the release", () => {
+    expect(job("sign")).toContain("\n    needs: [pack, stage]\n");
+    expect(job("sign")).toMatch(
+      /uses: actions\/attest@[0-9a-f]{40} # v.+\n {8}with:\n {10}subject-name: \$\{\{ needs\.pack\.outputs\.file \}\}\n {10}subject-digest: \$\{\{ needs\.pack\.outputs\.digest \}\}\n/,
+    );
+    expect(job("attach")).toContain("\n    needs: [pack, sign]\n");
+    // GitHub leaves out a job when one that it needs failed or was left out, unless it has an if.
+    for (const name of ["sign", "attach"])
+      expect(job(name)).not.toMatch(/^ +(if|continue-on-error):/m);
+  });
+
+  it("gives each job only the rights it needs, and npm's environment only to the job that npm trusts", () => {
+    const rights = jobs.flatMap((text) => {
+      const [, list = ""] = /^ {4}permissions:\n((?: {6}.+\n)+)/m.exec(text) ?? [];
+      return list ? [[text.slice(0, text.indexOf(":")), list.replace(/ *#.*$/gm, "").trim()]] : [];
+    });
+    expect(workflow).toContain("\npermissions:\n  contents: read\n\n");
+    expect(Object.fromEntries(rights)).toEqual({
+      stage: "contents: read\n      id-token: write",
+      sign: "id-token: write\n      attestations: write",
+      attach: "contents: write",
+    });
+    expect(jobs.filter((text) => text.includes("environment:"))).toEqual([job("stage")]);
+    // What lies in the repository isn't there to be run.
+    for (const name of ["sign", "attach"]) expect(job(name)).not.toContain("actions/checkout");
   });
 });
