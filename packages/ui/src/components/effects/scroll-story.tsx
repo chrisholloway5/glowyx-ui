@@ -304,7 +304,7 @@ export const ScrollStorySteps = forwardRef<HTMLElement, ScrollStoryStepsProps>(
         "glowyx relative m-0 box-border flex min-w-0 list-none flex-col gap-[var(--glowyx-scroll-story-gap,40svh)] p-0",
         beside
           ? "group-data-[narrow=inline]/story:@max-3xl:gap-16 @3xl:row-start-1 @3xl:py-8 group-data-[side=start]/story:@3xl:col-start-2 group-data-[narrow=sticky]/story:@max-3xl:pt-8"
-          : "col-start-1 row-start-1 w-full max-w-md px-4 py-[40svh] group-data-[side=start]/story:justify-self-end",
+          : "col-start-1 row-start-1 w-full max-w-md px-4 py-[calc(var(--glowyx-scroll-story-height,100svh)*0.4)] group-data-[side=start]/story:justify-self-end",
         className,
       ),
     };
