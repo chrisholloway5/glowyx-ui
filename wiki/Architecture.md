@@ -28,6 +28,7 @@ glowyx-ui/
 │  ├─ src/site/                the site's own parts
 │  ├─ src/lists/               lists written by sync, in Git
 │  └─ e2e/                     the site's browser tests
+├─ apps/figma/                 the plugin that draws the Figma kit
 ├─ scripts/                    builds and checks, written in TypeScript and run by Node
 ├─ registry.json               copy-registry manifest, written by sync
 ├─ docs/                       guides for contributors and for releasing
@@ -83,6 +84,17 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 ## The docs site
 
 A static export of Next.js. `npm run docs:build` builds the package, the registry and the files beside it (search, coloured code, share images, `sitemap.xml`, Markdown copies of pages), then the site, and then looks for dead links and other faults. A route for every piece is written before each build and isn't in Git. The pictures in the lists are taken separately, by `scripts/docs/pictures.ts`, and `scripts/docs/limits.ts` says when a kind of page has grown too heavy.
+
+## The Figma kit
+
+Nobody draws it by hand. `npm run figma:kit` opens the table of variants of every component in a browser and reads what is there: boxes, gaps, colours, corners, shadows, words and drawings, and the state of a control under a mouse or a finger. `scripts/figma/` turns that into layers with auto layout, and builds a Figma plugin with the data in it, in `apps/figma/dist`.
+
+- **Which variable a colour came from** is found out by dyeing: every variable gets a value that nothing else has, the page is read again, and what comes out names the variable.
+- **The plugin** (`apps/figma/src/`) makes variables, styles, icons and component sets. It marks what it makes, so a second run changes the same layers and leaves a designer's own alone. It has no access to the network.
+- **A stand-in for Figma** (`scripts/figma/stand-in/`) refuses what Figma refuses, such as text in a font that isn't loaded. The tests run the plugin in it, and `npm run figma:check` draws a picture of what the plugin made and lays it beside one of the real component, by day and by night.
+- What Figma can't show, such as a canvas or a mask, is left out, and the script says why.
+
+It isn't a part of the npm package. [Figma kit](https://glowyx-ui.com/docs/figma-kit/) is the page for designers.
 
 ## What CI checks
 
