@@ -9,8 +9,16 @@ it("gives each category a title that leads back to it", () => {
 });
 
 it("puts a category before the word icons", () => {
-  const titles = ["Arrows", "Files", "Time", "AI", "Business", "Status"];
-  expect(titles.map(iconWord)).toEqual(["arrow", "file", "time", "AI", "business", "status"]);
+  const titles = ["Arrows", "Files", "Time", "AI", "Business", "Status", "Logistics"];
+  expect(titles.map(iconWord)).toEqual([
+    "arrow",
+    "file",
+    "time",
+    "AI",
+    "business",
+    "status",
+    "logistics",
+  ]);
   expect(titles.map(iconsTitle)).toEqual([
     "Arrow icons",
     "File icons",
@@ -18,5 +26,6 @@ it("puts a category before the word icons", () => {
     "AI icons",
     "Business icons",
     "Status icons",
+    "Logistics icons",
   ]);
 });

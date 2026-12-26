@@ -7,8 +7,8 @@ export const iconCategory = (title: string): string => title.toLowerCase();
 
 /** A category of drawn icons before the word "icons": "Arrows" gives "arrow", for "All arrow icons". */
 export function iconWord(title: string): string {
-  // Business and Status aren't plurals.
-  const one = title.replace(/(?<![su])s$/, "");
+  // Business, Status and Logistics aren't plurals.
+  const one = title.replace(/(?<!s|u|ic)s$/, "");
   return one === "AI" ? one : one.toLowerCase();
 }
 
