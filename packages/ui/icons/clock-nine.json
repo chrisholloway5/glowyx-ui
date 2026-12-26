@@ -1,0 +1,10 @@
+{
+  "id": "clock-nine",
+  "title": "Nine o'clock",
+  "category": "time",
+  "tags": ["9 hours", "nine am", "nine pm", "hour", "9 o'clock"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "points": [[12, 5.25], [12, 12], [7.5, 12]], "r": 0 }
+  ]
+}
