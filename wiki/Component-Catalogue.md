@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->504 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->507 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -22,7 +22,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
-[Animated icons](#animated-icons) (25) ·
+[Animated icons](#animated-icons) (28) ·
 [Chat and AI](#chat-and-ai) (26) ·
 [Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
@@ -501,10 +501,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Animated Actions](https://glowyx-ui.com/docs/components/animated-actions/) | The verbs of every toolbar: add, edit, delete, save, search and more. |
+| [Animated Alerts](https://glowyx-ui.com/docs/components/animated-alerts/) | Info, warning, success, error and other signs that something matters. |
 | [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/) | Arrows and chevrons that lean the way they point. |
 | [Animated Communication](https://glowyx-ui.com/docs/components/animated-communication/) | Bells, mail, messages, phones and mentions that call for attention. |
 | [Animated Health Icons](https://glowyx-ui.com/docs/components/animated-health/) | Heartbeat, medicine, sport and food for clinics and fitness. |
 | [Animated Icon](https://glowyx-ui.com/docs/components/animated-icon/) | The base of every animated icon, and a way to bring your own drawing to life. |
+| [Animated Navigation](https://glowyx-ui.com/docs/components/animated-navigation/) | Home, calendar, map pin, globe, log in and out: icons for getting around. |
 | [Animated Transfers](https://glowyx-ui.com/docs/components/animated-transfers/) | Download, upload, send, share, refresh, undo and the like. |
 | [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) | Sun, moon, rain, snow, storm and wind, for forecasts and travel pages. |
 | [Chevron Toggle Icon](https://glowyx-ui.com/docs/components/chevron-toggle-icon/) | A chevron that shows whether something is open or closed. |
@@ -512,6 +514,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Favourite Icons](https://glowyx-ui.com/docs/components/favorite-icons/) | Heart, star, bookmark, thumb and pin that fill when they are chosen. |
 | [Icon Swap](https://glowyx-ui.com/docs/components/icon-swap/) | Changes one icon for another with a short movement, whatever the icons are. |
 | [Layout Toggle Icons](https://glowyx-ui.com/docs/components/layout-toggle-icons/) | Sidebar, full screen, view and density symbols that show both states. |
+| [Level Icons](https://glowyx-ui.com/docs/components/level-icons/) | Battery, wireless and mobile signal that show how much there is. |
 | [Menu Close Icon](https://glowyx-ui.com/docs/components/menu-close-icon/) | Menu lines that turn into a cross when the menu opens. |
 | [Open Close Icons](https://glowyx-ui.com/docs/components/open-close-icons/) | Lock, folder, letter, box, book, link, plug and phone in both states. |
 | [Play Pause Icon](https://glowyx-ui.com/docs/components/play-pause-icon/) | A play triangle that turns into two pause bars. |

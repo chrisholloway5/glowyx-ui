@@ -789,6 +789,17 @@ export {
   AnimatedTrashIcon,
 } from "./components/icons/animated-actions.js";
 export {
+  type AnimatedAlertIconProps,
+  AnimatedBanIcon,
+  AnimatedCircleCheckIcon,
+  AnimatedCircleXIcon,
+  AnimatedFlameIcon,
+  AnimatedInfoIcon,
+  AnimatedQuestionIcon,
+  AnimatedSirenIcon,
+  AnimatedWarningIcon,
+} from "./components/icons/animated-alerts.js";
+export {
   AnimatedArrowDownIcon,
   type AnimatedArrowIconProps,
   AnimatedArrowLeftIcon,
@@ -840,6 +851,21 @@ export {
   type IconMotion,
   type IconPart,
 } from "./components/icons/animated-icon.js";
+export {
+  AnimatedCalendarIcon,
+  AnimatedCompassIcon,
+  AnimatedDashboardIcon,
+  AnimatedFlagIcon,
+  AnimatedGlobeIcon,
+  AnimatedHomeIcon,
+  AnimatedLayersIcon,
+  AnimatedLogInIcon,
+  AnimatedLogOutIcon,
+  AnimatedMapPinIcon,
+  type AnimatedNavigationIconProps,
+  AnimatedNewspaperIcon,
+  AnimatedRouteIcon,
+} from "./components/icons/animated-navigation.js";
 export {
   AnimatedCloudDownloadIcon,
   AnimatedCloudUploadIcon,
@@ -913,6 +939,18 @@ export {
   WrapToggleIcon,
   type WrapToggleIconProps,
 } from "./components/icons/layout-toggle-icons.js";
+export {
+  BatteryLevelIcon,
+  type BatteryLevelIconOwnProps,
+  type BatteryLevelIconProps,
+  type LevelIconOwnProps,
+  SignalLevelIcon,
+  type SignalLevelIconOwnProps,
+  type SignalLevelIconProps,
+  WifiLevelIcon,
+  type WifiLevelIconOwnProps,
+  type WifiLevelIconProps,
+} from "./components/icons/level-icons.js";
 export {
   MenuCloseIcon,
   type MenuCloseIconOwnProps,

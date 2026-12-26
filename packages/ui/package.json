@@ -89,6 +89,10 @@
       "types": "./dist/components/icons/animated-actions.d.ts",
       "default": "./dist/components/icons/animated-actions.js"
     },
+    "./animated-alerts": {
+      "types": "./dist/components/icons/animated-alerts.d.ts",
+      "default": "./dist/components/icons/animated-alerts.js"
+    },
     "./animated-arrows": {
       "types": "./dist/components/icons/animated-arrows.d.ts",
       "default": "./dist/components/icons/animated-arrows.js"
@@ -108,6 +112,10 @@
     "./animated-list": {
       "types": "./dist/components/effects/animated-list.d.ts",
       "default": "./dist/components/effects/animated-list.js"
+    },
+    "./animated-navigation": {
+      "types": "./dist/components/icons/animated-navigation.d.ts",
+      "default": "./dist/components/icons/animated-navigation.js"
     },
     "./animated-transfers": {
       "types": "./dist/components/icons/animated-transfers.d.ts",
@@ -1224,6 +1232,10 @@
     "./layout-toggle-icons": {
       "types": "./dist/components/icons/layout-toggle-icons.d.ts",
       "default": "./dist/components/icons/layout-toggle-icons.js"
+    },
+    "./level-icons": {
+      "types": "./dist/components/icons/level-icons.d.ts",
+      "default": "./dist/components/icons/level-icons.js"
     },
     "./lightbox": {
       "types": "./dist/components/ui/lightbox.d.ts",

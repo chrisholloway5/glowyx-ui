@@ -4836,6 +4836,18 @@
       ]
     },
     {
+      "name": "animated-alerts",
+      "type": "registry:ui",
+      "title": "Animated Alerts",
+      "description": "Info, warning, success, error and other signs that something matters.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-alerts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-arrows",
       "type": "registry:ui",
       "title": "Animated Arrows",
@@ -4879,6 +4891,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/animated-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-navigation",
+      "type": "registry:ui",
+      "title": "Animated Navigation",
+      "description": "Home, calendar, map pin, globe, log in and out: icons for getting around.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-navigation.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4963,6 +4987,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/layout-toggle-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "level-icons",
+      "type": "registry:ui",
+      "title": "Level Icons",
+      "description": "Battery, wireless and mobile signal that show how much there is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/level-icons.tsx",
           "type": "registry:ui"
         }
       ]

@@ -25,11 +25,13 @@ import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import anchoredToastItem from "../content/items/anchored-toast.ts";
 import angleSliderItem from "../content/items/angle-slider.ts";
 import animatedActionsItem from "../content/items/animated-actions.ts";
+import animatedAlertsItem from "../content/items/animated-alerts.ts";
 import animatedArrowsItem from "../content/items/animated-arrows.ts";
 import animatedCommunicationItem from "../content/items/animated-communication.ts";
 import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
+import animatedNavigationItem from "../content/items/animated-navigation.ts";
 import animatedTransfersItem from "../content/items/animated-transfers.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
@@ -565,6 +567,7 @@ import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
 import layoutToggleIconsItem from "../content/items/layout-toggle-icons.ts";
+import levelIconsItem from "../content/items/level-icons.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
 import lineChartItem from "../content/items/line-chart.ts";
@@ -1570,10 +1573,12 @@ export const items = listOf(
   spotlightCardItem,
   tiltCardItem,
   animatedActionsItem,
+  animatedAlertsItem,
   animatedArrowsItem,
   animatedCommunicationItem,
   animatedHealthItem,
   animatedIconItem,
+  animatedNavigationItem,
   animatedTransfersItem,
   animatedWeatherItem,
   chevronToggleIconItem,
@@ -1581,6 +1586,7 @@ export const items = listOf(
   favoriteIconsItem,
   iconSwapItem,
   layoutToggleIconsItem,
+  levelIconsItem,
   menuCloseIconItem,
   openCloseIconsItem,
   playPauseIconItem,
