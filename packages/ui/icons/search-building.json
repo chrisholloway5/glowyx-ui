@@ -1,0 +1,17 @@
+{
+  "id": "search-building",
+  "title": "Search with building",
+  "category": "interface",
+  "tags": [
+    "office search",
+    "company search",
+    "business search",
+    "city search",
+    "office find",
+    "company find"
+  ],
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-building", "inside": true, "move": [-8.25, -8.25] }
+  ]
+}

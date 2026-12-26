@@ -1,0 +1,14 @@
+{
+  "id": "search-link",
+  "title": "Search with chain link",
+  "category": "interface",
+  "tags": [
+    "search link",
+    "linked search",
+    "connect search",
+    "search url",
+    "find link",
+    "linked find"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-link", "inside": true, "move": [-8.25, -8.25] }]
+}

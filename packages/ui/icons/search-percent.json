@@ -1,0 +1,17 @@
+{
+  "id": "search-percent",
+  "title": "Search with percent sign",
+  "category": "interface",
+  "tags": [
+    "search discount",
+    "search rate",
+    "search offer",
+    "search sale",
+    "find discount",
+    "find rate"
+  ],
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-percent", "inside": true, "move": [-8.25, -8.25] }
+  ]
+}

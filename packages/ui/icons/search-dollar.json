@@ -1,0 +1,14 @@
+{
+  "id": "search-dollar",
+  "title": "Search with dollar sign",
+  "category": "interface",
+  "tags": [
+    "search price",
+    "search cost",
+    "paid search",
+    "search payment",
+    "find price",
+    "find cost"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-dollar", "inside": true, "move": [-8.25, -8.25] }]
+}

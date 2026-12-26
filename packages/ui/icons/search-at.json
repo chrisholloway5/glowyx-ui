@@ -1,0 +1,14 @@
+{
+  "id": "search-at",
+  "title": "Search with at sign",
+  "category": "interface",
+  "tags": [
+    "search mention",
+    "search address",
+    "search handle",
+    "tag in search",
+    "find mention",
+    "find address"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-at", "inside": true, "move": [-8.25, -8.25] }]
+}

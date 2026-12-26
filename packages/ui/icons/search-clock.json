@@ -1,0 +1,14 @@
+{
+  "id": "search-clock",
+  "title": "Search with clock",
+  "category": "interface",
+  "tags": [
+    "search history",
+    "recent search",
+    "scheduled search",
+    "search time",
+    "find history",
+    "recent find"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-clock", "inside": true, "move": [-8.25, -8.25] }]
+}

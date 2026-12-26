@@ -1,0 +1,14 @@
+{
+  "id": "search-chart",
+  "title": "Search with bars",
+  "category": "interface",
+  "tags": [
+    "search statistics",
+    "search report",
+    "search analytics",
+    "search numbers",
+    "find statistics",
+    "find report"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-chart", "inside": true, "move": [-8.25, -8.25] }]
+}
