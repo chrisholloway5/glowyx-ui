@@ -421,5 +421,7 @@ holds(
     const read = cookieText(`x=1; ${cookie}; y=2`, key);
     expect(decodeRemembered(read, { version, days: 1 })).toEqual(JSON.parse(JSON.stringify(value)));
     expect(decodeRemembered(read, { version: `${version}x`, days: 1 })).toBeUndefined();
+    const old = JSON.stringify({ value, version, at: Date.now() - 2 * 86_400_000 });
+    expect(decodeRemembered(old, { version, days: 1 })).toBeUndefined();
   },
 );
