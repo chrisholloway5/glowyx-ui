@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -13,6 +13,7 @@ beforeEach(() => sessionStorage.clear());
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   window.history.replaceState(null, "", "/");
 });
 
@@ -86,24 +87,24 @@ describe("with an app", () => {
   });
 
   it("goes back to the choice, and an answer that comes later changes nothing", async () => {
-    let yes: (answer: Awaited<ReturnType<TwoStepConfirm>>) => void = () => {};
-    const onConfirm = vi.fn<TwoStepConfirm>(
+    let yes: (answer: Awaited<ReturnType<TwoStepStart>>) => void = () => {};
+    const onStart = vi.fn<TwoStepStart>(
       () =>
         new Promise((done) => {
           yes = done;
         }),
     );
-    render(<TwoStepSetup onStart={starting()} onConfirm={onConfirm} />);
+    render(<TwoStepSetup onStart={onStart} onConfirm={confirming({ ok: true })} />);
     const user = userEvent.setup();
     await user.click(button(labels.next));
-    await waitFor(() => expect(heading()).toHaveTextContent(labels.appTitle));
-    await enter(user, "123456");
+    await user.click(pick(labels.kinds.text.name));
+    expect(onStart.mock.calls[0]?.[1].signal.aborted).toBe(true);
+    await act(async () => yes({ ok: true, data: { uri } }));
+    expect(heading()).toHaveTextContent(text.title);
+    await user.click(button(labels.next));
+    expect(heading()).toHaveTextContent(labels.textTitle);
     await user.click(button(labels.other));
     expect(heading()).toHaveTextContent(text.title);
-    yes({ ok: true, data: { codes } });
-    await Promise.resolve();
-    expect(heading()).toHaveTextContent(text.title);
-    expect(onConfirm.mock.calls[0]?.[1].signal.aborted).toBe(true);
   });
 
   it("never makes a link of an address that is none for an app", async () => {
@@ -156,6 +157,8 @@ it("with text messages sends the first code to the number, whole", async () => {
   expect(onStart.mock.calls.map(([values]) => values)).toEqual([
     { kind: "text", account: data.account, phone: "+447700900123" },
   ]);
+  // In Arabic too the plus stands before the digits.
+  expect(screen.getByText("+447700900123").closest("bdi")).toHaveAttribute("dir", "ltr");
   await enter(user, "333333");
   expect(await screen.findByText(labels.expired)).toBeInTheDocument();
   expect(onConfirm.mock.calls[0]?.[0]).toEqual({
@@ -243,6 +246,33 @@ describe("the recovery codes", () => {
     expect(screen.queryByText(codes[0] as string)).toBeNull();
   });
 
+  it.each([undefined, "codes" as const])(
+    "are gone from a page that comes back from the browser's memory (%s)",
+    async (only) => {
+      const yes = async () => ({ ok: true as const, data: { codes } });
+      render(<TwoStepSetup only={only} onStart={starting()} onConfirm={yes} onMakeCodes={yes} />);
+      const user = userEvent.setup();
+      if (only) await user.click(button(labels.makeCodes));
+      else await toCodes(user);
+      expect(await screen.findByText(codes[0] as string)).toBeInTheDocument();
+      const event = Object.assign(new Event("pageshow"), { persisted: true });
+      act(() => void window.dispatchEvent(event));
+      expect(screen.queryByText(codes[0] as string)).toBeNull();
+      // The next thing to do is to make new ones, while the account is still open.
+      if (only) expect(button(labels.makeCodes)).toBeInTheDocument();
+      else expect(heading()).toHaveTextContent(labels.leftTitle);
+    },
+  );
+
+  it("are never said to be in use when none came", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<TwoStepSetup only="codes" onMakeCodes={async () => ({ ok: true })} onDone={vi.fn()} />);
+    await userEvent.setup().click(button(labels.makeCodes));
+    expect(await screen.findByText(labels.offline)).toBeInTheDocument();
+    expect(heading()).toHaveTextContent(labels.newTitle);
+    expect(log).toHaveBeenCalled();
+  });
+
   it("that are new warn that the old ones stop working, and are made by a press", async () => {
     const onMakeCodes = vi.fn(async () => ({ ok: true as const, data: { codes } }));
     render(<TwoStepSetup only="codes" onMakeCodes={onMakeCodes} />);
@@ -267,14 +297,144 @@ describe("the recovery codes", () => {
   });
 });
 
+/** From the moment a code or a passkey is with the server, the second step may be on. */
+describe("while the server switches it on", () => {
+  const later = () => {
+    let yes: (answer: Awaited<ReturnType<TwoStepConfirm>>) => void = () => {};
+    const ask = vi.fn(
+      (..._: unknown[]) =>
+        new Promise<Awaited<ReturnType<TwoStepConfirm>>>((done) => {
+          yes = done;
+        }),
+    );
+    return { ask, answer: (one: Parameters<typeof yes>[0]) => act(async () => yes(one)) };
+  };
+
+  it("there is no way back, and the codes are shown whatever was pressed", async () => {
+    const { ask, answer } = later();
+    render(<TwoStepSetup onStart={starting()} onConfirm={ask} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.next));
+    await waitFor(() => expect(heading()).toHaveTextContent(labels.appTitle));
+    await enter(user, "123456");
+    expect(button(labels.other)).toHaveAttribute("aria-disabled", "true");
+    await user.click(button(labels.other));
+    expect(heading()).toHaveTextContent(labels.appTitle);
+    await answer({ ok: true, data: { codes } });
+    expect(heading()).toHaveTextContent(labels.codesTitle);
+    expect(screen.getByText(codes[0] as string)).toBeInTheDocument();
+  });
+
+  it.each([
+    ["a link waits for the answer, and is asked about the codes", undefined],
+    ["new codes hold it just the same", "codes" as const],
+  ])("%s", async (_, only) => {
+    const { ask, answer } = later();
+    render(
+      <>
+        <a href="/elsewhere">Elsewhere</a>
+        <TwoStepSetup only={only} onStart={starting()} onConfirm={ask} onMakeCodes={ask as never} />
+      </>,
+    );
+    const user = userEvent.setup();
+    if (only) await user.click(button(labels.makeCodes));
+    else {
+      await user.click(button(labels.next));
+      await waitFor(() => expect(heading()).toHaveTextContent(labels.appTitle));
+      await enter(user, "123456");
+    }
+    await user.click(screen.getByRole("link", { name: "Elsewhere" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    await answer({ ok: true, data: { codes } });
+    const dialog = await screen.findByRole("alertdialog", { name: labels.leave.title });
+    await user.click(within(dialog).getByRole("button", { name: labels.leave.cancel }));
+    await waitFor(() => expect(heading()).toHaveTextContent(labels.codesTitle));
+    expect(screen.getByText(codes[0] as string)).toBeInTheDocument();
+  });
+
+  /** A browser whose window for passkeys answers when it is told to. */
+  const passkeys = () => {
+    let give: () => void = () => {};
+    const forget = vi.fn(async () => {});
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      credentials: {
+        create: () =>
+          new Promise((done) => {
+            give = () => done({ id: "key", toJSON: () => ({ id: "key" }) });
+          }),
+      },
+    });
+    vi.stubGlobal("PublicKeyCredential", { signalUnknownCredential: forget });
+    const getCreateOptions = async () => ({
+      challenge: "AQI",
+      rp: { name: "Tolmere" },
+      user: { id: "Aw", name: "ada", displayName: "Ada" },
+      pubKeyCredParams: [],
+    });
+    return { getCreateOptions, forget, give: () => act(async () => give()) };
+  };
+  const toPasskey = async (user: User) => {
+    await user.click(pick(labels.kinds.passkey.name));
+    await user.click(button(labels.next));
+    await user.click(button(labels.make));
+  };
+
+  it("a passkey shows its codes, and one that nobody waits for is never handed over", async () => {
+    const { getCreateOptions, forget, give } = passkeys();
+    const { ask, answer } = later();
+    render(<TwoStepSetup passkey={{ getCreateOptions, onCredential: ask as never }} />);
+    const user = userEvent.setup();
+    await toPasskey(user);
+    // The browser's own window is still open: nothing has happened yet.
+    await user.click(button(labels.other));
+    expect(heading()).toHaveTextContent(text.title);
+    await give();
+    expect(ask).not.toHaveBeenCalled();
+    expect(forget).toHaveBeenCalledWith(expect.objectContaining({ credentialId: "key" }));
+    await toPasskey(user);
+    await give();
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(button(labels.other)).toHaveAttribute("aria-disabled", "true");
+    await answer({ ok: true, data: { codes } });
+    expect(heading()).toHaveTextContent(labels.codesTitle);
+  });
+
+  it("a passkey that came too often waits, and an old failure doesn't greet the next try", async () => {
+    const { getCreateOptions, give } = passkeys();
+    const onCredential = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false })
+      .mockResolvedValue({ ok: false, retryAfter: 90 });
+    render(<TwoStepSetup passkey={{ getCreateOptions, onCredential }} />);
+    const user = userEvent.setup();
+    await toPasskey(user);
+    await give();
+    const refused = labels.passkeyFailures.refused;
+    expect(await screen.findByText(refused)).toBeInTheDocument();
+    await user.click(button(labels.other));
+    await user.click(button(labels.next));
+    expect(screen.queryByText(refused)).toBeNull();
+    await user.click(button(labels.make));
+    await give();
+    expect(await screen.findByText(/one try too many\. It goes on at/)).toBeInTheDocument();
+    expect(button(labels.make)).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
 describe("for an account that has to have it", () => {
   it("says how many days are left, and has no way around it on the last", () => {
     render(<TwoStepSetup daysLeft={1} />);
     expect(screen.getByText(labels.required(1))).toBeInTheDocument();
     expect(screen.getByRole("link", { name: labels.cancel })).toHaveAttribute("href", "/settings");
     cleanup();
-    render(<TwoStepSetup daysLeft={0} />);
-    expect(screen.queryByRole("link", { name: labels.cancel })).toBeNull();
+    // A server that counts on is past the day.
+    for (const daysLeft of [0, -3]) {
+      render(<TwoStepSetup daysLeft={daysLeft} />);
+      expect(screen.getByText(labels.required(0))).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: labels.cancel })).toBeNull();
+      cleanup();
+    }
   });
 });
 

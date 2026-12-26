@@ -35,14 +35,16 @@ import {
   type UsePasskeyOptions,
   useFormSubmit,
   useGoneOn,
+  useLeaveGuard,
   usePasskey,
   useReturnPath,
+  useReturns,
   useStableCallback,
   useStepFocus,
   useWaitUntil,
 } from "glowyx-ui";
 import { KeyRoundIcon, type LucideIcon, MessageSquareIcon, SmartphoneIcon } from "lucide-react";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { RecoveryCodes } from "./two-step-setup-codes";
 import { labels as ourLabels } from "./two-step-setup-data";
 import {
@@ -132,6 +134,9 @@ export interface TwoStepSetupFormProps {
   titleId: string;
 }
 
+/** So long after the first press on a link, in ms, another one leaves without the answer. */
+const PATIENCE = 3000;
+
 /** One try too many always has a time to wait, also when the server names none. */
 const withWait = <Answer extends { ok: true } | Refusal>(answer: Answer): Answer =>
   answer.ok ? answer : { ...answer, retryAfter: secondsToWait(answer.retryAfter) };
@@ -197,7 +202,22 @@ export function TwoStepSetupForm({
   const [round, setRound] = useState(0);
   /** Whether somebody with a small screen wants the picture all the same. */
   const [scans, setScans] = useState(false);
+  /** Whether somebody has left without the codes, and come back. */
+  const [hasLeft, setHasLeft] = useState(false);
   const heading = useStepFocus<HTMLHeadingElement>(phone === null ? step : `${step} code`);
+
+  // Back with the back button, the browser shows this page as it was left, with the codes in it. The next
+  // person at this device would read them, and whoever left was told that they are gone.
+  const visit = useReturns();
+  const [lastVisit, setLastVisit] = useState(visit);
+  if (lastVisit !== visit) {
+    setLastVisit(visit);
+    if (step === "save") {
+      setCodes([]);
+      setHasLeft(true);
+      setStep(only ? "choose" : "done");
+    }
+  }
 
   const isSample = only ? !onMakeCodes : kind === "passkey" ? !passkey : !(onStart && onConfirm);
 
@@ -232,13 +252,18 @@ export function TwoStepSetupForm({
     },
   );
 
+  /** Whether a code is with the server right now. */
+  const isChecking = useRef(false);
   const confirm = useFormSubmit<string, { codes?: readonly string[] | undefined }>(
     async (code, options): Promise<FormResult<{ codes?: readonly string[] | undefined }>> => {
       if (kind === "passkey") return { ok: false };
+      isChecking.current = true;
       const answer = await (onConfirm ?? pretendToConfirm)(
         { kind, code, ...(phone !== null && { phone }) },
         options,
-      );
+      ).finally(() => {
+        isChecking.current = false;
+      });
       if (answer.ok) return answer;
       const { message } = answer;
       const retryAfter = secondsToWait(answer.retryAfter);
@@ -250,39 +275,83 @@ export function TwoStepSetupForm({
   );
 
   const make = useFormSubmit<null, { codes?: readonly string[] | undefined }>(
-    async (_, options) => withWait(await (onMakeCodes ?? (() => pretendToMake()))(options)),
+    async (_, options) => {
+      const answer = withWait(await (onMakeCodes ?? (() => pretendToMake()))(options));
+      // The old ones may be dead by now, so nobody is told that all is well.
+      if (answer.ok && !answer.data?.codes?.length) {
+        throw new Error("onMakeCodes answered without any codes.");
+      }
+      return answer;
+    },
     { onDone: isOn, offlineMessage: labels.offline },
   );
 
   const isWanted = useRef(false);
+  /** Whether the last try with a passkey belongs to what is on the page. */
+  const [hasTried, setHasTried] = useState(false);
+  const [isHandedOver, setIsHandedOver] = useState(false);
+  const [keyRetryAt, setKeyRetryAt] = useState<number | null>(null);
   const keys = usePasskey({
     getCreateOptions: passkey?.getCreateOptions,
-    onCredential: async (credential, action) => {
-      const answer = await passkey?.onCredential(credential, action);
-      // Whoever has gone back meanwhile stays there. The passkey is made all the same.
-      if (answer?.ok && isWanted.current) isOn(answer.data);
-      return answer as FormResult | undefined;
+    onCredential: async (credential, action): Promise<FormResult> => {
+      // Whoever has gone back meanwhile wants none. The server never hears of it, so nothing is switched
+      // on, and the browser is told to offer it to nobody.
+      if (!passkey || !isWanted.current) {
+        void keys.forget(credential.id);
+        return { ok: false, canceled: true };
+      }
+      setIsHandedOver(true);
+      try {
+        const answer = await passkey.onCredential(credential, action);
+        if (answer.ok) {
+          isOn(answer.data);
+          return { ok: true };
+        }
+        const retryAfter = secondsToWait(answer.retryAfter);
+        if (retryAfter) setKeyRetryAt(Date.now() + retryAfter * 1000);
+        return { ok: false, message: answer.message, canceled: Boolean(retryAfter) };
+      } finally {
+        setIsHandedOver(false);
+      }
     },
     labels: labels.passkeyFailures,
   });
 
   const makeKey = useStableCallback(() => {
     isWanted.current = true;
+    setHasTried(true);
+    setKeyRetryAt(null);
     if (passkey) keys.create();
     else make.submit(null);
   });
 
   const asked = only ? make : start.pending || start.message || start.retryAt ? start : confirm;
-  const { waiting, time } = useWaitUntil(asked.retryAt, locale);
-  const pending = start.pending || confirm.pending || make.pending;
-  useGoneOn(pending, () => {
-    start.reset();
-    confirm.reset();
-    make.reset();
+  const isKey = step === "prove" && kind === "passkey";
+  const retryAt = isKey ? keyRetryAt : asked.retryAt;
+  const { waiting, time } = useWaitUntil(retryAt, locale);
+  useGoneOn(start.pending, start.reset);
+
+  // From here on the second step may be on, and the answer is the only one with the recovery codes. So
+  // nothing drops it: there is no way back, and a link that is pressed waits for it.
+  const isSwitching = confirm.pending || make.pending || isHandedOver;
+  const heldSince = useRef(0);
+  const { proceed } = useLeaveGuard(isSwitching, {
+    onAttempt: () => {
+      const now = performance.now();
+      // A server that says nothing keeps nobody here for good.
+      if (heldSince.current && now - heldSince.current > PATIENCE) proceed();
+      else heldSince.current ||= now;
+    },
   });
+  useEffect(() => {
+    if (!isSwitching) heldSince.current = 0;
+  }, [isSwitching]);
 
   const back = () => {
+    if (isSwitching) return;
     isWanted.current = false;
+    setHasTried(false);
+    setKeyRetryAt(null);
     start.reset();
     confirm.reset();
     setUri(null);
@@ -293,17 +362,13 @@ export function TwoStepSetupForm({
   };
 
   const problem = [
-    step === "prove" && kind === "passkey" ? keys.failure?.message : asked.message,
+    isKey ? hasTried && keys.failure?.message : asked.message,
     waiting && labels.wait(time),
   ]
     .filter(Boolean)
     .join(" ");
   const said =
-    step === "done" && isSample
-      ? sampleNote
-      : asked.retryAt !== null && !waiting
-        ? labels.goOn
-        : "";
+    step === "done" && isSample ? sampleNote : retryAt !== null && !waiting ? labels.goOn : "";
   /** The button that stands out, and what there is to say about it, below it. */
   const button = (text: string, loading: boolean, onClick?: () => void) => (
     <div className="flex flex-col gap-3">
@@ -336,13 +401,21 @@ export function TwoStepSetupForm({
       text:
         phone === null
           ? { title: labels.textTitle, description: labels.text }
-          : { title: labels.sentTitle, description: labels.sent(phone) },
+          : {
+              title: labels.sentTitle,
+              // The plus stands before the digits in every language.
+              description: labels.sent(<bdi dir="ltr">{phone}</bdi>),
+            },
     }[kind],
     save: { title: labels.codesTitle, description: only ? labels.newCodes : labels.codes },
-    done: only
-      ? { title: labels.newDoneTitle, description: labels.newDone }
-      : { title: labels.doneTitle, description: labels.done },
+    done: hasLeft
+      ? { title: labels.leftTitle, description: labels.left }
+      : only
+        ? { title: labels.newDoneTitle, description: labels.newDone }
+        : { title: labels.doneTitle, description: labels.done },
   }[step];
+  // A server that goes on counting is past the day.
+  const days = daysLeft === undefined ? undefined : Math.max(0, daysLeft);
 
   const proof = (
     <Form
@@ -450,9 +523,9 @@ export function TwoStepSetupForm({
         </AuthTitle>
         {head.description && <AuthDescription>{head.description}</AuthDescription>}
       </AuthHeader>
-      {step === "choose" && !only && daysLeft !== undefined && (
-        <Callout tone={daysLeft > 3 ? "info" : "warning"} toneLabel={null} size="sm">
-          {labels.required(daysLeft)}
+      {step === "choose" && !only && days !== undefined && (
+        <Callout tone={days > 3 ? "info" : "warning"} toneLabel={null} size="sm">
+          {labels.required(days)}
         </Callout>
       )}
       <div className="flex flex-col gap-4 noscript:hidden">
@@ -553,7 +626,8 @@ export function TwoStepSetupForm({
                   const message = answer.message ?? (retryAfter && labels.resend.tooMany);
                   return { ok: false, message: message || undefined, retryAfter };
                 }
-                if (!signal.aborted) {
+                // One that is being looked at may be right, and its answer has the recovery codes.
+                if (!signal.aborted && !isChecking.current) {
                   confirm.reset();
                   setCode("");
                   setRound((last) => last + 1);
@@ -565,7 +639,13 @@ export function TwoStepSetupForm({
           </>
         )}
         {step === "prove" && (
-          <Button variant="link" onClick={back} className={quiet}>
+          <Button
+            variant="link"
+            disabled={isSwitching}
+            focusableWhenDisabled
+            onClick={back}
+            className={quiet}
+          >
             {labels.other}
           </Button>
         )}
@@ -580,7 +660,7 @@ export function TwoStepSetupForm({
           />
         )}
         {step === "done" && button(labels.next, false, () => !isSample && goOn())}
-        {step === "choose" && cancelHref !== null && daysLeft !== 0 && (
+        {step === "choose" && cancelHref !== null && days !== 0 && (
           <a href={carry(cancelHref)} className={cn(buttonVariants({ variant: "link" }), quiet)}>
             {labels.cancel}
           </a>

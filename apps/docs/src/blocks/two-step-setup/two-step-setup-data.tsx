@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { TwoStepKind } from "./two-step-setup-form";
 
 export const text = {
@@ -44,11 +45,11 @@ export const labels = {
     },
     passkey: {
       name: "Passkey or security key",
-      hint: "Your face, your finger or a key that you plug in. The safest of the three.",
+      hint: "Your face, your finger or a key that you plug in. Nothing is safer.",
     },
     text: {
       name: "Text message",
-      hint: "The weakest of the three, as others can take over a phone number.",
+      hint: "Better than none, but others can take over a phone number.",
     },
   },
   /** For an account that has to have a second step. `days` is how many are left. */
@@ -104,7 +105,7 @@ export const labels = {
   noPhone: "Enter your mobile number.",
   send: "Send me a code",
   sentTitle: "Enter the code we sent",
-  sent: (phone: string) => `It went to ${phone}.`,
+  sent: (phone: ReactNode): ReactNode => <>It went to {phone}.</>,
   /** The form with the digits, for all that need them. */
   form: "Code",
   code: "Code",
@@ -151,6 +152,9 @@ export const labels = {
   file: "Each works once, in place of the second step. Older codes no longer work.",
   doneTitle: "The second step is on",
   done: "From now on we ask for it after your password.",
+  /** For somebody who left without the codes and comes back. */
+  leftTitle: "You have no recovery codes",
+  left: "The second step is on, and you left before they were saved. Make new ones in your settings while you can still get in.",
   /** For `only="codes"`: new codes for a second step that is on already. */
   newTitle: "New recovery codes",
   new: "As soon as you have new ones, the old ones stop working.",

@@ -30,7 +30,10 @@ export default {
       text: "The key is in the address that `onStart` answers with. The picture is drawn in the page, so the key goes to no other service; keep it out of your logs too. On a small screen the way into an app on the same device stands first, and the picture is one press away.",
     },
     {
-      text: "Make some ten recovery codes from random bytes, keep only their hashes, and send them once. They leave the page as soon as somebody has said that they are saved. Without `codes` in the answer, as for an account that has some, that step is left out.",
+      text: "Make some ten recovery codes from random bytes, keep only their hashes, and send them once. They leave the page as soon as somebody has said that they are saved, and are gone too for whoever left without them and comes back with the back button. Without `codes` in the answer, as for an account that has some, that step is left out.",
+    },
+    {
+      text: "While your server looks at the code or the passkey there is no way back, and a link that is pressed waits: the answer is the only one that has the codes. An answer can still get lost on its way. So if the same account confirms again before it has used a code, answer with new codes, and not that it is on already.",
     },
     {
       text: "A passkey needs what `usePasskey` needs; your server's answer to `onCredential` carries the codes. `kinds` are those that your server can do, the one that you advise first:",
