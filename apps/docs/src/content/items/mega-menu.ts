@@ -139,12 +139,12 @@ export default {
   ],
   imports: [
     "MegaMenuColumn",
-    "MegaMenuFeature",
-    "MegaMenuFooter",
-    "MegaMenuHeading",
     "MegaMenuLink",
     "MegaMenuPanel",
-    "MegaMenuTabs",
+    "NavigationMenu",
+    "NavigationMenuItem",
+    "NavigationMenuList",
+    "NavigationMenuTrigger",
   ],
   usage:
     'export function MainMenu() {\n  return (\n    <NavigationMenu label="Main">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Borrow</NavigationMenuTrigger>\n          <MegaMenuPanel columns={2}>\n            <MegaMenuColumn heading="Read">\n              <MegaMenuLink href="/read/novels" title="Novels" />\n              <MegaMenuLink href="/read/large-print" title="Large print" />\n            </MegaMenuColumn>\n            <MegaMenuColumn heading="Watch and listen">\n              <MegaMenuLink href="/watch/films" title="Films" />\n              <MegaMenuLink href="/watch/audiobooks" title="Audiobooks" />\n            </MegaMenuColumn>\n          </MegaMenuPanel>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}',

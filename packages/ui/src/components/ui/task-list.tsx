@@ -190,9 +190,9 @@ function Rows({ labelledBy, children }: { labelledBy?: string | undefined; child
       // Without marks Safari no longer calls it a list.
       role="list"
       className={cn(
-        "m-0 list-none divide-y divide-border border-border p-0",
+        "m-0 list-none border-border p-0",
         variant === "cards"
-          ? "overflow-clip rounded-(--glowyx-radius-card,var(--radius-xl)) border bg-card text-card-foreground"
+          ? "overflow-clip rounded-(--glowyx-radius-card,calc(var(--radius)*1.25)) border bg-card text-card-foreground"
           : "border-y",
       )}
     >
@@ -289,7 +289,7 @@ export const TaskListItem = forwardRef<HTMLElement, TaskListItemProps>(function 
       data-slot="task-list-item"
       data-status={status}
       className={cn(
-        "box-border flex min-h-12 min-w-0 flex-col items-start justify-between gap-x-6 gap-y-2 @min-[28rem]/task-list:flex-row",
+        "box-border flex min-h-12 min-w-0 border-border not-first:border-t flex-col items-start justify-between gap-x-6 gap-y-2 @min-[28rem]/task-list:flex-row",
         size === "sm" ? "py-3" : "py-4",
         variant === "cards" && (size === "sm" ? "px-4" : "px-5"),
         numbered && "[counter-increment:glowyx-task-list]",
@@ -304,7 +304,7 @@ export const TaskListItem = forwardRef<HTMLElement, TaskListItemProps>(function 
             : "before:bg-[linear-gradient(to_right,transparent,var(--muted)_20%,var(--muted)_80%,transparent)]"),
         className,
       )}
-      {...props}
+      {...(props as PartProps<"div">)}
     >
       <div data-slot="task-list-text" className="flex min-w-0 max-w-full gap-x-3">
         {numbered && (
