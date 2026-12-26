@@ -572,14 +572,14 @@ export const ChatNoticeCountdown = forwardRef<HTMLSpanElement, ChatNoticeCountdo
       const others = said.filter((one) => shapeOf(one) !== shapeOf(words));
       if (others.length === said.length) setSaid([...said, words]);
       text = (
-        <span className={cn("inline-grid", isButton && "justify-items-center")}>
-          <span className="min-w-0 [grid-area:1/1]">{words}</span>
+        <span className={cn("glowyx inline-grid", isButton && "justify-items-center")}>
+          <span className="glowyx min-w-0 [grid-area:1/1]">{words}</span>
           {others.map((one) => (
             <span
               key={shapeOf(one)}
               aria-hidden="true"
               data-text={one}
-              className="invisible h-0 min-w-0 [grid-area:1/1] before:content-[attr(data-text)]"
+              className="glowyx invisible h-0 min-w-0 [grid-area:1/1] before:content-[attr(data-text)]"
             />
           ))}
         </span>
