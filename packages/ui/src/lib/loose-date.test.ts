@@ -152,6 +152,11 @@ it("returns nothing for a sentence, a word or half a date", () => {
     "31 february",
     "in 99999 days",
     "in 3 or 4 weeks",
+    // Not 15 weeks, and not 3 days ahead.
+    "in 1.5 weeks",
+    "in 1,5 weeks",
+    "in 1 5 weeks",
+    "in -3 days",
     "tomorrow at 3pm",
   ]) {
     expect(read(text), text).toEqual([]);
@@ -198,6 +203,13 @@ describe("with a time", () => {
       expect(at(text, { locale }), text).toEqual([value]);
     }
   });
+});
+
+it("doesn't look for a date in a whole mail, unless your own function does", () => {
+  // Each place between two words can part a date from its time: thousands of them take seconds.
+  const mail = `tomorrow${" ".repeat(300)}15:00`;
+  expect(read(mail, { withTime: true })).toEqual([]);
+  expect(read(mail, { parse: () => "2026-12-31" })).toEqual(["2026-12-31"]);
 });
 
 it("asks your own function first, and takes only dates from it", () => {

@@ -81,6 +81,8 @@ interface Table {
 }
 
 const MOST = 5;
+/** No date is longer than this in any language. A whole mail that was pasted isn't searched for one. */
+const LONGEST = 200;
 
 /** No capitals, no accents, plain digits. "ı" is what Turkish makes of "I". */
 const fold = (text: string) =>
@@ -268,6 +270,8 @@ function readDay(text: string, options: ParseLooseDateOptions, context: Context)
   const found = isEnglish ? readEnglish(written, context) : [];
   if (found.length > 0) return found;
 
+  // Without its punctuation "1.5 weeks" would be 15 weeks, and "-3 days" be ahead.
+  if (/\d[\s\p{P}]+\d|(?:^|\s)[-−]\d/u.test(fold(text))) return [];
   const { table } = context;
   const typed = squash(written);
   const [number, ...more] = typed.match(/\d+/g) ?? [];
@@ -364,9 +368,10 @@ export function parseLooseDate(text: string, options: ParseLooseDateOptions): Lo
   const { hourCycle = hourCycleOf(locale) } = options;
   const settings = { ...options, bias, hourCycle };
   const context = { today, bias, table: tableOf(locale), weekStartsOn: weekStartOf(locale) };
+  const look = withTime ? readDayAndTime : readDay;
   const found = [
     ...ownReading(typed, settings),
-    ...(withTime ? readDayAndTime : readDay)(typed, settings, context),
+    ...(typed.length > LONGEST ? [] : look(typed, settings, context)),
   ];
   const style: FormatDateOptions = {
     locale,
