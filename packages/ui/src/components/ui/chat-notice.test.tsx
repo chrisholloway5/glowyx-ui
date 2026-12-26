@@ -252,6 +252,28 @@ describe("ChatNoticeCountdown", () => {
     expect(shown()).toBe("You can try again now");
   });
 
+  it("keeps the room of what it has said, so that nothing beside it moves", async () => {
+    render(
+      <ChatNotice kind="limit">
+        <ChatNoticeCountdown until={NOW + 11_000} render={<Button />}>
+          Try again
+        </ChatNoticeCountdown>
+      </ChatNotice>,
+    );
+    const kept = () =>
+      [...document.querySelectorAll("[data-slot$=countdown] [data-text]")].map((el) =>
+        el.getAttribute("data-text"),
+      );
+    expect(kept()).toEqual([]);
+    await pass(1000);
+    expect(kept()).toEqual([]);
+    await pass(1000);
+    expect(kept()).toEqual(["Try again in 11 sec"]);
+    await pass(9000);
+    expect(kept()).toEqual(["Try again in 11 sec", "Try again in 9 sec"]);
+    expect(screen.getByRole("button")).toHaveAccessibleName("Try again");
+  });
+
   it("is right after the clock has jumped, and ends once", async () => {
     const onEnd = vi.fn();
     const until = NOW + 60_000;
@@ -359,7 +381,7 @@ describe("ChatNoticeCountdown", () => {
     );
     expect(html).not.toMatch(/\d sec/);
     expect(html).not.toContain("You can try again now");
-    expect(html).toMatch(/<button[^>]*aria-disabled="true"[^>]*>Try again/);
+    expect(html).toMatch(/<button[^>]*aria-disabled="true"[^>]*>(<span[^>]*>)*Try again/);
   });
 });
 

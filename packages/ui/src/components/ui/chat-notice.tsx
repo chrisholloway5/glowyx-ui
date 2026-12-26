@@ -533,6 +533,9 @@ const MINUTE = 60_000;
 const stepOf = (left: number) =>
   left <= MINUTE ? 1000 : left <= 1440 * MINUTE ? MINUTE : 60 * MINUTE;
 
+/** In figures of one width "in 24 s" takes the same room as "in 17 s", and "in 9 s" less. */
+const shapeOf = (text: string) => text.replace(/\p{Nd}/gu, "0");
+
 /**
  * How long until it can be tried again. In a text it says so, and at the end that it can be done. With
  * `render={<Button />}` it is that button: it waits, and is then ready with its own words.
@@ -561,6 +564,27 @@ export const ChatNoticeCountdown = forwardRef<HTMLSpanElement, ChatNoticeCountdo
       const step = stepOf(remaining);
       text = labels.retryIn((Math.ceil(remaining / step) * step) / 1000);
     } else if (waits && !isButton) text = null;
+
+    // What it has said keeps its room, so that nothing beside it moves away from under a finger.
+    const words = typeof text === "string" ? text : undefined;
+    const [said, setSaid] = useState<readonly string[]>(() => (words ? [words] : []));
+    if (words) {
+      const others = said.filter((one) => shapeOf(one) !== shapeOf(words));
+      if (others.length === said.length) setSaid([...said, words]);
+      text = (
+        <span className={cn("inline-grid", isButton && "justify-items-center")}>
+          <span className="min-w-0 [grid-area:1/1]">{words}</span>
+          {others.map((one) => (
+            <span
+              key={shapeOf(one)}
+              aria-hidden="true"
+              data-text={one}
+              className="invisible h-0 min-w-0 [grid-area:1/1] before:content-[attr(data-text)]"
+            />
+          ))}
+        </span>
+      );
+    }
     return usePart(
       "span",
       "chat-notice-countdown",
