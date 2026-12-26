@@ -17,6 +17,7 @@ import { filterOf, type Tint, tinted } from "./filters.ts";
 import { alongAngle, coloursOf, isColour, type ShapePlace, svgWay } from "./gradients.ts";
 import { listed } from "./lengths.ts";
 import type { Reading } from "./open.ts";
+import type { Ovals } from "./outlines.ts";
 import { get, type Prop, px } from "./page/props.ts";
 import type { RawGradient, Rect } from "./page/read.ts";
 
@@ -264,11 +265,42 @@ export class Look {
   corners([, , width, height]: Rect): [number, number, number, number] {
     return (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map((corner) => {
       // Figma has no corner that is wider than high, so a share is one of the shorter side.
-      const share = /^([\d.]+)%/.exec(this.of(`border-${corner}-radius`))?.[1];
-      return share
-        ? (Number(share) / 100) * Math.min(width, height)
-        : this.px(`border-${corner}-radius`);
+      const [share, down = share] = this.of(`border-${corner}-radius`)
+        .split(" ")
+        .map((one) => (one.endsWith("%") ? Number.parseFloat(one) / 100 : undefined));
+      if (share === undefined || down === undefined) return this.px(`border-${corner}-radius`);
+      // Half a circle: a half of its width, and all of its height.
+      const isRound = share !== down && Math.abs(share * width - down * height) < 0.6;
+      return isRound ? share * width : share * Math.min(width, height);
     }) as [number, number, number, number];
+  }
+
+  /** The corners again, each as wide and as high as it is, where one of them isn't as wide as high. */
+  ovals([, , width, height]: Rect): Ovals | undefined {
+    const all = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
+      (corner) => {
+        const [across = "0px", down = across] = this.of(`border-${corner}-radius`).split(" ");
+        const long = (said: string, side: number) =>
+          (said.endsWith("%") ? (Number.parseFloat(said) / 100) * side : Number.parseFloat(said)) ||
+          0;
+        return [long(across, width), long(down, height)] as const;
+      },
+    ) as unknown as Ovals;
+    if (all.every(([across, down]) => Math.abs(across - down) < 0.6)) return undefined;
+    // Corners that are too large for their box shrink together.
+    const [tl, tr, br, bl] = all;
+    const less = Math.min(
+      1,
+      ...(
+        [
+          [width, tl[0] + tr[0]],
+          [height, tr[1] + br[1]],
+          [width, br[0] + bl[0]],
+          [height, bl[1] + tl[1]],
+        ] as const
+      ).map(([side, sum]) => (sum > 0 ? side / sum : 1)),
+    );
+    return all.map(([across, down]) => [across * less, down * less]) as unknown as Ovals;
   }
 
   #runs(name: Prop) {

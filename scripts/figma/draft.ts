@@ -10,6 +10,7 @@ import { turnedWay } from "./gradients.ts";
 import { type Mask, maskOf, plateOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
 import { PLAIN, type Stack, stackOf, wrapped } from "./order.ts";
+import { linePath, type Ovals, ovalPath } from "./outlines.ts";
 import { get, said } from "./page/props.ts";
 import type {
   RawBox,
@@ -57,6 +58,8 @@ export interface TextDraft extends Common {
   cut?: number;
   align?: "CENTER" | "RIGHT";
   wrap?: "BALANCE" | "PRETTY";
+  /** A line along the edges of the letters. */
+  stroke?: KitStroke;
 }
 
 export interface ArtDraft extends Common {
@@ -266,12 +269,17 @@ export class Drafter {
     const line = look.maybe("line-height");
     const spacing = look.px("letter-spacing");
     const [sizeVariable, weightVariable] = [look.length("font-size"), look.weight()];
+    // Letters may be filled in another colour than the text has.
+    const isOther = this.#fillsApart(look);
     return {
       text,
       family: familyOf(look.of("font-family")),
       weight: Number(look.of("font-weight")) || 400,
       size,
-      fill: look.colour("color") ?? { kind: "solid", color: [0, 0, 0, 0] },
+      fill: look.colour(isOther ? "-webkit-text-fill-color" : "color") ?? {
+        kind: "solid",
+        color: [0, 0, 0, 0],
+      },
       ...(look.of("font-style") !== "normal" && { italic: true as const }),
       ...(Math.abs(spacing) > 0.001 && { spacing }),
       ...(line !== undefined && { line }),
@@ -280,6 +288,53 @@ export class Drafter {
       ...(sizeVariable && { sizeVariable }),
       ...(weightVariable && { weightVariable }),
     };
+  }
+
+  #fillsApart(look: Look): boolean {
+    const own = "-webkit-text-fill-color";
+    return (
+      look.of(own) !== "" &&
+      (look.of(own) !== look.of("color") || look.dark(own) !== look.dark("color"))
+    );
+  }
+
+  /** The words of a `::before` or an `::after` that stand in one line with the words of the element, such as quotation marks. */
+  #spoken(key: string, next: RawText | undefined, isBefore: boolean): RawText | undefined {
+    const about = this.#reading.pseudos[key];
+    const beside = isBefore ? next?.lines[0] : next?.lines.at(-1);
+    const [own] = about?.words?.lines ?? [];
+    if (!next || !beside || !own || !about?.words || about.turned || about.words.lines.length > 1)
+      return undefined;
+    const look = this.look(key);
+    const isPlain =
+      look.of("display") === "inline" &&
+      !/absolute|fixed/.test(look.of("position")) &&
+      look.opacity() === 1 &&
+      Math.abs(look.px("font-size") - this.look(next.key).px("font-size")) < 0.1 &&
+      !this.paints(look, about.box);
+    const space = isBefore ? (next.lead ?? 0) : (next.tail ?? 0);
+    const apart = isBefore
+      ? beside[0] + space - own[0] - own[2]
+      : own[0] - beside[0] - beside[2] + space;
+    const isBeside = Math.abs(apart) < 0.6 && Math.abs(own[1] - beside[1]) < 0.6;
+    if (!isPlain || !isBeside) return undefined;
+    return { is: "text", key, text: about.words.text, lines: [own] };
+  }
+
+  /** An element's words with those that its sheet puts before and after them, or undefined where these stand by themselves. */
+  #said(raw: RawBox): RawText[] | undefined {
+    const words = (raw.kids as (RawText | RawBox)[]).flatMap((kid) => this.#texts(kid));
+    const real = words.filter(({ lines, text }) => lines.length > 0 && text.trim() !== "");
+    const all = [...words];
+    for (const key of this.#pseudos(raw.key)) {
+      const isBefore = key.endsWith("::before");
+      if (!isBefore && !key.endsWith("::after")) return undefined;
+      const spoken = this.#spoken(key, isBefore ? real[0] : real.at(-1), isBefore);
+      if (!spoken) return undefined;
+      if (isBefore) all.unshift(spoken);
+      else all.push(spoken);
+    }
+    return all;
   }
 
   /** Text that is only text: no fill, no line, no picture in it. */
@@ -293,9 +348,9 @@ export class Drafter {
     const apart = (side: "left" | "right") => Number.parseFloat(said(look.light, `margin-${side}`));
     if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
     if (this.paints(look, kid.box)) return false;
-    if (this.#pseudos(kid.key).length > 0 || look.opacity() < 1) return false;
-    if (has(look.filtered(() => {}))) return false;
-    return kid.kids.every((inner) => this.#isPlain(inner));
+    if (look.opacity() < 1 || has(look.filtered(() => {}))) return false;
+    if (!kid.kids.every((inner) => this.#isPlain(inner))) return false;
+    return this.#pseudos(kid.key).length === 0 || this.#said(kid) !== undefined;
   }
 
   /** Where words come in the painting, for which an element that is only text may be positioned. */
@@ -308,9 +363,8 @@ export class Drafter {
   }
 
   #texts(kid: RawText | RawBox): RawText[] {
-    return kid.is === "text"
-      ? [kid]
-      : (kid.kids as (RawText | RawBox)[]).flatMap((k) => this.#texts(k));
+    if (kid.is === "text") return [kid];
+    return this.#said(kid) ?? (kid.kids as (RawText | RawBox)[]).flatMap((k) => this.#texts(k));
   }
 
   /** One text of all that follows on another, in the element `of`. A line of null is the font's own. */
@@ -338,14 +392,16 @@ export class Drafter {
     // A space at either end is no part of the words, and the page keeps room for it.
     const said = texts.filter(({ text, lines }) => lines.length > 0 && text.trim() !== "");
     const rects = said.flatMap(({ lines, lead = 0, tail = 0 }, at) =>
-      lines.map(([x, y, width, height], line): Rect => {
-        const [first, last] = [
-          at + line === 0,
-          at === said.length - 1 && line === lines.length - 1,
-        ];
-        const [before, after] = [first ? lead : 0, last ? tail : 0];
-        return [x + before, y, width - before - after, height];
-      }),
+      lines
+        .map(([x, y, width, height], line): Rect => {
+          const [first, last] = [
+            at + line === 0,
+            at === said.length - 1 && line === lines.length - 1,
+          ];
+          const [before, after] = [first ? lead : 0, last ? tail : 0];
+          return [x + before, y, width - before - after, height];
+        })
+        .filter(([, , , height]) => height > 0.05),
     );
     if (real.length === 0 || rects.length === 0) return undefined;
 
@@ -379,6 +435,15 @@ export class Drafter {
     const align = of.of("text-align");
     const right = align === "right" || align === "end";
     const wrap = wraps[of.of("text-wrap-style")];
+    const [edge, edging] = [
+      of.px("-webkit-text-stroke-width"),
+      of.colour("-webkit-text-stroke-color"),
+    ];
+    const isEdged = edge > 0.01 && edging !== undefined && edging.color[3] > 0;
+    // A line that is painted first shows only where it stands out of the letters.
+    const isUnder = /^(stroke|markers stroke)/.test(of.of("paint-order"));
+    const outside =
+      isUnder && drawn.every(({ fill }) => fill.kind === "solid" && fill.color[3] > 0.99);
     return {
       is: "text",
       // The part it is, and not its words: Figma keeps what was changed on an instance when another
@@ -396,6 +461,13 @@ export class Drafter {
       ...(align === "center" && { align: "CENTER" as const }),
       ...(right && { align: "RIGHT" as const }),
       ...(wrap && { wrap }),
+      ...(isEdged && {
+        stroke: {
+          paint: edging,
+          weight: outside ? edge / 2 : edge,
+          align: outside ? ("OUTSIDE" as const) : ("CENTER" as const),
+        },
+      }),
     };
   }
 
@@ -580,7 +652,10 @@ export class Drafter {
 
   /** Whether an element is nothing but a fill, which then has the shape that it is cut to. */
   #isFill = (raw: RawBox, look: Look) =>
-    raw.kids.length === 0 && raw.tag !== "svg" && !raw.image && !this.#hasEdge(look, raw.box);
+    raw.kids.length + this.#pseudos(raw.key).length === 0 &&
+    raw.tag !== "svg" &&
+    !raw.image &&
+    !this.#hasEdge(look, raw.box);
 
   #mask(look: Look, box: Rect, isFull: boolean): Mask {
     const image = look.of("mask-image");
@@ -723,8 +798,23 @@ export class Drafter {
       );
       if (night !== filter) this.#odd("a filter");
       const image = this.#picture({ source: raw.image, width, height, filter });
-      return [{ ...common, is: "box", look, kids: [], image }];
+      // A small picture that isn't made larger lies in the middle of its room.
+      const [wide = 0, high = 0] = raw.natural ?? [];
+      const isSmall =
+        /none|scale-down/.test(look.of("object-fit")) &&
+        Math.min(wide, high) > 0 &&
+        wide <= width &&
+        high <= height &&
+        !this.paints(look, raw.box);
+      const box: Rect = [
+        raw.box[0] + (width - wide) / 2,
+        raw.box[1] + (height - high) / 2,
+        ...([wide, high] as const),
+      ];
+      return [{ ...common, is: "box", look, kids: [], image, ...(isSmall && { box }) }];
     }
+    const outlined = root ? undefined : this.#outlined(raw, look, common);
+    if (outlined) return outlined;
     const room = this.room(look, raw.box);
     const kids = raw.field ? this.#field(raw, look, room) : this.#kids(raw, look, room);
     if (root) return [{ ...common, is: "box", look, kids }];
@@ -778,19 +868,116 @@ export class Drafter {
     return [{ ...common, is: "box", look, kids }];
   }
 
+  /**
+   * An empty box with a line that no frame of Figma has, as shapes: one with corners that are wider than
+   * high, or a set of fields whose line stops where its legend stands.
+   */
+  #outlined(raw: RawBox, look: Look, common: Common): Draft[] | undefined {
+    const legend =
+      raw.tag === "fieldset" && raw.kids.find((kid) => kid.is === "box" && kid.tag === "legend");
+    const label = legend && legend.is === "box" && legend.box[2] > 0.5 ? legend.box : undefined;
+    const [left, top, width, height] = raw.box;
+    const ovals = look.ovals(raw.box);
+    if ((!ovals && !label) || width < 0.05 || height < 0.05) return undefined;
+    const line = look.border(raw.box, () => {});
+    const weights = look.borders();
+    const isEven = new Set(weights.filter((weight) => weight > 0)).size <= 1;
+    const { rings, soft } = look.shadows();
+    if (!isEven || rings.length + soft.length > 0 || (line && line.paint.kind !== "solid"))
+      return undefined;
+    if (
+      look.of("visibility") === "hidden" ||
+      this.#kids(raw, look, this.room(look, raw.box)).length > 0
+    )
+      return undefined;
+    // The line runs through the middle of its legend.
+    const down = label ? Math.max(0, (label[3] - weights[0]) / 2) : 0;
+    const box: Rect = [0, down, width, height - down];
+    const corners =
+      ovals ?? (look.corners(raw.box).map((corner) => [corner, corner]) as unknown as Ovals);
+    const shape = (data: string, more: Pick<KitVector, "fills" | "stroke">): KitVector => {
+      const subpaths = moved(data, [1, 0, 0, 1, 0, 0]);
+      const bounds = boundsOf(subpaths);
+      return {
+        ...{ kind: "vector", name: more.fills ? "ground" : "line" },
+        ...{ x: bounds.left, y: bounds.top, across: "FIXED", down: "FIXED" },
+        ...{ width: bounds.right - bounds.left, height: bounds.bottom - bounds.top },
+        paths: [
+          {
+            data: pathData(subpaths, -bounds.left, -bounds.top),
+            rule: more.fills ? "NONZERO" : "NONE",
+          },
+        ],
+        ...more,
+      };
+    };
+    const fills = look.fills(raw.box, this.#odd);
+    const weight = Math.max(...weights);
+    const gap = label && ([label[0] - left, label[0] + label[2] - left] as const);
+    const isSeen = line !== undefined && line.paint.kind === "solid" && line.paint.color[3] > 0;
+    const parts = [
+      ...(fills.length > 0 ? [shape(ovalPath(box, corners), { fills })] : []),
+      ...(line && isSeen
+        ? [
+            shape(linePath(box, corners, weights, gap), {
+              stroke: { ...line, weight, align: "CENTER" },
+            }),
+          ]
+        : []),
+    ];
+    if (parts.length === 0) return [];
+    return [{ ...common, box: [left, top, width, height], is: "art", parts, said: ["set", "set"] }];
+  }
+
+  /** The words of a block whose first line stands further in or out than the others, a text for each line. */
+  #hanging(texts: readonly RawText[], look: Look): TextDraft[] {
+    const rows: { middle: number; words: RawText[] }[] = [];
+    for (const { lines, broken, ...text } of texts)
+      for (const [at, line] of lines.entries()) {
+        const middle = line[1] + line[3] / 2;
+        const words: RawText = { ...text, text: broken?.[at] ?? text.text, lines: [line] };
+        const row = rows.find((one) => Math.abs(one.middle - middle) < line[3] * 0.6);
+        if (row) row.words.push(words);
+        else rows.push({ middle, words: [words] });
+      }
+    return rows.flatMap(({ words }) => this.#paragraph(words, look) ?? []);
+  }
+
   #kids(raw: RawBox, look: Look, room: Rect): Draft[] {
     const kids: Draft[] = [];
-    const [marker, before, after] = ["marker", "before", "after"].map((at) => `${raw.key}::${at}`);
-    kids.push(...this.#pseudo(marker as string), ...this.#pseudo(before as string));
-    let run: (RawText | RawBox)[] = [];
-    const whole = raw.kids.every((kid) => this.#isPlain(kid));
+    const [marker, before, after] = ["marker", "before", "after"].map(
+      (at) => `${raw.key}::${at}`,
+    ) as [string, string, string];
     const flows = !/flex|grid/.test(look.of("display"));
+    const plain = raw.kids.every((kid) => this.#isPlain(kid));
+    const words = flows
+      ? raw.kids.flatMap((kid) => (this.#isPlain(kid) ? this.#texts(kid) : [undefined]))
+      : [];
+    const spoken = words.filter((one) => !one || (one.lines.length > 0 && one.text.trim() !== ""));
+    const [opens, closes] = [
+      this.#spoken(before, spoken[0], true),
+      this.#spoken(after, spoken.at(-1), false),
+    ];
+    /** Whether something that isn't one of the words stands in the first line or the last. */
+    const isBroken = [opens ? "" : before, closes ? "" : after].some((key) => {
+      if (!(key in this.#reading.pseudos)) return false;
+      const own = this.look(key);
+      return own.of("display").startsWith("inline") && !/absolute|fixed/.test(own.of("position"));
+    });
+    kids.push(...this.#pseudo(marker), ...(opens ? [] : this.#pseudo(before)));
+    let run: (RawText | RawBox)[] = opens ? [opens] : [];
+    const whole = plain && !(flows && isBroken);
+    const indent = flows ? look.px("text-indent") : 0;
     const flush = () => {
       const texts = run.flatMap((kid) => this.#texts(kid));
       const level = Math.min(...run.map((kid) => this.#levelOf(kid)));
       const isApart = Number.isFinite(level) && level !== PLAIN;
       const stack = isApart && { stack: { level, closed: false } };
       run = [];
+      if (Math.abs(indent) > 0.1) {
+        kids.push(...this.#hanging(texts, look).map((text) => ({ ...text, ...stack })));
+        return;
+      }
       if (whole || texts.every(({ lines }) => lines.length <= 1)) {
         const text = this.#paragraph(texts, look, whole && flows ? room : undefined);
         if (text) kids.push({ ...text, ...stack });
@@ -814,8 +1001,9 @@ export class Drafter {
           kids.push(...this.draft(piece, false, this.#slots.get(raw.key)));
       }
     }
+    if (closes) run.push(closes);
     flush();
-    kids.push(...this.#pseudo(after as string));
+    if (!closes) kids.push(...this.#pseudo(after));
     return kids;
   }
 

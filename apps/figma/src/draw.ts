@@ -331,6 +331,8 @@ export class Pen {
       if (size) node.setRangeBoundVariable(start, end, "fontSize", size);
       start = end;
     }
+    this.#strokes(node, kit.stroke);
+    if (kit.stroke) node.strokeWeight = kit.stroke.weight as number;
     node.textAlignHorizontal = kit.align ?? "LEFT";
     node.textTruncation = kit.cut ? "ENDING" : "DISABLED";
     if (kit.cut) node.maxLines = kit.cut;

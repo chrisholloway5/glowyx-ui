@@ -250,6 +250,7 @@ export interface RectangleNode extends BoxNode {
 /** How far an underline is from its letters, or how thick it is. */
 export type LineLength = { value: number; unit: "PIXELS" | "PERCENT" } | { unit: "AUTO" };
 export interface TextNode extends PaintedNode {
+  strokeWeight: number | symbol;
   get fills(): readonly unknown[] | symbol;
   set fills(paints: readonly Paint[]);
   characters: string;

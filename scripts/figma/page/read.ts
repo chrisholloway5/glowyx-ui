@@ -40,6 +40,8 @@ export interface RawBox {
   };
   /** The address of an image. */
   image?: string;
+  /** How large the image is by itself. */
+  natural?: readonly [number, number];
   /** What of it the browser draws in a way that nothing here says. */
   odd?: string[];
   kids: RawKid[];
@@ -613,7 +615,10 @@ function readBox(element: Element, around: DOMMatrix): RawBox | undefined {
     ...(turned && { turned }),
     ...(field && { field }),
     ...(odd.length > 0 && { odd }),
-    ...(element instanceof HTMLImageElement && { image: element.currentSrc || element.src }),
+    ...(element instanceof HTMLImageElement && {
+      image: element.currentSrc || element.src,
+      natural: [element.naturalWidth, element.naturalHeight] as const,
+    }),
     kids,
   };
 }

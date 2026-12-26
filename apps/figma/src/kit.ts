@@ -185,6 +185,8 @@ export interface KitText extends KitBase {
   lines: number;
   /** The most lines it shows before it ends in "…". */
   cut?: number;
+  /** A line along the edges of the letters. */
+  stroke?: KitStroke;
   /** How words are shared out between the lines of a paragraph. Without it each line takes what it can. */
   wrap?: "BALANCE" | "PRETTY";
   /** The property of the component that has these words: a name in `KitSet.texts`. */

@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
+import type { RawBox } from "./page/read.ts";
+import { type Drawn, layersOf, SmallPage } from "./small-page.ts";
+
+const fill = { "background-color": "rgb(0, 0, 255)" };
+const textsOf = (node: KitNode): string[] =>
+  node.kind === "text"
+    ? [node.runs.map(({ text }) => text).join("")]
+    : node.kind === "frame"
+      ? node.children.flatMap(textsOf)
+      : [];
+const only = (kit: KitFrame) => {
+  expect(kit.children).toHaveLength(1);
+  return kit.children[0];
+};
+
+describe("the marks round a quotation", () => {
+  const quoted = async (look: Drawn["look"] = {}) => {
+    const from = new SmallPage();
+    const quote = from.box([0, 0, 80, 20], { look: fill }, [from.text("Tide", [8, 1, 30])]);
+    const about = {
+      box: [0, 1, 8, 17] as const,
+      words: { text: "“", lines: [[0, 1, 8, 17]] as const },
+    };
+    return layersOf(from, from.before(quote, about, { display: "inline", ...look }));
+  };
+
+  it("are part of its words, so that they stay beside them when a designer writes others", async () => {
+    const { kit } = await quoted();
+    expect(textsOf(kit)).toEqual(["“Tide"]);
+  });
+
+  it("are a text of their own when they are larger", async () => {
+    const { kit } = await quoted({ "font-size": "28px" });
+    expect(textsOf(kit).sort()).toEqual(["Tide", "“"]);
+  });
+});
+
+it("a block whose first line stands further in has a text for each line", async () => {
+  const from = new SmallPage();
+  const words = {
+    ...from.text("One two three", [0, 1, 50]),
+    lines: [
+      [20, 1, 40, 17],
+      [0, 21, 50, 17],
+    ],
+    broken: ["One", "two three"],
+  } as ReturnType<SmallPage["text"]>;
+  const { kit } = await layersOf(
+    from,
+    from.box([0, 0, 60, 40], { look: { ...fill, "text-indent": "20px" } }, [words]),
+  );
+  expect(textsOf(kit)).toEqual(["One", "two three"]);
+  const [first, second] = kit.children;
+  // A frame holds the first line there, since the two don't begin at one place.
+  expect(first).toMatchObject({ kind: "frame", x: 0, children: [{ kind: "text", x: 20 }] });
+  expect(second).toMatchObject({ kind: "text", x: 0 });
+});
+
+describe("letters with a line round them", () => {
+  const letters = async (look: Drawn["look"]) => {
+    const from = new SmallPage();
+    const line = {
+      "-webkit-text-stroke-width": "4px",
+      "-webkit-text-stroke-color": "rgb(255, 0, 0)",
+      "-webkit-text-fill-color": "rgb(255, 255, 255)",
+    };
+    const box = from.box([0, 0, 60, 20], { look: { ...fill, ...line, ...look } }, [
+      from.text("Tide", [0, 1, 30]),
+    ]);
+    return only((await layersOf(from, box)).kit);
+  };
+
+  it("have it over their own colour", async () => {
+    const node = await letters({});
+    expect(node).toMatchObject({ kind: "text", stroke: { weight: 4, align: "CENTER" } });
+    expect(node).toMatchObject({ runs: [{ fill: { color: [1, 1, 1, 1] } }] });
+  });
+
+  it("have half of it, outside them, where the letters are painted over it", async () => {
+    const node = await letters({ "paint-order": "stroke" });
+    expect(node).toMatchObject({ stroke: { weight: 2, align: "OUTSIDE" } });
+  });
+});
+
+describe("words that a sheet writes into a box that is cut", () => {
+  it("are seen where the cut leaves them", async () => {
+    const from = new SmallPage();
+    const inside = from.box([0, 0, 60, 20], { look: { "clip-path": "inset(-4px)" } });
+    const about = {
+      box: [0, 1, 30, 17] as const,
+      words: { text: "Tide", lines: [[0, 1, 30, 17]] as const },
+    };
+    from.before(inside, about, { display: "inline" });
+    const { kit } = await layersOf(from, from.box([0, 0, 60, 20], { look: fill }, [inside]));
+    expect(textsOf(kit)).toEqual(["Tide"]);
+  });
+});
+
+describe("a picture that is smaller than its place", () => {
+  const picture = async (look: Drawn["look"], natural: RawBox["natural"]) => {
+    const from = new SmallPage();
+    const raw = from.box([0, 0, 100, 60], { look }, [], { tag: "img", image: "AAAA", natural });
+    return (await layersOf(from, from.box([0, 0, 100, 60], { look: fill }, [raw]))).kit;
+  };
+
+  it("keeps its size, in the middle", async () => {
+    const kit = await picture({ "object-fit": "none" }, [20, 30]);
+    const flat = (node: KitNode): KitNode[] =>
+      node.kind === "frame" ? [node, ...node.children.flatMap(flat)] : [node];
+    expect(flat(kit).some(({ width, height }) => width === 20 && height === 30)).toBe(true);
+  });
+});

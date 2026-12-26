@@ -538,7 +538,7 @@ export class Placer {
   }
 
   #text(item: TextDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitText {
-    const { runs, align, lines, cut, wrap } = item;
+    const { runs, align, lines, cut, wrap, stroke } = item;
     return {
       kind: "text",
       ...this.#base({ ...item, box: sizing[0] === "HUG" ? item.ink : item.box }, sizing, from),
@@ -546,6 +546,7 @@ export class Placer {
       lines,
       ...(align && { align }),
       ...(cut && { cut }),
+      ...(stroke && { stroke }),
       ...(wrap && sizing[0] !== "HUG" && { wrap }),
     };
   }
@@ -724,7 +725,7 @@ export class Placer {
       else patches.push({ fill: one });
     };
     if (item.image) {
-      const fit = look.of("object-fit") === "contain" ? "FIT" : "FILL";
+      const fit = /contain|scale-down/.test(look.of("object-fit")) ? "FIT" : "FILL";
       paint({ kind: "image", picture: item.image, fit });
     }
     let stroke = look.border(box, this.#odd);
