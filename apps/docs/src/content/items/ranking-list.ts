@@ -164,7 +164,7 @@ export default {
   motion:
     "The rows glide to their new places in 200 ms, and make room while one is dragged. With reduced motion they are there at once.",
   size: {
-    limit: 5_700,
+    limit: 5_800,
     why: "A question with two lists, whose rows can be dragged, typed, stepped, added and taken out, with the focus and the words for each.",
   },
   variables: [

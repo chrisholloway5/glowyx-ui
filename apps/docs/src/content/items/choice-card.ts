@@ -184,6 +184,10 @@ export default {
     "They are the radio buttons, checkboxes and switches of the library. The title alone is the name. The description and the meta follow as the description, so that people who go through the cards with the arrow keys don't hear a paragraph each time before they know where they are. The focus ring goes around the whole card. What is chosen shows by its mark and a thicker border, not by colour alone. Text in a card can be marked and copied without choosing it.",
   motion:
     "Colours change over 150 ms, and at once with reduced motion. No card moves its neighbours.",
+  size: {
+    limit: 3_100,
+    why: "Radio buttons, checkboxes and switches in one frame, in two layouts and four places for the control, whose corner is reckoned from the room inside.",
+  },
   variables: [
     {
       name: "--glowyx-choice-card-radius",

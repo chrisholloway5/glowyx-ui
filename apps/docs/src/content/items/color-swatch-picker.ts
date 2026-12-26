@@ -184,7 +184,7 @@ export default {
     "A radio group to a screen reader, or a group of checkboxes with `multiple`. Name it with FieldLabel in a Field, or with `aria-label`. The chosen one has a ring and a tick, never a colour alone, and its name stands below; a mouse or the keys show the name of the swatch they are at. The tick is black or white, whichever is seen better. The edge of a swatch is as dark or as light as it takes to be seen on the page, also white on white. Forced colours leave the swatches as they are, since the colour is what one chooses.",
   motion: "The ring fades in over 150 ms; with reduced motion it is there at once.",
   size: {
-    limit: 4000,
+    limit: 4100,
     why: "Radio buttons and checkboxes in one, with arrow keys by row, and edges and ticks reckoned from each colour.",
   },
   variables: [

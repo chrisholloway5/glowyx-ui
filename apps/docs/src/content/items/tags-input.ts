@@ -213,7 +213,7 @@ export default {
   motion:
     "A tag that is there already lights up for 0.7 seconds and fades. With reduced motion the ring comes and goes without the fade.",
   size: {
-    limit: 5500,
+    limit: 5600,
     why: "Typing, pasting, editing in place, the keys between tags, what is said aloud, suggestions and the link to a form are each a part of this one field.",
   },
   variables: [

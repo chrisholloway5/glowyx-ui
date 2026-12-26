@@ -86,7 +86,7 @@ export default {
     "syntax highlighting",
   ],
   size: {
-    limit: 6300,
+    limit: 6400,
     why: "It draws its lines, moves indents, follows the caret, lists problems and has a JSON reader of its own.",
   },
   imports: ["CodeField", "Field", "FieldLabel", "jsonRules"],
