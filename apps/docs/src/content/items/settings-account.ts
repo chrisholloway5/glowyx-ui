@@ -26,7 +26,10 @@ export default {
       text: "A new address counts only once somebody has opened the link that was sent there. Until then the old one goes on working, both stand on the page, and the change can be taken back. Write to the old address too, with a way to stop it: a slip or a stranger would lock people out for good.",
     },
     {
-      text: "Ask who is there before an address changes. Let your action answer `{ ok: false, stepUp: true }` and wrap it with `useStepUp`: the question comes up, and the change goes on after it.",
+      text: "`isConfirmed: false` in the account says that nobody has opened the link for the main address yet, as after signing up: the page says so, and sends the mail again.",
+    },
+    {
+      text: "Ask who is there before an address or the number changes: somebody may sit at a computer that was left open. That goes for `changeEmail`, `addEmail`, `removeEmail`, `makeMain` and `savePhone`. Let your action answer `{ ok: false, stepUp: true }` and wrap it with `useStepUp`: the question comes up, and the change goes on after it.",
       code: 'const protect = useStepUp();\n\nconst changeEmail = (address: string) =>\n  protect(() => sendLink(address), { action: "change your email address" });',
     },
     {
