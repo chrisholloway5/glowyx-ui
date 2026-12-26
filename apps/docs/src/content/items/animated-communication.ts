@@ -70,7 +70,7 @@ export default {
   motion:
     "The bell swings from its top with the clapper behind it, the envelope's flap lifts, the bubble grows out of its tail and the receiver shakes. It takes 0.45 to 0.9 seconds and happens once, by the browser's own animations. With reduced motion the icon stands still.",
   size: {
-    limit: 1_900,
+    limit: 1_700,
     why: "It is ten drawings with their movements. An app carries only those it imports.",
   },
 } as const satisfies Item;

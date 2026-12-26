@@ -63,7 +63,7 @@ export default {
   motion:
     "Only what would move on the real thing moves: the bin's lid, the pencil, the knobs, and the gear by one tooth. It takes 0.4 to 0.8 seconds, by the browser's own animations, and ends at the drawing it began with. With reduced motion the icon stands still.",
   size: {
-    limit: 2_100,
+    limit: 1_800,
     why: "It is twelve drawings with their movements. An app carries only those it imports.",
   },
 } as const satisfies Item;

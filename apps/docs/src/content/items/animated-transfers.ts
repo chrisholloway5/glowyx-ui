@@ -75,9 +75,5 @@ export default {
   accessibility:
     'Hidden from screen readers, so the button needs a word or a name of its own. An icon that turns tells nobody that something is loading: say it in a line with `role="status"`. Send, Share, Import, Export, Undo and Redo turn round in right-to-left text.',
   motion:
-    "Trays, frames and clouds hold still, and the arrow moves the way it points. It takes 0.55 to 0.9 seconds, by the browser's own animations. Refresh makes a full turn and Sync half of one, after which it looks the same. With reduced motion the icon stands still.",
-  size: {
-    limit: 1_900,
-    why: "It is twelve drawings with their movements. An app carries only those it imports.",
-  },
+    "Trays, frames and clouds stay in place, and the arrow moves the way it points. It takes 0.55 to 0.9 seconds, by the browser's own animations. Refresh makes a full turn and Sync half of one, after which it looks the same. With reduced motion the icon stands still.",
 } as const satisfies Item;
