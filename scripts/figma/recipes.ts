@@ -75,6 +75,10 @@ const MOST_OPENED = 24;
 
 /** Parts that only show when something is opened, beside the component itself. */
 const parts: Readonly<Record<string, { id: string; name: string; show: string; slot: string }>> = {
+  "add-to-calendar": {
+    ...{ id: "menu", name: "Add to calendar menu", show: "add-to-calendar-menu" },
+    slot: "menu-content",
+  },
   "ask-selection": {
     ...{ id: "bar", name: "Ask selection bar", show: "ask-selection-ask" },
     slot: "ask-selection-bar",
@@ -148,6 +152,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
   "month-picker": {
     ...{ id: "months", name: "Month picker months", show: "month-picker-basic" },
     slot: "popover-content",
+  },
+  "notification-center": {
+    ...{ id: "list", name: "Notification center list", show: "notification-center-basic" },
+    slot: "notification-center-content",
   },
   "navigation-menu": {
     ...{ id: "panel", name: "Navigation menu panel", show: "navigation-menu-basic" },
