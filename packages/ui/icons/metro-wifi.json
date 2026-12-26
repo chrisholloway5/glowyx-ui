@@ -1,0 +1,14 @@
+{
+  "id": "metro-wifi",
+  "title": "Metro with wireless signal",
+  "category": "rail",
+  "tags": [
+    "wireless subway",
+    "connected subway",
+    "smart subway",
+    "subway online",
+    "wireless underground",
+    "connected underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-wifi" }]
+}

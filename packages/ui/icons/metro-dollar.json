@@ -1,0 +1,14 @@
+{
+  "id": "metro-dollar",
+  "title": "Metro with dollar sign",
+  "category": "rail",
+  "tags": [
+    "subway price",
+    "subway cost",
+    "paid subway",
+    "subway payment",
+    "underground price",
+    "underground cost"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-dollar" }]
+}

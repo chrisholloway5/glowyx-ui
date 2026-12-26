@@ -1,0 +1,14 @@
+{
+  "id": "metro-user",
+  "title": "Metro with person",
+  "category": "rail",
+  "tags": [
+    "my subway",
+    "assigned subway",
+    "subway owner",
+    "personal subway",
+    "my underground",
+    "assigned underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-user" }]
+}
