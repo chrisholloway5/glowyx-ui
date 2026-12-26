@@ -59,8 +59,12 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-pad-page": ["1rem", "2rem"],
   "glowyx-pagination-size": ["var(--glowyx-control-md, 2.25rem)"],
   "glowyx-popover-shadow": [shadow("popup")],
+  "glowyx-radius-field": ["var(--radius)"],
   "glowyx-radius-item": ["@item"],
-  "glowyx-radius-popup": ["calc(var(--radius) * 0.75) + var(--glowyx-pad-popup, 0.25rem)"],
+  "glowyx-radius-popup": [
+    "calc(var(--radius) * 0.75) + var(--glowyx-pad-popup, 0.25rem)",
+    "calc(var(--radius) * 1.25)",
+  ],
   "glowyx-scroll-area-bar-size": ["0.5rem"],
   "glowyx-slider-thumb": ["1rem", "1.5rem"],
   "glowyx-slider-track": ["0.25rem", "0.5rem"],

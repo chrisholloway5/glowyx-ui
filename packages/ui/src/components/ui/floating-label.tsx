@@ -36,7 +36,7 @@ export type FloatingLabelProps = FloatingLabelOwnProps &
 
 /** The corners of what lies inside the frame's line. */
 const cornerClasses =
-  "[--floating-corner:calc(var(--glowyx-fields-corner,var(--glowyx-radius-field,var(--radius)*0.875))-1px)]";
+  "[--floating-corner:calc(var(--glowyx-fields-corner,var(--glowyx-radius-field,calc(var(--radius)*0.875)))-1px)]";
 
 // The label is a row of its own above the control, small, and is only moved and enlarged by a transform
 // while the control is empty. So the text has its place from the start, a label of two lines makes the
