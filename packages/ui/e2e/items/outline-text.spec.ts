@@ -76,7 +76,11 @@ async function darkness(page: Page, root: Locator): Promise<number> {
   return dark;
 }
 const ink = (root: Locator) => root.locator("[data-outline-text-layer=ink]");
-const clip = (root: Locator) => ink(root).evaluate((el) => getComputedStyle(el).clipPath);
+/** Rounded, because engines tell the same length with more or fewer digits. */
+const clip = (root: Locator) =>
+  ink(root).evaluate((el) =>
+    getComputedStyle(el).clipPath.replace(/\d+\.\d+/g, (length) => String(+(+length).toFixed(2))),
+  );
 
 test("shows no line where the shapes of a letter cross", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Crossing");
@@ -293,17 +297,16 @@ test("prints the outline without its ink, black on white in dark mode too", asyn
 
 test.describe("in forced colours", () => {
   test.use({ contextOptions: { forcedColors: "active" } });
-  test("the letters are normal ones", async ({ page }) => {
-    const root = await open(page, "View");
-    const found = await root.evaluate((el) => {
-      const style = getComputedStyle(el);
-      return {
-        fill: style.getPropertyValue("-webkit-text-fill-color"),
-        color: style.color,
-        line: style.getPropertyValue("-webkit-text-stroke-width"),
-      };
-    });
-    expect(found).toEqual({ fill: found.color, color: found.color, line: "0px" });
+  // In the dark theme the letters' own colour is nearly that of the page here, which is white.
+  test("the letters are normal ones, in the dark theme too", async ({ page }) => {
+    const root = await open(page, "View", { dark: true });
     await expect(ink(root)).toBeHidden();
+    const found = await darkness(page, root);
+    await root.evaluate((el) => {
+      el.style.setProperty("-webkit-text-fill-color", "CanvasText");
+      el.style.setProperty("-webkit-text-stroke", "0");
+    });
+    expect(found).toBe(await darkness(page, root));
+    expect(found).toBeGreaterThan(1000);
   });
 });

@@ -10,7 +10,7 @@ export default function OutlineTextMenu() {
 
   return (
     <nav aria-label="Studio">
-      <ul className="grid gap-2 font-extrabold text-5xl sm:text-6xl">
+      <ul className="grid gap-2 font-extrabold text-5xl md:text-6xl">
         {pages.map((page) => (
           <li key={page}>
             <a
