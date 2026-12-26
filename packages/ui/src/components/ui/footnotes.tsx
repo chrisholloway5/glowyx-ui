@@ -257,10 +257,10 @@ function Preview({ id, shared, note, link, open, onOpenChange, onClose, onJump }
   const listed = noteId(shared, note.id);
   const [hasList, setHasList] = useState(false);
   // It stays when it closes, so each opening looks anew.
-  // eslint-disable-next-line -- the second render is the one that opens it
   useEffect(() => {
     if (!open) return;
     isLeaving.current = false;
+    // eslint-disable-next-line -- the second render is the one that opens it
     setHasList(document.getElementById(listed) !== null);
     setIsReady(true);
   }, [open, listed]);
