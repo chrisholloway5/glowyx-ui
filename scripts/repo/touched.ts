@@ -27,6 +27,10 @@ const WORDS: readonly string[] = [
   "docs/",
   // How far the next version is, which the roadmap shows.
   "scripts/release/ready.json",
+  // What is planned and what is being made, which only the roadmap names.
+  "scripts/roadmap/icons.json",
+  "scripts/roadmap/making.json",
+  "scripts/roadmap/plan.json",
   "wiki/",
 ];
 

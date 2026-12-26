@@ -50,7 +50,8 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the new version in `packages/ui/package.json` and `package-lock.json`
 - a new section at the top of `packages/ui/CHANGELOG.md`
 - the notes gone from `.changeset/`
-- the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes.
+- the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes. The parts **Step by step** and **Before it can go out** go, because they have done their work.
+- after a version with new pieces, its page in `docs/roadmap/` with what came, and `scripts/roadmap/plan.json` without it. What was planned for this version and isn't there moves on to the next one.
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
@@ -122,7 +123,16 @@ npm view glowyx-ui version   # 0.2.0
 
 ## The roadmap between two releases
 
-New parts gather on the branch `pieces`. There `npm run sync` counts them, and writes how far the next version is into `scripts/release/ready.json`. `main` has none of them, so its [ROADMAP.md](../ROADMAP.md) shows what that file says. To bring it up to date, take the file over in a branch from `main`:
+People write the text of [ROADMAP.md](../ROADMAP.md), and `npm run sync` writes the numbers and the names between its marks, and the pages in [docs/roadmap](roadmap/0.3.0.md). They come from these files:
+
+| File | What it says | Who writes it |
+|---|---|---|
+| `scripts/roadmap/plan.json` | The goals, and every piece to come by version and group, with a few words on each | People. A piece needs no second hand once it is there: sync sees it, and calls it finished |
+| `scripts/roadmap/icons.json` | The icons that are still to be drawn, by category | People. What is drawn falls out by itself |
+| `scripts/roadmap/making.json` | What is on branches and not checked yet, with the day of the count | `node scripts/roadmap/count.ts` |
+| `scripts/release/ready.json` | What is finished for the next version | `npm run sync`, on the branch `pieces` |
+
+New parts gather on `pieces`. There `npm run sync` counts them. `main` has none of them, so its roadmap shows what `ready.json` says. To bring it up to date, take that file over in a branch from `main`:
 
 ```bash
 git fetch
@@ -130,7 +140,16 @@ git checkout origin/pieces -- scripts/release/ready.json
 npm run sync
 ```
 
-The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one.
+To count again what is being made, name the branches it is on. On one that is built, everything waits for a second look:
+
+```bash
+node scripts/roadmap/count.ts --built fonts-500 --built icons-10000 --begun figma-kit
+npm run sync
+```
+
+The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one. The steps under **Step by step** and **Before it can go out** don't stop it, and the page doesn't count them as points.
+
+A work under **Started, not finished** begins with the version it is for, such as "For 0.3.0". The table above them counts its steps. Take a work out when it is released, and put a new one in on the day it is begun.
 
 ## The site is broken
 

@@ -511,7 +511,7 @@
       "sections-contact": {
         "cta-person": "Call to Action: Talk to a Person | A named colleague with a picture, the times they answer and two ways to reach them.",
         "cta-picture": "Call to Action: With a Picture | Words on one side of a panel, your product or place running off its edge on the other.",
-        "contact-router": "Contact: Ask First, Then Show | People say what it is about and get the answer, the form or the number that fits.",
+        "contact-router": "Contact: Ask First and Then Show | People say what it is about and get the answer, the form or the number that fits.",
         "contact-channels": "Contact: Channels | Three or four ways to get in touch as cards: what each is for and how long it takes.",
         "contact-simple": "Contact: Just a Form | A title, one sentence and a short form in a narrow centred column.",
         "contact-offices": "Contact: Several Places | All branches as a list with a map, sorted by name or by nearness.",
@@ -519,7 +519,7 @@
       },
       "sections-writing": {
         "blog-grid": "Blog: Cards | The three or six newest articles as cards with a picture, under a title and a link.",
-        "blog-featured": "Blog: One Large, Some Small | The article that matters most in large, with three or four more as rows beside it.",
+        "blog-featured": "Blog: One Large and Some Small | The article that matters most in large, with three or four more as rows beside it.",
         "blog-index": "Blog: Overview Page | All articles with topics to filter by, a search and pages, starting with a main piece."
       },
       "sections-pages": {
@@ -1174,7 +1174,7 @@
         "logos-stories": "Logos: Marks with a Result | Pick a customer's mark and read, in two lines, what changed for them.",
         "numbers-benchmark": "Numbers: Measured Against Others | Bars for one measurement, yours beside the others, with how it was measured.",
         "numbers-goals": "Numbers: On the Way to a Goal | Goals with what has been reached so far, for campaigns, clubs and yearly reports.",
-        "numbers-chart": "Numbers: One Claim, One Chart | A bold claim with the chart that proves it and the two values that matter.",
+        "numbers-chart": "Numbers: One Claim and One Chart | A bold claim with the chart that proves it and the two values that matter.",
         "press-mentions": "Press: What Others Wrote | Mentions in papers and broadcasts by date, with a contact and pictures for journalists.",
         "testimonials-picker": "Testimonials: Choose a Person | A list of customers at one side; the chosen one's quote stands large at the other.",
         "testimonials-marquee": "Testimonials: Gliding Rows | Short quotes that glide past in two rows, with a button that stops them.",
@@ -1643,7 +1643,7 @@
         "rewards-page": "Points and Rewards | What a customer has collected, what it is worth, and when it runs out.",
         "product-page-story": "Product Page as a Story | One product told in chapters, with the way to buy always at the edge.",
         "product-page-trade": "Product Page for Trade | One article in all sizes and colours, ordered by the dozen, with price steps and stock.",
-        "product-page-stacked": "Product Page, Stacked Pictures | Large pictures under each other while the choice stays in sight beside them.",
+        "product-page-stacked": "Product Page with Stacked Pictures | Large pictures under each other while the choice stays in sight beside them.",
         "product-questions": "Product Questions | Questions of buyers with answers by the shop and by owners, to search and ask.",
         "regular-deliveries": "Regular Deliveries | Coffee every four weeks: skip one, move it, change it or stop it, by oneself.",
         "return-status": "Return Page | Label or code for a return, and how far the money has come.",

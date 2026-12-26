@@ -150,7 +150,8 @@ export const goalsTable = (goals: readonly Goal[], next: string): string =>
 export function readyPart(pieces: readonly Piece[], next: string): string {
   const own = pieces.filter(stands.finished);
   if (own.length === 0) return "";
-  return `**${number(own.length)} pieces wait for ${next}.** [The page on ${next}](${pageOf(next)}) says of each what it is.\n\n${names(own)}`;
+  const count = own.length === 1 ? "1 piece waits" : `${number(own.length)} pieces wait`;
+  return `**${count} for ${next}.** [The page on ${next}](${pageOf(next)}) says of each what it is.\n\n${names(own)}`;
 }
 
 const stages: Readonly<Record<"built" | "begun", string>> = {
@@ -253,7 +254,7 @@ function templateText(
     Object.entries(own.pages)
       .map(([page, does]) => `- **${plain(page)}:** ${plain(does)}`)
       .join("\n"),
-    `It is put together from ${parts.length} sections and components: ${count("there")} are finished${made > 0 ? `, ${made} are being made` : ""}, ${count("")} are still to come.`,
+    `It is put together from ${parts.length} sections and components: ${count("there")} finished${made > 0 ? `, ${made} being made` : ""}, ${count("")} still to come.`,
   ].join("\n\n");
 }
 

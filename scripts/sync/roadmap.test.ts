@@ -217,7 +217,7 @@ describe("the numbers beside the goals", () => {
     expect(readyList(main)).toBe(JSON.stringify(noted));
     const parts = roadmapParts(main);
     expect(textOf(parts.finished ?? {})).toMatch(
-      /^\*\*1 pieces wait for 0\.5\.0\.\*\*[\s\S]+<summary>.+: 1<\/summary>/,
+      /^\*\*1 piece waits for 0\.5\.0\.\*\*[\s\S]+<summary>.+: 1<\/summary>/,
     );
     expect(textOf(parts.next ?? {})).toBe(
       "**Ready so far, and not released yet: 1 more React component and 2 more CSS variables.** Until it is out, `npm install glowyx-ui` gives you 0.4.2.\n\nThey wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).",
@@ -388,7 +388,7 @@ describe("the names of all pieces", () => {
     // Made early, it comes early.
     expect(
       textOf(parts.finished ?? {}),
-    ).toBe(`**1 pieces wait for 0.5.0.** [The page on 0.5.0](docs/roadmap/0.5.0.md) says of each what it is.
+    ).toBe(`**1 piece waits for 0.5.0.** [The page on 0.5.0](docs/roadmap/0.5.0.md) says of each what it is.
 
 <details>
 <summary>Charts: 1</summary>
@@ -448,7 +448,7 @@ For: people who sell things.
 - **Home:** What there is.
 - **Cart:** What one takes.
 
-It is put together from 3 sections and components: 1 are finished, 1 are being made, 1 are still to come.
+It is put together from 3 sections and components: 1 finished, 1 being made, 1 still to come.
 `);
     expect(pages["docs/roadmap/0.6.0.md"]).not.toContain("a hint");
   });
