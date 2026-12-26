@@ -89,6 +89,9 @@ import {
 } from "./product-list-filter";
 import { useBackShuts, useListStart } from "./product-list-view";
 
+/** With large text a button's words take a second line, and aren't cut. */
+const wraps = "h-auto min-h-10 min-w-0 shrink whitespace-normal wrap-anywhere py-1.5";
+
 export interface ProductListBrowseProps {
   /** Cards in columns, or things that stand on boards in their own sizes. */
   look?: "cards" | "boards" | undefined;
@@ -259,7 +262,10 @@ export function ProductListBrowse({
                   rangeLabel={labels.priceBetween}
                 />
               </RangeFilterSlider>
-              <RangeFilterFields />
+              {/* With large text two of them beside each other would have no room for a number. */}
+              <div className="@container">
+                <RangeFilterFields className="@max-[11rem]:grid-cols-1 @max-[11rem]:[&_[data-slot=range-filter-dash]]:hidden" />
+              </div>
             </RangeFilter>
           )}
         </ProductFilterGroup>
@@ -492,8 +498,8 @@ export function ProductListBrowse({
                   </DrawerHeader>
                   <DrawerBody>{groupsFor(draft)}</DrawerBody>
                   <DrawerFooter>
-                    <ProductFilterClear variant="outline" size="md" />
-                    <DrawerClose render={<ProductFilterApply />} />
+                    <ProductFilterClear variant="outline" size="md" className={wraps} />
+                    <DrawerClose render={<ProductFilterApply className={wraps} />} />
                   </DrawerFooter>
                 </ProductFilters>
               </DrawerContent>
@@ -511,8 +517,11 @@ export function ProductListBrowse({
                 setState({ sort: next });
               }}
             >
-              <SelectTrigger aria-label={labels.sort} className="w-auto min-w-0 max-w-full">
-                <SelectValue />
+              <SelectTrigger
+                aria-label={labels.sort}
+                className="h-auto min-h-10 w-auto min-w-0 max-w-full"
+              >
+                <SelectValue className="min-w-0 whitespace-normal text-start wrap-anywhere" />
               </SelectTrigger>
               <SelectContent align="end">
                 {orders.map((value) => (

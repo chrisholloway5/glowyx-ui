@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
 const show = { id: "product-list", show: "block" };
@@ -161,6 +161,31 @@ test("the bar with Filter and the order stays in sight, and two cards fit beside
     return button.contains(document.elementFromPoint(left + width / 2, top + height / 2));
   });
   expect(over).toBe(true);
+});
+
+test("with text twice as large nothing is cut on a phone, and two prices have room", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openPiece(page, show);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const isCut = (part: Locator) => part.evaluate((one) => one.scrollWidth > one.clientWidth + 1);
+  const order = page.getByRole("combobox", { name: "Sort by" });
+  await order.click();
+  await page.getByRole("option", { name: "Highest price first" }).click();
+  await expect(order).toHaveText("Highest price first");
+  expect(await isCut(order.locator("[data-slot=select-value]"))).toBe(false);
+  await page.getByRole("button", { name: "Filter" }).click();
+  const panel = page.getByRole("dialog", { name: "Filter" });
+  await panel.getByRole("checkbox", { name: /^In stock/ }).click();
+  expect(await isCut(panel.getByRole("button", { name: /^Show \d+ products/ }))).toBe(false);
+  // Beside each other they would show the sign of the currency and nothing else.
+  for (const end of ["From", "To"]) {
+    const field = await panel.getByRole("textbox", { name: end }).boundingBox();
+    expect(field?.width).toBeGreaterThan(120);
+  }
 });
 
 test("Show more with a key goes on at the first new product, and Back doesn't undo it", async ({
