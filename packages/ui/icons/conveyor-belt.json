@@ -1,0 +1,15 @@
+{
+  "id": "conveyor-belt",
+  "title": "Conveyor belt",
+  "category": "manufacturing",
+  "tags": ["production", "transport", "packages", "sorting"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 14.25, 19.5, 6, 3] },
+    {
+      "role": "dot",
+      "path": "M4.25 17.25a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM11 17.25a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM17.75 17.25a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    },
+    { "role": "body", "rect": [3.75, 5.25, 6, 6, 1] },
+    { "role": "body", "rect": [14.25, 5.25, 6, 6, 1] }
+  ]
+}

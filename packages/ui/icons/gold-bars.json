@@ -1,0 +1,28 @@
+{
+  "id": "gold-bars",
+  "title": "Gold bars",
+  "category": "manufacturing",
+  "tags": ["bullion", "reserve", "precious metal", "wealth"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[9.75, 3.75, 0.75], [14.25, 3.75, 0.75], [16.25, 10.5, 0.75], [7.75, 10.5, 0.75]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[4.25, 13.5, 0.75], [8.75, 13.5, 0.75], [10.75, 20.25, 0.75], [2.25, 20.25, 0.75]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [15.25, 13.5, 0.75],
+        [19.75, 13.5, 0.75],
+        [21.75, 20.25, 0.75],
+        [13.25, 20.25, 0.75]
+      ],
+      "close": true
+    }
+  ]
+}
