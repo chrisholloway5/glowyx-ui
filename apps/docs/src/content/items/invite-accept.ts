@@ -22,7 +22,7 @@ export default {
     },
     {
       text: "Pass `onJoin`, `onSignUp` and `onAsk` from a file that begins with “use client”, and delete `invite-accept-sample.ts`. An answer with a `state` shows what has become of the invitation meanwhile; what they throw counts as no answer:",
-      code: 'onJoin={async ({ as }, { signal }) => {\n  const reply = await fetch("/api/invitation/join", {\n    method: "POST",\n    headers: { "content-type": "application/json" },\n    body: JSON.stringify({ as }),\n    signal,\n  });\n  if (reply.status === 410) return { ok: false, state: "expired" };\n  if (!reply.ok) throw new Error("Joining failed");\n  return { ok: true, data: { href: "/harbour" } };\n}}',
+      code: 'onJoin={async ({ as }, { signal }) => {\n  const reply = await fetch("/api/invitation/join", {\n    method: "POST",\n    headers: { "content-type": "application/json" },\n    body: JSON.stringify({ as }),\n    signal,\n  });\n  if (reply.status === 410) return { ok: false, state: "expired" };\n  if (reply.status === 429) {\n    return { ok: false, retryAfter: Number(reply.headers.get("retry-after")) };\n  }\n  if (!reply.ok) throw new Error("Joining failed");\n  return { ok: true, data: { href: "/harbour" } };\n}}',
     },
     {
       text: "Your server decides about the address, and never the page: take the one from the invitation when an account is made, never give an account that is there a new password or a new name, and refuse `current` unless the workspace allows it. Make the link's secret long and random, keep its hash, and end it with the first use. A new one that somebody asks for goes to the invited mailbox and not to whoever asks.",
