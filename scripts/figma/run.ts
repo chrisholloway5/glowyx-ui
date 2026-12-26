@@ -33,7 +33,7 @@ const HERE = "scripts/figma";
 /** What comes after a piece was read. A change to one of these reads nothing again. */
 const LATER = [
   ...["check", "check-icons", "compare", "gather", "icons", "picture", "plugin", "run"],
-  ...["small-kit", "small-page", "cover", "zip"],
+  ...["small-kit", "small-page", "cover", "drawn", "zip"],
 ];
 /** What reads a piece, with the pen that tries it out. A change to one of these reads every piece again. */
 const READERS = [
