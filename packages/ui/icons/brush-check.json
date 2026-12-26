@@ -1,0 +1,14 @@
+{
+  "id": "brush-check",
+  "title": "Brush with check",
+  "category": "design",
+  "tags": [
+    "brush done",
+    "approved brush",
+    "confirmed brush",
+    "brush complete",
+    "painting done",
+    "approved painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-check" }]
+}

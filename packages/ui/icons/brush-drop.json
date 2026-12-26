@@ -1,0 +1,14 @@
+{
+  "id": "brush-drop",
+  "title": "Brush with drop",
+  "category": "design",
+  "tags": [
+    "brush water",
+    "wet brush",
+    "brush moisture",
+    "brush liquid",
+    "painting water",
+    "wet painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-drop" }]
+}
