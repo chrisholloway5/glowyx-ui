@@ -94,7 +94,7 @@ export default {
     {
       id: "long-views",
       title: "Long views, and views that load",
-      text: "The page stays where it is scrolled to. When a view is longer than the screen and its Next button stands at its end, scroll to the start of the new one yourself. The height goes smoothly from one view to the other, and what loads later in a view makes the box higher at once: give its placeholder about the size of what comes.",
+      text: "The page stays where it is scrolled to. When a view is longer than the screen and its Next button stands at its end, scroll to the start of the new one yourself. The height goes smoothly from one view to the other, and what loads later in a view makes the box higher at once: give its placeholder about the size of what comes. Put a Suspense inside the panel, not around View Swap, where it would hide the view that people are in, and their focus with it.",
     },
     {
       id: "sides",
