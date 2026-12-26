@@ -228,9 +228,9 @@ function TriggerKeys({ hotkey }: { hotkey: string }) {
 }
 
 const triggerSizes = {
-  sm: "gap-2 rounded-(--glowyx-command-palette-row-radius,--theme(--radius-md)) px-2.5",
-  md: "gap-2 rounded-(--glowyx-command-palette-row-radius,--theme(--radius-md)) px-3",
-  lg: "gap-2.5 rounded-(--glowyx-command-palette-row-radius,--theme(--radius-md)) px-3.5",
+  sm: "gap-2 rounded-(--glowyx-command-palette-trigger-radius,--theme(--radius-md)) px-2.5",
+  md: "gap-2 rounded-(--glowyx-command-palette-trigger-radius,--theme(--radius-md)) px-3",
+  lg: "gap-2.5 rounded-(--glowyx-command-palette-trigger-radius,--theme(--radius-md)) px-3.5",
 };
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 

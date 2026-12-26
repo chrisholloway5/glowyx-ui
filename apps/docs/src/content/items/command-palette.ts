@@ -247,10 +247,10 @@ export default {
       description: "How wide the window gets.",
     },
     {
-      name: "--glowyx-command-palette-row-radius",
+      name: "--glowyx-command-palette-trigger-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
-      description: "The corner of a line.",
+      description: "The corner of the button that looks like a search field.",
     },
   ],
 } as const satisfies Item;
