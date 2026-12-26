@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-cog",
+  "title": "Charging station settings",
+  "category": "roads",
+  "tags": [
+    "ev charger settings",
+    "configure ev charger",
+    "manage ev charger",
+    "ev charger options",
+    "charging point settings",
+    "configure charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-gear" }]
+}

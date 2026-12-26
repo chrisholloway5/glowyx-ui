@@ -1,0 +1,37 @@
+{
+  "id": "charging-station",
+  "title": "Charging station",
+  "category": "transport",
+  "names": ["ev charger", "charging point"],
+  "shapes": [{ "part": "charging-station" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "search",
+    "zap",
+    "clock",
+    "leaf",
+    "lock",
+    "dollar",
+    "cog",
+    "wifi"
+  ],
+  "own": {
+    "plus": { "category": "roads" },
+    "check": { "category": "roads" },
+    "x": { "category": "roads" },
+    "alert": { "category": "roads" },
+    "pin": { "category": "roads" },
+    "search": { "category": "roads" },
+    "zap": { "category": "roads" },
+    "clock": { "category": "roads" },
+    "leaf": { "category": "roads" },
+    "lock": { "category": "roads" },
+    "dollar": { "category": "roads" },
+    "cog": { "category": "roads" },
+    "wifi": { "category": "roads" }
+  }
+}

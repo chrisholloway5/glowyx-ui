@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-x",
+  "title": "Charging station with cross",
+  "category": "roads",
+  "tags": [
+    "delete ev charger",
+    "cancel ev charger",
+    "ev charger failed",
+    "close ev charger",
+    "delete charging point",
+    "cancel charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-cross" }]
+}
