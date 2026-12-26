@@ -7,7 +7,7 @@ import type {
   NotificationCenterTriggerOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote } from "../shared/parts.ts";
+import { classNameRow, renderNote, renderRow } from "../shared/parts.ts";
 import { alignRow, containerRow, sideOffsetRow, sideRow } from "../shared/popups.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -293,7 +293,11 @@ export default {
       },
     },
     { component: "NotificationCenterBody", rows: bodyProps, inherits: renderNote("div") },
-    { component: "NotificationCenterFooter", rows: {}, inherits: renderNote("div") },
+    {
+      component: "NotificationCenterFooter",
+      rows: { render: renderRow, className: classNameRow },
+      inherits: renderNote("div"),
+    },
   ],
   variants: {
     axes: {
