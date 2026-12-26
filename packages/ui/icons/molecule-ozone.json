@@ -1,0 +1,10 @@
+{
+  "id": "molecule-ozone",
+  "title": "Ozone molecule",
+  "category": "science",
+  "tags": ["o3 gas", "molecule", "chemistry", "structure", "atoms"],
+  "shapes": [
+    { "role": "line", "circle": [9, 9.75, 6.75] },
+    { "role": "line", "letters": ["3", 19.5, 14.25] }
+  ]
+}
