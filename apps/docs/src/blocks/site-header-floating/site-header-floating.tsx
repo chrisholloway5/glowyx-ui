@@ -54,7 +54,7 @@ function useIsNarrow(): boolean {
  * people see is the row in it, which grows downwards over the page.
  */
 const barClasses = cn(
-  "group/bar **:scroll-mt-[calc(-1rem-var(--glowyx-inset-top,0px))] h-(--glowyx-navbar-height) w-[calc(100%-2rem)] max-w-[60rem] rounded-none border-0 bg-transparent shadow-none backdrop-blur-none data-narrow:max-w-[40rem] md:min-w-fit [@media(prefers-reduced-transparency:reduce)]:bg-transparent",
+  "group/bar h-(--glowyx-navbar-height) w-[calc(100%-2rem)] max-w-[60rem] rounded-none border-0 bg-transparent shadow-none backdrop-blur-none data-narrow:max-w-[40rem] md:min-w-fit [@media(prefers-reduced-transparency:reduce)]:bg-transparent",
   "transition-[max-width,translate] duration-200 ease-out motion-reduce:transition-none",
 );
 const rowClasses = cn(
