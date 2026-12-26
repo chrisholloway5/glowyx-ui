@@ -274,7 +274,12 @@ function Refs({
       })}
       {rest.length > 0 ? (
         <Badge variant="outline">
-          <span data-slot={`${slot}-ref-count`} aria-hidden="true">{`+${rest.length}`}</span>
+          {/* Or a page from right to left writes "3+". */}
+          <span
+            data-slot={`${slot}-ref-count`}
+            aria-hidden="true"
+            dir="ltr"
+          >{`+${rest.length}`}</span>
           <span data-slot={`${slot}-ref-rest`} className="sr-only">
             {rest.map(({ name, kind = "branch" }) => `${text[kind]} ${name}`).join(", ")}
           </span>

@@ -799,7 +799,8 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
                     all?.[visible.length]?.focus({ preventScroll: true });
                   }}
                 >
-                  +{ids.length - visible.length}
+                  {/* Or a page from right to left writes "3+". */}
+                  <span dir="ltr">+{ids.length - visible.length}</span>
                 </button>
               )}
               {showAdd && !readOnly && (

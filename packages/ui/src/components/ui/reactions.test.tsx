@@ -205,6 +205,8 @@ describe("Reactions", () => {
   it("hides those beyond max behind a button, and moves the focus to the first of them", async () => {
     render(<Row max={1} />);
     expect(names()).toEqual(["Like, 3", "Show 2 more", "Add a reaction"]);
+    // From right to left a page would write "2+".
+    expect(screen.getByText("+2")).toHaveAttribute("dir", "ltr");
     await userEvent.click(screen.getByRole("button", { name: "Show 2 more" }));
     expect(names()).toHaveLength(4);
     expect(reaction("Love")).toHaveFocus();

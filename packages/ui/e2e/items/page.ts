@@ -218,6 +218,22 @@ export const linesOf = (elements: Locator): Promise<number[]> =>
     }),
   );
 
+/** The letters of a text as they are seen from left to right: a page from right to left makes "3+" of "+3". */
+export const seenFromLeft = (element: Locator): Promise<string> =>
+  element.evaluate((el) => {
+    const text = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
+    const letters = [...text.data].map((letter, at) => {
+      const place = document.createRange();
+      place.setStart(text, at);
+      place.setEnd(text, at + 1);
+      return { letter, x: place.getBoundingClientRect().x };
+    });
+    return letters
+      .sort((a, b) => a.x - b.x)
+      .map(({ letter }) => letter)
+      .join("");
+  });
+
 /** Pauses a CSS effect a while after its start, and expects it to hold its frame and go on from there. */
 export async function expectGoesOnFromPause(page: Page, root: Locator): Promise<void> {
   await expect.poll(async () => (await animations(root))[0]?.at ?? 0).toBeGreaterThan(300);

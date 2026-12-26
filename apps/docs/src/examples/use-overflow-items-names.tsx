@@ -18,7 +18,9 @@ export default function UseOverflowItemsNames() {
         {hidden.size > 0 && (
           <li ref={moreRef} className="shrink-0">
             <Badge variant="outline">
-              <span aria-hidden="true">+{hidden.size}</span>
+              <span aria-hidden="true" dir="ltr">
+                +{hidden.size}
+              </span>
               <span className="sr-only">
                 and {[...hidden].map((index) => topics[index]).join(", ")}
               </span>
