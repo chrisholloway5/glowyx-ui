@@ -70,7 +70,6 @@ export function TableBooking({
             <SectionTitle className="text-2xl @2xl/section:text-3xl">{title}</SectionTitle>
           </SectionHeader>
           <TableBookingDesk
-            key={booking?.code ?? "new"}
             {...{ times, findTimes, onBook, onCancel, booking, people, most, largest, ahead }}
             {...{ groupAhead, stay, changeHours, withWaitingList, deposit, hours, at, phone }}
             {...{ currency, locale, headingLevel }}

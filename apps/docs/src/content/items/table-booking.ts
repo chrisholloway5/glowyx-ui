@@ -32,7 +32,7 @@ export default function Page() {
       code: "<TableBooking findTimes={({ people, day }, signal) => askTheBook(people, day, signal)} />",
     },
     {
-      text: '`onBook` sends the request. Until you answer `{ state: "confirmed" }` the guest reads that the table is asked for, and not yet confirmed. `{ state: "gone" }` is for a table that somebody else has by now, and a sentence says why it doesn\'t work. Check on your server that the table is still free.',
+      text: '`onBook` sends the request. Until you answer `{ state: "confirmed" }` the guest reads that the table is asked for, and not yet confirmed. `{ state: "gone" }` is for a table that somebody else has by now, and a sentence says why it doesn\'t work. Check on your server that the table is still free. With `before` it is the change of a booking: keep that table until you confirm the new one, as the page tells the guest.',
       code: "<TableBooking onBook={async (wish, before) => await reserve(wish, before)} onCancel={giveBack} />",
     },
     {

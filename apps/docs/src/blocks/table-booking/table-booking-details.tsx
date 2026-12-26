@@ -46,7 +46,7 @@ export interface TableBookingDetailsProps {
   onGuestChange: (guest: BookingGuest) => void;
   onSend: () => void;
   isSending: boolean;
-  /** Why it didn't work. */
+  /** Why it didn't work, or that it takes long. */
   message: string | undefined;
   /** What the button says. */
   send: string;
@@ -137,7 +137,12 @@ export function TableBookingDetails({
         >
           {send}
         </StatusButton>
-        <InlineMessage tone="error" toneLabel={null} live="polite" className="empty:-mt-3">
+        <InlineMessage
+          tone={isSending ? "warning" : "error"}
+          toneLabel={null}
+          live="polite"
+          className="empty:-mt-3"
+        >
           {message}
         </InlineMessage>
         {isSample && <p className="m-0 text-muted-foreground text-xs/5">{labels.sample}</p>}

@@ -18,6 +18,7 @@ import {
 import { type ReactNode, useState } from "react";
 import type { labels as ourLabels, phone as ourPhone } from "./table-booking-data";
 import { type BookingGuest, RingLine } from "./table-booking-details";
+import { dayOf } from "./table-booking-times";
 
 /** A free table, a table for more people than one can book, or a place on the waiting list. */
 export type BookingKind = "table" | "group" | "waiting";
@@ -46,6 +47,8 @@ export interface Booking extends BookingWish {
 
 export interface TableBookingKeptProps {
   booking: Booking;
+  /** What holds until this change of it is confirmed: "Friday 9 October, 18:00, 6 people". */
+  held: string | null;
   now: number | null;
   /** Up to how many hours before it can be changed and cancelled here. */
   changeHours: number;
@@ -70,6 +73,7 @@ export interface TableBookingKeptProps {
 /** A table that was asked for: what is certain by now, and how to change it or give it back. */
 export function TableBookingKept({
   booking,
+  held,
   now,
   changeHours,
   stay,
@@ -90,16 +94,18 @@ export function TableBookingKept({
   const [isCancelling, setCancelling] = useState(false);
   const { kind, people, day, start, name, wishes, state = "asked", code, payHref } = booking;
   const until = booking.until ?? (start && new Date(epochOf(start) + stay * 60_000).toISOString());
-  const isOver = until !== null && now !== null && epochOf(until) <= now;
+  const isOver =
+    now !== null && (until === null ? day < dayOf(now, timeZone) : epochOf(until) <= now);
   const isLate = start !== null && now !== null && epochOf(start) - now < changeHours * 3_600_000;
   const isGone = state === "cancelled";
 
   let [title, text]: [string, string | null] = [labels.asked, labels.askedText];
   if (isGone) [title, text] = [labels.cancelled, labels.cancelledText];
-  else if (isOver) [title, text] = [labels.over, null];
+  else if (isOver) [title, text] = [state === "confirmed" ? labels.over : labels.overAsked, null];
   else if (state === "confirmed") [title, text] = [labels.confirmed, labels.confirmedText];
   else if (kind === "group") [title, text] = [labels.askedGroup, labels.askedGroupText];
   else if (kind === "waiting") [title, text] = [labels.askedWaiting, labels.askedWaitingText];
+  if (held && state === "asked" && !isOver) text = labels.askedChangeText(held);
 
   const time = start ? sayTime(start) : labels.anyTime.toLowerCase();
   const facts: [string, ReactNode][] = [
@@ -189,7 +195,9 @@ export function TableBookingKept({
                 <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>{labels.sure}</AlertDialogTitle>
-                    <AlertDialogDescription>{labels.sureText}</AlertDialogDescription>
+                    <AlertDialogDescription>
+                      {held ? labels.sureBoth(held) : labels.sureText}
+                    </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogClose render={<Button variant="outline" />}>

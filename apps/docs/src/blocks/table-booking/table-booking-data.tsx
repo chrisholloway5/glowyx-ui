@@ -183,7 +183,8 @@ export const labels = {
   /** The form behind a time. */
   details: "Your details",
   close: "Back to the times",
-  stay: (time: string) => `The table is yours until ${time}.`,
+  /** Before it is sent, so nothing is theirs yet. */
+  stay: (time: string) => `You would have the table until ${time}.`,
   deposit: (sum: string, each: string) => `We ask for a deposit of ${sum}, ${each} for each guest.`,
   name: "Name",
   nameMissing: "Whom is the table for?",
@@ -202,6 +203,8 @@ export const labels = {
   /** Somebody else took it while the guest was typing. */
   quicker: (time: string) =>
     `Somebody was quicker: ${time} is gone. What you typed is still here, so choose another time.`,
+  /** No answer for ten seconds. */
+  slow: "This takes longer than usual. Please don't send it twice: if nothing comes, ring us.",
   /** The request went out and nothing came back: it may have arrived. */
   unknown:
     "No answer came, so we can't tell whether your request arrived. Please ring us before you send it again.",
@@ -210,6 +213,9 @@ export const labels = {
   /** What the guest reads afterwards. */
   asked: "Asked for, not yet confirmed",
   askedText: "We look at the book and ring you. Until then the table isn't yours.",
+  /** After the change of a table that was confirmed. Keep that one until you confirm the change. */
+  askedChangeText: (booking: string) =>
+    `We look at the book and ring you. Until then your booking stays as it was: ${booking}.`,
   askedGroup: "We have your request",
   askedGroupText: "We see how the tables fit together, and ring you.",
   askedWaiting: "You are on the waiting list",
@@ -217,7 +223,10 @@ export const labels = {
   confirmed: "Your table is booked",
   confirmedText: "We look forward to seeing you.",
   over: "This was your table",
-  cancelled: "Your table is given back",
+  /** The same for one that was never confirmed. */
+  overAsked: "This day has passed",
+  /** Of a table, of a request, and of a place on the waiting list. */
+  cancelled: "It is cancelled",
   cancelledText: "Thank you for telling us. Somebody else will be glad of it.",
   when: "When",
   forWhom: "For",
@@ -233,11 +242,15 @@ export const labels = {
   cancel: "Cancel",
   tooLate: (hours: number) =>
     `It is less than ${hours === 1 ? "an hour" : `${hours} hours`} away. To change or cancel, please ring us.`,
-  sure: "Give this table back?",
-  sureText: "Somebody else can have it then.",
+  sure: "Cancel this?",
+  sureText: "Somebody else can have the table then.",
+  /** While a change is asked for and the first booking still holds. */
+  sureBoth: (booking: string) => `Your booking goes with it: ${booking}.`,
   no: "No, keep it",
-  yes: "Yes, give it back",
-  notCancelled: "That didn't work, so the table is still yours. Please try again, or ring us.",
+  yes: "Yes, cancel it",
+  /** Nothing came back, so it may have arrived. */
+  notCancelled:
+    "No answer came, so we can't tell whether it is cancelled. Please try again, or ring us.",
   again: "Book another table",
   hours: "When we cook",
   /** The words of the table with the hours. */

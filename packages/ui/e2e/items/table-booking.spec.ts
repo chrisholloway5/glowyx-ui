@@ -53,7 +53,7 @@ test("three presses reach the details in a sheet, which keeps what was typed", {
   await time(page, "20:45").click();
   const sheet = page.getByRole("dialog", { name: "Your details" });
   await expect(sheet.getByText("Sunday 11 October, 20:45 · 4 people")).toBeVisible();
-  await expect(sheet.getByText("The table is yours until 22:45.")).toBeVisible();
+  await expect(sheet.getByText("You would have the table until 22:45.")).toBeVisible();
   await expect(sheet.getByRole("link", { name: phone })).toBeVisible();
   await sheet.getByLabel("Name").fill("Ines");
   await page.keyboard.press("Escape");
@@ -142,9 +142,9 @@ test("gives a table back, and the title that says so has the focus", { tag }, as
   await expect(page.getByRole("heading", { name: "Your table is booked" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Add to calendar" })).toBeVisible();
   await page.getByRole("button", { name: "Cancel" }).click();
-  await page.getByRole("button", { name: "Yes, give it back" }).click();
+  await page.getByRole("button", { name: "Yes, cancel it" }).click();
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Your table is given back" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "It is cancelled" })).toBeFocused();
 });
 
 test("has the telephone, the hours and the address without scripts", { tag }, async ({

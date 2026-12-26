@@ -115,6 +115,9 @@ export interface TableBookingDeskProps {
   headingLevel?: 1 | 2 | 3 | 4 | undefined;
 }
 
+const signOf = ({ code, state, day, start, people }: Booking) =>
+  [code, state, day, start, people].join(" ");
+
 const question = "m-0 font-medium text-sm outline-none";
 /** The number of people needs no tick: the fill says it, and there is no room for one. */
 const chip = "[--glowyx-choice-chips-shift:0rem]! *:data-[slot=choice-chip-tick]:hidden";
@@ -160,6 +163,17 @@ export function TableBookingDesk({
   const [guest, setGuest] = useState(booking ?? nobody);
   const [kept, setKept] = useState(booking);
   const [before, setBefore] = useState<Booking | null>(null);
+  /** The confirmed booking that holds until the change of it is confirmed. */
+  const [held, setHeld] = useState<Booking | null>(null);
+  // Your page may learn meanwhile what became of it.
+  const sign = booking && signOf(booking);
+  const [given, setGiven] = useState(sign);
+  if (sign !== given) {
+    setGiven(sign);
+    setKept(booking);
+    setBefore(null);
+    if (booking?.code !== kept?.code || (booking?.state ?? "asked") !== "asked") setHeld(null);
+  }
   /** The times that somebody else took while this page was open. */
   const [gone, setGone] = useState<readonly string[]>([]);
   const [message, setMessage] = useState<string>();
@@ -238,6 +252,10 @@ export function TableBookingDesk({
     });
   const sayTime = (moment: string) =>
     formatTimeOfDay(toWallTime(moment, zone).slice(11, 16), { locale });
+  const tell = (one: Booking) =>
+    [sayDay(one.day), one.start && sayTime(one.start), labels.person(one.people)]
+      .filter(Boolean)
+      .join(", ");
   const list = (texts: readonly string[]) =>
     new Intl.ListFormat(locale, { type: "conjunction" }).format(texts);
   const depositOf = (count: number, of: BookingKind) => {
@@ -309,6 +327,7 @@ export function TableBookingDesk({
     };
     setSending(true);
     setMessage(undefined);
+    const slow = setTimeout(() => setMessage(labels.slow), 10_000);
     try {
       const answer = await onBook?.(wish, before);
       if (typeof answer === "string") setMessage(answer);
@@ -318,6 +337,8 @@ export function TableBookingDesk({
         setQuicker(labels.quicker(start ? sayTime(start) : ""));
         found.again();
       } else {
+        const holding = before?.state === "confirmed" ? before : held;
+        setHeld(before && answer?.state !== "confirmed" ? holding : null);
         goTo({
           kept: {
             ...wish,
@@ -331,6 +352,7 @@ export function TableBookingDesk({
     } catch {
       setMessage(labels.unknown);
     }
+    clearTimeout(slow);
     setSending(false);
   };
 
@@ -339,6 +361,7 @@ export function TableBookingDesk({
       <div ref={root}>
         <TableBookingKept
           booking={kept}
+          held={held && tell(held)}
           deposit={depositOf(kept.people, kept.kind)}
           house={house}
           timeZone={zone}
@@ -358,6 +381,7 @@ export function TableBookingDesk({
                     if (problem) return problem;
                     wantsFocus.current = true;
                     setKept({ ...kept, state: "cancelled" });
+                    setHeld(null);
                   } catch {
                     return labels.notCancelled;
                   }
@@ -429,15 +453,7 @@ export function TableBookingDesk({
         {before && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-muted px-3 py-2 text-sm">
             <p data-head tabIndex={-1} className="wrap-anywhere m-0 min-w-0 flex-1 outline-none">
-              {labels.changing(
-                [
-                  sayDay(before.day),
-                  before.start && sayTime(before.start),
-                  labels.person(before.people),
-                ]
-                  .filter(Boolean)
-                  .join(", "),
-              )}
+              {labels.changing(tell(before))}
             </p>
             <Button
               size="sm"
@@ -683,6 +699,11 @@ export function TableBookingDesk({
             {chosen && !isAsking && goOn}
           </div>
         )}
+
+        {/* The sheet may have been closed before the answer came. */}
+        <InlineMessage tone={isSending ? "warning" : "error"} toneLabel={null} live="polite">
+          {isAsking ? undefined : message}
+        </InlineMessage>
 
         {isWide && isAsking && (
           <section

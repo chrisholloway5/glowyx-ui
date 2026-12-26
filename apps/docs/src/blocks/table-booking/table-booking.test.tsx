@@ -123,7 +123,8 @@ it("reaches the details in three presses, and tells the terms before anything is
   press("18:00 until 20:00");
   const details = screen.getByRole("region", { name: labels.details });
   expect(details.textContent).toContain("Friday 9 October, 18:00 · 6 people");
-  expect(details.textContent).toContain("The table is yours until 20:00.");
+  // Nothing sounds as if it were theirs before an answer has come.
+  expect(details.textContent).toContain("You would have the table until 20:00.");
   expect(details.textContent).toContain("a deposit of €60.00, €10.00 for each guest");
   await send();
   expect(onBook).not.toHaveBeenCalled();
@@ -191,6 +192,39 @@ it("doesn't say that it failed when nobody knows, and says what your server says
   expect(screen.getByText("We are closed that evening.")).toBeTruthy();
 });
 
+it("says that an answer takes long, and that nobody should send twice", async () => {
+  wide();
+  const onBook = vi.fn(() => new Promise<undefined>(() => {}));
+  render(<TableBooking onBook={onBook} />);
+  press(/^21:15/);
+  fill();
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  try {
+    await send();
+    expect(onBook).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(labels.slow)).toBeNull();
+    await act(async () => vi.advanceTimersByTime(10_000));
+    expect(screen.getByText(labels.slow)).toBeTruthy();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("tells an answer also when the sheet was closed on the way", async () => {
+  vi.restoreAllMocks();
+  let answer = (_: string) => {};
+  const onBook = () => new Promise<string>((resolve) => (answer = resolve));
+  render(<TableBooking onBook={onBook} />);
+  press(/^21:15/);
+  await screen.findByRole("dialog", { name: labels.details });
+  fill();
+  await send();
+  fireEvent.keyDown(screen.getByLabelText(labels.name), { key: "Escape" });
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  await act(async () => answer("We are closed that evening."));
+  expect(screen.getByText("We are closed that evening.")).toBeTruthy();
+});
+
 it("offers near times and the waiting list on a full day", async () => {
   wide();
   const onBook = vi.fn(async () => undefined);
@@ -253,9 +287,27 @@ it("changes a booking with what it was, and leaves it as it is", async () => {
   expect(typedIn(labels.name)).toBe("Ines");
   await send(labels.sendChange);
   expect(onBook).toHaveBeenCalledWith(expect.objectContaining({ people: 4 }), booking);
-  // The change is asked for, whatever the booking was before.
+  // The change is asked for, whatever the booking was before, and that one holds until it is confirmed.
   expect(screen.getByRole("heading", { name: labels.asked })).toBeTruthy();
   expect(screen.getByText("KX4P")).toBeTruthy();
+  const first = "Friday 9 October, 18:00, 6 people";
+  expect(screen.getByText(labels.askedChangeText(first))).toBeTruthy();
+  expect(screen.queryByText(labels.askedText)).toBeNull();
+  // A change of the change is still one of the first.
+  press(labels.change, "button");
+  press(/^18:00/);
+  await send(labels.sendChange);
+  expect(screen.getByText(labels.askedChangeText(first))).toBeTruthy();
+});
+
+it("shows what becomes of a booking while its page is open", () => {
+  const asked: Booking = { ...booking, state: "asked" };
+  const { rerender } = render(<TableBooking booking={asked} />);
+  expect(screen.getByRole("heading", { name: labels.asked })).toBeTruthy();
+  rerender(<TableBooking booking={{ ...asked, state: "confirmed" }} />);
+  expect(screen.getByRole("heading", { name: labels.confirmed })).toBeTruthy();
+  rerender(<TableBooking booking={{ ...asked, state: "cancelled" }} />);
+  expect(screen.getByRole("heading", { name: labels.cancelled })).toBeTruthy();
 });
 
 it("gives a table back, and says so when that fails", async () => {
@@ -266,6 +318,8 @@ it("gives a table back, and says so when that fails", async () => {
     await act(async () => press(labels.yes, "button"));
     await waitFor(() => expect(screen.getByText(answer)).toBeTruthy());
   }
+  // It threw, so nobody knows: the page may not say that the table is still theirs.
+  expect(labels.notCancelled).not.toMatch(/still/);
   expect(onCancel).toHaveBeenCalledWith(booking);
   expect(screen.queryByRole("button", { name: labels.change })).toBeNull();
 });
@@ -278,6 +332,17 @@ it("sends people to the telephone once it is too late to change", () => {
   cleanup();
   render(<TableBooking at="2026-10-09T20:30:00+01:00" booking={booking} />);
   expect(screen.getByRole("heading", { name: labels.over })).toBeTruthy();
+});
+
+it("doesn't call a table theirs that was never confirmed, nor lets anybody wait for a day gone by", () => {
+  const late = "2026-10-10T17:00:00+01:00";
+  render(<TableBooking at={late} booking={{ ...booking, state: "asked" }} />);
+  expect(screen.queryByText(labels.over)).toBeNull();
+  expect(screen.getByRole("heading", { name: labels.overAsked })).toBeTruthy();
+  cleanup();
+  const waiting: Booking = { ...booking, kind: "waiting", state: "asked", start: null };
+  render(<TableBooking at={late} booking={{ ...waiting, until: undefined }} />);
+  expect(screen.getByRole("heading", { name: labels.overAsked })).toBeTruthy();
 });
 
 it("asks your book anew for each day, and forgets an answer that comes too late", async () => {
