@@ -1,0 +1,14 @@
+{
+  "id": "stadium-dollar",
+  "title": "Stadium with dollar sign",
+  "category": "sports",
+  "tags": [
+    "stadium price",
+    "stadium cost",
+    "paid stadium",
+    "stadium payment",
+    "arena price",
+    "arena cost"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-dollar" }]
+}

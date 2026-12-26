@@ -1,0 +1,14 @@
+{
+  "id": "stadium-plus",
+  "title": "Stadium with plus",
+  "category": "sports",
+  "tags": [
+    "add stadium",
+    "new stadium",
+    "create stadium",
+    "extra stadium",
+    "add arena",
+    "new arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-plus" }]
+}

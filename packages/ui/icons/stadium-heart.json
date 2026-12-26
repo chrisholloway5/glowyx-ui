@@ -1,0 +1,14 @@
+{
+  "id": "stadium-heart",
+  "title": "Stadium with heart",
+  "category": "sports",
+  "tags": [
+    "loved stadium",
+    "liked stadium",
+    "stadium wishlist",
+    "health stadium",
+    "loved arena",
+    "liked arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-heart" }]
+}

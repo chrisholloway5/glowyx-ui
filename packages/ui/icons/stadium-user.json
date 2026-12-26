@@ -1,0 +1,14 @@
+{
+  "id": "stadium-user",
+  "title": "Stadium with person",
+  "category": "sports",
+  "tags": [
+    "my stadium",
+    "assigned stadium",
+    "stadium owner",
+    "personal stadium",
+    "my arena",
+    "assigned arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stadium-x",
+  "title": "Stadium with cross",
+  "category": "sports",
+  "tags": [
+    "delete stadium",
+    "cancel stadium",
+    "stadium failed",
+    "close stadium",
+    "delete arena",
+    "cancel arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-cross" }]
+}

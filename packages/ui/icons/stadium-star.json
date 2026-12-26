@@ -1,0 +1,14 @@
+{
+  "id": "stadium-star",
+  "title": "Stadium with star",
+  "category": "sports",
+  "tags": [
+    "favorite stadium",
+    "featured stadium",
+    "best stadium",
+    "rate stadium",
+    "favorite arena",
+    "featured arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-star" }]
+}

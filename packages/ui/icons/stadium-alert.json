@@ -1,0 +1,14 @@
+{
+  "id": "stadium-alert",
+  "title": "Stadium with alert",
+  "category": "sports",
+  "tags": [
+    "stadium warning",
+    "stadium problem",
+    "stadium error",
+    "check stadium",
+    "arena warning",
+    "arena problem"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-alert" }]
+}
