@@ -66,6 +66,7 @@ export default {
   ],
   imports: ["useWebFont"],
   usage:
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: it is source code to show
     'export function Invitation({ text }: { text: string }) {\n  const { fontFamily } = useWebFont("Fraunces", {\n    source: ({ weight }) => `/fonts/fraunces-${weight}.woff2`,\n    weights: [400, 700],\n    fallback: "Georgia, serif",\n  });\n\n  return <p style={{ fontFamily }}>{text}</p>;\n}',
   clientUsage: true,
   examples: ["use-web-font-own-files", "use-web-font-on-demand", "use-web-font-try-again"],
@@ -84,7 +85,8 @@ export default {
       id: "source",
       title: "You say where fonts come from",
       text: "There is no font service behind this hook, so no address leaves your site unless you write it. Font Specimen, Font Pairing Picker and `loadWebFont` take the same function. It can fetch the address first, or give the stylesheet of a service:",
-      code: 'const source: WebFontSource = ({ family, weight }) =>\n  `https://fonts.example.com/css?family=${encodeURIComponent(family)}:${weight}`;',
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: it is source code to show
+      code: "const source: WebFontSource = ({ family, weight }) =>\n  `https://fonts.example.com/css?family=${encodeURIComponent(family)}:${weight}`;",
     },
     {
       id: "once",
@@ -106,11 +108,10 @@ export default {
     {
       id: "device",
       title: "Fonts of the device",
-      text: "With a source, a copy of the font that somebody has installed isn't used, since it may be old or lack the weight. To prefer it all the same, let your source say so: `local(\"Fraunces\"), url(\"/fonts/fraunces.woff2\")`.",
+      text: 'With a source, a copy of the font that somebody has installed isn\'t used, since it may be old or lack the weight. To prefer it all the same, let your source say so: `local("Fraunces"), url("/fonts/fraunces.woff2")`.',
     },
   ],
-  signature:
-    "useWebFont(font: string | WebFont, options?: UseWebFontOptions): UseWebFontReturn",
+  signature: "useWebFont(font: string | WebFont, options?: UseWebFontOptions): UseWebFontReturn",
   parameters: {
     font: {
       type: "string | WebFont",

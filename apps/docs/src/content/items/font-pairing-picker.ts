@@ -71,6 +71,7 @@ export default {
   ],
   imports: ["FontPairingPicker", "fontList", "fontPairings"],
   usage:
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: it is source code to show
     'const ids = ["font-pairing-bookish", "font-pairing-contrast", "font-pairing-literary"];\n\n<FontPairingPicker\n  aria-label="Fonts of your site"\n  name="fonts"\n  pairings={fontPairings.filter(({ id }) => ids.includes(id))}\n  fonts={fontList}\n  source={({ id, weight }) => `/fonts/${id}-${weight}.woff2`}\n/>',
   clientUsage: true,
   size: {

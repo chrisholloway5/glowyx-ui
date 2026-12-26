@@ -255,7 +255,7 @@ function Line({ specimen, text, px, weight = 400, italic, isRepeat }: LineProps)
   );
 }
 
-const listClasses = "divide-y divide-border border-border border-y";
+const listClasses = "border-border border-y [&>li]:border-border [&>li+li]:border-t";
 const rowClasses =
   "grid items-baseline gap-x-6 gap-y-1 py-3 @lg:grid-cols-[8rem_minmax(0,1fr)] @lg:py-2";
 
@@ -809,7 +809,7 @@ function Dial({ label, words, ...props }: DialProps) {
 }
 
 const textClasses =
-  "col-start-1 row-start-1 w-full min-w-0 bg-transparent p-0 text-foreground outline-hidden placeholder:text-muted-foreground";
+  "col-start-1 row-start-1 w-full min-w-0 bg-transparent p-0 text-foreground focus-visible:outline-hidden placeholder:text-muted-foreground";
 
 /** A field to type in, in the font, with what can be set below it. */
 export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function FontTester(
