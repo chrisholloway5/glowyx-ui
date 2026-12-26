@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { RunStatus } from "../../lib/run-status.js";
 import {
   AgentRun,
   AgentRunActions,
@@ -120,6 +121,25 @@ describe("AgentRunList", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggle);
     expect(screen.getByRole("list", { name: "Parent" })).toBeVisible();
+  });
+
+  it("doesn't hide that a helper further down is at work, or waits", () => {
+    const rows = (status: RunStatus): Row[] => [
+      { value: "Parent" },
+      { value: "Helper", parentId: "Parent", status: "done" },
+      { value: "Its helper", parentId: "Helper", status },
+    ];
+    const { rerender } = render(<Runs rows={rows("running")} />);
+    const toggle = within(run("Parent") as HTMLElement).getAllByRole("button")[0] as HTMLElement;
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("1 helper, done");
+    rerender(<Runs rows={rows("waiting")} />);
+    // Folded by hand it stays, and says who is in there.
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAccessibleName("1 helper, done Waiting for you");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("1 helper, done");
   });
 
   it("brings up a run whose helper waits", () => {

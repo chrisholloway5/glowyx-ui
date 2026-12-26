@@ -113,6 +113,8 @@ const ListContext = createContext<List>({
 interface Helpers {
   count: number;
   done: number;
+  /** Whether one of them, or of theirs, waits for somebody. */
+  waits: boolean;
   isFolded: boolean;
   rows: ReactNode;
 }
@@ -171,10 +173,14 @@ function treeOf(runs: readonly RunElement[]): Map<string | null, RunElement[]> {
   return tree;
 }
 
+/** The helpers of a run, and theirs. */
+const below = (tree: ReturnType<typeof treeOf>, value: string): RunElement[] =>
+  (tree.get(value) ?? []).flatMap((run) => [run, ...below(tree, run.props.value)]);
+
 interface Arrangement {
   /** The values of all runs, in the order they are drawn in below their parents. */
   order: readonly string[];
-  /** The runs whose helpers are all done. */
+  /** The runs whose helpers are all done, and theirs. */
   folded: readonly string[];
 }
 
@@ -188,8 +194,10 @@ function arrange(tree: ReturnType<typeof treeOf>, byAttention: boolean): Arrange
   const all = [...tree.values()].flat();
   const folded = all
     .filter(({ props }) => {
-      const helpers = tree.get(props.value);
-      return helpers?.every((helper) => toRunStatus(helper.props.status) === "done");
+      const helpers = below(tree, props.value);
+      return (
+        helpers.length > 0 && helpers.every((helper) => toRunStatus(helper.props.status) === "done")
+      );
     })
     .map(({ props }) => props.value);
   const ranked = all.map((run) => ({
@@ -313,9 +321,11 @@ export const AgentRunList = forwardRef<HTMLElement, AgentRunListProps>(function 
     announce(unspoken.current.texts.join(" "));
   });
 
+  const places = new Map(shown.order.map((value, place) => [value, place]));
+  const placeOf = ({ props }: RunElement) => places.get(props.value) ?? 0;
   const rowsOf = (parent: string | null): ReactNode =>
     [...(tree.get(parent) ?? [])]
-      .sort((a, b) => shown.order.indexOf(a.props.value) - shown.order.indexOf(b.props.value))
+      .sort((a, b) => placeOf(a) - placeOf(b))
       .map((run) => {
         const { value } = run.props;
         const helpers = tree.get(value);
@@ -328,6 +338,9 @@ export const AgentRunList = forwardRef<HTMLElement, AgentRunListProps>(function 
                     count: helpers.length,
                     done: helpers.filter(({ props }) => toRunStatus(props.status) === "done")
                       .length,
+                    waits: below(tree, value).some(
+                      ({ props }) => toRunStatus(props.status) === "waiting",
+                    ),
                     isFolded: shown.folded.includes(value),
                     rows: rowsOf(value),
                   }
@@ -697,7 +710,7 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
             aria-expanded={!isFolded}
             aria-controls={helpersId}
             className={cn(
-              "relative -mt-1.5 mb-1.5 h-7 px-2 text-muted-foreground",
+              "relative -mt-1.5 mb-1.5 h-auto min-h-7 flex-wrap justify-start whitespace-normal px-2 py-1 text-start text-muted-foreground",
               size === "sm" ? "ms-6" : "ms-8",
             )}
             onClick={() => setOwnFold(!isFolded)}
@@ -710,7 +723,10 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
                 isFolded && "-rotate-90 rtl:rotate-90",
               )}
             />
-            <span>{labels.helpers(helpers.count, helpers.done)}</span>
+            <span>{labels.helpers(helpers.count, helpers.done)}</span>{" "}
+            {isFolded && helpers.waits && (
+              <AgentRunStatus status="waiting" className="text-foreground" />
+            )}
           </Button>
         )}
         {typeof progress === "number" && Number.isFinite(progress) && isActive(status) && (
