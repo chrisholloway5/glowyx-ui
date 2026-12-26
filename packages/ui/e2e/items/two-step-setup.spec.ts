@@ -68,6 +68,51 @@ test("saves the codes as a file, and lets nobody finish without them", {
   await expect(page.getByText("K7M9-QX2P")).toHaveCount(0);
 });
 
+test("holds a link while the code is being checked, and asks about it beside the recovery codes", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openPiece(page, show);
+  await toApp(page);
+  // Any link of the page round it.
+  await page.evaluate(() => {
+    const away = Object.assign(document.createElement("a"), { href: "/elsewhere" });
+    away.textContent = "Elsewhere";
+    document.body.prepend(away);
+  });
+  const address = page.url();
+  await page.getByRole("textbox", { name: "Code" }).focus();
+  await page.keyboard.type("123456");
+  await page.getByRole("link", { name: "Elsewhere" }).click();
+  const question = page.getByRole("alertdialog");
+  await expect(question).toBeVisible();
+  expect(page.url()).toBe(address);
+  await page.keyboard.press("Escape");
+  await expect(question).toBeHidden();
+  await expect(page.getByText("K7M9-QX2P")).toBeVisible();
+});
+
+test("keeps no recovery code anywhere once somebody has finished", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await openPiece(page, show);
+  await toCodes(page);
+  await page.getByRole("checkbox").click();
+  await button(page, "Finish").click();
+  await expect(title(page)).toHaveText("The second step is on");
+  const kept = await page.evaluate(() =>
+    JSON.stringify([
+      document.documentElement.outerHTML,
+      { ...localStorage },
+      { ...sessionStorage },
+      history.state,
+      document.cookie,
+      location.href,
+    ]),
+  );
+  expect(kept).not.toContain("K7M9");
+  expect(kept).not.toContain("TOLMERE2SAMPLEKEY");
+});
+
 test("on a phone has the way into an app first, and the picture one press away", async ({
   page,
 }) => {
