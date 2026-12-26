@@ -2,6 +2,6 @@
   "id": "bug",
   "title": "Bug",
   "category": "development",
-  "tags": ["error", "issue", "defect", "debug", "insect"],
+  "tags": ["error", "issue", "bug report", "defect", "debug", "insect"],
   "shapes": [{ "part": "bug" }]
 }

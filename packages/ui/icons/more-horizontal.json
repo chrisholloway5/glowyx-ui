@@ -2,7 +2,7 @@
   "id": "more-horizontal",
   "title": "More, horizontal",
   "category": "interface",
-  "tags": ["ellipsis", "options", "overflow", "actions", "three dots"],
+  "tags": ["ellipsis", "three dots", "options", "overflow", "actions"],
   "shapes": [
     { "part": "bead", "move": [-7.25, 0] },
     { "part": "bead", "move": [0, 0] },

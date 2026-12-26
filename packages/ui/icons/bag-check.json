@@ -2,7 +2,7 @@
   "id": "bag-check",
   "title": "Shopping bag with check",
   "category": "commerce",
-  "tags": ["order complete", "bought", "purchased", "purchase complete"],
+  "tags": ["order complete", "order confirmed", "bought", "purchased", "purchase complete"],
   "shapes": [
     {
       "role": "body",
