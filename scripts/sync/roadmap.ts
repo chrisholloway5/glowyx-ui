@@ -8,12 +8,13 @@
  * What is new gathers on a branch of its own, so `main` can't count it. Sync writes it down there, in
  * ready.json, and a branch where nothing is new shows what that file says.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join, posix } from "node:path";
 import type { Kind, PageItem } from "../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { styles as iconStyles } from "../icons/styles.ts";
 import type { Library } from "../items/library.ts";
+import { repo } from "../items/load.ts";
 import { type Contents, contentsOf, lastRelease, RELEASED, stylesOf } from "../release/contents.ts";
 import {
   type Goal,
@@ -21,6 +22,7 @@ import {
   ICON_PAGE,
   iconPage,
   makingPart,
+  PAGES,
   pageOf,
   planPart,
   readyPart,
@@ -470,6 +472,14 @@ export function roadmapParts(library: Library): Record<string, Part> {
         : "",
     },
   };
+}
+
+export const isRoadmapPage = (path: string) => path.startsWith(`${PAGES}/`);
+
+/** The pages of docs/roadmap that are there. */
+export function roadmapFiles(): string[] {
+  const folder = join(repo, PAGES);
+  return existsSync(folder) ? readdirSync(folder).map((file) => `${PAGES}/${file}`) : [];
 }
 
 /** The pages of docs/roadmap, by path: one for each version to come, and one on the icons. */

@@ -2,11 +2,10 @@
  * Every list of the library, written from the pieces' own files. `npm run sync` writes them, and
  * `npm run sync -- --check` says which are out of date.
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
-import { PAGES } from "../roadmap/lists.ts";
 import { componentGroups, loadGroups, tokenProblems } from "../theme/tokens.ts";
 import { themeCss, themeOnlyCss, tokensCss } from "../theme/write-css.ts";
 import { tokenSource } from "../theme/write-lists.ts";
@@ -26,9 +25,11 @@ import { barrel, packageExports, serverSafeList } from "./package-lists.ts";
 import { Problems, problemsOf } from "./problems.ts";
 import { registryItems } from "./registry-items.ts";
 import {
+  isRoadmapPage,
   READY,
   ROADMAP,
   readyList,
+  roadmapFiles,
   roadmapPages,
   roadmapParts,
   WIKI_ROADMAP,
@@ -60,12 +61,6 @@ const sheets: Readonly<Record<string, (library: Library) => string>> = {
   "packages/ui/src/styles/theme.css": ({ root }) => themeCss(loadGroups(root)),
   "packages/ui/src/styles/theme-only.css": ({ root }) => themeOnlyCss(loadGroups(root)),
 };
-
-/** The pages that name every planned piece, as they are there. */
-function roadmapFiles(): string[] {
-  const folder = join(repo, PAGES);
-  return existsSync(folder) ? readdirSync(folder).map((file) => `${PAGES}/${file}`) : [];
-}
 
 /** Every file that sync writes, all of it or a part. */
 export const written = [
@@ -102,7 +97,7 @@ const keys: Readonly<Record<string, string>> = { [MANIFEST]: "exports", [REGISTR
 export function byHand(path: string, text: string): string {
   if (!written.includes(path)) return text;
   if (Object.hasOwn(whole, path) || Object.hasOwn(sheets, path)) return "";
-  if (path === WIKI_ROADMAP || path === READY || path.startsWith(`${PAGES}/`)) return "";
+  if (path === WIKI_ROADMAP || path === READY || isRoadmapPage(path)) return "";
   const key = keys[path];
   if (key === undefined) {
     return text.replace(/(<!-- *sync:(.*?) *-->)[\s\S]*?(<!-- *\/sync:\2 *-->)/g, "$1$3");
