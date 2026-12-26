@@ -128,6 +128,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-order-summary-gap": ["0.5rem"],
   "glowyx-otp-field-radius": ["calc(var(--radius) * 0.875)"],
   "glowyx-otp-field-size": ["2.25rem", "3rem"],
+  "glowyx-org-chart-card": ["11rem", "16rem"],
   "glowyx-pad-page": ["1rem", "2rem"],
   "glowyx-pagination-size": ["var(--glowyx-control-md, 2.25rem)"],
   "glowyx-payment-card-width": [

@@ -1852,6 +1852,10 @@
       "types": "./dist/components/ui/order-summary.d.ts",
       "default": "./dist/components/ui/order-summary.js"
     },
+    "./org-chart": {
+      "types": "./dist/components/ui/org-chart.d.ts",
+      "default": "./dist/components/ui/org-chart.js"
+    },
     "./otp-field": {
       "types": "./dist/components/ui/otp-field.d.ts",
       "default": "./dist/components/ui/otp-field.js"

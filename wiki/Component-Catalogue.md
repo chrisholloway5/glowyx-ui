@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->634 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->635 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (44) ·
-[Data display](#data-display) (52) ·
+[Data display](#data-display) (53) ·
 [Media](#media) (32) ·
 [Navigation](#navigation) (44) ·
 [Layout](#layout) (21) ·
@@ -213,6 +213,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Kbd](https://glowyx-ui.com/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Link Preview](https://glowyx-ui.com/docs/components/link-preview/) | Shows what a web address leads to: site, title, a line of text and a picture. |
 | [Meter](https://glowyx-ui.com/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
+| [Org Chart](https://glowyx-ui.com/docs/components/org-chart/) | People and their teams as a tree of cards that opens level by level. |
 | [Person Parts](https://glowyx-ui.com/docs/components/person-parts/) | A colleague's picture, name, role and links, for team pages of every shape. |
 | [Poll](https://glowyx-ui.com/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Product Illustrations](https://glowyx-ui.com/docs/components/product-illustrations/) | Pictures that explain a feature: safety, teams, speed, reports and more. |

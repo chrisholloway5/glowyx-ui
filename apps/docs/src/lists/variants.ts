@@ -346,6 +346,7 @@ export const drawings = {
   orbit: () => import("../variants/orbit.tsx"),
   "order-card": () => import("../variants/order-card.tsx"),
   "order-summary": () => import("../variants/order-summary.tsx"),
+  "org-chart": () => import("../variants/org-chart.tsx"),
   "otp-field": () => import("../variants/otp-field.tsx"),
   "outline-text": () => import("../variants/outline-text.tsx"),
   "overflow-list": () => import("../variants/overflow-list.tsx"),
