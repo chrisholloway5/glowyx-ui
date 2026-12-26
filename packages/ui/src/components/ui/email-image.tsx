@@ -29,6 +29,10 @@ function draw({ srcDark, style, ...picture }: Drawing, slot: string) {
     // which would push the whole mail wider than the phone.
     width: "100%",
     maxWidth: `${picture.width}px`,
+    // Not its height in px, which would cut the words of a blocked one off.
+    height: "auto",
+    // What a browser leaves of a picture that isn't there is as high as its words.
+    ...(picture.height && { aspectRatio: `${picture.width} / ${picture.height}` }),
     border: 0,
     verticalAlign: "top",
     ...style,
@@ -69,7 +73,10 @@ export interface EmailImageOwnProps {
   alt: string;
   /** How wide it is in the mail, in px. It gets narrower with its column. Save it at twice that. */
   width: number;
-  /** How high it is then. With it, the place keeps its size while the picture is blocked. */
+  /**
+   * How high it is then. With it, the place keeps its size while the picture is blocked, in programs that
+   * know `aspect-ratio`. In others, such as Gmail, it may be as high as its words.
+   */
   height?: number | undefined;
   /** Makes it a link. Its name is `alt`, so that says where it leads. */
   href?: string | undefined;
@@ -102,9 +109,6 @@ export function EmailImage({
 }: EmailImageProps): ReactElement {
   const style: CSSProperties = {
     ...emailText(14, emailColors.muted),
-    height: "auto",
-    // What a browser leaves of a picture that isn't there is as high as its words.
-    ...(height && { aspectRatio: `${width} / ${height}` }),
     backgroundColor: background,
     ...(rounded && { borderRadius: emailRadius }),
   };
@@ -165,7 +169,7 @@ export function EmailLogo({
               alt: name,
               width,
               height,
-              style: { ...type, height: height ? `${height}px` : "auto" },
+              style: type,
             },
             "email-logo-picture",
           )

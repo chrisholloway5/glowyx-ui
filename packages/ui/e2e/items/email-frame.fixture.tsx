@@ -5,6 +5,7 @@ import {
   EmailImage,
   EmailLink,
   EmailList,
+  EmailLogo,
   EmailSection,
   EmailText,
   renderEmail,
@@ -30,6 +31,12 @@ const parts = (
       />
     </EmailSection>
     <EmailSection>
+      <EmailLogo
+        name="The Alder Street Bakery"
+        src="data:image/png;base64,"
+        width={120}
+        height={32}
+      />
       <EmailHeading>Your bread is on its way</EmailHeading>
       <EmailText>
         Its address:
@@ -53,6 +60,10 @@ const foot = (
     kind="service"
     sender={{ name: "Alder Bakery", address: "4 Mill Lane\nBrindlemoor" }}
     links={[{ label: "Help", href: "https://alder.example/help" }]}
+    social={[
+      { label: "Photogram", href: "https://p.example/alder", icon: "data:image/png;base64," },
+      { label: "Fernbook", href: "https://f.example/alder", icon: picture("#8a6238") },
+    ]}
   />
 );
 

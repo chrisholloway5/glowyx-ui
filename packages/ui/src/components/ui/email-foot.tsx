@@ -64,9 +64,17 @@ function row(links: readonly EmailFootLink[]) {
             data-slot="email-foot-icon"
             src={icon}
             alt={label}
+            // For Outlook. The style leaves it open, as `label` is wider while the picture is blocked.
             width={24}
-            height={24}
-            style={{ display: "inline-block", border: 0, margin: "0 6px", verticalAlign: "middle" }}
+            style={{
+              display: "inline-block",
+              width: "auto",
+              height: "24px",
+              lineHeight: "24px",
+              border: 0,
+              margin: "0 6px",
+              verticalAlign: "middle",
+            }}
           />
         ) : (
           label

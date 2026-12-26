@@ -56,8 +56,8 @@ describe("EmailImage", () => {
     const css = page.querySelector("style")?.textContent ?? "";
     const rules = (img?: Element) =>
       [...(img?.classList ?? [])].map((name) => css.split(`.${name}{`)[1]?.split("}")[0]);
-    expect(rules(day)).toContain("display:none!important");
-    expect(rules(night)).toContain("display:inline-block!important");
+    expect(rules(day)[0]).toContain("display:none !important");
+    expect(rules(night)[0]).toContain("display:inline-block !important");
     expect(html).toContain("<!--[if !mso]><!--><img");
     expect(text).toBe("A loaf of rye\n");
     // Without a dark one there is no second picture, and with one mode only one of the two.

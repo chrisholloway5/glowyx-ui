@@ -51,6 +51,16 @@ test("a blocked picture keeps its place", { tag: "@engines" }, async ({ page }) 
   expect(blocked?.height).toBe(271);
 });
 
+test("the words of a blocked logo and of a blocked icon aren't cut off", async ({ page }) => {
+  await openMail(page);
+  const size = async (name: string) => page.getByRole("img", { name }).boundingBox();
+  // Two lines of 23px, in a place for a logo of 32px.
+  expect((await size("The Alder Street Bakery"))?.height).toBe(46);
+  expect((await size("Photogram"))?.width).toBeGreaterThan(60);
+  // One that is there has the height of its line, and its own shape.
+  expect(await size("Fernbook")).toMatchObject({ width: 48, height: 24 });
+});
+
 test("in the dark it has its other colours and its other picture", {
   tag: "@engines",
 }, async ({ page }) => {
