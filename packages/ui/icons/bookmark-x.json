@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-x",
+  "title": "Bookmark with cross",
+  "category": "favorites",
+  "tags": [
+    "delete saved item",
+    "cancel saved item",
+    "saved item failed",
+    "close saved item",
+    "delete reading list",
+    "cancel reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -9] }]
+}

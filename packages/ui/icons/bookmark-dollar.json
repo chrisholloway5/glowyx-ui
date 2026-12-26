@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-dollar",
+  "title": "Bookmark with dollar sign",
+  "category": "favorites",
+  "tags": [
+    "saved item price",
+    "saved item cost",
+    "paid saved item",
+    "saved item payment",
+    "reading list price",
+    "reading list cost"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-dollar", "inside": true, "move": [-6.75, -9] }
+  ]
+}

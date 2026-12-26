@@ -1,0 +1,18 @@
+{
+  "id": "bookmark-right",
+  "title": "Bookmark with arrow right",
+  "category": "favorites",
+  "tags": [
+    "next saved item",
+    "forward saved item",
+    "outgoing saved item",
+    "move saved item",
+    "next reading list",
+    "forward reading list"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-arrow-right", "inside": true, "move": [-6.75, -9] }
+  ]
+}

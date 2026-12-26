@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-sync",
+  "title": "Bookmark with round arrow",
+  "category": "favorites",
+  "tags": [
+    "refresh saved item",
+    "sync saved item",
+    "update saved item",
+    "renew saved item",
+    "refresh reading list",
+    "sync reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-sync", "inside": true, "move": [-6.75, -9] }]
+}

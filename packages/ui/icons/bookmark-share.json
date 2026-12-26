@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-share",
+  "title": "Bookmark with arrow out",
+  "category": "favorites",
+  "tags": [
+    "share saved item",
+    "open saved item",
+    "export saved item",
+    "external saved item",
+    "share reading list",
+    "open reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-arrow-out", "inside": true, "move": [-6.75, -9] }
+  ]
+}

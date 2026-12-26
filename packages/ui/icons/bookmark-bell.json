@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-bell",
+  "title": "Bookmark with bell",
+  "category": "favorites",
+  "tags": [
+    "saved item reminder",
+    "saved item notification",
+    "saved item alarm",
+    "notify about saved item",
+    "reading list reminder",
+    "reading list notification"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-bell", "inside": true, "move": [-6.75, -9] }]
+}

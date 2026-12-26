@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-search",
+  "title": "Bookmark search",
+  "category": "favorites",
+  "tags": [
+    "find saved item",
+    "look for saved item",
+    "browse saved item",
+    "saved item lookup",
+    "find reading list",
+    "look for reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -9] }
+  ]
+}
