@@ -196,6 +196,25 @@ for (const dir of ["ltr", "rtl"] as const) {
 }
 
 test(
+  "a card that a key moves to a column out of view comes into view",
+  everywhere,
+  async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, "Basic");
+    const card = item(page, "floor");
+    const board = page.locator("[data-slot=kanban-box]");
+    await handle(page, "Level the floor").focus();
+    for (const key of ["Alt+ArrowRight", "Alt+ArrowLeft"]) {
+      await page.keyboard.press(key);
+      await atRest(card);
+      const [inner, outer] = [await boxOf(card), await boxOf(board)];
+      expect(inner.x).toBeGreaterThanOrEqual(outer.x - 1);
+      expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width + 1);
+    }
+  },
+);
+
+test(
   "a board that can only be read is scrolled with the keyboard",
   everywhere,
   async ({ page }) => {
