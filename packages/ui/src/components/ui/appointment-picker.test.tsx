@@ -519,6 +519,32 @@ it("lets people choose the zone, and writes one that is fixed", async () => {
   expect(screen.getByText("Times in Berlin (GMT+1)")).toBeVisible();
 });
 
+it("has every word of the zone's field from its labels", () => {
+  render(
+    <AppointmentPicker
+      locale="de"
+      defaultTimeZone="Europe/Berlin"
+      slots={[slot(24, 9)]}
+      labels={{ timeZone: "Zeitzone", findZone: "Stadt oder Land", showZones: "Alle Zeitzonen" }}
+    />,
+  );
+  expect(screen.getByRole("combobox", { name: "Zeitzone" })).toHaveAttribute(
+    "placeholder",
+    "Stadt oder Land",
+  );
+  // The button is there for the mouse, and is hidden while the list is closed.
+  expect(document.querySelector("[data-slot=combobox-trigger]")).toHaveAccessibleName(
+    "Alle Zeitzonen",
+  );
+});
+
+it("writes the start alone where the clocks go back before the end", () => {
+  // Half past two in summer time, and half an hour later it is two o'clock again.
+  const value = { start: "2026-10-25T00:30:00Z", end: "2026-10-25T01:00:00Z" };
+  render(<AppointmentPickerSummary {...berlin} value={value} />);
+  expect(summary()).toBe("Sunday 25 October 2026 at 02:30 (CEST)");
+});
+
 it("opens another day when the zone leaves the open one without times", () => {
   const props = { locale: "en-GB", slots: [slot(23, 23, 30), slot(28, 9)] };
   const { rerender } = render(<AppointmentPicker {...props} timeZone="Europe/Berlin" />);

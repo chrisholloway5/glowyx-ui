@@ -71,6 +71,10 @@ export interface AppointmentPickerLabels extends DateLabels {
   time: string;
   /** The name of the select for the time zone. Default "Time zone". */
   timeZone: string;
+  /** What that select says while it is empty. Default "Search a city or country". */
+  findZone: string;
+  /** The name of the button that opens its list. Default "Show options". */
+  showZones: string;
   /** Said of a day. Default "5 free times", and "no free times" for 0. */
   free: (count: number) => string;
   /** Said when a day opens. Default "5 free times on Thursday 24 December". */
@@ -99,6 +103,8 @@ const english = {
   day: "Day",
   time: "Time",
   timeZone: "Time zone",
+  findZone: "Search a city or country",
+  showZones: "Show options",
   free: (count) => (count ? `${count} free ${count === 1 ? "time" : "times"}` : "no free times"),
   freeOn: (count, date) => `${count} free ${count === 1 ? "time" : "times"} on ${date}`,
   none: (days) => `No free times on ${days}.`,
@@ -848,6 +854,8 @@ export const AppointmentPickerZone = forwardRef<HTMLDivElement, AppointmentPicke
                   at={at ?? undefined}
                   showTime={value !== null}
                   labels={words.zones}
+                  placeholder={words.findZone}
+                  triggerLabel={words.showZones}
                   size="sm"
                   variant="plain"
                   className={cn("-ms-2 w-56 max-w-full", !view.page && "invisible")}
@@ -908,10 +916,10 @@ export const AppointmentPickerSummary = forwardRef<HTMLDivElement, AppointmentPi
         },
         ...({ dateStyle: "full", timeStyle: "short" } as const),
       };
+      const last = end > at ? toWallTime(end, zone) : "";
+      // In the hour that the clocks go through twice, the end can be written as before the start.
       const when =
-        end > at
-          ? formatDateRange({ start, end: toWallTime(end, zone) }, options)
-          : formatDate(start, options);
+        last > start ? formatDateRange({ start, end: last }, options) : formatDate(start, options);
       // Some browsers write "GMT+0" for "GMT". And a line may break behind a hyphen, but not a minus.
       const short = timeZoneLabel(at, zone, settings.locale, "short");
       text = words.chosen(when, short.replace(/\+0$/, "").replace("-", "−"));

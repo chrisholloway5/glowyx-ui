@@ -120,7 +120,7 @@ const rows: PropDocs<AppointmentPickerOwnProps> = {
   labels: {
     type: "Partial<AppointmentPickerLabels>",
     description:
-      "Your own words: day, time, timeZone, free, freeOn, none, opening, zone, chosen, notChosen, holding and refused. slots has those of TimeSlots, and zones those of TimeZoneSelect.",
+      "Your own words: day, time, timeZone, findZone, showZones, free, freeOn, none, opening, zone, chosen, notChosen, holding and refused. slots has those of TimeSlots, and zones those of TimeZoneSelect.",
   },
   actionsRef: {
     type: "Ref<{ refresh: () => void }>",
