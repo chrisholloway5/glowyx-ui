@@ -8,7 +8,7 @@ const mail = <Link href={`mailto:${site.email}`}>{site.email}</Link>;
 /**
  * The privacy notice: a sample as the terms are, and with the same notice above it. What it says of this website
  * is true of the site as it comes, and stops being true with the first thing you add, such as statistics, a map,
- * a film from elsewhere or a payment.
+ * a film from elsewhere, a switch for day and night that remembers the choice, or a payment.
  */
 export const privacy = {
   title: pages.privacy.title,
@@ -37,9 +37,11 @@ export const privacy = {
     {
       id: "website",
       title: "When you visit this website",
+      changed: "2026-10-01",
       note: "No cookies, no statistics, nothing from other companies.",
       clauses: [
-        "This website sets no cookies, counts nobody, and loads its pictures and typefaces from our own server.",
+        "This website sets no cookies and counts nobody. It keeps nothing in your browser, and loads its pictures and typefaces from our own server.",
+        `Your browser itself looks through the page "${pages.news.title}" for the words that you search for there. They stand in the address of the page, so they go along when you load it again or send it to somebody.`,
         "Our server learns the address of your connection, the page that you ask for and the time, as every server does. It keeps them for seven days, to find faults and attacks.",
       ],
     },
@@ -120,5 +122,12 @@ export const privacy = {
       ],
     },
   ],
-  versions: [{ date: "2026-10-01", title: "Version 1", text: "The first notice." }],
+  versions: [
+    {
+      date: "2026-10-01",
+      title: "Version 2",
+      text: "Says how long our server keeps the address of your connection.",
+    },
+    { date: "2024-03-11", title: "Version 1", text: "The first notice." },
+  ],
 } satisfies LegalPageProps;

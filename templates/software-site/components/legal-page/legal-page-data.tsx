@@ -265,5 +265,5 @@ export const versions: readonly LegalVersion[] = [
     title: "Version 2",
     text: "Thirty days to pay a late bill, and not fourteen.",
   },
-  { date: "2025-11-26", title: "Version 1", text: "The first terms." },
+  { date: "2024-03-11", title: "Version 1", text: "The first terms." },
 ];
