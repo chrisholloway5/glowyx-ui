@@ -173,7 +173,7 @@ node scripts/release/npm-provenance.ts glowyx-ui-0.2.0.tgz > glowyx-ui-0.2.0.tgz
 gh attestation verify glowyx-ui-0.2.0.tgz --bundle glowyx-ui-0.2.0.tgz.intoto.jsonl --digest-alg sha512 --repo chrisholloway5/glowyx-ui
 ```
 
-The last command should end with "Verification succeeded!" and name `release.yml@refs/tags/v0.2.0`. **If it doesn't, stop.** Otherwise add both files, and delete them from the folder:
+The last command should say "Verification succeeded!" and name `release.yml@refs/tags/v0.2.0`. **If it doesn't, stop.** Otherwise add both files, and delete them from the folder:
 
 ```bash
 gh release upload v0.2.0 glowyx-ui-0.2.0.tgz glowyx-ui-0.2.0.tgz.intoto.jsonl

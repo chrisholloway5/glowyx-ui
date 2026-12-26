@@ -44,7 +44,7 @@ gh release download v0.2.1 --repo chrisholloway5/glowyx-ui --pattern "glowyx-ui-
 gh attestation verify glowyx-ui-0.2.1.tgz --bundle glowyx-ui-0.2.1.tgz.intoto.jsonl --digest-alg sha512 --repo chrisholloway5/glowyx-ui
 ```
 
-It should end with "Verification succeeded!" and name `release.yml@refs/tags/v0.2.1`. For a version after 0.2.1, leave out `--digest-alg sha512`: the record on that release is GitHub's own, and the older ones are npm's.
+It should say "Verification succeeded!" and name `release.yml@refs/tags/v0.2.1`. For a version after 0.2.1, leave out `--digest-alg sha512`: the record on that release is GitHub's own, and the older ones are npm's.
 
 ## Scope
 
