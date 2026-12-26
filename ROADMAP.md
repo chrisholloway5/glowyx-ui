@@ -22,8 +22,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 |:---|:---|:---|
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 281 finished, 4 being made, 132 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 310 to come |
-| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 509 to come |
-| [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 509 to come |
+| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 572 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -37,16 +37,63 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +269 | +3 | **689** | 2,000 or more | 0.6.0 | 34 % `■■■□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 10 or more | 0.3.0 | 50 % `■■■■■□□□□□` |
-| **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
-| **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +315 | 0 | **951** | 2,000 or more | 0.6.0 | 47 % `■■■■□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +269 | +3 | **689** | 6,000 or more | 0.6.0 | 11 % `■□□□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 30 or more | 0.6.0 | 16 % `■□□□□□□□□□` |
+| **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
+| **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +315 | 0 | **951** | 6,000 or more | 0.6.0 | 15 % `■□□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
-| **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
-| **Hooks**: small helpers for developers | 102 | +3 | 0 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
+| **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 180 or more | 0.6.0 | 0 % `□□□□□□□□□□` |
+| **Hooks**: small helpers for developers | 102 | +3 | 0 | **105** | 600 or more | 0.6.0 | 17 % `■□□□□□□□□□` |
 
 <!-- /sync:goals -->
+
+On 26 December 2026 every goal was made three times as high as before. The earlier ones, such as 2,000 React components, are now steps on the way:
+
+<!-- sync:steps -->
+
+| | 0.2.2, out | 0.3.0 | 0.4.0 | 0.5.0 | 0.6.0 |
+|:---|---:|---:|---:|---:|---:|
+| React components | 417 | 800 | 2,000 | 4,000 | 6,000 |
+| Whole templates | 0 | 10 | 18 | 24 | 30 |
+| Icons | 1,245 | 7,000 | 14,000 | 22,000 | 30,000 |
+| Fonts | 130 | 500 | 800 | 1,150 | 1,500 |
+| CSS variables | 636 | 1,450 | 2,500 | 4,200 | 6,000 |
+| Themes | 1 | 1 | 40 | 110 | 180 |
+| Hooks | 102 | 105 | 250 | 430 | 600 |
+
+<!-- /sync:steps -->
+
+The React components by group, each with a goal of its own for 0.6.0:
+
+<!-- sync:groups -->
+
+| Group | Released | Finished for 0.3.0 | Planned by name | Still without a name | Goal | Finished in all |
+|:---|---:|---:|---:|---:|---:|:---|
+| Forms and inputs | 66 | +20 | 100 | 374 | 560 | 15 % `■□□□□□□□□□` |
+| Dates and times | 21 | +23 | 18 | 128 | 190 | 23 % `■■□□□□□□□□` |
+| Data display | 33 | +23 | 148 | 416 | 620 | 9 % `□□□□□□□□□□` |
+| Media | 24 | +10 | 46 | 160 | 240 | 14 % `■□□□□□□□□□` |
+| Navigation | 28 | +17 | 12 | 118 | 175 | 25 % `■■□□□□□□□□` |
+| Layout | 17 | +5 | 12 | 71 | 105 | 20 % `■■□□□□□□□□` |
+| Overlays | 19 | +6 | 17 | 88 | 130 | 19 % `■□□□□□□□□□` |
+| Feedback | 29 | +15 | 26 | 140 | 210 | 20 % `■■□□□□□□□□` |
+| Chat and AI | 22 | +23 | 19 | 136 | 200 | 22 % `■■□□□□□□□□` |
+| Commerce | 32 | +23 | 28 | 167 | 250 | 22 % `■■□□□□□□□□` |
+| Typography | 11 | +13 | 21 | 95 | 140 | 17 % `■□□□□□□□□□` |
+| Tools for themes | 0 | 0 | 6 | 14 | 20 | 0 % `□□□□□□□□□□` |
+| Charts | 56 | +15 | 58 | 261 | 390 | 18 % `■□□□□□□□□□` |
+| Text effects | 9 | +7 | 18 | 71 | 105 | 15 % `■□□□□□□□□□` |
+| Background effects | 6 | +3 | 43 | 108 | 160 | 5 % `□□□□□□□□□□` |
+| Interactive effects | 23 | +12 | 53 | 177 | 265 | 13 % `■□□□□□□□□□` |
+| Animated icons | 20 | +18 | 64 | 208 | 310 | 12 % `■□□□□□□□□□` |
+| Sections and pages for websites | 0 | +36 | 299 | 675 | 1,010 | 3 % `□□□□□□□□□□` |
+| Sections and pages for apps | 1 | 0 | 337 | 682 | 1,020 | 0 % `□□□□□□□□□□` |
+| Sections and pages for shops and bookings | 0 | 0 | 85 | 175 | 260 | 0 % `□□□□□□□□□□` |
+| **Together** | 417 | +269 | 1,410 | 4,264 | 6,360 | 10 % `■□□□□□□□□□` |
+
+<!-- /sync:groups -->
+
 
 - **Released** is what the newest version has.
 - **Finished for <!-- sync:next-version -->0.3.0<!-- /sync:next-version -->** is new and checked, and waits for that version. You can't install it yet.
@@ -54,8 +101,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 - **Together** is all three.
 - **Finished in all** holds what is released or finished against the goal. Each full square is a tenth of it, and each striped one a tenth that is being made.
 - A component counts once: the same one in another size or colour isn't a new one, and neither is a helper that only other components use. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
+- **Still without a name** is what a group's goal wants beyond the pieces that are planned. A piece gets its name once we know whom it helps, and that nothing here does the same already. [How the names are found](#from-2000-to-6000-react-components) stands below. Together the groups want a few more than the goal, because some planned pieces end as a part of another one.
 - An icon counts once too, not once for each of its five styles. Pairings, which are fonts that go well together, don't count as fonts.
-- A script counts all of this from the files. What is being made was last counted on <!-- sync:counted -->26 December 2026<!-- /sync:counted -->.
+- A script counts all of this from the files, each time something is finished, and this page is brought up to date with it. What is being made was last counted on <!-- sync:counted -->26 December 2026<!-- /sync:counted -->.
 
 ## Finished and waiting
 
@@ -168,7 +216,8 @@ Finished too, beside these pieces:
 |:---|:---|:---|
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
-| [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 9 of 10 |
+| [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 1 of 10 |
+| [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 0.3.0 | 9 of 12 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 8 of 11 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
@@ -223,9 +272,31 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 - [ ] A small fault: a free plan that holds a single event says "1 events a year".
 - [ ] A page on the docs site with a preview and a download.
 
-### Icons: from 1,245 to 10,000
+### From 2,000 to 6,000 React components
 
-For 0.3.0 come 6,000 or more, and all of them for 0.5.0. [The page on the icons](docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn.
+For 0.4.0. The goals have grown threefold, and these steps make room for them. Until they are done, the numbers for 0.5.0 and 0.6.0 are what we aim at, and no promise.
+
+**The names:**
+
+- [x] A goal for every group, counted by a script.
+- [ ] A look at what people build with other kits, group by group: which jobs they help with, which they leave open, and which we lack. We take over jobs, never a design, a name or code.
+- [ ] Names for what 0.4.0 still lacks, each with one sentence on whom it helps, and each held against the whole list, so that nothing comes twice.
+- [ ] The same for 0.5.0, and then for 0.6.0.
+- [ ] A look at the goals that may be too high for honest pieces, first the hooks, the charts and the icons. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page.
+
+**The room:**
+
+- [ ] The docs at more than one address. One website of ours can hold 1 GB, and 6,000 pages need more, however light they get. The old links go on working.
+- [ ] Lighter pages in the docs: examples that are drawn when somebody comes near them, and shorter class names in the frame around them.
+- [ ] A stylesheet with only what an app uses. With every component in it, the whole one would become several times as heavy as today.
+- [ ] A package that installs and opens in an editor as fast as now, measured with 2,000 components before more come.
+- [ ] Checks on GitHub that look only at the pieces that a change touches, and at all of them before a release.
+
+**The rule for every piece,** however many there are: a page of its own, tests in three browser engines, light and dark, a phone, the keyboard, a screen reader's view, right to left, and a second look by somebody who didn't build it.
+
+### Icons: from 1,245 to 30,000
+
+For 0.3.0 come 7,000 or more, and all of them for 0.6.0. [The page on the icons](docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn and have one. The list was made for 10,000, so most of the other 20,000 still need a name.
 
 - [x] More than 7,000 icons are drawn, in the same five styles. Many belong to one of 311 families: a file, a calendar or a person with all the marks that apps need.
 - [x] A check that finds two that look alike, and parts that can't be seen.
@@ -236,7 +307,9 @@ For 0.3.0 come 6,000 or more, and all of them for 0.5.0. [The page on the icons]
 - [x] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
 - [x] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
 - [x] Bringing them together with the rest of 0.3.0.
-- [ ] The rest up to 10,000.
+- [ ] The rest up to 10,000, from the list that is there.
+- [ ] A list for the next 20,000: first whole families with the marks that apps need, then trades, places, food, plants, animals, sports, machines and signs.
+- [ ] A way to install a part of the icons, so that an app doesn't download 30,000 for the ten that it shows.
 
 ### The Figma kit
 
@@ -361,13 +434,13 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 ### 0.3.0: whole templates, sections, fonts and a Figma kit
 
-**Goal:** 750 or more React components, 10 whole templates, 500 or more fonts, 6,000 or more icons, 1,450 or more CSS variables and a Figma kit.
+**Goal:** 800 or more React components, 10 whole templates, 500 or more fonts, 7,000 or more icons, 1,450 or more CSS variables and a Figma kit.
 
 - [ ] **Ten whole templates:** Software Product, Portfolio, Documentation, Agency, Magazine, Restaurant, Accounts and Billing, Admin Panel, Online Shop and AI Chat. Each will be a finished website or app with 5 to 10 pages, to start with one command or to download.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
-- [x] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
+- [x] **7,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
 - [ ] **More components,** among them a record panel and a support table.
@@ -526,7 +599,7 @@ Each of them goes through the same steps:
 #### Before it can go out
 
 - [ ] Ten whole templates, or fewer with the rest named in 0.4.0, and each tried from its first command to a running website.
-- [ ] 750 React components, 500 fonts, 6,000 icons and 1,450 CSS variables, each with its second look. If a number changes, it is changed on this page first.
+- [ ] 800 React components, 500 fonts, 7,000 icons and 1,450 CSS variables, each with its second look. If a number changes, it is changed on this page first.
 - [ ] The Figma kit made once more from what is in the version, and published.
 - [ ] The repairs of 0.2.2 brought together with it: they ask for another style rule in eleven of the new components.
 - [ ] All of it through GitHub's checks in three browser engines, which has not happened yet.
@@ -576,14 +649,18 @@ Each of them goes through the same steps:
 
 ### 0.4.0: boards, data grids, effects and colour themes
 
-**Goal:** 1,050 or more React components, 14 whole templates, 8,000 or more icons, 1,590 or more CSS variables and 12 themes.
+**Goal:** 2,000 or more React components, 18 whole templates, 14,000 or more icons, 800 or more fonts, 2,500 or more CSS variables, 40 or more themes and 250 or more hooks. The 2,000 React components were planned for 0.6.0 before.
 
-- [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
+- [ ] **Eight more whole templates:** Event, Course, Help Desk, Project Tool, and four that still need a name.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a file tree, a street map and a rich text editor.
 - [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, parallax and a globe.
-- [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
+- [ ] **About 40 themes,** the first eleven of them named below, and a small panel in which people choose one.
+- [ ] **About 900 more React components** that still need a name, most of them in [the groups that lack the most](#the-goals): data display, forms, charts, and sections for apps and websites.
+- [ ] **About 7,000 more icons,** 3,000 of them from [the list](docs/roadmap/icons.md).
+- [ ] **About 270 more fonts,** first for scripts that have only a few so far. Only fonts that everybody may use for free in any work.
+- [ ] **About 145 more hooks,** each for a job that people otherwise solve by hand.
 
 <!-- sync:plan-0.4.0 -->
 
@@ -713,6 +790,7 @@ Course, Event, Help Desk, Project Tool
 
 - [x] The theme maker, which makes one from a colour.
 - [ ] The first eleven, each with its contrast checked by day and by night.
+- [ ] The other 30, in families: calm, strong, warm, cold, for reading, and for screens in the dark.
 - [ ] The panel in which people choose one.
 
 **The stylesheet, for apps without Tailwind CSS:** today it holds every component, about 160 kB when it is compressed.
@@ -722,27 +800,31 @@ Course, Event, Help Desk, Project Tool
 
 **The docs:**
 
+- [ ] A second address for a part of the docs, because 2,000 pages no longer fit into one website of 1 GB. The old links go on working.
 - [ ] Examples that are drawn when somebody comes near them, without anything that jumps.
 - [ ] Lists with a second level, such as maps, health and money, so that 1,000 components are easy to look through.
 
 #### Before it can go out
 
 - [ ] The points above are done or moved, and all pieces have had their second look.
-- [ ] Each of the four templates tried from its first command to a running website.
+- [ ] Each of the eight templates tried from its first command to a running website.
 - [ ] The rich text editor doesn't make an app heavier that doesn't use it.
 - [ ] The docs weighed again: one website can hold 1 GB.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
-### 0.5.0: maps, networks and 10,000 icons
+### 0.5.0: maps, networks and 4,000 React components
 
-**Goal:** 1,550 or more React components, 10,000 or more icons, 1,890 or more CSS variables and 40 or more themes.
+**Goal:** 4,000 or more React components, 24 whole templates, 22,000 or more icons, 1,150 or more fonts, 4,200 or more CSS variables, 110 or more themes and 430 or more hooks.
 
-- [ ] **All 10,000 icons.** [Those that are still to be drawn](docs/roadmap/icons.md), by name.
+- [ ] **About 8,000 more icons.**
+- [ ] **Six more whole templates.**
+- [ ] **About 1,500 more React components** that still need a name.
 - [ ] **About 150 more sections for websites,** for many trades and in more shapes.
 - [ ] **About 200 components** for work, travel, health and money, among them a terminal, an emoji picker, a seating plan and a drawing pad.
 - [ ] **About 25 charts,** among them a network graph, a region map and a word cloud.
 - [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
-- [ ] **About 30 themes,** and a builder that makes one from a few choices.
+- [ ] **About 70 more themes,** and a builder that makes one from a few choices.
+- [ ] **About 350 more fonts and 180 more hooks.**
 
 <!-- sync:plan-0.5.0 -->
 
@@ -837,7 +919,7 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 
 #### Step by step
 
-- [ ] A second address for a part of the docs, because everything together no longer fits into one website. The old links go on working.
+- [ ] One more address for the docs, or another host for all of them, as 4,000 pages don't fit into two websites of 1 GB either.
 - [ ] The components, charts, effects and moving icons. Nearly all of them stand on what is there by then.
 - [ ] The sections for websites.
 - [ ] The theme builder with its report on contrast, and the themes.
@@ -846,18 +928,20 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 #### Before it can go out
 
 - [ ] The docs work at both addresses, and are weighed again.
-- [ ] Each new drawing has had its look, and the package with 10,000 icons is measured in an app.
+- [ ] Each new drawing has had its look, and the package with 22,000 icons is measured in an app.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
-### 0.6.0: 2,000 React components
+### 0.6.0: 6,000 React components
 
-**Goal:** 2,000 or more React components, 2,000 or more CSS variables and 60 or more themes.
+**Goal:** 6,000 or more React components, 30 whole templates, 30,000 or more icons, 1,500 or more fonts, 6,000 or more CSS variables, 180 or more themes and 600 or more hooks.
 
 - [ ] **About 275 sections and pages for apps and shops,** such as dashboards for single trades, tills, bookings and marketplaces.
 - [ ] **About 175 components** for media, games and single trades, among them a pivot table, an image editor, a video recorder, a crossword and a boarding pass.
 - [ ] **About 25 charts,** among them a stock chart, a family tree, a tournament bracket and a flame graph.
 - [ ] **About 35 effects,** and about 30 sets of icons that move.
-- [ ] **About 20 more themes.**
+- [ ] **About 1,450 more React components** that still need a name.
+- [ ] **Six more whole templates.**
+- [ ] **About 8,000 more icons, 350 more fonts, 170 more hooks and 70 more themes.**
 
 <!-- sync:plan-0.6.0 -->
 
@@ -978,13 +1062,13 @@ Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device I
 
 #### Before it can go out
 
-- [ ] 2,000 React components, each with its page, its tests and its second look.
-- [ ] 2,000 CSS variables, and 60 themes with their contrast checked.
+- [ ] 6,000 React components, each with its page, its tests and its second look, and every group at its goal.
+- [ ] 6,000 CSS variables, and 180 themes with their contrast checked.
+- [ ] 30 whole templates, each tried from its first command to a running website.
 - [ ] A last run of the Figma kit, the changelog, every check green, and npm.
 
 ### Without a version yet
 
-- [ ] **200 or more hooks.** There are 104, and 15 more have a name in the versions above. The other 80 or so still need a list, or the goal gets smaller.
 - [ ] **What 1.0 needs.** Until then, names and props may change from one minor version to the next. This page will say what has to be true for 1.0.
 - [ ] **Trials with real devices and screen readers.** First a page with the 40 components that are used most, and what to try with each. Then NVDA on Windows, an iPhone and an Android phone, VoiceOver and TalkBack. Then a table in the docs: what was tried, with what, and when.
 - [ ] **More guides:** React Router, TanStack Start, Astro, and one repository with several apps.

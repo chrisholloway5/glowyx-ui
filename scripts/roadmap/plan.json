@@ -1,13 +1,79 @@
 {
   "goals": {
-    "components": [2000, "0.6.0"],
-    "templates": [10, "0.3.0"],
-    "icons": [10000, "0.5.0"],
-    "fonts": [500, "0.3.0"],
-    "variables": [2000, "0.6.0"],
-    "themes": [60, "0.6.0"],
-    "hooks": [200, ""],
+    "components": [6000, "0.6.0"],
+    "templates": [30, "0.6.0"],
+    "icons": [30000, "0.6.0"],
+    "fonts": [1500, "0.6.0"],
+    "variables": [6000, "0.6.0"],
+    "themes": [180, "0.6.0"],
+    "hooks": [600, "0.6.0"],
     "kits": [1, "0.3.0"]
+  },
+  "steps": {
+    "components": {
+      "0.3.0": 800,
+      "0.4.0": 2000,
+      "0.5.0": 4000,
+      "0.6.0": 6000
+    },
+    "templates": {
+      "0.3.0": 10,
+      "0.4.0": 18,
+      "0.5.0": 24,
+      "0.6.0": 30
+    },
+    "icons": {
+      "0.3.0": 7000,
+      "0.4.0": 14000,
+      "0.5.0": 22000,
+      "0.6.0": 30000
+    },
+    "fonts": {
+      "0.3.0": 500,
+      "0.4.0": 800,
+      "0.5.0": 1150,
+      "0.6.0": 1500
+    },
+    "variables": {
+      "0.3.0": 1450,
+      "0.4.0": 2500,
+      "0.5.0": 4200,
+      "0.6.0": 6000
+    },
+    "themes": {
+      "0.3.0": 1,
+      "0.4.0": 40,
+      "0.5.0": 110,
+      "0.6.0": 180
+    },
+    "hooks": {
+      "0.3.0": 105,
+      "0.4.0": 250,
+      "0.5.0": 430,
+      "0.6.0": 600
+    }
+  },
+  "groups": {
+    "forms": 560,
+    "dates": 190,
+    "data-display": 620,
+    "media": 240,
+    "navigation": 175,
+    "layout": 105,
+    "overlays": 130,
+    "feedback": 210,
+    "ai": 200,
+    "commerce": 250,
+    "typography": 140,
+    "theme-tools": 20,
+    "charts": 390,
+    "text-effects": 105,
+    "background-effects": 160,
+    "interactive-effects": 265,
+    "icons": 310,
+    "Sections and pages for websites": 1010,
+    "Sections and pages for apps": 1020,
+    "Sections and pages for shops and bookings": 260
   },
   "pieces": {
     "0.3.0": {

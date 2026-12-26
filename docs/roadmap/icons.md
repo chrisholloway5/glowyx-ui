@@ -1,8 +1,8 @@
 <!-- Written by `npm run sync` from scripts/roadmap. Don't edit it. -->
 
-# The way to 10,000 icons
+# The way to 30,000 icons
 
-An icon counts once, however many styles it has. **7,085** are in the library. The list has 3,915 more names. That is more than are needed, because some fall away when they are drawn: they look like another one, or can't be read when they are small. [Back to the roadmap](../../ROADMAP.md)
+An icon counts once, however many styles it has. **7,085** are in the library. The list has 3,915 more names. Some of them fall away when they are drawn: they look like another one, or can't be read when they are small. The other icons up to the goal still need a name. [Back to the roadmap](../../ROADMAP.md)
 
 ## By category
 
