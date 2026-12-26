@@ -1,0 +1,12 @@
+{
+  "id": "proof-close-up",
+  "title": "Close up mark",
+  "category": "text",
+  "tags": ["no space", "proofreading", "correction", "editor", "manuscript"],
+  "shapes": [
+    { "role": "line", "letters": ["A", 5.25, 9] },
+    { "role": "line", "letters": ["B", 18.75, 9] },
+    { "role": "line", "path": "M6.75 5.25c2.5-3 8-3 10.5 0" },
+    { "role": "line", "path": "M6.75 18.75c2.5 3 8 3 10.5 0" }
+  ]
+}
