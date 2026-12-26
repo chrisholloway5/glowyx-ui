@@ -600,6 +600,26 @@ describe("links", () => {
     expect(went).not.toHaveBeenCalled();
   });
 
+  it("are none where a router's has an address that runs a script: the entry is only chosen", async () => {
+    const went = vi.fn();
+    const onValueChange = vi.fn();
+    const user = await open({
+      items: teams,
+      onValueChange,
+      renderItem: (item) => (
+        <WorkspaceSwitcherItem
+          item={item}
+          render={<Link to={item.id === "night" ? " javascript:void 0" : "/t"} go={went} />}
+        />
+      ),
+    });
+    const night = screen.getByRole("option", { name: "Night Shift" });
+    expect(night).not.toHaveAttribute("href");
+    await user.click(night);
+    expect(went).not.toHaveBeenCalled();
+    expect(onValueChange.mock.calls[0]?.[0]).toBe("night");
+  });
+
   it("can be a router's, with something at the end of the row", async () => {
     const went = vi.fn();
     const onValueChange = vi.fn();

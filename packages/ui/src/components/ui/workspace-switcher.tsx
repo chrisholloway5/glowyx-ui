@@ -29,7 +29,7 @@ import { initialsOf } from "../../lib/avatar-initials.js";
 import { changeDetails } from "../../lib/change-details.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { NavCollapsedContext } from "../../lib/nav-collapsed.js";
-import { runsScript } from "../../lib/script-address.js";
+import { runsScript, withoutScript } from "../../lib/script-address.js";
 import { hueClasses, hueFor } from "../../lib/text-hue.js";
 import { isLink, typeOf, unwrapElement } from "../../lib/unwrap-element.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
@@ -667,9 +667,11 @@ export type WorkspaceSwitcherItemProps = WorkspaceSwitcherItemOwnProps &
 
 /** An entry of the panel. With an `href` it is a link, which also opens in a new tab. */
 export const WorkspaceSwitcherItem = forwardRef<HTMLDivElement, WorkspaceSwitcherItemProps>(
-  function WorkspaceSwitcherItem({ item, className, children, render, ...props }, ref) {
+  function WorkspaceSwitcherItem({ item, className, children, render: asked, ...props }, ref) {
     const { choose, close } = usePartOf(useContext(ActionsContext), "WorkspaceSwitcherItem");
+    // An entry whose address runs a script is no link, a router's neither: it is only chosen.
     const href = runsScript(item.href) ? undefined : item.href;
+    const render = withoutScript({ render: asked }).render === asked ? asked : undefined;
     const linked = href !== undefined || isLink(render);
     const pressed = useRef(false);
     const link = {
