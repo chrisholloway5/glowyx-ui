@@ -22,6 +22,7 @@ import { type RefObject, useState } from "react";
 import { site } from "@/content/site";
 import { isWay, ways } from "@/content/ways";
 import { accepted, takeFiles, useFiles } from "@/lib/files";
+import { limits } from "@/lib/limits";
 import { set, useSettings } from "@/lib/settings";
 
 const marks = { quick: <Zap />, thorough: <Lightbulb /> };
@@ -57,13 +58,24 @@ export function PromptBox({
   const isBusy = status === "submitted" || status === "streaming";
 
   async function take(chosen: File[], rejected: File[]) {
-    const { files: taken, refused, kept } = await takeFiles(chosen);
+    let weight = files.reduce((sum, { size }) => sum + size, 0);
+    const fitting = chosen.slice(0, limits.files - files.length).filter(({ size }) => {
+      if (size > limits.file) return true;
+      weight += size;
+      return weight <= limits.allFiles;
+    });
+    const { files: taken, refused, kept } = await takeFiles(fitting);
     setIds((all) => [...all, ...taken.map(({ id }) => id)]);
     const notes = [
       ...rejected.map(
         ({ name }) => `${name} isn't a file of text, and only those can be read here.`,
       ),
       ...refused.map(({ name, why }) => `${name} wasn't taken: ${why}.`),
+      ...(fitting.length < chosen.length
+        ? [
+            `With one question go ${limits.files} files at most, and ${limits.allFiles / 1_000_000} MB together.`,
+          ]
+        : []),
       ...(kept ? [] : ["This browser keeps no files. They go along until you close the page."]),
     ];
     setTrouble(notes.join(" "));
@@ -126,6 +138,7 @@ export function PromptBox({
               : placeholder
           }
           autoFocus={autoFocus}
+          maxLength={limits.question}
           minRows={minRows}
         />
         <PromptInputToolbar>

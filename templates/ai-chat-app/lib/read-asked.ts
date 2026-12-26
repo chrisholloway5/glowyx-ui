@@ -1,8 +1,6 @@
 import { isWay } from "../content/ways";
+import { limits } from "./limits";
 import type { Asked } from "./types";
-
-/** What a question may weigh on its way, in letters. A longer one isn't answered. */
-export const limits = { body: 2_000_000, question: 20_000, messages: 60, files: 10, manner: 2_000 };
 
 const isText = (value: unknown, most = Number.POSITIVE_INFINITY): value is string =>
   typeof value === "string" && value.length <= most;

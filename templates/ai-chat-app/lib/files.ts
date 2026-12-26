@@ -1,13 +1,13 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { readAll, remove, write } from "./database";
+import { newId } from "./id";
+import { limits } from "./limits";
 import { hear, tell } from "./tabs";
 import type { OwnFile } from "./types";
 
 /** What the page takes: files that are text as they are. A PDF would need a program that reads it. */
 export const accepted =
   ".txt,.md,.markdown,.csv,.tsv,.json,.html,.css,.js,.ts,.py,.sql,.xml,.yaml,.yml,.log,text/*";
-/** The greatest size of one, in bytes. */
-export const MOST = 400_000;
 
 interface State {
   ready: boolean;
@@ -58,8 +58,8 @@ export async function takeFiles(chosen: readonly File[]): Promise<Taken> {
   await filesReady();
   const taken: Taken = { files: [], refused: [], kept: true };
   for (const file of chosen) {
-    if (file.size > MOST) {
-      taken.refused.push({ name: file.name, why: `it is larger than ${MOST / 1000} kB` });
+    if (file.size > limits.file) {
+      taken.refused.push({ name: file.name, why: `it is larger than ${limits.file / 1000} kB` });
       continue;
     }
     const text = await file.text().catch(() => "\0");
@@ -72,7 +72,7 @@ export async function takeFiles(chosen: readonly File[]): Promise<Taken> {
 }
 
 export const fileOf = (name: string, text: string): OwnFile => ({
-  id: `own-${crypto.randomUUID()}`,
+  id: newId("own"),
   name,
   text,
   size: new Blob([text]).size,

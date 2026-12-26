@@ -3,6 +3,8 @@ import { site } from "@/content/site";
 import { ask } from "./ask";
 import { readAll, readOne, remove, removeAll, write } from "./database";
 import { filesReady, forgetFiles, ownFile } from "./files";
+import { fit } from "./fit";
+import { newId } from "./id";
 import { settings } from "./settings";
 import { alone, hear, isAnswering, tell } from "./tabs";
 import { questionOf, titleOf, turnsOf, withAnswer, withEntry } from "./tree";
@@ -13,8 +15,6 @@ import type { Answer, Asked, Chat, Head, Piece, Question } from "./types";
  * answered by the server (lib/ask.ts). Pages read them with `useHeads` and `useChat`, and call the functions below.
  */
 
-/** So many messages go along with a question, the last ones. More cost more, and few answers get better by it. */
-const ALONG = 40;
 /** How often the page is drawn while an answer comes, and how often it is stored, in milliseconds. */
 const DRAWN = 40;
 const STORED = 1000;
@@ -182,8 +182,6 @@ function change(id: string, work: (chat: Chat) => Chat): Chat | undefined {
   return next;
 }
 
-const newId = (kind: "q" | "a" | "c") => `${kind}-${crypto.randomUUID().slice(0, 13)}`;
-
 /** Files that go with a question: what is said of them there. */
 const noted = (ids: readonly string[]): Question["files"] =>
   ids.flatMap((id) => {
@@ -296,20 +294,24 @@ export function stop(id: string) {
   else tell({ kind: "stop", id });
 }
 
+const waitingIn = (chat: Chat | null | undefined) =>
+  chat?.entries.find((entry) => entry.from === "assistant" && entry.state === "waiting");
+
 /** Questions that were asked without a connection go out as soon as there is one. */
 async function sendWaiting() {
   if (!navigator.onLine) return;
   for (const { id } of state.heads) {
-    const chat = state.chats.get(id) ?? (await readOne<Chat>("chats", id).catch(() => undefined));
-    const waiting = chat?.entries.find(
-      (entry) => entry.from === "assistant" && entry.state === "waiting",
-    );
-    if (!chat || !waiting || (await isAnswering(id)) || running.has(id)) continue;
-    if (!state.chats.get(id)) hold(chat);
+    const kept = state.chats.get(id) ?? (await readOne<Chat>("chats", id).catch(() => undefined));
+    if (!kept || !waitingIn(kept) || (await isAnswering(id))) continue;
+    if (!state.chats.get(id)) hold(kept);
+    // Looked up once more: it may have gone out while this one was waited for.
+    const waiting = waitingIn(state.chats.get(id));
+    if (!waiting || running.has(id)) continue;
     change(id, (last) =>
       withAnswer(last, waiting.id, (answer) => ({ ...answer, state: "running" })),
     );
-    void run(id, waiting.id);
+    // There may be another one after it.
+    void run(id, waiting.id).then(sendWaiting);
   }
 }
 
@@ -333,8 +335,8 @@ async function askedFor(chat: Chat, answer: Answer, { goesOn, leave }: RunOption
   const files = new Set(past.flatMap((turn) => turn.question.files.map((file) => file.id)));
   const { way, manner, pretend } = settings();
   const before = (past.at(-1)?.answers.indexOf(answer.id) ?? 0) || 0;
-  return {
-    messages: messages.slice(-ALONG),
+  return fit({
+    messages,
     files: [...files].flatMap((id) => {
       const file = ownFile(id);
       return file ? [{ id, name: file.name, text: file.text }] : [];
@@ -345,7 +347,7 @@ async function askedFor(chat: Chat, answer: Answer, { goesOn, leave }: RunOption
     ...(goesOn && { soFar: answer.text }),
     ...(leave && { leave }),
     ...(pretend && !leave && { pretend }),
-  };
+  });
 }
 
 function run(id: string, answerId: string, options: RunOptions = {}): Promise<void> {

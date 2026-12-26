@@ -1,6 +1,7 @@
 import { assistant } from "../../../lib/assistant";
+import { limits } from "../../../lib/limits";
 import { streamOf } from "../../../lib/pieces";
-import { limits, readAsked } from "../../../lib/read-asked";
+import { readAsked } from "../../../lib/read-asked";
 
 /** The longest that an answer may take, in seconds, on hosts that ask for it. */
 export const maxDuration = 300;

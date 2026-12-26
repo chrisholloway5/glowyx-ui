@@ -13,7 +13,8 @@ import {
 import { Trash2 } from "lucide-react";
 import { papers } from "@/content/papers";
 import { fileHref, site } from "@/content/site";
-import { accepted, dropFile, keepFiles, MOST, takeFiles, useFiles } from "@/lib/files";
+import { accepted, dropFile, keepFiles, takeFiles, useFiles } from "@/lib/files";
+import { limits } from "@/lib/limits";
 import { paint } from "@/lib/paint";
 import type { OwnFile } from "@/lib/types";
 
@@ -111,7 +112,7 @@ export function FileList() {
           multiple
           value={[]}
           accept={accepted}
-          maxSize={MOST}
+          maxSize={limits.file}
           onFilesAdded={(added) => void take(added.flatMap(({ file }) => file ?? []))}
           labels={{
             rules: ({ maxSize }) => `Files of text: notes, tables, code. Up to ${maxSize} each`,
