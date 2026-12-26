@@ -345,7 +345,10 @@ describe("a field", () => {
       expect(option).not.toHaveAttribute("href");
       await userEvent.click(option);
       await waitFor(() => expect(sent()).toBe("fr"));
-      expect(screen.getByRole("combobox", { name: "Your language" })).toHaveTextContent("Français");
+      // With many languages the search field is a combobox too, and goes only after the choice.
+      expect(await screen.findByRole("combobox", { name: "Your language" })).toHaveTextContent(
+        "Français",
+      );
       await userEvent.click(screen.getByRole("button", { name: "Undo", hidden: true }));
       await waitFor(() => expect(sent()).toBe("de"));
       expect(screen.getByRole("combobox", { name: "Your language" })).toHaveTextContent("Deutsch");
