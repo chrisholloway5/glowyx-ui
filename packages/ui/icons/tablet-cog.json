@@ -1,0 +1,17 @@
+{
+  "id": "tablet-cog",
+  "title": "Tablet settings",
+  "category": "devices",
+  "tags": [
+    "tablet settings",
+    "configure tablet",
+    "manage tablet",
+    "tablet options",
+    "pad settings",
+    "configure pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

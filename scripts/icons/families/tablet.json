@@ -1,0 +1,29 @@
+{
+  "id": "tablet",
+  "title": "Tablet",
+  "category": "devices",
+  "names": ["tablet", "pad"],
+  "shapes": [{ "part": "tablet" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "music",
+    "search",
+    "mail",
+    "lock",
+    "home",
+    "cog",
+    "camera",
+    "wifi",
+    "medical",
+    "user",
+    "shield",
+    "down",
+    "up"
+  ],
+  "inside": [12, 9.75, 1.25]
+}

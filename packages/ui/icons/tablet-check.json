@@ -1,0 +1,17 @@
+{
+  "id": "tablet-check",
+  "title": "Tablet with check",
+  "category": "devices",
+  "tags": [
+    "tablet done",
+    "approved tablet",
+    "confirmed tablet",
+    "tablet complete",
+    "pad done",
+    "approved pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}
