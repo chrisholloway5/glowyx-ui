@@ -76,7 +76,10 @@ export const collection: {
   href: "https://maps.example/brindlecote",
 };
 
-/** What is paid beside the dishes. Each has its reason, which the guest reads. */
+/**
+ * What is paid beside the dishes. Each has its reason, which the guest reads. Name them all on the menu already: a
+ * sum that grows on the last page is what people turn back at.
+ */
 export const fees: readonly FoodFee[] = [
   {
     id: "delivery",
@@ -85,12 +88,6 @@ export const fees: readonly FoodFee[] = [
     reason: "The way to your door. From €40.00 on it is free.",
     way: "delivery",
     freeFrom: "40.00",
-  },
-  {
-    id: "boxes",
-    name: "Boxes",
-    amount: "0.60",
-    reason: "Of pressed fibre. They go into the paper bin.",
   },
 ];
 

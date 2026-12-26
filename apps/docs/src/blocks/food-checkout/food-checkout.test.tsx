@@ -58,15 +58,15 @@ describe("FoodCheckout", () => {
     const tip = part("Tip for the rider");
     expect(tip.getByRole("radio", { name: "No tip" })).toBeChecked();
     expect(sums()).not.toHaveTextContent("Tip");
-    expect(button()).toHaveAccessibleName("Order, €38.80");
+    expect(button()).toHaveAccessibleName("Order, €38.20");
     await user.click(tip.getByRole("radio", { name: "10%, €3.53" }));
     expect(sums()).toHaveTextContent("Tip for the rider€3.53");
-    expect(button()).toHaveAccessibleName("Order, €42.33");
+    expect(button()).toHaveAccessibleName("Order, €41.73");
     await user.click(tip.getByRole("radio", { name: "Another sum" }));
-    expect(button()).toHaveAccessibleName("Order, €38.80");
+    expect(button()).toHaveAccessibleName("Order, €38.20");
     await user.type(tip.getByRole("textbox", { name: "Your tip" }), "2");
     await user.tab();
-    expect(button()).toHaveAccessibleName("Order, €40.80");
+    expect(button()).toHaveAccessibleName("Order, €40.20");
   });
 
   it("gives a reason for each fee", () => {
@@ -98,7 +98,7 @@ describe("FoodCheckout", () => {
       time: null,
       tip: "0.00",
       method: "card",
-      total: "38.80",
+      total: "38.20",
     });
     const thanks = await screen.findByRole("heading", { name: "The kitchen has your order" });
     expect(thanks).toHaveFocus();
@@ -133,7 +133,7 @@ describe("FoodCheckout", () => {
 
     await user.click(screen.getByRole("button", { name: "Take Almond cake, €5.80" }));
     expect(screen.getByText("Almond cake comes along in its place.")).toHaveFocus();
-    expect(button()).toHaveAccessibleName("Order, €39.40");
+    expect(button()).toHaveAccessibleName("Order, €38.80");
     await later();
     await user.click(button());
     const [first, second] = onOrder.mock.calls.map(([order]) => order);
@@ -164,7 +164,7 @@ describe("FoodCheckout", () => {
     await user.click(button());
     expect(onOrder).toHaveBeenCalledOnce();
     expect(button()).toHaveAccessibleDescription("There is nothing in your order.");
-    // Nor do boxes cost anything then.
+    // Nor does the way cost anything then.
     expect(button()).toHaveAccessibleName("Order");
   });
 
@@ -260,8 +260,10 @@ describe("FoodCheckout", () => {
       method: "counter",
       // Neither the way nor a tip for whoever would have brought it.
       tip: "0.00",
-      total: "5.80",
+      total: "5.20",
     });
+    // The number is only for a rider, as the page says beside it.
+    expect(onOrder.mock.calls[0]?.[0]).not.toHaveProperty("phone");
     expect(await screen.findByText(/You can collect it at about 19:05/)).toBeVisible();
   });
 
@@ -357,8 +359,8 @@ describe("the sums", () => {
   it("lets a fee go from its sum on, and takes nothing off for a tip below nothing", () => {
     const many = lines.map((line) => ({ ...line, quantity: 3 }));
     expect(sumsOf(many, by).fees[0]).toMatchObject({ id: "delivery", isFree: true });
-    expect(sumsOf(many, by).total).toBe("87.00");
-    expect(sumsOf(lines, { ...by, tip: { amount: "-5" } }).total).toBe("38.80");
+    expect(sumsOf(many, by).total).toBe("86.40");
+    expect(sumsOf(lines, { ...by, tip: { amount: "-5" } }).total).toBe("38.20");
   });
 
   it("offers what people hand over, and never less than the sum", () => {

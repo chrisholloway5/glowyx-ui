@@ -30,7 +30,7 @@ export default {
       code: "<FoodCheckout lines={lines} usual={null} places={[]} />",
     },
     {
-      text: "Each fee in `fees` needs a `reason`, which stands below its name. `freeFrom` lets it go from a sum on, and `way` keeps it to food that is brought or collected.",
+      text: "Each fee in `fees` needs a `reason`, which stands below its name. `freeFrom` lets it go from a sum on, and `way` keeps it to food that is brought or collected. Name every fee on your menu too, so that the sum here is the one that people have seen there.",
       code: '{\n  id: "night",\n  name: "After ten at night",\n  amount: "1.50",\n  reason: "It goes to whoever cooks and rides so late.",\n}',
     },
     {

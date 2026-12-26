@@ -95,7 +95,7 @@ test("puts the focus on what has run out, and then on what comes instead", { tag
   await expect(title).toBeInViewport();
   await page.getByRole("button", { name: "Take Almond cake, €5.80" }).click();
   await expect(page.getByText("Almond cake comes along in its place.")).toBeFocused();
-  await expect(last(page)).toHaveText("Order, €39.40");
+  await expect(last(page)).toHaveText("Order, €38.80");
 });
 
 test("goes by the clock, and says when a chosen time is over", { tag }, async ({ page }) => {

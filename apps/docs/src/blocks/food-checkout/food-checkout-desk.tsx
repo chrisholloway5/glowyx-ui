@@ -68,7 +68,8 @@ export interface FoodOrder {
   /** Where it goes. `null` for an order that is collected. */
   place: Omit<FoodPlace, "id" | "name"> | null;
   name: string;
-  phone: string;
+  /** For the rider. An order that is collected has none. */
+  phone?: string;
   note?: string;
   /** Where it is left, if nobody is to ring. */
   leaveAt?: string;
@@ -358,7 +359,7 @@ export function FoodCheckoutDesk({
             }
           : null,
       name: person.name.trim(),
-      phone: person.phone.trim(),
+      ...(way === "delivery" && { phone: person.phone.trim() }),
       ...(way === "delivery" && full(note) && { note: full(note) as string }),
       ...(way === "delivery" && door !== null && { leaveAt: door.trim() }),
       time,
