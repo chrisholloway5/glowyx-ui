@@ -278,7 +278,9 @@ function Waiting({ multiple }: { multiple: boolean }): ReactElement {
           data-slot="async-combobox-waiting-row"
           className="flex h-8 items-center gap-2 px-2"
         >
-          {multiple && <Skeleton className="size-4 shrink-0 rounded-sm" />}
+          {multiple && (
+            <Skeleton className="size-4 shrink-0 rounded-(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem))" />
+          )}
           <Skeleton className={cn("h-3.5", width)} />
         </div>
       ))}
