@@ -441,6 +441,9 @@ interface Refusal {
   problem: FileProblem;
 }
 
+const isSameFile = (a: File, b: File) =>
+  a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
+
 let made = 0;
 
 function useUploads(
@@ -505,7 +508,8 @@ function useUploads(
     uploads,
     refused,
     add(files: readonly File[], others: readonly File[] = []) {
-      const result = checkFiles(files, { ...rules, current: uploads.map(({ file }) => file) });
+      const going = uploads.filter(({ state }) => state !== "error");
+      const result = checkFiles(files, { ...rules, current: going.map(({ file }) => file) });
       setRefused([
         ...result.refused.map(({ file, problem }) => ({ name: file.name, problem })),
         ...others.map(({ name }) => ({ name, problem: "type" as const })),
@@ -514,8 +518,13 @@ function useUploads(
         made += 1;
         return { id: `upload-${made}`, file, state: "ready" };
       });
-      if (next.length > 0) setUploads((all) => [...all, ...next]);
+      if (next.length === 0) return;
+      // One that failed and is sent anew stands there once.
+      const isAnew = ({ state, file }: Upload) =>
+        state === "error" && next.some((each) => isSameFile(each.file, file));
+      setUploads((all) => [...all.filter((each) => !isAnew(each)), ...next]);
     },
+    forgetRefused: () => setRefused([]),
     cancel(id: string) {
       running.current.get(id)?.abort();
       running.current.delete(id);

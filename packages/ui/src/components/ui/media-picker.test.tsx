@@ -525,6 +525,22 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(screen.getByText("1 chosen file is no longer there.")).toBeInTheDocument();
   });
 
+  it("sends a file again that failed, and refuses one that is on its way", async () => {
+    const { tasks, onUpload } = byHand();
+    render(<Page onUpload={onUpload} />);
+    const same = file("sea.jpg");
+    choose(same);
+    choose(same);
+    expect(tasks).toHaveLength(1);
+    expect(screen.getByText("sea.jpg is on its way already.")).toBeInTheDocument();
+    await act(async () => tasks[0]?.fail(new Error("The disk is full.")));
+    choose(same);
+    expect(tasks).toHaveLength(2);
+    expect(screen.queryByText("sea.jpg is on its way already.")).toBeNull();
+    expect(screen.queryByText(/The disk is full\./)).toBeNull();
+    expect(document.querySelectorAll("[data-slot=media-picker-uploads] > li")).toHaveLength(1);
+  });
+
   it("stops one that is cancelled, and all when the picker goes", () => {
     const { tasks, onUpload } = byHand();
     const { unmount } = render(<Page onUpload={onUpload} />);
