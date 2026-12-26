@@ -244,8 +244,10 @@ describe("OrgChart", () => {
   it("takes words, a class, a ref and any other prop", () => {
     const ref = createRef<HTMLElement>();
     render(
-      <Company
+      <OrgChart
         ref={ref}
+        label="Company"
+        nodes={company}
         id="chart"
         className="mt-9"
         labels={{ team: (name, count) => `${count} bei ${name}` }}
