@@ -153,14 +153,14 @@ export const labels = {
   needsPerson: "Choose who paid.",
   needsReceipt: (from: string) => `From ${from} on a receipt is needed.`,
   isLater: "This day is still to come.",
-  notAdded: "It was not added. What you typed is still here.",
+  notAdded: "That didn't work. What you typed is still here.",
   // Afterwards
   added: (what: string, amount: string) => `${what}, ${amount} added.`,
   hidden: "The project you look at hides it.",
   show: "Show it",
   undo: "Undo",
   undone: (what: string) => `${what} was taken out again.`,
-  notUndone: "It could not be taken out. Try again.",
+  notUndone: (what: string) => `${what} could not be taken out. Try again.`,
   // On closing with something in the form
   leave: "Close without adding it?",
   leaveText: "What you typed is lost.",

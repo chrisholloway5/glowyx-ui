@@ -45,6 +45,8 @@ import {
 } from "glowyx-ui";
 import { ChevronDownIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import type { Heard } from "./form-drawer-answer";
 import type { ExpenseValues, labels as ourLabels } from "./form-drawer-data";
 
 export interface QuickFormProps {
@@ -55,8 +57,11 @@ export interface QuickFormProps {
    * `true` when it is to stay after all, though `open` is false already, as after the browser's Back.
    */
   onOpenChange: (open: boolean) => void;
-  /** Adds it. Rejects with an Error, or with `{ fields: { amount: "…" } }`. */
-  onAdd: (values: ExpenseValues, receipt: File | null, another: boolean) => Promise<void>;
+  /** Adds it, and answers with `null` or with what is to be said about it. */
+  onAdd: (
+    values: ExpenseValues,
+    receipt: File | null,
+  ) => Promise<Extract<Heard<unknown>, { ok: false }> | null>;
   /** What was added last, and what can be done about it. It is said when it comes. */
   last: ReactNode;
   projects: readonly string[];
@@ -77,12 +82,6 @@ const none: ExpenseValues = {
 };
 const noErrors: Record<string, string> = {};
 const needs = (words: string) => (value: unknown) => (String(value ?? "").trim() ? null : words);
-
-/** What a server says about single fields. */
-function fieldsOf(reason: unknown): Record<string, string> | null {
-  const fields = (reason as { fields?: Record<string, string> } | null)?.fields;
-  return fields && Object.keys(fields).length > 0 ? fields : null;
-}
 
 /** The short form, in a drawer or a dialog. It keeps what was typed until that is added or given up. */
 export function QuickForm(props: QuickFormProps) {
@@ -118,8 +117,19 @@ export function QuickForm(props: QuickFormProps) {
     receiptFrom === null ? null : formatMoney(receiptFrom, { currency, locale, trimZeros: true });
 
   function set(change: Partial<ExpenseValues>) {
+    // It would be gone with the form once this one is added.
+    if (saving) return;
     setValues((now) => ({ ...now, ...change }));
     setFailure(null);
+    // With another amount it may need none.
+    if ("amount" in change) forgetReceipt();
+  }
+
+  function forgetReceipt() {
+    setErrors((now) => {
+      const { receipt, ...others } = now;
+      return receipt === undefined ? now : others;
+    });
   }
 
   function begin(from: ExpenseValues) {
@@ -160,24 +170,23 @@ export function QuickForm(props: QuickFormProps) {
     setErrors(noErrors);
     setFailure(null);
     setSaving(true);
-    try {
-      await onAdd(
-        { ...values, what: values.what.trim(), note: values.note.trim() },
-        receipt,
-        another,
-      );
-      if (another) {
-        isNext.current = true;
-        begin({ ...none, day: values.day, project: values.project, paidBy: values.paidBy });
-      } else close();
-    } catch (reason) {
-      const fields = fieldsOf(reason);
-      if (fields) setErrors(fields);
-      else setFailure((reason instanceof Error && reason.message) || labels.notAdded);
-      if (fields?.receipt || fields?.note) setMore(true);
-    }
+    const typed = { ...values, what: values.what.trim(), note: values.note.trim() };
+    const refused = await onAdd(typed, receipt);
     isBusy.current = false;
     setSaving(false);
+    if (refused) {
+      const said = Object.entries(refused.fields ?? noErrors);
+      setErrors(refused.fields ?? noErrors);
+      if (refused.fields?.receipt || refused.fields?.note) setMore(true);
+      // What is wrong with something that isn't asked for here has no field to stand at.
+      const others = said.filter(([name]) => !(name === "receipt" || name in none));
+      setFailure(
+        said.length === 0 ? refused.note : others.map(([, words]) => words).join(" ") || null,
+      );
+    } else if (another) {
+      isNext.current = true;
+      begin({ ...none, day: values.day, project: values.project, paidBy: values.paidBy });
+    } else close();
   }
 
   const isOpen = open || isLeft || saving;
@@ -215,7 +224,14 @@ export function QuickForm(props: QuickFormProps) {
   );
 
   const form = (
-    <Form className="contents" errors={errors} onFormSubmit={() => void add()}>
+    <Form
+      className="contents"
+      errors={errors}
+      // What was said of the last try stays until this one, and mustn't hold it back: something else may have
+      // been mended. At once, or the form would be looked through with it.
+      onSubmitCapture={() => errors !== noErrors && flushSync(() => setErrors(noErrors))}
+      onFormSubmit={() => void add()}
+    >
       <Header>
         <Title>{labels.formTitle}</Title>
       </Header>
@@ -298,8 +314,9 @@ export function QuickForm(props: QuickFormProps) {
                     labels={labels.file}
                     value={files}
                     onValueChange={(next) => {
+                      if (saving) return;
                       setFiles(next);
-                      setErrors(noErrors);
+                      forgetReceipt();
                     }}
                   />
                 </Field>

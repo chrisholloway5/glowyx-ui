@@ -33,6 +33,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
+import { heard, type Refused } from "./form-drawer-answer";
 import {
   type Expense,
   type ExpenseValues,
@@ -58,12 +60,13 @@ export interface FormDrawerProps
   /** From this amount on a receipt is needed. `null` asks for none. */
   receiptFrom?: number | null;
   /**
-   * Adds one, and answers with it as your server has it, its id above all. Reject it with an Error to say
-   * why that didn't work, or with `{ fields: { amount: "…" } }` to say it at the fields. The form stays.
+   * Adds one, and answers with it as your server has it, its id above all. Answer with `{ ok: false }` and
+   * a `message`, or `errors` by the names of the fields, when that didn't work. A promise that is rejected
+   * counts as well, with an Error or with `{ fields }`. The form stays.
    */
   // biome-ignore lint/suspicious/noConfusingVoidType: a function that answers nothing is right as well
-  onAdd?: (values: ExpenseValues, receipt: File | null) => Promise<Expense | void>;
-  /** Takes the last one out again. */
+  onAdd?: (values: ExpenseValues, receipt: File | null) => Promise<Added | Refused | void>;
+  /** Takes the last one out again. Undo is offered where this is given and `onAdd` answered with an id. */
   onUndo?: (expense: Expense) => Promise<unknown>;
   /** Where the form opens: at the end of the page over the list, or in the middle. */
   as?: "drawer" | "dialog";
@@ -77,6 +80,14 @@ export interface FormDrawerProps
   locale?: string;
   currency?: string;
 }
+
+/** What the server made of it. What it leaves out stands there as it was typed. */
+export type Added = Pick<Expense, "id"> & Partial<Expense>;
+
+/** One that was added here. `before` is the list as it was then, or `null` where the server gave an id. */
+type Own = { expense: Expense; before: string | null };
+
+const idsOf = (expenses: readonly Expense[]) => expenses.map(({ id }) => id).join("\n");
 
 /** A list, and a short form beside it that adds one after the other without leaving it. */
 export function FormDrawer({
@@ -101,32 +112,47 @@ export function FormDrawer({
 }: FormDrawerProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const titleId = useId();
-  const [added, setAdded] = useState<readonly Expense[]>([]);
+  const [added, setAdded] = useState<readonly Own[]>([]);
   const [removed, setRemoved] = useState<readonly string[]>([]);
   const [project, setProject] = useState<string | null>(null);
   /** The one that was added last, for as long as it can be taken out again. */
-  const [last, setLast] = useState<Expense | null>(null);
+  const [last, setLast] = useState<Own | null>(null);
   const [note, setNote] = useState<string | null>(null);
-  const [isUndoing, setIsUndoing] = useState(false);
+  /** The ids of those that are being taken out. */
+  const [undoing, setUndoing] = useState<readonly string[]>([]);
+  /** Whether the list was there once. While it is fetched again the form stays as it is. */
+  const [wasReady, setWasReady] = useState(status === "ready");
   const [lit, setLit] = useState<string | null>(null);
   const [isOpenHere, setIsOpenHere] = useState(false);
   const [address, setAddress] = useHash();
   const isPushed = useRef(false);
   const count = useRef(0);
   const row = useRef<HTMLTableRowElement>(null);
+  const line = useRef<HTMLParagraphElement>(null);
+  const latest = useRef(last);
 
   const open = hash ? address === hash : isOpenHere;
   const Title = `h${headingLevel}` as "h1";
   const Heading = `h${headingLevel + 1}` as "h2";
   const money = (amount: string) => formatMoney(amount, { currency, locale });
 
-  // What the server hands in counts more than what was added here.
+  if (status === "ready" && !wasReady) setWasReady(true);
+  // What the server hands in counts more than what was added here: once it has it, or has another list than
+  // when one without an id was added, it alone says what there is.
   const known = new Set(expenses.map(({ id }) => id));
-  const all = [...added.filter(({ id }) => !known.has(id)), ...expenses]
+  const own = added.filter(({ expense, before }) =>
+    before === null ? !known.has(expense.id) : before === idsOf(expenses),
+  );
+  if (own.length < added.length) setAdded(own);
+  const all = [...own.map(({ expense }) => expense), ...expenses]
     .filter(({ id }) => !removed.includes(id))
     .sort((a, b) => b.day.localeCompare(a.day));
   const shown = project === null ? all : all.filter((one) => one.project === project);
-  const isHidden = last !== null && project !== null && last.project !== project;
+  const isHidden = last !== null && project !== null && last.expense.project !== project;
+
+  useEffect(() => {
+    latest.current = last;
+  });
 
   // The new row is lit for a moment once the form no longer lies over it.
   useEffect(() => {
@@ -151,9 +177,16 @@ export function FormDrawer({
   }
 
   async function add(values: ExpenseValues, receipt: File | null) {
-    const answer = await (onAdd ?? pretend)(values, receipt);
+    const result = await heard<Added | undefined>(
+      async () => (await (onAdd ?? pretend)(values, receipt)) ?? undefined,
+      labels.notAdded,
+    );
+    if (!result.ok) return result;
+    const { answer } = result;
+    // An answer without an id, such as `{ ok: true }`, says no more than none at all.
+    const isNamed = answer?.id !== undefined;
     count.current += 1;
-    const expense: Expense = answer ?? {
+    const expense: Expense = {
       id: `new-${count.current}`,
       what: values.what,
       amount: values.amount ?? "0",
@@ -162,35 +195,62 @@ export function FormDrawer({
       paidBy: values.paidBy ?? "",
       receipt: receipt?.name,
       note: values.note || undefined,
+      ...(isNamed && answer),
     };
-    setAdded((now) => [expense, ...now]);
-    setLast(expense);
+    const one: Own = { expense, before: isNamed || !onAdd ? null : idsOf(expenses) };
+    setAdded((now) => [one, ...now]);
+    setLast(one);
     setNote(null);
     setLit(expense.id);
+    return null;
   }
 
-  async function undo() {
-    if (!last) return;
-    setIsUndoing(true);
-    try {
-      await (onUndo ?? pretend)(last);
-      setRemoved((now) => [...now, last.id]);
-      setNote(labels.undone(last.what));
-      setLast(null);
-    } catch {
-      setNote(labels.notUndone);
-    }
-    setIsUndoing(false);
+  /** The button in the line may go with this. Whoever was on it finds the line, others stay where they are. */
+  function keepFocus(change: () => void) {
+    const active = document.activeElement;
+    const isHere = active === document.body || line.current?.parentElement?.contains(active);
+    flushSync(change);
+    if (isHere && !document.activeElement?.closest("button")) line.current?.focus();
   }
+
+  async function undo(one: Own) {
+    const { id, what } = one.expense;
+    if (undoing.includes(id)) return;
+    setUndoing((now) => [...now, id]);
+    const result = await heard(() => (onUndo ?? pretend)(one.expense), labels.notUndone(what));
+    const newer = latest.current === one ? null : latest.current;
+    keepFocus(() => {
+      setUndoing((now) => now.filter((other) => other !== id));
+      if (result.ok) {
+        setRemoved((now) => [...now, id]);
+        setNote(newer ? `${labels.undone(what)} ${addedWords(newer)}` : labels.undone(what));
+        setLast(newer);
+      } else {
+        // Undo beside these words is about this one again.
+        setNote(result.note);
+        setLast(one);
+      }
+    });
+  }
+
+  const addedWords = ({ expense }: Own) => labels.added(expense.what, money(expense.amount));
+  // A server can't take out what it gave no id.
+  const canUndo = last?.before === null && (!onAdd || onUndo !== undefined);
 
   const lastLine = (note !== null || last !== null) && (
     <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-muted px-3 py-2 text-sm">
-      <p className="wrap-anywhere min-w-0">
-        {note ?? (last && labels.added(last.what, money(last.amount)))}
+      <p ref={line} tabIndex={-1} className="wrap-anywhere min-w-0 focus:outline-hidden">
+        {note ?? (last && addedWords(last))}
         {isHidden && ` ${labels.hidden}`}
       </p>
-      {last && (
-        <Button variant="link" size="sm" className="px-0" loading={isUndoing} onClick={undo}>
+      {last && canUndo && (
+        <Button
+          variant="link"
+          size="sm"
+          className="px-0"
+          loading={undoing.includes(last.expense.id)}
+          onClick={() => undo(last)}
+        >
           {labels.undo}
         </Button>
       )}
@@ -199,10 +259,12 @@ export function FormDrawer({
           variant="link"
           size="sm"
           className="px-0"
-          onClick={() => {
-            setProject(null);
-            setLit(last.id);
-          }}
+          onClick={() =>
+            keepFocus(() => {
+              setProject(null);
+              setLit(last.expense.id);
+            })
+          }
         >
           {labels.show}
         </Button>
@@ -242,7 +304,7 @@ export function FormDrawer({
             <p className="mt-1 max-w-prose text-pretty text-muted-foreground">{description}</p>
           )}
         </div>
-        {status === "ready" && addButton}
+        {wasReady && addButton}
       </header>
 
       {status === "ready" && all.length > 0 && (
@@ -259,7 +321,7 @@ export function FormDrawer({
               ))}
             </SelectContent>
           </Select>
-          <p className="text-muted-foreground text-sm tabular-nums">
+          <p suppressHydrationWarning className="text-muted-foreground text-sm tabular-nums">
             {labels.total(
               money(
                 sumMoney(
@@ -329,17 +391,20 @@ export function FormDrawer({
                   {/* What the columns say that have no room here. */}
                   <span className="wrap-anywhere block font-normal text-muted-foreground text-sm @2xl/expenses:hidden">
                     {expense.project}, {expense.paidBy}
-                    <span className="@xl/expenses:hidden">
+                    <span suppressHydrationWarning className="@xl/expenses:hidden">
                       , {formatDate(expense.day, { locale })}
                     </span>
                   </span>
                 </TableHead>
                 <TableCell className="@max-2xl/expenses:hidden">{expense.project}</TableCell>
                 <TableCell className="@max-2xl/expenses:hidden">{expense.paidBy}</TableCell>
-                <TableCell className="whitespace-nowrap @max-xl/expenses:hidden">
+                <TableCell
+                  suppressHydrationWarning
+                  className="whitespace-nowrap @max-xl/expenses:hidden"
+                >
                   {formatDate(expense.day, { locale })}
                 </TableCell>
-                <TableCell numeric className="whitespace-nowrap">
+                <TableCell numeric suppressHydrationWarning className="whitespace-nowrap">
                   {money(expense.amount)}
                 </TableCell>
               </TableRow>
@@ -351,7 +416,7 @@ export function FormDrawer({
 
       <QuickForm
         as={as}
-        open={open && status === "ready"}
+        open={open && wasReady}
         onOpenChange={setOpen}
         onAdd={add}
         last={open && lastLine}
