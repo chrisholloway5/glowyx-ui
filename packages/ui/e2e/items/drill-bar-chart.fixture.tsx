@@ -4,7 +4,8 @@ import { DrillBarChart } from "../../src/components/charts/drill-bar-chart.js";
 
 let failed = false;
 async function loadChildren(id: string) {
-  await new Promise((done) => setTimeout(done, 100));
+  // The test says when, or a slow machine would miss what shows until then.
+  await new Promise((done) => window.addEventListener("answer", done, { once: true }));
   if (id === "/Asia" && !failed) {
     failed = true;
     throw new Error("offline");
@@ -24,11 +25,12 @@ if (root)
         children: [
           { name: "Europe", value: 42 },
           { name: "Asia", value: 40 },
+          { name: "The islands of the southern ocean", value: 20 },
           { name: "Moon", value: 1 },
         ],
       }}
       loadChildren={loadChildren}
-      hasChildren={({ name }) => name === "Europe" || name === "Asia"}
+      hasChildren={({ name }) => name !== "Moon"}
       label="Sales"
       locale="en-US"
       animate="none"

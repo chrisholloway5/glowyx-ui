@@ -342,6 +342,24 @@ describe("DrillBarChart that loads", () => {
     expect(screen.getByRole("figure")).not.toHaveAttribute("aria-busy");
   });
 
+  it("can open branches of which no value is known yet", async () => {
+    const user = userEvent.setup();
+    const { loadChildren, answer } = request();
+    const data = { name: "Files", children: [{ name: "Photos" }, { name: "Videos" }] };
+    render(chart({ data, loadChildren }));
+    expect(names()).toEqual(["Photos", "Videos"]);
+    expect(says()).toBe("Photos: No data, can be opened");
+    expect(screen.getByRole("figure")).toHaveAccessibleDescription("Files: No data. Bars: 2");
+    await user.tab();
+    await user.keyboard("{ArrowRight}{ArrowLeft}{ArrowDown}{ArrowDown}{Enter}");
+    expect(loadChildren).toHaveBeenCalledExactlyOnceWith("/Videos", data.children[1]);
+    await answer("/Videos", [{ name: "Holidays", value: 190 }]);
+    expect(names()).toEqual(["Holidays"]);
+    expect(slider()).toHaveFocus();
+    await user.keyboard("{Backspace}");
+    expect(says()).toBe("Videos: 190, 100%, can be opened");
+  });
+
   it("asks only for those that have parts", async () => {
     const user = userEvent.setup();
     const { loadChildren } = request();

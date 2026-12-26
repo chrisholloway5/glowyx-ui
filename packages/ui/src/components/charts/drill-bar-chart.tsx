@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useChartActive, useChartFrame } from "../../hooks/chart-context.js";
+import { type ChartFrameView, useChartActive, useChartFrame } from "../../hooks/chart-context.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useHierarchyView } from "../../hooks/use-hierarchy-view.js";
@@ -93,7 +93,7 @@ export interface DrillBarChartOwnProps
   defaultRootId?: string | null | undefined;
   /** Called when somebody opens a bar or goes up, with null for the top. */
   onRootIdChange?: ((rootId: string | null) => void) | undefined;
-  /** Called with the node whose bar was opened. */
+  /** Called with the node whose bar was opened. For the bar of the smallest ones it is the branch they belong to. */
   onOpen?: ((node: HierarchyNode) => void) | undefined;
   /**
    * Fetches the children of a branch when it is first opened. They are kept. A promise that fails shows `errorLabel` and a
@@ -319,6 +319,12 @@ function Action({
 /** Without word from the page, a node that has no `children` may have some. */
 const always = () => true;
 
+/** Where the arrow keys go along rows, and along columns. */
+const steps: Record<"horizontal" | "vertical", Partial<Record<string, number>>> = {
+  horizontal: { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 },
+  vertical: { ArrowDown: -1, ArrowLeft: -1, ArrowUp: 1, ArrowRight: 1 },
+};
+
 type Load = "loading" | "failed" | readonly HierarchyNode[];
 
 /** Bars that open into the parts they are made of, with a way back to the top. */
@@ -485,12 +491,31 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
         : best,
     0,
   );
+  // A folder may only know what is in it once it is opened. Without any value a chart counts as empty, and nobody could
+  // open one: marks as wide as the plot keep the rows there.
+  const blank = opens.includes(true) && sums.every((sum) => sum === null);
+  const marksOf = ({ extent }: ChartFrameView) =>
+    parts.map(({ id, name }, row) => {
+      const { from, to } = extent(row);
+      const [middle, thickness] = [(from + to) / 2, to - from];
+      return {
+        id,
+        row,
+        title: name,
+        ...(level
+          ? { x: 50, y: middle, width: 100, height: thickness }
+          : { x: middle, y: 50, width: thickness, height: 100 }),
+      };
+    });
+
   const summary = [
-    fillTemplate(text.way, {
-      name: nameOf(view),
-      count: plain.format(parts.length),
-      total: writeSum(view.node.sum),
-    }),
+    blank
+      ? openedText(view)
+      : fillTemplate(text.way, {
+          name: nameOf(view),
+          count: plain.format(parts.length),
+          total: writeSum(view.node.sum),
+        }),
     (sums[largest] ?? null) === null
       ? ""
       : fillTemplate(text.most, { name: parts[largest]?.name ?? "", value: amountOf(largest) }),
@@ -550,6 +575,9 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
       data-slot={`${slot}-root`}
       className={cn(
         "flex h-(--glowyx-drill-bar-chart-height) min-w-0 flex-col gap-2 text-xs",
+        // On one line whatever the bar is called: a second one would take room from the bars, which then moved away
+        // under the pointer. The bar, the tooltip and the button's name have all of it.
+        "[&_[data-slot=drill-bar-chart-action-text]]:truncate [&_[data-slot=drill-bar-chart-action]_button]:block [&_[data-slot=drill-bar-chart-action]_button]:truncate",
         className,
       )}
       style={{ "--glowyx-drill-bar-chart-height": `${height}rem`, ...style } as CSSProperties}
@@ -581,8 +609,15 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
           valueAxis={{ hidden: bare, ...valueAxis }}
           grid={bare ? { lines: "none", ...grid } : grid}
           noteAt={(_, row) => shareOf(row)}
+          marks={blank ? marksOf : undefined}
           cursor={{
             start: 0,
+            step: blank
+              ? (row, key) => {
+                  const by = steps[orientation][key];
+                  return by ? Math.min(parts.length - 1, Math.max(0, row + by)) : null;
+                }
+              : undefined,
             textAt: (row) =>
               `${parts[row]?.name ?? ""}: ${[amountOf(row), shareOf(row), opens[row] && text.opens]
                 .filter(Boolean)

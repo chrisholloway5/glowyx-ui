@@ -42,7 +42,11 @@ const drillBarChartProps = {
     type: "(rootId) => void",
     description: "Called when somebody opens a bar or goes up, with null for the top.",
   },
-  onOpen: { type: "(node) => void", description: "Called with the node whose bar was opened." },
+  onOpen: {
+    type: "(node) => void",
+    description:
+      "Called with the node whose bar was opened. For the bar of the smallest ones it is the branch they belong to.",
+  },
   loadChildren: {
     type: "(id, node) => Promise<HierarchyNode[]>",
     description:
@@ -170,7 +174,7 @@ export default {
     {
       id: "loading",
       title: "Fetching branches",
-      text: "Give a branch its `value` and leave out its `children`, and `loadChildren` is asked for them when somebody opens it. The path stays, so one can go back while it waits. An answer that comes after that is kept for the next time. When the promise fails, the chart says so and offers to try again. To forget what was fetched, give the chart another `key`.",
+      text: "Give a branch its `value` and leave out its `children`, and `loadChildren` is asked for them when somebody opens it. One whose value isn't known yet has a name without a bar until then. The path stays, so one can go back while it waits. An answer that comes after that is kept for the next time. When the promise fails, the chart says so and offers to try again. To forget what was fetched, give the chart another `key`.",
     },
     {
       id: "links",

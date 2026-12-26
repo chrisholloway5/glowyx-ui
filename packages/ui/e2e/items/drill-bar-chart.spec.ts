@@ -3,6 +3,11 @@ import { fixture } from "../support.js";
 
 const open = fixture("../items/drill-bar-chart.fixture");
 const slider = (page: Page) => page.getByRole("slider", { name: "Sales" });
+/** Lets the request come back that the chart is waiting for. */
+const answer = async (page: Page) => {
+  await expect(page.getByRole("figure", { name: "Sales" })).toHaveAttribute("aria-busy", "true");
+  await page.evaluate(() => window.dispatchEvent(new Event("answer")));
+};
 const height = async (page: Page) =>
   (await page.locator('[data-slot="drill-bar-chart-root"]').boundingBox())?.height;
 
@@ -16,6 +21,7 @@ for (const width of [320, 1280]) {
     await page.keyboard.press("Enter");
     // It waits in the empty box, and goes on to the first bar.
     await expect(page.locator('[data-slot="drill-bar-chart-empty"]')).toBeFocused();
+    await answer(page);
     await expect(slider(page)).toBeFocused();
     await expect(slider(page)).toHaveAttribute("aria-valuetext", /^A place with a long name/);
     expect(await height(page)).toBe(before);
@@ -26,6 +32,16 @@ for (const width of [320, 1280]) {
   });
 }
 
+test("the bars stay under the pointer, however long a name is", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  const bar = page.locator('[data-slot="drill-bar-chart-opener"]').last();
+  const before = await bar.boundingBox();
+  await bar.hover();
+  await expect(page.getByRole("button", { name: /^Open The islands/ })).toBeVisible();
+  expect(await bar.boundingBox()).toEqual(before);
+});
+
 test("a click on a name opens its bar, and one that failed can be asked for again", async ({
   page,
 }) => {
@@ -34,7 +50,9 @@ test("a click on a name opens its bar, and one that failed can be asked for agai
   const name = page.locator('[data-slot="drill-bar-chart-index-text"]', { hasText: "Asia" });
   const box = await name.boundingBox();
   await page.mouse.click((box?.x ?? 0) + 5, (box?.y ?? 0) + 5);
+  await answer(page);
   await page.getByRole("button", { name: "Try again" }).click();
+  await answer(page);
   await expect(slider(page)).toBeFocused();
   await page.getByRole("button", { name: "World" }).click();
   await expect(page.locator('[data-slot="drill-bar-chart-here"]')).toBeFocused();
