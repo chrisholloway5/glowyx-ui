@@ -1,0 +1,12 @@
+{
+  "id": "shape-wave-band",
+  "title": "Wave band",
+  "category": "shapes",
+  "tags": ["ribbon form", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 7.5c3.25-3 6.5-3 9.75 0s6.5 3 9.75 0v9c-3.25 3-6.5 3-9.75 0s-6.5-3-9.75 0z"
+    }
+  ]
+}

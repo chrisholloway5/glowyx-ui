@@ -1,0 +1,21 @@
+{
+  "id": "shape-chevron",
+  "title": "Chevron shape",
+  "category": "shapes",
+  "tags": ["arrow form", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 5.25],
+        [12, 11.25],
+        [21.75, 5.25],
+        [21.75, 12.75],
+        [12, 18.75],
+        [2.25, 12.75]
+      ],
+      "close": true,
+      "r": 1
+    }
+  ]
+}

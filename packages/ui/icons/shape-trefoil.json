@@ -1,0 +1,12 @@
+{
+  "id": "shape-trefoil",
+  "title": "Trefoil",
+  "category": "shapes",
+  "tags": ["three leaves", "geometry", "figure", "polygon", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.5 10.75A4.75 4.75 0 1 1 15.5 10.75A4.75 4.75 0 1 1 12 16.75A4.75 4.75 0 1 1 8.5 10.75Z"
+    }
+  ]
+}

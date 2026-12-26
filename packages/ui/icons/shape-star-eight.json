@@ -1,0 +1,7 @@
+{
+  "id": "shape-star-eight",
+  "title": "Eight-pointed star",
+  "category": "shapes",
+  "tags": ["octagram", "geometry", "figure", "polygon", "form"],
+  "shapes": [{ "role": "body", "star": [12, 12, 10.5, 6.75, 8], "r": 0.75 }]
+}
