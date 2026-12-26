@@ -3,19 +3,5 @@
   "title": "Webcam",
   "category": "media",
   "tags": ["video call", "camera", "stream", "conference"],
-  "shapes": [
-    {
-      "role": "body",
-      "circle": [12, 9.75, 7.5]
-    },
-    {
-      "role": "hole",
-      "circle": [12, 9.75, 3]
-    },
-    {
-      "role": "line",
-      "points": [[9, 16.5], [6.75, 21.75], [17.25, 21.75], [15, 16.5]],
-      "r": 0.75
-    }
-  ]
+  "shapes": [{ "part": "webcam" }]
 }
