@@ -69,6 +69,12 @@ export default {
       does: "Says what the product knows about people, what for and for how long, in the same way. A sample too.",
       sections: ["legal-page"],
     },
+    {
+      path: "/404",
+      title: "For a wrong address",
+      does: "Names the page that was probably meant, and those that most people look for.",
+      sections: ["not-found-page"],
+    },
   ],
   libs: ["feed-xml"],
   look: {
@@ -101,6 +107,10 @@ export default {
       text: "Before it goes live, change the web address in `content/site.ts`, the phone number and the street in `components/contact-split/contact-split-data.tsx`, and the customers and quotes, who are invented. The readme lists all of it.",
     },
   ],
+  size: {
+    limit: 370_000,
+    why: "Next puts code that several of the ten pages share into common files, so the first page also loads some that only others use.",
+  },
   accessibility:
     "Each page has one h1 and a title of its own, and begins with a link to its content.",
 } as const satisfies Item;

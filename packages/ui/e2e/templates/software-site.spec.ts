@@ -306,6 +306,22 @@ test("keeps to what its privacy notice says of the site: no cookies, and nothing
   expect(asked.filter((url) => /^https?:/.test(url) && !url.startsWith(own))).toEqual([]);
 });
 
+test("guesses from a wrong address which page was meant, and leads to it", async ({ page }) => {
+  await open(page, "/contact/");
+  await page.route("**/prcing/", async (route) => {
+    const body = readFileSync(join(SITE, pathOf(id), "404.html"), "utf8");
+    await route.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body });
+  });
+  await page.goto(new URL(`${pathOf(id)}/prcing/`, page.url()).href);
+  const main = page.locator("main");
+  await expect(main.locator("h1")).toHaveText("We can't find this page");
+  const guess = main.getByRole("heading", { name: "Did you mean" }).locator("..");
+  await expect(guess.getByRole("link")).toHaveAttribute("href", `${pathOf(id)}/pricing`);
+  expect(await main.getByRole("link").count()).toBeGreaterThan(4);
+  await guess.getByRole("link").click();
+  await expect(page).toHaveURL(/\/pricing\/?$/);
+});
+
 test("has each picture of the product by day and by night, in its size and light", async () => {
   const folder = join(repo, folderOf(id), "public/product");
   const sizes = { "": [1344, 1008], "-detail": [1080, 810], "-wide": [1960, 1120] };
