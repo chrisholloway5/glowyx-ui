@@ -36,6 +36,15 @@ function Page() {
           <li key={i}>{line}</li>
         ))}
       </ol>
+      <AgentRunList label="Cards" layout="grid" style={{ width: 640 }}>
+        <AgentRun value="short" title="Short" status="running" progress={40} />
+        <AgentRun
+          value="long"
+          title="Long"
+          status="waiting"
+          activity={"Which of the two should it take? ".repeat(6)}
+        />
+      </AgentRunList>
     </main>
   );
 }

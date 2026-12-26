@@ -603,7 +603,7 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
       className={cn(
         "relative min-w-0",
         layout === "grid"
-          ? "overflow-clip rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs"
+          ? "flex flex-col overflow-clip rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs"
           : "border-border [li+&]:border-t",
         layout === "grid" && status === "waiting" && "border-warning/60",
         className,
@@ -613,6 +613,8 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
         data-slot="agent-run-head"
         className={cn(
           "relative",
+          // A higher neighbour makes the card higher: its fill and its line go down to the edge.
+          layout === "grid" && "grow",
           status === "waiting" ? waitingFill : isCurrent && currentFill,
           isCurrent &&
             "before:absolute before:inset-y-0 before:start-0 before:w-[3px] before:bg-primary forced-colors:before:bg-[Highlight]",

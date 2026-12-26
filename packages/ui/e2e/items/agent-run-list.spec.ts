@@ -34,3 +34,14 @@ test("a press anywhere on a row opens it, and one on Stop only stops", async ({ 
   await page.getByRole("button", { name: "Stop Photos" }).click();
   await expect(log(page)).toHaveText(["open Photos", "stop Photos"]);
 });
+
+test("the line of a card stands at its lower edge, beside a higher one too", async ({ page }) => {
+  await open(page);
+  const card = page.getByRole("list", { name: "Cards" }).getByRole("listitem").first();
+  const line = card.getByRole("progressbar");
+  const bottom = async (of: typeof card) => {
+    const box = await of.boundingBox();
+    return (box?.y ?? 0) + (box?.height ?? 0);
+  };
+  expect(Math.abs((await bottom(card)) - (await bottom(line)))).toBeLessThanOrEqual(2);
+});
