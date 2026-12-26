@@ -41,7 +41,8 @@ export interface SolidPaint {
 }
 
 export interface GradientPaint {
-  kind: "linear" | "radial";
+  /** From one side to the other, from the middle to the edge, or round the middle from the right with the clock. */
+  kind: "linear" | "radial" | "angular";
   /** Where the gradient runs, as Figma wants it: from the box's unit square to the gradient's. */
   transform: readonly [readonly [number, number, number], readonly [number, number, number]];
   stops: readonly { at: number; color: Rgba; variable?: string }[];

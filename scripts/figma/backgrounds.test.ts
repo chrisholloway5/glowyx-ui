@@ -96,8 +96,8 @@ describe("a picture of a background", () => {
   });
 
   it("can't be shown when it is something else", () => {
-    expect(show("conic-gradient(red, blue)", [red, blue])).toBeUndefined();
     expect(show('url("a.png")', [])).toBeUndefined();
+    expect(show("conic-gradient(red, blue)", [red, blue], { size: "5px 5px" })).toBeUndefined();
     expect(show("linear-gradient(red, blue)", [red, blue], { size: "5px 5px" })).toBeUndefined();
   });
 });

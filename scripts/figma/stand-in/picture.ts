@@ -4,6 +4,7 @@
  */
 import type {
   Effect,
+  GradientPaint,
   LineLength,
   Paint,
   Rgb1,
@@ -28,6 +29,9 @@ type Four = [number, number, number, number];
 
 const n = (x: number) => String(Math.round(x * 1000) / 1000);
 const escaped = (text: string) => text.replace(/[&<>"]/g, (letter) => `&#${letter.charCodeAt(0)};`);
+
+const written = ([r, g, b, a]: Four) =>
+  `rgb(${[r, g, b].map((part) => n(part * 255)).join(" ")} / ${n(a)})`;
 
 /** A rectangle with four corners, as path data. Corners that are too large for it shrink together. */
 function rounded(x: number, y: number, width: number, height: number, corners: Four): string {
@@ -65,10 +69,15 @@ export class Picture {
     this.#mode = mode;
   }
 
-  #colour(color: Rgb1, bound?: { color?: VariableAlias }): string {
+  /** Red, green, blue and opacity as they are in this mode. */
+  #parts(color: Rgb1, bound?: { color?: VariableAlias }): Four {
     const variable = bound?.color && this.#document.variable(bound.color.id);
     const { r, g, b, a = 1 } = (variable ? variable.value(this.#mode) : color) as Rgb1;
-    return `rgb(${[r, g, b].map((part) => n(part * 255)).join(" ")} / ${n(a)})`;
+    return [r, g, b, a];
+  }
+
+  #colour(color: Rgb1, bound?: { color?: VariableAlias }): string {
+    return written(this.#parts(color, bound));
   }
 
   /** A paint as a value for `fill`, with what has to be defined for it. */
@@ -105,6 +114,11 @@ export class Picture {
       )
       .join("");
     const matrix = `matrix(${back.map((x) => x.toFixed(6)).join(" ")})`;
+    if (paint.type === "GRADIENT_ANGULAR")
+      return {
+        value: `url(#${id})`,
+        defs: `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${n(width)}" height="${n(height)}"><g transform="${matrix}" shape-rendering="crispEdges">${this.#wedges(paint)}</g></pattern>`,
+      };
     const shared = `id="${id}" gradientUnits="userSpaceOnUse" gradientTransform="${matrix}"`;
     return {
       value: `url(#${id})`,
@@ -113,6 +127,30 @@ export class Picture {
           ? `<linearGradient ${shared} x1="0" y1="0" x2="1" y2="0">${stops}</linearGradient>`
           : `<radialGradient ${shared} cx="0.5" cy="0.5" r="0.5">${stops}</radialGradient>`,
     };
+  }
+
+  /** Colours round the middle of the unit square. SVG has no such gradient, so they are thin wedges of one colour. */
+  #wedges({ gradientStops }: GradientPaint): string {
+    const stops = gradientStops.map(({ position, color, boundVariables }) => ({
+      position,
+      parts: this.#parts(color, boundVariables),
+    }));
+    const [first] = stops;
+    const count = 720;
+    const point = (share: number) => {
+      const [x, y] = [Math.cos(share * 2 * Math.PI), Math.sin(share * 2 * Math.PI)];
+      return `${n(0.5 + 9 * x)} ${n(0.5 + 9 * y)}`;
+    };
+    return Array.from({ length: count }, (_, at) => {
+      const share = (at + 0.5) / count;
+      const before = stops.filter(({ position }) => position <= share).at(-1) ?? first;
+      const after = stops.find(({ position }) => position > share) ?? before;
+      if (!before || !after) return "";
+      const long = after.position - before.position;
+      const way = long > 0 ? (share - before.position) / long : 0;
+      const parts = before.parts.map((part, at) => part + ((after.parts[at] ?? 0) - part) * way);
+      return `<path d="M0.5 0.5L${point(at / count)}L${point((at + 1) / count)}Z" fill="${written(parts as Four)}"/>`;
+    }).join("");
   }
 
   #shadow(effect: ShadowEffect, width: number, height: number, corners: Four): string {

@@ -129,7 +129,8 @@ export function patchesOf(
     const part: Rect = [seen[0] - x, seen[1] - y, seen[2], seen[3]];
     return [{ part: seen, fill: cropped(paint, part, tile) }];
   }
-  if (gradient?.repeats) {
+  const isRound = gradient?.kind === "angular";
+  if (gradient?.repeats && !isRound) {
     if (!isOne) return undefined;
     return stripesOf(gradient, [width, height])?.flatMap(({ colour, data }) => {
       const fill = colours[colour];
@@ -144,7 +145,7 @@ export function patchesOf(
       return fill && data ? [{ part: inside, fill, data }] : [];
     });
   }
-  const lines = gradient ? dotsOf(gradient, from, room) : chequersOf(css, from, room);
+  const lines = gradient && !isRound ? dotsOf(gradient, from, room) : chequersOf(css, from, room);
   const paint = lines && colours[lines.colour];
   if (!lines || !paint) return undefined;
   const ground = lines.around.flatMap((index) => colours[index] ?? [])[0];

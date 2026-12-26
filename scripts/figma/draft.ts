@@ -6,6 +6,7 @@ import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/
 import { rect } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import { filterOf, type Tint } from "./filters.ts";
+import { turnedWay } from "./gradients.ts";
 import { type Mask, maskOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
@@ -437,8 +438,13 @@ export class Drafter {
   #turned({ matrix, size }: Turned, box: Rect, look: Look, common: Common): Draft[] {
     if (!this.paints(look, box)) return [];
     const [[a, b, c, d], [width, height]] = [matrix, size];
-    const fills = look.fills(box, this.#odd);
-    const border = look.border(box, this.#odd);
+    const own: Rect = [0, 0, width, height];
+    const fills = look.fills(own, this.#odd).map((fill) => {
+      if (fill.kind === "solid" || fill.kind === "image") return fill;
+      const transform = turnedWay(fill.transform, matrix, size, [box[2], box[3]]);
+      return { ...fill, transform };
+    });
+    const border = look.border(own, this.#odd);
     const { rings, soft } = look.shadows();
     const corner = look.px("border-top-left-radius");
     const shape = (
@@ -460,8 +466,7 @@ export class Drafter {
     const line = (off: number, weight: number, paint: KitPaint) =>
       shape(off, { stroke: { paint, weight, align: "CENTER" } });
     const weight = border?.weight ?? 0;
-    const isUneven =
-      typeof weight !== "number" || [...fills, border?.paint].some((one) => one?.kind === "linear");
+    const isUneven = typeof weight !== "number" || border?.paint.kind === "linear";
     if (isUneven || soft.length > 0) this.#odd("a turned box");
     const parts = [
       ...rings
@@ -475,13 +480,16 @@ export class Drafter {
     return [{ ...common, is: "art", parts, said: ["set", "set"] }];
   }
 
-  /** Whether a box shows anything by itself. */
+  /** Whether a box shows anything by itself, be it something that Figma can't show. */
   paints(look: Look, box: Rect): boolean {
-    const deaf = () => {};
     const { soft, rings } = look.shadows();
-    const line = look.border(box, deaf)?.paint;
-    const { fills, patches } = look.ground(box, deaf);
+    const line = look.border(box, () => {})?.paint;
+    let isStrange = false;
+    const { fills, patches } = look.ground(box, () => {
+      isStrange = true;
+    });
     return (
+      isStrange ||
       fills.length + patches.length > 0 ||
       (line !== undefined && (line.kind !== "solid" || line.color[3] > 0)) ||
       soft.length + rings.length > 0 ||

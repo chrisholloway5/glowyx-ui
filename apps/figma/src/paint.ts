@@ -23,6 +23,12 @@ function colourIn(supply: Supply, color: Rgba, variable: string | undefined, lig
   return (supply.about(variable)?.dark as Rgba | undefined) ?? color;
 }
 
+const gradients = {
+  linear: "GRADIENT_LINEAR",
+  radial: "GRADIENT_RADIAL",
+  angular: "GRADIENT_ANGULAR",
+} as const;
+
 export function paintOf(supply: Supply, paint: KitPaint, light: Light): Paint {
   const { figma } = supply;
   if (paint.kind === "image")
@@ -35,7 +41,7 @@ export function paintOf(supply: Supply, paint: KitPaint, light: Light): Paint {
     return variable ? figma.variables.setBoundVariableForPaint(solid, "color", variable) : solid;
   }
   return {
-    type: paint.kind === "linear" ? "GRADIENT_LINEAR" : "GRADIENT_RADIAL",
+    type: gradients[paint.kind],
     gradientTransform: [[...paint.transform[0]], [...paint.transform[1]]],
     gradientStops: paint.stops.map(({ at, color, variable: name }) => {
       const variable = bound(name);

@@ -1,13 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { type CssGradient, coloursOf, gradientOf, svgWay, type Way } from "./gradients.ts";
+import {
+  type CssGradient,
+  coloursOf,
+  gradientOf,
+  type Spot,
+  svgWay,
+  turnedWay,
+  type Way,
+} from "./gradients.ts";
 
 /** Where the gradient of a box is at a point of it, from 0 at its beginning to 1 at its end. */
 function along(
-  { kind, transform }: { kind: "linear" | "radial"; transform: Way },
+  { kind, transform }: { kind: CssGradient["kind"]; transform: Way },
   [x, y]: readonly [number, number],
   box: Size,
 ) {
   const [u, v] = transform.map(([a, b, c]) => (a * x) / box[0] + (b * y) / box[1] + c) as Size;
+  if (kind === "angular") return (Math.atan2(v - 0.5, u - 0.5) / (2 * Math.PI) + 1) % 1;
   return kind === "linear" ? u : 2 * Math.hypot(u - 0.5, v - 0.5);
 }
 type Size = [number, number];
@@ -77,6 +86,54 @@ describe("a gradient around a point", () => {
   });
 });
 
+describe("a gradient round a point", () => {
+  const box: Size = [200, 100];
+  it("begins at the top and goes with the clock", () => {
+    const cone = read("conic-gradient(red, blue)", box);
+    expect(cone.kind).toBe("angular");
+    const points = [
+      [100, 0],
+      [110, 50],
+      [100, 90],
+      [20, 50],
+    ] as const;
+    points.forEach((point, at) => {
+      expect(along(cone, point, box)).toBeCloseTo(at / 4);
+    });
+    // As far to the side as down, whatever the box is like.
+    expect(along(cone, [130, 20], box)).toBeCloseTo(1 / 8);
+  });
+  it("begins where the sheet says, round the point that it names", () => {
+    const cone = read("conic-gradient(from 180deg at 50% 0px, red 90deg, blue 50%)", box);
+    expect(cone.at).toEqual([0.25, 0.5]);
+    expect(along(cone, [100, 50], box)).toBeCloseTo(0);
+    expect(along(cone, [50, 0], box)).toBeCloseTo(0.25);
+  });
+});
+
+describe("a gradient in a box that is turned", () => {
+  /** Where a point of the plain box around it is, for a box of 40 by 20 that is turned by a quarter. */
+  const quarter = [0, 1, -1, 0] as const;
+  it("is turned with it", () => {
+    const size: Spot = [40, 20];
+    const own = read("linear-gradient(to right, red, blue)", [...size]);
+    const around: Size = [20, 40];
+    const turned = { kind: own.kind, transform: turnedWay(own.transform, quarter, size, around) };
+    // What ran to the right now runs down.
+    expect(along(turned, [10, 0], around)).toBeCloseTo(0);
+    expect(along(turned, [3, 40], around)).toBeCloseTo(1);
+  });
+  it("is squeezed with it", () => {
+    const own = read("conic-gradient(from 90deg, red, blue)", [40, 40]);
+    const around: Size = [40, 20];
+    const flat = {
+      kind: own.kind,
+      transform: turnedWay(own.transform, [1, 0, 0, 0.5], [40, 40], around),
+    };
+    expect(along(flat, [40, 20], around)).toBeCloseTo(1 / 8);
+  });
+});
+
 describe("the text of a gradient", () => {
   it("gives its colours without what is said of its way", () => {
     expect(coloursOf("linear-gradient(135deg, rgba(0, 0, 0, 0) 0px, blue 50%)")).toEqual([
@@ -88,7 +145,7 @@ describe("the text of a gradient", () => {
   });
   it("of another kind gives nothing", () => {
     for (const css of [
-      "conic-gradient(red, blue)",
+      "conic-gradient(red, blue 400deg)",
       'url("a.png")',
       "linear-gradient(red, 30%, blue)",
       "radial-gradient(circle at right 10px top 20px, red, blue)",

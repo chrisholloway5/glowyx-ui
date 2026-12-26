@@ -38,7 +38,7 @@ export interface ColorStop {
   readonly boundVariables?: { color?: VariableAlias };
 }
 export interface GradientPaint {
-  readonly type: "GRADIENT_LINEAR" | "GRADIENT_RADIAL";
+  readonly type: "GRADIENT_LINEAR" | "GRADIENT_RADIAL" | "GRADIENT_ANGULAR";
   readonly gradientTransform: Transform;
   readonly gradientStops: readonly ColorStop[];
 }

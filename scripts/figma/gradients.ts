@@ -11,7 +11,7 @@ export type Way = GradientPaint["transform"];
 export type Spot = readonly [x: number, y: number];
 
 export interface CssGradient {
-  kind: "linear" | "radial";
+  kind: GradientPaint["kind"];
   /** Whether it begins again where it ends. */
   repeats: boolean;
   /** As the sheet writes them. */
@@ -64,6 +64,16 @@ const around = ([x, y]: Spot, [across, down]: Spot, [width, height]: Spot): Way 
   [0, height / (2 * down), 0.5 - y / (2 * down)],
 ];
 
+/** Figma's matrix for colours round a point. CSS begins at an angle from the top, and Figma at the right. */
+function turning(degrees: number, [x, y]: Spot, [width, height]: Spot): Way {
+  const turn = ((90 - degrees) * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+  const long = Math.max(width, height) || 1;
+  const row = (a: number, b: number) =>
+    [(a * width) / long, (b * height) / long, 0.5 - (a * x + b * y) / long] as const;
+  return [row(cos, -sin), row(sin, cos)];
+}
+
 /** One matrix after another: first `b`, then `a`. */
 const after = (a: Matrix, b: Matrix): Matrix => [
   a[0] * b[0] + a[2] * b[1],
@@ -80,6 +90,23 @@ function back([a, b, c, d, e, f]: Matrix): Matrix {
 }
 /** From the unit square to a rectangle. */
 const onto = ([x, y, width, height]: Rect): Matrix => [width, 0, 0, height, x, y];
+
+/** The way of a gradient in a box that is turned about its middle, in the plain box around that one. */
+export function turnedWay(
+  [across, down]: Way,
+  [a, b, c, d]: readonly [number, number, number, number],
+  [width, height]: Spot,
+  [wide, high]: Spot,
+): Way {
+  const toOwn = after(back([a, b, c, d, 0, 0]), [wide, 0, 0, high, -wide / 2, -high / 2]);
+  const toUnit = after([1 / width, 0, 0, 1 / height, 0.5, 0.5], toOwn);
+  const own: Matrix = [across[0], down[0], across[1], down[1], across[2], down[2]];
+  const all = after(own, toUnit);
+  return rounded([
+    [all[0], all[2], all[4]],
+    [all[1], all[3], all[5]],
+  ]);
+}
 
 /** Where a shape of a drawing is: its box in the drawing's units, the same in the page's, and how it got there. */
 export interface ShapePlace {
@@ -224,7 +251,7 @@ export function gradientOf(css: string, width: number, height: number): CssGradi
   const { kind: name, way, stops } = partsOf(css);
   const repeats = name.startsWith("repeating-");
   const kind = name.replace(/^repeating-/, "");
-  if ((kind !== "linear" && kind !== "radial") || stops.length < 2) return undefined;
+  if (!/^(?:linear|radial|conic)$/.test(kind) || stops.length < 2) return undefined;
   const [colours, places] = [
     stops.map((text) => stopOf(text)[0]),
     stops.map((text) => stopOf(text)[1]),
@@ -232,6 +259,20 @@ export function gradientOf(css: string, width: number, height: number): CssGradi
   if (!colours.every(isColour)) return undefined;
   const box: Spot = [width, height];
 
+  if (kind === "conic") {
+    const [, begin = "0deg"] = /^from\s+(\S+)/.exec(way) ?? [];
+    const [, place = "50% 50%"] = /\bat\s+(.*)$/.exec(way) ?? [];
+    const [angle, from] = [angleOf(begin, width, height), spotOf(place, box)];
+    // An angle is a share of the way round like any length.
+    const at = placesOf(
+      places.map((one) => one.replace(/deg\b/g, "px")),
+      360,
+    );
+    if (angle === undefined || !from || !at || Math.min(...at) < 0 || Math.max(...at) > 1)
+      return undefined;
+    const transform = rounded(turning(angle, from, box));
+    return { kind: "angular", repeats, colours, at, transform, from, to: from };
+  }
   if (kind === "linear") {
     const angle = angleOf(way, width, height);
     if (angle === undefined) return undefined;
@@ -258,7 +299,7 @@ export function gradientOf(css: string, width: number, height: number): CssGradi
   // One without a size shows its last colour alone.
   const [across, down] = reach.map((side) => Math.max(0.01, side * last)) as [number, number];
   return {
-    ...{ kind, repeats, colours, from, to: [across, down] },
+    ...{ kind: "radial", repeats, colours, from, to: [across, down] },
     at: at.map((place) => place / last),
     transform: rounded(around(from, [across, down], box)),
   };

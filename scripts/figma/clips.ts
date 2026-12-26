@@ -105,7 +105,7 @@ export function rectangleOf(cut: Exclude<Cut, string>): Rect | undefined {
 
 /** A fill of a box for a part of it. A gradient still runs across the whole box. */
 export function cropped(paint: KitPaint, [x, y, w, h]: Rect, [, , width, height]: Rect): KitPaint {
-  if (paint.kind !== "linear" && paint.kind !== "radial") return paint;
+  if (paint.kind === "solid" || paint.kind === "image") return paint;
   const row = ([a, b, c]: readonly [number, number, number]) =>
     [(a * w) / width, (b * h) / height, c + (a * x) / width + (b * y) / height] as const;
   const [across, down] = paint.transform;

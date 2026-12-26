@@ -103,7 +103,7 @@ describe("a fill", () => {
 
   it("that Figma can't show is said to be odd", () => {
     const { look, odd, hear } = lookOf({
-      look: { "background-image": "conic-gradient(red, blue)" },
+      look: { "background-image": 'url("a.png")' },
     });
     look.fills(box, hear);
     expect(odd).toEqual(["a background that is no plain gradient"]);
