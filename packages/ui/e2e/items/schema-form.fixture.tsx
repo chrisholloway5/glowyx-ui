@@ -1,5 +1,4 @@
 import { type FormSpec, SchemaForm } from "glowyx-ui";
-import { createRoot } from "react-dom/client";
 
 const fields: FormSpec = [
   { name: "name", label: "Name" },
@@ -22,10 +21,29 @@ const fields: FormSpec = [
   { title: "Delivery", fields: [{ name: "street", label: "Street" }] },
 ];
 
-createRoot(document.getElementById("root") as HTMLElement).render(
+export const Company = () => (
   <SchemaForm
     style={{ width: 360, padding: 24 }}
     fields={fields}
     onSubmit={async () => ({ ok: false, errors: { vat: "We need the number." } })}
-  />,
+  />
 );
+
+const word = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft";
+const kinds = ["text", "number", "select", "radio", "checkboxes", "checkbox", "switch", "textarea"];
+const long: FormSpec = [
+  {
+    title: word,
+    description: word,
+    fields: kinds.map((kind) => ({
+      name: kind,
+      label: word,
+      kind,
+      required: true,
+      description: word,
+      options: [{ value: word, description: word }, "no"],
+    })),
+  },
+];
+
+export const LongWords = () => <SchemaForm fields={long} columns={2} />;

@@ -256,7 +256,7 @@ const SpecField = memo(function SpecField({
 
   // In one piece, or the mark of a long label would stand beside its lines and not after its end.
   const label = (
-    <span>
+    <span data-slot="schema-form-label" className="min-w-0 wrap-anywhere">
       {spec.label}
       {mark && (
         <>
@@ -295,7 +295,9 @@ const SpecField = memo(function SpecField({
             ) : (
               <Checkbox value={option.value} readOnly={readOnly} />
             )}
-            {option.label ?? option.value}
+            <span data-slot="schema-form-option" className="min-w-0 wrap-anywhere">
+              {option.label ?? option.value}
+            </span>
           </FieldLabel>
           {option.description && <FieldDescription>{option.description}</FieldDescription>}
         </FieldItem>
