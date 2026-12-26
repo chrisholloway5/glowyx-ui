@@ -272,7 +272,7 @@ This needs no version.
 - [x] Every version on npm since 0.1.0 is signed with where and how it was built.
 - [x] The package and its proof as files of the three [releases](https://github.com/chrisholloway5/glowyx-ui/releases) that were out by 26 December 2026.
 - [x] A release adds the same files by itself, and [the security page](SECURITY.md#check-the-package-you-have) says how to check one.
-- [ ] The first release that does it, which is 0.2.2.
+- [x] The first release that does it, which is 0.2.2.
 - [x] Once a week, a long round of tests with inputs that nobody thought of.
 - [x] That round without a fault, on 26 December 2026. The first one had found three, which 0.2.2 mends.
 - [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered. All answers but two are written, and none is sent.
@@ -284,7 +284,7 @@ This needs no version.
 - [x] The entries for the shadcn registry directory and for lists of React libraries are written.
 - [x] A repair of our registry's list: `npx shadcn search` finds the components, also on the live site.
 - [x] Sending the entries, to the shadcn directory and to six lists. One list has taken it in. The others are waiting for their maintainers.
-- [ ] A small starter app that opens in the browser. It is written, and nobody has opened it there yet. Then the readme leads to it.
+- [x] A small starter app that opens in the browser, with [StackBlitz](https://stackblitz.com/github/chrisholloway5/glowyx-ui/tree/main/examples/vite). The readme leads to it.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
 ### The rich text editor
@@ -303,6 +303,7 @@ All of it is meant for 0.3.0 where nothing else is said.
 
 In components that are out:
 
+- [ ] **Navbar, App Shell, Sticky Bar, Bottom Nav, Table of Contents and Data Table Pagination:** going with the Tab key into a bar that sticks to an edge moves the page. It is mended for 0.3.0.
 - [ ] **Button:** one without an icon grows when it starts to load.
 - [ ] **Checkbox, Radio Group, Switch and Slider:** a plain `<fieldset disabled>` around them doesn't switch them off. Their pages say how to get round it.
 - [ ] **Price, Reactions and Waterfall Chart:** on a page from a server, Safari's engine draws them twice and writes an error into the console. They work afterwards.

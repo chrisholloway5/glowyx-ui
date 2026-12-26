@@ -137,6 +137,8 @@ The icons aren't in the table: there are <!-- sync:icons -->7,085 icons<!-- /syn
 
 ## Get started
 
+**To try it first,** open [a small app in StackBlitz](https://stackblitz.com/github/chrisholloway5/glowyx-ui/tree/main/examples/vite?file=src/App.tsx). It runs in your browser, and you install nothing.
+
 ### Install the package
 
 Glowyx UI needs React 18.2 or later. Its TypeScript types are included. The oldest browsers it supports are Chrome and Edge 111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
