@@ -439,6 +439,7 @@ function Cells({
               <bdi
                 data-slot="resource-scheduler-bar-times"
                 className="sticky start-[calc(var(--glowyx-resource-scheduler-side)+0.5rem)] max-w-full truncate tabular-nums"
+                suppressHydrationWarning
               >
                 {times}
               </bdi>
@@ -509,7 +510,11 @@ function Cells({
               data-hours={isHours ? "" : undefined}
               style={{ gridColumn: index + 1 }}
             >
-              <span data-slot="resource-scheduler-cell-name" className="sr-only">
+              <span
+                data-slot="resource-scheduler-cell-name"
+                className="sr-only"
+                suppressHydrationWarning
+              >
                 {words.cell(label, days, words.events(count))}
               </span>
               {unit.slots.map(({ from, to, ...slot }) => {
@@ -637,6 +642,7 @@ const Row = memo(function Row({
             <span
               data-slot="resource-scheduler-group-count"
               className="text-muted-foreground tabular-nums"
+              suppressHydrationWarning
             >
               {new Intl.NumberFormat(locale).format(count)}
             </span>
@@ -700,6 +706,7 @@ const Row = memo(function Row({
           <span
             data-slot="resource-scheduler-total"
             className="ms-auto shrink-0 text-muted-foreground text-xs tabular-nums"
+            suppressHydrationWarning
           >
             {total}
           </span>
@@ -828,7 +835,7 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
         )}
         style={{ gridColumn: index + 1 }}
       >
-        <span data-slot="resource-scheduler-head-name" className="sr-only">
+        <span data-slot="resource-scheduler-head-name" className="sr-only" suppressHydrationWarning>
           {nameOf(unit)}
         </span>
         {inside}
@@ -858,6 +865,7 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
                     aria-hidden="true"
                     data-slot="resource-scheduler-head-day"
                     className={cn(stuck, "inline-block max-w-full truncate px-2 pt-2 text-xs")}
+                    suppressHydrationWarning
                   >
                     {formatDate(unit.start, {
                       locale,
@@ -880,6 +888,7 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
                       stuck,
                       "inline-block max-w-full truncate px-2 pt-2 font-medium text-foreground text-xs",
                     )}
+                    suppressHydrationWarning
                   >
                     {text}
                   </span>
@@ -904,7 +913,7 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
                     className="absolute inset-y-0 truncate border-border border-s ps-1.5 text-[0.6875rem] tabular-nums leading-7"
                     style={placeStyle({ from, to: Math.min(size, from + 60) }, axis)}
                   >
-                    <bdi>{shortTime(wall.slice(11), settings)}</bdi>
+                    <bdi suppressHydrationWarning>{shortTime(wall.slice(11), settings)}</bdi>
                   </span>
                 ))
             : drawn.map((unit, i) => {
@@ -918,7 +927,9 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
                       data-slot="resource-scheduler-head-days"
                       className={cn("truncate text-xs tabular-nums", isToday && "text-primary")}
                     >
-                      <bdi>{first === last ? dayOf(first) : `${dayOf(first)}–${dayOf(last)}`}</bdi>
+                      <bdi suppressHydrationWarning>
+                        {first === last ? dayOf(first) : `${dayOf(first)}–${dayOf(last)}`}
+                      </bdi>
                     </span>
                   ) : (
                     <>
@@ -929,6 +940,7 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
                           "max-w-full truncate text-[0.6875rem] leading-4",
                           isToday && "text-primary",
                         )}
+                        suppressHydrationWarning
                       >
                         {weekday(first, isLong ? "narrow" : "short")}
                       </span>
@@ -941,6 +953,7 @@ function Heads({ scheduler, corner }: { scheduler: Scheduler; corner: ReactNode 
                           isToday &&
                             "forced-color-adjust-none bg-primary text-primary-foreground forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
                         )}
+                        suppressHydrationWarning
                       >
                         {dayOf(first)}
                       </span>
@@ -1444,6 +1457,7 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
               "--glowyx-resource-scheduler-columns": columns,
             } as CSSProperties
           }
+          suppressHydrationWarning
         >
           <div
             data-slot="resource-scheduler-plane"
@@ -1554,7 +1568,7 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
                     data-slot="resource-scheduler-legend-text"
                     className="wrap-anywhere min-w-0"
                   >
-                    <bdi>{when}</bdi>{" "}
+                    <bdi suppressHydrationWarning>{when}</bdi>{" "}
                     <span data-slot="resource-scheduler-legend-label" className="text-foreground">
                       {label}
                     </span>

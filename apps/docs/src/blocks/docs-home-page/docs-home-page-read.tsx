@@ -63,6 +63,7 @@ export function DocsHomeStepSign({
     <span
       className="flex h-9 w-9 shrink-0 items-center font-medium text-3xl text-muted-foreground tabular-nums"
       aria-hidden={isOpened ? undefined : true}
+      suppressHydrationWarning
     >
       {isOpened ? (
         <>

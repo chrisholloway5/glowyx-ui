@@ -167,7 +167,9 @@ export function DocsHomePage({
                   {labels.start}
                 </Heading>
                 {minutes > 0 && (
-                  <p className="mt-1 text-muted-foreground">{labels.startLead(count(minutes))}</p>
+                  <p className="mt-1 text-muted-foreground" suppressHydrationWarning>
+                    {labels.startLead(count(minutes))}
+                  </p>
                 )}
                 <ol className="m-0 mt-5 list-none p-0">
                   {steps.map((step, at) => (
@@ -190,7 +192,10 @@ export function DocsHomePage({
                         )}
                       </div>
                       {step.minutes !== undefined && (
-                        <span className="shrink-0 text-muted-foreground text-sm/6 tabular-nums">
+                        <span
+                          className="shrink-0 text-muted-foreground text-sm/6 tabular-nums"
+                          suppressHydrationWarning
+                        >
                           {labels.minutes(count(step.minutes))}
                         </span>
                       )}
@@ -217,7 +222,7 @@ export function DocsHomePage({
                 {top.counted && (
                   <p className="mt-2 text-muted-foreground text-sm">
                     {labels.counted}{" "}
-                    <time dateTime={top.counted}>
+                    <time dateTime={top.counted} suppressHydrationWarning>
                       {formatDate(top.counted, { locale, dateStyle: "long" })}
                     </time>
                   </p>
@@ -287,7 +292,11 @@ export function DocsHomePage({
                       key={`${date} ${href}`}
                       className="grid grid-cols-1 gap-x-6 border-border border-t py-4 @xl/home:grid-cols-[7rem_minmax(0,1fr)]"
                     >
-                      <time dateTime={date} className="text-muted-foreground text-sm/6">
+                      <time
+                        dateTime={date}
+                        className="text-muted-foreground text-sm/6"
+                        suppressHydrationWarning
+                      >
                         {formatDate(date, { locale, dateStyle: "medium" })}
                       </time>
                       <div className="min-w-0">
