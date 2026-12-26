@@ -52,7 +52,7 @@ const sum = (list: readonly number[]) => list.reduce((total, one) => total + one
 const [plans = "", isOut = ""] = read("ROADMAP.md").split("\n## What is out\n");
 const [, ...versions] = isOut.split(/^### (?=\d+\.\d)/m);
 const [firstVersion = "", ...laterVersions] = versions.reverse();
-/** What sync counts for the version that is being built. Empty while nothing is new. */
+/** What sync says of the version that is being built. Empty while nothing is new. */
 const readySoFar = plans.match(/<!-- sync:next -->\n([\s\S]*?)<!-- \/sync:next -->/)?.[1]?.trim();
 
 /** The rows of the tables in one: what, how many there are, how many of them are new, and words. */
@@ -169,7 +169,9 @@ describe("the front pages", () => {
   it("the roadmap's numbers for each later version fit each other, and the version before it", () => {
     expect(laterVersions.length).toBeGreaterThan(0);
     let before = Number(firstVersion.match(/(\d+) components\b/)?.[1]);
-    for (const section of [...laterVersions, ...(readySoFar ? [readySoFar] : [])]) {
+    // A branch where nothing is new says in a sentence how far the next version is, without its tables.
+    const next = readySoFar?.includes("\n| In ") ? [readySoFar] : [];
+    for (const section of [...laterVersions, ...next]) {
       const [heading = ""] = section.split("\n");
       // One that only fixes things has nothing to count, and lists them.
       if (/: fixes$/.test(heading)) {
@@ -190,14 +192,15 @@ describe("the front pages", () => {
         expect(sum(numbers(row(what)?.words)), `${heading}: ${what}`).toBe(row(what)?.all ?? 0);
       }
 
-      const [, from, to] = heading.match(/: from ([\d,]+) components to ([\d,]+)/) ?? [];
-      if (!from) continue;
       const drawn = row("Components, charts, effects and animated icons");
-      expect([...numbers(from), ...numbers(to)], heading).toEqual([before, drawn?.all]);
-      before = drawn?.all ?? 0;
-      expect(sum(groups.map(({ added }) => added)), heading).toBe(drawn?.added);
+      if (!drawn) continue;
+      const [, from, to] = heading.match(/: from ([\d,]+) components to ([\d,]+)$/) ?? [];
+      if (section !== readySoFar)
+        expect([...numbers(from), ...numbers(to)], heading).toEqual([before, drawn.all]);
+      before = drawn.all;
+      expect(sum(groups.map(({ added }) => added)), heading).toBe(drawn.added);
       if (section.includes(" by group</summary>")) {
-        expect(sum(groups.map(({ all }) => all)), heading).toBe(drawn?.all);
+        expect(sum(groups.map(({ all }) => all)), heading).toBe(drawn.all);
       }
       for (const { what, added, words } of groups) {
         expect(new Set(words.split(", ")).size, `${heading}: ${what}`).toBe(Math.min(added, 6));

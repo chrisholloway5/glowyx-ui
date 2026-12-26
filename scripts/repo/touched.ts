@@ -25,6 +25,8 @@ const WORDS: readonly string[] = [
   "SECURITY.md",
   "SUPPORT.md",
   "docs/",
+  // How far the next version is, which the roadmap shows.
+  "scripts/release/ready.json",
   "wiki/",
 ];
 

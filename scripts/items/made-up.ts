@@ -84,4 +84,5 @@ export const shell: Readonly<Record<string, string>> = {
   "wiki/Component-Catalogue.md": "<!-- sync:catalogue -->\n<!-- /sync:catalogue -->\n",
   "ROADMAP.md": "<!-- sync:next -->\n<!-- /sync:next -->\n",
   "scripts/release/released.json": '{ "version": "0.1.0", "pieces": {}, "counts": {} }',
+  "scripts/release/ready.json": '{ "version": "0.1.0", "counts": {} }',
 };

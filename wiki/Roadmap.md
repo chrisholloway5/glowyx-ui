@@ -6,13 +6,18 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 **Out now:** version 0.2.1. It is what `npm install glowyx-ui` gives you.
 
-**Planned,** in this order:
+**All versions:** first those to come, in their order, then those that are out. Each name leads to what is in it.
 
-- [0.2.2: fixes](#022-fixes)
-- [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit)
-- [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes)
-- [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons)
-- [0.6.0: 2,000 React components](#060-2000-react-components)
+| Version | Where it stands |
+|:---|:---|
+| [0.2.2: fixes](#022-fixes) | 2 of 7 points finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned |
+| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned |
+| [0.6.0: 2,000 React components](#060-2000-react-components) | planned |
+| [0.2.1: fixes](#021-fixes) | **out, the newest** |
+| [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |
+| [0.1.0: the first release](#010-the-first-release) | out |
 
 ## The goals
 
@@ -28,7 +33,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | **Hooks**: small helpers for developers | 102 | 102 | 200 or more | no version yet |
 
 - **Released** is what the version on npm holds.
-- **Ready** is that and what is new in this copy of the code. New parts come into `main` many at a time, so the number can stand still for a while. Those that are finished and not in `main` yet are on the branch [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
+- **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
 ## What comes next

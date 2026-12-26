@@ -120,6 +120,18 @@ npm view glowyx-ui version   # 0.2.0
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
 - **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
 
+## The roadmap between two releases
+
+New parts gather on the branch `pieces`. There `npm run sync` counts them, and writes how far the next version is into `scripts/release/ready.json`. `main` has none of them, so its [ROADMAP.md](../ROADMAP.md) shows what that file says. To bring it up to date, take the file over in a branch from `main`:
+
+```bash
+git fetch
+git checkout origin/pieces -- scripts/release/ready.json
+npm run sync
+```
+
+The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one.
+
 ## The site is broken
 
 Find the pull request that did it and press **Revert** on it, then merge the new one. The site goes back when **Actions → Docs site** is green again. The packages on npm aren't touched.

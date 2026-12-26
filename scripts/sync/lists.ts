@@ -24,7 +24,7 @@ import { fill, pageParts } from "./front-pages.ts";
 import { barrel, packageExports, serverSafeList } from "./package-lists.ts";
 import { Problems, problemsOf } from "./problems.ts";
 import { registryItems } from "./registry-items.ts";
-import { ROADMAP, roadmapParts, WIKI_ROADMAP, wikiRoadmap } from "./roadmap.ts";
+import { READY, ROADMAP, readyList, roadmapParts, WIKI_ROADMAP, wikiRoadmap } from "./roadmap.ts";
 
 const FIRST_LINE = "// Written by `npm run sync` from the pieces' own files. Don't edit it.";
 
@@ -61,6 +61,7 @@ export const written = [
   ...Object.keys(pageParts({ items: [], files: () => [] })),
   ROADMAP,
   WIKI_ROADMAP,
+  READY,
 ];
 
 /** The text of a JSON file with another value for a key, in its place. */
@@ -85,7 +86,7 @@ const keys: Readonly<Record<string, string>> = { [MANIFEST]: "exports", [REGISTR
 export function byHand(path: string, text: string): string {
   if (!written.includes(path)) return text;
   if (Object.hasOwn(whole, path) || Object.hasOwn(sheets, path)) return "";
-  if (path === WIKI_ROADMAP) return "";
+  if (path === WIKI_ROADMAP || path === READY) return "";
   const key = keys[path];
   if (key === undefined) {
     return text.replace(/(<!-- *sync:(.*?) *-->)[\s\S]*?(<!-- *\/sync:\2 *-->)/g, "$1$3");
@@ -135,6 +136,7 @@ export async function lists(root = repo): Promise<Lists> {
       ([path, make]) => [path, `${FIRST_LINE}\n\n${make(library)}\n`] as const,
     ),
     ...Object.entries(sheets).map(([path, make]) => [path, make(library)] as const),
+    [READY, readyList(library)] as const,
     [MANIFEST, withKey(library, MANIFEST, "exports", packageExports(library))] as const,
     [REGISTRY, withKey(library, REGISTRY, "items", registryItems(library))] as const,
   ];
