@@ -482,7 +482,6 @@ export class Placer {
       if (part.is === "text") return [this.#text(part, ["HUG", "HUG"], item.box)];
       return this.#node(part, ["FIXED", "FIXED"], item.box);
     });
-    // Whatever draws over the edge of an svg is shown, as the library lets it.
     const inside = children.every(
       (child) =>
         child.x > -1 &&
@@ -490,11 +489,10 @@ export class Placer {
         child.x + child.width < width + 1 &&
         child.y + child.height < height + 1,
     );
-    if (!inside && item.look?.of("overflow-x") !== "visible")
-      this.#odd("a drawing that is cut off");
     return {
       kind: "frame",
       ...this.#base({ ...item, box: [left, top, width, height] }, sizing, from),
+      ...(!inside && item.look?.of("overflow-x") !== "visible" && { clips: true as const }),
       children,
     };
   }

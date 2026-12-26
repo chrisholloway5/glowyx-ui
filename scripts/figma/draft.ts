@@ -46,8 +46,8 @@ export interface TextDraft extends Common {
 
 export interface ArtDraft extends Common {
   is: "art";
-  /** Vectors and labels, from the corner of the box. */
-  parts: (KitVector | TextDraft | BoxDraft)[];
+  /** Vectors, from the corner of the box, with labels, boxes and drawings where they are on the page. */
+  parts: (KitVector | TextDraft | BoxDraft | ArtDraft)[];
 }
 
 export interface BoxDraft extends Common {
@@ -211,12 +211,12 @@ export class Drafter {
       : (kid.kids as (RawText | RawBox)[]).flatMap((k) => this.#texts(k));
   }
 
-  /** One text of all that follows on another, in the element `of`. */
+  /** One text of all that follows on another, in the element `of`. A line of null is the font's own. */
   #paragraph(
     texts: readonly RawText[],
     of: Look,
     room?: Rect,
-    line = of.maybe("line-height"),
+    line: number | null = of.maybe("line-height") ?? null,
   ): TextDraft | undefined {
     const runs: { key: string; text: string; lined?: string | undefined }[] = [];
     for (const { key, text, lined } of texts) {
@@ -260,10 +260,10 @@ export class Drafter {
     const [, high = 0, , tall = 0] = rects
       .filter(([, y, , h]) => Math.abs(y + h / 2 - (middles[0] ?? 0)) < h * 0.6)
       .reduce((most, rect) => (rect[3] > most[3] ? rect : most));
-    const top = line === undefined ? letters[1] : high - Math.floor((line - tall) / 2 + 0.001);
-    const height = line === undefined ? letters[3] : line * middles.length;
+    const top = line === null ? letters[1] : high - Math.floor((line - tall) / 2 + 0.001);
+    const height = line === null ? letters[3] : line * middles.length;
     for (const run of drawn) {
-      if (line === undefined) delete run.line;
+      if (line === null) delete run.line;
       else run.line = line;
     }
 
@@ -599,7 +599,7 @@ export class Drafter {
     const size = look.px("font-size");
     const area = raw.tag === "textarea";
     // Whatever the sheet says of the line, an <input> lays its words out in the font's own.
-    const own = raw.tag === "input" ? undefined : look.maybe("line-height");
+    const own = raw.tag === "input" ? null : (look.maybe("line-height") ?? null);
     const line = own ?? (height || size * 1.21);
     const lines = raw.field?.lines ?? 1;
     const top = area ? y : y + (high - line) / 2;
@@ -652,28 +652,40 @@ export class Drafter {
   #art(raw: RawBox, common: Common): Draft[] {
     const [left, top, width, height] = raw.box;
     if (width < 0.05 || height < 0.05) return [];
-    const parts: ArtDraft["parts"] = [];
+    const all: ArtDraft["parts"] = [];
+    /** What a rectangle cuts, by the rectangle. */
+    let cutting: { by: string; parts: ArtDraft["parts"] } | undefined;
     for (const kid of raw.kids) {
       if (kid.is === "shape") {
         const vector = this.#vector(kid, left, top);
+        if (!vector) continue;
+        const clip = this.#cutter(kid, vector, left, top);
+        if (clip && cutting?.by !== clip.join()) {
+          const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
+          const art: ArtDraft = { ...plain, is: "art", parts: [] };
+          all.push({ ...plain, name: "place", is: "box", box: clip, cuts: true, kids: [art] });
+          cutting = { by: clip.join(), parts: art.parts };
+        } else if (!clip) cutting = undefined;
+        const parts = cutting?.parts ?? all;
         const before = parts.at(-1);
         // Lines that are drawn alike are one layer: an icon is then one thing to colour.
-        const joined = vector && before && "kind" in before ? together(before, vector) : undefined;
+        const joined = before && "kind" in before ? together(before, vector) : undefined;
         if (joined) parts[parts.length - 1] = joined;
-        else if (vector) parts.push(vector);
-      } else if (kid.is === "other") {
+        else parts.push(vector);
+        continue;
+      }
+      cutting = undefined;
+      if (kid.is === "other") {
         this.#odd(`a drawing with <${kid.tag}>`);
       } else if (kid.is === "label") {
         const label = this.#label(kid);
-        if (label) parts.push(label);
-      } else if (kid.is === "box") {
-        parts.push(...this.draft(kid, false, raw.slot).filter((part) => part.is !== "art"));
-      }
+        if (label) all.push(label);
+      } else if (kid.is === "box") all.push(...this.draft(kid, false, raw.slot));
     }
-    if (parts.length === 0) return [];
+    if (all.length === 0) return [];
     const icon = /\blucide-([a-z\d-]+)/.exec(raw.classes ?? "")?.[1];
     const name = icon ? `icon ${icon}` : (raw.slot ?? "drawing");
-    return [{ ...common, name, is: "art", parts, said: ["set", "set"] }];
+    return [{ ...common, name, is: "art", parts: all, said: ["set", "set"] }];
   }
 
   #vector(shape: RawShape, left: number, top: number): KitVector | undefined {
@@ -741,8 +753,6 @@ export class Drafter {
         rule: fill ? rule : "NONE",
       },
     ];
-    if (shape.clip === "shape") this.#odd("a clip path");
-    else if (shape.clip) this.#clipped(shape.clip, box, drawn ? pen / 2 : 0);
     return {
       kind: "vector",
       name: "shape",
@@ -775,14 +785,18 @@ export class Drafter {
     };
   }
 
-  /** A clip that cuts nothing off is no matter. */
-  #clipped([x, y, width, height]: Rect, box: Rect, pen: number): void {
+  /** The rectangle that cuts something off a shape, if there is one. */
+  #cutter({ clip }: RawShape, vector: KitVector, left: number, top: number): Rect | undefined {
+    if (clip === "shape") this.#odd("a clip path");
+    if (!clip || clip === "shape") return undefined;
+    const pen = Number(vector.stroke?.weight ?? 0) / 2;
+    const [x, y] = [clip[0] - left - vector.x, clip[1] - top - vector.y];
     const inside =
-      box[0] - pen >= x - 1 &&
-      box[1] - pen >= y - 1 &&
-      box[0] + box[2] + pen <= x + width + 1 &&
-      box[1] + box[3] + pen <= y + height + 1;
-    if (!inside) this.#odd("a drawing that is cut off");
+      x <= 1 - pen &&
+      y <= 1 - pen &&
+      x + clip[2] >= vector.width + pen - 1 &&
+      y + clip[3] >= vector.height + pen - 1;
+    return inside ? undefined : clip;
   }
 }
 

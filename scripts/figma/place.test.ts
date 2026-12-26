@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
 import { Drafter } from "./draft.ts";
 import type { Reading } from "./open.ts";
-import type { RawBox, RawKid, RawText, Rect } from "./page/read.ts";
+import type { RawBox, RawKid, RawShape, RawText, Rect } from "./page/read.ts";
 import { Placer } from "./place.ts";
 import { type Drawn, SmallPage, smallPalette } from "./small-page.ts";
 import { makeBench, Ruler, settle } from "./try.ts";
@@ -405,6 +405,19 @@ describe("words", () => {
     ]);
   });
 
+  it("in a field of one line have the font's own line, whatever the sheet says", async () => {
+    const from = page();
+    const field = { text: "Porto", placeholder: false, width: 36, height: 17 };
+    const fieldOf = async (tag: string) => {
+      const look = { ...fill, "line-height": "20px" };
+      const { kit } = await layersOf(from, from.box([0, 0, 200, 40], { look }, [], { tag, field }));
+      return kit.children[0];
+    };
+    const line = (node: KitNode | undefined) => node?.kind === "text" && node.runs[0]?.line;
+    expect(line(await fieldOf("input"))).toBeUndefined();
+    expect(line(await fieldOf("textarea"))).toBe(20);
+  });
+
   it("keep their side and how see-through they are when what is around them is no layer", async () => {
     const from = page();
     const shy = from.box([0, 0, 100, 20], { look: { opacity: "0.5", "text-align": "right" } }, [
@@ -434,6 +447,63 @@ describe("words", () => {
           ? node.children.flatMap(texts)
           : [];
     expect(texts(kit).sort()).toEqual(["one", "two"]);
+  });
+});
+
+describe("a drawing", () => {
+  const ink = { fill: "none", stroke: "rgb(0, 0, 255)", "stroke-width": "2px" };
+  const drawn = async (shape: (from: SmallPage) => RawShape[], more: Drawn["look"] = {}) => {
+    const from = page();
+    const look = { "overflow-x": "hidden", ...more };
+    const svg = from.box([10, 10, 20, 20], { look }, [], { tag: "svg", slot: "drawing" });
+    const root = from.box([0, 0, 40, 40], {}, [{ ...svg, kids: shape(from) }]);
+    const { kit, odd } = await layersOf(from, root);
+    const [drawing] = kit.children;
+    return { drawing: frame(drawing), odd };
+  };
+
+  it("has its lines as one layer when they are drawn alike", async () => {
+    const { drawing } = await drawn((from) => [
+      from.shape("M2 2L18 2", [10, 10], ink),
+      from.shape("M2 9L18 9", [10, 10], ink),
+      from.shape("M2 16L18 16", [10, 10], { ...ink, stroke: "rgb(255, 0, 0)" }),
+    ]);
+    expect(drawing.children.map((child) => child.kind === "vector" && child.paths.length)).toEqual([
+      ...[2, 1],
+    ]);
+    expect(drawing.clips).toBeUndefined();
+  });
+
+  it("is cut off at its edge like on the page", async () => {
+    const wide = (from: SmallPage) => [from.shape("M-9 5L40 5", [10, 10], ink)];
+    expect((await drawn(wide)).drawing.clips).toBe(true);
+    expect((await drawn(wide, { "overflow-x": "visible" })).drawing.clips).toBeUndefined();
+  });
+
+  it("has a frame where a rectangle cuts some of it, and can't be cut to another shape", async () => {
+    const cut = (clip: NonNullable<RawShape["clip"]>) =>
+      drawn((from) => [from.shape("M0 5L20 5", [10, 10], ink, { clip })]);
+    const { drawing, odd } = await cut([14, 10, 12, 20]);
+    expect(drawing.children[0]).toMatchObject({
+      kind: "frame",
+      x: 4,
+      y: 0,
+      width: 12,
+      clips: true,
+    });
+    expect(odd).toEqual([]);
+    expect((await cut([10, 10, 20, 20])).drawing.children[0]?.kind).toBe("vector");
+    expect((await cut("shape")).odd).toEqual(["a clip path"]);
+  });
+
+  it("has a ring only as far as its first dash goes", async () => {
+    const ring = "M20 10A10 10 0 1 1 0 10A10 10 0 1 1 20 10Z";
+    const dashes = { pattern: [Math.PI * 10, 100], offset: 0 };
+    const { drawing } = await drawn((from) => [from.shape(ring, [10, 10], ink, { dashes })]);
+    expect(drawing.children[0]).toMatchObject({
+      ...{ x: 0, width: 20 },
+      ...{ y: expect.closeTo(10, 1), height: expect.closeTo(10, 1) },
+    });
   });
 });
 
