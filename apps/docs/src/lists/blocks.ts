@@ -34,6 +34,10 @@ export const blocks = {
     import("../blocks/pricing-table/pricing-table.tsx").then((file) => ({
       default: file.PricingTable,
     })),
+  "questions-accordion": () =>
+    import("../blocks/questions-accordion/questions-accordion.tsx").then((file) => ({
+      default: file.QuestionsAccordion,
+    })),
   "site-footer-columns": () =>
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,

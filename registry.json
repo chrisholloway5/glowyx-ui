@@ -6269,6 +6269,22 @@
       ]
     },
     {
+      "name": "questions-accordion",
+      "type": "registry:block",
+      "title": "Questions in One Column",
+      "description": "Six to ten common questions in a centred column, each opening to its answer.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/questions-accordion/questions-accordion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/questions-accordion/questions-accordion-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-footer-columns",
       "type": "registry:block",
       "title": "Site Footer with Columns",

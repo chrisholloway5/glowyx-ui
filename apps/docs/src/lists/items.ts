@@ -789,6 +789,7 @@ import questionFlowItem from "../content/items/question-flow.ts";
 import questionListItem from "../content/items/question-list.ts";
 import questionListTextItem from "../content/items/question-list-text.ts";
 import questionMatrixItem from "../content/items/question-matrix.ts";
+import questionsAccordionItem from "../content/items/questions-accordion.ts";
 import quickExitItem from "../content/items/quick-exit.ts";
 import quotePartsItem from "../content/items/quote-parts.ts";
 import radarChartItem from "../content/items/radar-chart.ts";
@@ -1735,6 +1736,7 @@ export const items = listOf(
   logosRowItem,
   pricingCardsItem,
   pricingTableItem,
+  questionsAccordionItem,
   siteFooterColumnsItem,
   siteHeaderMenusItem,
   testimonialsGridItem,
