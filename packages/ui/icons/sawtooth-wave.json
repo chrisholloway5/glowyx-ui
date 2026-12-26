@@ -1,0 +1,12 @@
+{
+  "id": "sawtooth-wave",
+  "title": "Sawtooth wave",
+  "category": "electronics",
+  "tags": ["signal", "synthesizer", "oscillator", "ramp"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 17.25], [11.25, 6.75], [11.25, 17.25], [20.25, 6.75], [20.25, 17.25]]
+    }
+  ]
+}
