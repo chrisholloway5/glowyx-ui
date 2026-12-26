@@ -1,0 +1,12 @@
+{
+  "id": "shape-semicircle",
+  "title": "Shape semicircle",
+  "category": "shapes",
+  "tags": ["half disc", "geometry", "form", "round"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M3 17.25a.75.75 0 0 1-.75-.75a9.75 9.75 0 0 1 19.5 0a.75.75 0 0 1-.75.75z"
+    }
+  ]
+}

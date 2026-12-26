@@ -1,0 +1,12 @@
+{
+  "id": "shape-spiral",
+  "title": "Spiral",
+  "category": "shapes",
+  "tags": ["swirl", "coil", "snail", "turns"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M12 12a2 2 0 0 1 4 0a4.25 4.25 0 0 1-8.5 0a6.5 6.5 0 0 1 13 0a8.75 8.75 0 0 1-17.5 0a8.5 8.5 0 0 1 2.75-6.25"
+    }
+  ]
+}
