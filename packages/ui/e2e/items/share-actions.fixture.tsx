@@ -1,4 +1,5 @@
 import { ShareActions, type ShareService } from "../../src/components/ui/share-actions.js";
+import { ShareMenu } from "../../src/components/ui/share-menu.js";
 
 const page = { url: "https://kelpworth.example/guides/tides", title: "Tides & currents" };
 const harbour: ShareService = {
@@ -31,5 +32,5 @@ export function Bare() {
 }
 
 export function InAMenu() {
-  return <ShareActions {...page} layout="menu" />;
+  return <ShareMenu {...page} />;
 }

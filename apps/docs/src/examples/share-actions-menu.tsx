@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  ShareActions,
+  ShareMenu,
 } from "glowyx-ui";
 
 export default function ShareActionsMenu() {
@@ -15,8 +15,7 @@ export default function ShareActionsMenu() {
         <CardTitle>Rowing for beginners</CardTitle>
         <CardDescription>Saturdays at nine, from the Kelpworth slipway</CardDescription>
         <CardAction>
-          <ShareActions
-            layout="menu"
+          <ShareMenu
             labels={{ group: "Share this course" }}
             url="https://kelpworth.example/courses/rowing"
             title="Rowing for beginners"
