@@ -986,6 +986,8 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
           <input
             type="text"
             {...field}
+            // Firefox makes a field as high as its font asks for, so it would change with the font.
+            style={{ ...style, height: `${lineOf(sample.lang)}em` }}
             onChange={(event) => setText(event.target.value)}
             data-slot="font-tester-text"
             className={cn(textClasses, loadingClasses, "text-ellipsis")}
