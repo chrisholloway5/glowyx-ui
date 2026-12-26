@@ -2,7 +2,12 @@
 import * as fc from "fast-check";
 import { expect } from "vitest";
 import { formatMention, parseMentions } from "../../src/components/ui/mention-text.js";
-import { cleanEmail, isEmail } from "../../src/lib/email-field-suggest.js";
+import {
+  cleanEmail,
+  emailDomains,
+  isEmail,
+  suggestEmail,
+} from "../../src/lib/email-field-suggest.js";
 import {
   errorsFromIssues,
   type FormDataObject,
@@ -17,7 +22,7 @@ import { themeSettings } from "../../src/lib/theme-settings.js";
 import { holds, reads, textOf, wholeText } from "./fuzz.js";
 
 const address = [
-  ..."/\\:?#@.%& \t\r\n[]a1",
+  ..."/\\:?#@.%& \t\r\n[]a1\u0001\u007f",
   ...[
     "http:",
     "https:",
@@ -59,8 +64,12 @@ reads("safeUrl", address, (text) => {
   // What isn't called external stays on the site, or is a mail address.
   if (!external && url.protocol !== "mailto:") expect(url.origin).toBe("https://site.example");
   if (external) expect(url.host).toBe(host);
+  expect([...href].some((sign) => sign < " " || sign === "\u007f")).toBe(false);
   // Reading it again says the same.
   expect(safeUrl(href)?.host).toBe(host);
+  // Not even when a list asks for them.
+  const asked = safeUrl(text, { schemes: ["javascript", "VBScript:", "data"] });
+  if (asked) expect(new URL(asked.href, PAGE).protocol).toMatch(/^(?:https|data):$/);
 });
 holds(
   "safeUrl lets a picture come only from where it may",
@@ -89,6 +98,28 @@ reads("safeReturnPath", address, (text) => {
     expect(safeReturnPath(safeReturnPath(input))).toBe(safeReturnPath(input));
   }
 });
+const segment = fc.constantFrom(
+  "orders",
+  "a-b",
+  "42",
+  "logins",
+  "settings",
+  "x.html",
+  "~me",
+  "%20",
+);
+holds(
+  "safeReturnPath gives back a path of the site as it is",
+  [
+    fc.array(segment, { maxLength: 4 }),
+    fc.constantFrom("", "?page=2", "?next=https://a.example", "?a=%2F%2Fb&c"),
+    fc.constantFrom("", "#top", "#//a"),
+  ],
+  (segments, search, hash) => {
+    const path = `/${segments.join("/")}${search}${hash}`;
+    expect(safeReturnPath(path, { fallback: "no" })).toBe(path);
+  },
+);
 holds(
   "withReturnPath adds a way back that safeReturnPath takes",
   [textOf(address), fc.constantFrom("/sign-in", "/sign-up?plan=pro#top", "https://id.example/in")],
@@ -170,6 +201,36 @@ reads(
   [..."<>@. %a1", "mailto:", "MAILTO:", "%40", "?subject=", "Ada <", "\t"],
   (text) => {
     isEmail(cleanEmail(text));
+  },
+);
+reads("suggestEmail", [..."ada@@.,cmoil ", "gmail", "yahoo", "gmx", "com", "@web"], (text) => {
+  const meant = suggestEmail(text);
+  if (meant === null) return;
+  // The name in front of the @ is the person's own business, and one suggestion is enough.
+  expect(meant.slice(0, meant.indexOf("@"))).toBe(cleanEmail(text).split("@")[0]);
+  expect(emailDomains).toContain(meant.slice(meant.indexOf("@") + 1));
+  expect(suggestEmail(meant)).toBeNull();
+});
+holds(
+  "suggestEmail knows a provider in spite of a slip",
+  [
+    fc.constantFrom(...emailDomains.filter((domain) => domain.indexOf(".") > 4)),
+    fc.nat(),
+    fc.constantFrom("drop", "double", "swap", "another"),
+    fc.constantFrom(..."qxz"),
+  ],
+  (domain, any, slip, other) => {
+    // The first letter is seldom wrong, and with another one it may be somebody else's name.
+    const at = 1 + (any % (domain.indexOf(".") - 2));
+    const [before, letter = "", next = "", after] = [
+      domain.slice(0, at),
+      domain[at],
+      domain[at + 1],
+      domain.slice(at + 2),
+    ];
+    const typed = { drop: "", double: letter + letter, swap: next + letter, another: other }[slip];
+    const written = before + typed + (slip === "swap" ? "" : next) + after;
+    expect(suggestEmail(`ada@${written}`)).toBe(written === domain ? null : `ada@${domain}`);
   },
 );
 const mention = [..."@#[]()\\a \n", "@[", "](", "user:1", "\\]", "\\\\"];
