@@ -1,0 +1,18 @@
+{
+  "id": "users-flag",
+  "title": "Users with flag",
+  "category": "people",
+  "tags": [
+    "report people",
+    "mark people",
+    "flagged people",
+    "important people",
+    "report team",
+    "mark team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-flag" }
+  ]
+}

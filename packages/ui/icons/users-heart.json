@@ -1,0 +1,18 @@
+{
+  "id": "users-heart",
+  "title": "Users with heart",
+  "category": "people",
+  "tags": [
+    "loved people",
+    "liked people",
+    "people wishlist",
+    "health people",
+    "loved team",
+    "liked team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-heart" }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "users",
+  "title": "Users",
+  "category": "people",
+  "names": ["people", "team"],
+  "shapes": [{ "part": "user-beside", "move": [6, 0] }, { "part": "user-beside", "clear": 1.5 }],
+  "badges": [
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "pencil",
+    "search",
+    "clock",
+    "lock",
+    "star",
+    "shield",
+    "cog",
+    "down",
+    "up",
+    "right",
+    "left",
+    "question",
+    "info",
+    "heart",
+    "key",
+    "sync",
+    "share",
+    "ban",
+    "zap",
+    "pin",
+    "dollar",
+    "mail",
+    "message",
+    "bell",
+    "eye",
+    "crown",
+    "flag",
+    "swap",
+    "sparkle",
+    "trend",
+    "code",
+    "dot",
+    "off"
+  ],
+  "own": {
+    "lock": {
+      "tags": [
+        "group private",
+        "private people",
+        "locked people",
+        "protected people",
+        "secure people",
+        "private team",
+        "invite only",
+        "closed",
+        "members"
+      ]
+    },
+    "cog": {
+      "tags": [
+        "crm",
+        "people settings",
+        "configure people",
+        "manage people",
+        "people options",
+        "team settings",
+        "customer relationship",
+        "contacts",
+        "sales"
+      ]
+    },
+    "share": {
+      "tags": [
+        "group leave",
+        "share people",
+        "open people",
+        "export people",
+        "external people",
+        "share team",
+        "exit",
+        "quit community",
+        "leave chat"
+      ]
+    },
+    "pin": {
+      "tags": [
+        "meetup",
+        "people location",
+        "people place",
+        "nearby people",
+        "track people",
+        "team location",
+        "gathering",
+        "event",
+        "local"
+      ]
+    },
+    "dollar": {
+      "tags": [
+        "crowdfunding",
+        "people price",
+        "people cost",
+        "paid people",
+        "people payment",
+        "team price",
+        "backers",
+        "raise money",
+        "campaign"
+      ]
+    }
+  }
+}

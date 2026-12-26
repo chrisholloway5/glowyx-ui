@@ -1,0 +1,21 @@
+{
+  "id": "users-lock",
+  "title": "Users with lock",
+  "category": "people",
+  "tags": [
+    "group private",
+    "private people",
+    "locked people",
+    "protected people",
+    "secure people",
+    "private team",
+    "invite only",
+    "closed",
+    "members"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-lock" }
+  ]
+}

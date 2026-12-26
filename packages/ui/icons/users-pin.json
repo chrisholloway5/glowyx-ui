@@ -1,0 +1,21 @@
+{
+  "id": "users-pin",
+  "title": "Users with map pin",
+  "category": "people",
+  "tags": [
+    "meetup",
+    "people location",
+    "people place",
+    "nearby people",
+    "track people",
+    "team location",
+    "gathering",
+    "event",
+    "local"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-pin" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "users-code",
+  "title": "Users with angle brackets",
+  "category": "people",
+  "tags": [
+    "people code",
+    "people source",
+    "embed people",
+    "developer people",
+    "team code",
+    "team source"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-code" }
+  ]
+}

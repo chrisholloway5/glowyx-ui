@@ -1,0 +1,18 @@
+{
+  "id": "users-swap",
+  "title": "Users with two arrows",
+  "category": "people",
+  "tags": [
+    "transfer people",
+    "exchange people",
+    "swap people",
+    "replace people",
+    "transfer team",
+    "exchange team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-swap" }
+  ]
+}

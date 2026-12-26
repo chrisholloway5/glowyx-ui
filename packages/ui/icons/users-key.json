@@ -1,0 +1,18 @@
+{
+  "id": "users-key",
+  "title": "Users with key",
+  "category": "people",
+  "tags": [
+    "people access",
+    "people permission",
+    "unlock people",
+    "people credentials",
+    "team access",
+    "team permission"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-key" }
+  ]
+}

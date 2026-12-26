@@ -1,0 +1,18 @@
+{
+  "id": "users-alert",
+  "title": "Users with alert",
+  "category": "people",
+  "tags": [
+    "people warning",
+    "people problem",
+    "people error",
+    "check people",
+    "team warning",
+    "team problem"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-alert" }
+  ]
+}

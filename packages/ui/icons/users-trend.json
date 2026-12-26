@@ -1,0 +1,18 @@
+{
+  "id": "users-trend",
+  "title": "Users with line going up",
+  "category": "people",
+  "tags": [
+    "people growth",
+    "rising people",
+    "people trend",
+    "people performance",
+    "team growth",
+    "rising team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-trend" }
+  ]
+}

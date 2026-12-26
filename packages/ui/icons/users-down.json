@@ -1,0 +1,18 @@
+{
+  "id": "users-down",
+  "title": "Users with arrow down",
+  "category": "people",
+  "tags": [
+    "download people",
+    "people down",
+    "save people",
+    "lower people",
+    "download team",
+    "team down"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-arrow-down" }
+  ]
+}

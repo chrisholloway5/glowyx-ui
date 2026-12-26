@@ -1,0 +1,18 @@
+{
+  "id": "users-pencil",
+  "title": "Users edit",
+  "category": "people",
+  "tags": [
+    "edit people",
+    "change people",
+    "rename people",
+    "write people",
+    "edit team",
+    "change team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-pencil" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "users-zap",
+  "title": "Users with bolt",
+  "category": "people",
+  "tags": [
+    "fast people",
+    "instant people",
+    "people power",
+    "people automation",
+    "fast team",
+    "instant team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-bolt" }
+  ]
+}
