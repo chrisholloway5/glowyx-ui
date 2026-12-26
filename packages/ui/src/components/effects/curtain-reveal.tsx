@@ -172,7 +172,7 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
     const scroller = findScroller(element, "y");
     const all = placeInView(element, scroller, "y");
     if (!all) return null;
-    // The browser has scrolled already, and nobody has looked since.
+    // The browser may have scrolled already, and nobody has looked since.
     hold(rangeProgress(all.box, all.view, "enter", "leave"));
     const place = placeInView(under, scroller, "y");
     if (!place) return null;
@@ -185,11 +185,11 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
     const inside = box.top - under.getBoundingClientRect().top;
     const free = at === "bottom" ? now + inside >= seam : now + inside + box.height <= seam;
     if (free && box.top >= start && box.bottom <= start + size) return null;
-    // All of the back, or as much as fits with this in it.
-    const goal =
-      at === "bottom"
-        ? Math.min(now, start + size - box.height - inside - 16)
-        : Math.max(now, start + 16 - inside);
+    // Where the back is now, or as near to it as this fits in the view. Safari hasn't scrolled to it yet.
+    const goal = Math.max(
+      start + 16 - inside,
+      Math.min(now, start + size - box.height - inside - 16),
+    );
     return place.offset + own - goal;
   });
 

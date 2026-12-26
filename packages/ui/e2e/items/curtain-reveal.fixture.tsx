@@ -9,6 +9,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 /** The spec looks for this red: nothing else in the scenes has it. */
 const red = "rgb(200, 30, 30)";
+// Every link has a tabIndex, because Safari's Tab leaves out those without one.
 const link: CSSProperties = { color: "inherit", font: "16px/24px Arial, sans-serif" };
 
 const front = (height: number) => (
@@ -26,10 +27,10 @@ const front = (height: number) => (
       boxSizing: "border-box",
     }}
   >
-    <a href="#back" style={link}>
+    <a tabIndex={0} href="#back" style={link}>
       To the back
     </a>
-    <a href="#last-line" style={link}>
+    <a tabIndex={0} href="#last-line" style={link}>
       To its last line
     </a>
     <button
@@ -42,7 +43,7 @@ const front = (height: number) => (
     >
       By script
     </button>
-    <a href="#there" style={link}>
+    <a tabIndex={0} href="#there" style={link}>
       Last of the page
     </a>
   </CurtainRevealFront>
@@ -65,11 +66,11 @@ const back = (height: number, children?: ReactNode) => (
       color: "white",
     }}
   >
-    <a href="#there" style={link}>
+    <a tabIndex={0} href="#there" style={link}>
       First of the back
     </a>
     {children}
-    <a href="#there" id="last-line" style={link}>
+    <a tabIndex={0} href="#there" id="last-line" style={link}>
       Last of the back
     </a>
   </CurtainRevealBack>
