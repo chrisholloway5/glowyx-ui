@@ -1,0 +1,12 @@
+{
+  "id": "file-font",
+  "title": "Font file",
+  "category": "files",
+  "tags": ["typeface", "ttf", "otf", "install"],
+  "shapes": [
+    { "part": "file" },
+    { "role": "cut", "points": [[8.25, 13.5], [8.25, 12], [15.75, 12], [15.75, 13.5]], "r": 0.25 },
+    { "role": "cut", "line": [12, 12, 12, 18] },
+    { "role": "cut", "line": [10.5, 18, 13.5, 18] }
+  ]
+}

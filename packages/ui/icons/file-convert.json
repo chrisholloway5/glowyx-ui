@@ -1,0 +1,12 @@
+{
+  "id": "file-convert",
+  "title": "Convert file",
+  "category": "files",
+  "tags": ["format", "change", "export", "type"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 9, 9, 2.25] },
+    { "role": "body", "rect": [12.75, 12.75, 9, 9, 2.25] },
+    { "role": "line", "points": [[15, 5.25], [18.75, 5.25, 1.5], [18.75, 9]] },
+    { "role": "line", "points": [[9, 18.75], [5.25, 18.75, 1.5], [5.25, 15]] }
+  ]
+}
