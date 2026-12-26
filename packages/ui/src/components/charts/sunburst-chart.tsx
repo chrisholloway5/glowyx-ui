@@ -111,8 +111,8 @@ export interface SunburstChartOwnProps extends ChartFigureProps {
   /** Names on the slices that have room for them, or none. Default "auto". */
   labels?: "auto" | "none" | undefined;
   /**
-   * What stands in the middle: the slice one is on, and else the open branch; always the open branch; or nothing. With the
-   * last two a tooltip names the slice. Default "active".
+   * What stands in the middle: the slice one is on, or the picked one, and else the open branch; always the open branch; or
+   * nothing. With the last two a tooltip names the slice. Default "active".
    */
   center?: "active" | "total" | "none" | undefined;
   /** Whether the first ring is also named above the chart. Default false. */
@@ -359,11 +359,11 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
     [front],
   );
 
-  const middle = center === "active" && active ? active : null;
+  const middle = center === "active" ? front : undefined;
   const under = sectors[cursor.active ?? -1];
   const spot =
     under && pointOnCircle((under.start + under.end) / 2, (under.inner + under.outer) / 2);
-  const fades = "transition-opacity duration-150 motion-reduce:transition-none";
+  const fades = "transition-[opacity,fill] duration-150 motion-reduce:transition-none";
   const drawing = opening
     ? [...before.filter(({ id }) => !slices.some((slice) => slice.id === id)), ...slices]
     : slices;
@@ -549,7 +549,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
                         // Nothing of it shows in a plot that is narrower than it needs.
                         maxWidth: `clamp(0rem, (100cqw - ${round(need)}rem) * 999, 100cqw)`,
                         // A slice that fades is hardly darker or lighter than the card.
-                        "--chart-text": faded ? "var(--muted-foreground)" : ink,
+                        "--chart-text": faded ? "var(--card-foreground)" : ink,
                       } as CSSProperties
                     }
                   >
@@ -610,7 +610,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
       {drill || canPick ? (
         <MarkAction
           slot={`${slot}-action`}
-          text={lastName ?? (drill ? text.openHint : text.selectHint)}
+          text={last ? wayTo(last, view) || nameOf(view) : drill ? text.openHint : text.selectHint}
           actionLabel={
             last && pressable(last)
               ? fillTemplate(drill ? text.open : last.id === picked ? text.deselect : text.select, {

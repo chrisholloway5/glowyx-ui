@@ -221,6 +221,7 @@ describe("SunburstChart", () => {
     render(chart({ drill: false, onValueChange, defaultValue: "fun" }));
     expect(screen.queryByRole("navigation")).toBeNull();
     expect(said()).toBe("Fun: 10, 10% of all");
+    expect(middle()).toBe("Fun1010% of all");
     expect(screen.getByRole("button", { name: "Deselect Fun" })).toBeInTheDocument();
     press("ArrowLeft");
     press("Enter");
