@@ -1,0 +1,18 @@
+{
+  "id": "helicopter-medical",
+  "title": "Helicopter with medical cross",
+  "category": "aviation",
+  "tags": [
+    "rescue helicopter",
+    "medical helicopter",
+    "health helicopter",
+    "helicopter for patients",
+    "emergency helicopter",
+    "medical chopper",
+    "air ambulance",
+    "emergency",
+    "mountain"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "helicopter-beside" }, { "part": "badge-medical" }]
+}
