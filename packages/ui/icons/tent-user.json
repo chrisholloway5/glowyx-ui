@@ -1,0 +1,14 @@
+{
+  "id": "tent-user",
+  "title": "Tent with person",
+  "category": "outdoors",
+  "tags": [
+    "my camping",
+    "assigned camping",
+    "camping owner",
+    "personal camping",
+    "my campsite",
+    "assigned campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-user" }]
+}

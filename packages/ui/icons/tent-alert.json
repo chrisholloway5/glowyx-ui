@@ -1,0 +1,14 @@
+{
+  "id": "tent-alert",
+  "title": "Tent with alert",
+  "category": "outdoors",
+  "tags": [
+    "camping warning",
+    "camping problem",
+    "camping error",
+    "check camping",
+    "campsite warning",
+    "campsite problem"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tent-flame",
+  "title": "Tent with flame",
+  "category": "outdoors",
+  "tags": [
+    "hot camping",
+    "camping heat",
+    "popular camping",
+    "trending camping",
+    "hot campsite",
+    "campsite heat"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-flame" }]
+}
