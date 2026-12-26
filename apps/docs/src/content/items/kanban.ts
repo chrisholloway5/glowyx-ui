@@ -262,7 +262,7 @@ export default {
   title: "Kanban",
   description: "A board of columns with cards that move from one to the next.",
   category: "data-display",
-  keywords: ["board", "drag and drop", "trello", "tasks", "swimlanes", "wip limit", "pipeline"],
+  keywords: ["board", "drag and drop", "tasks", "swimlanes", "wip limit", "pipeline"],
   imports: [
     "Kanban",
     "KanbanColumn",

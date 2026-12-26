@@ -18,6 +18,18 @@ const boxOf = async (part: Locator) => {
   if (!box) throw new Error("It has no box");
   return box;
 };
+/** Waits until something has come to rest: it stands still from one frame to the next, and nothing in it moves. */
+const atRest = (part: Locator) =>
+  expect
+    .poll(() =>
+      part.evaluate(async (one) => {
+        const at = () => JSON.stringify(one.getBoundingClientRect());
+        const before = at();
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        return before === at() && one.getAnimations({ subtree: true }).length === 0;
+      }),
+    )
+    .toBe(true);
 /** Takes hold of a card near its upper corner, and goes with the pointer to a place. */
 const drag = async (page: Page, from: Locator, x: number, y: number) => {
   const box = await boxOf(from);
@@ -43,7 +55,7 @@ test(
     await page.mouse.up();
     expect(await told(page)).toEqual(["floor done:0"]);
     expect(await order(column(page, "done"))).toBe("floor");
-    await page.waitForTimeout(300);
+    await atRest(item(page, "floor"));
     await expect(page.getByRole("menu")).toHaveCount(0);
     const card = await boxOf(item(page, "floor").locator("[data-slot=kanban-card]"));
     // Beside the title: the whole card opens it.
@@ -206,8 +218,8 @@ test(
     await page.getByRole("button", { name: "Open" }).click();
     const dialog = page.getByRole("dialog");
     await expect(item(page, "floor")).toBeVisible();
-    // Until the dialog has opened.
-    await page.waitForTimeout(500);
+    await expect(dialog).not.toHaveAttribute("data-starting-style");
+    await atRest(dialog);
     const target = await boxOf(column(page, "done"));
     await drag(page, item(page, "floor"), target.x + 60, target.y + 90);
     await page.keyboard.press("Escape");
@@ -277,12 +289,11 @@ test.describe("with a finger", () => {
     await expect.poll(() => list.evaluate((one) => one.scrollTop)).toBeGreaterThan(30);
     expect(await told(page)).toEqual([]);
 
-    // Until it has come to rest.
-    await page.waitForTimeout(700);
+    await atRest(item(page, "t30"));
     const card = await boxOf(item(page, "cables"));
     const target = await boxOf(column(page, "done"));
     await finger("touchStart", card.x + 30, card.y + 40);
-    await page.waitForTimeout(400);
+    await expect(item(page, "cables")).toHaveAttribute("data-dragging", "");
     for (let step = 1; step <= 8; step += 1) {
       const at = card.x + 30 + ((target.x + 60 - card.x - 30) * step) / 8;
       await finger("touchMove", at, card.y + 40);
