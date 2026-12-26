@@ -104,7 +104,7 @@ export default function About() {
                     <dt className="note pt-0.5">{year}</dt>
                     <dd className="text-sm">
                       <strong className="font-semibold">{title}</strong>, {what.toLowerCase()}
-                      {facts[0] && `, ${words.worksFor} ${facts[0].value}`}
+                      {facts[0] && ` (${facts[0].value})`}
                     </dd>
                   </div>
                 ))}
