@@ -135,6 +135,29 @@ export const exceptions: Readonly<
     gz: 26 * kB,
     why: "Twenty articles, each with who wrote it and when, and React's data has them again. Its pictures are drawn, 17 kB of script that photos don't need.",
   },
+  "/blocks/product-page/": {
+    script: 500 * kB,
+    html: 178 * kB,
+    why: "A whole product: pictures to swipe and to open large, colours, sizes with their guide, the day of delivery and a bar that stays. Its goods are drawn, 24 kB of script that photos don't need.",
+  },
+  "/blocks/checkout-steps/": {
+    script: 485 * kB,
+    html: 230 * kB,
+    gz: 29 * kB,
+    why: "A whole checkout: who and where by the country's own fields, ways and places of delivery, payment, and the order beside them. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/docs/blocks/checkout-steps/": {
+    html: 135 * kB,
+    why: "It is made of 18 components and four files, each with its link or its button to copy.",
+  },
+  "/blocks/cart-page/": {
+    script: 380 * kB,
+    why: "A whole cart: quantities, goods saved for later, a gift, a discount code and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/blocks/cart-drawer/": {
+    script: 375 * kB,
+    why: "A drawer with the cart over a page of goods, and the way back that closes it. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
   "/blocks/two-step-setup/": {
     script: 380 * kB,
     why: "Three second steps in one: a QR code made in the page, a passkey, and a phone number with all countries to search in, then the recovery codes to copy, save and print.",
