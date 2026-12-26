@@ -1,0 +1,14 @@
+{
+  "id": "wifi-question",
+  "title": "Wi-Fi with question mark",
+  "category": "connectivity",
+  "tags": [
+    "wireless help",
+    "unknown wireless",
+    "wireless missing",
+    "which wireless",
+    "network help",
+    "unknown network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-question" }]
+}

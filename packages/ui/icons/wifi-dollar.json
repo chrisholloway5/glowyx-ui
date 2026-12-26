@@ -1,0 +1,14 @@
+{
+  "id": "wifi-dollar",
+  "title": "Wi-Fi with dollar sign",
+  "category": "connectivity",
+  "tags": [
+    "wireless price",
+    "wireless cost",
+    "paid wireless",
+    "wireless payment",
+    "network price",
+    "network cost"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-dollar" }]
+}

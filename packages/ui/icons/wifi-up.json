@@ -1,0 +1,14 @@
+{
+  "id": "wifi-up",
+  "title": "Wi-Fi with arrow up",
+  "category": "connectivity",
+  "tags": [
+    "upload wireless",
+    "wireless up",
+    "send wireless",
+    "raise wireless",
+    "upload network",
+    "network up"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-arrow-up" }]
+}

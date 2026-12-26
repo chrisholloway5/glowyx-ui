@@ -1,0 +1,24 @@
+{
+  "id": "wifi",
+  "title": "Wi-Fi",
+  "category": "connectivity",
+  "names": ["wireless", "network"],
+  "shapes": [{ "part": "wifi" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "user",
+    "clock",
+    "sync",
+    "cog",
+    "question",
+    "dollar",
+    "home",
+    "down",
+    "up"
+  ]
+}

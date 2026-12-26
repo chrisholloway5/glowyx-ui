@@ -1,0 +1,14 @@
+{
+  "id": "wifi-clock",
+  "title": "Wi-Fi with clock",
+  "category": "connectivity",
+  "tags": [
+    "wireless history",
+    "recent wireless",
+    "scheduled wireless",
+    "wireless time",
+    "network history",
+    "recent network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-clock" }]
+}
