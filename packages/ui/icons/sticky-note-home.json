@@ -1,0 +1,17 @@
+{
+  "id": "sticky-note-home",
+  "title": "Sticky note with house",
+  "category": "work",
+  "tags": [
+    "home note",
+    "note at home",
+    "household note",
+    "house note",
+    "home memo",
+    "memo at home"
+  ],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-home", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

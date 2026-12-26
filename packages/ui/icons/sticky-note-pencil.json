@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-pencil",
+  "title": "Sticky note edit",
+  "category": "work",
+  "tags": ["edit note", "change note", "rename note", "write note", "edit memo", "change memo"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-pencil", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

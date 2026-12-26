@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-music",
+  "title": "Sticky note with note",
+  "category": "work",
+  "tags": ["note music", "note song", "note sound", "note audio", "memo music", "memo song"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-music", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

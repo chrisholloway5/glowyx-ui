@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-plus",
+  "title": "Sticky note with plus",
+  "category": "work",
+  "tags": ["add note", "new note", "create note", "extra note", "add memo", "new memo"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

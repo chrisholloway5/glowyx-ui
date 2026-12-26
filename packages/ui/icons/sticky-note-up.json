@@ -1,0 +1,10 @@
+{
+  "id": "sticky-note-up",
+  "title": "Sticky note with arrow up",
+  "category": "work",
+  "tags": ["upload note", "note up", "send note", "raise note", "upload memo", "memo up"],
+  "shapes": [
+    { "part": "sticky-note" },
+    { "part": "badge-arrow-up", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

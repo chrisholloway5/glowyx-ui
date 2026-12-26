@@ -1,0 +1,14 @@
+{
+  "id": "sticky-note-down",
+  "title": "Sticky note with arrow down",
+  "category": "work",
+  "tags": ["download note", "note down", "save note", "lower note", "download memo", "memo down"],
+  "shapes": [
+    { "part": "sticky-note" },
+    {
+      "part": "badge-arrow-down",
+      "move": [0, -13.5],
+      "clear": { "rect": [13.5, 12, 12, 12, 3.75] }
+    }
+  ]
+}
