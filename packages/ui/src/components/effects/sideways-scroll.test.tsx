@@ -1,4 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
+import { forwardRef } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -6,11 +7,16 @@ import { testEffectContract } from "../../../test/effect-contract.js";
 import { SidewaysScroll, SidewaysScrollItem, type SidewaysScrollProps } from "./sideways-scroll.js";
 
 const boats = ["Petrel", "Heron", "Osprey", "Tern"];
-const Row = ({ label = "Boats", children, ...props }: Partial<SidewaysScrollProps>) => (
-  <SidewaysScroll label={label} {...props}>
-    {children ?? boats.map((boat) => <SidewaysScrollItem key={boat}>{boat}</SidewaysScrollItem>)}
-  </SidewaysScroll>
-);
+const Row = forwardRef<HTMLElement, Partial<SidewaysScrollProps>>(function Row(
+  { label = "Boats", children, ...props },
+  ref,
+) {
+  return (
+    <SidewaysScroll ref={ref} label={label} {...props}>
+      {children ?? boats.map((boat) => <SidewaysScrollItem key={boat}>{boat}</SidewaysScrollItem>)}
+    </SidewaysScroll>
+  );
+});
 const Panel = (props: Partial<SidewaysScrollProps>) => (
   <div data-testid="panel" style={{ overflowY: "scroll" }}>
     <Row {...props} />

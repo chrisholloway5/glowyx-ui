@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { type ComponentProps, createRef, useState } from "react";
+import { type ComponentProps, createRef, forwardRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -13,8 +13,10 @@ const items: ExamNavigatorItem[] = [
   { id: "e" },
 ];
 
-const Made = (props: Partial<ComponentProps<typeof ExamNavigator>>) => (
-  <ExamNavigator items={items} {...props} />
+const Made = forwardRef<HTMLElement, Partial<ComponentProps<typeof ExamNavigator>>>(
+  function Made(props, ref) {
+    return <ExamNavigator ref={ref} items={items} {...props} />;
+  },
 );
 const question = (number: number) =>
   screen.getByRole("button", { name: new RegExp(`^Question ${number},`) });

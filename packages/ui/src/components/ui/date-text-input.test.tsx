@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type FormEvent, useState } from "react";
+import { createRef, type FormEvent, forwardRef, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -30,14 +30,20 @@ const type = async (text: string) => {
   return user;
 };
 
-function Due(props: DateTextInputProps) {
+const Due = forwardRef<HTMLInputElement, DateTextInputProps>(function Due(props, ref) {
   return (
     <>
-      <DateTextInput aria-label="Due" locale="en-GB" timeZone="Europe/London" {...props} />
+      <DateTextInput
+        ref={ref}
+        aria-label="Due"
+        locale="en-GB"
+        timeZone="Europe/London"
+        {...props}
+      />
       <button type="button">Next</button>
     </>
   );
-}
+});
 
 function Owned({ refuse = false }) {
   const [value, setValue] = useState<string | null>("2026-12-31");

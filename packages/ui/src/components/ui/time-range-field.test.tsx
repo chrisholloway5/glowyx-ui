@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentProps, createRef, type FormEvent, useState } from "react";
+import { type ComponentProps, createRef, type FormEvent, forwardRef, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { expect, it, vi } from "vitest";
@@ -23,14 +23,16 @@ const slot = (name: string) => document.querySelector(`[data-slot=time-range-fie
 
 const work = { start: "09:00", end: "17:30" };
 
-function Work(props: ComponentProps<typeof TimeRangeField>) {
-  return (
-    <>
-      <TimeRangeField locale="en-GB" aria-label="Open" {...props} />
-      <button type="button">Next</button>
-    </>
-  );
-}
+const Work = forwardRef<HTMLDivElement, ComponentProps<typeof TimeRangeField>>(
+  function Work(props, ref) {
+    return (
+      <>
+        <TimeRangeField ref={ref} locale="en-GB" aria-label="Open" {...props} />
+        <button type="button">Next</button>
+      </>
+    );
+  },
+);
 
 function Kept({ onValueChange, ...props }: TimeRangeFieldProps) {
   const [value, setValue] = useState<TimeRange | null>(work);

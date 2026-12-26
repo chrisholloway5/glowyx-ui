@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { createRef, useState } from "react";
+import { createRef, forwardRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -17,8 +17,10 @@ async function pass(ms: number) {
   for (let done = 0; done < ms; done += 100) await act(() => vi.advanceTimersByTimeAsync(100));
 }
 
-const Austrian = (props: Partial<TaxIdFieldProps>) => (
-  <TaxIdField aria-label="VAT number" country="AT" locale="en-US" {...props} />
+const Austrian = forwardRef<HTMLInputElement, Partial<TaxIdFieldProps>>(
+  function Austrian(props, ref) {
+    return <TaxIdField ref={ref} aria-label="VAT number" country="AT" locale="en-US" {...props} />;
+  },
 );
 
 function Controlled() {

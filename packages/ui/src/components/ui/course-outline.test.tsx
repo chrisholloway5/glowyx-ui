@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { type ComponentProps, createRef, useState } from "react";
+import { type ComponentProps, createRef, forwardRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -47,8 +47,10 @@ const chapters: CourseOutlineChapter[] = [
   },
 ];
 
-const Made = (props: Partial<ComponentProps<typeof CourseOutline>>) => (
-  <CourseOutline locale="en-GB" chapters={chapters} {...props} />
+const Made = forwardRef<HTMLElement, Partial<ComponentProps<typeof CourseOutline>>>(
+  function Made(props, ref) {
+    return <CourseOutline ref={ref} locale="en-GB" chapters={chapters} {...props} />;
+  },
 );
 const chapter = (name: string) => screen.getByRole("button", { name: new RegExp(`^${name}`) });
 const isOpen = (name: string) => chapter(name).getAttribute("aria-expanded") === "true";

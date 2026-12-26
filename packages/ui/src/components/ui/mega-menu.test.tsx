@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, Fragment, type ReactNode } from "react";
+import { createRef, Fragment, forwardRef, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -30,24 +30,24 @@ afterEach(() => {
 /** jsdom can't go to another page. */
 const stay = (event: { preventDefault: () => void }) => event.preventDefault();
 
-function Menu({
-  children,
-  menu,
-  after,
-  ...props
-}: MegaMenuPanelProps & { menu?: Partial<NavigationMenuProps>; after?: ReactNode }) {
+const Menu = forwardRef<
+  HTMLDivElement,
+  MegaMenuPanelProps & { menu?: Partial<NavigationMenuProps>; after?: ReactNode }
+>(function Menu({ children, menu, after, ...props }, ref) {
   return (
     <NavigationMenu label="Main" defaultValue="shop" {...menu}>
       <NavigationMenuList onClick={stay}>
         <NavigationMenuItem value="shop">
           <NavigationMenuTrigger>Shop</NavigationMenuTrigger>
-          <MegaMenuPanel {...props}>{children}</MegaMenuPanel>
+          <MegaMenuPanel ref={ref} {...props}>
+            {children}
+          </MegaMenuPanel>
         </NavigationMenuItem>
         {after}
       </NavigationMenuList>
     </NavigationMenu>
   );
-}
+});
 
 const list = (name: string) => screen.getByRole("list", { name });
 const part = (name: string) => document.querySelector(`[data-slot=mega-menu-${name}]`);

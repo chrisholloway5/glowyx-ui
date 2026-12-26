@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, StrictMode } from "react";
+import { createRef, forwardRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -26,16 +26,16 @@ const press = (name: string) => act(async () => void fireEvent.click(button(name
 const pass = (ms: number) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
 const said = () => screen.getByRole("status").textContent;
 
-function Actions(props: MessageActionsProps) {
+const Actions = forwardRef<HTMLDivElement, MessageActionsProps>(function Actions(props, ref) {
   return (
-    <MessageActions {...props}>
+    <MessageActions ref={ref} {...props}>
       <MessageActionCopy text="Two eggs." />
       <MessageActionRetry onRetry={() => {}} />
       <MessageActionRating />
       <MessageAction label="Share" icon={<svg />} />
     </MessageActions>
   );
-}
+});
 
 describe("MessageActions", () => {
   beforeEach(() => {

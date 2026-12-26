@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { type ComponentProps, createRef, StrictMode, useState } from "react";
+import { type ComponentProps, createRef, forwardRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -49,8 +49,10 @@ const face = () => slot("clock")?.textContent;
 const root = () => document.querySelector<HTMLElement>("[data-slot=interval-timer]");
 const said = () => root()?.lastElementChild?.textContent;
 
-const Made = (props: Partial<ComponentProps<typeof IntervalTimer>>) => (
-  <IntervalTimer locale="en-GB" phases={[work, rest]} rounds={8} {...props} />
+const Made = forwardRef<HTMLDivElement, Partial<ComponentProps<typeof IntervalTimer>>>(
+  function Made(props, ref) {
+    return <IntervalTimer ref={ref} locale="en-GB" phases={[work, rest]} rounds={8} {...props} />;
+  },
 );
 
 /** The app has a Start button of its own. */

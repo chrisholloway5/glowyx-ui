@@ -1,5 +1,5 @@
 import { act, createEvent, fireEvent, render, screen, within } from "@testing-library/react";
-import { createRef, type RefAttributes, StrictMode, useState } from "react";
+import { createRef, forwardRef, type RefAttributes, StrictMode, useState } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -20,20 +20,16 @@ import {
 type View = NonNullable<PanZoomProps["view"]>;
 
 /** A plan of 800 by 400 in a frame of 400 by 200: at a zoom of 1 it is 400 by 200. */
-function Plan({
-  content,
-  controls = {},
-  minimap,
-  children,
-  ...props
-}: Omit<Partial<PanZoomProps>, "content"> &
-  RefAttributes<HTMLElement> & {
+const Plan = forwardRef<
+  HTMLElement,
+  Omit<Partial<PanZoomProps>, "content"> & {
     content?: Partial<PanZoomContentProps> & RefAttributes<HTMLElement>;
     controls?: PanZoomControlsProps | null;
     minimap?: PanZoomMinimapProps;
-  }) {
+  }
+>(function Plan({ content, controls = {}, minimap, children, ...props }, ref) {
   return (
-    <PanZoom label="Plan" locale="en-US" {...props}>
+    <PanZoom ref={ref} label="Plan" locale="en-US" {...props}>
       <PanZoomContent width={800} height={400} {...content}>
         {content?.children ?? <img src="/plan.png" alt="Six rooms" />}
       </PanZoomContent>
@@ -42,7 +38,7 @@ function Plan({
       {children}
     </PanZoom>
   );
-}
+});
 
 /** Somebody who keeps the view, and lets it grow to less than 3. */
 function Kept() {

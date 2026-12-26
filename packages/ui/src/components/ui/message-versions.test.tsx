@@ -1,20 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { MessageAction, MessageActions } from "./message-actions.js";
 import { MessageVersions, type MessageVersionsProps } from "./message-versions.js";
 
-function Row(props: MessageVersionsProps) {
+const Row = forwardRef<HTMLDivElement, MessageVersionsProps>(function Row(props, ref) {
   return (
     <MessageActions>
-      <MessageVersions {...props} />
+      <MessageVersions ref={ref} {...props} />
       <MessageAction label="Share" />
     </MessageActions>
   );
-}
+});
 
 const button = (name: string) => screen.getByRole("button", { name });
 const back = () => button("Previous version");
