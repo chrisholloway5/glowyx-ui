@@ -1,5 +1,5 @@
 import type { PlanPriceLabels, PlanPriceOwnProps } from "glowyx-ui";
-import { prices } from "@/content/prices";
+import { contents, type PlanId, priceNote, prices, priceText } from "@/content/prices";
 
 export { locale } from "@/content/prices";
 
@@ -31,9 +31,8 @@ export interface PricingCardsLabels extends Partial<PlanPriceLabels> {
 
 export const text = {
   title: "Pay for the house, not for each helper",
-  description:
-    "Every plan holds as many people as you have. Change or leave at the end of any month.",
-  note: "Prices without sales tax. Pay by the year and get two months for nothing.",
+  description: "Take the smallest that fits. Change or leave at the end of any month.",
+  note: priceNote,
 };
 
 export const labels: PricingCardsLabels = {
@@ -54,44 +53,33 @@ export const labels: PricingCardsLabels = {
   yearly: (price, unit) => `Billed ${price}${unit ? ` per ${unit}` : ""} once a year`,
 };
 
-/** What each plan holds. Its price stands in content/prices.ts. */
-export const plans: readonly PricePlan[] = [
-  {
-    ...prices.room,
-    description: "For a reading now and then, or the summer party.",
-    features: [
-      { text: "Two events a year" },
-      { text: "Board and checklists" },
-      { text: "Reminders by mail" },
-      { text: "Plans to print and hang up" },
-    ],
-    action: { label: "Start for nothing", href: prices.room.href },
-  },
-  {
-    ...prices.house,
-    description: "For a team that opens its doors every week.",
-    includes: "Room",
-    features: [
-      { text: "Events without a limit" },
-      { text: "Calendar with shifts and swaps" },
-      { text: "Last year's plan as a start" },
-      { text: "Hours and costs" },
-      { text: "Works without a connection" },
-      { text: "Answers within a working day" },
-    ],
-    action: { label: "Choose House", href: prices.house.href },
-  },
-  {
-    ...prices.town,
-    description: "For several houses, or one night in all of them.",
-    includes: "House",
-    features: [
-      { text: "Up to twelve houses" },
-      { text: "One stock of chairs and lights" },
-      { text: "Roles and approvals" },
-      { text: "Reports for those who pay" },
-      { text: "Somebody to call, also at night" },
-    ],
-    action: { label: "Choose Town", href: prices.town.href },
-  },
-];
+/** Who each plan is for. */
+const descriptions: Readonly<Record<PlanId, string>> = {
+  room: "For a reading now and then, or the summer party.",
+  house: "For a team that opens its doors every week.",
+  town: "For several houses, or one night in all of them.",
+};
+
+/** What a plan has more of than the one before it. */
+const added = (id: PlanId, before: PlanId | undefined) =>
+  contents
+    .flatMap(({ lines }) => lines)
+    .filter(({ values }) => values[id] && values[id] !== (before && values[before]))
+    .map(({ name, values: { [id]: value } }) =>
+      typeof value === "string" ? { text: `${name}:`, value } : { text: name },
+    );
+
+/** One card for each plan in content/prices.ts, which has its price and what is in it. */
+export const plans: readonly PricePlan[] = Object.values(prices).map((price, index, all) => {
+  const before = all[index - 1];
+  return {
+    ...price,
+    description: descriptions[price.id],
+    includes: before?.name,
+    features: added(price.id, before?.id),
+    action: {
+      label: priceText(price) === "free" ? "Start for nothing" : `Choose ${price.name}`,
+      href: price.href,
+    },
+  };
+});
