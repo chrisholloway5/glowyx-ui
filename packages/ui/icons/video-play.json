@@ -1,0 +1,17 @@
+{
+  "id": "video-play",
+  "title": "Video with play",
+  "category": "video",
+  "tags": [
+    "start video camera",
+    "run video camera",
+    "play video camera",
+    "resume video camera",
+    "start film",
+    "run film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-play", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}
