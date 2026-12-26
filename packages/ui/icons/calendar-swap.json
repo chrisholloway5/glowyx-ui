@@ -1,0 +1,14 @@
+{
+  "id": "calendar-swap",
+  "title": "Calendar with two arrows",
+  "category": "time",
+  "tags": [
+    "transfer event",
+    "exchange event",
+    "swap event",
+    "replace event",
+    "transfer date",
+    "exchange date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-swap" }]
+}

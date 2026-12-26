@@ -1,0 +1,14 @@
+{
+  "id": "calendar-info",
+  "title": "Calendar with info",
+  "category": "time",
+  "tags": [
+    "about event",
+    "event details",
+    "event information",
+    "more about event",
+    "about date",
+    "date details"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-info" }]
+}

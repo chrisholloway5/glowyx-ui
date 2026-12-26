@@ -1,0 +1,7 @@
+{
+  "id": "calendar-up",
+  "title": "Calendar with arrow up",
+  "category": "time",
+  "tags": ["upload event", "event up", "send event", "raise event", "upload date", "date up"],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-arrow-up" }]
+}

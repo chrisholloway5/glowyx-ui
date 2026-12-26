@@ -1,0 +1,14 @@
+{
+  "id": "calendar-flag",
+  "title": "Calendar with flag",
+  "category": "time",
+  "tags": [
+    "report event",
+    "mark event",
+    "flagged event",
+    "important event",
+    "report date",
+    "mark date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-flag" }]
+}
