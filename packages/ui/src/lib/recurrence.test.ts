@@ -59,6 +59,22 @@ describe("listOccurrences", () => {
     expect(daily("2026-12-10T08:00:01Z", "2026-12-12T08:00:00Z")).toBe(1);
   });
 
+  it("loses nothing where the clocks go back over midnight", () => {
+    // In St John's it was 0:01 on 25 October 1987, and a moment later 23:01 on the day before.
+    const inStJohns = { timeZone: "America/St_Johns" };
+    const [midnight, change, later] = [
+      "1987-10-25T02:30:00.000Z",
+      "1987-10-25T02:31:00.000Z",
+      "1987-10-25T04:00:00.000Z",
+    ];
+    expect(list(midnight, "FREQ=MONTHLY", [midnight, change], inStJohns)).toEqual([midnight]);
+    expect(list(midnight, "FREQ=MONTHLY", [change, later], inStJohns)).toEqual([]);
+    // 23:30 for the second time, which is after midnight for the first.
+    const again = "1987-10-25T03:00:00.000Z";
+    expect(list(again, "FREQ=DAILY", [midnight, later], inStJohns)).toEqual([again]);
+    expect(list(again, "FREQ=DAILY", [midnight, again], inStJohns)).toEqual([]);
+  });
+
   it("skips short months for the 31st and gives the last day for -1", () => {
     const start = "2027-01-31";
     const window: [string, string] = [start, "2027-06-30"];

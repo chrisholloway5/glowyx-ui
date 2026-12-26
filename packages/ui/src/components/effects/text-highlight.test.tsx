@@ -38,6 +38,18 @@ describe("TextHighlight", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("sticks out a little, which a class can take away", () => {
+    const margins = () => [...mark().classList].filter((name) => /^-?m[a-z]-/.test(name));
+    const { rerender } = show();
+    expect(mark()).toHaveClass("px-[0.1em]");
+    expect(margins()).toEqual(["-ms-[0.1em]", "me-(--glowyx-text-highlight-end)"]);
+    rerender(<TextHighlight className="mx-0 px-0">before noon</TextHighlight>);
+    expect(margins()).toEqual(["mx-0"]);
+    expect(mark()).not.toHaveClass("px-[0.1em]");
+    rerender(<TextHighlight variant="underline">before noon</TextHighlight>);
+    expect(margins()).toEqual([]);
+  });
+
   it("waits off the screen, runs when it is seen, and once", () => {
     running(0);
     show();

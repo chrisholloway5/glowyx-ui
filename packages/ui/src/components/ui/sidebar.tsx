@@ -180,8 +180,8 @@ const surface = "bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]";
 /** With an inset sidebar the page beside it is a sheet that lies on the sidebar's own ground. */
 const sheetClasses = [
   "has-[>[data-slot=sidebar][data-variant=inset]]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]",
-  "md:[&:has(>[data-slot=sidebar][data-variant=inset])>main]:m-2 md:[&:has(>[data-slot=sidebar][data-variant=inset])>main]:rounded-xl md:[&:has(>[data-slot=sidebar][data-variant=inset])>main]:border md:[&:has(>[data-slot=sidebar][data-variant=inset])>main]:border-border md:[&:has(>[data-slot=sidebar][data-variant=inset])>main]:shadow-sm",
-  "[&:has(>[data-slot=sidebar][data-variant=inset])>main]:bg-background",
+  "md:[&>main:is([data-slot=sidebar][data-variant=inset]~:where(main),:has(~[data-slot=sidebar][data-variant=inset]))]:m-2 md:[&>main:is([data-slot=sidebar][data-variant=inset]~:where(main),:has(~[data-slot=sidebar][data-variant=inset]))]:rounded-xl md:[&>main:is([data-slot=sidebar][data-variant=inset]~:where(main),:has(~[data-slot=sidebar][data-variant=inset]))]:border md:[&>main:is([data-slot=sidebar][data-variant=inset]~:where(main),:has(~[data-slot=sidebar][data-variant=inset]))]:border-border md:[&>main:is([data-slot=sidebar][data-variant=inset]~:where(main),:has(~[data-slot=sidebar][data-variant=inset]))]:shadow-sm",
+  "[&>main:is([data-slot=sidebar][data-variant=inset]~:where(main),:has(~[data-slot=sidebar][data-variant=inset]))]:bg-background",
 ].join(" ");
 
 /**
@@ -922,6 +922,16 @@ export interface SidebarTriggerOwnProps {
 export type SidebarTriggerProps = SidebarTriggerOwnProps &
   Omit<IconButtonProps, keyof SidebarTriggerOwnProps>;
 
+/*
+ * What the button goes by on a server's page, where it can't know the sidebars yet. A browser that has
+ * once asked the provider with `:has()` asks again at every change in it, for as long as the page is
+ * open. So this first looks for the sidebar beside what the button stands in, and asks only without one.
+ */
+const withoutSidebar =
+  "[[data-sidebars]:not(:has([data-slot=sidebar]))_&:where(:not(:is([data-folds],[data-folds]~*,:where([data-sidebars]>*):has(~*>[data-folds]))_:where(&)),[data-sidebars]_[data-sidebars]_:where(&))]:hidden";
+const besideFixedMain =
+  "md:[[data-sidebars]:has([data-name=main][data-folds=never][data-drawer-below=md])_&:where(:not(:is([data-name=main]:is([data-folds=away],[data-folds=icons]),[data-name=main]:is([data-folds=away],[data-folds=icons])~*,:where([data-sidebars]>*):has(~*>[data-name=main]:is([data-folds=away],[data-folds=icons])))_:where(&)),[data-sidebars]_[data-sidebars]_:where(&))]:hidden lg:[[data-sidebars]:has([data-name=main][data-folds=never])_&:where(:not(:is([data-name=main]:is([data-folds=away],[data-folds=icons]),[data-name=main]:is([data-folds=away],[data-folds=icons])~*,:where([data-sidebars]>*):has(~*>[data-name=main]:is([data-folds=away],[data-folds=icons])))_:where(&)),[data-sidebars]_[data-sidebars]_:where(&))]:hidden";
+
 /**
  * A button that opens and folds a sidebar, and opens it as a drawer in a narrow window. It isn't there
  * when there is no such sidebar, nor beside one that never folds. Its icon is replaced by its children.
@@ -960,12 +970,9 @@ export const SidebarTrigger = forwardRef<HTMLElement, SidebarTriggerProps>(funct
       }}
       className={cn(
         "shrink-0",
-        // As the server's page has it, which knows of no sidebar yet.
-        "[[data-sidebars]:not(:has([data-slot=sidebar]))_&]:hidden",
+        !info && withoutSidebar,
         info?.folds === "never" && (info.drawerBelow === "md" ? "md:hidden" : "lg:hidden"),
-        !info &&
-          name === "main" &&
-          "md:[[data-sidebars]:has([data-name=main][data-folds=never][data-drawer-below=md])_&]:hidden lg:[[data-sidebars]:has([data-name=main][data-folds=never])_&]:hidden",
+        !info && name === "main" && besideFixedMain,
         className as string,
       )}
       {...props}

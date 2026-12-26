@@ -1,5 +1,90 @@
 # glowyx-ui
 
+## 0.2.2
+
+Only fixes: no new components. Three things are worth a look when you update:
+
+- **With React 18, links are safer.** Whatever leads somewhere drops an address that begins with `javascript:`. If you use `href="javascript:void(0)"` with an `onClick`, it does nothing any more: take a Button for it.
+- **App Shell:** `AppShellHeader` has to stand before `AppShellBody`, as it does in every example.
+- **Copied components stay as they are.** To update them, copy all of yours again together, because they share files that have changed.
+
+What you'll notice most: a page with a long table answers at once again. With 1,000 rows, opening a menu beside one took Chrome about two seconds.
+
+### Safer links
+
+- What leads somewhere drops an address that begins with `javascript:`, as `Link` does: a button, a card or a tag that is a link, the links of menus, breadcrumbs, page numbers and every navigation, the page of a comment's author, the file of an upload, the frame of Browser Frame, an effect such as Tilt Card and the like. It may be their own `href`, or the `href` or `to` of the link in `render`. The words stay, and nobody can follow them. With React 18, such an address from a stranger could run in the page. React 19 stops it by itself.
+
+  A link with `href="javascript:void(0)"` and an `onClick` does nothing any more. Take a Button for it, with `variant="link"` if it should look like a link. `SECURITY.md` says which links stay as you wrote them.
+- Let `Link` drop an address that begins with `javascript:` also when it is the `href` or `to` of the router's link in `render`. Until now it looked only at its own `href`. With React 18, such an address from a stranger could run in the page. React 19 stops it by itself.
+
+### Quicker pages
+
+- Style less of a page again when something in it changes, with `glowyx-ui/styles.css`. A menu that opened, or a row that was added, had a browser go through every element of the page.
+- Type without a wait in a field inside a long `Table`, or anywhere on a page in `AppShell`. For each letter, Chrome styled every row of such a table again, about a second with 1,000 of them, or all that the shell holds. The cause was a rule of `SidenoteArea`, on pages without one too, together with how Avatar, Stack, Description List, Callout and others ask for what is in them.
+- Add a row to a long `Table`, or change one, without having every cell of it styled again. A striped table, one with a header that stays and one with pinned cells look as they did. One thing differs, with `glowyx-ui/styles.css`, a pinned column and a rule of your app for all elements: the line of a row that has no pinned cell, such as a group's name over all columns or a footer's row. With `*{border-color:#e5e7eb}` it takes that colour. With `*{border:0 solid}`, as Tailwind 3 resets borders, it is gone if the rule comes after our stylesheet, and has the colour of the text, or the one the reset names, if it comes before.
+- Add something to a page, such as a row, a popup or a message, without having all that stands beside it styled again.
+- Style less again on a page inside `AppShell`, `SidebarProvider`, `Container` or `Tabs`. With an inset sidebar, a bleed to the screen or enclosed tabs in the stylesheet, whatever came or went in them had all that they hold styled again. For this, `AppShellHeader` has to stand before `AppShellBody` in the `AppShell`, as it does in every example. Behind it, the header no longer has the ground of an inset sidebar, and the sidebars no longer glide along with a header that leaves.
+- Open a dialog, or drag something, without having the whole page styled again. A rule of `ButtonGroup` made Chrome do so each time an inline style changed, on pages without one too.
+- Open a popup without having the page behind it styled again, which the keys of the coloured charts and of `HorizonChart` made Chrome do.
+- Open a Dialog, a Drawer or another window with a very long list in it sooner. To know whether the keyboard can scroll the list, `useOverlayBody` read through all of it, each time that something in it changed. Now it stops at the first button or link.
+
+### Charts
+
+- Draw the cells of a `Heatmap` whose column names stand upright, also in Chrome. Until now all cells could be missing, or be as narrow as they get, from the width on where their numbers fit in.
+- Show whole letters in the names over a `Heatmap` that stand upright. Until now the tail of a "g" or a "y" was cut off.
+- Draw a chart with `valueScale="log"` and `valueAxis={{ ticks: 1 }}` for every pair of values. Until now its axis could begin at 0, which a log scale has no place for, as it did for 6.01 and 12: then the chart stayed empty.
+- Give the axis of a chart room beside a single value that is too small to be divided, such as 1e-323. Until now the place of its point was no number.
+- Leave a row out of a chart when its time is a year that no `Date` can hold, such as "+491234", also with a `timeZone` other than UTC. Until now such a text ended in "RangeError: Invalid time value", and the chart was gone.
+- Let a step of a trace have no more time of its own than it took. Until now `buildTrace`, and with it Trace Chart, added the wait for a child that began after its parent had ended: a step of 10 seconds could say that 40 were its own, and be named as the slowest one.
+
+### Components
+
+- Mobile Nav, Phone Input, Lightbox and Expanding Card leave the focus where it went while they closed, such as in the heading of a new page or in a field that was pressed. They took it back to their button.
+- A Form that is sent again forgets a server's error for a field that has gone, so that it can't turn up at another field that takes over the name.
+- A Country Select knows the short names of countries, in English and in the visitor's languages: "Hong Kong", "Macao" and "Palestine" choose their country when a browser fills them in or somebody writes them and goes on with Tab.
+- Open Time Zone Select in a browser that is older than one of the zones. In one from before 2025, which doesn't know "America/Coyhaique", opening the list could throw and take the page down with it, when the browser or its reader had a zone under a name that isn't on our list, such as "Etc/GMT+5". `timeZoneGroups` did the same.
+- With `glowyx-ui/styles.css`, a `DescriptionList` with `lines` or `layout="table"` has its lines and its padding, the panel of enclosed `Tabs` its border and its padding, and `TimePicker` the lines between its columns, and a component of ours at the start of a `SiteFooterBar` keeps the rest at the end. The same goes for `divide-x` in a `className` of yours, such as a `Stack`'s, where our components stand in it. They were missing there, and an app with Tailwind had them.
+- **Navbar**: the line below the current link glides to the next one, as its page says. It jumped there.
+- **Meter**: with `track="segments"` the first and the last piece are as round inside the row as the others. Their inner corners were square.
+- Let Nav Rail, Navbar and Page Dots follow `--glowyx-ring-width` and `--glowyx-cursor-action`, as the other components do. Where a page sets neither, nothing changes.
+- **Prompt Commands**: the letters that match what was written can be read in forced colours too, also in the command that is chosen.
+- `useGridCells`: Escape ends a drag that marks cells. Before, only the mark went away, and the next move of the mouse marked again.
+- Animated Weather Icons and Animated Health Icons have no "use client" any more, as most of our other icons have none: a page from a server component sends the icons it shows and no script with all their drawings.
+- `ToolbarToggle` and `ColumnFilterButton` take a ref for any `HTMLElement` in TypeScript, as the parts beside them do.
+
+### Narrow places, Firefox, and from right to left
+
+- Break a long word in a `standalone` Link where it would run out of a narrow place.
+- Break the label of a link that looks like a button in the footer of Mobile Nav, where a phone has no room for it.
+- **Load More**: a word that is longer than the button breaks inside it, and "3 of 12" is no longer turned round on a page from right to left.
+- Keep a `ShimmerText` of several words on one line in Firefox when its box is only as wide as the words, such as in a button, a badge or a flex row. The box is 0.22em wider there than the words are.
+- Gradient Text and Text Highlight stay on one line in Firefox when their box is only as wide as their words, such as in a button, a badge or a flex row. The box is a tenth or two of an em wider there than the words are.
+- Keep a `RelativeTime` or a `LocalTime` with a tooltip on one line in Firefox when its box is only as wide as the words, such as the cell of a table. The box is 2px wider there than the words are.
+- Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph: on a page from right to left the number of what has no room is `+3`. It stood there as `3+`.
+
+### Very long texts
+
+- Let `findText`, and with it Search Highlight, be done at once when it looks for whole words in a text with a very long row of letters that belong together as one sign, and something after it. Until now 100,000 Korean letters of that kind and a line break could take ten seconds. From the middle of a word it now goes straight on to the next one, which makes one very long word with accents about three times as quick.
+- Let `findText`, and with it Search Highlight, be done at once when it looks for whole words in a text that holds a very long one, such as an attachment in base64. Until now 100,000 letters in a row could take seconds. The same goes for very many signs that belong together as one.
+- Let `highlightCode`, and with it Highlight Code, be done at once with a shell script that has very many `=` in a row, such as `class=class=class=`. Until now 100,000 characters of them took seconds. A value that a sign or the end of the text follows, such as `on` in `DEBUG=on;`, is no longer coloured like a command.
+- Let `completeMarkdown` stay quick with a text full of links that are never closed, such as `[](` again and again, and with a long row of backticks. Until now 60,000 characters of them took seconds at each call, and in `splitMarkdownBlocks` too a long row of tabs in a block of code. As the programs that draw Markdown do, it takes nothing for an address that has more than 32 open round brackets in one another, nor a title in round brackets that has another one in it, nor a title that stands behind `[a]:` without an address.
+- Let `completeMarkdown` take a text that ends in a long row of `>` below other words. Until now some 9,000 of them ended in "Maximum call stack size exceeded", and with it the part of the page that shows an answer while it is being written. A few thousand made each call slow.
+- Let `convertValue`, `checkRows`, `phoneHref`, `parseRecurrence`, `noOrphan` and `parseVtt` stay quick with a text from outside that holds a very long row of spaces, or of the same signs. Until now 60,000 of them in a row took one to four seconds. The same goes for what is pasted into an Agent Plan, an Inline Edit, a Phone Input, a Prompt Template, a Quantity Stepper or a Variant Matrix, for the words of a link in a Link Guard, and for JSON with a long text in a Code Field, where it took that long at each key.
+
+  In a WebVTT file, a voice with nothing but spaces for a name (`<v  >`) is one without a name now, as `<v >` was already.
+- Let `tidyText` and `tidyQuotes` get through a long row of quotes at once, and through a long row of spaces in a Spanish text. Until now 60,000 of them took seconds.
+- Let `parseDuration` answer at once for a long row of numbers and colons, such as a column of times pasted into one field, and for a long row of dots. Until now a very long one kept the page busy for seconds.
+- Let `matchColumns` take a heading of any length. Until now the time it took grew with the third power of the words in it: a file with a letter of 1,800 words in its first line stopped the page for 40 seconds.
+- Let `parseColor` give `null` for a very long word, as it does for any other text that is no colour. Until now 40,000 letters in a row, pasted into a colour field, threw an error.
+
+### Dates, tables and other functions
+
+- Let `listOccurrences` find an event in the minutes before the clocks go back over midnight, as they did in St John's until 2011 at 0:01. When a window began or ended with a moment of the hour that comes twice, the event could be missing, though it lies in the window.
+- Let `toCsv` and `toTsv` put their apostrophe also before a formula that begins with an invisible byte order mark. In the first cell of a file without a mark of its own, or of a table that is copied, the mark could be dropped when the text is read, and the formula was then the first thing in the cell. A text that begins with such a mark now stands in quotes, so that `parseCsv` and `parseTsv` give all of it back.
+- Let `bins` count one value also when the given `width` is lost in its last digits, such as a billionth for a value of a million. Until now there was no bin at all. And let it take a `count` also with limits that are too close together to be divided, such as 0 and 5e-324. That threw an error.
+- Let `parseCron` read a step of more than 308 digits like any other that goes beyond the last number. Until now it threw an error, though it is there to say what is wrong with a text.
+- Let `tidyText` give a range its dash also right before or behind two hyphens: "pages 10-12--or 13". Until now that came only when the text was tidied a second time, which should change nothing more.
+
 ## 0.2.1
 
 Only fixes: no new components, and nothing in your app has to change.

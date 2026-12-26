@@ -1,9 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type AnimationEvent, type CSSProperties, forwardRef, useRef, useState } from "react";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning } from "../../hooks/use-running.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
@@ -64,7 +65,7 @@ export interface RotatingTextOwnProps {
   label?: string | undefined;
 }
 
-export type RotatingTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type RotatingTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   RotatingTextOwnProps;
 
 /** Holds the room a word needs, and shows nothing. */

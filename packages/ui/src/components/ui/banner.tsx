@@ -294,7 +294,7 @@ export const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
       position === "bottom" ? "border-x-0 border-b-0" : "border-x-0 border-t-0",
       positions[position],
       // The primary colour on a tint can be hard to read, so a link has the text's colour and a line.
-      "[:where(&_a:not([data-slot],.glowyx))]:text-inherit [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4",
+      "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
       solid && quietButtonsOnSolid,
       solid && tone === "brand" && glow,
     ),

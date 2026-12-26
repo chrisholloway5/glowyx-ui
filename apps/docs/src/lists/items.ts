@@ -705,6 +705,7 @@ import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import screenPartsItem from "../content/items/screen-parts.ts";
+import scriptAddressItem from "../content/items/script-address.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
@@ -946,6 +947,7 @@ import useRateLimitedItem from "../content/items/use-rate-limited.ts";
 import useRecordsItem from "../content/items/use-records.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRememberedItem from "../content/items/use-remembered.ts";
+import useRenderItem from "../content/items/use-render.ts";
 import useResendItem from "../content/items/use-resend.ts";
 import useResizeHandleItem from "../content/items/use-resize-handle.ts";
 import useResizeObserverItem from "../content/items/use-resize-observer.ts";
@@ -1932,6 +1934,7 @@ export const items = listOf(
   sampleTasksItem,
   sankeyLayoutItem,
   screenPartsItem,
+  scriptAddressItem,
   scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,
@@ -2013,6 +2016,7 @@ export const items = listOf(
   usePartItem,
   usePointerFollowItem,
   useRateLimitedItem,
+  useRenderItem,
   useRevealItem,
   useRevealInvalidItem,
   useRunningItem,

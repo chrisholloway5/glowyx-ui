@@ -145,4 +145,26 @@ describe("findText", () => {
     expect(findText(letter.repeat(100_000), letter, options)).toEqual(places);
     expect(performance.now() - began).toBeLessThan(1000);
   });
+
+  it("asks once for a long word that has something after it", () => {
+    // Its places are all one, from the start of the sign to its end, and the word is asked for at each.
+    const text = `${"\u1100".repeat(100_000)}\n`;
+    const began = performance.now();
+    expect(findText(text, "\u1100", { wholeWords: true })).toEqual([
+      { start: 0, end: 100_000, term: "\u1100" },
+    ]);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
+  it("goes on with the next word when a place is in the middle of one", () => {
+    const segments = Object.getPrototypeOf(new Intl.Segmenter().segment("")) as Intl.Segments;
+    const asked = vi.spyOn(segments, "containing");
+    const text = `${"à".repeat(10_000)} à, àà`;
+    const places = findText(text, "à", { wholeWords: true });
+    const times = asked.mock.calls.length;
+    asked.mockRestore();
+    expect(places).toEqual([{ start: 10_001, end: 10_002, term: "à" }]);
+    // Not once for each of the letters.
+    expect(times).toBeLessThan(50);
+  });
 });

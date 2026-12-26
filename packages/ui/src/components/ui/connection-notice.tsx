@@ -527,7 +527,7 @@ const Notice = forwardRef<HTMLElement, NoticeProps>(function Notice(
       </span>
       <span
         data-slot="connection-notice-text"
-        className="wrap-break-word flex min-w-0 flex-wrap items-center gap-x-2 [&>span+span]:text-muted-foreground"
+        className="wrap-break-word flex min-w-0 flex-wrap items-center gap-x-2 [&>span:where(:not(:first-child))]:text-muted-foreground"
       >
         {text}
         {button}

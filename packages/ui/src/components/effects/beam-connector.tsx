@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -17,6 +17,7 @@ import {
 import { flushSync } from "react-dom";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import {
@@ -115,7 +116,7 @@ export interface BeamConnectorOwnProps {
   paused?: boolean | undefined;
 }
 
-export type BeamConnectorProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type BeamConnectorProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   BeamConnectorOwnProps;
 
 const inWords: NonNullable<BeamConnectorOwnProps["lineLabel"]> = ({ from, to, both }) =>
@@ -403,7 +404,7 @@ export interface BeamConnectorNodeOwnProps {
   label?: string | undefined;
 }
 
-export type BeamConnectorNodeProps = Omit<useRender.ComponentProps<"div">, "ref" | "id"> &
+export type BeamConnectorNodeProps = Omit<UseRenderComponentProps<"div">, "ref" | "id"> &
   BeamConnectorNodeOwnProps;
 
 /** An element that lines can go to. Pass the element itself as `render`, or put it inside. */

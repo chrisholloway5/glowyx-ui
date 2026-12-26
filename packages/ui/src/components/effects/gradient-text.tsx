@@ -1,11 +1,12 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
+import { useRender } from "../../hooks/use-render.js";
 
 // Each glow is deepened toward the text colour so the words keep 4.5:1 in light and dark mode.
 // The value after each comma is for a page that doesn't define that variable.
@@ -19,6 +20,10 @@ const keyframes = [
   "@keyframes glowyx-gradient-text-pan{from{background-position:0% 50%}to{background-position:200% 50%}}",
   "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient-text]{animation:glowyx-gradient-text-pan var(--glowyx-gradient-text-duration,6s) linear infinite}}",
   "[data-glowyx-gradient-text][data-paused]{animation-play-state:paused}",
+  // Firefox takes the room at the end off the line before the margin gives it back, so in a box that is
+  // as wide as its words the last one went onto a second line. A percentage is nothing while a box looks
+  // for its width: there the box takes the room in, and everywhere else this is -0.22em too.
+  "@supports (-moz-appearance:none){[data-glowyx-gradient-text]{--glowyx-gradient-text-end:max(-0.22em,-100%)}}",
 ].join("");
 
 export interface GradientTextOwnProps {
@@ -33,8 +38,7 @@ export interface GradientTextOwnProps {
   paused?: boolean | undefined;
 }
 
-export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &
-  GradientTextOwnProps;
+export type GradientTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & GradientTextOwnProps;
 
 /** Paints its text with a slowly moving gradient. The words stay ordinary, selectable text. */
 export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function GradientText(
@@ -55,7 +59,7 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
       "glowyx bg-[length:200%_auto] bg-[linear-gradient(90deg,var(--glowyx-gradient-text-colors))] bg-clip-text text-transparent",
       // Room for a slanted letter that leans out: the gradient is only painted inside the box. Any
       // more, and a 72px heading would make a page with 16px at its sides scroll sideways.
-      "-mx-[0.22em] px-[0.22em]",
+      "-ms-[0.22em] me-[var(--glowyx-gradient-text-end,-0.22em)] px-[0.22em]",
       // On paper the words take the colour of the text around them: browsers leave backgrounds out,
       // and here the background is the words.
       "print:bg-none print:text-inherit",

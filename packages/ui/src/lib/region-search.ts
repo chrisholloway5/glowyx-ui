@@ -92,6 +92,20 @@ function languageOf(code: string): string {
   }
 }
 
+const shortNames = new Map<string, Intl.DisplayNames>();
+
+/** What people write for a country in a language: "Hong Kong", where its name is "Hong Kong SAR China". */
+function shortName(code: string, language: string): string {
+  let names = shortNames.get(language);
+  try {
+    names ??= new Intl.DisplayNames(language, { type: "region", style: "short" });
+    shortNames.set(language, names);
+    return names.of(code) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 function symbolOf(code: string, currencyDisplay: "symbol" | "narrowSymbol"): string | undefined {
   const format = new Intl.NumberFormat("en", {
     style: "currency",
@@ -141,6 +155,7 @@ export function regionSearch<Code extends string>(
       const spoken = kind === "country" ? [...languages, languageOf(code)] : languages;
       const names = [
         ...spoken.map((language) => named(code, language)),
+        ...(kind === "country" ? spoken.map((language) => shortName(code, language)) : []),
         ...(otherNames[code as CountryCode]?.split(",") ?? []),
       ];
       return {
@@ -162,13 +177,15 @@ export function regionSearch<Code extends string>(
   /** The lower, the better. 9 is no match, and 8 one that counts only when there is no other. */
   const rank = ({ code, own, others, users }: Entry<Code>, typed: string): number => {
     const names = [own, ...others];
-    if (code.toLowerCase() === typed || names.includes(typed)) return 0;
-    if (own.startsWith(typed)) return 1;
-    if (others.some((name) => name.startsWith(typed))) return 2;
+    if (code.toLowerCase() === typed) return 0;
+    // After the code: a browser fills in "RU", which is also the United Kingdom's short name in Spanish.
+    if (names.includes(typed)) return 1;
+    if (own.startsWith(typed)) return 2;
+    if (others.some((name) => name.startsWith(typed))) return 3;
     const words = typed.split(" ");
-    if (beginsWords(own, words)) return 3;
-    if (others.some((name) => beginsWords(name, words))) return 4;
-    if (users.some((name) => name.startsWith(typed))) return 5;
+    if (beginsWords(own, words)) return 4;
+    if (others.some((name) => beginsWords(name, words))) return 5;
+    if (users.some((name) => name.startsWith(typed))) return 6;
     // Not every language puts spaces between words.
     const isLong = typed.length > 2 || /[^a-z\d ]/.test(typed);
     return isLong && names.some((name) => name.includes(typed)) ? 8 : 9;
@@ -209,7 +226,9 @@ export function regionSearch<Code extends string>(
       const typed = fold(text);
       if (!typed) return undefined;
       entries ??= read();
-      return entries.find((entry) => rank(entry, typed) === 0)?.code;
+      const ranked = entries.map((entry) => rank(entry, typed));
+      const at = ranked.includes(0) ? ranked.indexOf(0) : ranked.indexOf(1);
+      return codes[at];
     },
   };
 }

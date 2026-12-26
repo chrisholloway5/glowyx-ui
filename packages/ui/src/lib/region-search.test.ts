@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   type CountryCode,
   type CurrencyCode,
@@ -101,5 +101,38 @@ describe("regionSearch", () => {
       "DE",
     ]);
     expect(["Germ", "", "+49", "Hamburg"].map(find)).toEqual(Array(4).fill(undefined));
+  });
+
+  // Intl's own name is "Hong Kong SAR China" but in Chromium, and nobody writes that.
+  it("knows the short form of a name, in English and in the country's own language", () => {
+    const { find, search } = countries();
+    expect(["Hong Kong", "香港", "Macao", "Macau", "澳门", "Bosnia"].map(find)).toEqual([
+      "HK",
+      "HK",
+      "MO",
+      "MO",
+      "MO",
+      "BA",
+    ]);
+    expect(search("hong k")[0]).toBe("HK");
+  });
+
+  it("knows it in the visitor's languages too", () => {
+    const languages = vi.spyOn(navigator, "languages", "get").mockReturnValue(["de-AT", "fr"]);
+    const { find } = countries("de");
+    expect(["Hongkong", "Palästina", "Palestine"].map(find)).toEqual(["HK", "PS", "PS"]);
+    languages.mockRestore();
+  });
+
+  // A browser fills in the code, and "RU" is short for the United Kingdom in Spanish.
+  it.each([
+    ["es", "RU", "GB"],
+    ["id", "AS", "US"],
+  ])("takes a code for its own country before a short name (%s, %s)", (language, code, other) => {
+    const languages = vi.spyOn(navigator, "languages", "get").mockReturnValue([language]);
+    const { find, search } = countries(language);
+    expect(find(code)).toBe(code);
+    expect(search(code).slice(0, 2)).toEqual([code, other]);
+    languages.mockRestore();
   });
 });

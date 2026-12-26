@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { cobalt, deepen } from "../../lib/glow.js";
@@ -189,7 +190,7 @@ export interface CountUpOwnProps {
   replay?: boolean | undefined;
 }
 
-export type CountUpProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type CountUpProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   CountUpOwnProps;
 
 /**

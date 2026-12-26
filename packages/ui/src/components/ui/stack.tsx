@@ -136,10 +136,10 @@ const stackClasses = cn(
   "wrap-break-word flex gap-4 *:[--glowyx-in-stack:1]",
   // What the children were told isn't for what is inside them. It weighs nothing, so that a Stack
   // among the children can tell its own.
-  "[:where(&>*>*)]:[--glowyx-in-row:initial] [:where(&>*>*)]:[--glowyx-in-stack:initial]",
+  "[:where(&)>*>*]:[--glowyx-in-row:initial] [:where(&)>*>*]:[--glowyx-in-stack:initial]",
   // A child may become smaller than its content, but a picture or a button isn't squeezed. An icon
   // would be: browsers hide what overflows an svg, and what does that has no smallest width.
-  "[:where(&>:not(svg,img,video,canvas,button,input))]:min-w-0 [:where(&>svg[width]:not([width*='%']))]:shrink-0",
+  "[:where(&)>:where(:not(svg,img,video,canvas,button,input))]:min-w-0 [:where(&)>:where(svg[width]:not([width*='%']))]:shrink-0",
 );
 
 /**
@@ -149,13 +149,13 @@ const stackClasses = cn(
 const overlaps = cn(
   "isolate gap-0 *:[--glowyx-x:var(--glowyx-in-row)_1]",
   // What has the focus comes to the front, or its ring would be hidden.
-  "[:where(&>*):is(:focus-visible,:has(:focus-visible))]:z-1000",
+  "[:where(&)>:is(:focus-visible,:has(:focus-visible))]:z-1000",
 );
 const overlapSides = {
   forward:
-    "[:where(&>:not([data-placed])~:not([data-placed])):not(br)]:ms-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))] [:where(&>:not([data-placed])~:not([data-placed])):not(br)]:mt-[calc(var(--glowyx-space)*(var(--glowyx-x,0)-1))]",
+    "[:where(&)>:where(:nth-child(n+2_of_:not([data-placed]))):not(br)]:ms-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))] [:where(&)>:where(:nth-child(n+2_of_:not([data-placed]))):not(br)]:mt-[calc(var(--glowyx-space)*(var(--glowyx-x,0)-1))]",
   backward:
-    "[:where(&>:not([data-placed])~:not([data-placed])):not(br)]:me-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))] [:where(&>:not([data-placed])~:not([data-placed])):not(br)]:mb-[calc(var(--glowyx-space)*(var(--glowyx-x,0)-1))]",
+    "[:where(&)>:where(:nth-child(n+2_of_:not([data-placed]))):not(br)]:me-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))] [:where(&)>:where(:nth-child(n+2_of_:not([data-placed]))):not(br)]:mb-[calc(var(--glowyx-space)*(var(--glowyx-x,0)-1))]",
 };
 /**
  * The first child of a wrapped line has no neighbour before it. So in a row that wraps the first child
@@ -163,9 +163,9 @@ const overlapSides = {
  */
 const overlapWraps = {
   forward:
-    "[:where(&>:not([data-placed])):not(br)]:ms-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))]",
+    "[:where(&)>:where(:not([data-placed])):not(br)]:ms-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))]",
   backward:
-    "[:where(&>:not([data-placed])):not(br)]:me-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))]",
+    "[:where(&)>:where(:not([data-placed])):not(br)]:me-[calc(var(--glowyx-space)*-1*var(--glowyx-x,0))]",
 };
 
 /**
@@ -175,10 +175,10 @@ const overlapWraps = {
  */
 const wrappedLines = cn(
   "[clip-path:inset(-100vmax_-100vmax_-100vmax_calc(1px-var(--glowyx-space)/2))] rtl:[clip-path:inset(-100vmax_calc(1px-var(--glowyx-space)/2)_-100vmax_-100vmax)]",
-  "*:[--glowyx-x:var(--glowyx-in-row)_1] [:where(&>*)]:relative",
-  "[:where(&>:not([data-placed])~:not([data-placed]))]:before:absolute [:where(&>:not([data-placed])~:not([data-placed]))]:before:bg-border [:where(&>:not([data-placed])~:not([data-placed]))]:before:[print-color-adjust:exact] forced-colors:[:where(&>:not([data-placed])~:not([data-placed]))]:before:bg-[CanvasText]",
-  "[:where(&>:not([data-placed])~:not([data-placed]))]:before:start-[calc(var(--glowyx-space)/-2*var(--glowyx-x,0))] [:where(&>:not([data-placed])~:not([data-placed]))]:before:top-[calc(var(--glowyx-space)/2*(var(--glowyx-x,0)-1))]",
-  "[:where(&>:not([data-placed])~:not([data-placed]))]:before:h-[calc(1px+(100%-1px)*var(--glowyx-x,0))] [:where(&>:not([data-placed])~:not([data-placed]))]:before:w-[calc(100%-(100%-1px)*var(--glowyx-x,0))]",
+  "*:[--glowyx-x:var(--glowyx-in-row)_1] [:where(&)>*]:relative",
+  "[:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:absolute [:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:bg-border [:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:[print-color-adjust:exact] forced-colors:[:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:bg-[CanvasText]",
+  "[:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:start-[calc(var(--glowyx-space)/-2*var(--glowyx-x,0))] [:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:top-[calc(var(--glowyx-space)/2*(var(--glowyx-x,0)-1))]",
+  "[:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:h-[calc(1px+(100%-1px)*var(--glowyx-x,0))] [:where(&)>:where(:nth-child(n+2_of_:not([data-placed])))]:before:w-[calc(100%-(100%-1px)*var(--glowyx-x,0))]",
 );
 
 type Child = Exclude<ReactNode, boolean | null | undefined>;
@@ -344,7 +344,7 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(props, r
       );
     }
     if (onTop === "first") {
-      classes.push("[:where(&>*):not(br)]:z-(--glowyx-z)");
+      classes.push("[:where(&)>:not(br)]:z-(--glowyx-z)");
       content = pile(keyed ?? []);
     }
   } else if (divider === true && mayWrap && !reverse) {

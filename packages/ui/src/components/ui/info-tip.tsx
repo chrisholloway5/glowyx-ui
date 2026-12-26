@@ -324,7 +324,7 @@ export const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function Info
                   className={cn(
                     "max-h-[min(60vh,var(--available-height))] rounded-[inherit] px-3 py-2",
                     "[&_a]:rounded-xs [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4",
-                    "[&_ul]:list-disc [&_ul]:ps-4 [&_ol]:list-decimal [&_ol]:ps-4 [&>*+*]:mt-1.5",
+                    "[&_ul]:list-disc [&_ul]:ps-4 [&_ol]:list-decimal [&_ol]:ps-4 [&>:where(:not(:first-child))]:mt-1.5",
                   )}
                 />
               }

@@ -175,7 +175,7 @@ export const EmptyStateDescription = forwardRef<HTMLElement, EmptyStateDescripti
         text,
         underMedia,
         "[[data-slot=empty-state-title]+&]:mt-1 text-(length:--glowyx-empty-state-text) text-muted-foreground leading-normal",
-        "[:where(&_a:not([data-slot],.glowyx))]:text-foreground [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4",
+        "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-foreground [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
       ),
       props,
       ref,

@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -16,6 +16,7 @@ import {
 import { useAttach } from "../../hooks/use-attach.js";
 import { useFrame } from "../../hooks/use-frame.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { within } from "../../lib/effect-numbers.js";
 
@@ -92,7 +93,7 @@ export interface MarqueeOwnProps {
   paused?: boolean | undefined;
 }
 
-export type MarqueeProps = Omit<useRender.ComponentProps<"div">, "ref"> & MarqueeOwnProps;
+export type MarqueeProps = Omit<UseRenderComponentProps<"div">, "ref"> & MarqueeOwnProps;
 
 /** What is rendered together, so that the shift always fits the number of groups. */
 interface Row {

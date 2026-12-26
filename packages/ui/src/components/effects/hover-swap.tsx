@@ -1,8 +1,9 @@
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 import { type CSSProperties, forwardRef, type ReactNode } from "react";
+import { useRender } from "../../hooks/use-render.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 import { textCopies } from "../../lib/text-copies.js";
 import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
@@ -88,7 +89,7 @@ export interface HoverSwapOwnProps {
   duration?: number | undefined;
 }
 
-export type HoverSwapProps = Omit<useRender.ComponentProps<"span">, "ref"> & HoverSwapOwnProps;
+export type HoverSwapProps = Omit<UseRenderComponentProps<"span">, "ref"> & HoverSwapOwnProps;
 
 /**
  * Words of a button or link that roll over to a second line while it is hovered or has the keyboard's

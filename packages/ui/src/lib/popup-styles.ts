@@ -31,18 +31,21 @@ export const popupClasses = {
   item: [
     "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,max(0px,var(--glowyx-radius-popup,--theme(--radius-sm)_+_var(--glowyx-pad-popup,--spacing(1)))_-_var(--glowyx-pad-popup,--spacing(1)))) py-(--glowyx-pad-item,--spacing(1.5)) ps-2 pe-8 text-sm wrap-anywhere outline-none",
     // No specificity, so that a size of the icon's own wins.
-    "[:where(&>svg)]:size-4",
+    "[:where(&)>:where(svg)]:size-4",
     // What has no text to wrap keeps its size: an icon, a colour dot, a picture, a key.
-    "[:where(&>:is(svg,:empty,[data-slot=kbd]))]:shrink-0",
+    "[:where(&)>:where(svg,:empty,[data-slot=kbd])]:shrink-0",
     // So does a last part that holds only text for screen readers, as a dot with a name does.
-    "[:where(&>:not(:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))):has(>.sr-only:only-child))]:shrink-0",
+    "[:where(&)>:where(:not(:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))):has(>.sr-only:only-child))]:shrink-0",
     // Text may break in mid-word to make room, but not the last part of an item (a count, a code):
     // it keeps its words, and wraps between them before anything else gives way.
-    "[:where(&>:not(svg,:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:wrap-break-word [:where(&>:not(svg,:empty,[data-slot=kbd],:has(>.sr-only:only-child),:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:shrink-999",
+    "[:where(&)>:where(:not(svg,:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:wrap-break-word [:where(&)>:where(:not(svg,:empty,[data-slot=kbd],:has(>.sr-only:only-child),:has(+:not([data-slot$=-indicator],[data-slot=menu-shortcut]))))]:shrink-999",
     // A word that is longer than the row still breaks: at the row's width, less an icon and its gap,
     // or less what else stands before it, up to a large Avatar.
-    "[:where(&:not(:has(>svg))>:not(:not(svg)+:not([data-slot])))]:max-w-full [:where(&:has(>svg)>:not(:not(svg)+:not([data-slot])))]:max-w-[calc(100%-1.5rem)]",
-    "[:where(&>:not(svg)+:not([data-slot]))]:max-w-[calc(100%-3.5rem)]",
+    "[:where(&:not(:has(>svg)))>:where(:first-child,[data-slot])]:max-w-full [:where(&:has(>svg))>:where(:first-child,[data-slot])]:max-w-[calc(100%-1.5rem)]",
+    "[:where(&)>:where(:not(:first-child,[data-slot]))]:max-w-[calc(100%-3.5rem)]",
+    // Right after an icon, by its place: with `svg + *` in a stylesheet, a browser styles all that stands
+    // beside anything a page adds anew.
+    "[:where(&:has(>svg:first-child))>:where(:nth-child(2))]:max-w-[calc(100%-1.5rem)] [:where(&:has(>svg:nth-child(2)))>:where(:nth-child(3))]:max-w-[calc(100%-1.5rem)] [:where(&:has(>svg:nth-child(3)))>:where(:nth-child(4))]:max-w-[calc(100%-1.5rem)]",
     // A shortcut that doesn't fit beside its label goes below it, at the item's end.
     "has-[>[data-slot=menu-shortcut]]:flex-wrap has-[>[data-slot=menu-shortcut]]:gap-y-0",
     // The fill alone is under 1.2:1 against the popup, so a line in `input` (3:1) marks the item.

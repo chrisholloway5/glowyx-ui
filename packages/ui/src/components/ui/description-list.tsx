@@ -63,36 +63,37 @@ export type DescriptionListProps = DescriptionListOwnProps & PartProps<"dl">;
  * All of the layout stands on the list and reaches its pairs from there, so that no part needs to know
  * another one and all of them work in a server component. `:where` lets a class on a part win. The list
  * is the container that its pairs ask how wide it is; for its own columns it can't ask itself, so those
- * are worked out from the widths.
+ * are worked out from the widths. `:not(br)` fits them all and weighs as much as one element: margins,
+ * paddings and lines need that much, or the reset in styles.css or in an app takes them away.
  */
 const layoutClasses: Record<Layout, string> = {
-  stacked: "[:where(&>*)]:flex [:where(&>*)]:flex-col [:where(&>*)]:gap-0.5",
+  stacked: "[:where(&)>*]:flex [:where(&)>*]:flex-col [:where(&)>*]:gap-0.5",
   side: cn(
-    "[:where(&>*)]:grid [:where(&>*)]:content-start [:where(&>*)]:gap-y-0.5",
-    "@min-[24rem]/description-list:[:where(&>*)]:grid-cols-[minmax(0,min(var(--glowyx-description-list-term),40%))_minmax(0,1fr)] @min-[24rem]/description-list:[:where(&>*)]:gap-x-4",
-    "@min-[24rem]/description-list:[:where(&>*>dd)]:col-start-2",
+    "[:where(&)>*]:grid [:where(&)>*]:content-start [:where(&)>*]:gap-y-0.5",
+    "@min-[24rem]/description-list:[:where(&)>*]:grid-cols-[minmax(0,min(var(--glowyx-description-list-term),40%))_minmax(0,1fr)] @min-[24rem]/description-list:[:where(&)>*]:gap-x-4",
+    "@min-[24rem]/description-list:[:where(&)>*>:where(dd)]:col-start-2",
     // Beside all of its values, or a long term would push the second one down. No gap between the rows,
     // since each of the twelve would have one, also those without a value.
-    "@min-[24rem]/description-list:[:where(&>*)]:gap-y-0 @min-[24rem]/description-list:[:where(&>*>dd~dd)]:mt-0.5",
-    "@min-[24rem]/description-list:[:where(&>*:has(>dd~dd)>dt)]:row-span-12",
+    "@min-[24rem]/description-list:[:where(&)>*]:gap-y-0 @min-[24rem]/description-list:[:where(&)>*>:where(dd:not(:first-of-type)):not(br)]:mt-0.5",
+    "@min-[24rem]/description-list:[:where(&)>:where(:has(>dd~dd))>:where(dt)]:row-span-12",
   ),
   between: cn(
-    "[:where(&>*)]:grid [:where(&>*)]:items-baseline [:where(&>*)]:grid-cols-[minmax(0,1fr)_fit-content(60%)] [:where(&>*)]:gap-x-4 [:where(&>*>dd~dd)]:mt-0.5",
-    "[:where(&>*>dd)]:col-start-2 [:where(&>*>dd)]:justify-end [:where(&>*>dd)]:text-end [:where(&>*>dd)]:tabular-nums",
-    "[:where(&>*:has(>dd~dd)>dt)]:row-span-12",
+    "[:where(&)>*]:grid [:where(&)>*]:items-baseline [:where(&)>*]:grid-cols-[minmax(0,1fr)_fit-content(60%)] [:where(&)>*]:gap-x-4 [:where(&)>*>:where(dd:not(:first-of-type)):not(br)]:mt-0.5",
+    "[:where(&)>*>:where(dd)]:col-start-2 [:where(&)>*>:where(dd)]:justify-end [:where(&)>*>:where(dd)]:text-end [:where(&)>*>:where(dd)]:tabular-nums",
+    "[:where(&)>:where(:has(>dd~dd))>:where(dt)]:row-span-12",
   ),
   table: cn(
     "overflow-hidden rounded-lg border border-border",
-    "[:where(&>*)]:grid [:where(&>*)]:content-start",
-    "[:where(&>*>dt)]:bg-muted/50",
-    "@min-[24rem]/description-list:[:where(&>*)]:grid-cols-[minmax(0,min(var(--glowyx-description-list-term),40%))_minmax(0,1fr)] @min-[24rem]/description-list:[:where(&>*)]:content-stretch",
-    "@min-[24rem]/description-list:[:where(&>*>dd)]:col-start-2 @min-[24rem]/description-list:[:where(&>*>dt)]:border-border @min-[24rem]/description-list:[:where(&>*>dt)]:border-e",
-    "@min-[24rem]/description-list:[:where(&>*:has(>dd~dd)>dt)]:row-span-12",
+    "[:where(&)>*]:grid [:where(&)>*]:content-start",
+    "[:where(&)>*>:where(dt)]:bg-muted/50",
+    "@min-[24rem]/description-list:[:where(&)>*]:grid-cols-[minmax(0,min(var(--glowyx-description-list-term),40%))_minmax(0,1fr)] @min-[24rem]/description-list:[:where(&)>*]:content-stretch",
+    "@min-[24rem]/description-list:[:where(&)>*>:where(dd)]:col-start-2 @min-[24rem]/description-list:[:where(&)>*>:where(dt)]:border-border @min-[24rem]/description-list:[:where(&)>*>:where(dt):not(br)]:border-e",
+    "@min-[24rem]/description-list:[:where(&)>:where(:has(>dd~dd))>:where(dt)]:row-span-12",
     // Each pair draws the line below it and the one at its end. The outer ones lie outside the box, which
     // cuts them off, so none is doubled, and a last row that isn't full is closed all the same.
-    "[:where(&>*)]:-me-px [:where(&>*)]:-mb-px [:where(&>*)]:border-border [:where(&>*)]:border-e [:where(&>*)]:border-b",
+    "[:where(&)>:not(br)]:-me-px [:where(&)>:not(br)]:-mb-px [:where(&)>*]:border-border [:where(&)>:not(br)]:border-e [:where(&)>:not(br)]:border-b",
   ),
-  inline: "[:where(&>*)]:flex [:where(&>*)]:items-baseline [:where(&>*)]:gap-1.5",
+  inline: "[:where(&)>*]:flex [:where(&)>*]:items-baseline [:where(&)>*]:gap-1.5",
 };
 
 /** Terms are a step smaller only where they stand over their value: in one line both have one size. */
@@ -102,21 +103,21 @@ const textClasses: Record<Size, string> = {
   lg: "text-base/6",
 };
 const stackedTerms: Record<Size, string> = {
-  sm: "[:where(&>*>dt)]:text-xs/4",
-  md: "[:where(&>*>dt)]:text-[0.8125rem]/5",
-  lg: "[:where(&>*>dt)]:text-sm/5",
+  sm: "[:where(&)>*>:where(dt)]:text-xs/4",
+  md: "[:where(&)>*>:where(dt)]:text-[0.8125rem]/5",
+  lg: "[:where(&)>*>:where(dt)]:text-sm/5",
 };
 
 const gaps: Record<Size, string> = { sm: "gap-y-2", md: "gap-y-3", lg: "gap-y-4" };
 const linedPairs: Record<Size, string> = {
-  sm: "[:where(&>*)]:py-2",
-  md: "[:where(&>*)]:py-3",
-  lg: "[:where(&>*)]:py-4",
+  sm: "[:where(&)>:not(br)]:py-2",
+  md: "[:where(&)>:not(br)]:py-3",
+  lg: "[:where(&)>:not(br)]:py-4",
 };
 const cells: Record<Size, string> = {
-  sm: "[:where(&>*>*)]:px-2.5 [:where(&>*>*)]:py-1.5",
-  md: "[:where(&>*>*)]:px-3 [:where(&>*>*)]:py-2",
-  lg: "[:where(&>*>*)]:px-4 [:where(&>*>*)]:py-3",
+  sm: "[:where(&)>*>:not(br)]:px-2.5 [:where(&)>*>:not(br)]:py-1.5",
+  md: "[:where(&)>*>:not(br)]:px-3 [:where(&)>*>:not(br)]:py-2",
+  lg: "[:where(&)>*>:not(br)]:px-4 [:where(&)>*>:not(br)]:py-3",
 };
 
 /**
@@ -124,7 +125,7 @@ const cells: Record<Size, string> = {
  * since the list may end between pixels.
  */
 const lineClasses =
-  "[clip-path:inset(-100vmax_-100vmax_2px)] [:where(&>*)]:border-border [:where(&>*)]:border-b";
+  "[clip-path:inset(-100vmax_-100vmax_2px)] [:where(&)>*]:border-border [:where(&)>:not(br)]:border-b";
 
 /**
  * As many columns as asked for, and fewer where one would get narrower than it can be read. A pixel less
@@ -155,12 +156,12 @@ const columnClasses = {
 /** A span takes effect where so many columns fit. One that is larger would make the grid add columns. */
 const spanClasses = {
   stacked:
-    "@min-[30rem]/description-list:[:where(&>[data-span])]:col-span-2 @min-[46rem]/description-list:[:where(&:not([data-columns='2'])>[data-span='3'])]:col-span-3!",
-  side: "@min-[42rem]/description-list:[:where(&>[data-span])]:col-span-2 @min-[64rem]/description-list:[:where(&:not([data-columns='2'])>[data-span='3'])]:col-span-3!",
+    "@min-[30rem]/description-list:[:where(&)>:where([data-span])]:col-span-2 @min-[46rem]/description-list:[:where(&:not([data-columns='2']))>:where([data-span='3'])]:col-span-3!",
+  side: "@min-[42rem]/description-list:[:where(&)>:where([data-span])]:col-span-2 @min-[64rem]/description-list:[:where(&:not([data-columns='2']))>:where([data-span='3'])]:col-span-3!",
   table:
-    "@min-[40rem]/description-list:[:where(&>[data-span])]:col-span-2 @min-[60rem]/description-list:[:where(&:not([data-columns='2'])>[data-span='3'])]:col-span-3!",
+    "@min-[40rem]/description-list:[:where(&)>:where([data-span])]:col-span-2 @min-[60rem]/description-list:[:where(&:not([data-columns='2']))>:where([data-span='3'])]:col-span-3!",
 };
-const fullSpan = "[:where(&>[data-span=full])]:col-span-full!";
+const fullSpan = "[:where(&)>:where([data-span=full])]:col-span-full!";
 
 /** "Order number" in the middle of a sentence, but "IBAN" and "PayPal account" as they are. */
 function inSentence(term: string): string {
@@ -218,7 +219,7 @@ export const DescriptionList = forwardRef<HTMLElement, DescriptionListProps>(
         textClasses[size],
         isInline
           ? "flex flex-wrap gap-x-6 gap-y-1"
-          : "@container/description-list grid w-full [:where(&>*)]:min-w-0",
+          : "@container/description-list grid w-full [:where(&)>*]:min-w-0",
         layoutClasses[layout],
         layout === "stacked" && stackedTerms[size],
         isTable && cells[size],

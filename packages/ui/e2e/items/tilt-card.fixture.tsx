@@ -109,7 +109,7 @@ export function Link() {
     <main style={{ padding: 60 }}>
       <TiltCard
         render={<a href="#team" />}
-        className="focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
       >
         {words}
       </TiltCard>

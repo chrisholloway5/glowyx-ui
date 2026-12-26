@@ -24,6 +24,7 @@ import { cardClasses } from "../../lib/card-classes.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { safeSeconds } from "../../lib/effect-numbers.js";
 import { createFlight } from "../../lib/expanding-card-flight.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -131,8 +132,8 @@ export const ExpandingCardPreview = forwardRef<HTMLElement, ExpandingCardPreview
         "data-away:opacity-0",
         "outline-ring has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-(length:--glowyx-ring-width,3px) has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-offset-2",
         // Other links and buttons lie above the surface that opens the view.
-        "[:where(&_:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:relative",
-        "[:where(&_:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:z-2",
+        "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:relative",
+        "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:z-2",
       ),
       props,
       useMergedRefs<HTMLElement>(ref, card),
@@ -236,7 +237,10 @@ export const ExpandingCardContent = forwardRef<HTMLDivElement, ExpandingCardCont
             data-slot="expanding-card-content"
             data-size={size}
             // Home to the card, also when something else opened the view.
-            finalFocus={() => (trigger.current?.isConnected ? trigger.current : true)}
+            finalFocus={() =>
+              !hasFocusGoneOn("[data-slot=expanding-card-content]") &&
+              (trigger.current?.isConnected ? trigger.current : true)
+            }
             className={mergeClassName(
               cn(
                 "relative isolate box-border flex w-full min-w-0 flex-col overflow-clip rounded-xl text-card-foreground outline-none forced-colors:border",

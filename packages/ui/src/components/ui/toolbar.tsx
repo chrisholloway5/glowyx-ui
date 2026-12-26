@@ -34,6 +34,7 @@ import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { withoutScript } from "../../lib/script-address.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 import {
   Menu,
@@ -651,7 +652,7 @@ function MoreItem({ entry }: { entry: Entry }) {
     return (
       <MenuLinkItem
         data-slot="toolbar-menu-item"
-        href={(element as HTMLAnchorElement | null)?.href}
+        href={(element as HTMLAnchorElement | null)?.href || undefined}
         target={(element as HTMLAnchorElement | null)?.target || undefined}
         onClick={(event) => {
           // Another tab or window is the browser's part.
@@ -930,9 +931,10 @@ export const ToolbarToggle = forwardRef<HTMLElement, ToolbarToggleProps>(functio
       {children}
     </ToolShell>
   );
-  // forwardRef drops the type parameter, which checks `value` against the group's values.
+  // forwardRef drops the type parameter, which checks `value` against the group's values. Base UI's props
+  // have a ref too, and beside it only a ref for a button would do.
 }) as <Value extends string = string>(
-  props: ToolbarToggleProps<Value> & RefAttributes<HTMLElement>,
+  props: Omit<ToolbarToggleProps<Value>, "ref"> & RefAttributes<HTMLElement>,
 ) => ReactElement;
 
 export type ToolbarLinkOwnProps = ToolProps;
@@ -971,7 +973,7 @@ export const ToolbarLink = forwardRef<HTMLElement, ToolbarLinkProps>(function To
             className,
           )}
           {...added}
-          {...props}
+          {...withoutScript(props)}
         />
       )}
     >

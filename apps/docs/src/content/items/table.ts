@@ -208,8 +208,8 @@ export default {
   motion:
     "Colours and the shadow of a pinned column change over 150 ms; at once with reduced motion.",
   size: {
-    limit: 4450,
-    why: "Nine parts, and in the same file what keeps a header and columns in sight: where they stop, what lies under them and which of them a phone has room for. The variables' names weigh 150 bytes.",
+    limit: 4700,
+    why: "Nine parts, and in the same file what keeps a header and columns in sight: where they stop, what lies under them and which of them a phone has room for. The variables' names weigh 150 bytes, and 200 bytes of selectors spare a browser the search through all cells for a pinned one.",
   },
   variables: [
     {

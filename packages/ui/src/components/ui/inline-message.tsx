@@ -128,7 +128,7 @@ export const InlineMessage = forwardRef<HTMLSpanElement, InlineMessageProps>(fun
         ? // Out of the flow, so that it takes no gap either. Hidden, it would be no live region.
           "absolute size-0 overflow-hidden"
         : "inline-flex max-w-full items-start gap-1.5",
-      "[:where(&_a:not([data-slot],.glowyx))]:text-inherit [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4",
+      "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
       // A link Button in the line is part of the text, and still 24px high to a finger.
       "[&_.glowyx[data-variant=link]]:-my-0.5 [&_.glowyx[data-variant=link]]:h-6 [&_.glowyx[data-variant=link]]:px-0 [&_.glowyx[data-variant=link]]:text-[length:inherit]",
     ),

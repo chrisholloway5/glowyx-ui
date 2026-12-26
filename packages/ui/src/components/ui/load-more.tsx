@@ -17,6 +17,7 @@ import { useInView } from "../../hooks/use-in-view.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { linkTo } from "../../lib/script-address.js";
 import { findScroller, pageOf } from "../../lib/scroll-range.js";
 import { Button, buttonVariants } from "./button.js";
 
@@ -351,7 +352,7 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
     <>
       <Arrow aria-hidden="true" data-slot="load-more-icon" />
       {/* One on top of the other, so that the button keeps its width. */}
-      <span data-slot="load-more-names" className="grid justify-items-center">
+      <span data-slot="load-more-names" className="grid min-w-0 justify-items-center wrap-anywhere">
         {(["load", "loading", "retry"] as const).map((word) => (
           <span
             key={word}
@@ -365,7 +366,7 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
       </span>
     </>
   );
-  // Long words of another language wrap.
+  // Long names of another language wrap, and a word that is longer than the button breaks.
   const buttonClasses = "h-auto min-h-10 max-w-full whitespace-normal py-2 pointer-coarse:min-h-11";
   const counted = variant === "progress" && loaded !== undefined;
   const isEnd = state === "end";
@@ -389,9 +390,9 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
               data-slot="load-more-progress"
               className="flex w-full max-w-56 flex-col items-center gap-2"
             >
-              <span data-slot="load-more-count" className="text-muted-foreground tabular-nums">
+              <bdi data-slot="load-more-count" className="text-muted-foreground tabular-nums">
                 {words.count(loaded, total)}
-              </span>
+              </bdi>
               {total !== undefined && total > 0 && (
                 // The words above say it.
                 <span
@@ -431,7 +432,7 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
               )}
               {href !== undefined && !hydrated ? (
                 <a
-                  href={href}
+                  {...linkTo(href)}
                   rel={at === "end" ? "next" : "prev"}
                   data-slot="load-more-link"
                   className={cn(buttonVariants({ variant: buttonVariant }), buttonClasses)}

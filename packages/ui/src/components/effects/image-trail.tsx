@@ -1,10 +1,11 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, type ReactNode, useEffect, useMemo, useRef } from "react";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useSectionPointer } from "../../hooks/use-section-pointer.js";
 import { safeSeconds, within } from "../../lib/effect-numbers.js";
 import { hash } from "../../lib/seeded-random.js";
@@ -64,7 +65,7 @@ export interface ImageTrailOwnProps {
   label?: string | undefined;
 }
 
-export type ImageTrailProps = Omit<useRender.ComponentProps<"div">, "ref"> & ImageTrailOwnProps;
+export type ImageTrailProps = Omit<UseRenderComponentProps<"div">, "ref"> & ImageTrailOwnProps;
 
 /** A whole number between two ends. */
 const whole = (value: number, low: number, high: number, fallback: number) =>

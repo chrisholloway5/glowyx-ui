@@ -82,6 +82,20 @@ const scenes = {
       </NavbarContent>
     </Navbar>
   ),
+  /** The app says by itself which one is current. */
+  told: () => (
+    <Navbar>
+      <NavbarContent label="Main">
+        <NavbarLink href="/shop" aria-current={false}>
+          Shop
+        </NavbarLink>
+        <NavbarLink href="/events" aria-current="page">
+          Events
+        </NavbarLink>
+        <NavbarLink href="/about">About us</NavbarLink>
+      </NavbarContent>
+    </Navbar>
+  ),
   clear: () => <Site variant="clear" tone="light" />,
 };
 

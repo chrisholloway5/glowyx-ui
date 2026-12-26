@@ -70,7 +70,7 @@ const gridClasses = cn(
   "wrap-break-word grid grid-cols-[minmax(0,1fr)] gap-6",
   // What the children are told isn't for what is inside them. It weighs nothing, so that a Grid
   // among the children can tell its own.
-  "[:where(&>*>*)]:[--glowyx-columns:initial]",
+  "[:where(&)>*>*]:[--glowyx-columns:initial]",
 );
 
 /** A count as a number, also when it came as text. Undefined for one that is none. */

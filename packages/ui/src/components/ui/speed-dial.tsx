@@ -24,6 +24,7 @@ import { edgeInsetStyle } from "../../lib/edge-inset.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { type ClassName, mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { withoutScript } from "../../lib/script-address.js";
 import { isLink } from "../../lib/unwrap-element.js";
 import { PlusToggleIcon } from "../icons/plus-toggle-icon.js";
 import { Button, type ButtonProps } from "./button.js";
@@ -514,7 +515,7 @@ export const SpeedDialLinkItem = forwardRef<HTMLAnchorElement, SpeedDialLinkItem
         data-slot="speed-dial-link-item"
         closeOnClick={closeOnClick}
         className={mergeClassName(classes, className)}
-        {...props}
+        {...withoutScript(props, "menuitem")}
       >
         {content}
       </BaseMenu.LinkItem>,

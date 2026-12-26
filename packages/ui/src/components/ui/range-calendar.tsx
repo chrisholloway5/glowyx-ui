@@ -372,7 +372,7 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
         // Until a script has measured the place: a phone has no room for the second month.
         months === undefined &&
           fitting === null &&
-          "max-sm:[&_[data-slot=calendar-month]~[data-slot=calendar-month]]:hidden",
+          "max-sm:[&_:nth-child(n+2_of_[data-slot=calendar-month])]:hidden",
         className,
       )}
       selected={shown}

@@ -73,6 +73,25 @@ describe("useOverlayBody", () => {
     expect([...body().attributes].map(({ name }) => name)).toEqual(["data-testid"]);
   });
 
+  it("reads a long list only up to the first thing in it that takes the focus", () => {
+    const checkVisibility = vi.fn(() => true);
+    Element.prototype.checkVisibility = checkVisibility;
+    render(
+      <Body>
+        {Array.from({ length: 200 }, (_, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the rows never move
+          <button key={i} type="button">
+            Cancel
+          </button>
+        ))}
+      </Body>,
+    );
+    Reflect.deleteProperty(Element.prototype, "checkVisibility");
+    expect(body()).not.toHaveAttribute("tabindex");
+    // Twice in StrictMode.
+    expect(checkVisibility.mock.calls.length).toBeLessThan(5);
+  });
+
   it("looks again when the content grows", async () => {
     content = 100;
     const { rerender } = render(<Body>Text</Body>);

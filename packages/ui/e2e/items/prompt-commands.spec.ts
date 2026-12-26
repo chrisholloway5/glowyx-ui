@@ -122,3 +122,19 @@ test("in a dialog Escape closes the list first, and the mouse can choose", {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("the letters that match are as readable as the rest of the chosen command in forced colours", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await open(page);
+  await box(page, "Middle").click();
+  await page.keyboard.type("/t");
+  const option = list(page).getByRole("option").first();
+  await expect(option).toHaveAttribute("data-highlighted", "");
+  const [mark, rest] = await option.evaluate((el) => {
+    const found = el.querySelector("[data-slot=match-text-mark]") as Element;
+    return [found, found.parentElement as Element].map((each) => getComputedStyle(each).color);
+  });
+  expect(mark).toBe(rest);
+});

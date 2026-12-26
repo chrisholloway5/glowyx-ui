@@ -33,6 +33,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type FileKind, fileKind } from "../../lib/file-kind.js";
 import { acceptsFile, checkFiles, type FileProblem } from "../../lib/file-rules.js";
 import { formatBytes } from "../../lib/file-size.js";
+import { runsScript } from "../../lib/script-address.js";
 import { Button, type ButtonProps } from "./button.js";
 import {
   FileItem,
@@ -1107,7 +1108,7 @@ export const FileUploadItem = forwardRef<HTMLDivElement, FileUploadItemProps>(
         detail={retry && file.file && status === "ready" ? upload.words.waiting : undefined}
         // In another tab, or what is in the form would be gone.
         nameRender={
-          file.url && status !== "uploading" ? (
+          file.url && !runsScript(file.url) && status !== "uploading" ? (
             // biome-ignore lint/a11y/useAnchorContent: File Item puts the name in it
             <a href={file.url} target="_blank" rel="noreferrer" />
           ) : undefined

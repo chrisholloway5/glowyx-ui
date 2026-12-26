@@ -112,15 +112,11 @@ export function ChartScaleLegend({
             style={{ width: `${round(inWord ? NARROWEST * 0.6 * last : width)}rem` }}
           >
             {colors.map((color, i) => (
-              <li
-                key={color}
-                data-slot={`${slot}-step`}
-                className="relative min-w-0 flex-1 first:*:rounded-s-[calc(var(--radius)/4)] last:*:rounded-e-[calc(var(--radius)/4)]"
-              >
+              <li key={color} data-slot={`${slot}-step`} className="relative min-w-0 flex-1">
                 <span
                   aria-hidden="true"
                   data-slot={`${slot}-swatch`}
-                  className="block h-2.5 bg-(--chart-color) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]"
+                  className="block h-2.5 bg-(--chart-color) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText] [:first-child>&]:rounded-s-[calc(var(--radius)/4)] [:last-child>&]:rounded-e-[calc(var(--radius)/4)]"
                   style={colorOf(color)}
                 />
                 <span data-slot={`${slot}-range`} className="sr-only">

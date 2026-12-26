@@ -418,7 +418,7 @@ export const OpeningHoursTable = forwardRef<HTMLTableElement, OpeningHoursTableP
         {others.length > 0 && (
           <tbody
             data-slot="opening-hours-dates"
-            className="border-border border-t before:block before:h-1 [&>tr:first-child>*]:pt-2"
+            className="border-border border-t before:block before:h-1 [&>tr:first-child>:where(td,th)]:pt-2"
           >
             {others.map(({ start, end, override }) =>
               row(

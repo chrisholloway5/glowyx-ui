@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -13,6 +13,7 @@ import {
 } from "react";
 import { type PointerFrame, usePointerFollow } from "../../hooks/use-pointer-follow.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { type DockLabel, fit, push, range } from "../../lib/dock-lens.js";
 import { within } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
@@ -75,7 +76,7 @@ export interface DockOwnProps {
   color?: string | undefined;
 }
 
-export type DockProps = Omit<useRender.ComponentProps<"nav">, "ref"> & DockOwnProps;
+export type DockProps = Omit<UseRenderComponentProps<"nav">, "ref"> & DockOwnProps;
 
 /** An item where it rests: its left edge and its middle, in px from the bar's border box. */
 interface Cell {
@@ -390,7 +391,7 @@ export interface DockItemOwnProps {
   disabled?: boolean | undefined;
 }
 
-export type DockItemProps = Omit<useRender.ComponentProps<"a">, "ref"> & DockItemOwnProps;
+export type DockItemProps = Omit<UseRenderComponentProps<"a">, "ref"> & DockItemOwnProps;
 
 /**
  * One link or button of a Dock. Its child is an icon. For a router, pass its link in `render`. Mark

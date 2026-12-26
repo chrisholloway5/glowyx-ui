@@ -5,6 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { forwardRef } from "react";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { withoutScript } from "../../lib/script-address.js";
 
 /**
  * Button's classes, for a link that should look like one. This file is a client module, so a server
@@ -62,7 +63,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
         ],
         className,
       )}
-      {...props}
+      {...withoutScript(props)}
     >
       {/* A page translator puts elements of its own in place of text, and React then throws when it
           has to move that text or put something before it. So the spinner comes last and is shown

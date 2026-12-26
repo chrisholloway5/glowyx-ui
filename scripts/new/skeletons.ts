@@ -308,22 +308,23 @@ function effect(piece: NewPiece): Files {
   const element = category === "text-effects" ? "span" : "div";
   const [props, own, classes, use] = background
     ? [
-        `Omit<useRender.ComponentProps<"div">, "ref" | "children">`,
+        `Omit<UseRenderComponentProps<"div">, "ref" | "children">`,
         '"aria-hidden": "true",\n    ',
         "glowyx pointer-events-none absolute inset-0 -z-10 rounded-[inherit]",
         `<div style={{ position: "relative", isolation: "isolate" }}><${name} />Hello</div>`,
       ]
     : [
-        `Omit<useRender.ComponentProps<"${element}">, "ref">`,
+        `Omit<UseRenderComponentProps<"${element}">, "ref">`,
         "",
         element === "span" ? "glowyx inline-block" : "glowyx",
         `<${name}>Hello</${name}>`,
       ];
   return {
     [`${SOURCES}/components/effects/${id}.tsx`]: `import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { forwardRef } from "react";
+import { useRender } from "../../hooks/use-render.js";
 
 export interface ${name}OwnProps {
   /** Holds it where it is. Default \`false\`. */
