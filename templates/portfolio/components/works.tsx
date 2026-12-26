@@ -71,7 +71,7 @@ export function Works({ works, kinds }: WorksProps) {
           <Toggle
             key={one}
             value={one}
-            className="group/kind display h-auto items-baseline gap-1.5 border-0 px-2 py-1 text-[clamp(1.75rem,0.4rem+2.4vw,3.25rem)] text-muted-foreground hover:bg-transparent! hover:text-foreground active:bg-transparent! data-pressed:bg-transparent! data-pressed:text-foreground"
+            className="group/kind display h-auto items-baseline gap-1.5 border-0 px-2 py-1 text-[clamp(1.625rem,0.4rem+2.4vw,3.25rem)] text-muted-foreground hover:bg-transparent! hover:text-foreground active:bg-transparent! data-pressed:bg-transparent! data-pressed:text-foreground"
           >
             <span className="decoration-[0.07em] decoration-primary underline-offset-[0.16em] group-data-pressed/kind:underline">
               {one === "all" ? words.everything : kinds[one]}

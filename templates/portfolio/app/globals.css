@@ -6,15 +6,20 @@
 /* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* These two have a heading's letters or not, whatever stands in them: they come after look.css for that. */
-
-/* Large words are wide and close to each other. They grow with the window and with the reader's text size. */
+/* Large words are wide and close to each other. All three come after look.css, which has a rule for headings. */
 .display {
   font-family: var(--font-heading);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.04;
   text-wrap: balance;
+}
+
+/* Smaller ones: of a page in its margin, of a work, of a part of the text. */
+.title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 /* What stands in the margin: a number, a date, a fact. */

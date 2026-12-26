@@ -9,6 +9,7 @@ import { projects } from "@/content/projects";
 import { pages, site } from "@/content/site";
 import { words } from "@/content/words";
 import { metadataOf } from "@/lib/metadata";
+import { newest } from "@/lib/notes";
 import { wallWorkOf } from "@/lib/works";
 
 export const metadata: Metadata = {
@@ -42,14 +43,16 @@ export default function Home() {
         <ProjectList />
       </Hang>
 
-      <Hang margin={<h2 className="note lg:pt-7">{pages.notes.title}</h2>}>
-        <NoteList most={2} headingLevel={3} />
-        <p className="mt-6">
-          <Link href={pages.notes.href} standalone>
-            {words.allNotes}
-          </Link>
-        </p>
-      </Hang>
+      {newest.length > 0 && (
+        <Hang margin={<h2 className="note lg:pt-7">{pages.notes.title}</h2>}>
+          <NoteList most={2} headingLevel={3} />
+          <p className="mt-6">
+            <Link href={pages.notes.href} standalone>
+              {words.allNotes}
+            </Link>
+          </p>
+        </Hang>
+      )}
     </>
   );
 }

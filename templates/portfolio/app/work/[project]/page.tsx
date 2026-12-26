@@ -51,7 +51,7 @@ export default async function ProjectPage(props: Props) {
           </p>
         }
       >
-        <h1 className="display text-[clamp(2.75rem,1.4rem+6vw,7rem)]">{project.title}</h1>
+        <h1 className="display text-[clamp(2.75rem,7.8vw-0.6rem,6.75rem)]">{project.title}</h1>
         <p className="mt-5 max-w-[38rem] text-pretty text-lg sm:text-xl">{project.description}</p>
       </Hang>
 
@@ -65,7 +65,7 @@ export default async function ProjectPage(props: Props) {
         <div className="grid max-w-[42rem] gap-10">
           {project.parts.map(({ title, text }) => (
             <div key={title}>
-              <h2 className="font-bold text-2xl tracking-tight">{title}</h2>
+              <h2 className="title text-2xl">{title}</h2>
               <p className="mt-3 text-pretty text-lg leading-relaxed">{text}</p>
             </div>
           ))}

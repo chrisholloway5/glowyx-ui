@@ -17,9 +17,7 @@ const row = cn(hang, "print:grid-cols-[8.5rem_minmax(0,1fr)] print:gap-x-8");
 export default function About() {
   return (
     <>
-      <Hang
-        margin={<h1 className="font-bold text-lg tracking-tight lg:pt-3">{pages.about.title}</h1>}
-      >
+      <Hang margin={<h1 className="title text-lg lg:pt-3">{pages.about.title}</h1>}>
         <p className="display text-[clamp(2.125rem,1.1rem+4vw,4.75rem)]">{sentence}</p>
       </Hang>
 
@@ -41,14 +39,14 @@ export default function About() {
         <div id="life">
           {/* The head of the printed sheet. On the screen the site has all of it already. */}
           <div className="hidden print:mb-8 print:block">
-            <p className="display text-4xl">{site.name}</p>
-            <p className="mt-2">
+            <div className="display text-4xl">{site.name}</div>
+            <div className="mt-2">
               {site.trade}, {site.place}
               <br />
               {site.email}
               <br />
               {new URL(site.url).host}
-            </p>
+            </div>
           </div>
 
           <div className={row}>
@@ -66,7 +64,7 @@ export default function About() {
             {life.map(({ title, stations }) => (
               <section key={title}>
                 <div className={row}>
-                  <h2 className="font-bold text-2xl tracking-tight lg:col-start-2 print:col-start-2 print:text-lg">
+                  <h2 className="title text-2xl lg:col-start-2 print:col-start-2 print:text-lg">
                     {title}
                   </h2>
                 </div>
@@ -81,7 +79,7 @@ export default function About() {
                     >
                       <p className="note pt-0.5">{years}</p>
                       <div className="max-w-[42rem]">
-                        <h3 className="font-bold text-lg print:text-sm">{what}</h3>
+                        <h3 className="title text-lg print:text-sm">{what}</h3>
                         <p className="text-muted-foreground print:text-sm">{where}</p>
                         {text && (
                           <p className="mt-2 text-pretty print:mt-1 print:text-sm">{text}</p>
@@ -93,27 +91,25 @@ export default function About() {
               </section>
             ))}
             {/* On the screen they have pages of their own. */}
-            <section className="hidden print:block">
+            <div className="hidden print:block">
               <div className={row}>
-                <h2 className="col-start-2 font-bold text-lg tracking-tight">
-                  {words.chosenWorks}
-                </h2>
+                <div className="title col-start-2 text-lg">{words.chosenWorks}</div>
               </div>
-              <ul className="mt-2 border-border border-t">
+              <dl className="mt-2 border-border border-t">
                 {projects.map(({ id, title, what, year, facts }) => (
-                  <li
+                  <div
                     key={id}
                     className={cn(row, "break-inside-avoid border-border border-b py-2")}
                   >
-                    <p className="note pt-0.5">{year}</p>
-                    <p className="text-sm">
+                    <dt className="note pt-0.5">{year}</dt>
+                    <dd className="text-sm">
                       <strong className="font-semibold">{title}</strong>, {what.toLowerCase()}
                       {facts[0] && `, ${words.worksFor} ${facts[0].value}`}
-                    </p>
-                  </li>
+                    </dd>
+                  </div>
                 ))}
-              </ul>
-            </section>
+              </dl>
+            </div>
           </div>
         </div>
 

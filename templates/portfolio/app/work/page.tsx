@@ -15,7 +15,7 @@ export default function Work() {
     <Hang
       margin={
         <div className="lg:pt-3">
-          <h1 className="font-bold text-lg tracking-tight">{pages.work.title}</h1>
+          <h1 className="title text-lg">{pages.work.title}</h1>
           <p className="note mt-1">
             {words.works(projects.length)}, {words.years(Math.min(...years), Math.max(...years))}
           </p>
