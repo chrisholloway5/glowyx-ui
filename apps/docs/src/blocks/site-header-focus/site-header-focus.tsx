@@ -117,7 +117,7 @@ export function SiteHeaderFocus({
       {...props}
       className={cn("[container:bar/inline-size]", className)}
     >
-      <div className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 @[44rem]/bar:gap-x-3">
         {brand && (
           // A wide logo moves the middle over before it is made smaller.
           <div className="min-w-0 grow basis-auto @[44rem]/bar:min-w-fit @[44rem]/bar:flex-[1_1_0]">
