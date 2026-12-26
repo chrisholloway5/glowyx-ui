@@ -58,7 +58,19 @@ export default {
   },
   makeItYours: [
     {
-      text: "The name, the address and every page stand in `content/site.ts`. The menus, the links, the sitemap and the pictures of shared links follow from it.",
+      text: "The name, the address and every page stand in `content/site.ts`. The words, the menus, the links, the sitemap and the pictures of shared links follow from it. The logo of the header and the footer is in `content/brand.tsx`, and that of the browser's tab in `app/icon.svg`.",
+    },
+    {
+      text: "The look stands in `content/look.ts` and `app/look.css`. Two places don't follow a new colour by themselves: `colour` in `content/site.ts`, which the pictures of shared links and the bar on a phone take, and `app/icon.svg`.",
+    },
+    {
+      text: "Prices, currency and what is in each plan stand once, in `content/prices.ts`: the cards, the table, the form and the sentences about the free plan take them from there. The features stand in `content/features.ts`, and what their pages say in `content/feature-pages.tsx`.",
+    },
+    {
+      text: "The site runs without a server, and its two forms send nothing until one answers. Put your requests into `startPlan` in `lib/start.ts` and `send` in `components/contact-split/contact-split-form.tsx`.",
+    },
+    {
+      text: "Before it goes live, change the web address in `content/site.ts`, the phone number and the street in `components/contact-split/contact-split-data.tsx`, and the customers and quotes, who are invented. The readme lists all of it.",
     },
   ],
   accessibility:
