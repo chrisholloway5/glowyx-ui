@@ -1,15 +1,30 @@
+import type {
+  DateFieldLabels,
+  FileUploadLabels,
+  LightboxLabels,
+  MessageFormLabels,
+} from "glowyx-ui";
+
 /** The small words of all pages: above lists, on buttons, in the margin. For another language, begin here. */
 
 /** What screen readers and browsers take the site for. */
 export const language = "en";
 /** "rtl" for one that is written from the right, such as Arabic: the pages turn round by themselves. */
 export const direction: "ltr" | "rtl" = "ltr";
-/** How a day is written: "November 8, 2026". */
+/** How a day is written, "November 8, 2026", and in which order one is typed. */
 export const locale = "en-US";
+/** How a word with a capital looks in the middle of a sentence. In German a noun keeps it: `(word) => word`. */
+export const inText = (word: string) => word.toLowerCase();
 
 export const words = {
+  /** The first link of every page, for the keyboard. */
+  skip: "Skip to content",
+  /** What a screen reader says after your name in the header. */
+  home: "Home",
   /** The name of the menu, for a screen reader. */
   menu: "Main",
+  /** The button for day and night. */
+  dark: "Dark theme",
 
   /** At the foot of every page, while `isSample` in site.ts is true. */
   sample: "A sample. This person, the works and those they were made for are invented.",
@@ -37,8 +52,8 @@ export const words = {
   newer: "Newer",
   older: "Older",
   moreNotes: "More notes",
-  noNotes: { title: "No notes yet", text: "The first one is being written." },
 
+  email: "Email",
   studio: "Studio",
   time: "Time",
   andThen: "And then",
@@ -53,5 +68,19 @@ export const words = {
     send: "Send the letter",
     sent: "I have your letter",
     privacy: "What you write is only for my answer.",
+    /** In the place of the form in a browser that runs no scripts. Your address follows. */
+    withoutScripts:
+      "This form needs scripts, and your browser runs none. Write to me here instead:",
   },
 };
+
+/**
+ * What the form and the large pictures say by themselves is English: "Enter your name.", "optional", "Drop files
+ * here", "2 of 4". For another language, put your words here. TypeScript knows the names of all of them.
+ */
+export const labels: {
+  form: Partial<MessageFormLabels>;
+  files: Partial<FileUploadLabels>;
+  day: Partial<DateFieldLabels>;
+  pictures: Partial<LightboxLabels>;
+} = { form: {}, files: {}, day: {}, pictures: {} };

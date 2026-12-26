@@ -62,9 +62,10 @@ export interface Project {
   facts: readonly { term: string; value: string }[];
   /** How it came about. */
   parts: readonly { title: string; text: string }[];
-  /** Row by row, one picture or two. The first row stands above the text. */
-  rows: readonly (readonly [Picture] | readonly [Picture, Picture])[];
+  /** Row by row, one picture or two. The first row stands above the text, so there is at least that one. */
+  rows: readonly [Row, ...Row[]];
 }
+type Row = readonly [Picture] | readonly [Picture, Picture];
 
 const may = drawn(
   "low-water/may",

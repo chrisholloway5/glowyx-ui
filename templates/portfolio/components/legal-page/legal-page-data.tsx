@@ -30,7 +30,7 @@ export const labels = {
 };
 
 /** The language of the dates. */
-export const locale = "en-US";
+export { locale } from "@/content/words";
 
 export interface LegalLink {
   label: string;

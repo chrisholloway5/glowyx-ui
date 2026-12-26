@@ -1,6 +1,7 @@
 import { addressOf } from "./address";
 import { type Note, notes } from "./notes";
 import { type Kind, type Project, projects } from "./projects";
+import { inText } from "./words";
 
 /** Your name, here and nowhere else. */
 const name = "Wenna Tarrock";
@@ -43,11 +44,11 @@ const page = (path: `/${string}`, title: string, description: string): Page => (
 
 /** Every page, once. The menu, the sitemap and all links take the address from here. */
 export const pages = {
-  home: page("/", `${name}, ${site.trade.toLowerCase()}`, site.description),
+  home: page("/", `${name}, ${inText(site.trade)}`, site.description),
   work: page(
     "/work",
     "Work",
-    "All works from the newest to the oldest, or only the posters, the books, the signs or the maps.",
+    "All works from the newest to the oldest, or only those of one kind.",
   ),
   about: page(
     "/about",
@@ -87,12 +88,12 @@ export const pageOf = ({ id, title, description }: Project): Page =>
 export const pageOfNote = ({ id, title, description }: Note): Page =>
   page(`/notes/${id}`, title, description);
 
-/** For the sitemap and the pictures of shared links. */
+/** For the sitemap and the pictures of shared links. Without a note there is no page for notes. */
 export const allPages = (): Page[] => [
-  ...Object.values(pages),
+  ...Object.values(pages).filter((each) => each !== pages.notes || notes.length > 0),
   ...projects.map(pageOf),
   ...notes.map(pageOfNote),
 ];
 
 /** The works of one kind. The page of all works reads it from its address. */
-export const workOf = (kind: Kind) => `${pages.work.href}?kind=${kind}`;
+export const workOf = (kind: Kind) => `${pages.work.href}?kind=${encodeURIComponent(kind)}`;

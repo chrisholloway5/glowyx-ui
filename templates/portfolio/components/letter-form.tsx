@@ -9,12 +9,12 @@ import {
 } from "glowyx-ui";
 import type { files as ourFiles } from "@/content/contact";
 import type { Page } from "@/content/site";
-import { words } from "@/content/words";
+import { labels, locale, words } from "@/content/words";
 import { isPretend, send } from "@/lib/send";
 
 /** A day from today on. One that has passed can be typed, and the form says what is wrong with it. */
 function DayFromToday(props: MessageFormControlProps) {
-  return <DateField {...props} min={useToday()} />;
+  return <DateField {...props} locale={locale} labels={labels.day} min={useToday()} />;
 }
 
 export interface LetterFormProps {
@@ -64,6 +64,8 @@ export function LetterForm({ topics, budgets, files, reply, mailTo, privacy }: L
             accept: files.accept,
             maxFiles: files.most,
             maxSize: files.megabytes * 1024 * 1024,
+            locale,
+            labels: labels.files,
           },
         },
       ]}
@@ -82,7 +84,7 @@ export function LetterForm({ topics, budgets, files, reply, mailTo, privacy }: L
           </>
         )
       }
-      labels={{ sent: words.form.sent }}
+      labels={{ ...labels.form, sent: words.form.sent }}
     />
   );
 }

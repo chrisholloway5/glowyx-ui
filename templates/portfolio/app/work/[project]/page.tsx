@@ -1,6 +1,7 @@
-import { DescriptionList, Lightbox, LinkArea, LinkOverlay, Section } from "glowyx-ui";
+import { DescriptionList, LinkArea, LinkOverlay, Section } from "glowyx-ui";
 import { notFound } from "next/navigation";
 import { Hang } from "@/components/hang";
+import { LargePictures } from "@/components/large-pictures";
 import { ProjectPicture } from "@/components/project-picture";
 import { ProjectPictures } from "@/components/project-pictures";
 import { kinds, projects } from "@/content/projects";
@@ -39,7 +40,7 @@ export default async function ProjectPage(props: Props) {
   }));
 
   return (
-    <Lightbox items={items} label={words.picturesOf(project.title)}>
+    <LargePictures items={items} label={words.picturesOf(project.title)}>
       <Hang
         margin={
           <p className="note lg:pt-4">
@@ -55,11 +56,9 @@ export default async function ProjectPage(props: Props) {
         <p className="mt-5 max-w-[38rem] text-pretty text-lg sm:text-xl">{project.description}</p>
       </Hang>
 
-      {opening && (
-        <Section width="xl" spacing="sm">
-          <ProjectPictures rows={[opening]} first />
-        </Section>
-      )}
+      <Section width="xl" spacing="sm">
+        <ProjectPictures rows={[opening]} first />
+      </Section>
 
       <Hang margin={<DescriptionList size="sm" items={project.facts} className="max-lg:mb-10" />}>
         <div className="grid max-w-[42rem] gap-10">
@@ -74,7 +73,7 @@ export default async function ProjectPage(props: Props) {
 
       {others.length > 0 && (
         <Section width="xl" spacing="sm">
-          <ProjectPictures rows={others} from={opening?.length ?? 0} />
+          <ProjectPictures rows={others} from={opening.length} />
         </Section>
       )}
 
@@ -104,6 +103,6 @@ export default async function ProjectPage(props: Props) {
           </LinkArea>
         </Hang>
       )}
-    </Lightbox>
+    </LargePictures>
   );
 }

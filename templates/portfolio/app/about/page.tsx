@@ -6,7 +6,7 @@ import { ProjectPicture } from "@/components/project-picture";
 import { life, sentence, spans, story } from "@/content/life";
 import { desk, projects } from "@/content/projects";
 import { pages, site } from "@/content/site";
-import { words } from "@/content/words";
+import { inText, words } from "@/content/words";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.about);
@@ -103,7 +103,7 @@ export default function About() {
                   >
                     <dt className="note pt-0.5">{year}</dt>
                     <dd className="text-sm">
-                      <strong className="font-semibold">{title}</strong>, {what.toLowerCase()}
+                      <strong className="font-semibold">{title}</strong>, {inText(what)}
                       {facts[0] && ` (${facts[0].value})`}
                     </dd>
                   </div>
@@ -115,7 +115,7 @@ export default function About() {
 
         <div className={cn(hang, "mt-8")}>
           <div className="lg:col-start-2">
-            <PrintButton area="life" title={`${site.name}, ${site.trade.toLowerCase()}`}>
+            <PrintButton area="life" title={`${site.name}, ${inText(site.trade)}`}>
               {words.print}
             </PrintButton>
           </div>

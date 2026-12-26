@@ -12,7 +12,7 @@ import { SiteEnd } from "@/components/site-end";
 import { SiteHeader } from "@/components/site-header";
 import { look } from "@/content/look";
 import { menu, pages, site } from "@/content/site";
-import { direction, language } from "@/content/words";
+import { direction, language, words } from "@/content/words";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <ThemeProvider {...theme}>
-          <SkipLink />
+          <SkipLink>{words.skip}</SkipLink>
           <SiteHeader name={site.name} home={pages.home.href} menu={menu} />
           <main id="main" className="flex-1">
             {children}

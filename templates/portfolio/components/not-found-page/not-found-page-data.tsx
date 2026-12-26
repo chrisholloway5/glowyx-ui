@@ -66,4 +66,4 @@ export const picture = <FallenSheet />;
 export const scene = <SamplePicture scene="stage" label="" />;
 
 /** How the day is written on which a page went. */
-export const locale = "en-US";
+export { locale } from "@/content/words";

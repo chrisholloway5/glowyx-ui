@@ -5,7 +5,7 @@ import { ProjectPicture } from "@/components/project-picture";
 import type { Picture, Project } from "@/content/projects";
 
 export interface ProjectPicturesProps {
-  rows: Project["rows"];
+  rows: readonly Project["rows"][number][];
   /** How many pictures stand before them on the page. */
   from?: number;
   /** Whether the first is seen as soon as the page is open. */
