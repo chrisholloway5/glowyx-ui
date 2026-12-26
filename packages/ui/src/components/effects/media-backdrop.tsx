@@ -221,10 +221,11 @@ export const MediaBackdrop = forwardRef<HTMLElement, MediaBackdropProps>(functio
             {picture ??
               (poster && (
                 <img
+                  // Before the address: Firefox fetches at once what React 18 gives it in the other order.
+                  loading={load === "eager" ? undefined : "lazy"}
                   src={poster}
                   alt=""
                   decoding="async"
-                  loading={load === "eager" ? undefined : "lazy"}
                 />
               ))}
             {wanted && !reduced && films.length > 0 && (
