@@ -1,0 +1,16 @@
+{
+  "id": "handcuffs",
+  "title": "Handcuffs",
+  "category": "security",
+  "tags": ["arrest", "police", "crime", "custody"],
+  "shapes": [
+    { "role": "line", "circle": [6.75, 17.25, 3.75] },
+    { "role": "line", "circle": [17.25, 17.25, 3.75] },
+    { "role": "dot", "rect": [5.25, 9, 3, 4.5, 0.5] },
+    { "role": "dot", "rect": [15.75, 9, 3, 4.5, 0.5] },
+    {
+      "role": "line",
+      "path": "M6.75 9.75V6a3.75 3.75 0 0 1 3.75-3.75h3A3.75 3.75 0 0 1 17.25 6v3.75"
+    }
+  ]
+}

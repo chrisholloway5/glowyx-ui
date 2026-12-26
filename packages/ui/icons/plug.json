@@ -2,6 +2,6 @@
   "id": "plug",
   "title": "Plug",
   "category": "connectivity",
-  "tags": ["connect", "power", "integration", "electricity", "power connection"],
+  "tags": ["connect", "power", "integration", "electricity", "power connection", "adapter"],
   "shapes": [{ "part": "plug" }]
 }

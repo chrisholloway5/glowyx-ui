@@ -1,0 +1,24 @@
+{
+  "id": "blender",
+  "title": "Blender",
+  "category": "kitchen",
+  "tags": ["smoothie", "mix", "puree", "kitchen appliance"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 2.25, 0.75], [6.75, 14.25], [14.25, 14.25], [15.75, 2.25, 0.75]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[6.75, 14.25], [14.25, 14.25], [16.5, 21.75, 1.5], [4.5, 21.75, 1.5]],
+      "close": true
+    },
+    { "role": "cut", "line": [8.75, 6.75, 11.25, 6.75] },
+    { "role": "dot", "circle": [10.5, 18, 1.25] },
+    {
+      "role": "line",
+      "points": [[15.5, 5.25], [19.5, 5.25, 1.5], [19.5, 11.25, 1.5], [14.75, 11.25]]
+    }
+  ]
+}

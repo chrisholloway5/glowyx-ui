@@ -2,7 +2,7 @@
   "id": "undo",
   "title": "Undo",
   "category": "arrows",
-  "tags": ["revert", "step back", "cancel change", "back"],
+  "tags": ["revert", "step back", "cancel change", "back", "rollback"],
   "mirror": true,
   "shapes": [
     {

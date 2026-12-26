@@ -2,6 +2,6 @@
   "id": "bone",
   "title": "Bone",
   "category": "health",
-  "tags": ["skeleton", "orthopedics", "orthopaedics", "dog treat"],
+  "tags": ["skeleton", "orthopedics", "orthopaedics", "dog treat", "x-ray"],
   "shapes": [{ "part": "bone" }]
 }

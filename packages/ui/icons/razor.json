@@ -1,0 +1,11 @@
+{
+  "id": "razor",
+  "title": "Razor",
+  "category": "beauty",
+  "tags": ["shave", "beard", "blade", "bathroom"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 6, 1.5] },
+    { "role": "cut", "line": [6.75, 5.25, 17.25, 5.25] },
+    { "role": "body", "rect": [9.75, 8.25, 4.5, 13.5, 2.25] }
+  ]
+}

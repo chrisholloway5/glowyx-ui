@@ -1,0 +1,20 @@
+{
+  "id": "typewriter",
+  "title": "Typewriter",
+  "category": "devices",
+  "tags": ["write", "retro", "author", "story"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[7.5, 11.25], [7.5, 2.25, 1.5], [16.5, 2.25, 1.5], [16.5, 11.25]],
+      "close": true
+    },
+    { "role": "body", "rect": [2.25, 11.25, 19.5, 9, 3] },
+    { "role": "cut", "line": [10.5, 6.75, 13.5, 6.75] },
+    {
+      "role": "dot",
+      "path": "M6.5 15a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM9.5 15a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM12.5 15a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM15.5 15a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    },
+    { "role": "cut", "line": [9, 17.75, 15, 17.75] }
+  ]
+}
