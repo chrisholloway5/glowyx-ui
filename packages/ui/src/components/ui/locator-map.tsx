@@ -214,6 +214,23 @@ const landClasses = {
   outline: "fill-none stroke-muted-foreground/60",
 };
 
+/** The places come as JSON: their list is a new one at each render, though mostly with the same places. */
+function useFrame(
+  map: LocatorMapSource,
+  places: string,
+  view: "fit" | "all",
+  ratio: number | undefined,
+) {
+  return useMemo(() => {
+    const read = JSON.parse(places) as [number | null, number | null][];
+    const known = read.map(([latitude, longitude]) => ({
+      latitude: latitude ?? Number.NaN,
+      longitude: longitude ?? Number.NaN,
+    }));
+    return frameOf(map, known, { view, ratio });
+  }, [map, places, view, ratio]);
+}
+
 /**
  * Shows where your offices or shops are on a map that is drawn with the page: no tiles, no key, and nobody
  * else hears of the visitor. Pins that would lie on each other stand as one, and a list has them all.
@@ -244,21 +261,11 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
   });
 
   const { pins, others } = sortChildren(children);
-  // A new list at each render, though mostly with the same places.
-  const placesKey = JSON.stringify(pins.map(({ props }) => [props.latitude, props.longitude]));
-  const frame = useMemo(
-    () =>
-      frameOf(
-        map,
-        (JSON.parse(placesKey) as [number | null, number | null][]).map(
-          ([latitude, longitude]) => ({
-            latitude: latitude ?? Number.NaN,
-            longitude: longitude ?? Number.NaN,
-          }),
-        ),
-        { view, ratio },
-      ),
-    [map, placesKey, view, ratio],
+  const frame = useFrame(
+    map,
+    JSON.stringify(pins.map(({ props }) => [props.latitude, props.longitude])),
+    view,
+    ratio,
   );
   const { points, viewBox } = frame;
   const places = pins.map(({ props }, index): Place => {
@@ -323,17 +330,12 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
       const point = points[places.findIndex((place) => place.value === next)];
       const room = stage.current?.closest("[data-slot=pan-zoom-frame]");
       if (!fromRow || !point || !room || !measured) return;
-      const part = {
-        width: room.clientWidth / (measured.width * seen.current.zoom),
-        height: room.clientHeight / (measured.height * seen.current.zoom),
-      };
-      const { x, y } = seen.current;
-      if (Math.abs(point.x - x) < part.width / 2 && Math.abs(point.y - y) < part.height / 2) return;
-      actions.current?.showArea({
-        x: point.x - part.width / 2,
-        y: point.y - part.height / 2,
-        ...part,
-      });
+      // In px from the middle of what shows.
+      const { x, y, zoom } = seen.current;
+      const across = (point.x - x) * measured.width * zoom;
+      const down = (point.y - y) * measured.height * zoom;
+      if (Math.abs(across) < room.clientWidth / 2 && Math.abs(down) < room.clientHeight / 2) return;
+      actions.current?.panBy(across, down);
     },
     addList() {
       setLists((count) => count + 1);
@@ -499,32 +501,21 @@ const digits = "font-semibold text-xs/none tabular-nums";
  * press opens its note.
  */
 export const LocatorMapPin = forwardRef<HTMLButtonElement, LocatorMapPinProps>(
-  function LocatorMapPin(
-    {
-      value,
-      latitude: _latitude,
-      longitude: _longitude,
-      title,
-      description,
-      variant: _variant,
-      children,
-      className,
-      ...props
-    },
-    ref,
-  ) {
+  function LocatorMapPin({ value, title, description, children, className, ...props }, ref) {
     const { choose } = useMap("LocatorMapPin");
     const pin = useContext(PinContext);
     if (!pin) throw new Error("Glowyx UI: LocatorMapPin must be straight inside a LocatorMap.");
     const { place, isChosen, side } = pin;
     const { variant } = place;
+    // eslint-disable-next-line -- the map has read them, and a button knows none of them
+    const { latitude: _, longitude: __, variant: ___, ...own } = props;
     return (
       <Popover onOpenChange={(open) => open && choose(value)}>
         <PopoverTrigger
           ref={ref}
           aria-label={nameOf(place)}
           aria-current={isChosen || undefined}
-          {...props}
+          {...own}
           data-slot="locator-map-pin"
           data-variant={variant}
           className={cn(
@@ -676,7 +667,12 @@ const Rows = forwardRef<HTMLUListElement, RowsProps>(function Rows(
             key={place.value}
             data-slot="locator-map-row"
             data-current={isChosen ? "" : undefined}
-            className="flex min-w-0 gap-3 rounded-lg px-3 py-2.5 has-[button[data-slot=locator-map-row-button]:hover]:bg-muted/60 data-current:bg-muted forced-colors:data-current:outline-2 forced-colors:data-current:outline-[Highlight]"
+            className={cn(
+              "flex min-w-0 gap-3 rounded-lg px-3 py-2.5 data-current:bg-muted not-data-current:has-[[data-slot=locator-map-row-button]:hover]:bg-muted/60",
+              // Inside its edge, or a list that scrolls would cut it off.
+              "has-[[data-slot=locator-map-row-button]:focus-visible]:inset-ring-(length:--glowyx-ring-width,3px) has-[[data-slot=locator-map-row-button]:focus-visible]:inset-ring-ring",
+              "forced-colors:data-current:outline-2 forced-colors:data-current:outline-[Highlight] forced-colors:data-current:-outline-offset-2 forced-colors:has-[[data-slot=locator-map-row-button]:focus-visible]:outline-3 forced-colors:has-[[data-slot=locator-map-row-button]:focus-visible]:outline-[Highlight]",
+            )}
           >
             {place.variant === "number" ? (
               <span
@@ -699,7 +695,7 @@ const Rows = forwardRef<HTMLUListElement, RowsProps>(function Rows(
                 aria-current={isChosen || undefined}
                 data-slot="locator-map-row-button"
                 onClick={() => choose(place.value, true)}
-                className="block w-full cursor-pointer rounded-sm border-0 bg-transparent p-0 text-start text-sm/6 outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                className="block w-full cursor-pointer border-0 bg-transparent p-0 text-start text-sm/6 outline-hidden"
               >
                 <span data-slot="locator-map-row-title" className="block font-medium wrap-anywhere">
                   {place.title}

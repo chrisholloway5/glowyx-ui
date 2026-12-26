@@ -172,6 +172,10 @@ export default {
   ],
   accessibility:
     "The map is a figure with the name you give it, and the land is hidden from screen readers. Each pin is a button with the name of its place and what it is, at least 24 px large. The list holds the same places with the same notes, so nobody needs the map. The chosen place is marked as the current one in both. The map isn't mirrored on a page that is written from right to left.",
+  size: {
+    limit: 5100,
+    why: "It is a map, its pins in four looks and its list, which know of each other, and the look of each.",
+  },
   motion:
     "A pin grows a little under the pointer. An interactive map glides to a place that is out of view. Neither moves with reduced motion.",
 } as const satisfies Item;
