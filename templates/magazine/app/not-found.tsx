@@ -1,11 +1,15 @@
-import { Heading, Link } from "glowyx-ui";
+import type { Metadata } from "next";
+import { Frame } from "@/components/frame";
+import { NotFound } from "@/components/not-found";
+import { text } from "@/components/not-found-page/not-found-page-data";
 import { pages } from "@/content/site";
 
-export default function NotFound() {
+export const metadata: Metadata = { title: text.title };
+
+export default function WrongAddress() {
   return (
-    <div className="grid justify-items-center gap-4 px-4 py-24">
-      <Heading level={1}>This page isn't here</Heading>
-      <Link href={pages.home.href}>Go to the first page</Link>
-    </div>
+    <Frame path={pages.home.href}>
+      <NotFound spacing="sm" className="afloat" />
+    </Frame>
   );
 }

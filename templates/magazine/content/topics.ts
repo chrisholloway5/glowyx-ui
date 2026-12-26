@@ -12,7 +12,11 @@ export interface Subject extends Topic {
   near: readonly string[];
 }
 
-const subject = (id: string, name: string, more: Omit<Subject, "id" | "name" | "href">): Subject => ({
+const subject = (
+  id: string,
+  name: string,
+  more: Omit<Subject, "id" | "name" | "href">,
+): Subject => ({
   id,
   name,
   href: addressOf(`/topics/${id}`),

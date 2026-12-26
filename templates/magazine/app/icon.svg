@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>Magazine</title>
-  <rect width="32" height="32" rx="8" fill="#1f2937" />
-  <circle cx="16" cy="16" r="6" fill="#fff" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Varrowby</title><clipPath id="a"><path d="M0 0h64v36H0z"/></clipPath><clipPath id="b"><path d="M0 36h64v28H0z"/></clipPath><path d="M0 0h64v36H0z" fill="#f5c62f"/><path d="M0 36h64v28H0z" fill="#0c4a5b"/><path id="v" d="M8 10h17l8 29 8-29h15L40 55H25z" fill="#0d2a33" clip-path="url(#a)"/><g clip-path="url(#b)"><path d="M11 10h17l8 29 8-29h15L43 55H28z" fill="#a9cbcd"/></g><path d="M0 35h64v2.5H0z" fill="#eef4f1"/></svg>

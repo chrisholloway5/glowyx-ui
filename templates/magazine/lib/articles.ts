@@ -3,7 +3,16 @@ import { addressOf, now, paper } from "@/content/paper";
 import { topicOf } from "@/content/topics";
 import { writerOf } from "@/content/writers";
 import { hasPicture, kept, markdownIn } from "./files";
-import { type Block, eachInline, type Extras, MarkdownError, readMarkdown, textOf, typeset, wordsOf } from "./markdown";
+import {
+  type Block,
+  type Extras,
+  eachInline,
+  MarkdownError,
+  readMarkdown,
+  textOf,
+  typeset,
+  wordsOf,
+} from "./markdown";
 
 /*
  * The articles as their folder has them: content/articles/<name>.md. The name of a file is its address, so it
@@ -53,12 +62,15 @@ function readPiece(name: string, file: string, source: string): Piece {
   }
   for (const key of ["published", "updated"]) {
     const date = head[key];
-    if (date && !isDate(date)) stop(key, `${key} is a day or a moment: 2026-06-08 or 2026-06-08T07:30`);
+    if (date && !isDate(date))
+      stop(key, `${key} is a day or a moment: 2026-06-08 or 2026-06-08T07:30`);
   }
-  if (place && !PLACES.includes(place)) stop("place", `a place is ${PLACES.join(", ")}, and not ${place}`);
+  if (place && !PLACES.includes(place))
+    stop("place", `a place is ${PLACES.join(", ")}, and not ${place}`);
   if (picture && !hasPicture(picture)) stop("picture", `public/pictures/${picture} isn't there`);
   if (picture && !alt) stop("picture", "say with alt: what the picture shows");
-  if (Boolean(series) !== Boolean(part)) stop("series", "a series has its name and this part's number");
+  if (Boolean(series) !== Boolean(part))
+    stop("series", "a series has its name and this part's number");
 
   const words = countText(textOf(blocks), "words", paper.locale);
   return {
@@ -128,7 +140,8 @@ export const articles = kept((): Piece[] => {
   const isOut = ({ published }: Piece) => dayOf(published) <= dayOf(now);
   const out = sortArticles([...all.values()].filter(isOut), "newest", { timeZone: paper.timeZone });
   for (const piece of out) {
-    if (piece.series) piece.series.parts = out.filter((each) => each.series?.id === piece.series?.id).length;
+    if (piece.series)
+      piece.series.parts = out.filter((each) => each.series?.id === piece.series?.id).length;
   }
   return out;
 });
@@ -159,7 +172,18 @@ export const headingsOf = ({ blocks }: Pick<Piece, "blocks">) =>
   );
 
 /** An article as a list needs it, without its text: what goes to the browser is no heavier than it has to be. */
-export const inShort = ({ id, href, title, summary, topics, authors, published, updated, words, series }: Piece): Article => ({
+export const inShort = ({
+  id,
+  href,
+  title,
+  summary,
+  topics,
+  authors,
+  published,
+  updated,
+  words,
+  series,
+}: Piece): Article => ({
   id,
   href,
   title,

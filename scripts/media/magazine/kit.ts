@@ -200,5 +200,5 @@ export function picture(name: string, drawn: Drawn, square?: number): string {
     }),
     front?.(inks),
   ];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${left} 0 ${width} ${height}">${inside.filter(Boolean).join("")}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" role="presentation" width="${width}" height="${height}" viewBox="${left} 0 ${width} ${height}">${inside.filter(Boolean).join("")}</svg>\n`;
 }

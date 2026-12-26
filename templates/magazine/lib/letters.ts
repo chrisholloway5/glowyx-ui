@@ -1,6 +1,6 @@
 import { articleDay } from "glowyx-ui";
 import { addressOf, now, paper } from "@/content/paper";
-import { writerOf, type Writer } from "@/content/writers";
+import { type Writer, writerOf } from "@/content/writers";
 import { articles, follow } from "./articles";
 import { hasPicture, kept, markdownIn } from "./files";
 import { type Block, MarkdownError, readMarkdown, textOf, typeset } from "./markdown";
@@ -29,7 +29,11 @@ export const letters = kept((): SentLetter[] => {
       const { head, blocks } = readMarkdown(source, file);
       const number = Number(name);
       if (!Number.isInteger(number) || number < 1) {
-        throw new MarkdownError(file, 1, "a letter's file has its number for a name, such as 42.md");
+        throw new MarkdownError(
+          file,
+          1,
+          "a letter's file has its number for a name, such as 42.md",
+        );
       }
       const { subject, sent, from, picture, alt } = head;
       if (!subject || !sent || !from) {

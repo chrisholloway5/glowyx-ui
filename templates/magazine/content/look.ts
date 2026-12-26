@@ -7,4 +7,11 @@ import type { ThemeSettings } from "glowyx-ui";
  * The main colour, `brand`, stands in two more places, which don't follow it: `colour` in content/site.ts,
  * for the pictures of shared links and the bar around the page on a phone, and the tab's icon, app/icon.svg.
  */
-export const look = { brand: "blue" } satisfies ThemeSettings;
+export const look = {
+  brand: "cyan",
+  gray: "slate",
+  corners: "square",
+  depth: "flat",
+  density: "normal",
+  motion: "calm",
+} satisfies ThemeSettings;

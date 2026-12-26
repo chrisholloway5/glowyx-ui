@@ -1,7 +1,8 @@
 import { articles } from "@/lib/articles";
 import { letters } from "@/lib/letters";
+import { subjectPages } from "@/lib/subjects";
 import { addressOf, paper } from "./paper";
-import { topics } from "./topics";
+import { topic as topicWords } from "./words";
 import { writers } from "./writers";
 
 export { isSample } from "./paper";
@@ -64,7 +65,11 @@ export const pages = {
 /** For the sitemap and the pictures of shared links: with the pages that are made from a file or a list. */
 export const allPages = (): Page[] => [
   ...Object.values(pages),
-  ...topics.map(({ name, description, href }) => ({ title: name, description, href })),
+  ...subjectPages().map(({ topic: { name, description }, page, href }) =>
+    page === 1
+      ? { title: name, description, href }
+      : { title: topicWords.page(name, page), description: topicWords.older(name, page), href },
+  ),
   ...writers.map(({ name, role, href }) => ({
     title: name,
     description: `${role} at ${paper.name}: who that is, and everything that ${name} has written here.`,

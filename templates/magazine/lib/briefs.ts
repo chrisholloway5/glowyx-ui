@@ -26,7 +26,11 @@ export const briefs = kept((): Brief[] => {
     .map((from, i): Brief => {
       const published = lines[from + 1]?.trim() ?? "";
       if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(?:Z|[+-]\d\d:\d\d)?$/.test(published)) {
-        throw new MarkdownError(FILE, from + 2, "below its title a brief has its moment: 2026-06-09T13:05");
+        throw new MarkdownError(
+          FILE,
+          from + 2,
+          "below its title a brief has its moment: 2026-06-09T13:05",
+        );
       }
       const [heading, ...blocks] = readText(
         [lines[from] ?? "", "", ...lines.slice(from + 2, starts[i + 1])],

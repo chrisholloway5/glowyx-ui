@@ -2,3 +2,181 @@
 @import "glowyx-ui/theme-only.css";
 @import "./glowyx-ui.css";
 @import "./look.css";
+/* The slanted letters, which a magazine needs for the names of books. */
+@import "@fontsource-variable/alegreya/wght-italic.css";
+@import "@fontsource/alegreya-sans/400-italic.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Every page stands in the harbour: sky above, water below, and a line between them. The first two colours are
+ * those of the pictures too, in scripts of your own or in any drawing program: whoever changes them here has
+ * pictures that don't sink into the page any more.
+ */
+:root {
+  --sky: #f5c62f;
+  --on-sky: #0d2a33;
+  --water: #0c4a5b;
+  --deep: #093c4b;
+  --line: #a9cbcd;
+
+  --glowyx-light-background: oklch(0.985 0.005 200);
+  --glowyx-light-foreground: oklch(0.24 0.035 220);
+  --glowyx-light-muted: oklch(0.95 0.012 205);
+  --glowyx-light-muted-foreground: oklch(0.45 0.035 220);
+  --glowyx-light-border: oklch(0.87 0.018 210);
+  --glowyx-dark-background: oklch(0.2 0.027 222);
+  --glowyx-dark-card: oklch(0.235 0.03 222);
+  --glowyx-dark-popover: oklch(0.25 0.03 222);
+  --glowyx-dark-muted: oklch(0.275 0.032 222);
+  --glowyx-dark-border: oklch(0.38 0.035 220);
+  --glowyx-heading-weight: 800;
+}
+.dark {
+  --sky: #123743;
+  --on-sky: #f5c62f;
+}
+
+/* A part of a page that is in the sky, and one that is in the water. Buttons and lines there take its colours. */
+.in-sky {
+  --background: var(--sky);
+  --foreground: #0d2a33;
+  --muted-foreground: #37484a;
+  --primary: #0d2a33;
+  --primary-foreground: #ffffff;
+  --border: rgb(13 42 51 / 0.28);
+  --ring: #0d2a33;
+  --accent: rgb(13 42 51 / 0.1);
+  --muted: rgb(13 42 51 / 0.1);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.dark .in-sky {
+  --foreground: #eef4f1;
+  --muted-foreground: #b5cdd0;
+  --primary: #f5c62f;
+  --primary-foreground: #0d2a33;
+  --border: rgb(238 244 241 / 0.24);
+  --ring: #f5c62f;
+  --accent: rgb(238 244 241 / 0.12);
+  --muted: rgb(238 244 241 / 0.12);
+}
+.in-water {
+  --background: var(--water);
+  --foreground: #f1f6f4;
+  --muted-foreground: #bcd3d6;
+  --card: #0a4252;
+  --card-foreground: #f1f6f4;
+  --primary: #f5c62f;
+  --primary-foreground: #0d2a33;
+  --glowyx-base-primary: #f5c62f;
+  --glowyx-base-primary-foreground: #0d2a33;
+  --border: rgb(241 246 244 / 0.26);
+  --input: rgb(241 246 244 / 0.6);
+  --ring: #f5c62f;
+  --muted: rgb(241 246 244 / 0.1);
+  --accent: rgb(241 246 244 / 0.12);
+  --destructive: #ffb4a2;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.in-water.is-deep {
+  --water: var(--deep);
+  --background: var(--deep);
+}
+
+/*
+ * How high the bar at the top is, for links to a place in a page. It stands here, and not only in the script that
+ * measures it, so that such a link stops below it from the start.
+ */
+html {
+  --glowyx-inset-top: 3.5rem;
+  /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, where the script adds its own measure to this one */
+  scroll-padding-top: calc(var(--glowyx-inset-top) + 0.75rem) !important;
+}
+@media (width < 64rem) {
+  html:has([data-slot="table-of-contents"]) {
+    --glowyx-inset-top: 6.25rem;
+  }
+}
+
+/* A word that is wider than a phone breaks, and doesn't push the page wider. */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * The name on the front page. It stands there twice, once for each side of the line, and the lower half is a
+ * step aside, as water shows what stands in it.
+ */
+.name {
+  --cut: calc((1 - var(--level)) * 100%);
+  position: relative;
+  display: block;
+  /* As large as the page is wide: its letters are 4.05 times as wide as they are high. */
+  font-size: calc(100cqi / var(--wide));
+  font-family: var(--font-heading);
+  font-weight: 900;
+  line-height: 0.74;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.name > span {
+  display: block;
+}
+.name-above {
+  color: var(--on-sky);
+  clip-path: inset(-40% -5% calc(100% - var(--cut)) -5%);
+}
+.name-below {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in oklab, var(--water), white 62%);
+  translate: 0.03em 0;
+  clip-path: inset(var(--cut) -5% -40% -5%);
+}
+.front {
+  isolation: isolate;
+  overflow: clip;
+}
+.name::before {
+  position: absolute;
+  top: var(--cut);
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  height: 100rem;
+  background: var(--water);
+  border-top: 2px solid var(--line);
+  content: "";
+  translate: -50% 0;
+}
+
+/*
+ * The title of every other page is cut by the same line, by its lowest row. What lies behind it is drawn by its
+ * own border, as wide as the window: sky up to the bar, and below the line a strip of water.
+ */
+.afloat h1 {
+  --cut: 0.36em;
+  --below: 0.85rem;
+  color: transparent;
+  background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--water), white 80%) var(--cut),
+      var(--on-sky) var(--cut)
+    )
+    text;
+  border: 0 solid;
+  border-image:
+    linear-gradient(
+      to top,
+      var(--water) calc(var(--cut) + var(--below) - 2px),
+      var(--line) calc(var(--cut) + var(--below) - 2px) calc(var(--cut) + var(--below)),
+      var(--sky) calc(var(--cut) + var(--below))
+    )
+    fill 0 / 0 / 20rem 100vw var(--below);
+}

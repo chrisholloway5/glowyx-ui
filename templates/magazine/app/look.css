@@ -1,18 +1,35 @@
 /* Every value of the settings in content/look.ts. */
 @import "glowyx-ui/themes/preset-brand.css";
+@import "glowyx-ui/themes/preset-gray.css";
+@import "glowyx-ui/themes/preset-radius.css";
+@import "glowyx-ui/themes/preset-shadow.css";
+@import "glowyx-ui/themes/preset-density.css";
+@import "glowyx-ui/themes/preset-motion.css";
 
-/* The fonts, Clear Pairing. Others: https://glowyx-ui.com/docs/fonts/ */
+/* The fonts, Literary Pairing. Others: https://glowyx-ui.com/docs/fonts/ */
 @import "./font-fallbacks.css";
-@import "@fontsource-variable/atkinson-hyperlegible-next";
-@import "@fontsource-variable/atkinson-hyperlegible-mono";
+@import "@fontsource-variable/alegreya";
+@import "@fontsource/alegreya-sans/400.css";
+@import "@fontsource/alegreya-sans/500.css";
+@import "@fontsource/alegreya-sans/700.css";
+@import "@fontsource/fira-mono/400.css";
+@import "@fontsource/fira-mono/500.css";
+@import "@fontsource/fira-mono/700.css";
 
 :root {
-  --font-sans:
-    "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next Fallback", ui-sans-serif,
-    system-ui, sans-serif;
+  --font-heading: "Alegreya Variable", "Alegreya Fallback", ui-serif, Georgia, serif;
+  --font-sans: "Alegreya Sans", "Alegreya Sans Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono:
-    "Atkinson Hyperlegible Mono Variable", "Atkinson Hyperlegible Mono Fallback", ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
+    "Fira Mono", "Fira Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 
 body {

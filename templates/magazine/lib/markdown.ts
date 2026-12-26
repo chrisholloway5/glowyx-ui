@@ -15,7 +15,7 @@ import { paper } from "@/content/paper";
  *   ![What](a.svg "…")    a picture from public/pictures/, with its caption
  *   words[^oak]           a note at the foot, and [^oak]: in a line of its own what it says
  *   words[^side-oak]      the same, but it stands in the margin beside the words
- *   [words](file.md#y)    a link to another article, by its file; <https://…> is one that shows its address
+ *   [words](file.md#y)    a link to another article, by its file; <https://…> and <mailto:…> show their address
  *   **strong**, *slanted* and `code`, the first two also with _
  *
  * Straight quotes, -- and ... become what a typesetter would have taken, in the signs of content/paper.ts.
@@ -78,7 +78,7 @@ const INLINE = new RegExp(
     /\*(?=[^\s*])([\s\S]*?[^\s*])\*(?!\*)/, // 5: emphasis
     /\[\^([\w-]+)\]/, // 6: a note
     /\[((?:\\.|`[^`]*`|[^\]\\`])+)\]\(([^()\s]+)\)/, // 7, 8: a link
-    /<(https?:\/\/[^\s<>]+)>/, // 9: an address that is its own words
+    /<((?:https?:\/\/|mailto:)[^\s<>]+)>/, // 9: an address that is its own words
     // The same with _, but not inside a name such as two_words_here.
     /(?<![\p{L}\p{N}_])__(?=[^\s_])([\s\S]*?[^\s_])__(?![\p{L}\p{N}_])/u, // 10: strong
     /(?<![\p{L}\p{N}_])_(?=[^\s_])([\s\S]*?[^\s_])_(?![\p{L}\p{N}_])/u, // 11: emphasis
@@ -90,7 +90,7 @@ const INLINE = new RegExp(
 
 const [open, close, openInner, closeInner] = paper.quotes;
 /** What stays as it is, and between that the signs to set. */
-const SIGNS = /\\.|(`+)[\s\S]*?\1|\]\([^)]*\)|<https?:[^>]*>|"|'|\.{3}|(?<=\s)--(?=\s)/g;
+const SIGNS = /\\.|(`+)[\s\S]*?\1|\]\([^)]*\)|<(?:https?|mailto):[^>]*>|"|'|\.{3}|(?<=\s)--(?=\s)/g;
 
 /** Sets the signs of a typesetter for those of a keyboard. */
 export function typeset(text: string): string {
@@ -129,7 +129,8 @@ function readSet(text: string): Inline[] {
     else if (note) found.push({ kind: "note", id: note });
     else if (words && href) found.push({ kind: "link", href, inside: readSet(words) });
     else if (address) {
-      found.push({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
+      const words = address.replace(/^mailto:/, "");
+      found.push({ kind: "link", href: address, inside: [{ kind: "text", text: words }] });
     }
   }
   add(text.slice(from));
@@ -386,15 +387,27 @@ export function readText(lines: readonly string[], file: string, line: number) {
     if (inline.kind === "note") used.add(inline.id);
   });
   const placeOf = (sign: string) =>
-    line + Math.max(0, lines.findIndex((each) => each.includes(sign)));
+    line +
+    Math.max(
+      0,
+      lines.findIndex((each) => each.includes(sign)),
+    );
   for (const id of used) {
     if (!extras.notes.has(id)) {
-      throw new MarkdownError(file, placeOf(`[^${id}]`), `no line says [^${id}]: and the words of this note`);
+      throw new MarkdownError(
+        file,
+        placeOf(`[^${id}]`),
+        `no line says [^${id}]: and the words of this note`,
+      );
     }
   }
   for (const id of extras.notes.keys()) {
     if (!used.has(id)) {
-      throw new MarkdownError(file, placeOf(`[^${id}]:`), `nothing in the text leads to the note ${id}`);
+      throw new MarkdownError(
+        file,
+        placeOf(`[^${id}]:`),
+        `nothing in the text leads to the note ${id}`,
+      );
     }
   }
   return { blocks, ...extras };
@@ -402,7 +415,10 @@ export function readText(lines: readonly string[], file: string, line: number) {
 
 /** Reads a whole file, with its head. */
 export function readMarkdown(content: string, file: string): MarkdownFile {
-  const lines = content.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n").split("\n");
+  const lines = content
+    .replace(/^\ufeff/, "")
+    .replace(/\r\n?/g, "\n")
+    .split("\n");
   const end = lines.indexOf("---", 1);
   if (lines[0] !== "---" || end < 0) {
     throw new MarkdownError(file, 1, "it begins with a line of ---, its title, and --- again");
