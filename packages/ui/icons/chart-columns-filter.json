@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-filter",
+  "title": "Column chart with funnel",
+  "category": "charts",
+  "tags": [
+    "filter chart",
+    "sort chart",
+    "narrow chart",
+    "chart criteria",
+    "filter report",
+    "sort report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-filter" }]
+}

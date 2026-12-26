@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-minus",
+  "title": "Column chart with minus",
+  "category": "charts",
+  "tags": [
+    "remove chart",
+    "take away chart",
+    "fewer chart",
+    "less chart",
+    "remove report",
+    "take away report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-minus" }]
+}

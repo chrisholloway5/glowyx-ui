@@ -1,0 +1,14 @@
+{
+  "id": "chart-columns-search",
+  "title": "Column chart search",
+  "category": "charts",
+  "tags": [
+    "find chart",
+    "look for chart",
+    "browse chart",
+    "chart lookup",
+    "find report",
+    "look for report"
+  ],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "chart-columns-plus",
+  "title": "Column chart with plus",
+  "category": "charts",
+  "tags": ["add chart", "new chart", "create chart", "extra chart", "add report", "new report"],
+  "shapes": [{ "part": "chart-columns" }, { "part": "badge-plus" }]
+}
