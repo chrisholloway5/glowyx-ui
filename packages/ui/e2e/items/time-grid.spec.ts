@@ -177,6 +177,30 @@ test("dragging marks a time in one column, also over an item", { tag: "@engines"
   await expect(said).toContainText("2020-12-22 660-780");
 });
 
+test("Escape ends a drag while the button is still down", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  const said = page.locator("output");
+  const mark = page.locator("[data-slot=time-grid-mark]");
+  const at = await box(slot(page, "Monday 21 December, 10:30"));
+  await page.mouse.move(at.x + 40, at.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(at.x + 40, at.y + 60, { steps: 4 });
+  await expect(mark).toHaveText("10:30 – 12:00");
+  await page.keyboard.press("Escape");
+  await expect(mark).toHaveCount(0);
+  await page.mouse.move(at.x + 40, at.y + 100, { steps: 4 });
+  await expect(mark).toHaveCount(0);
+  await page.mouse.up();
+  await expect(said).toContainText("nothing");
+  // The next one is a drag again.
+  await drag(
+    page,
+    slot(page, "Monday 21 December, 10:30"),
+    slot(page, "Monday 21 December, 11:30"),
+  );
+  await expect(said).toContainText("2020-12-21 630-720");
+});
+
 test("the free edge of a slot with an item can be pressed", async ({ page }) => {
   await open(page);
   const ten = await box(slot(page, "Tuesday 22 December, 10:30"));

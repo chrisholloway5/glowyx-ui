@@ -37,6 +37,8 @@ export interface SamplePerson {
   nativeName?: string | undefined;
   /** The language of `nativeName`, so that it is pronounced and drawn properly. */
   nativeLang?: string | undefined;
+  /** The language of `name`, for somebody whose name isn't in Latin letters. None of these people. */
+  lang?: string | undefined;
 }
 
 const places = {
@@ -226,7 +228,7 @@ export const PersonLine = forwardRef<HTMLSpanElement, PersonLineProps>(function 
                   person ? "font-medium" : "text-muted-foreground",
                 )}
               >
-                <Truncate>{name}</Truncate>
+                <Truncate lang={person?.lang}>{name}</Truncate>
                 {withNativeName && person?.nativeName && (
                   <bdi
                     data-slot="person-line-native-name"
@@ -242,7 +244,7 @@ export const PersonLine = forwardRef<HTMLSpanElement, PersonLineProps>(function 
               )}
             </span>
           ) : (
-            <span data-slot="person-line-name" className="sr-only">
+            <span data-slot="person-line-name" lang={person?.lang} className="sr-only">
               {name}
             </span>
           )}

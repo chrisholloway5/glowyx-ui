@@ -307,7 +307,7 @@ export const SectionActions = forwardRef<HTMLElement, SectionActionsProps>(funct
       stretch && "@max-md/section:*:w-full",
       // On a phone a long label, or large text, takes two lines: a button that can't break would lose the end of it.
       "@max-md/section:[&>.glowyx:not([data-slot=icon-button])]:h-auto @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:min-h-(--glowyx-control-lg,--spacing(11)) @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:max-w-full",
-      "@max-md/section:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:py-2",
+      "@max-md/section:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:py-2 @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:text-center",
       "@3xl/section:group-data-[layout=split]/section-header:col-start-2 @3xl/section:group-data-[layout=split]/section-header:row-start-3",
       // Without a text they stand at the end of the title's last line.
       "@3xl/section:group-data-[layout=split]/section-header:mt-0 @3xl/section:group-data-[layout=split]/section-header:not-[[data-slot=section-description]+*]:justify-end",

@@ -214,7 +214,7 @@ export const HeroActions = forwardRef<HTMLElement, HeroActionsProps>(
         "@container flex w-full min-w-0 flex-wrap items-center gap-3 not-first:mt-8 @max-[25rem]:*:w-full group-data-[align=center]/hero:justify-center",
         // A long label, or large text, takes two lines there: a button that can't break would lose the end of it.
         "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:h-auto @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:min-h-(--glowyx-control-lg,--spacing(11)) @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:max-w-full",
-        "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:py-2",
+        "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:py-2 @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:text-center",
       ].join(" "),
       props,
       ref,
