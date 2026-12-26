@@ -99,10 +99,8 @@ export default {
       },
     },
   },
-  // playOn has no axis: at rest the three look the same, so they are in the examples.
-  variants: {
-    axes: { width: [0.15, 0.3, 0.6], angle: [0, 20, 40] },
-  },
+  // playOn and angle have no axis: at rest they all look the same.
+  variants: { axes: { width: [0.15, 0.3, 0.6] } },
   accessibility:
     "Decorative: hidden from assistive tech, without a Tab stop, and presses pass through it. Focus from the keyboard sets it off like a pointer, and never replaces the focus ring. While the band is over small words they have less contrast for a moment, so keep the intensity low there. In forced colours and on paper it is gone.",
   motion:

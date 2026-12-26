@@ -6,12 +6,12 @@ import type { CombinationOf } from "../content/item.ts";
 import type shineSweep from "../content/items/shine-sweep.ts";
 
 /** Each passes every two seconds until its button is pressed. */
-export default function ShineSweepVariant({ width, angle }: CombinationOf<typeof shineSweep>) {
+export default function ShineSweepVariant({ width }: CombinationOf<typeof shineSweep>) {
   const [paused, setPaused] = useState(false);
   return (
     <Button size="lg" className="relative" onClick={() => setPaused(!paused)}>
       {paused ? "Go on" : "Pause the light"}
-      <ShineSweep playOn="interval" interval={2} width={width} angle={angle} paused={paused} />
+      <ShineSweep playOn="interval" interval={2} width={width} paused={paused} />
     </Button>
   );
 }
