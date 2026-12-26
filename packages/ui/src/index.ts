@@ -4274,10 +4274,25 @@ export {
   Progress,
   ProgressLabel,
   type ProgressLabelProps,
+  type ProgressOwnProps,
   type ProgressProps,
   ProgressValue,
   type ProgressValueProps,
 } from "./components/ui/progress.js";
+export {
+  ProgressLegend,
+  type ProgressLegendProps,
+  ProgressMarker,
+  type ProgressMarkerOwnProps,
+  type ProgressMarkerProps,
+  ProgressSection,
+  type ProgressSectionOwnProps,
+  type ProgressSectionProps,
+  ProgressSections,
+  type ProgressSectionsOwnProps,
+  type ProgressSectionsProps,
+  type ProgressSectionTone,
+} from "./components/ui/progress-sections.js";
 export {
   type PromptCommand,
   PromptCommands,
@@ -5962,6 +5977,11 @@ export {
   type VoucherValueOwnProps,
   type VoucherValueProps,
 } from "./components/ui/voucher.js";
+export {
+  Watermark,
+  type WatermarkOwnProps,
+  type WatermarkProps,
+} from "./components/ui/watermark.js";
 export {
   LiveWaveform,
   type LiveWaveformOwnProps,

@@ -778,6 +778,7 @@ import productCardItem from "../content/items/product-card.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
+import progressSectionsItem from "../content/items/progress-sections.ts";
 import promptCommandsItem from "../content/items/prompt-commands.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import promptQueueItem from "../content/items/prompt-queue.ts";
@@ -1217,6 +1218,7 @@ import waffleCellsItem from "../content/items/waffle-cells.ts";
 import waffleChartItem from "../content/items/waffle-chart.ts";
 import waterfallChartItem from "../content/items/waterfall-chart.ts";
 import waterfallStepsItem from "../content/items/waterfall-steps.ts";
+import watermarkItem from "../content/items/watermark.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
@@ -1523,6 +1525,7 @@ export const items = listOf(
   presenceItem,
   processStepsItem,
   progressItem,
+  progressSectionsItem,
   pulseLoaderItem,
   quickExitItem,
   resultItem,
@@ -1538,6 +1541,7 @@ export const items = listOf(
   toastItem,
   toastExtrasItem,
   undoToastItem,
+  watermarkItem,
   adjacencyMatrixItem,
   arcDiagramItem,
   areaChartItem,

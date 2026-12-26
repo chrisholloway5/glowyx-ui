@@ -12,7 +12,10 @@ const minutes = [
 
 export default function WatermarkScrolling() {
   return (
-    <ScrollArea aria-label="Minutes" className="h-56 w-full max-w-md rounded-lg border border-border bg-card">
+    <ScrollArea
+      aria-label="Minutes"
+      className="h-56 w-full max-w-md rounded-lg border border-border bg-card"
+    >
       <Watermark text="Not approved" className="flex flex-col gap-4 p-6 text-sm leading-relaxed">
         {minutes.map((line) => (
           <p key={line}>{line}</p>

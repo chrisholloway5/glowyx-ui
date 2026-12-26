@@ -168,6 +168,7 @@ export const ProgressSections = forwardRef<HTMLElement, ProgressSectionsProps>(
       for (const section of track.current?.children ?? []) {
         next += Number((section as HTMLElement).dataset.value) || 0;
       }
+      // eslint-disable-next-line -- what is drawn has to be there before it can be summed up
       setSum(next);
     });
     // Tenths don't add up exactly.

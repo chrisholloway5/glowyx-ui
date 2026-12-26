@@ -80,14 +80,14 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 537
+## 0.3.0: from 416 components to 539
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 537 | 121 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 25,896 | 5,712 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 539 | 123 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 25,975 | 5,791 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/), [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) |
 | [Templates](https://glowyx-ui.com/docs/blocks/) | 15 | 14 | Sections and whole pages to copy |
@@ -97,7 +97,7 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 | [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 644 | 8 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The 537 by group:
+The 539 by group:
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -108,7 +108,7 @@ The 537 by group:
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 34 | 6 | [Navigation Menu](https://glowyx-ui.com/docs/components/navigation-menu/), [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/), [Command Palette](https://glowyx-ui.com/docs/components/command-palette/), [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/), [Synced Tabs](https://glowyx-ui.com/docs/components/tabs-sync/), [Route Announcer](https://glowyx-ui.com/docs/components/route-announcer/) |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 19 | 2 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/), [Section Parts](https://glowyx-ui.com/docs/components/section-parts/) |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 22 | 3 | [Help Panel](https://glowyx-ui.com/docs/components/help-panel/), [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/), [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) |
-| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 40 | 11 | [Password Strength](https://glowyx-ui.com/docs/components/password-strength/), [Task Tray](https://glowyx-ui.com/docs/components/task-tray/), [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/), [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/), [Status Button](https://glowyx-ui.com/docs/components/status-button/), [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) |
+| [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 42 | 13 | [Watermark](https://glowyx-ui.com/docs/components/watermark/), [Password Strength](https://glowyx-ui.com/docs/components/password-strength/), [Task Tray](https://glowyx-ui.com/docs/components/task-tray/), [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/), [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/), [Status Button](https://glowyx-ui.com/docs/components/status-button/) |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | [Share Bar](https://glowyx-ui.com/docs/components/share-bar/), [Slope Chart](https://glowyx-ui.com/docs/components/slope-chart/), [Chart Export](https://glowyx-ui.com/docs/components/chart-export/), [Drill-Down Bar Chart](https://glowyx-ui.com/docs/components/drill-bar-chart/), [Radar Chart](https://glowyx-ui.com/docs/components/radar-chart/), [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/) |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 11 | 2 | [Text Ring](https://glowyx-ui.com/docs/components/text-ring/), [Media Text](https://glowyx-ui.com/docs/components/media-text/) |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 7 | 1 | [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/) |
