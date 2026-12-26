@@ -35,12 +35,5 @@ const columns: DataColumn<Row>[] = [
 export default function DataTableCellsHeatTableExample() {
   const table = useDataTable({ rows: visits, columns, getRowId: ({ hour }) => hour });
 
-  return (
-    <DataTable
-      table={table}
-      caption="Visitors by hour and day"
-      lines="none"
-      size="sm"
-    />
-  );
+  return <DataTable table={table} caption="Visitors by hour and day" lines="none" size="sm" />;
 }

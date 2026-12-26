@@ -63,9 +63,7 @@ const columns: DataColumn<Reading>[] = [
     id: "rain",
     header: "Rain",
     align: "end",
-    cell: ({ rain }) => (
-      <NumberCell value={rain} format={{ style: "unit", unit: "millimeter" }} />
-    ),
+    cell: ({ rain }) => <NumberCell value={rain} format={{ style: "unit", unit: "millimeter" }} />,
   },
   {
     id: "change",

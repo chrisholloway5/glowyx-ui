@@ -103,7 +103,11 @@ const date: PropDocs<DateCellOwnProps> = {
   ...shared,
 };
 const person: PropDocs<PersonCellOwnProps> = {
-  name: { type: "string | null", required: true, description: "Its initials stand in for a picture." },
+  name: {
+    type: "string | null",
+    required: true,
+    description: "Its initials stand in for a picture.",
+  },
   shape: {
     type: '"circle" | "square"',
     default: '"circle"',
@@ -268,7 +272,7 @@ export default {
     {
       id: "elsewhere",
       title: "Outside a data table",
-      text: "They work in any `TableCell`, in a list and in a card. A number stands where its cell puts it: give the column `align: \"end\"`, or the cell `numeric`.",
+      text: 'They work in any `TableCell`, in a list and in a card. A number stands where its cell puts it: give the column `align: "end"`, or the cell `numeric`.',
     },
     {
       id: "days",
@@ -324,6 +328,10 @@ export default {
         why: "These have no quieter look: a state is meant to be seen, and the others are quiet already.",
       },
     ],
+  },
+  size: {
+    limit: 3400,
+    why: "Fourteen small components that share how a missing value looks. An app that takes a few of them loads only those.",
   },
   keyboard: [
     { keys: "Enter", action: "On a text that is cut or on +3, shows the rest. Escape closes it." },
