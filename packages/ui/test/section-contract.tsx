@@ -87,8 +87,12 @@ const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
 /** Names and hints that only a screen reader gets, or the pointer. */
 const hidden = (root: Element) =>
   ["aria-label", "aria-description", "aria-valuetext", "alt", "title", "placeholder"].flatMap(
-    (name) =>
-      Array.from(root.querySelectorAll(`[${name}]`), (el) => oneLine(el.getAttribute(name) ?? "")),
+    (name) => {
+      const all = Array.from(root.querySelectorAll(`[${name}]`));
+      // The name of stars that are hidden, because words beside them say the same, reaches nobody.
+      const read = /^aria/.test(name) ? all.filter((el) => !el.closest("[aria-hidden=true]")) : all;
+      return read.map((el) => oneLine(el.getAttribute(name) ?? ""));
+    },
   );
 
 /** All that the element says, in one line. */
