@@ -1,0 +1,12 @@
+{
+  "id": "suit-spades",
+  "title": "Suit spades",
+  "category": "games",
+  "tags": ["cards", "poker", "bridge", "black"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M10.75 2.75a1.75 1.75 0 0 1 2.5 0c4.5 4 8.5 7 8.5 11.25a4.75 4.75 0 0 1-8 3.5l1.25 4.25h-6l1.25-4.25a4.75 4.75 0 0 1-8-3.5c0-4.25 4-7.25 8.5-11.25z"
+    }
+  ]
+}
