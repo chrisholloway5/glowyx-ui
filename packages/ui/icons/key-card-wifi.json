@@ -1,0 +1,14 @@
+{
+  "id": "key-card-wifi",
+  "title": "Key card with wireless signal",
+  "category": "travel",
+  "tags": [
+    "wireless key card",
+    "connected key card",
+    "smart key card",
+    "key card online",
+    "wireless hotel key",
+    "connected hotel key"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-wifi" }]
+}
