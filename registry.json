@@ -6337,6 +6337,22 @@
       ]
     },
     {
+      "name": "features-grid",
+      "type": "registry:block",
+      "title": "Features in a Grid",
+      "description": "Three to nine short features with an icon each, in a calm grid.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-grid/features-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-grid/features-grid-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-rows",
       "type": "registry:block",
       "title": "Features in Rows",

@@ -77,6 +77,9 @@ afterAll(() => {
 /** "@base-ui/react/menu" and "@base-ui/react@^1.10.0" → "@base-ui/react" */
 const packageOf = (specifier: string) => /^(?:@[^/]+\/)?[^/@]+/.exec(specifier)?.[0] ?? specifier;
 
+// Nobody is told to install these: whoever uses them has them, in the version of their app.
+const inEveryApp = ["react", "react-dom", "next"];
+
 /** What some code imports: our components' items, other npm packages, and files of the project. */
 function importsOf(sources: string[]) {
   const items = new Set<string>();
@@ -90,8 +93,8 @@ function importsOf(sources: string[]) {
       for (const [name] of names.matchAll(/(?<! as )\b[A-Za-z]\w*(?=\s*[,}]| as )/g))
         items.add(itemOf(name));
     else if (from.startsWith("@/")) files.add(from.slice(2));
-    // Whoever imports from "next/navigation" has Next.js.
-    else if (!/^(?:react|react-dom|next)(?:\/|$)|^\./.test(from)) packages.add(packageOf(from));
+    else if (!from.startsWith(".") && !inEveryApp.includes(packageOf(from)))
+      packages.add(packageOf(from));
   }
   return { items: [...items], packages: [...packages], files: [...files] };
 }
@@ -255,6 +258,12 @@ describe("the words of an installation", () => {
     );
     expect(readTab(find("button"), "Package").text).not.toContain("on npm yet");
     vi.unstubAllEnvs();
+  });
+
+  it("leave out what the app is made with, such as Next.js for its router", () => {
+    const { commands, installed } = readTab(find("use-router-links"), "Package");
+    expect(commands.join("\n")).toContain("useRouterLinks");
+    expect(installed).toEqual(["glowyx-ui"]);
   });
 
   it("give the import as it stands after copying", () => {

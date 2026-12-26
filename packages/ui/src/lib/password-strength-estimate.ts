@@ -162,7 +162,7 @@ function piecesOf(chars: readonly string[], text: string, context: readonly stri
     if (word.length > 2) find(word, 0.5, "personal");
   }
 
-  const again = /(.+?)\1+/sy;
+  const again = /([\s\S]+?)\1+/y;
   for (let start = 0; start < text.length; start++) {
     again.lastIndex = start;
     const [all = "", once = ""] = again.exec(text) ?? [];

@@ -170,7 +170,7 @@ export function gradientFill(
   define: Define,
 ): string | null {
   const [, repeats, kind, inside] =
-    /^(?:-webkit-)?(repeating-)?(linear|radial)-gradient\((.*)\)$/s.exec(layer.trim()) ?? [];
+    /^(?:-webkit-)?(repeating-)?(linear|radial)-gradient\(([\s\S]*)\)$/.exec(layer.trim()) ?? [];
   if (!kind || inside === undefined) return null;
   const parts = splitValue(inside);
   const how = /^(to |-?[\d.]+deg|in |circle|ellipse|at |closest|farthest)/.test(parts[0] ?? "")

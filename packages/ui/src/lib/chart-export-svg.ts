@@ -372,7 +372,7 @@ class Drawing {
   private within(own: Rect, style: CSSStyleDeclaration, place: Place, scrolls: boolean) {
     let { clip } = place;
     let shape: Shape | null = null;
-    const [, kind, inside = ""] = /^(inset|polygon)\((.*)\)$/s.exec(style.clipPath ?? "") ?? [];
+    const [, kind, inside = ""] = /^(inset|polygon)\(([\s\S]*)\)$/.exec(style.clipPath ?? "") ?? [];
     if (kind === "inset") {
       const sides = splitValue(inside.split(" round ")[0] ?? "", " ");
       const [top, right = top, bottom = top, left = right] = sides;
