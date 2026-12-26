@@ -79,6 +79,7 @@ export const categories = [
   "landmarks",
   "law",
   "layout",
+  "letters",
   "logistics",
   "mail",
   "manufacturing",
@@ -188,6 +189,8 @@ export interface Shape {
   only?: "lines" | "solid";
   soft?: boolean;
   fine?: boolean;
+  /** The word it writes, if it is one. */
+  word?: string;
   /** Which of the file's shapes it is: the shapes of one part keep no gap among themselves. */
   group: number;
   /** The parts it comes from, the outermost first. */
@@ -549,6 +552,7 @@ function expand(
         ...(only && { only }),
         ...(soft && { soft }),
         ...((fine || source.letters) && { fine: true }),
+        ...(source.letters && { word: source.letters[0].toUpperCase() }),
       }),
     );
   });

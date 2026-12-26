@@ -406,6 +406,8 @@ export interface Checked {
   /** Its badge, and a mark of all that isn't the badge: members of a family have the same one. */
   badge?: string;
   thing?: string;
+  /** What it says in letters. */
+  word?: string;
 }
 
 /** A drawing's badge and what it stands on. */
@@ -419,6 +421,7 @@ function badgeOf({ shapes }: Drawing): Pick<Checked, "badge" | "thing"> {
 /** Works out everything about one drawing. pool.ts calls it by its name. */
 export async function check(id: string, folder = iconsFolder): Promise<Checked> {
   const one = readDrawing(id, folder);
+  const words = one.shapes.flatMap(({ word }) => word ?? []);
   return {
     title: one.title,
     category: one.category,
@@ -426,12 +429,14 @@ export async function check(id: string, folder = iconsFolder): Promise<Checked> 
     complaints: await examine(one),
     ...(one.problems.length === 0 && { ink: (await printOf(art(one, "outline"))).ink }),
     ...badgeOf(one),
+    ...(words.length > 0 && { word: words.join(" ") }),
   };
 }
 
 /**
  * Drawings that can hardly be told apart, by id. Members of a family differ in a small badge on a
- * thing that is the same, so there the badges are compared by themselves.
+ * thing that is the same, so there the badges are compared by themselves. Two different words are
+ * always told apart: it is the job of letters.ts that no two signs look the same.
  */
 export async function doubles(
   all: ReadonlyMap<string, Checked>,
@@ -447,12 +452,13 @@ export async function doubles(
     return print;
   };
   for (const [id, others] of found) {
-    const { badge, thing } = all.get(id) as Checked;
-    if (!badge) continue;
+    const { badge, thing, word } = all.get(id) as Checked;
+    if (!badge && !word) continue;
     const twins: string[] = [];
     for (const other of others) {
       const its = all.get(other) as Checked;
-      const isMember = its.badge && its.badge !== badge && its.thing === thing;
+      if (word && its.word && its.word !== word) continue;
+      const isMember = badge && its.badge && its.badge !== badge && its.thing === thing;
       const isTwin =
         !isMember ||
         difference(await printOfBadge(badge), await printOfBadge(its.badge as string)) <

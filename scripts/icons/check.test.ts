@@ -222,6 +222,22 @@ describe("the whole set", () => {
     expect((await look()).mends).toEqual(["mail-shield: double", "mail-ward: double"]);
   });
 
+  it("compares drawings with a word by their words, not by the frame around them", async () => {
+    const ring = { role: "body", circle: [12, 12, 9.75] };
+    const letter = (id: string, title: string, word: string) =>
+      copy("file-plus", {
+        id,
+        title,
+        shapes: [ring, { role: "cut", letters: [word, 12, 8.25, 7.5] }],
+      });
+    letter("letter-e", "One", "E");
+    letter("letter-f", "Two", "F");
+    expect((await look()).mends).toEqual([]);
+    // The same word in the same frame stays a double.
+    letter("letter-f", "Two", "E");
+    expect((await look()).mends).toEqual(["letter-e: double", "letter-f: double"]);
+  });
+
   it("looks again at what has changed alone, and compares it with all others", async () => {
     expect((await look()).fresh).toHaveLength(4);
     expect((await look()).fresh).toEqual([]);
