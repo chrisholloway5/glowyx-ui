@@ -1,7 +1,7 @@
 "use client";
 
 import { type FeedbackAnswer, FeedbackPrompt } from "glowyx-ui";
-import { labels as ourLabels } from "./article-end-data";
+import type { labels as ourLabels } from "./article-end-data";
 
 /** It runs with the first press, and again with the same `id` when somebody writes or thinks again. */
 async function send(_answer: FeedbackAnswer & { article: string }) {
@@ -10,12 +10,12 @@ async function send(_answer: FeedbackAnswer & { article: string }) {
 
 export interface ArticleEndQuestionProps {
   article: string;
-  labels: Partial<typeof ourLabels> | undefined;
+  /** Handed in and not imported: the file they stand in has pictures, and this one runs in the browser. */
+  labels: typeof ourLabels;
 }
 
 /** The question. Once somebody has answered, this browser doesn't ask again below the same piece. */
-export function ArticleEndQuestion({ article, labels: ownLabels }: ArticleEndQuestionProps) {
-  const labels = { ...ourLabels, ...ownLabels };
+export function ArticleEndQuestion({ article, labels }: ArticleEndQuestionProps) {
   return (
     <FeedbackPrompt
       question={labels.question}
