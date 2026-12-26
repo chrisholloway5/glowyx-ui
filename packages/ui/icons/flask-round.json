@@ -1,0 +1,11 @@
+{
+  "id": "flask-round",
+  "title": "Flask round",
+  "category": "science",
+  "tags": ["lab", "chemistry", "distil", "boil"],
+  "shapes": [
+    { "role": "body", "path": "M9.75 2.25h4.5v6.5a6.75 6.75 0 1 1-4.5 0z" },
+    { "role": "line", "line": [7.5, 2.25, 16.5, 2.25] },
+    { "role": "cut", "line": [5.25, 14.25, 18.75, 14.25] }
+  ]
+}
