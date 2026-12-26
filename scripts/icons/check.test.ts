@@ -53,6 +53,15 @@ describe("inspect", () => {
     expect(await names([small, { part: "badge-plus", move: [-3, -3] }])).toContain("centre");
   });
 
+  it("finds what a badge takes away whole, as it does with every dot it touches", async () => {
+    const needle = (half: number) => ({ role: "dot", rect: [6, 6, half, half, 0.75] });
+    expect(await names([square, needle(9), { part: "badge-plus" }])).toContain("hidden");
+    expect(await names([square, needle(6), { part: "badge-plus" }])).not.toContain("hidden");
+    // A small light or wheel may go.
+    const light = { role: "dot", circle: [15.75, 15.75, 1] };
+    expect(await names([square, light, { part: "badge-plus" }])).not.toContain("hidden");
+  });
+
   it("wants straight lines on whole pixels", async () => {
     const off = { role: "body", rect: [3, 3, 18, 18, 3.75] };
     const [complaint] = await inspect(make([off]));
