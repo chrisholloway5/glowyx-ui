@@ -237,7 +237,8 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
         isTouch ? 12 : 8,
       );
     let spot = find();
-    if (spot && element.offsetWidth > spot.room) {
+    // The room changes when a phone is turned.
+    if (spot && element.style.maxWidth !== `${spot.room}px`) {
       element.style.maxWidth = `${spot.room}px`;
       spot = find();
     }
@@ -245,12 +246,15 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
       // The words are out of view. Without a place the focus would be lost.
       if (!element.contains(element.ownerDocument.activeElement)) {
         element.style.visibility = "hidden";
+        // What can't be seen mustn't make the page wider.
+        origin.current.style.overflow = "clip";
       }
       return;
     }
     const { left, top } = origin.current.getBoundingClientRect();
     element.style.transform = `translate(${spot.x - left}px,${spot.y - top}px)`;
     element.style.visibility = "";
+    origin.current.style.overflow = "";
     element.dataset.side = spot.side;
   });
 
@@ -422,7 +426,7 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
           <div
             ref={origin}
             data-slot="ask-selection-place"
-            // Physical sides: left-0. It is moved from there by what the browser has measured.
+            // Physical sides: left-0. The bar is moved from there by what the browser has measured.
             className="absolute top-0 left-0 z-50 size-0 select-none print:hidden"
           >
             {isShown && (
@@ -437,7 +441,8 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
                   disabled={busy !== null}
                   aria-keyshortcuts={hotkeyAria(KEYS)}
                   className={cn(
-                    "w-max max-w-none animate-[glowyx-ask-selection-in_100ms_ease-out] motion-reduce:animate-none",
+                    // Physical sides: left-0. Else it would end at that point from right to left.
+                    "absolute top-0 left-0 w-max max-w-none animate-[glowyx-ask-selection-in_100ms_ease-out] motion-reduce:animate-none",
                     size === "sm" ? "p-0" : "p-[3px]",
                   )}
                   onFocus={(event: FocusEvent<HTMLElement>) => {

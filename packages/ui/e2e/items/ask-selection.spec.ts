@@ -245,6 +245,48 @@ test("follows its words as they scroll, stays in sight, and goes with them @engi
   await expect(bar(page).getByRole("button", { name: "Quote" })).toBeFocused();
 });
 
+test("stands by its words on a page from right to left @engines", async ({ page }) => {
+  await open(page, "Chat", { dir: "rtl" });
+  // Dragged from left to right: the letters of an English word still go that way.
+  await mark(page, ["answer", 3], ["answer", 17]);
+  await expect(bar(page)).toBeVisible();
+  const words = await page.evaluate(() => {
+    const { left, right } = getSelection()?.getRangeAt(0).getBoundingClientRect() as DOMRect;
+    return (left + right) / 2;
+  });
+  const { x, width } = await boxOf(bar(page));
+  expectNear(x + width / 2, words);
+});
+
+test("takes all the room there is, and none while its words are out of sight @engines", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 220, height: 500 });
+  await open(page, "Scrolling");
+  await page.addStyleTag({ content: "[data-slot=ask-selection-action]{font-size:64px}" });
+  const scroll = (top: number) =>
+    page.getByTestId("box").evaluate((element, top) => element.scrollTo(0, top), top);
+  const widthOfText = () =>
+    page.getByTestId("box").evaluate(({ scrollWidth, clientWidth }) => scrollWidth - clientWidth);
+  expect(await widthOfText()).toBe(0);
+  // Marked by a script, far from what shows: the bar has no place yet.
+  await scroll(700);
+  await page.evaluate(() => {
+    getSelection()?.selectAllChildren(document.getElementById("line-7") as Element);
+  });
+  // By its slot: what is hidden has no role.
+  await expect(page.locator("[data-slot=ask-selection-bar]")).toHaveCount(1);
+  await expect(bar(page)).toBeHidden();
+  expect(await widthOfText()).toBe(0);
+  await scroll(0);
+  await expect(bar(page)).toBeVisible();
+  await expect(bar(page)).toBeVisible();
+  const narrow = await boxOf(bar(page));
+  // As after a phone was turned.
+  await page.setViewportSize({ width: 800, height: 500 });
+  await expect.poll(async () => (await boxOf(bar(page))).width).toBeGreaterThan(narrow.width + 40);
+});
+
 test("stands below the words after a finger, clear of its handles @engines", async ({ page }) => {
   await open(page, "Chat");
   const press = (type: string) =>
