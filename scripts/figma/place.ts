@@ -425,8 +425,10 @@ export class Placer {
   root(draft: BoxDraft): KitFrame {
     const sizing = ([0, 1] as const).map((axis) => this.#alone(draft, axis));
     const box = this.#box(draft, sizing as [Sizing, Sizing], draft.box);
-    // A component is a frame, also when it is only a line or a plate.
-    return box.kind === "rect" ? { ...box, kind: "frame", children: [] } : box;
+    if (box.kind === "frame") return box;
+    // A component is a frame, also when it is only a line or a plate. A frame has to cut for a wider shadow.
+    const isWide = box.shadows?.some(({ spread }) => spread !== 0);
+    return { ...box, kind: "frame", ...(isWide && { clips: true }), children: [] };
   }
 
   #node(item: Item, sizing: readonly [Sizing, Sizing], from: Rect): KitNode[] {
