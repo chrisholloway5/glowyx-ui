@@ -18,13 +18,18 @@ const rules = [
   "[:is(h1,h2,h3,h4,h5,h6,p,ul,ol,li,dl,dt,dd,blockquote,figure,pre,table,hr):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mb-0",
   "[:is(h1,h2,h3,h4,h5,h6,p,ul,ol,li,dl,dt,dd,blockquote,figure,pre,table,hr):not(br):where(&_:is(:first-child,dd):not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-0",
   "[:is(p,ul,ol,dl,blockquote,figure,pre,table,details):not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-(--glowyx-prose-gap)",
-  "[:where(&>:is(div,section,aside,img,video,audio,iframe,[data-slot]):not(:first-child)):not(br)]:mt-(--glowyx-prose-gap)",
+  "[:where(&)>:not(br):where(:is(div,section,aside,img,video,audio,iframe,[data-slot]):not(:first-child))]:mt-(--glowyx-prose-gap)",
   // A heading that is a component of ours stands as a plain one does.
-  "[:where(&>[data-slot$=heading]:not(:first-child)):not(br_br)]:mt-[calc(var(--glowyx-prose-gap)*1.6)]",
+  "[:where(&)>:not(br_br):where([data-slot$=heading]:not(:first-child))]:mt-[calc(var(--glowyx-prose-gap)*1.6)]",
   "[:is(h1,h2,h3,h4,h5,h6):not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*1.6)]",
   "[hr:not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*2)]",
-  "[:where(&_:is(h1,h2,h3,h4,h5,h6,[data-slot$=heading])+*:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*0.55)]",
-  "[:where(&_hr+*:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*2)]",
+  "[:where(&)_:where(h1,h2,h3,h4,h5,h6,[data-slot$=heading])+:where(p,ul,ol,dl,blockquote,figure,pre,table,details,h1,h2,h3,h4,h5,h6,hr,section,aside,article,nav,form,img,picture,video,audio,iframe):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*0.55)]",
+  "[:where(&)_:where(hr)+:where(p,ul,ol,dl,blockquote,figure,pre,table,details,h1,h2,h3,h4,h5,h6,hr,section,aside,article,nav,form,img,picture,video,audio,iframe):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*2)]",
+  // The same for what a page is full of. A `+` before a div has Chrome style every div of the page again
+  // whenever something is added to it, a popup too. So what is in the div is asked: is it in one that
+  // follows a heading? One with nothing but words keeps the room of a paragraph.
+  "[:where(&)_:where(div,a,button,span):where(:has(>:nth-child(1_of_:where(:is(h1,h2,h3,h4,h5,h6,[data-slot$=heading])+*>*)))):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*0.55)]",
+  "[:where(&)_:where(div,a,button,span):where(:has(>:nth-child(1_of_:where(hr+*>*)))):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*2)]",
   "[li:not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*0.4)]",
   "[li>:is(p,ul,ol,dl,blockquote,figure,pre,table):not(br):where(&_:not(p:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*0.4)]",
   "[:is(dt,dl>div):not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*0.8)]",
