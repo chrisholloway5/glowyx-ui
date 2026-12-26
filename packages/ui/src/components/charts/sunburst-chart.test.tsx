@@ -163,6 +163,43 @@ describe("SunburstChart", () => {
     expect(document.activeElement).toHaveAttribute("aria-current", "location");
   });
 
+  it("keeps the focus in the chart when Backspace is pressed on its other buttons", async () => {
+    render(chart({ defaultRootId: "/Home/Bills" }));
+    act(() => slider().focus());
+    act(() => screen.getByRole("button", { name: "Open Power" }).focus());
+    await userEvent.keyboard("{Backspace}");
+    expect(path()).toEqual(["Year", "Home"]);
+    expect(slider()).toHaveFocus();
+    expect(said()).toBe("Bills: 10, 10% of all, Parts: 2");
+    act(() => screen.getByRole("button", { name: "Year" }).focus());
+    await userEvent.keyboard("{Backspace}");
+    expect(path()).toEqual(["Year"]);
+    expect(document.activeElement).toHaveAttribute("aria-current", "location");
+  });
+
+  it("keeps the focus when the open branch leaves the data, and finds the branch again", () => {
+    const less = {
+      ...data,
+      children: [
+        { name: "Home", children: [{ name: "Rent", value: 50 }] },
+        ...data.children.slice(1),
+      ],
+    };
+    const props = { defaultRootId: "/Home/Bills" };
+    const { rerender } = render(chart(props));
+    act(() => slider().focus());
+    rerender(chart({ ...props, data: less }));
+    expect(path()).toEqual(["Year", "Home"]);
+    expect(slider()).toHaveFocus();
+    expect(said()).toMatch(/^Rent: 50/);
+    act(() => screen.getByRole("button", { name: "Year" }).focus());
+    rerender(chart({ ...props, data: { ...less, children: less.children.slice(1) } }));
+    expect(path()).toEqual(["Year"]);
+    expect(document.activeElement).toHaveAttribute("aria-current", "location");
+    rerender(chart(props));
+    expect(path()).toEqual(["Year", "Home", "Bills"]);
+  });
+
   it("follows an open branch that the page holds", async () => {
     render(<Page />);
     expect(path()).toEqual(["Year", "Home"]);

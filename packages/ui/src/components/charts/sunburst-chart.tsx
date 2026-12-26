@@ -324,12 +324,19 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
     onValueChange?.(next, next === null ? null : slice.record.node);
   };
 
+  /** The button below the chart goes with its branch. The slider stays, and knows where to stand in the next. */
+  const toSlider = () =>
+    plotRef.current
+      ?.querySelector<HTMLElement>(`[data-slot="${slot}-cursor"]`)
+      ?.focus({ preventScroll: true });
   /** Backspace goes up. At the top it does nothing, for there are browsers that go back a page with it. */
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     props.onKeyDown?.(event);
     const { key, altKey, ctrlKey, metaKey, defaultPrevented } = event;
     if (!drill || key !== "Backspace" || defaultPrevented || altKey || ctrlKey || metaKey) return;
     event.preventDefault();
+    if (view.parent && (event.target as Element).closest(`[data-slot="${slot}-action"]`))
+      toSlider();
     up();
   };
 
@@ -627,12 +634,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
           }
           onAction={() => {
             const at = slices.indexOf(last as Slice);
-            // The button goes with this branch. The slider stays, and knows where to stand in the next.
-            if (drill) {
-              plotRef.current
-                ?.querySelector<HTMLElement>(`[data-slot="${slot}-cursor"]`)
-                ?.focus({ preventScroll: true });
-            }
+            if (drill) toSlider();
             press(at);
           }}
         />
