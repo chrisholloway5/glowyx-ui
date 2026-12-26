@@ -2,8 +2,8 @@ import { expect, type Page, test } from "@playwright/test";
 import { openPiece } from "./page.js";
 
 const tag = "@engines";
-const open = (page: Page, dir?: "rtl") =>
-  openPiece(page, { id: "steps-timeline", show: "block" }, { dir });
+const open = (page: Page, dir?: "rtl", props?: Readonly<Record<string, unknown>>) =>
+  openPiece(page, { id: "steps-timeline", show: "block" }, { dir, props });
 
 /** For each step: how far its line is filled, and where it begins and ends, in the window. */
 const fills = (page: Page) =>
@@ -40,6 +40,50 @@ test("with reduced motion the line is whole from the start", async ({ page }) =>
     return [one, probe].map((each) => getComputedStyle(each).backgroundColor);
   });
   expect(ground).toBe(brand);
+});
+
+test("the second part begins at the sixth of twelve columns, as in Services List and Statement Hero", {
+  tag,
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page);
+  const title = await page.getByRole("heading", { level: 2 }).boundingBox();
+  const other = await page.getByRole("heading", { level: 3 }).first().boundingBox();
+  // Twelve columns of 1152 px, with 32 between them.
+  expect((other?.x ?? 0) - (title?.x ?? 0)).toBeCloseTo((5 * (1152 + 32)) / 12, 0);
+});
+
+test("without an end the line stops at the last dot", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, undefined, { end: null });
+    const [line, step] = await page
+      .locator("ol > li")
+      .last()
+      .evaluate((last) =>
+        [last.querySelector("[aria-hidden]"), last].map(
+          (one) => one?.getBoundingClientRect().height ?? 0,
+        ),
+      );
+    expect(line, `${width} px`).toBe(14);
+    const words = await page.getByText("We look after it").boundingBox();
+    const box = await page.locator("ol").boundingBox();
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeCloseTo(
+      (words?.y ?? 0) + (words?.height ?? 0),
+      0,
+    );
+    expect(step).toBeGreaterThan(14);
+  }
+});
+
+test("the line and the bars come on paper", async ({ page }) => {
+  await open(page);
+  await page.emulateMedia({ media: "print" });
+  // Without this a browser leaves out every ground.
+  const drawn = await page
+    .locator("ol > li > [aria-hidden], ol [style*='--share'], ol [style*='--share'] > span")
+    .evaluateAll((all) => all.map((one) => getComputedStyle(one).printColorAdjust));
+  expect(drawn).toEqual(Array(15).fill("exact"));
 });
 
 test("the bars are to scale, and begin where people begin to read", { tag }, async ({ page }) => {

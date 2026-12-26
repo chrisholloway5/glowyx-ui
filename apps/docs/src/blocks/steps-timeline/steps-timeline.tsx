@@ -27,8 +27,8 @@ export interface StepsTimelineProps extends Omit<SectionProps, "title" | "childr
   labels?: Partial<typeof ourLabels>;
 }
 
-/** Five of twelve columns for when, seven for what. */
-const split = "@5xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] @5xl:gap-x-8";
+/** Five of twelve columns for when, seven for what, on the same lines as a grid of twelve. */
+const split = "@5xl:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)] @5xl:gap-x-8";
 
 /** The steps of something long, down the page, each with its share of the whole time. */
 export function StepsTimeline({
@@ -47,7 +47,7 @@ export function StepsTimeline({
     <Section {...props}>
       <SectionHeader
         layout="split"
-        className="@5xl/section:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] @5xl/section:gap-x-8"
+        className="@5xl/section:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)] @5xl/section:gap-x-8"
       >
         <SectionTitle>{title}</SectionTitle>
         {description && <SectionDescription>{description}</SectionDescription>}
@@ -56,9 +56,16 @@ export function StepsTimeline({
         // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without marks for none
         role="list"
       >
-        {steps.map((step, at) => (
-          <li key={step.title} className={cn("relative grid grid-cols-1 pb-14 @5xl:pb-20", split)}>
-            <Line last={at === steps.length - 1} />
+        {steps.map((step) => (
+          <li
+            key={step.title}
+            className={cn(
+              // With nothing after the list, the last step ends with its words.
+              "relative grid grid-cols-1 pb-14 @5xl:pb-20 [ol:last-child>&:last-child]:pb-0",
+              split,
+            )}
+          >
+            <Line />
             {(step.time || whole > 0) && (
               <div className="ps-9 @5xl:ps-0">
                 {/* It stays beside its step while that goes by. */}
@@ -103,7 +110,7 @@ export function StepsTimeline({
           {/* The line of the steps ends in this one. */}
           <span
             aria-hidden="true"
-            className="absolute start-1.5 end-0 top-0 border-foreground border-t @5xl:start-[calc(41.667%-1rem)]"
+            className="absolute start-1.5 end-0 top-0 border-foreground border-t @5xl:start-[calc(41.667%-1.333rem)]"
           />
           <div className="min-w-0 ps-9 pt-7 @5xl:col-start-2 @5xl:ps-0">
             <SectionItemTitle size="lg">{end.title}</SectionItemTitle>
@@ -134,7 +141,7 @@ function Share({ span: [from, to], whole }: { span: readonly [number, number]; w
     <div
       aria-hidden="true"
       style={place}
-      className="relative mt-3 h-1.5 max-w-80 bg-border @5xl:max-w-none forced-colors:border forced-colors:border-[CanvasText]"
+      className="relative mt-3 h-1.5 max-w-80 bg-border [print-color-adjust:exact] @5xl:max-w-none forced-colors:border forced-colors:border-[CanvasText]"
     >
       <span className="absolute inset-y-0 start-(--from) w-(--share) min-w-1 bg-foreground forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none" />
     </div>
@@ -145,14 +152,15 @@ function Share({ span: [from, to], whole }: { span: readonly [number, number]; w
  * The line of one step with its dot, cut out of a strip by a mask. The strip is filled down to six tenths
  * of the window, where people read: a box of no height sticks there and paints all that is above it. So
  * nothing listens to the scrolling, and nothing is drawn anew. With reduced motion it is filled from the start.
+ * It goes down to the next step, that of the last one to the end, and to its own dot where nothing comes after.
  */
-function Line({ last }: { last: boolean }) {
+function Line() {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        last ? "bottom-0" : "-bottom-2",
-        "absolute start-0 top-2 w-3.5 overflow-clip bg-border mask-[radial-gradient(circle_at_50%_0.4375rem,#000_0.4375rem,transparent_calc(0.4375rem+0.5px)),linear-gradient(to_right,transparent_calc(50%-1px),#000_calc(50%-1px),#000_calc(50%+1px),transparent_calc(50%+1px))] @5xl:start-[calc(41.667%-1.4rem)] motion-reduce:bg-primary print:bg-primary forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText]",
+        "-bottom-2 [li:last-child>&]:bottom-0 [ol:last-child>li:last-child>&]:bottom-auto [ol:last-child>li:last-child>&]:h-3.5",
+        "absolute start-0 top-2 w-3.5 overflow-clip bg-border [print-color-adjust:exact] mask-[radial-gradient(circle_at_50%_0.4375rem,#000_0.4375rem,transparent_calc(0.4375rem+0.5px)),linear-gradient(to_right,transparent_calc(50%-1px),#000_calc(50%-1px),#000_calc(50%+1px),transparent_calc(50%+1px))] @5xl:start-[calc(41.667%-1.733rem)] motion-reduce:bg-primary print:bg-primary forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText]",
       )}
     >
       <span className="sticky top-[60vh] block h-0 before:absolute before:inset-x-0 before:bottom-0 before:h-[400vh] before:bg-primary motion-reduce:hidden forced-colors:hidden" />

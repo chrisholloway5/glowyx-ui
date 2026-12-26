@@ -22,7 +22,7 @@ export interface TimelineStep {
 export const text = {
   title: "From the first walk to the second summer",
   description:
-    "A garden takes us a year and a half, because trees are moved while they sleep. Each bar is the whole time, and its dark part is the step.",
+    "A garden takes us a year and a half, because trees are moved while they sleep. Each bar is the whole time, filled where the step is.",
 };
 
 export const labels = {
@@ -53,7 +53,7 @@ export const steps: readonly TimelineStep[] = [
     title: "Soil, stone and walls",
     text: "The loud part. One of us is there every Monday, and on Friday you get a page that says what was done and what was spent.",
     needs: ["A way in that is two metres wide", "Water and power"],
-    picture: <SamplePicture scene="site" label="A building site with a crane" />,
+    picture: <SamplePicture scene="workshop" label="A workbench under a wall of tools" />,
   },
   {
     time: "Months 9 to 11",
