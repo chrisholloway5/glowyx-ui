@@ -58,14 +58,24 @@ export function FeaturesServices({
     <Section {...props}>
       <SectionHeader
         layout="split"
-        // Five of twelve columns and seven, as the rows below.
-        className="@5xl/section:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)] @5xl/section:gap-x-8"
+        // On the columns of the rows below: the title over the names, the text over the texts, and the
+        // button over the prices.
+        className="@5xl/section:grid-cols-[calc(41.667%-1.167rem)_minmax(16rem,1fr)_auto] @5xl/section:gap-x-8"
       >
         <SectionTitle>{title}</SectionTitle>
-        {description && <SectionDescription>{description}</SectionDescription>}
+        {description && (
+          <SectionDescription className="@5xl/section:row-end-4!">{description}</SectionDescription>
+        )}
         {contact && (
-          <SectionActions>
-            <a href={contact.href} className={buttonVariants({ size: "lg" })}>
+          <SectionActions className="@5xl/section:col-start-3! @5xl/section:row-start-2! @5xl/section:row-end-4! @5xl/section:mt-0!">
+            <a
+              href={contact.href}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                // A long label takes two lines there, and leaves the text its room.
+                "@5xl/section:wrap-anywhere @5xl/section:h-auto @5xl/section:max-w-full @5xl/section:min-h-(--glowyx-control-lg,--spacing(11)) @5xl/section:whitespace-normal @5xl/section:py-2 @5xl/section:text-center",
+              )}
+            >
               {contact.label}
             </a>
           </SectionActions>
