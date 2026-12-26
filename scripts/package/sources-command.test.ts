@@ -218,6 +218,8 @@ describe("the command", () => {
   it("follows a link to a folder, once round a circle, and passes one that leads nowhere", () => {
     put("real/ui/deep/card.tsx", 'import { Glow } from "glowyx-ui";');
     put("web/src/page.tsx", "");
+    // The circle leads to the app too, and what a build wrote there stays out.
+    put("web/dist/page.js", 'require("glowyx-ui")');
     const root = app;
     app = join(root, "web");
     const link = (from: string, to: string) =>

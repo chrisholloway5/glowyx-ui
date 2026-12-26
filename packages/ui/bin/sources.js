@@ -103,7 +103,8 @@ function addNames(uses, code) {
  * Every file with code in a folder and in those below it, but for packages and names with a dot in front.
  * @param {string} folder
  * @param {string} app
- * @param {Set<string>} [linked] The folders that links led to. Each is read once: it may lead back to itself.
+ * @param {Set<string>} [linked] The folders that links led to, read under their own path, which may be in the
+ *   app. Each is read once: it may lead back to itself.
  * @returns {string[]}
  */
 function codeFiles(folder, app, linked = new Set()) {
@@ -121,7 +122,7 @@ function codeFiles(folder, app, linked = new Set()) {
     if (real ? statSync(real).isDirectory() : entry.isDirectory()) {
       if (linked.has(real)) return [];
       if (real) linked.add(real);
-      return codeFiles(path, app, linked);
+      return codeFiles(real || path, app, linked);
     }
     return CODE.test(entry.name) ? [path] : [];
   });
