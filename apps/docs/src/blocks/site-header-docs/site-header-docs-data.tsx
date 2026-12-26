@@ -126,7 +126,7 @@ const index: readonly SearchEntry[] = [
   {
     title: "Write together",
     heading: "When the connection breaks off",
-    href: "/docs/write-together#when-the-connection-breaks-off",
+    href: "/docs/write-together#connection",
     trail: "Guide, Write",
     text: "People go on writing. What they wrote is sent as soon as there is a network again.",
   },
