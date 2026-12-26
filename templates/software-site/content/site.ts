@@ -12,6 +12,8 @@ export const site = {
   url: "https://loomferry.example",
   description: `${name} turns the date of an event into jobs, and gives each one a name and an hour.`,
   email: "hello@loomferry.example",
+  /** When you answer, on whichever plan: the page to write to you says it, and the table of the plans. */
+  reply: "We answer within one working day.",
   /** Of the pictures that stand beside a shared link, and of the bar around the page on a phone. */
   colour: "#6a3fd6",
 };
@@ -43,7 +45,7 @@ export const pages = {
   contact: page(
     "/contact",
     "Contact",
-    "Ask before you start, or when something is stuck. We answer within one working day.",
+    `Ask before you start, or when something is stuck. ${site.reply}`,
   ),
 };
 

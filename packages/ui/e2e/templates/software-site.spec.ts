@@ -26,9 +26,10 @@ const filesWith = (word: string) =>
     })
     .map((path) => path.slice(folderOf(id).length + 1));
 
-test("has its name in one file, so that a site of another name says it everywhere", () => {
+test("has its name in one file, and when it answers, so that a change holds everywhere", () => {
   expect(filesWith(site.name)).toEqual(["content/site.ts"]);
   expect(filesWith(new URL(site.url).host)).toEqual(["content/site.ts"]);
+  expect(filesWith("working day")).toEqual(["content/site.ts"]);
 });
 
 test("names its plans in one file, so that another name or another plan holds everywhere", () => {
