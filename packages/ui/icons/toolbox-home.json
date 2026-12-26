@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-home",
+  "title": "Toolbox with house",
+  "category": "tools",
+  "tags": [
+    "home toolbox",
+    "toolbox at home",
+    "household toolbox",
+    "house toolbox",
+    "home tools",
+    "tools at home"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-home" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-star",
+  "title": "Toolbox with star",
+  "category": "tools",
+  "tags": [
+    "favorite toolbox",
+    "featured toolbox",
+    "best toolbox",
+    "rate toolbox",
+    "favorite tools",
+    "featured tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-star" }]
+}

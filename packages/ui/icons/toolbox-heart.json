@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-heart",
+  "title": "Toolbox with heart",
+  "category": "tools",
+  "tags": [
+    "loved toolbox",
+    "liked toolbox",
+    "toolbox wishlist",
+    "health toolbox",
+    "loved tools",
+    "liked tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-heart" }]
+}

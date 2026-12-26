@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-x",
+  "title": "Toolbox with cross",
+  "category": "tools",
+  "tags": [
+    "delete toolbox",
+    "cancel toolbox",
+    "toolbox failed",
+    "close toolbox",
+    "delete tools",
+    "cancel tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-cross" }]
+}
