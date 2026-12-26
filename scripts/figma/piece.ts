@@ -33,6 +33,8 @@ export interface Piece extends Pick<Taking, "pictures" | "odd" | "gave"> {
   spots: Spot[];
   /** Why it can't be in the kit. */
   left?: string;
+  /** The parts of it that can't, by the ids of their sets. */
+  without: Record<string, string>;
 }
 
 const TAKEN = "data-figma-taken";
@@ -43,10 +45,10 @@ const printOf = (node: KitFrame) =>
 /** Every look of a take, with those that were held in a state last. */
 async function readAllLooks(taking: Taking, browser: Browser, take: Take, first: Values) {
   const looks: Found[] = [];
-  for (const { show, open, select, values } of take.pages) {
+  for (const { show, open, within, select, values } of take.pages) {
     const page = await openPage(browser, { id: taking.item.id, show }, viewOf(show));
     try {
-      if (open) await openUp(page, open);
+      if (open) await openUp(page, open, within);
       const wanted = values.flatMap((each, at) => (each ? [{ values: each, at }] : []));
       const places = wanted.map(({ at }) => at);
       const count = await markAt(page, select, places, TAKEN);
@@ -55,8 +57,9 @@ async function readAllLooks(taking: Taking, browser: Browser, take: Take, first:
       if (places.length < count) await onlyAt(page, select, places);
       const about = { page, show, wanted, names: `${take.id}-${show}` };
       const bare = open !== undefined;
-      looks.push(...(await readLooks(taking, { ...about, select: `[${TAKEN}]`, bare })));
-      if (show === "variants")
+      const found = await readLooks(taking, { ...about, select: `[${TAKEN}]`, bare });
+      looks.push(...found.map((one) => ({ ...one, ...(within !== undefined && { within }) })));
+      if (show === "variants" && !open)
         looks.push(...(await readStates(taking, { ...about, select }, first)));
     } finally {
       await page.close();
@@ -144,11 +147,15 @@ export async function readPiece(tools: Tools, item: DrawnItem): Promise<Piece> {
     const taking = { item, dyes, palette, ruler, bench, left: [], ...heard };
     made.push(await readTake(tools, taking, take, first));
   }
-  const left = made.find((one) => one.left)?.left;
+  const left = made[0]?.left;
+  // The component is worth having without a list that can't be shown.
+  const shown = left ? made : made.filter((one) => !one.left);
+  const without = made.slice(1).flatMap((one) => (one.left ? [[one.set.id, one.left]] : []));
   return {
     ...heard,
     ...(left && { left }),
-    component: { id, title, category, sets: made.map(({ set }) => set) },
-    spots: made.flatMap(({ spots }) => spots),
+    without: Object.fromEntries(without),
+    component: { id, title, category, sets: shown.map(({ set }) => set) },
+    spots: shown.flatMap(({ spots }) => spots),
   };
 }

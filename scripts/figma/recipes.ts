@@ -13,6 +13,8 @@ export interface Take {
     show: string;
     /** What is done to the first trigger on the page before it is read. */
     open?: Opening;
+    /** The place of the variant whose trigger that is, on a page of variants. */
+    within?: number;
     /** The elements that are variants. */
     select: string;
     /** By the place of the element among those that the selector finds. Null for one that is left out. */
@@ -25,7 +27,7 @@ export interface Take {
 export type Values = Readonly<Record<string, string>>;
 export type Opening = "press" | "hover" | "right";
 
-const VARIANTS = ".piece-variants > [data-variant]";
+export const VARIANTS = ".piece-variants > [data-variant]";
 const EXAMPLE = ".piece-example";
 
 /** What opens over the page: how, and the part that holds all of it. */
@@ -38,12 +40,88 @@ const opened: Readonly<Record<string, readonly [Opening, slot: string]>> = {
   menu: ["press", "menu-content"],
   popover: ["press", "popover-content"],
   "preview-card": ["hover", "preview-card-content"],
+  "dialog-host": ["press", "dialog-content"],
+  toast: ["press", "toast"],
+  "toast-extras": ["press", "toast"],
   tooltip: ["hover", "tooltip-content"],
+  "undo-toast": ["press", "toast"],
 };
+
+/** The same for those whose variants are all closed on their page, for they can't be open at once. */
+const openedEach: Readonly<Record<string, readonly [Opening, ...slots: string[]]>> = {
+  "bottom-sheet": ["press", "bottom-sheet-content"],
+  "confirm-popover": ["press", "confirm-popover-content"],
+  "dialog-layout": ["press", "dialog-content"],
+  "drawer-layout": ["press", "drawer-content"],
+  "expanding-card": ["press", "expanding-card-content"],
+  "hover-card": ["press", "hover-card-content"],
+  "mobile-nav": ["press", "mobile-nav-content"],
+  "responsive-dialog": ["press", "dialog-content", "bottom-sheet-content"],
+};
+/** Each of them is a page of its own to open and to read. */
+const MOST_OPENED = 24;
 
 /** Parts that only show when something is opened, beside the component itself. */
 const parts: Readonly<Record<string, { id: string; name: string; show: string; slot: string }>> = {
+  "breadcrumbs-menu": {
+    ...{ id: "menu", name: "Breadcrumbs menu list", show: "breadcrumbs-menu-fold" },
+    slot: "menu-content",
+  },
+  combobox: { id: "list", name: "Combobox list", show: "combobox-basic", slot: "combobox-content" },
+  "country-select": {
+    ...{ id: "list", name: "Country select list", show: "country-select-basic" },
+    slot: "combobox-content",
+  },
+  "data-table-filters": {
+    ...{ id: "panel", name: "Data table filters panel", show: "data-table-filters-buttons" },
+    slot: "popover-content",
+  },
+  "date-picker": {
+    ...{ id: "calendar", name: "Date picker calendar", show: "date-picker-basic" },
+    slot: "date-picker-content",
+  },
+  "date-range-picker": {
+    ...{ id: "calendar", name: "Date range picker calendar", show: "date-range-picker-basic" },
+    slot: "date-range-picker-content",
+  },
+  menubar: { id: "menu", name: "Menubar menu", show: "menubar-basic", slot: "menu-content" },
+  "month-picker": {
+    ...{ id: "months", name: "Month picker months", show: "month-picker-basic" },
+    slot: "popover-content",
+  },
+  "period-picker": {
+    ...{ id: "calendar", name: "Period picker calendar", show: "period-picker-dashboard" },
+    slot: "period-picker-content",
+  },
+  "searchable-select": {
+    ...{ id: "list", name: "Searchable select list", show: "searchable-select-basic" },
+    slot: "combobox-content",
+  },
   select: { id: "list", name: "Select list", show: "select-basic", slot: "select-content" },
+  "speed-dial": {
+    ...{ id: "actions", name: "Speed dial actions", show: "speed-dial-basic" },
+    slot: "speed-dial-content",
+  },
+  "time-picker": {
+    ...{ id: "list", name: "Time picker list", show: "time-picker-basic" },
+    slot: "popover-content",
+  },
+  "time-zone-select": {
+    ...{ id: "list", name: "Time zone select list", show: "time-zone-select-basic" },
+    slot: "combobox-content",
+  },
+  "tool-picker": {
+    ...{ id: "list", name: "Tool picker list", show: "tool-picker-basic" },
+    slot: "tool-picker-content",
+  },
+  "voice-picker": {
+    ...{ id: "list", name: "Voice picker list", show: "voice-picker-basic" },
+    slot: "popover-content",
+  },
+  "week-picker": {
+    ...{ id: "calendar", name: "Week picker calendar", show: "week-picker-basic" },
+    slot: "week-picker-content",
+  },
 };
 
 const word = (value: string | number | boolean) => String(value);
@@ -152,9 +230,20 @@ export function recipeFor(item: DrawnItem): Recipe {
       Object.fromEntries(Object.entries(combination).map(([axis, value]) => [axis, word(value)])),
     );
     const first = defaults(item, variants.axes);
-    const { kept, alone } = thinned(all, first);
-    const values = all.map((one) => (kept.has(one) ? one : null));
-    const pages = [{ show: "variants", select: VARIANTS, values }];
+    const [how, ...slots] = openedEach[id] ?? [];
+    const { kept, alone } = thinned(all, first, how && MOST_OPENED);
+    const select = slots.map((each) => `[data-slot="${each}"]`).join(",");
+    const pages: Take["pages"] = how
+      ? all.flatMap((one, within) =>
+          kept.has(one) ? [{ show: "variants", open: how, within, select, values: [one] }] : [],
+        )
+      : [
+          {
+            show: "variants",
+            select: VARIANTS,
+            values: all.map((one) => (kept.has(one) ? one : null)),
+          },
+        ];
     return {
       takes: [{ id, name: title, pages, ...(alone.length > 0 && { alone }) }, ...extra],
       first,

@@ -20,6 +20,8 @@ export interface Kept {
   hash: string;
   /** Why it isn't in the kit, if it isn't. */
   left?: string;
+  /** Why some of its parts aren't, by the ids of their sets. */
+  without?: Record<string, string>;
   component?: KitComponent;
   /** Colours without a name in the library that it needs. */
   made: KitVariable[];

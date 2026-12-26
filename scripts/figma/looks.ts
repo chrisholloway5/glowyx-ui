@@ -8,7 +8,7 @@ import { calm, onlyAt, readPage, type View } from "./open.ts";
 import type { Rect } from "./page/read.ts";
 import type { Palette } from "./paints.ts";
 import { Placer } from "./place.ts";
-import type { Opening, Values } from "./recipes.ts";
+import { type Opening, VARIANTS, type Values } from "./recipes.ts";
 import { HELD, Holder, restingOnes, STATE, type State, states } from "./states.ts";
 import { type Bench, type Ruler, settle } from "./try.ts";
 import { type LeftOut, unfit } from "./unfit.ts";
@@ -18,8 +18,9 @@ export const viewOf = (show: string): Required<Omit<View, "scale">> =>
   show === "variants" ? { width: 1280, height: 900 } : { width: 688, height: 1000 };
 
 /** Opens what a page only shows when something is done to it. */
-export async function openUp(page: Page, how: Opening): Promise<void> {
-  const trigger = page.locator('main [data-slot$="trigger"], main button').first();
+export async function openUp(page: Page, how: Opening, within?: number): Promise<void> {
+  const place = within === undefined ? page.locator("main") : page.locator(VARIANTS).nth(within);
+  const trigger = place.locator('[data-slot$="trigger"], button').first();
   if (how === "press") {
     await trigger.click();
     // What opens may come under the pointer, and would look pointed at.
@@ -55,6 +56,8 @@ export interface Wanted {
 export interface Found extends Wanted {
   node: KitFrame;
   show: string;
+  /** The place of the variant that was opened, on a page of variants. */
+  within?: number;
   box: Rect;
   /** The state in which it was held. */
   held?: State;

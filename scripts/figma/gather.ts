@@ -33,6 +33,7 @@ export function gather({ items, version, variables, icons, kept }: Ingredients):
       left[id] = piece?.left ?? "it could not be read";
       continue;
     }
+    Object.assign(left, piece.without);
     parts[id] = { component: piece.component, pictures: piece.pictures };
     // Their names say what they are, so two pieces that need the same colour mean the same.
     for (const variable of piece.made) made.set(variable.name, variable);

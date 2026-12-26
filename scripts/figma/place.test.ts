@@ -480,6 +480,18 @@ describe("a box that is made smaller", () => {
 });
 
 describe("what Figma has nothing for", () => {
+  it("isn't a glow that only shows in the dark", async () => {
+    const from = page();
+    const glow = (alpha: number) => `drop-shadow(rgba(0, 0, 255, ${alpha}) 0px 0px 5px)`;
+    const oddOf = async (day: number) => {
+      const look = { ...fill, filter: glow(day) };
+      const box = from.box([0, 0, 40, 20], { look, night: { filter: glow(0.4) } });
+      return (await layersOf(from, box)).odd;
+    };
+    expect(await oddOf(0)).toEqual(["a glow by night"]);
+    expect(await oddOf(0.4)).toEqual(["a filter"]);
+  });
+
   it("is said, so that the component is left out", async () => {
     const from = page();
     const canvas = from.box([0, 0, 40, 20], { look: fill }, [], { tag: "canvas" });

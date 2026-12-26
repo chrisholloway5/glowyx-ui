@@ -55,6 +55,13 @@ describe("the kit", () => {
     expect(kit.categories.flatMap(({ components }) => components)).toEqual(["button"]);
   });
 
+  it("says which part of a component is missing", () => {
+    const without = { "button/list": "a mask" };
+    const { kit, left } = gathered((id) => readAs(id, { without }));
+    expect(kit.parts.button).toBeDefined();
+    expect(left).toEqual(without);
+  });
+
   it("counts the icons of a category, whose drawings come later", () => {
     const { kit } = gathered((id) => readAs(id));
     expect(kit.icons).toEqual([{ id: "shapes", title: "Shapes", count: 2 }]);

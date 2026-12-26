@@ -76,6 +76,7 @@ export async function readAll({ items, wanted, variables, hash, say }: Reading) 
         const kept: Kept = {
           hash: item.hash,
           ...(piece.left && { left: piece.left }),
+          without: piece.without,
           component: piece.component,
           made: [...palette.made.values()],
           pictures: Object.fromEntries(piece.pictures),
@@ -86,7 +87,10 @@ export async function readAll({ items, wanted, variables, hash, say }: Reading) 
         keep(item.id, kept);
         const count = piece.spots.length;
         const looks = `${count} ${count === 1 ? "look" : "looks"}`;
-        say(`${item.id}: ${looks}${piece.left ? `, left out for ${piece.left}` : ""}`);
+        const parts = Object.entries(piece.without).map(
+          ([part, why]) => `, without ${part}: ${why}`,
+        );
+        say(`${item.id}: ${looks}${piece.left ? `, left out for ${piece.left}` : parts.join("")}`);
       },
       { atOnce: AT_ONCE },
     );

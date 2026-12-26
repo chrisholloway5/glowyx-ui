@@ -87,6 +87,9 @@ const some = <T>(list: readonly T[], most: number): T[] =>
 const ALONE = `main{visibility:hidden!important}
 [data-slot$="overlay"],[data-slot$="backdrop"]{display:none!important}`;
 
+/** Hides what variants that are open have over the others. It isn't part of them in the kit either. */
+const CLOSED = "body>*:not(:has(main)):not(main){visibility:hidden!important}";
+
 async function checkPage(
   page: Page,
   browser: Browser,
@@ -134,9 +137,10 @@ async function checkPiece(
   const shown: Shown[] = [];
   const wanted = new Set(some(kept.spots, most));
   for (const { id: set, pages } of recipeFor(item).takes) {
-    for (const { show, open, select } of pages) {
+    for (const { show, open, within, select } of pages) {
       const spots = kept.spots
-        .filter((spot) => spot.set === set && spot.show === show && wanted.has(spot))
+        .filter((spot) => spot.set === set && spot.show === show && spot.within === within)
+        .filter((spot) => wanted.has(spot))
         .map(({ box, values, held, at }) => {
           const name = nameOf(values);
           const node = drawn.get(`${set}|${name}`);
@@ -151,9 +155,9 @@ async function checkPiece(
       );
       try {
         if (open) {
-          await openUp(page, open);
+          await openUp(page, open, within);
           await page.addStyleTag({ content: ALONE });
-        }
+        } else await page.addStyleTag({ content: CLOSED });
         for (const state of [undefined, ...states]) {
           const own = spots.filter(({ held }) => held === state);
           if (own.length === 0) continue;

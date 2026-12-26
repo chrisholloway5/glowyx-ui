@@ -5,6 +5,7 @@
 import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
 import { rect } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
+import { rgbaOf, shadowsOf } from "./colours.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
 import { said } from "./page/props.ts";
@@ -413,11 +414,23 @@ export class Drafter {
     return [{ ...common, is: "art", parts: [vector] }];
   }
 
+  /** Lines glow a little in the dark, which is a filter that shows nothing by day and is hardly missed. */
+  #filtered(look: Look): void {
+    const shows = (css: string) =>
+      (css.match(/[a-z-]+\((?:[^()]|\([^()]*\))*\)/g) ?? []).some((filter) => {
+        const inside = /^drop-shadow\((.*)\)$/s.exec(filter)?.[1];
+        const [shadow] = inside ? shadowsOf(inside) : [];
+        return !shadow || rgbaOf(shadow.colour)[3] > 0.01;
+      });
+    if (shows(look.of("filter"))) this.#odd("a filter");
+    else if (shows(look.dark("filter"))) this.#odd("a glow by night");
+  }
+
   #strange(raw: RawBox, look: Look): void {
     if (raw.tag === "canvas") this.#odd("a canvas");
     if (raw.tag === "video" || raw.tag === "iframe") this.#odd(`a ${raw.tag}`);
     if (raw.turned && raw.kids.length > 0) this.#odd("a turned box");
-    if (look.of("filter") !== "none") this.#odd("a filter");
+    this.#filtered(look);
     if (look.of("mask-image") !== "none") this.#odd("a mask");
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
     if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
@@ -668,7 +681,7 @@ export class Drafter {
     const [a, b, c, d, e, f] = shape.matrix;
     const subpaths = moved(shape.data, [a, b, c, d, e - left, f - top]);
     if (subpaths.length === 0) return undefined;
-    if (look.of("filter") !== "none") this.#odd("a filter");
+    this.#filtered(look);
     if (look.of("mask-image") !== "none") this.#odd("a mask");
     const { left: x, top: y, right, bottom } = boundsOf(subpaths);
     const [width, height] = [right - x, bottom - y];
