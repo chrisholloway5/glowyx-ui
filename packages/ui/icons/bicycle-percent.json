@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-percent",
+  "title": "Bicycle with percent sign",
+  "category": "transport",
+  "tags": [
+    "bike discount",
+    "bike rate",
+    "bike offer",
+    "bike sale",
+    "cycling discount",
+    "cycling rate"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-percent", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
