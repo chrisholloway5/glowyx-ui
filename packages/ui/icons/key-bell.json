@@ -1,0 +1,14 @@
+{
+  "id": "key-bell",
+  "title": "Key with bell",
+  "category": "security",
+  "tags": [
+    "access key reminder",
+    "access key notification",
+    "access key alarm",
+    "notify about access key",
+    "credential reminder",
+    "credential notification"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-bell" }]
+}

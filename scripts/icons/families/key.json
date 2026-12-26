@@ -1,0 +1,60 @@
+{
+  "id": "key",
+  "title": "Key",
+  "category": "security",
+  "names": ["access key", "credential"],
+  "shapes": [{ "part": "key-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "minus",
+    "question",
+    "search",
+    "info",
+    "clock",
+    "pencil",
+    "undo",
+    "star",
+    "wifi",
+    "code",
+    "share",
+    "down",
+    "heart",
+    "cog",
+    "sync",
+    "up",
+    "eye",
+    "dollar",
+    "shield",
+    "bell",
+    "ban",
+    "off"
+  ],
+  "own": {
+    "clock": {
+      "tags": [
+        "rental",
+        "access key history",
+        "recent access key",
+        "scheduled access key",
+        "access key time",
+        "credential history",
+        "lease",
+        "borrow",
+        "hire"
+      ]
+    },
+    "off": {
+      "shapes": [
+        { "role": "body", "circle": [8.25, 15.75, 6] },
+        { "role": "dot", "circle": [8.25, 15.75, 1.5] },
+        { "role": "line", "points": [[12.5, 11.5], [20.25, 3.75], [21.75, 5.25]] },
+        { "role": "line", "line": [17.25, 6.75, 19.5, 9] },
+        { "part": "slash" }
+      ]
+    }
+  }
+}

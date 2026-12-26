@@ -1,0 +1,14 @@
+{
+  "id": "key-wifi",
+  "title": "Key with wireless signal",
+  "category": "security",
+  "tags": [
+    "wireless access key",
+    "connected access key",
+    "smart access key",
+    "access key online",
+    "wireless credential",
+    "connected credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-wifi" }]
+}

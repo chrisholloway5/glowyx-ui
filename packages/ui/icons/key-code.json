@@ -1,0 +1,14 @@
+{
+  "id": "key-code",
+  "title": "Key with angle brackets",
+  "category": "security",
+  "tags": [
+    "access key code",
+    "access key source",
+    "embed access key",
+    "developer access key",
+    "credential code",
+    "credential source"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-code" }]
+}

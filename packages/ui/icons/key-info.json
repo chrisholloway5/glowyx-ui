@@ -1,0 +1,14 @@
+{
+  "id": "key-info",
+  "title": "Key with info",
+  "category": "security",
+  "tags": [
+    "about access key",
+    "access key details",
+    "access key information",
+    "more about access key",
+    "about credential",
+    "credential details"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-info" }]
+}

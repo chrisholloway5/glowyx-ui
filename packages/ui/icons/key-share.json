@@ -1,0 +1,14 @@
+{
+  "id": "key-share",
+  "title": "Key with arrow out",
+  "category": "security",
+  "tags": [
+    "share access key",
+    "open access key",
+    "export access key",
+    "external access key",
+    "share credential",
+    "open credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-arrow-out" }]
+}

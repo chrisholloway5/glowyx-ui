@@ -1,0 +1,14 @@
+{
+  "id": "key-eye",
+  "title": "Key with eye",
+  "category": "security",
+  "tags": [
+    "view access key",
+    "preview access key",
+    "watch access key",
+    "visible access key",
+    "view credential",
+    "preview credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-eye" }]
+}

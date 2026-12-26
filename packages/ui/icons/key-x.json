@@ -1,0 +1,14 @@
+{
+  "id": "key-x",
+  "title": "Key with cross",
+  "category": "security",
+  "tags": [
+    "delete access key",
+    "cancel access key",
+    "access key failed",
+    "close access key",
+    "delete credential",
+    "cancel credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "key-plus",
+  "title": "Key with plus",
+  "category": "security",
+  "tags": [
+    "add access key",
+    "new access key",
+    "create access key",
+    "extra access key",
+    "add credential",
+    "new credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-plus" }]
+}

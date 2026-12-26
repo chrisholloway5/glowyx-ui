@@ -1,0 +1,14 @@
+{
+  "id": "key-sync",
+  "title": "Key with round arrow",
+  "category": "security",
+  "tags": [
+    "refresh access key",
+    "sync access key",
+    "update access key",
+    "renew access key",
+    "refresh credential",
+    "sync credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-sync" }]
+}

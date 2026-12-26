@@ -1,0 +1,14 @@
+{
+  "id": "key-search",
+  "title": "Key search",
+  "category": "security",
+  "tags": [
+    "find access key",
+    "look for access key",
+    "browse access key",
+    "access key lookup",
+    "find credential",
+    "look for credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-search" }]
+}

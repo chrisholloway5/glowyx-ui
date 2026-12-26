@@ -1,0 +1,14 @@
+{
+  "id": "key-zap",
+  "title": "Key with bolt",
+  "category": "security",
+  "tags": [
+    "fast access key",
+    "instant access key",
+    "access key power",
+    "access key automation",
+    "fast credential",
+    "instant credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-bolt" }]
+}
