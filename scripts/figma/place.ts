@@ -12,17 +12,21 @@ import type {
   KitFrame,
   KitLayout,
   KitNode,
+  KitPaint,
   KitRect,
   KitShadow,
   KitStroke,
   KitText,
   Sizing,
 } from "../../apps/figma/src/kit.ts";
+import { type Patch, shared } from "./backgrounds.ts";
+import { cropped } from "./clips.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
 import { union } from "./draft.ts";
 import { Order } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
+import { boundsOf, moved, pathData } from "./shapes.ts";
 
 /** Less than anybody sees, and more than rounding makes. */
 const NEAR = 0.6;
@@ -631,16 +635,15 @@ export class Placer {
     const { look, box } = item;
     if (item.cuts) return this.#pane(item, sizing, from);
     const [, , width, height] = box;
-    const fills = item.image
-      ? [
-          ...look.fills(box, this.#odd),
-          {
-            kind: "image" as const,
-            picture: item.image,
-            fit: look.of("object-fit") === "contain" ? ("FIT" as const) : ("FILL" as const),
-          },
-        ]
-      : look.fills(box, this.#odd);
+    const { fills, patches } = look.ground(box, this.#odd);
+    const paint = (one: KitPaint) => {
+      if (patches.length === 0) fills.push(one);
+      else patches.push({ fill: one });
+    };
+    if (item.image) {
+      const fit = look.of("object-fit") === "contain" ? "FIT" : "FILL";
+      paint({ kind: "image", picture: item.image, fit });
+    }
     let stroke = look.border(box, this.#odd);
     const { soft, rings, style } = look.shadows();
     const radius = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
@@ -689,17 +692,18 @@ export class Placer {
     // One inside that is as thick as the box covers it whole: a tint, which CSS paints under the words.
     const covers = ({ inner, spread }: KitShadow) => inner && spread * 2 >= Math.min(width, height);
     for (const { color, variable } of rings.filter(covers).reverse())
-      fills.push({ kind: "solid", color, ...(variable && { variable }) });
+      paint({ kind: "solid", color, ...(variable && { variable }) });
     const lines = rings.filter((ring) => !covers(ring));
     const extra = this.#rings(look, lines, box, radius, {
       hasStroke: stroke !== undefined,
-      isEmpty: item.kids.length === 0,
+      isEmpty: item.kids.length + patches.length === 0,
     });
+    const behind = this.#behind(patches, box, stroke, radius);
     stroke ??= extra.stroke;
     const blur = /blur\(([\d.]+)px\)/.exec(look.of("backdrop-filter"))?.[1];
     const row = this.#row(item);
     const base = this.#base(item, sizing, from);
-    const paint = {
+    const own = {
       ...(fills.length > 0 && { fills }),
       ...(stroke && { stroke }),
       ...(radius.some((corner) => corner > 0) && { radius }),
@@ -709,8 +713,9 @@ export class Placer {
       ...(blur && Number(blur) > 0 && { backdrop: 2 * Number(blur) }),
     };
     const { inner, outer, outlines } = extra;
-    if (item.kids.length + inner.length + outer.length + outlines.length === 0)
-      return { kind: "rect", ...base, ...paint, ...(Object.keys(bound).length > 0 && { bound }) };
+    const layers = [item.kids, behind, inner, outer, outlines];
+    if (layers.every(({ length }) => length === 0))
+      return { kind: "rect", ...base, ...own, ...(Object.keys(bound).length > 0 && { bound }) };
 
     const room = this.#drafter.room(look, box);
     let layout: KitLayout | undefined;
@@ -729,12 +734,12 @@ export class Placer {
         : [...under, ...placed.children, ...above];
       const padding = [0, 0, 0, 0] as [number, number, number, number];
       const fields = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"];
-      const edge = stroke?.align === "INSIDE" ? stroke.weight : 0;
+      const weight = stroke?.align === "INSIDE" ? stroke.weight : 0;
       (["top", "right", "bottom", "left"] as const).forEach((name, at) => {
         padding[at] = look.px(`padding-${name}`);
         if (padding[at]) bind(fields[at] as string, look.length(`padding-${name}`));
         // A side of the border without a colour isn't drawn beside the others, and is room all the same.
-        const drawn = typeof edge === "number" ? edge : (edge[at] ?? 0);
+        const drawn = typeof weight === "number" ? weight : (weight[at] ?? 0);
         const line =
           look.of(`border-${name}-style`) === "none" ? 0 : look.px(`border-${name}-width`);
         if (line > drawn) {
@@ -773,13 +778,13 @@ export class Placer {
     const frame: KitFrame = {
       kind: "frame",
       ...base,
-      ...paint,
+      ...own,
       ...(cuts && { clips: true as const }),
       ...(layout && { layout }),
       ...(Object.keys(bound).length > 0 && { bound }),
       children: layout?.firstOnTop
-        ? [...(cuts ? [] : outlines), ...content, ...inner, ...(cuts ? [] : outer)]
-        : [...(cuts ? [] : outer), ...inner, ...content, ...(cuts ? [] : outlines)],
+        ? [...(cuts ? [] : outlines), ...content, ...inner, ...behind, ...(cuts ? [] : outer)]
+        : [...(cuts ? [] : outer), ...behind, ...inner, ...content, ...(cuts ? [] : outlines)],
     };
     const whole =
       soft.some(({ spread }) => spread !== 0) && !(cuts && fills.length > 0)
@@ -788,6 +793,66 @@ export class Placer {
     return cuts && outer.length + outlines.length > 0
       ? this.#ringed(whole, outer, outlines)
       : whole;
+  }
+
+  /** What a background shows in a part of its box, or as a pattern: layers under all others, inside the border. */
+  #behind(
+    patches: readonly Patch[],
+    [, , width, height]: Rect,
+    stroke: KitStroke | undefined,
+    radius: readonly [number, number, number, number],
+  ): KitNode[] {
+    if (patches.length === 0) return [];
+    const weight = stroke?.align === "INSIDE" ? stroke.weight : 0;
+    const [top, right, bottom, left] =
+      typeof weight === "number" ? [weight, weight, weight, weight] : weight;
+    const inside: Rect = [left, top, width - left - right, height - top - bottom];
+    const isRound = radius.some((corner) => corner > 0);
+    // Round corners cut it off, and the dots at an edge are only half there.
+    const isCut = isRound || patches.some(({ stroke }) => stroke);
+    const [dx, dy] = isCut ? [left, top] : [0, 0];
+    const place = ([x, y, width, height]: Rect, hold: readonly [Hold, Hold]) => ({
+      ...{ x: round(x - dx), y: round(y - dy), width: round(width), height: round(height) },
+      ...{ across: "FIXED" as const, down: "FIXED" as const, loose: true as const, hold },
+    });
+    const nodes = patches.flatMap(({ part, fill, data, stroke }): KitNode[] => {
+      const seen = part ? shared(part, inside) : inside;
+      const fills = fill && {
+        fills: [part || !fill ? fill : cropped(fill, inside, [0, 0, width, height])],
+      };
+      if (data === undefined) {
+        const hold = part ? (["SCALE", "SCALE"] as const) : (["STRETCH", "STRETCH"] as const);
+        return seen[2] < 0.05 || seen[3] < 0.05
+          ? []
+          : [{ kind: "rect", name: "background", ...place(seen, hold), ...fills }];
+      }
+      const [x = 0, y = 0] = part ?? [];
+      const subpaths = moved(data, [1, 0, 0, 1, x, y]);
+      const at = boundsOf(subpaths);
+      const box: Rect = [at.left, at.top, at.right - at.left, at.bottom - at.top];
+      const paths = [{ data: pathData(subpaths, -at.left, -at.top), rule: "NONZERO" as const }];
+      return [
+        {
+          ...{ kind: "vector", name: "pattern", ...place(box, ["SCALE", "SCALE"]), ...fills },
+          paths: fill ? paths : paths.map(({ data }) => ({ data, rule: "NONE" as const })),
+          ...(stroke && { stroke }),
+        },
+      ];
+    });
+    if (!isCut) return nodes;
+    const corners = radius.map((corner, at) => {
+      const [across, down] = [at === 0 || at === 3 ? left : right, at < 2 ? top : bottom];
+      return round(Math.max(0, corner - Math.min(across, down)));
+    }) as [number, number, number, number];
+    return [
+      {
+        ...{ kind: "frame", name: "background", clips: true },
+        ...place([...inside], ["STRETCH", "STRETCH"]),
+        ...{ x: round(left), y: round(top) },
+        ...(isRound && { radius: corners }),
+        children: nodes,
+      },
+    ];
   }
 
   /** A frame that cuts off what lies outside it, in one that doesn't and has its rings. */

@@ -9,8 +9,11 @@ import type {
   Rgba,
   SolidPaint,
 } from "../../apps/figma/src/kit.ts";
-import { listed, rgbaOf, sameColour, shadowsOf } from "./colours.ts";
+import { type Patch, patchesOf } from "./backgrounds.ts";
+import { rgbaOf, sameColour, shadowsOf } from "./colours.ts";
 import type { Dyes, FoundColour } from "./dyes.ts";
+import { alongAngle, coloursOf, isColour, type ShapePlace, svgWay } from "./gradients.ts";
+import { listed } from "./lengths.ts";
 import type { Reading } from "./open.ts";
 import { get, type Prop, px } from "./page/props.ts";
 import type { RawGradient, Rect } from "./page/read.ts";
@@ -178,6 +181,12 @@ export class Palette {
   }
 }
 
+/** What a box is filled with, and what of its background lies on that. */
+export interface Ground {
+  fills: KitPaint[];
+  patches: Patch[];
+}
+
 /** The styles of one element in every light. */
 export class Look {
   readonly #reading: Reading;
@@ -243,59 +252,62 @@ export class Look {
     return this.#palette.thin(paint, opacity);
   }
 
-  /** The fills of a box, the lowest first. `odd` hears of what Figma can't fill with. */
-  fills(box: Rect, odd: (what: string) => void): KitPaint[] {
-    const fills: KitPaint[] = [];
+  /** The room inside a box's border, from the corner of the box. A background's pictures are laid out in it. */
+  #inside([, , width, height]: Rect): Rect {
+    const [top, right, bottom, left] = (["top", "right", "bottom", "left"] as const).map((side) =>
+      this.of(`border-${side}-style`) === "none" ? 0 : this.px(`border-${side}-width`),
+    ) as [number, number, number, number];
+    return [left, top, width - left - right, height - top - bottom];
+  }
+
+  /** What fills a box, the lowest first, and what of it needs layers. `odd` hears of what Figma can't show. */
+  ground(box: Rect, odd: (what: string) => void): Ground {
+    const ground: Ground = { fills: [], patches: [] };
+    const lay = (patch: Patch) => {
+      if (patch.fill && !patch.part && ground.patches.length === 0) ground.fills.push(patch.fill);
+      else ground.patches.push(patch);
+    };
     const below = this.colour("background-color");
-    if (below) fills.push(below);
+    if (below) lay({ fill: below });
     const image = this.of("background-image");
-    if (image === "none" || image === "") return fills;
+    if (image === "none" || image === "") return ground;
     const [layers, dark] = [listed(image), listed(this.dark("background-image"))];
     const coats = this.#dyed("background-image").map((pair) => pair.map(listed));
-    if (this.of("background-size") !== "auto") odd("a background with a size of its own");
+    const [sizes, places, repeats] = (
+      ["background-size", "background-position", "background-repeat"] as const
+    ).map((name) => listed(this.of(name))) as [string[], string[], string[]];
+    const around = { inside: this.#inside(box), size: [box[2], box[3]] as const };
     for (let at = layers.length - 1; at >= 0; at--) {
+      const layer = layers[at] ?? "";
+      if (layer === "none") continue;
+      // A list that is too short begins again.
+      const own = (list: readonly string[]) => list[at % (list.length || 1)] ?? "";
+      const laid = { size: own(sizes), place: own(places), repeat: own(repeats) };
       const dyed = coats.map(([day, night]) => [day?.[at] ?? "", night?.[at] ?? ""] as const);
-      const paint = this.#gradient([layers[at] ?? "", dark[at] ?? layers[at] ?? ""], dyed, box);
-      if (paint) fills.push(paint);
-      else if (paint === undefined) odd("a background that is no plain gradient");
+      const colours = this.#colours([layer, dark[at] ?? layer], dyed);
+      const patches = patchesOf(layer, laid, around, colours, (paint) => this.thin(paint, 0));
+      if (patches) patches.forEach(lay);
+      else odd("a background that is no plain gradient");
     }
+    return ground;
+  }
+
+  /** The fills of a box that needs no layers for them. */
+  fills(box: Rect, odd: (what: string) => void): KitPaint[] {
+    const { fills, patches } = this.ground(box, odd);
+    if (patches.length > 0) odd("a background that is no plain gradient");
     return fills;
   }
 
-  /** A gradient as a computed style writes it. Null when it shows nothing, undefined when it is another kind. */
-  #gradient(
-    both: Pair,
-    coats: readonly Pair[],
-    [, , width, height]: Rect,
-  ): GradientPaint | null | undefined {
-    const inside = (text: string) => listed(/^linear-gradient\((.*)\)$/s.exec(text)?.[1] ?? "");
-    const [light, dark] = [inside(both[0]), inside(both[1])];
-    const dyed = coats.map(([day, night]) => [inside(day), inside(night)] as const);
-    if (light.length < 2) return undefined;
-    const way = light[0] ?? "";
-    const hasWay = /^(?:to\s|-?[\d.]+(?:deg|rad|turn)\b)/.test(way);
-    const angle = hasWay ? angleOf(way, width, height) : 180;
-    if (angle === undefined) return undefined;
-    const from = hasWay ? 1 : 0;
-    const turn = (angle * Math.PI) / 180;
-    const long = Math.abs(width * Math.sin(turn)) + Math.abs(height * Math.cos(turn));
-    const stops = light.slice(from).map((text, index) => {
-      const [colour, place] = stopOf(text);
-      const at = place === "" ? index / Math.max(1, light.length - from - 1) : along(place, long);
-      if (at === undefined || at < 0 || at > 1.0001) return undefined;
-      const same = (list: readonly string[]) => stopOf(list[from + index] ?? text)[0];
+  /** What each colour of a gradient is. Nothing for one that can't be seen. */
+  #colours(both: Pair, coats: readonly Pair[]): (SolidPaint | undefined)[] {
+    const [light, dark] = [coloursOf(both[0]), coloursOf(both[1])];
+    const dyed = coats.map(([day, night]) => [coloursOf(day), coloursOf(night)] as const);
+    return light.map((colour, index) => {
+      const same = (list: readonly string[]) => list[index] ?? colour;
       const pairs = dyed.map(([day, night]) => [same(day), same(night)] as const);
-      const paint = this.#palette.paint(colour, same(dark), pairs);
-      return {
-        at: round4(Math.min(1, at)),
-        color: paint?.color ?? rgbaOf(colour),
-        ...(paint?.variable && { variable: paint.variable }),
-      };
+      return isColour(colour) ? this.#palette.paint(colour, same(dark), pairs) : undefined;
     });
-    if (stops.includes(undefined)) return undefined;
-    const real = stops.filter((each) => each !== undefined);
-    if (real.every(({ color }) => color[3] < 0.002)) return null;
-    return { kind: "linear", transform: alongAngle(angle, width, height), stops: real };
   }
 
   /** The line around a box, inside its edge as in CSS. One that can't be seen still takes room. */
@@ -410,96 +422,16 @@ export class Look {
   }
 }
 
-/** A stop of a gradient as its colour and its place: "rgb(0, 0, 0)" and "50%". */
-function stopOf(text: string): [colour: string, place: string] {
-  let depth = 0;
-  for (const [at, letter] of [...text.trim()].entries()) {
-    if (letter === "(") depth++;
-    if (letter === ")") depth--;
-    if (letter === " " && depth === 0)
-      return [
-        text.trim().slice(0, at),
-        text
-          .trim()
-          .slice(at + 1)
-          .trim(),
-      ];
-  }
-  return [text.trim(), ""];
-}
-
-/** A place on a line of so many pixels, as a share of it: "50%", "12px" or "calc(50% + 12px)". */
-function along(place: string, long: number): number | undefined {
-  const parts = /^(?:calc\()?(-?[\d.]+%)?(?:\s*([+-])\s*)?(-?[\d.]+px)?\)?$/.exec(place);
-  if (!parts || !(parts[1] || parts[3])) return undefined;
-  const [, share = "0", sign, length = "0"] = parts;
-  const pixels = Number.parseFloat(length) * (sign === "-" ? -1 : 1);
-  return Number.parseFloat(share) / 100 + pixels / (long || 1);
-}
-
-function angleOf(way: string, width: number, height: number): number | undefined {
-  const [, number, unit] = /^(-?[\d.]+)(deg|rad|turn)$/.exec(way) ?? [];
-  if (number) return Number(number) * (unit === "rad" ? 180 / Math.PI : unit === "turn" ? 360 : 1);
-  const plain = { "to top": 0, "to right": 90, "to bottom": 180, "to left": 270 }[way];
-  if (plain !== undefined) return plain;
-  // To a corner: across the diagonal that joins the other two.
-  const [, down, side] = /^to (top|bottom) (left|right)$/.exec(way) ?? [];
-  if (!down) return undefined;
-  const slope = (Math.atan2(height, width) * 180) / Math.PI;
-  if (down === "top") return side === "right" ? slope : 360 - slope;
-  return side === "right" ? 180 - slope : 180 + slope;
-}
-
-/** Figma's matrix for a line from one point of a box to another: it takes the box's unit square to one where the gradient runs from left to right. */
-export function alongLine(
-  [x1, y1]: readonly [number, number],
-  [x2, y2]: readonly [number, number],
-  width: number,
-  height: number,
-): GradientPaint["transform"] {
-  const [dx, dy] = [x2 - x1, y2 - y1];
-  const long = dx * dx + dy * dy || 1;
-  const five = (x: number) => Math.round(x * 1e5) / 1e5 + 0;
-  // t = ((p - from) · d) / |d|², and across it the same at a right angle.
-  const row = (ax: number, ay: number, off: number) =>
-    [
-      five((ax * width) / long),
-      five((ay * height) / long),
-      five(-(x1 * ax + y1 * ay) / long + off),
-    ] as const;
-  return [row(dx, dy, 0), row(-dy, dx, 0.5)];
-}
-
-/** The same for an angle of CSS, where the line is long enough to reach the corners. */
-export function alongAngle(degrees: number, width: number, height: number) {
-  const turn = (degrees * Math.PI) / 180;
-  const [sin, cos] = [Math.sin(turn), Math.cos(turn)];
-  const half = (Math.abs(width * sin) + Math.abs(height * cos)) / 2;
-  const [cx, cy] = [width / 2, height / 2];
-  return alongLine(
-    [cx - sin * half, cy + cos * half],
-    [cx + sin * half, cy - cos * half],
-    width,
-    height,
-  );
-}
-
-/** A gradient of an SVG for a shape in a box, whose left upper corner is at `x`, `y` in the gradient's own units. */
+/** A gradient of a drawing on one of its shapes. */
 export function svgGradient(
-  { kind, units, at, matrix, stops }: RawGradient,
+  gradient: RawGradient,
   look: (key: string) => Look,
-  [x, y, width, height]: Rect,
-): GradientPaint | undefined {
-  if (kind !== "linear") return undefined;
-  const [a, b, c, d, e, f] = matrix;
-  const point = (px = 0, py = 0): [number, number] => {
-    const [tx, ty] = [a * px + c * py + e, b * px + d * py + f];
-    return units === "userSpaceOnUse" ? [tx - x, ty - y] : [tx * width, ty * height];
-  };
+  place: ShapePlace,
+): GradientPaint {
   return {
-    kind: "linear",
-    transform: alongLine(point(at[0], at[1]), point(at[2], at[3]), width, height),
-    stops: stops.map(({ at, key }) => {
+    kind: gradient.kind,
+    transform: svgWay(gradient, place),
+    stops: gradient.stops.map(({ at, key }) => {
       const style = look(key);
       const paint = style.colour("stop-color");
       const thinned = paint && style.thin(paint, Number(style.of("stop-opacity") || 1));

@@ -18,6 +18,7 @@ const UNFIT = [
   "a shadow without a surface",
   "dots at the left end of a line",
   "a drawing with",
+  "a pattern in a drawing",
   "a box on several lines",
 ];
 

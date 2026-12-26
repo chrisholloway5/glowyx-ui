@@ -327,6 +327,51 @@ describe("rings", () => {
   });
 });
 
+describe("a background that is no fill of Figma's", () => {
+  const stripes = {
+    "background-image":
+      "repeating-linear-gradient(90deg, rgb(255, 0, 0) 0px, rgb(255, 0, 0) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 6px)",
+  };
+  const shown = async (look: Drawn["look"]) => {
+    const from = page();
+    const words = from.text("40", [4, 1, 16]);
+    return layersOf(from, from.box([0, 0, 24, 20], { look: { ...fill, ...look } }, [words]));
+  };
+  it("lies under what is in the box", async () => {
+    const { kit, odd } = await shown(stripes);
+    expect(odd).toEqual([]);
+    expect(kit.fills).toHaveLength(1);
+    expect(kit.children).toMatchObject([
+      { kind: "vector", name: "pattern", loose: true, x: 0, width: 20, height: 20 },
+      { kind: "text" },
+    ]);
+  });
+  it("is cut off by round corners, inside the border", async () => {
+    const sides = ["top", "right", "bottom", "left"].map((side) => ({
+      [`border-${side}-style`]: "solid",
+      [`border-${side}-width`]: "1px",
+    }));
+    const corner = { "border-top-left-radius": "6px" };
+    const { kit } = await shown(Object.assign({}, stripes, corner, ...sides));
+    expect(kit.children[0]).toMatchObject({
+      ...{ kind: "frame", name: "background", clips: true, x: 1, y: 1, width: 22, height: 18 },
+      radius: [5, 0, 0, 0],
+      children: [{ kind: "vector", x: 0, y: 0 }],
+    });
+  });
+  it("may fill only a part of the box", async () => {
+    const { kit } = await shown({
+      "background-image": "linear-gradient(rgb(255, 0, 0), rgb(255, 0, 0))",
+      ...{ "background-size": "100% 50%", "background-position": "0% 100%" },
+      "background-repeat": "no-repeat",
+    });
+    expect(kit.children[0]).toMatchObject({
+      ...{ kind: "rect", y: 10, width: 24, height: 10, hold: ["SCALE", "SCALE"] },
+      fills: [{ color: [1, 0, 0, 1] }],
+    });
+  });
+});
+
 describe("a frame with round corners that cuts off what is in it", () => {
   const cut = async (corner: string) => {
     const from = page();

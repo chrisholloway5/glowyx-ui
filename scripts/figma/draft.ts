@@ -395,8 +395,9 @@ export class Drafter {
     const deaf = () => {};
     const { soft, rings } = look.shadows();
     const line = look.border(box, deaf)?.paint;
+    const { fills, patches } = look.ground(box, deaf);
     return (
-      look.fills(box, deaf).length > 0 ||
+      fills.length + patches.length > 0 ||
       (line !== undefined && (line.kind !== "solid" || line.color[3] > 0)) ||
       soft.length + rings.length > 0 ||
       (look.of("outline-style") !== "none" && look.px("outline-width") > 0)
@@ -707,22 +708,17 @@ export class Drafter {
     const [width, height] = [right - x, bottom - y];
     const box: Rect = [x + left, y + top, width, height];
     const scale = Math.sqrt(Math.abs(a * d - b * c)) || 1;
+    const plain = boundsOf(moved(shape.data, [1, 0, 0, 1, 0, 0]));
+    const own: Rect = [plain.left, plain.top, plain.right - plain.left, plain.bottom - plain.top];
 
     const painted = (name: "fill" | "stroke") => {
       const id = /^url\("?#([^")]+)"?\)/.exec(look.of(name))?.[1];
       if (id !== undefined) {
         const gradient = this.#reading.gradients[id];
-        // Its units are those of the drawing, which the page moves and stretches.
-        const paint =
-          gradient &&
-          svgGradient(gradient, (key) => this.look(key), [
-            (box[0] - e) / a,
-            (box[1] - f) / d,
-            width / a,
-            height / d,
-          ]);
-        if (!paint) this.#odd("a pattern or a round gradient in a drawing");
-        return paint;
+        if (gradient)
+          return svgGradient(gradient, (key) => this.look(key), { own, box, matrix: shape.matrix });
+        this.#odd("a pattern in a drawing");
+        return undefined;
       }
       const solid = look.colour(name);
       const opacity = Number(look.of(`${name}-opacity`) || 1);
