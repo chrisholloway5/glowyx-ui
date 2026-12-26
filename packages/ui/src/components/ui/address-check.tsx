@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import {
   type ForwardedRef,
@@ -11,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useFormReset } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
@@ -154,7 +155,7 @@ export interface AddressCheckOwnProps {
   missing?: readonly AddressField[] | undefined;
   /** What is chosen: `"entered"`, the place of a suggestion, or null for nothing yet. */
   value?: AddressCheckValue | null | undefined;
-  /** What is chosen at first. Default `null`. */
+  /** What is chosen at first, after a form's reset, and for another address. Default `null`. */
   defaultValue?: AddressCheckValue | null | undefined;
   /** Called with the choice and its whole address, to send. */
   onValueChange?: ((value: AddressCheckValue, address: Address) => void) | undefined;
@@ -164,7 +165,10 @@ export interface AddressCheckOwnProps {
   layout?: "cards" | "rows" | undefined;
   /** Default `"md"`. */
   size?: Size | undefined;
-  /** Sends `"entered"`, or the place of the suggestion. A missing part is sent as `name.line2`. */
+  /**
+   * Sends `"entered"`, or the place of the suggestion. A missing part is sent as `name.line2`, also in
+   * a Field, whose own name goes to the choice alone.
+   */
   name?: string | undefined;
   /** The form waits for a choice. Default `false`. */
   required?: boolean | undefined;
@@ -190,6 +194,8 @@ const most = 3;
 type AddedParts = Partial<Record<AddressField, string>>;
 
 const nothing: AddedParts = {};
+
+const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 /**
  * Asks which address is right: the typed one or the one the post knows. What differs is marked, and
@@ -217,20 +223,34 @@ export const AddressCheck = forwardRef<HTMLDivElement, AddressCheckProps>(functi
     labels,
     ...props
   },
-  ref,
+  forwardedRef,
 ) {
   const id = useId();
+  const { key, ref } = useFormReset<HTMLDivElement>(forwardedRef);
   const locale = useFormatLocale(ownLocale);
   const words = { ...defaultLabels, ...labels };
   const heading = useRef<HTMLHeadingElement>(null);
   const firstButton = useRef<HTMLButtonElement>(null);
-  const [value, setValue] = useControllableState<AddressCheckValue | null>({
-    value: controlled,
-    defaultValue,
-  });
+  const firstInput = useRef<HTMLInputElement>(null);
+  const [own, setOwn] = useState<AddressCheckValue | null>(defaultValue);
+  const value = controlled === undefined ? own : controlled;
   const [parts, setParts] = useState<AddedParts>(nothing);
   // What the last press took. Whoever types on has to press again.
   const [taken, setTaken] = useState<AddedParts>(nothing);
+
+  // An answer is about these addresses. For others, or after a reset, the question is a new one, or
+  // the parcel would go to a place that nobody chose. The page may take over the address we gave it.
+  const about = JSON.stringify([entered, suggested]);
+  const [asked, setAsked] = useState({ key, about, given: "" });
+  if (asked.key !== key || asked.about !== about) {
+    const isOurs = asked.key === key && asked.given === JSON.stringify(entered);
+    setAsked({ key, about, given: isOurs ? asked.given : "" });
+    if (!isOurs) {
+      setOwn(defaultValue);
+      setParts(nothing);
+      setTaken(nothing);
+    }
+  }
 
   const suggestions = (
     suggested === undefined ? [] : "country" in suggested ? [suggested] : suggested
@@ -269,7 +289,8 @@ export const AddressCheck = forwardRef<HTMLDivElement, AddressCheckProps>(functi
     words.difference({ label: nameOf(part), ...texts });
 
   const choose = (next: AddressCheckValue, address: Address) => {
-    setValue(next);
+    setOwn(next);
+    setAsked((last) => ({ ...last, given: JSON.stringify(address) }));
     onValueChange?.(next, address);
   };
 
@@ -281,7 +302,7 @@ export const AddressCheck = forwardRef<HTMLDivElement, AddressCheckProps>(functi
       tabIndex={-1}
       data-slot="address-check-title"
       className={cn(
-        "m-0 rounded-sm font-semibold wrap-anywhere focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        "m-0 rounded-sm font-semibold wrap-anywhere focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         size === "sm" ? "text-sm leading-5" : "text-base leading-6",
       )}
     >
@@ -435,67 +456,75 @@ export const AddressCheck = forwardRef<HTMLDivElement, AddressCheckProps>(functi
           {/* With what is typed below, as the parcel will have it. */}
           <Lines lines={toLines(addressLines(complete, { from, locale }))} single={single} />
         </div>
-        {isIncomplete &&
-          missing.map((field) => (
-            <div key={field} data-slot="address-check-field" className="grid max-w-60 gap-1.5">
-              <Label htmlFor={`${id}-${field}`}>
-                {words.parts[field] ??
-                  (field === "line2"
-                    ? "Flat number"
-                    : addressFormat(entered.country).labels[field])}
-              </Label>
-              <Input
-                id={`${id}-${field}`}
-                size={size}
-                name={name && `${name}.${field}`}
-                autoComplete={autocomplete[field]}
-                value={parts[field] ?? entered[field] ?? ""}
-                onChange={(event) => setParts({ ...parts, [field]: event.target.value })}
-              />
-            </div>
-          ))}
         <FormValue
           value={value === null ? null : String(value)}
           name={name}
           required={required}
-          focusRef={firstButton}
+          focusRef={isIncomplete ? firstInput : firstButton}
         >
-          {(field) => (
+          {(answer) => (
             // biome-ignore lint/a11y/noStaticElementInteractions: it only hears that the focus comes and goes, for a Field around it
             <div
-              data-slot="address-check-actions"
-              className="flex flex-wrap gap-2"
-              onFocus={field.onFocus}
-              onBlur={field.onBlur}
+              data-slot="address-check-answer"
+              className={cn("grid min-w-0", size === "sm" ? "gap-3" : "gap-4")}
+              onFocus={answer.onFocus}
+              onBlur={answer.onBlur}
             >
-              {isIncomplete && (
+              {/* The button is the answer that a Field around it waits for, and not what is typed here. */}
+              {isIncomplete &&
+                missing.map((field, i) => (
+                  <BaseField.Root key={field} render={contentsOnly}>
+                    <div data-slot="address-check-field" className="grid max-w-60 gap-1.5">
+                      <Label htmlFor={`${id}-${field}`}>
+                        {words.parts[field] ??
+                          (field === "line2"
+                            ? "Flat number"
+                            : addressFormat(entered.country).labels[field])}
+                      </Label>
+                      <Input
+                        ref={i === 0 ? firstInput : undefined}
+                        id={`${id}-${field}`}
+                        size={size}
+                        name={name && `${name}.${field}`}
+                        autoComplete={autocomplete[field]}
+                        aria-describedby={answer["aria-describedby"]}
+                        aria-invalid={answer["aria-invalid"]}
+                        value={parts[field] ?? entered[field] ?? ""}
+                        onChange={(event) => setParts({ ...parts, [field]: event.target.value })}
+                      />
+                    </div>
+                  </BaseField.Root>
+                ))}
+              <div data-slot="address-check-actions" className="flex flex-wrap gap-2">
+                {isIncomplete && (
+                  <Button
+                    size={size}
+                    // Nothing is added yet, and an answer that does nothing helps nobody.
+                    disabled={!isAdded}
+                    focusableWhenDisabled
+                    onClick={() => {
+                      setTaken(parts);
+                      choose("entered", complete);
+                    }}
+                  >
+                    {words.complete}
+                  </Button>
+                )}
                 <Button
-                  ref={firstButton}
+                  ref={isIncomplete ? undefined : firstButton}
                   size={size}
-                  // Nothing is added yet, and an answer that does nothing helps nobody.
-                  disabled={!isAdded}
-                  focusableWhenDisabled
+                  variant={isIncomplete ? "outline" : "default"}
+                  aria-describedby={isIncomplete ? undefined : answer["aria-describedby"]}
                   onClick={() => {
-                    setTaken(parts);
-                    choose("entered", complete);
+                    setParts(nothing);
+                    setTaken(nothing);
+                    choose("entered", entered);
                   }}
                 >
-                  {words.complete}
+                  {isIncomplete ? words.keep : words.anyway}
                 </Button>
-              )}
-              <Button
-                ref={isIncomplete ? undefined : firstButton}
-                size={size}
-                variant={isIncomplete ? "outline" : "default"}
-                onClick={() => {
-                  setParts(nothing);
-                  setTaken(nothing);
-                  choose("entered", entered);
-                }}
-              >
-                {isIncomplete ? words.keep : words.anyway}
-              </Button>
-              {edit}
+                {edit}
+              </div>
             </div>
           )}
         </FormValue>

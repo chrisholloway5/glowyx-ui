@@ -26,7 +26,7 @@ const props: PropDocs<AddressCheckOwnProps> = {
   defaultValue: {
     type: '"entered" | number | null',
     default: "null",
-    description: "What is chosen at first.",
+    description: "What is chosen at first, after a form's reset, and for another address.",
   },
   onValueChange: {
     type: "(value, address: Address) => void",
@@ -50,7 +50,7 @@ const props: PropDocs<AddressCheckOwnProps> = {
   name: {
     type: "string",
     description:
-      'Sends "entered", or the place of the suggestion, with a form. A missing part is sent as name.line2.',
+      'Sends "entered", or the place of the suggestion, with a form. A missing part is sent as name.line2, also in a Field, whose own name goes to the choice alone.',
   },
   required: { type: "boolean", default: "false", description: "The form waits for a choice." },
   ignore: {
