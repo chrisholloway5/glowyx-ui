@@ -5,7 +5,11 @@ import { openPiece } from "./page.js";
 const piece = { id: "case-study", show: "block" };
 const margin = { top: "15mm", right: "15mm", bottom: "15mm", left: "15mm" };
 
-test("prints on two sheets, with the address at the end and nothing to press", async ({ page }) => {
+test("prints on two sheets, with the address at the end and nothing to press", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Only Chromium makes a PDF");
   await openPiece(page, piece);
   const last = page.getByText("sillmoor.example/work/school-yard");
   await last.evaluate((line) => line.style.setProperty("color", "#1001a0", "important"));

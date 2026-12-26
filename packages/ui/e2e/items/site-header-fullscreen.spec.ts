@@ -6,6 +6,12 @@ const piece = { id: "site-header-fullscreen", show: "block" };
 const menuButton = (page: Page) => page.getByRole("button", { name: "Menu" });
 const stage = (page: Page) => page.getByRole("dialog", { name: "Menu" });
 
+/** Safari goes to links only with this one. */
+const tab = (page: Page) =>
+  page.keyboard.press(
+    page.context().browser()?.browserType().name() === "webkit" ? "Alt+Tab" : "Tab",
+  );
+
 const open = async (page: Page) => {
   await menuButton(page).click();
   await expect(stage(page)).toBeVisible();
@@ -62,7 +68,7 @@ test("the focus stays in the stage, and Escape and Back give it back to the butt
   await open(page);
   const reached = new Set<string>();
   for (let step = 0; step < 14; step++) {
-    await page.keyboard.press("Tab");
+    await tab(page);
     const where = await page.evaluate(() => {
       const { activeElement } = document;
       if (!activeElement?.closest("[role=dialog]")) return "outside";
@@ -144,7 +150,7 @@ test("a picture belongs to the link under the pointer or with the focus, on wide
       .locator("[aria-hidden=true] > div")
       .evaluateAll((all) => all.findIndex((one) => getComputedStyle(one).opacity === "1"));
   await expect.poll(shown).toBe(0);
-  await page.keyboard.press("Tab");
+  await tab(page);
   await expect.poll(shown).toBe(1);
   await stage(page).getByRole("link", { name: /^Jobs/ }).hover();
   await expect.poll(shown).toBe(3);

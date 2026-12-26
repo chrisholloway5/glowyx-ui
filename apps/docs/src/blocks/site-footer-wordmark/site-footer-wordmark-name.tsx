@@ -99,7 +99,7 @@ function inkOf(box: HTMLElement, name: string): Ink | null {
   return {
     left: start + (style.direction === "rtl" ? spacing : 0),
     width: width / size - spacing - start - end,
-    above: drawn.actualBoundingBoxAscent / large + 0.01,
+    above: drawn.actualBoundingBoxAscent / large + 0.04,
     // Round letters go a hair below their line, which is no hanging.
     below: !standing.test(name) ? below + 0.02 : below > 0.08 ? below - HANGING_CUT : CUT,
   };
