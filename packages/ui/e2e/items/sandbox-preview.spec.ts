@@ -209,3 +209,15 @@ test("Tab goes into the page and out of it, and a button passes it by", async ({
   await expect(button).toBeFocused();
   await expect(ground).not.toHaveAttribute("data-focus-within");
 });
+
+test("a site with a strict content policy is told why nothing runs", {
+  tag: "@engines",
+}, async ({ page }) => {
+  // The browser writes of its own what it has refused.
+  page.removeAllListeners("console");
+  await open(page, "Typed", { head: "Strict" });
+  await page.getByRole("button", { name: "Console" }).click();
+  await expect(root(page).getByRole("listitem")).toContainText("own content policy forbids them");
+  await ready(page);
+  await expect(page.locator("body")).not.toHaveAttribute("data-loads");
+});

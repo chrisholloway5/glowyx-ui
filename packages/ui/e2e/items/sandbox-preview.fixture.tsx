@@ -98,3 +98,8 @@ export const Still = () => (
     />
   </main>
 );
+
+/** For the head: a site that lets no script run but its own files. */
+export const Strict = () => (
+  <meta httpEquiv="Content-Security-Policy" content="script-src 'self'" />
+);
