@@ -20,6 +20,21 @@ export interface Packed {
   files: { path: string }[];
 }
 
+/** What npm has signed for a version, from its address /-/npm/v1/attestations. */
+export interface Signed {
+  attestations: { predicateType: string; bundle: { dsseEnvelope: { payload: string } } }[];
+}
+
+/** npm's record of where a file was built, as the one line that gh reads. Undefined if it has none. */
+export function npmProvenance({ attestations }: Signed, sha512: string): string | undefined {
+  const found = attestations.find(({ predicateType, bundle }) => {
+    if (predicateType !== "https://slsa.dev/provenance/v1") return false;
+    const { subject } = JSON.parse(Buffer.from(bundle.dsseEnvelope.payload, "base64").toString());
+    return subject.some(({ digest }: { digest: { sha512?: string } }) => digest.sha512 === sha512);
+  });
+  return found && `${JSON.stringify(found.bundle)}\n`;
+}
+
 /** The changelog's text for a version, or undefined if it says nothing about it. */
 export function changelogEntry(changelog: string, version: string): string | undefined {
   const [, ...sections] = changelog.split(/^## /m);

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   changelogEntry,
   explainFailure,
+  npmProvenance,
   releaseProblems,
   stagedSummary,
   supportsStaging,
@@ -95,6 +96,28 @@ describe("releaseProblems", () => {
     const version = "0.2.0-beta.1";
     const problems = releaseProblems({ ...good, tag: `v${version}`, version });
     expect(problems.join()).toContain("isn't a plain version");
+  });
+});
+
+describe("npmProvenance", () => {
+  const signed = (predicateType: string, sha512: string) => {
+    const payload = JSON.stringify({ subject: [{ digest: { sha512 } }] });
+    const bundle = { dsseEnvelope: { payload: Buffer.from(payload).toString("base64") } };
+    return { predicateType, bundle };
+  };
+  const slsa = "https://slsa.dev/provenance/v1";
+  const publish = "https://github.com/npm/attestation/tree/main/specs/publish/v0.1";
+
+  it("takes the record of the build, not the one of the publishing, as one line", () => {
+    const built = signed(slsa, "abc");
+    const text = npmProvenance({ attestations: [signed(publish, "abc"), built] }, "abc");
+    expect(text).toBe(`${JSON.stringify(built.bundle)}\n`);
+    expect(text?.split("\n")).toHaveLength(2);
+  });
+
+  it("takes none that is for another file", () => {
+    expect(npmProvenance({ attestations: [signed(slsa, "def")] }, "abc")).toBeUndefined();
+    expect(npmProvenance({ attestations: [] }, "abc")).toBeUndefined();
   });
 });
 
