@@ -54,6 +54,8 @@ const styles = [
 
 /** What names a view. */
 export type ViewSwapValue = string | number;
+const px = (length: string) => Number.parseFloat(length) || 0;
+
 
 interface Shared {
   value: ViewSwapValue;
@@ -156,14 +158,22 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
   const length = useReducedMotion() ? 0 : safeSeconds(duration) * 1000;
   const stage = useRef<HTMLDivElement>(null);
   const move = useRef<Animation>(undefined);
-  /** Takes the box from the height that it has, or had with `last` in it, to that of the new view. */
+  /**
+   * Takes the box from the height that it has, or had with `last` in it, to that of the new view.
+   * `data-moving` is there for the whole change, also where the height stays: the view that comes
+   * still moves when the other has long gone.
+   */
   const resize = useStableCallback((last: HTMLElement) => {
     const box = stage.current;
-    if (!box || tallest || !length || typeof box.animate !== "function") return;
-    const from = (move.current ? box : last).offsetHeight;
+    if (!box || !length || typeof box.animate !== "function") return;
+    const margins = getComputedStyle(last);
+    const from = move.current
+      ? box.offsetHeight
+      : last.offsetHeight + px(margins.marginTop) + px(margins.marginBottom);
     move.current?.cancel();
-    const to = Number.parseFloat(getComputedStyle(box).height) || 0;
-    const animation = box.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+    const to = px(getComputedStyle(box).height);
+    const heights = [{ height: `${from}px` }, { height: `${to}px` }];
+    const animation = box.animate(tallest ? null : heights, {
       duration: length,
       easing: "cubic-bezier(0, 0, 0.2, 1)",
     });
@@ -201,8 +211,8 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
     "data-glowyx-view-swap": "",
     className: cn(
       "glowyx",
-      // Only while something slides: a page or a dialog would get a scrollbar for that moment.
-      variant === "slide" && previous !== undefined && "overflow-x-clip",
+      // Only while something moves: a page or a dialog would get a scrollbar for that moment.
+      (variant === "slide" || variant === "zoom") && "has-[>[data-moving]]:overflow-x-clip",
       className,
     ),
     children: (
@@ -210,8 +220,11 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
         <div
           ref={stage}
           data-view-swap-stage=""
-          // Only its height moves, so rings and shadows at the sides stay whole.
-          className="glowyx relative grid grid-cols-[minmax(0,1fr)] data-moving:overflow-y-clip"
+          className={cn(
+            "glowyx relative grid grid-cols-[minmax(0,1fr)]",
+            // Above and below alone, so rings and shadows at the sides stay whole.
+            (!tallest || variant === "rise" || variant === "zoom") && "data-moving:overflow-y-clip",
+          )}
         >
           <ViewSwapContext.Provider value={shared}>{children}</ViewSwapContext.Provider>
         </div>

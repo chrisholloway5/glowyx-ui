@@ -82,22 +82,50 @@ test(
   },
 );
 
-test("nothing that slides gives a page or a box a scrollbar", everywhere, async ({ page }) => {
-  await open(page, "InABox");
-  const box = page.getByTestId("scroller");
-  const room = () => box.evaluate((el) => el.scrollWidth - el.clientWidth);
-  for (const name of ["two", "one"]) {
-    await go(page, name);
-    await expect(page.locator("[data-ending-style]")).toHaveCount(1);
-    await holdAt(box, 0);
-    expect(await room(), name).toBe(0);
-    await holdAt(box, 0.3);
-    expect(await room(), name).toBe(0);
-    await box.evaluate((el) => {
-      for (const animation of el.getAnimations({ subtree: true })) animation.finish();
+test("nothing that moves gives a page or a box a scrollbar", everywhere, async ({ page }) => {
+  await open(page, "Boxes");
+  /** The boxes in which there is something to scroll to. */
+  const scrolling = () =>
+    page
+      .locator("[data-testid]")
+      .evaluateAll((boxes) =>
+        boxes
+          .filter((el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)
+          .map((el) => el.getAttribute("data-testid")),
+      );
+  expect(await scrolling()).toEqual([]);
+  for (const way of ["forward", "back"]) {
+    await page.getByRole("button", { name: "Turn" }).click();
+    await expect(page.locator("[data-ending-style]")).toHaveCount(6);
+    for (const share of [0, 0.3, 0.9]) {
+      await holdAt(page.locator("body"), share);
+      expect(await scrolling(), `${way}, ${share}`).toEqual([]);
+    }
+    // The view that leaves goes long before the other one is in its place.
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        const { target } = animation.effect as KeyframeEffect;
+        if (target?.hasAttribute("data-ending-style")) animation.finish();
+      }
     });
     await expect(page.locator("[data-ending-style]")).toHaveCount(0);
+    for (const share of [0.05, 0.4]) {
+      await holdAt(page.locator("body"), share);
+      expect(await scrolling(), `${way} alone, ${share}`).toEqual([]);
+    }
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) animation.finish();
+    });
+    await expect(page.locator("[data-moving]")).toHaveCount(0);
   }
+});
+
+test("the margins of a view count for the height it begins from", everywhere, async ({ page }) => {
+  const root = await open(page, "Margins");
+  const before = await height(root);
+  await go(page, "two");
+  await holdAt(root, 0);
+  expect(await height(root)).toBeCloseTo(before, 0);
 });
 
 test(
