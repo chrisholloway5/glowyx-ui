@@ -63,11 +63,11 @@ test("on a wide page the pictures change sides, and each begins beside the last"
   }
 });
 
-test("on a phone the picture comes first and is square", { tag }, async ({ page }) => {
+test("on a phone the picture comes first and is a little less tall", { tag }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await open(page);
   for (const { words, picture } of await boxes(page)) {
     expect(picture.bottom).toBeLessThan(words.top);
-    expect(picture.bottom - picture.top).toBeCloseTo(picture.right - picture.left, 0);
+    expect(picture.bottom - picture.top).toBeCloseTo((picture.right - picture.left) * 1.2, 0);
   }
 });

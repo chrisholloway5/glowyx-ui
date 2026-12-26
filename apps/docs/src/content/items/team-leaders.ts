@@ -10,7 +10,7 @@ export default {
   keywords: ["founders", "partners", "leadership", "board", "about us", "our team", "management"],
   makeItYours: [
     {
-      text: "The people stand in `team-leaders-data.tsx`. `picture` is the address of a photo, best one that is taller than wide, and `focalPoint` says where the face is, so that it stays in sight on a phone, where the picture is square.",
+      text: "The people stand in `team-leaders-data.tsx`. `picture` is the address of a photo, best one that is taller than wide, and `focalPoint` says where the face is, so that it stays in sight on a phone, where the picture is less tall.",
       code: '{ id: "maud", name: "Maud Everlant", role: "Gardens", picture: "/people/maud.jpg", focalPoint: { x: 0.5, y: 0.3 } }',
     },
     {

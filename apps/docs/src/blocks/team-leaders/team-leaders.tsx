@@ -62,7 +62,7 @@ export function TeamLeaders({
                 ratio="3/4"
                 priority={priority && at === 0}
                 className={cn(
-                  "w-full self-start @max-2xl:order-first @max-2xl:aspect-square @2xl:row-start-1 @5xl:col-span-5 @5xl:row-span-3",
+                  "w-full self-start @max-2xl:order-first @max-2xl:aspect-5/6 @2xl:row-start-1 @5xl:col-span-5 @5xl:row-span-3",
                   at % 2 === 1 ? "@2xl:col-start-2 @5xl:col-start-8" : "@2xl:col-start-1",
                 )}
               />
