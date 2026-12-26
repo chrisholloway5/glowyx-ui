@@ -24,7 +24,8 @@ import {
   story as ourStory,
 } from "./testimonial-split-data";
 
-export interface TestimonialSplitProps extends Omit<SectionProps, "title" | "children"> {
+export interface TestimonialSplitProps
+  extends Omit<SectionProps, "title" | "children" | "results"> {
   quote?: Testimonial;
   logo?: ReactNode;
   /** The large picture, as an address or an element, with the place of the face. */

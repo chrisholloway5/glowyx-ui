@@ -58,7 +58,7 @@ export function TeamLeaders({
             >
               <Words person={person} isTurned={at % 2 === 1} />
               <PersonMedia
-                person={{ ...person, role: undefined }}
+                person={selfOf(person)}
                 ratio="3/4"
                 priority={priority && at === 0}
                 className={cn(
@@ -74,8 +74,18 @@ export function TeamLeaders({
   );
 }
 
+/** What the library knows of somebody, without our own texts and links. */
+const selfOf = ({ id, name, role, picture, focalPoint }: Leader) => ({
+  id,
+  name,
+  role,
+  picture,
+  focalPoint,
+});
+
 function Words({ person, isTurned }: { person: Leader; isTurned: boolean }) {
   const { words, said, about, links = [] } = person;
+  const self = selfOf(person);
   const large =
     "mt-6 text-balance font-semibold text-2xl/8 tracking-[-0.02em] @2xl:text-3xl/9 @5xl:text-4xl/11";
   return (
@@ -86,8 +96,8 @@ function Words({ person, isTurned }: { person: Leader; isTurned: boolean }) {
       )}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-border border-b pb-3">
-        <PersonName person={person} className="wrap-anywhere min-w-0" />
-        <PersonRole person={person} className="wrap-anywhere min-w-0" />
+        <PersonName person={self} className="wrap-anywhere min-w-0" />
+        <PersonRole person={self} className="wrap-anywhere min-w-0" />
       </div>
       {words &&
         (said ? (
