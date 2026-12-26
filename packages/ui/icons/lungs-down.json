@@ -1,0 +1,14 @@
+{
+  "id": "lungs-down",
+  "title": "Lungs with arrow down",
+  "category": "medicine",
+  "tags": [
+    "download breathing",
+    "breathing down",
+    "save breathing",
+    "lower breathing",
+    "download respiration",
+    "respiration down"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lungs-check",
+  "title": "Lungs with check",
+  "category": "medicine",
+  "tags": [
+    "breathing done",
+    "approved breathing",
+    "confirmed breathing",
+    "breathing complete",
+    "respiration done",
+    "approved respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-check" }]
+}

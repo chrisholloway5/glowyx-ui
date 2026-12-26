@@ -1,0 +1,14 @@
+{
+  "id": "lungs-search",
+  "title": "Lungs search",
+  "category": "medicine",
+  "tags": [
+    "find breathing",
+    "look for breathing",
+    "browse breathing",
+    "breathing lookup",
+    "find respiration",
+    "look for respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-search" }]
+}

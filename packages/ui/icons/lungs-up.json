@@ -1,0 +1,14 @@
+{
+  "id": "lungs-up",
+  "title": "Lungs with arrow up",
+  "category": "medicine",
+  "tags": [
+    "upload breathing",
+    "breathing up",
+    "send breathing",
+    "raise breathing",
+    "upload respiration",
+    "respiration up"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-arrow-up" }]
+}

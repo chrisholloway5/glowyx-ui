@@ -1,0 +1,14 @@
+{
+  "id": "lungs-plus",
+  "title": "Lungs with plus",
+  "category": "medicine",
+  "tags": [
+    "add breathing",
+    "new breathing",
+    "create breathing",
+    "extra breathing",
+    "add respiration",
+    "new respiration"
+  ],
+  "shapes": [{ "part": "lungs" }, { "part": "badge-plus" }]
+}
