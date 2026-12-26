@@ -1,0 +1,14 @@
+{
+  "id": "robot-minus",
+  "title": "Robot with minus",
+  "category": "ai",
+  "tags": [
+    "remove robot",
+    "take away robot",
+    "fewer robot",
+    "less robot",
+    "remove chatbot",
+    "take away chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-minus" }]
+}
