@@ -197,7 +197,7 @@ function Trail({
                   aria-current="location"
                   tabIndex={-1}
                   dir="auto"
-                  className="inline-flex min-h-6 min-w-0 items-center rounded-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                  className="inline-flex min-h-6 min-w-0 items-center rounded-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                 >
                   {name || topLabel}
                 </span>
