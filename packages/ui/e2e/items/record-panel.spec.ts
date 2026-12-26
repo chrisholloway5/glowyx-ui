@@ -170,6 +170,41 @@ test("asks before typed text is lost, whichever way it is left", { tag: "@engine
   // It isn't asked again: nothing has been typed into this one.
   await page.getByRole("button", { name: "Close" }).click();
   await expect(beside(page, "Guest 2")).toHaveCount(0);
+  await expect(row(page, "Guest 2")).toBeFocused();
+
+  // The focus was in the question when the panel went.
+  await row(page, "Guest 1").click();
+  await field.fill("Faro");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Leave" }).click();
+  await expect(beside(page, "Guest 1")).toHaveCount(0);
+  await expect(question).toHaveCount(0);
+  await expect(row(page, "Guest 1")).toBeFocused();
+
+  // Another row, whose title gets the focus as it does without a question.
+  await row(page, "Guest 1").click();
+  await field.fill("Faro");
+  await row(page, "Guest 2").click();
+  await page.getByRole("button", { name: "Leave" }).click();
+  await expect(question).toHaveCount(0);
+  await expect(title(page, "Guest 2")).toBeFocused();
+});
+
+test("asks on a phone too, and gives the focus back", { tag: "@engines" }, async ({ page }) => {
+  await page.setViewportSize(phone);
+  await open(page, "Edit");
+  await row(page, "Guest 1").click();
+  await page.getByRole("textbox", { name: "Town" }).fill("Faro");
+  await page.keyboard.press("Escape");
+  const question = page.getByRole("alertdialog", { name: "Leave without saving?" });
+  await page.getByRole("button", { name: "Keep editing" }).click();
+  await expect(question).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Town" })).toHaveValue("Faro");
+  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: "Leave" }).click();
+  await expect(question).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(row(page, "Guest 1")).toBeFocused();
 });
 
 test("opens from a menu, and closes when its row is deleted there", { tag: "@engines" }, async ({
@@ -224,6 +259,59 @@ test("has an address, and Back closes it", { tag: "@engines" }, async ({ page })
   await expect(beside(page, "Guest 2")).toHaveCount(0);
   await expect.poll(query).toBe("");
   await expect(link("Guest 2")).toBeFocused();
+});
+
+test("Back asks once, and the focus is at the row after it", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize(wide);
+  await open(page, "AddressEdit");
+  const query = () => new URL(page.url()).search;
+  const link = (name: string) => page.getByRole("link", { name, exact: true });
+  const field = page.getByRole("textbox", { name: "Town" });
+  const question = page.getByRole("alertdialog", { name: "Leave without saving?" });
+  await link("Guest 1").click();
+  await field.fill("Faro");
+  await page.evaluate(() => history.back());
+  await expect(question).toBeVisible();
+  // The record is still open, so its address stands there, and another Back asks nothing more.
+  await expect.poll(query).toBe("?guest=1");
+  await page.evaluate(() => history.back());
+  await expect.poll(query).toBe("?guest=1");
+  await expect(question).toHaveCount(1);
+  await page.getByRole("button", { name: "Keep editing" }).click();
+  await expect(question).toHaveCount(0);
+  await expect(field).toHaveValue("Faro");
+  await page.evaluate(() => history.back());
+  await page.getByRole("button", { name: "Leave" }).click();
+  await expect(beside(page, "Guest 1")).toHaveCount(0);
+  await expect.poll(query).toBe("");
+  await expect(link("Guest 1")).toBeFocused();
+});
+
+test("leaves the page where it is scrolled to", { tag: "@engines" }, async ({ page }) => {
+  await page.setViewportSize(wide);
+  await open(page, "AddressEdit");
+  const link = (name: string) => page.getByRole("link", { name, exact: true });
+  const top = () => page.evaluate(() => Math.round(window.scrollY));
+  const restoration = () => page.evaluate(() => history.scrollRestoration);
+  for (const close of [
+    () => page.getByRole("button", { name: "Close" }).click(),
+    () => page.evaluate(() => history.back()),
+  ]) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await link("Guest 1").click();
+    await link("Guest 50").click();
+    await expect(title(page, "Guest 50")).toBeFocused();
+    const before = await top();
+    expect(before).toBeGreaterThan(500);
+    await close();
+    await expect(beside(page, "Guest 50")).toHaveCount(0);
+    await expect.poll(() => new URL(page.url()).search).toBe("");
+    // On the way to another page and back the browser is to find its place as ever.
+    await expect.poll(restoration).toBe("auto");
+    expect(Math.abs((await top()) - before)).toBeLessThan(5);
+  }
 });
 
 for (const [scene, dir, wider] of [

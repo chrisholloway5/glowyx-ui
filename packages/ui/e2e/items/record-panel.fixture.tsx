@@ -34,6 +34,11 @@ const guests: Row[] = Array.from({ length: 7 }, (_, i) => ({
     i === 2 ? "Friends of the Railway between Oldenburg and Wilhelmshaven e.V." : `Guest ${i + 1}`,
   town: towns[i % 3] as string,
 }));
+const many: Row[] = Array.from({ length: 60 }, (_, i) => ({
+  id: String(i + 1),
+  name: `Guest ${i + 1}`,
+  town: towns[i % 3] as string,
+}));
 const columns: DataColumn<Row>[] = [
   { id: "name", header: "Name", rowHeader: true, sortable: true },
   { id: "town", header: "Town" },
@@ -131,6 +136,42 @@ export function Address() {
           {({ town }) => <RecordPanelBody>From {town}</RecordPanelBody>}
         </RecordPanel>
       </div>
+    </main>
+  );
+}
+
+/** With an address, a page higher than the window, and text that isn't saved. */
+export function AddressEdit() {
+  const [isDirty, setIsDirty] = useState(false);
+  const table = useDataTable({
+    rows: many,
+    columns,
+    getRowId: ({ id }) => id,
+    defaultState: { pageSize: "all" },
+  });
+  const panel = useRecordPanel({
+    table,
+    href: (id) => (id === null ? "?" : `?guest=${id}`),
+    canLeave: () =>
+      !isDirty ||
+      confirm({ title: "Leave without saving?", action: "Leave", cancel: "Keep editing" }),
+    onValueChange: () => setIsDirty(false),
+  });
+  return (
+    <main style={{ paddingInline: 16 }}>
+      <h1>Guests</h1>
+      <div className="flex">
+        <DataTable table={table} label="Guests" features={[panel.feature]} />
+        <RecordPanel panel={panel} title={({ name }) => name}>
+          {(row) => (
+            <RecordPanelBody>
+              <Label htmlFor="town">Town</Label>
+              <Input id="town" defaultValue={row.town} onChange={() => setIsDirty(true)} />
+            </RecordPanelBody>
+          )}
+        </RecordPanel>
+      </div>
+      <DialogHost />
     </main>
   );
 }

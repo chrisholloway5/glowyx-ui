@@ -271,7 +271,7 @@ export default {
     {
       id: "unsaved",
       title: "Changes that aren't saved",
-      text: "`canLeave` is asked before every other row, arrow, Escape, press beside the drawer and step back. Return `false` to stay, or what `confirm` gives. A tablet that is turned keeps the panel as it is, so nothing typed is lost. For links and for closing the tab there is `useLeaveGuard`.",
+      text: "`canLeave` is asked before every other row, arrow, Escape, press beside the drawer and step back. Return `false` to stay, or what `confirm` gives. A tablet that is turned keeps the panel as it is, so nothing typed is lost. For other links and for closing the tab there is `useLeaveGuard`. With `href` the rows are links too: let them through with its `allow`, as `canLeave` asks about them, or people are asked twice.",
       code: 'const panel = useRecordPanel({\n  table,\n  canLeave: () => !isDirty || confirm({ title: "Leave without saving?", action: "Leave" }),\n});',
     },
     {

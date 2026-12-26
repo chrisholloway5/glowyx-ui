@@ -10,6 +10,7 @@ import {
   type UseDataTableOptions,
   useDataTable,
 } from "../../hooks/use-data-table.js";
+import { useLeaveGuard } from "../../hooks/use-leave-guard.js";
 import {
   type RecordPanelChangeDetails,
   type RecordPanelModel,
@@ -78,13 +79,20 @@ function Orders({ rows = orders, options, using, own }: Props) {
 }
 
 /** Its rows come when somebody presses "Answer". */
-function Server({ onPage }: { onPage?: (page: number) => void }) {
+function Server({
+  onPage,
+  using,
+}: {
+  onPage?: (page: number) => void;
+  using?: Partial<UseRecordPanelOptions<Order>>;
+}) {
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState(orders.slice(0, 3));
   return (
     <>
       <Orders
         rows={rows}
+        using={using}
         options={{
           mode: "server",
           rowCount: 7,
@@ -100,6 +108,12 @@ function Server({ onPage }: { onPage?: (page: number) => void }) {
       </button>
     </>
   );
+}
+
+/** Beside what holds links and the closing of the tab. */
+function Guarded({ onAttempt, using }: { onAttempt: () => void } & Props) {
+  useLeaveGuard(true, { allow: (to) => to.startsWith("/orders/"), onAttempt });
+  return <Orders using={using} />;
 }
 
 function Own({ panelRef }: { panelRef: Ref<HTMLElement> }) {
@@ -551,6 +565,23 @@ describe("the rows of a server", () => {
     expect(region("Lin")).toHaveTextContent("3 of 7");
   });
 
+  it("forgets the page it was to turn to once somebody has gone elsewhere", async () => {
+    const onValueChange = vi.fn();
+    render(<Server using={{ onValueChange }} />);
+    await press("Lin");
+    await press("Next record");
+    act(() => table.setPage(1));
+    // The answer that comes is for the first page, and what is typed into the record stays there.
+    await press("Answer");
+    expect(region("Lin")).toHaveTextContent("3 of 7");
+    await userEvent.type(screen.getByRole("textbox", { name: "Note" }), "call");
+    act(() => table.setPage(2));
+    await press("Answer");
+    expect(region("Lin")).toHaveTextContent("isn't in the list");
+    expect(screen.getByRole("textbox", { name: "Note" })).toHaveValue("call");
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps a record whose row has gone, since it may be on another page", async () => {
     render(<Server />);
     await press("Ada");
@@ -631,6 +662,36 @@ describe("a record with an address", () => {
     expect(location.pathname).toBe("/orders/A-2");
     await back();
     expect(region("Ada")).toBeInTheDocument();
+  });
+
+  it("asks once however often Back is pressed, and has its address again meanwhile", async () => {
+    let answer: (may: boolean) => void = () => {};
+    const canLeave = vi.fn(() => new Promise<boolean>((resolve) => (answer = resolve)));
+    render(<Orders using={{ href, canLeave }} />);
+    await userEvent.click(screen.getByRole("link", { name: "Ada" }));
+    await back();
+    expect(location.pathname).toBe("/orders/A-2");
+    await back();
+    expect(location.pathname).toBe("/orders/A-2");
+    expect(canLeave).toHaveBeenCalledTimes(1);
+    await act(async () => answer(false));
+    expect(region("Ada")).toBeInTheDocument();
+    expect(location.pathname).toBe("/orders/A-2");
+    await back();
+    await act(async () => answer(true));
+    noPanel();
+    await waitFor(() => expect(location.pathname).toBe("/orders"));
+  });
+
+  it("asks once about a row beside useLeaveGuard, which lets the records through", async () => {
+    const canLeave = vi.fn(() => false);
+    const onAttempt = vi.fn();
+    render(<Guarded onAttempt={onAttempt} using={{ href, canLeave }} />);
+    await userEvent.click(screen.getByRole("link", { name: "Ada" }));
+    await userEvent.click(screen.getByRole("link", { name: "Lin" }));
+    expect(region("Ada")).toBeInTheDocument();
+    expect(canLeave).toHaveBeenCalledTimes(1);
+    expect(onAttempt).not.toHaveBeenCalled();
   });
 
   it("stays open for a link to a place within it", async () => {

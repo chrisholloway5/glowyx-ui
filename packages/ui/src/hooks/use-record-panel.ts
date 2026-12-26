@@ -125,6 +125,35 @@ function isSamePage(address: string): boolean {
   return hash === "" && pathname + search === location.pathname + location.search;
 }
 
+/** What the page has set for going back to a place, while an entry of the list has something else. */
+let restoration: ScrollRestoration | undefined;
+/** Whether the list has its setting for a moment longer. */
+let isResting = false;
+/** After so long, in ms, a browser that goes back has scrolled, if it was to. */
+const SETTLED = 300;
+
+/**
+ * Adds an entry for a record, and tells the browser not to scroll when it goes back to the one before. The
+ * list has been there all the time, and would jump to where it was when the record was opened.
+ */
+function addEntry(state: unknown, address: string) {
+  const own = (isResting && restoration) || history.scrollRestoration;
+  restoration = own;
+  history.scrollRestoration = "manual";
+  history.pushState(state, "", address);
+  history.scrollRestoration = own;
+}
+
+/** Back at the list: from another page the browser is to find its place there as ever. */
+function letScroll() {
+  if (restoration === undefined) return;
+  isResting = true;
+  setTimeout(() => {
+    isResting = false;
+    history.scrollRestoration = restoration as ScrollRestoration;
+  }, SETTLED);
+}
+
 /**
  * Keeps the address in step with the open record. Opening one adds an entry to the browser's history, so
  * that Back closes it. Going on to the next one doesn't, or Back would walk through them all.
@@ -151,7 +180,7 @@ function useRecordAddress(
       // It has come with this address, which is right as it is.
       if (value !== null) history.replaceState(state, "");
     } else if (value !== null && last.id === null) {
-      history.pushState(state, "", addressOf(value));
+      addEntry(state, addressOf(value));
     } else if (value === null && last.isOurs && markOf(history.state) !== null) {
       history.back();
     } else history.replaceState(state, "", addressOf(value));
@@ -159,7 +188,7 @@ function useRecordAddress(
 
   const restore = useStableCallback(() => {
     if (value === null) return;
-    history.pushState({ ...history.state, [MARK]: value }, "", addressOf(value));
+    addEntry({ ...history.state, [MARK]: value }, addressOf(value));
     said.current = { id: value, isOurs: true };
   });
 
@@ -168,6 +197,7 @@ function useRecordAddress(
     const onPop = (event: PopStateEvent) => {
       const id = markOf(event.state);
       const last = said.current;
+      if (last && id === null) letScroll();
       if (!last || last.id === id) return;
       // A link to a place within the record: it is still open.
       if (id === null && last.id !== null && isSamePage(addressOf(last.id))) return;
@@ -315,10 +345,18 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
   /** The page of a server that is on its way, and which of its rows is wanted. */
   const [turning, setTurning] = useState<{
     page: number;
+    /** The page before, which stays for a moment where a router turns them. `null` once it has gone. */
+    from: number | null;
     by: 1 | -1;
     rows: readonly Row[];
     details: RecordPanelChangeDetails;
   } | null>(null);
+  if (turning && turning.page === page && turning.from !== null) {
+    setTurning({ ...turning, from: null });
+  } else if (turning && turning.page !== page && turning.from !== page) {
+    // Somebody has gone to another page meanwhile: this one opens nothing any more when it comes.
+    setTurning(null);
+  }
   const commit = useStableCallback((id: string | null, details: RecordPanelChangeDetails) => {
     setTurning(null);
     setArrival(details);
@@ -332,17 +370,18 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
       if (isAsking.current) return stay?.();
       if (value === null || !canLeave) return go();
       const answer = canLeave(details);
-      if (typeof answer === "boolean") return answer ? go() : stay?.();
+      if (answer === true) return go();
+      // As long as people are asked, the record is still there, and so is its address: Back once more
+      // would lead away from the page.
+      stay?.();
+      if (answer === false) return;
       isAsking.current = true;
-      let may = false;
-      answer
-        .then((said) => {
-          may = said;
-        })
+      void answer
         .finally(() => {
           isAsking.current = false;
+        })
+        .then((may) => {
           if (may) go();
-          else stay?.();
         });
     },
   );
@@ -368,7 +407,7 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
     leave(details, () => {
       if (step.page !== undefined) setPage(step.page);
       if ("row" in step) commit(getRowId(step.row), details);
-      else setTurning({ page: step.page, by, rows, details });
+      else setTurning({ page: step.page, from: page, by, rows, details });
     });
   });
   useEffect(() => {

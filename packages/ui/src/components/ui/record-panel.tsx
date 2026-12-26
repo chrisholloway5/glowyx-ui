@@ -513,6 +513,28 @@ const keepsEscape = (target: Element) =>
 const activeIn = (element: Element) =>
   (element.getRootNode() as Document | ShadowRoot).activeElement ?? null;
 
+/** A dialog with the focus that lies over the panel, such as the question whether to leave it. */
+function dialogOver(place: Element, active: Element | null): Element | null {
+  const dialog = active?.closest("[role=dialog],[role=alertdialog]") ?? null;
+  return dialog?.contains(place) ? null : dialog;
+}
+
+/**
+ * Does it at once, or when the question has gone, which moves the focus itself as it goes: to something
+ * that had it long ago, when what had it last is no longer there.
+ */
+function afterQuestion(place: Element, move: (wasAsked: boolean) => void) {
+  const most = 90;
+  let frames = 0;
+  const look = () => {
+    if (frames < most && dialogOver(place, activeIn(place))) {
+      frames += 1;
+      requestAnimationFrame(look);
+    } else move(frames > 0);
+  };
+  look();
+}
+
 /** Holds a value from one render to the next, which a render may read. */
 function memory<T>(value: T) {
   let held = value;
@@ -613,8 +635,8 @@ const Root = forwardRef<HTMLElement, RecordPanelProps>(function RecordPanel(
   useEffect(() => {
     if (!isBeside || !arrival || met.current === arrival) return;
     met.current = arrival;
-    if (!/^(row-press|imperative-action)$/.test(arrival.reason)) return;
-    heading.current?.focus();
+    if (!/^(row-press|imperative-action)$/.test(arrival.reason) || !heading.current) return;
+    afterQuestion(heading.current, () => heading.current?.focus());
   }, [isBeside, arrival]);
   /** Where it goes afterwards: to the row, or to what else there is when the last one has gone. */
   const findWay = () =>
@@ -624,9 +646,13 @@ const Root = forwardRef<HTMLElement, RecordPanelProps>(function RecordPanel(
     isHere.current = false;
     // Who else takes the focus in this moment is known only after it.
     queueMicrotask(() => {
-      const way = findWay();
-      const active = way && activeIn(way);
-      if (way && (!active || active === way.ownerDocument.body)) way.focus();
+      const place = box.current;
+      if (!place) return;
+      afterQuestion(place, (wasAsked) => {
+        const way = findWay();
+        const active = way && activeIn(way);
+        if (way && (wasAsked || !active || active === way.ownerDocument.body)) way.focus();
+      });
     });
   });
   useIsomorphicLayoutEffect(() => {
@@ -693,8 +719,9 @@ const Root = forwardRef<HTMLElement, RecordPanelProps>(function RecordPanel(
             onFocus?.(event);
           }}
           onBlur={(event: FocusEvent<HTMLElement>) => {
-            // A window that is left keeps its focus for later.
-            if (activeIn(event.target) !== event.target) isHere.current = false;
+            // A window that is left keeps its focus for later, and a question only borrows it.
+            const isLent = dialogOver(event.currentTarget, event.relatedTarget as Element | null);
+            if (activeIn(event.target) !== event.target && !isLent) isHere.current = false;
             onBlur?.(event);
           }}
           onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
