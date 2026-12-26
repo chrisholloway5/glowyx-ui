@@ -141,6 +141,8 @@ test("Tab passes the titles and the open link, and opens nothing", async ({ page
 test("lies under each other where it is narrow", async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 800 });
   await open(page, "Row");
+  // Firefox draws the page once as if it were wide, and glides from there.
+  await expect.poll(async () => (await boxOf(panels(page).nth(1))).height).toBe(48);
   const [first, second] = [await boxOf(panels(page).first()), await boxOf(panels(page).nth(1))];
   expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
   expect(second.width).toBe(first.width);

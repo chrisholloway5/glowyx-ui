@@ -65,7 +65,7 @@ for (const [side, outwards] of [
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + outwards * 50, y, { steps: 5 });
-    expect((await box(drawer)).width).toBeCloseTo(450, 0);
+    await expect.poll(async () => (await box(drawer)).width).toBeCloseTo(450, 0);
     await expect(drawer.getByRole("status").first()).toBeEmpty();
     await page.mouse.move(x + outwards * 400, y, { steps: 5 });
     await page.mouse.up();
