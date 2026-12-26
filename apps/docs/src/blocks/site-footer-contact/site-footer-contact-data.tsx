@@ -113,10 +113,9 @@ export const plan: SmallPlan | null = {
   waterWidth: 52,
   bridges: "M92 80L93 168M302 74L306 162M585 23L577 111",
   names: [
-    { text: "Mill Lane", x: 208, y: 181, turn: 3 },
-    { text: "Mill Lane", x: 448, y: 186 },
+    { text: "Mill Lane", x: 150, y: 178, turn: 3 },
+    { text: "Mill Lane", x: 396, y: 187 },
     { text: "River Wex", x: 180, y: 129 },
-    { text: "Smith Row", x: 200, y: 243, turn: 3 },
   ],
 };
 

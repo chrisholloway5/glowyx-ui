@@ -90,7 +90,7 @@ export function SiteFooterContact({
     <SiteFooter variant="line" {...props} className={cn("[container:foot/inline-size]", className)}>
       {(phone || wayHref) && (
         // On a phone these two come first, as large as a thumb.
-        <div className="mb-10 flex gap-3 *:min-w-0 *:grow @[40rem]/foot:hidden print:hidden">
+        <div className="mb-10 flex flex-wrap gap-3 *:max-w-full *:grow @[40rem]/foot:hidden print:hidden">
           {phone && (
             <a
               href={callHref(phone)}
