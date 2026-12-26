@@ -1,0 +1,14 @@
+{
+  "id": "store-check",
+  "title": "Store with check",
+  "category": "commerce",
+  "tags": [
+    "shop done",
+    "approved shop",
+    "confirmed shop",
+    "shop complete",
+    "storefront done",
+    "approved storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-check" }]
+}
