@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import type { CheckoutValues } from "glowyx-ui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
-import { CheckoutSteps, type CheckoutStepsProps } from "./checkout-steps";
+import { CheckoutSteps, type CheckoutStepsOrder, type CheckoutStepsProps } from "./checkout-steps";
 import { addressIn, choiceIn, settledBy, sumsOf, waysTo } from "./checkout-steps-answers";
 import * as data from "./checkout-steps-data";
 
@@ -231,6 +231,30 @@ describe("the order", () => {
     });
     // What was typed is forgotten, and it never held anything of the payment.
     expect(JSON.stringify({ ...sessionStorage })).not.toMatch(/ida@|invoice|card/);
+  });
+
+  it("neither keeps nor hands on what is typed into fields of the payment", async () => {
+    const onPlaceOrder = vi.fn(async (_order: CheckoutStepsOrder) => ({ number: "78" }));
+    const user = show({
+      known: ida,
+      onPlaceOrder,
+      payment: <input aria-label="Number" name="number" autoComplete="cc-number" />,
+    });
+    await user.click(within(step(labels.delivery)).getByRole("radio", { name: /Before noon/ }));
+    await user.click(goOn(labels.delivery));
+    await user.click(await screen.findByRole("radio", { name: /^Card/ }));
+    await user.type(await screen.findByLabelText("Number"), "4000123412341234");
+    await user.click(goOn(labels.payment));
+    await waitFor(() => expect(isOpen(labels.check)).toBe(true));
+    // Longer than the draft waits before it writes.
+    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 1000)));
+    expect(JSON.stringify({ ...sessionStorage })).toContain("noon");
+    expect(JSON.stringify({ ...sessionStorage })).not.toMatch(/4000|number|card/i);
+    await user.click(screen.getByRole("button", { name: /^Place order/ }));
+    await waitFor(() => expect(onPlaceOrder).toHaveBeenCalled());
+    const [order] = onPlaceOrder.mock.calls[0] ?? [];
+    expect(order?.method).toBe("card");
+    expect(JSON.stringify(order)).not.toMatch(/4000|"number"/);
   });
 
   it("leads back to the payment when that is refused", async () => {
