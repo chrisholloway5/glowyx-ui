@@ -17,6 +17,7 @@ import type { Library } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { type Contents, contentsOf, lastRelease, RELEASED, stylesOf } from "../release/contents.ts";
 import {
+  day,
   type Goal,
   goalsTable,
   ICON_PAGE,
@@ -340,6 +341,7 @@ export function readyList(library: Library): string {
   return isHere ? JSON.stringify(readyFor(library, next, true)) : library.read(READY);
 }
 
+const BEGUN = "## Started, not finished";
 const PLAN = "## What comes next";
 const OUT = "## What is out";
 const PART = /<!-- *sync:next *-->[\s\S]*?<!-- *\/sync:next *-->/;
@@ -351,12 +353,35 @@ const WORK = /^#### (?:Step by step|Before it can go out)\n[\s\S]*?(?=^#### |^<!
 /** The page in pieces: each heading of the second or third level, with what is below it. */
 const blocksOf = (page: string) => page.split(/^(?=#{2,3} )/m).map((block) => block.trim());
 
-/** How far a plan is, by the ticks in its list. */
+/** How many ticks a list has, and how many boxes. */
+const ticks = (list: string) => ({
+  all: list.match(/^- \[[ x]\] /gm)?.length ?? 0,
+  done: list.match(/^- \[x\] /gm)?.length ?? 0,
+});
+
+/** How far a plan is, by its own points. The steps to them are counted where they are done. */
 function progress(plan: string): string {
-  const all = plan.match(/^- \[[ x]\] /gm)?.length ?? 0;
-  const done = plan.match(/^- \[x\] /gm)?.length ?? 0;
+  const { all, done } = ticks(plan.replace(WORK, ""));
   if (done === 0) return "planned";
   return done < all ? `${done} of ${all} points finished` : "finished, not released yet";
+}
+
+/**
+ * Every work that is begun, with how many of its steps are done, and the version it is for: its text says
+ * that first, as "For 0.3.0". What has no such line isn't a work, and stands below them.
+ */
+function begunTable(page: string): string {
+  const [, rest = ""] = page.split(`\n${BEGUN}\n`);
+  const [part = ""] = rest.split(/^## /m);
+  const rows = blocksOf(part).flatMap((block) => {
+    const title = block.match(/^### (.+)/)?.[1];
+    const version = block.match(/^For (\d+\.\d+\.\d+)/m)?.[1];
+    if (!title || !version) return [];
+    const { all, done } = ticks(block);
+    return [`| [${title}](${anchor(title)}) | ${version} | ${done} of ${all} |`];
+  });
+  if (rows.length === 0) return "";
+  return ["| What | For | Steps done |", "|:---|:---|:---|", ...rows].join("\n");
 }
 
 /** Every version on the page, with where it stands: first those to come, then those that are out. */
@@ -451,12 +476,16 @@ export function roadmapParts(library: Library): Record<string, Part> {
   const released = tally(library, last.pieces, last.counts);
   const goals = goalsOf(library, released, ready?.counts ?? released, pieces);
   const news = ready ? moreIn(ready.counts, released) : "";
+  const page = library.read(ROADMAP);
+  const { counted } = readMaking(library);
   const until = `Until it is out, \`npm install glowyx-ui\` gives you ${last.version}.`;
   return {
     version: { words: last.version },
     "next-version": { words: next },
     goals: { lines: goals.length > 0 ? goalsTable(goals, next) : "" },
-    versions: { lines: versionsTable(library.read(ROADMAP), pieces) },
+    versions: { lines: versionsTable(page, pieces) },
+    begun: { lines: begunTable(page) },
+    counted: { words: counted ? day(counted) : "" },
     finished: { lines: readyPart(pieces, next) },
     making: { lines: makingPart(library, pieces) },
     ...Object.fromEntries(
@@ -520,7 +549,7 @@ function withRelease(page: string, version: string, news: string | undefined, bo
     throw wrong(`has no section on ${version}. Put one below "${PLAN}".`);
   }
   if (at(OUT) < at(`### ${version}`)) throw wrong(`needs a heading "${OUT}" below the plans.`);
-  const open = own.match(/^- \[ \] .+$/gm);
+  const open = own.replace(WORK, "").match(/^- \[ \] .+$/gm);
   if (open) {
     throw wrong(
       `${version} has entries without a tick. Tick what is in it, and move the rest to a later version:\n${open.join("\n")}`,

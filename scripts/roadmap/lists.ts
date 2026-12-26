@@ -23,7 +23,7 @@ const FIRST_LINE = "<!-- Written by `npm run sync` from scripts/roadmap. Don't e
 const number = (value: number) => value.toLocaleString("en-US");
 /** Keeps what looks like a tag in sight. */
 const plain = (text: string) => text.replaceAll("<", "&lt;");
-const day = (date: string) =>
+export const day = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
     dateStyle: "long",
     timeZone: "UTC",
