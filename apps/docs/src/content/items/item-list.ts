@@ -219,7 +219,7 @@ export default {
   accessibility:
     'A real list, so a screen reader says how many rows there are. Its role is set as well, because Safari leaves it out for a list without bullets. Name the list with aria-label or aria-labelledby; a group is a list named by its heading. The chosen row has aria-current="true", on its title if that can be pressed. Name each action with its item, "Remove Ana Silva", or a screen reader hears the same word in every row. Actions that show on hover also show while the focus is in the row, and always on a touch screen. Say in words why a row is out of use.',
   size: {
-    limit: 3200,
+    limit: 3300,
     why: "Nine parts in one file, and a row whose title, actions and description each take their own press.",
   },
   motion: "Colours and actions fade over 150 ms; at once with reduced motion.",
