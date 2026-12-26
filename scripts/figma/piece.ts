@@ -1,6 +1,6 @@
 /** Reads one piece of the library and makes what the kit has of it: a component set for each part. */
 import { createHash } from "node:crypto";
-import type { Browser } from "@playwright/test";
+import type { Browser, Page } from "@playwright/test";
 import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
 import { itemHref } from "../../apps/docs/src/content/kinds.ts";
 import type { KitComponent, KitFrame, KitSet } from "../../apps/figma/src/kit.ts";
@@ -8,7 +8,7 @@ import type { Dyes } from "./dyes.ts";
 import { type Found, openUp, readLooks, readStates, type Taking, viewOf } from "./looks.ts";
 import { markAt, onlyAt, openPage } from "./open.ts";
 import type { Palette } from "./paints.ts";
-import { ordered, recipeFor, type Take, type Values } from "./recipes.ts";
+import { ordered, recipeFor, type Take, thinned, type Values } from "./recipes.ts";
 import { STATE } from "./states.ts";
 import { shareTexts } from "./texts.ts";
 import { makeBench, Ruler } from "./try.ts";
@@ -54,6 +54,18 @@ const drawingOf = (node: KitFrame) => JSON.stringify(node);
 const printOf = (node: KitFrame) =>
   createHash("sha1").update(drawingOf(node)).digest("base64url").slice(0, 16);
 
+/** A page with more elements than this takes many minutes to read, and the kit has no room for all of it. */
+const LARGE = 20_000;
+const isLarge = async (page: Page, select: string) =>
+  (await page.locator(`${select} *`).count()) > LARGE;
+/** Each value once, with everything else as it is when nobody sets it. */
+const onceEach = (values: Take["pages"][number]["values"], first: Values) =>
+  thinned(
+    values.filter((each) => each !== null),
+    first,
+    0,
+  ).kept;
+
 /** Every look of a take, with those that were held in a state last. */
 async function readAllLooks(taking: Taking, browser: Browser, take: Take, first: Values) {
   const looks: Found[] = [];
@@ -61,7 +73,10 @@ async function readAllLooks(taking: Taking, browser: Browser, take: Take, first:
     const page = await openPage(browser, { id: taking.item.id, show }, viewOf(show));
     try {
       if (open) await openUp(page, { how: open, select, within });
-      const wanted = values.flatMap((each, at) => (each ? [{ values: each, at }] : []));
+      const kept = (await isLarge(page, select)) ? onceEach(values, first) : undefined;
+      const wanted = values.flatMap((each, at) =>
+        each && (!kept || kept.has(each)) ? [{ values: each, at }] : [],
+      );
       const places = wanted.map(({ at }) => at);
       const count = await markAt(page, select, places, TAKEN);
       // In some examples it only opens after another step, or is gone again by now.

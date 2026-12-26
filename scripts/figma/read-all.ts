@@ -12,8 +12,8 @@ import { readVariables } from "./variables.ts";
 
 /** A heavy page needs a core of its own, and others work on this computer too. */
 const AT_ONCE = 2;
-/** The longest that one piece may take, in minutes. The largest takes two. */
-const LONGEST = 6;
+/** The longest that one piece may take, in minutes. The largest takes two where nothing else is at work. */
+const LONGEST = 15;
 
 /** Gives up what takes too long, so that one page that never answers doesn't stop all others. */
 async function within<T>(work: Promise<T>): Promise<T> {
