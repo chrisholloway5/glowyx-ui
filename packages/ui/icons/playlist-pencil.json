@@ -1,0 +1,14 @@
+{
+  "id": "playlist-pencil",
+  "title": "Playlist edit",
+  "category": "audio",
+  "tags": [
+    "edit playlist",
+    "change playlist",
+    "rename playlist",
+    "write playlist",
+    "edit queue",
+    "change queue"
+  ],
+  "shapes": [{ "part": "playlist" }, { "part": "badge-pencil" }]
+}
