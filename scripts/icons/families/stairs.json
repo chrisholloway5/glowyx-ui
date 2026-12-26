@@ -1,0 +1,38 @@
+{
+  "id": "stairs",
+  "title": "Stairs",
+  "category": "buildings",
+  "names": ["stairs", "steps"],
+  "mirror": true,
+  "shapes": [{ "part": "stairs-beside" }],
+  "badges": ["plus", "check", "x", "alert", "up", "search", "down", "clock", "ban"],
+  "own": {
+    "up": {
+      "tags": [
+        "escalator up",
+        "upload stairs",
+        "stairs up",
+        "send stairs",
+        "raise stairs",
+        "upload steps",
+        "moving stairs",
+        "mall",
+        "rise"
+      ]
+    },
+    "down": {
+      "tags": [
+        "escalator down",
+        "download stairs",
+        "stairs down",
+        "save stairs",
+        "lower stairs",
+        "download steps",
+        "moving stairs",
+        "mall",
+        "lower"
+      ]
+    }
+  },
+  "corner": "top"
+}
