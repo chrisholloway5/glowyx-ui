@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-home",
+  "title": "Smartphone with house",
+  "category": "devices",
+  "tags": [
+    "home mobile phone",
+    "mobile phone at home",
+    "household mobile phone",
+    "house mobile phone",
+    "home cell phone",
+    "cell phone at home"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

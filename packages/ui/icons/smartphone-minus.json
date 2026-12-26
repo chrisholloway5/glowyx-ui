@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-minus",
+  "title": "Smartphone with minus",
+  "category": "devices",
+  "tags": [
+    "remove mobile phone",
+    "take away mobile phone",
+    "fewer mobile phone",
+    "less mobile phone",
+    "remove cell phone",
+    "take away cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

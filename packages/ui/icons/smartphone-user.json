@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-user",
+  "title": "Smartphone with person",
+  "category": "devices",
+  "tags": [
+    "my mobile phone",
+    "assigned mobile phone",
+    "mobile phone owner",
+    "personal mobile phone",
+    "my cell phone",
+    "assigned cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}
