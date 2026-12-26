@@ -63,7 +63,8 @@ function PlanCard({
   const list = useRef<HTMLDivElement>(null);
   // The button goes when it has done its work, and the focus goes on to the first point that it brought.
   useEffect(() => {
-    const point = all && list.current?.querySelector<HTMLElement>(`li:nth-child(${first + 1})`);
+    if (!all) return;
+    const point = list.current?.querySelector<HTMLElement>(`li:nth-child(${first + 1})`);
     if (!point) return;
     point.tabIndex = -1;
     point.focus();
