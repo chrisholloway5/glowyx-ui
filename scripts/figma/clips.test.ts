@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cropped, cutOf, rectangleOf } from "./clips.ts";
 import type { Rect } from "./page/read.ts";
+import { boundsOf, moved } from "./shapes.ts";
 
 const box: Rect = [100, 50, 200, 80];
 const paneOf = (css: string) => {
@@ -26,8 +27,22 @@ describe("a clip path", () => {
     });
     expect(paneOf("polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)")).toBeUndefined();
   });
+  it("of a round shape is one too", () => {
+    const at = (css: string) => {
+      const cut = cutOf(css, box);
+      if (typeof cut === "string") return cut;
+      const { left, top, right, bottom } = boundsOf(moved(cut.data, [1, 0, 0, 1, 0, 0]));
+      return [left, top, right, bottom].map(Math.round);
+    };
+    expect(at("circle(30px at 50% 50%)")).toEqual([70, 10, 130, 70]);
+    expect(at("circle(closest-side at 50px 40px)")).toEqual([10, 0, 90, 80]);
+    expect(at("circle()")).toEqual([60, 0, 140, 80]);
+    expect(at("ellipse(25% 50% at 100% 0%)")).toEqual([150, -40, 250, 40]);
+    expect(at("inset(4px round 8px)")).toEqual([4, 4, 196, 76]);
+    expect(paneOf("inset(4px round 8px)")).toBeUndefined();
+  });
   it("of another kind is said to be strange", () => {
-    for (const css of ["circle(50%)", "inset(4px round 8px)", "polygon(1em 0, 0 0, 0 1em)"])
+    for (const css of ["path('M0 0')", "inset(4px round 8px 2px)", "polygon(1em 0, 0 0, 0 1em)"])
       expect(cutOf(css, box)).toBe("strange");
   });
   it("leaves a gradient running across the whole box", () => {

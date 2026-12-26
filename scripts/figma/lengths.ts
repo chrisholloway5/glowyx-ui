@@ -13,24 +13,45 @@ export function listed(text: string): string[] {
   return found.map((part) => part.trim()).filter(Boolean);
 }
 
-/** "50%", "12px", "calc(50% + 3px)" or "min(50%, 12px)" in pixels, where all of it is `whole`. */
+const sums: Readonly<Record<string, (all: readonly number[]) => number>> = {
+  "": ([only = Number.NaN]) => only,
+  calc: ([only = Number.NaN]) => only,
+  min: (all) => Math.min(...all),
+  max: (all) => Math.max(...all),
+  clamp: ([least = Number.NaN, wanted = Number.NaN, most = Number.NaN]) =>
+    Math.max(least, Math.min(wanted, most)),
+};
+
+/** "50%", "calc(50% + 3px)" or "clamp(8px, 50%, 100% - 8px)" in pixels, where all of it is `whole`. */
 export function lengthOf(text: string, whole: number): number | undefined {
-  const [, least, inside = ""] = /^(min|max)\((.*)\)$/s.exec(text.trim()) ?? [];
-  if (least) {
-    const all = listed(inside).map((one) => lengthOf(one, whole));
-    const known = all.filter((one) => one !== undefined);
-    if (known.length < all.length) return undefined;
-    return least === "min" ? Math.min(...known) : Math.max(...known);
-  }
-  const sum = /^(?:calc\()?((?:\s*[+-]?\s*[\d.]+(?:e-?\d+)?(?:px|%)?)+)\)?$/.exec(text)?.[1];
-  let pixels = 0;
-  for (const part of sum?.match(/[+-]?\s*[\d.]+(?:e-?\d+)?(?:px|%)?/g) ?? []) {
-    const number = Number.parseFloat(part.replace(/\s/g, ""));
-    if (part.endsWith("%")) pixels += (number * whole) / 100;
-    else if (part.endsWith("px") || number === 0) pixels += number;
-    else return undefined;
-  }
-  return sum === undefined ? undefined : pixels;
+  let rest = text.trim();
+  const take = (what: RegExp) => {
+    const found = what.exec(rest);
+    if (found) rest = rest.slice(found[0].length).trimStart();
+    return found;
+  };
+  /** One length after another, from the front of the text. What it can't read is no number. */
+  const one = (): number => {
+    const name = take(/^([a-z]*)\(/)?.[1];
+    if (name !== undefined) {
+      const all = [sum()];
+      while (take(/^,/)) all.push(sum());
+      const of = take(/^\)/) ? sums[name] : undefined;
+      return of ? of(all) : Number.NaN;
+    }
+    const [, number, unit] = take(/^([+-]?\d*\.?\d+(?:e[+-]?\d+)?)(px|%)?(?![a-z\d])/) ?? [];
+    if (number === undefined) return Number.NaN;
+    if (unit === "%") return (Number(number) * whole) / 100;
+    return unit === "px" || Number(number) === 0 ? Number(number) : Number.NaN;
+  };
+  const sum = (): number => {
+    let all = one();
+    for (let sign = take(/^[+-](?=\s|\()/); sign; sign = take(/^[+-](?=\s|\()/))
+      all += sign[0] === "-" ? -one() : one();
+    return all;
+  };
+  const found = sum();
+  return rest !== "" || Number.isNaN(found) ? undefined : found;
 }
 
 /** Splits at spaces outside brackets. */

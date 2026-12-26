@@ -6,6 +6,37 @@ import type { Rect } from "./page/read.ts";
 /** "whole" when nothing of the box is cut off, a path from the box's corner, or "strange". */
 export type Cut = "whole" | "strange" | { data: string; rule: "NONZERO" | "EVENODD" };
 
+/** A place in a box: "center", "50% 0%". Lengths count from the left and the top. */
+const spots: Readonly<Record<string, string>> = {
+  ...{ left: "0%", top: "0%", center: "50%", right: "100%", bottom: "100%" },
+};
+
+/** A circle or an ellipse. */
+function roundOf(kind: string, inside: string, [, , width, height]: Rect): Cut {
+  const [size = "", place = "center"] = inside.split(/\s*\bat\s+/);
+  const [across = "50%", down = "50%"] = wordsOf(place).map((word) => spots[word] ?? word);
+  const [x, y] = [lengthOf(across, width), lengthOf(down, height)];
+  if (x === undefined || y === undefined) return "strange";
+  const sides = [
+    [Math.abs(x), Math.abs(width - x)],
+    [Math.abs(y), Math.abs(height - y)],
+  ] as const;
+  const [first = "closest-side", second = first] = wordsOf(size);
+  // A share of a circle is one of something between both sides.
+  const long = [width, height].map((side) =>
+    kind === "circle" ? Math.hypot(width, height) / Math.SQRT2 : side,
+  );
+  const reach = (word: string, axis: 0 | 1) => {
+    const near = kind === "circle" ? sides.flat() : sides[axis];
+    if (word === "closest-side") return Math.min(...near);
+    return word === "farthest-side" ? Math.max(...near) : lengthOf(word, long[axis] ?? 0);
+  };
+  const [rx, ry] = [reach(first, 0), reach(second, 1)];
+  if (rx === undefined || ry === undefined) return "strange";
+  const half = (side: number) => `A ${rx} ${ry} 0 1 1 ${x + side * rx} ${y}`;
+  return { data: `M ${x + rx} ${y} ${half(-1)} ${half(1)} Z`, rule: "NONZERO" };
+}
+
 function insetOf(inside: string, [, , width, height]: Rect): Cut {
   const [sides = "", round] = inside.split(/\s+round\s+/);
   const [top = "0", right = top, bottom = top, left = right] = wordsOf(sides);
@@ -17,8 +48,18 @@ function insetOf(inside: string, [, , width, height]: Rect): Cut {
   ];
   if (t === undefined || r === undefined || b === undefined || l === undefined) return "strange";
   if (t <= 0 && r <= 0 && b <= 0 && l <= 0) return "whole";
-  if (round && !/^0(px)?$/.test(round)) return "strange";
   const [x, y] = [width - r, height - b];
+  const corner = round === undefined ? 0 : lengthOf(round, Math.min(x - l, y - t));
+  if (corner === undefined) return "strange";
+  if (corner > 0) {
+    const c = Math.min(corner, (x - l) / 2, (y - t) / 2);
+    const to = (px: number, py: number) => `A ${c} ${c} 0 0 1 ${px} ${py}`;
+    const sides = [
+      `M ${l + c} ${t} L ${x - c} ${t} ${to(x, t + c)} L ${x} ${y - c} ${to(x - c, y)}`,
+      `L ${l + c} ${y} ${to(l, y - c)} L ${l} ${t + c} ${to(l + c, t)} Z`,
+    ];
+    return { data: sides.join(" "), rule: "NONZERO" };
+  }
   return { data: `M ${l} ${t} L ${x} ${t} L ${x} ${y} L ${l} ${y} Z`, rule: "NONZERO" };
 }
 
@@ -26,6 +67,7 @@ export function cutOf(css: string, box: Rect): Cut {
   if (css === "" || css === "none") return "whole";
   const [, kind, inside = ""] = /^(\w+)\((.*)\)$/s.exec(css) ?? [];
   if (kind === "inset") return insetOf(inside, box);
+  if (kind === "circle" || kind === "ellipse") return roundOf(kind, inside, box);
   if (kind !== "polygon") return "strange";
   const [, , width, height] = box;
   const [, rule, list = inside] = /^(evenodd|nonzero),\s*(.*)$/s.exec(inside) ?? [];
