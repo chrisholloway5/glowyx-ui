@@ -1,0 +1,14 @@
+{
+  "id": "stadium-music",
+  "title": "Stadium with note",
+  "category": "sports",
+  "tags": [
+    "stadium music",
+    "stadium song",
+    "stadium sound",
+    "stadium audio",
+    "arena music",
+    "arena song"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-music" }]
+}

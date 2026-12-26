@@ -1,0 +1,14 @@
+{
+  "id": "stadium-pin",
+  "title": "Stadium with map pin",
+  "category": "sports",
+  "tags": [
+    "stadium location",
+    "stadium place",
+    "nearby stadium",
+    "track stadium",
+    "arena location",
+    "arena place"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-pin" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "stadium-search",
+  "title": "Stadium search",
+  "category": "sports",
+  "tags": [
+    "find stadium",
+    "look for stadium",
+    "browse stadium",
+    "stadium lookup",
+    "find arena",
+    "look for arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-search" }]
+}

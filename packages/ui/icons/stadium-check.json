@@ -1,0 +1,14 @@
+{
+  "id": "stadium-check",
+  "title": "Stadium with check",
+  "category": "sports",
+  "tags": [
+    "stadium done",
+    "approved stadium",
+    "confirmed stadium",
+    "stadium complete",
+    "arena done",
+    "approved arena"
+  ],
+  "shapes": [{ "part": "stadium" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "stadium",
+  "title": "Stadium",
+  "category": "sports",
+  "names": ["stadium", "arena"],
+  "shapes": [{ "part": "stadium" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "heart",
+    "dollar",
+    "search",
+    "music"
+  ]
+}
