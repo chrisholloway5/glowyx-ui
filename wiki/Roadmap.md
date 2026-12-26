@@ -521,7 +521,8 @@ Accounts and Billing, Agency, AI Chat, Magazine, Online Shop
 - [ ] AI Chat.
 - [x] Restaurant.
 - [ ] Magazine and Agency.
-- [ ] Admin Panel, Online Shop, and Accounts and Billing, which need the pages to sign in.
+- [x] Admin Panel.
+- [ ] Online Shop, and Accounts and Billing, which need the pages to sign in.
 
 Each of them goes through the same steps:
 
