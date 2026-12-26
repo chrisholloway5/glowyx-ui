@@ -320,6 +320,31 @@ test("asks again for what has stood there for a while, once somebody is back at 
   await expect(busy).toHaveCount(0);
 });
 
+test("keeps the message about the last step clear of the bar for what is ticked", async ({
+  page,
+}) => {
+  await open(page, `/orders/?${pack}`);
+  const bar = page.locator("[data-slot=selection-bar]");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const pick = () => rows(page).first().getByRole("checkbox").click();
+    await pick();
+    await bar.getByRole("button", { name: "Do the next step" }).click();
+    await expect(said(page, /packed/).first()).toBeVisible();
+    await pick();
+    await expect
+      .poll(async () => {
+        const message = await said(page, /packed/)
+          .first()
+          .boundingBox();
+        const top = (await bar.boundingBox())?.y ?? 0;
+        return message !== null && message.y + message.height <= top;
+      })
+      .toBe(true);
+    await bar.getByRole("button", { name: "Clear selection" }).click();
+  }
+});
+
 test("counts the pieces in the report's table on a phone when the picture shows them", async ({
   page,
 }) => {
