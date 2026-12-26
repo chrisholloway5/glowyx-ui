@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
 import {
   draftOf,
   type EventMoment,
@@ -11,14 +12,13 @@ import {
 } from "../../lib/event-form-draft.js";
 import type { CalendarEvent } from "../../lib/event-layout.js";
 import { eventTimeText } from "../../lib/event-time-text.js";
-import type { ScheduleLine } from "../../lib/resource-schedule.js";
 import { Alert } from "./alert.js";
 import { Button } from "./button.js";
 import { DatePicker, DatePickerContent, DatePickerField } from "./date-picker.js";
 import { DateTimePicker, DateTimePickerContent, DateTimePickerField } from "./date-time-picker.js";
-import type { UseEventCalendarReturn } from "./event-calendar.js";
+import type { EventCalendarResources, UseEventCalendarReturn } from "./event-calendar.js";
+import { EventCalendarRowField } from "./event-calendar-row-field.js";
 import { Field, FieldError, FieldLabel } from "./field.js";
-import { NativeSelect } from "./native-select.js";
 import { Popover, PopoverContent, PopoverTitle } from "./popover.js";
 
 /** What the panel of an event writes, part of the words of a Resource Scheduler. */
@@ -41,31 +41,47 @@ export interface ResourceSchedulerMoveLabels {
   failed: string;
 }
 
-interface Row {
-  id: string;
-  label: string;
-  children?: readonly Row[] | undefined;
-}
-
 interface MoveProps {
   event: CalendarEvent;
   calendar: UseEventCalendarReturn;
   /** All rows, those of folded groups too. */
-  lines: readonly ScheduleLine<Row>[];
+  resources: EventCalendarResources;
   labels: ResourceSchedulerMoveLabels;
   onDone: () => void;
+}
+
+/** What was typed. The rest keeps up with the event, which somebody else may move meanwhile. */
+interface Typed {
+  start?: EventMoment;
+  end?: EventMoment;
+  resourceId?: string;
 }
 
 const isPromise = (value: unknown): value is PromiseLike<unknown> =>
   typeof (value as PromiseLike<unknown> | null)?.then === "function";
 
 /** What dragging does, with fields and a button. */
-function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
-  const { settings, dragOptions, size } = calendar;
+function MoveForm({
+  event,
+  calendar,
+  resources,
+  labels,
+  onDone,
+  onLate,
+}: MoveProps & {
+  /** It didn't work, and the panel is closed already. */
+  onLate: (title: string) => void;
+}) {
+  const { settings, dragOptions, size, events, range } = calendar;
   const { locale, timeZone, hourCycle, weekStartsOn } = settings;
   const around = { timeZone, zoned: false };
-  const [draft, setDraft] = useState(() => draftOf(event, around, 60));
-  const [resourceId, setResourceId] = useState(event.resourceId ?? "");
+  const [typed, setTyped] = useState<Typed>({});
+  const draftWith = ({ start, end }: Typed) => {
+    const now = draftOf(event, around, 60);
+    return { ...now, start: start ?? now.start, end: end ?? now.end };
+  };
+  const draft = draftWith(typed);
+  const { resourceId = event.resourceId ?? "" } = typed;
   const [blank, setBlank] = useState<"start" | "end" | null>(null);
   const [state, setState] = useState<{ busy: boolean; error: string | null }>({
     ...{ busy: false, error: null },
@@ -78,14 +94,17 @@ function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
       isOpen.current = false;
     };
   }, []);
-  const isLate = isBackwards(draft);
+  // In the night when the clocks go back an end can read earlier than its start, and be right.
+  const isLate = typed.end !== undefined && isBackwards(draft);
 
   const submit = (cause: FormEvent<HTMLFormElement>) => {
     cause.preventDefault();
     // The panel stands in the page's own form for React, if there is one around the calendar.
     cause.stopPropagation();
     if (isLate || blank || state.busy) return;
-    const { start, end } = resultOf(event, draft, null, around).event;
+    const written = resultOf(event, draft, null, around).event;
+    const start = typed.start ? written.start : event.start;
+    const end = typed.end ? written.end : event.end;
     if (start === event.start && end === event.end && resourceId === event.resourceId) {
       onDone();
       return;
@@ -95,7 +114,7 @@ function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
     const reason = isStretched ? "resize" : "move";
     const slot = { date: draft.start.day, resourceId };
     const answer =
-      dragOptions.canDrop?.({ ...event, ...change }, { reason, slot, from: event }) ?? true;
+      dragOptions.canDrop?.({ ...event, ...change }, { reason, slot, from: event, events }) ?? true;
     if (answer !== true) {
       setState({ busy: false, error: typeof answer === "string" ? answer : labels.refused });
       return;
@@ -105,22 +124,28 @@ function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
       if (isOver) return;
       isOver = true;
       if (isOpen.current) setState({ busy: false, error: labels.failed });
+      else onLate(event.title);
+    };
+    const finish = () => {
+      isOver = true;
+      if (!isOpen.current) return;
+      // It would be gone from sight.
+      const { day } = draft.start;
+      if (range && (day > range.end || draft.end.day < range.start)) calendar.setDate(day);
+      onDone();
     };
     const reply = dragOptions.onCommit?.(event, change, {
       ...{ reason, event: cause.nativeEvent, revert },
     });
     if (isOver) return;
     if (!isPromise(reply)) {
-      isOver = true;
-      onDone();
+      finish();
       return;
     }
     setState({ busy: true, error: null });
     reply.then(
       () => {
-        if (isOver) return;
-        isOver = true;
-        if (isOpen.current) onDone();
+        if (!isOver) finish();
       },
       // The error goes on to whoever listens for those that nobody has caught.
       (error: unknown) => {
@@ -143,7 +168,12 @@ function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
           day: text.slice(0, 10),
           time: text.slice(11, 16) || moment.time,
         };
-        setDraft((now) => (which === "start" ? withStart(now, next) : { ...now, end: next }));
+        setTyped((now) => {
+          if (which === "end") return { ...now, end: next };
+          // It stays as long as it is.
+          const { start, end } = withStart(draftWith(now), next);
+          return { ...now, start, end };
+        });
       },
     };
     return (
@@ -165,26 +195,6 @@ function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
     );
   };
 
-  /** The rows as a list, under the name of the innermost group they are in. */
-  const groups: { name: string | null; key: string; rows: Row[] }[] = [];
-  const path: string[] = [];
-  for (const { resource, depth, count } of lines) {
-    path.length = depth;
-    if (count !== null) path.push(resource.label);
-    else {
-      const name = path.join(", ") || null;
-      const last = groups.at(-1);
-      if (last?.name === name) last.rows.push(resource);
-      else groups.push({ name, key: resource.id, rows: [resource] });
-    }
-  }
-  const optionsOf = (rows: readonly Row[]) =>
-    rows.map((row) => (
-      <option key={row.id} value={row.id}>
-        {row.label}
-      </option>
-    ));
-
   return (
     <form
       noValidate
@@ -192,25 +202,12 @@ function MoveForm({ event, calendar, lines, labels, onDone }: MoveProps) {
       onSubmit={submit}
       className="flex flex-col gap-3 border-border border-t pt-3"
     >
-      <Field>
-        <FieldLabel>{labels.row}</FieldLabel>
-        <NativeSelect
-          size={size}
-          value={resourceId}
-          disabled={state.busy}
-          onValueChange={(next) => setResourceId(next ?? "")}
-        >
-          {groups.map(({ name, key, rows }) =>
-            name === null ? (
-              optionsOf(rows)
-            ) : (
-              <optgroup key={key} label={name}>
-                {optionsOf(rows)}
-              </optgroup>
-            ),
-          )}
-        </NativeSelect>
-      </Field>
+      <EventCalendarRowField
+        {...{ resources, size }}
+        value={resourceId}
+        disabled={state.busy}
+        onValueChange={(row) => setTyped((now) => ({ ...now, resourceId: row }))}
+      />
       {picker("start", labels.starts)}
       {picker("end", labels.ends)}
       {state.error !== null && (
@@ -238,6 +235,8 @@ export interface ResourceSchedulerPanelProps extends Omit<MoveProps, "event"> {
   event: CalendarEvent | null;
   /** The element of the event as it is now: it may have been drawn anew in another row. */
   anchor: () => HTMLElement | null;
+  /** Has the focus when the event is gone. */
+  home: () => HTMLElement | null;
   /** Your own content, between the times and the fields. */
   children?: ReactNode | undefined;
 }
@@ -246,16 +245,22 @@ export interface ResourceSchedulerPanelProps extends Omit<MoveProps, "event"> {
 export function ResourceSchedulerPanel({
   event,
   anchor,
+  home,
   children,
   ...move
 }: ResourceSchedulerPanelProps) {
-  const { calendar, lines, onDone } = move;
+  const { calendar, resources, onDone } = move;
+  const { announce, region } = useAnnounce({ delay: 100 });
+  const onLate = (title: string) =>
+    announce(
+      calendar.dragOptions.labels?.failed?.(title) ?? `${title} couldn't be saved and was put back`,
+    );
   const { locale, timeZone, hourCycle, labels } = calendar.settings;
   // While it closes, it still shows the one it was for.
   const [last, setLast] = useState(event);
   if (event && event !== last) setLast(event);
   const shown = event ?? last;
-  const row = lines.find(({ resource }) => resource.id === shown?.resourceId)?.resource.label;
+  const row = resources.list.find(({ id }) => id === shown?.resourceId)?.label;
   const when =
     shown &&
     eventTimeText(shown, {
@@ -263,29 +268,34 @@ export function ResourceSchedulerPanel({
       allDay: calendar.labels.allDay,
     });
   return (
-    <Popover open={event !== null} onOpenChange={(open) => !open && onDone()}>
-      <PopoverContent
-        anchor={anchor}
-        align="start"
-        finalFocus={() => anchor() ?? true}
-        data-slot="resource-scheduler-panel"
-      >
-        {shown && (
-          <>
-            <div data-slot="resource-scheduler-panel-head" className="grid gap-1">
-              <PopoverTitle className="wrap-anywhere">{shown.title}</PopoverTitle>
-              <p
-                data-slot="resource-scheduler-panel-when"
-                className="wrap-anywhere m-0 text-muted-foreground text-sm"
-              >
-                {[row, when].filter(Boolean).join(", ")}
-              </p>
-            </div>
-            {children}
-            {calendar.canEdit(shown) && <MoveForm key={shown.id} event={shown} {...move} />}
-          </>
-        )}
-      </PopoverContent>
-    </Popover>
+    <>
+      <Popover open={event !== null} onOpenChange={(open) => !open && onDone()}>
+        <PopoverContent
+          anchor={anchor}
+          align="start"
+          finalFocus={() => anchor() ?? home() ?? true}
+          data-slot="resource-scheduler-panel"
+        >
+          {shown && (
+            <>
+              <div data-slot="resource-scheduler-panel-head" className="grid gap-1">
+                <PopoverTitle className="wrap-anywhere">{shown.title}</PopoverTitle>
+                <p
+                  data-slot="resource-scheduler-panel-when"
+                  className="wrap-anywhere m-0 text-muted-foreground text-sm"
+                >
+                  {[row, when].filter(Boolean).join(", ")}
+                </p>
+              </div>
+              {children}
+              {calendar.canEdit(shown) && (
+                <MoveForm key={shown.id} event={shown} onLate={onLate} {...move} />
+              )}
+            </>
+          )}
+        </PopoverContent>
+      </Popover>
+      {region}
+    </>
   );
 }

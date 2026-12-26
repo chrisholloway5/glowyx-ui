@@ -57,7 +57,7 @@ describe("scheduleAxis", () => {
     expect(hours).toHaveLength(20);
     expect(hours[10]).toEqual({ wall: "2026-12-15T08:00", from: 600 });
     expect(units[1]?.slots).toEqual([
-      { date: "2026-12-15", from: 600, to: 1200, startMinute: 480, endMinute: 1080 },
+      { date: "2026-12-15", from: 600, to: 1200, startMinute: 480, endMinute: 1080, offset: 60 },
     ]);
   });
 
@@ -70,8 +70,8 @@ describe("scheduleAxis", () => {
       "04:00",
     ]);
     expect(spring.units[1]?.slots).toEqual([
-      { date: "2026-03-29", from: 1440, to: 1560, startMinute: 0, endMinute: 120 },
-      { date: "2026-03-29", from: 1560, to: 2820, startMinute: 180, endMinute: 1440 },
+      { date: "2026-03-29", from: 1440, to: 1560, startMinute: 0, endMinute: 120, offset: 60 },
+      { date: "2026-03-29", from: 1560, to: 2820, startMinute: 180, endMinute: 1440, offset: 120 },
     ]);
     const autumn = axisOf({ scale: "hour", start: "2026-10-25", end: "2026-10-25" });
     expect(autumn.size).toBe(25 * 60);
@@ -242,6 +242,14 @@ describe("isResourceFree", () => {
     expect(isFree("2026-12-14T11:00", "2026-12-14T13:00", { resourceId: "bo" })).toBe(true);
     expect(isFree("2026-12-14T11:00", "2026-12-14T13:00", { resourceId: undefined })).toBe(true);
     expect(isFree("2026-12-14T11:00", "2026-12-14T13:00", { id: "a" })).toBe(true);
+  });
+
+  it("isn't stopped by one whose times can't be read, which no view draws either", () => {
+    const broken = event("c", "2026-12-14", "2026-12-14T10:00");
+    const one = event("new", "2026-12-14T13:00", "2026-12-14T14:00");
+    expect(isResourceFree(one, [broken], zone)).toBe(true);
+    expect(isResourceFree(one, [broken, { ...one, id: "d" }], zone)).toBe(false);
+    expect(() => isResourceFree(broken, taken, zone)).toThrow(RangeError);
   });
 
   it("lets a guest arrive on the day another leaves", () => {

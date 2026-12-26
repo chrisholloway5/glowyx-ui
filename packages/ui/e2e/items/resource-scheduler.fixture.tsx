@@ -119,6 +119,73 @@ export const Clocks = () => (
   />
 );
 
+/** On the last Sunday of October they go from 3 back to 2. */
+export const Autumn = () => (
+  <Plan
+    first={[at("tour", "ana", "2026-10-25T06:00:00Z", "2026-10-25T07:00:00Z")]}
+    defaultDate="2026-10-25"
+    plan={{ scale: "hour", scrollTo: "00:00", unitWidth: 40 }}
+  />
+);
+
+/** Two days of hours, with an event over the midnight between them and one of whole days. */
+export const Midnight = () => (
+  <Plan
+    first={[
+      at("night", "ana", "2026-12-16T22:00", "2026-12-17T06:00"),
+      at("leave", "bo", "2026-12-16", "2026-12-16"),
+    ]}
+    plan={{ scale: "hour", scrollTo: "18:00", span: { unit: "day", count: 2 } }}
+  />
+);
+
+/**
+ * Somebody else books the same place while this one is on its way, and the server takes only the first.
+ * The app shows the other's booking as soon as it hears of it.
+ */
+export function Two() {
+  const [others, setOthers] = useState<CalendarEvent[]>([]);
+  const [message, setMessage] = useState("");
+  const other = at("other", "dilek", "2026-12-18", "2026-12-18");
+  const all = [...planned, ...others];
+  return (
+    <>
+      <button type="button" onClick={() => setOthers([other])}>
+        The other is quicker
+      </button>
+      <button type="button" onClick={() => setTimeout(() => setOthers([other]), 700)}>
+        The other comes later
+      </button>
+      <p>{message}</p>
+      <EventCalendar
+        events={all}
+        defaultDate="2026-12-16"
+        views={["resources"]}
+        locale="en-GB"
+        timeZone="Europe/Berlin"
+        canDrop={(event, { events }) =>
+          isResourceFree(event, events, { timeZone: "Europe/Berlin" }) || "Not free then"
+        }
+        onEventChange={(_event, _change, { revert }) =>
+          new Promise<void>((resolve) => {
+            // The answer of a server that has given the place to the other one.
+            setTimeout(() => {
+              setOthers([other]);
+              setMessage("Refused by the server");
+              revert();
+              resolve();
+            }, 700);
+          })
+        }
+      >
+        <EventCalendarContent>
+          <ResourceScheduler resources={people} />
+        </EventCalendarContent>
+      </EventCalendar>
+    </>
+  );
+}
+
 const rows = Array.from({ length: 1000 }, (_, i) => ({ id: `r${i}`, label: `Row ${i}` }));
 const many = Array.from({ length: 10_000 }, (_, i) => {
   const day = new Date(Date.UTC(2026, 0, 1 + ((i * 37) % 360))).toISOString().slice(0, 10);

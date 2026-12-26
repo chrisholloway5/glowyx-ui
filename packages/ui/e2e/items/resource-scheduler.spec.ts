@@ -159,6 +159,110 @@ test("the night in which the clocks go on has 23 hours", everywhere, async ({ pa
   expect(night.width / hour.width).toBeLessThan(2.05);
 });
 
+test(
+  "the night in which they go back has two hours that read the same",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Autumn");
+    const hours = page.locator("[data-slot=resource-scheduler-hour]");
+    await expect(hours).toHaveCount(25);
+    const tour = bar(page, "tour");
+    const startOf = async (index: number) => (await boxOf(hours.nth(index))).x;
+    const { y, height } = await boxOf(tour);
+    // Held at its start, it goes where the pointer goes.
+    for (const [index, start] of [
+      [3, "2026-10-25T01:00:00Z 2026-10-25T02:00:00Z"],
+      [2, "2026-10-25T00:00:00Z 2026-10-25T01:00:00Z"],
+    ] as const) {
+      const from = { x: (await boxOf(tour)).x + 12, y: y + height / 2 };
+      await drag(page, from, { x: (await startOf(index)) + 12, y: from.y });
+      await page.mouse.up();
+      await expect(told(page)).toContainText(`tour ana ${start}`);
+      expect(Math.abs((await boxOf(tour)).x - (await startOf(index)))).toBeLessThan(3);
+    }
+  },
+);
+
+test(
+  "an event goes over midnight and back, by pointer and by keys",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Midnight");
+    const night = bar(page, "night");
+    await expect(night).toHaveCount(1);
+    await night.focus();
+    await page.keyboard.press("Space");
+    for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Space");
+    await expect(told(page)).toContainText("night ana 2026-12-17T00:15 2026-12-17T08:15");
+    await expect(night).toBeFocused();
+    await expect(night).toBeInViewport();
+    const { x, y, height } = await boxOf(night);
+    const { width } = await boxOf(page.locator("[data-slot=resource-scheduler-hour]").first());
+    await drag(
+      page,
+      { x: x + 30, y: y + height / 2 },
+      { x: x + 30 - 2 * width, y: y + height / 2 },
+    );
+    await page.mouse.up();
+    await expect(told(page)).toContainText("night ana 2026-12-16T22:15 2026-12-17T06:15");
+  },
+);
+
+test("a whole day stays one among hours, wherever it is let go", everywhere, async ({ page }) => {
+  await open(page, "Midnight");
+  const from = await middle(bar(page, "leave"), 0.9);
+  const row = await middle(cell(page, "Dilek, Wednesday 16"));
+  await drag(page, from, { x: from.x + 40, y: row.y });
+  await page.mouse.up();
+  await expect(told(page)).toContainText("leave dilek 2026-12-16 2026-12-16;");
+});
+
+test("two people book one place at once, and only one gets it", everywhere, async ({ page }) => {
+  await open(page, "Two");
+  const place = await middle(cell(page, "Dilek, Friday 18"));
+  const from = await middle(bar(page, "early"));
+  const early = page
+    .getByRole("row")
+    .filter({ has: page.getByRole("rowheader", { name: "Ana" }) })
+    .locator("[data-event-id=early]");
+
+  // The other one books it while this one is still in the hand.
+  await page.getByRole("button", { name: "The other comes later" }).click();
+  await drag(page, from, place);
+  await expect(bar(page, "early")).not.toHaveAttribute("data-refused");
+  await expect(bar(page, "other")).toBeVisible();
+  await expect(bar(page, "early")).toHaveAttribute("data-refused");
+  await page.mouse.up();
+  await expect(early).toBeVisible();
+  await expect(page.getByText("Refused by the server")).toHaveCount(0);
+
+  // The server hears of the other one first, and this one has been let go already.
+  await open(page, "Two");
+  await expect(bar(page, "early")).toBeVisible();
+  await drag(page, from, place);
+  await page.mouse.up();
+  await expect(bar(page, "early")).toHaveAttribute("data-pending");
+  // Nor can another of mine go there meanwhile.
+  await drag(page, await middle(bar(page, "trip"), 0.2), place);
+  await expect(bar(page, "trip")).toHaveAttribute("data-refused");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(page.getByText("Refused by the server")).toBeVisible();
+  await expect(early).toBeVisible();
+  await expect(bar(page, "other")).toBeVisible();
+});
+
+test("the panel of the tray asks whose row it is", everywhere, async ({ page }) => {
+  await open(page, "Hours");
+  await page.getByRole("button", { name: "Plan Pallets" }).click();
+  const panel = page.getByRole("dialog", { name: "Plan Pallets" });
+  await panel.getByRole("combobox", { name: "Row" }).selectOption("Chen");
+  await panel.getByRole("button", { name: "Put in calendar" }).click();
+  await expect(panel).toBeHidden();
+  await expect(told(page)).toContainText(/pallets chen 2026-12-16T\d\d:\d\d:00Z/);
+});
+
 test("names, days and the title of a long bar stay in sight", everywhere, async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 700 });
   await open(page, "Zoom");
@@ -231,6 +335,9 @@ for (const dir of ["ltr", "rtl"] as const) {
         return x >= 0 && x + width <= 320;
       })
       .toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
     // Each name is whole, and the bars of one row don't lie over each other.
     const cut = await page
       .getByRole("rowheader")

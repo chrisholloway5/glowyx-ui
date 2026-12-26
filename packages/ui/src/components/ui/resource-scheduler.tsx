@@ -62,11 +62,13 @@ import {
   type ScheduleBar,
   type ScheduleLine,
   type ScheduleRowLayout,
+  type ScheduleSlot,
   type ScheduleUnit,
   scheduleAxis,
   scheduleBar,
   scheduleLane,
   scheduleLines,
+  scheduleResources,
   scheduleRow,
   unitsAt,
 } from "../../lib/resource-schedule.js";
@@ -279,10 +281,19 @@ function shownDays(
 const isSame = (a: readonly unknown[], b: readonly unknown[]) =>
   a === b || (a.length === b.length && a.every((each, i) => each === b[i]));
 
-/** The same list for as long as the same events are in it: a year of bookings isn't laid out twice. */
-function useKept<Item>(list: readonly Item[]): readonly Item[] {
+const isAlike = (a: object, b: object) =>
+  a === b || (isSame(Object.keys(a), Object.keys(b)) && isSame(Object.values(a), Object.values(b)));
+
+/**
+ * The same list for as long as the same events are in it: a year of bookings isn't laid out twice. By what
+ * is in them, since one that is being saved in its new place is another object at each render.
+ */
+function useKept<Item extends object>(list: readonly Item[]): readonly Item[] {
   const [kept, setKept] = useState(list);
-  if (isSame(kept, list)) return kept;
+  const isKept =
+    kept === list ||
+    (kept.length === list.length && kept.every((each, i) => isAlike(each, list[i] as Item)));
+  if (isKept) return kept;
   setKept(list);
   return list;
 }
@@ -299,8 +310,6 @@ interface Scheduler {
   view: { from: number; to: number };
   /** The cells of these are in every row, wherever the view is. */
   extra: { first: number; last: number } | null;
-  /** The only day whose hours an event under the keys can go to. */
-  onlyDay: PlainDate | null;
   /** The event that has the focus or an open panel, which stays in the page. */
   held: string | null;
   nameOf: (unit: ScheduleUnit) => string;
@@ -503,20 +512,17 @@ function Cells({
               <span data-slot="resource-scheduler-cell-name" className="sr-only">
                 {words.cell(label, days, words.events(count))}
               </span>
-              {unit.slots.map(({ date, from, to, startMinute, endMinute }) => {
-                const slot = drag.getSlotProps({
-                  ...{ date, resourceId: id, startMinute, endMinute },
-                  ...(isHours && { orientation: "horizontal" }),
-                });
-                const isOpen = scheduler.onlyDay === null || scheduler.onlyDay === date;
+              {unit.slots.map(({ from, to, ...slot }) => {
                 return (
                   <div
                     key={from}
                     aria-hidden="true"
                     data-slot="resource-scheduler-place"
                     data-place=""
-                    {...slot}
-                    data-event-slot={isOpen ? slot["data-event-slot"] : undefined}
+                    {...drag.getSlotProps({
+                      ...{ ...slot, resourceId: id },
+                      ...(isHours && { orientation: "horizontal" }),
+                    })}
                     className={cn(
                       "h-full min-w-0",
                       canCreate && "hover:bg-foreground/5",
@@ -1020,7 +1026,13 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
       () => new Map(lines.map(({ resource }, index) => [resource.id, index])),
       [lines],
     );
-    const labelOf = (id: string) => all.find(({ resource }) => resource.id === id)?.resource.label;
+    const { setResources } = around;
+    const told = useMemo(
+      () => ({ label: words.row, list: scheduleResources(all) }),
+      [words.row, all],
+    );
+    useIsomorphicLayoutEffect(() => setResources(told), [setResources, told]);
+    useIsomorphicLayoutEffect(() => () => setResources(null), [setResources]);
 
     // ---- Moving and drawing.
 
@@ -1030,7 +1042,6 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
       ...around,
       dragOptions: {
         ...own,
-        resourceLabel: labelOf,
         ...(nights && {
           canDrop: canDrop && ((event, details) => canDrop(nightly(event), details)),
           onCommit: onCommit && ((event, change, more) => onCommit(event, nightly(change), more)),
@@ -1043,7 +1054,6 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
     const ref = useMergedRefs(root, forwardedRef);
     const scroller = useRef<HTMLDivElement>(null);
     const drag = useEventCalendarDrag(calendar, root, snapMinutes);
-    const [byKeys, setByKeys] = useState(false);
 
     const events = useKept(drag.resting);
     const rows = useMemo(() => {
@@ -1243,17 +1253,19 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
     };
     const create = () => {
       const minute = Math.max(startHour * 60, Math.min(9 * 60, endHour * 60 - 60));
-      const first = current?.slots[0];
-      if (!first || !lineAt || lineAt.count !== null) return;
-      const slot = {
-        ...{ date: first.date, resourceId: lineAt.resource.id },
-        ...(isHours && {
-          startMinute: first.startMinute,
-          endMinute: first.endMinute,
-          orientation: "horizontal" as const,
-        }),
-      };
-      drag.startCreate(slot, isHours ? minute : undefined);
+      // A day on which the clocks change has two.
+      const isAt = ({ startMinute = 0, endMinute = 0 }: ScheduleSlot) =>
+        startMinute <= minute && minute < endMinute;
+      const found = current?.slots.find(isAt) ?? current?.slots[0];
+      if (!found || !lineAt || lineAt.count !== null) return;
+      const { date, startMinute, endMinute, offset } = found;
+      drag.startCreate(
+        {
+          ...{ date, startMinute, endMinute, offset, resourceId: lineAt.resource.id },
+          ...(isHours && { orientation: "horizontal" }),
+        },
+        isHours ? minute : undefined,
+      );
     };
     /** As many rows as are in sight. */
     const page = () => {
@@ -1372,8 +1384,6 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
         first: Math.max(0, reach.first - 2),
         last: Math.min(axis.units.length - 1, reach.last + (scale === "day" ? 8 : 2)),
       },
-      // The keys go from one place to the next as they stand in the page: down is the next row then.
-      onlyDay: isHours && byKeys && reach ? (axis.units[reach.first]?.start ?? null) : null,
       behind: (one, resourceId) =>
         background.flatMap(({ bar, label, resourceId: whose }) =>
           label &&
@@ -1394,6 +1404,8 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
       ) ?? null;
     const close = () => setOpen(null);
     const opened = calendar.events.find(({ id }) => id === open) ?? null;
+    // Somebody else has deleted it.
+    if (open !== null && !opened) close();
     const isSkeleton = lines.length === 0 && calendar.loading;
     const sizes = new Set(axis.units.map(({ from, to }) => to - from));
     const columns =
@@ -1408,10 +1420,7 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
         data-slot="resource-scheduler"
         data-scale={scale}
         className={cn("@container/resource-scheduler relative flex min-w-0 flex-col", className)}
-        {...mergeProps<"div">(drag.rootProps, props, {
-          onPointerDownCapture: () => setByKeys(false),
-          onKeyDownCapture: () => setByKeys(true),
-        })}
+        {...mergeProps<"div">(drag.rootProps, props)}
       >
         <div
           ref={scroller}
@@ -1562,9 +1571,10 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
         <ResourceSchedulerPanel
           event={opened}
           calendar={calendar}
-          lines={all}
+          resources={told}
           labels={words}
           anchor={() => barOf(wasOpen.current)}
+          home={() => cellAt(activeRow) ?? null}
           onDone={close}
         >
           {opened && renderDetails?.(opened, { close })}

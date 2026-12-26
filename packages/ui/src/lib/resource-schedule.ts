@@ -15,6 +15,7 @@ import {
   localTimeZone,
   nextClockChange,
   type TimeZoneId,
+  timeZoneOffset,
   toInstant,
   toWallTime,
 } from "./time-zone.js";
@@ -34,6 +35,8 @@ export interface ScheduleSlot {
   /** By the clock on the wall. Only on the scale of hours. */
   startMinute?: number | undefined;
   endMinute?: number | undefined;
+  /** How many minutes that clock is ahead of UTC, which tells two equal hours apart. */
+  offset?: number | undefined;
 }
 
 /** What is one cell in each row: a day, or a week on the scale of weeks. */
@@ -116,6 +119,7 @@ function hoursAxis({ start, end, zone, startHour, endHour }: ScheduleAxisOptions
       slots.push({
         ...{ date, from: at(since), to: at(until), startMinute },
         endMinute: startMinute + (until - since) / MINUTE,
+        offset: timeZoneOffset(since, zone),
       });
       since = until;
     }
@@ -404,7 +408,7 @@ export function bookedMinutes(
 }
 
 export interface IsResourceFreeOptions {
-  /** Whose midnight and noon count. Default: that of the reader. */
+  /** Whose midnight and noon count. Default: that of whoever runs it, so name it on a server. */
   timeZone?: TimeZoneId | undefined;
   /** Whole days are nights, from noon to noon, so that leaving and arriving share a day. Default `false`. */
   nights?: boolean | undefined;
@@ -412,7 +416,8 @@ export interface IsResourceFreeOptions {
 
 /**
  * Whether nobody else has the person, the room or the car of an event at that time. For `canDrop` of an
- * EventCalendar, and for the same question on a server. The event itself may be among the others.
+ * EventCalendar, and for the same question on a server. The event itself may be among the others. One
+ * whose times can't be read is in nobody's way.
  */
 export function isResourceFree(
   event: CalendarEvent,
@@ -435,8 +440,12 @@ export function isResourceFree(
   return !events.some((other) => {
     if (other.id === event.id || other.resourceId !== event.resourceId) return false;
     if (!mayBeOn(other, event.start.slice(0, 10), addDays(event.end.slice(0, 10), 1))) return false;
-    const { from, to } = timesOf(other);
-    return from < own.to && own.from < to;
+    try {
+      const { from, to } = timesOf(other);
+      return from < own.to && own.from < to;
+    } catch {
+      return false;
+    }
   });
 }
 
@@ -447,6 +456,19 @@ export interface ScheduleLine<Resource> {
   depth: number;
   /** How many a group has, those in the groups inside it too. `null` for one that can be booked. */
   count: number | null;
+}
+
+/** Those that can be booked, each with the names of the groups that it is in. */
+export function scheduleResources<Resource extends { id: string; label: string }>(
+  lines: readonly ScheduleLine<Resource>[],
+): { id: string; label: string; group: string | undefined }[] {
+  const path: string[] = [];
+  return lines.flatMap(({ resource: { id, label }, depth, count }) => {
+    path.length = depth;
+    if (count === null) return [{ id, label, group: path.join(", ") || undefined }];
+    path.push(label);
+    return [];
+  });
 }
 
 interface Nested<Resource> {

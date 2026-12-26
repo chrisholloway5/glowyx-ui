@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -53,6 +53,20 @@ function Frame({ plan, ...props }: FrameProps) {
         <ResourceScheduler resources={people} {...plan} />
       </EventCalendarContent>
     </EventCalendar>
+  );
+}
+
+/** Keeps what was moved, as an app does. */
+function Kept(props: FrameProps) {
+  const [events, setEvents] = useState([early, leave]);
+  return (
+    <Frame
+      events={events}
+      onEventChange={({ id }, change) =>
+        setEvents((all) => all.map((own) => (own.id === id ? { ...own, ...change } : own)))
+      }
+      {...props}
+    />
   );
 }
 
@@ -381,6 +395,61 @@ describe("the keys of a ResourceScheduler", () => {
     });
   });
 
+  it("take one over midnight, and stretch it over the next", async () => {
+    const onEventChange = vi.fn();
+    const events = [at("Night", "ana", "2026-12-16T20:00", "2026-12-16T23:30")];
+    const plan = { scale: "hour", span: { unit: "day", count: 3 }, snapMinutes: 60 } as const;
+    render(<Frame {...{ events, onEventChange, plan }} />);
+    act(() => bar("night").focus());
+    await userEvent.keyboard(" {Shift>}{ArrowRight}{ArrowRight}{/Shift}");
+    await userEvent.keyboard("{ArrowRight>4/}{Enter}");
+    expect(onEventChange.mock.calls[0]?.[1]).toEqual({
+      ...{ start: "2026-12-17T00:00", end: "2026-12-17T05:00", resourceId: "ana" },
+    });
+  });
+
+  it("take a whole day from day to day among hours too, and to another row", async () => {
+    const onEventChange = vi.fn();
+    const plan = { scale: "hour", span: { unit: "day", count: 3 } } as const;
+    render(<Frame {...{ onEventChange, plan }} />);
+    act(() => bar("leave").focus());
+    await userEvent.keyboard(" {ArrowRight}{ArrowDown}{Enter}");
+    expect(onEventChange.mock.calls[0]?.[1]).toEqual({
+      ...{ start: "2026-12-17", end: "2026-12-19", resourceId: "chen" },
+    });
+  });
+
+  it("go through both of the two equal hours when the clocks go back", async () => {
+    const onEventChange = vi.fn();
+    const onEventCreate = vi.fn();
+    const events = [at("Tour", "ana", "2026-10-25T00:15:00Z", "2026-10-25T00:45:00Z")];
+    const plan = { scale: "hour", snapMinutes: 30 } as const;
+    const props = { events, onEventChange, onEventCreate, plan, defaultDate: "2026-10-25" };
+    render(<Frame {...props} />);
+    act(() => bar("tour").focus());
+    await userEvent.keyboard(" {ArrowRight}{ArrowRight}{ArrowRight}{Enter}");
+    expect(onEventChange.mock.calls[0]?.[1]).toMatchObject({ start: "2026-10-25T01:30:00Z" });
+    // Nine is nine on that day too.
+    act(() => cell("Bo, Sunday 25 October,").focus());
+    await userEvent.keyboard("c{Enter}");
+    expect(onEventCreate.mock.calls[0]?.[0]).toMatchObject({ start: "2026-10-25T08:00:00Z" });
+  });
+
+  it("leave an event in its new place while it is saved, and take it back when that fails", async () => {
+    let revert = () => {};
+    const onEventChange: EventCalendarProps["onEventChange"] = (_event, _change, details) => {
+      revert = details.revert;
+      return new Promise(() => {});
+    };
+    render(<Frame {...{ onEventChange }} />);
+    act(() => bar("leave").focus());
+    await userEvent.keyboard(" {ArrowDown}{Enter}");
+    expect(rowOf("leave")).toBe("Chen");
+    expect(bar("leave")).toHaveAttribute("data-pending");
+    act(() => revert());
+    expect(rowOf("leave")).toBe("Bo");
+  });
+
   it("make a new event", async () => {
     const onEventCreate = vi.fn();
     render(<Frame onEventCreate={onEventCreate} />);
@@ -495,6 +564,91 @@ describe("the panel of an event", () => {
     fail(new Error("no network"));
     expect(await within(panel).findByRole("alert")).toHaveTextContent(/didn’t work/);
     await waitFor(() => expect(uncaught).toHaveBeenCalledOnce());
+  });
+
+  it("keeps up with an event that somebody else moves, but for what was typed", async () => {
+    const onEventChange = vi.fn();
+    const { rerender } = render(<Frame {...{ onEventChange }} />);
+    await userEvent.click(bar("early"));
+    const panel = await screen.findByRole("dialog", { name: "Early" });
+    await userEvent.selectOptions(within(panel).getByRole("combobox", { name: "Row" }), "Chen");
+    const later = { ...early, start: "2026-12-15T10:00", end: "2026-12-15T18:00" };
+    rerender(<Frame {...{ onEventChange }} events={[{ ...later, resourceId: "bo" }, leave]} />);
+    await userEvent.click(within(panel).getByRole("button", { name: "Move" }));
+    expect(onEventChange.mock.calls[0]?.[1]).toEqual({
+      ...{ start: later.start, end: later.end, resourceId: "chen" },
+    });
+  });
+
+  it("asks nothing when nothing was changed, also of times with seconds", async () => {
+    const onEventChange = vi.fn();
+    const exact = { ...early, start: "2026-12-15T06:00:00", end: "2026-12-15T14:00:00" };
+    render(<Frame {...{ onEventChange }} events={[exact]} />);
+    await userEvent.click(bar("early"));
+    await userEvent.click(await screen.findByRole("button", { name: "Move" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(onEventChange).not.toHaveBeenCalled();
+  });
+
+  it("takes one to another row whose end reads earlier than its start", async () => {
+    // From a quarter to three until a quarter past two: the clocks go back in between.
+    const onEventChange = vi.fn();
+    const short = at("Short", "ana", "2026-10-25T00:45:00Z", "2026-10-25T01:15:00Z");
+    render(<Frame {...{ onEventChange }} events={[short]} defaultDate="2026-10-25" />);
+    await userEvent.click(bar("short"));
+    const panel = await screen.findByRole("dialog", { name: "Short" });
+    expect(panel).not.toHaveTextContent("It ends before it begins");
+    await userEvent.selectOptions(within(panel).getByRole("combobox", { name: "Row" }), "Bo");
+    await userEvent.click(within(panel).getByRole("button", { name: "Move" }));
+    expect(onEventChange.mock.calls[0]?.[1]).toEqual({
+      ...{ start: short.start, end: short.end, resourceId: "bo" },
+    });
+  });
+
+  it("says that it failed also when somebody has closed it by then", async () => {
+    const uncaught = vi.fn();
+    process.on("unhandledRejection", uncaught);
+    onTestFinished(() => void process.off("unhandledRejection", uncaught));
+    let fail = (_: Error) => {};
+    const onEventChange = () =>
+      new Promise<void>((_, reject) => {
+        fail = reject;
+      });
+    render(<Frame {...{ onEventChange }} />);
+    await userEvent.click(bar("early"));
+    const panel = await screen.findByRole("dialog", { name: "Early" });
+    await userEvent.selectOptions(within(panel).getByRole("combobox", { name: "Row" }), "Bo");
+    await userEvent.click(within(panel).getByRole("button", { name: "Move" }));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fail(new Error("taken"));
+    await waitFor(() => expect(said()).toContain("Early couldn't be saved and was put back"));
+    await waitFor(() => expect(uncaught).toHaveBeenCalledOnce());
+  });
+
+  it("closes when its event goes, and gives the focus to the cell", async () => {
+    const { rerender } = render(<Frame />);
+    await userEvent.click(bar("early"));
+    await screen.findByRole("dialog", { name: "Early" });
+    rerender(<Frame events={[leave]} />);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(cell("Ana, Tuesday 15 December,")).toHaveFocus());
+    rerender(<Frame />);
+    expect(bar("early")).toBeVisible();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("goes along to a day that isn't shown", async () => {
+    render(<Kept />);
+    await userEvent.click(bar("leave"));
+    const panel = await screen.findByRole("dialog", { name: "Leave" });
+    const starts = within(panel).getByRole("group", { name: "Starts" });
+    await userEvent.click(within(starts).getByRole("spinbutton", { name: /month/i }));
+    await userEvent.keyboard("{ArrowUp}");
+    await userEvent.click(within(panel).getByRole("button", { name: "Move" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(bar("leave")).toBeVisible();
+    await waitFor(() => expect(bar("leave")).toHaveFocus());
   });
 
   it("gives way to the app's own", async () => {
