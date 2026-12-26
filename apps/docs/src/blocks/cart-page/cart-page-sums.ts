@@ -10,6 +10,8 @@ export interface CartPageAmounts {
   delivery: MoneyAmount | null;
   /** What wrapping costs. `null` without any. */
   wrap: MoneyAmount | null;
+  /** What counts besides, such as a tax that comes on top: `{ label: "Sales tax", value: "3.20" }`. */
+  extras?: readonly { label: string; value: MoneyAmount }[] | undefined;
   total: MoneyAmount;
   /** The tax that is in the total. */
   tax: MoneyAmount;
@@ -43,8 +45,9 @@ export function savingOf(
   currency: string,
 ): string | null {
   if (least != null && !reaches(goods, least, currency)) return null;
+  const share = Math.min(Math.max(percent, 0), 100);
   // Shares of a sum and no product with 0.1, so that no cent comes from rounding twice.
-  return splitMoney(goods, [percent, 100 - percent], currency)[0] ?? null;
+  return splitMoney(goods, [share, 100 - share], currency)[0] ?? null;
 }
 
 /**
@@ -55,11 +58,14 @@ export function sumsOf(
   items: readonly CartPageItem[],
   {
     discounts = [],
+    codes,
     delivery,
     wrap = null,
     currency,
   }: {
     discounts?: readonly CartPageDiscount[] | undefined;
+    /** What each code takes off, when that is known already. It takes the place of `discounts`. */
+    codes?: CartPageAmounts["savings"] | undefined;
     delivery: CartPageDelivery | null;
     wrap?: MoneyAmount | null | undefined;
     currency: string;
@@ -68,11 +74,19 @@ export function sumsOf(
   const minus = (amount: MoneyAmount) => multiplyMoney(amount, -1, currency);
   const lines = counted(items);
   const goods = goodsIn(items, currency);
-  const savings = discounts.flatMap((discount) => {
-    const saving = savingOf(discount, goods, currency);
-    return saving === null ? [] : { code: discount.code, saving };
+  const all =
+    codes ??
+    discounts.flatMap((discount) => {
+      const saving = savingOf(discount, goods, currency);
+      return saving === null ? [] : { code: discount.code, saving };
+    });
+  // Two codes for 60 % each, or a voucher of 20 for goods of 15: they take off what there is, and no more.
+  let left = goods;
+  const savings = all.map(({ code, saving }) => {
+    const taken = reaches(left, saving, currency) ? saving : left;
+    left = sumMoney([left, minus(taken)], currency);
+    return { code, saving: taken };
   });
-  const left = sumMoney([goods, ...savings.map(({ saving }) => minus(saving))], currency);
   const isFree =
     lines.length === 0 ||
     (delivery?.freeFrom !== undefined && reaches(left, delivery.freeFrom, currency));

@@ -56,7 +56,7 @@ import {
   text,
 } from "./cart-page-data";
 import { type CartPageCart, useSampleCart } from "./cart-page-sample";
-import { piecesIn, sumsOf } from "./cart-page-sums";
+import { type CartPageAmounts, piecesIn, sumsOf } from "./cart-page-sums";
 
 export interface CartPageGoodsProps {
   /** What it comes to beside the goods, or below them in one narrow column. */
@@ -119,7 +119,8 @@ export function CartPageGoods({
 }: CartPageGoodsProps) {
   const labels = useMemo(() => ({ ...ourLabels, ...ownLabels }), [ownLabels]);
   const { format } = useMoney({ currency, locale });
-  const [gift, setGift] = useState<GiftOptionsValue>({ gift: false });
+  const [ownGift, setGift] = useState<GiftOptionsValue>({ gift: false });
+  const gift = ownCart?.gift ?? ownGift;
   const sample = useSampleCart(
     { items, saved },
     { discounts: sampleCodes, currency, formatted: format, labels },
@@ -131,8 +132,15 @@ export function CartPageGoods({
   const wrap: MoneyAmount | null = gift.gift
     ? (wraps?.find(({ id }) => id === gift.wrap)?.price ?? null)
     : null;
-  const sums =
-    ownCart?.amounts ?? sumsOf(goods, { discounts: sample.discounts, delivery, wrap, currency });
+  const codes = ownCart?.codes?.flatMap(({ code, saving, error }) =>
+    saving == null || error ? [] : { code, saving },
+  );
+  const sums: CartPageAmounts =
+    ownCart?.amounts ??
+    sumsOf(goods, {
+      ...(ownCart ? { codes: codes ?? [] } : { discounts: sample.discounts }),
+      ...{ delivery, wrap, currency },
+    });
   const count = piecesIn(goods);
 
   // The function stays the same while the cart changes, so that one line is drawn anew and not all.
@@ -302,6 +310,9 @@ export function CartPageGoods({
                     {sums.wrap !== null && (
                       <OrderSummaryRow label={labels.wrapping} value={sums.wrap} />
                     )}
+                    {sums.extras?.map((extra) => (
+                      <OrderSummaryRow key={extra.label} {...extra} />
+                    ))}
                     <OrderSummaryRow
                       label={delivery?.label ?? labels.deliveryUnknown}
                       value={sums.delivery}

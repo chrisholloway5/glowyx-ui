@@ -55,6 +55,20 @@ describe("what a cart comes to", () => {
     expect(sumsOf([at("40.00", 1)], { ...settings, discounts }).savings).toHaveLength(1);
   });
 
+  it("takes off no more than there is, however much the codes promise", () => {
+    const by = (...percents: number[]) => {
+      const discounts = percents.map((percent) => ({ code: String(percent), percent }));
+      return sumsOf([at("10.00", 1)], { ...settings, discounts });
+    };
+    expect(by(60, 60)).toMatchObject({
+      savings: [{ saving: "6.00" }, { saving: "4.00" }],
+      total: "5.90",
+    });
+    expect(by(110).total).toBe("5.90");
+    const codes = [{ code: "VOUCHER", saving: "20.00" }];
+    expect(sumsOf([at("15.00", 1)], { ...settings, codes }).total).toBe("5.90");
+  });
+
   it("gives each rate of tax its share of the delivery", () => {
     // Half of the goods at 20 %, half at 10 %, so 32.95 each: 5.49 and 3.00 are in them.
     const sums = sumsOf([at("30.00", 1, 20), at("30.00", 1, 10)], {
@@ -184,6 +198,28 @@ it("shows what your server has worked out in place of its own sums", () => {
   expect(total()).toBe("€31.00");
   // Nothing that the cart can't do is offered.
   expect(screen.queryByRole("button", { name: /Save for later|Remove|discount/ })).toBeNull();
+});
+
+it("takes off what the codes of your own cart take off, and none that doesn't count", () => {
+  const codes = [
+    { code: "TEN", saving: "3.70" },
+    { code: "OLD", saving: "9.00", error: "It is over." },
+  ];
+  render(<CartPage delivery={null} cart={{ items: [bowls], codes }} />);
+  expect(total()).toBe("€33.30");
+  expect(screen.getByText(data.labels.saving("TEN"))).toBeTruthy();
+  expect(screen.queryByText(data.labels.saving("OLD"))).toBeNull();
+});
+
+it("says a tax that comes on top in a line of its own, and what your cart knows of a gift", () => {
+  const amounts = {
+    ...{ goods: "37.00", savings: [], delivery: "0", wrap: "2.50", total: "42.70", tax: "0" },
+    extras: [{ label: "Sales tax", value: "3.20" }],
+  };
+  render(<CartPage cart={{ items: [bowls], amounts, gift: { gift: true, wrap: "paper" } }} />);
+  expect(screen.getByText("Sales tax").parentElement?.textContent).toContain("€3.20");
+  const gift = screen.getByRole("switch", { name: data.labels.gift.gift });
+  expect(gift.getAttribute("aria-checked")).toBe("true");
 });
 
 it("promises no sum and no checkout before it knows what is in it", () => {

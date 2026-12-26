@@ -12,7 +12,7 @@ export interface CartPageCart {
   saved?: readonly CartPageItem[] | undefined;
   /** The codes that count now, each with what it takes off. */
   codes?: readonly CouponCode[] | undefined;
-  /** What your server has worked out. Without it the page works the sums out by itself. */
+  /** What your server has worked out. Without it the page adds up by itself, with what each code takes off. */
   amounts?: CartPageAmounts | undefined;
   /** `"updating"` while your server works out new amounts. */
   status?: "ready" | "loading" | "updating" | "error" | undefined;
@@ -27,6 +27,8 @@ export interface CartPageCart {
   onSavedRestore?: ((item: CartPageItem) => void | Promise<void>) | undefined;
   onApplyCode?: ((code: string) => CouponAnswer | Promise<CouponAnswer>) | undefined;
   onRemoveCode?: ((code: string) => void) | undefined;
+  /** What was chosen for a gift, when your cart keeps it. Without it the page does, until it is left. */
+  gift?: GiftOptionsValue | undefined;
   onGiftChange?: ((gift: GiftOptionsValue) => void) | undefined;
 }
 
