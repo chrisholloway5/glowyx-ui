@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-star",
+  "title": "Chef hat with star",
+  "category": "food",
+  "tags": [
+    "favorite cooking",
+    "featured cooking",
+    "best cooking",
+    "rate cooking",
+    "favorite chef",
+    "featured chef"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-star", "inside": true, "move": [-6.75, -9] }]
+}

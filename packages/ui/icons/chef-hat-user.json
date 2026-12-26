@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-user",
+  "title": "Chef hat with person",
+  "category": "food",
+  "tags": [
+    "my cooking",
+    "assigned cooking",
+    "cooking owner",
+    "personal cooking",
+    "my chef",
+    "assigned chef"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-user", "inside": true, "move": [-6.75, -9] }]
+}

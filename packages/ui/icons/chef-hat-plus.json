@@ -1,0 +1,7 @@
+{
+  "id": "chef-hat-plus",
+  "title": "Chef hat with plus",
+  "category": "food",
+  "tags": ["add cooking", "new cooking", "create cooking", "extra cooking", "add chef", "new chef"],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-alert",
+  "title": "Chef hat with alert",
+  "category": "food",
+  "tags": [
+    "cooking warning",
+    "cooking problem",
+    "cooking error",
+    "check cooking",
+    "chef warning",
+    "chef problem"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-check",
+  "title": "Chef hat with check",
+  "category": "food",
+  "tags": [
+    "cooking done",
+    "approved cooking",
+    "confirmed cooking",
+    "cooking complete",
+    "chef done",
+    "approved chef"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-check", "inside": true, "move": [-6.75, -9] }]
+}

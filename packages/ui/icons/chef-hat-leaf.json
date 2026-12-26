@@ -1,0 +1,14 @@
+{
+  "id": "chef-hat-leaf",
+  "title": "Chef hat with leaf",
+  "category": "food",
+  "tags": [
+    "green cooking",
+    "eco cooking",
+    "sustainable cooking",
+    "natural cooking",
+    "green chef",
+    "eco chef"
+  ],
+  "shapes": [{ "part": "chef-hat" }, { "part": "badge-leaf", "inside": true, "move": [-6.75, -9] }]
+}
