@@ -177,7 +177,9 @@ describe("PullToRefresh", () => {
   it("shows it for 400ms, and says it once at the end", async () => {
     vi.useFakeTimers();
     render(<Feed />);
-    await act(async () => void fireEvent.click(button()));
+    // Drawn before the answer is there, as after a press in a browser.
+    fireEvent.click(button());
+    await act(async () => {});
     act(() => void vi.advanceTimersByTime(350));
     expect(state()).toBe("refreshing");
     act(() => void vi.advanceTimersByTime(60));
@@ -192,7 +194,8 @@ describe("PullToRefresh", () => {
     const failed = (error: unknown) => `Sorry: ${(error as Error).message}`;
     const onRefresh = () => Promise.reject(new Error("offline"));
     render(<Feed onRefresh={onRefresh} labels={{ failed }} />);
-    await act(async () => void fireEvent.click(button()));
+    fireEvent.click(button());
+    await act(async () => {});
     act(() => void vi.advanceTimersByTime(410));
     expect(state()).toBe("error");
     expect(feed()).toHaveTextContent("Sorry: offline");

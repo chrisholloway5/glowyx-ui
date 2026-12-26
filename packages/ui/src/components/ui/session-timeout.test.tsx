@@ -3,6 +3,7 @@ import { StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { passTime } from "../../../test/pass-time.js";
 import { SessionTimeout, type SessionTimeoutProps } from "./session-timeout.js";
 
 const START = Date.parse("2026-12-24T12:00:00Z");
@@ -365,9 +366,9 @@ describe("SessionTimeout", () => {
         (time) => `${time} left before you are signed out`,
       ),
     );
-    await pass(500);
+    await passTime(500);
     expect(atOnce()).toHaveTextContent("");
-    await pass(SECOND);
+    await passTime(SECOND);
     expect(atOnce()).toHaveTextContent("You were signed out");
   });
 

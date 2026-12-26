@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { type FormEvent, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { passTime } from "../../../test/pass-time.js";
 import { AudioRecorder, type AudioRecorderProps } from "./audio-recorder.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
@@ -61,7 +62,7 @@ const isOff = () =>
   streams.every(({ tracks }) => tracks.every(({ readyState }) => readyState === "ended"));
 
 const settle = () => act(async () => {});
-const wait = (ms: number) => act(async () => vi.advanceTimersByTimeAsync(ms));
+const wait = passTime;
 const button = (name: string) => screen.getByRole("button", { name });
 const none = (name: string) => screen.queryByRole("button", { name });
 const press = async (name: string) => {

@@ -4,6 +4,7 @@ import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { passTime } from "../../../test/pass-time.js";
 import {
   AnchoredToaster,
   type AnchoredToastOptions,
@@ -81,14 +82,13 @@ function WithTooltip() {
 const pills = () => [...document.querySelectorAll<HTMLElement>("[data-slot=anchored-toast]")];
 const pill = () => pills()[0] as HTMLElement;
 const press = (name = "Copy") => act(() => screen.getByRole("button", { name }).click());
-const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 beforeEach(() => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
 });
 // The toasts are module state: nothing may carry over between tests.
 afterEach(async () => {
-  await wait(5000);
+  await passTime(5000);
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -104,9 +104,9 @@ describe("useAnchoredToast", () => {
     expect(pills()).toHaveLength(0);
     press();
     expect(pill()).toHaveTextContent("Copied");
-    await wait(1400);
+    await passTime(1400);
     expect(pills()).toHaveLength(1);
-    await wait(400);
+    await passTime(400);
     expect(pills()).toHaveLength(0);
   });
 
@@ -119,14 +119,14 @@ describe("useAnchoredToast", () => {
     );
     press();
     const tick = pill().querySelector("svg");
-    await wait(1000);
+    await passTime(1000);
     press();
     expect(pills()).toHaveLength(1);
     // A new line to draw, so that the second press is seen too.
     expect(pill().querySelector("svg")).not.toBe(tick);
-    await wait(1000);
+    await passTime(1000);
     expect(pills()).toHaveLength(1);
-    await wait(800);
+    await passTime(800);
     expect(pills()).toHaveLength(0);
   });
 
@@ -139,9 +139,9 @@ describe("useAnchoredToast", () => {
     );
     press();
     expect(pill()).toHaveAttribute("data-tone", "error");
-    await wait(3800);
+    await passTime(3800);
     expect(pills()).toHaveLength(1);
-    await wait(500);
+    await passTime(500);
     expect(pills()).toHaveLength(0);
   });
 
@@ -156,11 +156,11 @@ describe("useAnchoredToast", () => {
     press();
     press("Quick");
     expect(pills()).toHaveLength(2);
-    await wait(800);
+    await passTime(800);
     expect(pills()).toHaveLength(1);
-    await wait(1800);
+    await passTime(1800);
     expect(pills()).toHaveLength(1);
-    await wait(800);
+    await passTime(800);
     expect(pills()).toHaveLength(0);
   });
 
@@ -218,12 +218,12 @@ describe("useAnchoredToast", () => {
     const { rerender } = render(page(true));
     press();
     rerender(page(false));
-    await wait(0);
+    await passTime(0);
     // Not where it would fade, in the corner of the page.
     for (const one of document.querySelectorAll("[data-slot=anchored-toast-positioner]")) {
       expect(one).toHaveClass("invisible");
     }
-    await wait(300);
+    await passTime(300);
     expect(pills()).toHaveLength(0);
   });
 
@@ -237,7 +237,7 @@ describe("useAnchoredToast", () => {
     const { rerender } = render(page("Copy"));
     press();
     rerender(page("Copied it"));
-    await wait(500);
+    await passTime(500);
     expect(pills()).toHaveLength(1);
   });
 
@@ -271,7 +271,7 @@ describe("AnchoredToaster", () => {
     const { rerender } = render(<Copy />);
     press();
     press();
-    await wait(2100);
+    await passTime(2100);
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("no <AnchoredToaster />"));
     rerender(
@@ -361,12 +361,12 @@ describe("AnchoredToaster", () => {
     });
     observer.observe(status, { childList: true, characterData: true, subtree: true });
     press();
-    await wait(1000);
+    await passTime(1000);
     press();
-    await wait(1000);
+    await passTime(1000);
     expect(said).toEqual(["Copied", "Copied"]);
     press("Fail");
-    await wait(0);
+    await passTime(0);
     expect(alert).toHaveTextContent("Not copied");
     observer.disconnect();
   });
@@ -400,7 +400,7 @@ describe("AnchoredToaster", () => {
         </Dialog>
       </>,
     );
-    await wait(50);
+    await passTime(50);
     expect(
       document.querySelector("[data-slot=anchored-toaster]")?.closest("[aria-hidden=true]"),
     ).toBeNull();
@@ -418,7 +418,7 @@ describe("AnchoredToaster", () => {
     await user.keyboard("{Enter}");
     const button = screen.getByRole("button");
     expect(button).toHaveAttribute("data-glowyx-anchored-toast");
-    await wait(2000);
+    await passTime(2000);
     await waitFor(() => expect(button).not.toHaveAttribute("data-glowyx-anchored-toast"));
   });
 
