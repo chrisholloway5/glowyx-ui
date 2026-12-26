@@ -17,9 +17,7 @@ import { labels as ourLabels } from "./order-confirmation-data";
 
 /** What went wrong, or nothing. */
 export type OrderConfirmationAnswer =
-  | Promise<{ error?: string | undefined } | undefined>
-  | { error?: string | undefined }
-  | undefined;
+  Promise<{ error?: string | undefined } | undefined> | { error?: string | undefined } | undefined;
 
 /** The title. It takes the focus when the checkout led here without loading a page. */
 export function OrderConfirmationTitle({
@@ -98,7 +96,7 @@ export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailPr
   };
 
   return (
-    <div className="min-w-0 rounded-xl bg-muted p-5 @lg/section:px-6">
+    <div className="min-w-0 rounded-xl bg-muted p-5 @lg/section:px-6 @max-[14rem]/section:px-3">
       <p className="m-0 wrap-anywhere">
         {labels.sent} <bdi className="font-medium">{known}</bdi>
       </p>

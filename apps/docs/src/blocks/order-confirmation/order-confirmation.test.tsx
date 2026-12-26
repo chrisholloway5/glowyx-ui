@@ -55,7 +55,12 @@ testSectionContract<Parameters<typeof OrderConfirmation>[0]>(OrderConfirmation, 
   optional: { follow: null, unlock: null, help: null, children: null },
   data,
   // For somebody who has only the link, and what a picture shows beside its name.
-  later: textsIn([data.unlock, data.timeZone, order.payment.label, order.lines.map(({ picture }) => picture)]),
+  later: textsIn([
+    data.unlock,
+    data.timeZone,
+    order.payment.label,
+    order.lines.map(({ picture }) => picture),
+  ]),
 });
 
 const show = (props: Parameters<typeof OrderConfirmation>[0] = {}) => {

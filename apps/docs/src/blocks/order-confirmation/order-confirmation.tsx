@@ -91,6 +91,10 @@ const linkButton = (variant: "default" | "outline") =>
     "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 @max-md/section:w-full",
   );
 
+/** With large text on a small phone the edges take less, so that words stay whole. */
+const card =
+  "min-w-0 rounded-xl border border-border bg-card p-5 text-card-foreground @lg/section:p-6 @max-[14rem]/section:px-3";
+
 const marks = {
   paid: "success",
   later: "success",
@@ -167,7 +171,9 @@ export function OrderConfirmation({
   } else if (wasSent) headline = status.detail ?? status.label;
   else if (order.parcels && order.parcels.length > 1)
     headline = labels.parcels(order.parcels.length);
-  else if (isUpcoming(order.arrives) && !waits) headline = labels.arrives(day(order.arrives));
+  // Before it is paid nothing leaves, so no day is said.
+  else if (waits) headline = labels.progress;
+  else if (isUpcoming(order.arrives)) headline = labels.arrives(day(order.arrives));
 
   const way = shipmentStatus(
     { status: "preparing", pickup },
@@ -222,7 +228,7 @@ export function OrderConfirmation({
           </header>
 
           {transfer && state === "open" && (
-            <div className="min-w-0 rounded-xl border border-border bg-card p-5 text-card-foreground @lg/section:p-6">
+            <div className={card}>
               <Heading className="m-0 font-semibold text-base">{labels.transfer}</Heading>
               <dl className="m-0 mt-3 grid grid-cols-1 gap-3 @lg/section:grid-cols-2">
                 {[
@@ -250,8 +256,8 @@ export function OrderConfirmation({
           )}
 
           {!isClosed && (
-            <div className="min-w-0 rounded-xl border border-border bg-card p-5 text-card-foreground @lg/section:p-6">
-              <Heading className="m-0 text-balance font-semibold text-2xl tracking-tight wrap-anywhere">
+            <div className={card}>
+              <Heading className="m-0 text-balance font-semibold text-2xl tracking-tight wrap-anywhere @max-[14rem]/section:text-lg">
                 {headline}
               </Heading>
               {pickup && (
@@ -341,7 +347,7 @@ export function OrderConfirmation({
             />
           )}
 
-          <div className="min-w-0 rounded-xl border border-border bg-card p-5 text-card-foreground @lg/section:p-6">
+          <div className={card}>
             <Heading className="m-0 font-semibold text-base">{labels.details}</Heading>
             <dl className="m-0 mt-4 grid grid-cols-1 gap-x-8 gap-y-5 @lg/section:grid-cols-2 @2xl/section:grid-cols-3">
               {pickup ? (
