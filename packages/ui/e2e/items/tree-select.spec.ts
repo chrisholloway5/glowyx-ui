@@ -194,7 +194,9 @@ test("the popup keeps inside a narrow window", everywhere, async ({ page }) => {
   ] as const) {
     await page.setViewportSize({ width, height: 700 });
     await open(page, "Awkward");
-    await page.addStyleTag({ content: `html{font-size:${text}%}` });
+    // Of the fonts that are on most computers, the one with the widest letters.
+    const font = "body{font-family:Verdana,'DejaVu Sans',sans-serif}";
+    await page.addStyleTag({ content: `html{font-size:${text}%}${font}` });
     const name = `${width}px, ${text}%`;
     for (const one of ["Plant", "Plants"]) {
       const { x, width: wide } = await box(field(page, one));
@@ -209,7 +211,7 @@ test("the popup keeps inside a narrow window", everywhere, async ({ page }) => {
     const room = await scroller(page).evaluate((one) => one.scrollWidth - one.clientWidth);
     expect(room, name).toBeLessThanOrEqual(0);
     const label = row(page, "The end of a long way down").locator("[data-slot=tree-select-label]");
-    expect((await box(label)).width, name).toBeGreaterThan(40);
+    expect((await box(label)).width, name).toBeGreaterThan(80);
     const page2 = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(page2, name).toBeLessThanOrEqual(width);
     await page.keyboard.press("Escape");
