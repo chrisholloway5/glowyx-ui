@@ -19,7 +19,7 @@ export default {
   ],
   makeItYours: [
     {
-      text: "The name, the mark and the links stand in `site-header-floating-data.tsx`. All links show at once, so keep them to five short words. For more pages take Site Header with Menus.",
+      text: "The name, the mark and the links stand in `site-header-floating-data.tsx`. All links show at once, so keep them to five short words. For more pages take Site Header with Menus. The button has one to three words. Where a phone has no room for it, as with very large text, it stands at the end of the menu.",
     },
     {
       text: "As people scroll, the name draws in behind the mark. Without a mark (`mark={null}`) it stays.",

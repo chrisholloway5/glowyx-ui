@@ -56,9 +56,11 @@ function useIsNarrow(): boolean {
 const barClasses = cn(
   "group/bar h-(--glowyx-navbar-height) w-[calc(100%-2rem)] max-w-[60rem] rounded-none border-0 bg-transparent shadow-none backdrop-blur-none data-narrow:max-w-[40rem] md:min-w-fit [@media(prefers-reduced-transparency:reduce)]:bg-transparent",
   "transition-[max-width,translate] duration-200 ease-out motion-reduce:transition-none",
+  // Below 13rem, as with large text on a phone, the button moves into the menu.
+  "max-md:[container:bar/inline-size]",
 );
 const rowClasses = cn(
-  "*:data-[slot=navbar-row]:grid *:data-[slot=navbar-row]:grid-rows-[calc(var(--glowyx-navbar-height)-2px)_auto] *:data-[slot=navbar-row]:max-w-none *:data-[slot=navbar-row]:grid-cols-[minmax(0,1fr)_auto] *:data-[slot=navbar-row]:gap-x-4 *:data-[slot=navbar-row]:py-0 *:data-[slot=navbar-row]:ps-5 *:data-[slot=navbar-row]:pe-2.5 md:*:data-[slot=navbar-row]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+  "*:data-[slot=navbar-row]:grid *:data-[slot=navbar-row]:grid-rows-[calc(var(--glowyx-navbar-height)-2px)_auto] *:data-[slot=navbar-row]:max-w-none *:data-[slot=navbar-row]:grid-cols-[minmax(min-content,1fr)_minmax(0,auto)] *:data-[slot=navbar-row]:gap-x-2 md:*:data-[slot=navbar-row]:gap-x-4 *:data-[slot=navbar-row]:py-0 *:data-[slot=navbar-row]:ps-5 *:data-[slot=navbar-row]:pe-2.5 md:*:data-[slot=navbar-row]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
   "*:data-[slot=navbar-row]:rounded-[min(2rem,calc(var(--radius)*3.5))] *:data-[slot=navbar-row]:border *:data-[slot=navbar-row]:border-border *:data-[slot=navbar-row]:bg-popover/85 *:data-[slot=navbar-row]:shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))] *:data-[slot=navbar-row]:backdrop-blur-md",
   // Text that shines through is the usual complaint: none does where the glass isn't there, or isn't wanted.
   "not-supports-[backdrop-filter:blur(1px)]:*:data-[slot=navbar-row]:bg-popover [@media(prefers-reduced-transparency:reduce)]:*:data-[slot=navbar-row]:bg-popover data-open:*:data-[slot=navbar-row]:bg-popover",
@@ -89,6 +91,7 @@ export function SiteHeaderFloating({
     focus: true,
   });
   // Of several that fit, the longest address wins, as in the bar.
+  const hasMenu = links.length > 0;
   const current = links
     .filter(({ href }) => isCurrentPath(href, path))
     .sort((a, b) => b.href.length - a.href.length)[0];
@@ -127,59 +130,79 @@ export function SiteHeaderFloating({
           <span className="truncate">{name}</span>
         </span>
       </NavbarBrand>
-      <NavbarContent align="center" showFrom="md" label={labels.main}>
-        {links.map(({ label, href }) => (
-          <NavbarLink key={label} href={href}>
-            {label}
-          </NavbarLink>
-        ))}
-      </NavbarContent>
-      <NavbarActions className="gap-1">
+      {hasMenu && (
+        <NavbarContent align="center" showFrom="md" label={labels.main}>
+          {links.map(({ label, href }) => (
+            <NavbarLink key={label} href={href}>
+              {label}
+            </NavbarLink>
+          ))}
+        </NavbarContent>
+      )}
+      <NavbarActions className="ms-0 min-w-0 gap-1 md:col-start-3">
         {action && (
-          <a href={action.href} className={buttonVariants()}>
-            {action.label}
+          <a
+            href={action.href}
+            className={cn(buttonVariants(), "min-w-0 shrink", hasMenu && "@max-[13rem]/bar:hidden")}
+          >
+            <span className="truncate">{action.label}</span>
           </a>
         )}
-        <Button
-          ref={button}
-          variant="ghost"
-          size="icon-lg"
-          aria-label={labels.menu}
-          aria-expanded={isOpen}
-          aria-controls={menuId}
-          className="md:hidden noscript:hidden"
-          onClick={() => setOpen(!isOpen)}
-        >
-          <MenuCloseIcon lines={2} on={isOpen} className="size-6" />
-        </Button>
-      </NavbarActions>
-      <div
-        ref={menu}
-        id={menuId}
-        {...inside}
-        // Without scripts it is open, as nothing else would open it.
-        className={cn(
-          "col-span-full grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none md:hidden noscript:visible noscript:grid-rows-[1fr]",
-          isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+        {hasMenu && (
+          <Button
+            ref={button}
+            variant="ghost"
+            size="icon-lg"
+            aria-label={labels.menu}
+            aria-expanded={isOpen}
+            aria-controls={menuId}
+            className="shrink-0 md:hidden noscript:hidden"
+            onClick={() => setOpen(!isOpen)}
+          >
+            <MenuCloseIcon lines={2} on={isOpen} className="size-6" />
+          </Button>
         )}
-      >
-        <nav aria-label={labels.menu} className="min-h-0 overflow-hidden">
-          <ul className="m-0 max-h-[calc(100dvh-7rem)] list-none overflow-y-auto border-border border-t p-0 py-2 pe-2.5">
-            {links.map(({ label, href }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  aria-current={current?.href === href ? "page" : undefined}
-                  className="flex min-h-12 items-center rounded-md py-2 font-medium text-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:-outline-offset-3 motion-reduce:transition-none aria-[current=page]:text-foreground"
-                  onClick={() => setOpen(false)}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      </NavbarActions>
+      {hasMenu && (
+        <div
+          ref={menu}
+          id={menuId}
+          {...inside}
+          // Without scripts it is open, as nothing else would open it.
+          className={cn(
+            "col-span-full grid transition-[grid-template-rows,visibility] duration-200 ease-out motion-reduce:transition-none md:hidden noscript:visible noscript:grid-rows-[1fr]",
+            isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+          )}
+        >
+          <nav aria-label={labels.menu} className="min-h-0 overflow-hidden">
+            <ul className="m-0 max-h-[calc(100dvh-7rem)] list-none overflow-y-auto border-border border-t p-0 py-2 pe-2.5">
+              {links.map(({ label, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-current={current?.href === href ? "page" : undefined}
+                    className="flex min-h-12 items-center rounded-md py-2 font-medium text-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:-outline-offset-3 motion-reduce:transition-none aria-[current=page]:text-foreground"
+                    onClick={() => setOpen(false)}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+              {action && (
+                <li className="hidden pt-2 pb-1 @max-[13rem]/bar:block">
+                  <a
+                    href={action.href}
+                    className={cn(buttonVariants(), "h-auto min-h-10 w-full whitespace-normal")}
+                    onClick={() => setOpen(false)}
+                  >
+                    {action.label}
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        </div>
+      )}
     </Navbar>
   );
 }

@@ -59,3 +59,9 @@ it("draws together after 80 px, and only goes back above 40", () => {
     false,
   ]);
 });
+
+it("has no menu without links", () => {
+  render(<SiteHeaderFloating links={[]} />);
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.queryByRole("list")).toBeNull();
+});

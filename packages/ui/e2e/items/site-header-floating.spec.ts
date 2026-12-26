@@ -128,3 +128,32 @@ test("has no glass for people who ask for less of it", async ({ page }) => {
   });
   expect(alpha).toBe(255);
 });
+
+test("keeps its button beside the logo, or in the menu where there is no room for it", {
+  tag,
+}, async ({ page }) => {
+  for (const [width, percent, label] of [
+    [320, 100, "Start for free, today and tomorrow"],
+    [390, 200, "Start"],
+    [320, 200, "Start"],
+  ] as const) {
+    const name = `${width} px, text at ${percent}%`;
+    await open(page, width, { action: { label, href: "#start" } });
+    await page.addStyleTag({ content: `html{font-size:${percent}%}` });
+    const boxOf = async (part: string) => {
+      const box = await page.locator(part).boundingBox();
+      if (!box) throw new Error(`${part} isn't drawn`);
+      return { start: box.x, end: box.x + box.width };
+    };
+    const bar = await boxOf("[data-slot=navbar-row]");
+    const logo = await boxOf("[data-slot=navbar-brand] svg");
+    expect((await boxOf("[data-slot=navbar-actions] button")).end, name).toBeLessThan(bar.end);
+    const start = page.locator("[data-slot=navbar-actions] a");
+    if (await start.isVisible()) {
+      expect((await start.boundingBox())?.x, name).toBeGreaterThan(logo.end);
+    } else {
+      await menu(page).click();
+      await expect(page.getByRole("link", { name: label }), name).toBeVisible();
+    }
+  }
+});
