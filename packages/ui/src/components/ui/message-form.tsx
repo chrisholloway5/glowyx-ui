@@ -248,6 +248,13 @@ export interface MessageFormLabels {
   invalid: string;
   /** For a text over its limit. Default `"This is too long. Shorten it to send it."` */
   tooLong: string;
+  /**
+   * How many characters are left near the limit. The number is below 0 when there are too many. Default
+   * "12 characters left" and "3 characters too many".
+   */
+  left?: ((left: number) => string) | undefined;
+  /** The limit, read out with the field. Default "Up to 4,000 characters". */
+  limit?: ((max: number) => string) | undefined;
   /** Read out while a message is on its way. Default `"Sending…"`. */
   sending: string;
   /** When no answer came. Default "Your message wasn't sent. Check your connection and try again. …" */
@@ -553,7 +560,13 @@ const MessageField = memo(function MessageField({
           {maxLength !== undefined && (
             // It takes no room until it has something to say. In forced colours even text that can't be
             // seen gets a ground of its own, so it is clipped too.
-            <CharacterCount max={maxLength} threshold={0.8} className="not-data-near:sr-only" />
+            <CharacterCount
+              max={maxLength}
+              threshold={0.8}
+              format={words.left && (({ left }) => words.left?.(left) ?? "")}
+              limitLabel={words.limit?.(maxLength)}
+              className="not-data-near:sr-only"
+            />
           )}
         </>
       );

@@ -78,7 +78,7 @@ const fieldsRows: PropDocs<MessageFormFieldsOwnProps> = {
   labels: {
     type: "Partial<MessageFormLabels>",
     description:
-      "The words, for another language: name, email, phone, company, topic, message, files, optional, choose, none, missing, invalid, tooLong, sending, failed, offline, mail, subject, cut, sent, answer and again. missing is a function of a field's name and kind, mail and answer are functions of an address.",
+      "The words, for another language: name, email, phone, company, topic, message, files, optional, choose, none, missing, invalid, tooLong, left, limit, sending, failed, offline, mail, subject, cut, sent, answer and again. missing is a function of a field's name and kind, left and limit are functions of a number of characters, mail and answer of an address.",
   },
 };
 
