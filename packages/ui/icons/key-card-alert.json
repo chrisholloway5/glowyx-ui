@@ -1,0 +1,14 @@
+{
+  "id": "key-card-alert",
+  "title": "Key card with alert",
+  "category": "travel",
+  "tags": [
+    "key card warning",
+    "key card problem",
+    "key card error",
+    "check key card",
+    "hotel key warning",
+    "hotel key problem"
+  ],
+  "shapes": [{ "part": "key-card" }, { "part": "badge-alert" }]
+}
