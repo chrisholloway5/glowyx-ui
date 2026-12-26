@@ -58,8 +58,9 @@ export const limits = {
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
   template: { title: "Template", script: 240 * kB, html: 235 * kB, gz: 27 * kB },
   alone: { title: "Template alone", script: 314 * kB, html: 180 * kB, gz: 23 * kB },
-  // A category of 300 icons: each is drawn in the HTML, and once more in what React wakes up with.
-  icons: { title: "Icons", script: 315 * kB, html: 410 * kB, gz: 64 * kB },
+  // Interface has 268 icons, and a category may have 300. Each is drawn in the HTML, and once more in
+  // what React wakes up with: a kilobyte for one.
+  icons: { title: "Icons", script: 315 * kB, html: 465 * kB, gz: 64 * kB },
   // Fonts has every typeface in its own letters.
   list: { title: "List", script: 323 * kB, html: 455 * kB, gz: 46 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
