@@ -319,7 +319,9 @@ export function valueScale(
     high = log ? 10 : 1;
   } else if (baseline === "zero" && !log) {
     low = Math.min(0, low);
-    high = Math.max(0, high) || (low === 0 ? 1 : 0);
+    high = Math.max(0, high);
+    // What is too small to be told from 0 counts as 0, or the axis would reach to its other side.
+    if (same(low, high)) [low, high] = low < 0 ? [-1, 0] : [0, 1];
   } else {
     const equal = same(low, high);
     const pad = equal ? air(high) : kind === "linear" ? (high - low) / 20 : 0;
@@ -342,8 +344,9 @@ export function valueScale(
 
   const open = [min === undefined, max === undefined] as const;
   const byPower = kind === "linear" ? null : powerTicks(low, high, kind, count, ...open);
-  // One stretch alone could begin at 0, which a log scale has no place for.
-  const ticks = byPower?.ticks ?? roundTicks(low, high, log ? Math.max(2, count) : count, ...open);
+  let ticks = byPower?.ticks ?? roundTicks(low, high, count, ...open);
+  // One stretch alone can begin at 0, which a log scale has no place for.
+  if (log && (ticks[0] as number) <= 0) ticks = roundTicks(low, high, Math.max(2, count), ...open);
   if (open[0]) low = byPower?.low ?? ticks[0] ?? low;
   if (open[1]) high = byPower?.high ?? ticks[ticks.length - 1] ?? high;
   return { domain: [low, high], ticks, ...places(values, kind, low, high) };
