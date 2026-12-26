@@ -40,7 +40,13 @@ const SectionsContext = createContext<SectionsValue>({
 });
 
 type Size = "xs" | "sm" | "md" | "lg";
-const sizeClasses: Record<Size, string> = { xs: "h-1", sm: "h-1.5", md: "h-2", lg: "h-4" };
+/** As Progress has them, so that both look alike in a theme. */
+const sizeClasses: Record<Size, string> = {
+  xs: "h-1",
+  sm: "h-1.5",
+  md: "h-(--glowyx-progress-size,--spacing(2))",
+  lg: "h-4",
+};
 
 /** Without a tone, the colours of a chart in turn. By their place, so that both places agree. */
 const turns = [
@@ -127,8 +133,11 @@ export interface ProgressSectionsOwnProps {
 export interface ProgressSectionsProps extends ProgressSectionsOwnProps, PartProps<"div"> {}
 
 /**
- * One whole and what it is made of: storage by kind, votes, a budget. Its children are ProgressSections
- * in the singular, and ProgressMarkers. To compare several wholes, take a Stacked Bar Chart.
+ * One whole and what it is made of: storage by kind, votes, a budget. Each part is a ProgressSection. To
+ * compare several wholes, take a Stacked Bar Chart.
+ *
+ * The children are drawn once for the bar and again for the legend. A component of yours may stand among
+ * them if it has its numbers from its props, and keeps none in a state of its own.
  */
 export const ProgressSections = forwardRef<HTMLElement, ProgressSectionsProps>(
   function ProgressSections(
@@ -211,7 +220,7 @@ export const ProgressSections = forwardRef<HTMLElement, ProgressSectionsProps>(
                 ref={track}
                 data-slot="progress-sections-track"
                 className={cn(
-                  "flex w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted [print-color-adjust:exact]",
+                  "flex w-full overflow-hidden rounded-(--glowyx-progress-radius,calc(var(--radius)*4)) bg-muted [print-color-adjust:exact]",
                   "print:border print:border-input print:bg-transparent forced-colors:border forced-colors:border-[CanvasText]",
                   gap && "gap-0.5",
                   sizeClasses[size],
@@ -279,7 +288,10 @@ function Entry({ mark, label, figure, className }: EntryProps) {
       >
         {mark}
       </span>
-      <span data-slot="progress-legend-label" className="min-w-0 text-muted-foreground wrap-anywhere">
+      <span
+        data-slot="progress-legend-label"
+        className="min-w-0 text-muted-foreground wrap-anywhere"
+      >
         {label}
       </span>{" "}
       <span data-slot="progress-legend-value" className="font-medium tabular-nums">
@@ -291,9 +303,12 @@ function Entry({ mark, label, figure, className }: EntryProps) {
 
 /** One part of the whole. Its other props go to its piece of the bar. */
 export const ProgressSection = forwardRef<HTMLDivElement, ProgressSectionProps>(
-  function ProgressSection({ value: valueProp, label, tone, className, style, children, ...props }, ref) {
+  function ProgressSection(
+    { value: valueProp, label, tone, className, style, children, ...props },
+    ref,
+  ) {
     const { place, whole, size, figure } = useContext(SectionsContext);
-    const value = valueProp > 0 ? valueProp : 0;
+    const value = Number.isFinite(valueProp) ? Math.max(0, valueProp) : 0;
     if (place === "name") return `, ${label} ${figure(value)}`;
     if (place === "legend") {
       return (
@@ -408,26 +423,25 @@ export type ProgressLegendProps = Omit<PartProps<"ul">, "children">;
  * The names and figures of all sections and markers. `legend` draws it. For classes of your own, or a
  * place after other content, put it into ProgressSections yourself and leave `legend` out.
  */
-export const ProgressLegend = forwardRef<HTMLElement, ProgressLegendProps>(function ProgressLegend(
-  props,
-  ref,
-) {
-  const value = useContext(SectionsContext);
-  const list = usePart(
-    "ul",
-    "progress-legend",
-    "flex min-w-0 flex-wrap gap-x-5 gap-y-1.5 text-sm",
-    {
-      ...props,
-      children: (
-        <SectionsContext.Provider value={{ ...value, place: "legend" }}>
-          {value.parts}
-        </SectionsContext.Provider>
-      ),
-    },
-    ref,
-    // Safari takes a list without bullets for no list.
-    { role: "list" },
-  );
-  return value.place === "beside" ? list : null;
-});
+export const ProgressLegend = forwardRef<HTMLElement, ProgressLegendProps>(
+  function ProgressLegend(props, ref) {
+    const value = useContext(SectionsContext);
+    const list = usePart(
+      "ul",
+      "progress-legend",
+      "flex min-w-0 flex-wrap gap-x-5 gap-y-1.5 text-sm",
+      {
+        ...props,
+        children: (
+          <SectionsContext.Provider value={{ ...value, place: "legend" }}>
+            {value.parts}
+          </SectionsContext.Provider>
+        ),
+      },
+      ref,
+      // Safari takes a list without bullets for no list.
+      { role: "list" },
+    );
+    return value.place === "beside" ? list : null;
+  },
+);
