@@ -8,13 +8,14 @@ import {
   openingState,
   type WeeklyHours,
 } from "../../src/lib/availability-utils.js";
-import { addDays, type PlainDate } from "../../src/lib/date-utils.js";
+import { addDays, type PlainDate, type Weekday } from "../../src/lib/date-utils.js";
 import {
   eventsOnDay,
   fitEventLanes,
   layoutDayEvents,
   layoutWeekEvents,
 } from "../../src/lib/event-layout.js";
+import { timeZoneOffset, toWallTime } from "../../src/lib/time-zone.js";
 import { findOverlaps, loadOf, sumByDay, workedMinutes } from "../../src/lib/work-hours.js";
 import { holds } from "./fuzz.js";
 
@@ -50,6 +51,25 @@ const hours: fc.Arbitrary<WeeklyHours> = fc.record({
     .array(fc.tuple(fc.integer({ min: 0, max: 6 }), spans), { maxLength: 7 })
     .map((all) => Object.fromEntries(all) as WeeklyHours["week"]),
   overrides: fc.array(fc.record({ date: day, spans }), { maxLength: 3 }),
+});
+/** Whether it is open, read off the clock on the wall: the plain way, which knows no change of clocks. */
+function isOpen({ timeZone, week, overrides = [] }: WeeklyHours, ms: number): boolean {
+  const wall = toWallTime(ms, timeZone);
+  const [today, time] = [wall.slice(0, 10), wall.slice(11)];
+  const spansOn = (date: PlainDate) =>
+    overrides.filter((each) => each.date === date).at(-1)?.spans ??
+    week[new Date(date).getUTCDay() as Weekday] ??
+    [];
+  const goesOn = ({ start, end }: HoursSpan) => end < start || (end === start && end === "00:00");
+  return (
+    spansOn(today).some((span) => span.start <= time && (time < span.end || goesOn(span))) ||
+    spansOn(addDays(today, -1)).some((span) => goesOn(span) && time < span.end)
+  );
+}
+holds("openingState says what the clock on the wall says", [hours, moment], (hours, now) => {
+  const [before, after] = [now - DAY, now + DAY].map((at) => timeZoneOffset(at, hours.timeZone));
+  fc.pre(before === after);
+  expect(openingState(hours, now).open).toBe(isOpen(hours, now));
 });
 holds("openingState says when it changes, and then it does", [hours, moment], (hours, now) => {
   const { open, changesAt } = openingState(hours, now);
