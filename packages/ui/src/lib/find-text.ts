@@ -157,12 +157,17 @@ function toWholeSigns(text: string, locale: string | undefined) {
 /** Says whether a place begins and ends where a word does. `\b` knows Latin letters only. */
 function atWords(text: string, locale: string | undefined) {
   const words = segmentsOf(text, locale, "word");
-  const wordAt = words && segmentAt(words);
   const inWord = /[\p{L}\p{M}\p{N}_]{2}/u;
-  const isEdge = (at: number) =>
-    at === text.length ||
-    (wordAt ? wordAt(at).start === at : !inWord.test(text.slice(at - 1, at + 1)));
-  return (start: number, end: number) => isEdge(start) && isEdge(end);
+  const edges = () => {
+    const wordAt = words && segmentAt(words);
+    return (at: number) =>
+      at === text.length ||
+      (wordAt ? wordAt(at).start === at : !inWord.test(text.slice(at - 1, at + 1)));
+  };
+  // Where a place ends the next word begins. So each end keeps a word of its own: with one for both,
+  // a long word would be handed over twice for every place in it.
+  const [isStart, isEnd] = [edges(), edges()];
+  return (start: number, end: number) => isStart(start) && isEnd(end);
 }
 
 /** The terms a query stands for, as typed. */
