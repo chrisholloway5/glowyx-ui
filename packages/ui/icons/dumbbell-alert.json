@@ -1,0 +1,14 @@
+{
+  "id": "dumbbell-alert",
+  "title": "Dumbbell with alert",
+  "category": "sports",
+  "tags": [
+    "workout warning",
+    "workout problem",
+    "workout error",
+    "check workout",
+    "gym warning",
+    "gym problem"
+  ],
+  "shapes": [{ "part": "dumbbell" }, { "part": "badge-alert" }]
+}
