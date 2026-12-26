@@ -24,6 +24,7 @@ import { type MoneySettings, useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { formatDate } from "../../lib/date-format.js";
 import { isPlainDate } from "../../lib/date-utils.js";
+import { LateMenu } from "../../lib/late-menu.js";
 import type { MoneyAmount } from "../../lib/money.js";
 import type { Status } from "../../lib/status-styles.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
@@ -32,7 +33,6 @@ import { Button, type ButtonOwnProps, buttonVariants } from "./button.js";
 import { Image } from "./image.js";
 import { ImagePlaceholder } from "./image-placeholder.js";
 import { LinkArea, LinkOverlay } from "./link-overlay.js";
-import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "./menu.js";
 import { Price } from "./price.js";
 
 export interface OrderCardState {
@@ -664,21 +664,21 @@ export const OrderCardActions = forwardRef<HTMLElement, OrderCardActionsProps>(
             })}
             {children}
             {folded.length > 0 && (
-              <Menu>
-                <MenuTrigger
-                  render={
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      aria-label={words.moreActions(number)}
-                      loading={folded.some(({ label }) => pending.includes(label))}
-                    />
-                  }
-                >
-                  <EllipsisIcon />
-                </MenuTrigger>
-                <MenuContent align="end">
-                  {folded.map((action) => {
+              <LateMenu
+                align="end"
+                trigger={
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    aria-label={words.moreActions(number)}
+                    loading={folded.some(({ label }) => pending.includes(label))}
+                  >
+                    <EllipsisIcon />
+                  </Button>
+                }
+              >
+                {({ MenuItem, MenuLinkItem }) =>
+                  folded.map((action) => {
                     const { label, icon, href, render, disabled, variant } = action;
                     return isLink(action) && !disabled ? (
                       <MenuLinkItem
@@ -701,9 +701,9 @@ export const OrderCardActions = forwardRef<HTMLElement, OrderCardActionsProps>(
                         {label}
                       </MenuItem>
                     );
-                  })}
-                </MenuContent>
-              </Menu>
+                  })
+                }
+              </LateMenu>
             )}
           </>
         ),

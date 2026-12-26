@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarPlusIcon, ChevronDownIcon, DownloadIcon, RssIcon } from "lucide-react";
-import { forwardRef, useEffect } from "react";
+import { type ForwardedRef, forwardRef, useEffect } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { useNow } from "../../hooks/use-now.js";
@@ -15,10 +15,10 @@ import {
 } from "../../lib/calendar-links.js";
 import { downloadFile } from "../../lib/download-file.js";
 import { icsBlob, toIcs } from "../../lib/ics.js";
+import { LateMenu } from "../../lib/late-menu.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { Button, type ButtonProps } from "./button.js";
-import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuSeparator, MenuTrigger } from "./menu.js";
 
 /** All words that AddToCalendar writes. */
 export interface AddToCalendarLabels {
@@ -229,48 +229,54 @@ export const AddToCalendar = forwardRef<HTMLElement, AddToCalendarProps>(functio
   );
   return (
     <>
-      <Menu>
-        <MenuTrigger render={<Button {...button} ref={ref} onClick={onClick} />}>
-          {inside}
-          <ChevronDownIcon aria-hidden="true" data-slot="add-to-calendar-icon" />
-        </MenuTrigger>
-        <MenuContent>
-          {href ? (
-            <MenuLinkItem href={href} download onClick={save}>
-              {file}
-            </MenuLinkItem>
-          ) : (
-            <MenuItem onClick={save}>{file}</MenuItem>
-          )}
-          {feedHref !== undefined && (
-            <MenuLinkItem href={feedHref} onClick={() => onAdd?.("feed", words.subscribe)}>
-              <RssIcon
-                aria-hidden="true"
-                data-slot="add-to-calendar-icon"
-                className={iconClasses}
-              />
-              {words.subscribe}
-            </MenuLinkItem>
-          )}
-          {found.length > 0 && <MenuSeparator />}
-          {found.map(({ label, href: address }) => (
-            <MenuLinkItem
-              key={label}
-              href={address}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => onAdd?.("link", label)}
-            >
-              <span data-slot="add-to-calendar-link" className="relative min-w-0 wrap-anywhere">
-                {label}
-                <span data-slot="add-to-calendar-note" className="sr-only">
-                  {` (${words.newTab})`}
+      <LateMenu
+        triggerRef={ref as ForwardedRef<HTMLButtonElement>}
+        trigger={
+          <Button {...button} onClick={onClick}>
+            {inside}
+            <ChevronDownIcon aria-hidden="true" data-slot="add-to-calendar-icon" />
+          </Button>
+        }
+      >
+        {({ MenuItem, MenuLinkItem, MenuSeparator }) => (
+          <>
+            {href ? (
+              <MenuLinkItem href={href} download onClick={save}>
+                {file}
+              </MenuLinkItem>
+            ) : (
+              <MenuItem onClick={save}>{file}</MenuItem>
+            )}
+            {feedHref !== undefined && (
+              <MenuLinkItem href={feedHref} onClick={() => onAdd?.("feed", words.subscribe)}>
+                <RssIcon
+                  aria-hidden="true"
+                  data-slot="add-to-calendar-icon"
+                  className={iconClasses}
+                />
+                {words.subscribe}
+              </MenuLinkItem>
+            )}
+            {found.length > 0 && <MenuSeparator />}
+            {found.map(({ label, href: address }) => (
+              <MenuLinkItem
+                key={label}
+                href={address}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => onAdd?.("link", label)}
+              >
+                <span data-slot="add-to-calendar-link" className="relative min-w-0 wrap-anywhere">
+                  {label}
+                  <span data-slot="add-to-calendar-note" className="sr-only">
+                    {` (${words.newTab})`}
+                  </span>
                 </span>
-              </span>
-            </MenuLinkItem>
-          ))}
-        </MenuContent>
-      </Menu>
+              </MenuLinkItem>
+            ))}
+          </>
+        )}
+      </LateMenu>
       {region}
     </>
   );
