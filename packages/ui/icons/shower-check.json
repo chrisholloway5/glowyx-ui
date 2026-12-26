@@ -1,0 +1,14 @@
+{
+  "id": "shower-check",
+  "title": "Shower with check",
+  "category": "bathroom",
+  "tags": [
+    "shower done",
+    "approved shower",
+    "confirmed shower",
+    "shower complete",
+    "bathroom done",
+    "approved bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-check", "clear": 0, "move": [-4.5, 0] }]
+}

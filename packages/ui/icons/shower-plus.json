@@ -1,0 +1,14 @@
+{
+  "id": "shower-plus",
+  "title": "Shower with plus",
+  "category": "bathroom",
+  "tags": [
+    "add shower",
+    "new shower",
+    "create shower",
+    "extra shower",
+    "add bathroom",
+    "new bathroom"
+  ],
+  "shapes": [{ "part": "shower-beside" }, { "part": "badge-plus", "clear": 0, "move": [-4.5, 0] }]
+}

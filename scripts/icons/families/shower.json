@@ -1,0 +1,21 @@
+{
+  "id": "shower",
+  "title": "Shower",
+  "category": "bathroom",
+  "names": ["shower", "bathroom"],
+  "shapes": [{ "part": "shower-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "drop",
+    "heart",
+    "flame",
+    "search",
+    "snow",
+    "clock",
+    "leaf"
+  ],
+  "at": [14.25, 18.75]
+}
