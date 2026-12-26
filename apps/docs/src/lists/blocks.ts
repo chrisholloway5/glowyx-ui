@@ -8,6 +8,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "contact-split": () =>
+    import("../blocks/contact-split/contact-split.tsx").then((file) => ({
+      default: file.ContactSplit,
+    })),
   "cta-bar": () =>
     import("../blocks/cta-bar/cta-bar.tsx").then((file) => ({ default: file.CtaBar })),
   "cta-centered": () =>

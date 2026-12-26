@@ -6073,6 +6073,18 @@
       ]
     },
     {
+      "name": "payment-schedule",
+      "type": "registry:ui",
+      "title": "Payment Schedule",
+      "description": "Shows what is due when: instalments, a deposit and the rest, or coming renewals.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-schedule.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pickup-picker",
       "type": "registry:ui",
       "title": "Pickup Picker",
@@ -6316,6 +6328,26 @@
         },
         {
           "path": "apps/docs/src/blocks/cta-centered/cta-centered-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-split",
+      "type": "registry:block",
+      "title": "Contact Form and Facts",
+      "description": "The ways to reach you on one side, and a form on the other.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/contact-split/contact-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-split/contact-split-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-split/contact-split-form.tsx",
           "type": "registry:component"
         }
       ]

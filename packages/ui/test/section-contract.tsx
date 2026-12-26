@@ -97,11 +97,25 @@ export function textsOf(root: Element): string[] {
   return found.filter(Boolean).sort();
 }
 
-/** Each text of the element that has an English word in it, but for what is in a `known` one. */
-export const leftInEnglish = (root: Element, known: readonly string[] = []) =>
-  [...new Set(textsOf(root))].filter(
-    (text) => /[a-z]{2}/i.test(text) && !known.some((one) => one.includes(text)),
+/**
+ * Each text of the element that has an English word in it, but for what is in a `known` one. A known code,
+ * such as the "NY" of an address, may stand in a line with other words.
+ */
+export function leftInEnglish(root: Element, known: readonly string[] = []): string[] {
+  const codes = known.filter((one) => /^\p{Lu}[\p{Lu}\d]+$/u.test(one));
+  const isEnglish = (text: string) =>
+    /[a-z]{2}/i.test(codes.reduce((rest, code) => rest.split(code).join(""), text));
+  return [...new Set(textsOf(root))].filter(
+    (text) => isEnglish(text) && !known.some((one) => one.includes(text)),
   );
+}
+
+/** The texts that stay as they are. A counter knows only in the browser how much is typed already. */
+function lastingTextsOf(root: Element): string[] {
+  const copy = root.cloneNode(true) as Element;
+  for (const counter of copy.querySelectorAll("[data-slot=character-count]")) counter.remove();
+  return textsOf(copy);
+}
 
 const speaks = "img, svg, picture, video, canvas, iframe, input, select, textarea, hr, br";
 
@@ -248,7 +262,7 @@ export function testSectionContract<Props extends object>(
         const container = document.createElement("div");
         container.innerHTML = renderToString(app);
         document.body.append(container);
-        const sent = textsOf(container);
+        const sent = lastingTextsOf(container);
         if (data && look === all[0]) {
           const words = wordsOf(container);
           const texts = textsIn({ ...data, labels: undefined });
@@ -257,7 +271,7 @@ export function testSectionContract<Props extends object>(
         const onRecoverableError = vi.fn();
         const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));
         // In the whole page, as a closed panel may have gone to its end.
-        expect(textsOf(document.body)).toEqual(sent);
+        expect(lastingTextsOf(document.body)).toEqual(sent);
         // jsdom has a document, so React 18 warns of each layout effect on this server. A real one has none.
         const calls = said
           .flatMap((spy) => spy.mock.calls)

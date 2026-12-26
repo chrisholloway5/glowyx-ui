@@ -68,6 +68,12 @@ describe("leftInEnglish", () => {
     const html = '<p>Цена <b>per month</b></p><p>48 $</p><i aria-label="Close"></i><p>/open</p>';
     expect(leftInEnglish(holds(html), ["/open"])).toEqual(["Close", "per month"]);
   });
+
+  it("lets a code of the data stand in a line of other words", () => {
+    const html = "<p>Москва, NY 10013</p><p>Any NY</p>";
+    expect(leftInEnglish(holds(html), ["NY"])).toEqual(["Any NY"]);
+    expect(leftInEnglish(holds(html))).toEqual(["Any NY", "Москва, NY 10013"]);
+  });
 });
 
 describe("speakGerman", () => {

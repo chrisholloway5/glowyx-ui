@@ -3965,6 +3965,19 @@ export {
   type PaymentMethodStatus,
 } from "./components/ui/payment-method-picker.js";
 export {
+  PaymentSchedule,
+  type PaymentScheduleLabels,
+  type PaymentScheduleOwnProps,
+  type PaymentScheduleProps,
+  PaymentScheduleTeaser,
+  type PaymentScheduleTeaserLabels,
+  type PaymentScheduleTeaserOwnProps,
+  type PaymentScheduleTeaserProps,
+  type PaymentStatus,
+  type ScheduledPayment,
+  type TeaserPayments,
+} from "./components/ui/payment-schedule.js";
+export {
   type PeriodCompareOption,
   PeriodPicker,
   PeriodPickerContent,
