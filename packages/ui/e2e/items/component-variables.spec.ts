@@ -55,6 +55,7 @@ function sample({ name, type }: Token): string {
   if (type === "shadow") return "0 0 0 5px rgb(1, 2, 3)";
   if (type === "time") return "9s";
   if (type === "keyword") return "wait";
+  if (name.endsWith("lines")) return "6";
   if (type === "number") return name.endsWith("weight") ? "900" : "0.7";
   if (/line|ring|offset|grid/.test(name)) return "5px";
   return "37px";
@@ -80,6 +81,7 @@ const watch = (page: Page) =>
       "border-top-width border-right-width border-bottom-width border-left-width",
       "border-top-left-radius border-bottom-right-radius border-top-color border-bottom-color",
       "color background-color background-image mask-image fill stroke stroke-width fill-opacity",
+      "text-decoration-color text-decoration-thickness text-underline-offset",
       "flood-color box-shadow opacity filter animation-duration transition-duration",
       "--tw-ring-offset-width",
     ].flatMap((names) => names.split(" "));
@@ -95,6 +97,7 @@ const watch = (page: Page) =>
       ...["::before", "::after"].filter(
         (part) => !["none", "normal"].includes(getComputedStyle(element, part).content),
       ),
+      ...(element.getAttribute("class")?.includes("first-letter:") ? ["::first-letter"] : []),
     ]);
     const look = () =>
       elements.map((element, i) =>
@@ -133,9 +136,10 @@ const meant: Readonly<Record<string, RegExp>> = {
   height: /^((max-|min-)?height|mask-image)$/,
   width: /^((max-|min-)?width|mask-image)$/,
   size: /^(max-|min-)?(width|height)$/,
-  fill: /^(color|background|border-.*-color|fill|stroke|box-shadow)/,
+  fill: /^(color|background|border-.*-color|text-decoration-color|fill|stroke|box-shadow)/,
   shadow: /^(box-shadow|filter)$/,
-  line: /^(border-.*-width|stroke-width|width|height|box-shadow)$/,
+  line: /^(border-.*-width|stroke-width|width|height|box-shadow|text-decoration-thickness)$/,
+  offset: /offset$/,
   duration: /duration$/,
 };
 /** A name may say at which size it counts, after that: "button-height-sm". */
@@ -234,10 +238,25 @@ const opens: Readonly<
   "data-table-filters": ["data-table-filters-buttons", press],
   "date-filter": ["date-filter-table", press],
   "drawer-layout": ["drawer-layout-bar", press],
+  footnotes: [
+    "footnotes-article",
+    async (page) => {
+      await page.locator("[data-slot=footnote-ref]").first().click();
+      await expect(page.locator("[data-slot=footnote-preview-text]")).toBeVisible();
+    },
+  ],
   "hover-card": ["hover-card-basic", hover("hover-card")],
   lightbox: [
     "lightbox-mixed",
     (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
+  ],
+  "link-overlay": [
+    "link-overlay-card",
+    (page) =>
+      page
+        .locator("[data-link-area]")
+        .first()
+        .hover({ position: { x: 5, y: 5 } }),
   ],
   "mentions-input": [
     "mentions-input-basic",
@@ -263,6 +282,13 @@ const opens: Readonly<
     },
   ],
   "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
+  truncate: [
+    "truncate-file-names",
+    async (page) => {
+      await page.locator("[data-slot=truncate]").first().hover();
+      await expect(page.locator("[data-slot=tooltip-content]")).toBeVisible();
+    },
+  ],
   "user-menu": ["user-menu-basic", press],
   "voice-picker": ["voice-picker-basic", press],
   "workspace-switcher": ["workspace-switcher-basic", press],
