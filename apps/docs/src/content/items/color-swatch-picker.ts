@@ -187,4 +187,17 @@ export default {
     limit: 4000,
     why: "Radio buttons and checkboxes in one, with arrow keys by row, and edges and ticks reckoned from each colour.",
   },
+  variables: [
+    {
+      name: "--glowyx-color-swatch-picker-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-mark, min(calc(var(--radius) / 3), 0.375rem))",
+      description: "The corner of a square swatch, and of both ends of a bar.",
+    },
+    {
+      name: "--glowyx-color-swatch-picker-gap",
+      default: "0.625rem",
+      description: "The space between two swatches, and between two lines of a bar.",
+    },
+  ],
 } as const satisfies Item;

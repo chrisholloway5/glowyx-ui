@@ -1070,7 +1070,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
               // biome-ignore lint/a11y/noRedundantRoles: Safari takes the role from a list without bullets
               role="list"
               data-slot="key-value-editor-list"
-              className="m-0 flex min-w-0 list-none flex-col gap-3 p-0 @md/pairs:gap-1.5"
+              className="m-0 flex min-w-0 list-none flex-col gap-(--glowyx-key-value-editor-gap,--spacing(3)) p-0 @md/pairs:gap-(--glowyx-key-value-editor-gap,--spacing(1.5))"
             >
               {rows.map((pair, index) => {
                 const called = pair.key.trim() || words.row(index + 1);

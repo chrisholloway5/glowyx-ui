@@ -270,7 +270,9 @@ export const ChoiceChips = forwardRef<HTMLDivElement, ChoiceChipsProps>(function
     "data-slot": "choice-chips-row",
     className: cn(
       "flex min-w-0",
-      size === "sm" ? "gap-1.5" : "gap-2",
+      size === "sm"
+        ? "gap-(--glowyx-choice-chips-gap,--spacing(1.5))"
+        : "gap-(--glowyx-choice-chips-gap,--spacing(2))",
       overflow === "scroll"
         ? // The room keeps the ring of a chip from being cut off.
           "-m-1.5 p-1.5 [scrollbar-width:none] pointer-coarse:snap-x pointer-coarse:snap-proximity [&::-webkit-scrollbar]:hidden"
@@ -387,11 +389,15 @@ const chipSizes = {
 
 /** Half of its height, so that a chip of two lines isn't an egg. */
 const shapes = {
-  pill: { sm: "rounded-[0.875rem]", md: "rounded-2xl", lg: "rounded-[1.25rem]" },
+  pill: {
+    sm: "rounded-(--glowyx-choice-chips-radius,0.875rem)",
+    md: "rounded-(--glowyx-choice-chips-radius,--theme(--radius-2xl))",
+    lg: "rounded-(--glowyx-choice-chips-radius,1.25rem)",
+  },
   rounded: {
-    sm: "rounded-[min(calc(var(--radius)/2),0.375rem)]",
-    md: "rounded-[min(calc(var(--radius)/2),0.5rem)]",
-    lg: "rounded-[min(calc(var(--radius)/2),0.625rem)]",
+    sm: "rounded-(--glowyx-choice-chips-radius,min(calc(var(--radius)/2),0.375rem))",
+    md: "rounded-(--glowyx-choice-chips-radius,min(calc(var(--radius)/2),0.5rem))",
+    lg: "rounded-(--glowyx-choice-chips-radius,min(calc(var(--radius)/2),0.625rem))",
   },
 };
 
@@ -399,18 +405,18 @@ const looks = {
   outline: [
     "border-(color:--glowyx-choice-chips-line) bg-background",
     "[@media(hover:hover)]:not-data-checked:not-data-disabled:not-data-readonly:hover:bg-muted",
-    "data-checked:border-primary data-checked:bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]",
-    "data-checked:shadow-[0_0_0.875rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*24%),transparent)]",
+    "data-checked:border-(color:--glowyx-choice-chips-fill,--theme(--color-primary)) data-checked:bg-[color-mix(in_oklab,var(--glowyx-choice-chips-fill,var(--primary))_8%,var(--background))]",
+    "data-checked:shadow-[0_0_0.875rem_color-mix(in_oklab,var(--glowyx-choice-chips-fill,var(--primary))_calc(var(--glow-dark,0)*24%),transparent)]",
   ].join(" "),
   soft: [
     "border-transparent bg-muted [[data-invalid]_&]:border-destructive [[aria-invalid=true]_&]:border-destructive",
     "[@media(hover:hover)]:not-data-checked:not-data-disabled:not-data-readonly:hover:bg-[color-mix(in_oklab,var(--muted)_92%,var(--foreground))]",
-    "data-checked:bg-[color-mix(in_oklab,var(--primary)_calc(14%+10%*var(--glow-dark,0)),var(--background))]",
+    "data-checked:bg-[color-mix(in_oklab,var(--glowyx-choice-chips-fill,var(--primary))_calc(14%+10%*var(--glow-dark,0)),var(--background))]",
   ].join(" "),
   solid: [
     "border-(color:--glowyx-choice-chips-line) bg-background",
     "[@media(hover:hover)]:not-data-checked:not-data-disabled:not-data-readonly:hover:bg-muted",
-    "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:[--glowyx-choice-chips-count:currentColor]",
+    "data-checked:border-(color:--glowyx-choice-chips-fill,--theme(--color-primary)) data-checked:bg-(--glowyx-choice-chips-fill,--theme(--color-primary)) data-checked:text-primary-foreground data-checked:[--glowyx-choice-chips-count:currentColor]",
   ].join(" "),
 };
 

@@ -171,4 +171,12 @@ export default {
   accessibility:
     "A radio group to a screen reader: name it with FieldLabel in a Field, or with `aria-label`. The ends are read with their labels, as 0 Not likely, and the other steps by their number. The chosen step has a fill and heavier letters, so it doesn't rest on the colour. A right-to-left page needs DirectionProvider around it as well as `dir`, or the arrow keys run the wrong way.",
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-opinion-scale-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) / 2), 0.625rem)",
+      description: "The corner of a step in a box.",
+    },
+  ],
 } as const satisfies Item;

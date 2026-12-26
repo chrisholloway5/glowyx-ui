@@ -147,4 +147,19 @@ export default {
     limit: 3050,
     why: "The burst, the count that rolls and the words for a screen reader are one button.",
   },
+  variables: [
+    {
+      name: "--glowyx-like-button-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-like-button-fill",
+      type: "color",
+      default:
+        "color-mix(in oklab, var(--glow-2, oklch(0.7 0.19 30)) calc(88% + var(--glow-dark, 0) * 12%), var(--foreground))",
+      description: "The icon once it is pressed, whichever `icon` it is.",
+    },
+  ],
 } as const satisfies Item;

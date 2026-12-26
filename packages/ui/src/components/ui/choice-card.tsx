@@ -88,7 +88,7 @@ const stateClasses = [
   // In the dark, what is chosen gives a little light.
   "has-[>[data-checked]]:shadow-[0_0_1.25rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*28%),transparent)]",
   // Drawn over a picture that runs to the edge, which would cover the ring of the frame.
-  "after:pointer-events-none after:absolute after:inset-0 after:rounded-[calc(var(--radius)-1px)] has-[>[data-checked]]:after:inset-ring has-[>[data-checked]]:after:inset-ring-(color:--choice-edge)",
+  "after:pointer-events-none after:absolute after:inset-0 after:rounded-[calc(var(--glowyx-choice-card-radius,var(--radius))-1px)] has-[>[data-checked]]:after:inset-ring has-[>[data-checked]]:after:inset-ring-(color:--choice-edge)",
   "forced-colors:has-[>[data-checked]]:border-[Highlight]",
   // The control's ring goes around the card.
   "has-[>[data-slot=choice-card-control]:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[>[data-slot=choice-card-control]:focus-visible]:ring-ring",
@@ -133,20 +133,29 @@ const controlClasses = {
 
 /** A control in the corner: on the title's first line, or on the picture above it. */
 const cornerClasses = {
-  sm: "end-3 top-[calc(--spacing(3)+(1lh-1rem)/2)]",
-  md: "end-4 top-[calc(--spacing(4)+(1lh-1rem)/2)]",
-  lg: "end-5 top-[calc(--spacing(5)+(1lh-1rem)/2)]",
+  sm: "end-(--glowyx-choice-card-pad,--spacing(3)) top-[calc(var(--glowyx-choice-card-pad,--spacing(3))+(1lh-1rem)/2)]",
+  md: "end-(--glowyx-choice-card-pad,--spacing(4)) top-[calc(var(--glowyx-choice-card-pad,--spacing(4))+(1lh-1rem)/2)]",
+  lg: "end-(--glowyx-choice-card-pad,--spacing(5)) top-[calc(var(--glowyx-choice-card-pad,--spacing(5))+(1lh-1rem)/2)]",
 };
 const onPicture =
   "[[data-slot=choice-card]:has(>[data-slot=choice-card-media][data-variant=picture])>&]:end-3 [[data-slot=choice-card]:has(>[data-slot=choice-card-media][data-variant=picture])>&]:top-3";
 
 /** Room for it beside the text. Media in a stack stand there instead. */
+const pads = {
+  sm: "p-(--glowyx-choice-card-pad,--spacing(3))",
+  md: "p-(--glowyx-choice-card-pad,--spacing(4))",
+  lg: "p-(--glowyx-choice-card-pad,--spacing(5))",
+};
 const cornerRoom = {
-  row: { sm: "pe-10", md: "pe-11", lg: "pe-12" },
+  row: {
+    sm: "pe-[calc(var(--glowyx-choice-card-pad,--spacing(3))+1.75rem)]",
+    md: "pe-[calc(var(--glowyx-choice-card-pad,--spacing(4))+1.75rem)]",
+    lg: "pe-[calc(var(--glowyx-choice-card-pad,--spacing(5))+1.75rem)]",
+  },
   stack: {
-    sm: "not-has-[>[data-slot=choice-card-media]]:pe-10",
-    md: "not-has-[>[data-slot=choice-card-media]]:pe-11",
-    lg: "not-has-[>[data-slot=choice-card-media]]:pe-12",
+    sm: "not-has-[>[data-slot=choice-card-media]]:pe-[calc(var(--glowyx-choice-card-pad,--spacing(3))+1.75rem)]",
+    md: "not-has-[>[data-slot=choice-card-media]]:pe-[calc(var(--glowyx-choice-card-pad,--spacing(4))+1.75rem)]",
+    lg: "not-has-[>[data-slot=choice-card-media]]:pe-[calc(var(--glowyx-choice-card-pad,--spacing(5))+1.75rem)]",
   },
 };
 
@@ -218,7 +227,8 @@ function useCard(
         choiceClasses.surface,
         choiceClasses.size[size],
         stateClasses,
-        "grid gap-0",
+        "grid gap-0 rounded-(--glowyx-choice-card-radius,--theme(--radius-lg))",
+        pads[size],
         layoutClasses[layout],
         inCorner && cornerRoom[layout][size],
         className,
@@ -312,9 +322,9 @@ export interface ChoiceCardMediaOwnProps {
 export type ChoiceCardMediaProps = ChoiceCardMediaOwnProps & PartProps<"span">;
 
 const pictureEdges = {
-  sm: "-mx-3 -mt-3 mb-3",
-  md: "-mx-4 -mt-4 mb-4",
-  lg: "-mx-5 -mt-5 mb-5",
+  sm: "-mx-(--glowyx-choice-card-pad,--spacing(3)) -mt-(--glowyx-choice-card-pad,--spacing(3)) mb-(--glowyx-choice-card-pad,--spacing(3))",
+  md: "-mx-(--glowyx-choice-card-pad,--spacing(4)) -mt-(--glowyx-choice-card-pad,--spacing(4)) mb-(--glowyx-choice-card-pad,--spacing(4))",
+  lg: "-mx-(--glowyx-choice-card-pad,--spacing(5)) -mt-(--glowyx-choice-card-pad,--spacing(5)) mb-(--glowyx-choice-card-pad,--spacing(5))",
 };
 
 /**
@@ -338,7 +348,10 @@ export const ChoiceCardMedia = forwardRef<HTMLElement, ChoiceCardMediaProps>(
           "block aspect-video overflow-hidden bg-muted [&>*]:block [&>*]:size-full [&>*]:object-cover",
           layout === "row"
             ? "w-24 rounded-md"
-            : ["rounded-t-[calc(var(--radius)-1px)]", pictureEdges[size]],
+            : [
+                "rounded-t-[calc(var(--glowyx-choice-card-radius,var(--radius))-1px)]",
+                pictureEdges[size],
+              ],
         ],
       ),
       props,
@@ -442,12 +455,16 @@ export const ChoiceCardGroup = forwardRef<HTMLDivElement, ChoiceCardGroupProps>(
   function ChoiceCardGroup({ columns = 1, minWidth = "14rem", className, style, ...props }, ref) {
     // As many as fit, but none narrower than its share of `columns`. By the group's own width, so it
     // holds in a side panel too. The tenth of a pixel is for how browsers round.
-    const share = `calc((100% - ${columns - 1} * 0.75rem) / ${columns} - 0.1px)`;
+    const share = `calc((100% - ${columns - 1} * var(--glowyx-choice-card-gap, 0.75rem)) / ${columns} - 0.1px)`;
     return (
       <div
         ref={ref}
         data-slot="choice-card-group"
-        className={cn("grid gap-3", columns > 1 && "auto-rows-fr", className)}
+        className={cn(
+          "grid gap-(--glowyx-choice-card-gap,--spacing(3))",
+          columns > 1 && "auto-rows-fr",
+          className,
+        )}
         style={{
           gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(${minWidth}, ${share})), 1fr))`,
           ...style,

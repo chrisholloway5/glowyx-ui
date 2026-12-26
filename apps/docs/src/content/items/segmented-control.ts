@@ -145,4 +145,17 @@ export default {
     "A radio group to a screen reader. Name it with FieldLabel in a Field, or with `aria-label`. Each segment is named by its text. A right-to-left page needs DirectionProvider around it as well as `dir`, or the arrow keys run the wrong way.",
   motion:
     "The highlight slides to the segment that somebody chooses, over 200 ms, and jumps with reduced motion. It doesn't slide when the page loads, when a form resets or when your code sets the value.",
+  variables: [
+    {
+      name: "--glowyx-segmented-control-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner of the track and of the choices in it, or of the whole row.",
+    },
+    {
+      name: "--glowyx-segmented-control-pad",
+      default: "3px",
+      description: "The space between the track and the choices in it.",
+    },
+  ],
 } as const satisfies Item;

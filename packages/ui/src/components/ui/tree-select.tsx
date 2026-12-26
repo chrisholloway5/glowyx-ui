@@ -774,7 +774,7 @@ function Tree({
       <div
         ref={scroller}
         data-slot="tree-select-scroller"
-        className="@container relative max-h-80 min-h-0 shrink overflow-y-auto overscroll-contain p-(--glowyx-pad-popup,--spacing(1)) [scrollbar-color:var(--input)_transparent]"
+        className="@container relative max-h-(--glowyx-tree-select-list-height,--spacing(80)) min-h-0 shrink overflow-y-auto overscroll-contain p-(--glowyx-pad-popup,--spacing(1)) [scrollbar-color:var(--input)_transparent]"
       >
         {rows.length > 0 && (
           <div
@@ -819,13 +819,13 @@ const rowClasses = {
   base: [
     "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,--theme(--radius-sm)) py-1 pe-2 wrap-anywhere",
     // Behind some levels the way in stops, or the names would have no room left.
-    "ps-[calc(min(var(--glowyx-tree-select-depth),var(--glowyx-tree-select-most))*1rem+0.25rem)] [--glowyx-tree-select-most:4] @xs:[--glowyx-tree-select-most:8]",
+    "ps-[calc(min(var(--glowyx-tree-select-depth),var(--glowyx-tree-select-most))*var(--glowyx-tree-select-indent,1rem)+0.25rem)] [--glowyx-tree-select-most:4] @xs:[--glowyx-tree-select-most:8]",
     "hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden focus-visible:-outline-offset-2",
     "focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
     "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:hover:bg-transparent",
     // Lines down from each branch above, while somebody is at the tree.
     "before:pointer-events-none before:absolute before:inset-y-0 before:start-4 before:opacity-0 before:transition-opacity before:duration-150 motion-reduce:before:transition-none rtl:before:-scale-x-100",
-    "before:w-[calc(min(var(--glowyx-tree-select-depth),var(--glowyx-tree-select-most))*1rem)] before:bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_1rem)]",
+    "before:w-[calc(min(var(--glowyx-tree-select-depth),var(--glowyx-tree-select-most))*var(--glowyx-tree-select-indent,1rem))] before:bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--glowyx-tree-select-indent,1rem))]",
     "group-hover/tree-select-tree:before:opacity-100 group-has-focus-visible/tree-select-tree:before:opacity-100",
   ].join(" "),
   size: { sm: "min-h-7", md: "min-h-8", lg: "min-h-10" } satisfies Record<FieldSize, string>,

@@ -257,4 +257,11 @@ export default {
   ],
   accessibility:
     "Not a table, since a row can't be a radio group and a table's row at once. Each statement is a radio group, or a group of boxes or fields, named by it, and each answer is named by its column. So table and cards are read the same, and the head that is drawn above is hidden from screen readers. Name the whole with a FieldsetLegend around it, or with `aria-label`. After a submit the number of rows that still need an answer is said once.",
+  variables: [
+    {
+      name: "--glowyx-question-matrix-height",
+      default: "3rem",
+      description: "The least height of a row, where the questions stand in a table.",
+    },
+  ],
 } as const satisfies Item;

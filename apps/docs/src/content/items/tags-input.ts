@@ -216,4 +216,13 @@ export default {
     limit: 5500,
     why: "Typing, pasting, editing in place, the keys between tags, what is said aloud, suggestions and the link to a form are each a part of this one field.",
   },
+  variables: [
+    {
+      name: "--glowyx-tags-input-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
+      description: "The corner of the field.",
+    },
+  ],
 } as const satisfies Item;

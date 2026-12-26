@@ -173,4 +173,11 @@ export default {
   },
   accessibility:
     "A section is a region named by its title, so screen reader users can jump to it. Where the fields answer one question together, such as a delivery address, pass render={<fieldset />}: it is then a group, and its name is read with the first field. Don't do that for every section, or the title is read again and again. Render FormSectionTitle as a heading at the level that fits your page. Columns and stacked buttons never change the order of Tab.",
+  variables: [
+    {
+      name: "--glowyx-form-layout-gap",
+      default: "1.5rem",
+      description: "The space between the fields of a section.",
+    },
+  ],
 } as const satisfies Item;

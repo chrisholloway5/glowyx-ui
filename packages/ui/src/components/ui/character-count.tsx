@@ -250,7 +250,9 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                       pathLength={100}
                       strokeDasharray={`${part * 100} 200`}
                       className={cn(
-                        over ? "stroke-destructive" : "stroke-primary",
+                        over
+                          ? "stroke-destructive"
+                          : "stroke-(color:--glowyx-character-count-fill,--theme(--color-primary))",
                         "forced-colors:stroke-[CanvasText]",
                       )}
                     />
@@ -272,7 +274,9 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
                 style={{ width: `${part * 100}%` }}
                 className={cn(
                   "block h-full rounded-full [print-color-adjust:exact] forced-colors:bg-[Highlight]",
-                  over ? "bg-destructive" : "bg-primary",
+                  over
+                    ? "bg-destructive"
+                    : "bg-(--glowyx-character-count-fill,--theme(--color-primary))",
                 )}
               />
             )}

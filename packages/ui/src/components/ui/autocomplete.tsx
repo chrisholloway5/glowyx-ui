@@ -409,6 +409,7 @@ export const AutocompleteInput = forwardRef<HTMLInputElement, AutocompleteInputP
             fieldClasses.frameStates,
             fieldClasses.height[size],
             fieldVariants[variant ?? inherited],
+            "rounded-(--glowyx-autocomplete-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
           ],
           className,
         )}
@@ -546,7 +547,7 @@ export const AutocompleteContent = forwardRef<HTMLDivElement, AutocompleteConten
               cn(
                 popupClasses.surface,
                 // This height cuts a row through its text, which says that the list goes on.
-                "flex max-h-[min(var(--available-height),19.5rem)] w-(--anchor-width) flex-col",
+                "flex max-h-[min(var(--available-height),var(--glowyx-autocomplete-list-height,19.5rem))] w-(--anchor-width) flex-col",
               ),
               className,
             )}

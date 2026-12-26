@@ -129,7 +129,7 @@ const boxClasses = [
 const heights = { sm: "min-h-9", md: "min-h-10", lg: "min-h-12" };
 const circles = { sm: "max-w-9", md: "max-w-10", lg: "max-w-12" };
 const texts = { sm: "text-[0.8125rem]", md: "text-sm", lg: "text-base" };
-const corner = "rounded-[min(calc(var(--radius)/2),0.625rem)]";
+const corner = "rounded-(--glowyx-opinion-scale-radius,min(calc(var(--radius)/2),0.625rem))";
 
 /** The dot of a step on a line. */
 const dotClasses = [

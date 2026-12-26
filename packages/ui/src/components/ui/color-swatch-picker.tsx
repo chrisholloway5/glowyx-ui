@@ -141,7 +141,8 @@ const slash = (ink: string) =>
 
 const faceClasses =
   "relative flex shrink-0 items-center justify-center inset-ring inset-ring-(color:--swatch-line) [print-color-adjust:exact] forced-color-adjust-none";
-const square = "rounded-(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem))";
+const square =
+  "rounded-(--glowyx-color-swatch-picker-radius,var(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem)))";
 const heights = { sm: "h-6", md: "h-8", lg: "h-10" };
 const widths = { sm: "w-6", md: "w-8", lg: "w-10" };
 const widest = { sm: "max-w-6", md: "max-w-8", lg: "max-w-10" };
@@ -477,10 +478,12 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
             corners={cn(
               shape === "circle" && "rounded-full",
               shape === "square" && square,
-              isBar && index % perRow === 0 && "rounded-s-md",
+              isBar &&
+                index % perRow === 0 &&
+                "rounded-s-(--glowyx-color-swatch-picker-radius,--theme(--radius-md))",
               isBar &&
                 (index % perRow === perRow - 1 || index === cells.length - 1) &&
-                "rounded-e-md",
+                "rounded-e-(--glowyx-color-swatch-picker-radius,--theme(--radius-md))",
             )}
           />
           {showName && (
@@ -565,7 +568,11 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
               data-slot="color-swatch-picker-colors"
               className={cn(
                 isBar || columns ? "grid" : "flex flex-wrap",
-                isBar ? "gap-y-2.5" : showName ? "gap-x-2 gap-y-3" : "gap-2.5",
+                isBar
+                  ? "gap-y-(--glowyx-color-swatch-picker-gap,--spacing(2.5))"
+                  : showName
+                    ? "gap-x-(--glowyx-color-swatch-picker-gap,--spacing(2)) gap-y-(--glowyx-color-swatch-picker-gap,--spacing(3))"
+                    : "gap-(--glowyx-color-swatch-picker-gap,--spacing(2.5))",
               )}
               style={
                 isBar || columns

@@ -201,4 +201,18 @@ export default {
     limit: 3700,
     why: "Ten parts, and it completes words in the field, which Base UI doesn't do while somebody types.",
   },
+  variables: [
+    {
+      name: "--glowyx-autocomplete-radius",
+      type: "radius",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
+      description: "The corner of the field.",
+    },
+    {
+      name: "--glowyx-autocomplete-list-height",
+      default: "19.5rem",
+      description: "The most height of the list before it scrolls.",
+    },
+  ],
 } as const satisfies Item;

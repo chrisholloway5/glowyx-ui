@@ -185,4 +185,27 @@ export default {
     "A group of real buttons, each a tab stop, named by a FieldLabel, your aria-label, or Amount, Number or Code. The new amount is said once the typing rests for half a second. Of a code only the count is said, 3 of 4, never the digits. A key that would make a wrong number does nothing, and the reason stands below the keys and is said. No key is lower than 48 px. The 1 stays at the left from right to left too, as on phones.",
   motion:
     "A pressed key is filled at once and fades over 150 ms. A refused one shakes for a quarter of a second. With reduced motion neither happens, and the reason in words stays.",
+  variables: [
+    {
+      name: "--glowyx-number-pad-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner of a key.",
+    },
+    {
+      name: "--glowyx-number-pad-height",
+      default: "3.75rem",
+      description: "The least height of a key.",
+    },
+    {
+      name: "--glowyx-number-pad-gap",
+      default: "0.75rem",
+      description: "The space between the keys.",
+    },
+    {
+      name: "--glowyx-number-pad-width",
+      default: "18rem",
+      description: "The most width of the pad.",
+    },
+  ],
 } as const satisfies Item;
