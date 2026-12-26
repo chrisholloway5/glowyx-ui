@@ -1,0 +1,14 @@
+{
+  "id": "house-question",
+  "title": "House with question mark",
+  "category": "home",
+  "tags": [
+    "home help",
+    "unknown home",
+    "home missing",
+    "which home",
+    "property help",
+    "unknown property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-question" }]
+}

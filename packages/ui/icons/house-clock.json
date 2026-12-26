@@ -1,0 +1,14 @@
+{
+  "id": "house-clock",
+  "title": "House with clock",
+  "category": "home",
+  "tags": [
+    "home history",
+    "recent home",
+    "scheduled home",
+    "home time",
+    "property history",
+    "recent property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-clock" }]
+}

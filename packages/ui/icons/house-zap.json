@@ -1,0 +1,14 @@
+{
+  "id": "house-zap",
+  "title": "House with bolt",
+  "category": "home",
+  "tags": [
+    "fast home",
+    "instant home",
+    "home power",
+    "home automation",
+    "fast property",
+    "instant property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-bolt" }]
+}

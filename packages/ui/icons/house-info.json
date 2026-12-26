@@ -1,0 +1,17 @@
+{
+  "id": "house-info",
+  "title": "House with info",
+  "category": "home",
+  "tags": [
+    "tourist info",
+    "about home",
+    "home details",
+    "home information",
+    "more about home",
+    "about property",
+    "help",
+    "city",
+    "map"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-info" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "house-alert",
+  "title": "House with alert",
+  "category": "home",
+  "tags": [
+    "home warning",
+    "home problem",
+    "home error",
+    "check home",
+    "property warning",
+    "property problem"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "house-snow",
+  "title": "House with snowflake",
+  "category": "home",
+  "tags": [
+    "cold home",
+    "frozen home",
+    "winter home",
+    "home cooling",
+    "cold property",
+    "frozen property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-snow" }]
+}

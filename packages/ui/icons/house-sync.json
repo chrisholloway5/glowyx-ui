@@ -1,0 +1,14 @@
+{
+  "id": "house-sync",
+  "title": "House with round arrow",
+  "category": "home",
+  "tags": [
+    "refresh home",
+    "sync home",
+    "update home",
+    "renew home",
+    "refresh property",
+    "sync property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-sync" }]
+}

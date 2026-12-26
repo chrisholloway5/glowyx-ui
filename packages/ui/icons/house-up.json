@@ -1,0 +1,7 @@
+{
+  "id": "house-up",
+  "title": "House with arrow up",
+  "category": "home",
+  "tags": ["upload home", "home up", "send home", "raise home", "upload property", "property up"],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-arrow-up" }]
+}
