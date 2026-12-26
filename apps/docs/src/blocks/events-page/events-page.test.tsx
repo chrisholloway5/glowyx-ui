@@ -1,0 +1,178 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { expectNoA11yViolations } from "../../../../../packages/ui/test/a11y";
+import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { EventsPage } from "./events-page";
+import * as data from "./events-page-data";
+import { datesOf, daysOf, type EventEntry, eveningOf, weekendFrom } from "./events-page-dates";
+
+// A page of its own for each test: what one of them has chosen is still on its way into the address.
+let page = 0;
+beforeEach(() => history.replaceState(null, "", `/${++page}`));
+afterEach(cleanup);
+const ask = (query: string) => history.replaceState(null, "", `/${page}?${query}`);
+
+const { labels, events, timeZone: zone } = data;
+const now = Date.parse(data.at as string);
+
+testSectionContract(EventsPage, {
+  level: 1,
+  looks: [
+    { featured: null },
+    { events: [] },
+    { state: "loading" },
+    { state: "failed", onRetry: () => {} },
+  ],
+  optional: { description: null, feed: null, featured: null },
+  data,
+  addresses: ["#"],
+  // What is on later than in the first days.
+  later: ["Europe/London", ...events.map(({ title }) => title)],
+});
+
+const base = { kind: "music", place: "Hall" } as const;
+const days = (list: readonly EventEntry[], first = "2027-03-12", last = "2027-03-31", at = now) =>
+  daysOf(datesOf(list, { first, last, zone }), { first, last, now: at });
+
+describe("the days of the events", () => {
+  it("puts half past midnight under the evening before", () => {
+    expect(eveningOf("2027-03-13T00:30")).toBe("2027-03-12");
+    expect(eveningOf("2027-03-13T05:00")).toBe("2027-03-13");
+    const [night] = days([{ ...base, id: "a", title: "A", start: "2027-03-13T00:30" }]);
+    expect(night?.day).toBe("2027-03-12");
+  });
+
+  it("lists an event of three days once in full, and as a line on the next ones", () => {
+    const fair = { ...base, id: "fair", title: "Fair", start: "2027-03-19", end: "2027-03-21" };
+    const found = days([fair]);
+    expect(found.map(({ day, events, still }) => [day, events.length, still.length])).toEqual([
+      ["2027-03-19", 1, 0],
+      ["2027-03-20", 0, 1],
+      ["2027-03-21", 0, 1],
+    ]);
+    // On its second day it is the first one in the list, and stands there in full.
+    const [second] = days([fair], "2027-03-20", "2027-03-31", Date.parse("2027-03-20T09:00Z"));
+    expect(second?.events).toHaveLength(1);
+  });
+
+  it("goes by the rule, without its exceptions, and by the clock over the change to summer time", () => {
+    const cafe: EventEntry = {
+      ...{ ...base, id: "cafe", title: "Café", start: "2027-01-09T10:00", end: "2027-01-09T13:00" },
+      rule: { frequency: "weekly", interval: 1 },
+      except: ["2027-03-27"],
+      dates: { "2027-03-20": { cancelled: true } },
+    };
+    const found = days([cafe], "2027-03-12", "2027-04-04");
+    expect(found.map(({ day }) => day)).toEqual(["2027-03-13", "2027-03-20", "2027-04-03"]);
+    expect(found[1]?.events[0]?.event.cancelled).toBe(true);
+    expect(new Date(found[0]?.events[0]?.from ?? 0).toISOString()).toBe("2027-03-13T10:00:00.000Z");
+    expect(new Date(found[2]?.events[0]?.from ?? 0).toISOString()).toBe("2027-04-03T09:00:00.000Z");
+  });
+
+  it("puts what has begun at the end of its day, and leaves out what is over", () => {
+    const at = (id: string, start: string, end: string) => ({
+      ...{ ...base, id, title: id },
+      ...{ start: `2027-03-12T${start}`, end: `2027-03-12T${end}` },
+    });
+    const [today] = days([
+      at("over", "09:00", "11:00"),
+      at("begun", "14:00", "17:00"),
+      at("later", "19:30", "21:00"),
+    ]);
+    expect(today?.events.map(({ event }) => event.id)).toEqual(["later", "begun"]);
+  });
+
+  it("knows the weekend that is now, and else the next one", () => {
+    expect(weekendFrom("2027-03-12", [6, 0])).toEqual({ first: "2027-03-13", last: "2027-03-14" });
+    expect(weekendFrom("2027-03-14", [6, 0])).toEqual({ first: "2027-03-14", last: "2027-03-14" });
+  });
+});
+
+const headings = () =>
+  screen
+    .getAllByRole("heading", { level: 2 })
+    .filter((heading) => heading.dataset.day)
+    .map((heading) => heading.dataset.day);
+
+it("opens on the place's today, and doesn't count what is cancelled", () => {
+  render(<EventsPage days={6} />);
+  expect(headings()[0]).toBe("2027-03-12");
+  const cancelled = screen.getByText(labels.cancelled).closest("li");
+  expect(cancelled?.dataset.event).toBe("bridge");
+  expect(within(cancelled as HTMLElement).queryAllByRole("link")).toHaveLength(1);
+  const rows = document.querySelectorAll("li[data-event]").length;
+  expect(screen.getByText(/^\d+ events up to/).textContent).toBe(
+    labels.count(rows - 1, "Thursday 18 March"),
+  );
+});
+
+it("finds a choice in the address again, and writes it there", () => {
+  ask("free=1&when=weekend");
+  render(<EventsPage />);
+  expect(headings()).toEqual(["2027-03-13"]);
+  const quick = screen.getByRole("group", { name: labels.quick });
+  const chip = (name: string) => within(quick).getByRole("checkbox", { name });
+  expect(chip(labels.free).getAttribute("aria-checked")).toBe("true");
+  fireEvent.click(chip(labels.today));
+  expect(chip(labels.weekend).getAttribute("aria-checked")).toBe("false");
+  expect(chip(labels.today).getAttribute("aria-checked")).toBe("true");
+});
+
+it("leads from a day without events to the next one", () => {
+  ask("day=2027-03-23&kind=music");
+  render(<EventsPage />);
+  expect(screen.getByText(labels.nothingOn("Tuesday 23 March", "Friday 26 March"))).toBeTruthy();
+  expect(headings()[0]).toBe("2027-03-26");
+});
+
+it("puts all dates of an event together on request", () => {
+  render(<EventsPage />);
+  fireEvent.click(screen.getByRole("radio", { name: labels.byEvent }));
+  const all = [...document.querySelectorAll<HTMLElement>("li[data-event]")].map(
+    ({ dataset }) => dataset.event,
+  );
+  expect(new Set(all).size).toBe(all.length);
+  expect(all).toHaveLength(events.length);
+  const cafe = document.querySelector<HTMLElement>("li[data-event=repair]") as HTMLElement;
+  expect(within(cafe).getAllByRole("listitem")).toHaveLength(4);
+  fireEvent.click(within(cafe).getByRole("button"));
+  expect(within(cafe).getAllByRole("listitem").length).toBeGreaterThan(20);
+  expect(document.activeElement).toBe(within(cafe).getAllByRole("listitem")[4]);
+});
+
+it("offers a place, a line to wait in, or the day on which places are had", () => {
+  render(<EventsPage days={30} />);
+  const row = (id: string, at = 0) =>
+    within(document.querySelectorAll<HTMLElement>(`li[data-event=${id}]`)[at] as HTMLElement);
+  expect(row("brass").getByRole("link", { name: /^Book: Estuary Brass/ })).toBeTruthy();
+  expect(row("swimming").getByRole("link", { name: /^Waiting list: / })).toBeTruthy();
+  expect(row("swimming", 1).getByRole("link", { name: /^Book: .*22 March/ })).toBeTruthy();
+  expect(row("ball").getByText(labels.onSale("Monday 15 March"))).toBeTruthy();
+  expect(row("ball").queryByRole("link", { name: /^Book/ })).toBeNull();
+  expect(row("warden").getByText(/^18:00 to 19:00, United Kingdom/)).toBeTruthy();
+});
+
+it("keeps what is over on a page of its own, without a way to book it", () => {
+  render(<EventsPage />);
+  fireEvent.click(screen.getByRole("button", { name: labels.past }));
+  expect(screen.getByRole("heading", { name: labels.pastTitle })).toBeTruthy();
+  const past = headings();
+  expect(past[0]).toBe("2027-03-11");
+  expect([...past].sort().reverse()).toEqual(past);
+  expect(screen.queryByRole("link", { name: /^Book/ })).toBeNull();
+});
+
+it.each(["by=event", "past=1", "place=Nowhere", "day=2027-04-06", "need=signed&when=weekend"])(
+  "has nothing that axe objects to at ?%s, and the same from a server that knows the address",
+  async (query) => {
+    ask(query);
+    const { container } = render(<EventsPage search={query} />);
+    await expectNoA11yViolations(container);
+    const client = container.textContent;
+    const served = document.createElement("div");
+    served.innerHTML = renderToString(<EventsPage search={query} />);
+    expect(served.textContent).toBe(client);
+  },
+);

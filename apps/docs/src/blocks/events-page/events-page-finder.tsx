@@ -1,0 +1,498 @@
+"use client";
+
+import { cn } from "cn";
+import {
+  type AddressSearch,
+  addDays,
+  addressField,
+  Button,
+  Calendar,
+  ChoiceChip,
+  ChoiceChips,
+  DateStrip,
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateTitle,
+  epochOf,
+  type InstantLike,
+  NativeSelect,
+  type PlainDate,
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogContent,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+  SegmentedControl,
+  SegmentedControlItem,
+  Skeleton,
+  useAddressState,
+  useNow,
+  weekendOf,
+} from "glowyx-ui";
+import { SlidersHorizontalIcon } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  access as ourAccess,
+  at as ourAt,
+  currency as ourCurrency,
+  events as ourEvents,
+  featured as ourFeatured,
+  kinds as ourKinds,
+  labels as ourLabels,
+  locale as ourLocale,
+  timeZone as ourZone,
+} from "./events-page-data";
+import {
+  byEvent,
+  datesOf,
+  daysOf,
+  type EventChoice,
+  type EventEntry,
+  fits,
+  pastDays,
+  todayIn,
+  weekendFrom,
+} from "./events-page-dates";
+import { EventPiece, EventsDay, type EventWords, sayDay } from "./events-page-list";
+import { EventsPageNext } from "./events-page-next";
+
+const fields = {
+  when: addressField.choice(["today", "weekend"], null),
+  day: addressField.day(),
+  free: addressField.flag(),
+  kind: addressField.list([]),
+  place: addressField.text(),
+  need: addressField.list([]),
+  by: addressField.choice(["event"], null),
+  past: addressField.flag(),
+};
+
+export interface EventsPageFinderProps {
+  headingLevel: number;
+  events?: readonly EventEntry[];
+  featured?: typeof ourFeatured;
+  kinds?: typeof ourKinds;
+  access?: typeof ourAccess;
+  /** `loading` has grey lines in place of the list, and `failed` says so, with a button if there is an `onRetry`. */
+  state?: "ready" | "loading" | "failed";
+  onRetry?: () => void;
+  /** How many days the list has at first, and how many the button adds. Days without an event don't count. */
+  days?: number;
+  /** How far ahead the calendar goes, and how far back the past, in days. */
+  ahead?: number;
+  back?: number;
+  timeZone?: string;
+  locale?: string;
+  currency?: string;
+  /** A moment that stands still, for a sample. */
+  at?: InstantLike | null;
+  /** The time on your server, so that its page has the list already. */
+  now?: InstantLike;
+  /** The query of the address as your server has it. */
+  search?: AddressSearch;
+  labels?: Partial<typeof ourLabels>;
+}
+
+/** What is on, from today on, and the ways to jump and to narrow it down. */
+export function EventsPageFinder({
+  headingLevel,
+  events = ourEvents,
+  featured = ourFeatured,
+  kinds = ourKinds,
+  access = ourAccess,
+  state = "ready",
+  onRetry,
+  days: first = 7,
+  ahead = 183,
+  back = 92,
+  timeZone: zone = ourZone,
+  locale = ourLocale,
+  currency = ourCurrency,
+  at = ourAt,
+  now: made,
+  search = "",
+  labels: ownLabels,
+}: EventsPageFinderProps) {
+  const labels = useMemo(() => ({ ...ourLabels, ...ownLabels }), [ownLabels]);
+  const [{ when, day, free, kind, place, need, by, past }, setAddress] = useAddressState(fields, {
+    initial: search,
+  });
+  const clock = useNow({ now: made ?? null });
+  const now = at === null ? clock : epochOf(at);
+  const [more, setMore] = useState(0);
+  const [isOpen, setOpen] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const Heading = `h${Math.min(headingLevel, 6)}` as "h2";
+  const today = now === null ? null : todayIn(zone, now);
+  const choice: EventChoice = useMemo(
+    () => ({ kinds: kind, place, free, access: need }),
+    [kind, place, free, need],
+  );
+
+  const all = useMemo(
+    () =>
+      today === null
+        ? []
+        : datesOf(events, {
+            first: past ? addDays(today, -back) : today,
+            last: past ? today : addDays(today, ahead),
+            zone,
+          }),
+    [events, today, past, back, ahead, zone],
+  );
+  const found = useMemo(() => all.filter(({ event }) => fits(event, choice)), [all, choice]);
+
+  // The list grows by some days, and the focus goes to the first new one.
+  const grown = useRef(0);
+  useEffect(() => {
+    if (more > grown.current) {
+      list.current?.querySelectorAll<HTMLElement>("[data-day]")[first * more]?.focus();
+    }
+    grown.current = more;
+  }, [more, first]);
+
+  if (now === null || today === null || state !== "ready") {
+    return state === "failed" ? (
+      <EmptyState variant="card" live>
+        <EmptyStateTitle render={<Heading />}>{labels.failed}</EmptyStateTitle>
+        <EmptyStateDescription>{labels.failedHint}</EmptyStateDescription>
+        {onRetry && (
+          <EmptyStateActions>
+            <Button onClick={onRetry}>{labels.retry}</Button>
+          </EmptyStateActions>
+        )}
+      </EmptyState>
+    ) : (
+      <Waiting label={labels.loading} />
+    );
+  }
+
+  const words: EventWords = { labels, kinds, access, locale, currency, zone, today, now };
+  const last = addDays(today, ahead);
+  const span =
+    when === "today"
+      ? { first: today, last: today }
+      : when === "weekend"
+        ? weekendFrom(today, weekendOf(locale))
+        : { first: day && day > today && day <= last ? day : today, last };
+  const everyDay = past ? pastDays(found, now) : daysOf(found, { ...span, now });
+  const isByEvent = by === "event" && !past;
+  const pieces = isByEvent
+    ? byEvent(everyDay.flatMap(({ events }) => events)).sort(
+        ([one], [other]) => (one?.from ?? 0) - (other?.from ?? 0),
+      )
+    : [];
+  const shown = when ? everyDay : everyDay.slice(0, first * (more + 1));
+  const counted = (isByEvent ? everyDay : shown)
+    .flatMap(({ events }) => events)
+    .filter(({ event }) => !event.cancelled).length;
+  const lastShown = shown[shown.length - 1]?.day;
+  const isNarrow = kind.length > 0 || place !== "" || free || need.length > 0;
+  const isAsked = isNarrow || when !== null || span.first > today;
+  /** Somebody asked for one day, and nothing is on then. */
+  const missed = when === "today" ? today : span.first > today && when === null ? span.first : null;
+  const isMissed = missed !== null && shown.length > 0 && shown[0]?.day !== missed;
+
+  const change = (next: Parameters<typeof setAddress>[0]) => {
+    setAddress(next);
+    setMore(0);
+  };
+  const goTo = (value: PlainDate | null) => {
+    change({ day: value === today ? null : value, when: null });
+    // Beside a long list the calendar stays where it is, so the list comes back to its top.
+    const box = list.current?.getBoundingClientRect();
+    if (box && box.top < 0) list.current?.scrollIntoView({ block: "start" });
+  };
+  const clear = () => change({ when: null, day: null, free: false, kind: [], place: "", need: [] });
+
+  const perDay = new Map(
+    daysOf(found, { first: today, last, now }).map(({ day, events, still }) => [
+      day,
+      events.filter(({ event }) => !event.cancelled).length + still.length,
+    ]),
+  );
+  const marks = (on: PlainDate) => {
+    const count = perDay.get(on);
+    return count ? { tone: "brand" as const, label: labels.events, count } : null;
+  };
+
+  const quick = [when, free ? "free" : null].filter((each) => each !== null);
+  const places = [...new Set(all.map(({ event }) => event.place))].sort((one, other) =>
+    one.localeCompare(other, locale),
+  );
+  const filters = (
+    <Filters
+      {...{ words, places, kind, place, need }}
+      known={{
+        kinds: kinds.filter(({ id }) => events.some((event) => event.kind === id)),
+        access: access.filter(({ id }) => events.some((event) => event.access?.includes(id))),
+      }}
+      onChange={change}
+    />
+  );
+
+  const isEmpty = isByEvent ? pieces.length === 0 : shown.length === 0;
+  return (
+    <>
+      {!past && !isAsked && (
+        <EventsPageNext {...{ featured, words }} dates={all} level={headingLevel} />
+      )}
+      <div
+        className={cn(
+          "grid min-w-0 grid-cols-1 gap-x-12 gap-y-6",
+          !past && "@5xl/section:grid-cols-[18rem_minmax(0,1fr)] @5xl/section:noscript:grid-cols-1",
+        )}
+      >
+        {!past && (
+          <div className="hidden min-w-0 @5xl/section:block @5xl/section:noscript:hidden print:hidden!">
+            <div className="sticky top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] grid grid-cols-1 gap-6">
+              <Calendar
+                aria-label={labels.calendar}
+                value={when ? null : day}
+                onValueChange={goTo}
+                {...{ min: today, max: last, today, locale, marks }}
+                labels={labels.days}
+              />
+              {filters}
+            </div>
+          </div>
+        )}
+        <div className="min-w-0">
+          {past ? (
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+              <Heading className="m-0 font-semibold text-2xl tracking-tight">
+                {labels.pastTitle}
+              </Heading>
+              <Button variant="outline" onClick={() => change({ past: false })}>
+                {labels.coming}
+              </Button>
+            </div>
+          ) : (
+            <div className="mb-6 grid min-w-0 grid-cols-1 gap-4 noscript:hidden print:hidden">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+                <ChoiceChips
+                  multiple
+                  aria-label={labels.quick}
+                  value={quick}
+                  onValueChange={(next) => {
+                    // Of today and the weekend, the one that was pressed last.
+                    const asked = next.filter((each) => each !== "free");
+                    const newest = asked.find((each) => each !== when) ?? asked[0];
+                    change({
+                      when: newest === "today" || newest === "weekend" ? newest : null,
+                      free: next.includes("free"),
+                      day: null,
+                    });
+                  }}
+                >
+                  <ChoiceChip value="today">{labels.today}</ChoiceChip>
+                  <ChoiceChip value="weekend">{labels.weekend}</ChoiceChip>
+                  <ChoiceChip value="free">{labels.free}</ChoiceChip>
+                </ChoiceChips>
+                <Button
+                  variant="outline"
+                  className="@5xl/section:hidden"
+                  aria-haspopup="dialog"
+                  onClick={() => setOpen(true)}
+                >
+                  <SlidersHorizontalIcon />
+                  {labels.filtersSet(kind.length + need.length + (place ? 1 : 0))}
+                </Button>
+              </div>
+              <DateStrip
+                aria-label={labels.calendar}
+                className="@5xl/section:hidden"
+                aligned={false}
+                size="sm"
+                value={when ? null : day}
+                onValueChange={goTo}
+                {...{ min: today, max: last, today, locale, marks }}
+                labels={labels.days}
+              />
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <p role="status" className="m-0 text-muted-foreground text-sm">
+                  {counted > 0 &&
+                    (isByEvent || !lastShown
+                      ? labels.countOn(counted)
+                      : labels.count(counted, sayDay(lastShown, locale, today)))}
+                </p>
+                <SegmentedControl
+                  aria-label={labels.order}
+                  size="sm"
+                  value={by ?? "day"}
+                  onValueChange={(value) => change({ by: value === "event" ? "event" : null })}
+                >
+                  <SegmentedControlItem value="day">{labels.byDay}</SegmentedControlItem>
+                  <SegmentedControlItem value="event">{labels.byEvent}</SegmentedControlItem>
+                </SegmentedControl>
+              </div>
+            </div>
+          )}
+          {isMissed && !isByEvent && (
+            <p role="status" className="m-0 mb-6 text-pretty">
+              {labels.nothingOn(sayDay(missed, locale, today), sayDay(shown[0]?.day ?? "", locale))}
+            </p>
+          )}
+          <div
+            ref={list}
+            className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]"
+          >
+            {isEmpty ? (
+              <EmptyState variant="dashed" live={isAsked}>
+                <EmptyStateTitle render={<Heading />}>
+                  {past ? labels.noPast : isAsked ? labels.none : labels.noneYet}
+                </EmptyStateTitle>
+                {!past && (
+                  <EmptyStateDescription>
+                    {isAsked ? labels.noneHint : labels.noneYetHint}
+                  </EmptyStateDescription>
+                )}
+                {isAsked && !past && (
+                  <EmptyStateActions>
+                    <Button variant="outline" onClick={clear}>
+                      {labels.clear}
+                    </Button>
+                  </EmptyStateActions>
+                )}
+              </EmptyState>
+            ) : isByEvent ? (
+              <ul className="m-0 list-none p-0">
+                {pieces.map((dates) => (
+                  <EventPiece key={dates[0]?.event.id} dates={dates} words={words} />
+                ))}
+              </ul>
+            ) : (
+              shown.map((each) => (
+                <EventsDay key={each.day} day={each} words={words} headingLevel={headingLevel} />
+              ))
+            )}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3 noscript:hidden print:hidden">
+            {!isByEvent && shown.length < everyDay.length && (
+              <Button variant="outline" onClick={() => setMore(more + 1)}>
+                {labels.more}
+              </Button>
+            )}
+            {!past && (
+              <Button variant="ghost" onClick={() => change({ past: true, when: null, day: null })}>
+                {labels.past}
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+      <ResponsiveDialog open={isOpen} onOpenChange={setOpen}>
+        <ResponsiveDialogContent closeLabel={labels.close}>
+          <ResponsiveDialogHeader>
+            <ResponsiveDialogTitle>{labels.filters}</ResponsiveDialogTitle>
+          </ResponsiveDialogHeader>
+          <ResponsiveDialogBody>{filters}</ResponsiveDialogBody>
+          <ResponsiveDialogFooter>
+            {isNarrow && (
+              <Button variant="outline" onClick={clear}>
+                {labels.clear}
+              </Button>
+            )}
+            <Button onClick={() => setOpen(false)}>{labels.show(counted)}</Button>
+          </ResponsiveDialogFooter>
+        </ResponsiveDialogContent>
+      </ResponsiveDialog>
+    </>
+  );
+}
+
+/** Kind, place, and what somebody needs. Beside the list on a wide page, and else in a sheet. */
+function Filters({
+  words: { labels },
+  places,
+  known,
+  kind,
+  place,
+  need,
+  onChange,
+}: {
+  words: EventWords;
+  places: readonly string[];
+  known: { kinds: typeof ourKinds; access: typeof ourAccess };
+  kind: readonly string[];
+  place: string;
+  need: readonly string[];
+  onChange: (change: { kind?: string[]; place?: string; need?: string[] }) => void;
+}) {
+  const id = useId();
+  const group = "grid min-w-0 grid-cols-1 gap-2";
+  const title = "m-0 font-medium text-sm";
+  const chips = (
+    name: "kind" | "need",
+    label: string,
+    options: readonly { id: string; label: string }[],
+    value: readonly string[],
+  ) =>
+    options.length > 0 && (
+      <div className={group}>
+        <p id={`${id}-${name}`} className={title}>
+          {label}
+        </p>
+        <ChoiceChips
+          multiple
+          size="sm"
+          aria-labelledby={`${id}-${name}`}
+          value={value}
+          onValueChange={(next) => onChange({ [name]: next })}
+        >
+          {options.map((each) => (
+            <ChoiceChip key={each.id} value={each.id}>
+              {each.label}
+            </ChoiceChip>
+          ))}
+        </ChoiceChips>
+      </div>
+    );
+  return (
+    <div className="grid min-w-0 grid-cols-1 gap-5">
+      {known.kinds.length > 1 && chips("kind", labels.kind, known.kinds, kind)}
+      {(places.length > 1 || place) && (
+        <div className={group}>
+          <label htmlFor={`${id}-place`} className={title}>
+            {labels.place}
+          </label>
+          <NativeSelect
+            id={`${id}-place`}
+            value={place}
+            onValueChange={(value) => onChange({ place: value })}
+          >
+            <option value="">{labels.anyPlace}</option>
+            {/* One that a link asks for, and that has nothing now, can still be taken back. */}
+            {(place && !places.includes(place) ? [place, ...places] : places).map((each) => (
+              <option key={each}>{each}</option>
+            ))}
+          </NativeSelect>
+        </div>
+      )}
+      {chips("need", labels.access, known.access, need)}
+    </div>
+  );
+}
+
+const lines = ["a", "b", "c", "d"];
+
+/** As high as some days of the list, so that nothing jumps when they come. */
+function Waiting({ label }: { label: string }) {
+  return (
+    <div role="status" className="grid grid-cols-1 gap-8">
+      <span className="sr-only">{label}</span>
+      {lines.map((each) => (
+        <div key={each} aria-hidden="true" className="flex gap-8 border-border border-t pt-5">
+          <Skeleton className="size-16 shrink-0" />
+          <div className="grid grow content-start gap-3">
+            <Skeleton className="h-5 w-2/3" />
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-4 w-1/3" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
