@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-plus",
+  "title": "Contact book with plus",
+  "category": "people",
+  "tags": [
+    "add contacts",
+    "new contacts",
+    "create contacts",
+    "extra contacts",
+    "add address book",
+    "new address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-plus" }]
+}

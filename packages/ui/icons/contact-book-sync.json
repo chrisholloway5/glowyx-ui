@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-sync",
+  "title": "Contact book with round arrow",
+  "category": "people",
+  "tags": [
+    "refresh contacts",
+    "sync contacts",
+    "update contacts",
+    "renew contacts",
+    "refresh address book",
+    "sync address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-sync" }]
+}
