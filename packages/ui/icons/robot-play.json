@@ -1,0 +1,14 @@
+{
+  "id": "robot-play",
+  "title": "Robot with play",
+  "category": "ai",
+  "tags": [
+    "start robot",
+    "run robot",
+    "play robot",
+    "resume robot",
+    "start chatbot",
+    "run chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-play" }]
+}

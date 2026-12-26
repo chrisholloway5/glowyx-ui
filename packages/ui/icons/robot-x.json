@@ -1,0 +1,14 @@
+{
+  "id": "robot-x",
+  "title": "Robot with cross",
+  "category": "ai",
+  "tags": [
+    "delete robot",
+    "cancel robot",
+    "robot failed",
+    "close robot",
+    "delete chatbot",
+    "cancel chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-cross" }]
+}

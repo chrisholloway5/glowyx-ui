@@ -1,0 +1,14 @@
+{
+  "id": "robot-search",
+  "title": "Robot search",
+  "category": "ai",
+  "tags": [
+    "find robot",
+    "look for robot",
+    "browse robot",
+    "robot lookup",
+    "find chatbot",
+    "look for chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-search" }]
+}

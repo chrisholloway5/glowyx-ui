@@ -1,0 +1,14 @@
+{
+  "id": "robot-zap",
+  "title": "Robot with bolt",
+  "category": "ai",
+  "tags": [
+    "fast robot",
+    "instant robot",
+    "robot power",
+    "robot automation",
+    "fast chatbot",
+    "instant chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-bolt" }]
+}

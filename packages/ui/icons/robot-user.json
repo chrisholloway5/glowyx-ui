@@ -1,0 +1,14 @@
+{
+  "id": "robot-user",
+  "title": "Robot with person",
+  "category": "ai",
+  "tags": [
+    "my robot",
+    "assigned robot",
+    "robot owner",
+    "personal robot",
+    "my chatbot",
+    "assigned chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-user" }]
+}

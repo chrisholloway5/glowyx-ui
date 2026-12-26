@@ -1,0 +1,14 @@
+{
+  "id": "robot-code",
+  "title": "Robot with angle brackets",
+  "category": "ai",
+  "tags": [
+    "robot code",
+    "robot source",
+    "embed robot",
+    "developer robot",
+    "chatbot code",
+    "chatbot source"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-code" }]
+}

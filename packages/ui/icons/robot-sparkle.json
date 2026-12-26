@@ -1,0 +1,14 @@
+{
+  "id": "robot-sparkle",
+  "title": "Robot with spark",
+  "category": "ai",
+  "tags": [
+    "robot with ai",
+    "generate robot",
+    "smart robot",
+    "magic robot",
+    "chatbot with ai",
+    "generate chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-sparkle" }]
+}

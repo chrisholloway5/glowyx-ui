@@ -1,0 +1,14 @@
+{
+  "id": "robot-question",
+  "title": "Robot with question mark",
+  "category": "ai",
+  "tags": [
+    "robot help",
+    "unknown robot",
+    "robot missing",
+    "which robot",
+    "chatbot help",
+    "unknown chatbot"
+  ],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-question" }]
+}

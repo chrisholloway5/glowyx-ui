@@ -1,0 +1,7 @@
+{
+  "id": "robot-plus",
+  "title": "Robot with plus",
+  "category": "ai",
+  "tags": ["add robot", "new robot", "create robot", "extra robot", "add chatbot", "new chatbot"],
+  "shapes": [{ "part": "robot-beside" }, { "part": "badge-plus" }]
+}
