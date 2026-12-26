@@ -260,10 +260,10 @@ function Fills({ kinds }: { kinds: readonly Kind[] }) {
           isLower ? "bottom-px forced-colors:border-b" : "bottom-1/2",
           first ? "start-px" : "start-0",
           last ? "end-px" : "end-0",
-          first && isUpper && "rounded-ss-(--glowyx-year-calendar-radius,--theme(--radius-md))",
-          first && isLower && "rounded-es-(--glowyx-year-calendar-radius,--theme(--radius-md))",
-          last && isUpper && "rounded-se-(--glowyx-year-calendar-radius,--theme(--radius-md))",
-          last && isLower && "rounded-ee-(--glowyx-year-calendar-radius,--theme(--radius-md))",
+          first && isUpper && "rounded-ss-(--glowyx-year-calendar-corner)",
+          first && isLower && "rounded-es-(--glowyx-year-calendar-corner)",
+          last && isUpper && "rounded-se-(--glowyx-year-calendar-corner)",
+          last && isLower && "rounded-ee-(--glowyx-year-calendar-corner)",
         )}
       />
     );
@@ -314,7 +314,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
         // A day that gets the focus must not lie under the heading, which stays at the top.
         "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+3.5rem)]",
         interactive &&
-          "cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-year-calendar-radius,--theme(--radius-md)) focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+          "cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-year-calendar-corner) focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         interactive &&
           !isFilled &&
           "hover:not-aria-disabled:ring-1 hover:not-aria-disabled:ring-input",
@@ -336,7 +336,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
         data-slot="year-calendar-number"
         title={hint}
         className={cn(
-          "flex size-full items-center justify-center rounded-(--glowyx-year-calendar-radius,--theme(--radius-md))",
+          "flex size-full items-center justify-center rounded-(--glowyx-year-calendar-corner)",
           day.weekend && kinds.length === 0 && "text-muted-foreground",
           day.today &&
             "font-semibold text-primary ring-1 ring-primary ring-inset forced-colors:border",
@@ -839,6 +839,8 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
       data-disabled={disabled ? "" : undefined}
       className={cn(
         "@container relative min-w-0 text-foreground",
+        // Once here, as three years have 1,095 days, and each would carry all of it twice.
+        "[--glowyx-year-calendar-corner:var(--glowyx-year-calendar-radius,--theme(--radius-md))]",
         "data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
         sizes[size].root,
         className,
