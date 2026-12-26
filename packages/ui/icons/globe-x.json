@@ -1,0 +1,14 @@
+{
+  "id": "globe-x",
+  "title": "Globe with cross",
+  "category": "connectivity",
+  "tags": [
+    "delete website",
+    "cancel website",
+    "website failed",
+    "close website",
+    "delete internet",
+    "cancel internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-cross" }]
+}

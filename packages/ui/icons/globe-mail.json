@@ -1,0 +1,14 @@
+{
+  "id": "globe-mail",
+  "title": "Globe with envelope",
+  "category": "connectivity",
+  "tags": [
+    "website by mail",
+    "email website",
+    "website newsletter",
+    "send website by post",
+    "internet by mail",
+    "email internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-mail" }]
+}
