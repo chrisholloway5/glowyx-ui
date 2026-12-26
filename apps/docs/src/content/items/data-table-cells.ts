@@ -60,7 +60,8 @@ const number: PropDocs<NumberCellOwnProps> = {
   },
   scale: {
     type: "{ min: number; max: number }",
-    description: "Tints the cell in five steps by where the number is between the two.",
+    description:
+      "Tints the cell in five steps by where the number is between the two. A tinted number isn't muted.",
   },
   ...shared,
 };
@@ -244,9 +245,10 @@ export default {
     "row actions",
     "null value",
   ],
-  imports: ["DateCell", "NumberCell", "PersonCell"],
+  imports: ["DataTable", "DateCell", "NumberCell", "PersonCell", "useDataTable"],
+  usageImports: [{ from: "glowyx-ui", names: ["type DataColumn"] }],
   usage:
-    'const columns = [\n  { id: "client", header: "Client", cell: (order) => <PersonCell name={order.client} /> },\n  {\n    id: "total",\n    header: "Total",\n    align: "end",\n    cell: (order) => (\n      <NumberCell value={order.total} format={{ style: "currency", currency: "EUR" }} />\n    ),\n  },\n  { id: "due", header: "Due", cell: (order) => <DateCell value={order.due} /> },\n];',
+    'const columns: DataColumn<{ client: string; total: number; due: string }>[] = [\n  { id: "client", header: "Client", cell: (order) => <PersonCell name={order.client} /> },\n  {\n    id: "total",\n    header: "Total",\n    align: "end",\n    cell: (order) => (\n      <NumberCell value={order.total} format={{ style: "currency", currency: "EUR" }} />\n    ),\n  },\n  { id: "due", header: "Due", cell: (order) => <DateCell value={order.due} /> },\n];\n\nexport function Orders({ orders }: { orders: { client: string; total: number; due: string }[] }) {\n  const table = useDataTable({ rows: orders, columns, getRowId: (order) => order.client });\n  return <DataTable table={table} label="Orders" />;\n}',
   clientUsage: true,
   examples: [
     "data-table-cells-every-kind",

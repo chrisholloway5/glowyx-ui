@@ -104,7 +104,7 @@ export default {
   keywords: ["api client", "http client", "rest", "endpoint", "try it out", "curl", "webhook test"],
   imports: ["RequestBuilder"],
   usage:
-    '<RequestBuilder\n  defaultValue={{ method: "GET", url: "https://api.example.com/v1/orders" }}\n  onSend={async ({ url, ...request }, { signal }) => {\n    const response = await fetch(url, { ...request, signal });\n    setAnswer(await response.text());\n  }}\n/>',
+    '<RequestBuilder\n  defaultValue={{ method: "GET", url: "https://api.example.com/v1/orders" }}\n  onSend={async ({ url, ...request }, { signal }) => {\n    const response = await fetch(url, { ...request, signal });\n    console.log(await response.text());\n  }}\n/>',
   clientUsage: true,
   examples: ["request-builder-basic", "request-builder-body", "request-builder-variables"],
   exampleTitles: {
