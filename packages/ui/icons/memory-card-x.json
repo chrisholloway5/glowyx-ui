@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-x",
+  "title": "Memory card with cross",
+  "category": "hardware",
+  "tags": [
+    "delete sd card",
+    "cancel sd card",
+    "sd card failed",
+    "close sd card",
+    "delete memory",
+    "cancel memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -3] }
+  ]
+}

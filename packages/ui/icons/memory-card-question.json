@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-question",
+  "title": "Memory card with question mark",
+  "category": "hardware",
+  "tags": [
+    "sd card help",
+    "unknown sd card",
+    "sd card missing",
+    "which sd card",
+    "memory help",
+    "unknown memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-question", "inside": true, "move": [-6.75, -3] }
+  ]
+}

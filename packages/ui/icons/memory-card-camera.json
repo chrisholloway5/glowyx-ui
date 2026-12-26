@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-camera",
+  "title": "Memory card with camera",
+  "category": "hardware",
+  "tags": [
+    "photo of sd card",
+    "sd card picture",
+    "scan sd card",
+    "sd card snapshot",
+    "photo of memory",
+    "memory picture"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-camera", "inside": true, "move": [-6.75, -3] }
+  ]
+}

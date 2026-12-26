@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-up",
+  "title": "Memory card with arrow up",
+  "category": "hardware",
+  "tags": [
+    "upload sd card",
+    "sd card up",
+    "send sd card",
+    "raise sd card",
+    "upload memory",
+    "memory up"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -3] }
+  ]
+}

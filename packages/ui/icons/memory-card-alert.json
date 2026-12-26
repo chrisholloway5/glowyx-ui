@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-alert",
+  "title": "Memory card with alert",
+  "category": "hardware",
+  "tags": [
+    "sd card warning",
+    "sd card problem",
+    "sd card error",
+    "check sd card",
+    "memory warning",
+    "memory problem"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-alert", "inside": true, "move": [-6.75, -3] }
+  ]
+}
