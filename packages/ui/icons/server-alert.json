@@ -1,0 +1,14 @@
+{
+  "id": "server-alert",
+  "title": "Server with alert",
+  "category": "cloud",
+  "tags": [
+    "host warning",
+    "host problem",
+    "host error",
+    "check host",
+    "machine warning",
+    "machine problem"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-alert" }]
+}

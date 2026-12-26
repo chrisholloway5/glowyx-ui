@@ -1,0 +1,7 @@
+{
+  "id": "server-play",
+  "title": "Server with play",
+  "category": "cloud",
+  "tags": ["start host", "run host", "play host", "resume host", "start machine", "run machine"],
+  "shapes": [{ "part": "server" }, { "part": "badge-play" }]
+}

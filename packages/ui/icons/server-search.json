@@ -1,0 +1,14 @@
+{
+  "id": "server-search",
+  "title": "Server search",
+  "category": "cloud",
+  "tags": [
+    "find host",
+    "look for host",
+    "browse host",
+    "host lookup",
+    "find machine",
+    "look for machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-search" }]
+}

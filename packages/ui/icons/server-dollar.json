@@ -1,0 +1,7 @@
+{
+  "id": "server-dollar",
+  "title": "Server with dollar sign",
+  "category": "cloud",
+  "tags": ["host price", "host cost", "paid host", "host payment", "machine price", "machine cost"],
+  "shapes": [{ "part": "server" }, { "part": "badge-dollar" }]
+}

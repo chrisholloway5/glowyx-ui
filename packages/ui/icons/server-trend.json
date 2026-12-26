@@ -1,0 +1,14 @@
+{
+  "id": "server-trend",
+  "title": "Server with line going up",
+  "category": "cloud",
+  "tags": [
+    "host growth",
+    "rising host",
+    "host trend",
+    "host performance",
+    "machine growth",
+    "rising machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-trend" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "server-clock",
+  "title": "Server with clock",
+  "category": "cloud",
+  "tags": [
+    "host history",
+    "recent host",
+    "scheduled host",
+    "host time",
+    "machine history",
+    "recent machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-clock" }]
+}

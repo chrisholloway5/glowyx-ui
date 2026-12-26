@@ -1,0 +1,14 @@
+{
+  "id": "server-star",
+  "title": "Server with star",
+  "category": "cloud",
+  "tags": [
+    "favorite host",
+    "featured host",
+    "best host",
+    "rate host",
+    "favorite machine",
+    "featured machine"
+  ],
+  "shapes": [{ "part": "server" }, { "part": "badge-star" }]
+}
