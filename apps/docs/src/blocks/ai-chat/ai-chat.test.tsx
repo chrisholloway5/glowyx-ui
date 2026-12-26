@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { installObserverMocks } from "../../../../../packages/ui/test/observers";
@@ -125,6 +125,27 @@ describe("an answer", () => {
     await userEvent.click(screen.getByRole("button", { name: "Something is wrong" }));
     // Its form comes along now, and not with every page.
     expect(await screen.findByText("What is wrong with it?")).toBeTruthy();
+  });
+
+  it("isn't drawn anew at each word of the one below it", async () => {
+    const read = vi.fn(() => turn({}).parts);
+    const first = Object.defineProperty(turn({ id: "first" }), "parts", { get: read });
+    const messages = (text: string) => [
+      asked,
+      first,
+      { ...asked, id: "q2" },
+      turn({ status: "running", parts: [{ type: "text", text }] }),
+    ];
+    // An app gives a new set of functions at each word.
+    const draw = (text: string) => (
+      <AiChat chat={chatWith(messages(text), { status: "streaming" })} onRate={() => {}} />
+    );
+    const { rerender } = render(draw("One"));
+    const before = read.mock.calls.length;
+    rerender(draw("One two"));
+    rerender(draw("One two three"));
+    await waitFor(() => expect(talk().textContent).toContain("One two three"));
+    expect(read.mock.calls.length).toBe(before);
   });
 
   it("that was stopped goes on, or is given once more", () => {

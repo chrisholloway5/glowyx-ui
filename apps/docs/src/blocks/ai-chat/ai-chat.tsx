@@ -38,7 +38,16 @@ import {
   useKeyboardInset,
 } from "glowyx-ui";
 import { ListTreeIcon, SquarePenIcon, Trash2Icon, XIcon } from "lucide-react";
-import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { columns, type Feedback, type Rating, TurnView, wordsIn } from "./ai-chat-answer";
 import {
   type Labels,
@@ -148,7 +157,7 @@ function Page({
   className,
   ...props
 }: PageProps) {
-  const labels = { ...ourLabels, ...ownLabels };
+  const labels = useMemo(() => ({ ...ourLabels, ...ownLabels }), [ownLabels]);
   const { chats, chatId, messages, status, openChat, newChat } = chat;
   const [isOpen, setOpen] = useState(true);
   const [ownModel, setOwnModel] = useState<string | null>(null);
@@ -503,13 +512,32 @@ function Turns({
   locale,
   labels,
 }: TurnsProps) {
-  const { messages, send, resume, retry, edit, showVersion } = chat;
+  const { messages } = chat;
   const [editing, setEditing] = useState<string | null>(null);
   const [ratings, setRatings] = useState<Readonly<Record<string, Rating | null>>>(defaultRatings);
-  const rate = (id: string, rating: Rating | null) => {
+
+  // The same functions from the first word of an answer to its last, whatever the app hands over with each. With others
+  // the whole conversation would be drawn anew for every word.
+  const latest = useRef({ chat, onRate, onFeedback });
+  useEffect(() => {
+    latest.current = { chat, onRate, onFeedback };
+  });
+  const send = useCallback<Chat["send"]>((...all) => latest.current.chat.send(...all), []);
+  const resume = useCallback<Chat["resume"]>(() => latest.current.chat.resume(), []);
+  const retry = useCallback<Chat["retry"]>((id) => latest.current.chat.retry(id), []);
+  const edit = useCallback<Chat["edit"]>((...all) => latest.current.chat.edit(...all), []);
+  const showVersion = useCallback<Chat["showVersion"]>(
+    (...all) => latest.current.chat.showVersion(...all),
+    [],
+  );
+  const rate = useCallback((id: string, rating: Rating | null) => {
     setRatings((all) => ({ ...all, [id]: rating }));
-    onRate?.(id, rating);
-  };
+    latest.current.onRate?.(id, rating);
+  }, []);
+  const feedback = useCallback(
+    (id: string, given: Feedback) => latest.current.onFeedback?.(id, given),
+    [],
+  );
 
   return messages.map((turn, at) => (
     <TurnView
@@ -529,7 +557,7 @@ function Turns({
       onEditing={setEditing}
       rating={ratings[turn.id] ?? null}
       onRate={rate}
-      onFeedback={onFeedback}
+      onFeedback={onFeedback && feedback}
       level={level}
       locale={locale}
       labels={labels}
