@@ -142,27 +142,23 @@ export const exceptions: Readonly<
     why: "Twenty articles, each with who wrote it and when, and React's data has them again. Its pictures are drawn, 17 kB of script that photos don't need.",
   },
   "/blocks/product-page/": {
-    script: 500 * kB,
+    script: 490 * kB,
     html: 178 * kB,
-    why: "A whole product: pictures to swipe and to open large, colours, sizes with their guide, the day of delivery and a bar that stays. Its goods are drawn, 24 kB of script that photos don't need.",
+    why: "A whole product: pictures to swipe and to open large, colours and sizes, the day of delivery and a bar that stays. Its goods are drawn, 24 kB of script that photos don't need. The size guide comes with the first press.",
   },
   "/blocks/checkout-steps/": {
-    script: 485 * kB,
-    html: 230 * kB,
-    gz: 29 * kB,
-    why: "A whole checkout: who and where by the country's own fields, ways and places of delivery, payment, and the order beside them. Its goods are drawn, 23 kB of script that photos don't need.",
+    script: 440 * kB,
+    html: 193 * kB,
+    gz: 26 * kB,
+    why: "A whole checkout: who and where by the country's own fields, the ways of delivery and the order beside them. Its goods are drawn, 23 kB of script that photos don't need. The shops to collect from and the ways to pay come after the page.",
   },
   "/docs/blocks/checkout-steps/": {
     html: 135 * kB,
-    why: "It is made of 18 components and four files, each with its link or its button to copy.",
+    why: "It is made of some twenty components and five files, each with its link or its button to copy.",
   },
   "/blocks/cart-page/": {
-    script: 380 * kB,
+    script: 345 * kB,
     why: "A whole cart: quantities, goods saved for later, a gift, a discount code and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
-  },
-  "/blocks/cart-drawer/": {
-    script: 375 * kB,
-    why: "A drawer with the cart over a page of goods, and the way back that closes it. Its goods are drawn, 23 kB of script that photos don't need.",
   },
   "/blocks/two-step-setup/": {
     script: 380 * kB,
