@@ -2,7 +2,7 @@
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { SiteHeaderFullscreen } from "./site-header-fullscreen";
 import * as data from "./site-header-fullscreen-data";
@@ -74,7 +74,10 @@ it("marks the page people are on", async () => {
 });
 
 it("has all links in the server's HTML, for whoever runs no scripts", () => {
+  // A server has no window to measure anything in.
+  vi.stubGlobal("DOMRect", undefined);
   const html = renderToString(<SiteHeaderFullscreen />);
+  vi.unstubAllGlobals();
   for (const { href, label } of data.links) {
     expect(html).toContain(`href="${href}"`);
     expect(html).toContain(label);

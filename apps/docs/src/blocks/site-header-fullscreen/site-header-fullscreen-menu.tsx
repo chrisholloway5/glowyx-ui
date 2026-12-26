@@ -40,8 +40,9 @@ interface Place {
   width: number;
   height: number;
 }
+const nowhere: Place = { top: 0, left: 0, width: 0, height: 0 };
 const placeOf = (element: Element | null | undefined): Place => {
-  const { top, left, width, height } = element?.getBoundingClientRect() ?? new DOMRect();
+  const { top, left, width, height } = element?.getBoundingClientRect() ?? nowhere;
   return { top, left, width, height };
 };
 
@@ -84,7 +85,7 @@ export function FullscreenMenu({
   const bar = useRef<Element | null>(null);
   const first = useRef<HTMLElement>(null);
   /** Where the bar and its button are, so that the ones in the stage lie exactly over them. */
-  const [places, setPlaces] = useState({ bar: placeOf(null), button: placeOf(null) });
+  const [places, setPlaces] = useState({ bar: nowhere, button: nowhere });
   const measure = () => {
     bar.current = trigger.current?.closest("[data-slot=navbar]") ?? null;
     setPlaces({ bar: placeOf(bar.current), button: placeOf(trigger.current) });
