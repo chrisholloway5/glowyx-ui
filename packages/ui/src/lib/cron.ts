@@ -113,7 +113,8 @@ function readPart(text: string, field: CronPart): number[] | null | ParsedCron {
       if (number < min || number > top) return { error: "range", field, text: one, min, max };
       numbers.push(number);
     }
-    const step = by === undefined ? 1 : Number(by);
+    // No part has 60 numbers behind its first, so a longer step does no more. One of 309 digits is Infinity.
+    const step = by === undefined ? 1 : Math.min(Number(by), 60);
     if (step === 0) return wrong(entry);
     const from = numbers[0] ?? min;
     const to = numbers[1] ?? (first === undefined || by !== undefined ? max : from);
