@@ -705,6 +705,7 @@ import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import screenPartsItem from "../content/items/screen-parts.ts";
+import scriptAddressItem from "../content/items/script-address.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
@@ -1932,6 +1933,7 @@ export const items = listOf(
   sampleTasksItem,
   sankeyLayoutItem,
   screenPartsItem,
+  scriptAddressItem,
   scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,

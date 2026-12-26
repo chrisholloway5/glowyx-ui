@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { Children, type ForwardedRef, forwardRef, type ReactNode, useId } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Avatar, AvatarFallback } from "./avatar.js";
 import { Callout } from "./callout.js";
 import { Separator } from "./separator.js";
@@ -319,7 +320,7 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
               </button>
             ) : (
               changeHref !== undefined && (
-                <a href={changeHref} {...change}>
+                <a {...linkTo(changeHref)} {...change}>
                   {changeLabel}
                 </a>
               )
@@ -372,7 +373,7 @@ export const AuthSwitch = forwardRef<HTMLElement, AuthSwitchProps>(function Auth
           {href === undefined ? (
             action
           ) : (
-            <a href={href} data-slot="auth-switch-action" className={linkClasses}>
+            <a {...linkTo(href)} data-slot="auth-switch-action" className={linkClasses}>
               {action}
             </a>
           )}

@@ -22,6 +22,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReveal } from "../../hooks/use-reveal.js";
+import { runsScript } from "../../lib/script-address.js";
 import { toneRing } from "../../lib/tone-styles.js";
 import { RatingDisplay } from "./rating.js";
 
@@ -243,6 +244,7 @@ function Count() {
   const { count, max, layout, language, words, countHref, onCountClick } =
     useContext(SummaryContext);
   if (count === null) return null;
+  const href = runsScript(countHref) ? undefined : countHref;
   const full = new Intl.NumberFormat(language).format(count);
   const short =
     count < 10_000
@@ -262,12 +264,12 @@ function Count() {
     "data-slot": "rating-summary-count",
     className: cn(
       "relative text-muted-foreground tabular-nums",
-      (countHref !== undefined || onCountClick) && pressable,
+      (href !== undefined || onCountClick) && pressable,
     ),
   };
-  if (countHref !== undefined) {
+  if (href !== undefined) {
     return (
-      <a {...shared} href={countHref} onClick={onCountClick}>
+      <a {...shared} href={href} onClick={onCountClick}>
         {text}
       </a>
     );

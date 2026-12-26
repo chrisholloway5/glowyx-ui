@@ -11601,6 +11601,18 @@
       ]
     },
     {
+      "name": "script-address",
+      "type": "registry:lib",
+      "title": "Script Address",
+      "description": "Keeps an address that runs a script out of a link, which React 18 lets through.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/script-address.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "scroll-box",
       "type": "registry:component",
       "title": "Scroll Box",

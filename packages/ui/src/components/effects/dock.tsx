@@ -16,6 +16,7 @@ import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { type DockLabel, fit, push, range } from "../../lib/dock-lens.js";
 import { within } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
+import { withoutScript } from "../../lib/script-address.js";
 
 // A rule that undoes one of the classes below starts with [data-glowyx-dock], so that it wins in the
 // prebuilt stylesheet too. A hidden label is shrunk to a dot, because a long one at the edge would
@@ -441,11 +442,12 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
     if (disabled) own.disabled = true;
   }
 
+  const { render: element, ...rest } = withoutScript({ ...mergeProps<"a">(props, own), render });
   const item = useRender({
     defaultTagName: link ? "a" : "button",
-    render,
+    render: element,
     ref,
-    props: mergeProps<"a">(props, own),
+    props: rest,
   });
   return <li className="glowyx flex">{item}</li>;
 });

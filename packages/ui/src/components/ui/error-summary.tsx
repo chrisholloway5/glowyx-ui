@@ -17,6 +17,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { runsScript } from "../../lib/script-address.js";
 import { statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
 
 /** A message of your own, such as one that came from a server. */
@@ -510,7 +511,7 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
   }, [asked, findForm]);
 
   const linkOf = useCallback((entry: ErrorSummaryEntry): ErrorSummaryLinkProps | undefined => {
-    if (!entry.href) return undefined;
+    if (!entry.href || runsScript(entry.href)) return undefined;
     return {
       href: entry.href,
       onClick: (event) => {

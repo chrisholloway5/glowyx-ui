@@ -32,6 +32,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { countText } from "../../lib/count-text.js";
+import { linkTo } from "../../lib/script-address.js";
 import { isSubmitKey } from "../../lib/submit-key.js";
 import { epochOf, type InstantLike } from "../../lib/time-zone.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
@@ -232,7 +233,7 @@ export const CommentHeader = forwardRef<HTMLElement, CommentHeaderProps>(functio
               className="min-w-0 wrap-anywhere font-medium"
             >
               {who.href ? (
-                <a href={who.href} data-slot="comment-author-link" className={linkClasses}>
+                <a {...linkTo(who.href)} data-slot="comment-author-link" className={linkClasses}>
                   {who.name}
                 </a>
               ) : (
@@ -273,7 +274,7 @@ export const CommentHeader = forwardRef<HTMLElement, CommentHeaderProps>(functio
               <span data-slot="comment-time" className={small}>
                 {href ? (
                   <a
-                    href={href}
+                    {...linkTo(href)}
                     data-slot="comment-time-link"
                     className={cn(linkClasses, "hover:text-foreground")}
                   >

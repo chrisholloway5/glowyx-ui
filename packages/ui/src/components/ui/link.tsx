@@ -2,6 +2,7 @@ import { cn } from "cn";
 import { ArrowUpRightIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, isValidElement, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { runsScript } from "../../lib/script-address.js";
 import { textClasses } from "../../lib/type-classes.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 
@@ -55,15 +56,6 @@ function warnOfNoAddress() {
   console.warn(
     'Link: it has no address to lead to. For something to do, use a Button with variant="link" instead of href="#" or onClick alone. For a page still to come, leave both out.',
   );
-}
-
-/** Browsers skip spaces and control characters in front of an address, and line breaks and tabs within. */
-function runsScript(place: unknown): boolean {
-  if (typeof place !== "string" && !(place instanceof URL)) return false;
-  const address = String(place).replace(/[\t\n\r]/g, "");
-  let start = 0;
-  while (start < address.length && address.charAt(start) <= " ") start++;
-  return /^javascript:/i.test(address.slice(start));
 }
 
 /**

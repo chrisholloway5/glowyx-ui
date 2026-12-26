@@ -20,6 +20,7 @@ import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { colorOf } from "../../lib/chart-utils.js";
 import { type CommitLane, commitLanes } from "../../lib/commit-graph-lanes.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Badge } from "../ui/badge.js";
 import { LoadMore, type LoadMoreLabels, type LoadMoreProps } from "../ui/load-more.js";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table.js";
@@ -423,7 +424,7 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
             {href !== undefined ? (
               <a
                 data-slot={`${slot}-link`}
-                href={href}
+                {...linkTo(href)}
                 aria-current={isPicked || undefined}
                 className={cn(fill, control, "hover:underline")}
               >

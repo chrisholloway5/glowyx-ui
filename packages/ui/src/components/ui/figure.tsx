@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { Children, forwardRef, isValidElement, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { linkTo } from "../../lib/script-address.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface FigureOwnProps {
@@ -182,7 +183,7 @@ export const FigureCredit = forwardRef<HTMLElement, FigureCreditProps>(function 
       children: href ? (
         <a
           data-slot="figure-credit-link"
-          href={href}
+          {...linkTo(href)}
           className="rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
         >
           {children}

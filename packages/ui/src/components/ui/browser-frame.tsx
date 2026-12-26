@@ -16,6 +16,7 @@ import {
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { observeSize } from "../../lib/observe-size.js";
+import { runsScript } from "../../lib/script-address.js";
 import { ScrollBox } from "./scroll-box.js";
 
 /** One tab of the bar. */
@@ -415,7 +416,7 @@ export const BrowserFrameScreen = forwardRef<HTMLElement, BrowserFrameScreenProp
         {...(isPicture ? inert : undefined)}
         className={shape ? (scroll ? "min-h-full" : "h-full") : undefined}
       >
-        {pageSrc ? (
+        {pageSrc && !runsScript(pageSrc) ? (
           <iframe
             data-slot="browser-frame-page-frame"
             title={pageTitle ?? label ?? ""}

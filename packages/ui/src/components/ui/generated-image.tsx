@@ -37,6 +37,7 @@ import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { choiceClasses } from "../../lib/choice-styles.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";
 import { isActive, type RunStatus, toRunStatus } from "../../lib/run-status.js";
+import { linkTo, withoutScript } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 import { IconButton } from "./icon-button.js";
 import { RadioGroup } from "./radio-group.js";
@@ -354,11 +355,8 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         />
       </span>
     );
-    const opener = useRender({
-      defaultTagName: "a",
-      render,
-      enabled: opens,
-      props: mergeProps<"a">(
+    const { render: element, ...link } = withoutScript({
+      ...mergeProps<"a">(
         {
           href,
           className: cn(
@@ -370,6 +368,13 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         { children: pictures },
         { "data-slot": "generated-image-open" } as object,
       ),
+      render,
+    });
+    const opener = useRender({
+      defaultTagName: "a",
+      render: element,
+      enabled: opens,
+      props: link,
     });
 
     const context = useMemo(
@@ -801,7 +806,7 @@ export const GeneratedImageActions = forwardRef<HTMLDivElement, GeneratedImageAc
         {...props}
       >
         {href !== undefined && (
-          <IconButton size="sm" label={labels.open} render={<a href={href} />}>
+          <IconButton size="sm" label={labels.open} render={<a {...linkTo(href)} />}>
             <Maximize2Icon aria-hidden="true" />
           </IconButton>
         )}
