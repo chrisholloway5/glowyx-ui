@@ -116,7 +116,12 @@ export const BackLink = forwardRef<HTMLElement, BackLinkProps>(function BackLink
             }),
             isIcon
               ? "pointer-coarse:min-h-11 pointer-coarse:min-w-11"
-              : "max-w-full ps-3 pointer-coarse:min-h-11",
+              : [
+                  "h-auto max-w-full whitespace-normal py-1 ps-3 text-start pointer-coarse:min-h-11",
+                  size === "sm"
+                    ? "min-h-(--glowyx-button-height-sm,var(--glowyx-control-sm,--spacing(8)))"
+                    : "min-h-(--glowyx-button-height-md,var(--glowyx-control-md,--spacing(10)))",
+                ],
           ],
     ),
     {
@@ -130,11 +135,7 @@ export const BackLink = forwardRef<HTMLElement, BackLinkProps>(function BackLink
           />
           <span
             data-slot="back-link-text"
-            className={cn(
-              isIcon ? "sr-only" : "min-w-0",
-              variant === "plain" && "wrap-anywhere",
-              variant === "button" && "truncate",
-            )}
+            className={cn(isIcon ? "sr-only" : "min-w-0 wrap-anywhere")}
           >
             {children}
           </span>

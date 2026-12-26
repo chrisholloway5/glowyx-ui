@@ -79,3 +79,15 @@ test("the arrow alone has its words in a tooltip, and room for a finger", async 
   const box = await link.boundingBox();
   expect(box?.width).toBeGreaterThanOrEqual(40);
 });
+
+test("long words of a button go on in a second line, and none is lost", async ({ page }) => {
+  const link = await open(page, "Narrow");
+  const size = await link.evaluate((el) => {
+    const words = el.querySelector("[data-slot=back-link-text]") as HTMLElement;
+    const { width, height } = el.getBoundingClientRect();
+    return { width, height, lost: words.scrollWidth - words.clientWidth };
+  });
+  expect(size.lost).toBeLessThanOrEqual(0);
+  expect(size.width).toBeLessThanOrEqual(200);
+  expect(size.height).toBeGreaterThan(40);
+});

@@ -11,6 +11,14 @@ export const Entry = () => (
   </main>
 );
 
+export const Narrow = () => (
+  <main style={{ width: 200 }}>
+    <BackLink data-glowyx-back-link="" href="/list" variant="button">
+      Back to the list of all customers
+    </BackLink>
+  </main>
+);
+
 export const Icon = () => (
   <main style={{ padding: 40 }}>
     <BackLink data-glowyx-back-link="" href="/list" variant="icon">
