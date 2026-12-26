@@ -1,0 +1,10 @@
+{
+  "title": "Glasses from the front, for a badge above",
+  "shapes": [
+    { "role": "body", "circle": [6, 14.25, 3.75], "move": [0, 3] },
+    { "role": "hole", "circle": [6, 14.25, 2], "only": "solid", "move": [0, 3] },
+    { "role": "body", "circle": [18, 14.25, 3.75], "move": [0, 3] },
+    { "role": "hole", "circle": [18, 14.25, 2], "only": "solid", "move": [0, 3] },
+    { "role": "line", "path": "M9.75 14.25a2.25 2.25 0 0 1 4.5 0", "move": [0, 3] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lipstick-plus",
+  "title": "Lipstick with plus",
+  "category": "beauty",
+  "tags": [
+    "add makeup",
+    "new makeup",
+    "create makeup",
+    "extra makeup",
+    "add cosmetics",
+    "new cosmetics"
+  ],
+  "shapes": [{ "part": "lipstick" }, { "part": "badge-plus" }]
+}
