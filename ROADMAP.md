@@ -168,7 +168,6 @@ Finished too, beside these pieces:
 | [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
-| [Fonts: from 130 to more than 500](#fonts-from-130-to-more-than-500) | 0.3.0 | 5 of 5 |
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
@@ -265,16 +264,6 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 - [ ] The same trial in a browser, with a press on each form and button.
 - [ ] A small fault: a free plan that holds a single event says "1 events a year".
 - [ ] A page on the docs site with a preview and a download.
-
-### Fonts: from 130 to more than 500
-
-For 0.3.0. They are finished and wait for it.
-
-- [x] More than 400 new fonts and 34 new pairings, each with its page.
-- [x] Fonts for many more of the world's scripts, from Arabic and Devanagari to Thai, Chinese, Japanese and Korean.
-- [x] A second look by somebody who didn't add them: every licence and every address, the letters that each font has, the descriptions and the pairings.
-- [x] Words on the pages of fonts for other scripts that say that nobody who reads them has checked the sample yet.
-- [x] Bringing them together with the rest of 0.3.0. Every page of the docs stays under its limit of weight.
 
 ### Icons: from 1,245 to 10,000
 
