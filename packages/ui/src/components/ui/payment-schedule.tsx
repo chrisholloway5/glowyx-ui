@@ -190,7 +190,8 @@ function Mark({
 
 /**
  * Whole classes for each way to lie. The words stand in the order they are read, day before amount;
- * beside each other, the amount is drawn first.
+ * beside each other, the amount is drawn first. A status never takes a line of its own where there is
+ * none: the one that the calendar gives comes after hydration, and nothing below may move then.
  */
 const lying = {
   list: "grid auto-cols-[minmax(0,1fr)] grid-flow-col",
@@ -199,8 +200,7 @@ const lying = {
   body: "flex-col items-start gap-0",
   when: "contents",
   day: "order-2",
-  sum: "contents",
-  status: "order-3",
+  sum: "order-1 flex flex-row flex-wrap items-baseline gap-x-1.5",
 };
 const standing = {
   list: "flex flex-col",
@@ -209,8 +209,7 @@ const standing = {
   body: "justify-between gap-x-4",
   when: "flex min-w-0 flex-col",
   day: "",
-  sum: "flex min-w-0 flex-col items-end text-end",
-  status: "",
+  sum: "flex shrink-0 gap-x-2 whitespace-nowrap",
 };
 /** Up to four, from 28rem of room on. */
 const few = {
@@ -220,8 +219,7 @@ const few = {
   body: "@md:flex-col @md:items-start @md:justify-start @md:gap-0",
   when: "@md:contents",
   day: "@md:order-2",
-  sum: "@md:contents",
-  status: "@md:order-3",
+  sum: "@md:order-1 @md:flex-row @md:flex-wrap @md:items-baseline @md:gap-x-1.5",
 };
 /** Up to six, from 42rem on. */
 const some = {
@@ -231,8 +229,7 @@ const some = {
   body: "@2xl:flex-col @2xl:items-start @2xl:justify-start @2xl:gap-0",
   when: "@2xl:contents",
   day: "@2xl:order-2",
-  sum: "@2xl:contents",
-  status: "@2xl:order-3",
+  sum: "@2xl:order-1 @2xl:flex-row @2xl:flex-wrap @2xl:items-baseline @2xl:gap-x-1.5",
 };
 
 const lineSizes = {
@@ -284,11 +281,13 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
           }))
         : []);
 
-    const statusOf = ({ status, at }: Row): PaymentStatus | undefined => {
-      if (status || !today || !at) return status;
-      return at < today ? undefined : at === today ? "due" : "upcoming";
-    };
-    const states = rows.map(statusOf);
+    const states = rows.map(({ status, at }, index): PaymentStatus | undefined => {
+      if (status) return status;
+      // Parts that begin today are known to do so before anybody knows which day that is.
+      if (!payments && !start) return index > 0 ? "upcoming" : "due";
+      if (!today || !at || at < today) return undefined;
+      return at === today ? "due" : "upcoming";
+    });
     const next = states.findIndex((status) => status === "due" || status === "upcoming");
 
     const hasFees = fees !== undefined && Number(fees) !== 0;
@@ -303,9 +302,20 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
         : undefined);
     const feeText = fees === undefined ? "" : hasFees ? words.fees(format(fees)) : words.noFees;
 
+    /** Keeps the place of what is only known once the page is hydrated. */
+    const placeFor = (text: string) => (
+      <span aria-hidden="true" data-slot="payment-schedule-place" className="invisible">
+        {text}
+      </span>
+    );
     const drawDay = (at: Row["at"]) =>
-      // Its line is kept free until the day is known.
-      at ? <time dateTime={at}>{formatDate(at, { locale })}</time> : "\u00a0";
+      at ? (
+        <time dateTime={at} dir="auto">
+          {formatDate(at, { locale })}
+        </time>
+      ) : (
+        placeFor(formatDate("2028-12-28", { locale }))
+      );
     const named = labelledBy
       ? { "aria-labelledby": labelledBy }
       : { "aria-label": ownName ?? words.list };
@@ -313,7 +323,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
     const hasLabels = rows.some(({ label }) => label != null && label !== "");
 
     const drawTable = () => (
-      <Table size={size} {...named}>
+      <Table size={size} className="@max-md:[&_:is(th,td)]:px-1" {...named}>
         <TableHeader>
           <TableRow>
             {hasLabels && <TableHead>{words.payment}</TableHead>}
@@ -330,8 +340,16 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
               <TableRow key={index} data-status={status}>
                 {hasLabels && <TableCell>{row.label}</TableCell>}
                 <TableCell>{drawDay(row.at)}</TableCell>
-                <TableCell>{status && <StatusText status={status} words={words} />}</TableCell>
-                <TableCell numeric>{format(row.amount)}</TableCell>
+                <TableCell>
+                  {status ? (
+                    <StatusText status={status} words={words} />
+                  ) : (
+                    !today && placeFor(words.upcoming)
+                  )}
+                </TableCell>
+                <TableCell numeric className="whitespace-nowrap">
+                  {format(row.amount)}
+                </TableCell>
               </TableRow>
             );
           })}
@@ -350,7 +368,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                   </span>
                 )}
               </TableCell>
-              <TableCell numeric className="font-semibold">
+              <TableCell numeric className="whitespace-nowrap font-semibold">
                 {format(whole)}
               </TableCell>
             </TableRow>
@@ -381,6 +399,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
         >
           {rows.map((row, index) => {
             const status = states[index];
+            const hasLabel = row.label != null && row.label !== "";
             return (
               <li
                 // biome-ignore lint/suspicious/noArrayIndexKey: two payments may share a day, and a row holds no state
@@ -406,7 +425,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                   )}
                 >
                   <span data-slot="payment-schedule-when" className={at("when")}>
-                    {row.label != null && row.label !== "" && (
+                    {hasLabel && (
                       <span data-slot="payment-schedule-label" className={at("day")}>
                         {row.label}
                       </span>
@@ -418,7 +437,14 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                       {drawDay(row.at)}
                     </span>
                   </span>{" "}
-                  <span data-slot="payment-schedule-sum" className={at("sum")}>
+                  <span
+                    data-slot="payment-schedule-sum"
+                    // Below the amount there is room when the day stands below a label.
+                    className={cn(
+                      hasLabel ? "flex-col items-end" : "flex-row-reverse items-baseline",
+                      at("sum"),
+                    )}
+                  >
                     <span data-slot="payment-schedule-amount" className="font-medium tabular-nums">
                       {format(row.amount)}
                     </span>{" "}
@@ -426,7 +452,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                       <span
                         data-slot="payment-schedule-state"
                         // Most are still to come. The empty mark says that, and here a word does.
-                        className={status === "upcoming" ? "sr-only" : at("status")}
+                        className={status === "upcoming" ? "sr-only" : undefined}
                       >
                         <StatusText status={status} words={words} />
                       </span>
@@ -537,10 +563,10 @@ const teaserLabels: PaymentScheduleTeaserLabels = {
   payments: (count, first, then) =>
     then
       ? `${count} payments: first ${times(first)}, then ${times(then)}`
-      : `${count} payments of ${first.amount}`,
+      : `${count} ${count === 1 ? "payment" : "payments"} of ${first.amount}`,
   whole: (total, fees) => `${total} in all, with ${fees} in fees`,
   open: "How it works",
-  title: (count) => `Pay in ${count} parts`,
+  title: (count) => `Pay in ${count} ${count === 1 ? "part" : "parts"}`,
   price: "Price",
   fees: "Fees",
   noFees: "None",

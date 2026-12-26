@@ -166,12 +166,29 @@ describe("PaymentSchedule", () => {
     const html = renderToString(<PaymentSchedule currency="EUR" total={90} parts={3} />);
     expect(html).toContain("€30.00");
     expect(html).not.toContain("<time");
+    expect(html).toContain('data-status="due"');
     const withNow = renderToString(
       <PaymentSchedule currency="EUR" total={90} parts={3} now={NOW} timeZone="UTC" />,
     );
     expect(withNow).toContain("Feb 15, 2027");
     draw({ total: 90, parts: 3 });
     expect(statuses()).toEqual(["due", "upcoming", "upcoming"]);
+  });
+
+  it("keeps the place of what only the calendar can say", () => {
+    const table = renderToString(
+      <PaymentSchedule
+        currency="EUR"
+        variant="table"
+        payments={[
+          { at: "2099-01-02", amount: 10 },
+          { at: "2099-02-02", amount: 10, status: "paid" },
+        ]}
+      />,
+    );
+    expect(table.match(/class="invisible">Upcoming</g)).toHaveLength(1);
+    draw({ variant: "table", total: 20, parts: 2, start: "2099-01-02" });
+    expect(document.querySelector("[data-slot=payment-schedule-place]")).toBeNull();
   });
 
   it("takes its words and the page's language", () => {
@@ -204,6 +221,11 @@ describe("PaymentScheduleTeaser", () => {
     unmount();
     drawTeaser({ amount: "100.01" });
     expect(line()).toBe("3 payments: first 2 × €33.34, then €33.33");
+  });
+
+  it("speaks of one payment as of one", () => {
+    drawTeaser({ parts: 1 });
+    expect(line()).toBe("1 payment of €100.00");
   });
 
   it("puts the fees into the parts, and the whole cost beside them", () => {
