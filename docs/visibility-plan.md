@@ -17,6 +17,49 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
   - a pinned roadmap issue (#1)
   - CodeQL, the OpenSSF Scorecard and Dependabot
 
+## Where it stands on 26 December 2026
+
+`0.2.2` is on npm and the docs are online. No search engine shows the site yet, and Context7 doesn't have it.
+
+**Sent and waiting for review:**
+
+- shadcn registry directory: [shadcn-ui/ui#13377](https://github.com/shadcn-ui/ui/pull/13377). shadcn merges these in batches.
+- [registry.directory](https://registry.directory): sent through its submit API with six featured items. Add `"namespace": "@glowyx"` there once #13377 is merged.
+- Curated lists:
+  - [awesome-shadcn-ui#904](https://github.com/birobirobiro/awesome-shadcn-ui/pull/904)
+  - [awesome-react-components#747](https://github.com/brillout/awesome-react-components/pull/747)
+  - [bytefer/awesome-shadcn-ui#87](https://github.com/bytefer/awesome-shadcn-ui/pull/87)
+  - [awesome-ui-component-library#108](https://github.com/anubhavsrivastava/awesome-ui-component-library/pull/108)
+  - [awesome-accessibility#298](https://github.com/lukeslp/awesome-accessibility/pull/298)
+- Merged: [awesome-uikit](https://github.com/jaywcjlove/awesome-uikit).
+
+**Not yet, because of the lists' own rules:**
+
+| List | What it needs | Earliest |
+|---|---|---|
+| Best of JS | 100 stars | at 100 stars |
+| officialrajdeepsingh/awesome-nextjs | 100 stars | at 100 stars |
+| sorrycc/awesome-javascript | 100 stars and 90 days of history | about 22 March 2027 |
+| awesome-icons | a wait of a couple of weeks, and a statement about any use of AI | about 5 January 2027 |
+| awesome-dataviz | 20 stars | at 20 stars |
+| enaqx/awesome-react | asks not to be used for new projects | when it has real users |
+| aniftyco/awesome-tailwindcss | entries written by the owner by hand, with no AI help | the owner's call |
+
+**Open, for the owner:**
+
+- **Bing Webmaster Tools:** import the site from Search Console, submit `sitemap.xml`, and put the code in `verification.bing` in `apps/docs/src/content/site.ts`. Bing hasn't indexed the site, and assistants that search the web through Bing can't find it.
+- **Search Console:** submit `sitemap.xml` and ask for indexing of the front page, Getting started, All components, the Theme maker and the category pages. The domain is verified already.
+- **Context7:** add the repository at <https://context7.com/add-library>. `context7.json` in the root says which folders to read and gives coding agents the rules for using the library.
+- **Social preview image:** still to upload.
+
+**Ideas for later in the repository:**
+
+- Pages that compare Glowyx with shadcn/ui, MUI, Mantine and Recharts, with honest trade-offs. Searches like "shadcn alternative" and "accessible react chart library" are where a new library can rank.
+- An IndexNow key and a step after each deploy that tells Bing which pages changed.
+- `/llms-full.txt`.
+- `/favicon.ico`.
+- An "Open in v0" link on component pages.
+
 ## On GitHub
 
 | What | Why it helps | When | Who |

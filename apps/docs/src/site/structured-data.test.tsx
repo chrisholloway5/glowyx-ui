@@ -50,7 +50,15 @@ describe("what a page tells search engines", () => {
     vi.stubEnv("NPM_VERSION", "0.9.0");
     expect(structuredData("/")).toMatchObject([
       { "@type": "WebSite", name: "Glowyx UI", url: `${HOST}/` },
-      { "@type": "SoftwareSourceCode", name: "Glowyx UI", version: "0.9.0" },
+      {
+        "@type": "SoftwareSourceCode",
+        name: "Glowyx UI",
+        version: "0.9.0",
+        sameAs: [
+          "https://github.com/chrisholloway5/glowyx-ui",
+          "https://www.npmjs.com/package/glowyx-ui",
+        ],
+      },
     ]);
   });
 
