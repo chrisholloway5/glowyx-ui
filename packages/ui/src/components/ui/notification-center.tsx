@@ -592,7 +592,11 @@ export const NotificationCenterBody = forwardRef<HTMLElement, NotificationCenter
           />
         )}
         {hasFailed && !onLoadMore && (
-          <p role="alert" className="m-0 px-4 py-6 text-center text-muted-foreground text-sm">
+          <p
+            role="alert"
+            data-slot="notification-center-error"
+            className="m-0 px-4 py-6 text-center text-muted-foreground text-sm"
+          >
             {typeof labels?.error === "function"
               ? labels.error(error)
               : (labels?.error ?? "That didn't load.")}
