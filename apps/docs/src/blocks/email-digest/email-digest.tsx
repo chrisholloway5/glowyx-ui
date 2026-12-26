@@ -262,7 +262,10 @@ function Figures({ figures, locale }: { figures: readonly DigestFigure[]; locale
       <tbody>
         <tr>
           {figures.map(({ value, label }) => (
-            <td key={label} style={{ padding: "4px 8px 0 0", verticalAlign: "top" }}>
+            <td
+              key={label}
+              style={{ paddingTop: "4px", paddingInlineEnd: "8px", verticalAlign: "top" }}
+            >
               {/* The text version has each in one line. */}
               <EmailText size="sm" space={PART} data-email-text={`${write(value)} ${label}`}>
                 <strong style={{ fontSize: "24px", lineHeight: "32px" }}>{write(value)}</strong>

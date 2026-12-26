@@ -150,6 +150,19 @@ describe("EmailDigest", () => {
     expect(html.length).toBeLessThan(60_000);
   });
 
+  it("begins its figures at the edge of the text, from right to left too", async () => {
+    const rooms = async (dir: "ltr" | "rtl") => {
+      const mail = new DOMParser().parseFromString((await send({ dir })).html, "text/html");
+      const { style } = mail.querySelector("td:has(> p > strong)") as HTMLElement;
+      return [
+        Number.parseInt(style.paddingLeft, 10) || 0,
+        Number.parseInt(style.paddingRight, 10) || 0,
+      ];
+    };
+    expect(await rooms("ltr")).toEqual([0, 8]);
+    expect(await rooms("rtl")).toEqual([8, 0]);
+  });
+
   it("is a whole mail as text", async () => {
     const { text } = await send();
     expect(text).toMatchInlineSnapshot(`
