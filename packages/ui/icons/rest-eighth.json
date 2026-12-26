@@ -1,0 +1,10 @@
+{
+  "id": "rest-eighth",
+  "title": "Eighth rest",
+  "category": "music",
+  "tags": ["quaver rest", "pause", "silence", "notation"],
+  "shapes": [
+    { "role": "dot", "circle": [8.25, 6.75, 2.5] },
+    { "role": "line", "path": "M8.25 9c3 1.25 6.25.25 8.25-3.75L12 21.25" }
+  ]
+}

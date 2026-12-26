@@ -1,0 +1,10 @@
+{
+  "id": "note-whole",
+  "title": "Note whole",
+  "category": "music",
+  "tags": ["music note", "semibreve", "melody", "oval"],
+  "shapes": [
+    { "role": "body", "ellipse": [12, 12, 9.75, 6.75] },
+    { "role": "hole", "ellipse": [12, 12, 3.25, 4.5], "turn": 25 }
+  ]
+}
