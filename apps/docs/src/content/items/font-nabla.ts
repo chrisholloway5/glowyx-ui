@@ -23,7 +23,7 @@ export default {
   },
   about: {
     class: "display",
-    scripts: ["Latin", "Vietnamese"],
+    scripts: ["Latin"],
     latinKb: 40,
     suits: "game titles and playful large words",
     goesWith: [

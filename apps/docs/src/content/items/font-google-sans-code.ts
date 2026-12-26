@@ -20,7 +20,7 @@ export default {
   },
   about: {
     class: "mono",
-    scripts: ["Latin", "Adlam", "Canadian syllabics", "Cherokee", "Syriac", "Vietnamese"],
+    scripts: ["Latin", "Vietnamese"],
     axes: [
       {
         tag: "wght",

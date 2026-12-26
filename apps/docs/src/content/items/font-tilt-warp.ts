@@ -23,7 +23,7 @@ export default {
   },
   about: {
     class: "display",
-    scripts: ["Latin", "Vietnamese"],
+    scripts: ["Latin"],
     latinKb: 12,
     suits: "shop fronts, delis and sale signs",
     goesWith: [

@@ -221,6 +221,25 @@ describe("font-files.json", () => {
       expect(script === "Latin" || script in specimens, `No text for ${script}`).toBe(true);
     }
   });
+
+  // Google names a script also for a font that has only its accents or its digits.
+  it("can write every script that an entry names", () => {
+    // The specimen is in Ukrainian, for which some Cyrillic fonts lack a letter.
+    const texts: Readonly<Record<string, { text: string }>> = {
+      ...specimens,
+      Cyrillic: { text: "Все люди рождаются свободными" },
+    };
+    // Of a font in a hundred files the site has only those for its own text.
+    const whole = families.filter(({ about }) => !about?.sliced);
+    const wrong = whole.flatMap((item) => {
+      const signs = readSigns(rowOf(item)?.signs ?? "");
+      return (item.about?.scripts ?? []).flatMap((script) => {
+        const missing = missingSigns(signs, texts[script]?.text ?? "");
+        return missing.length > 0 ? [`${item.id}: ${script} without ${missing.join("")}`] : [];
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
 });
 
 it("asks for one stylesheet of a variable font, and for one of each weight of another", () => {
