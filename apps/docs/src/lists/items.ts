@@ -612,6 +612,8 @@ import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
 import mentionTextItem from "../content/items/mention-text.ts";
+import mentionsInputItem from "../content/items/mentions-input.ts";
+import mentionsInputTextItem from "../content/items/mentions-input-text.ts";
 import menuItem from "../content/items/menu.ts";
 import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
@@ -1202,6 +1204,7 @@ export const items = listOf(
   listboxItem,
   maskedInputItem,
   mentionTextItem,
+  mentionsInputItem,
   multiSelectItem,
   nativeSelectItem,
   numberFieldItem,
@@ -2138,6 +2141,7 @@ export const items = listOf(
   mediaCaptionsItem,
   mediaStoreItem,
   mediaTimeItem,
+  mentionsInputTextItem,
   mergeClassNameItem,
   moneyItem,
   multiSelectItemsItem,

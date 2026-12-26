@@ -14,6 +14,7 @@ import {
   type ReactNode,
   type RefAttributes,
   type RefObject,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -225,8 +226,8 @@ interface ListProps {
   choose: (item: unknown) => void;
   /** Stays closed for this word, or with `prose` until there is a letter less behind the sign. */
   giveUp: (prose?: boolean) => void;
-  /** Where the open list puts what it does with a key. */
-  keys: { current: ((event: KeyboardEvent<HTMLTextAreaElement>) => void) | null };
+  /** Asks the open list first about each key. Returns the way back. */
+  takeKeys: (onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void) => () => void;
 }
 
 const rowSizes: Record<FieldSize, string> = {
@@ -248,7 +249,7 @@ function MentionsInputList({
   announce,
   choose,
   giveUp,
-  keys,
+  takeKeys,
 }: ListProps) {
   const id = useId();
   const {
@@ -346,13 +347,10 @@ function MentionsInputList({
     const page = event.currentTarget.getRootNode() as Document | ShadowRoot;
     page.getElementById(row.id)?.scrollIntoView?.({ block: "nearest" });
   });
-  useIsomorphicLayoutEffect(() => {
-    if (!open) return;
-    keys.current = onKeyDown;
-    return () => {
-      keys.current = null;
-    };
-  }, [open, keys, onKeyDown]);
+  useIsomorphicLayoutEffect(
+    () => (open ? takeKeys(onKeyDown) : undefined),
+    [open, takeKeys, onKeyDown],
+  );
 
   // The text box keeps its role: with that of a combobox some screen readers take it for one line.
   const listId = `${id}-list`;
@@ -467,7 +465,7 @@ function MentionsInputList({
             data-slot="mentions-input-options"
             // Browsers let Tab stop at whatever scrolls. While there is a row, Tab chooses it.
             tabIndex={0}
-            className="max-h-[min(18rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain rounded-[inherit] p-1 [scrollbar-color:var(--input)_transparent] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+            className="max-h-[min(18rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain rounded-[inherit] p-1 [scrollbar-color:var(--input)_transparent] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring"
           >
             {rows.map((row) => (
               // biome-ignore lint/a11y/useKeyWithClickEvents: the keys go to the text box
@@ -483,7 +481,7 @@ function MentionsInputList({
                 data-disabled={row.disabled ? "" : undefined}
                 className={cn(
                   popupClasses.item,
-                  "cursor-pointer gap-2.5 px-2 py-1 data-disabled:cursor-default pointer-coarse:min-h-11",
+                  "gap-2.5 px-2 py-1 pointer-coarse:min-h-11",
                   rowSizes[size],
                 )}
                 onPointerMove={(event: PointerEvent) => {
@@ -807,6 +805,12 @@ function MentionsInputRoot(
   };
 
   const keys = useRef<((event: KeyboardEvent<HTMLTextAreaElement>) => void) | null>(null);
+  const takeKeys = useCallback<ListProps["takeKeys"]>((onKeyDown) => {
+    keys.current = onKeyDown;
+    return () => {
+      keys.current = null;
+    };
+  }, []);
   /** The key that chose, while it is held: its repeats would make lines, or leave the field. */
   const held = useRef<string | null>(null);
   /** Whether the focus has only just come. Tab then goes on, and changes nothing on its way. */
@@ -1026,7 +1030,7 @@ function MentionsInputRoot(
             announce={announce}
             choose={(item) => choose(trigger, item)}
             giveUp={giveUp}
-            keys={keys}
+            takeKeys={takeKeys}
           />
         );
       })}

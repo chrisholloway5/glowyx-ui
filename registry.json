@@ -460,6 +460,18 @@
       ]
     },
     {
+      "name": "mentions-input",
+      "type": "registry:ui",
+      "title": "Mentions Input",
+      "description": "A text area that suggests people, topics or commands after @, # or /.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mentions-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "multi-select",
       "type": "registry:ui",
       "title": "Multi Select",
@@ -12304,6 +12316,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/media-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mentions-input-text",
+      "type": "registry:lib",
+      "title": "Mentions Input Text",
+      "description": "Keeps the mentions of a text in their places while somebody changes it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mentions-input-text.ts",
           "type": "registry:lib"
         }
       ]

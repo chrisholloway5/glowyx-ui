@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->503 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->504 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,7 +10,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (75) ·
+[Forms and inputs](#forms-and-inputs) (76) ·
 [Dates and times](#dates-and-times) (32) ·
 [Data display](#data-display) (42) ·
 [Media](#media) (27) ·
@@ -77,6 +77,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Listbox](https://glowyx-ui.com/docs/components/listbox/) | A list that is always open, to choose one or many with mouse or keys. |
 | [Masked Input](https://glowyx-ui.com/docs/components/masked-input/) | Shapes a number with a fixed pattern while it is typed: IBAN, tax or licence number. |
 | [Mention Text](https://glowyx-ui.com/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
+| [Mentions Input](https://glowyx-ui.com/docs/components/mentions-input/) | A text area that suggests people, topics or commands after @, # or /. |
 | [Multi Select](https://glowyx-ui.com/docs/components/multi-select/) | Chooses several options from a list and shows them as chips in the field. |
 | [Native Select](https://glowyx-ui.com/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://glowyx-ui.com/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |

@@ -3153,6 +3153,15 @@ export {
   parseMentions,
 } from "./components/ui/mention-text.js";
 export {
+  MentionsInput,
+  type MentionsInputDetails,
+  type MentionsInputItem,
+  type MentionsInputLabels,
+  type MentionsInputOwnProps,
+  type MentionsInputProps,
+  type MentionsInputTrigger,
+} from "./components/ui/mentions-input.js";
+export {
   Menu,
   MenuCheckboxItem,
   type MenuCheckboxItemProps,

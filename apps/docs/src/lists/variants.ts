@@ -239,6 +239,7 @@ export const drawings = {
   "media-player": () => import("../variants/media-player.tsx"),
   "media-player-options": () => import("../variants/media-player-options.tsx"),
   "mention-text": () => import("../variants/mention-text.tsx"),
+  "mentions-input": () => import("../variants/mentions-input.tsx"),
   "menu-close-icon": () => import("../variants/menu-close-icon.tsx"),
   menubar: () => import("../variants/menubar.tsx"),
   message: () => import("../variants/message.tsx"),
