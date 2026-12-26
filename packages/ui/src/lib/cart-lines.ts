@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { type MoneyAmount, multiplyMoney, sumMoney } from "./money.js";
 
 export interface CartItem {
-  /** Which line it is. The same thing in another size is another line. */
+  /**
+   * Which line it is. The same thing in another size is another line. It has to be the same again after
+   * Undo: take that of the goods, and not one that your shop gives each line anew.
+   */
   id: string;
   /** What it is, such as "Linen shirt". */
   name: string;
@@ -96,6 +99,10 @@ export function releaseLine(kept: KeptLines, id: string): KeptLines {
   if (!held?.isGone) return kept;
   return { ...kept, items: new Map(kept.items).set(id, { ...held, isGone: false }) };
 }
+
+/** So many of it. What the shop asked for the whole line was for the quantity it had, and goes with that. */
+export const withQuantity = (item: CartItem, quantity: number): CartItem =>
+  quantity === item.quantity ? item : { ...item, quantity, total: undefined };
 
 const isAmount = (amount: MoneyAmount | null | undefined): amount is MoneyAmount =>
   amount != null && String(amount).trim() !== "" && Number.isFinite(Number(amount));

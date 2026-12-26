@@ -9,6 +9,7 @@ import {
   lineTotal,
   nothingKept,
   releaseLine,
+  withQuantity,
 } from "./cart-lines.js";
 
 const item = (id: string, more: Partial<CartItem> = {}): CartItem => ({
@@ -96,6 +97,12 @@ describe("lineTotal", () => {
     expect(lineTotal(item("a", { price: Number.NaN }), 1, "EUR")).toBeNull();
     expect(lineTotal(item("a", { price: null as never }), 1, "EUR")).toBeNull();
   });
+});
+
+it("takes the shop's sum from a line with another quantity", () => {
+  const three = { id: "mug", name: "Mug", quantity: 3, price: "10.00", total: "20.00" };
+  expect(withQuantity(three, 3)).toBe(three);
+  expect(lineTotal(withQuantity(three, 1), 1, "EUR")).toBe("10.00");
 });
 
 describe("cartSum", () => {

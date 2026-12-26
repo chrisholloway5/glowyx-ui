@@ -49,6 +49,7 @@ import {
   lineTotal,
   nothingKept,
   releaseLine,
+  withQuantity,
 } from "../../lib/cart-lines.js";
 import { type MoneyAmount, multiplyMoney } from "../../lib/money.js";
 import { overlayFrameClasses as frame } from "../../lib/overlay-frame.js";
@@ -286,7 +287,8 @@ function useLines(items: readonly CartItem[], settings: ListSettings) {
   const canChange = settings.onQuantityChange !== undefined;
   const canRemove = settings.onRemove !== undefined;
   const canRestore = settings.onRestore !== undefined;
-  const hasPictures = items.some(({ image }) => image !== undefined);
+  // Of those that were taken out too, or the names of all others would jump to the edge.
+  const hasPictures = lines.some(({ item }) => item.image !== undefined);
   const keeper = useMemo(
     (): Keeper => ({
       words,
@@ -400,7 +402,7 @@ function useCartLine(keeper: Keeper, item: CartItem, isIn: boolean, name: string
           ? keeper.remove(id)
           : shop.current > 0
             ? keeper.change(id, next)
-            : keeper.restore({ ...item, quantity: next });
+            : keeper.restore(withQuantity(item, next));
       return answer && "then" in answer ? answer.then(took) : took(answer);
     },
   });
@@ -414,7 +416,7 @@ function useCartLine(keeper: Keeper, item: CartItem, isIn: boolean, name: string
     if (!(next >= 0) || next === quantity) return;
     if (next === 0) {
       before.current = quantity;
-      keeper.keep({ ...item, quantity });
+      keeper.keep(withQuantity(item, quantity));
     }
     keeper.tell(next === 0 || isOut ? undefined : { id, name, quantity: next });
     asked.current = next;
@@ -631,7 +633,7 @@ export interface CartOwnProps<Item extends CartItem = CartItem>
   onQuantityChange?: ((id: string, quantity: number) => Saving) | undefined;
   /** Takes a line out, in the same way. */
   onRemove?: ((id: string) => Saving) | undefined;
-  /** Puts a line back that was taken out here: the whole item, with its last quantity. */
+  /** Puts a line back that was taken out here: the whole item, with its last quantity and the same id. */
   onRestore?: ((item: Item) => Saving) | undefined;
   /**
    * `"loading"` for the first load, `"updating"` while your shop works out new amounts, `"error"` when it
@@ -658,7 +660,10 @@ export interface CartOwnProps<Item extends CartItem = CartItem>
   saveDelay?: number | undefined;
   /** The id of what has just been put in. It is marked for a moment as the cart opens. */
   added?: string | undefined;
-  /** More buttons beside Remove, such as "Save for later". */
+  /**
+   * More buttons beside Remove, such as "Save for later". Keep the function outside of your component when
+   * the list is long.
+   */
   itemActions?: ((item: Item) => ReactNode) | undefined;
   /** What stands below the total: the way to pay. For a cart without children. */
   actions?: ReactNode | undefined;
@@ -693,7 +698,10 @@ function sortOut(children: ReactNode) {
       const node = unwrapElement(child);
       const element = isValidElement<{ children?: ReactNode }>(node) ? node : undefined;
       const type = element && typeOf(element);
-      const key = `${within}${index}`;
+      // By its place in what the page wrote. One that comes or goes before the list would else have all
+      // lines drawn anew, without what isn't saved yet and without the focus.
+      const own = isValidElement(child) ? child.key : null;
+      const key = `${within}${own ?? index}`;
       if (type === Fragment) look(element?.props.children, `${key}-`);
       else (places.get(type) ?? found.list).push(<Fragment key={key}>{child}</Fragment>);
     }

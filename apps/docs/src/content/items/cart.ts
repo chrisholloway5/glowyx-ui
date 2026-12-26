@@ -28,7 +28,7 @@ const cart: PropDocs<CartOwnProps> = {
   onRestore: {
     type: "(item: CartItem) => void | Promise<void>",
     description:
-      "Puts back what was taken out here: the whole item, with the quantity it had. Without it there is no Undo.",
+      "Puts back what was taken out here: the whole item, with the quantity and the id it had. Without it there is no Undo.",
   },
   status: {
     type: '"ready" | "loading" | "updating" | "error"',
@@ -74,7 +74,8 @@ const cart: PropDocs<CartOwnProps> = {
   },
   itemActions: {
     type: "(item: CartItem) => ReactNode",
-    description: 'More buttons beside Remove, such as "Save for later".',
+    description:
+      'More buttons beside Remove, such as "Save for later". Keep the function outside of your component when the list is long.',
   },
   actions: {
     type: "ReactNode",
@@ -211,7 +212,7 @@ export default {
     {
       id: "undo",
       title: "Taking out, and Undo",
-      text: "What is taken out leaves the total at once. A line with Undo stays in its place until the cart closes, so that nothing jumps under the finger, and the empty cart shows only when no such line is left. Typing 0 takes a line out too, and so does one less than 1. An item with a `min` keeps to it.",
+      text: "What is taken out leaves the total at once. A line with Undo stays in its place until the cart closes, so that nothing jumps under the finger, and the empty cart shows only when no such line is left. Typing 0 takes a line out too, and so does one less than 1. An item with a `min` keeps to it. What comes back has to have its old `id`: if your shop gives each line a new one, use that of the goods instead, or both lines stand there.",
     },
     {
       id: "total",

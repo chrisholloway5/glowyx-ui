@@ -68,6 +68,9 @@ function later() {
   return { promise, resolve, reject };
 }
 
+/** A shop that is still at work. */
+const never = () => new Promise<void>(() => {});
+
 type Handlers = Pick<CartProps, "onQuantityChange" | "onRemove" | "onRestore">;
 
 /** A page that keeps the cart itself, as most do. What a handler returns is waited for first. */
@@ -407,6 +410,31 @@ describe("removing", () => {
     expect(quantityOf("Mug")).toBe("3");
   });
 
+  it("leaves the shop's sum of a line with the quantity that it was for", async () => {
+    const restore = vi.fn();
+    // Three at the price of two.
+    const three = { ...mug, quantity: 3, total: "25.00" };
+    render(<Page start={[three]} before={{ onRestore: restore }} saveDelay={300} />);
+    expect(total()).toBe("€25.00");
+    fireEvent.click(button("Decrease quantity of Mug"));
+    fireEvent.click(button("Decrease quantity of Mug"));
+    fireEvent.click(button("Remove Mug"));
+    await wait(300);
+    fireEvent.click(button("Undo removing Mug"));
+    expect(total()).toBe("€12.50");
+    await wait(300);
+    expect(restore.mock.calls).toEqual([[{ ...mug, quantity: 1 }]]);
+    expect(total()).toBe("€12.50");
+  });
+
+  it("keeps the room for pictures when the only line with one is taken out", () => {
+    render(<Page start={[{ ...shirt, image: "/shirt.jpg" }, mug]} />);
+    const room = line("Mug").querySelector("[data-slot=cart-line-image]");
+    expect(room).not.toBeNull();
+    fireEvent.click(button("Remove Linen shirt"));
+    expect(line("Mug").querySelector("[data-slot=cart-line-image]")).toBe(room);
+  });
+
   it("puts the line back when it can't be removed", async () => {
     render(<Page before={{ onRemove: () => Promise.reject(new Error("offline")) }} />);
     fireEvent.click(button("Remove Mug"));
@@ -606,6 +634,27 @@ describe("its parts", () => {
       "A gift",
       expect.stringContaining("€32.00"),
     ]);
+  });
+
+  it("keeps its lines, what isn't saved yet and the focus when a part before them comes or goes", () => {
+    const page = (news: boolean) => (
+      <Page onQuantityChange={never}>
+        {news && <CartStatus>One price has changed.</CartStatus>}
+        <CartHeader />
+        <CartList />
+        <CartFooter />
+      </Page>
+    );
+    const { rerender } = render(page(false));
+    plus("Mug");
+    button("Increase quantity of Mug").focus();
+    const before = line("Mug");
+    for (const news of [true, false]) {
+      rerender(page(news));
+      expect(line("Mug")).toBe(before);
+      expect(quantityOf("Mug")).toBe("2");
+      expect(button("Increase quantity of Mug")).toHaveFocus();
+    }
   });
 
   it("groups what belongs together, and leaves out a group without lines", () => {
