@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-leaf",
+  "title": "Hexagon with leaf",
+  "category": "shapes",
+  "tags": [
+    "green hexagon",
+    "eco hexagon",
+    "sustainable hexagon",
+    "natural hexagon",
+    "green block",
+    "eco block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-leaf", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

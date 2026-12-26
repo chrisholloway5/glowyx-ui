@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-play",
+  "title": "Hexagon with play",
+  "category": "shapes",
+  "tags": [
+    "start hexagon",
+    "run hexagon",
+    "play hexagon",
+    "resume hexagon",
+    "start block",
+    "run block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-play", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-x",
+  "title": "Hexagon with cross",
+  "category": "shapes",
+  "tags": [
+    "delete hexagon",
+    "cancel hexagon",
+    "hexagon failed",
+    "close hexagon",
+    "delete block",
+    "cancel block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
