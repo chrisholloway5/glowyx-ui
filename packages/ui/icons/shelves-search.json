@@ -1,0 +1,17 @@
+{
+  "id": "shelves-search",
+  "title": "Shelves search",
+  "category": "logistics",
+  "tags": [
+    "find shelf",
+    "look for shelf",
+    "browse shelf",
+    "shelf lookup",
+    "find stock",
+    "look for stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-search", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

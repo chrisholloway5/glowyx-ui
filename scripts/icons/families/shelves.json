@@ -1,0 +1,41 @@
+{
+  "id": "shelves",
+  "title": "Shelves",
+  "category": "logistics",
+  "names": ["shelf", "stock"],
+  "shapes": [{ "part": "shelves-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "minus",
+    "search",
+    "sync",
+    "clock",
+    "down",
+    "lock",
+    "up",
+    "cog",
+    "pin",
+    "percent"
+  ],
+  "at": [17.25, 5.25],
+  "own": {
+    "alert": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "clock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "lock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}

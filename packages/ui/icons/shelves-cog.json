@@ -1,0 +1,17 @@
+{
+  "id": "shelves-cog",
+  "title": "Shelves settings",
+  "category": "logistics",
+  "tags": [
+    "shelf settings",
+    "configure shelf",
+    "manage shelf",
+    "shelf options",
+    "stock settings",
+    "configure stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-gear", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "shelves-clock",
+  "title": "Shelves with clock",
+  "category": "logistics",
+  "tags": [
+    "shelf history",
+    "recent shelf",
+    "scheduled shelf",
+    "shelf time",
+    "stock history",
+    "recent stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-clock", "clear": 0, "move": [-1.5, -13.5] }
+  ],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

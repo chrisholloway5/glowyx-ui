@@ -1,0 +1,17 @@
+{
+  "id": "shelves-minus",
+  "title": "Shelves with minus",
+  "category": "logistics",
+  "tags": [
+    "remove shelf",
+    "take away shelf",
+    "fewer shelf",
+    "less shelf",
+    "remove stock",
+    "take away stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-minus", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}

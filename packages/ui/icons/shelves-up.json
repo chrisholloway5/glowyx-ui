@@ -1,0 +1,10 @@
+{
+  "id": "shelves-up",
+  "title": "Shelves with arrow up",
+  "category": "logistics",
+  "tags": ["upload shelf", "shelf up", "send shelf", "raise shelf", "upload stock", "stock up"],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-arrow-up", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}
