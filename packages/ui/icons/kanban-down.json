@@ -1,0 +1,14 @@
+{
+  "id": "kanban-down",
+  "title": "Kanban board with arrow down",
+  "category": "work",
+  "tags": [
+    "download board",
+    "board down",
+    "save board",
+    "lower board",
+    "download sprint",
+    "sprint down"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-arrow-down" }]
+}

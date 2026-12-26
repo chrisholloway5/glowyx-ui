@@ -1,0 +1,14 @@
+{
+  "id": "kanban-lock",
+  "title": "Kanban board with lock",
+  "category": "work",
+  "tags": [
+    "private board",
+    "locked board",
+    "protected board",
+    "secure board",
+    "private sprint",
+    "locked sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-lock" }]
+}

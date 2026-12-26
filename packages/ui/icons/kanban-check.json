@@ -1,0 +1,14 @@
+{
+  "id": "kanban-check",
+  "title": "Kanban board with check",
+  "category": "work",
+  "tags": [
+    "board done",
+    "approved board",
+    "confirmed board",
+    "board complete",
+    "sprint done",
+    "approved sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kanban-alert",
+  "title": "Kanban board with alert",
+  "category": "work",
+  "tags": [
+    "board warning",
+    "board problem",
+    "board error",
+    "check board",
+    "sprint warning",
+    "sprint problem"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-alert" }]
+}

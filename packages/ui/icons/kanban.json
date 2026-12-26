@@ -3,18 +3,5 @@
   "title": "Kanban",
   "category": "layout",
   "tags": ["board", "project board", "tasks", "agile", "scrum"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [2.25, 3.75, 4.5, 16.5, 1.5]
-    },
-    {
-      "role": "body",
-      "rect": [9.75, 3.75, 4.5, 7.5, 1.5]
-    },
-    {
-      "role": "body",
-      "rect": [17.25, 3.75, 4.5, 12, 1.5]
-    }
-  ]
+  "shapes": [{ "part": "kanban" }]
 }

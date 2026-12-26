@@ -1,0 +1,29 @@
+{
+  "id": "kanban",
+  "title": "Kanban board",
+  "category": "work",
+  "names": ["board", "sprint"],
+  "shapes": [{ "part": "kanban" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "sparkle",
+    "search",
+    "filter",
+    "clock",
+    "play",
+    "user",
+    "pause",
+    "star",
+    "zap",
+    "lock",
+    "code",
+    "share",
+    "trend",
+    "down"
+  ]
+}

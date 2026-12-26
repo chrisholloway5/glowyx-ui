@@ -1,0 +1,14 @@
+{
+  "id": "kanban-minus",
+  "title": "Kanban board with minus",
+  "category": "work",
+  "tags": [
+    "remove board",
+    "take away board",
+    "fewer board",
+    "less board",
+    "remove sprint",
+    "take away sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-minus" }]
+}
