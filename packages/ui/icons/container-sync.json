@@ -1,0 +1,14 @@
+{
+  "id": "container-sync",
+  "title": "Container with round arrow",
+  "category": "logistics",
+  "tags": [
+    "refresh shipping container",
+    "sync shipping container",
+    "update shipping container",
+    "renew shipping container",
+    "refresh freight",
+    "sync freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-sync" }]
+}
