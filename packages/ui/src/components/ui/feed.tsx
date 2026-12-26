@@ -177,7 +177,7 @@ export interface FeedOwnProps<Item>
   initialKey?: Key | undefined;
   /** Room between the items, or a thin line. Default `"gap"`. */
   separation?: "gap" | "lines" | undefined;
-  /** How many stand side by side at most. Each has at least 15rem. Default `1`. */
+  /** How many stand side by side at most. Each has at least 14rem. Default `1`. */
   columns?: 1 | 2 | 3 | undefined;
   /** What stands in for an item that is on its way, or `null` for nothing. */
   skeleton?: ReactNode | undefined;
@@ -470,7 +470,7 @@ const Stream = forwardRef(function Feed<Item>(
             style={
               columns > 1
                 ? {
-                    gridTemplateColumns: `repeat(auto-fill,minmax(min(100%,max(15rem,(100% - ${columns - 1}rem)/${columns})),1fr))`,
+                    gridTemplateColumns: `repeat(auto-fill,minmax(min(100%,max(14rem,(100% - ${columns - 1}rem)/${columns})),1fr))`,
                   }
                 : undefined
             }

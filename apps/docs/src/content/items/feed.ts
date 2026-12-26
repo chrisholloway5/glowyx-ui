@@ -91,7 +91,7 @@ const feedProps: PropDocs<FeedOwnProps<unknown>> = {
   columns: {
     type: "1 | 2 | 3",
     default: "1",
-    description: "How many stand side by side at most. Each has at least 15rem.",
+    description: "How many stand side by side at most. Each has at least 14rem.",
   },
   skeleton: {
     type: "ReactNode",
