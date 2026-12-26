@@ -231,11 +231,11 @@ describe("JsonViewer", () => {
     const text = `${"word ".repeat(60)}end`;
     const actions = user();
     draw({ value: { text }, maxStringLength: 50 });
-    expect(lines()[1]).toMatch(/^text: "word[^e]*\u2026" {2}253 more$/);
+    expect(lines()[1]).toMatch(/^text: "word[^e]*\u2026" {2}303 characters$/);
     await actions.click(screen.getByText("text"));
     expect(lines()[1]).toBe(`text: "${text}"`);
     await actions.keyboard("{Enter}");
-    expect(lines()[1]).toContain("253 more");
+    expect(lines()[1]).toContain("303 characters");
   });
 
   it("writes a line break in a text as the file does, or as it is without quotes", () => {

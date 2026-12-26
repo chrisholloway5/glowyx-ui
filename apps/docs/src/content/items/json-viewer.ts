@@ -59,7 +59,8 @@ const rows: PropDocs<JsonViewerOwnProps> = {
   maxStringLength: {
     type: "number",
     default: "200",
-    description: "A longer text is cut, says how much is missing, and opens with a press.",
+    description:
+      "About so many characters of a longer text are shown, with its whole length. A press opens it.",
   },
   pageSize: {
     type: "number",

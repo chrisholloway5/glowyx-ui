@@ -68,8 +68,8 @@ export interface JsonViewerLabels {
   date: string;
   /** A value that holds itself. Default `"the same as items[0]"`. */
   circular: (place: string) => string;
-  /** After a text that is cut. Default `"1,204 more"`. */
-  more: (count: number) => string;
+  /** After a text that is cut, with its whole length. Default `"1,204 characters"`. */
+  characters: (count: number) => string;
   /** Default `"Search"`. */
   search: string;
   /** Default `"3 of 12"`, and `"3 of more than 1,000"`. */
@@ -153,7 +153,7 @@ const defaultLabels: JsonViewerLabels = {
   number: "number",
   date: "date",
   circular: (place) => `the same as ${place}`,
-  more: (count) => `${write(count)} more`,
+  characters: (count) => `${write(count)} characters`,
   search: "Search",
   matches: (current, total, isMore) =>
     `${write(current)} of ${isMore ? "more than " : ""}${write(total)}`,
@@ -500,16 +500,18 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     const isCut = isLong(node) && !full.has(node.id);
     const quote = quotes ? '"' : "";
     // Escaped as in the file, or a text of several lines would look like several.
-    const shown = quotes ? JSON.stringify(text).slice(1, -1) : text;
+    // Of one that is cut the start will do, unless a match far behind it is to be shown.
+    const part = isCut && !query ? text.slice(0, maxStringLength + 100) : text;
+    const shown = quotes ? JSON.stringify(part).slice(1, -1) : part;
     return (
       <>
         {quote}
         {marked(shown, isCut ? maxStringLength : undefined)}
         {quote}
         {isCut && (
-          <span data-slot="json-viewer-more" className="text-muted-foreground">
+          <span data-slot="json-viewer-length" className="text-muted-foreground">
             {"  "}
-            {words.more(text.length - maxStringLength)}
+            {words.characters(text.length)}
           </span>
         )}
       </>
