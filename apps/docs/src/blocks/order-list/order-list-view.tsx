@@ -26,7 +26,6 @@ import {
   returnStatus,
   SearchField,
   type SectionProps,
-  ShopPicture,
   Tabs,
   TabsContent,
   TabsList,
@@ -52,6 +51,7 @@ import {
 } from "./order-list-data";
 import { findOrders, type OrderListKind, yearOf } from "./order-list-find";
 import { type OrderListFind, useOrderPages } from "./order-list-pages";
+import { OrderListPicture } from "./order-list-picture";
 
 type Labels = typeof ourLabels;
 
@@ -445,7 +445,7 @@ function OrderListCard({
                 order.status === "cancelled" && "opacity-50 grayscale",
               )}
             >
-              <ShopPicture picture={picture} alt="" />
+              <OrderListPicture picture={picture} />
             </span>
           ))}
         </div>

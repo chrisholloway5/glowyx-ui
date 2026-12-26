@@ -27,7 +27,6 @@ import {
   type ReturnsPickerProduct,
   type ReturnsPickerValue,
   type SectionProps,
-  ShopPicture,
   type TimeZoneId,
   useDraft,
   Wizard,
@@ -50,6 +49,7 @@ import {
   type ReturnReason,
   type ReturnWay,
 } from "./return-request-data";
+import { ReturnRequestPicture } from "./return-request-picture";
 import { isOver, refundFor, returnedBefore } from "./return-request-sums";
 
 /** What somebody asks for. All of it comes from a browser: look up the prices and the days again. */
@@ -195,7 +195,7 @@ export function ReturnRequestSteps({
     return {
       id: line.id,
       name: line.name,
-      image: <ShopPicture picture={line.picture} alt="" />,
+      image: <ReturnRequestPicture picture={line.picture} />,
       options: Object.entries(line.options).map(([label, value]) => ({ label, value })),
       quantity: line.quantity,
       returnable: left,

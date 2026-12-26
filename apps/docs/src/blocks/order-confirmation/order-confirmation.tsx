@@ -27,7 +27,6 @@ import {
   ResultMark,
   Section,
   type SectionProps,
-  ShopPicture,
   shipmentStatus,
   sumMoney,
   type TimeZoneId,
@@ -53,6 +52,7 @@ import {
   timeZone as ourTimeZone,
   unlock as ourUnlock,
 } from "./order-confirmation-data";
+import { OrderConfirmationPicture } from "./order-confirmation-picture";
 
 type Labels = typeof ourLabels;
 type Place = { label: string; href: string };
@@ -426,7 +426,7 @@ export function OrderConfirmation({
                     {...{ name, quantity, labels: labels.line }}
                   >
                     <CartLineImage count={quantity}>
-                      <ShopPicture picture={picture} alt="" />
+                      <OrderConfirmationPicture picture={picture} />
                     </CartLineImage>
                     <CartLineTitle />
                     <CartLineOptions>
