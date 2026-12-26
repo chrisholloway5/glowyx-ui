@@ -99,6 +99,10 @@ export default {
       text: "The terms and the privacy notice are samples for a house that doesn't exist. They are no legal advice. Put your own into `components/legal-page/legal-page-data.tsx` and `content/privacy.tsx`, and have a lawyer read them.",
     },
   ],
+  size: {
+    limit: 395_000,
+    why: "The page for a table shows its days, its times and its form at once, with a calendar for the later days. What only a press brings to light, the checkout and a booking that was made, comes after the page.",
+  },
   accessibility:
     "Each page has one h1 and a title of its own, and begins with a link to its content. The lamp is a button that says whether it is lit. Pictures behind words are left out for screen readers, and allergens are written as words.",
 } as const satisfies Item;

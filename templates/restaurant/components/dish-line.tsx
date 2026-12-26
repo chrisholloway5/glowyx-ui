@@ -15,7 +15,7 @@ export function DishLine({ dish: { name, about, price }, before, children }: Dis
   return (
     <>
       <LeaderLine
-        name={<span className="font-serif text-2xl leading-tight">{name}</span>}
+        name={<span className="text-balance font-serif text-2xl leading-tight">{name}</span>}
         end={
           <>
             {before && <span className="text-muted-foreground text-sm">{before} </span>}
@@ -23,7 +23,7 @@ export function DishLine({ dish: { name, about, price }, before, children }: Dis
           </>
         }
       />
-      <p className="mt-0.5 max-w-[34rem] pe-14 text-pretty text-muted-foreground text-sm/6">
+      <p className="mt-0.5 max-w-[34rem] text-pretty sm:pe-14 text-muted-foreground text-sm/6">
         {about}
       </p>
       {children}
