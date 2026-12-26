@@ -89,10 +89,17 @@ const watch = (page: Page) =>
       element.getAttribute("data-slot") ??
       `${element.closest("[data-slot]")?.getAttribute("data-slot") ?? ""}>${element.localName}`;
     const elements = [...document.body.querySelectorAll("*:not(script,style)")];
+    // What isn't drawn before or after an element takes most of the time, and nobody sees it change.
+    const drawn = elements.map((element) => [
+      undefined,
+      ...["::before", "::after"].filter(
+        (part) => !["none", "normal"].includes(getComputedStyle(element, part).content),
+      ),
+    ]);
     const look = () =>
-      elements.map((element) =>
-        ["", "::before", "::after"].flatMap((part) => {
-          const style = getComputedStyle(element, part || undefined);
+      elements.map((element, i) =>
+        (drawn[i] ?? []).flatMap((part) => {
+          const style = getComputedStyle(element, part);
           return properties.map((name) => style.getPropertyValue(name));
         }),
       );
