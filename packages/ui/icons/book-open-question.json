@@ -1,0 +1,14 @@
+{
+  "id": "book-open-question",
+  "title": "Open book with question mark",
+  "category": "education",
+  "tags": [
+    "reading help",
+    "unknown reading",
+    "reading missing",
+    "which reading",
+    "story help",
+    "unknown story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-question" }]
+}

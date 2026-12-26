@@ -1,0 +1,14 @@
+{
+  "id": "book-open-check",
+  "title": "Open book with check",
+  "category": "education",
+  "tags": [
+    "reading done",
+    "approved reading",
+    "confirmed reading",
+    "reading complete",
+    "story done",
+    "approved story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-check" }]
+}

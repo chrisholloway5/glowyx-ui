@@ -1,0 +1,14 @@
+{
+  "id": "book-open-x",
+  "title": "Open book with cross",
+  "category": "education",
+  "tags": [
+    "delete reading",
+    "cancel reading",
+    "reading failed",
+    "close reading",
+    "delete story",
+    "cancel story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-cross" }]
+}

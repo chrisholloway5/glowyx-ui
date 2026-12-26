@@ -1,0 +1,14 @@
+{
+  "id": "book-open-user",
+  "title": "Open book with person",
+  "category": "education",
+  "tags": [
+    "my reading",
+    "assigned reading",
+    "reading owner",
+    "personal reading",
+    "my story",
+    "assigned story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-user" }]
+}

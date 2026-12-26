@@ -1,0 +1,14 @@
+{
+  "id": "book-open-alert",
+  "title": "Open book with alert",
+  "category": "education",
+  "tags": [
+    "reading warning",
+    "reading problem",
+    "reading error",
+    "check reading",
+    "story warning",
+    "story problem"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-alert" }]
+}

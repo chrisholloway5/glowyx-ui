@@ -1,0 +1,14 @@
+{
+  "id": "book-open-minus",
+  "title": "Open book with minus",
+  "category": "education",
+  "tags": [
+    "remove reading",
+    "take away reading",
+    "fewer reading",
+    "less reading",
+    "remove story",
+    "take away story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-minus" }]
+}
