@@ -342,7 +342,8 @@ export function valueScale(
 
   const open = [min === undefined, max === undefined] as const;
   const byPower = kind === "linear" ? null : powerTicks(low, high, kind, count, ...open);
-  const ticks = byPower?.ticks ?? roundTicks(low, high, count, ...open);
+  // One stretch alone could begin at 0, which a log scale has no place for.
+  const ticks = byPower?.ticks ?? roundTicks(low, high, log ? Math.max(2, count) : count, ...open);
   if (open[0]) low = byPower?.low ?? ticks[0] ?? low;
   if (open[1]) high = byPower?.high ?? ticks[ticks.length - 1] ?? high;
   return { domain: [low, high], ticks, ...places(values, kind, low, high) };

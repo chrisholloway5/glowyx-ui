@@ -235,6 +235,13 @@ describe("valueScale", () => {
     expect(valueScale([], { kind: "log" }).domain).toEqual([1, 10]);
   });
 
+  it("never begins a log scale at 0, also where one stretch is asked for", () => {
+    const { domain, ticks, at } = valueScale([6.01, 12], { kind: "log", ticks: 1 });
+    expect(domain).toEqual([5, 15]);
+    expect(ticks).toEqual([5, 10, 15]);
+    expect(at(12)).toBeCloseTo(79.7, 1);
+  });
+
   it("puts 0.5 and 2 equally far from 1 on a log scale", () => {
     const { at } = valueScale([0.1, 10], { kind: "log" });
     expect(at(1) - at(0.5)).toBeCloseTo(at(2) - at(1), 9);
