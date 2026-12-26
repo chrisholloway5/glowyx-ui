@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-ticket",
+  "title": "Map pin with ticket",
+  "category": "maps",
+  "tags": [
+    "location ticket",
+    "event location",
+    "location booking",
+    "admission location",
+    "place ticket",
+    "event place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-ticket", "inside": true, "move": [-6.75, -8.25] }]
+}

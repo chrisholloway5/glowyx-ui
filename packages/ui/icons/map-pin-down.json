@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-down",
+  "title": "Map pin with arrow down",
+  "category": "maps",
+  "tags": [
+    "download location",
+    "location down",
+    "save location",
+    "lower location",
+    "download place",
+    "place down"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-shield",
+  "title": "Map pin with shield",
+  "category": "maps",
+  "tags": [
+    "location protection",
+    "safe location",
+    "location security",
+    "insured location",
+    "place protection",
+    "safe place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-shield", "inside": true, "move": [-6.75, -8.25] }]
+}

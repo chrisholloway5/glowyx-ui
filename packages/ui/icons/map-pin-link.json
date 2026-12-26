@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-link",
+  "title": "Map pin with chain link",
+  "category": "maps",
+  "tags": [
+    "location link",
+    "linked location",
+    "connect location",
+    "location url",
+    "place link",
+    "linked place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-link", "inside": true, "move": [-6.75, -8.25] }]
+}

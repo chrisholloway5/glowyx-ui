@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-music",
+  "title": "Map pin with note",
+  "category": "maps",
+  "tags": [
+    "location music",
+    "location song",
+    "location sound",
+    "location audio",
+    "place music",
+    "place song"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-music", "inside": true, "move": [-6.75, -8.25] }]
+}

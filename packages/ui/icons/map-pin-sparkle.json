@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-sparkle",
+  "title": "Map pin with spark",
+  "category": "maps",
+  "tags": [
+    "location with ai",
+    "generate location",
+    "smart location",
+    "magic location",
+    "place with ai",
+    "generate place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-sparkle", "inside": true, "move": [-6.75, -8.25] }]
+}

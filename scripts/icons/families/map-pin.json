@@ -1,0 +1,91 @@
+{
+  "id": "map-pin",
+  "title": "Map pin",
+  "category": "maps",
+  "names": ["location", "place"],
+  "shapes": [{ "part": "pin" }],
+  "badges": [
+    "alert",
+    "search",
+    "clock",
+    "heart",
+    "dollar",
+    "lock",
+    "cog",
+    "question",
+    "shield",
+    "flag",
+    "minus",
+    "ban",
+    "sparkle",
+    "zap",
+    "medical",
+    "wifi",
+    "pencil",
+    "key",
+    "camera",
+    "music",
+    "leaf",
+    "flame",
+    "moon",
+    "play",
+    "trash",
+    "globe",
+    "gift",
+    "phone",
+    "car",
+    "bus",
+    "plane",
+    "bed",
+    "coffee",
+    "utensils",
+    "fuel",
+    "tree",
+    "book",
+    "school",
+    "anchor",
+    "paw",
+    "scissors",
+    "dumbbell",
+    "palette",
+    "ticket",
+    "toilet",
+    "wheelchair",
+    "bank",
+    "store",
+    "building",
+    "sun",
+    "snow",
+    "wrench",
+    "image",
+    "link",
+    "briefcase",
+    "euro",
+    "down",
+    "up",
+    "info"
+  ],
+  "inside": [12, 10.5],
+  "own": {
+    "flag": {
+      "allow": {
+        "pixels": "the mark sits in the middle of the round head, like every mark in a pin"
+      }
+    },
+    "minus": {
+      "allow": {
+        "pixels": "the mark sits in the middle of the round head, like every mark in a pin"
+      }
+    },
+    "briefcase": {
+      "shapes": [
+        { "part": "pin" },
+        {
+          "role": "dot",
+          "path": "M10 8v-.25A1.75 1.75 0 0 1 11.75 6h.5A1.75 1.75 0 0 1 14 7.75V8h1a1.5 1.5 0 0 1 1.5 1.5v1.25h-9V9.5A1.5 1.5 0 0 1 9 8zM11.25 8h1.5v-.25a.5.5 0 0 0-.5-.5h-.5a.5.5 0 0 0-.5.5z"
+        },
+        { "role": "dot", "path": "M7.5 11.75h9V13a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 13z" }
+      ]
+    }
+  }
+}

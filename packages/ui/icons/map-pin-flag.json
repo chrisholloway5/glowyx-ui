@@ -1,0 +1,15 @@
+{
+  "id": "map-pin-flag",
+  "title": "Map pin with flag",
+  "category": "maps",
+  "tags": [
+    "report location",
+    "mark location",
+    "flagged location",
+    "important location",
+    "report place",
+    "mark place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-flag", "inside": true, "move": [-6.75, -8.25] }],
+  "allow": { "pixels": "the mark sits in the middle of the round head, like every mark in a pin" }
+}

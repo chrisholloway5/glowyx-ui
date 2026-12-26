@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-anchor",
+  "title": "Map pin with anchor",
+  "category": "maps",
+  "tags": [
+    "harbor location",
+    "port location",
+    "location for boats",
+    "marina location",
+    "harbor place",
+    "port place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-anchor", "inside": true, "move": [-6.75, -8.25] }]
+}

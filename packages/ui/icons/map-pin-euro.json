@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-euro",
+  "title": "Map pin with euro sign",
+  "category": "maps",
+  "tags": [
+    "location in euro",
+    "euro location",
+    "location price",
+    "location cost",
+    "place in euro",
+    "euro place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-euro", "inside": true, "move": [-6.75, -8.25] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-pencil",
+  "title": "Map pin edit",
+  "category": "maps",
+  "tags": [
+    "edit location",
+    "change location",
+    "rename location",
+    "write location",
+    "edit place",
+    "change place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-pencil", "inside": true, "move": [-6.75, -8.25] }]
+}

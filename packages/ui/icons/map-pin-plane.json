@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-plane",
+  "title": "Map pin with plane",
+  "category": "maps",
+  "tags": [
+    "location by air",
+    "flight location",
+    "location airport",
+    "travel location",
+    "place by air",
+    "flight place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-plane", "inside": true, "move": [-6.75, -8.25] }]
+}

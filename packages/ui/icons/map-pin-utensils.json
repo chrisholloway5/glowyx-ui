@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-utensils",
+  "title": "Map pin with fork and knife",
+  "category": "maps",
+  "tags": [
+    "location for lunch",
+    "restaurant location",
+    "location for dinner",
+    "food location",
+    "place for lunch",
+    "restaurant place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-utensils", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

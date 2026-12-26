@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-paw",
+  "title": "Map pin with paw",
+  "category": "maps",
+  "tags": [
+    "pet location",
+    "animal location",
+    "location for dogs",
+    "vet location",
+    "pet place",
+    "animal place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-paw", "inside": true, "move": [-6.75, -8.25] }]
+}

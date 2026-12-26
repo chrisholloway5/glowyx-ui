@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-zap",
+  "title": "Map pin with bolt",
+  "category": "maps",
+  "tags": [
+    "fast location",
+    "instant location",
+    "location power",
+    "location automation",
+    "fast place",
+    "instant place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-bolt", "inside": true, "move": [-6.75, -8.25] }]
+}

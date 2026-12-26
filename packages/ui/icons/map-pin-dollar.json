@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-dollar",
+  "title": "Map pin with dollar sign",
+  "category": "maps",
+  "tags": [
+    "location price",
+    "location cost",
+    "paid location",
+    "location payment",
+    "place price",
+    "place cost"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-dollar", "inside": true, "move": [-6.75, -8.25] }]
+}

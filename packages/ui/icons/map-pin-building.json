@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-building",
+  "title": "Map pin with building",
+  "category": "maps",
+  "tags": [
+    "office location",
+    "company location",
+    "business location",
+    "city location",
+    "office place",
+    "company place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-building", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

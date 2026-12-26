@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-bus",
+  "title": "Map pin with bus",
+  "category": "maps",
+  "tags": [
+    "location by bus",
+    "bus location",
+    "location stop",
+    "location coach",
+    "place by bus",
+    "bus place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-bus", "inside": true, "move": [-6.75, -8.25] }]
+}

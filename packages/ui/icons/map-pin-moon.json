@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-moon",
+  "title": "Map pin with moon",
+  "category": "maps",
+  "tags": [
+    "location at night",
+    "night location",
+    "sleeping location",
+    "location do not disturb",
+    "place at night",
+    "night place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-moon", "inside": true, "move": [-6.75, -8.25] }]
+}

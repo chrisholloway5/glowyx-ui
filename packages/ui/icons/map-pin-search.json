@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-search",
+  "title": "Map pin search",
+  "category": "maps",
+  "tags": [
+    "find location",
+    "look for location",
+    "browse location",
+    "location lookup",
+    "find place",
+    "look for place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-search", "inside": true, "move": [-6.75, -8.25] }]
+}

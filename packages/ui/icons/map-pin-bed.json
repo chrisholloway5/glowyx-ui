@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-bed",
+  "title": "Map pin with bed",
+  "category": "maps",
+  "tags": [
+    "location to sleep",
+    "hotel location",
+    "overnight location",
+    "location stay",
+    "place to sleep",
+    "hotel place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-bed", "inside": true, "move": [-6.75, -8.25] }]
+}

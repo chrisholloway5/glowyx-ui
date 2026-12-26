@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-heart",
+  "title": "Map pin with heart",
+  "category": "maps",
+  "tags": [
+    "loved location",
+    "liked location",
+    "location wishlist",
+    "health location",
+    "loved place",
+    "liked place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-heart", "inside": true, "move": [-6.75, -8.25] }]
+}

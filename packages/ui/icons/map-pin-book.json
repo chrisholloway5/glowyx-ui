@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-book",
+  "title": "Map pin with book",
+  "category": "maps",
+  "tags": [
+    "location to read",
+    "library location",
+    "location guide",
+    "location manual",
+    "place to read",
+    "library place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-book", "inside": true, "move": [-6.75, -8.25] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-bank",
+  "title": "Map pin with bank",
+  "category": "maps",
+  "tags": [
+    "bank location",
+    "financial location",
+    "location branch",
+    "location loan",
+    "bank place",
+    "financial place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-bank", "inside": true, "move": [-6.75, -8.25] }]
+}

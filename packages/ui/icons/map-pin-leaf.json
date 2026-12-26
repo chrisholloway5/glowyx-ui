@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-leaf",
+  "title": "Map pin with leaf",
+  "category": "maps",
+  "tags": [
+    "green location",
+    "eco location",
+    "sustainable location",
+    "natural location",
+    "green place",
+    "eco place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-leaf", "inside": true, "move": [-6.75, -8.25] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-camera",
+  "title": "Map pin with camera",
+  "category": "maps",
+  "tags": [
+    "photo of location",
+    "location picture",
+    "scan location",
+    "location snapshot",
+    "photo of place",
+    "place picture"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-camera", "inside": true, "move": [-6.75, -8.25] }]
+}

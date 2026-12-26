@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-fuel",
+  "title": "Map pin with fuel pump",
+  "category": "maps",
+  "tags": [
+    "petrol location",
+    "gas location",
+    "fuel location",
+    "location filling station",
+    "petrol place",
+    "gas place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-fuel", "inside": true, "move": [-6.75, -8.25] }]
+}

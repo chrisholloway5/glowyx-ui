@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-tree",
+  "title": "Map pin with tree",
+  "category": "maps",
+  "tags": [
+    "park location",
+    "forest location",
+    "outdoor location",
+    "location in nature",
+    "park place",
+    "forest place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-tree", "inside": true, "move": [-6.75, -8.25] }]
+}

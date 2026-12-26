@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-car",
+  "title": "Map pin with car",
+  "category": "maps",
+  "tags": [
+    "location by car",
+    "location for drivers",
+    "car location",
+    "location ride",
+    "place by car",
+    "place for drivers"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-car", "inside": true, "move": [-6.75, -8.25] }]
+}

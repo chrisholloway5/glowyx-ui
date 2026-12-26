@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-ban",
+  "title": "Map pin with stop sign",
+  "category": "maps",
+  "tags": [
+    "blocked location",
+    "no location",
+    "forbidden location",
+    "not allowed location",
+    "blocked place",
+    "no place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-ban", "inside": true, "move": [-6.75, -8.25] }]
+}

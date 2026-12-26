@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-cog",
+  "title": "Map pin settings",
+  "category": "maps",
+  "tags": [
+    "location settings",
+    "configure location",
+    "manage location",
+    "location options",
+    "place settings",
+    "configure place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -8.25] }]
+}

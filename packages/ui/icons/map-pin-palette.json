@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-palette",
+  "title": "Map pin with palette",
+  "category": "maps",
+  "tags": [
+    "art location",
+    "location theme",
+    "location colors",
+    "design location",
+    "art place",
+    "place theme"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-palette", "inside": true, "move": [-6.75, -8.25] }]
+}

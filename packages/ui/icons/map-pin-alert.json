@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-alert",
+  "title": "Map pin with alert",
+  "category": "maps",
+  "tags": [
+    "location warning",
+    "location problem",
+    "location error",
+    "check location",
+    "place warning",
+    "place problem"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -8.25] }]
+}
