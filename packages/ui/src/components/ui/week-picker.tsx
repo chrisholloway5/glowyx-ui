@@ -311,26 +311,26 @@ const gridClasses = { with: "grid grid-cols-8", without: "grid grid-cols-7" };
 // The one button of a week lies over the whole row, so any of its days can be pressed.
 const weekButton = [
   "flex size-full cursor-(--glowyx-cursor-action,pointer) items-center justify-center border-0 bg-transparent p-0 text-muted-foreground tabular-nums [font:inherit] text-[length:min(0.75rem,6cqi)]",
-  "after:absolute after:inset-0 after:rounded-md after:content-['']",
+  "after:absolute after:inset-0 after:rounded-(--glowyx-week-picker-week-radius,--theme(--radius-md)) after:content-['']",
   "focus-visible:outline-hidden",
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-readonly:cursor-default",
 ].join(" ");
 
 // The ring goes around all that a press would choose.
 const weekClasses = [
-  "group/week relative isolate mt-1 content-stretch rounded-md",
+  "group/week relative isolate mt-1 content-stretch rounded-(--glowyx-week-picker-week-radius,--theme(--radius-md))",
   "has-focus-visible:z-10 has-focus-visible:ring-(length:--glowyx-ring-width,3px) has-focus-visible:ring-ring has-focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-focus-visible:ring-offset-background",
   "forced-colors:has-focus-visible:outline-2 forced-colors:has-focus-visible:outline-offset-2",
 ].join(" ");
 
 const barClasses = [
-  "pointer-events-none absolute inset-y-0.5 end-0 -z-10 rounded-md",
+  "pointer-events-none absolute inset-y-0.5 end-0 -z-10 rounded-(--glowyx-week-picker-week-radius,--theme(--radius-md))",
   "transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
 ].join(" ");
 
 const chosenBar = [
-  "bg-primary [print-color-adjust:exact]",
-  "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
+  "bg-(--glowyx-week-picker-fill,--theme(--color-primary)) [print-color-adjust:exact]",
+  "shadow-[0_0_14px_-2px_color-mix(in_oklab,var(--glowyx-week-picker-fill,--theme(--color-primary))_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:forced-color-adjust-none",
 ].join(" ");
 

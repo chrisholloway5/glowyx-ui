@@ -86,9 +86,24 @@ function dayOf(value: DateTileOwnProps["value"], zone: TimeZoneId | undefined) {
 }
 
 const sizes = {
-  sm: { tile: "min-w-11", wide: "min-w-17", line: "text-[0.6875rem]/4", day: "leading-6" },
-  md: { tile: "min-w-14", wide: "min-w-21", line: "text-xs/4", day: "leading-8" },
-  lg: { tile: "min-w-20", wide: "min-w-30", line: "text-sm/5", day: "leading-11" },
+  sm: {
+    tile: "min-w-(--glowyx-date-tile-width,--spacing(11))",
+    wide: "min-w-17",
+    line: "text-[0.6875rem]/4",
+    day: "leading-6",
+  },
+  md: {
+    tile: "min-w-(--glowyx-date-tile-width,--spacing(14))",
+    wide: "min-w-21",
+    line: "text-xs/4",
+    day: "leading-8",
+  },
+  lg: {
+    tile: "min-w-(--glowyx-date-tile-width,--spacing(20))",
+    wide: "min-w-30",
+    line: "text-sm/5",
+    day: "leading-11",
+  },
 };
 // The number of one day, and those of two in the same height.
 const daySizes = {
@@ -254,7 +269,7 @@ export const DateTile = forwardRef<HTMLElement, DateTileProps>(function DateTile
     "span",
     "date-tile",
     cn(
-      "relative inline-flex w-max shrink-0 flex-col self-start overflow-hidden whitespace-nowrap rounded-lg text-center",
+      "relative inline-flex w-max shrink-0 flex-col self-start overflow-hidden whitespace-nowrap rounded-(--glowyx-date-tile-radius,--theme(--radius-lg)) text-center",
       isAcross ? look.wide : look.tile,
       start
         ? [

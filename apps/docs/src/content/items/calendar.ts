@@ -152,4 +152,25 @@ export default {
     example: "calendar-fares",
     why: "The name of a day begins with its date, which holds the number that people see and say. axe asks for the price under it right behind the number too. The price is said, but behind the whole date.",
   })),
+  variables: [
+    {
+      name: "--glowyx-calendar-day-size",
+      default: "2.25rem",
+      description:
+        "How large a day is, in every calendar of a month and in the pickers that open one.",
+    },
+    {
+      name: "--glowyx-calendar-day-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a day, and of both ends of a range.",
+    },
+    {
+      name: "--glowyx-calendar-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The day that is chosen, and the tint of a range. The number stays `--primary-foreground`.",
+    },
+  ],
 } as const satisfies Item;

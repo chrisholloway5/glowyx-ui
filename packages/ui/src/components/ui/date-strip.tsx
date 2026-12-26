@@ -153,17 +153,17 @@ const RESTS = 120;
 
 const sizes = {
   sm: {
-    row: "[--glowyx-date-strip-height:3.25rem]",
+    row: "[--date-strip-height:var(--glowyx-date-strip-height,3.25rem)]",
     number: "text-[length:min(1rem,calc(50cqi/var(--glowyx-date-strip-days)))]",
     rem: 2.5,
   },
   md: {
-    row: "[--glowyx-date-strip-height:3.75rem]",
+    row: "[--date-strip-height:var(--glowyx-date-strip-height,3.75rem)]",
     number: "text-[length:min(1.125rem,calc(50cqi/var(--glowyx-date-strip-days)))]",
     rem: 3,
   },
   lg: {
-    row: "[--glowyx-date-strip-height:4.5rem]",
+    row: "[--date-strip-height:var(--glowyx-date-strip-height,4.5rem)]",
     number: "text-[length:min(1.375rem,calc(50cqi/var(--glowyx-date-strip-days)))]",
     rem: 3.5,
   },
@@ -172,7 +172,7 @@ const sizes = {
 const small = "text-[length:min(0.75rem,calc(30cqi/var(--glowyx-date-strip-days)))]";
 
 const tileClasses = [
-  "relative mx-auto flex h-(--glowyx-date-strip-height) w-full max-w-16 flex-col items-center justify-center rounded-lg",
+  "relative mx-auto flex h-(--date-strip-height) w-full max-w-16 flex-col items-center justify-center rounded-(--glowyx-date-strip-radius,--theme(--radius-lg))",
   "select-none text-foreground leading-tight tabular-nums",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
 ].join(" ");
@@ -185,8 +185,8 @@ const dayClasses = [
 ].join(" ");
 
 const chosenDay = [
-  "bg-primary text-primary-foreground [print-color-adjust:exact]",
-  "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
+  "bg-(--glowyx-date-strip-fill,--theme(--color-primary)) text-primary-foreground [print-color-adjust:exact]",
+  "shadow-[0_0_14px_-2px_color-mix(in_oklab,var(--glowyx-date-strip-fill,--theme(--color-primary))_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
 ].join(" ");
 const quietDay = "hover:bg-muted hover:forced-colors:outline";
@@ -582,8 +582,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
         // Days that stand far apart don't read as a row any more.
         days === "auto" ? "max-w-full" : "max-w-[calc(var(--glowyx-date-strip-days)*4.5rem)]",
         sizes[size].row,
-        renderDay &&
-          "[&_[data-slot=date-strip-tile]]:h-[calc(var(--glowyx-date-strip-height)+1rem)]",
+        renderDay && "[&_[data-slot=date-strip-tile]]:h-[calc(var(--date-strip-height)+1rem)]",
         "data-invalid:rounded-md data-invalid:outline data-invalid:outline-destructive data-invalid:outline-offset-4 forced-colors:data-invalid:outline-2 forced-colors:data-invalid:outline-dashed",
         className,
       )}
@@ -694,8 +693,8 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
               className={cn(
                 "flex after:w-2.5 after:flex-none after:content-['']",
                 renderDay
-                  ? "min-h-[calc(var(--glowyx-date-strip-height)+1rem)]"
-                  : "min-h-(--glowyx-date-strip-height)",
+                  ? "min-h-[calc(var(--date-strip-height)+1rem)]"
+                  : "min-h-(--date-strip-height)",
               )}
             >
               {drawn.map((date, index) => {

@@ -642,7 +642,7 @@ const InlinePanel = forwardRef<HTMLDivElement, InlinePanelProps>(function Inline
       aria-describedby={[told, describedBy].filter(Boolean).join(" ") || undefined}
       data-slot="date-time-picker-inline"
       className={cn(
-        "relative flex max-w-full flex-col rounded-lg border border-border bg-card p-2 text-card-foreground",
+        "relative flex max-w-full flex-col rounded-(--glowyx-date-time-picker-radius,--theme(--radius-lg)) border border-border bg-card p-2 text-card-foreground",
         "data-invalid:border-destructive forced-colors:data-invalid:border-dashed",
         box,
         className,

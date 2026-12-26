@@ -265,4 +265,18 @@ export default {
     limit: 5300,
     why: "Two pieces and two kinds of week in one: a month whose rows are the choices, with its own keys and limits, and a form control behind a button.",
   },
+  variables: [
+    {
+      name: "--glowyx-week-picker-week-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a week.",
+    },
+    {
+      name: "--glowyx-week-picker-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The week that is chosen. What stands on it stays `--primary-foreground`.",
+    },
+  ],
 } as const satisfies Item;

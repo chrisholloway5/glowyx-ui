@@ -195,4 +195,16 @@ export default {
     limit: 4300,
     why: "The rules of the search, which finds a zone by its city, country, short name and offset, and the groups that are also exported for lists of your own.",
   },
+  variables: [
+    {
+      name: "--glowyx-time-zone-select-popup-width",
+      default: "22.5rem",
+      description: "The least width of the popup.",
+    },
+    {
+      name: "--glowyx-time-zone-select-list-height",
+      default: "21rem",
+      description: "The most height of the popup before its zones scroll.",
+    },
+  ],
 } as const satisfies Item;

@@ -171,4 +171,17 @@ export default {
     limit: 4000,
     why: "The timer, its plan, and four ways to tell of a change, each held back until it may be heard.",
   },
+  variables: [
+    {
+      name: "--glowyx-interval-timer-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-interval-timer-pad",
+      default: "1.25rem",
+      description: "The space inside it.",
+    },
+  ],
 } as const satisfies Item;

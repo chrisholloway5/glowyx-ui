@@ -174,4 +174,11 @@ export default {
     "The sentence says everything that the colour of the dot does. When it opens or closes while the page is open, a screen reader hears the new sentence. The hours are a table named “Opening hours”, in which each day is the header of its row, and the current one is marked with `aria-current`. Between two times “to” is read in place of the dash.",
   motion:
     "The dot's colour fades over 150 ms when it opens or closes. With reduced motion it changes at once.",
+  variables: [
+    {
+      name: "--glowyx-opening-hours-width",
+      default: "--theme(--container-xs)",
+      description: "The most width.",
+    },
+  ],
 } as const satisfies Item;

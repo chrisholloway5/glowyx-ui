@@ -768,7 +768,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
             className={cn(
               "grid h-8 min-w-8 place-items-center rounded-full px-1 font-medium text-lg tabular-nums leading-none",
               isToday &&
-                "bg-primary text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+                "bg-(--glowyx-event-calendar-today-fill,--theme(--color-primary)) text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
             )}
           >
             {new Intl.NumberFormat(locale).format(Number(day.slice(8)))}
@@ -814,7 +814,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
         ref={ref}
         data-slot="event-calendar-week"
         className={cn(
-          "flex max-h-[min(40rem,85dvh)] min-w-0 flex-col",
+          "flex max-h-(--glowyx-event-calendar-week-height,min(40rem,85dvh)) min-w-0 flex-col",
           // What is in the hand or has the focus lies over its neighbours.
           "[&_[data-slot=time-grid-item]:has([data-raised],:focus-visible,[data-dragging])]:z-[3]",
           // An event stands inside its slot, which would show the pointer as if it were on both.

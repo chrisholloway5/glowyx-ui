@@ -205,4 +205,11 @@ export function Diary() {
     limit: 6700,
     why: "It joins the frame, the grid and the dragging, cuts events at midnight and at the hours, and has the second zone and the strips for what is outside the hours.",
   },
+  variables: [
+    {
+      name: "--glowyx-event-calendar-week-height",
+      default: "min(40rem, 85dvh)",
+      description: "The most height before the hours scroll.",
+    },
+  ],
 } as const satisfies Item;

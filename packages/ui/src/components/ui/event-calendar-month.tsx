@@ -210,7 +210,7 @@ const dots: Record<EventCalendarTone, string> = {
 const ring =
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 const todayClasses =
-  "bg-primary text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]";
+  "bg-(--glowyx-event-calendar-today-fill,--theme(--color-primary)) text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]";
 
 type Bar = Pick<WeekEventBar, "column" | "span"> &
   Partial<Pick<WeekEventBar, "startsBefore" | "endsAfter">> & {

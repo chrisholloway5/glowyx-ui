@@ -423,4 +423,24 @@ function Day() {
     limit: 6600,
     why: "The day, the view, the range, the calendars and the words are kept here once, with nine small parts that read them, so that a view has only to draw.",
   },
+  variables: [
+    {
+      name: "--glowyx-event-calendar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the frame.",
+    },
+    {
+      name: "--glowyx-event-calendar-event-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of an event.",
+    },
+    {
+      name: "--glowyx-event-calendar-today-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The mark of today's date. Its number stays `--primary-foreground`.",
+    },
+  ],
 } as const satisfies Item;

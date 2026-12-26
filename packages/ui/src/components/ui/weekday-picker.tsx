@@ -109,9 +109,9 @@ const dayClasses = [
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[&:not(:disabled,[data-disabled],[data-readonly],[data-pressed],[data-checked])]:hover:bg-muted",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "[&:is([data-pressed],[data-checked])]:border-primary [&:is([data-pressed],[data-checked])]:bg-primary [&:is([data-pressed],[data-checked])]:text-primary-foreground [&:is([data-pressed],[data-checked])]:[print-color-adjust:exact]",
+  "[&:is([data-pressed],[data-checked])]:border-(color:--glowyx-weekday-picker-fill,--theme(--color-primary)) [&:is([data-pressed],[data-checked])]:bg-(--glowyx-weekday-picker-fill,--theme(--color-primary)) [&:is([data-pressed],[data-checked])]:text-primary-foreground [&:is([data-pressed],[data-checked])]:[print-color-adjust:exact]",
   // A soft light around it, which only a dark page shows.
-  "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(45%_*_var(--glow-dark,0)),transparent)]",
+  "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,var(--glowyx-weekday-picker-fill,--theme(--color-primary))_calc(45%_*_var(--glow-dark,0)),transparent)]",
   "data-readonly:cursor-default [&[data-readonly]:not([data-pressed],[data-checked])]:bg-muted [&[data-readonly]:not([data-pressed],[data-checked])]:text-muted-foreground",
   "group-data-invalid/days:border-destructive group-data-invalid/days:focus-visible:ring-destructive forced-colors:group-data-invalid/days:border-2 forced-colors:group-data-invalid/days:border-dashed",
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
@@ -122,9 +122,21 @@ const dayClasses = [
 ].join(" ");
 
 const sizes: Record<FieldSize, { round: string; long: string }> = {
-  sm: { round: "h-8 max-w-8 text-xs", long: "min-h-8 px-3 text-[0.8125rem]" },
-  md: { round: "h-10 max-w-10 text-[0.8125rem]", long: "min-h-10 px-4 text-sm" },
-  lg: { round: "h-11 max-w-11 text-sm", long: "min-h-11 px-5 text-base" },
+  sm: {
+    round:
+      "h-(--glowyx-weekday-picker-height,--spacing(8)) max-w-(--glowyx-weekday-picker-height,--spacing(8)) text-xs",
+    long: "min-h-(--glowyx-weekday-picker-height,--spacing(8)) px-3 text-[0.8125rem]",
+  },
+  md: {
+    round:
+      "h-(--glowyx-weekday-picker-height,--spacing(10)) max-w-(--glowyx-weekday-picker-height,--spacing(10)) text-[0.8125rem]",
+    long: "min-h-(--glowyx-weekday-picker-height,--spacing(10)) px-4 text-sm",
+  },
+  lg: {
+    round:
+      "h-(--glowyx-weekday-picker-height,--spacing(11)) max-w-(--glowyx-weekday-picker-height,--spacing(11)) text-sm",
+    long: "min-h-(--glowyx-weekday-picker-height,--spacing(11)) px-5 text-base",
+  },
 };
 // Seven share a narrow row. None gets smaller than its word, so where those are long a second row begins.
 const round = "min-w-min grow basis-6 px-0.5";

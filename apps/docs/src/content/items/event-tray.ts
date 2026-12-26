@@ -175,4 +175,17 @@ export default {
   },
   motion:
     "An item follows the pointer. Nothing else moves but the arrow of the fold, and that not with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-event-tray-width",
+      default: "15rem",
+      description: "How wide the tray is where it stands beside the calendar.",
+    },
+    {
+      name: "--glowyx-event-tray-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of an event that waits.",
+    },
+  ],
 } as const satisfies Item;

@@ -218,4 +218,24 @@ export default {
     limit: 5500,
     why: "Four ways to draw a number that share one clock: a line of text, tiles, tiles that turn and rings.",
   },
+  variables: [
+    {
+      name: "--glowyx-countdown-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a tile.",
+    },
+    {
+      name: "--glowyx-countdown-width",
+      default: "4.5rem",
+      description:
+        "How wide a tile or a ring is. The number in it gets smaller where it would not fit.",
+    },
+    {
+      name: "--glowyx-countdown-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "What is left of a ring.",
+    },
+  ],
 } as const satisfies Item;

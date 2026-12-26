@@ -218,4 +218,24 @@ export default {
     limit: 5800,
     why: "Marks, bands, a day or a range to choose and the legend, all in one light drawing of twelve months.",
   },
+  variables: [
+    {
+      name: "--glowyx-year-calendar-day-height",
+      default: "1.75rem",
+      description: "How high a day is on a screen.",
+    },
+    {
+      name: "--glowyx-year-calendar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a day, and of both ends of a time that is marked.",
+    },
+    {
+      name: "--glowyx-year-calendar-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The day that is chosen, and the tint of a range. The number stays `--primary-foreground`.",
+    },
+  ],
 } as const satisfies Item;

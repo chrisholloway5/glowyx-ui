@@ -161,7 +161,7 @@ export const OpeningHours = forwardRef<HTMLDivElement, OpeningHoursProps>(functi
       {usePart(
         "div",
         "opening-hours",
-        "relative flex w-full max-w-xs flex-col items-start gap-3",
+        "relative flex w-full max-w-(--glowyx-opening-hours-width,--theme(--container-xs)) flex-col items-start gap-3",
         {
           ...props,
           children: props.children ?? (

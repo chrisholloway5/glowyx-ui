@@ -500,7 +500,7 @@ export const AppointmentPicker = forwardRef<HTMLDivElement, AppointmentPickerPro
           // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
           "@container/appointment-picker relative w-full min-w-0 text-foreground [contain-intrinsic-inline-size:min(20rem,75vw)]",
           children === undefined && [
-            "rounded-lg border border-border bg-card text-card-foreground shadow-xs has-[>[data-invalid]]:border-destructive forced-colors:has-[>[data-invalid]]:border-2 forced-colors:has-[>[data-invalid]]:border-dashed",
+            "rounded-(--glowyx-appointment-picker-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground shadow-xs has-[>[data-invalid]]:border-destructive forced-colors:has-[>[data-invalid]]:border-2 forced-colors:has-[>[data-invalid]]:border-dashed",
             layout === "columns" ? "max-w-xl" : "max-w-md",
           ],
           className,
@@ -566,7 +566,7 @@ function AppointmentPickerCard() {
         <div
           data-slot="appointment-picker-days"
           className={cn(
-            "flex min-w-0 flex-1 justify-center p-4",
+            "flex min-w-0 flex-1 justify-center p-(--glowyx-appointment-picker-pad,--spacing(4))",
             // The row of days has room of its own for its rings.
             layout === "strip" && "px-1.5 pt-2 pb-1",
           )}
@@ -585,7 +585,7 @@ function AppointmentPickerCard() {
             ref={scroller}
             data-slot="appointment-picker-scroller"
             className={cn(
-              "p-4",
+              "p-(--glowyx-appointment-picker-pad,--spacing(4))",
               // Never higher than the month beside it, however many times there are.
               isBeside &&
                 "@lg/appointment-picker:absolute @lg/appointment-picker:inset-0 @lg/appointment-picker:overflow-y-auto @lg/appointment-picker:overscroll-contain @lg/appointment-picker:pt-5.5",
@@ -597,7 +597,7 @@ function AppointmentPickerCard() {
       </div>
       <div
         data-slot="appointment-picker-footer"
-        className="flex flex-wrap items-center gap-x-4 gap-y-2 border-border border-t px-4 py-3"
+        className="flex flex-wrap items-center gap-x-4 gap-y-2 border-border border-t px-(--glowyx-appointment-picker-pad,--spacing(4)) py-3"
       >
         <AppointmentPickerZone />
         <AppointmentPickerSummary />
@@ -614,11 +614,11 @@ export type AppointmentPickerCalendarProps = AppointmentPickerCalendarOwnProps &
 /** A day with free times is softly filled. One without is faint, and not struck through as if it had had some. */
 const dayClasses = {
   month: {
-    free: "[&_[data-slot=calendar-day-cell]:not([data-selected],[data-unavailable])>[data-slot=calendar-day]]:bg-primary/10 [&_[data-slot=calendar-day-cell]:not([data-selected],[data-unavailable])>[data-slot=calendar-day]:hover]:bg-primary/20",
+    free: "[&_[data-slot=calendar-day-cell]:not([data-selected],[data-unavailable])>[data-slot=calendar-day]]:bg-(--glowyx-appointment-picker-free-fill,--theme(--color-primary))/10 [&_[data-slot=calendar-day-cell]:not([data-selected],[data-unavailable])>[data-slot=calendar-day]:hover]:bg-(--glowyx-appointment-picker-free-fill,--theme(--color-primary))/20",
     none: "[&_[data-slot=calendar-day-number]]:no-underline",
   },
   week: {
-    free: "[&_[data-slot=date-strip-cell]:not([data-selected],[data-unavailable])>[data-slot=date-strip-tile]]:bg-primary/10 [&_[data-slot=date-strip-cell]:not([data-selected],[data-unavailable])>[data-slot=date-strip-tile]:hover]:bg-primary/20",
+    free: "[&_[data-slot=date-strip-cell]:not([data-selected],[data-unavailable])>[data-slot=date-strip-tile]]:bg-(--glowyx-appointment-picker-free-fill,--theme(--color-primary))/10 [&_[data-slot=date-strip-cell]:not([data-selected],[data-unavailable])>[data-slot=date-strip-tile]:hover]:bg-(--glowyx-appointment-picker-free-fill,--theme(--color-primary))/20",
     // The row has the next days beside those in view. A filled one would show as a line at the edge.
     none: "[&_[data-slot=date-strip-number]]:no-underline [&_[data-slot=date-strip-scroller]]:[mask-image:linear-gradient(to_right,transparent_0.5rem,#000_0.5625rem,#000_calc(100%-0.5625rem),transparent_calc(100%-0.5rem))]",
   },

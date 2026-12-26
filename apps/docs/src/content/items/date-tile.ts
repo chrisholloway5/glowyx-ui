@@ -129,4 +129,17 @@ export default {
     "Read as one whole date in the reader's language, “Thursday 24 December 2026”, from hidden text with a `time` element. The month and the number on screen are hidden from screen readers. If the date is written beside the tile anyway, set `decorative` and nobody hears it twice.",
   motion:
     "A tile that is a link gets a deeper shadow under a pointer, at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-date-tile-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-date-tile-width",
+      default: "3.5rem",
+      description: "The least width of a tile for one day.",
+    },
+  ],
 } as const satisfies Item;

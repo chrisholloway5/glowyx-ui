@@ -239,4 +239,28 @@ export default {
     limit: 5500,
     why: "Times in any zone with the hour that comes twice, groups, three layouts, one or several to choose, news of taken times, and the loading, empty and failed day, each with its look in forced colours.",
   },
+  variables: [
+    {
+      name: "--glowyx-time-slots-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a time.",
+    },
+    {
+      name: "--glowyx-time-slots-height",
+      default: "2.5rem",
+      description: "The least height of a time.",
+    },
+    {
+      name: "--glowyx-time-slots-gap",
+      default: "0.5rem",
+      description: "The space between two times.",
+    },
+    {
+      name: "--glowyx-time-slots-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The time that is chosen. What stands on it stays `--primary-foreground`.",
+    },
+  ],
 } as const satisfies Item;

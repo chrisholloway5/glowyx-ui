@@ -116,4 +116,12 @@ export default {
   },
   accessibility:
     "A real heading, so people can jump from day to day. Its name always has the whole date: “Today, Thursday 24 December 2026”. The lines are decoration. What stands at the end is read after the heading and isn't part of its name.",
+  variables: [
+    {
+      name: "--glowyx-day-heading-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) * 4), 0.875rem)",
+      description: "The corner of a heading that is a pill.",
+    },
+  ],
 } as const satisfies Item;
