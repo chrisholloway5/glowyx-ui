@@ -27,6 +27,7 @@ test("opens the article wherever the card is pressed, and a topic where that is"
 
 test("ends the cards of a row on one line, and shows the focus round the card", async ({
   page,
+  browserName,
 }) => {
   await open(page, "Grid");
   const [long, short] = [
@@ -34,9 +35,12 @@ test("ends the cards of a row on one line, and shows the focus round the card", 
     await box(page, "short", "article-meta"),
   ];
   expect(short.bottom).toBeCloseTo(long.bottom, 0);
-  await page.keyboard.press("Tab");
   const card = page.getByTestId("long");
-  await expect(card.getByRole("link", { name: /^Drying/ })).toBeFocused();
+  const title = card.getByRole("link", { name: /^Drying/ });
+  // Safari's Tab leaves links out unless people set it otherwise, and no key reaches one in Playwright's WebKit.
+  if (browserName === "webkit") await title.focus();
+  else await page.keyboard.press("Tab");
+  await expect(title).toBeFocused();
   expect(await card.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe("none");
 });
 

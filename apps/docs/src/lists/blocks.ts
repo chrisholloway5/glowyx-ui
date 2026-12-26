@@ -8,4 +8,34 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "cta-centered": () =>
+    import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
+      default: file.CtaCentered,
+    })),
+  "features-rows": () =>
+    import("../blocks/features-rows/features-rows.tsx").then((file) => ({
+      default: file.FeaturesRows,
+    })),
+  "features-tabs": () =>
+    import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
+      default: file.FeaturesTabs,
+    })),
+  "hero-screen-below": () =>
+    import("../blocks/hero-screen-below/hero-screen-below.tsx").then((file) => ({
+      default: file.HeroScreenBelow,
+    })),
+  "logos-row": () =>
+    import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
+  "pricing-cards": () =>
+    import("../blocks/pricing-cards/pricing-cards.tsx").then((file) => ({
+      default: file.PricingCards,
+    })),
+  "pricing-table": () =>
+    import("../blocks/pricing-table/pricing-table.tsx").then((file) => ({
+      default: file.PricingTable,
+    })),
+  "site-footer-columns": () =>
+    import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
+      default: file.SiteFooterColumns,
+    })),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType }>>>;

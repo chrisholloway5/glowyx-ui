@@ -109,7 +109,19 @@ export function LongWord() {
           <SectionEyebrow>{word}</SectionEyebrow>
           <SectionTitle size="lg">{word}</SectionTitle>
           <SectionDescription>{word}</SectionDescription>
+          <SectionActions>
+            <Button id="long" size="lg">
+              {word}
+            </Button>
+            <Button id="short" size="lg" variant="outline">
+              Start
+            </Button>
+            <Link href="#more" standalone id="link">
+              {word}
+            </Link>
+          </SectionActions>
         </SectionHeader>
+        <p id="own">{word}</p>
       </Section>
     </div>
   );
@@ -123,6 +135,32 @@ export function OnPrimary() {
         <Link href="#a">A link</Link>
         <Button>Start</Button>
         <Input aria-label="Name" />
+      </Section>
+    </div>
+  );
+}
+
+/** A patch in the colour that each one gives as its ground. It can't be seen. */
+export function Grounds() {
+  const patch = (
+    <div data-testid="patch" style={{ height: 40, background: "var(--glowyx-section-ground)" }} />
+  );
+  return (
+    <div style={{ width: "100%" }}>
+      {(["default", "muted", "outlined", "inverse", "primary"] as const).map((tone) => (
+        <Section key={tone} tone={tone} spacing="sm">
+          {patch}
+        </Section>
+      ))}
+      <Section>
+        {(["muted", "outlined", "inverse", "primary"] as const).map((tone) => (
+          <SectionPanel key={tone} tone={tone}>
+            {patch}
+          </SectionPanel>
+        ))}
+        <SectionPanel tone="primary">
+          <SectionPanel tone="outlined">{patch}</SectionPanel>
+        </SectionPanel>
       </Section>
     </div>
   );

@@ -4356,6 +4356,18 @@
       ]
     },
     {
+      "name": "media-text",
+      "type": "registry:ui",
+      "title": "Media Text",
+      "description": "Large letters that show a picture, a video or moving light.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/media-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rotating-text",
       "type": "registry:ui",
       "title": "Rotating Text",
@@ -4411,6 +4423,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/text-highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-ring",
+      "type": "registry:ui",
+      "title": "Text Ring",
+      "description": "A round seal of slowly turning text, with an icon or a button in its middle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/text-ring.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5520,6 +5544,18 @@
       ]
     },
     {
+      "name": "address-form",
+      "type": "registry:ui",
+      "title": "Address Form",
+      "description": "Address fields that follow the chosen country: their order, names and what is needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/address-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-store-button",
       "type": "registry:ui",
       "title": "App Store Button",
@@ -5700,6 +5736,18 @@
       ]
     },
     {
+      "name": "payment-method-picker",
+      "type": "registry:ui",
+      "title": "Payment Method Picker",
+      "description": "Chooses how to pay: a saved card, a new one, a bank, a wallet or later.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-method-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pickup-picker",
       "type": "registry:ui",
       "title": "Pickup Picker",
@@ -5808,6 +5856,18 @@
       ]
     },
     {
+      "name": "shipping-options",
+      "type": "registry:ui",
+      "title": "Shipping Options",
+      "description": "Chooses how and when an order arrives, by the day it comes and what it costs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/shipping-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sticky-buy-bar",
       "type": "registry:ui",
       "title": "Sticky Buy Bar",
@@ -5900,6 +5960,134 @@
         {
           "path": "packages/ui/src/components/ui/wishlist-button.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cta-centered",
+      "type": "registry:block",
+      "title": "Centred Call to Action",
+      "description": "One sentence and one button in a panel in the middle: the usual end of a page.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cta-centered/cta-centered.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cta-centered/cta-centered-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-rows",
+      "type": "registry:block",
+      "title": "Features in Rows",
+      "description": "Three or four features in turn, picture and text changing sides from row to row.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-rows/features-rows.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-rows/features-rows-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-tabs",
+      "type": "registry:block",
+      "title": "Features in Tabs",
+      "description": "Switch between a few features; each shows its own picture and points.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-tabs/features-tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-tabs/features-tabs-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-screen-below",
+      "type": "registry:block",
+      "title": "Hero with a Screen Below",
+      "description": "Centred words with a wide product screen beneath, the top of it above the fold.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/hero-screen-below/hero-screen-below.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/hero-screen-below/hero-screen-below-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logos-row",
+      "type": "registry:block",
+      "title": "Logos in a Row",
+      "description": "A quiet row of customer or partner marks under a short sentence.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/logos-row/logos-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/logos-row/logos-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-cards",
+      "type": "registry:block",
+      "title": "Pricing Cards",
+      "description": "Two to four plans side by side with a switch between monthly and yearly.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/pricing-cards/pricing-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/pricing-cards/pricing-cards-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing Table",
+      "description": "Every feature of every plan in one table whose heads stay in view.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/pricing-table/pricing-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/pricing-table/pricing-table-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-columns",
+      "type": "registry:block",
+      "title": "Site Footer with Columns",
+      "description": "Your pages in four named columns, with logo, a line of text and the legal row.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-columns/site-footer-columns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-columns/site-footer-columns-data.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -10029,6 +10217,18 @@
       ]
     },
     {
+      "name": "address-form-fields",
+      "type": "registry:lib",
+      "title": "Address Form Fields",
+      "description": "Which fields a form for a country's addresses has, and what a change of it keeps.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/address-form-fields.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "address-formats",
       "type": "registry:lib",
       "title": "Address Formats",
@@ -14116,6 +14316,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-attach.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-background",
+      "type": "registry:hook",
+      "title": "useBackground",
+      "description": "The root's props, the pace and the colours of a background that moves, and whether it moves now.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-background.ts",
           "type": "registry:hook"
         }
       ]

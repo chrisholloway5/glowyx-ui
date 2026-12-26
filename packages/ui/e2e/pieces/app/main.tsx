@@ -1,7 +1,7 @@
 /**
  * Shows one page of a piece, named in the address: ?id=button&show=button-sizes. Also there:
- * styles=prebuilt for styles.css instead of Tailwind, mode="dark", "wireframe" or both, dir=rtl, and
- * twice for two of it at once that are taken away and put back. `data-ready` on the html element
+ * styles=prebuilt for styles.css instead of Tailwind, mode="dark", "wireframe" or both, dir=rtl, props
+ * in JSON, and twice for two of it at once that are taken away and put back. `data-ready` on the html element
  * says when it can be looked at, and holds the reason when it can't.
  */
 import { DirectionProvider, Toaster } from "glowyx-ui";
@@ -23,6 +23,7 @@ const address = new URLSearchParams(location.search);
 const id = address.get("id") ?? "";
 const show = address.get("show") ?? "";
 const dir = address.get("dir") === "rtl" ? "rtl" : "ltr";
+const props: object = JSON.parse(address.get("props") ?? "{}");
 html.dir = dir;
 html.className = address.get("mode") ?? "";
 
@@ -47,7 +48,7 @@ async function start() {
             <Drawn key={copies} done={done}>
               {Array.from({ length: copies }, (_, copy) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: the copies are all the same.
-                <div key={copy}>{frame(show, <Piece />)}</div>
+                <div key={copy}>{frame(show, <Piece {...props} />)}</div>
               ))}
               <Toaster />
             </Drawn>

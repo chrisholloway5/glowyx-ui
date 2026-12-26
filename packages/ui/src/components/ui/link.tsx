@@ -164,7 +164,7 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
             "cursor-default no-underline forced-colors:text-[GrayText]",
             variant !== "plain" && "text-muted-foreground",
           ],
-      standalone && "inline-block min-h-6 min-w-6 py-1",
+      standalone && "inline-block min-h-6 min-w-6 max-w-full py-1",
     ),
     {
       ...props,

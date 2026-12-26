@@ -80,23 +80,24 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 507
+## 0.3.0: from 416 components to 512
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 507 | 91 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 25,166 | 4,982 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 512 | 96 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 25,244 | 5,060 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/), [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) |
+| [Templates](https://glowyx-ui.com/docs/blocks/) | 9 | 8 | Sections and whole pages to copy |
 | [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 0 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
 | [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 0 | Each a class that goes over any theme: [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 150 | 0 | 130 typefaces, and 20 pairings of them |
 | [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 640 | 4 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 642 | 6 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The groups with something new:
+The 512 by group:
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -109,11 +110,12 @@ The groups with something new:
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 22 | 3 | [Help Panel](https://glowyx-ui.com/docs/components/help-panel/), [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/), [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 39 | 10 | [Task Tray](https://glowyx-ui.com/docs/components/task-tray/), [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/), [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/), [Status Button](https://glowyx-ui.com/docs/components/status-button/), [Locked Content](https://glowyx-ui.com/docs/components/locked-content/), [Bars Loader](https://glowyx-ui.com/docs/components/bars-loader/) |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | [Share Bar](https://glowyx-ui.com/docs/components/share-bar/), [Slope Chart](https://glowyx-ui.com/docs/components/slope-chart/), [Chart Export](https://glowyx-ui.com/docs/components/chart-export/), [Drill-Down Bar Chart](https://glowyx-ui.com/docs/components/drill-bar-chart/), [Radar Chart](https://glowyx-ui.com/docs/components/radar-chart/), [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/) |
+| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 11 | 2 | [Text Ring](https://glowyx-ui.com/docs/components/text-ring/), [Media Text](https://glowyx-ui.com/docs/components/media-text/) |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 7 | 1 | [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/) |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 26 | 3 | [Preview List](https://glowyx-ui.com/docs/components/preview-list/), [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/), [Floating Reactions](https://glowyx-ui.com/docs/components/floating-reactions/) |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 28 | 8 | [Level Icons](https://glowyx-ui.com/docs/components/level-icons/), [Animated Alerts](https://glowyx-ui.com/docs/components/animated-alerts/), [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/), [Animated Actions](https://glowyx-ui.com/docs/components/animated-actions/), [Animated Transfers](https://glowyx-ui.com/docs/components/animated-transfers/), [Animated Navigation](https://glowyx-ui.com/docs/components/animated-navigation/) |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 26 | 4 | [Agent Question](https://glowyx-ui.com/docs/components/agent-question/), [Agent Screen](https://glowyx-ui.com/docs/components/agent-screen/), [Agent Run List](https://glowyx-ui.com/docs/components/agent-run-list/), [Prompt Suggestions](https://glowyx-ui.com/docs/components/prompt-suggestions/) |
-| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 36 | 4 | [Voucher](https://glowyx-ui.com/docs/components/voucher/), [Address Check](https://glowyx-ui.com/docs/components/address-check/), [Transfer Details](https://glowyx-ui.com/docs/components/transfer-details/), [Bundle Picker](https://glowyx-ui.com/docs/components/bundle-picker/) |
+| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 39 | 7 | [Voucher](https://glowyx-ui.com/docs/components/voucher/), [Address Form](https://glowyx-ui.com/docs/components/address-form/), [Address Check](https://glowyx-ui.com/docs/components/address-check/), [Shipping Options](https://glowyx-ui.com/docs/components/shipping-options/), [Transfer Details](https://glowyx-ui.com/docs/components/transfer-details/), [Payment Method Picker](https://glowyx-ui.com/docs/components/payment-method-picker/) |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 16 | 5 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/), [Text](https://glowyx-ui.com/docs/components/text/), [Heading](https://glowyx-ui.com/docs/components/heading/), [Icon Text](https://glowyx-ui.com/docs/components/icon-text/), [Inline Code](https://glowyx-ui.com/docs/components/inline-code/) |
 
 The [Component Catalogue](Component-Catalogue) names them all.

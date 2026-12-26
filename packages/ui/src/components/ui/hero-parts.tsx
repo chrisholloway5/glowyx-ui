@@ -78,7 +78,8 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
     "section",
     "hero",
     // Clip, not hidden: a hidden overflow would hold what is sticky inside.
-    `group/hero @container relative isolate flex w-full scroll-mt-[var(--glowyx-inset-top,0px)] flex-col overflow-clip ${
+    // And all text in it takes this over: a word that is longer than its line breaks.
+    `group/hero wrap-break-word @container relative isolate flex w-full scroll-mt-[var(--glowyx-inset-top,0px)] flex-col overflow-clip ${
       height === "screen" ? "min-h-[calc(100svh-var(--glowyx-inset-top,0px))]" : ""
     } ${tones[tone]}`,
     {
@@ -209,7 +210,12 @@ export const HeroActions = forwardRef<HTMLElement, HeroActionsProps>(
     return usePart(
       "div",
       "hero-actions",
-      "@container flex w-full min-w-0 flex-wrap items-center gap-3 not-first:mt-8 @max-[25rem]:*:w-full group-data-[align=center]/hero:justify-center",
+      [
+        "@container flex w-full min-w-0 flex-wrap items-center gap-3 not-first:mt-8 @max-[25rem]:*:w-full group-data-[align=center]/hero:justify-center",
+        // A long label, or large text, takes two lines there: a button that can't break would lose the end of it.
+        "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:h-auto @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:min-h-(--glowyx-control-lg,--spacing(11)) @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:max-w-full",
+        "@max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-[25rem]:[&>.glowyx:not([data-slot=icon-button])]:py-2",
+      ].join(" "),
       props,
       ref,
     );

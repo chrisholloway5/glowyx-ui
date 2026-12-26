@@ -145,6 +145,12 @@ export default {
       text: "The content stands in a Container, in line with a Navbar and a SiteFooter of the same `width`. A `ContainerBleed` in it goes over the margins.",
     },
     {
+      id: "what-sticks",
+      title: "What sticks to the top",
+      text: "The head of a long table stays in view while its lines go by under it, so it needs the colour of the ground it stands on. In every tone, and in a SectionPanel, that is the variable `--glowyx-section-ground`.",
+      code: '<thead className="sticky top-(--glowyx-inset-top,0px) bg-(--glowyx-section-ground)">…</thead>',
+    },
+    {
       id: "on-the-brand-colour",
       title: "On the brand's colour",
       text: "In `tone=\"primary\"` the two colours of the brand change places for everything inside: a Button is light with coloured words, and links, fields and focus rings take the light colour. Errors do too, since red on the brand's colour can't be read, so say in words what is wrong. What opens over the page, such as a menu, keeps the page's colours.",

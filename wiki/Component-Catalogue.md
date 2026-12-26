@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->507 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->512 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -19,12 +19,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Overlays](#overlays) (22) ·
 [Feedback](#feedback) (39) ·
 [Charts](#charts) (68) ·
-[Text effects](#text-effects) (9) ·
+[Text effects](#text-effects) (11) ·
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (28) ·
 [Chat and AI](#chat-and-ai) (26) ·
-[Commerce](#commerce) (36) ·
+[Commerce](#commerce) (39) ·
+[Website templates](#website-templates) (8) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
@@ -446,11 +447,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Blur Text](https://glowyx-ui.com/docs/components/blur-text/) | Text that comes into focus word by word, as its colours of light draw together. |
 | [Count Up](https://glowyx-ui.com/docs/components/count-up/) | A number that counts up in light, each digit cooling to the text colour as it settles. |
 | [Gradient Text](https://glowyx-ui.com/docs/components/gradient-text/) | Text painted with a slowly moving gradient. The words stay real, selectable text. |
+| [Media Text](https://glowyx-ui.com/docs/components/media-text/) | Large letters that show a picture, a video or moving light. |
 | [Rotating Text](https://glowyx-ui.com/docs/components/rotating-text/) | One word at a time in the same place, for the end of a headline. |
 | [Scramble Text](https://glowyx-ui.com/docs/components/scramble-text/) | Text that comes through as static and resolves into words. |
 | [Shimmer Text](https://glowyx-ui.com/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
 | [Split Text](https://glowyx-ui.com/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
 | [Text Highlight](https://glowyx-ui.com/docs/components/text-highlight/) | Runs a marker over key words when the reader reaches them. |
+| [Text Ring](https://glowyx-ui.com/docs/components/text-ring/) | A round seal of slowly turning text, with an icon or a button in its middle. |
 | [Typewriter](https://glowyx-ui.com/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |
 
 ## Background effects
@@ -568,6 +571,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Add-on Picker](https://glowyx-ui.com/docs/components/add-on-picker/) | Adds extras to a dish or a product within limits, each with its price. |
 | [Address Check](https://glowyx-ui.com/docs/components/address-check/) | Shows a typed address beside the one the post knows, and lets the customer decide. |
 | [Address Display](https://glowyx-ui.com/docs/components/address-display/) | Writes a postal address the way its country does, as text or a card to choose. |
+| [Address Form](https://glowyx-ui.com/docs/components/address-form/) | Address fields that follow the chosen country: their order, names and what is needed. |
 | [App Store Button](https://glowyx-ui.com/docs/components/app-store-button/) | Leads to your app for a phone or a computer, in a neutral look of its own. |
 | [Bundle Picker](https://glowyx-ui.com/docs/components/bundle-picker/) | Offers things that go together, each to take or leave, with one price for all. |
 | [Cart Button](https://glowyx-ui.com/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
@@ -583,6 +587,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Payment Card](https://glowyx-ui.com/docs/components/payment-card/) | Draws a saved bank card: name, last four digits and date. It takes no data. |
 | [Payment Field Frame](https://glowyx-ui.com/docs/components/payment-field-frame/) | Makes a payment provider's own card fields look and behave like your other fields. |
 | [Payment Mark](https://glowyx-ui.com/docs/components/payment-mark/) | A small neutral mark for a way to pay: card, bank, wallet, invoice or cash. |
+| [Payment Method Picker](https://glowyx-ui.com/docs/components/payment-method-picker/) | Chooses how to pay: a saved card, a new one, a bank, a wallet or later. |
 | [Pickup Picker](https://glowyx-ui.com/docs/components/pickup-picker/) | Finds a shop or a parcel station near by, with its hours, distance and stock. |
 | [Price](https://glowyx-ui.com/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://glowyx-ui.com/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
@@ -592,6 +597,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Returns Picker](https://glowyx-ui.com/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |
 | [Review Card](https://glowyx-ui.com/docs/components/review-card/) | One customer's review: stars, words, pictures, what they bought and a reply. |
 | [Seat Picker](https://glowyx-ui.com/docs/components/seat-picker/) | Chooses seats on a plan of a hall, a bus or a plane, by hand or the best ones free. |
+| [Shipping Options](https://glowyx-ui.com/docs/components/shipping-options/) | Chooses how and when an order arrives, by the day it comes and what it costs. |
 | [Sticky Buy Bar](https://glowyx-ui.com/docs/components/sticky-buy-bar/) | Keeps the buy button at hand once the main one has scrolled out of sight. |
 | [Stock Status](https://glowyx-ui.com/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Subscription Options](https://glowyx-ui.com/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
@@ -600,6 +606,19 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |
 | [Voucher](https://glowyx-ui.com/docs/components/voucher/) | A coupon or gift card as a thing: its worth, code, terms and until when it holds. |
 | [Wishlist Button](https://glowyx-ui.com/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
+
+## Website templates
+
+| Name | What it is |
+|---|---|
+| [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
+| [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
+| [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
+| [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
+| [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
+| [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
+| [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
+| [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
 
 ## App templates
 

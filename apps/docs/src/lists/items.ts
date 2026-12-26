@@ -10,6 +10,8 @@ import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressCheckItem from "../content/items/address-check.ts";
 import addressCheckDiffItem from "../content/items/address-check-diff.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
+import addressFormItem from "../content/items/address-form.ts";
+import addressFormFieldsItem from "../content/items/address-form-fields.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import adjacencyMatrixItem from "../content/items/adjacency-matrix.ts";
 import adjacencyMatrixViewItem from "../content/items/adjacency-matrix-view.ts";
@@ -218,6 +220,7 @@ import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
+import ctaCenteredItem from "../content/items/cta-centered.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
@@ -312,6 +315,8 @@ import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
+import featuresRowsItem from "../content/items/features-rows.ts";
+import featuresTabsItem from "../content/items/features-tabs.ts";
 import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
 import feedbackPromptItem from "../content/items/feedback-prompt.ts";
@@ -515,6 +520,7 @@ import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import helpPanelItem from "../content/items/help-panel.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
+import heroScreenBelowItem from "../content/items/hero-screen-below.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
@@ -592,6 +598,7 @@ import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
 import logoItem from "../content/items/logo.ts";
+import logosRowItem from "../content/items/logos-row.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import looseDateItem from "../content/items/loose-date.ts";
 import magneticItem from "../content/items/magnetic.ts";
@@ -614,6 +621,7 @@ import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
+import mediaTextItem from "../content/items/media-text.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
 import mentionTextItem from "../content/items/mention-text.ts";
 import mentionsInputItem from "../content/items/mentions-input.ts";
@@ -685,6 +693,7 @@ import payButtonItem from "../content/items/pay-button.ts";
 import paymentCardItem from "../content/items/payment-card.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
+import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
 import permissionPromptItem from "../content/items/permission-prompt.ts";
@@ -727,7 +736,9 @@ import previewListItem from "../content/items/preview-list.ts";
 import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
 import priceTiersItem from "../content/items/price-tiers.ts";
+import pricingCardsItem from "../content/items/pricing-cards.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
+import pricingTableItem from "../content/items/pricing-table.ts";
 import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
@@ -848,6 +859,7 @@ import setupChecklistItem from "../content/items/setup-checklist.ts";
 import shareBarItem from "../content/items/share-bar.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
+import shippingOptionsItem from "../content/items/shipping-options.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
 import shortcutsHelpItem from "../content/items/shortcuts-help.ts";
@@ -858,6 +870,7 @@ import signatureInkItem from "../content/items/signature-ink.ts";
 import signaturePadItem from "../content/items/signature-pad.ts";
 import signaturePictureItem from "../content/items/signature-picture.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
+import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
@@ -931,6 +944,7 @@ import textHueItem from "../content/items/text-hue.ts";
 import textMaskItem from "../content/items/text-mask.ts";
 import textPiecesItem from "../content/items/text-pieces.ts";
 import textRectsItem from "../content/items/text-rects.ts";
+import textRingItem from "../content/items/text-ring.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
@@ -1000,6 +1014,7 @@ import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
+import useBackgroundItem from "../content/items/use-background.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
@@ -1533,11 +1548,13 @@ export const items = listOf(
   blurTextItem,
   countUpItem,
   gradientTextItem,
+  mediaTextItem,
   rotatingTextItem,
   scrambleTextItem,
   shimmerTextItem,
   splitTextItem,
   textHighlightItem,
+  textRingItem,
   typewriterItem,
   auroraItem,
   beamsItem,
@@ -1630,6 +1647,7 @@ export const items = listOf(
   addOnPickerItem,
   addressCheckItem,
   addressDisplayItem,
+  addressFormItem,
   appStoreButtonItem,
   bundlePickerItem,
   cartButtonItem,
@@ -1645,6 +1663,7 @@ export const items = listOf(
   paymentCardItem,
   paymentFieldFrameItem,
   paymentMarkItem,
+  paymentMethodPickerItem,
   pickupPickerItem,
   priceItem,
   priceTiersItem,
@@ -1654,6 +1673,7 @@ export const items = listOf(
   returnsPickerItem,
   reviewCardItem,
   seatPickerItem,
+  shippingOptionsItem,
   stickyBuyBarItem,
   stockStatusItem,
   subscriptionOptionsItem,
@@ -1662,6 +1682,14 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  ctaCenteredItem,
+  featuresRowsItem,
+  featuresTabsItem,
+  heroScreenBelowItem,
+  logosRowItem,
+  pricingCardsItem,
+  pricingTableItem,
+  siteFooterColumnsItem,
   analyticsDashboardItem,
   presetBrandItem,
   modeSignalsItem,
@@ -1954,6 +1982,7 @@ export const items = listOf(
   accountDataItem,
   addOnRulesItem,
   addressCheckDiffItem,
+  addressFormFieldsItem,
   addressFormatsItem,
   adjacencyMatrixViewItem,
   agentPlanTasksItem,
@@ -2296,6 +2325,7 @@ export const items = listOf(
   useHeatmapPlaceItem,
   useSortableTreeDragItem,
   useAttachItem,
+  useBackgroundItem,
   useBrowserDictationItem,
   useChartCursorItem,
   useChartMotionItem,

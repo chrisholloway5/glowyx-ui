@@ -62,6 +62,27 @@ test("a link of its own is at least 24px high and wide", everywhere, async ({ pa
   expect(box?.width).toBeGreaterThanOrEqual(24);
 });
 
+test(
+  "a link of its own breaks a word that is longer than its place",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    const link = page.getByTestId("small").getByRole("link");
+    const { inside, lines } = await link.evaluate((link) => {
+      const words = document.createRange();
+      words.selectNodeContents(link);
+      const place = (link.parentElement as HTMLElement).getBoundingClientRect();
+      const boxes = [...words.getClientRects()];
+      return {
+        inside: boxes.every(({ right }) => right <= place.right + 0.5),
+        lines: boxes.length,
+      };
+    });
+    expect(inside).toBe(true);
+    expect(lines).toBe(2);
+  },
+);
+
 test("the hidden words scroll with their link", async ({ page }) => {
   await open(page);
   // The page itself would grow by them if they were placed against it.
