@@ -249,6 +249,14 @@ export interface BuyBoxOwnProps<Variant extends BuyBoxVariant = BuyBoxVariant> {
 export type BuyBoxProps<Variant extends BuyBoxVariant = BuyBoxVariant> = BuyBoxOwnProps<Variant> &
   Omit<PartProps<"section">, keyof BuyBoxOwnProps>;
 
+/** Gives it the focus, and brings it into view where the browser doesn't: Safari leaves the page as it is. */
+function goTo(element: HTMLElement | null | undefined) {
+  if (!element) return;
+  element.focus();
+  const { top, bottom } = element.getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) element.scrollIntoView?.({ block: "center" });
+}
+
 const nothing: ChosenOptions = {};
 const openOption =
   "[data-slot=variant-option][data-open] :is([data-slot=variant-option-value],[data-slot=variant-option-select])";
@@ -337,7 +345,7 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
 
   const [run, setRun] = useState<Run | null>(null);
   const adding = useAsyncAction(
-    async (_, order: BuyBoxOrder, __: Run) => {
+    async (_, ...[order]: [order: BuyBoxOrder, run: Run]) => {
       const answer = await onAdd?.(order);
       if (answer?.error) throw new Refusal(answer.error);
     },
@@ -366,19 +374,19 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
     place.current = element;
     if (!element || !wantsFocus.current) return;
     wantsFocus.current = false;
-    element.focus();
+    goTo(element);
   }, []);
 
   const press = async (by: string) => {
     if (adding.pending) return false;
     if (!variant) {
       setAsked(true);
-      pickerRef.current?.querySelector<HTMLElement>(openOption)?.focus();
+      goTo(pickerRef.current?.querySelector<HTMLElement>(openOption));
       return false;
     }
     if (isSoldOut) {
       if (!onNotify) return false;
-      if (place.current) place.current.focus();
+      if (place.current) goTo(place.current);
       else {
         wantsFocus.current = true;
         setOpen(true);
@@ -771,14 +779,15 @@ export const BuyBoxAction = forwardRef<HTMLElement, BuyBoxActionProps>(function 
 /** Asks for the address to write to, and then says what was noted. */
 function Notice() {
   const { variant, item, words, notice } = useBox("BuyBoxAction");
+  const { noted, send, takePlace } = notice;
   const [email, setEmail] = useState("");
   const [isSending, setSending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>();
-  const known = variant && notice.noted[variant.id];
+  const known = variant && noted[variant.id];
   if (known !== undefined) {
     return (
       <p
-        ref={notice.takePlace}
+        ref={takePlace}
         tabIndex={-1}
         data-slot="buy-box-noted"
         className={cn(
@@ -797,7 +806,7 @@ function Notice() {
       onFormSubmit={async () => {
         if (isSending) return;
         setSending(true);
-        const answer = await notice.send?.(email);
+        const answer = await send?.(email);
         setSending(false);
         setErrors(answer?.error ? { email: answer.error } : undefined);
       }}
@@ -805,7 +814,7 @@ function Notice() {
       <Field name="email">
         <FieldLabel>{words.email}</FieldLabel>
         <EmailField
-          ref={notice.takePlace}
+          ref={takePlace}
           size="lg"
           required
           autoComplete="email"

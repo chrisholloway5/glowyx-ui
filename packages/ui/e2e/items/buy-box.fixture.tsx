@@ -54,7 +54,7 @@ function Page(props: Partial<BuyBoxProps>) {
   const target = useRef<HTMLDivElement>(null);
   const [added, setAdded] = useState<string[]>([]);
   return (
-    <main>
+    <main style={{ padding: 16 }}>
       <BuyBox
         product={coat}
         currency="EUR"

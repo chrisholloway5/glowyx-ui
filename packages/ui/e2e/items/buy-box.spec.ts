@@ -7,7 +7,7 @@ const bar = (page: Page) => page.locator("[data-slot=sticky-buy-bar]");
 const inBar = (page: Page) => bar(page).locator("[data-slot=add-to-cart-button-button]");
 const inPage = (page: Page) =>
   page.locator("[data-slot=buy-box-action] [data-slot=add-to-cart-button-button]");
-const radio = (page: Page, name: string | RegExp) => page.getByRole("radio", { name });
+const radio = (page: Page, name: string | RegExp) => page.getByRole("radio", { name, exact: true });
 /** So far down that the page's own button has gone and the bar has come. */
 async function goDown(page: Page) {
   await page.evaluate(() => scrollTo(0, 1500));
