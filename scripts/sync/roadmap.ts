@@ -371,7 +371,7 @@ function progress(plan: string): string {
  * that first, as "For 0.3.0". What has no such line isn't a work, and stands below them.
  */
 function begunTable(page: string): string {
-  const [, rest = ""] = page.split(`\n${BEGUN}\n`);
+  const [, rest = ""] = page.split(new RegExp(`^${BEGUN}\n`, "m"));
   const [part = ""] = rest.split(/^## /m);
   const rows = blocksOf(part).flatMap((block) => {
     const title = block.match(/^### (.+)/)?.[1];
