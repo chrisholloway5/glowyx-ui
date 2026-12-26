@@ -273,7 +273,7 @@ export const DateTile = forwardRef<HTMLElement, DateTileProps>(function DateTile
             }[size],
           ],
       "[&:is(a,button)]:cursor-pointer [&:is(a,button)]:no-underline [&:is(a,button)]:transition-shadow [&:is(a,button)]:duration-150 [&:is(a,button)]:hover:shadow-md motion-reduce:transition-none",
-      "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     ),
     {
       ...props,

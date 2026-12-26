@@ -220,7 +220,7 @@ const buttonClasses = [
   "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:not-disabled:bg-(--field-hover,var(--muted)) hover:not-disabled:text-foreground data-popup-open:text-foreground",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];

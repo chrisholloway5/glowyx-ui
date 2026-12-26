@@ -303,7 +303,7 @@ const slotClasses = [
   "relative inline-flex min-w-0 cursor-pointer select-none flex-col items-center justify-center rounded-md border border-input bg-background py-1 text-center font-medium text-foreground shadow-xs",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[&:not(:disabled,[data-disabled],[data-readonly],[data-pressed],[data-checked])]:hover:bg-muted",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   "[&:is([data-pressed],[data-checked])]:border-primary [&:is([data-pressed],[data-checked])]:bg-primary [&:is([data-pressed],[data-checked])]:text-primary-foreground [&:is([data-pressed],[data-checked])]:[print-color-adjust:exact]",
   // A soft light around it, which only a dark page shows.
   "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(45%_*_var(--glow-dark,0)),transparent)]",
