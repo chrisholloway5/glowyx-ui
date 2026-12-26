@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-x",
+  "title": "Apple with cross",
+  "category": "food",
+  "tags": [
+    "delete fruit",
+    "cancel fruit",
+    "fruit failed",
+    "close fruit",
+    "delete healthy snack",
+    "cancel healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-alert",
+  "title": "Apple with alert",
+  "category": "food",
+  "tags": [
+    "fruit warning",
+    "fruit problem",
+    "fruit error",
+    "check fruit",
+    "healthy snack warning",
+    "healthy snack problem"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-alert", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

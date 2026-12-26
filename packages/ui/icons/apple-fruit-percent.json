@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-percent",
+  "title": "Apple with percent sign",
+  "category": "food",
+  "tags": [
+    "fruit discount",
+    "fruit rate",
+    "fruit offer",
+    "fruit sale",
+    "healthy snack discount",
+    "healthy snack rate"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-percent", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

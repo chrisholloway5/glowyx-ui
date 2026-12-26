@@ -1,0 +1,9 @@
+{
+  "id": "apple-fruit",
+  "title": "Apple",
+  "category": "food",
+  "names": ["fruit", "healthy snack"],
+  "shapes": [{ "part": "apple-fruit" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "percent"],
+  "inside": [12, 14.25]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-heart",
+  "title": "Apple with heart",
+  "category": "food",
+  "tags": [
+    "loved fruit",
+    "liked fruit",
+    "fruit wishlist",
+    "health fruit",
+    "loved healthy snack",
+    "liked healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-heart", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

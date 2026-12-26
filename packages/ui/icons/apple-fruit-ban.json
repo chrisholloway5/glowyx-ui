@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-ban",
+  "title": "Apple with stop sign",
+  "category": "food",
+  "tags": [
+    "blocked fruit",
+    "no fruit",
+    "forbidden fruit",
+    "not allowed fruit",
+    "blocked healthy snack",
+    "no healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-ban", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

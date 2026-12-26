@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-plus",
+  "title": "Apple with plus",
+  "category": "food",
+  "tags": [
+    "add fruit",
+    "new fruit",
+    "create fruit",
+    "extra fruit",
+    "add healthy snack",
+    "new healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-plus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
