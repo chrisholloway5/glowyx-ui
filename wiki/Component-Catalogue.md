@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->451 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->452 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -23,7 +23,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (6) ·
 [Interactive effects](#interactive-effects) (23) ·
 [Animated icons](#animated-icons) (20) ·
-[Chat and AI](#chat-and-ai) (22) ·
+[Chat and AI](#chat-and-ai) (23) ·
 [Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -495,6 +495,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Prompt Commands](https://glowyx-ui.com/docs/components/prompt-commands/) | A list that opens as you type / or @ in a prompt, for commands, people and files. |
 | [Prompt Input](https://glowyx-ui.com/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
 | [Prompt Queue](https://glowyx-ui.com/docs/components/prompt-queue/) | Prompts written while the assistant is busy, to reorder, edit or send now. |
+| [Prompt Suggestions](https://glowyx-ui.com/docs/components/prompt-suggestions/) | Questions people can ask with one press, before the first message or after an answer. |
 | [Prompt Template](https://glowyx-ui.com/docs/components/prompt-template/) | A ready-made prompt with gaps to fill in, so people needn't start from an empty box. |
 | [Response Comparison](https://glowyx-ui.com/docs/components/response-comparison/) | Two or more answers to one prompt side by side, to read together and choose the better. |
 | [Tool Approval](https://glowyx-ui.com/docs/components/tool-approval/) | Asks a person before the assistant does something, and shows exactly what it will do. |

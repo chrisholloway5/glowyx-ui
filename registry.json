@@ -4704,6 +4704,18 @@
       ]
     },
     {
+      "name": "prompt-suggestions",
+      "type": "registry:ui",
+      "title": "Prompt Suggestions",
+      "description": "Questions people can ask with one press, before the first message or after an answer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt-suggestions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "prompt-template",
       "type": "registry:ui",
       "title": "Prompt Template",
@@ -11752,6 +11764,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/panel-sizes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "partial-json",
+      "type": "registry:lib",
+      "title": "Partial JSON",
+      "description": "Reads JSON that is still arriving, and says which part of it is complete.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/partial-json.ts",
           "type": "registry:lib"
         }
       ]

@@ -1356,6 +1356,12 @@ export const examples = {
   "prompt-queue-edit": () => import("../examples/prompt-queue-edit.tsx"),
   "prompt-queue-paused": () => import("../examples/prompt-queue-paused.tsx"),
   "prompt-queue-side-panel": () => import("../examples/prompt-queue-side-panel.tsx"),
+  "prompt-suggestions-fill-the-prompt": () =>
+    import("../examples/prompt-suggestions-fill-the-prompt.tsx"),
+  "prompt-suggestions-follow-ups": () => import("../examples/prompt-suggestions-follow-ups.tsx"),
+  "prompt-suggestions-loading": () => import("../examples/prompt-suggestions-loading.tsx"),
+  "prompt-suggestions-scroll": () => import("../examples/prompt-suggestions-scroll.tsx"),
+  "prompt-suggestions-starters": () => import("../examples/prompt-suggestions-starters.tsx"),
   "prompt-template-form": () => import("../examples/prompt-template-form.tsx"),
   "prompt-template-inline": () => import("../examples/prompt-template-inline.tsx"),
   "prompt-template-library": () => import("../examples/prompt-template-library.tsx"),

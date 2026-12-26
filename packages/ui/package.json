@@ -1373,6 +1373,10 @@
       "types": "./dist/hooks/part-context.d.ts",
       "default": "./dist/hooks/part-context.js"
     },
+    "./partial-json": {
+      "types": "./dist/lib/partial-json.d.ts",
+      "default": "./dist/lib/partial-json.js"
+    },
     "./particles": {
       "types": "./dist/components/effects/particles.d.ts",
       "default": "./dist/components/effects/particles.js"
@@ -1512,6 +1516,10 @@
     "./prompt-queue": {
       "types": "./dist/components/ui/prompt-queue.d.ts",
       "default": "./dist/components/ui/prompt-queue.js"
+    },
+    "./prompt-suggestions": {
+      "types": "./dist/components/ui/prompt-suggestions.d.ts",
+      "default": "./dist/components/ui/prompt-suggestions.js"
     },
     "./prompt-template": {
       "types": "./dist/components/ui/prompt-template.d.ts",

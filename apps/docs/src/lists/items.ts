@@ -627,6 +627,7 @@ import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
 import partContextItem from "../content/items/part-context.ts";
+import partialJsonItem from "../content/items/partial-json.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
 import partitionLayoutItem from "../content/items/partition-layout.ts";
@@ -685,6 +686,7 @@ import progressRingItem from "../content/items/progress-ring.ts";
 import promptCommandsItem from "../content/items/prompt-commands.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import promptQueueItem from "../content/items/prompt-queue.ts";
+import promptSuggestionsItem from "../content/items/prompt-suggestions.ts";
 import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
@@ -1481,6 +1483,7 @@ export const items = listOf(
   promptCommandsItem,
   promptInputItem,
   promptQueueItem,
+  promptSuggestionsItem,
   promptTemplateItem,
   responseComparisonItem,
   toolApprovalItem,
@@ -2018,6 +2021,7 @@ export const items = listOf(
   pageLookItem,
   paginationRangeItem,
   panelSizesItem,
+  partialJsonItem,
   particleFieldItem,
   partitionLayoutItem,
   passkeyJsonItem,

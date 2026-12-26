@@ -3581,6 +3581,14 @@ export {
   type PromptQueueProps,
 } from "./components/ui/prompt-queue.js";
 export {
+  PromptSuggestion,
+  type PromptSuggestionOwnProps,
+  type PromptSuggestionProps,
+  PromptSuggestions,
+  type PromptSuggestionsOwnProps,
+  type PromptSuggestionsProps,
+} from "./components/ui/prompt-suggestions.js";
+export {
   PromptTemplate,
   PromptTemplateActions,
   type PromptTemplateActionsOwnProps,
@@ -5899,6 +5907,7 @@ export {
   type PaginationRangeOptions,
   paginationRange,
 } from "./lib/pagination-range.js";
+export { type PartialJson, type PartialJsonValue, parsePartialJson } from "./lib/partial-json.js";
 export { pathMask, pulseAxis, pulseCss } from "./lib/path-pulse.js";
 export {
   createPdfSource,

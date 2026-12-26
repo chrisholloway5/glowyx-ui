@@ -273,6 +273,7 @@ export const drawings = {
   "progress-ring": () => import("../variants/progress-ring.tsx"),
   "prompt-input": () => import("../variants/prompt-input.tsx"),
   "prompt-queue": () => import("../variants/prompt-queue.tsx"),
+  "prompt-suggestions": () => import("../variants/prompt-suggestions.tsx"),
   "prompt-template": () => import("../variants/prompt-template.tsx"),
   "pull-quote": () => import("../variants/pull-quote.tsx"),
   "pull-to-refresh": () => import("../variants/pull-to-refresh.tsx"),

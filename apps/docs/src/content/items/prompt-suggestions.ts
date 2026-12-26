@@ -115,7 +115,7 @@ export default {
     {
       id: "center",
       title: "In the middle",
-      text: 'Chips begin at the start of the line. Under a centred heading, pass `className="justify-center"`.',
+      text: 'Chips begin at the start of the line. Under a centred heading, pass `className="justify-center-safe"`: a row that is too long still begins at its start, and all of it can be scrolled to.',
     },
   ],
   props: [
