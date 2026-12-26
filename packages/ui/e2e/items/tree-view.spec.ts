@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { itemPage } from "./page.js";
+import { fingersOn } from "./fingers.js";
+import { isOfFirefox, itemPage } from "./page.js";
 
 const { open } = itemPage("tree-view");
 
@@ -8,8 +9,7 @@ test.beforeEach(({ page }) => {
   errors.length = 0;
   page.removeAllListeners("console");
   page.on("console", (message) => {
-    // Firefox says so of anything that changes the page while it scrolls, as rows that are drawn on the way do.
-    if (/scroll-linked positioning effect/.test(message.text())) return;
+    if (isOfFirefox(message.text())) return;
     if (["error", "warning"].includes(message.type())) errors.push(message.text());
   });
 });
@@ -250,7 +250,6 @@ test("one that failed says so below its name", everywhere, async ({ page }) => {
 });
 
 test.describe("with a finger", () => {
-  test.skip(({ browserName }) => browserName !== "chromium", "Only Chromium has touch by CDP");
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 700 } });
 
   test("rows are 44 px high, and a long press opens the menu", async ({ page }) => {
@@ -258,11 +257,11 @@ test.describe("with a finger", () => {
     const box = await boxOf(row(page, "knives"));
     expect(box.height).toBeGreaterThanOrEqual(44);
     await expect(part(page, "knives", "menu")).toHaveCSS("opacity", "1");
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const at = [{ x: box.x + 90, y: box.y + 20 }];
-    await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at });
+    await glass("touchStart", at);
     await expect(page.getByRole("menuitem", { name: "About Knives" })).toBeVisible();
-    await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await glass("touchEnd", []);
     await expect(page.getByRole("menuitem", { name: "About Knives" })).toBeVisible();
     await expect(row(page, "knives")).toHaveAttribute("aria-selected", "false");
   });
