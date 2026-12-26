@@ -8,7 +8,7 @@ export interface MoodFaceIconOwnProps extends Omit<StateIconOwnProps, "on"> {
    * number, the face is neutral.
    */
   value?: number | undefined;
-  /** The value of the unhappiest face. Default `0`. */
+  /** The value of the unhappiest face. It may be the larger one, where less is better. Default `0`. */
   min?: number | undefined;
   /** The value of the happiest face. Default `1`. */
   max?: number | undefined;
@@ -72,7 +72,7 @@ export const MoodFaceIcon = forwardRef<SVGSVGElement, MoodFaceIconProps>(functio
   ref,
 ) {
   const mask = `${useId()}-mask`;
-  const mood = typeof value === "number" && max > min ? (value - min) / (max - min) : Number.NaN;
+  const mood = typeof value === "number" && max !== min ? (value - min) / (max - min) : Number.NaN;
   const { mouth, eyes } = drawFace(Number.isNaN(mood) ? 0.5 : Math.min(1, Math.max(0, mood)));
   const solid = look === "solid";
 
@@ -91,31 +91,34 @@ export const MoodFaceIcon = forwardRef<SVGSVGElement, MoodFaceIconProps>(functio
     </>
   );
   return (
-    // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
-    <svg
-      ref={ref}
-      {...stateIconProps("mood-face-icon", { on: true, size, weight, label }, className, props)}
-      data-on={undefined}
-      {...props}
-    >
-      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+    <>
+      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it, but
+          not out of an svg. */}
       {blink && <style {...{ href: "glowyx-mood-face-icon", precedence: "default" }}>{css}</style>}
-      {solid && (
-        // Holes and not lines in another colour: they are right on any surface.
-        <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
-          <g stroke="#000">{features}</g>
-        </mask>
-      )}
-      <circle
-        data-slot="mood-face-icon-head"
-        cx="12"
-        cy="12"
-        r="9"
-        fill={solid ? "currentColor" : undefined}
-        mask={solid ? `url(#${mask})` : undefined}
-      />
-      {!solid && features}
-    </svg>
+      {/* biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label. */}
+      <svg
+        ref={ref}
+        {...stateIconProps("mood-face-icon", { on: true, size, weight, label }, className, props)}
+        data-on={undefined}
+        {...props}
+      >
+        {solid && (
+          // Holes and not lines in another colour: they are right on any surface.
+          <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+            <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+            <g stroke="#000">{features}</g>
+          </mask>
+        )}
+        <circle
+          data-slot="mood-face-icon-head"
+          cx="12"
+          cy="12"
+          r="9"
+          fill={solid ? "currentColor" : undefined}
+          mask={solid ? `url(#${mask})` : undefined}
+        />
+        {!solid && features}
+      </svg>
+    </>
   );
 });

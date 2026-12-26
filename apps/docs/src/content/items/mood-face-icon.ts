@@ -9,7 +9,12 @@ const moodFaceIconProps: PropDocs<MoodFaceIconOwnProps> = {
     description:
       "How good the mood is, from min to max. Left out, or not a number, the face is neutral.",
   },
-  min: { type: "number", default: "0", description: "The value of the unhappiest face." },
+  min: {
+    type: "number",
+    default: "0",
+    description:
+      "The value of the unhappiest face. It may be the larger one, where less is better.",
+  },
   max: { type: "number", default: "1", description: "The value of the happiest face." },
   look: {
     type: '"line" | "solid"',
@@ -52,7 +57,7 @@ export default {
     {
       id: "scale",
       title: "A scale of your own",
-      text: "`value` goes from 0 to 1. For stars pass `min={1}` and `max={5}`, for a scale around zero `min={-2}` and `max={2}`. An average such as 4.6 has a face of its own too.",
+      text: "`value` goes from 0 to 1. For stars pass `min={1}` and `max={5}`, for a scale around zero `min={-2}` and `max={2}`. Where less is better, turn it round: pain from 0 to 10 is `min={10}` and `max={0}`. An average such as 4.6 has a face of its own too.",
       code: "<MoodFaceIcon value={average} min={1} max={5} />",
     },
     {
@@ -63,7 +68,7 @@ export default {
     {
       id: "blinking",
       title: "Blinking",
-      text: "`blink` is for one face that stands for somebody, such as an assistant or an empty page. Several faces would all blink at once and draw the eye all the time.",
+      text: "`blink` is for one face that stands for somebody, such as an assistant or an empty page. Several faces would all blink at once and draw the eye all the time. A Pause Motion button doesn't reach it: pass `blink={!paused}`, with `paused` from `useMotionScope`.",
     },
   ],
   props: [{ component: "MoodFaceIcon", rows: moodFaceIconProps, inherits: svgNote }],

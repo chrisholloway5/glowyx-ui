@@ -75,6 +75,19 @@ describe("MoodFaceIcon", () => {
     }
   });
 
+  it("follows a scale on which less is better", () => {
+    const { rerender } = render(<MoodFaceIcon value={0} min={10} max={0} />);
+    const at = (value: number) => {
+      rerender(<MoodFaceIcon value={value} min={10} max={0} />);
+      return smile();
+    };
+    expect(at(0)).toBeGreaterThan(1.5);
+    expect(at(5)).toBe(0);
+    expect(at(10)).toBeLessThan(-1.5);
+    expect(at(12)).toBe(at(10));
+    expect(at(-1)).toBe(at(0));
+  });
+
   it("stays on its scale, and is neutral where there is no value", () => {
     const { rerender } = render(<MoodFaceIcon />);
     const neutral = face();
@@ -129,6 +142,8 @@ describe("MoodFaceIcon", () => {
     );
     expect(part("mouth").getAttribute("class")).not.toContain("animation");
     expect(document.documentElement.innerHTML).toContain("@keyframes glowyx-mood-face-icon-blink");
+    // React hoists no style out of an svg: there each face would have a copy of its own.
+    expect(document.querySelector("svg style")).toBeNull();
   });
 
   it("keeps its elements from mood to mood, so that CSS can move them", () => {
