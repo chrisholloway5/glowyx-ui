@@ -296,7 +296,7 @@ This needs no version.
 - [x] Every version on npm since 0.1.0 is signed with where and how it was built.
 - [x] The package and its proof as files of the three [releases](https://github.com/chrisholloway5/glowyx-ui/releases) that were out by 26 December 2026.
 - [x] A release adds the same files by itself, and [the security page](https://github.com/chrisholloway5/glowyx-ui/blob/main/SECURITY.md#check-the-package-you-have) says how to check one.
-- [ ] The first release that does it, which is 0.2.2.
+- [x] The first release that does it, which is 0.2.2.
 - [x] Once a week, a long round of tests with inputs that nobody thought of.
 - [x] That round without a fault, on 26 December 2026. The first one had found three, which 0.2.2 mends.
 - [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered. All answers but two are written, and none is sent.
