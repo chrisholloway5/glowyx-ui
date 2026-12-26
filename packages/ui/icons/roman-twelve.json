@@ -1,0 +1,10 @@
+{
+  "id": "roman-twelve",
+  "title": "Roman twelve",
+  "category": "letters",
+  "tags": ["12", "xii", "roman numeral", "chapter"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["XII", 12, 9] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "roman-eight",
+  "title": "Roman eight",
+  "category": "letters",
+  "tags": ["8", "viii", "roman numeral", "chapter"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["VIII", 12, 9] }
+  ],
+  "allow": {
+    "gap": "The first and the last stroke of the widest numeral stand a little nearer to the ring."
+  }
+}

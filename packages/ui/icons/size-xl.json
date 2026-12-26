@@ -1,0 +1,10 @@
+{
+  "id": "size-xl",
+  "title": "Size XL",
+  "category": "fashion",
+  "tags": ["extra large", "xl", "clothing size", "fit"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["XL", 12, 9] }
+  ]
+}
