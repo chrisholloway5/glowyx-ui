@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-key",
+  "title": "Memory card with key",
+  "category": "hardware",
+  "tags": [
+    "sd card access",
+    "sd card permission",
+    "unlock sd card",
+    "sd card credentials",
+    "memory access",
+    "memory permission"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-key", "inside": true, "move": [-6.75, -3] }
+  ]
+}

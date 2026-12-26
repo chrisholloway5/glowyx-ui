@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-code",
+  "title": "Memory card with angle brackets",
+  "category": "hardware",
+  "tags": [
+    "sd card code",
+    "sd card source",
+    "embed sd card",
+    "developer sd card",
+    "memory code",
+    "memory source"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-code", "inside": true, "move": [-6.75, -3] }
+  ]
+}

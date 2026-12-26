@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-plus",
+  "title": "Memory card with plus",
+  "category": "hardware",
+  "tags": [
+    "add sd card",
+    "new sd card",
+    "create sd card",
+    "extra sd card",
+    "add memory",
+    "new memory"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-plus", "inside": true, "move": [-6.75, -3] }
+  ]
+}

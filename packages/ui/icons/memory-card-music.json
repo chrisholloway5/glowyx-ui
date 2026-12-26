@@ -1,0 +1,17 @@
+{
+  "id": "memory-card-music",
+  "title": "Memory card with note",
+  "category": "hardware",
+  "tags": [
+    "sd card music",
+    "sd card song",
+    "sd card sound",
+    "sd card audio",
+    "memory music",
+    "memory song"
+  ],
+  "shapes": [
+    { "part": "memory-card" },
+    { "part": "badge-music", "inside": true, "move": [-6.75, -3] }
+  ]
+}
