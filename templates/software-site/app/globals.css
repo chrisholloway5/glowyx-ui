@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* The narrow serif is for large titles. Small ones are in the letters of the text. */
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+}
