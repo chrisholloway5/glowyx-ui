@@ -1,0 +1,304 @@
+/**
+ * Draws the kit's layers in Figma. What is there already from an earlier run is changed in its place,
+ * layer by layer, so that instances in somebody's designs keep what was changed on them.
+ */
+import type {
+  BoxNode,
+  ComponentNode,
+  DrawnNode,
+  FontName,
+  FrameNode,
+  NodeField,
+  PaintedNode,
+  Parent,
+  RectangleNode,
+  SceneNode,
+  TextNode,
+  VectorNode,
+} from "./api.ts";
+import type { Fonts } from "./fonts.ts";
+import type { Hold, KitFrame, KitNode, KitRect, KitStroke, KitText, KitVector } from "./kit.ts";
+import { effectOf, type Light, paintOf, type Supply } from "./paint.ts";
+import type { EffectStyles } from "./styles.ts";
+
+const kinds = { frame: "FRAME", rect: "RECTANGLE", text: "TEXT", vector: "VECTOR" } as const;
+
+/** Every field that the kit ties to a variable, so that one it no longer ties is let go. */
+const fields: readonly NodeField[] = [
+  ...(["width", "height", "strokeTopWeight", "strokeRightWeight"] as const),
+  ...(["strokeBottomWeight", "strokeLeftWeight", "topLeftRadius", "topRightRadius"] as const),
+  ...(["bottomRightRadius", "bottomLeftRadius"] as const),
+];
+const layoutFields: readonly NodeField[] = [
+  ...(["itemSpacing", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft"] as const),
+];
+
+const fits = (size: number) => Math.max(0.01, size);
+
+export class Pen {
+  readonly #supply: Supply;
+  readonly #fonts: Fonts;
+  readonly #styles: EffectStyles;
+  readonly #light: Light;
+  /** Texts that a property of the component gives the words of, by the property's name. */
+  readonly texts = new Map<string, TextNode[]>();
+
+  constructor(supply: Supply, fonts: Fonts, styles: EffectStyles, light: Light) {
+    this.#supply = supply;
+    this.#fonts = fonts;
+    this.#styles = styles;
+    this.#light = light;
+  }
+
+  /** Draws a component, or the whole of any other frame that stands by itself. */
+  async draw(frame: FrameNode | ComponentNode, kit: KitFrame): Promise<void> {
+    frame.opacity = kit.opacity ?? 1;
+    await this.#frame(frame, kit);
+    this.#hug(frame, kit);
+    this.#tie(frame, kit, [...fields, ...(kit.layout ? layoutFields : [])]);
+  }
+
+  /** Makes a layer in a parent, or changes the one that is there. */
+  async #child(parent: FrameNode, at: number, kit: KitNode): Promise<void> {
+    const old = parent.children[at];
+    const same =
+      old?.type === kinds[kit.kind] && (await this.#canChange(old, kit)) ? old : undefined;
+    const node = (same ?? this.#make(kit)) as DrawnNode;
+    if (!same) parent.insertChild(at, node as SceneNode);
+    const layout = parent.layoutMode !== "NONE";
+    node.name = kit.name || kit.kind;
+    node.opacity = kit.opacity ?? 1;
+    if (layout) {
+      const position = kit.loose ? "ABSOLUTE" : "AUTO";
+      if (node.layoutPositioning !== position) node.layoutPositioning = position;
+    }
+    const constraints = (node as PaintedNode).constraints;
+    const [horizontal, vertical] = kit.hold ?? ["MIN", "MIN"];
+    if (constraints.horizontal !== horizontal || constraints.vertical !== vertical)
+      (node as PaintedNode).constraints = { horizontal, vertical };
+
+    /** Whether nothing but the kit says where it lies. */
+    const free = !layout || kit.loose === true;
+    if (kit.kind === "frame") await this.#frame(node as FrameNode, kit);
+    else if (kit.kind === "rect") await this.#rect(node as RectangleNode, kit);
+    else if (kit.kind === "text") await this.#text(node as TextNode, kit);
+    else this.#vector(node as VectorNode, kit);
+    if (free) {
+      node.x = kit.x;
+      node.y = kit.y;
+    }
+
+    if (layout && !kit.loose) {
+      if (kit.across === "FILL") node.layoutSizingHorizontal = "FILL";
+      if (kit.down === "FILL") node.layoutSizingVertical = "FILL";
+    }
+    if (kit.kind === "frame") this.#hug(node as FrameNode, kit);
+    const tied = kit.kind === "frame" && kit.layout ? [...fields, ...layoutFields] : fields;
+    if (kit.kind === "frame" || kit.kind === "rect") this.#tie(node as BoxNode, kit, tied);
+  }
+
+  /** A text can only be changed once its fonts are loaded. One whose fonts aren't there is made anew. */
+  async #canChange(old: SceneNode, kit: KitNode): Promise<boolean> {
+    if (kit.kind !== "text") return true;
+    const { characters, fontName } = old as TextNode;
+    const fonts =
+      characters === ""
+        ? [fontName as FontName]
+        : (old as TextNode).getRangeAllFontNames(0, characters.length);
+    const there = await Promise.all(fonts.map((font) => this.#fonts.has(font)));
+    return there.every(Boolean);
+  }
+
+  #make(kit: KitNode): SceneNode {
+    const { figma } = this.#supply;
+    if (kit.kind === "frame") return figma.createFrame();
+    if (kit.kind === "rect") return figma.createRectangle();
+    return kit.kind === "text" ? figma.createText() : figma.createVector();
+  }
+
+  #hug(frame: FrameNode, kit: KitFrame): void {
+    if (!kit.layout) return;
+    if (kit.across === "HUG") frame.layoutSizingHorizontal = "HUG";
+    if (kit.down === "HUG") frame.layoutSizingVertical = "HUG";
+  }
+
+  /** Ties numbers to their variables, and unties those that have none any more. */
+  #tie(node: BoxNode, kit: KitFrame | KitRect, all: readonly NodeField[]): void {
+    const wanted = { ...kit.bound };
+    if (wanted.strokeWeight) {
+      for (const side of ["Top", "Right", "Bottom", "Left"])
+        wanted[`stroke${side}Weight`] = wanted.strokeWeight;
+      delete wanted.strokeWeight;
+    }
+    const tied: object = node.boundVariables ?? {};
+    for (const field of all) {
+      const name = wanted[field];
+      const variable = name ? this.#supply.variable(name, this.#light) : undefined;
+      if (variable) node.setBoundVariable(field, variable);
+      else if (field in tied) node.setBoundVariable(field, null);
+    }
+  }
+
+  #strokes(node: PaintedNode, stroke: KitStroke | undefined): void {
+    if (!stroke) {
+      if (node.strokes.length > 0) node.strokes = [];
+      return;
+    }
+    node.strokes = [paintOf(this.#supply, stroke.paint, this.#light)];
+    node.strokeAlign = stroke.align;
+    node.dashPattern = [...(stroke.dash ?? [])];
+  }
+
+  /** What frames and rectangles have in common: fill, line, corners. Shadows come last. */
+  #box(node: FrameNode | RectangleNode, kit: KitFrame | KitRect): void {
+    node.fills = (kit.fills ?? []).map((paint) => paintOf(this.#supply, paint, this.#light));
+    this.#strokes(node, kit.stroke);
+    const weight = kit.stroke?.weight ?? 0;
+    const [top, right, bottom, left] =
+      typeof weight === "number" ? [weight, weight, weight, weight] : weight;
+    node.strokeTopWeight = top;
+    node.strokeRightWeight = right;
+    node.strokeBottomWeight = bottom;
+    node.strokeLeftWeight = left;
+    const [a, b, c, d] = kit.radius ?? [0, 0, 0, 0];
+    node.topLeftRadius = a;
+    node.topRightRadius = b;
+    node.bottomRightRadius = c;
+    node.bottomLeftRadius = d;
+  }
+
+  async #effects(node: PaintedNode, kit: KitFrame | KitRect): Promise<void> {
+    const shadows = kit.shadows ?? [];
+    const key = `${kit.shadowStyle}${this.#light === "dark" ? "/dark" : ""}`;
+    const style = kit.shadowStyle ? this.#styles.get(key) : undefined;
+    if (style && kit.backdrop === undefined) {
+      await node.setEffectStyleIdAsync(style.id);
+      return;
+    }
+    if (node.effects.length === 0 && shadows.length === 0 && kit.backdrop === undefined) return;
+    node.effects = [
+      ...shadows.map((shadow) => effectOf(this.#supply, shadow, this.#light)),
+      ...(kit.backdrop === undefined
+        ? []
+        : [
+            {
+              type: "BACKGROUND_BLUR" as const,
+              blurType: "NORMAL" as const,
+              radius: kit.backdrop,
+              visible: true,
+            },
+          ]),
+    ];
+  }
+
+  async #rect(node: RectangleNode, kit: KitRect): Promise<void> {
+    this.#box(node, kit);
+    node.resize(fits(kit.width), fits(kit.height));
+    await this.#effects(node, kit);
+  }
+
+  async #frame(node: FrameNode, kit: KitFrame): Promise<void> {
+    // An earlier shadow may need the fill and the cut edges that go now.
+    if (node.effects.length > 0) node.effects = [];
+    this.#box(node, kit);
+    node.clipsContent = kit.clips ?? false;
+    const { layout } = kit;
+    node.layoutMode = layout?.direction ?? "NONE";
+    if (layout) {
+      node.layoutSizingHorizontal = "FIXED";
+      node.layoutSizingVertical = "FIXED";
+      node.primaryAxisAlignItems = layout.main;
+      node.counterAxisAlignItems = layout.cross;
+      node.itemSpacing = layout.gap;
+      const [top, right, bottom, left] = layout.padding;
+      node.paddingTop = top;
+      node.paddingRight = right;
+      node.paddingBottom = bottom;
+      node.paddingLeft = left;
+      // A border takes room in CSS.
+      node.strokesIncludedInLayout = kit.stroke?.align === "INSIDE";
+    }
+    if (node.minHeight !== (kit.minHeight ?? null)) node.minHeight = kit.minHeight ?? null;
+    node.resize(fits(kit.width), fits(kit.height));
+    for (const [at, child] of kit.children.entries()) await this.#child(node, at, child);
+    for (const old of (node as Parent).children.slice(kit.children.length)) old.remove();
+    // Now that the frame has its size, what lies loose in it finds its place.
+    for (const [at, child] of kit.children.entries())
+      if (child.loose || !layout) this.#hold(node, node.children[at] as DrawnNode, child, kit);
+    await this.#effects(node, kit);
+  }
+
+  /** Letters are not to the hair as wide in Figma as in a browser, and what holds on to an edge goes with it. */
+  #hold(parent: FrameNode, node: DrawnNode, kit: KitNode, around: KitFrame): void {
+    if (!kit.hold) return;
+    const place = (hold: Hold, at: number, size: number, had: number, has: number) => {
+      const more = has - had;
+      if (hold === "MAX") return [at + more, size] as const;
+      if (hold === "CENTER") return [at + more / 2, size] as const;
+      return [at, hold === "STRETCH" ? size + more : size] as const;
+    };
+    const [x, width] = place(kit.hold[0], kit.x, kit.width, around.width, parent.width);
+    const [y, height] = place(kit.hold[1], kit.y, kit.height, around.height, parent.height);
+    if (Math.abs(width - node.width) > 0.01 || Math.abs(height - node.height) > 0.01) {
+      if (kit.kind === "frame" || kit.kind === "rect") node.resize(fits(width), fits(height));
+    }
+    node.x = x;
+    node.y = y;
+  }
+
+  #vector(node: VectorNode, kit: KitVector): void {
+    node.vectorPaths = kit.paths.map(({ data, rule }) => ({ data, windingRule: rule }));
+    node.fills = (kit.fills ?? []).map((paint) => paintOf(this.#supply, paint, this.#light));
+    this.#strokes(node, kit.stroke);
+    if (kit.stroke) {
+      node.strokeWeight = kit.stroke.weight as number;
+      node.strokeCap = kit.stroke.cap ?? "NONE";
+      node.strokeJoin = kit.stroke.join ?? "MITER";
+    }
+  }
+
+  async #text(node: TextNode, kit: KitText): Promise<void> {
+    if (node.componentPropertyReferences?.characters) node.componentPropertyReferences = null;
+    const runs = await Promise.all(
+      kit.runs.map(async (run) => ({ run, font: await this.#fonts.get(run) })),
+    );
+    const [first] = runs;
+    if (first) node.fontName = first.font;
+    node.characters = kit.runs.map(({ text }) => text).join("");
+    let start = 0;
+    for (const { run, font } of runs) {
+      const end = start + run.text.length;
+      node.setRangeFontName(start, end, font);
+      node.setRangeFontSize(start, end, run.size);
+      node.setRangeLetterSpacing(start, end, { value: run.spacing ?? 0, unit: "PIXELS" });
+      node.setRangeLineHeight(
+        start,
+        end,
+        run.line === undefined ? { unit: "AUTO" } : { value: run.line, unit: "PIXELS" },
+      );
+      node.setRangeFills(start, end, [paintOf(this.#supply, run.fill, this.#light)]);
+      node.setRangeTextDecoration(
+        start,
+        end,
+        run.underline ? "UNDERLINE" : run.strike ? "STRIKETHROUGH" : "NONE",
+      );
+      node.setRangeTextCase(start, end, run.upper ? "UPPER" : "ORIGINAL");
+      const size = run.sizeVariable && this.#supply.variable(run.sizeVariable, this.#light);
+      if (size) node.setRangeBoundVariable(start, end, "fontSize", size);
+      start = end;
+    }
+    node.textAlignHorizontal = kit.align ?? "LEFT";
+    node.textTruncation = kit.cut ? "ENDING" : "DISABLED";
+    if (kit.cut) node.maxLines = kit.cut;
+    if (kit.across === "HUG") node.textAutoResize = "WIDTH_AND_HEIGHT";
+    else {
+      node.textAutoResize = "HEIGHT";
+      node.resize(fits(kit.width), fits(kit.height));
+    }
+    if (kit.property) {
+      const list = this.texts.get(kit.property) ?? [];
+      list.push(node);
+      this.texts.set(kit.property, list);
+    }
+  }
+}
