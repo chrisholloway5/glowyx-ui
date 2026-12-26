@@ -1,0 +1,14 @@
+{
+  "id": "message-globe",
+  "title": "Message with globe",
+  "category": "communication",
+  "tags": [
+    "comment online",
+    "public comment",
+    "world comment",
+    "comment language",
+    "chat online",
+    "public chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-globe", "inside": true, "move": [-6.75, -9] }]
+}

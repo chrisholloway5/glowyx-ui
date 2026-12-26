@@ -1,0 +1,14 @@
+{
+  "id": "message-link",
+  "title": "Message with chain link",
+  "category": "communication",
+  "tags": [
+    "comment link",
+    "linked comment",
+    "connect comment",
+    "comment url",
+    "chat link",
+    "linked chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-link", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "message-coffee",
+  "title": "Message with cup",
+  "category": "communication",
+  "tags": [
+    "comment break",
+    "coffee comment",
+    "cafe comment",
+    "comment for drinks",
+    "chat break",
+    "coffee chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-coffee", "inside": true, "move": [-6.75, -9] }]
+}
