@@ -1,0 +1,17 @@
+{
+  "id": "tumble-dry-high",
+  "title": "Tumble dry high",
+  "category": "cleaning",
+  "tags": ["hot", "dryer", "three dots", "care symbol", "laundry label"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "circle": [12, 12, 6.75] },
+    { "role": "dot", "circle": [8.25, 12, 1] },
+    { "role": "dot", "circle": [12, 12, 1] },
+    { "role": "dot", "circle": [15.75, 12, 1] }
+  ],
+  "allow": {
+    "weight": "the square of a care label, as large as the dryer's",
+    "double": "the dots say how hot it may be"
+  }
+}
