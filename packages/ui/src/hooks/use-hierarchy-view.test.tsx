@@ -65,7 +65,7 @@ function Chart({ data = world, ...options }: Options & { data?: HierarchyNode })
     step: (from, key) => {
       if (key !== "Backspace") return step(from, key);
       up();
-      return null;
+      return from;
     },
     onPick: (i) => open(marks[i]?.id ?? ""),
   });
