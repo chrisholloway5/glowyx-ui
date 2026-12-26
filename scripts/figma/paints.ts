@@ -17,7 +17,7 @@ import { filterOf, type Tint, tinted } from "./filters.ts";
 import { alongAngle, coloursOf, isColour, type ShapePlace, svgWay } from "./gradients.ts";
 import { listed } from "./lengths.ts";
 import type { Reading } from "./open.ts";
-import type { Ovals } from "./outlines.ts";
+import { type Ovals, ovalPath } from "./outlines.ts";
 import { get, type Prop, px } from "./page/props.ts";
 import type { RawGradient, Rect } from "./page/read.ts";
 
@@ -348,6 +348,35 @@ export class Look {
     return [left, top, width - left - right, height - top - bottom];
   }
 
+  /** The part of a box that its colour keeps to, where it leaves an edge free that shows what is behind. */
+  #clear(box: Rect): Omit<Patch, "fill"> | undefined {
+    // The colour goes by the last of the pictures.
+    const clip = listed(this.of("background-clip")).at(-1);
+    const borders = this.borders();
+    const isSeen = SIDES.some((side, at) => borders[at] && this.colour(`border-${side}-color`));
+    if (clip === "padding-box") return isSeen || borders.every((each) => !each) ? undefined : {};
+    if (clip !== "content-box") return undefined;
+    const [top, right, bottom, left] = SIDES.map(
+      (side, at) => (borders[at] ?? 0) + this.px(`padding-${side}`),
+    ) as [number, number, number, number];
+    if (top + right + bottom + left < 0.1) return undefined;
+    const part: Rect = [left, top, box[2] - left - right, box[3] - top - bottom];
+    if (part[2] < 0.05 || part[3] < 0.05) return undefined;
+    const most = Math.min(box[2], box[3]) / 2;
+    const [tl, tr, br, bl] = this.corners(box).map((corner) => Math.min(corner, most)) as [
+      ...[number, number, number, number],
+    ];
+    const less = (corner: number, across: number, down: number) =>
+      [Math.max(0, corner - across), Math.max(0, corner - down)] as const;
+    const corners: Ovals = [
+      less(tl, left, top),
+      less(tr, right, top),
+      less(br, right, bottom),
+      less(bl, left, bottom),
+    ];
+    return { part, data: ovalPath([0, 0, part[2], part[3]], corners) };
+  }
+
   /** What fills a box, the lowest first, and what of it needs layers. `odd` hears of what Figma can't show. */
   ground(box: Rect, odd: (what: string) => void): Ground {
     return this.of("background-clip") === "text"
@@ -372,7 +401,9 @@ export class Look {
       else ground.patches.push(patch);
     };
     const below = this.colour("background-color");
-    if (below) lay({ fill: below });
+    const clear = below && this.#clear(box);
+    if (clear) ground.patches.push({ ...clear, fill: below });
+    else if (below) lay({ fill: below });
     const image = this.of("background-image");
     if (image === "none" || image === "") return ground;
     const [layers, dark] = [listed(image), listed(this.dark("background-image"))];

@@ -27,6 +27,31 @@ describe("a fill", () => {
     ]);
   });
 
+  it("keeps clear of a border that shows what is behind", () => {
+    const line = (colour: string) => ({
+      "border-top-width": "4px",
+      "border-top-style": "solid",
+      "border-top-color": colour,
+    });
+    const clip = { ...blue, "background-clip": "padding-box" };
+    const open = lookOf({ look: { ...clip, ...line("rgba(0, 0, 0, 0)") } });
+    expect(open.look.ground(box, open.hear)).toMatchObject({ fills: [], patches: [{}] });
+    const shut = lookOf({ look: { ...clip, ...line("rgb(0, 0, 0)") } });
+    expect(shut.look.ground(box, shut.hear)).toMatchObject({ patches: [] });
+  });
+
+  it("keeps to the room of the content where the sheet says so", () => {
+    const look = {
+      ...{ ...blue, "background-clip": "content-box" },
+      ...{ "padding-top": "3px", "padding-left": "3px" },
+    };
+    const { look: read, hear } = lookOf({ look });
+    expect(read.ground(box, hear)).toMatchObject({
+      fills: [],
+      patches: [{ part: [3, 3, 97, 37], fill: { color: [0, 0, 1, 1] } }],
+    });
+  });
+
   it("is the next variable when the component's own has another value here", () => {
     // A button's own variable has one default, and each variant falls back on another colour.
     const { look, hear } = lookOf({
