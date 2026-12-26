@@ -1,0 +1,17 @@
+{
+  "id": "store-clock",
+  "title": "Store with clock",
+  "category": "commerce",
+  "tags": [
+    "shop history",
+    "recent shop",
+    "scheduled shop",
+    "shop time",
+    "storefront history",
+    "recent storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-clock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

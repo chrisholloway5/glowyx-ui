@@ -1,0 +1,7 @@
+{
+  "id": "store-plus",
+  "title": "Store with plus",
+  "category": "commerce",
+  "tags": ["add shop", "new shop", "create shop", "extra shop", "add storefront", "new storefront"],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-plus" }]
+}

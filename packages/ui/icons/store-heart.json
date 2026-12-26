@@ -1,0 +1,17 @@
+{
+  "id": "store-heart",
+  "title": "Store with heart",
+  "category": "commerce",
+  "tags": [
+    "loved shop",
+    "liked shop",
+    "shop wishlist",
+    "health shop",
+    "loved storefront",
+    "liked storefront"
+  ],
+  "shapes": [{ "part": "store-beside" }, { "part": "badge-heart" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}
