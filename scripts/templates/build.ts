@@ -26,6 +26,8 @@ const WORK = join(repo, ".templates");
 /** The sites as a server gives them: <SITE>/templates/<id>/index.html. */
 export const SITE = join(WORK, "site");
 export const pathOf = (id: string) => `/templates/${id}`;
+/** What Next wrote for one, with the files that its site goes without. */
+export const builtOf = (id: string) => join(WORK, id, ".next/server/app");
 
 /** What a search engine reads nowhere else: a demo is no page of ours, and its own address isn't real. */
 const NOINDEX = '<meta name="robots" content="noindex"/>';
