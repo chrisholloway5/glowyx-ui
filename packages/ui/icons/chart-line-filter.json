@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-filter",
+  "title": "Line chart with funnel",
+  "category": "charts",
+  "tags": [
+    "filter line chart",
+    "sort line chart",
+    "narrow line chart",
+    "line chart criteria",
+    "filter trend report",
+    "sort trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-filter" }]
+}

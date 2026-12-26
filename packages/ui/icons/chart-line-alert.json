@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-alert",
+  "title": "Line chart with alert",
+  "category": "charts",
+  "tags": [
+    "line chart warning",
+    "line chart problem",
+    "line chart error",
+    "check line chart",
+    "trend report warning",
+    "trend report problem"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-search",
+  "title": "Line chart search",
+  "category": "charts",
+  "tags": [
+    "find line chart",
+    "look for line chart",
+    "browse line chart",
+    "line chart lookup",
+    "find trend report",
+    "look for trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-search" }]
+}

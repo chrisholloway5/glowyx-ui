@@ -1,0 +1,14 @@
+{
+  "id": "chart-line-plus",
+  "title": "Line chart with plus",
+  "category": "charts",
+  "tags": [
+    "add line chart",
+    "new line chart",
+    "create line chart",
+    "extra line chart",
+    "add trend report",
+    "new trend report"
+  ],
+  "shapes": [{ "part": "chart-line" }, { "part": "badge-plus" }]
+}
