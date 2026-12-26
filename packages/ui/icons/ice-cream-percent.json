@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-percent",
+  "title": "Ice cream with percent sign",
+  "category": "food",
+  "tags": [
+    "ice cream discount",
+    "ice cream rate",
+    "ice cream offer",
+    "ice cream sale",
+    "dessert discount",
+    "dessert rate"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-percent" }]
+}

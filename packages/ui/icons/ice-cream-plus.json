@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-plus",
+  "title": "Ice cream with plus",
+  "category": "food",
+  "tags": [
+    "add ice cream",
+    "new ice cream",
+    "create ice cream",
+    "extra ice cream",
+    "add dessert",
+    "new dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-plus" }]
+}

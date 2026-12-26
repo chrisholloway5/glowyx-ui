@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-heart",
+  "title": "Ice cream with heart",
+  "category": "food",
+  "tags": [
+    "loved ice cream",
+    "liked ice cream",
+    "ice cream wishlist",
+    "health ice cream",
+    "loved dessert",
+    "liked dessert"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-heart" }]
+}
