@@ -307,6 +307,19 @@ describe("AskSelection", () => {
     expect(bar()).not.toBeNull();
   });
 
+  it("doesn't come back for old words when it is no longer disabled", () => {
+    const { rerender } = render(<Area />);
+    mark("a", 4, 8);
+    expect(bar()).not.toBeNull();
+    rerender(<Area disabled />);
+    getSelection()?.removeAllRanges();
+    changed();
+    rerender(<Area />);
+    expect(bar()).toBeNull();
+    fireEvent.keyDown(document.body, { key: "j", code: "KeyJ", ctrlKey: true });
+    expect(bar()).toBeNull();
+  });
+
   it("keeps to the message in which the marking began, and to its own area", () => {
     const onAction = vi.fn<(value: string, details: AskSelectionDetails) => void>();
     render(
@@ -429,6 +442,8 @@ describe("PromptQuote", () => {
       />,
     );
     expect(screen.getByRole("blockquote")).toHaveTextContent("<img src=x onerror=alert(1)>");
+    // A quote in Arabic on an English page has its full stop where it belongs.
+    expect(screen.getByRole("blockquote")).toHaveAttribute("dir", "auto");
     expect(document.querySelector("img")).toBeNull();
     expect(screen.getByText("Assistant")).toBeInTheDocument();
     expect(screen.queryByRole("button")).toBeNull();

@@ -157,6 +157,14 @@ describe("ChangeReview", () => {
     expect(onDecisionsChange).toHaveBeenLastCalledWith({ 1: "rejected" }, { id: "1" });
   });
 
+  it("keeps its counts in their own order on a page from right to left", () => {
+    render(<ChangeReview before={before} after={after} />);
+    // Else "3 open" is read as "open 3" there.
+    for (const count of ["3 changes", "3 open"]) {
+      expect(screen.getByText(count).tagName).toBe("BDI");
+    }
+  });
+
   it("decides what is open at once, and all of it when nothing is", async () => {
     const user = userEvent.setup();
     const onDecisionsChange = vi.fn();

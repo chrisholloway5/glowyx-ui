@@ -768,11 +768,14 @@ export const ChangeReviewBar = forwardRef<HTMLDivElement, ChangeReviewBarProps>(
           className="inline-flex min-h-7 items-center gap-2 pe-1 tabular-nums"
         >
           {isWriting && <Spinner decorative size="xs" />}
-          {isWriting
-            ? labels.writing
-            : count > 0
-              ? labels.position(current + 1, count)
-              : labels.none}
+          {/* Else "2 of 5" would turn round on a page from right to left. */}
+          <bdi>
+            {isWriting
+              ? labels.writing
+              : count > 0
+                ? labels.position(current + 1, count)
+                : labels.none}
+          </bdi>
         </span>
         {count > 0 && (
           <>
@@ -793,12 +796,12 @@ export const ChangeReviewBar = forwardRef<HTMLDivElement, ChangeReviewBarProps>(
               <ChevronDownIcon />
             </ToolbarButton>
             <ToolbarSeparator />
-            <span
+            <bdi
               data-slot="change-review-open"
               className="px-1.5 text-muted-foreground tabular-nums"
             >
               {labels.open(open)}
-            </span>
+            </bdi>
             <ToolbarButton onClick={() => decideAll("rejected")}>{labels.rejectAll}</ToolbarButton>
             <ToolbarButton onClick={() => decideAll("accepted")}>{labels.acceptAll}</ToolbarButton>
           </>

@@ -309,7 +309,10 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
     close(marked);
   });
 
+  // Nobody listens meanwhile, so the words may no longer be marked afterwards.
+  if (disabled && marked) setMarked(null);
   useEffect(() => {
+    if (disabled) known.current = null;
     const page = disabled ? undefined : root.current?.ownerDocument;
     if (!page) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -555,6 +558,7 @@ export const PromptQuote = forwardRef<HTMLElement, PromptQuoteProps>(function Pr
               </div>
             )}
             <blockquote
+              dir="auto"
               data-slot="prompt-quote-text"
               className="wrap-anywhere line-clamp-2 text-muted-foreground"
             >

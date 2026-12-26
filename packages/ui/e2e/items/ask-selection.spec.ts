@@ -199,6 +199,17 @@ test("puts the words into a prompt, and the focus goes with them @engines", asyn
   await expect(page.getByRole("textbox")).toBeFocused();
 });
 
+test("goes when somebody presses into a field to write @engines", async ({ page }) => {
+  await open(page, "Quoted");
+  await mark(page, ["answer", 3], ["answer", 17]);
+  await expect(bar(page)).toBeVisible();
+  await page.getByRole("textbox").click();
+  await expect(bar(page)).toHaveCount(0);
+  await page.keyboard.type("When?");
+  await expect(page.getByRole("textbox")).toHaveValue("When?");
+  await expect(bar(page)).toHaveCount(0);
+});
+
 test("follows its words as they scroll, stays in sight, and goes with them @engines", async ({
   page,
 }) => {
