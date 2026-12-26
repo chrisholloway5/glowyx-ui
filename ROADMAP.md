@@ -150,33 +150,17 @@ Finished too, beside these pieces:
 
 | What | For | Steps done |
 |:---|:---|:---|
-| [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 8 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
 | [Fonts: from 130 to more than 500](#fonts-from-130-to-more-than-500) | 0.3.0 | 2 of 5 |
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
-| [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 4 of 7 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
 
 <!-- /sync:begun -->
 
 A tick in this part means that the step is done. The whole is checked when it has all of its ticks. A step that turns up later is added here, and the branches change every day, so what they hold may not work yet.
-
-### Repairs for 0.2.2
-
-For 0.2.2. What has a tick here is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/27) and has had its second look.
-
-- [x] Long tables: with 1,000 rows, opening a menu beside one took the browser two seconds, and adding a row, or a letter in a field inside it, about one. With the repair each takes about a hundredth of a second or less.
-- [x] Nearly all of the 249 style rules behind it are rewritten, and tests refuse new ones of that kind.
-- [x] Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space without Tailwind CSS too.
-- [x] Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time stay on one line in Firefox.
-- [x] A second look at the changed rules by somebody who didn't write them, so that nothing looks different by accident. It found five faults, all mended.
-- [x] Holding the pages against how they looked before once more: all with Tailwind CSS, and a part of them on a narrow screen, on paper, from right to left, in Firefox and in the engine of Safari.
-- [x] Three faults that the first long round of random tests found: colouring a shell command with one very long line, and searching 100,000 Korean letters in a row, took seconds; and an event that repeats each month lost a day where the clock goes back at night.
-- [x] Some 15 repairs of components that are out, which were made for 0.3.0 first. They are brought over, and [0.2.2](#022-fixes) names them.
-- [ ] Bringing all of it to `main`, with every check green.
 
 ### Components that are being made
 
@@ -325,12 +309,12 @@ For 0.3.0.
 
 ### Files that prove where they come from
 
-For 0.2.2.
+This needs no version.
 
 - [x] Every version on npm since 0.1.0 is signed with where and how it was built.
 - [x] The package and its proof as files of the three [releases](https://github.com/chrisholloway5/glowyx-ui/releases) that were out by 26 December 2026.
 - [x] A release adds the same files by itself, and [the security page](SECURITY.md#check-the-package-you-have) says how to check one.
-- [ ] The first release that does it.
+- [ ] The first release that does it, which is 0.2.2.
 - [x] Once a week, a long round of tests with inputs that nobody thought of.
 - [ ] That round without a fault: the first one found the three above.
 - [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered. All answers but two are written, and none is sent.
@@ -340,8 +324,8 @@ For 0.2.2.
 This needs no version.
 
 - [x] The entries for the shadcn registry directory and for lists of React libraries are written.
-- [ ] A repair of our registry's list, so that `npx shadcn search` can read it. It is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/28), and has to be tried once against the live site after that. Adding a component by its name works already.
-- [ ] Sending the entries, one after another.
+- [x] A repair of our registry's list: `npx shadcn search` finds the components, also on the live site.
+- [x] Sending the entries, to the shadcn directory and to six lists. One list has taken it in. The others are waiting for their maintainers.
 - [ ] A small starter app that opens in the browser. It is written, and nobody has opened it there yet. Then the readme leads to it.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
@@ -357,7 +341,7 @@ For 0.4.0. It is on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/
 
 ### Faults that we know
 
-What [0.2.2](#022-fixes) mends isn't in this list. The rest is meant for 0.3.0 where nothing else is said.
+All of it is meant for 0.3.0 where nothing else is said.
 
 In components that are out:
 
@@ -443,7 +427,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 #### Before it can go out
 
-- [ ] The [repairs](#repairs-for-022) are on `main`, and the points above have their ticks.
+- [x] The points above have their ticks.
 - [x] The release adds the files that prove where they come from.
 - [ ] The random tests have run once without a fault.
 - [ ] Every check on GitHub is green.
