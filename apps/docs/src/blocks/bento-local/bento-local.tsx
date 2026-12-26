@@ -131,10 +131,10 @@ export function BentoLocal({
                 </>
               }
               description={
-                <>
+                <bdi>
                   {street}
                   {address && <>, {address.city}</>}
-                </>
+                </bdi>
               }
             />
             {plan && (
