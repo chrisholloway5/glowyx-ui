@@ -1,0 +1,14 @@
+{
+  "id": "code-down",
+  "title": "Code with arrow down",
+  "category": "development",
+  "tags": [
+    "download code",
+    "code down",
+    "save code",
+    "lower code",
+    "download source",
+    "source down"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-arrow-down" }]
+}

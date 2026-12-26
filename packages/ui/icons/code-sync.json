@@ -1,0 +1,14 @@
+{
+  "id": "code-sync",
+  "title": "Code with round arrow",
+  "category": "development",
+  "tags": [
+    "refresh code",
+    "sync code",
+    "update code",
+    "renew code",
+    "refresh source",
+    "sync source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-sync" }]
+}

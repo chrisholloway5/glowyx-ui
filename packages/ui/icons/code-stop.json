@@ -1,0 +1,7 @@
+{
+  "id": "code-stop",
+  "title": "Code with stop",
+  "category": "development",
+  "tags": ["stop code", "end code", "halt code", "code ended", "stop source", "end source"],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-stop" }]
+}

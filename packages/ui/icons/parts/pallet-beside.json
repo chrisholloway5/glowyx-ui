@@ -1,0 +1,11 @@
+{
+  "title": "Pallet with one box, for a mark",
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 9, 9, 1.5] },
+    { "role": "line", "line": [2.25, 15.75, 21.75, 15.75] },
+    { "role": "line", "line": [2.25, 21.75, 21.75, 21.75] },
+    { "role": "line", "line": [3.75, 15.75, 3.75, 21.75] },
+    { "role": "line", "line": [12, 15.75, 12, 21.75] },
+    { "role": "line", "line": [20.25, 15.75, 20.25, 21.75] }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "code",
+  "title": "Code",
+  "category": "development",
+  "names": ["code", "source"],
+  "shapes": [{ "part": "code-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "play",
+    "clock",
+    "pause",
+    "stop",
+    "cog",
+    "zap",
+    "user",
+    "sync",
+    "down",
+    "up",
+    "share",
+    "question"
+  ]
+}

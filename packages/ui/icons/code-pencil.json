@@ -1,0 +1,7 @@
+{
+  "id": "code-pencil",
+  "title": "Code edit",
+  "category": "development",
+  "tags": ["edit code", "change code", "rename code", "write code", "edit source", "change source"],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-pencil" }]
+}
