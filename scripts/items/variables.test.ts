@@ -165,7 +165,7 @@ describe("variableRows", () => {
     const dock = { ...drawn, id: "dock", variables } as Item;
     expect(variableRows([dock]).at(-1)).toMatchObject({
       name: "--glowyx-dock-scale",
-      group: "components-hooks",
+      group: `components-${drawn.category}`,
       type: "number",
       what: "How large it grows.",
       light: "1.5",
