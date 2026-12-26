@@ -307,7 +307,7 @@ export default {
     "checkout-parts-payment": "Your provider's fields, and a refusal",
     "checkout-parts-draft": "What was entered comes back",
   },
-  stage: "fill",
+  panel: { stage: "fill" },
   notes: [
     {
       id: "form",
