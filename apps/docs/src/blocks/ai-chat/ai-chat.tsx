@@ -168,10 +168,13 @@ function Page({
 
   // What was pressed to ask is often gone by now, and the focus with it. Then it goes to where the next question is
   // written, but not where that would open a keyboard over the answer.
+  const before = useRef(isBusy);
   useEffect(() => {
+    const hasBegun = isBusy && !before.current;
+    before.current = isBusy;
     const { activeElement } = document;
     const isLost = !activeElement || activeElement === document.body;
-    if (isBusy && isLost && matchMedia("(any-pointer: fine)").matches) box.current?.focus();
+    if (hasBegun && isLost && matchMedia("(any-pointer: fine)").matches) box.current?.focus();
   }, [isBusy]);
 
   const [shown, setShown] = useState(() => ({ id: chatId, visit: 0, known: idsOf(messages) }));
