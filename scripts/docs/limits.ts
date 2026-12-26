@@ -68,8 +68,9 @@ export const limits = {
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
   template: { title: "Section", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
   alone: { title: "Section alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
-  // Its frame, each of its pages with a picture, and the names of all that it is made of.
-  whole: { title: "Template", script: 240 * kB, html: 145 * kB, gz: 22 * kB },
+  // Its frame, each of its pages with a picture and its sections, and the names of all that it is made of. One
+  // with eight pages has 160 kB of HTML.
+  whole: { title: "Template", script: 240 * kB, html: 200 * kB, gz: 27 * kB },
   // Interface has 268 icons, and a category may have 300. Each is drawn in the HTML, and once more in
   // what React wakes up with: a kilobyte for one.
   icons: { title: "Icons", script: 315 * kB, html: 465 * kB, gz: 64 * kB },
@@ -112,7 +113,7 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
  * template as a site of its own, with its scripts and its fonts: what one of its pages may weigh is held in
  * the tests of all templates (packages/ui/e2e/templates).
  */
-export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB, live: 8 * MB } as const;
+export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB, live: 12 * MB } as const;
 
 /** The live template that a file belongs to. */
 const liveOf = (path: string) => /^templates\/[^/]+(?=\/)/.exec(path)?.[0];

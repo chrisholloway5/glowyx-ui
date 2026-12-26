@@ -241,13 +241,13 @@ describe("judge", () => {
   it("holds each live template by itself, with all of its files", () => {
     const files = new Map([
       ["templates/shop/index.html", 5_000_000],
-      ["templates/shop/_next/static/a.js", 4_000_000],
+      ["templates/shop/_next/static/a.js", 9_000_000],
       ["templates/cafe/index.html", 1_000_000],
       ["templates/shop.zip", 9_000_000],
       ["templates/index.html", 9_000],
     ]);
     const { rows, problems } = judge(weights({ files }));
-    expect(problems).toEqual(["/templates/shop/: 9 MB as a live site, over 8 MB"]);
+    expect(problems).toEqual(["/templates/shop/: 14 MB as a live site, over 12 MB"]);
     expect(rows.find(({ title }) => title === "Live template")).toMatchObject({ count: 2 });
   });
 
