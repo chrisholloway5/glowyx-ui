@@ -172,7 +172,7 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
     ),
     {
       ...props,
-      // A router's link fails without an address.
+      // A router's link fails without an address. When it is left out, the words it had stay, in children.
       render: leads ? render : undefined,
       // What can't be followed can't be pressed either: with onClick only a mouse could.
       onClick: leads ? props.onClick : undefined,
