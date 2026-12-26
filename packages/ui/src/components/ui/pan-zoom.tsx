@@ -292,11 +292,11 @@ export const PanZoom = forwardRef<HTMLElement, PanZoomProps>(function PanZoom(
   const isWhole = [view.x - 0.5, view.y - 0.5, view.zoom - whole].every(
     (off) => Math.abs(off) < NEAR,
   );
-  // What shows all of it goes on doing so in a frame of another size, such as the whole screen.
+  // What shows all of it goes on doing so in a frame of another size, such as the whole screen, and when it grows itself.
   const wasWhole = useRef(false);
   useIsomorphicLayoutEffect(() => {
     if (wasWhole.current) fit();
-  }, [room.width, room.height]);
+  }, [room.width, room.height, content.width, content.height]);
   useIsomorphicLayoutEffect(() => {
     wasWhole.current = isMeasured && isWhole;
   });

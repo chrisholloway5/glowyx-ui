@@ -270,6 +270,26 @@ describe("PanZoom", () => {
     expect(level()).toBe("113%");
   });
 
+  it("goes on showing all of a diagram that grows, and leaves a part of it that is enlarged", () => {
+    const props = { actualSize: true, minZoom: 0.1 };
+    const { rerender } = setup(props);
+    const grow = (width: number, height: number) => {
+      rerender(<Plan {...props} content={{ width, height }} />);
+      settle();
+    };
+    fireEvent.click(button("Show everything"));
+    settle();
+    expect(level()).toBe("50%");
+    grow(1600, 400);
+    expect(level()).toBe("25%");
+    expect(isOff("Show everything")).toBe(true);
+    fireEvent.click(button("Zoom in"));
+    settle();
+    expect(level()).toBe("38%");
+    grow(3200, 400);
+    expect(level()).toBe("38%");
+  });
+
   it("passes on what it is given, and works in StrictMode", () => {
     const [root, content] = [createRef<HTMLElement>(), createRef<HTMLElement>()];
     const onKeyDown = vi.fn();
