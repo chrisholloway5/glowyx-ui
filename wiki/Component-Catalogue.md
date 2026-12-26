@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->562 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->565 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (27) ·
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (37) ·
-[Commerce](#commerce) (45) ·
+[Commerce](#commerce) (48) ·
 [Website sections](#website-sections) (17) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -627,6 +627,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
+| [Nutrition Table](https://glowyx-ui.com/docs/components/nutrition-table/) | What is in a food by 100 g and by portion, with its ingredients and allergens. |
 | [Order Card](https://glowyx-ui.com/docs/components/order-card/) | One past order in a list: its state, day, goods, total and what can be done. |
 | [Order Summary](https://glowyx-ui.com/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
 | [Pay Button](https://glowyx-ui.com/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
@@ -639,6 +640,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Price](https://glowyx-ui.com/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://glowyx-ui.com/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Product Card](https://glowyx-ui.com/docs/components/product-card/) | One product in a list: picture, name, price, stars, colours and a quick add. |
+| [Product Filters](https://glowyx-ui.com/docs/components/product-filters/) | Filters a list by brand, size, colour and more, with counts and what is applied. |
 | [Product Grid](https://glowyx-ui.com/docs/components/product-grid/) | A list of products in columns that fit, with loading, none found and load more. |
 | [Quantity Stepper](https://glowyx-ui.com/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://glowyx-ui.com/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
@@ -647,6 +649,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Review Form](https://glowyx-ui.com/docs/components/review-form/) | Lets a customer give stars, words and pictures, and saves what was begun. |
 | [Seat Picker](https://glowyx-ui.com/docs/components/seat-picker/) | Chooses seats on a plan of a hall, a bus or a plane, by hand or the best ones free. |
 | [Shipping Options](https://glowyx-ui.com/docs/components/shipping-options/) | Chooses how and when an order arrives, by the day it comes and what it costs. |
+| [Size Guide](https://glowyx-ui.com/docs/components/size-guide/) | A table of sizes in centimetres and inches that finds the size for your measures. |
 | [Sticky Buy Bar](https://glowyx-ui.com/docs/components/sticky-buy-bar/) | Keeps the buy button at hand once the main one has scrolled out of sight. |
 | [Stock Status](https://glowyx-ui.com/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Store Credit](https://glowyx-ui.com/docs/components/store-credit/) | Pays a part with a gift card, credit or points, and says what is left to pay. |

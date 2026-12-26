@@ -120,6 +120,13 @@ test("it scrolls inside a dialog on a phone, and nothing stands out", async ({ p
   await expect(page.getByRole("button", { name: "Size guide" })).toBeFocused();
 });
 
+test("a measure with a long name breaks it before the table has to scroll", async ({ page }) => {
+  await openPage(page);
+  const scroller = page.locator("#named [data-slot=table-container]");
+  await expect(scroller.getByRole("cell", { name: "23" })).toBeVisible();
+  expect(await scroller.evaluate((each) => each.scrollWidth - each.clientWidth)).toBeLessThan(1);
+});
+
 for (const id of ["long", "long-rtl"]) {
   test(`words of forty wide letters break at 220 px (${id})`, async ({ page }) => {
     await openPage(page);

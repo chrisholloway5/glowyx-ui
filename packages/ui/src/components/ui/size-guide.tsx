@@ -580,16 +580,22 @@ export const SizeGuideTable = forwardRef<HTMLElement, SizeGuideTableProps>(funct
         </colgroup>
         <TableHeader>
           <TableRow>
-            <TableHead scope="col" pin="start">
+            <TableHead scope="col" pin="start" className="py-1.5 align-bottom">
               {systems.length > 1 ? system : words.size}
             </TableHead>
             {others.map((each) => (
-              <TableHead key={each} scope="col">
+              <TableHead key={each} scope="col" className="py-1.5 align-bottom">
                 {each}
               </TableHead>
             ))}
             {measures.map(({ id, label }) => (
-              <TableHead key={id} scope="col" numeric>
+              // A long name breaks, or a column of two digits would push the others out of sight.
+              <TableHead
+                key={id}
+                scope="col"
+                numeric
+                className="whitespace-normal py-1.5 align-bottom"
+              >
                 {label}
               </TableHead>
             ))}

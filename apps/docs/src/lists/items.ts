@@ -707,6 +707,8 @@ import numberPadItem from "../content/items/number-pad.ts";
 import numberScrubItem from "../content/items/number-scrub.ts";
 import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
+import nutritionTableItem from "../content/items/nutrition-table.ts";
+import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import offsetBoxItem from "../content/items/offset-box.ts";
 import openCloseIconsItem from "../content/items/open-close-icons.ts";
@@ -800,6 +802,7 @@ import pricingTableItem from "../content/items/pricing-table.ts";
 import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
+import productFiltersItem from "../content/items/product-filters.ts";
 import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
@@ -940,6 +943,8 @@ import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import sitePageItem from "../content/items/site-page.ts";
+import sizeGuideItem from "../content/items/size-guide.ts";
+import sizeGuideMeasuresItem from "../content/items/size-guide-measures.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
 import skipLinkItem from "../content/items/skip-link.ts";
@@ -1791,6 +1796,7 @@ export const items = listOf(
   deliveryTrackerItem,
   freeShippingMeterItem,
   giftOptionsItem,
+  nutritionTableItem,
   orderCardItem,
   orderSummaryItem,
   payButtonItem,
@@ -1803,6 +1809,7 @@ export const items = listOf(
   priceItem,
   priceTiersItem,
   productCardItem,
+  productFiltersItem,
   productGridItem,
   quantityStepperItem,
   ratingSummaryItem,
@@ -1811,6 +1818,7 @@ export const items = listOf(
   reviewFormItem,
   seatPickerItem,
   shippingOptionsItem,
+  sizeGuideItem,
   stickyBuyBarItem,
   stockStatusItem,
   storeCreditItem,
@@ -2353,6 +2361,7 @@ export const items = listOf(
   navItemClassesItem,
   nearControlItem,
   numberScrubTargetItem,
+  nutritionTableValuesItem,
   observeSizeItem,
   offsetBoxItem,
   optionTreeItem,
@@ -2437,6 +2446,7 @@ export const items = listOf(
   signatureInkItem,
   signaturePictureItem,
   sitePageItem,
+  sizeGuideMeasuresItem,
   skipLinkTargetItem,
   sliderMathItem,
   slopeChartLinesItem,

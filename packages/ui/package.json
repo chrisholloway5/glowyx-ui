@@ -1596,6 +1596,10 @@
       "types": "./dist/components/ui/number-text.d.ts",
       "default": "./dist/components/ui/number-text.js"
     },
+    "./nutrition-table": {
+      "types": "./dist/components/ui/nutrition-table.d.ts",
+      "default": "./dist/components/ui/nutrition-table.js"
+    },
     "./observe-size": {
       "types": "./dist/lib/observe-size.d.ts",
       "default": "./dist/lib/observe-size.js"
@@ -1831,6 +1835,10 @@
     "./product-card": {
       "types": "./dist/components/ui/product-card.d.ts",
       "default": "./dist/components/ui/product-card.js"
+    },
+    "./product-filters": {
+      "types": "./dist/components/ui/product-filters.d.ts",
+      "default": "./dist/components/ui/product-filters.js"
     },
     "./product-grid": {
       "types": "./dist/components/ui/product-grid.d.ts",
@@ -2267,6 +2275,10 @@
     "./site-footer": {
       "types": "./dist/components/ui/site-footer.d.ts",
       "default": "./dist/components/ui/site-footer.js"
+    },
+    "./size-guide": {
+      "types": "./dist/components/ui/size-guide.d.ts",
+      "default": "./dist/components/ui/size-guide.js"
     },
     "./skeleton": {
       "types": "./dist/components/ui/skeleton.d.ts",

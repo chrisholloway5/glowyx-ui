@@ -6218,6 +6218,18 @@
       ]
     },
     {
+      "name": "nutrition-table",
+      "type": "registry:ui",
+      "title": "Nutrition Table",
+      "description": "What is in a food by 100 g and by portion, with its ingredients and allergens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/nutrition-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "order-card",
       "type": "registry:ui",
       "title": "Order Card",
@@ -6362,6 +6374,18 @@
       ]
     },
     {
+      "name": "product-filters",
+      "type": "registry:ui",
+      "title": "Product Filters",
+      "description": "Filters a list by brand, size, colour and more, with counts and what is applied.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-filters.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "product-grid",
       "type": "registry:ui",
       "title": "Product Grid",
@@ -6453,6 +6477,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/shipping-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "size-guide",
+      "type": "registry:ui",
+      "title": "Size Guide",
+      "description": "A table of sizes in centimetres and inches that finds the size for your measures.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/size-guide.tsx",
           "type": "registry:ui"
         }
       ]
@@ -13647,6 +13683,18 @@
       ]
     },
     {
+      "name": "nutrition-table-values",
+      "type": "registry:lib",
+      "title": "Nutrition Table Values",
+      "description": "Reads the values of a food, reckons a portion and rounds it as labels do.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/nutrition-table-values.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "observe-size",
       "type": "registry:lib",
       "title": "Observe Size",
@@ -14651,6 +14699,18 @@
         {
           "path": "packages/ui/src/components/ui/site-page.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "size-guide-measures",
+      "type": "registry:lib",
+      "title": "Size Guide Measures",
+      "description": "Writes centimetres in inches as a tape has them, and finds a size by its measures.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/size-guide-measures.ts",
+          "type": "registry:lib"
         }
       ]
     },

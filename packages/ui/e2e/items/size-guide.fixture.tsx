@@ -103,6 +103,15 @@ createRoot(document.getElementById("root") as HTMLElement).render(
         </DialogContent>
       </Dialog>
     </section>
+    <section id="named" style={{ width: 280 }}>
+      <SizeGuide
+        locale="en-IE"
+        measures={[{ id: "foot", label: "Length of the foot without a sock" }]}
+        sizes={[{ id: "36", labels: { EU: "36", UK: "3½", US: "5½" }, measures: { foot: 23 } }]}
+      >
+        <SizeGuideTable />
+      </SizeGuide>
+    </section>
     <Long id="long" dir="ltr" />
     <Long id="long-rtl" dir="rtl" />
   </div>,
