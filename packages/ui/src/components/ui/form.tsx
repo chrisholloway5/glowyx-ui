@@ -12,6 +12,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { FormNamesContext } from "../../hooks/form-names-context.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 // Base UI's own default for the values: an object that holds anything.
@@ -28,13 +29,15 @@ const focusedBeside = (node: Element) =>
  * by the `name` of their Field, and only when its reply comes.
  */
 export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
-  { className, children, errors, onSubmitCapture, onResetCapture, ...props },
+  { className, children, errors, onSubmitCapture, onResetCapture, onFocusCapture, ...props },
   ref,
 ) {
   // Moving the focus is what makes a screen reader read an error. After Enter in the first wrong
   // control the focus is there already and nothing would be said, so the live region says it.
   const spokenRef = useRef<HTMLSpanElement>(null);
   const submittedFrom = useRef<Element | null>(null);
+  /** Where the focus came from, if it has moved since the submit or the server's reply. */
+  const cameFrom = useRef<Element | null | undefined>(undefined);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const lookAfterFocus = useCallback(() => {
@@ -46,21 +49,20 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
       if (!spoken) return;
       const focused = focusedBeside(spoken);
       if (focused?.getAttribute("aria-invalid") !== "true") return;
+      const field = focused.closest("[data-slot=field]");
       // Safari's engine leaves the window where it is when the focus moves while a form is being sent.
       if (spoken.parentElement?.contains(focused)) {
-        const field = focused.closest("[data-slot=field]") ?? focused;
-        field.scrollIntoView?.({ block: "nearest" });
+        (field ?? focused).scrollIntoView?.({ block: "nearest" });
       }
       // From one box of a code to the first: they belong to a group, which has the description and is
       // read only to whoever comes into it.
-      const isInside =
-        !focused.hasAttribute("aria-describedby") &&
-        focused.closest("[data-slot=field]")?.contains(control);
+      const isInside = !focused.hasAttribute("aria-describedby") && field?.contains(control);
       if (!control || !(control === focused || isInside)) return;
       submittedFrom.current = null;
-      const messages = control
-        .closest("[data-slot=field]")
-        ?.querySelectorAll("[data-slot=field-error]");
+      // Somebody went elsewhere while the server was slow: the way back into the field has read it.
+      const from = cameFrom.current;
+      if (from !== undefined && !field?.contains(from)) return;
+      const messages = field?.querySelectorAll("[data-slot=field-error]");
       spoken.textContent = Array.from(messages ?? [], (message) => message.textContent).join(" ");
       // Nobody should come across an old message later.
       timer.current = setTimeout(() => {
@@ -69,6 +71,10 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
     }, 100);
   }, []);
 
+  // Before Base UI moves the focus to what the reply is about, which it does in an effect.
+  useIsomorphicLayoutEffect(() => {
+    cameFrom.current = undefined;
+  }, [errors]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: new errors are a server's reply
   useEffect(() => {
     if (submittedFrom.current) lookAfterFocus();
@@ -105,6 +111,10 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
           ),
         );
       }}
+      onFocusCapture={(event) => {
+        onFocusCapture?.(event);
+        cameFrom.current = event.relatedTarget;
+      }}
       onSubmitCapture={(event) => {
         onSubmitCapture?.(event);
         // While no field is wrong, what is left of the errors was for fields that have gone. It must
@@ -116,6 +126,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
           for (const rename of names) rename();
         }
         submittedFrom.current = focusedBeside(event.currentTarget);
+        cameFrom.current = undefined;
         if (spokenRef.current) spokenRef.current.textContent = "";
         lookAfterFocus();
       }}

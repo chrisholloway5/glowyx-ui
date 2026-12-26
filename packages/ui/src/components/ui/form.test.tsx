@@ -1,7 +1,7 @@
 import type { Form as BaseForm } from "@base-ui/react/form";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useContext, useEffect, useState } from "react";
+import { createRef, type ReactNode, useContext, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
@@ -23,6 +23,24 @@ function Code() {
         <OTPField length={2} autoSubmit />
         <FieldError />
       </Field>
+    </Form>
+  );
+}
+
+/** A server that answers when somebody presses "Answer", which doesn't take the focus. */
+function Slow({ children }: { children: ReactNode }) {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  return (
+    <Form errors={errors} onFormSubmit={() => {}}>
+      <Field name="it">
+        <FieldLabel>It</FieldLabel>
+        {children}
+        <FieldError />
+      </Field>
+      <a href="/help">Help</a>
+      <button type="button" onClick={() => setErrors({ it: "That isn't right." })}>
+        Answer
+      </button>
     </Form>
   );
 }
@@ -257,6 +275,25 @@ describe("Form", () => {
     // Only the group has the description, and the focus was in the group all the time.
     const spoken = container.querySelector("[aria-live=polite]");
     await waitFor(() => expect(spoken).toHaveTextContent("That isn't the code."));
+  });
+
+  it("doesn't say again what is read as the focus comes back from elsewhere", async () => {
+    for (const [control, keys] of [
+      [<OTPField key="code" length={2} autoSubmit />, "12"],
+      [<Input key="text" />, "12{Enter}"],
+    ] as const) {
+      const { container, unmount } = render(<Slow>{control}</Slow>);
+      const [first] = screen.getAllByRole("textbox");
+      await userEvent.click(first as HTMLElement);
+      await userEvent.keyboard(keys);
+      // The server is slow, and meanwhile somebody looks for help.
+      act(() => screen.getByRole("link").focus());
+      fireEvent.click(screen.getByText("Answer"));
+      await waitFor(() => expect(first).toHaveFocus());
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(container.querySelector("[aria-live=polite]")).toBeEmptyDOMElement();
+      unmount();
+    }
   });
 
   it("says nothing when the focus moves to the first wrong field", async () => {
