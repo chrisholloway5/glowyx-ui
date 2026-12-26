@@ -608,7 +608,7 @@ export const ClipFeed = forwardRef<HTMLDivElement, ClipFeedProps>(function ClipF
                   {/* Where there is no room for them they show as soon as the keyboard reaches them. */}
                   <div
                     data-slot="clip-feed-ways"
-                    className="absolute start-3 top-1/2 flex -translate-y-1/2 flex-col gap-3 not-focus-within:opacity-0 focus-within:pointer-events-auto [@container_clip-feed_(min-aspect-ratio:5/4)]:pointer-events-auto [@container_clip-feed_(min-aspect-ratio:5/4)]:start-auto [@container_clip-feed_(min-aspect-ratio:5/4)]:end-4 [@container_clip-feed_(min-aspect-ratio:5/4)]:opacity-100"
+                    className="absolute start-3 top-1/2 flex -translate-y-1/2 flex-col gap-3 focus-within:pointer-events-auto [@container_clip-feed_not_(min-aspect-ratio:5/4)]:not-focus-within:opacity-0 [@container_clip-feed_(min-aspect-ratio:5/4)]:pointer-events-auto [@container_clip-feed_(min-aspect-ratio:5/4)]:start-auto [@container_clip-feed_(min-aspect-ratio:5/4)]:end-4"
                   >
                     <FeedButton
                       data-slot="clip-feed-previous"

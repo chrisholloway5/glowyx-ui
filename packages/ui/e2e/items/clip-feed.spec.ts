@@ -202,6 +202,7 @@ test("asks once for more, and the buttons stand beside the clip where there is r
   const next = await page.getByRole("button", { name: "Next clip" }).boundingBox();
   expect(like?.x).toBeGreaterThan((frame?.x ?? 0) + (frame?.width ?? 0));
   expect(next?.x).toBeGreaterThan((like?.x ?? 0) + (like?.width ?? 0));
+  await expect(page.locator("[data-slot=clip-feed-ways]")).toHaveCSS("opacity", "1");
   // On a phone there is none.
   await page.setViewportSize({ width: 320, height: 700 });
   const narrow = await clip(page, 1).boundingBox();
