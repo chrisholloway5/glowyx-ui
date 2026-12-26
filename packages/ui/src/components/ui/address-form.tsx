@@ -1,5 +1,6 @@
 "use client";
 
+import type { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { PlusIcon, SearchIcon } from "lucide-react";
@@ -48,11 +49,7 @@ import {
   AutocompleteList,
 } from "./autocomplete.js";
 import { Button } from "./button.js";
-import {
-  CountrySelect,
-  type CountrySelectLabels,
-  type CountrySelectOwnProps,
-} from "./country-select.js";
+import { CountrySelect, type CountrySelectLabels } from "./country-select.js";
 import {
   Field,
   FieldDescription,
@@ -147,16 +144,19 @@ const defaultLabels: AddressFormLabels = {
   searchFailed: "The search doesn't work right now. Please type the address.",
 };
 
-export interface AddressFormOwnProps {
+/** An address by its parts. All but the country may be left out. */
+export type AddressFormValue = Address;
+
+export interface AddressFormOwnProps extends Pick<BaseCombobox.Portal.Props, "container"> {
   /** The address, when you keep it yourself. An empty country is `""`. */
-  value?: Address | undefined;
+  value?: AddressFormValue | undefined;
   /** What it starts with, and goes back to when its form resets: `{ country: "DE" }`. */
-  defaultValue?: Address | undefined;
+  defaultValue?: AddressFormValue | undefined;
   /**
    * Called with the whole address at every change. It holds only what its country has a use for: no
    * postcode in Hong Kong.
    */
-  onValueChange?: ((address: Address, details: AddressFormChange) => void) | undefined;
+  onValueChange?: ((address: AddressFormValue, details: AddressFormChange) => void) | undefined;
   /** The countries to choose from. A single one needs no list, and none is shown. Default: all. */
   countries?: readonly CountryCode[] | undefined;
   /** The likely ones, on top of the list. */
@@ -202,8 +202,6 @@ export interface AddressFormOwnProps {
   disabled?: boolean | undefined;
   /** The language of the countries' names. Default: the visitor's. */
   locale?: Intl.LocalesArgument | undefined;
-  /** Where the lists are put, for a page in a shadow root. Default: the body. */
-  container?: CountrySelectOwnProps["container"];
   /** The words, for another language. */
   labels?: Partial<AddressFormLabels> | undefined;
   /** Your own layout of `AddressFormField`s in place of the country's. */
@@ -240,7 +238,7 @@ const begin = (of: number, country: string): FormState => ({
 });
 
 interface AddressFormContextValue
-  extends Pick<AddressFormOwnProps, "countries" | "first" | "onLookup" | "container"> {
+  extends Pick<AddressFormOwnProps, "countries" | "container" | "first" | "onLookup"> {
   address: Address;
   format: AddressFormat;
   /** Whose fields show: a code, or empty while none has been chosen yet. */

@@ -34,9 +34,11 @@ test("another country: the text stays, and the focus on the country", { tag: "@e
   await expect(street(page)).toHaveValue("Mill Lane 1");
   await expect(field(page, "City")).toHaveValue("Springfield");
   // City, state and ZIP code are one line there.
-  const [city, state, code] = await Promise.all(
-    ["city", "region", "postalCode"].map((part) => box(page, part)),
-  );
+  const [city, state, code] = await Promise.all([
+    box(page, "city"),
+    box(page, "region"),
+    box(page, "postalCode"),
+  ]);
   expect(state.left).toBeGreaterThan(city.right);
   expect(code.left).toBeGreaterThan(state.right);
   await page.getByRole("combobox", { name: "State" }).selectOption("Illinois");

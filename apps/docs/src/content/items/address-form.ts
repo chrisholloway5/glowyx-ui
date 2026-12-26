@@ -5,17 +5,18 @@ import type { PropDocs } from "../types.ts";
 
 const props: PropDocs<AddressFormOwnProps> = {
   value: {
-    type: "Address",
-    description: 'The address, when you keep it yourself. An empty country is "".',
+    type: "AddressFormValue",
+    description:
+      'The address, when you keep it yourself: name, line1, city and so on. An empty country is "".',
   },
   defaultValue: {
-    type: "Address",
+    type: "AddressFormValue",
     default: '{ country: "" }',
     description:
       'What it starts with, and goes back to when its form resets. Give it at least the country you send to most: { country: "DE" }.',
   },
   onValueChange: {
-    type: '(address: Address, details: { reason: "input" | "lookup" | "postal-code", fields }) => void',
+    type: '(address: AddressFormValue, details: { reason: "input" | "lookup" | "postal-code", fields }) => void',
     description:
       "Called with the whole address at every change. It holds only what its country has a use for.",
   },

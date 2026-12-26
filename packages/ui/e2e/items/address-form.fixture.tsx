@@ -1,4 +1,4 @@
-import { type Address, AddressForm, Form } from "glowyx-ui";
+import { AddressForm, type AddressFormValue, Form } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -16,7 +16,7 @@ const found = [
 ];
 
 function App() {
-  const [address, setAddress] = useState<Address>({ name: "Ana Reyes", country: "DE" });
+  const [address, setAddress] = useState<AddressFormValue>({ name: "Ana Reyes", country: "DE" });
   const [sent, setSent] = useState("");
   return (
     <div style={{ padding: 16 }}>
