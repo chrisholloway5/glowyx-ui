@@ -1,0 +1,8 @@
+{
+  "id": "syringe",
+  "title": "Syringe",
+  "category": "medicine",
+  "names": ["vaccine", "injection"],
+  "shapes": [{ "part": "syringe-beside" }],
+  "badges": ["plus", "check", "x", "alert", "bell", "heart", "user", "search", "info", "clock"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "syringe-heart",
+  "title": "Syringe with heart",
+  "category": "medicine",
+  "tags": [
+    "loved vaccine",
+    "liked vaccine",
+    "vaccine wishlist",
+    "health vaccine",
+    "loved injection",
+    "liked injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-heart" }]
+}

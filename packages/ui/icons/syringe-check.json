@@ -1,0 +1,14 @@
+{
+  "id": "syringe-check",
+  "title": "Syringe with check",
+  "category": "medicine",
+  "tags": [
+    "vaccine done",
+    "approved vaccine",
+    "confirmed vaccine",
+    "vaccine complete",
+    "injection done",
+    "approved injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-check" }]
+}

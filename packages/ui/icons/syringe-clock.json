@@ -1,0 +1,14 @@
+{
+  "id": "syringe-clock",
+  "title": "Syringe with clock",
+  "category": "medicine",
+  "tags": [
+    "vaccine history",
+    "recent vaccine",
+    "scheduled vaccine",
+    "vaccine time",
+    "injection history",
+    "recent injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-clock" }]
+}

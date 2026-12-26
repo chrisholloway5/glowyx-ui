@@ -1,0 +1,14 @@
+{
+  "id": "syringe-plus",
+  "title": "Syringe with plus",
+  "category": "medicine",
+  "tags": [
+    "add vaccine",
+    "new vaccine",
+    "create vaccine",
+    "extra vaccine",
+    "add injection",
+    "new injection"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-plus" }]
+}

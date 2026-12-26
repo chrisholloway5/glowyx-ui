@@ -1,0 +1,14 @@
+{
+  "id": "syringe-bell",
+  "title": "Syringe with bell",
+  "category": "medicine",
+  "tags": [
+    "vaccine reminder",
+    "vaccine notification",
+    "vaccine alarm",
+    "notify about vaccine",
+    "injection reminder",
+    "injection notification"
+  ],
+  "shapes": [{ "part": "syringe-beside" }, { "part": "badge-bell" }]
+}
