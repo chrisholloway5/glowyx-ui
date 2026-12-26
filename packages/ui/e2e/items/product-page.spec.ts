@@ -90,3 +90,13 @@ test("a size of the guide is chosen on the page, and the focus goes back", async
   await expect(page.getByText("Only 2 left")).toBeVisible();
   await expect(opener).toBeFocused();
 });
+
+test("an old link says that its colour is gone, until one is chosen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await open(page, { search: "?colour=clay" });
+  await page.evaluate(() => history.replaceState(null, "", `${location.search}&colour=clay`));
+  const note = page.getByText("What this link led to isn't sold any more.");
+  await expect(note).toBeVisible();
+  await page.getByRole("radio", { name: "Pine" }).click();
+  await expect(note).toBeHidden();
+});

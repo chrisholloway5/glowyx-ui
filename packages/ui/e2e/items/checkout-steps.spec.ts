@@ -54,9 +54,27 @@ test("a guest gets from the email to the thanks on a phone, one heading after th
   const order = page.getByRole("button", { name: "Place order, €251.50" });
   await expect(order).toBeVisible();
   await order.click();
-  await expect(
-    page.getByRole("heading", { name: "Thank you, your order is placed" }),
-  ).toBeFocused();
+  // Nothing sends it anywhere yet, so the page doesn't thank for an order.
+  await expect(page.getByRole("heading", { name: "This is where your order ends" })).toBeFocused();
+});
+
+test("where there is one way to send, it counts as chosen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await open(page, {
+    known: {
+      ...ida,
+      "delivery.line1": "Keizersgracht 12",
+      "delivery.postalCode": "1015 CS",
+      "delivery.city": "Amsterdam",
+      "delivery.country": "NL",
+    },
+  });
+  await expect(heading(page)).toContainText("Delivery");
+  await next(page, "Delivery").click();
+  await expect(heading(page)).toContainText("Payment");
+  await page.getByRole("radio", { name: /^Invoice/ }).click();
+  await next(page, "Payment").click();
+  await expect(page.getByRole("button", { name: /^Place order, €/ })).toBeVisible();
 });
 
 test("Back goes to the step before with all that was typed, and forward again", async ({
