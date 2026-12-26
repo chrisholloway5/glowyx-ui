@@ -1,0 +1,7 @@
+{
+  "title": "Terminal with its prompt alone, for a badge",
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    { "role": "cut", "points": [[6.75, 8.25], [10.5, 12], [6.75, 15.75]] }
+  ]
+}
