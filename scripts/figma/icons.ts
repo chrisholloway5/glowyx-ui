@@ -9,8 +9,9 @@ import {
   type KitIcon,
   type KitShape,
 } from "../../apps/figma/src/kit.ts";
-import { type Drawing, drawingIds, readDrawing } from "../icons/drawing.ts";
+import { type Drawing, drawingIds, iconsFolder, readDrawing } from "../icons/drawing.ts";
 import { parsePath, type Subpath } from "../icons/geometry.ts";
+import { forEach } from "../icons/pool.ts";
 import { Region } from "../icons/regions.ts";
 import { type Art, art } from "../icons/styles.ts";
 import { boundsOf, pathData } from "./shapes.ts";
@@ -68,15 +69,19 @@ export interface IconCategory {
   icons: KitIcon[];
 }
 
+/** One icon with its category. pool.ts calls it by its name. */
+export function readIcon(id: string, folder: string): { category: string; icon: KitIcon } {
+  const drawing = readDrawing(id, folder);
+  const [problem] = drawing.problems;
+  if (problem) throw new Error(`${id}: ${problem}`);
+  return { category: drawing.category, icon: iconOf(drawing) };
+}
+
 /** Every icon, by its category, or only these. */
-export function readIcons(ids: readonly string[] = drawingIds()): IconCategory[] {
+export async function readIcons(ids: readonly string[] = drawingIds()): Promise<IconCategory[]> {
   const found = new Map<string, KitIcon[]>();
-  for (const id of ids) {
-    const drawing = readDrawing(id);
-    const [problem] = drawing.problems;
-    if (problem) throw new Error(`${id}: ${problem}`);
-    found.set(drawing.category, [...(found.get(drawing.category) ?? []), iconOf(drawing)]);
-  }
+  const all = await forEach(new URL(import.meta.url), readIcon, ids, iconsFolder);
+  for (const { category, icon } of all) found.set(category, [...(found.get(category) ?? []), icon]);
   return [...found]
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([id, icons]) => ({ id, title: titleOf(id), icons }));

@@ -47,8 +47,8 @@ describe("an icon", () => {
   });
 });
 
-it("come by their category", () => {
-  const found = readIcons(["search", "arrow-right", "arrow-left"]);
+it("come by their category", async () => {
+  const found = await readIcons(["search", "arrow-right", "arrow-left"]);
   expect(found.map(({ id }) => id)).toEqual([...found.map(({ id }) => id)].sort());
   expect(found.find(({ id }) => id === "arrows")?.icons.map(({ id }) => id)).toEqual([
     "arrow-right",

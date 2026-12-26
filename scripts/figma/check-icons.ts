@@ -19,6 +19,7 @@ import { byMark, markOf } from "../../apps/figma/src/marks.ts";
 import type { Icon } from "../../packages/ui/src/lib/create-icon.tsx";
 import { componentName } from "../icons/build.ts";
 import { drawingIds } from "../icons/drawing.ts";
+import { beginningOf, fileName } from "../icons/files.ts";
 import { repo } from "../items/load.ts";
 import { compare, type Difference, sheet, shoot, type Three } from "./compare.ts";
 import { kitFonts } from "./fonts.ts";
@@ -39,8 +40,8 @@ const modes = {
 } as const;
 
 /** A kit of only icons, and the one colour that they have. */
-const kitOf = (ids: readonly string[]): Kit => {
-  const icons = readIcons(ids);
+const kitOf = async (ids: readonly string[]): Promise<Kit> => {
+  const icons = await readIcons(ids);
   return {
     ...{ version: "0.0.0", fonts: kitFonts, categories: [], parts: {} },
     ...{ textStyles: [], effectStyles: [] },
@@ -66,7 +67,7 @@ interface Shown extends Difference {
 /** Every icon that the plugin made, as "search solid". */
 async function drawn(ids: readonly string[]) {
   const { figma, document: file } = makeStandIn();
-  await makeKit(figma, sourceOf(kitOf(ids)), { icons: true, components: [], dark: true });
+  await makeKit(figma, sourceOf(await kitOf(ids)), { icons: true, components: [], dark: true });
   const found = new Map<string, StandInNode>();
   const look = (nodes: readonly StandInNode[]) => {
     for (const node of nodes) {
@@ -83,7 +84,7 @@ async function drawn(ids: readonly string[]) {
 
 /** The package's own component, as the HTML it gives. */
 async function realOne(id: string, style: IconStyle): Promise<string> {
-  const path = join(repo, "packages", "ui", "dist", "icons", `${id}.js`);
+  const path = join(repo, "packages", "ui", "dist", "icons", `${fileName(beginningOf(id))}.js`);
   const all = (await import(pathToFileURL(path).href)) as Record<string, Icon>;
   const component = all[componentName(id, style)];
   if (!component) throw new Error(`The package has no ${componentName(id, style)}`);

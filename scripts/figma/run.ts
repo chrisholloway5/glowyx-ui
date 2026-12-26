@@ -65,8 +65,8 @@ export function kitHashes(library: Library): (item: DrawnItem) => string {
     ]);
 }
 
-/** All icons. To work out the five styles of each takes most of a minute. */
-function allIcons(library: Library): IconCategory[] {
+/** All icons. To work out the five styles of each takes minutes, for there are thousands. */
+async function allIcons(library: Library, say: (line: string) => void): Promise<IconCategory[]> {
   const ids = drawingIds();
   const scripts = readdirSync(join(repo, "scripts", "icons"))
     .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
@@ -79,7 +79,8 @@ function allIcons(library: Library): IconCategory[] {
   const hash = short(paths.map((path) => library.read(path)));
   const kept = readKeptIcons();
   if (kept?.hash === hash) return kept.icons;
-  const icons = readIcons(ids);
+  say(`${ids.length} icons to work out`);
+  const icons = await readIcons(ids);
   keepIcons({ hash, icons });
   return icons;
 }
@@ -153,7 +154,7 @@ export async function makeKitData(
       ...{ layers, few },
       version: version(),
       variables,
-      icons: icons > 0 ? someIcons(allIcons(library), icons) : [],
+      icons: icons > 0 ? someIcons(await allIcons(library, say), icons) : [],
       // What was read before a change that can't be read now is no part of this kit.
       kept: (id) => {
         const kept = readKept(id);
