@@ -1,0 +1,7 @@
+{
+  "id": "web-llm",
+  "title": "Language model",
+  "category": "development",
+  "tags": ["llm", "ai", "chat", "text generation", "tokens"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["LLM", 12, 14.25] }]
+}
