@@ -11,6 +11,8 @@ test("a press on Send counts, though the warning takes a second line", { tag: "@
   page,
 }) => {
   await open(page, "Narrow");
+  // In a font in which the hint takes one line at this width, and the warning two.
+  await page.addStyleTag({ content: "body{font-family:Arial,sans-serif}" });
   await input(page).pressSequentially("atu 1234");
   const before = await send(page).boundingBox();
   if (!before) throw new Error("not drawn");
