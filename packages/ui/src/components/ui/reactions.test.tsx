@@ -303,4 +303,18 @@ describe("ReactionButton", () => {
     expect(onPressedChange).toHaveBeenCalledWith(true);
     vi.useRealTimers();
   });
+
+  it("hides the names again when a finger touches something else", () => {
+    vi.useFakeTimers();
+    render(<ReactionButton symbol="👍" name="Like" count={1} people={["Ana Silva"]} />);
+    const names = () => document.querySelector("[data-slot=tooltip-content][data-open]");
+    const button = reaction("Like");
+    fireEvent.pointerDown(button, { pointerType: "touch" });
+    act(() => void vi.advanceTimersByTime(500));
+    fireEvent.pointerUp(button, { pointerType: "touch" });
+    expect(names()).not.toBeNull();
+    fireEvent.pointerDown(document.body, { pointerType: "touch" });
+    expect(names()).toBeNull();
+    vi.useRealTimers();
+  });
 });
