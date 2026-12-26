@@ -157,6 +157,15 @@ describe("buildTrace: times", () => {
     expect(tree.end).toBe(30);
   });
 
+  it("takes nothing off for a child that starts after its parent has ended, and adds nothing", () => {
+    const tree = buildTrace([
+      span("root", null, 0, 10),
+      span("a", "root", 2, 5),
+      span("later", "root", 40, 50),
+    ]);
+    expect(at(tree, "root")).toMatchObject({ length: 10, ownTime: 7 });
+  });
+
   it("lets an open span run until now", () => {
     const spans = [span("root", null, 100), span("step", "root", 110, null)];
     const tree = buildTrace(spans, { now: 150 });
