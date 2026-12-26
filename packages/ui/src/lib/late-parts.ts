@@ -1,0 +1,62 @@
+import { type ForwardedRef, useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { useMergedRefs } from "../hooks/use-merged-refs.js";
+
+/** Components that come after the page, and the way to fetch them. One of these stands outside of any piece. */
+export interface LateParts<Parts> {
+  load: () => Promise<Parts>;
+  /** Once a piece on the page has needed them. */
+  parts?: Parts | undefined;
+}
+
+/**
+ * For a button that opens something: fetches what it opens once the page stands. Until then the button is one of
+ * our own, with `standIn` on it. Then the real one takes its place, and gets the focus and the press that ours
+ * had. `ref` is for both of them.
+ */
+export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<HTMLButtonElement>) {
+  const [parts, setParts] = useState(() => late.parts);
+  const button = useRef<HTMLButtonElement>(null);
+  const isPressed = useRef(false);
+  const isHere = useRef(false);
+
+  const load = useCallback(() => {
+    late.load().then(
+      (loaded) => {
+        late.parts = loaded;
+        if (!isHere.current) return;
+        const { current } = button;
+        // Asked of its own tree: in a shadow root, the document knows only the host.
+        const tree = current?.getRootNode() as Document | ShadowRoot | undefined;
+        const hadFocus = current !== null && current === tree?.activeElement;
+        flushSync(() => setParts(() => loaded));
+        if (hadFocus) button.current?.focus({ preventScroll: true });
+        if (isPressed.current) button.current?.click();
+      },
+      // As without a network: the next press tries again.
+      () => {
+        isPressed.current = false;
+      },
+    );
+  }, [late]);
+
+  useEffect(() => {
+    isHere.current = true;
+    if (!parts) load();
+    return () => {
+      isHere.current = false;
+    };
+  }, [parts, load]);
+
+  const ref = useMergedRefs<HTMLButtonElement>(button, own ?? null);
+  const standIn = {
+    ref,
+    "aria-expanded": false,
+    onClick: () => {
+      if (isPressed.current) return;
+      isPressed.current = true;
+      load();
+    },
+  };
+  return { parts, ref, standIn };
+}
