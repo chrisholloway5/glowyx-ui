@@ -130,6 +130,11 @@ test("three hundred lines have the heads and the word for void on every page", a
   expect(pages.length).toBeGreaterThan(8);
   expect(pagesWith(pdf, "#1010a0")).toEqual(pages);
   expect(pagesWith(pdf, "#10a010")).toEqual(pages);
+
+  // The first page has less room below something else, such as the name of an app.
+  await page.evaluate(() => document.body.style.setProperty("padding-top", "240px"));
+  const lower = await page.pdf({ ...paper, format: "Letter" });
+  expect(pagesWith(lower, "#10a010")).toEqual(pagesWith(lower, "#a01010"));
 });
 
 test("the totals never stand on a page without a line", async ({ page }) => {
