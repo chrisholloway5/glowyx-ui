@@ -25,7 +25,7 @@ export const counts = {
     block: 18,
     template: 0,
     theme: 17,
-    font: 587,
+    font: 586,
     lib: 419,
   },
   categories: {
@@ -49,7 +49,7 @@ export const counts = {
     "app-templates": 1,
     "shop-templates": 0,
     themes: 17,
-    typography: 603,
+    typography: 602,
     hooks: 104,
   },
 } as const;

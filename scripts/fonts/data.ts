@@ -83,8 +83,8 @@ export function googleMetrics(): ReadonlyMap<string, Measured> {
 
 /**
  * The fonts that the list doesn't have yet, read in the same way with @capsizecss/unpack from the files of
- * their @fontsource packages, weights 400 and 700. Also those whose files there are other ones than Google's,
- * from which the list was made: Playfair has the wide letters of its smallest size in the package.
+ * their @fontsource packages, weights 400 and 700. Also those whose files there aren't the ones that
+ * the list was made from: they have another optical size, or a newer drawing.
  */
 const measured: readonly [
   family: string,
@@ -119,7 +119,6 @@ const measured: readonly [
   ["National Park", 1030, -300, 0, 1000, 445, 483],
   ["Parkinsans", 1050, -350, 0, 1000, 505, 518],
   ["Piazzolla", 1110, -310, 0, 1000, 420, 431],
-  ["Playfair", 1098, -390, 0, 1240, 684, 661],
   ["Playpen Sans", 1170, -340, 0, 1000, 491, 517],
   ["Poiret One", 962, -208, 0, 1000, 412],
   ["Red Hat Display", 1018, -305, 0, 1000, 442, 464],

@@ -23,7 +23,7 @@
 [![47 effects](https://img.shields.io/badge/effects-47-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
 [![33 animated icons](https://img.shields.io/badge/animated%20icons-33-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
-[![533 fonts](https://img.shields.io/badge/fonts-533-7c3aed)](https://glowyx-ui.com/docs/fonts/)
+[![532 fonts](https://img.shields.io/badge/fonts-532-7c3aed)](https://glowyx-ui.com/docs/fonts/)
 [![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
 
 <!-- /sync:badges -->
@@ -71,7 +71,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->562 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, <!-- sync:hooks -->104 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->533 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->562 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, <!-- sync:hooks -->104 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -111,7 +111,7 @@ Counted in every variant, size and state you can ask for with props, the library
 | [App&nbsp;sections&nbsp;(1)](https://glowyx-ui.com/docs/blocks/) | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) |
 | [Themes&nbsp;and&nbsp;styles&nbsp;(17)](https://glowyx-ui.com/docs/themes/) | [Glowyx theme](https://glowyx-ui.com/docs/themes/theme/), [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/), [Gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), [Shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), [Frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/) |
 | [Typography&nbsp;(16)](https://glowyx-ui.com/docs/categories/typography/) | [Link](https://glowyx-ui.com/docs/components/link/), [List](https://glowyx-ui.com/docs/components/list/), [Truncate](https://glowyx-ui.com/docs/components/truncate/), [Fit Text](https://glowyx-ui.com/docs/components/fit-text/), [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/), [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/), [Sidenote](https://glowyx-ui.com/docs/components/sidenote/), [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) |
-| [Fonts&nbsp;and&nbsp;pairings&nbsp;(587)](https://glowyx-ui.com/docs/fonts/) | [Inter](https://glowyx-ui.com/docs/fonts/font-inter/), [Geist](https://glowyx-ui.com/docs/fonts/font-geist/), [Playfair Display](https://glowyx-ui.com/docs/fonts/font-playfair-display/), [JetBrains Mono](https://glowyx-ui.com/docs/fonts/font-jetbrains-mono/), [Atkinson Hyperlegible Next](https://glowyx-ui.com/docs/fonts/font-atkinson-hyperlegible-next/), [Noto Sans Arabic](https://glowyx-ui.com/docs/fonts/font-noto-sans-arabic/), [Noto Sans JP](https://glowyx-ui.com/docs/fonts/font-noto-sans-jp/), [Editorial Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-editorial/) |
+| [Fonts&nbsp;and&nbsp;pairings&nbsp;(586)](https://glowyx-ui.com/docs/fonts/) | [Inter](https://glowyx-ui.com/docs/fonts/font-inter/), [Geist](https://glowyx-ui.com/docs/fonts/font-geist/), [Playfair Display](https://glowyx-ui.com/docs/fonts/font-playfair-display/), [JetBrains Mono](https://glowyx-ui.com/docs/fonts/font-jetbrains-mono/), [Atkinson Hyperlegible Next](https://glowyx-ui.com/docs/fonts/font-atkinson-hyperlegible-next/), [Noto Sans Arabic](https://glowyx-ui.com/docs/fonts/font-noto-sans-arabic/), [Noto Sans JP](https://glowyx-ui.com/docs/fonts/font-noto-sans-jp/), [Editorial Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-editorial/) |
 | [Hooks&nbsp;(104)](https://glowyx-ui.com/docs/hooks/) | [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useInView](https://glowyx-ui.com/docs/hooks/use-in-view/), [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/), [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/), [useDataTable](https://glowyx-ui.com/docs/hooks/use-data-table/), [useVirtualRows](https://glowyx-ui.com/docs/hooks/use-virtual-rows/) |
 
 <!-- /sync:groups -->
@@ -269,7 +269,7 @@ Every colour and corner is a CSS variable: change one, and every component follo
 
 To change one trait and leave the rest, import a [preset](https://glowyx-ui.com/docs/themes/#presets) and put its class on the page or on a part of it. There are presets for the main colour, greys, corners, density, depth, fields, focus, motion, text size and darker nights, and modes for more contrast and clearer status colours.
 
-The components use the font of your page. The docs have <!-- sync:fonts -->533 fonts<!-- /sync:fonts --> and <!-- sync:pairings -->54 pairings<!-- /sync:pairings --> to [choose from](https://glowyx-ui.com/docs/fonts/), each with the lines that load it. They aren't in the package.
+The components use the font of your page. The docs have <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> and <!-- sync:pairings -->54 pairings<!-- /sync:pairings --> to [choose from](https://glowyx-ui.com/docs/fonts/), each with the lines that load it. They aren't in the package.
 
 To settle what goes where before anyone talks about colours, add the class `wireframe` to `<html>`: it [turns every component grey](https://glowyx-ui.com/docs/theming/#wireframe-mode).
 

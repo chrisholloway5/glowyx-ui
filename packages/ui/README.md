@@ -19,7 +19,7 @@
 [![47 effects](https://img.shields.io/badge/effects-47-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
 [![33 animated icons](https://img.shields.io/badge/animated%20icons-33-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
-[![533 fonts](https://img.shields.io/badge/fonts-533-7c3aed)](https://glowyx-ui.com/docs/fonts/)
+[![532 fonts](https://img.shields.io/badge/fonts-532-7c3aed)](https://glowyx-ui.com/docs/fonts/)
 [![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
 
 <!-- /sync:badges -->
@@ -213,7 +213,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**App sections** (1)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard
 - [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
 - [**Typography** (16)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
-- [**Fonts and pairings** (587)](https://glowyx-ui.com/docs/fonts/): Inter, Geist, Playfair Display, JetBrains Mono, Atkinson Hyperlegible Next, Noto Sans Arabic, Noto Sans JP, Editorial Pairing
+- [**Fonts and pairings** (586)](https://glowyx-ui.com/docs/fonts/): Inter, Geist, Playfair Display, JetBrains Mono, Atkinson Hyperlegible Next, Noto Sans Arabic, Noto Sans JP, Editorial Pairing
 - [**Hooks** (104)](https://glowyx-ui.com/docs/hooks/): useCopy, useHotkey, useMediaQuery, useInView, useUndo, useScrollLock, useDataTable, useVirtualRows
 
 <!-- /sync:groups -->

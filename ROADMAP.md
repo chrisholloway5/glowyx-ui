@@ -30,7 +30,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->580<!-- /sync:components-ready --> | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->0<!-- /sync:templates-ready --> | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | 10,000 or more | 0.5.0 |
-| **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->533<!-- /sync:fonts-ready --> | 500 or more | 0.3.0 |
+| **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->532<!-- /sync:fonts-ready --> | 500 or more | 0.3.0 |
 | **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->650<!-- /sync:variables-ready --> | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | one | 0.3.0 |
 | **Themes**: ready-made looks | <!-- sync:themes-released -->1<!-- /sync:themes-released --> | <!-- sync:themes-ready -->1<!-- /sync:themes-ready --> | 60 or more | 0.6.0 |
@@ -165,7 +165,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 163 more React components, 403 more fonts, 14 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 163 more React components, 402 more fonts, 14 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -173,7 +173,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | The same in every variant, size and state | 26,964 | 6,780 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
-| [Fonts](https://glowyx-ui.com/docs/fonts/) | 587 | 437 | 533 typefaces, and 54 pairings of them |
+| [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 650 | 14 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>

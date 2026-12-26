@@ -505,7 +505,6 @@ export const fontFallbacks: Readonly<Record<string, FontMetrics>> = {
   "font-petrona": { family: "Petrona Variable", class: "serif", ascent: 858, descent: -270, lineGap: 0, unitsPerEm: 1000, averageWidth: 434, boldWidth: 459 },
   "font-piazzolla": { family: "Piazzolla Variable", class: "serif", ascent: 1110, descent: -310, lineGap: 0, unitsPerEm: 1000, averageWidth: 420, boldWidth: 431 },
   "font-platypi": { family: "Platypi Variable", class: "serif", ascent: 1125, descent: -251, lineGap: 0, unitsPerEm: 1000, averageWidth: 495, boldWidth: 523 },
-  "font-playfair": { family: "Playfair Variable", class: "serif", ascent: 1098, descent: -390, lineGap: 0, unitsPerEm: 1240, averageWidth: 684, boldWidth: 661 },
   "font-playfair-display": { family: "Playfair Display Variable", class: "serif", ascent: 1082, descent: -251, lineGap: 0, unitsPerEm: 1000, averageWidth: 452, boldWidth: 463 },
   "font-prata": { family: "Prata", class: "serif", ascent: 993, descent: -362, lineGap: 0, unitsPerEm: 1000, averageWidth: 481 },
   "font-pridi": { family: "Pridi", class: "serif", ascent: 1100, descent: -450, lineGap: 0, unitsPerEm: 1000 },

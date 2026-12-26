@@ -6,7 +6,7 @@
 - **Charts:** <!-- sync:charts -->68 charts<!-- /sync:charts -->, from lines, bars and donuts to heatmaps and funnels, without a chart library.
 - **Effects:** <!-- sync:effects -->47 effects<!-- /sync:effects --> for text, backgrounds and cards that respect reduced-motion settings, and <!-- sync:animated-icons -->33 animated icons<!-- /sync:animated-icons -->.
 
-Beside them are <!-- sync:icons -->1,245 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->533 fonts<!-- /sync:fonts --> with the lines that load them.
+Beside them are <!-- sync:icons -->1,245 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->532 fonts<!-- /sync:fonts --> with the lines that load them.
 
 Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->26,964 components and variants<!-- /sync:looks -->.
 

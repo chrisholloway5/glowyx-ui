@@ -14191,22 +14191,6 @@
       }
     },
     {
-      "name": "font-playfair",
-      "type": "registry:font",
-      "title": "Playfair",
-      "description": "The younger Playfair, with an optical-size axis from footnotes to posters.",
-      "files": [],
-      "font": {
-        "family": "'Playfair Variable', ui-serif, Georgia, serif",
-        "provider": "google",
-        "import": "Playfair",
-        "variable": "--font-serif",
-        "subsets": ["latin"],
-        "selector": ".font-serif",
-        "dependency": "@fontsource-variable/playfair"
-      }
-    },
-    {
       "name": "font-playfair-display",
       "type": "registry:font",
       "title": "Playfair Display",

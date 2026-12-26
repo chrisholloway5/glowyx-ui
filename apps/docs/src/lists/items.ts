@@ -823,7 +823,6 @@ import fontPirataOneItem from "../content/items/font-pirata-one.ts";
 import fontPixelifySansItem from "../content/items/font-pixelify-sans.ts";
 import fontPlatypiItem from "../content/items/font-platypi.ts";
 import fontPlayballItem from "../content/items/font-playball.ts";
-import fontPlayfairItem from "../content/items/font-playfair.ts";
 import fontPlayfairDisplayItem from "../content/items/font-playfair-display.ts";
 import fontPlaypenSansItem from "../content/items/font-playpen-sans.ts";
 import fontPlaywriteDeGrundItem from "../content/items/font-playwrite-de-grund.ts";
@@ -2729,7 +2728,6 @@ export const items = listOf(
   fontPixelifySansItem,
   fontPlatypiItem,
   fontPlayballItem,
-  fontPlayfairItem,
   fontPlayfairDisplayItem,
   fontPlaypenSansItem,
   fontPlaywriteDeGrundItem,

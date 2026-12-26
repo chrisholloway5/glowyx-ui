@@ -29,7 +29,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
-[Fonts and pairings](#fonts-and-pairings) (587) ·
+[Fonts and pairings](#fonts-and-pairings) (586) ·
 [Hooks](#hooks) (104)
 
 <!-- /sync:contents -->
@@ -1158,7 +1158,6 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pixelify Sans](https://glowyx-ui.com/docs/fonts/font-pixelify-sans/) | Pixel letters that stay readable in the headings of games and retro pages. |
 | [Platypi](https://glowyx-ui.com/docs/fonts/font-platypi/) | A text serif with sharp, heavy wedges, as odd a mix as the platypus. |
 | [Playball](https://glowyx-ui.com/docs/fonts/font-playball/) | An athletic script with sweeping capitals, as on a baseball shirt. |
-| [Playfair](https://glowyx-ui.com/docs/fonts/font-playfair/) | The younger Playfair, with an optical-size axis from footnotes to posters. |
 | [Playfair Display](https://glowyx-ui.com/docs/fonts/font-playfair-display/) | A high-contrast serif for elegant titles; too fine for small text. |
 | [Playpen Sans](https://glowyx-ui.com/docs/fonts/font-playpen-sans/) | A school hand that shuffles seven shapes of each letter, as real writing does. |
 | [Playwrite DE Grund](https://glowyx-ui.com/docs/fonts/font-playwrite-de-grund/) | The unjoined school hand that many German children learn first. |
