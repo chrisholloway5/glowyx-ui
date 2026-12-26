@@ -17,7 +17,7 @@ import {
 } from "glowyx-ui";
 import { InfoIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { labels as ourLabels } from "./site-footer-app-data";
+import { labels as ourLabels } from "./site-footer-app-data";
 
 /** `planned`: work that was announced. What your function throws, or never answers, is unknown. */
 export type ServiceState = "working" | "slow" | "broken" | "planned";
@@ -25,7 +25,8 @@ export type ServiceState = "working" | "slow" | "broken" | "planned";
 /** Asks how the service is. `signal` is aborted when the row goes, or when it takes too long. */
 export type ServiceCheck = (options: { signal: AbortSignal }) => Promise<ServiceState>;
 
-type Labels = typeof ourLabels;
+/** Only what the page changes: the words have functions among them, which a server can't hand over. */
+type Labels = Partial<typeof ourLabels> | undefined;
 
 const quiet =
   "min-h-6 pointer-coarse:min-h-11 rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2";
@@ -50,11 +51,18 @@ export interface ServiceStatusProps {
   onCheck?: ServiceCheck | undefined;
   /** How long to wait before asking again, in seconds. */
   checkEvery: number;
-  labels: Labels;
+  labels?: Labels;
 }
 
 /** How the service is, as a link to more. It asks once it is seen, and never in a hidden tab. */
-export function ServiceStatus({ href, state, onCheck, checkEvery, labels }: ServiceStatusProps) {
+export function ServiceStatus({
+  href,
+  state,
+  onCheck,
+  checkEvery,
+  labels: ownLabels,
+}: ServiceStatusProps) {
+  const labels = { ...ourLabels, ...ownLabels };
   const link = useRef<HTMLAnchorElement>(null);
   const isSeen = useInView(link, { once: true });
   const [found, setFound] = useState<ServiceState | "unknown" | null>(null);
@@ -107,11 +115,12 @@ export function ServiceStatus({ href, state, onCheck, checkEvery, labels }: Serv
 export interface AboutVersionProps {
   version: string;
   region: string;
-  labels: Labels;
+  labels?: Labels;
 }
 
 /** What support asks for: written out where there is room, and behind a button where there is none. */
-export function AboutVersion({ version, region, labels }: AboutVersionProps) {
+export function AboutVersion({ version, region, labels: ownLabels }: AboutVersionProps) {
+  const labels = { ...ourLabels, ...ownLabels };
   const copy = (showLabel: boolean) => (
     <CopyButton
       value={() =>
@@ -186,7 +195,7 @@ export interface ThemeChoicesProps {
   /** What was chosen, or `undefined` while your app doesn't know it yet: then none is marked. */
   value?: ThemeChoice | undefined;
   onValueChange?: ((value: ThemeChoice) => void) | undefined;
-  labels: Labels;
+  labels?: Labels;
 }
 
 const choices = [
@@ -196,7 +205,8 @@ const choices = [
 ] as const;
 
 /** Three signs of which one is on. Without `value` it keeps the choice itself and changes nothing. */
-export function ThemeChoices({ value, onValueChange, labels }: ThemeChoicesProps) {
+export function ThemeChoices({ value, onValueChange, labels: ownLabels }: ThemeChoicesProps) {
+  const labels = { ...ourLabels, ...ownLabels };
   // What the browser remembers isn't known to a server, so none is marked until the script is there.
   const isHydrated = useHydrated();
   const [own, setOwn] = useState<ThemeChoice | null>(null);

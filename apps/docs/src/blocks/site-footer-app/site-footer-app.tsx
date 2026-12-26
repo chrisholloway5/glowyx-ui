@@ -32,7 +32,7 @@ export interface SiteFooterAppProps extends Omit<SiteFooterProps, "children"> {
   /** What was chosen, such as `mode` of `useTheme`. `null` leaves the switch out. */
   theme?: ThemeChoice | null | undefined;
   onThemeChange?: ((theme: ThemeChoice) => void) | undefined;
-  labels?: Partial<typeof ourLabels>;
+  labels?: Partial<typeof ourLabels> | undefined;
 }
 
 /** Two things that stand at both ends of a row on a phone, and side by side where there is room. */
@@ -50,11 +50,10 @@ export function SiteFooterApp({
   links = ourLinks,
   theme,
   onThemeChange,
-  labels: ownLabels,
+  labels,
   className,
   ...props
 }: SiteFooterAppProps) {
-  const labels = { ...ourLabels, ...ownLabels };
   return (
     <SiteFooter
       variant="line"
@@ -87,7 +86,7 @@ export function SiteFooterApp({
           <div className={cn(group, "@[40rem]/foot:ms-auto")}>
             {links.length > 0 && (
               <nav
-                aria-label={labels.links}
+                aria-label={labels?.links ?? ourLabels.links}
                 className="min-w-0 flex-[1_1_8rem] @[40rem]/foot:flex-initial"
               >
                 <ul className="m-0 flex list-none flex-wrap gap-x-4 p-0">
