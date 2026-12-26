@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-leaf",
+  "title": "Energy meter with leaf",
+  "category": "energy",
+  "tags": [
+    "green electricity meter",
+    "eco electricity meter",
+    "sustainable electricity meter",
+    "natural electricity meter",
+    "green consumption",
+    "eco consumption"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-leaf" }]
+}

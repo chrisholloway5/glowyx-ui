@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-dollar",
+  "title": "Energy meter with dollar sign",
+  "category": "energy",
+  "tags": [
+    "electricity meter price",
+    "electricity meter cost",
+    "paid electricity meter",
+    "electricity meter payment",
+    "consumption price",
+    "consumption cost"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-dollar" }]
+}

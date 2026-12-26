@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-plus",
+  "title": "Energy meter with plus",
+  "category": "energy",
+  "tags": [
+    "add electricity meter",
+    "new electricity meter",
+    "create electricity meter",
+    "extra electricity meter",
+    "add consumption",
+    "new consumption"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-alert",
+  "title": "Energy meter with alert",
+  "category": "energy",
+  "tags": [
+    "electricity meter warning",
+    "electricity meter problem",
+    "electricity meter error",
+    "check electricity meter",
+    "consumption warning",
+    "consumption problem"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-alert" }]
+}

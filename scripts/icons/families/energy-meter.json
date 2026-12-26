@@ -1,0 +1,20 @@
+{
+  "id": "energy-meter",
+  "title": "Energy meter",
+  "category": "energy",
+  "names": ["electricity meter", "consumption"],
+  "shapes": [{ "part": "energy-meter-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "leaf",
+    "clock",
+    "home",
+    "lock",
+    "dollar"
+  ]
+}
