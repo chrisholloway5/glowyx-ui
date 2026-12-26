@@ -152,6 +152,9 @@ test("finds the start of a word, several words in any order, and a word with a m
   expect(first("commands")).toEqual({ found: "Commands/", guessed: false });
   expect(first("coord").found).toMatch(/^Paper and coordinates/);
   expect(first("gap choose").found).toBe("Fill an area/Choose the gap");
+  // What says a word most comes before what says it once.
+  const titles = search(index, "crosses").entries.map(({ title }) => title);
+  expect(titles.slice(0, 2).sort()).toEqual(["More than one pen", "Plotter"]);
   expect(first("--quiet").found).toBe("Commands/In a script");
   for (const slip of ["mragin", "margn", "marrgin", "margim"]) {
     expect(first(slip), slip).toEqual({ found: first("margin").found, guessed: true });

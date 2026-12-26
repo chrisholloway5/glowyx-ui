@@ -23,16 +23,20 @@ const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toL
 
 const wordsIn = (text: string) => plain(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 
-/** What a word is worth in a text: a whole word more than the start of one, and a start more than a piece. */
+/**
+ * What a word is worth in a text: a whole word more than the start of one, and a start more than a piece. A text
+ * that says it several times is a little more about it.
+ */
 function worth(text: string, word: string): number {
   let best = 0;
+  let times = 0;
   for (let at = text.indexOf(word); at >= 0; at = text.indexOf(word, at + 1)) {
     const starts = at === 0 || !/[\p{L}\p{N}]/u.test(text.charAt(at - 1));
     const ends = !/[\p{L}\p{N}]/u.test(text.charAt(at + word.length));
     best = Math.max(best, starts && ends ? 3 : starts ? 2 : word.length > 2 ? 0.5 : 0);
-    if (best === 3) break;
+    if (starts) times++;
   }
-  return best;
+  return best + Math.min(0.9, Math.max(0, times - 1) * 0.3);
 }
 
 /** Whether two words differ by one letter: one too many, one missing, another one, or two the wrong way round. */

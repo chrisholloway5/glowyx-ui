@@ -36,6 +36,8 @@ Below them it is Markdown: headings with `##` and `###`, lists, tables, **strong
 | A drawing | `![What it shows](drawing:order "What stands below it")`, from `content/drawings.tsx` |
 | A link to another sheet | `[Sizes](../1-start/2-paper-and-coordinates.md#sizes)`, so that an editor can follow it too |
 
+While `npm run dev` runs, load the page anew to see what you have changed in a sheet.
+
 A mistake stops the build and names the file and the line: a link to a sheet or a heading that isn't there, a picture without words for people who don't see it, a block of code that never ends.
 
 ## Make it yours
