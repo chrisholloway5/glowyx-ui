@@ -149,4 +149,12 @@ export default {
   accessibility:
     "A radio group named by its question. Each radio is named by its title and its address. What differs is marked, and as a mark alone is silent, it is also said in a sentence that describes the radio: “Postcode: 1016 GV instead of 1001 GV”. With `autoFocus` the focus goes to the question. After “Use it anyway” a screen reader hears that the address is used.",
   motion: "Nothing moves but the colours of a card, over 150 ms.",
+  variables: [
+    {
+      name: "--glowyx-address-check-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of an address, or of the frame round both.",
+    },
+  ],
 } as const satisfies Item;

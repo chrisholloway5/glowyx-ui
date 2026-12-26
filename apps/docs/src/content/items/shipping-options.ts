@@ -233,4 +233,11 @@ export default {
     "A radio group named Delivery, or by the label of its Field. Each radio button is read with day, service and price in one go: Tuesday 5 January, Express, €9.90. Then comes its note, or why it can't be had. While options load the list is marked as busy, and afterwards a screen reader hears how many there are, or that the choice is gone.",
   motion:
     "What belongs to an option opens below it over 150 ms, and the list fades while others load. With reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-shipping-options-gap",
+      default: "0.75rem",
+      description: "The space between two cards.",
+    },
+  ],
 } as const satisfies Item;

@@ -161,7 +161,10 @@ export interface OrderSummaryOwnProps {
 export type OrderSummaryProps = OrderSummaryOwnProps & PartProps<"section">;
 
 const variantClasses: Record<Variant, string> = {
-  card: cn(cardClasses, "gap-4 p-5 [--glowyx-cart-line-surface:var(--card)]"),
+  card: cn(
+    cardClasses,
+    "gap-4 p-(--glowyx-order-summary-pad,--spacing(5)) [--glowyx-cart-line-surface:var(--card)]",
+  ),
   plain: "flex min-w-0 flex-col gap-4 text-foreground",
   receipt:
     "isolate flex min-w-0 flex-col gap-4 px-5 pt-6 pb-8 text-card-foreground [--glowyx-cart-line-surface:var(--card)]",
@@ -483,7 +486,12 @@ export const OrderSummaryRows = forwardRef<HTMLElement, OrderSummaryRowsProps>(
     return usePart(
       "dl",
       "order-summary-rows",
-      cn("m-0 flex min-w-0 flex-col", size === "sm" ? "gap-2" : "gap-2.5"),
+      cn(
+        "m-0 flex min-w-0 flex-col",
+        size === "sm"
+          ? "gap-(--glowyx-order-summary-gap,--spacing(2))"
+          : "gap-(--glowyx-order-summary-gap,--spacing(2.5))",
+      ),
       props,
       ref,
     );

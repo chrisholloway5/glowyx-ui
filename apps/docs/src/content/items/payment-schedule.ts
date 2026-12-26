@@ -184,4 +184,12 @@ export default {
   ],
   accessibility:
     'An ordered list called "Payments", or a table with heads. Each entry is read as its day, its amount and its status: "2 Mar 2027, €33.33, Upcoming". The marks and the line are decoration, and each status is a word too. The teaser is text with a button whose popover has a title, so it opens by touch and by keyboard and not only under a mouse.',
+  variables: [
+    {
+      name: "--glowyx-payment-schedule-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The circle of a payment that was made, and the edge of the next one's.",
+    },
+  ],
 } as const satisfies Item;

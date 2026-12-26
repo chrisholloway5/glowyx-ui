@@ -327,8 +327,10 @@ export const AddressCard = forwardRef<HTMLDivElement, AddressCardProps>(function
       data-slot="address-card"
       data-size={size}
       className={cn(
-        "relative flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card text-card-foreground shadow-xs",
-        size === "sm" ? "p-3" : "p-4",
+        "relative flex min-w-0 flex-col gap-2 rounded-(--glowyx-address-display-card-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground shadow-xs",
+        size === "sm"
+          ? "p-(--glowyx-address-display-card-pad,--spacing(3))"
+          : "p-(--glowyx-address-display-card-pad,--spacing(4))",
         className,
       )}
       style={style}

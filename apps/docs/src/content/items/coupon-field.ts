@@ -195,4 +195,12 @@ export default {
     'The field has a label that stays, and a reason that describes it and is read at once. The focus stays in it. A code that counts is said once, with what it saves: "SPRING applied, you save €9.80". So is one that was removed, and the reason of one that stopped counting. A chip\'s button is called "Remove code SPRING". While a code is being checked, Apply keeps the focus, is marked as disabled and busy, and a second press sends nothing.',
   motion:
     "The field comes in over 150 ms when the link opens it. With reduced motion it is there at once. The spinner on Apply comes after 150 ms, so that a quick answer doesn't flicker.",
+  variables: [
+    {
+      name: "--glowyx-coupon-field-radius",
+      type: "radius",
+      default: "1rem",
+      description: "The corner of an applied code.",
+    },
+  ],
 } as const satisfies Item;

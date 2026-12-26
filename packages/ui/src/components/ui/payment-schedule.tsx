@@ -163,11 +163,11 @@ function Mark({
         "flex shrink-0 items-center justify-center rounded-full border bg-background [print-color-adjust:exact]",
         markSizes[size],
         status === "paid"
-          ? "border-primary bg-primary text-primary-foreground forced-colors:bg-[CanvasText] forced-colors:text-[Canvas]"
+          ? "border-(color:--glowyx-payment-schedule-fill,--theme(--color-primary)) bg-(--glowyx-payment-schedule-fill,--theme(--color-primary)) text-primary-foreground forced-colors:bg-[CanvasText] forced-colors:text-[Canvas]"
           : status === "late"
             ? "border-destructive text-destructive"
             : isNext
-              ? "border-2 border-primary shadow-[0_0_0.75rem_color-mix(in_oklab,var(--primary)_calc(20%_+_35%_*_var(--glow-dark,0)),transparent)] forced-colors:border-[Highlight]"
+              ? "border-2 border-(color:--glowyx-payment-schedule-fill,--theme(--color-primary)) shadow-[0_0_0.75rem_color-mix(in_oklab,var(--glowyx-payment-schedule-fill,var(--primary))_calc(20%_+_35%_*_var(--glow-dark,0)),transparent)] forced-colors:border-[Highlight]"
               : "border-input",
       )}
     >

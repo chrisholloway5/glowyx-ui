@@ -212,7 +212,7 @@ function keepInView(find: () => Element | null | undefined, root: Element) {
   setTimeout(() => observer.disconnect(), MOVING);
 }
 
-const lists = { cards: "gap-3", rows: "gap-0" };
+const lists = { cards: "gap-(--glowyx-payment-method-picker-gap,--spacing(3))", rows: "gap-0" };
 
 /**
  * How to pay: saved cards, a new one, a bank, a wallet, later. It holds which one is chosen and nothing

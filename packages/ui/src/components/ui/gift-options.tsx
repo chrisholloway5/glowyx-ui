@@ -294,8 +294,10 @@ export const GiftOptions = forwardRef<HTMLDivElement, GiftOptionsProps>(function
           "@container relative w-full min-w-0 text-foreground",
           isSmall ? "text-sm" : "text-base",
           variant === "card" && [
-            "rounded-xl border border-border bg-card text-card-foreground",
-            isSmall ? "p-3" : "p-4",
+            "rounded-(--glowyx-gift-options-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground",
+            isSmall
+              ? "p-(--glowyx-gift-options-pad,--spacing(3))"
+              : "p-(--glowyx-gift-options-pad,--spacing(4))",
           ],
           className,
         )}

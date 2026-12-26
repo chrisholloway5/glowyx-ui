@@ -248,4 +248,11 @@ export default {
     "A radio group named Payment method, or by the label of its Field. Each radio button is read with title, detail, state and fee: Debit card, Ends in 4242, Expired. Then comes its badge, and what is wrong with it. What belongs to a method follows right after its radio button, as a group with its name.",
   motion:
     "What belongs to a method opens below it over 200 ms, and the row that was pressed stays in sight while another one closes. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-payment-method-picker-gap",
+      default: "0.75rem",
+      description: "The space between two cards.",
+    },
+  ],
 } as const satisfies Item;

@@ -162,4 +162,17 @@ export default {
   accessibility:
     "As a choice, the radio button is named by the title and the whole address, so that two cards called Home can be told apart, and a warning is its description. Edit and remove are named after the title. Each line keeps its own direction, so an Arabic address reads right in an English page and the other way round. A copy is said politely.",
   motion: "Only the frame of a chosen card changes, in 150 ms, and at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-address-display-card-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of an Address Card.",
+    },
+    {
+      name: "--glowyx-address-display-card-pad",
+      default: "1rem",
+      description: "The space inside an Address Card.",
+    },
+  ],
 } as const satisfies Item;
