@@ -1,0 +1,14 @@
+{
+  "id": "plug-question",
+  "title": "Plug with question mark",
+  "category": "energy",
+  "tags": [
+    "plug help",
+    "unknown plug",
+    "plug missing",
+    "which plug",
+    "power connection help",
+    "unknown power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-question" }]
+}

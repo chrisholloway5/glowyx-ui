@@ -1,0 +1,41 @@
+{
+  "id": "plug",
+  "title": "Plug",
+  "category": "electricity",
+  "names": ["plug", "power connection"],
+  "shapes": [{ "part": "plug" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "leaf",
+    "clock",
+    "sync",
+    "lock",
+    "sun",
+    "cog",
+    "home",
+    "off",
+    "question"
+  ],
+  "own": {
+    "plus": { "category": "energy" },
+    "check": { "category": "energy" },
+    "x": { "category": "energy" },
+    "alert": { "category": "energy" },
+    "zap": { "category": "energy" },
+    "search": { "category": "energy" },
+    "leaf": { "category": "energy" },
+    "clock": { "category": "energy" },
+    "sync": { "category": "energy" },
+    "lock": { "category": "energy" },
+    "sun": { "category": "energy" },
+    "cog": { "category": "energy" },
+    "home": { "category": "energy" },
+    "off": { "category": "energy" },
+    "question": { "category": "energy" }
+  }
+}

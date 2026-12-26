@@ -1,0 +1,14 @@
+{
+  "id": "plug-check",
+  "title": "Plug with check",
+  "category": "energy",
+  "tags": [
+    "plug done",
+    "approved plug",
+    "confirmed plug",
+    "plug complete",
+    "power connection done",
+    "approved power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-check" }]
+}
