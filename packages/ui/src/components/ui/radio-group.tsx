@@ -55,7 +55,7 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
           "peer inline-flex align-middle size-(--glowyx-radio-group-size,--spacing(4)) shrink-0 items-center justify-center rounded-full border-(length:--glowyx-radio-group-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
           "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
-          "data-checked:border-primary data-checked:bg-primary",
+          "data-checked:border-(color:--glowyx-radio-group-fill,--theme(--color-primary)) data-checked:bg-(--glowyx-radio-group-fill,--theme(--color-primary))",
           "aria-invalid:border-destructive aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25",
           "not-forced-colors:aria-invalid:data-checked:border-destructive",
           "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",

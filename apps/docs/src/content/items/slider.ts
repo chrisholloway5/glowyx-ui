@@ -154,5 +154,11 @@ export default {
       default: "calc(var(--radius) * 4)",
       description: "The corner of track and thumb.",
     },
+    {
+      name: "--glowyx-slider-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The filled part and the edge of the thumb, unless `tone` names another colour.",
+    },
   ],
 } as const satisfies Item;

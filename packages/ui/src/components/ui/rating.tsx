@@ -52,7 +52,7 @@ export interface RatingOwnProps extends RatingLook {
 const toneClasses = {
   // Amber alone is too light to see on white, so its edge is darker there. In dark mode it glows.
   warning:
-    "[--rating-fill:var(--warning)] [--rating-on:var(--warning-foreground)] [--rating-line:color-mix(in_oklab,var(--warning-foreground)_calc((1-var(--glow-dark,0))*45%),var(--warning))]",
+    "[--rating-fill:var(--glowyx-rating-fill,var(--warning))] [--rating-on:var(--warning-foreground)] [--rating-line:color-mix(in_oklab,var(--warning-foreground)_calc((1-var(--glow-dark,0))*45%),var(--glowyx-rating-fill,var(--warning)))]",
   primary:
     "[--rating-fill:var(--primary)] [--rating-on:var(--primary-foreground)] [--rating-line:var(--primary)]",
   foreground:

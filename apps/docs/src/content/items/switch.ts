@@ -69,5 +69,11 @@ export default {
       default: "calc(var(--radius) * 4)",
       description: "The corner of track and thumb.",
     },
+    {
+      name: "--glowyx-switch-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The track while it is on. The thumb stays `--primary-foreground`.",
+    },
   ],
 } as const satisfies Item;

@@ -31,7 +31,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           "peer inline-flex h-(--glowyx-switch-height,--spacing(6)) w-(--glowyx-switch-width,--spacing(10)) shrink-0 items-center rounded-(--glowyx-switch-radius,calc(var(--radius)*4)) bg-input p-(--glowyx-switch-pad,--spacing(0.5)) shadow-xs",
           "focus-visible:outline-hidden transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
-          "data-checked:bg-primary",
+          "data-checked:bg-(--glowyx-switch-fill,--theme(--color-primary))",
           // The track has no border to colour, so the ring alone marks it invalid.
           "aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25",
           "data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",

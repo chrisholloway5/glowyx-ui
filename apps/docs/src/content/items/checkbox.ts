@@ -124,5 +124,12 @@ export default {
       description: "The line around the box.",
     },
     { name: "--glowyx-checkbox-mark", default: "0.875rem", description: "The tick." },
+    {
+      name: "--glowyx-checkbox-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The box and its edge once it is ticked or half ticked. The tick stays `--primary-foreground`.",
+    },
   ],
 } as const satisfies Item;

@@ -133,5 +133,11 @@ export default {
       default: "calc(var(--radius) * 4)",
       description: "The corner of track and bar, in Progress Sections too.",
     },
+    {
+      name: "--glowyx-progress-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The filled part, unless `tone` names another colour.",
+    },
   ],
 } as const satisfies Item;
