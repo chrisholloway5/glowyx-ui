@@ -58,6 +58,56 @@ test("a toast stays above the bar, and comes down when it goes", async ({ page }
   expect(await page.evaluate(() => document.documentElement.getAttribute("style") ?? "")).toBe("");
 });
 
+/** Where the bar of a scene is, and what brings it. */
+const sticking = {
+  SticksSelection: "[data-slot=selection-bar]",
+  SticksSave: "[data-slot=save-bar]",
+  SticksForm: "[data-slot=form-actions]",
+};
+for (const [scene, slot] of Object.entries(sticking)) {
+  test(`a toast stays above a bar only while that sticks to the edge, ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, scene);
+    if (scene === "SticksSave") await page.getByRole("textbox").fill("Ada");
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.getByRole("button", { name: "Toast" }).click();
+    const [note, bar] = [page.locator("[data-slot=toast]"), page.locator(slot)];
+    await expect(note).toBeVisible();
+    const gap = async () => (await box(bar)).y - (await box(note)).bottom;
+    await expect.poll(gap).toBeGreaterThan(8);
+    expect(await gap()).toBeLessThan(60);
+    // Past its place the bar goes up with the page, and nothing is at the window's edge.
+    await page.evaluate(() => scrollTo(0, 1400));
+    await expect.poll(async () => (await box(note)).bottom).toBeGreaterThan(670);
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect.poll(gap).toBeGreaterThan(8);
+  });
+}
+
+test("a toast comes down when a bar that sticks leaves", async ({ page }) => {
+  await open(page, "SticksSelection");
+  await page.getByRole("button", { name: "Toast" }).click();
+  const note = page.locator("[data-slot=toast]");
+  await expect.poll(async () => (await box(note)).bottom).toBeLessThan(660);
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect.poll(async () => (await box(note)).bottom).toBeGreaterThan(670);
+  expect(await page.evaluate(() => document.documentElement.getAttribute("style") ?? "")).toBe("");
+});
+
+test("a floating button stays above a bar that sticks", async ({ page }) => {
+  await open(page, "SticksUnderADial");
+  await page.getByRole("textbox").fill("Ada");
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect
+    .poll(
+      async () =>
+        (await box(page.locator("[data-slot=save-bar]"))).y -
+        (await box(page.getByRole("button", { name: "New" }))).bottom,
+    )
+    .toBeGreaterThan(8);
+});
+
 for (const scene of [
   "HeadOfSite",
   "FloatingHead",

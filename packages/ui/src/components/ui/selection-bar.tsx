@@ -26,6 +26,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { coverEdge } from "../../lib/cover-edge.js";
 import { isEditable } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -260,6 +261,12 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
   // In place of the head it doesn't fade out: the head is back at once, and may get the focus back.
   const isOpen = phase !== "closed" && (selected || !replaces);
   const inset = useEdgeInset(side, { active: phase === "open" && strategy === "fixed" });
+  const place = useRef<HTMLDivElement>(null);
+  const setPlace = useMergedRefs(place, inset);
+  const sticks = phase === "open" && strategy === "sticky" && side === "bottom";
+  useEffect(() => {
+    if (sticks && place.current) return coverEdge(place.current);
+  }, [sticks]);
 
   const getList = useCallback(
     // eslint-disable-next-line -- the compiler may leave this one as it is
@@ -453,7 +460,7 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
       ) : (
         toolbar && (
           <div
-            ref={inset}
+            ref={setPlace}
             data-slot="selection-bar-place"
             data-strategy={strategy}
             className={cn(strip, places[strategy][side])}

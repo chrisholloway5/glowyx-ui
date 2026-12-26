@@ -21,6 +21,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { type LeaveRouter, useLeaveGuard } from "../../hooks/use-leave-guard.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { coverEdge } from "../../lib/cover-edge.js";
 import {
   changedIn,
   type FormSnapshot,
@@ -722,6 +723,10 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
 
   const inset = useEdgeInset(side, { active: phase === "open" && strategy === "fixed" });
   const setPlace = useMergedRefs(place, inset);
+  const sticks = phase === "open" && strategy === "sticky" && side === "bottom";
+  useEffect(() => {
+    if (sticks && place.current) return coverEdge(place.current);
+  }, [sticks]);
 
   const question = blocked ? "leave" : asksDiscard ? "discard" : null;
   /** Stays while the dialog fades. */

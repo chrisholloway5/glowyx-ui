@@ -89,6 +89,9 @@ const toastClasses = {
     // The width holds its own limit: as a max-w- behind sm: it would win over the caller's.
     // Presses go through it, so that the page beside the toasts stays in use.
     "pointer-events-none fixed inset-y-(--glowyx-toast-edge,--spacing(4)) z-60 flex w-[calc(100vw-2*var(--glowyx-toast-edge,1rem))] gap-(--glowyx-toast-gap,--spacing(2)) overflow-y-auto overflow-x-hidden outline-none sm:inset-y-(--glowyx-toast-edge,--spacing(6)) sm:w-[min(var(--glowyx-toast-width,--spacing(90)),calc(100vw-2*var(--glowyx-toast-edge,1.5rem)))]",
+    // Above the bars at the lower edge of the window, fixed ones and those that stick there for a while.
+    // Not beyond half of a low window, where the toasts would have no room left.
+    "bottom-[calc(var(--glowyx-toast-edge,--spacing(4))+min(50vh,max(var(--glowyx-inset-bottom,0px),var(--glowyx-covered-bottom,0px))))] sm:bottom-[calc(var(--glowyx-toast-edge,--spacing(6))+min(50vh,max(var(--glowyx-inset-bottom,0px),var(--glowyx-covered-bottom,0px))))]",
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",

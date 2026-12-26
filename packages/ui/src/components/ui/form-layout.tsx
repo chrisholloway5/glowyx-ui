@@ -16,6 +16,7 @@ import {
 import { useAttach } from "../../hooks/use-attach.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { cardClasses } from "../../lib/card-classes.js";
+import { coverEdge } from "../../lib/cover-edge.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 
 type SetId = (id: string | undefined) => void;
@@ -405,7 +406,9 @@ export const FormActions = forwardRef<HTMLElement, FormActionsProps>(function Fo
       };
       parent.addEventListener("mousedown", onPress, true);
       parent.addEventListener("focusin", onFocus);
+      const uncoverEdge = coverEdge(bar);
       return () => {
+        uncoverEdge();
         parent.removeEventListener("mousedown", onPress, true);
         parent.removeEventListener("focusin", onFocus);
       };

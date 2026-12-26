@@ -23,6 +23,7 @@ import {
   useState,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useAttach } from "../../hooks/use-attach.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useHotkey } from "../../hooks/use-hotkey.js";
@@ -30,6 +31,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { coverEdge } from "../../lib/cover-edge.js";
 import { applyProse, diffProse, fitProse, type ProseChange } from "../../lib/diff-prose.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -744,7 +746,10 @@ export type ChangeReviewBarProps = ChangeReviewBarOwnProps &
 
 /** A bar at the lower edge: where people are, the way to the next change, and all of them at once. */
 export const ChangeReviewBar = forwardRef<HTMLDivElement, ChangeReviewBarProps>(
-  function ChangeReviewBar({ views = [], children, className, ...props }, ref) {
+  function ChangeReviewBar({ views = [], children, className, ...props }, forwardedRef) {
+    const bar = useRef<HTMLDivElement>(null);
+    const ref = useMergedRefs(bar, forwardedRef);
+    useAttach(bar, coverEdge);
     const review = useReview("ChangeReviewBar");
     const { changes, current, open, view, setView, labels, isWriting } = review;
     const { go, decideAll, finish, isFinishing } = review;

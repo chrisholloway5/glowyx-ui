@@ -6,7 +6,12 @@ import {
   AppShellMain,
   BottomNav,
   BottomNavItem,
+  FloatingButton,
+  FormActions,
   Navbar,
+  SaveBar,
+  SelectionBar,
+  SelectionBarCount,
   StickyBar,
   TableOfContents,
   Toaster,
@@ -87,10 +92,61 @@ export function WithToast() {
           {paragraph}
         </Bar>
       ) : null}
-      <Toaster style={{ bottom: "calc(var(--glowyx-inset-bottom, 0px) + 1.5rem)" }} />
+      <Toaster />
     </>
   );
 }
+
+/** Rows or fields, a bar that sticks to the window's edge for as long as they pass it, and more below. */
+function Sticks({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <main style={{ minHeight: 1500 }}>
+        <button type="button" onClick={() => toast("Address saved", { timeout: 60_000 })}>
+          Toast
+        </button>
+        <div style={{ height: 1200 }} />
+        {children}
+      </main>
+      <footer style={{ height: 900 }}>About us</footer>
+      <Toaster />
+    </>
+  );
+}
+export function SticksSelection() {
+  const [count, setCount] = useState(2);
+  return (
+    <Sticks>
+      <SelectionBar count={count} onClear={() => setCount(0)} locale="en">
+        <SelectionBarCount />
+        <button type="button" onClick={() => setCount(0)}>
+          Clear
+        </button>
+      </SelectionBar>
+    </Sticks>
+  );
+}
+export const SticksSave = () => (
+  <Sticks>
+    <form id="you">
+      <input name="name" aria-label="Name" />
+    </form>
+    <SaveBar forms={["you"]} variant="edge" onSave={() => {}} />
+  </Sticks>
+);
+export const SticksForm = () => (
+  <Sticks>
+    <FormActions sticky>
+      <button type="submit">Send</button>
+    </FormActions>
+  </Sticks>
+);
+export const SticksUnderADial = () => (
+  <>
+    <SticksSave />
+    <FloatingButton aria-label="New" />
+  </>
+);
 
 const lines = Array.from({ length: 60 }, (_, i) => (
   // biome-ignore lint/suspicious/noArrayIndexKey: they never change places.

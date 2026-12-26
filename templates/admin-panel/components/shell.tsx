@@ -183,11 +183,7 @@ export function Shell({ children }: { children: ReactNode }) {
       )}
       {helping !== undefined && <KeysHelp open={helping} onOpenChange={setHelping} />}
       <RouteAnnouncer path={path} />
-      {/* Above the bar for what is ticked: a message would lie over its buttons. */}
-      <Toaster
-        position="bottom-center"
-        className="[html:has([data-slot=selection-bar])_&]:bottom-28"
-      />
+      <Toaster position="bottom-center" />
       <Dialogs />
     </DateSettingsProvider>
   );

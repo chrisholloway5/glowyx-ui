@@ -56,8 +56,8 @@ export default {
     {
       id: "toasts",
       title: "Toasts above the bars",
-      text: "Move the lower edge of the Toaster up by the same height.",
-      code: '<Toaster style={{ bottom: "calc(var(--glowyx-inset-bottom, 0px) + 1.5rem)" }} />',
+      text: "Toaster stays above the bars by itself. So it does with a Selection Bar, a Save Bar or FormActions that stick to the window's edge only for a while: these tell the page with `--glowyx-covered-bottom` how much they cover, and `edgeInsetStyle` reads that too. For something of your own that stays clear, take the larger of the two.",
+      code: '<div className="fixed end-6 bottom-[calc(max(var(--glowyx-inset-bottom,0px),var(--glowyx-covered-bottom,0px))+1.5rem)]" />',
     },
     {
       id: "phones",

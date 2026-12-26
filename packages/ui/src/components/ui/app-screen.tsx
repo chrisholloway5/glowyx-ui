@@ -21,6 +21,7 @@ import { useMediaQuery } from "../../hooks/use-media-query.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { barFocusBottom, barFocusTop } from "../../lib/bar-focus.js";
+import { coverEdge } from "../../lib/cover-edge.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
@@ -199,9 +200,15 @@ function scrollerOf(bar: HTMLElement): HTMLElement | null {
 /** Tells the box that a bar stays in how much it covers, so that what gets the focus stops clear of it. */
 function useBar(edge: "top" | "bottom", active: boolean) {
   const box = useRef<HTMLElement | null>(null);
+  const own = useRef<HTMLElement | null>(null);
   const find = useCallback((bar: HTMLElement | null) => {
+    own.current = bar;
     box.current = bar && scrollerOf(bar);
   }, []);
+  // Toasts are beside the box, so they hear of it from the page.
+  useEffect(() => {
+    if (active && edge === "bottom" && own.current) return coverEdge(own.current);
+  }, [active, edge]);
   // The first comes first: the box has to be known when the other one measures.
   return useMergedRefs<HTMLElement>(find, useEdgeInset(edge, { active, container: box }));
 }
