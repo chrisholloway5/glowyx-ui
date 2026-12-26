@@ -15,6 +15,7 @@ import {
   useConversation,
 } from "./conversation.js";
 import { Message, MessageContent, type MessageProps } from "./message.js";
+import { Prose } from "./prose.js";
 import { StreamingText } from "./streaming-text.js";
 
 let api: UseConversationReturn;
@@ -197,7 +198,7 @@ describe("what a Conversation says", () => {
 
   it("waits with the answer until its last words are drawn", async () => {
     const drawn = (text: string, streaming = false) => (
-      <StreamingText text={text} streaming={streaming} />
+      <Prose render={<StreamingText text={text} streaming={streaming} />} />
     );
     const { rerender } = render(
       <Chat announce="answer" status="streaming" answer={drawn("It leaves", true)} />,

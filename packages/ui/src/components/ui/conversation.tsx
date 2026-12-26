@@ -235,7 +235,8 @@ export const Conversation = forwardRef<HTMLElement, ConversationProps>(function 
   const drawing = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const speakAnswer = useStableCallback((message: HTMLElement, tries: number) => {
     // A StreamingText draws the last words a moment after they have come, and half an answer is none.
-    if (tries > 0 && message.querySelector("[data-slot=streaming-text][data-streaming]")) {
+    // It has another part's data-slot when it is that part's `render`, as in Prose.
+    if (tries > 0 && message.querySelector("[data-streaming]")) {
       drawing.current = setTimeout(speakAnswer, 50, message, tries - 1);
       return;
     }
