@@ -13,29 +13,6 @@ import { readVariables } from "./variables.ts";
 /** A heavy page needs a core of its own, and others work on this computer too. */
 const AT_ONCE = 2;
 
-/** What makes a piece something else than what the browser shows, so that it can't be in the kit. */
-const UNFIT = [
-  "a canvas",
-  "a video",
-  "an iframe",
-  "a turned box",
-  "a filter",
-  "a mask",
-  "a blend mode",
-  "letters with a gradient",
-  "upright text",
-  "a clip path",
-  "a control that the browser draws",
-  "a background that is no plain gradient",
-  "a shadow without a surface",
-];
-
-/** The reason to leave a piece out, from what was odd about it, or nothing. */
-export function unfit(odd: Readonly<Record<string, number>>): string | undefined {
-  const found = Object.keys(odd).filter((what) => UNFIT.some((one) => what.startsWith(one)));
-  return found.length > 0 ? found.join(", ") : undefined;
-}
-
 export interface Reading {
   /** Every item, for the variables that components have of their own. */
   items: readonly Item[];
@@ -77,10 +54,9 @@ export async function readAll({ items, wanted, variables, hash, say }: Reading) 
         const palette = new Palette(all, effectStyles, dyes);
         const piece = await readPiece({ browser, dyes, palette, site: SITE_URL }, item);
         const odd = Object.fromEntries(piece.odd);
-        const left = unfit(odd);
         const kept: Kept = {
           hash: item.hash,
-          ...(left && { left }),
+          ...(piece.left && { left: piece.left }),
           component: piece.component,
           made: [...palette.made.values()],
           pictures: Object.fromEntries(piece.pictures),
@@ -91,7 +67,7 @@ export async function readAll({ items, wanted, variables, hash, say }: Reading) 
         keep(item.id, kept);
         const count = piece.spots.length;
         const looks = `${count} ${count === 1 ? "look" : "looks"}`;
-        say(`${item.id}: ${looks}${left ? `, left out for ${left}` : ""}`);
+        say(`${item.id}: ${looks}${piece.left ? `, left out for ${piece.left}` : ""}`);
       },
       { atOnce: AT_ONCE },
     );

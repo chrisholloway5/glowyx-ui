@@ -28,6 +28,8 @@ export interface RawBox {
   };
   /** The address of an image. */
   image?: string;
+  /** Set for a control that the browser draws by itself, whatever the sheet says of its box. */
+  native?: true;
   kids: RawKid[];
 }
 
@@ -243,6 +245,18 @@ function fieldOf(element: Element, style: CSSStyleDeclaration): RawBox["field"] 
   return text === "" ? undefined : { text, placeholder, ...sizeOf(text, style) };
 }
 
+/** Controls whose parts are the browser's own, unless a sheet takes them away. */
+const drawn = ["checkbox", "radio", "range", "color", "file"];
+/** Those that no sheet can take away: a date has its day, month and year in fields of its own. */
+const dated = ["date", "datetime-local", "month", "time", "week"];
+
+function isNative(element: Element, { appearance }: CSSStyleDeclaration): boolean {
+  if (element instanceof HTMLProgressElement || element instanceof HTMLMeterElement)
+    return appearance !== "none";
+  if (!(element instanceof HTMLInputElement)) return false;
+  return dated.includes(element.type) || (drawn.includes(element.type) && appearance !== "none");
+}
+
 /** What stands on each line of a text that takes several. */
 function brokenText(node: Text, range: Range): string[] {
   const lines: string[] = [];
@@ -310,6 +324,7 @@ function readBox(element: Element): RawBox | undefined {
     box: rectOf(element.getBoundingClientRect()),
     ...(!isPlainMatrix(style.transform) && !(element instanceof SVGElement) && { turned: true }),
     ...(field && { field }),
+    ...(isNative(element, style) && { native: true }),
     ...(element instanceof HTMLImageElement && { image: element.currentSrc || element.src }),
     kids,
   };

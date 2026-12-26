@@ -12,6 +12,7 @@ import { ordered, recipeFor, type Take, type Values } from "./recipes.ts";
 import { STATE } from "./states.ts";
 import { shareTexts } from "./texts.ts";
 import { makeBench, Ruler } from "./try.ts";
+import { missing, wholeLeft } from "./unfit.ts";
 
 export interface Tools {
   browser: Browser;
@@ -30,6 +31,8 @@ export interface Spot extends Omit<Found, "node"> {
 export interface Piece extends Pick<Taking, "pictures" | "odd" | "gave"> {
   component: KitComponent;
   spots: Spot[];
+  /** Why it can't be in the kit. */
+  left?: string;
 }
 
 const TAKEN = "data-figma-taken";
@@ -92,15 +95,22 @@ async function readTake(
   taking: Taking,
   take: Take,
   first: Values,
-): Promise<{ set: KitSet; spots: Spot[] }> {
+): Promise<{ set: KitSet; spots: Spot[]; left: string | undefined }> {
   const { item } = taking;
   const looks = withStates(await readAllLooks(taking, tools.browser, take, first), first);
-  if (looks.length === 0) throw new Error("it shows nothing");
+  const { left } = taking;
+  if (looks.length + left.length === 0) throw new Error("it shows nothing");
+  const all = take.pages.flatMap(({ values }) =>
+    values.flatMap((each) => (each ? [{ values: each }] : [])),
+  );
+  const [usual] = ordered(all, first);
+  const without = missing(left, looks);
   const drawn = looks.map(({ node, values }) => ({ values, node, print: "" }));
   const { variants, texts } = shareTexts(ordered(drawn, first));
   const { alone = [] } = take;
   const thin = `Each value of ${alone.join(" and ")} is here once, and not with all the others.`;
   return {
+    left: wholeLeft(left, looks, usual?.values),
     spots: looks.map(({ node: _, ...where }) => ({ ...where, set: take.id })),
     set: {
       id: take.id,
@@ -108,6 +118,7 @@ async function readTake(
       description: [
         item.description,
         ...(alone.length > 0 ? [thin] : []),
+        ...(without ? [without] : []),
         item.keywords.join(", "),
       ].join("\n\n"),
       link: `${tools.site}${itemHref(item)}`,
@@ -129,11 +140,14 @@ export async function readPiece(tools: Tools, item: DrawnItem): Promise<Piece> {
   const made: Awaited<ReturnType<typeof readTake>>[] = [];
   for (const take of takes) {
     const ruler = new Ruler();
-    const taking = { item, dyes, palette, ruler, bench: await makeBench(ruler), ...heard };
+    const bench = await makeBench(ruler);
+    const taking = { item, dyes, palette, ruler, bench, left: [], ...heard };
     made.push(await readTake(tools, taking, take, first));
   }
+  const left = made.find((one) => one.left)?.left;
   return {
     ...heard,
+    ...(left && { left }),
     component: { id, title, category, sets: made.map(({ set }) => set) },
     spots: made.flatMap(({ spots }) => spots),
   };

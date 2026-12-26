@@ -11,6 +11,7 @@ import { Placer } from "./place.ts";
 import type { Opening, Values } from "./recipes.ts";
 import { HELD, Holder, restingOnes, STATE, type State, states } from "./states.ts";
 import { type Bench, type Ruler, settle } from "./try.ts";
+import { type LeftOut, unfit } from "./unfit.ts";
 
 /** The window a page is read in. An example takes the room it gets, as on the docs site. */
 export const viewOf = (show: string): Required<Omit<View, "scale">> =>
@@ -70,6 +71,8 @@ export interface Taking {
   pictures: Map<string, string>;
   /** What can't be shown as it is, and how often. */
   odd: Map<string, number>;
+  /** The looks that are left out for it. */
+  left: LeftOut[];
   /** Frames that do without auto layout, and what strayed. */
   gave: Map<string, number>;
 }
@@ -90,18 +93,23 @@ export interface Looks {
 const more = (counts: Map<string, number>, what: string) =>
   counts.set(what, (counts.get(what) ?? 0) + 1);
 
-/** Makes a frame of each element that is wanted, tried in the stand-in. */
+/** Makes a frame of each element that is wanted and that Figma can show, tried in the stand-in. */
 export async function readLooks(
-  { dyes, palette, item, bench, ruler, pictures, odd, gave }: Taking,
+  { dyes, palette, item, bench, ruler, pictures, odd, left, gave }: Taking,
   { page, show, select, wanted, names, bare, held }: Looks,
 ): Promise<Found[]> {
   const { roots, ...reading } = await readPage(page, select, dyes);
   if (roots.length !== wanted.length)
     throw new Error(`${show} has ${roots.length} of ${wanted.length} looks`);
-  const say = (what: string) => void more(odd, what);
+  let heard: string[] = [];
+  const say = (what: string) => {
+    heard.push(what);
+    more(odd, what);
+  };
   const drafter = new Drafter({ reading: { roots, ...reading }, palette, odd: say, names });
   const placer = new Placer(drafter, say);
   const made = wanted.flatMap((about, index): Found[] => {
+    heard = [];
     const raw = roots[index];
     const [draft] = raw ? drafter.draft(raw, true) : [];
     const shows =
@@ -112,6 +120,11 @@ export async function readLooks(
     }
     const root = unwrapped(draft, !bare);
     const node = { ...placer.root(root), name: item.id, x: 0, y: 0 };
+    const why = unfit(heard);
+    if (why.length > 0) {
+      left.push({ values: about.values, why });
+      return [];
+    }
     ruler.note(node);
     return [{ ...about, node, box: root.box, show, ...(held && { held }) }];
   });

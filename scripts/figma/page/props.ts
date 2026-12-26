@@ -56,7 +56,6 @@ export const PROPS = [
   "mix-blend-mode",
   "mask-image",
   "object-fit",
-  "appearance",
   "content",
   "fill",
   "fill-opacity",
