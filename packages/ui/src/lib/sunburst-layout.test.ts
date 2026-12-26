@@ -142,5 +142,7 @@ describe("sunburstName", () => {
     const need = (text: string) => sunburstName(text, sector).need;
     expect(need("groceries and more")).toBeGreaterThan(need("groceries"));
     expect(need("食料品")).toBeGreaterThan(need("tea"));
+    // The two widest letters are as wide as high, and half as wide again as an E.
+    expect(need("WMWMWM")).toBeGreaterThan(need("EDEDED"));
   });
 });

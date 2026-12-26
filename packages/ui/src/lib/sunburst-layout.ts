@@ -84,10 +84,14 @@ const LINE = 0.8;
 /** What stays free at each side of a name. */
 const FREE = 0.18;
 
-/** About how wide a text is in rem: rather too much than too little. Chinese, Japanese and Korean signs are square. */
+/**
+ * About how wide a text is in rem: rather too much than too little. Chinese, Japanese and Korean signs are square, and
+ * so are the widest letters.
+ */
 const widthOf = (text: string) =>
   Array.from(text).reduce(
-    (sum, sign) => sum + (sign > "\u2e7f" ? 1 : /[MWmw@%\p{Lu}]/u.test(sign) ? 0.85 : 0.56),
+    (sum, sign) =>
+      sum + (/[MW@%\u2e80-\u{10ffff}]/u.test(sign) ? 1 : /[mw\p{Lu}]/u.test(sign) ? 0.85 : 0.56),
     0,
   ) * FONT;
 
