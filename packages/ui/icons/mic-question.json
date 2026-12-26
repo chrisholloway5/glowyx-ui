@@ -1,0 +1,14 @@
+{
+  "id": "mic-question",
+  "title": "Microphone with question mark",
+  "category": "audio",
+  "tags": [
+    "microphone help",
+    "unknown microphone",
+    "microphone missing",
+    "which microphone",
+    "recording help",
+    "unknown recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-question" }]
+}
