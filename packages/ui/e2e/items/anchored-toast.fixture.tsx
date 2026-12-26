@@ -65,7 +65,7 @@ export function InABoxThatScrolls() {
 }
 
 export function WithATooltip() {
-  const { anchorRef, show } = useAnchoredToast<HTMLElement>({ timeout: 1500 });
+  const { anchorRef, show } = useAnchoredToast<HTMLElement>({ timeout: 60_000 });
   return (
     <div style={{ padding: 96 }}>
       <IconButton

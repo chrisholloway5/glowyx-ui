@@ -58,6 +58,7 @@ test("follows its button while a box scrolls, and is gone with it", async ({ pag
 });
 
 test("an open tooltip on the button gives way, and is back afterwards", async ({ page }) => {
+  await page.clock.install();
   await open(page, "WithATooltip");
   await page.keyboard.press("Tab");
   const tooltip = page.locator("[data-slot=tooltip-positioner]");
@@ -65,6 +66,7 @@ test("an open tooltip on the button gives way, and is back afterwards", async ({
   await page.keyboard.press("Enter");
   await expect(message(page)).toBeVisible();
   await expect(tooltip).toBeHidden();
+  await page.clock.fastForward("01:01");
   await expect(message(page)).toHaveCount(0);
   await expect(tooltip).toBeVisible();
 });
