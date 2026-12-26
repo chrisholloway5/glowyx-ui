@@ -55,6 +55,8 @@ export function TestimonialsCarousel({
   const isOne = look === "one";
   /** The cut card at the edge says that there is more. Where there isn't, the cards take the room. */
   const inView = (many: number) => Math.min(many, quotes.length);
+  // A title over no praise at all says more than nothing.
+  if (quotes.length === 0) return null;
 
   return (
     <Section {...props}>

@@ -52,6 +52,11 @@ it("leads from a portrait to the words of that person", () => {
   expect(first?.getAttribute("aria-current")).toBeNull();
 });
 
+it("isn't there as long as nobody has said anything", () => {
+  const { container } = render(<TestimonialsCarousel quotes={[]} />);
+  expect(container.innerHTML).toBe("");
+});
+
 it("has no portraits to press for one quote alone", () => {
   render(<TestimonialsCarousel look="one" quotes={quotes.slice(0, 1)} />);
   expect(screen.queryByRole("group", { name: labels.people })).toBeNull();
