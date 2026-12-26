@@ -42,8 +42,11 @@ export interface Family {
   /** The thing without a badge. */
   shapes: readonly ShapeSource[];
   badges: readonly string[];
-  /** The middle of a badge that lies on the thing, in a circle or a speech bubble. Default: bottom right. */
-  inside?: readonly [x: number, y: number];
+  /**
+   * The middle of a badge that lies on the thing, in a circle or a speech bubble, and how much larger
+   * it is there: 1.25 keeps its lines on whole pixels. Default: bottom right, as large as it is.
+   */
+  inside?: readonly [x: number, y: number, scale?: number];
   /** The badges stand at the top right, where a telephone receiver has nothing. Default: bottom right. */
   corner?: "top";
   /** What is different for some badges. */
@@ -60,13 +63,19 @@ function tagsOf(names: readonly string[], badge: Badge): string[] {
 const MIDDLE = 18.75;
 
 /** From the bottom right to the top right, with a gap that is round at the bottom instead. */
-const AT_TOP = { move: [0, -13.5], clear: { rect: [13.5, 12, 12, 12, 3.75] } } as const;
+const AT_TOP: Omit<ShapeSource, "part"> = {
+  move: [0, -13.5],
+  clear: { rect: [13.5, 12, 12, 12, 3.75] },
+};
 
 /** A badge in its place. */
 function placed(part: string, { inside, corner }: Family): ShapeSource {
   // These two are always where they are.
   if (part === "slash" || part === "badge-dot") return { part };
-  if (inside) return { part, inside: true, move: [inside[0] - MIDDLE, inside[1] - MIDDLE] };
+  if (inside) {
+    const [x, y, scale] = inside;
+    return { part, inside: true, ...(scale && { scale }), move: [x - MIDDLE, y - MIDDLE] };
+  }
   return corner === "top" ? { part, ...AT_TOP } : { part };
 }
 

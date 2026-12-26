@@ -50,6 +50,8 @@ describe("membersOf", () => {
   it("puts a badge on a thing that has room for it", () => {
     const [plus] = membersOf({ ...family, inside: [12, 9.75] }, badges);
     expect(plus?.shapes[1]).toEqual({ part: "badge-plus", inside: true, move: [-6.75, -9] });
+    const [larger] = membersOf({ ...family, inside: [12, 12, 1.25] }, badges);
+    expect(larger?.shapes[1]).toMatchObject({ scale: 1.25, move: [-6.75, -6.75] });
   });
 
   it("puts a badge at the top right of a thing that has its room there", () => {

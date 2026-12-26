@@ -20,6 +20,7 @@ import {
   polyline,
   rect,
   type Subpath,
+  scaled,
   starCorners,
   transform,
   turned,
@@ -142,6 +143,8 @@ interface Placing {
   /** Degrees clockwise, around the middle of the grid or around a point. */
   turn?: number | [degrees: number, cx: number, cy: number];
 }
+/** The middle of a badge, which stays where it is when the badge is made larger. */
+const BADGE = 18.75;
 export interface ShapeSource extends Geometry, Placing {
   role?: Role;
   part?: string;
@@ -154,6 +157,8 @@ export interface ShapeSource extends Geometry, Placing {
   soft?: boolean;
   /** For a part that lies on a body, such as a badge in the middle of a circle: its lines are cut out, and it needs no gap. */
   inside?: boolean;
+  /** For a badge: so many times as large around its own middle. The pens stay as they are. */
+  scale?: number;
 }
 export interface PartSource {
   title: string;
@@ -237,6 +242,7 @@ const known = new Set<string>([
   "only",
   "soft",
   "inside",
+  "scale",
 ]);
 
 const isNumber = (value: unknown): value is number =>
@@ -416,7 +422,18 @@ function expand(
       say('"repeat" is [how many, cx, cy]');
       return [];
     }
+    if (source.scale !== undefined) {
+      if (source.part === undefined) {
+        say('"scale" is for a part: draw the shape itself larger');
+        return [];
+      }
+      if (!isNumber(source.scale) || source.scale < 1 || source.scale > 1.5) {
+        say('"scale" is a number from 1 to 1.5');
+        return [];
+      }
+    }
     const steps = placing(source);
+    if (source.scale) steps.unshift(scaled(source.scale, BADGE, BADGE));
     const copies = Array.from({ length: repeat?.[0] ?? 1 }, (_, copy) =>
       repeat && copy > 0
         ? [...steps, turned((360 / repeat[0]) * copy, repeat[1], repeat[2])]
