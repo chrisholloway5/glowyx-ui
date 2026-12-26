@@ -17,6 +17,7 @@ import type { IconCategory } from "./icons.ts";
 import type { ReadSet } from "./piece.ts";
 import { withNames } from "./properties.ts";
 import { thinned } from "./recipes.ts";
+import { withRoom } from "./room.ts";
 import type { Kept, KeptVariables } from "./store.ts";
 
 /**
@@ -71,9 +72,9 @@ function thin({ about, alone, variants }: ReadSet, most: number) {
   };
 }
 
-/** A variant without what nobody sees of it. */
+/** A variant without what nobody sees of it, and with room for longer words. */
 function trimmed(variant: KitVariant): KitVariant {
-  const node = withoutHidden(variant.node);
+  const node = withRoom(withoutHidden(variant.node));
   return { ...variant, node, print: printFor(JSON.stringify(node)) };
 }
 
