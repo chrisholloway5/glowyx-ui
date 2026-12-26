@@ -1,8 +1,10 @@
 # Roadmap
 
-Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what it has today, what comes in each version, and what each version has brought.
+Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what it has today, what is begun and not finished, what comes in each version, and what each version has brought.
 
 **Out now:** version <!-- sync:version -->0.2.1<!-- /sync:version -->. It is what `npm install glowyx-ui` gives you.
+
+**Begun and not finished:** [what is done and which steps are missing](#started-not-finished).
 
 **All versions:** first those to come, in their order, then those that are out. Each name leads to what is in it.
 
@@ -37,6 +39,89 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 - **Released** is what the newest version has.
 - **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
+
+## Started, not finished
+
+What somebody has begun and what is still missing, step by step. A tick means that the step is finished. Nothing in this part is released yet, and a step that turns up later is added here.
+
+### The first whole template: Software Product
+
+A website for a software product, to change into your own. For 0.3.0. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/t-software-site).
+
+- [x] The front page, the prices, four pages about features, and a page to get in touch.
+- [x] A form to sign up that knows which plan somebody chose.
+- [x] A readme that says how to make it yours, and what to do before it goes online.
+- [ ] **Repairs:** a trial like a stranger's found 32 faults. The worst one stopped the finished website from building.
+- [ ] A page with news about the product, and pages for terms and privacy.
+- [ ] Pictures of the product instead of placeholders.
+- [ ] A second trial outside this repository, from the first command to a website that runs.
+- [ ] A page on the docs site with a preview and a download.
+
+After it come the other nine: Portfolio, Accounts and Billing, Agency, Restaurant, Documentation, Admin Panel, Online Shop, AI Chat and Magazine. None of them is begun.
+
+### Fonts: from 130 to more than 500
+
+For 0.3.0.
+
+- [x] More than 500 fonts are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
+- [ ] A second look by somebody who didn't add them.
+- [ ] Bringing them together with the rest of 0.3.0, without making the docs pages heavier.
+
+### Icons: from 1,245 to 10,000
+
+6,000 or more for 0.3.0, all of them for 0.5.0.
+
+- [x] More than 7,000 icons are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
+- [ ] A look at every new drawing: is it right, and does it look like one of the set?
+- [ ] Search words for all of them, so that people find an icon by what they call it.
+- [ ] A docs page that stays quick with that many.
+- [ ] The rest up to 10,000.
+
+### The Figma kit
+
+For 0.3.0.
+
+- [x] A script on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/figma-kit) that reads the components in a browser and writes down their boxes, colours, sizes and variants.
+- [x] A plugin that draws the kit from it.
+- [ ] A check of every component in Figma itself, light and dark.
+- [ ] Publishing it to Figma's Community.
+- [ ] A page in the docs that says how to use it.
+
+### Pages with long tables
+
+For 0.2.2.
+
+- [x] Typing beside a table of 1,000 rows took the browser more than a second for each letter. Now it takes less than a thousandth of one.
+- [x] Tests that refuse the kind of style rule that caused it.
+- [ ] Gradient Text breaks onto a second line in Firefox, as Shimmer Text did.
+- [ ] A second look at 249 changed rules, so that nothing looks different by accident.
+
+### Files that prove where they come from
+
+For the next release.
+
+- [x] Every version on npm is signed with where and how it was built.
+- [x] A long round of tests with inputs that nobody thought of, every week.
+- [ ] The package and its proof as files of each release on GitHub, also for the three that are out.
+- [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered, its questions aren't answered yet.
+
+### The rich text editor
+
+For 0.4.0.
+
+- [x] A first version with its docs, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/w-t1-014-rich-text-editor). Its own tests pass.
+- [ ] A review: nobody but its builder has looked at it.
+- [ ] A way to install it without making the library heavier for everybody, because it needs seven more packages.
+- [ ] Tests in Firefox and WebKit, and bringing it together with what has changed since.
+
+### What nobody has tried yet
+
+The tests run in Chromium, Firefox and WebKit on a computer. These are still open, and [a report](https://github.com/chrisholloway5/glowyx-ui/issues/new/choose) from somebody who tries one helps:
+
+- [ ] Real phones and tablets, with iOS and with Android.
+- [ ] Safari itself, and not only the engine it is made of.
+- [ ] Screen readers: NVDA, JAWS, VoiceOver and TalkBack.
+- [ ] Installing with pnpm, Yarn and Bun: the docs have the commands, but no test runs them for each version.
 
 ## What comes next
 
