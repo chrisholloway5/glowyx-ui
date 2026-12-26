@@ -22,7 +22,7 @@ export default {
       code: '<AiProjects\n  space={{\n    projects,\n    openId,\n    openProject: (id) => router.push(id ? "/projects/" + id : "/projects"),\n    ask: (project, question) => beginChat({ project, question }),\n    createProject,\n    changeProject,\n    changeInstructions,\n    putAway,\n    deleteProject,\n    addFiles,\n    removeFile,\n    restoreFile,\n    moveChat,\n  }}\n/>',
     },
     {
-      text: "Whatever saves something can give a promise. The page waits for it, and with `false` or an error it says that nothing was saved and keeps the words.",
+      text: "Whatever saves something can give a promise. The page waits for it, and with `false` or an error it says that nothing was saved and keeps the words. It says so too when somebody has closed the form or opened another project by then.",
       code: "changeInstructions: async (id, instructions) => {\n  const answer = await save(id, { instructions });\n  return answer.ok;\n}",
     },
     {

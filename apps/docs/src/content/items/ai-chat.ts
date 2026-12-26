@@ -26,6 +26,10 @@ export default {
       code: '{ type: "source", index: 1, title: "Opening hours", href: "https://…", quote: "Closed on Monday." }',
     },
     {
+      text: "Give `false` from `send`, or a promise of it, when a question couldn't be sent: the words stay in the box. With `resume` an answer that was stopped, or that broke off, can go on where it is.",
+      code: "send: async (text, files) => {\n  const answer = await ask({ text, files });\n  return answer.ok;\n}",
+    },
+    {
       text: "Keep `notice` and the line beside each answer. A model can be wrong and sound sure of it, and people have to know who is writing.",
     },
     {

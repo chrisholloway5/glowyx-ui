@@ -22,7 +22,7 @@ export default {
       code: "<AiDocuments\n  desk={{\n    files,\n    addFiles: upload,\n    removeFile,\n    restoreFile,\n    retryFile,\n    turns,\n    status,\n    ask: (question, files) => ask({ question, files }),\n    stop,\n    retry,\n  }}\n/>",
     },
     {
-      text: "What an answer stands on comes as `passages`, and its text points to them with `[^1]`. Give the words of the file in `quote`. The page looks for them itself, marks them, and says so when they don't stand there.",
+      text: "What an answer stands on comes as `passages`, and its text points to them with `[^1]`. Give the words of the file in `quote`. The page looks for them itself, also on the other pages of the file, and marks them. When they stand nowhere, the list of sources says so before anybody opens one.",
       code: '{ index: 1, file: "minutes", name: "Minutes.pdf", page: 2, quote: "The meeting agrees to a new roof." }',
     },
     {
@@ -31,6 +31,10 @@ export default {
     {
       text: "The text of a page is shown. To show the page as it looks, draw it in `renderPage`, which is told the words to mark.",
       code: "<AiDocuments\n  desk={desk}\n  renderPage={(file, page, passage) => (\n    <PdfPage src={urlOf(file)} page={page} mark={passage?.quote} />\n  )}\n/>",
+    },
+    {
+      text: "Give `false` from `ask`, or a promise of it, when a question couldn't be sent: the words stay in the box.",
+      code: "ask: async (question, files) => {\n  const answer = await send({ question, files });\n  return answer.ok;\n}",
     },
     {
       text: "Leave `addFiles` out where nobody may add files: the buttons go, and a file that is dropped is refused in words. `uploads` says which kinds, how large and how many. Your server has to look at them again.",

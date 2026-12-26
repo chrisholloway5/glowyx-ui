@@ -42,7 +42,7 @@ export default {
       text: "Keep `notice`. A model can be wrong and sound sure of it, and people have to know who is writing.",
     },
     {
-      text: "Once your own answers come, delete `ai-start-talk.tsx`, and `sample` in `ai-start-data.tsx`.",
+      text: "Once your own answers come, delete `ai-start-talk.tsx`, `ai-start-conversation.tsx` and `ai-start-later.tsx`, and `sample` in `ai-start-data.tsx`.",
     },
   ],
   keyboard: [
