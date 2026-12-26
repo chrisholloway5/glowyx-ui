@@ -82,6 +82,8 @@ export default {
     "spoiler-text-balance": "An amount that can be covered again",
   },
   props: [{ component: "SpoilerText", rows: spoilerTextProps, inherits: renderNote("span") }],
+  // It counts only at the start, so a switch would do nothing.
+  panel: { controls: { SpoilerText: { defaultOpen: false } } },
   variants: {
     axes: {
       variant: ["dust", "blur", "bar"],
