@@ -180,7 +180,7 @@ export default {
     {
       id: "news",
       title: "When a time is taken meanwhile",
-      text: "Pass new `slots` whenever you hear of them. A chosen time that is still free stays chosen. If it is gone, the choice is emptied, `onValueChange` gets `null`, and a line below says which time it was. While another day is in view, the choice stays as it is and is sent with the form.",
+      text: "Pass new `slots` whenever you hear of them. A chosen time that is still free stays chosen. If it is gone, the choice is emptied, `onValueChange` gets `null`, and a line below says which time it was. A time that was confirmed here goes without that line. While another day is in view, the choice stays as it is and is sent with the form.",
     },
     {
       id: "loading",

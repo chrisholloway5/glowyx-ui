@@ -7,12 +7,17 @@ const times = (count: number) =>
     new Date(Date.UTC(2026, 11, 24, 9, i * 30)).toISOString(),
   );
 
-export function Loads() {
+export function LoadsRow() {
+  return <Loads layout="row" />;
+}
+
+export function Loads({ layout }: { layout?: "row" }) {
   const [loading, setLoading] = useState(false);
   return (
     <div style={{ width: 288 }}>
       <TimeSlots
         {...book}
+        layout={layout}
         slots={times(14).map((start, i) => ({ start, seats: i + 1 }))}
         loading={loading}
       />

@@ -313,3 +313,48 @@ it("takes groups and times of your own, passes refs and draws on a server", asyn
   expect(() => render(<TimeSlot value="2026-12-24T15:00:00Z" />)).toThrow("inside a TimeSlots");
   vi.restoreAllMocks();
 });
+
+it("doesn't call a time taken that was just confirmed here", async () => {
+  const user = userEvent.setup();
+  const onValueChange = vi.fn();
+  let done = () => {};
+  const props = {
+    ...british,
+    onValueChange,
+    onConfirm: () => new Promise<void>((resolve) => (done = resolve)),
+  };
+  const { rerender } = render(<TimeSlots {...props} slots={at(14, 15)} />);
+  await user.click(screen.getByRole("radio", { name: "14:00" }));
+  await user.click(screen.getByRole("button", { name: "Confirm" }));
+  // The new times are often here before the answer is.
+  rerender(<TimeSlots {...props} slots={at(15)} />);
+  expect(document.querySelector("[data-slot=time-slots-gone]")).toBeNull();
+  await act(async () => done());
+  expect(document.querySelector("[data-slot=time-slots-gone]")).toBeNull();
+  expect(onValueChange).toHaveBeenLastCalledWith(null);
+});
+
+it("says that a time is gone when confirming it failed", async () => {
+  const user = userEvent.setup();
+  let fail = () => {};
+  const caught = vi.fn();
+  process.once("unhandledRejection", caught);
+  const onConfirm = () => new Promise<void>((_, reject) => (fail = () => reject(new Error("no"))));
+  const { rerender } = render(<TimeSlots {...british} slots={at(14, 15)} onConfirm={onConfirm} />);
+  await user.click(screen.getByRole("radio", { name: "14:00" }));
+  await user.click(screen.getByRole("button", { name: "Confirm" }));
+  rerender(<TimeSlots {...british} slots={at(15)} onConfirm={onConfirm} />);
+  await act(async () => fail());
+  expect(document.querySelector("[data-slot=time-slots-gone]")).toHaveTextContent("14:00 was just");
+  await waitFor(() => expect(caught).toHaveBeenCalled());
+});
+
+it("can't be confirmed in a Field that is out of use", () => {
+  render(
+    <Field disabled>
+      <FieldLabel>Your appointment</FieldLabel>
+      <TimeSlots {...british} slots={at(14)} defaultValue={at(14)[0]} onConfirm={() => {}} />
+    </Field>,
+  );
+  expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
+});

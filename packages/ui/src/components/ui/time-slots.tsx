@@ -316,10 +316,10 @@ const slotClasses = [
   "forced-colors:[&:is(:disabled,[data-disabled]):is([data-pressed],[data-checked])]:bg-[GrayText] forced-colors:[&:is(:disabled,[data-disabled]):is([data-pressed],[data-checked])]:text-[Canvas]",
 ].join(" ");
 
-const sizes: Record<FieldSize, { slot: string; note: string }> = {
-  sm: { slot: "min-h-8 px-2.5 text-[0.8125rem]/5", note: "text-[0.6875rem]/4" },
-  md: { slot: "min-h-10 px-3 text-sm/5", note: "text-xs/4" },
-  lg: { slot: "min-h-11 px-4 text-base/6", note: "text-[0.8125rem]/4.5" },
+const sizes: Record<FieldSize, { height: string; slot: string; note: string }> = {
+  sm: { height: "min-h-8", slot: "px-2.5 text-[0.8125rem]/5", note: "text-[0.6875rem]/4" },
+  md: { height: "min-h-10", slot: "px-3 text-sm/5", note: "text-xs/4" },
+  lg: { height: "min-h-11", slot: "px-4 text-base/6", note: "text-[0.8125rem]/4.5" },
 };
 
 const layouts: Record<TimeSlotsLayout, string> = {
@@ -357,6 +357,7 @@ export const TimeSlot = forwardRef<HTMLElement, TimeSlotProps>(function TimeSlot
     "data-slot": "time-slot",
     className: cn(
       slotClasses,
+      sizes[size].height,
       sizes[size].slot,
       layout === "row" && "shrink-0 whitespace-nowrap",
       layout === "list" && "w-full",
@@ -594,6 +595,9 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
   const known = useRef<{ key: string; date: string; free: Set<number> } | null>(null);
   const hasWaited = useRef(false);
   const wantsFocus = useRef(false);
+  const [isConfirming, setIsConfirming] = useState(false);
+  /** The moment that was confirmed here. When it goes from the list, nobody else has taken it. */
+  const confirmed = useRef(Number.NaN);
   const key = `${date} ${free.map((slot) => slot.at)}`;
   // biome-ignore lint/correctness/useExhaustiveDependencies: only other times are news
   useEffect(() => {
@@ -602,6 +606,8 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
       hasWaited.current = true;
       return;
     }
+    // New times are often here before the answer is, which says whose this one is.
+    if (isConfirming) return;
     const news: string[] = [];
     const before = known.current;
     if (!loadError && before?.key !== key) {
@@ -615,13 +621,16 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
         return !now.has(at) && (Number.isNaN(at) || wasHere(at));
       });
       if (lost.length && !readOnly && !disabled) {
-        const times = lost.map(momentOf).filter((at) => !Number.isNaN(at));
-        const text = words.gone(
-          times.map((at) => writeTime(at, undefined, clock)).join(", "),
-          times.length,
-        );
-        setGone({ date, text });
-        news.push(text);
+        const times = lost.map(momentOf).filter((at) => at !== confirmed.current);
+        if (times.length) {
+          const real = times.filter((at) => !Number.isNaN(at));
+          const text = words.gone(
+            real.map((at) => writeTime(at, undefined, clock)).join(", "),
+            real.length,
+          );
+          setGone({ date, text });
+          news.push(text);
+        }
         change(chosen.filter((each) => !lost.includes(each)));
       }
     }
@@ -636,7 +645,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
     }
     if (news.length) announce(news.join(" "));
     // eslint-disable-next-line -- only other times are news
-  }, [key, isLoading, Boolean(loadError)]);
+  }, [key, isLoading, Boolean(loadError), isConfirming]);
 
   const [first] = chosen;
   useEffect(() => {
@@ -694,24 +703,33 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
   };
 
   const [picked] = chosen;
-  const [isConfirming, setIsConfirming] = useState(false);
   const isStill = readOnly || isConfirming;
-  const confirm = onConfirm && !multiple && (
-    <Press
-      size={size}
-      data-slot="time-slots-confirm"
-      className="h-auto flex-1 rounded-md px-3 transition-[background-color,box-shadow,opacity] duration-150 starting:opacity-0 motion-reduce:transition-none"
-      disabled={disabled || readOnly}
-      run={() => {
-        const answer = onConfirm(picked ?? "");
-        if (typeof (answer as Promise<unknown> | undefined)?.then !== "function") return;
-        setIsConfirming(true);
-        return Promise.resolve(answer).finally(() => setIsConfirming(false));
-      }}
-    >
-      {words.confirm}
-    </Press>
-  );
+  const confirm = (isOff: boolean) =>
+    onConfirm && !multiple ? (
+      <Press
+        size={size}
+        data-slot="time-slots-confirm"
+        className={cn(
+          "h-auto flex-1 rounded-md px-3 transition-[background-color,box-shadow,opacity] duration-150 starting:opacity-0 motion-reduce:transition-none",
+          sizes[size].height,
+        )}
+        disabled={isOff || readOnly}
+        run={() => {
+          const answer = onConfirm(picked ?? "");
+          confirmed.current = momentOf(picked ?? "");
+          if (typeof (answer as Promise<unknown> | undefined)?.then !== "function") return;
+          setIsConfirming(true);
+          return Promise.resolve(answer)
+            .catch((error) => {
+              confirmed.current = Number.NaN;
+              throw error;
+            })
+            .finally(() => setIsConfirming(false));
+        }}
+      >
+        {words.confirm}
+      </Press>
+    ) : null;
   const shared: Shared = {
     ...clock,
     layout,
@@ -720,7 +738,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
     readOnly: isStill,
     words,
     chosen: picked ?? null,
-    confirm: confirm || null,
+    confirm: null,
     isGhost: false,
   };
 
@@ -787,96 +805,97 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
         } as CSSProperties
       }
     >
-      <SharedContext.Provider value={shared}>
-        <FormValue
-          value={multiple ? chosen : (picked ?? null)}
-          name={name}
-          form={form}
-          required={required}
-          disabled={disabled}
-          readOnly={readOnly}
-          focusRef={focusRef}
-        >
-          {(field) => {
-            if (isLoading) {
-              return (
-                <div data-slot="time-slots-loading">
-                  <span data-slot="time-slots-status" className="sr-only">
-                    {words.loading}
-                  </span>
-                  <div
-                    aria-hidden="true"
-                    data-slot="time-slots-ghosts"
-                    className={cn(layout === "row" && "overflow-hidden p-1")}
-                  >
-                    <SharedContext.Provider value={{ ...shared, isGhost: true, confirm: null }}>
-                      <DayContext.Provider value={grey.date}>
-                        {draw(grey, timeZone)}
-                      </DayContext.Provider>
-                    </SharedContext.Provider>
-                  </div>
+      <FormValue
+        value={multiple ? chosen : (picked ?? null)}
+        name={name}
+        form={form}
+        required={required}
+        disabled={disabled}
+        readOnly={readOnly}
+        focusRef={focusRef}
+      >
+        {(field) => {
+          if (isLoading) {
+            return (
+              <div data-slot="time-slots-loading">
+                <span data-slot="time-slots-status" className="sr-only">
+                  {words.loading}
+                </span>
+                <div
+                  aria-hidden="true"
+                  data-slot="time-slots-ghosts"
+                  className={cn(layout === "row" && "-m-1 overflow-hidden p-1")}
+                >
+                  <SharedContext.Provider value={{ ...shared, isGhost: true }}>
+                    <DayContext.Provider value={grey.date}>
+                      {draw(grey, timeZone)}
+                    </DayContext.Provider>
+                  </SharedContext.Provider>
                 </div>
-              );
-            }
-            if (loadError) {
-              return message(loadError === true ? words.error : loadError, words.retry, onRetry);
-            }
-            if (!isOwn && !shown.length) {
-              return message(empty ?? words.empty(day), words.findNext, onFindNext);
-            }
-            const named = labelledBy ?? (label ? undefined : field["aria-labelledby"]);
-            const list = {
-              "aria-label": named ? undefined : (label ?? words.times(day)),
-              "aria-labelledby": named,
-              "aria-describedby":
-                [field["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,
-              "data-slot": "time-slots-list",
-              "data-invalid": invalid || field.invalid ? "" : undefined,
-              className: cn(
-                "group/slots block",
-                // Room for the ring around a button that has the focus.
-                layout === "row" && "-m-1 overflow-x-auto p-1",
-                onConfirm && layout === "grid" && "[&_.grid]:items-start",
-              ),
-              disabled: field.disabled,
-              onFocus: field.onFocus,
-              onBlur: field.onBlur,
-              children: (
+              </div>
+            );
+          }
+          if (loadError) {
+            return message(loadError === true ? words.error : loadError, words.retry, onRetry);
+          }
+          if (!isOwn && !shown.length) {
+            return message(empty ?? words.empty(day), words.findNext, onFindNext);
+          }
+          const named = labelledBy ?? (label ? undefined : field["aria-labelledby"]);
+          const list = {
+            "aria-label": named ? undefined : (label ?? words.times(day)),
+            "aria-labelledby": named,
+            "aria-describedby":
+              [field["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,
+            "data-slot": "time-slots-list",
+            "data-invalid": invalid || field.invalid ? "" : undefined,
+            className: cn(
+              "group/slots block",
+              // Room for the ring around a button that has the focus.
+              layout === "row" && "-m-1 overflow-x-auto p-1",
+              onConfirm && layout === "grid" && "[&_.grid]:items-start",
+            ),
+            disabled: field.disabled,
+            onFocus: field.onFocus,
+            onBlur: field.onBlur,
+            children: (
+              <SharedContext.Provider value={{ ...shared, confirm: confirm(field.disabled) }}>
                 <DayContext.Provider value={date}>
                   {children ?? draw({ date, slots: shown }, timeZone)}
                 </DayContext.Provider>
-              ),
-            };
-            return multiple ? (
-              <BaseToggleGroup
+              </SharedContext.Provider>
+            ),
+          };
+          return multiple ? (
+            <BaseToggleGroup
+              {...list}
+              multiple
+              value={chosen}
+              onValueChange={(next) => {
+                if (readOnly) return;
+                setGone({ date, text: "" });
+                change(next);
+              }}
+            />
+          ) : (
+            // In a Field, Base UI gives every radio the Field's label, and sends its value once more.
+            <BaseField.Root render={contentsOnly}>
+              <BaseRadioGroup
                 {...list}
-                multiple
-                value={chosen}
+                aria-required={field["aria-required"]}
+                aria-invalid={invalid || field.invalid || undefined}
+                readOnly={isStill}
+                value={picked ?? null}
                 onValueChange={(next) => {
-                  if (readOnly) return;
                   setGone({ date, text: "" });
-                  change(next);
+                  confirmed.current = Number.NaN;
+                  if (next) change([next]);
                 }}
               />
-            ) : (
-              // In a Field, Base UI gives every radio the Field's label, and sends its value once more.
-              <BaseField.Root render={contentsOnly}>
-                <BaseRadioGroup
-                  {...list}
-                  aria-required={field["aria-required"]}
-                  aria-invalid={invalid || field.invalid || undefined}
-                  readOnly={isStill}
-                  value={picked ?? null}
-                  onValueChange={(next) => {
-                    setGone({ date, text: "" });
-                    if (next) change([next]);
-                  }}
-                />
-              </BaseField.Root>
-            );
-          }}
-        </FormValue>
-      </SharedContext.Provider>
+            </BaseField.Root>
+          );
+        }}
+      </FormValue>
       {gone.text && gone.date === date && !isLoading && (
         <p
           aria-hidden="true"
