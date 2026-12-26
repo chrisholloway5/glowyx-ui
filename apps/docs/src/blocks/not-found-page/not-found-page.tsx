@@ -1,0 +1,230 @@
+import { cn } from "cn";
+import {
+  Button,
+  buttonVariants,
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemList,
+  ItemTitle,
+  SearchField,
+  Section,
+  SectionDescription,
+  SectionEyebrow,
+  SectionItemTitle,
+  SectionPanel,
+  type SectionProps,
+  SectionTitle,
+} from "glowyx-ui";
+import type { ReactNode } from "react";
+import { NotFoundPageAddress, NotFoundPageWay } from "./not-found-page-address";
+import {
+  type Action,
+  action as ourAction,
+  address as ourAddress,
+  labels as ourLabels,
+  locale as ourLocale,
+  pages as ourPages,
+  picture as ourPicture,
+  popular as ourPopular,
+  removed as ourRemoved,
+  report as ourReport,
+  scene as ourScene,
+  search as ourSearch,
+  type RemovedPage,
+  type SearchAction,
+  text,
+} from "./not-found-page-data";
+import type { PageLink } from "./not-found-page-guess";
+
+export interface NotFoundPageProps extends Omit<SectionProps, "title" | "children"> {
+  /**
+   * `site` helps people on, with a search and a list. `plain` is for an app: a sentence and the way back.
+   * `picture` fills the window with a scene.
+   */
+  look?: "site" | "plain" | "picture";
+  /** The number above the title, or `null` for none. */
+  code?: ReactNode;
+  title?: ReactNode;
+  /** What stands there when nothing is like the address. */
+  description?: ReactNode;
+  /** The address that was asked for. Default: the one in the window. */
+  address?: string;
+  /** The pages that a mistyped address may have meant: all that you have, or those that matter. */
+  pages?: readonly PageLink[];
+  /** The pages that most people look for. An empty list leaves them out. */
+  popular?: readonly PageLink[];
+  /** Pages that you took down on purpose. */
+  removed?: readonly RemovedPage[];
+  /** Where your search is, or `null` if you have none. */
+  search?: SearchAction | null;
+  /** The button of `plain` and `picture`. */
+  action?: Action | null;
+  /** Where people can tell you about a wrong link of yours. */
+  report?: Action | null;
+  /** A small one beside the words, or the scene of `picture`. */
+  picture?: ReactNode;
+  labels?: Partial<typeof ourLabels>;
+  locale?: string;
+}
+
+/** The page for an address that leads nowhere: what was meant, a search, and the pages most people want. */
+export function NotFoundPage({
+  look = "site",
+  headingLevel = 1,
+  code = text.code,
+  title = text.title,
+  description = text.description,
+  address = ourAddress,
+  pages = ourPages,
+  popular = ourPopular,
+  removed = ourRemoved,
+  search = ourSearch,
+  action = ourAction,
+  report = ourReport,
+  picture = look === "picture" ? ourScene : ourPicture,
+  labels: ownLabels,
+  locale = ourLocale,
+  className,
+  ...props
+}: NotFoundPageProps) {
+  const labels = { ...ourLabels, ...ownLabels };
+  const plain = look === "plain";
+
+  const head = (
+    <>
+      {code && <SectionEyebrow>{code}</SectionEyebrow>}
+      <SectionTitle size="lg" className={cn(code && "mt-2")}>
+        {title}
+      </SectionTitle>
+    </>
+  );
+  const sentence = description && <SectionDescription>{description}</SectionDescription>;
+  const button = action && (
+    <a
+      href={action.href}
+      className={cn(
+        buttonVariants({ size: "lg" }),
+        "@max-2xl:wrap-anywhere @max-2xl:h-auto @max-2xl:min-h-11 @max-2xl:max-w-full @max-2xl:whitespace-normal @max-2xl:py-2 @max-2xl:text-center",
+      )}
+    >
+      {action.label}
+    </a>
+  );
+
+  if (plain) {
+    return (
+      <Section headingLevel={headingLevel} className={className} {...props}>
+        <div className="mx-auto flex max-w-xl flex-col items-center text-center *:max-w-full">
+          {picture && (
+            <div aria-hidden="true" className="mb-8 w-40">
+              {picture}
+            </div>
+          )}
+          {head}
+          {sentence && <div className="mt-4">{sentence}</div>}
+          {button && <div className="mt-8">{button}</div>}
+          {/* The way back comes with the script. Its place is there from the start, so it moves nothing. */}
+          <div className="mt-3 min-h-11">
+            <NotFoundPageWay labels={ownLabels} />
+          </div>
+        </div>
+      </Section>
+    );
+  }
+
+  const help = (
+    <>
+      {head}
+      <NotFoundPageAddress
+        address={address}
+        pages={pages}
+        removed={removed}
+        locale={locale}
+        labels={ownLabels}
+      >
+        {sentence}
+      </NotFoundPageAddress>
+      {search && (
+        <search>
+          <form action={search.action} className="mt-8 flex max-w-lg flex-wrap gap-2">
+            <SearchField
+              name={search.name}
+              size="lg"
+              required
+              aria-label={labels.search}
+              placeholder={labels.search}
+              clearLabel={labels.clear}
+              className="min-w-0 grow basis-48"
+            />
+            <Button type="submit" size="lg" variant="outline">
+              {labels.find}
+            </Button>
+          </form>
+        </search>
+      )}
+    </>
+  );
+  const way = (
+    <div className="mt-6 flex flex-col items-start gap-3 empty:hidden *:max-w-full">
+      <NotFoundPageWay report={report} labels={ownLabels} />
+    </div>
+  );
+
+  if (look === "picture") {
+    return (
+      <Section
+        headingLevel={headingLevel}
+        className={cn("flex min-h-[min(48rem,90svh)] flex-col justify-center", className)}
+        {...props}
+      >
+        {picture && (
+          <div aria-hidden="true" className="absolute inset-0 -z-10 *:size-full *:object-cover">
+            {picture}
+          </div>
+        )}
+        <SectionPanel tone="outlined" className="max-w-xl @max-2xl:mt-28">
+          {help}
+          {way}
+        </SectionPanel>
+      </Section>
+    );
+  }
+
+  return (
+    <Section headingLevel={headingLevel} className={className} {...props}>
+      <div className="grid grid-cols-1 @5xl:grid-cols-12 @5xl:gap-x-8">
+        {picture && (
+          <div
+            aria-hidden="true"
+            className={cn(
+              "relative isolate mb-6 w-30 @max-2xl:hidden @5xl:col-span-4 @5xl:col-start-9 @5xl:row-start-1 @5xl:mt-10 @5xl:mb-0 @5xl:w-72 @5xl:justify-self-center @5xl:self-start",
+              "before:absolute before:-inset-1/3 before:-z-10 before:bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--glow-1,var(--primary))_16%,transparent),transparent)] @max-5xl:before:hidden forced-colors:before:hidden",
+            )}
+          >
+            {picture}
+          </div>
+        )}
+        <div className="min-w-0 max-w-160 @5xl:col-span-7 @5xl:row-start-1">
+          {help}
+          {popular.length > 0 && (
+            <>
+              <SectionItemTitle className="mt-12">{labels.popular}</SectionItemTitle>
+              <ItemList className="-ms-3 mt-2 w-auto">
+                {popular.map(({ title: name, href, description: about }) => (
+                  <Item key={href} href={href}>
+                    <ItemContent>
+                      <ItemTitle lines={2}>{name}</ItemTitle>
+                      {about && <ItemDescription lines={2}>{about}</ItemDescription>}
+                    </ItemContent>
+                  </Item>
+                ))}
+              </ItemList>
+            </>
+          )}
+          {way}
+        </div>
+      </div>
+    </Section>
+  );
+}
