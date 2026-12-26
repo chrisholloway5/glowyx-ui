@@ -1,3 +1,10 @@
+/** The title of a category of drawn icons: "arrows" gives "Arrows". */
+export const iconTitle = (category: string): string =>
+  category === "ai" ? "AI" : `${category.charAt(0).toUpperCase()}${category.slice(1)}`;
+
+/** The category that has this title. */
+export const iconCategory = (title: string): string => title.toLowerCase();
+
 /** A category of drawn icons before the word "icons": "Arrows" gives "arrow", for "All arrow icons". */
 export function iconWord(title: string): string {
   // Business and Status aren't plurals.
