@@ -108,6 +108,18 @@ New code that reads a text gets rules too. In `packages/ui/test/fuzz/fuzz.ts`, `
 
 Short, present-tense summaries work best: `Add delay prop to Tooltip`, `Fix focus ring on Switch in dark mode`.
 
+## Who decides
+
+Glowyx UI has one maintainer, [chrisholloway5](https://github.com/chrisholloway5). The maintainer:
+
+- answers issues, discussions and security reports
+- reviews pull requests and merges them
+- keeps the [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap)
+- [releases each version](docs/releasing.md), and has to approve it on npm with a second factor
+- looks after the [Code of Conduct](CODE_OF_CONDUCT.md)
+
+Whether a change goes in is discussed in its issue or its pull request, where everybody can read along and take part. If people don't agree in the end, the maintainer decides.
+
 ## Reporting security issues
 
 Please **don't** open a public issue. See [SECURITY.md](SECURITY.md).
