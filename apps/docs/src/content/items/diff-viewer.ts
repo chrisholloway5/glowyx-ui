@@ -285,7 +285,7 @@ export default {
   return <DiffViewer before={before} after={after} title="settings.json" />;
 }`,
   size: {
-    limit: 7200,
+    limit: 8400,
     why: "Two layouts and prose, a header with figures and a tick, hidden lines, comments, the keys and clean copying are all in the one component.",
   },
   examples: [

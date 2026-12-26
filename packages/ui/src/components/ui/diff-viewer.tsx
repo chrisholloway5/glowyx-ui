@@ -53,7 +53,7 @@ import { Checkbox } from "./checkbox.js";
 import { IconButton } from "./icon-button.js";
 import { ScrollBox } from "./scroll-box.js";
 
-// Physical sides: left-0. The lines are always written from left to right, whatever the page is.
+// Physical sides: left-0 left-(--glowyx-diff-viewer-old) border-l text-left. Code runs to the right on every page.
 
 /** The two texts: the one from before, and the one there is now. */
 export type DiffSide = "before" | "after";
@@ -345,7 +345,7 @@ function LineNumber({
   isStop = false,
 }: {
   sheet: Sheet;
-  line?: DiffLine;
+  line: DiffLine | undefined;
   side: DiffSide;
   /** Whether Tab leads to it. */
   isStop?: boolean;
@@ -430,7 +430,15 @@ function Pieces({ pieces, kind }: { pieces: readonly DiffPiece[]; kind: DiffLine
   });
 }
 
-function LineText({ sheet, line, side }: { sheet: Sheet; line?: DiffLine; side: DiffSide }) {
+function LineText({
+  sheet,
+  line,
+  side,
+}: {
+  sheet: Sheet;
+  line: DiffLine | undefined;
+  side: DiffSide;
+}) {
   const { split, wrap, words, colors, labels } = sheet;
   if (!line) return <td data-slot="diff-viewer-code" className="bg-muted/50 p-0" />;
   const { kind, noNewline } = line;

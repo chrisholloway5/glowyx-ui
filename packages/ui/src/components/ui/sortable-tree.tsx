@@ -1,6 +1,5 @@
 "use client";
 
-import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { ChevronRightIcon, GripVerticalIcon } from "lucide-react";
 import {
@@ -260,7 +259,7 @@ function useTree(
     onValueChange: (next) => onExpandedChange?.([...(next ?? [])]),
     name: "expanded",
   });
-  const expanded = collapsible ? (ownExpanded ?? true) : true;
+  const expanded: readonly string[] | true = collapsible ? (ownExpanded ?? true) : true;
   const map = mapTree(nodes);
   const rows = flattenTree(nodes, { expanded });
   const rules = { maxDepth, canMove };
@@ -457,7 +456,7 @@ function useTree(
   const lifted = dragged?.id;
   useIsomorphicLayoutEffect(() => {
     const element = lifted === undefined ? undefined : elements.get(lifted);
-    return () => element?.style.removeProperty("transform");
+    return () => void element?.style.removeProperty("transform");
   }, [lifted, elements]);
 
   // A branch has opened, or the tree is another one now.
@@ -540,20 +539,18 @@ function Handle({
       }}
     >
       <MenuTrigger
-        {...mergeProps<"button">({
-          "aria-label": labels.handle(labelOf(id)),
-          onPointerDown: (event) => {
-            if (!idle) press(event, id, true);
-            // A menu that opens as soon as the button goes down would be open before anybody drags.
-            // Without these two events it opens with the click, which a drag swallows.
-            event.preventBaseUIHandler();
-          },
-          onMouseDown: (event) => event.preventBaseUIHandler(),
-          onKeyDown: (event) => onKeyDown(event, id),
-          ...(disabled && { disabled: true }),
-          // One that has nowhere to go keeps the focus all the same: it may have just come.
-          ...(idle && { "aria-disabled": true }),
-        })}
+        aria-label={labels.handle(labelOf(id))}
+        onPointerDown={(event) => {
+          if (!idle) press(event, id, true);
+          // A menu that opens as soon as the button goes down would be open before anybody drags.
+          // Without these two events it opens with the click, which a drag swallows.
+          event.preventBaseUIHandler();
+        }}
+        onMouseDown={(event) => event.preventBaseUIHandler()}
+        onKeyDown={(event) => onKeyDown(event, id)}
+        disabled={disabled}
+        // One that has nowhere to go keeps the focus all the same: it may have just come.
+        {...(idle && { "aria-disabled": true })}
         data-slot="sortable-tree-handle"
         className={cn(handleClasses.base, handleClasses.size[size], quiet && handleClasses.quiet)}
       >

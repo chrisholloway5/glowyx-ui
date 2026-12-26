@@ -205,9 +205,9 @@ export default {
       text: "Among its siblings a row keeps its element, and all that is typed or played in it. In another branch it is a new element: keep what it holds in your own state.",
     },
     {
-      id: "tree-view",
-      title: "To choose, not to arrange",
-      text: "To walk through a tree and choose something in it, take Tree View. It is one stop for the Tab key, and so has no room for fields in its rows.",
+      id: "arrange",
+      title: "To arrange, not to choose",
+      text: "It is a list with buttons and not the `tree` of a file manager, in which the arrow keys walk and one node is chosen. So a row may hold fields, links and buttons, and Tab goes to each.",
     },
   ],
   props: [
@@ -215,7 +215,9 @@ export default {
       component: "SortableTree",
       rows: tree,
       inherits: {
-        text: "className, ref and any other attribute of a div go to the element around the tree.",
+        text: "className, ref and any other attribute of a div go to the element around the tree. For items on one level, see",
+        label: "Sortable List",
+        href: "/docs/components/sortable-list/",
       },
     },
     { component: "SortableTreeState", rows: state },
