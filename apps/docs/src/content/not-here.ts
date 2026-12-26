@@ -26,12 +26,6 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: ["profile page"],
-    note: "There’s no such section to copy yet. Sections shows those that are there.",
-    href: "/docs/blocks/",
-    title: "Sections",
-  },
-  {
     names: ["zod", "yup", "react hook form", "formik"],
     note: "Form needs no form library. A Field’s validate function may ask any, and FieldError shows what it says.",
     href: "/docs/components/form/",
