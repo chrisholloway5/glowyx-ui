@@ -1,0 +1,17 @@
+{
+  "id": "circle-trend",
+  "title": "Circle with line going up",
+  "category": "shapes",
+  "tags": [
+    "round growth",
+    "rising round",
+    "round trend",
+    "round performance",
+    "circle growth",
+    "rising circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-trend", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

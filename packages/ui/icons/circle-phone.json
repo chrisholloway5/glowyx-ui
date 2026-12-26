@@ -1,0 +1,17 @@
+{
+  "id": "circle-phone",
+  "title": "Circle with phone",
+  "category": "shapes",
+  "tags": [
+    "call round",
+    "round by phone",
+    "round hotline",
+    "ring round",
+    "call circle",
+    "circle by phone"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-phone", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

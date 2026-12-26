@@ -3,12 +3,6 @@
   "title": "Plus in circle",
   "category": "status",
   "tags": ["add", "new", "create", "insert"],
-  "shapes": [
-    {
-      "part": "disc"
-    },
-    {
-      "part": "mark-plus"
-    }
-  ]
+  "shapes": [{ "part": "disc" }, { "part": "mark-plus" }],
+  "allow": { "double": "a sparkle has four points, a plus has four blunt arms" }
 }

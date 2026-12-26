@@ -1,0 +1,115 @@
+{
+  "id": "circle",
+  "title": "Circle",
+  "category": "shapes",
+  "names": ["round", "circle"],
+  "shapes": [{ "part": "disc" }],
+  "badges": [
+    "pencil",
+    "search",
+    "lock",
+    "key",
+    "shield",
+    "star",
+    "heart",
+    "cog",
+    "zap",
+    "eye",
+    "bell",
+    "flag",
+    "pin",
+    "home",
+    "dollar",
+    "euro",
+    "pound",
+    "yen",
+    "percent",
+    "code",
+    "sparkle",
+    "moon",
+    "sun",
+    "list",
+    "music",
+    "drop",
+    "flame",
+    "leaf",
+    "crown",
+    "bookmark",
+    "camera",
+    "message",
+    "mail",
+    "wifi",
+    "chart",
+    "trend",
+    "medical",
+    "snow",
+    "filter",
+    "hash",
+    "at",
+    "phone",
+    "cart",
+    "gift",
+    "globe",
+    "link",
+    "trash",
+    "image",
+    "briefcase",
+    "sync",
+    "undo",
+    "swap",
+    "share",
+    "clock",
+    "cloud",
+    "wrench",
+    "car",
+    "bus",
+    "plane",
+    "bed",
+    "coffee",
+    "utensils",
+    "book",
+    "school"
+  ],
+  "inside": [12, 12, 1.25],
+  "own": {
+    "drop": {
+      "allow": {
+        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+      }
+    },
+    "eye": {
+      "allow": {
+        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+      }
+    },
+    "heart": {
+      "allow": {
+        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+      }
+    },
+    "leaf": {
+      "allow": {
+        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+      }
+    },
+    "pin": {
+      "allow": {
+        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge"
+      }
+    },
+    "shield": {
+      "allow": {
+        "lucide": "the circle is plain geometry, and what stands in it is the set's own badge",
+        "double": "a shield has a point below, a stop sign is square"
+      }
+    },
+    "sparkle": { "allow": { "double": "a sparkle has four points, a plus has four blunt arms" } },
+    "swap": {
+      "shapes": [
+        { "part": "disc" },
+        { "role": "cut", "points": [[8.25, 9.75], [15.75, 9.75], [13.5, 7.5]] },
+        { "role": "cut", "points": [[15.75, 14.25], [8.25, 14.25], [10.5, 16.5]] }
+      ]
+    }
+  }
+}

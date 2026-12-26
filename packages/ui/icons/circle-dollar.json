@@ -1,0 +1,17 @@
+{
+  "id": "circle-dollar",
+  "title": "Circle with dollar sign",
+  "category": "shapes",
+  "tags": [
+    "round price",
+    "round cost",
+    "paid round",
+    "round payment",
+    "circle price",
+    "circle cost"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-dollar", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

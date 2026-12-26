@@ -1,0 +1,17 @@
+{
+  "id": "circle-list",
+  "title": "Circle with list",
+  "category": "shapes",
+  "tags": [
+    "round list",
+    "round contents",
+    "all round",
+    "round index",
+    "circle list",
+    "circle contents"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-list", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

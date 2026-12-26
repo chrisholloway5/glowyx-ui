@@ -1,0 +1,17 @@
+{
+  "id": "circle-chart",
+  "title": "Circle with bars",
+  "category": "shapes",
+  "tags": [
+    "round statistics",
+    "round report",
+    "round analytics",
+    "round numbers",
+    "circle statistics",
+    "circle report"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-chart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "circle-shield",
+  "title": "Circle with shield",
+  "category": "shapes",
+  "tags": [
+    "round protection",
+    "safe round",
+    "round security",
+    "insured round",
+    "circle protection",
+    "safe circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ],
+  "allow": {
+    "lucide": "the circle is plain geometry, and what stands in it is the set's own badge",
+    "double": "a shield has a point below, a stop sign is square"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "circle-bed",
+  "title": "Circle with bed",
+  "category": "shapes",
+  "tags": [
+    "round to sleep",
+    "hotel round",
+    "overnight round",
+    "round stay",
+    "circle to sleep",
+    "hotel circle"
+  ],
+  "shapes": [
+    { "part": "disc" },
+    { "part": "badge-bed", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
