@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { triggerIntersection } from "../../../test/observers.js";
 import type { AsyncOptionsPage, AsyncOptionsRequest } from "../../hooks/use-async-options.js";
@@ -363,6 +363,18 @@ describe("AsyncCombobox", () => {
     expect(error.mock.calls).toEqual([[new Error("offline")]]);
   });
 
+  it("says that it loads only when the answer takes its time", () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    render(<AsyncCombobox<Person> {...byId} aria-label="Person" delay={0} load={byHand().load} />);
+    act(() => input().focus());
+    fireEvent.keyDown(input(), { key: "ArrowDown" });
+    expect(list()).toBeInTheDocument();
+    expect(said()).toBe("");
+    act(() => vi.advanceTimersByTime(1000));
+    expect(said()).toBe("Loading");
+  });
+
   it("says each state of the list", async () => {
     const { load, asked } = byHand();
     vi.spyOn(console, "error").mockImplementation(() => {});
@@ -370,8 +382,6 @@ describe("AsyncCombobox", () => {
     await userEvent.click(input());
     const region = document.querySelector("[data-slot=async-combobox-status]");
     expect(region).toHaveAttribute("role", "status");
-    // Quick answers stay quiet.
-    expect(said()).toBe("");
     await waitFor(() => expect(said()).toBe("Loading"));
     await asked[0]?.answer(many.slice(0, 20), "20");
     expect(said()).toBe("20 results, more below");
