@@ -9,7 +9,7 @@ export type Rgba = readonly [red: number, green: number, blue: number, alpha: nu
 export type KitValue = Rgba | number | string;
 
 /** Which of the plugin's collections a variable is in. Only colours differ by day and by night. */
-export const collections = ["Colours", "Sizes", "Corners", "Type"] as const;
+export const collections = ["Colours", "Sizes", "Spaces", "Corners", "Type"] as const;
 export type CollectionName = (typeof collections)[number];
 
 export interface KitVariable {

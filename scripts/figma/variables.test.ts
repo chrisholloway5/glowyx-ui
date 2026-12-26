@@ -20,6 +20,8 @@ describe("where a variable goes", () => {
     expect(collectionOf(token("primary"))).toBe("Colours");
     expect(collectionOf(token("radius", { type: "radius" }))).toBe("Corners");
     expect(collectionOf(token("glowyx-button-height", { type: "size" }))).toBe("Sizes");
+    expect(collectionOf(token("glowyx-button-gap", { type: "size" }))).toBe("Spaces");
+    expect(collectionOf(token("glowyx-table-cell-x", { type: "size" }))).toBe("Spaces");
     expect(collectionOf(token("font-sans", { type: "font" }))).toBe("Type");
     expect(collectionOf(token("glowyx-title-weight", { type: "number" }))).toBe("Type");
   });

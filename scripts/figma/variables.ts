@@ -27,6 +27,10 @@ const isWeight = ({ name, type }: Token) => type === "number" && name.endsWith("
 const isLoose = ({ name, group }: Token) =>
   group === "motion" || group === "text-styles" || /-(spacing|tracking)/.test(name);
 
+/** Room between things or around them, and not how large something is. */
+const isSpace = ({ name }: Pick<Token, "name">) =>
+  /(^|-)(gap|pad|inset|space|cell)(-|$)/.test(name);
+
 /** Which collection a token goes to, if Figma can hold it at all. */
 export function collectionOf(token: Token): CollectionName | undefined {
   const { type, group } = token;
@@ -35,8 +39,9 @@ export function collectionOf(token: Token): CollectionName | undefined {
   if (isWeight(token) && group !== "text-styles") return "Type";
   if (isLoose(token)) return undefined;
   if (type === "radius") return "Corners";
-  if (type === "size") return group === "type" ? "Type" : "Sizes";
-  return undefined;
+  if (type !== "size") return undefined;
+  if (group === "type") return "Type";
+  return isSpace(token) ? "Spaces" : "Sizes";
 }
 
 /** In which of Figma's lists a number is offered. */
@@ -46,7 +51,7 @@ export function scopesOf({ name, type }: Token): string[] {
   if (type === "number") return ["FONT_WEIGHT"];
   if (type === "radius") return ["CORNER_RADIUS"];
   if (/(^|-)(text|size-\d*(xs|sm|md|lg|xl))(-|$)/.test(name)) return ["FONT_SIZE"];
-  if (/(^|-)(gap|pad|inset|space)(-|$)/.test(name)) return ["GAP"];
+  if (isSpace({ name })) return ["GAP"];
   if (/(^|-)(line|border|ring|edge)(-|$)/.test(name)) return ["STROKE_FLOAT"];
   if (/(^|-)(blur|glow)(-|$)/.test(name)) return ["EFFECT_FLOAT"];
   return ["WIDTH_HEIGHT", "GAP"];

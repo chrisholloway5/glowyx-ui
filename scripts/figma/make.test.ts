@@ -59,7 +59,7 @@ describe("where a plan has modes and pages enough", () => {
   it("makes one collection of colours with a mode for the day and one for the night", async () => {
     const { document, report } = await made();
     expect(document.collections.map(({ name }) => name)).toEqual([
-      ...["Colours", "Sizes", "Corners", "Type"],
+      ...["Colours", "Sizes", "Spaces", "Corners", "Type"],
     ]);
     const [colours] = document.collections;
     expect(colours?.modes.map(({ name }) => name)).toEqual(["Light", "Dark"]);
