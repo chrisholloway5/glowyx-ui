@@ -1,0 +1,18 @@
+{
+  "id": "toilet-user",
+  "title": "Toilet with person",
+  "category": "bathroom",
+  "tags": [
+    "my toilet",
+    "assigned toilet",
+    "toilet owner",
+    "personal toilet",
+    "my wc",
+    "assigned wc"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

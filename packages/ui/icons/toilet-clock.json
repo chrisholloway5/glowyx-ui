@@ -1,0 +1,18 @@
+{
+  "id": "toilet-clock",
+  "title": "Toilet with clock",
+  "category": "bathroom",
+  "tags": [
+    "toilet history",
+    "recent toilet",
+    "scheduled toilet",
+    "toilet time",
+    "wc history",
+    "recent wc"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "toilet" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
