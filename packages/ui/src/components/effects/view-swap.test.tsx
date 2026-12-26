@@ -1,9 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Fragment, StrictMode, useState } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { setAnimations } from "../../../test/observers.js";
 import { ViewSwap, ViewSwapPanel, type ViewSwapProps } from "./view-swap.js";
 
@@ -137,6 +139,21 @@ describe("View Swap", () => {
       expect(way()).toEqual(["1"]);
     });
 
+    it.runIf(hasServerComponents)("knows the order of panels from a server component", async () => {
+      const views = await Promise.all(
+        ["plan", "pay"].map((name) =>
+          fromServer(
+            <ViewSwapPanel key={name} value={name}>
+              {name}
+            </ViewSwapPanel>,
+          ),
+        ),
+      );
+      const { rerender } = render(<ViewSwap value="pay">{views}</ViewSwap>);
+      rerender(<ViewSwap value="plan">{views}</ViewSwap>);
+      expect(way()).toEqual(["-1"]);
+    });
+
     it("takes a view that isn't in the list for a new one", () => {
       const { rerender } = render(<Steps value="pay" order={["pay"]} />);
       rerender(<Steps value="done" order={["pay"]} />);
@@ -149,6 +166,22 @@ describe("View Swap", () => {
       const { rerender } = render(<Steps value="plan" />);
       act(() => screen.getByRole("textbox").focus());
       rerender(<Steps value="pay" />);
+      expect(panels()[0]).toHaveTextContent("Pay");
+      expect(panels()[0]).toHaveFocus();
+    });
+
+    it("goes to the new one from a list that the view had opened elsewhere on the page", () => {
+      const page = (value: string) => (
+        <ViewSwap value={value}>
+          <ViewSwapPanel value="plan">
+            {createPortal(<button type="button">Norway</button>, document.body)}
+          </ViewSwapPanel>
+          <ViewSwapPanel value="pay">Pay</ViewSwapPanel>
+        </ViewSwap>
+      );
+      const { rerender } = render(page("plan"));
+      act(() => screen.getByRole("button", { name: "Norway" }).focus());
+      rerender(page("pay"));
       expect(panels()[0]).toHaveTextContent("Pay");
       expect(panels()[0]).toHaveFocus();
     });
@@ -186,6 +219,13 @@ describe("View Swap", () => {
       expect(panels().map((el) => el.getAttribute("data-tallest"))).toEqual(["held", "", "held"]);
       expect(panels().some((el) => el.hidden)).toBe(false);
     });
+
+    it("lets nobody into those, even where something in them makes itself visible", () => {
+      render(<Steps value="pay" height="tallest" />);
+      const away = (name: string) => panels().map((el) => el.hasAttribute(name));
+      expect(away("inert")).toEqual([true, false, true]);
+      expect(away("aria-hidden")).toEqual([true, false, true]);
+    });
   });
 
   it("changes under StrictMode as it does without", async () => {
@@ -206,6 +246,14 @@ describe("View Swap", () => {
     rerender(<Steps value="pay" onSettled={onSettled} />);
     expect(panels()).toHaveLength(1);
     expect(onSettled).toHaveBeenCalledExactlyOnceWith("pay");
+  });
+
+  it("takes a value that is not a number like any other", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = render(<Steps value={Number.NaN} />);
+    expect(panels()).toEqual([]);
+    rerender(<Steps value="pay" />);
+    expect(panels()).toHaveLength(1);
   });
 
   it("asks for a View Swap around a panel", () => {

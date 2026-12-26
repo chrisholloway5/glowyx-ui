@@ -36,7 +36,7 @@ export default function ViewSwapTallest() {
         <IconButton label="Next letter" variant="ghost" onClick={() => go(1)}>
           <ArrowRight className="rtl:rotate-180" />
         </IconButton>
-        <p className="ms-auto text-muted-foreground text-sm">
+        <p role="status" className="ms-auto text-muted-foreground text-sm">
           Letter {at + 1} of {letters.length}
         </p>
       </div>

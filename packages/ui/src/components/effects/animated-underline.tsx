@@ -29,6 +29,9 @@ const tint = `color-mix(in oklab,${color} 14%,transparent)`;
 const grown = (size: string) => `calc(${size}*${v("on")})`;
 const time = `${v("time")} cubic-bezier(.4,0,.2,1)`;
 
+/** For where there are no backgrounds: a real underline under what has a line at that moment. */
+const lined = `${root}:is([data-variant=retreat],[data-variant=lift],[data-variant=fill],[data-active]){text-decoration:underline}`;
+
 // The line is the background of the inline box. A browser paints that as one long strip, which it cuts
 // into the lines of text, so a link on two lines has both underlined, one after the other. One number
 // says whether it is on, and sizes and places follow from it: a quick leave turns the line round where it is.
@@ -55,7 +58,8 @@ const styles = [
   ),
   of(
     "wave",
-    `background:none;padding-bottom:0;text-decoration:underline wavy ${v("thick")};text-decoration-color:color-mix(in oklab,${color} ${grown("100%")},transparent);` +
+    // Each by its own name: Safari long knew no more than the line in the short form, and dropped it whole.
+    `background:none;padding-bottom:0;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:${v("thick")};text-decoration-color:color-mix(in oklab,${color} ${grown("100%")},transparent);` +
       `text-underline-offset:calc(.55em - .3em*${v("on")});text-decoration-skip-ink:none;transition:text-decoration-color ${time},text-underline-offset ${time}`,
   ),
   of(
@@ -64,11 +68,10 @@ const styles = [
   ),
   answered("--glowyx-animated-underline-on:1"),
   `${root}[data-active]{--glowyx-animated-underline-on:1}`,
-  // Neither has our backgrounds: a real underline then, where there is a line.
-  `@media print{${root}:is([data-variant=retreat],[data-variant=lift],[data-variant=fill],[data-active]){text-decoration:underline}}`,
+  // Paper has them if people ask for it, and then there would be two lines.
+  `@media print{${root}[data-variant]{background:none}${lined}}`,
   `@media (forced-colors:active){${root}[data-variant]{background:none;text-decoration:none;transition:none}`,
-  `${root}:is([data-variant=retreat],[data-variant=lift],[data-variant=fill],[data-active]){text-decoration:underline}`,
-  `${answered("text-decoration:underline 2px")}}`,
+  `${lined}${answered("text-decoration:underline 2px")}}`,
   `@media (prefers-reduced-motion:reduce){${root}{transition:none!important}}`,
 ].join("");
 

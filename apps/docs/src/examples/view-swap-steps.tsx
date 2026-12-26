@@ -9,7 +9,7 @@ export default function ViewSwapSteps() {
   const [at, setAt] = useState(0);
   return (
     <div className="w-full max-w-sm">
-      <p className="text-muted-foreground text-sm">
+      <p role="status" className="text-muted-foreground text-sm">
         Step {at + 1} of {steps.length}
       </p>
       <ViewSwap value={steps[at] ?? "you"} className="mt-2">

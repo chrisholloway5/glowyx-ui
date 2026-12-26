@@ -89,7 +89,12 @@ export default {
     {
       id: "state",
       title: "What people typed",
-      text: "A view that has gone is taken off the page, and what was typed in it with it. Give its panel `keepMounted`, or keep the values in your own state. Fields in a hidden panel are still sent with the form around them.",
+      text: "A view that has gone is taken off the page, and what was typed in it with it. Give its panel `keepMounted`, or keep the values in your own state. Fields in a hidden panel are still sent with the form around them, so check each view before the next one comes: a message beside a hidden field reaches nobody.",
+    },
+    {
+      id: "long-views",
+      title: "Long views, and views that load",
+      text: "The page stays where it is scrolled to. When a view is longer than the screen and its Next button stands at its end, scroll to the start of the new one yourself. The height goes smoothly from one view to the other, and what loads later in a view makes the box higher at once: give its placeholder about the size of what comes. Put a Suspense inside the panel, not around View Swap, where it would hide the view that people are in, and their focus with it.",
     },
     {
       id: "sides",
@@ -112,7 +117,7 @@ export default {
   },
   variants: { axes: { variant: ["slide", "fade", "rise", "zoom"] } },
   accessibility:
-    "A press on a button outside leaves the focus where it is, and nothing is announced: whoever pressed Next knows. If the focus was inside the view that leaves, the new panel gets it, so a screen reader reads on from its start. Begin each view with a heading. The view that leaves is `inert` and hidden from screen readers at once.",
+    'A press on a button outside leaves the focus where it is, and View Swap announces nothing. Say what has changed in a line of your own with `role="status"`, such as Step 2 of 3 in the first example. If the focus was inside the view that leaves, or in a list that opened from it, the new panel gets it, so a screen reader reads on from its start. Begin each view with a heading. The view that leaves is `inert` and hidden from screen readers at once.',
   motion:
     "Opacity, place and size change, and the height of the box. With reduced motion one view takes the place of the other at once.",
 } as const satisfies Item;

@@ -82,22 +82,58 @@ test(
   },
 );
 
-test("nothing that slides gives a page or a box a scrollbar", everywhere, async ({ page }) => {
-  await open(page, "InABox");
-  const box = page.getByTestId("scroller");
-  const room = () => box.evaluate((el) => el.scrollWidth - el.clientWidth);
-  for (const name of ["two", "one"]) {
-    await go(page, name);
-    await expect(page.locator("[data-ending-style]")).toHaveCount(1);
-    await holdAt(box, 0);
-    expect(await room(), name).toBe(0);
-    await holdAt(box, 0.3);
-    expect(await room(), name).toBe(0);
-    await box.evaluate((el) => {
-      for (const animation of el.getAnimations({ subtree: true })) animation.finish();
+test("nothing that moves gives a page or a box a scrollbar", everywhere, async ({ page }) => {
+  await open(page, "Boxes");
+  /** The boxes in which there is something to scroll to. */
+  const scrolling = () =>
+    page
+      .locator("[data-testid]")
+      .evaluateAll((boxes) =>
+        boxes
+          .filter((el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)
+          .map((el) => el.getAttribute("data-testid")),
+      );
+  expect(await scrolling()).toEqual([]);
+  for (const way of ["forward", "back"]) {
+    await page.getByRole("button", { name: "Turn" }).click();
+    await expect(page.locator("[data-ending-style]")).toHaveCount(6);
+    for (const share of [0, 0.3, 0.9]) {
+      await holdAt(page.locator("body"), share);
+      expect(await scrolling(), `${way}, ${share}`).toEqual([]);
+    }
+    // The view that leaves goes long before the other one is in its place.
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        const { target } = animation.effect as KeyframeEffect;
+        if (target?.hasAttribute("data-ending-style")) animation.finish();
+      }
     });
     await expect(page.locator("[data-ending-style]")).toHaveCount(0);
+    for (const share of [0.05, 0.4]) {
+      await holdAt(page.locator("body"), share);
+      expect(await scrolling(), `${way} alone, ${share}`).toEqual([]);
+    }
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) animation.finish();
+    });
+    await expect(page.locator("[data-moving]")).toHaveCount(0);
   }
+});
+
+test("the margins of a view count for the height it begins from", everywhere, async ({ page }) => {
+  const root = await open(page, "Margins");
+  const before = await height(root);
+  await go(page, "two");
+  await holdAt(root, 0);
+  expect(await height(root)).toBeCloseTo(before, 0);
+});
+
+test("a change out of sight leaves the box as high as its view", everywhere, async ({ page }) => {
+  const root = await open(page, "OutOfSight");
+  await go(page, "two");
+  await page.getByRole("button", { name: "Show" }).click();
+  await expect(page.getByText("two").last()).toBeVisible();
+  expect(await height(root)).toBeCloseTo(260, 0);
 });
 
 test(
@@ -116,6 +152,52 @@ test(
     await expect(three).toBeFocused();
   },
 );
+
+test(
+  "a choice from a list that ends its view leaves the focus in the next one",
+  everywhere,
+  async ({ page }) => {
+    const root = await open(page, "AfterAChoice");
+    await page.getByRole("combobox", { name: "Country" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("option", { name: "Norway" })).toBeVisible();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(panels(root)).toHaveCount(1);
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    await expect(page.getByTestId("street")).toBeFocused();
+  },
+);
+
+test("in a dialog the focus never leaves it", everywhere, async ({ page }) => {
+  await open(page, "InADialog");
+  const trigger = page.getByRole("button", { name: "Sign up" });
+  await trigger.click();
+  await page.getByRole("button", { name: "Go on" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("city")).toBeFocused();
+  // Both are on the page, and only one can be reached.
+  await expect(page.locator("[data-view-swap-panel]")).toHaveCount(2);
+  await expect(page.getByRole("textbox")).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("textbox", { name: "City" })).toBeFocused();
+  for (const _ of ["Go back", "Close", "City", "Go back"]) {
+    await page.keyboard.press("Tab");
+    expect(
+      await page.evaluate(() =>
+        document.activeElement?.closest("[role=dialog],[inert]")?.getAttribute("role"),
+      ),
+    ).toBe("dialog");
+  }
+  // Turned round while it still leaves, and closed on the way.
+  await page.getByRole("button", { name: "Go back" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("name")).toBeFocused();
+  await expect(page.getByTestId("city")).toHaveAttribute("inert");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
 
 test.describe("as high as the highest", () => {
   test(
