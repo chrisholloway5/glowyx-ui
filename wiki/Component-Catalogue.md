@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->600 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->605 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -22,7 +22,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Text effects](#text-effects) (14) ·
 [Background effects](#background-effects) (8) ·
 [Interactive effects](#interactive-effects) (30) ·
-[Animated icons](#animated-icons) (33) ·
+[Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (39) ·
 [Commerce](#commerce) (53) ·
 [Templates](#templates) (1) ·
@@ -560,11 +560,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Animated Alerts](https://glowyx-ui.com/docs/components/animated-alerts/) | Info, warning, success, error and other signs that something matters. |
 | [Animated Arrows](https://glowyx-ui.com/docs/components/animated-arrows/) | Arrows and chevrons that lean the way they point. |
 | [Animated Communication](https://glowyx-ui.com/docs/components/animated-communication/) | Bells, mail, messages, phones and mentions that call for attention. |
+| [Animated Files](https://glowyx-ui.com/docs/components/animated-files/) | Files, folders, archives, clipboards and attachments. |
 | [Animated Health Icons](https://glowyx-ui.com/docs/components/animated-health/) | Heartbeat, medicine, sport and food for clinics and fitness. |
 | [Animated Icon](https://glowyx-ui.com/docs/components/animated-icon/) | The base of every animated icon, and a way to bring your own drawing to life. |
 | [Animated Navigation](https://glowyx-ui.com/docs/components/animated-navigation/) | Home, calendar, map pin, globe, log in and out: icons for getting around. |
+| [Animated People](https://glowyx-ui.com/docs/components/animated-people/) | People, faces, keys and shields for teams, profiles and safety. |
 | [Animated Transfers](https://glowyx-ui.com/docs/components/animated-transfers/) | Download, upload, send, share, refresh, undo and the like. |
 | [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) | Sun, moon, rain, snow, storm and wind, for forecasts and travel pages. |
+| [Assistant State Icon](https://glowyx-ui.com/docs/components/assistant-state-icon/) | One sign for an assistant that rests, listens, thinks, speaks or needs you. |
 | [Cart Fill Icon](https://glowyx-ui.com/docs/components/cart-fill-icon/) | A cart that fills as things are put in and shakes when one is refused. |
 | [Chevron Toggle Icon](https://glowyx-ui.com/docs/components/chevron-toggle-icon/) | A chevron that shows whether something is open or closed. |
 | [Cloud State Icon](https://glowyx-ui.com/docs/components/cloud-state-icon/) | A cloud that shows saved, saving, offline or a clash. |
@@ -576,8 +579,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Level Icons](https://glowyx-ui.com/docs/components/level-icons/) | Battery, wireless and mobile signal that show how much there is. |
 | [Menu Close Icon](https://glowyx-ui.com/docs/components/menu-close-icon/) | Menu lines that turn into a cross when the menu opens. |
 | [Message State Icon](https://glowyx-ui.com/docs/components/message-state-icon/) | Ticks that tell whether a message was sent, delivered or read. |
+| [Mood Face Icon](https://glowyx-ui.com/docs/components/mood-face-icon/) | A face whose mouth follows a value from unhappy to happy. |
 | [Open Close Icons](https://glowyx-ui.com/docs/components/open-close-icons/) | Lock, folder, letter, box, book, link, plug and phone in both states. |
 | [Parcel State Icon](https://glowyx-ui.com/docs/components/parcel-state-icon/) | A parcel from packed to on its way to handed over, or on its way back. |
+| [Pie Progress Icon](https://glowyx-ui.com/docs/components/pie-progress-icon/) | A disc that fills like a cake with what is done, at the size of text. |
 | [Play Pause Icon](https://glowyx-ui.com/docs/components/play-pause-icon/) | A play triangle that turns into two pause bars. |
 | [Plus Toggle Icon](https://glowyx-ui.com/docs/components/plus-toggle-icon/) | A plus that turns into a minus, a cross or a tick. |
 | [Repeat Mode Icon](https://glowyx-ui.com/docs/components/repeat-mode-icon/) | Shows whether a player repeats nothing, the whole list or one song. |

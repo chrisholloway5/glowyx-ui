@@ -25,8 +25,8 @@ export default function PieProgressIconProjects() {
             <ItemDescription>{who}</ItemDescription>
           </ItemContent>
           <ItemMeta className="flex items-center gap-2 text-foreground tabular-nums">
-            <PieProgressIcon value={done / all} className="data-done:text-success" />
             {done} of {all} done
+            <PieProgressIcon value={done / all} className="data-done:text-success" />
           </ItemMeta>
         </Item>
       ))}

@@ -18,11 +18,11 @@
 
 <!-- sync:badges -->
 
-[![600 components](https://img.shields.io/badge/components-600-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![605 components](https://img.shields.io/badge/components-605-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![68 charts](https://img.shields.io/badge/charts-68-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
 [![52 effects](https://img.shields.io/badge/effects-52-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
-[![33 animated icons](https://img.shields.io/badge/animated%20icons-33-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
+[![38 animated icons](https://img.shields.io/badge/animated%20icons-38-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
 [![532 fonts](https://img.shields.io/badge/fonts-532-7c3aed)](https://glowyx-ui.com/docs/fonts/)
 [![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
 
@@ -71,7 +71,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->600 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, <!-- sync:hooks -->104 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->605 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,245 icons<!-- /sync:icons -->, <!-- sync:hooks -->104 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->532 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -86,7 +86,7 @@ npm install glowyx-ui
 
 ## What's in it
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->28,007 components and variants<!-- /sync:looks -->. These are its groups:
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->28,601 components and variants<!-- /sync:looks -->. These are its groups:
 
 <!-- sync:groups -->
 
@@ -104,7 +104,7 @@ Counted in every variant, size and state you can ask for with props, the library
 | [Text&nbsp;effects&nbsp;(14)](https://glowyx-ui.com/docs/categories/text-effects/) | [Typewriter](https://glowyx-ui.com/docs/components/typewriter/), [Gradient Text](https://glowyx-ui.com/docs/components/gradient-text/), [Shimmer Text](https://glowyx-ui.com/docs/components/shimmer-text/), [Count Up](https://glowyx-ui.com/docs/components/count-up/), [Blur Text](https://glowyx-ui.com/docs/components/blur-text/), [Split Text](https://glowyx-ui.com/docs/components/split-text/), [Scramble Text](https://glowyx-ui.com/docs/components/scramble-text/), [Rotating Text](https://glowyx-ui.com/docs/components/rotating-text/) |
 | [Background&nbsp;effects&nbsp;(8)](https://glowyx-ui.com/docs/categories/background-effects/) | [Aurora](https://glowyx-ui.com/docs/components/aurora/), [Beams](https://glowyx-ui.com/docs/components/beams/), [Grid Pattern](https://glowyx-ui.com/docs/components/grid-pattern/), [Media Backdrop](https://glowyx-ui.com/docs/components/media-backdrop/), [Particles](https://glowyx-ui.com/docs/components/particles/), [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/), [Seeded Art](https://glowyx-ui.com/docs/components/seeded-art/), [Waves](https://glowyx-ui.com/docs/components/waves/) |
 | [Interactive&nbsp;effects&nbsp;(30)](https://glowyx-ui.com/docs/categories/interactive-effects/) | [Spotlight Card](https://glowyx-ui.com/docs/components/spotlight-card/), [Tilt Card](https://glowyx-ui.com/docs/components/tilt-card/), [Border Beam](https://glowyx-ui.com/docs/components/border-beam/), [Marquee](https://glowyx-ui.com/docs/components/marquee/), [Dock](https://glowyx-ui.com/docs/components/dock/), [Magnetic](https://glowyx-ui.com/docs/components/magnetic/), [Flip Card](https://glowyx-ui.com/docs/components/flip-card/), [Scroll Scene](https://glowyx-ui.com/docs/components/scroll-scene/) |
-| [Animated&nbsp;icons&nbsp;(33)](https://glowyx-ui.com/docs/categories/icons/) | [Menu Close Icon](https://glowyx-ui.com/docs/components/menu-close-icon/), [Copy Check Icon](https://glowyx-ui.com/docs/components/copy-check-icon/), [Theme Icon](https://glowyx-ui.com/docs/components/theme-icon/), [Play Pause Icon](https://glowyx-ui.com/docs/components/play-pause-icon/), [Favourite Icons](https://glowyx-ui.com/docs/components/favorite-icons/), [Chevron Toggle Icon](https://glowyx-ui.com/docs/components/chevron-toggle-icon/), [Task Status Icon](https://glowyx-ui.com/docs/components/task-status-icon/), [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) |
+| [Animated&nbsp;icons&nbsp;(38)](https://glowyx-ui.com/docs/categories/icons/) | [Menu Close Icon](https://glowyx-ui.com/docs/components/menu-close-icon/), [Copy Check Icon](https://glowyx-ui.com/docs/components/copy-check-icon/), [Theme Icon](https://glowyx-ui.com/docs/components/theme-icon/), [Play Pause Icon](https://glowyx-ui.com/docs/components/play-pause-icon/), [Favourite Icons](https://glowyx-ui.com/docs/components/favorite-icons/), [Chevron Toggle Icon](https://glowyx-ui.com/docs/components/chevron-toggle-icon/), [Task Status Icon](https://glowyx-ui.com/docs/components/task-status-icon/), [Animated Weather Icons](https://glowyx-ui.com/docs/components/animated-weather/) |
 | [Chat&nbsp;and&nbsp;AI&nbsp;(39)](https://glowyx-ui.com/docs/categories/ai/) | [Message](https://glowyx-ui.com/docs/components/message/), [Prompt Input](https://glowyx-ui.com/docs/components/prompt-input/), [Prompt Commands](https://glowyx-ui.com/docs/components/prompt-commands/), [Conversation List](https://glowyx-ui.com/docs/components/conversation-list/), [Agent Plan](https://glowyx-ui.com/docs/components/agent-plan/), [Tool Approval](https://glowyx-ui.com/docs/components/tool-approval/), [Voice Input](https://glowyx-ui.com/docs/components/voice-input/), [Generated Image](https://glowyx-ui.com/docs/components/generated-image/) |
 | [Commerce&nbsp;(53)](https://glowyx-ui.com/docs/categories/commerce/) | [Product Card](https://glowyx-ui.com/docs/components/product-card/), [Price](https://glowyx-ui.com/docs/components/price/), [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/), [Cart Line](https://glowyx-ui.com/docs/components/cart-line/), [Order Summary](https://glowyx-ui.com/docs/components/order-summary/), [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/), [Seat Picker](https://glowyx-ui.com/docs/components/seat-picker/), [Review Card](https://glowyx-ui.com/docs/components/review-card/) |
 | Templates&nbsp;(1) | [Software Product](https://glowyx-ui.com/docs/templates/software-site/) |

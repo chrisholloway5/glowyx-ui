@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 628,
+    "components": 633,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -166,14 +166,19 @@
       "animated-alerts": "Animated Alerts | Info, warning, success, error and other signs that something matters.",
       "animated-arrows": "Animated Arrows | Arrows and chevrons that lean the way they point.",
       "animated-communication": "Animated Communication | Bells, mail, messages, phones and mentions that call for attention.",
+      "animated-files": "Animated Files | Files, folders, archives, clipboards and attachments.",
       "animated-navigation": "Animated Navigation | Home, calendar, map pin, globe, log in and out: icons for getting around.",
+      "animated-people": "Animated People | People, faces, keys and shields for teams, profiles and safety.",
       "animated-transfers": "Animated Transfers | Download, upload, send, share, refresh, undo and the like.",
+      "assistant-state-icon": "Assistant State Icon | One sign for an assistant that rests, listens, thinks, speaks or needs you.",
       "cart-fill-icon": "Cart Fill Icon | A cart that fills as things are put in and shakes when one is refused.",
       "cloud-state-icon": "Cloud State Icon | A cloud that shows saved, saving, offline or a clash.",
       "document-state-icon": "Document State Icon | A page that is a draft, in review, signed, published or put away.",
       "level-icons": "Level Icons | Battery, wireless and mobile signal that show how much there is.",
       "message-state-icon": "Message State Icon | Ticks that tell whether a message was sent, delivered or read.",
+      "mood-face-icon": "Mood Face Icon | A face whose mouth follows a value from unhappy to happy.",
       "parcel-state-icon": "Parcel State Icon | A parcel from packed to on its way to handed over, or on its way back.",
+      "pie-progress-icon": "Pie Progress Icon | A disc that fills like a cake with what is done, at the size of text.",
       "sort-icon": "Sort Icon | Shows in a table's heading which way a column is sorted."
     },
     "ai": {

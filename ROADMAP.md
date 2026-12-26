@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 217 finished, 15 being made, 160 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 222 finished, 10 being made, 160 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 329 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 515 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +211 | +13 | **641** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +216 | +8 | **641** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -63,7 +63,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**653 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**658 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 145</summary>
@@ -99,9 +99,9 @@ Adjacency Matrix, Arc Diagram, Chart Export, Correlation Matrix, Drill-Down Bar 
 </details>
 
 <details>
-<summary>Animated icons: 13</summary>
+<summary>Animated icons: 18</summary>
 
-Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Animated Navigation, Animated Transfers, Cart Fill Icon, Cloud State Icon, Document State Icon, Level Icons, Message State Icon, Parcel State Icon, Sort Icon
+Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Animated Files, Animated Navigation, Animated People, Animated Transfers, Assistant State Icon, Cart Fill Icon, Cloud State Icon, Document State Icon, Level Icons, Message State Icon, Mood Face Icon, Parcel State Icon, Pie Progress Icon, Sort Icon
 
 </details>
 
@@ -205,17 +205,6 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 <!-- sync:making -->
 
 Counted on 26 December 2026.
-
-<details>
-<summary>Built, and waiting for a second look: 5</summary>
-
-- **Animated Files** (animated icons): Files, folders, archives, clipboards and attachments.
-- **Animated People** (animated icons): People, faces, keys and shields for teams, profiles and safety.
-- **Assistant State Icon** (animated icons): One sign for an assistant that rests, listens, thinks, speaks or needs you.
-- **Mood Face Icon** (animated icons): A face whose mouth follows a value from unhappy to happy.
-- **Pie Progress Icon** (animated icons): A disc that fills like a cake with what is done, at the size of text.
-
-</details>
 
 <details>
 <summary>Begun, and not finished: 11</summary>
@@ -445,14 +434,14 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 217 finished, 15 being made, 160 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 789 React components.
+**By name:** 222 finished, 10 being made, 160 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 789 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 145 | 5 | 29 |
 | Charts | 12 | 2 | 0 |
 | Effects | 16 | 0 | 0 |
-| Animated icons | 13 | 5 | 0 |
+| Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 27 | 0 | 56 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
@@ -602,19 +591,19 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 211 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 216 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 600 | 184 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 28,007 | 7,823 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 605 | 189 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 28,601 | 8,417 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 663 | 27 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 600 by group</summary>
+<summary>The 605 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -630,7 +619,7 @@ Each of them goes through the same steps:
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 30 | 7 | Preview List, Scroll Stage, Sideways Scroll, Floating Reactions, Scroll Story, Sticky Cards |
-| [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
+| [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 39 | 17 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 53 | 21 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 20 | 9 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |

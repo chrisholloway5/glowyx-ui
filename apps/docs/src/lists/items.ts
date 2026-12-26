@@ -36,10 +36,12 @@ import animatedActionsItem from "../content/items/animated-actions.ts";
 import animatedAlertsItem from "../content/items/animated-alerts.ts";
 import animatedArrowsItem from "../content/items/animated-arrows.ts";
 import animatedCommunicationItem from "../content/items/animated-communication.ts";
+import animatedFilesItem from "../content/items/animated-files.ts";
 import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
 import animatedNavigationItem from "../content/items/animated-navigation.ts";
+import animatedPeopleItem from "../content/items/animated-people.ts";
 import animatedTransfersItem from "../content/items/animated-transfers.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
@@ -59,6 +61,7 @@ import articleEndItem from "../content/items/article-end.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
 import askSelectionItem from "../content/items/ask-selection.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
+import assistantStateIconItem from "../content/items/assistant-state-icon.ts";
 import asyncComboboxItem from "../content/items/async-combobox.ts";
 import attachmentItem from "../content/items/attachment.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
@@ -1166,6 +1169,7 @@ import modelPickerItem from "../content/items/model-picker.ts";
 import modelSettingsItem from "../content/items/model-settings.ts";
 import moneyItem from "../content/items/money.ts";
 import monthPickerItem from "../content/items/month-picker.ts";
+import moodFaceIconItem from "../content/items/mood-face-icon.ts";
 import multiSelectItem from "../content/items/multi-select.ts";
 import multiSelectItemsItem from "../content/items/multi-select-items.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
@@ -1248,6 +1252,7 @@ import pickupPickerItem from "../content/items/pickup-picker.ts";
 import pictureFrameItem from "../content/items/picture-frame.ts";
 import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
+import pieProgressIconItem from "../content/items/pie-progress-icon.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
 import planPartsItem from "../content/items/plan-parts.ts";
 import planPickerItem from "../content/items/plan-picker.ts";
@@ -2238,11 +2243,14 @@ export const items = listOf(
   animatedAlertsItem,
   animatedArrowsItem,
   animatedCommunicationItem,
+  animatedFilesItem,
   animatedHealthItem,
   animatedIconItem,
   animatedNavigationItem,
+  animatedPeopleItem,
   animatedTransfersItem,
   animatedWeatherItem,
+  assistantStateIconItem,
   cartFillIconItem,
   chevronToggleIconItem,
   cloudStateIconItem,
@@ -2254,8 +2262,10 @@ export const items = listOf(
   levelIconsItem,
   menuCloseIconItem,
   messageStateIconItem,
+  moodFaceIconItem,
   openCloseIconsItem,
   parcelStateIconItem,
+  pieProgressIconItem,
   playPauseIconItem,
   plusToggleIconItem,
   repeatModeIconItem,

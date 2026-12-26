@@ -897,6 +897,19 @@ export {
   AnimatedReplyIcon,
 } from "./components/icons/animated-communication.js";
 export {
+  AnimatedArchiveIcon,
+  AnimatedAttachmentIcon,
+  AnimatedClipboardIcon,
+  AnimatedFileCheckIcon,
+  AnimatedFileIcon,
+  AnimatedFilePlusIcon,
+  type AnimatedFilesIconProps,
+  AnimatedFileTextIcon,
+  AnimatedFolderIcon,
+  AnimatedFolderPlusIcon,
+  AnimatedPrinterIcon,
+} from "./components/icons/animated-files.js";
+export {
   AnimatedAppleIcon,
   AnimatedBandageIcon,
   AnimatedDropletIcon,
@@ -936,6 +949,21 @@ export {
   AnimatedRouteIcon,
 } from "./components/icons/animated-navigation.js";
 export {
+  AnimatedFaceScanIcon,
+  AnimatedFingerprintIcon,
+  AnimatedHandWaveIcon,
+  AnimatedKeyIcon,
+  type AnimatedPeopleIconProps,
+  AnimatedShieldAlertIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSmileIcon,
+  AnimatedUserCheckIcon,
+  AnimatedUserIcon,
+  AnimatedUserPlusIcon,
+  AnimatedUsersIcon,
+  AnimatedUserXIcon,
+} from "./components/icons/animated-people.js";
+export {
   AnimatedCloudDownloadIcon,
   AnimatedCloudUploadIcon,
   AnimatedDownloadIcon,
@@ -965,6 +993,11 @@ export {
   type AnimatedWeatherIconProps,
   AnimatedWindIcon,
 } from "./components/icons/animated-weather.js";
+export {
+  AssistantStateIcon,
+  type AssistantStateIconOwnProps,
+  type AssistantStateIconProps,
+} from "./components/icons/assistant-state-icon.js";
 export {
   CartFillIcon,
   type CartFillIconOwnProps,
@@ -1046,6 +1079,11 @@ export {
   type MessageStateIconProps,
 } from "./components/icons/message-state-icon.js";
 export {
+  MoodFaceIcon,
+  type MoodFaceIconOwnProps,
+  type MoodFaceIconProps,
+} from "./components/icons/mood-face-icon.js";
+export {
   BookToggleIcon,
   type BookToggleIconProps,
   BoxToggleIcon,
@@ -1070,6 +1108,11 @@ export {
   type ParcelStateIconOwnProps,
   type ParcelStateIconProps,
 } from "./components/icons/parcel-state-icon.js";
+export {
+  PieProgressIcon,
+  type PieProgressIconOwnProps,
+  type PieProgressIconProps,
+} from "./components/icons/pie-progress-icon.js";
 export {
   PlayPauseIcon,
   type PlayPauseIconOwnProps,

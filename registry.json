@@ -5522,6 +5522,18 @@
       ]
     },
     {
+      "name": "animated-files",
+      "type": "registry:ui",
+      "title": "Animated Files",
+      "description": "Files, folders, archives, clipboards and attachments.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-files.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-health",
       "type": "registry:ui",
       "title": "Animated Health Icons",
@@ -5558,6 +5570,18 @@
       ]
     },
     {
+      "name": "animated-people",
+      "type": "registry:ui",
+      "title": "Animated People",
+      "description": "People, faces, keys and shields for teams, profiles and safety.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-people.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-transfers",
       "type": "registry:ui",
       "title": "Animated Transfers",
@@ -5577,6 +5601,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/animated-weather.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "assistant-state-icon",
+      "type": "registry:ui",
+      "title": "Assistant State Icon",
+      "description": "One sign for an assistant that rests, listens, thinks, speaks or needs you.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/assistant-state-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5714,6 +5750,18 @@
       ]
     },
     {
+      "name": "mood-face-icon",
+      "type": "registry:ui",
+      "title": "Mood Face Icon",
+      "description": "A face whose mouth follows a value from unhappy to happy.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/mood-face-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "open-close-icons",
       "type": "registry:ui",
       "title": "Open Close Icons",
@@ -5733,6 +5781,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/parcel-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pie-progress-icon",
+      "type": "registry:ui",
+      "title": "Pie Progress Icon",
+      "description": "A disc that fills like a cake with what is done, at the size of text.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/pie-progress-icon.tsx",
           "type": "registry:ui"
         }
       ]
