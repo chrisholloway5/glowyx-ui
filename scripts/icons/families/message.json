@@ -35,7 +35,18 @@
     "mail",
     "filter",
     "music",
+    "image",
+    "link",
+    "euro",
+    "hash",
+    "at",
+    "trash",
+    "globe",
+    "cart",
+    "gift",
+    "coffee",
     "flame",
+    "briefcase",
     "home",
     "pause"
   ],
@@ -67,6 +78,7 @@
         "chat"
       ]
     },
+    "crown": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } },
     "dot": {
       "tags": [
         "chat unread",
@@ -93,6 +105,7 @@
         "where"
       ]
     },
+    "medical": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } },
     "play": {
       "tags": [
         "video comment",
@@ -106,8 +119,19 @@
         "clip"
       ]
     },
-    "crown": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } },
-    "flame": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } },
-    "medical": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } }
+    "image": {
+      "tags": [
+        "chat image",
+        "comment picture",
+        "comment photo",
+        "comment thumbnail",
+        "comment cover",
+        "chat picture",
+        "send picture",
+        "photo message",
+        "media"
+      ]
+    },
+    "flame": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } }
   }
 }

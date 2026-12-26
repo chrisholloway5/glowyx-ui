@@ -1,0 +1,14 @@
+{
+  "id": "message-at",
+  "title": "Message with at sign",
+  "category": "communication",
+  "tags": [
+    "comment mention",
+    "comment address",
+    "comment handle",
+    "tag in comment",
+    "chat mention",
+    "chat address"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-at", "inside": true, "move": [-6.75, -9] }]
+}

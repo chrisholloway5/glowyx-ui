@@ -1,0 +1,17 @@
+{
+  "id": "message-image",
+  "title": "Message with picture",
+  "category": "communication",
+  "tags": [
+    "chat image",
+    "comment picture",
+    "comment photo",
+    "comment thumbnail",
+    "comment cover",
+    "chat picture",
+    "send picture",
+    "photo message",
+    "media"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-image", "inside": true, "move": [-6.75, -9] }]
+}

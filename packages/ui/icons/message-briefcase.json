@@ -1,0 +1,17 @@
+{
+  "id": "message-briefcase",
+  "title": "Message with briefcase",
+  "category": "communication",
+  "tags": [
+    "comment for work",
+    "business comment",
+    "comment job",
+    "office comment",
+    "chat for work",
+    "business chat"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-briefcase", "inside": true, "move": [-6.75, -9] }
+  ]
+}

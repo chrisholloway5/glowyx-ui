@@ -1,0 +1,14 @@
+{
+  "id": "message-trash",
+  "title": "Message with bin",
+  "category": "communication",
+  "tags": [
+    "delete comment",
+    "throw away comment",
+    "remove comment",
+    "discard comment",
+    "delete chat",
+    "throw away chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-trash", "inside": true, "move": [-6.75, -9] }]
+}

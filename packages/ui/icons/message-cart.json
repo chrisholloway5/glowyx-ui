@@ -1,0 +1,14 @@
+{
+  "id": "message-cart",
+  "title": "Message with cart",
+  "category": "communication",
+  "tags": [
+    "buy comment",
+    "order comment",
+    "comment in cart",
+    "shop for comment",
+    "buy chat",
+    "order chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-cart", "inside": true, "move": [-6.75, -9] }]
+}

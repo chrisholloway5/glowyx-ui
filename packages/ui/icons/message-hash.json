@@ -1,0 +1,14 @@
+{
+  "id": "message-hash",
+  "title": "Message with number sign",
+  "category": "communication",
+  "tags": [
+    "comment number",
+    "comment channel",
+    "numbered comment",
+    "comment topic",
+    "chat number",
+    "chat channel"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-hash", "inside": true, "move": [-6.75, -9] }]
+}

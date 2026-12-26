@@ -1,0 +1,14 @@
+{
+  "id": "message-euro",
+  "title": "Message with euro sign",
+  "category": "communication",
+  "tags": [
+    "comment in euro",
+    "euro comment",
+    "comment price",
+    "comment cost",
+    "chat in euro",
+    "euro chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-euro", "inside": true, "move": [-6.75, -9] }]
+}
