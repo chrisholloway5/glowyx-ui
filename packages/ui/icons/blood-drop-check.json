@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-check",
+  "title": "Blood drop with check",
+  "category": "medicine",
+  "tags": [
+    "blood done",
+    "approved blood",
+    "confirmed blood",
+    "blood complete",
+    "donation done",
+    "approved donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "blood-drop",
+  "title": "Blood drop",
+  "category": "medicine",
+  "names": ["blood", "donation"],
+  "shapes": [{ "part": "blood-drop" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "user", "search", "percent", "clock"]
+}

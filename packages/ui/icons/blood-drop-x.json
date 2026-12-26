@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-x",
+  "title": "Blood drop with cross",
+  "category": "medicine",
+  "tags": [
+    "delete blood",
+    "cancel blood",
+    "blood failed",
+    "close blood",
+    "delete donation",
+    "cancel donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-cross" }]
+}
