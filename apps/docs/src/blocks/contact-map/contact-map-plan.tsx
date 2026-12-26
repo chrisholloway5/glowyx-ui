@@ -8,7 +8,7 @@ import type { StreetPlan } from "./contact-map-data";
 /** Where in the frame the door stands: in the middle of what the card leaves free, at every width. */
 const place = cn(
   "[--door-x:50%] [--door-y:50%] @2xl/section:[--door-y:calc(50%-2.5rem)]",
-  "@4xl/section:[--door-x:calc(50%+var(--card)/2)] @4xl/section:[--door-y:50%]",
+  "@4xl/section:[--door-x:calc(50%+var(--facts)/2)] @4xl/section:[--door-y:50%]",
 );
 
 export interface ContactMapPlanProps {

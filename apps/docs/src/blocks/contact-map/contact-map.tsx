@@ -85,7 +85,7 @@ export function ContactMap({
         "grid min-w-0 grid-cols-1 gap-x-10 gap-y-5 @2xl/section:rounded-xl @2xl/section:border @2xl/section:border-border @2xl/section:bg-card @2xl/section:p-6 @2xl/section:text-card-foreground",
         hasMap &&
           !isBeside &&
-          "@2xl/section:z-1 @2xl/section:mx-6 @2xl/section:-mt-20 @2xl/section:shadow-lg @4xl/section:m-6 @4xl/section:w-(--card) @4xl/section:self-center",
+          "@2xl/section:z-1 @2xl/section:mx-6 @2xl/section:-mt-20 @2xl/section:shadow-lg @4xl/section:m-6 @4xl/section:w-(--facts) @4xl/section:self-center",
         hasMap ? "@2xl/section:@max-4xl/section:grid-cols-2" : "@2xl/section:grid-cols-2",
         // On a phone the map comes between the buttons and the hours.
         hasMap && "@max-2xl/section:contents",
@@ -96,7 +96,7 @@ export function ContactMap({
           <Heading className="wrap-anywhere m-0 font-semibold text-lg/6">{name}</Heading>
           {hours && (
             <p className="m-0 text-sm/6">
-              <OpeningHoursStatus />
+              <OpeningHoursStatus className="text-sm/6" />
             </p>
           )}
         </div>
@@ -140,9 +140,9 @@ export function ContactMap({
   );
 
   const layout = cn(
-    "grid min-w-0 grid-cols-1 gap-y-6 [--card:22rem] @2xl/section:gap-y-0",
+    "grid min-w-0 grid-cols-1 gap-y-6 [--facts:22rem] @2xl/section:gap-y-0",
     isBeside
-      ? "@2xl/section:gap-6 @4xl/section:grid-cols-[var(--card)_minmax(0,1fr)]"
+      ? "@2xl/section:gap-6 @4xl/section:grid-cols-[var(--facts)_minmax(0,1fr)]"
       : hasMap && "@4xl/section:*:col-start-1 @4xl/section:*:row-start-1",
   );
   const body = (
