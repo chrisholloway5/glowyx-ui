@@ -731,13 +731,14 @@ export function resolve(asked: readonly (readonly [property: string, value: stri
   return found;
 }
 
-/** Reads an image as a PNG in base64, no larger than twice what is shown of it. */
+/** Reads an image as a PNG in base64, twice as large as it is shown, but a photograph no larger than it is. */
 export async function picture(source: string, width: number, height: number): Promise<string> {
   const image = new Image();
   image.src = source;
   await image.decode();
+  const isDrawn = /^data:image\/svg|\.svg(?:[?#]|$)/.test(source);
   const scale = Math.min(
-    1,
+    isDrawn ? 4 : 1,
     Math.max((2 * width) / image.naturalWidth, (2 * height) / image.naturalHeight),
   );
   const canvas = document.createElement("canvas");
