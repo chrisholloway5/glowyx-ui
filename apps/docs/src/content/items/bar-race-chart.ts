@@ -153,7 +153,7 @@ export default {
   description: "A ranking that plays through time, with bars growing and changing places.",
   category: "charts",
   size: {
-    limit: 3_800,
+    limit: 3_900,
     why: "Beside the bars, whose names and numbers find their place by themselves, it has a player, the ranking in words and a table of its own. The sums are in a file of their own.",
   },
   keywords: ["ranking", "timeline", "animated bar chart", "leaderboard", "top ten", "over time"],

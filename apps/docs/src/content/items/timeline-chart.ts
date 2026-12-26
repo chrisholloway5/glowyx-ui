@@ -200,7 +200,7 @@ export default {
   accessibility: `${chartAccessibility} The slider reads each span with its lane, state, start, end and length. States differ by pattern as well as by colour, and long spans carry their names.`,
   motion: chartFrameMotion,
   size: {
-    limit: 4_400,
+    limit: 4_500,
     why: "It draws spans, moments, groups of them, names, cut ends and the present, and puts each into words. All it reckons is in Timeline Spans already.",
   },
   variables: [

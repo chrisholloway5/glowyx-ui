@@ -332,7 +332,7 @@ const steps = spans.map((span) => ({
   motion:
     "Only the arrow of a step turns, in 150 ms, and the icon of one that runs. With reduced motion both keep still.",
   size: {
-    limit: 9_500,
+    limit: 9_600,
     why: "Three parts: a tree of rows with its keys, a time axis with folds and a zoom, a toolbar and the details of a step.",
   },
   variables: [

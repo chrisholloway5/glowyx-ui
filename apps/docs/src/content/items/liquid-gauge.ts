@@ -148,6 +148,10 @@ export default {
     "A meter, named by label, that says its value, the band it is in and the target in words. A meter has to have a number, so without a value it is a group that holds noValueLabel. It isn't a stop of the Tab key, since there is nothing to do with it. The number is drawn in one colour on the liquid and in another above it, each with a contrast of 4.5:1. In forced colours the liquid has the system's highlight colour.",
   motion:
     "The level moves to a new value in 400 ms. A moving wave comes to rest after five seconds. With playing it goes on until you say otherwise, and it waits while it is out of view or in a hidden tab. With reduced motion nothing moves.",
+  size: {
+    limit: 3_100,
+    why: "Three vessels, a level by height or by area, a wave that comes to rest, bands, a target, and a number in one colour on the liquid and in another above it.",
+  },
   variables: [
     {
       name: "--glowyx-liquid-gauge-size",

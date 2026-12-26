@@ -200,6 +200,10 @@ export default {
     "The chart is a figure named by label, and described by description or by a sentence on the largest slice. A table for screen readers has every name, value and share, with the rows that aren't drawn too. Every value can be seen or read without a pointer, so there is no tooltip. Slices that can be picked have a toggle button each, beside the slice or in the legend, at least 24 pixels high; a click on the slice does the same. In forced colours slices differ by pattern.",
   motion:
     "Slices glide to their new sizes in 200 ms, and with animate set to enter the pie opens once when it is first seen. A picked slice moves out in 150 ms. With reduced motion all of it happens at once.",
+  size: {
+    limit: 3_100,
+    why: "Names that stand beside their slices, on them or in a legend, by the room there is, for a whole pie and half a one.",
+  },
   variables: [
     {
       name: "--glowyx-pie-chart-gap",

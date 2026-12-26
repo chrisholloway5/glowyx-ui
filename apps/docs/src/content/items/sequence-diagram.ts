@@ -229,6 +229,10 @@ export default {
   accessibility:
     "A figure named by label. Both layouts are the same ordered list, so a screen reader hears each message with its number, its two ends and its kind in words: 3, Server answers Browser: token. Groups are lists of their own with their label before them. Life lines, bars and arrows are hidden from it. The lit message has aria-current and is announced politely when it changes. The kinds differ by line and head, never by colour.",
   motion: "Nothing moves. A message that is lit out of sight is scrolled into view at once.",
+  size: {
+    limit: 3_100,
+    why: "It is a diagram and a list in one, with notes, groups in groups, life lines and bars, and messages that can be lit.",
+  },
   variables: [
     {
       name: "--glowyx-sequence-diagram-radius",

@@ -194,6 +194,10 @@ export default {
     { keys: "Enter or Space", action: "Picks the segment, or lets go of it." },
   ],
   motion: chartMotionNote("Segments"),
+  size: {
+    limit: 3_100,
+    why: "A whole ring and half a one, each in three sizes and also without data, a middle that says the picked part, and a legend whose names can be buttons.",
+  },
   variables: [
     {
       name: "--glowyx-donut-chart-width",
