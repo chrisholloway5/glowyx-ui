@@ -402,6 +402,14 @@ describe("pasting", () => {
     expect(event.defaultPrevented).toBe(false);
   });
 
+  it("is done at once with a long row of empty lines", () => {
+    render(<Matrix />);
+    const began = performance.now();
+    paste(at("Red", "S"), `1${"\n".repeat(100_000)}2`);
+    expect(performance.now() - began).toBeLessThan(1000);
+    expect(at("Red", "S")).toHaveValue("1");
+  });
+
   it("can be changed or stopped by the page", () => {
     const onPasteCells = vi.fn((cells: readonly (readonly string[])[]) =>
       cells.slice(1).map((row) => row.slice(1)),
