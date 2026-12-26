@@ -6169,6 +6169,22 @@
       ]
     },
     {
+      "name": "cta-bar",
+      "type": "registry:block",
+      "title": "Call to Action in One Row",
+      "description": "A slim band with a sentence at one end and the button at the other.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cta-bar/cta-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cta-bar/cta-bar-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-centered",
       "type": "registry:block",
       "title": "Centred Call to Action",

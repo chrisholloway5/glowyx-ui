@@ -8,6 +8,8 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "cta-bar": () =>
+    import("../blocks/cta-bar/cta-bar.tsx").then((file) => ({ default: file.CtaBar })),
   "cta-centered": () =>
     import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
       default: file.CtaCentered,

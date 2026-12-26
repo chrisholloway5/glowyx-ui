@@ -3039,6 +3039,16 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/region-data",
     "lib/status-styles",
   ],
+  "cta-bar": [
+    "components/ui/container",
+    "components/ui/section-parts",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-part",
+    "lib/button-variants",
+    "lib/layout-props",
+    "lib/type-classes",
+    "lib/type-scale",
+  ],
   "cta-centered": [
     "components/ui/container",
     "components/ui/link",

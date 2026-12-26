@@ -230,6 +230,7 @@ import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
+import ctaBarItem from "../content/items/cta-bar.ts";
 import ctaCenteredItem from "../content/items/cta-centered.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
@@ -1734,6 +1735,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  ctaBarItem,
   ctaCenteredItem,
   featuresRowsItem,
   featuresTabsItem,
