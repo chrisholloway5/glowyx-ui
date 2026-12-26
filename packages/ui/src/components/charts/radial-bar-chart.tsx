@@ -433,11 +433,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
               <Fragment key={ring.row}>
                 {nameOf(
                   ring,
-                  cn(
-                    "absolute hidden -translate-y-1/2 truncate text-right",
-                    classes.beside,
-                    front >= 0 && front !== i && "text-muted-foreground",
-                  ),
+                  cn("absolute hidden -translate-y-1/2 truncate text-right", classes.beside),
                   box.rings[i]?.middle ?? 0,
                 )}
               </Fragment>
