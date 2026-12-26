@@ -1,0 +1,17 @@
+{
+  "id": "gavel-star",
+  "title": "Gavel with star",
+  "category": "law",
+  "tags": [
+    "favorite auction",
+    "featured auction",
+    "best auction",
+    "rate auction",
+    "favorite verdict",
+    "featured verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

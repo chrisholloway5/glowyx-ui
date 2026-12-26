@@ -1,0 +1,17 @@
+{
+  "id": "gavel-lock",
+  "title": "Gavel with lock",
+  "category": "law",
+  "tags": [
+    "private auction",
+    "locked auction",
+    "protected auction",
+    "secure auction",
+    "private verdict",
+    "locked verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-lock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

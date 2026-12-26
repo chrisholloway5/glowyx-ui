@@ -1,0 +1,17 @@
+{
+  "id": "gavel-dollar",
+  "title": "Gavel with dollar sign",
+  "category": "law",
+  "tags": [
+    "auction price",
+    "auction cost",
+    "paid auction",
+    "auction payment",
+    "verdict price",
+    "verdict cost"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-dollar", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

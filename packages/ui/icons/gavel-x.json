@@ -1,0 +1,17 @@
+{
+  "id": "gavel-x",
+  "title": "Gavel with cross",
+  "category": "law",
+  "tags": [
+    "delete auction",
+    "cancel auction",
+    "auction failed",
+    "close auction",
+    "delete verdict",
+    "cancel verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
