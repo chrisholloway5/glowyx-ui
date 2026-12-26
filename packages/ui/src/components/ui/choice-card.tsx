@@ -461,7 +461,7 @@ export const ChoiceCardGroup = forwardRef<HTMLDivElement, ChoiceCardGroupProps>(
         ref={ref}
         data-slot="choice-card-group"
         className={cn(
-          "grid gap-(--glowyx-choice-card-gap,--spacing(3))",
+          "grid content-start gap-(--glowyx-choice-card-gap,--spacing(3))",
           columns > 1 && "auto-rows-fr",
           className,
         )}

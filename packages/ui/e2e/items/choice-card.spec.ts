@@ -109,3 +109,12 @@ test("titles of one row stand on one line, with a description or without", async
   const top = async (id: string) => (await page.getByTestId(id).boundingBox())?.y ?? Number.NaN;
   expect(await top("short")).toBeCloseTo(await top("tall"), 0);
 });
+
+test("cards below each other keep their height beside something higher", async ({ page }) => {
+  await open(page);
+  const cards = page.locator("#beside [data-slot=choice-card]");
+  await expect(cards).toHaveCount(2);
+  for (const height of await cards.evaluateAll((all) => all.map((card) => card.clientHeight))) {
+    expect(height).toBeLessThan(100);
+  }
+});
