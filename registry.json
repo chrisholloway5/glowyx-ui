@@ -2490,6 +2490,18 @@
       ]
     },
     {
+      "name": "language-switcher",
+      "type": "registry:ui",
+      "title": "Language Switcher",
+      "description": "Lets people read the same page in another language, each named in itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/language-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "load-more",
       "type": "registry:ui",
       "title": "Load More",
@@ -3355,6 +3367,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tooltip-extras.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Leads people through a screen, step by step, with a light on each part.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tour.tsx",
           "type": "registry:ui"
         }
       ]

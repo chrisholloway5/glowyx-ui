@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->577 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->579 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -14,9 +14,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Dates and times](#dates-and-times) (37) ·
 [Data display](#data-display) (48) ·
 [Media](#media) (30) ·
-[Navigation](#navigation) (38) ·
+[Navigation](#navigation) (39) ·
 [Layout](#layout) (20) ·
-[Overlays](#overlays) (23) ·
+[Overlays](#overlays) (24) ·
 [Feedback](#feedback) (43) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (14) ·
@@ -268,6 +268,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Collapsible](https://glowyx-ui.com/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://glowyx-ui.com/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
+| [Language Switcher](https://glowyx-ui.com/docs/components/language-switcher/) | Lets people read the same page in another language, each named in itself. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
 | [Menubar](https://glowyx-ui.com/docs/components/menubar/) | File, Edit, View: a row of menus for apps that work like a desktop program. |
 | [Mobile Nav](https://glowyx-ui.com/docs/components/mobile-nav/) | A website's navigation on a phone: a menu button and a panel with every link. |
@@ -350,6 +351,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Speed Dial](https://glowyx-ui.com/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://glowyx-ui.com/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
 | [Tooltip Extras](https://glowyx-ui.com/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
+| [Tour](https://glowyx-ui.com/docs/components/tour/) | Leads people through a screen, step by step, with a light on each part. |
 
 ## Feedback
 

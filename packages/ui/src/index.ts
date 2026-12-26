@@ -3353,6 +3353,13 @@ export {
 } from "./components/ui/key-value-editor.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
+export {
+  LanguageSwitcher,
+  type LanguageSwitcherLabels,
+  type LanguageSwitcherLanguage,
+  type LanguageSwitcherOwnProps,
+  type LanguageSwitcherProps,
+} from "./components/ui/language-switcher.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
 export {
   Lightbox,
@@ -6277,6 +6284,30 @@ export {
   TooltipTitle,
   type TooltipTitleProps,
 } from "./components/ui/tooltip-extras.js";
+export {
+  Tour,
+  TourActions,
+  type TourActionsProps,
+  TourContent,
+  type TourContentProps,
+  TourDescription,
+  type TourDescriptionProps,
+  TourHeader,
+  type TourHeaderProps,
+  type TourLabels,
+  TourProgress,
+  type TourProgressProps,
+  type TourProps,
+  TourSkip,
+  type TourSkipProps,
+  TourSpotlight,
+  type TourSpotlightProps,
+  type TourStep,
+  TourTitle,
+  type TourTitleProps,
+  type UseTourReturn,
+  useTour,
+} from "./components/ui/tour.js";
 export {
   Transcript,
   TranscriptCue,

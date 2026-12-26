@@ -27,7 +27,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for <!-- sync:next-version -->0.3.0<!-- /sync:next-version --> | With what is being made | Goal | Planned for |
 |:---|---:|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->595<!-- /sync:components-ready --> | 621 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->597<!-- /sync:components-ready --> | 621 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->1<!-- /sync:templates-ready --> | 1 | 10 or more | 0.3.0 |
 | **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | **7,131** | 10,000 or more | 0.5.0 |
 | **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->130<!-- /sync:fonts-ready --> | 533 | 500 or more | 0.3.0 |
@@ -166,18 +166,18 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 178 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 180 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 577 | 161 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,282 | 7,098 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 579 | 163 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,320 | 7,136 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 658 | 22 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 577 by group</summary>
+<summary>The 579 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -185,9 +185,9 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 37 | 16 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 48 | 15 | Quote Parts, Person Parts, Barcode, Diff Viewer, Activity Feed, Article Parts |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 30 | 6 | Carousel, Photo Grid, Logo, Image Cover, File Preview, Audio Recorder |
-| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 38 | 10 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 39 | 11 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 20 | 3 | Backdrop, Bento Grid, Section Parts |
-| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 23 | 4 | Help Panel, Action Sheet, Session Timeout, Responsive Popover |
+| [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 24 | 5 | Tour, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 43 | 14 | Notification List, Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |

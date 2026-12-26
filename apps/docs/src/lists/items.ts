@@ -621,6 +621,7 @@ import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
 import landDotsItem from "../content/items/land-dots.ts";
 import languageStylesItem from "../content/items/language-styles.ts";
+import languageSwitcherItem from "../content/items/language-switcher.ts";
 import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
@@ -1087,6 +1088,7 @@ import toolbarItem from "../content/items/toolbar.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
+import tourItem from "../content/items/tour.ts";
 import traceChartItem from "../content/items/trace-chart.ts";
 import traceChartRowsItem from "../content/items/trace-chart-rows.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
@@ -1504,6 +1506,7 @@ export const items = listOf(
   collapsibleItem,
   commandItem,
   commandPaletteItem,
+  languageSwitcherItem,
   loadMoreItem,
   menubarItem,
   mobileNavItem,
@@ -1576,6 +1579,7 @@ export const items = listOf(
   speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
+  tourItem,
   alertItem,
   alertActionsItem,
   anchoredToastItem,

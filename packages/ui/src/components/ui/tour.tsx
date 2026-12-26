@@ -81,7 +81,7 @@ export interface TourLabels {
 export interface TourProps {
   steps: readonly TourStep[];
   /** The parts of a card of your own: a TourSpotlight and a TourContent. Default: the standard card. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   open?: boolean | undefined;
   /** Whether it begins by itself. With `rememberAs`, only for those who haven't seen it. Default `false`. */
   defaultOpen?: boolean | undefined;
@@ -384,11 +384,17 @@ function Run({
     timeout,
     padding: shown?.step.padding ?? 6,
   });
-  // It went away while the light was on it.
+  // It went away while the light was on it. Right after a step "missing" may still be said of the target before
+  // this one, so only one that has been lit is lost, or one that is nowhere.
+  const wasLit = useRef<typeof shown>(null);
+  const lose = useStableCallback(() => {
+    if (wasLit.current === shown || !follow()) miss();
+  });
   const isLost = open && !isPending && lit.status === "missing";
   useEffect(() => {
-    if (isLost) miss();
-  }, [isLost, miss]);
+    if (lit.status === "found") wasLit.current = shown;
+    else if (isLost) lose();
+  }, [lit.status, shown, isLost, lose]);
 
   // As the app has it now: its words may change while they are read.
   const step = shown ? (steps.find(({ id }) => id === shownId) ?? shown.step) : wanted;

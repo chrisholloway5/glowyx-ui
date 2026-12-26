@@ -210,6 +210,19 @@ describe("Tour", () => {
     expect(onStepMissing).toHaveBeenCalledTimes(2);
   });
 
+  it("goes one step on, and no further, when the lit target goes away", async () => {
+    const onStepMissing = vi.fn();
+    const some = [steps[0], { id: "last", target: "#new", title: "Add your own" }];
+    render(<Page steps={some as TourStep[]} timeout={300} onStepMissing={onStepMissing} />);
+    await begin();
+    await card(/^Find anything/);
+    act(() => document.getElementById("search")?.toggleAttribute("hidden", true));
+    await card(/^Add your own/);
+    await waitFor(() => expect(light()).toHaveAttribute("data-lit"));
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+    expect(onStepMissing.mock.calls).toEqual([["search"]]);
+  });
+
   it("ends without a word when no target is there, and wasn't seen", async () => {
     const onFinish = vi.fn();
     const onOpenChange = vi.fn();

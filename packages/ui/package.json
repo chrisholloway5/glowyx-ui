@@ -1356,6 +1356,10 @@
       "types": "./dist/lib/language-styles.d.ts",
       "default": "./dist/lib/language-styles.js"
     },
+    "./language-switcher": {
+      "types": "./dist/components/ui/language-switcher.d.ts",
+      "default": "./dist/components/ui/language-switcher.js"
+    },
     "./layered-layout": {
       "types": "./dist/lib/layered-layout.d.ts",
       "default": "./dist/lib/layered-layout.js"
@@ -2727,6 +2731,10 @@
     "./tornado-chart": {
       "types": "./dist/components/charts/tornado-chart.d.ts",
       "default": "./dist/components/charts/tornado-chart.js"
+    },
+    "./tour": {
+      "types": "./dist/components/ui/tour.d.ts",
+      "default": "./dist/components/ui/tour.js"
     },
     "./trace-chart": {
       "types": "./dist/components/charts/trace-chart.d.ts",
