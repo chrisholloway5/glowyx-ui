@@ -82,6 +82,17 @@ describe("PyramidDiagram", () => {
     expect(colors()).toEqual([...up].reverse());
   });
 
+  it("leaves the palest colour out up to six layers: a tip in it would hardly show on the card", () => {
+    for (const count of [1, 2, 3, 4, 5, 6]) {
+      const layers = Array.from({ length: count }, (_, i) => ({ id: `${i}`, label: `Layer ${i}` }));
+      const { unmount } = render(diagram({ layers }));
+      const colors = slots("layer").map((layer) => layer.style.getPropertyValue("--chart-color"));
+      expect(new Set(colors).size).toBe(count);
+      expect(colors.join()).not.toContain("--chart-scale-1,");
+      unmount();
+    }
+  });
+
   it("stands with one layer, and with nine", () => {
     const { rerender } = render(diagram({ layers: tests.slice(0, 1) }));
     expect(slots("layer")).toHaveLength(1);

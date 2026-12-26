@@ -222,7 +222,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
           : {})}
         className={cn(
           canPick &&
-            "group/label min-h-6 min-w-6 cursor-pointer rounded-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "group/label min-h-6 min-w-6 cursor-pointer rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           className,
         )}
         style={

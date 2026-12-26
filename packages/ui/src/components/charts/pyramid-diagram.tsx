@@ -74,9 +74,12 @@ const wide = {
 /** The scale has seven colours. More layers share them. */
 const MOST_COLORS = 7;
 
-/** A colour for each layer with the text colour on it, by its place from the tip: the strongest at the base. */
+/**
+ * A colour for each layer with the text colour on it, by its place from the tip: the strongest at the base. Of the
+ * scale's sets only those of four and of seven begin with the palest colour, in which a tip hardly shows on the card.
+ */
 function layerColors(count: number) {
-  const steps = Math.min(MOST_COLORS, Math.max(2, count));
+  const steps = count === 4 ? 5 : Math.min(MOST_COLORS, Math.max(2, count));
   const { colors, onColors } = colorSteps([0], {
     thresholds: Array.from({ length: steps - 1 }, (_, i) => i + 1),
   });
@@ -318,7 +321,7 @@ export const PyramidDiagram = forwardRef<HTMLElement, PyramidDiagramProps>(funct
                   className={cn(
                     "wrap-break-word min-w-0",
                     canPick &&
-                      "group/label pointer-events-auto min-h-6 min-w-6 cursor-pointer rounded-sm [text-align:inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-current",
+                      "group/label pointer-events-auto min-h-6 min-w-6 cursor-pointer rounded-sm [text-align:inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-current",
                   )}
                 >
                   <span
