@@ -470,72 +470,81 @@ export const PaymentMethod = forwardRef<HTMLElement, PaymentMethodProps>(functio
   const why = disabled ? reason : undefined;
   const body = (
     <>
-      {isThere(mark) && (
-        <span
-          data-slot="payment-method-mark"
-          aria-hidden="true"
-          // On the first line, however high it is.
-          className="col-start-2 row-start-1 me-3 flex h-lh items-center [[data-slot=choice-card]:has(>[data-disabled])>&>*]:opacity-70"
-        >
-          {mark}
-        </span>
-      )}
       <div
-        data-slot="payment-method-body"
-        className={cn("col-start-3 col-end-5 min-w-0", isSmall ? "pb-3" : "pb-4")}
+        data-slot="payment-method-main"
+        // Where large text leaves no room for the words beside the mark, they go below it.
+        className={cn(
+          "col-start-2 col-end-5 flex min-w-0 flex-wrap gap-x-3",
+          isSmall ? "pb-3" : "pb-4",
+        )}
       >
-        <div
-          data-slot="payment-method-head"
-          // Where there is no room for both, the badge and the fee go below the name.
-          className="flex min-w-0 scroll-my-6 flex-wrap justify-between gap-x-3 gap-y-1"
-        >
-          <ChoiceCardTitle className="flex-1 basis-16">{title}</ChoiceCardTitle>
-          {(isThere(badge) || cost) && (
-            <span
-              data-slot="payment-method-aside"
-              className="flex min-w-0 flex-wrap items-center gap-x-2 self-start"
+        {isThere(mark) && (
+          <span
+            data-slot="payment-method-mark"
+            aria-hidden="true"
+            // On the first line, however high it is.
+            className="flex h-lh shrink-0 items-center [[data-slot=choice-card]:has(>[data-disabled])_&>*]:opacity-70"
+          >
+            {mark}
+          </span>
+        )}
+        <div data-slot="payment-method-body" className="min-w-0 flex-1 basis-24">
+          <div
+            data-slot="payment-method-head"
+            // Where there is no room for both, the badge and the fee go below the name.
+            className="flex min-w-0 scroll-my-6 flex-wrap justify-between gap-x-3 gap-y-1"
+          >
+            <ChoiceCardTitle className="flex-1 basis-16">{title}</ChoiceCardTitle>
+            {(isThere(badge) || cost) && (
+              <span
+                data-slot="payment-method-aside"
+                className="flex min-w-0 flex-wrap items-center gap-x-2 self-start"
+              >
+                {isThere(badge) && (
+                  // A Badge keeps to one line, but not at the price of leaving the frame.
+                  <ChoiceCardMeta className="ms-0 flex min-w-0 [&>*]:shrink [&>*]:whitespace-normal">
+                    {badge}
+                  </ChoiceCardMeta>
+                )}
+                {cost && (
+                  <bdi
+                    data-slot="payment-method-fee"
+                    className="text-muted-foreground tabular-nums"
+                  >
+                    {cost}
+                  </bdi>
+                )}
+              </span>
+            )}
+          </div>
+          {detail && (
+            <div
+              data-slot="payment-method-detail"
+              className="wrap-break-word text-muted-foreground tabular-nums"
             >
-              {isThere(badge) && (
-                // A Badge keeps to one line, but not at the price of leaving the frame.
-                <ChoiceCardMeta className="ms-0 flex min-w-0 [&>*]:shrink [&>*]:whitespace-normal">
-                  {badge}
-                </ChoiceCardMeta>
+              {detail}
+            </div>
+          )}
+          {(isThere(says) || isThere(why)) && (
+            <ChoiceCardDescription
+              render={<div />}
+              className={cn("mt-1", isSmall ? "text-xs" : "text-[0.8125rem]")}
+            >
+              {isThere(says) && (
+                // The state is in the radio button's name, so no "Error:" goes before it.
+                <InlineMessage
+                  ref={line}
+                  tone="error"
+                  toneLabel={null}
+                  className={cn("text-destructive", isSmall && "text-xs leading-5")}
+                >
+                  {says}
+                </InlineMessage>
               )}
-              {cost && (
-                <bdi data-slot="payment-method-fee" className="text-muted-foreground tabular-nums">
-                  {cost}
-                </bdi>
-              )}
-            </span>
+              {isThere(why) && <div data-slot="payment-method-reason">{why}</div>}
+            </ChoiceCardDescription>
           )}
         </div>
-        {detail && (
-          <div
-            data-slot="payment-method-detail"
-            className="wrap-break-word text-muted-foreground tabular-nums"
-          >
-            {detail}
-          </div>
-        )}
-        {(isThere(says) || isThere(why)) && (
-          <ChoiceCardDescription
-            render={<div />}
-            className={cn("mt-1", isSmall ? "text-xs" : "text-[0.8125rem]")}
-          >
-            {isThere(says) && (
-              // The state is in the radio button's name, so no "Error:" goes before it.
-              <InlineMessage
-                ref={line}
-                tone="error"
-                toneLabel={null}
-                className={cn("text-destructive", isSmall && "text-xs leading-5")}
-              >
-                {says}
-              </InlineMessage>
-            )}
-            {isThere(why) && <div data-slot="payment-method-reason">{why}</div>}
-          </ChoiceCardDescription>
-        )}
       </div>
       <MethodContext.Provider value={{ name: plain, isOpen: !disabled && value === current }}>
         {children}

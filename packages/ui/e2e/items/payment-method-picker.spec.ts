@@ -9,6 +9,24 @@ const box = async (locator: Locator) => {
   return found;
 };
 
+/** The words that a break cuts in two. */
+const brokenWords = (text: Locator) =>
+  text.evaluate((element) => {
+    const broken: string[] = [];
+    const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode as Text;
+      for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, index);
+        range.setEnd(node, index + word.length);
+        const tops = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+        if (tops.size > 1) broken.push(word);
+      }
+    }
+    return broken;
+  });
+
 test("a provider's frame keeps what was typed while another method is chosen", {
   tag: "@engines",
 }, async ({ page }) => {
@@ -132,3 +150,20 @@ for (const dir of ["ltr", "rtl"] as const) {
     ).toBe(0);
   });
 }
+
+test("in large text the name goes below its mark, and keeps its words whole", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 800 });
+  await openPage(page);
+  const marked = page.locator("#marked");
+  const [mark, name] = [
+    marked.locator("[data-slot=payment-method-mark]").first(),
+    marked.getByText("Buy now, pay later"),
+  ];
+  const isBeside = async () => (await box(name)).x > (await box(mark)).x + 10;
+  expect(await isBeside()).toBe(true);
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  expect(await isBeside()).toBe(false);
+  expect(await brokenWords(marked)).toEqual([]);
+});

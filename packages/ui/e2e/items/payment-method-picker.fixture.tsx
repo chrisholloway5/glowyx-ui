@@ -102,12 +102,30 @@ function Narrow() {
   );
 }
 
+/** A name beside a mark, as most shops have it. */
+function Marked() {
+  return (
+    <section id="marked">
+      <PaymentMethodPicker aria-label="Marked" currency="EUR" locale="en-IE">
+        <PaymentMethod
+          value="invoice"
+          title="Buy now, pay later"
+          mark={<PaymentMark kind="invoice" />}
+          fee="1.50"
+        />
+        <PaymentMethod value="card" title="Debit card" mark={<PaymentMark kind="card" />} />
+      </PaymentMethodPicker>
+    </section>
+  );
+}
+
 function App() {
   return (
     <main style={{ display: "grid", gap: 40, padding: 16, maxWidth: 480 }}>
       <Pay />
       <Saved />
       <Narrow />
+      <Marked />
     </main>
   );
 }

@@ -42,3 +42,32 @@ test("the total is called estimated until every amount is known", async ({ page 
   await expect(total(page).getByText("Estimated total", { exact: true })).toBeHidden();
   await expect(page.getByText("Free")).toBeVisible();
 });
+
+test("in large text the total goes below the title of the bar", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openPage(page);
+  const [title, amount] = [
+    page.locator("[data-slot=order-summary-bar-text]"),
+    page.locator("[data-slot=order-summary-bar-total]"),
+  ];
+  const heights = async () => {
+    const [above, below] = [await title.boundingBox(), await amount.boundingBox()];
+    return { title: above?.height ?? 0, gap: (below?.y ?? 0) - (above?.y ?? 0) };
+  };
+  expect((await heights()).gap).toBeLessThan(5);
+  await page.setViewportSize({ width: 280, height: 800 });
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  const { title: height, gap } = await heights();
+  // Two words in two lines of 48px, and none of them cut.
+  expect(height).toBeLessThanOrEqual(96);
+  expect(gap).toBeGreaterThanOrEqual(height);
+  const [bar, sum] = [
+    await page.getByRole("button", { name: /^Order summary/ }).boundingBox(),
+    await amount.boundingBox(),
+  ];
+  expect((sum?.y ?? 0) + (sum?.height ?? 0)).toBeLessThanOrEqual(
+    (bar?.y ?? 0) + (bar?.height ?? 0),
+  );
+});

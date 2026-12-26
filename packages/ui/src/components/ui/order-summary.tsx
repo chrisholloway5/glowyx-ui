@@ -408,8 +408,9 @@ export const OrderSummaryHeader = forwardRef<HTMLElement, OrderSummaryHeaderProp
                   data-slot="order-summary-bar"
                   aria-expanded={open}
                   onClick={toggle}
-                  // As large as the finger wants it, and no higher in the card for it.
-                  className="relative -mx-2 -my-2.5 flex min-h-11 w-[calc(100%+1rem)] cursor-(--glowyx-cursor-action,pointer) items-center gap-x-2 rounded-md px-2 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                  // As large as the finger wants it, and no higher in the card for it. Where a long title
+                  // or large text leaves no room for the total beside it, that goes below.
+                  className="relative -mx-2 -my-2.5 flex min-h-11 w-[calc(100%+1rem)] cursor-(--glowyx-cursor-action,pointer) flex-wrap content-center items-center gap-x-2 rounded-md px-2 py-2 text-start focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                 >
                   <span
                     id={collapsible === "always" ? titleId : undefined}
