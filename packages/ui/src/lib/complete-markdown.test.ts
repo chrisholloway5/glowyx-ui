@@ -207,7 +207,7 @@ describe("completeMarkdown", () => {
   });
 
   it("holds back the marks of a quote below words, however many there are", () => {
-    for (const marks of [">", "> >", ">>> ", ">".repeat(60_000)]) {
+    for (const marks of [">", "> >", ">>> ", ">".repeat(100_000)]) {
       expect(completeMarkdown(`*a\n${marks}`)).toBe("*a*\n");
     }
   });
@@ -346,4 +346,16 @@ it("both stay quick with a text made to slow them down", () => {
     splitMarkdownBlocks(text);
     expect(performance.now() - start, part).toBeLessThan(1000);
   }
+});
+
+it.each([
+  ["tabs in code", `~~~\n*${"\t".repeat(100_000)}*`],
+  ["backticks", `*${"`".repeat(100_000)}a`],
+  ["spaces in front of an address", `[a]:${" ".repeat(100_000)}b c`],
+  ["spaces behind an address", `[a]: b "${" ".repeat(100_000)}\u2028`],
+])("both are done with a long row of %s", (_, text) => {
+  const start = performance.now();
+  completeMarkdown(text);
+  splitMarkdownBlocks(text);
+  expect(performance.now() - start).toBeLessThan(1000);
 });

@@ -11,7 +11,7 @@ const heading = /^#{1,6}(?:[ \t]+|$)/;
 /** The address of a link or a footnote, which any other part of the text may need. */
 const definition = /^\[[^\]]+\]:/;
 /** Nothing but an address for a link: a star in it is a part of it. Not a footnote, which has words. */
-const target = /^\[(?!\^)[^\]]+\]:[ \t]*(?![*_~`])\S*(?:[ \t]+["'(].*)?[ \t]*$/;
+const target = /^\[(?!\^)[^\]]+\]:[ \t]*(?![ \t*_~`])\S*(?:[ \t]+["'(].*|[ \t]*)$/;
 /** A tag that opens a line. Not one that holds nothing or is mostly left open, such as `<br>` or `<p>`. */
 const tag =
   /^ {0,3}<(?!(?:br|col|hr|img|input|li|link|meta|p|source|td|th|tr|wbr)[\s/>])([a-z][\w-]*)(?=[\s/>]|$)/i;
@@ -111,7 +111,7 @@ function walk(text: string, from: number, visit: (line: Line) => void): Open | u
 
     const line: Line = { start, end, words, blank, cut, literal: true, apart, list };
     if (open?.kind === "fence") {
-      const mark = words.replace(/^[\s>]+|\s+$/g, "");
+      const mark = words.replace(/^[\s>]+/, "").trimEnd();
       if (mark.length >= open.size && mark === open.char.repeat(mark.length)) open = undefined;
     } else if (open) {
       if (words.includes(open.end)) open = undefined;
@@ -388,7 +388,8 @@ function closeWords(words: string): string {
 
   let closers = "";
   if (ticks) {
-    const inEnd = /`*$/.exec(words.slice(0, trimmed))?.[0].length ?? 0;
+    let inEnd = 0;
+    while (words[trimmed - 1 - inEnd] === "`") inEnd++;
     // Behind another number of backticks, a space keeps the end apart. Fewer are half of the end.
     closers = inEnd > ticks ? ` ${"`".repeat(ticks)}` : "`".repeat(ticks - inEnd);
   }
