@@ -39,6 +39,9 @@ test("turns when its time has come", everywhere, async ({ page }) => {
   await expect(day).toHaveText("Due today");
   await page.clock.runFor("14:00");
   await expect(day).toHaveText("1 day overdue");
+  // A quarter of an hour isn't a day.
+  await expect(moment).toHaveText("Overdue since 23:45");
+  await page.clock.runFor("12:00:00");
   await expect(moment).toHaveText("1 day overdue");
 });
 

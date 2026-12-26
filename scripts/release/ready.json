@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 602,
+    "components": 604,
     "templates": 1,
     "icons": 1245,
     "fonts": 130,
@@ -38,6 +38,8 @@
       "date-tile": "Date Tile | A day as a small tile with month and number, for lists of events and tickets.",
       "date-time-picker": "Date Time Picker | A day and a time in one field, with the time zone when it matters.",
       "day-heading": "Day Heading | Today, Yesterday or the date, over a chat, a feed or a list grouped by day.",
+      "due-date": "Due Date | Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
+      "duration-field": "Duration Field | A length of time as hours and minutes, typed in parts or as 1h 30m.",
       "event-calendar": "Event Calendar | The frame of a full calendar: its events, its views, its heading and its days.",
       "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone.",
       "event-calendar-month": "Event Calendar Month | A month of events, with long ones running over its days and the rest behind a count.",

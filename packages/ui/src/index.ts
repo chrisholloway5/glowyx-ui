@@ -2710,6 +2710,24 @@ export {
 } from "./components/ui/drawer-layout.js";
 export { DropCap, type DropCapOwnProps, type DropCapProps } from "./components/ui/drop-cap.js";
 export {
+  DueDate,
+  type DueDateDetails,
+  type DueDateLabels,
+  type DueDateOwnProps,
+  type DueDateProps,
+  type DueState,
+} from "./components/ui/due-date.js";
+export {
+  DurationField,
+  type DurationFieldIsoProps,
+  type DurationFieldLabels,
+  type DurationFieldNumberProps,
+  type DurationFieldOwnProps,
+  type DurationFieldPreset,
+  type DurationFieldProblem,
+  type DurationFieldProps,
+} from "./components/ui/duration-field.js";
+export {
   EditConflictDialog,
   type EditConflictDialogProps,
   type EditConflictField,

@@ -322,8 +322,11 @@ import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import drillBarChartItem from "../content/items/drill-bar-chart.ts";
 import drillBarChartTreeItem from "../content/items/drill-bar-chart-tree.ts";
 import dropCapItem from "../content/items/drop-cap.ts";
+import dueDateItem from "../content/items/due-date.ts";
 import dumbbellChartItem from "../content/items/dumbbell-chart.ts";
+import durationFieldItem from "../content/items/duration-field.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
+import durationPartsItem from "../content/items/duration-parts.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import editNoticeItem from "../content/items/edit-notice.ts";
 import editableChartItem from "../content/items/editable-chart.ts";
@@ -1403,6 +1406,8 @@ export const items = listOf(
   dateTileItem,
   dateTimePickerItem,
   dayHeadingItem,
+  dueDateItem,
+  durationFieldItem,
   eventCalendarItem,
   eventCalendarAgendaItem,
   eventCalendarMonthItem,
@@ -2320,6 +2325,7 @@ export const items = listOf(
   downloadFileItem,
   drillBarChartTreeItem,
   durationFormatItem,
+  durationPartsItem,
   edgeInsetItem,
   editableChartValuesItem,
   effectNumbersItem,

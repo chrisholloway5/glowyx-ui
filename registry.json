@@ -1181,6 +1181,30 @@
       ]
     },
     {
+      "name": "due-date",
+      "type": "registry:ui",
+      "title": "Due Date",
+      "description": "Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/due-date.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "duration-field",
+      "type": "registry:ui",
+      "title": "Duration Field",
+      "description": "A length of time as hours and minutes, typed in parts or as 1h 30m.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/duration-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-calendar",
       "type": "registry:ui",
       "title": "Event Calendar",
@@ -12882,6 +12906,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/duration-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "duration-parts",
+      "type": "registry:lib",
+      "title": "Duration Parts",
+      "description": "The sums of a length of time that somebody fills in part by part.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/duration-parts.ts",
           "type": "registry:lib"
         }
       ]
