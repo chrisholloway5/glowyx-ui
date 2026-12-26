@@ -410,8 +410,9 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
     onRangeChange: (next) => {
       if (!next) return mark(null);
       const isSingle = isOneSlot(next) && next.start.column === next.end.column;
-      const from = held.current.column ?? (isSingle ? undefined : held.current.range?.start.column);
-      const column = from ?? next.start.column;
+      // Ctrl+A means all columns, and a length of time has one: the column somebody is in.
+      const own = held.current.range?.start.column ?? Math.min(active.column, columns.length - 1);
+      const column = held.current.column ?? (isSingle ? next.start.column : own);
       mark({ start: { row: next.start.row, column }, end: { row: next.end.row, column } });
     },
   });
@@ -477,12 +478,32 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
     const cell = event.detail === 0 ? slotOf(event.target) : null;
     if (cell) pressCell(event.nativeEvent, cell);
   }
-  function pressCell(event: Event, cell: HTMLElement) {
-    if (!canPick || isOff(cell)) return;
+  /** What is marked round a slot, or the slot. */
+  function cellsAt(cell: HTMLElement): CellRange {
     const [row = 0, column = 0] = (cell.dataset.gridCell ?? "").split(":").map(Number);
     const last = held.current.range;
-    const isIn = last && last.start.column === column;
-    pick(event, isIn ? last : { start: { row, column }, end: { row, column } });
+    const isIn = last?.start.column === column && row >= last.start.row && row <= last.end.row;
+    return isIn ? last : { start: { row, column }, end: { row, column } };
+  }
+  function pressCell(event: Event, cell: HTMLElement) {
+    if (canPick) pick(event, cellsAt(cell));
+  }
+  // Before the grid and the item: a slot with an item hands the focus on to it, and what is marked
+  // may end there.
+  function onKeyDownCapture(event: KeyboardEvent<HTMLElement>) {
+    const { target, key } = event;
+    const cell = (target as Element).closest<HTMLElement>("[data-slot=time-grid-slot]");
+    const isPressable = target === cell || (target as Element).matches("button, a[href]");
+    const isAsked =
+      (key === "Enter" && event.shiftKey) ||
+      ((key === "Enter" || key === " ") && cell !== null && !isOneSlot(cellsAt(cell)));
+    if (!canPick || !cell || !isPressable || !isAsked || event.nativeEvent.isComposing) {
+      grid.gridProps.onKeyDownCapture(event);
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) pressCell(event.nativeEvent, cell);
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     grid.gridProps.onKeyDown?.(event);
@@ -616,6 +637,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
             role="grid"
             onMouseDown={onMouseDown}
             onClick={onClick}
+            onKeyDownCapture={onKeyDownCapture}
             onKeyDown={onKeyDown}
             data-slot="time-grid-rows"
             aria-label={ariaLabel}

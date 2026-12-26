@@ -283,6 +283,67 @@ describe("the keyboard", () => {
     expect(all("mark")).toHaveLength(0);
     expect(slot("Tuesday 22 December, 09:30")).toHaveFocus();
   });
+
+  it("picks also where an item has the focus: what is marked with Enter, its slot with Shift", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    const picked: unknown[] = [];
+    const onItem = vi.fn();
+    render(
+      <Week
+        columns={week.slice(0, 2)}
+        items={{ "2026-12-21": [item("Choir", 540, 60)] }}
+        onClick={({ target }) => {
+          if (target instanceof HTMLButtonElement) onItem();
+        }}
+        onSlotPress={(...args) => picked.push(args.slice(0, 2))}
+        onSlotRange={(...args) => picked.push(args.slice(0, 3))}
+      />,
+    );
+    await user.tab();
+    await user.keyboard("{Shift>}{ArrowDown}{ArrowDown}{/Shift}");
+    expect(screen.getByRole("button", { name: "Choir" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(picked.splice(0)).toEqual([["2026-12-21", 480, 570]]);
+    expect(all("mark")).toHaveLength(0);
+    await user.keyboard("{Shift>}{Enter}{/Shift}");
+    expect(picked.splice(0)).toEqual([["2026-12-21", 540]]);
+    expect(onItem).not.toHaveBeenCalled();
+    // By itself the key is the item's.
+    await user.keyboard("{Enter} ");
+    expect(picked).toEqual([]);
+    expect(onItem).toHaveBeenCalledTimes(2);
+  });
+
+  it("marks the whole column somebody is in with Ctrl+A", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    const picked: unknown[] = [];
+    render(<Week onSlotRange={(...args) => picked.push(args.slice(0, 3))} />);
+    act(() => slot("Wednesday 23 December, 10:00").focus());
+    await user.keyboard("{Control>}a{/Control}");
+    expect(all("column")[2]).toContainElement(all("mark")[0] as HTMLElement);
+    await user.keyboard(" ");
+    expect(picked).toEqual([["2026-12-23", 480, 1080]]);
+  });
+
+  it("ends what is marked before an hour that doesn't exist", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    const picked: unknown[] = [];
+    render(
+      <Week
+        columns={[{ id: "d", date: "2026-03-29" }]}
+        startHour={0}
+        endHour={6}
+        scrollTo="01:00"
+        onSlotRange={(...args) => picked.push(args.slice(0, 3))}
+      />,
+    );
+    await user.tab();
+    await user.keyboard("{Shift>}{ArrowDown}{ArrowDown}{ArrowDown}{/Shift}{Enter}");
+    expect(picked).toEqual([["d", 60, 120]]);
+  });
 });
 
 describe("the pointer", () => {

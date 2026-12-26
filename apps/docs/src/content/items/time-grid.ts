@@ -323,10 +323,17 @@ export default {
     },
     {
       keys: "Enter",
-      action: "Goes into the items of a slot when it has several, else picks the slot.",
+      action:
+        "Picks what is marked. Else goes into the items of a slot when it has several, or picks the slot.",
     },
     { keys: "Space", action: "Picks the slot, or what is marked." },
+    {
+      keys: "Shift + Enter",
+      action:
+        "Picks the slot also while an item in it has the focus, such as for something beside it.",
+    },
     { keys: "Shift + Up, Shift + Down", action: "Mark several slots, with onSlotRange." },
+    { keys: "Ctrl + A", action: "Marks the whole column, with onSlotRange." },
     { keys: "Escape", action: "Goes back from an item to its slot, or marks nothing." },
   ],
   accessibility:
