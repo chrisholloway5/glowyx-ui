@@ -222,3 +222,27 @@ it("renders on a server, and hands on ref, className and the rest", () => {
   expect(ref.current).not.toHaveClass("gap-2");
   expect(ref.current).toHaveAttribute("id", "days");
 });
+
+it("keeps its own word where one is passed as undefined", () => {
+  render(
+    <WeekdayPicker
+      aria-label="Alarm"
+      shortcuts
+      labels={{ weekdays: undefined, weekend: "Sat+Sun" }}
+    />,
+  );
+  expect(day("Weekdays")).toBeInTheDocument();
+  expect(day("Sat+Sun")).toBeInTheDocument();
+});
+
+it("marks no shortcut while no day is on, also where its days are all out of use", () => {
+  render(
+    <WeekdayPicker
+      aria-label="Shift"
+      locale="en-GB"
+      shortcuts
+      isDayDisabled={(day) => day === 0 || day === 6}
+    />,
+  );
+  expect(day("Weekend")).toHaveAttribute("aria-pressed", "false");
+});

@@ -170,7 +170,12 @@ export const WeekdayPicker = forwardRef<HTMLDivElement, WeekdayPickerProps>(func
     locale: ownLocale,
     weekStartsOn: ownStart,
   });
-  const words = { ...english, ...labels } as WeekdayPickerLabels;
+  const words: WeekdayPickerLabels = {
+    weekdays: labels?.weekdays ?? english.weekdays,
+    weekend: labels?.weekend ?? english.weekend,
+    everyDay: labels?.everyDay ?? english.everyDay,
+    lastDay: labels?.lastDay ?? english.lastDay,
+  };
   const { announce, region } = useAnnounce();
   const [isRefused, setIsRefused] = useState(false);
 
@@ -314,7 +319,7 @@ export const WeekdayPicker = forwardRef<HTMLDivElement, WeekdayPickerProps>(func
                         variant="ghost"
                         size="sm"
                         data-slot="weekday-picker-shortcut"
-                        aria-pressed={isSame(next, chosen)}
+                        aria-pressed={next.length > 0 && isSame(next, chosen)}
                         disabled={field.disabled || readOnly}
                         className="h-7 px-2 font-normal text-muted-foreground text-xs aria-pressed:font-medium aria-pressed:text-foreground aria-pressed:underline aria-pressed:underline-offset-4"
                         onClick={() => change(next)}
