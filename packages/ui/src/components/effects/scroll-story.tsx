@@ -265,16 +265,17 @@ export const ScrollStoryStage = forwardRef<HTMLElement, ScrollStoryStageProps>(
     const own: Record<string, unknown> = {
       "data-scroll-story-stage": "",
       className: cn(
-        "glowyx row-start-1",
+        "glowyx sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] row-start-1",
         beside
           ? [
               surface,
-              "sticky z-1 @3xl:z-0",
-              "top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_0.5rem)] @3xl:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_2rem)]",
+              // At the top without a gap, in which the steps would come out again above it.
+              "z-1 @3xl:z-0",
+              "@3xl:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_2rem)]",
               "group-data-[side=end]/story:@3xl:col-start-2",
               "group-data-[narrow=inline]/story:@max-3xl:hidden",
             ]
-          : "sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] col-start-1 h-[calc(var(--glowyx-scroll-story-height,100svh)-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] min-w-0 overflow-clip",
+          : "col-start-1 h-[calc(var(--glowyx-scroll-story-height,100svh)-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] min-w-0 overflow-clip",
         className,
       ),
       // Not drawn twice once the browser has said which of the two is seen.

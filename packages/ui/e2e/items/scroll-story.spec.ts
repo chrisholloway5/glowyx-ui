@@ -149,7 +149,7 @@ test("on a narrow screen the picture can stay at the top", { tag: "@engines" }, 
   await expect(page.locator("[data-picture]")).toHaveCount(1);
   expect(
     await page.getByTestId("stage").evaluate((el) => Math.round(el.getBoundingClientRect().top)),
-  ).toBe(8);
+  ).toBe(0);
 });
 
 test("behind the steps the picture fills the width", { tag: "@engines" }, async ({ page }) => {

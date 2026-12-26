@@ -39,12 +39,13 @@ export default function ScrollStoryBehind() {
         className="[--glowyx-scroll-story-gap:20rem] [--glowyx-scroll-story-height:28rem]"
       >
         <ScrollStoryStage>
+          {/* Each picture lies on those before it and fades in over them. */}
           {(_, index) =>
             steps.map(({ scene }, i) => (
               <SamplePicture
                 key={scene}
                 scene={scene}
-                className={`absolute inset-0 size-full transition-opacity duration-500 motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 size-full transition-opacity duration-500 motion-reduce:transition-none ${i <= index ? "opacity-100" : "opacity-0"}`}
               />
             ))
           }
