@@ -48,12 +48,21 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
       const control = submittedFrom.current;
       if (!spoken) return;
       const focused = focusedBeside(spoken);
-      if (focused?.getAttribute("aria-invalid") !== "true") return;
-      const field = focused.closest("[data-slot=field]");
+      // A choice of an AddOnGroup isn't wrong itself: its group is, which has the name and the error.
+      const wrong = focused?.closest("[aria-invalid=true],[data-invalid]");
+      if (!focused || !wrong) return;
       // Safari's engine leaves the window where it is when the focus moves while a form is being sent.
-      if (spoken.parentElement?.contains(focused)) {
-        (field ?? focused).scrollIntoView?.({ block: "nearest" });
+      if (spoken.parentElement?.contains(wrong)) {
+        const whole =
+          wrong.closest("[data-slot=field]") ??
+          wrong.closest("fieldset,[role=radiogroup]") ??
+          wrong;
+        // Of more choices than there is room for, the edge that is nearest would be the wrong one.
+        const isHigh = whole.clientHeight > window.innerHeight / 2;
+        (isHigh ? focused : whole).scrollIntoView?.({ block: isHigh ? "center" : "nearest" });
       }
+      if (focused.getAttribute("aria-invalid") !== "true") return;
+      const field = focused.closest("[data-slot=field]");
       // From one box of a code to the first: they belong to a group, which has the description and is
       // read only to whoever comes into it.
       const isInside = !focused.hasAttribute("aria-describedby") && field?.contains(control);
