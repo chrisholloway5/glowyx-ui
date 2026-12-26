@@ -109,6 +109,37 @@ export const exceptions: Readonly<
     gz: 28 * kB,
     why: "A whole page of a shop: a dozen products, and filters by colour, size and price, beside them or in a drawer.",
   },
+  "/blocks/product-reviews/": {
+    script: 395 * kB,
+    html: 225 * kB,
+    gz: 26 * kB,
+    why: "Reviews with photos that open large, filters, an order and a form. The photos are drawn here, 22 kB of script that yours don't need.",
+  },
+  "/blocks/contact-booking/": {
+    script: 445 * kB,
+    why: "A booking from the day to the entry in a calendar: days, times, all time zones to search in, a form and a menu of calendars.",
+  },
+  "/blocks/blog-archive/": {
+    html: 265 * kB,
+    gz: 25 * kB,
+    why: "142 articles, each in a line of its own with its link, so that they are all there without scripts.",
+  },
+  "/blocks/blog-author/": {
+    script: 335 * kB,
+    gz: 26 * kB,
+    why: "Portraits and pictures are drawn in place of photos, 21 kB of script that yours don't need, and React's data has every article again.",
+  },
+  "/blocks/blog-topic/": {
+    script: 330 * kB,
+    html: 180 * kB,
+    gz: 26 * kB,
+    why: "Twenty articles, each with who wrote it and when, and React's data has them again. Its pictures are drawn, 17 kB of script that photos don't need.",
+  },
+  "/blocks/site-header-publication/": {
+    html: 185 * kB,
+    gz: 25 * kB,
+    why: "Two headers, the large one and the slim bar that follows, a menu for a phone, and an article to scroll through below them.",
+  },
   "/blocks/team-grid/": {
     html: 200 * kB,
     why: "Eight portraits are drawn in place of photos, 7 kB each, and React's data has them again. Your photos weigh nothing here.",
