@@ -84,6 +84,18 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("a longer word on the button doesn't run into the title", async ({ page }) => {
+  for (const dir of ["ltr", "rtl"] as const) {
+    await open(page, "German", { dir });
+    const title = await page.getByText("Das lasse ich beim Essen weg").boundingBox();
+    const clear = await page.getByRole("button", { name: "Zurücksetzen" }).boundingBox();
+    if (!title || !clear) throw new Error("One of them isn't there.");
+    const gap =
+      dir === "ltr" ? clear.x - (title.x + title.width) : title.x - (clear.x + clear.width);
+    expect(gap, dir).toBeGreaterThanOrEqual(0);
+  }
+});
+
 test("nothing moves when the page wakes up", async ({ page }) => {
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 800 });

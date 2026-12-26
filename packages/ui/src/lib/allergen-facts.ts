@@ -15,11 +15,11 @@ export interface Allergen {
 /** A way to eat, such as vegan. Only the kitchen can say what suits it. */
 export type AllergenDiet = Allergen;
 
-/** What is said of a dish. What isn't said isn't known, and never counts as good news. */
+/** What is said of a dish. Without `contains` or `suits` nobody knows, and that never counts as good news. */
 export interface AllergenFacts {
   /** The ids of what is in it, and `[]` for none of them. Leave it out where nobody has said. */
   contains?: readonly string[] | null | undefined;
-  /** The ids of what may be in it in traces. */
+  /** The ids of what may be in it in traces. A dish that names none is taken to have none. */
   traces?: readonly string[] | null | undefined;
   /** The ids of the diets that it suits, and `[]` for none of them. Leave it out where nobody has said. */
   suits?: readonly string[] | null | undefined;

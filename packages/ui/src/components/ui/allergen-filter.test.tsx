@@ -108,11 +108,11 @@ describe("AllergenFilter", () => {
     expect(slot("allergen-filter-result")).toHaveTextContent(/^4 dishes$/);
     fireEvent.click(chip("Milk"));
     expect(slot("allergen-filter-result")).toHaveTextContent(
-      "1 of 4 dishes fits, and 3 are hidden. 1 doesn't say what is in it.",
+      "1 of 4 dishes fits, and 3 are hidden. 1 doesn't say enough to tell.",
     );
     rerender(<Menu mode="mark" />);
     expect(slot("allergen-filter-result")).toHaveTextContent(
-      "1 of 4 dishes fits. 1 doesn't say what is in it.",
+      "1 of 4 dishes fits. 1 doesn't say enough to tell.",
     );
     const says = (count: { all: number; fit: number }, mode?: "hide") => {
       rerender(<AllergenFilter value={{ without: ["milk"] }} count={count} mode={mode} />);
@@ -133,7 +133,7 @@ describe("AllergenFilter", () => {
     };
     expect(heard().join("")).toBe("");
     fireEvent.click(chip("Milk"));
-    expect(heard()).toContain("1 of 4 dishes fits. 1 doesn't say what is in it.");
+    expect(heard()).toContain("1 of 4 dishes fits. 1 doesn't say enough to tell.");
     vi.useRealTimers();
   });
 
@@ -142,6 +142,20 @@ describe("AllergenFilter", () => {
     expect(chip("kiwi")).toBeChecked();
     fireEvent.click(chip("kiwi"));
     expect(screen.queryByRole("checkbox", { name: "kiwi" })).toBeNull();
+  });
+
+  it("shows a chosen diet where the page names no diets, for the same reason", () => {
+    const onValueChange = vi.fn();
+    render(
+      <AllergenFilter
+        defaultValue={{ without: [], diets: ["vegan"] }}
+        onValueChange={onValueChange}
+      />,
+    );
+    const group = screen.getByRole("group", { name: "Diet" });
+    fireEvent.click(within(group).getByRole("checkbox", { name: "vegan" }));
+    expect(onValueChange).toHaveBeenCalledWith({ without: [], diets: [] });
+    expect(screen.queryByRole("group", { name: "Diet" })).toBeNull();
   });
 
   it("is a list of checkboxes, too", () => {
@@ -272,6 +286,21 @@ describe("AllergenMarks", () => {
     ]);
     rerender(<AllergenMarks {...dish} avoid={avoid} strict={false} />);
     expect(marks()[2]).toBe("Traces of nuts");
+  });
+
+  it("names each once, however often a list has it", () => {
+    const complain = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <AllergenMarks
+        contains={["milk", "milk"]}
+        traces={["nuts", "nuts", "milk"]}
+        suits={["vegan", "vegan"]}
+        diets={diets}
+      />,
+    );
+    expect(marks()).toEqual(["Vegan", "Milk", "Traces of nuts"]);
+    expect(complain).not.toHaveBeenCalled();
+    complain.mockRestore();
   });
 
   it("says that nobody has said, and that there is none of them", () => {

@@ -38,8 +38,8 @@ export interface AllergenFilterLabels {
   /** Takes everything off. Default "Clear". */
   clear: string;
   /**
-   * The line below, from `count`. Default "12 of 30 dishes fit, and 18 are hidden. 4 of them don't say what
-   * is in them."
+   * The line below, from `count`. Default "12 of 30 dishes fit, and 18 are hidden. 4 don't say enough to
+   * tell."
    */
   result: (count: {
     all: number;
@@ -67,9 +67,9 @@ const english: AllergenFilterLabels = {
       mode === "hide" && rest > 0 ? `, and ${rest} ${rest === 1 ? "is" : "are"} hidden` : "";
     const open =
       unknown === 1
-        ? " 1 doesn't say what is in it."
+        ? " 1 doesn't say enough to tell."
         : unknown > 0
-          ? ` ${unknown} don't say what is in them.`
+          ? ` ${unknown} don't say enough to tell.`
           : "";
     return `${fit} of ${dishes(all)} ${fit === 1 ? "fits" : "fit"}${hidden}.${open}`;
   },
@@ -226,12 +226,27 @@ export const AllergenFilter = forwardRef<HTMLDivElement, AllergenFilterProps>(
       return (
         <div data-slot={`allergen-filter-${part}`} className="flex min-w-0 flex-col gap-2">
           <p
-            id={`${id}${part}`}
             data-slot="allergen-filter-title"
             // The button beside it is as high as this.
-            className="flex min-h-7 items-center pe-20 font-medium text-sm"
+            className="flex min-h-7 items-center gap-3 font-medium text-sm"
           >
-            {title}
+            <span
+              id={`${id}${part}`}
+              data-slot="allergen-filter-title-text"
+              className="min-w-0 flex-1 wrap-anywhere"
+            >
+              {title}
+            </span>
+            {part === "without" && (
+              // As wide as the button, whatever its word is in another language.
+              <span
+                aria-hidden="true"
+                data-slot="allergen-filter-room"
+                className="invisible h-0 shrink-0 px-3"
+              >
+                {words.clear}
+              </span>
+            )}
           </p>
           {view === "chips" ? (
             <ChoiceChips multiple {...shared}>
@@ -265,7 +280,9 @@ export const AllergenFilter = forwardRef<HTMLDivElement, AllergenFilterProps>(
         )}
       >
         {group("without", words.allergens, allergens, value.without)}
-        {diets.length > 0 && group("diets", words.diets, diets, value.diets ?? [])}
+        {/* Diets that another page has kept under the same name still leave dishes out. */}
+        {(diets.length > 0 || Boolean(value.diets?.length)) &&
+          group("diets", words.diets, diets, value.diets ?? [])}
         <Button
           type="button"
           variant="ghost"
@@ -414,8 +431,9 @@ export const AllergenMarks = forwardRef<HTMLElement, AllergenMarksProps>(functio
 ) {
   const words = { ...markWords, ...labels };
   const fit = allergenFit({ contains, traces, suits }, avoid, { strict });
-  const has = contains ?? [];
-  const near = (traces ?? []).filter((id) => !has.includes(id));
+  // Each once, however often a list names it.
+  const has = [...new Set(contains)];
+  const near = [...new Set(traces)].filter((id) => !has.includes(id));
   const strangers = [...has, ...near].filter((id) => !allergens.some((each) => each.id === id));
   useEffect(() => warnOfStrangers(strangers, allergens));
 
@@ -434,7 +452,9 @@ export const AllergenMarks = forwardRef<HTMLElement, AllergenMarksProps>(functio
   };
   const nameOf = (id: string) => diets.find((each) => each.id === id)?.label ?? id;
   const marks: Mark[] = [
-    ...(suits ?? []).map((id): Mark => ({ id: `suits ${id}`, tone: "success", text: nameOf(id) })),
+    ...[...new Set(suits)].map(
+      (id): Mark => ({ id: `suits ${id}`, tone: "success", text: nameOf(id) }),
+    ),
     ...fit.diets.map(
       (id): Mark => ({
         ...{ id: `unsuited ${id}`, tone: "error", isAvoided: true },

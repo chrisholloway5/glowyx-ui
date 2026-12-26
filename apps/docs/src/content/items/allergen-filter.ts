@@ -18,7 +18,8 @@ const facts: PropDocs<AllergenFacts> = {
   },
   traces: {
     type: "readonly string[] | null",
-    description: "The ids of what may be in it in traces.",
+    description:
+      "The ids of what may be in it in traces. A dish that names none is taken to have none.",
   },
   suits: {
     type: "readonly string[] | null",
@@ -194,13 +195,13 @@ export default {
     {
       id: "not-stated",
       title: "Not stated is never good news",
-      text: "`allergenFit` answers `fits`, `out` or `unknown`. A dish without `contains` is unknown to everybody who leaves something out, and one without `suits` to everybody with a diet. It isn't counted among those that fit, and its marks say “Allergens not stated”. Pass `[]` only where the kitchen has said that none of them are in it.",
+      text: "`allergenFit` answers `fits`, `out` or `unknown`. A dish without `contains` is unknown to everybody who leaves something out, and one without `suits` to everybody with a diet. It isn't counted among those that fit, and its marks say “Allergens not stated”. Pass `[]` only where the kitchen has said that none of them are in it. Write the ids as `allergens` has them: one that it doesn't know can't be left out by anybody, and the marks warn of it while you develop.",
       code: 'allergenFit({ contains: ["milk"], traces: ["nuts"] }, { without: ["nuts"] });\n// { verdict: "out", contains: [], traces: ["nuts"], diets: [] }\n\nallergenFit({}, { without: ["nuts"] });\n// { verdict: "unknown", contains: [], traces: [], diets: [] }',
     },
     {
       id: "traces",
       title: "Traces",
-      text: "Traces count as much as what is in a dish, for a trace is enough to make some people ill. Set `strict` to `false`, in `allergenFit`, `allergenCount` and the marks alike, only where the reader has said that traces don't matter to them. The marks still name them.",
+      text: "Traces count as much as what is in a dish, for a trace is enough to make some people ill. Set `strict` to `false`, in `allergenFit`, `allergenCount` and the marks alike, only where the reader has said that traces don't matter to them. The marks still name them. Where `traces` is left out nothing marks the dish, so ask the kitchen about them as well.",
     },
     {
       id: "diets",

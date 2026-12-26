@@ -54,6 +54,16 @@ const strange = [
   { id: "milk", label: "Milk" },
 ];
 
+/** Words that are longer than the English ones. */
+export const German = () => (
+  <div style={{ width: 220 }}>
+    <AllergenFilter
+      defaultValue={{ without: ["milk"] }}
+      labels={{ allergens: "Das lasse ich beim Essen weg", clear: "Zurücksetzen" }}
+    />
+  </div>
+);
+
 export function Narrow() {
   const choice = { without: ["wide", "arabic", "gone"], diets: ["wide"] };
   const shared = { allergens: strange, diets: [{ id: "wide", label: wide }] };
