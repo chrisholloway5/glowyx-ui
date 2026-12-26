@@ -121,6 +121,8 @@ function useParts(name: string): ConversationState {
 
 /** What is in the page for the ears alone, or not for them. */
 const UNREAD = "[aria-hidden=true],button,select,input,textarea,svg,style,script";
+/** The notices that end an answer. The other two stand below one that is there. */
+const NOTICE = "[data-slot=chat-notice]:not([data-kind=info],[data-kind=cut-off])";
 
 /** An answer as text. Code and tables are only named: nobody can follow them by ear. */
 function readAloud(node: Node, labels: ConversationLabels): string {
@@ -236,9 +238,14 @@ export const Conversation = forwardRef<HTMLElement, ConversationProps>(function 
     if (before === status || !spoken) return;
     const text = { ...words, ...labels };
     if (status === "streaming") announce(text.started);
-    if (status === "error") announce(text.failed);
-    if (status !== "idle") return;
+    if (status !== "idle" && status !== "error") return;
     const message = keeper.last();
+    // A ChatNotice below the answer says more about what went wrong, and says it by itself.
+    if (message?.querySelector(NOTICE)) return;
+    if (status === "error") {
+      announce(text.failed);
+      return;
+    }
     const answer =
       spoken === "answer" && message
         ? Array.from(message.querySelectorAll("[data-slot=message-content]"), (content) =>

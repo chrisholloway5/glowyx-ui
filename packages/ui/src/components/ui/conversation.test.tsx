@@ -4,6 +4,7 @@ import { type ComponentProps, createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { ChatNotice } from "./chat-notice.js";
 import {
   Conversation,
   ConversationContent,
@@ -139,6 +140,21 @@ describe("what a Conversation says", () => {
     rerender(<Chat status="idle" answerStatus="stopped" />);
     await pass(1000);
     expect(said()).toBe("Answer stopped");
+  });
+
+  it("leaves what went wrong to a notice in the message", async () => {
+    const { rerender } = render(<Chat status="streaming" />);
+    const heard = listen();
+    rerender(<Chat status="error" answer={<ChatNotice kind="error" />} />);
+    await pass(1000);
+    rerender(<Chat status="idle" answer={<ChatNotice kind="stopped" />} />);
+    await pass(1000);
+    expect(heard).toEqual([]);
+    // This one stands below a whole answer.
+    rerender(<Chat status="streaming" />);
+    rerender(<Chat status="idle" answer={<ChatNotice kind="info" />} />);
+    await pass(1000);
+    expect(heard).toEqual(["Answer complete"]);
   });
 
   it("reads the whole answer when asked to, but only names code and tables", async () => {
