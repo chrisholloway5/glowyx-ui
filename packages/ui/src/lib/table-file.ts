@@ -40,8 +40,9 @@ export interface ParseCsvOptions {
 }
 
 // The full-width signs count too: Japanese and Chinese spreadsheets read them as the plain ones.
-// A sign alone is no formula, and "-" often stands for "nothing".
-const formula = /^[=+\-@\t\r\n＝＋－＠][\s\S]/;
+// A sign alone is no formula, and "-" often stands for "nothing". At the start of a file, a byte order mark
+// is taken for the file's own, and what follows it for the first cell.
+const formula = /^\ufeff*[=+\-@\t\r\n＝＋－＠][\s\S]/;
 // "-12.50" from a database starts like a formula and is none.
 const plainNumber = /^[+-]?\d+(?:[.,]\d+)*%?$/;
 

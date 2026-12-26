@@ -77,6 +77,13 @@ describe("toCsv", () => {
     expect(parseCsv(written(text, { formulas: "keep" }))).toEqual([[text]]);
   });
 
+  it("sees a formula behind a byte order mark, which is dropped at the start of a file", () => {
+    const columns = [{ value: () => "\ufeff=1+1" }];
+    const expected = "'\ufeff=1+1\r\n";
+    expect(toCsv([0], columns, { header: false, bom: false })).toBe(expected);
+    expect(toTsv([0], columns, { header: false })).toBe(expected);
+  });
+
   it("makes a label harmless too", () => {
     expect(toCsv([], [{ label: "=A1", value: () => 1 }], { bom: false })).toBe("'=A1\r\n");
   });
