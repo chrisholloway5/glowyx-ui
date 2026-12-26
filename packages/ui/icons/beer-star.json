@@ -1,0 +1,14 @@
+{
+  "id": "beer-star",
+  "title": "Beer mug with star",
+  "category": "drinks",
+  "tags": [
+    "favorite beer",
+    "featured beer",
+    "best beer",
+    "rate beer",
+    "favorite pub",
+    "featured pub"
+  ],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-star" }]
+}

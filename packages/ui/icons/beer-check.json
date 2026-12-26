@@ -1,0 +1,14 @@
+{
+  "id": "beer-check",
+  "title": "Beer mug with check",
+  "category": "drinks",
+  "tags": [
+    "beer done",
+    "approved beer",
+    "confirmed beer",
+    "beer complete",
+    "pub done",
+    "approved pub"
+  ],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-check" }]
+}

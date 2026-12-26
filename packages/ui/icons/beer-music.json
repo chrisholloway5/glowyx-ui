@@ -1,0 +1,7 @@
+{
+  "id": "beer-music",
+  "title": "Beer mug with note",
+  "category": "drinks",
+  "tags": ["beer music", "beer song", "beer sound", "beer audio", "pub music", "pub song"],
+  "shapes": [{ "part": "beer-beside" }, { "part": "badge-music" }]
+}
