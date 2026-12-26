@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->512 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->514 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,8 +11,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (76) ·
-[Dates and times](#dates-and-times) (32) ·
-[Data display](#data-display) (42) ·
+[Dates and times](#dates-and-times) (33) ·
+[Data display](#data-display) (43) ·
 [Media](#media) (27) ·
 [Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
@@ -140,6 +140,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Month Picker](https://glowyx-ui.com/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |
 | [Opening Hours](https://glowyx-ui.com/docs/components/opening-hours/) | Whether a place is open now, when that changes, and its hours of the week. |
 | [Period Picker](https://glowyx-ui.com/docs/components/period-picker/) | A report's period with its comparison: last 30 days against the 30 days before. |
+| [Period Stepper](https://glowyx-ui.com/docs/components/period-stepper/) | Go to the previous or next day, week, month or year, with the period between. |
 | [Range Calendar](https://glowyx-ui.com/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
 | [Relative Time](https://glowyx-ui.com/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
 | [Time Field](https://glowyx-ui.com/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
@@ -160,6 +161,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Article Parts](https://glowyx-ui.com/docs/components/article-parts/) | The card, the byline and the topics that every blog list and article shares. |
 | [Avatar](https://glowyx-ui.com/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
+| [Avatar Group](https://glowyx-ui.com/docs/components/avatar-group/) | The first few avatars of a group, a number for the rest, and a list of everybody. |
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Card](https://glowyx-ui.com/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |

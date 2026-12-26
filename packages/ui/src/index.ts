@@ -1348,7 +1348,10 @@ export {
   AvatarFallback,
   type AvatarFallbackProps,
   AvatarGroup,
+  type AvatarGroupOwnProps,
+  type AvatarGroupPerson,
   type AvatarGroupProps,
+  type AvatarGroupRest,
   AvatarImage,
   type AvatarImageProps,
   type AvatarProps,
@@ -1361,6 +1364,11 @@ export {
   type AvatarNameOwnProps,
   type AvatarNameProps,
 } from "./components/ui/avatar-extras.js";
+export {
+  AvatarGroupMore,
+  type AvatarGroupMoreOwnProps,
+  type AvatarGroupMoreProps,
+} from "./components/ui/avatar-group.js";
 export {
   AvatarUpload,
   type AvatarUploadLabels,
@@ -3775,6 +3783,30 @@ export {
   type PeriodPickerTriggerProps,
   type PeriodPickerValue,
 } from "./components/ui/period-picker.js";
+export {
+  PeriodStepper,
+  type PeriodStepperChangeDetails,
+  PeriodStepperLabel,
+  type PeriodStepperLabelProps,
+  type PeriodStepperLabels,
+  PeriodStepperNext,
+  type PeriodStepperNextProps,
+  type PeriodStepperOwnProps,
+  PeriodStepperPrevious,
+  type PeriodStepperPreviousProps,
+  type PeriodStepperProps,
+  PeriodStepperRow,
+  type PeriodStepperRowProps,
+  PeriodStepperToday,
+  type PeriodStepperTodayProps,
+  PeriodStepperUnits,
+  type PeriodStepperUnitsProps,
+} from "./components/ui/period-stepper.js";
+export {
+  PeriodStepperPicker,
+  type PeriodStepperPickerOwnProps,
+  type PeriodStepperPickerProps,
+} from "./components/ui/period-stepper-picker.js";
 export {
   type PermissionAnswer,
   type PermissionBrowser,

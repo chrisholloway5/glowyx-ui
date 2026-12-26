@@ -197,6 +197,10 @@
       "types": "./dist/components/ui/avatar-extras.d.ts",
       "default": "./dist/components/ui/avatar-extras.js"
     },
+    "./avatar-group": {
+      "types": "./dist/components/ui/avatar-group.d.ts",
+      "default": "./dist/components/ui/avatar-group.js"
+    },
     "./avatar-initials": {
       "types": "./dist/lib/avatar-initials.d.ts",
       "default": "./dist/lib/avatar-initials.js"
@@ -1588,6 +1592,14 @@
     "./period-picker": {
       "types": "./dist/components/ui/period-picker.d.ts",
       "default": "./dist/components/ui/period-picker.js"
+    },
+    "./period-stepper": {
+      "types": "./dist/components/ui/period-stepper.d.ts",
+      "default": "./dist/components/ui/period-stepper.js"
+    },
+    "./period-stepper-picker": {
+      "types": "./dist/components/ui/period-stepper-picker.d.ts",
+      "default": "./dist/components/ui/period-stepper-picker.js"
     },
     "./permission-prompt": {
       "types": "./dist/components/ui/permission-prompt.d.ts",

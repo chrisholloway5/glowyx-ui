@@ -37,6 +37,7 @@ import animatedNavigationItem from "../content/items/animated-navigation.ts";
 import animatedTransfersItem from "../content/items/animated-transfers.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
+import appScreenItem from "../content/items/app-screen.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import appStoreButtonItem from "../content/items/app-store-button.ts";
 import arcDiagramItem from "../content/items/arc-diagram.ts";
@@ -59,6 +60,8 @@ import autocompleteItem from "../content/items/autocomplete.ts";
 import availabilityUtilsItem from "../content/items/availability-utils.ts";
 import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
+import avatarGroupItem from "../content/items/avatar-group.ts";
+import avatarGroupLayoutItem from "../content/items/avatar-group-layout.ts";
 import avatarInitialsItem from "../content/items/avatar-initials.ts";
 import avatarUploadItem from "../content/items/avatar-upload.ts";
 import axisRangeItem from "../content/items/axis-range.ts";
@@ -696,6 +699,9 @@ import paymentMarkItem from "../content/items/payment-mark.ts";
 import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
+import periodStepperItem from "../content/items/period-stepper.ts";
+import periodStepperPickerItem from "../content/items/period-stepper-picker.ts";
+import periodStepperStateItem from "../content/items/period-stepper-state.ts";
 import permissionPromptItem from "../content/items/permission-prompt.ts";
 import personPartsItem from "../content/items/person-parts.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
@@ -1281,6 +1287,7 @@ export const items = listOf(
   monthPickerItem,
   openingHoursItem,
   periodPickerItem,
+  periodStepperItem,
   rangeCalendarItem,
   relativeTimeItem,
   timeFieldItem,
@@ -1296,6 +1303,7 @@ export const items = listOf(
   yearCalendarItem,
   articlePartsItem,
   avatarItem,
+  avatarGroupItem,
   badgeItem,
   cardItem,
   codeBlockItem,
@@ -1987,6 +1995,7 @@ export const items = listOf(
   adjacencyMatrixViewItem,
   agentPlanTasksItem,
   answerCallsItem,
+  appScreenItem,
   arcDiagramLayoutItem,
   arcDiagramLooksItem,
   arcDiagramTextItem,
@@ -1996,6 +2005,7 @@ export const items = listOf(
   authPartsItem,
   authProvidersItem,
   availabilityUtilsItem,
+  avatarGroupLayoutItem,
   avatarInitialsItem,
   axisRangeItem,
   axisRangeMathItem,
@@ -2204,6 +2214,8 @@ export const items = listOf(
   passkeyJsonItem,
   pathPulseItem,
   pdfSourceItem,
+  periodStepperPickerItem,
+  periodStepperStateItem,
   phoneEntryItem,
   phoneNumberItem,
   pickerPartsItem,

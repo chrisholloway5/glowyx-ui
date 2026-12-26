@@ -602,7 +602,15 @@ describe("the parts", () => {
     const ref = createRef<HTMLElement>();
     const row = createRef<HTMLElement>();
     render(
-      <Stepper ref={ref} variant="joined" size="lg" className="gap-6" id="report" units={["month"]}>
+      <PeriodStepper
+        ref={ref}
+        {...settings}
+        variant="joined"
+        size="lg"
+        className="gap-6"
+        id="report"
+        units={["month"]}
+      >
         <PeriodStepperToday className="px-0">Now</PeriodStepperToday>
         <PeriodStepperRow ref={row} className="w-full">
           <PeriodStepperPrevious aria-label="Back" variant="secondary" />
@@ -610,7 +618,7 @@ describe("the parts", () => {
           <PeriodStepperNext>Further</PeriodStepperNext>
         </PeriodStepperRow>
         <PeriodStepperUnits aria-label="By" className="ms-auto" />
-      </Stepper>,
+      </PeriodStepper>,
     );
     expect(ref.current).toBe(group());
     expect(ref.current).toHaveAttribute("id", "report");

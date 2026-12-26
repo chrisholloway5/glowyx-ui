@@ -1145,6 +1145,19 @@
       ]
     },
     {
+      "name": "period-stepper",
+      "type": "registry:ui",
+      "title": "Period Stepper",
+      "description": "Go to the previous or next day, week, month or year, with the period between.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/period-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["period-stepper-picker"]
+    },
+    {
       "name": "range-calendar",
       "type": "registry:ui",
       "title": "Range Calendar",
@@ -1320,6 +1333,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "Avatar Group",
+      "description": "The first few avatars of a group, a number for the rest, and a list of everybody.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/avatar-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10277,6 +10302,18 @@
       ]
     },
     {
+      "name": "app-screen",
+      "type": "registry:component",
+      "title": "App Screen",
+      "description": "The frame of an app template: its height, bars, panes and the level of its titles.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/app-screen.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "arc-diagram-layout",
       "type": "registry:lib",
       "title": "Arc Diagram Layout",
@@ -10380,6 +10417,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/availability-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-layout",
+      "type": "registry:lib",
+      "title": "Avatar Group Layout",
+      "description": "Whom an Avatar Group shows, how its avatars are cut out, and what its number knows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/avatar-group-layout.ts",
           "type": "registry:lib"
         }
       ]
@@ -12864,6 +12913,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/pdf-source.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "period-stepper-picker",
+      "type": "registry:component",
+      "title": "Period Stepper Picker",
+      "description": "The period of a Period Stepper as a button that opens a calendar.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/period-stepper-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "period-stepper-state",
+      "type": "registry:lib",
+      "title": "Period Stepper State",
+      "description": "What a Period Stepper works out and tells its parts, and how it writes a period.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/period-stepper-state.tsx",
           "type": "registry:lib"
         }
       ]
