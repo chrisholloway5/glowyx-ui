@@ -27,6 +27,25 @@ Report it privately through GitHub instead:
 
 If the report is confirmed, we fix it in a private branch, publish a patched version and then publish a GitHub Security Advisory.
 
+## Check the package you have
+
+Every version comes with its provenance: a signed record of the workflow and the commit that built it. A file that somebody changed doesn't fit it.
+
+In your project, npm checks the signature of every package you have installed, and its provenance if it has one:
+
+```bash
+npm audit signatures
+```
+
+Each [release](https://github.com/chrisholloway5/glowyx-ui/releases) has the same file as npm, `glowyx-ui-<version>.tgz`, and its provenance, `glowyx-ui-<version>.tgz.intoto.jsonl`. [GitHub's command line](https://cli.github.com) checks one with the other:
+
+```bash
+gh release download v0.2.1 --repo chrisholloway5/glowyx-ui --pattern "glowyx-ui-*"
+gh attestation verify glowyx-ui-0.2.1.tgz --bundle glowyx-ui-0.2.1.tgz.intoto.jsonl --digest-alg sha512 --repo chrisholloway5/glowyx-ui
+```
+
+It should end with "Verification succeeded!" and name `release.yml@refs/tags/v0.2.1`. For a version after 0.2.1, leave out `--digest-alg sha512`: the record on that release is GitHub's own, and the older ones are npm's.
+
 ## Scope
 
 In scope:
@@ -50,4 +69,4 @@ Out of scope:
 - Fuzz tests try the code that reads texts, numbers, dates and files on inputs that nobody thought of: a few with every change, and many more every week.
 - OpenSSF Scorecard checks the project's supply-chain practices every week.
 - Dependency review fails a pull request that adds a dependency with a known vulnerability of moderate severity or worse.
-- A version reaches npm from the Release workflow, with a record of where it was built (provenance), and only after a person approves it with a second factor.
+- A version reaches npm from the Release workflow, with a record of where it was built (provenance), and only after a person approves it with a second factor. The same file and its provenance are on the GitHub Release, where [anybody can check them](#check-the-package-you-have).
