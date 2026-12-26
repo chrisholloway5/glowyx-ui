@@ -110,9 +110,11 @@ test("clips that come in above or go don't move the one in view", {
   await send(page, "shrink");
   await expect.poll(async () => (await clip(page, 2).boundingBox())?.height).toBeLessThan(301);
   await expect.poll(() => fills(page)).toBe("Clip 2");
-  // And when it is taken away the next one stands there.
+  // And when it is taken away the next one stands there, with the focus if that was in it.
+  await clip(page, 2).getByRole("button", { name: "Like" }).focus();
   await send(page, "remove");
   await expect.poll(() => fills(page)).toBe("Clip 3");
+  await expect(clip(page, 3)).toBeFocused();
   await expect(inView(page)).toHaveAccessibleName("Clip 3");
   expect(await told(page)).toEqual(["2", "3"]);
 });
