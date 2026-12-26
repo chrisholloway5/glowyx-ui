@@ -6,18 +6,29 @@
  * base is where the next version gathers: what is there isn't counted. Then run `npm run sync`.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { hasPage, kinds } from "../../apps/docs/src/content/kinds.ts";
 import { SOURCES } from "../items/library.ts";
 import { ENTRIES, loadItems, repo } from "../items/load.ts";
+import { KIT } from "../release/contents.ts";
 import { ICONS as DRAWINGS } from "../sync/docs-lists.ts";
 import { formatted, writeFiles } from "../sync/files.ts";
-import { groupOf, inOrder, MAKING, type Making, type Names, PLAN, type Plan, put, wordsOf } from "./plan.ts";
+import {
+  groupOf,
+  inOrder,
+  MAKING,
+  type Making,
+  type Names,
+  PLAN,
+  type Plan,
+  put,
+  wordsOf,
+} from "./plan.ts";
 
 const git = (args: string[], input?: string) =>
   execFileSync("git", args, { cwd: repo, input, maxBuffer: 1 << 30, encoding: "utf8" });
@@ -65,7 +76,7 @@ const { values } = parseArgs({
   },
 });
 
-const plan: Plan = JSON.parse(git(["show", `HEAD:${PLAN}`]));
+const plan: Plan = JSON.parse(readFileSync(join(repo, PLAN), "utf8"));
 const planned = new Map(
   Object.values(plan.pieces).flatMap((names) =>
     Object.entries(names).flatMap(([group, own]) =>
@@ -75,7 +86,11 @@ const planned = new Map(
 );
 const kindOf = new Map((await loadItems()).map(({ id, kind }) => [id, kind]));
 const atBase = await itemsOf(values.base, new Set());
-const read = (branch: string, path: string) => git(["show", `${branch}:${path}`]);
+/** The text of a file on a branch, and none when it has no such file. */
+const read = (branch: string, path: string) =>
+  namesIn(branch, posix.dirname(path)).includes(posix.basename(path))
+    ? git(["show", `${branch}:${path}`])
+    : "";
 
 /** What these branches have and the base hasn't. */
 async function newOn(branches: readonly string[], known: Set<string>): Promise<Names> {
@@ -113,27 +128,16 @@ const sum = (counts: Record<string, number>) => Object.values(counts).reduce((a,
 for (const branch of branches) {
   if (namesIn(branch, DRAWINGS).length > sum(icons)) icons = iconsOf(branch);
 }
-const fontsIn = (names: Names, wanted: (group: string) => boolean) =>
-  Object.entries(names)
-    .filter(([group]) => group.startsWith("fonts-") && wanted(group))
-    .reduce((count, [, own]) => count + Object.keys(own).length, 0);
-const fonts = atBase.filter(({ kind }) => kind === "font");
-const pairs = (item: Item) => item.kind === "font" && Boolean(item.pairing);
-const isPairing = (group: string) => group === "fonts-pairing";
-const pairings = fontsIn(built, isPairing) + fontsIn(begun, isPairing);
-const faces = fontsIn(built, (group) => !isPairing(group)) + fontsIn(begun, (group) => !isPairing(group));
-
 const making: Making = {
   counted: new Date().toISOString().slice(0, 10),
-  counts: {
-    icons: sum(icons),
-    fonts: fonts.filter((item) => !pairs(item)).length + faces,
-    pairings: fonts.filter(pairs).length + pairings,
-  },
   built,
   begun,
   icons,
+  kits: Number(
+    branches.some((branch) => namesIn(branch, posix.dirname(KIT)).includes(posix.basename(KIT))),
+  ),
 };
 writeFiles(formatted([[MAKING, JSON.stringify(making)]]));
-const count = (names: Names) => Object.values(names).reduce((all, own) => all + Object.keys(own).length, 0);
+const count = (names: Names) =>
+  Object.values(names).reduce((all, own) => all + Object.keys(own).length, 0);
 console.log(`wrote ${MAKING}: ${count(built)} built, ${count(begun)} begun, ${sum(icons)} icons`);

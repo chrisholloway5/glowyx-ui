@@ -48,14 +48,14 @@ export interface Plan {
 export interface Making {
   /** The day on which they were counted. */
   counted: string;
-  /** How many there are with those on the branches. */
-  counts: Readonly<Partial<Record<"icons" | "fonts" | "pairings", number>>>;
   /** Finished by whoever made them, and not looked at by anybody else. */
   built: Names;
   /** Begun. */
   begun: Names;
   /** Drawings by category, with those that were there before. */
   icons: Readonly<Record<string, number>>;
+  /** Figma kits: one, or none. */
+  kits: number;
 }
 
 /** The icons that are still to be drawn, and the things whose badges are planned, by category. */
@@ -75,7 +75,7 @@ type Files = Pick<Library, "root" | "read">;
 export const readPlan = (library: Files): Plan => ({ ...nothing, ...json(library, PLAN, nothing) });
 export const readIcons = (library: Files): IconPlan => json(library, ICON_PLAN, {});
 export const readMaking = (library: Files): Making =>
-  json(library, MAKING, { counted: "", counts: {}, built: {}, begun: {}, icons: {} });
+  json(library, MAKING, { counted: "", built: {}, begun: {}, icons: {}, kits: 0 });
 
 const fontGroups = {
   sans: "Without serifs",
@@ -133,7 +133,9 @@ export const shelves: Readonly<Record<string, readonly string[]>> = {
   Fonts: Object.keys(fontGroups).map((id) => `fonts-${id}`),
 };
 
-const others = ["Whole templates", "For developers", "Themes and styles", "Fonts"].flatMap((name) => shelves[name]);
+const others = ["Whole templates", "For developers", "Themes and styles", "Fonts"].flatMap(
+  (name) => shelves[name],
+);
 /** Whether the pieces of a group count as React components. */
 export const isReact = (group: string): boolean => !others.includes(group);
 
@@ -153,14 +155,19 @@ export function groupOf(item: Item): string {
     const { family = "" } = item;
     return `sections-${isFamily(family) ? kindOf(family) : "emails"}`;
   }
-  return item.category === "themes" ? "theme-tools" : item.category;
+  return (item.category as string) === "themes" ? "theme-tools" : item.category;
 }
 
 export const wordsOf = ({ title, description }: Pick<Item, "title" | "description">) =>
   `${title} | ${description}`;
 
 /** Adds a piece to its group. */
-export function put(names: Record<string, Record<string, string>>, group: string, id: string, words: string) {
+export function put(
+  names: Record<string, Record<string, string>>,
+  group: string,
+  id: string,
+  words: string,
+) {
   names[group] = { ...names[group], [id]: words };
 }
 
@@ -180,7 +187,11 @@ export const inOrder = (names: Names): Names =>
   );
 
 /** Whether an addition is in the source of the piece that it belongs to. */
-function isAdded({ root, byId, read }: Pick<Library, "root" | "byId" | "read">, piece: string, sign: string) {
+function isAdded(
+  { root, byId, read }: Pick<Library, "root" | "byId" | "read">,
+  piece: string,
+  sign: string,
+) {
   const kind = byId.get(piece)?.kind;
   const source = kind && kinds[kind].source;
   if (!source) return false;
@@ -223,8 +234,7 @@ export interface Piece {
 }
 
 /** By number: 0.10.0 comes after 0.9.0. */
-export const byVersion = (a: string, b: string) =>
-  a.localeCompare(b, "en", { numeric: true });
+export const byVersion = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
 
 /** What there is of a list, with its place in it. */
 const listOf = (names: Names) =>
@@ -256,7 +266,10 @@ export function piecesOf(
     ),
   ];
   const planned = lists.flatMap(([version, names]) =>
-    listOf(names).map((piece) => ({ ...piece, version: byVersion(version, next) < 0 ? next : version })),
+    listOf(names).map((piece) => ({
+      ...piece,
+      version: byVersion(version, next) < 0 ? next : version,
+    })),
   );
   const versions = new Map(planned.map(({ id, version }) => [id, version]));
   const found = new Map<string, Piece>();

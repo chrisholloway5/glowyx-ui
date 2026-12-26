@@ -108,7 +108,7 @@ export const drawingFiles = ({ files }: Pick<Library, "files">) =>
   files(ICONS).filter((path) => path.endsWith(".json") && posix.dirname(path) === ICONS);
 
 /** How many drawings each category of icons has, for those that have some. */
-function iconsByCategory({ files, read }: Pick<Library, "files" | "read">) {
+export function iconsByCategory({ files, read }: Pick<Library, "files" | "read">) {
   const found = drawingFiles({ files }).map(
     (path) => (JSON.parse(read(path)) as { category: string }).category,
   );
