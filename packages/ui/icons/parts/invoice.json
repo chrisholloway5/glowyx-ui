@@ -1,8 +1,0 @@
-{
-  "title": "Invoice",
-  "shapes": [
-    { "part": "file" },
-    { "role": "cut", "line": [8.25, 11.25, 15.75, 11.25] },
-    { "role": "hole", "rect": [8.25, 14.25, 7.5, 4.5, 1.5] }
-  ]
-}
