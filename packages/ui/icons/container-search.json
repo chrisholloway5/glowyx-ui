@@ -1,0 +1,14 @@
+{
+  "id": "container-search",
+  "title": "Container search",
+  "category": "logistics",
+  "tags": [
+    "find shipping container",
+    "look for shipping container",
+    "browse shipping container",
+    "shipping container lookup",
+    "find freight",
+    "look for freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-search" }]
+}

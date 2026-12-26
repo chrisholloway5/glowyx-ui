@@ -1,0 +1,14 @@
+{
+  "id": "container-plus",
+  "title": "Container with plus",
+  "category": "logistics",
+  "tags": [
+    "add shipping container",
+    "new shipping container",
+    "create shipping container",
+    "extra shipping container",
+    "add freight",
+    "new freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-plus" }]
+}

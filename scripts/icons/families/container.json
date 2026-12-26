@@ -1,0 +1,23 @@
+{
+  "id": "container",
+  "title": "Container",
+  "category": "logistics",
+  "names": ["shipping container", "freight"],
+  "shapes": [{ "part": "container" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "down",
+    "search",
+    "up",
+    "clock",
+    "sync",
+    "lock",
+    "pin",
+    "cog",
+    "zap",
+    "off"
+  ]
+}

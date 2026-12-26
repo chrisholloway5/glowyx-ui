@@ -1,0 +1,14 @@
+{
+  "id": "container-pin",
+  "title": "Container with map pin",
+  "category": "logistics",
+  "tags": [
+    "shipping container location",
+    "shipping container place",
+    "nearby shipping container",
+    "track shipping container",
+    "freight location",
+    "freight place"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-pin" }]
+}

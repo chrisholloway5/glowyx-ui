@@ -1,0 +1,14 @@
+{
+  "id": "container-alert",
+  "title": "Container with alert",
+  "category": "logistics",
+  "tags": [
+    "shipping container warning",
+    "shipping container problem",
+    "shipping container error",
+    "check shipping container",
+    "freight warning",
+    "freight problem"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-alert" }]
+}

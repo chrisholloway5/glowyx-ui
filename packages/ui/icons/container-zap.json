@@ -1,0 +1,14 @@
+{
+  "id": "container-zap",
+  "title": "Container with bolt",
+  "category": "logistics",
+  "tags": [
+    "fast shipping container",
+    "instant shipping container",
+    "shipping container power",
+    "shipping container automation",
+    "fast freight",
+    "instant freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-bolt" }]
+}

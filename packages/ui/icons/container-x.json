@@ -1,0 +1,14 @@
+{
+  "id": "container-x",
+  "title": "Container with cross",
+  "category": "logistics",
+  "tags": [
+    "delete shipping container",
+    "cancel shipping container",
+    "shipping container failed",
+    "close shipping container",
+    "delete freight",
+    "cancel freight"
+  ],
+  "shapes": [{ "part": "container" }, { "part": "badge-cross" }]
+}
