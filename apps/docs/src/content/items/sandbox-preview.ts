@@ -20,8 +20,9 @@ const rows: PropDocs<SandboxPreviewOwnProps> = {
   },
   allow: {
     type: '("scripts" | "forms" | "popups" | "downloads")[]',
-    default: '["scripts"]',
-    description: "What the page may do. An empty list shows it without its scripts.",
+    default: '["scripts", "forms"]',
+    description:
+      "What the page may do. An empty list shows it without its scripts. Forms send to the origins in network alone.",
   },
   network: {
     type: "false | string[]",
@@ -73,7 +74,8 @@ const line: PropDocs<SandboxPageLine> = {
   level: {
     type: '"log" | "info" | "warn" | "error" | "blocked"',
     required: true,
-    description: "What kind of line it is. blocked is an address that the page may not reach.",
+    description:
+      "What kind of line it is. blocked is an address that the page may not reach, or a step in the history.",
   },
   text: { type: "string", required: true, description: "What it says, 2,000 signs at most." },
   line: { type: "number", description: "The line in your HTML where an error was, from 1." },
@@ -171,12 +173,22 @@ export default {
     {
       id: "closed",
       title: "What the page can't do",
-      text: "It has an origin of its own that is nobody's: your page, your cookies and your storage are out of its reach, and there is no prop that opens them. A content policy lets it load and send nothing, but to the origins in `network`, and it can't lead its frame elsewhere. What it asks of `localStorage` goes to a stand-in in memory, which is empty after a reload.",
+      text: "It has an origin of its own that is nobody's: your page, your cookies and your storage are out of its reach, and there is no prop that opens them. A content policy lets it load and send nothing, but to the origins in `network`, and it can't lead its frame elsewhere. It doesn't learn the address of your page, so the addresses in it have to be whole: `/logo.png` leads nowhere. What it asks of `localStorage` goes to a stand-in in memory, which is empty after a reload.",
+    },
+    {
+      id: "open-origins",
+      title: "What an origin in network gets",
+      text: "Everything that the page knows, and more. Firefox and Safari send the reader's cookies along to an origin on your own domain, so a page could do things there in the reader's name: never list your own site. Safari can also tell a listed origin the whole address of your page, and Firefox its origin.",
+    },
+    {
+      id: "focus-and-history",
+      title: "Focus and history",
+      text: "Many pages set the focus as soon as they load. In here that waits until somebody is in the page, or it would take the focus from whoever is writing in yours. `history.back()` does nothing but a line in the console, as it would lead your whole tab back in Firefox and Safari.",
     },
     {
       id: "no-vault",
       title: "It isn't a vault",
-      text: "Don't put a secret into the page. What it knows it can still show to people and ask them to pass on, and with `popups` it can carry it away in an address. Browsers have ways out that a content policy doesn't close, such as WebRTC. Treat what `onMessage` brings as you would a form that a stranger has sent.",
+      text: "Don't put a secret into the page. What it knows it can still show to people and ask them to pass on, and with `popups` it can carry it away in an address. Browsers have ways out that a content policy doesn't close, such as WebRTC. A page that means harm can also find a way to lead your tab back in Firefox and Safari, and in Firefox to take the focus and to scroll your page. Treat what `onMessage` brings as you would a form that a stranger has sent.",
     },
     {
       id: "endless-loop",

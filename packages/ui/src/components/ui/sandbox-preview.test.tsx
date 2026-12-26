@@ -43,7 +43,7 @@ describe("SandboxPreview", () => {
   it("gives an address the same closed frame, and refuses one that isn't safe", () => {
     const { rerender } = render(<SandboxPreview title="A" src="https://app.example/a" />);
     expect(frameOf().getAttribute("src")).toBe("https://app.example/a");
-    expect(frameOf().getAttribute("sandbox")).toBe("allow-scripts");
+    expect(frameOf().getAttribute("sandbox")).toBe("allow-scripts allow-forms");
     expect(screen.queryByRole("button", { name: "Console" })).toBeNull();
     rerender(<SandboxPreview title="A" src="javascript:alert(1)" />);
     expect(frameOf()).toBeNull();
@@ -165,6 +165,13 @@ describe("SandboxPreview", () => {
     expect(frameOf()).toBe(first);
     rerender(page(2));
     expect(frameOf()).not.toBe(first);
+  });
+
+  it("goes on while it gets another title", () => {
+    const { rerender } = render(<SandboxPreview title="Untitled" html="a" />);
+    const first = frameOf();
+    rerender(<SandboxPreview title="A counter" html="a" />);
+    expect(screen.getByTitle("A counter")).toBe(first);
   });
 
   it("has three widths, of your own choice too", async () => {

@@ -15,5 +15,5 @@ export default {
     "sandboxPolicy",
     "sandboxTokens",
   ],
-  size: { limit: 2_800, why: "It holds the scripts that run in the frame, as text." },
+  size: { limit: 3_100, why: "It holds the scripts that run in the frame, as text." },
 } as const satisfies Item;

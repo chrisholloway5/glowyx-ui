@@ -16,6 +16,8 @@ test("a page sees nothing of yours, and has a storage of its own", {
     document.title = "Mine";
     // biome-ignore lint/suspicious/noDocumentCookie: Firefox and Safari had no other way for long
     document.cookie = "secret=1";
+    // An address may be a secret too, as one in a mail that lets people in.
+    history.replaceState(null, "", "?token=secret");
   });
   await page.getByRole("button", { name: "Reload" }).click();
   await ready(page);
@@ -25,10 +27,11 @@ test("a page sees nothing of yours, and has a storage of its own", {
     "top: SecurityError",
     /^cookie: (none|SecurityError)$/,
     "origin: null",
+    "address: https://page.invalid/",
     "storage: 1null1",
   ]);
   for (const frame of await page.locator("iframe").all()) {
-    expect(await frame.getAttribute("sandbox")).toBe("allow-scripts");
+    expect(await frame.getAttribute("sandbox")).toBe("allow-scripts allow-forms");
   }
 });
 
@@ -51,6 +54,9 @@ test("it reaches the origins it was given and no other", {
   await expect(inside(page).locator("#answer")).toHaveText("hello");
   await inside(page).getByRole("button", { name: "Closed" }).click();
   await expect(inside(page).locator("#answer")).toHaveText("refused");
+  // Its script hears of a form, which goes nowhere by itself.
+  await inside(page).getByRole("button", { name: "Add" }).click();
+  await expect(inside(page).locator("#answer")).toHaveText("added");
   await inside(page).getByRole("link", { name: "Link" }).click();
   await page.getByRole("button", { name: "Console" }).click();
   await expect(root(page).getByRole("listitem")).toHaveText([
@@ -82,6 +88,51 @@ test("it can't lead its frame elsewhere", { tag: "@engines" }, async ({ page, br
   expect(asked).toEqual([]);
   await page.getByRole("button", { name: "Reload" }).click();
   await expect(inside(page).locator("#answer")).toHaveText("Nothing yet");
+});
+
+test("it doesn't take the focus, scroll your page or lead it back by itself", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
+  // The browser writes of its own that it has refused the focus.
+  page.removeAllListeners("console");
+  await open(page, "Pushy");
+  await expect(page.locator("#done")).toHaveText("true");
+  await page.evaluate(() => history.pushState(null, "", "#second"));
+  const field = page.getByRole("textbox", { name: "Your question" });
+  await field.focus();
+  await page.evaluate(() => {
+    scrollTo(0, 0);
+    // A press by a script leaves the focus where it is.
+    document.querySelector<HTMLElement>("[data-slot=sandbox-preview-bar] button")?.click();
+  });
+  await expect(root(page)).toHaveAttribute("data-state", "loading");
+  await expect(inside(page).locator("#end")).toBeAttached();
+  await ready(page);
+  await page.getByRole("button", { name: "Console" }).evaluate((e: HTMLElement) => e.click());
+  await expect(root(page).getByRole("listitem")).toHaveText([
+    "Blocked: history.back()",
+    "Blocked: history.go()",
+  ]);
+  await expect(field).toBeFocused();
+  expect(new URL(page.url()).hash).toBe("#second");
+  // Firefox lets a frame scroll what is around it.
+  if (browserName !== "firefox") expect(await page.evaluate(() => scrollY)).toBe(0);
+  // Once somebody has pressed something in it, it sets the focus as any page does.
+  await inside(page).getByRole("button", { name: "To the field" }).click();
+  await expect(inside(page).locator("#field")).toBeFocused();
+});
+
+test("a page that writes itself anew hasn't gone elsewhere", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
+  await open(page, "Written");
+  await expect(inside(page).locator("p")).toHaveText("Written");
+  await page.getByRole("button", { name: /^Console/ }).click();
+  const lines = root(page).getByRole("listitem");
+  await expect(lines).toHaveText(["anew", browserName === "webkit" ? /Script error/ : /later/]);
+  // Another load of the frame is judged 100 ms after it.
+  await page.waitForTimeout(300);
+  await expect(lines).toHaveCount(2);
 });
 
 test("its console, its errors and its messages arrive", {

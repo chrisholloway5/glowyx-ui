@@ -16,7 +16,10 @@
 export type SandboxRight = "scripts" | "forms" | "popups" | "downloads";
 
 export interface SandboxPageOptions {
-  /** Default `["scripts"]`. Whatever isn't one of the four is left out. */
+  /**
+   * Default `["scripts", "forms"]`. Whatever isn't one of the four is left out. Without `"forms"` no form
+   * tells its scripts of a press on its button either; where it may send to is up to `network`.
+   */
   allow?: readonly SandboxRight[] | undefined;
   /** The origins it may load from and send to, such as `"https://api.example.com"`. Default: none. */
   network?: false | readonly string[] | undefined;
@@ -50,20 +53,25 @@ const rights: Record<SandboxRight, string> = {
   downloads: "allow-downloads",
 };
 
+const usual: readonly SandboxRight[] = ["scripts", "forms"];
+
 /** The `sandbox` attribute for some rights. An empty one allows nothing. */
-export function sandboxTokens(allow: readonly SandboxRight[] = ["scripts"]): string {
+export function sandboxTokens(allow: readonly SandboxRight[] = usual): string {
   return [...new Set(allow)]
     .filter((right) => Object.hasOwn(rights, right))
     .map((right) => rights[right])
     .join(" ");
 }
 
-/** The origins among some addresses. Nothing else gets into the policy, or an address could end it. */
+/**
+ * The origins among some addresses. Nothing else gets into the policy, or an address could end it: a host
+ * may have a `;` or a `,` in it.
+ */
 function originsOf(network: SandboxPageOptions["network"]): string[] {
   return (network || []).flatMap((address) => {
     try {
       const { origin, protocol } = new URL(address);
-      return /^(https?|wss?):$/.test(protocol) ? [origin] : [];
+      return /^(https?|wss?):$/.test(protocol) && !/[;,]/.test(origin) ? [origin] : [];
     } catch {
       return [];
     }
@@ -71,7 +79,7 @@ function originsOf(network: SandboxPageOptions["network"]): string[] {
 }
 
 /** The content policy for a page. */
-export function sandboxPolicy({ allow = ["scripts"], network }: SandboxPageOptions = {}): string {
+export function sandboxPolicy({ allow = usual, network }: SandboxPageOptions = {}): string {
   const from = ["blob:", "data:", ...originsOf(network)].join(" ");
   return [
     "default-src 'none'",
@@ -86,17 +94,25 @@ export function sandboxPolicy({ allow = ["scripts"], network }: SandboxPageOptio
 
 /** Marks our own messages. A page can write it too, and then only writes into its own console. */
 const MARK = "glowyx-sandbox";
+/** What addresses without a host are taken to be on: a place that never exists. */
+const BASE = "https://page.invalid/";
 /** So many lines at most wait to be sent, and so many signs of each. */
 const [MOST, LONGEST] = [200, 2000];
 
 /**
  * Runs in the page before anything of its own. It sends on what the page writes to the console and what
- * goes wrong, which would else look like an error of yours in the browser's own console, gives it a storage in memory, as the real one throws in a sandbox, and follows links to a
- * place on the page, which would else lead to yours.
+ * goes wrong, which would else look like an error of yours in the browser's own console. It gives it a
+ * storage in memory, as the real one throws in a sandbox, and follows links to a place on the page, which
+ * would else lead to yours.
+ *
+ * Two things reach out of a frame in some browsers, sandbox or not, and pages do them without harm in mind.
+ * `history.back()` leads the whole tab back, and `focus()` takes the focus from whoever is writing in your
+ * page. So the first does nothing, and the second waits until somebody is in the page.
  */
 const probe = `(()=>{
 const w=window,d=document,up=w.parent,post=up.postMessage.bind(up),later=w.setTimeout.bind(w);
 if(d.currentScript)d.currentScript.remove();
+const root=d.documentElement.dataset,popups="popups" in root;delete root.popups;
 let lines=[],waits=false;
 const send=()=>{waits=false;post({"${MARK}":"lines",lines},"*");lines=[]};
 const show=(v)=>{try{
@@ -109,20 +125,25 @@ const add=(level,text,line,column)=>{
 lines.push({level,text:text.length>${LONGEST}?text.slice(0,${LONGEST})+"\\u2026":text,line,column});
 if(lines.length>${MOST})lines.shift();
 if(!waits){waits=true;later(send,50)}};
+const isHere=()=>d.hasFocus()||navigator.userActivation?.isActive;
+const within=(name,run,...kinds)=>{for(const kind of kinds){
+const own=kind[name];
+if(own)kind[name]=function(...all){return isHere()?own.apply(this,all):run(this,()=>own.apply(this,all))}}};
+const html=HTMLElement.prototype,dialog=HTMLDialogElement.prototype;
+within("focus",()=>{},w,html,SVGElement.prototype);
+within("select",()=>{},HTMLInputElement.prototype,HTMLTextAreaElement.prototype);
+const unseen=(at,run)=>{const was=at.inert;at.inert=true;try{return run()}finally{at.inert=was}};
+for(const name of ["show","showModal"])within(name,unseen,dialog);
+for(const name of ["showPopover","togglePopover"])within(name,unseen,html);
+for(const name of ["back","forward","go"])History.prototype[name]=()=>add("blocked","history."+name+"()");
 for(const level of ["log","info","warn","error","debug"]){
 const own=console[level];
 console[level]=(...all)=>{add(level==="debug"?"log":level,all.map(show).join(" "));own.apply(console,all)}}
+const begin=()=>{
 w.addEventListener("error",(e)=>{if(!e.message)return;
 e.preventDefault();add("error",e.message,e.lineno||undefined,e.colno||undefined)});
 w.addEventListener("unhandledrejection",(e)=>{e.preventDefault();add("error",show(e.reason))});
 d.addEventListener("securitypolicyviolation",(e)=>add("blocked",e.blockedURI));
-const memory=()=>{const all=new Map();return{
-getItem:(k)=>all.has(String(k))?all.get(String(k)):null,setItem:(k,v)=>void all.set(String(k),String(v)),
-removeItem:(k)=>void all.delete(String(k)),clear:()=>all.clear(),key:(i)=>[...all.keys()][i]??null,
-get length(){return all.size}}};
-for(const name of ["localStorage","sessionStorage"])try{w[name].length}catch{
-try{Object.defineProperty(w,name,{value:memory(),configurable:true})}catch{}}
-try{d.cookie}catch{Object.defineProperty(d,"cookie",{get:()=>"",set(){},configurable:true})}
 w.addEventListener("click",(e)=>{
 const a=e.target instanceof Element&&e.target.closest("a[href]");
 if(!a||e.defaultPrevented)return;
@@ -134,9 +155,20 @@ let id=to.slice(1);try{id=decodeURIComponent(id)}catch{}
 const place=d.getElementById(id);
 if(place)place.scrollIntoView();else if(!id||id==="top")w.scrollTo(0,0);
 return}
-if(a.target==="_blank"&&d.documentElement.dataset.popups!==undefined)return;
+if(a.target==="_blank"&&popups)return;
 e.preventDefault();add("blocked",to)});
-post({"${MARK}":"begin"},"*")
+post({"${MARK}":"begin"},"*")};
+begin();
+const memory=()=>{const all=new Map();return{
+getItem:(k)=>all.has(String(k))?all.get(String(k)):null,setItem:(k,v)=>void all.set(String(k),String(v)),
+removeItem:(k)=>void all.delete(String(k)),clear:()=>all.clear(),key:(i)=>[...all.keys()][i]??null,
+get length(){return all.size}}};
+for(const name of ["localStorage","sessionStorage"])try{w[name].length}catch{
+try{Object.defineProperty(w,name,{value:memory(),configurable:true})}catch{}}
+try{d.cookie}catch{Object.defineProperty(d,"cookie",{get:()=>"",set(){},configurable:true})}
+const open=d.open,anew=()=>{if(d.readyState!=="loading"){open.call(d);begin()}};
+d.open=(...all)=>all.length>2?open.apply(d,all):(anew(),d);
+for(const name of ["write","writeln"]){const own=d[name];d[name]=(...all)=>{anew();own.apply(d,all)}}
 })()`.replaceAll("\n", ""); // In one line, so that the page's own keep their numbers.
 
 /**
@@ -185,7 +217,7 @@ function withScript(html: string, script: string): string {
 
 /** The document for the `srcdoc` of a frame, whose `sandbox` has to be `"allow-scripts"` and more. */
 export function sandboxPage(html: string, options: SandboxPageOptions = {}): string {
-  const { allow = ["scripts"], title = "" } = options;
+  const { allow = usual, title = "" } = options;
   const page = allow.includes("scripts")
     ? withScript(
         html,
@@ -193,9 +225,11 @@ export function sandboxPage(html: string, options: SandboxPageOptions = {}): str
       )
     : html;
   return [
-    "<!doctype html><meta charset=utf-8>",
+    // The page in it takes its base from here, which would else be the whole address of yours.
+    `<!doctype html><meta charset=utf-8><base href="${BASE}">`,
     `<meta http-equiv="Content-Security-Policy" content="${inAttribute(sandboxPolicy(options))}">`,
-    "<style>html,body,iframe{box-sizing:border-box;width:100%;height:100%;margin:0;border:0;display:block;overflow:hidden}</style>",
+    // Chromium scrolls your page too when one in a frame calls scrollIntoView, but not past what is fixed.
+    "<style>iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>",
     `<script>${relay}</script>`,
     `<iframe title="${inAttribute(title)}" sandbox="${sandboxTokens(allow)}" referrerpolicy="no-referrer" srcdoc="${inAttribute(page)}"></iframe>`,
   ].join("");
@@ -224,6 +258,7 @@ export function sandboxNews(data: unknown): SandboxNews | undefined {
   const { [MARK]: kind, lines, data: own } = data as Record<string, unknown>;
   if (kind === "ready" || kind === "left") return { kind };
   if (kind === "message") return { kind, data: own };
-  if (kind === "lines" && Array.isArray(lines)) return { kind, lines: lines.flatMap(lineOf) };
+  if (kind === "lines" && Array.isArray(lines))
+    return { kind, lines: lines.slice(-MOST).flatMap(lineOf) };
   return undefined;
 }

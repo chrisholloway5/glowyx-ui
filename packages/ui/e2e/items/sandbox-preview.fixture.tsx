@@ -16,6 +16,7 @@ say("parent", () => parent.document.title);
 say("top", () => top.document.title);
 say("cookie", () => document.cookie || "none");
 say("origin", () => origin);
+say("address", () => document.baseURI + document.referrer);
 localStorage.setItem("a", "1");
 say("storage", () => localStorage.getItem("a") + localStorage.getItem("secret") + localStorage.length);
 </script>`;
@@ -30,6 +31,7 @@ const asking = `<!doctype html><body>
 <button onclick="ask('https://open.example/data')">Open</button>
 <button onclick="ask('https://closed.example/data')">Closed</button>
 <button onclick="location.href='https://closed.example/?a=secret'">Away</button>
+<form onsubmit="event.preventDefault(); answer.textContent = 'added'"><button>Add</button></form>
 <a href="https://closed.example/link">Link</a>
 <a href="#below">Below</a>
 <p id="answer">Nothing yet</p>
@@ -43,6 +45,50 @@ async function ask(address) {
 export const Asking = () => (
   <main style={box}>
     <SandboxPreview title="Asking" html={asking} network={["https://open.example"]} />
+  </main>
+);
+
+/** What reaches out of a frame in some browsers, all of it without a press. */
+const pushy = `<!doctype html><body>
+<input id="field"><dialog id="welcome"><button>Close</button></dialog>
+<div id="tip" popover><button autofocus>Got it</button></div>
+<button onclick="field.focus()">To the field</button>
+<div style="height:1500px"></div><p id="end">The end</p>
+<script>
+addEventListener("load", () => setTimeout(() => {
+  for (const run of [
+    () => field.focus(), () => field.select(), () => focus(), () => welcome.showModal(),
+    () => welcome.close(), () => tip.showPopover(), () => tip.hidePopover(),
+    () => end.scrollIntoView(), () => scrollTo(0, 0), () => history.back(), () => history.go(-1),
+  ]) run();
+  setTimeout(() => parent.postMessage("done", "*"), 300);
+}));
+</script>`;
+
+export const Pushy = () => {
+  const [isDone, setIsDone] = useState(false);
+  return (
+    <main style={{ ...box, height: 3000 }}>
+      <input aria-label="Your question" />
+      <div style={{ height: 600 }} />
+      <SandboxPreview title="Pushy" html={pushy} onMessage={() => setIsDone(true)} />
+      <p id="done">{String(isDone)}</p>
+    </main>
+  );
+};
+
+const written = `<!doctype html><body><script>
+addEventListener("load", () => setTimeout(() => {
+  document.write("<p>Written</p><script>console.log('anew')</" + "script>");
+  document.close();
+  setTimeout(() => { throw new Error("later") }, 10);
+}, 50));
+</script>`;
+
+/** A page that writes itself anew once it is there. */
+export const Written = () => (
+  <main style={box}>
+    <SandboxPreview title="Written" html={written} />
   </main>
 );
 

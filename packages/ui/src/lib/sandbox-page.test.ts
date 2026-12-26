@@ -19,8 +19,8 @@ const directive = (policy: string, name: string) =>
   policy.split("; ").find((each) => each.startsWith(`${name} `));
 
 describe("sandboxTokens", () => {
-  it("allows scripts alone, unless it is told otherwise", () => {
-    expect(sandboxTokens()).toBe("allow-scripts");
+  it("allows scripts and forms, unless it is told otherwise", () => {
+    expect(sandboxTokens()).toBe("allow-scripts allow-forms");
     expect(sandboxTokens([])).toBe("");
     expect(sandboxTokens(["scripts", "forms", "forms"])).toBe("allow-scripts allow-forms");
   });
@@ -50,18 +50,23 @@ describe("sandboxPolicy", () => {
         "'self'; script-src *",
         "javascript:alert(1)",
         "file:///etc",
+        // Addresses all the same, with a host that would end the directive or the policy.
+        "https://a.example;frame-src",
+        "https://a.example,b.example",
       ],
     });
     expect(directive(policy, "connect-src")).toBe(
       "connect-src blob: data: https://api.example.com wss://live.example.com",
     );
     expect(policy).not.toContain("*");
-    expect(directive(policy, "form-action")).toBe("form-action 'none'");
   });
 
-  it("lets a form go to the same origins, if forms are allowed", () => {
+  it("lets a form go to the same origins, unless forms aren't allowed", () => {
     const network = ["https://api.example.com"];
-    expect(directive(sandboxPolicy({ allow: ["forms"], network }), "form-action")).toBe(
+    expect(directive(sandboxPolicy({ allow: ["scripts"], network }), "form-action")).toBe(
+      "form-action 'none'",
+    );
+    expect(directive(sandboxPolicy({ network }), "form-action")).toBe(
       "form-action https://api.example.com",
     );
     expect(directive(sandboxPolicy({ allow: ["forms"] }), "form-action")).toBe(
@@ -75,7 +80,7 @@ describe("sandboxPage", () => {
     const html = '<!doctype html>\n<html lang="pt"><body title="a &quot; b">Olá & "bom dia"</body>';
     const { outer, frame, page } = read(sandboxPage(html));
     expect(outer.querySelector("meta[http-equiv]")?.getAttribute("content")).toBe(sandboxPolicy());
-    expect(frame.getAttribute("sandbox")).toBe("allow-scripts");
+    expect(frame.getAttribute("sandbox")).toBe("allow-scripts allow-forms");
     expect(page.documentElement.lang).toBe("pt");
     expect(page.body.title).toBe('a " b');
     expect(page.body.textContent).toContain('Olá & "bom dia"');
@@ -152,6 +157,13 @@ describe("sandboxNews", () => {
       { level: "log", text: "b" },
     ]);
     expect(news?.kind === "lines" && news.lines[2]?.text).toHaveLength(2001);
+  });
+
+  it("reads no more of a flood than it keeps", () => {
+    const lines = Array.from({ length: 5000 }, (_, i) => ({ level: "error", text: `${i}` }));
+    const news = sandboxNews({ "glowyx-sandbox": "lines", lines });
+    expect(news?.kind === "lines" && news.lines).toHaveLength(200);
+    expect(news?.kind === "lines" && news.lines.at(-1)?.text).toBe("4999");
   });
 
   it("knows nothing of the rest", () => {

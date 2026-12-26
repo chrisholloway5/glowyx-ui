@@ -186,7 +186,7 @@ export const SandboxPreview = forwardRef<HTMLElement, SandboxPreviewProps>(funct
     title,
     html,
     src,
-    allow = ["scripts"],
+    allow = ["scripts", "forms"],
     network = false,
     device: deviceProp,
     defaultDevice = "full",
@@ -213,6 +213,7 @@ export const SandboxPreview = forwardRef<HTMLElement, SandboxPreviewProps>(funct
   // Lists are often written into the props, and are new ones each time.
   const rights = JSON.stringify([allow, network]);
   const settled = useDebouncedValue(html, REST);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another title alone doesn't load the page anew
   const frame = useMemo(() => {
     const [allow, network] = JSON.parse(rights) as [
       NonNullable<SandboxPageOptions["allow"]>,
@@ -227,7 +228,7 @@ export const SandboxPreview = forwardRef<HTMLElement, SandboxPreviewProps>(funct
     }
     const address = safeUrl(src, { schemes: ["http", "https", "blob"] });
     return address ? { src: address.href, sandbox: sandboxTokens(allow) } : undefined;
-  }, [settled, src, rights, title]);
+  }, [settled, src, rights]);
 
   // Each run has a frame of its own: after a press, for another `reloadKey` and for another text.
   const [asked, setAsked] = useState<{ frame: unknown; reloadKey: unknown; isOn: boolean }>();
