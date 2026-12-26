@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-search",
+  "title": "Pie chart search",
+  "category": "charts",
+  "tags": [
+    "find pie chart",
+    "look for pie chart",
+    "browse pie chart",
+    "pie chart lookup",
+    "find share of total",
+    "look for share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-search" }]
+}

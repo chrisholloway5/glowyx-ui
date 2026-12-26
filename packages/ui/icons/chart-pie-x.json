@@ -1,0 +1,14 @@
+{
+  "id": "chart-pie-x",
+  "title": "Pie chart with cross",
+  "category": "charts",
+  "tags": [
+    "delete pie chart",
+    "cancel pie chart",
+    "pie chart failed",
+    "close pie chart",
+    "delete share of total",
+    "cancel share of total"
+  ],
+  "shapes": [{ "part": "chart-pie" }, { "part": "badge-cross" }]
+}
