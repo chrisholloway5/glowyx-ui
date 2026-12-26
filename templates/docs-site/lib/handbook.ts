@@ -8,8 +8,6 @@ import { type Block, type Inline, MarkdownError, readMarkdown, wordsOf } from "@
  * numbers give the order, and the rest of a name the address.
  */
 
-const ROOT = "content/handbook";
-
 /** A page of the handbook. */
 export interface Sheet {
   version: VersionId;
@@ -40,14 +38,18 @@ export interface Chapter {
 
 const NAME = /^(\d+)-([a-z\d-]+)$/;
 
-/** What is in a folder, by its numbers: `[place, name without the number, name]`. */
+/** What is in a folder of the handbook, in the order of its numbers: `[name without the number, name]`. */
 function numbered(folder: string, ending: string): [string, string][] {
-  const names = readdirSync(join(process.cwd(), folder)).filter((name) => !name.startsWith("."));
+  const names = readdirSync(join(process.cwd(), "content/handbook", folder)).filter(
+    (name) => !name.startsWith("."),
+  );
   return names
     .map((name): [number, string, string] => {
       const [, number, rest] = NAME.exec(name.slice(0, name.length - ending.length)) ?? [];
       if (!number || !rest || !name.endsWith(ending)) {
-        throw new Error(`${folder}/${name}: a name here is like 1-small-words${ending}`);
+        throw new Error(
+          `content/handbook/${folder}/${name}: a name here is like 1-small-words${ending}`,
+        );
       }
       return [Number(number), rest, name];
     })
@@ -82,14 +84,16 @@ function eachLink(blocks: readonly Block[], change: (link: Inline & { kind: "lin
 }
 
 function readVersion(version: VersionId): Chapter[] {
-  const folder = `${ROOT}/${version}`;
   let place = 0;
   const files = new Map<string, { sheet: Sheet; source: string }>();
-  const chapters = numbered(folder, "").map(([name, own], i): Chapter => {
+  const chapters = numbered(version, "").map(([name, own], i): Chapter => {
     const chapter = titleOf(name);
-    const sheets = numbered(`${folder}/${own}`, ".md").map(([rest, file], j): Sheet => {
-      const from = `${folder}/${own}/${file}`;
-      const source = readFileSync(join(process.cwd(), from), "utf8");
+    const sheets = numbered(`${version}/${own}`, ".md").map(([rest, file], j): Sheet => {
+      const from = `content/handbook/${version}/${own}/${file}`;
+      const source = readFileSync(
+        join(process.cwd(), "content/handbook", version, own, file),
+        "utf8",
+      );
       const { head, text, blocks } = readMarkdown(source, from);
       const { title, description, changed } = head;
       if (!title || !description || !changed) {
