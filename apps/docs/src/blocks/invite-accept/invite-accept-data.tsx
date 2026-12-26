@@ -85,13 +85,14 @@ export const labels = {
   signIn: "Sign in",
   signInAndJoin: "Sign in and join",
   /** Signed in with another address than the one that was invited. */
-  other: (invited: ReactNode, current: ReactNode): ReactNode => (
+  other: (invited: ReactNode, current: ReactNode | null): ReactNode => (
     <>
-      The invitation went to {invited}, and you are signed in as {current}.
+      The invitation went to {invited}, and you are signed in{" "}
+      {current === null ? "with another address" : <>as {current}</>}.
     </>
   ),
   switch: "Change to the invited account",
-  joinAs: (current: string) => `Join as ${current}`,
+  joinAs: (current: string) => (current ? `Join as ${current}` : "Join with this account"),
   askForThis: "Ask for an invitation to this address",
   /** For whom is there already. */
   memberTitle: (where: string) => `You are in ${where} already`,

@@ -187,10 +187,17 @@ export function InviteAcceptForm({
   const here = useSyncExternalStore(onPopState, thisPage, nobodyKnows);
   const andBack = (href: string) => (here === null ? href : withReturnPath(href, here));
 
-  /** What the server has said since. */
+  /** What the server has said since, until the page itself knows better. */
   const [became, setBecame] = useState<InviteState | null>(null);
+  const [lastGiven, setLastGiven] = useState(givenState);
+  if (lastGiven !== givenState) {
+    setLastGiven(givenState);
+    setBecame(null);
+  }
   const state = became ?? givenState;
-  const title = useStepFocus<HTMLHeadingElement>(state);
+  // The workspace may refuse the other address after all.
+  const isAllowed = allowOther && became !== "other";
+  const title = useStepFocus<HTMLHeadingElement>(`${state} ${isAllowed}`);
   const [isSample, setIsSample] = useState(false);
   /** Whether the server has refused the password that is there: a list knows more than our bars. */
   const [refused, setRefused] = useState(false);
@@ -386,16 +393,16 @@ export function InviteAcceptForm({
             <p className="wrap-anywhere text-sm leading-6">
               {labels.other(
                 <AuthAddress>{email}</AuthAddress>,
-                <AuthAddress>{signedInAs}</AuthAddress>,
+                signedInAs ? <AuthAddress>{signedInAs}</AuthAddress> : null,
               )}
             </p>
             <div className="flex flex-col gap-3">
               {link(labels.switch, andBack(switchHref))}
-              {allowOther
+              {isAllowed
                 ? join("current", labels.joinAs(signedInAs), "outline")
                 : ask(labels.askForThis, "current", "outline")}
             </div>
-            {allowOther && noScript}
+            {isAllowed && noScript}
           </>
         )}
         {state === "known" && (

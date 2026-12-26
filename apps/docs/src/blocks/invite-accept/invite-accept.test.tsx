@@ -88,6 +88,24 @@ describe("somebody who is signed in", () => {
     expect(onJoin.mock.calls.map(([values]) => values)).toEqual([{ as: "current" }]);
   });
 
+  it("with an address that the page isn't told still reads whole sentences", () => {
+    render(<InviteAccept state="other" />);
+    expect(screen.getByText(/The invitation went to/)).toHaveTextContent(
+      "The invitation went to ada@example.com, and you are signed in with another address.",
+    );
+    cleanup();
+    render(<InviteAccept state="other" allowOther />);
+    expect(button("Join with this account")).toBeInTheDocument();
+  });
+
+  it("and whom the workspace refuses after all can ask, and isn't left with a dead button", async () => {
+    render(<InviteAccept {...other} allowOther onJoin={joining({ ok: false, state: "other" })} />);
+    await userEvent.setup().click(button("Join as ada@harbour.example"));
+    expect(await screen.findByRole("button", { name: labels.askForThis })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Join/ })).toBeNull();
+    expect(heading()).toHaveFocus();
+  });
+
   it("and is there already goes straight on", () => {
     window.history.replaceState(null, "", "/invitation/k3v9?next=%2Fplans");
     render(<InviteAccept state="member" />);
@@ -156,6 +174,17 @@ describe("an invitation that leads nowhere", () => {
     expect(screen.getByRole("link", { name: labels.home })).toHaveAttribute("href", data.laterHref);
     expect(screen.queryByText(labels.offline)).toBeNull();
   });
+});
+
+it("follows the page when that knows better than the last answer", async () => {
+  const onJoin = joining({ ok: false, state: "full" });
+  const { rerender } = render(<InviteAccept onJoin={onJoin} />);
+  await userEvent.setup().click(button(labels.join));
+  await waitFor(() => expect(heading()).toHaveTextContent("Harbour Studio is full"));
+  rerender(<InviteAccept state="member" onJoin={onJoin} />);
+  expect(heading()).toHaveTextContent("You are in Harbour Studio already");
+  rerender(<InviteAccept onJoin={onJoin} />);
+  expect(button(labels.join)).toBeInTheDocument();
 });
 
 it("warns of somebody whose address was never confirmed, and shows a name as words only", () => {

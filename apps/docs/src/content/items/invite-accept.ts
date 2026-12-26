@@ -14,14 +14,18 @@ export default {
       code: '<InviteAccept\n  state={state}\n  signedInAs={account?.email}\n  invite={{\n    inviter: { name: inviter.name, picture, confirmed: inviter.emailVerified },\n    workspace: { name: workspace.name, picture: logo },\n    email: invitation.email,\n    people: 9,\n    lastDay: "2026-06-23",\n  }}\n/>',
     },
     {
-      text: "The `state` is `ready` for the invited address, `other` for another account, `known` and `new` for somebody who is signed out, and `member`, `expired`, `withdrawn`, `full` or `company`. Say `known` only if the link came from the invited mailbox: it tells that the address has an account. `new` offers both ways and tells nothing.",
+      text: "The `state` is `ready` for the invited address, `other` for another account, `known` and `new` for somebody who is signed out, and `member`, `expired`, `withdrawn`, `full` or `company`. Say `known` only if the link came from the invited mailbox, and `member` only to somebody who is signed in: both tell that the address has an account. `new` offers both ways and tells nothing.",
+    },
+    {
+      text: "Whoever holds the link reads this page, and links are passed on. So hand over the `faces` only for `ready`, and for `other` an `email` that is cut short, such as `a…@example.com`. A link that somebody could copy proves no mailbox: then `onSignUp` makes no account yet. It answers the same whether the address has one or not, and a mail to that address does the rest:",
+      code: 'return { ok: true, data: { href: "/check-inbox" } };',
     },
     {
       text: "Pass `onJoin`, `onSignUp` and `onAsk` from a file that begins with “use client”, and delete `invite-accept-sample.ts`. An answer with a `state` shows what has become of the invitation meanwhile; what they throw counts as no answer:",
       code: 'onJoin={async ({ as }, { signal }) => {\n  const reply = await fetch("/api/invitation/join", {\n    method: "POST",\n    headers: { "content-type": "application/json" },\n    body: JSON.stringify({ as }),\n    signal,\n  });\n  if (reply.status === 410) return { ok: false, state: "expired" };\n  if (!reply.ok) throw new Error("Joining failed");\n  return { ok: true, data: { href: "/harbour" } };\n}}',
     },
     {
-      text: "Your server decides about the address, and never the page: take the one from the invitation when an account is made, and refuse `current` unless the workspace allows it. Make the link's secret long and random, keep its hash, and end it with the first use.",
+      text: "Your server decides about the address, and never the page: take the one from the invitation when an account is made, never give an account that is there a new password or a new name, and refuse `current` unless the workspace allows it. Make the link's secret long and random, keep its hash, and end it with the first use. A new one that somebody asks for goes to the invited mailbox and not to whoever asks.",
     },
     {
       text: "Invitations are used to send strangers a text. The name of whoever invites is shown as words and never as a link; keep it short on your server, and pass `confirmed: false` for an address that was never confirmed, which warns the reader.",
