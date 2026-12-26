@@ -317,12 +317,41 @@ describe("the search in a group", () => {
     expect(box("Brand 15")).toBeChecked();
   });
 
+  it("lets go of what was typed when so few are left that its field goes", () => {
+    const { rerender } = render(<Page list={list} />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "malmo" } });
+    expect(names()).toEqual(["Malmö Glas"]);
+    rerender(<Page list={list.slice(0, 3)} />);
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    expect(names()).toEqual(["Malmö Glas", "Oslo Ull", "Brand 0"]);
+  });
+
   it("doesn't send a form around it", () => {
     render(<Page list={list} />);
     const field = screen.getByRole("searchbox");
     expect(fireEvent.keyDown(field, { key: "Enter" })).toBe(false);
   });
 });
+
+function Prices({ children, ...props }: ProductFiltersProps) {
+  return (
+    <ProductFilters {...props}>
+      <ProductFilterApplied />
+      {children}
+    </ProductFilters>
+  );
+}
+/** A group in a component of its own, whose words the filters can't see from outside. */
+function Price({ sign }: { sign: string }) {
+  return (
+    <ProductFilterGroup
+      name="price"
+      label="Price"
+      type="range"
+      format={([, to]) => `Up to ${sign}${to}`}
+    />
+  );
+}
 
 describe("the chips", () => {
   it("move the focus to the next, then to the one before, then to the group", () => {
@@ -368,7 +397,10 @@ describe("the chips", () => {
 
   it("know the names of groups that aren't drawn, and take yours", () => {
     render(
-      <ProductFilters defaultValue={{ brand: ["fernhill"], stock: ["yes"], price: [5, null] }}>
+      <ProductFilters
+        locale="en-US"
+        defaultValue={{ brand: ["fernhill"], stock: ["yes"], price: [5, null] }}
+      >
         <ProductFilterApplied
           format={(name, value) => (name === "stock" ? `In stock: ${value}` : undefined)}
         />
@@ -380,7 +412,26 @@ describe("the chips", () => {
       </ProductFilters>,
     );
     expect(slots("product-filter-group")).toEqual([]);
-    expect(chips()).toEqual(["Fernhill", "In stock: yes", "5 – null"]);
+    expect(chips()).toEqual(["Fernhill", "In stock: yes", "≥ 5"]);
+  });
+
+  it("write a range without a format in the numbers of the language", () => {
+    const { rerender } = render(<Prices value={{ price: [null, 1200] }} locale="en-US" />);
+    expect(chips()).toEqual(["≤ 1,200"]);
+    rerender(<Prices value={{ price: [0, 1200] }} locale="de-DE" />);
+    expect(chips()).toEqual(["0 – 1.200"]);
+  });
+
+  it("follow a format that changes in a component of the page's own", () => {
+    const page = (sign: string) => (
+      <Prices value={{ price: [null, 80] }}>
+        <Price sign={sign} />
+      </Prices>
+    );
+    const { rerender } = render(page("€"));
+    expect(chips()).toEqual(["Up to €80"]);
+    rerender(page("£"));
+    expect(chips()).toEqual(["Up to £80"]);
   });
 
   it("learn the names from a group in a component of the page's own", () => {
@@ -589,5 +640,17 @@ describe("a thousand options", () => {
     expect(drawn).toBe(0);
     fireEvent.click(box("S"));
     expect(drawn).toBe(0);
+  });
+
+  it("stay as they are when one of them is chosen, though the page writes them anew", () => {
+    const counts = Object.fromEntries(many.map((name, i) => [name, i + 1]));
+    render(<Controlled list={many.slice(0, 200)} counts={counts} locale="en-US" />);
+    fireEvent.click(button("Show 192 more"));
+    const written = vi.spyOn(Intl, "NumberFormat");
+    fireEvent.click(box(/^Brand 5 /));
+    expect(box(/^Brand 5 /)).toBeChecked();
+    // One for each option that is drawn, and a few for what else has numbers.
+    expect(written.mock.calls.length).toBeLessThan(20);
+    written.mockRestore();
   });
 });

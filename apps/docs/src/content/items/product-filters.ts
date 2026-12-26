@@ -77,7 +77,8 @@ const group: PropDocs<ProductFilterGroupOwnProps> = {
   },
   format: {
     type: "(range: [number | null, number | null]) => string",
-    description: "Writes a range for its chip. An open end is null.",
+    description:
+      "Writes a range for its chip. An open end is null. Without it the chip has signs and plain numbers: ≤ 1,200.",
   },
   collapsible: {
     type: "boolean",

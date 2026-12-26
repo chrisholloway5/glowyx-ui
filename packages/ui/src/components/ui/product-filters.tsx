@@ -13,6 +13,7 @@ import {
   forwardRef,
   type HTMLAttributes,
   isValidElement,
+  memo,
   type ReactElement,
   type ReactNode,
   type RefAttributes,
@@ -126,6 +127,12 @@ const optionsOf = (chosen: Chosen | undefined) =>
 const rangeOf = (chosen: Chosen | undefined): ProductFilterRange =>
   chosen && isRange(chosen) ? chosen : [null, null];
 const isOn = (chosen: Chosen | undefined) => !!chosen?.some((one) => one !== null);
+/** A range for a chip whose group has no `format`, in signs that need no words. */
+function writeRange([from, to]: ProductFilterRange, locale: Intl.LocalesArgument): string {
+  const { format } = new Intl.NumberFormat(locale);
+  if (from === null) return to === null ? "" : `≤ ${format(to)}`;
+  return to === null ? `≥ ${format(from)}` : `${format(from)} – ${format(to)}`;
+}
 const emptied = (chosen: Chosen | undefined): Chosen =>
   chosen && isRange(chosen) ? [null, null] : [];
 
@@ -165,6 +172,8 @@ interface Known {
   label: string;
   words: ReadonlyMap<string, string>;
   format?: ((range: ProductFilterRange) => string) | undefined;
+  /** What `format` made of the range that is chosen. It tells a new one from the same one written anew. */
+  written?: string | undefined;
 }
 
 const describe = (
@@ -319,6 +328,7 @@ const Root = forwardRef<HTMLElement, ProductFiltersProps>(function ProductFilter
       const old = last.get(name);
       const isSame =
         old?.label === group.label &&
+        old.written === group.written &&
         [...group.words].every(([option, text]) => old.words.get(option) === text);
       if (isSame) return last;
       const words = new Map([...(old?.words ?? []), ...group.words]);
@@ -405,16 +415,17 @@ export const ProductFilters = Root as <Value extends ProductFiltersValue = Produ
 
 type Look = "list" | "chips" | "swatches";
 
+/** What an option has to know of its group. It stays the same when another option is chosen. */
 interface Group {
   look: Look;
   single: boolean;
-  chosen: readonly string[];
   words: ProductFiltersLabels;
   locale: Intl.LocalesArgument;
   set: (option: string, isOn: boolean) => void;
 }
 
 const GroupContext = createContext<Group | null>(null);
+const ChosenContext = createContext<readonly string[]>(none);
 
 /** What a group with `type="range"` hands to Range Filter. */
 export interface ProductFilterRangeControl {
@@ -439,7 +450,7 @@ export interface ProductFilterGroupOwnProps {
   type?: "multiple" | "single" | "range" | undefined;
   /** Rows with a box, chips for short words such as sizes, or swatches for colours. Default `"list"`. */
   look?: Look | undefined;
-  /** Writes a range for its chip: `([from, to]) => …`. An open end is `null`. */
+  /** Writes a range for its chip: `([from, to]) => …`. An open end is `null`. Without it the chip says `≤ 1,200`. */
   format?: ((range: ProductFilterRange) => string) | undefined;
   /** Whether its label opens and closes it. Default `true`. */
   collapsible?: boolean | undefined;
@@ -498,13 +509,14 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
       () => sort(typeof children === "function" ? null : children),
       [children],
     );
-    useIsomorphicLayoutEffect(() => {
-      register(name, describe({ label, format }, options));
-    }, [register, name, label, format, options]);
-
     const isSingle = type === "single";
     const chosen = optionsOf(value[name]);
     const range = rangeOf(value[name]);
+    const written = isOn(range) ? format?.(range) : undefined;
+    useIsomorphicLayoutEffect(() => {
+      register(name, { ...describe({ label, format }, options), written });
+    }, [register, name, label, format, options, written]);
+
     /** A range while a thumb is dragged. */
     const [dragged, setDragged] = useState<ProductFilterRange | null>(null);
 
@@ -520,8 +532,10 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
     });
 
     const [isUnfolded, setUnfolded] = useState(false);
+    const isSearchable = searchable ?? options.length >= 15;
     const [text, setText] = useState("");
-    const query = text.trim();
+    // Without its field, as when the data has fewer options now, nobody could take it back.
+    const query = isSearchable ? text.trim() : "";
     // What has shown because it was chosen stays, or it would vanish under the finger.
     const [kept, setKept] = useState(chosen);
     if (chosen.some((one) => !kept.includes(one))) setKept([...new Set([...kept, ...chosen])]);
@@ -559,8 +573,8 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
     }, [isUnfolded]);
 
     const group = useMemo<Group>(
-      () => ({ look, single: isSingle, chosen, words, locale, set }),
-      [look, isSingle, chosen, words, locale, set],
+      () => ({ look, single: isSingle, words, locale, set }),
+      [look, isSingle, words, locale, set],
     );
 
     const count = isOn(value[name]) ? Math.max(chosen.length, 1) : 0;
@@ -601,7 +615,7 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
 
     const body = (
       <div data-slot="product-filter-body" className="relative flex min-w-0 flex-col gap-2 pb-4">
-        {(searchable ?? options.length >= 15) && (
+        {isSearchable && (
           <SearchField
             size="sm"
             aria-label={words.search(textOf(label))}
@@ -722,7 +736,11 @@ export const ProductFilterGroup = forwardRef<HTMLElement, ProductFilterGroupProp
       { "data-name": name, "data-variant": look, "aria-labelledby": isField ? labelId : undefined },
     );
     if (isEmpty) return null;
-    return <GroupContext.Provider value={group}>{element}</GroupContext.Provider>;
+    return (
+      <GroupContext.Provider value={group}>
+        <ChosenContext.Provider value={chosen}>{element}</ChosenContext.Provider>
+      </GroupContext.Provider>
+    );
   },
 );
 
@@ -752,21 +770,16 @@ const swatchOf = (color: string | readonly string[]) =>
 
 const indents = ["", "ps-6", "ps-12"];
 
-/** One option of a group. */
-export const ProductFilterOption = forwardRef<HTMLElement, ProductFilterOptionProps>(
-  function ProductFilterOption(
-    { value, count, color, indent = 0, className, children, ...others },
+type OptionProps = Omit<ProductFilterOptionProps, "text"> & { group: Group; isChosen: boolean };
+
+/** Drawn again only when something in it changes: a group may show a thousand of them. */
+const Option = memo(
+  forwardRef<HTMLElement, OptionProps>(function ProductFilterOption(
+    { value, count, color, indent = 0, className, children, group, isChosen, ...props },
     ref,
   ) {
-    // eslint-disable-next-line -- it is only kept out of the rest
-    const { text: _, ...props } = others;
-    const group = useContext(GroupContext);
     const id = useId();
-    if (!group) {
-      throw new Error("Glowyx UI: ProductFilterOption must stand inside a ProductFilterGroup.");
-    }
-    const { look, single, chosen, words, locale, set } = group;
-    const isChosen = value === "" ? chosen.length === 0 : chosen.includes(value);
+    const { look, single, words, locale, set } = group;
     const isDead = count === 0 && !isChosen;
     // Not disabled: somebody who has just taken it off with the keyboard would lose their place.
     const dead = isDead ? { "aria-disabled": true } : {};
@@ -887,6 +900,21 @@ export const ProductFilterOption = forwardRef<HTMLElement, ProductFilterOptionPr
         {written}
       </label>
     );
+  }),
+);
+
+/** One option of a group. */
+export const ProductFilterOption = forwardRef<HTMLElement, ProductFilterOptionProps>(
+  // eslint-disable-next-line -- the text is only kept out of the rest
+  function ProductFilterOption({ text: _, ...props }, ref) {
+    const group = useContext(GroupContext);
+    const chosen = useContext(ChosenContext);
+    if (!group) {
+      throw new Error("Glowyx UI: ProductFilterOption must stand inside a ProductFilterGroup.");
+    }
+    const { value } = props;
+    const isChosen = value === "" ? chosen.length === 0 : chosen.includes(value);
+    return <Option {...props} ref={ref} group={group} isChosen={isChosen} />;
   },
 );
 
@@ -914,7 +942,8 @@ export type ProductFilterAppliedProps = ProductFilterAppliedOwnProps &
 /** What is chosen, as chips that take it off. Without a filter it draws nothing. */
 export const ProductFilterApplied = forwardRef<HTMLUListElement, ProductFilterAppliedProps>(
   function ProductFilterApplied({ format, className, children, ...props }, ref) {
-    const { value, words, change, wordsFor, groupOf, leave } = useFilters("ProductFilterApplied");
+    const { value, words, locale, change, wordsFor, groupOf, leave } =
+      useFilters("ProductFilterApplied");
     const chips = Object.entries(value).flatMap(([name, chosen]): Chip[] => {
       if (!chosen || !isOn(chosen)) return [];
       if (!isRange(chosen)) {
@@ -926,7 +955,7 @@ export const ProductFilterApplied = forwardRef<HTMLUListElement, ProductFilterAp
         }));
       }
       const text =
-        format?.(name, chosen) ?? groupOf(name)?.format?.(chosen) ?? chosen.map(String).join(" – ");
+        format?.(name, chosen) ?? groupOf(name)?.format?.(chosen) ?? writeRange(chosen, locale);
       return [{ name, option: null, text, next: emptied(chosen) }];
     });
     if (chips.length === 0) return null;
