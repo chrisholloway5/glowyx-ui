@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-dollar",
+  "title": "Sneaker with dollar sign",
+  "category": "fashion",
+  "tags": [
+    "shoe price",
+    "shoe cost",
+    "paid shoe",
+    "shoe payment",
+    "trainers price",
+    "trainers cost"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-dollar", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

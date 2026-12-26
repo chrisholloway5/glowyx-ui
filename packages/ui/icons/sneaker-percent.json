@@ -1,0 +1,17 @@
+{
+  "id": "sneaker-percent",
+  "title": "Sneaker with percent sign",
+  "category": "fashion",
+  "tags": [
+    "shoe discount",
+    "shoe rate",
+    "shoe offer",
+    "shoe sale",
+    "trainers discount",
+    "trainers rate"
+  ],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-percent", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

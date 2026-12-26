@@ -1,0 +1,10 @@
+{
+  "id": "sneaker-plus",
+  "title": "Sneaker with plus",
+  "category": "fashion",
+  "tags": ["add shoe", "new shoe", "create shoe", "extra shoe", "add trainers", "new trainers"],
+  "shapes": [
+    { "part": "sneaker-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
