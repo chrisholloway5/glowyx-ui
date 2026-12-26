@@ -18,7 +18,7 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Pass `notifications` as they are saved, and `actions`. A tick is saved at once. When your server refuses one, only that one goes back, and its row says why. Without `actions` the section says that it is a sample.",
+      text: "Pass `notifications` as they are saved, and `actions`. A tick is saved at once. When your server refuses one, only that one goes back, and its row says why. What another tab has changed shows as soon as you pass it, tick by tick. Without `actions` the section says that it is a sample.",
       code: '"use client";\n\n<SettingsNotifications\n  notifications={saved}\n  actions={{ saveTicks, pause, goOn, saveTimes }}\n  address={account.email}\n/>',
     },
     {

@@ -24,6 +24,7 @@ import {
 import { useState } from "react";
 import type { NotificationActions } from "./settings-notifications";
 import type { NotificationTimes, labels as ourLabels } from "./settings-notifications-data";
+import { merged } from "./settings-notifications-known";
 
 interface TimesPanelProps {
   times: NotificationTimes;
@@ -47,10 +48,10 @@ export function TimesPanel({
 }: TimesPanelProps) {
   const [of, setOf] = useState(times);
   const [draft, setDraft] = useState(times);
-  // Something newer has come from the server.
+  // Something newer has come from the server. What somebody is entering here stays.
   if (of !== times) {
     setOf(times);
-    setDraft(times);
+    setDraft(merged(draft, of, times));
   }
   const write = (change: Partial<NotificationTimes>) => setDraft((now) => ({ ...now, ...change }));
 

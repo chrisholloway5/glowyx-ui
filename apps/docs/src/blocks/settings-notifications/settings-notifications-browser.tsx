@@ -33,15 +33,23 @@ export function BrowserPanel({ state: given, onAllowed, labels, Heading }: Brows
   const [isOpen, setIsOpen] = useState(false);
   const ask = useRef<HTMLButtonElement>(null);
   const [closed, setClosed] = useState(0);
-  // What was pressed has gone, and this button is back in its place.
+  // What was pressed has gone. This button is back in its place, or after a yes only the title is left.
+  const isOn = state === "granted";
+  const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (closed > 0) ask.current?.focus();
-  }, [closed]);
+    if (closed > 0 || isOn) {
+      const { activeElement, body } = document;
+      if (activeElement && activeElement !== body) return;
+      (ask.current ?? (closed > 0 ? title.current : null))?.focus();
+    }
+  }, [closed, isOn]);
 
   return (
     <SettingsPanel id="browser">
       <SettingsPanelHeader>
-        <SettingsPanelTitle render={<Heading />}>{labels.browser}</SettingsPanelTitle>
+        <SettingsPanelTitle render={<Heading />} ref={title} tabIndex={-1}>
+          {labels.browser}
+        </SettingsPanelTitle>
         <SettingsPanelDescription>
           {state === "granted"
             ? labels.browserOn
@@ -65,7 +73,12 @@ export function BrowserPanel({ state: given, onAllowed, labels, Heading }: Brows
                 setIsOpen(open);
                 setClosed((count) => count + 1);
               }}
-              onGranted={onAllowed}
+              onGranted={() => {
+                // Safari tells nobody of the answer. It asks no second time, and this panel knows it then.
+                permission.request();
+                setClosed((count) => count + 1);
+                onAllowed?.();
+              }}
               labels={{
                 allow: labels.browserAllow,
                 later: labels.browserLater,

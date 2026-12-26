@@ -9,7 +9,6 @@ import {
   PreferenceMatrix,
   type PreferenceMatrixCell,
   type PreferenceMatrixProps,
-  type PreferenceMatrixValue,
   SettingsLastChange,
   SettingsPanel,
   SettingsPanelBody,
@@ -35,16 +34,19 @@ import {
   timeZone as ourTimeZone,
   ways as ourWays,
 } from "./settings-notifications-data";
+import {
+  cellOf,
+  placeOf,
+  type Tick,
+  useKnown,
+  whyNot,
+  withTicks,
+} from "./settings-notifications-known";
 import { PausePanel } from "./settings-notifications-pause";
 import { pretend } from "./settings-notifications-sample";
 import { TimesPanel } from "./settings-notifications-times";
 
-/** One tick that was changed. */
-export interface Tick {
-  row: string;
-  way: string;
-  isOn: boolean;
-}
+export type { Tick } from "./settings-notifications-known";
 
 /** What your server said. Nothing in return counts as a success. */
 // biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing is a success
@@ -57,8 +59,8 @@ interface Options {
 export interface NotificationActions {
   /** One tick, or all that a tick over a way has changed. */
   saveTicks: (ticks: readonly Tick[]) => Answer;
-  /** Holds everything back. Give back until when. */
-  pause: (id: string, options: Options) => Promise<FormResult<{ until?: string }>>;
+  /** Holds everything back. Give back until when, or nobody can say it. */
+  pause: (id: string, options: Options) => Promise<FormResult<{ until: string }>>;
   goOn: (options: Options) => Answer;
   saveTimes: (times: NotificationTimes, options: Options) => Answer;
 }
@@ -94,19 +96,6 @@ export interface SettingsNotificationsProps
   timeZone?: string;
 }
 
-const cellOf = ({ row, way }: Tick): PreferenceMatrixCell => `${row}:${way}`;
-
-const placeOf = (cell: string) => {
-  const at = cell.lastIndexOf(":");
-  return { row: cell.slice(0, at), way: cell.slice(at + 1) };
-};
-
-const withTicks = (on: PreferenceMatrixValue, ticks: readonly Tick[]) => {
-  const next = { ...on };
-  for (const { row, way, isOn } of ticks) next[row] = { ...next[row], [way]: isOn };
-  return next;
-};
-
 /** What somebody is told about, by which way, and when it is quiet. */
 export function SettingsNotifications({
   notifications: given,
@@ -135,14 +124,7 @@ export function SettingsNotifications({
   const isSample = actions === undefined;
   const { saveTicks, ...others } = actions ?? pretend;
 
-  // What has worked here counts until the page hears of something newer.
-  const [last, setLast] = useState({ of: notifications, is: notifications });
-  const known = last.of === notifications ? last.is : notifications;
-  const update = (change: (is: Notifications) => Partial<Notifications>) =>
-    setLast((before) => {
-      const is = before.of === notifications ? before.is : notifications;
-      return { of: notifications, is: { ...is, ...change(is) } };
-    });
+  const { known, setRest, setTicks, takeBack } = useKnown(notifications);
 
   const [pending, setPending] = useState<readonly PreferenceMatrixCell[]>([]);
   const [errors, setErrors] = useState<Readonly<Record<string, string>>>({});
@@ -152,7 +134,7 @@ export function SettingsNotifications({
   const change: PreferenceMatrixProps["onValueChange"] = async (_, { cells, checked, row }) => {
     const ticks = cells.map((cell): Tick => ({ ...placeOf(cell), isOn: checked }));
     const mine = new Set<string>(ticks.map(cellOf));
-    update((is) => ({ on: withTicks(is.on, ticks) }));
+    setTicks(ticks);
     setPending((before) => [...before, ...cells]);
     setErrors((before) =>
       Object.fromEntries(
@@ -165,21 +147,18 @@ export function SettingsNotifications({
     if (!answer || answer.ok) {
       if (isSample) setSaid({ text: labels.sample, isWrong: false });
       else {
-        update(() => ({ changedAt: new Date().toISOString() }));
+        setRest({ changedAt: new Date().toISOString() });
         setIsChanged(true);
       }
       return;
     }
-    // Only these go back: others may have been changed meanwhile.
-    update((is) => ({
-      on: withTicks(
-        is.on,
-        ticks.map((tick) => ({ ...tick, isOn: !checked })),
-      ),
-    }));
-    const why = ("message" in answer && answer.message) || labels.notSaved;
-    if (row !== null) setErrors((before) => ({ ...before, [row]: why }));
-    else setSaid({ text: labels.manyNotSaved(ticks.length), isWrong: true });
+    takeBack(ticks);
+    if (row !== null) {
+      setErrors((before) => ({ ...before, [row]: whyNot(answer, labels, labels.notSaved) }));
+    } else {
+      const text = [whyNot(answer, labels, ""), labels.manyNotSaved(ticks.length)].join(" ").trim();
+      setSaid({ text, isWrong: true });
+    }
   };
 
   // The link at the foot of a mail names the row that the mail came from.
@@ -187,7 +166,11 @@ export function SettingsNotifications({
   const ids = groups.flatMap(({ rows }) => rows.map(({ id }) => id)).join(" ");
   useEffect(() => {
     const go = () => {
-      const index = ids.split(" ").indexOf(decodeURIComponent(window.location.hash.slice(1)));
+      // Compared as it stands in the address: one that is cut short can't be read back.
+      const hash = window.location.hash.slice(1);
+      const index = ids
+        .split(" ")
+        .findIndex((id) => id === hash || encodeURIComponent(id) === hash);
       const rows = matrix.current?.querySelectorAll("[data-slot=preference-matrix-row]");
       const tick = rows?.[index]?.querySelector<HTMLElement>("[role=checkbox]");
       if (!tick) return;
@@ -220,7 +203,7 @@ export function SettingsNotifications({
         now={now}
         pauses={pauses}
         actions={others}
-        onChange={(pausedUntil) => update(() => ({ pausedUntil }))}
+        onChange={(pausedUntil) => setRest({ pausedUntil })}
         timeZone={timeZone}
       />
       <SettingsPanel>
@@ -261,7 +244,6 @@ export function SettingsNotifications({
             tone={said?.isWrong ? "error" : "info"}
             toneLabel={said?.isWrong ? labels.error : undefined}
             live="polite"
-            className="empty:hidden"
           >
             {said?.text}
           </InlineMessage>
@@ -296,7 +278,7 @@ export function SettingsNotifications({
         {...panel}
         times={known.times}
         onSave={others.saveTimes}
-        onSaved={(times) => update(() => ({ times }))}
+        onSaved={(times) => setRest({ times })}
       />
     </div>
   );

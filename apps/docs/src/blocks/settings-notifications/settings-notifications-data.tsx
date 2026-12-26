@@ -139,6 +139,8 @@ export const labels = {
   pauseText: "Nothing reaches you for a while. What you have ticked below stays as it is.",
   paused: (day: string, time: string) => `Paused until ${day} at ${time}`,
   pausedText: "What you have ticked below stays as it is. What can’t be turned off still comes.",
+  /** Your server has paused it and didn't say until when. */
+  pausedUnknown: "It is paused. Load the page again to see until when.",
   goOn: "Go on now",
   wentOn: "Everything comes as before.",
 
@@ -212,6 +214,8 @@ export const labels = {
   error: "Error:",
   warning: "Warning:",
   offline: "No answer came, so it may not have changed. Try again.",
+  /** When your server asks to be left alone for a while. */
+  wait: "That was too often. Wait a while, and try again.",
   /** What stands there until `actions` are yours. */
   sample: "This is a sample: nothing was saved.",
 };

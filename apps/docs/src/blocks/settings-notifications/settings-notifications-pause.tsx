@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import type { NotificationActions } from "./settings-notifications";
 import type { labels as ourLabels, pauses as ourPauses } from "./settings-notifications-data";
+import { whyNot } from "./settings-notifications-known";
 
 interface PausePanelProps {
   until: string | null;
@@ -50,16 +51,20 @@ export function PausePanel({
   const isPaused = end !== null && (now === undefined ? !expired : end > Date.parse(now));
 
   /** `null` goes on. */
-  const { submit, pending, message, reset } = useFormSubmit<string | null, { until?: string }>(
-    async (id, options): Promise<FormResult<{ until?: string }>> =>
-      id === null
-        ? ((await actions.goOn(options)) ?? { ok: true })
-        : await actions.pause(id, options),
+  const { submit, pending, message, reset } = useFormSubmit<string | null, { until: string }>(
+    async (id, options): Promise<FormResult<{ until: string }> | undefined> => {
+      const answer = await (id === null ? actions.goOn(options) : actions.pause(id, options));
+      if (!answer || answer.ok || answer.canceled) return answer ?? undefined;
+      return { ok: false, message: whyNot(answer, labels, labels.offline) };
+    },
     {
       offlineMessage: labels.offline,
       onDone: (data, id) => {
-        onChange(id === null ? null : (data?.until ?? null));
-        setSaid({ text: isSample ? labels.sample : id === null ? labels.wentOn : "" });
+        const newEnd = id === null || !data?.until ? null : data.until;
+        onChange(newEnd);
+        // The title says until when. Without that, a pause that has begun would look like none.
+        const news = id === null ? labels.wentOn : newEnd ? "" : labels.pausedUnknown;
+        setSaid({ text: isSample ? labels.sample : news });
       },
     },
   );
@@ -71,9 +76,10 @@ export function PausePanel({
     setPressed(id);
     submit(id);
   };
-  // The button that was pressed is gone by then.
+  // The button that was pressed is gone by then, unless somebody is elsewhere already.
   useEffect(() => {
-    if (said) title.current?.focus();
+    const { activeElement, body } = document;
+    if (said && (!activeElement || activeElement === body)) title.current?.focus();
   }, [said]);
 
   const write = (options: Intl.DateTimeFormatOptions) =>
@@ -84,7 +90,7 @@ export function PausePanel({
       <SettingsPanelHeader>
         <SettingsPanelTitle render={<Heading />} ref={title} tabIndex={-1}>
           {isPaused ? (
-            <time dateTime={until ?? undefined}>
+            <time dateTime={until ?? undefined} suppressHydrationWarning>
               {labels.paused(
                 write({ weekday: "long", month: "long", day: "numeric" }),
                 write({ hour: "numeric", minute: "2-digit" }),
@@ -126,7 +132,6 @@ export function PausePanel({
           tone={message ? "error" : isSample ? "info" : "success"}
           toneLabel={message ? labels.error : undefined}
           live="polite"
-          className="empty:hidden"
         >
           {message ?? said?.text}
         </InlineMessage>
