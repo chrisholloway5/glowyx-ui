@@ -49,6 +49,9 @@ it("draws nothing for a moment without a zone and for what is no day, and says w
   const { container, rerender } = draw({ value: "2026-12-25T03:30:00Z" });
   expect(container).toBeEmptyDOMElement();
   expect(warn).toHaveBeenLastCalledWith(expect.stringMatching(/needs a timeZone/));
+  // Not what a zone would mend.
+  rerender(<DateTile value="2026-02-30" />);
+  expect(warn).toHaveBeenLastCalledWith(expect.stringMatching(/2026-02-30 is no day/));
   rerender(<DateTile value="2026-02-30" timeZone="UTC" />);
   expect(container).toBeEmptyDOMElement();
   expect(warn).toHaveBeenLastCalledWith(expect.stringMatching(/2026-02-30/));

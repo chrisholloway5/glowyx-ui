@@ -75,6 +75,7 @@ function dayOf(value: DateTileOwnProps["value"], zone: TimeZoneId | undefined) {
   if (value === null || value === undefined) return null;
   if (isPlainDate(value)) return value;
   try {
+    if (/^\d{4}-\d\d-\d\d$/.test(String(value))) throw new Error(`${String(value)} is no day`);
     if (!zone)
       throw new Error(`${String(value)} is on another day elsewhere, so it needs a timeZone`);
     return toWallTime(value, zone).slice(0, 10);
