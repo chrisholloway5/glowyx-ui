@@ -13,6 +13,8 @@ const states: Readonly<Record<string, Readonly<Record<string, string | boolean>>
 };
 /** What only the browser says: with a pointer over it, pressed, and reached by keyboard. */
 const POINTED = ["hover", "active", "focus-visible"];
+/** Where those have colours of their own. */
+const OWN_COLORS = ["in light mode", "in high contrast"];
 
 const names = Object.keys(looks) as LookName[];
 /** Each look in each state, twice: as the site draws it, and with all its classes. */
@@ -106,7 +108,7 @@ for (const [where, media] of Object.entries(settings)) {
       found: [],
       pairs: pairs.length,
     });
-    for (const pseudo of POINTED) {
+    for (const pseudo of OWN_COLORS.includes(where) ? POINTED : []) {
       const release = await force(page, pseudo);
       expect((await differences(page)).found, pseudo).toEqual([]);
       await release();

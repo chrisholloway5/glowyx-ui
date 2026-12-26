@@ -43,6 +43,19 @@ export const looks = {
       "w-10 shrink-0 px-0 max-sm:border-transparent max-sm:bg-transparent max-sm:shadow-none text-muted-foreground hover:text-foreground sm:w-52 lg:w-44 sm:justify-start sm:gap-2 sm:ps-3 sm:pe-1.5",
   },
   "look-search-key": { part: "Kbd", className: "ms-auto max-sm:hidden" },
+  /**
+   * The links of the page for an address that isn't there, by these classes alone. On a small screen with
+   * large text a button is higher rather than wider than its place.
+   */
+  "look-door": {
+    part: "Button",
+    className: "h-auto min-h-9 max-w-full whitespace-normal text-center py-1",
+  },
+  "look-other-door": {
+    part: "Button",
+    variant: "outline",
+    className: "h-auto min-h-9 max-w-full whitespace-normal text-center py-1",
+  },
   /** The heading of a group in the sidebar. app/styles/nav.css has the rest of it. */
   "look-nav-group": { part: "CollapsibleTrigger" },
   "look-key": { part: "Kbd" },

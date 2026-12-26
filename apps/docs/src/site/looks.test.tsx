@@ -89,6 +89,8 @@ it("each part that wears a look would have the classes that the look is made of"
     seen.add(name);
     expect(part.className.split(" "), name).toEqual(classesOf(library, looks[name]));
   }
+  // Links wear these by their class alone (app/not-found.tsx).
+  for (const name of ["look-door", "look-other-door"] as const) seen.add(name);
   // One that nothing wears any more is to go.
   expect([...seen].sort()).toEqual(Object.keys(looks).sort());
 });
