@@ -1,3 +1,6 @@
+import { mediaStore } from "./media-store.js";
+import { findScroller, pageOf } from "./scroll-range.js";
+
 /** One card of a pile. All lengths are in px, and places are counted from the upper edge of the view. */
 export interface PiledCard {
   /** Where its upper edge is held. */
@@ -124,4 +127,104 @@ export function cutsOf(
     highest = Math.min(highest, footOf(card));
   }
   return cuts;
+}
+
+/** A list whose cards are held, as it was measured. */
+export interface Pile {
+  ids: string[];
+  cards: PiledCard[];
+  /** The round corners of what each card holds, as CSS writes them, and the largest of them in px. */
+  corners: string[];
+  radius: number;
+  view: number;
+  /** The whole way of the list, from the lower edge of the view to the upper one. */
+  way: number;
+  /** Where the first card is held. */
+  from: number;
+}
+
+/** A window that is lower than this keeps its room for reading: the cards stay a plain list. */
+export const roomy = mediaStore("(min-height:480px)");
+
+const read = (value: string) => Number.parseFloat(value) || 0;
+
+/** The cards of a list that are drawn, in order. */
+export const cardsOf = (list: Element) =>
+  [...list.children].filter(
+    (child): child is HTMLElement =>
+      child.hasAttribute("data-sticky-cards-card") && child.getClientRects().length > 0,
+  );
+
+/** What sticks holds on to the nearest box that could scroll, even to one that only cuts off. */
+function holdsOnTo(list: Element): Element | null {
+  const { body, documentElement } = list.ownerDocument;
+  for (let box = list.parentElement; box && box !== documentElement; box = box.parentElement) {
+    // The body's overflow is the page's, unless the html element has one too.
+    if (box === body && getComputedStyle(documentElement).overflowY === "visible") break;
+    if (!/^(visible|clip|)$/.test(getComputedStyle(box).overflowY)) return box;
+  }
+  return null;
+}
+
+/** Measures the list and says where its cards are held, or `null` when they aren't. */
+export function pileOf(list: HTMLElement): Pile | null {
+  const scroller = findScroller(list, "y");
+  const found = cardsOf(list);
+  if (found.length < 2 || holdsOnTo(list) !== scroller) return null;
+  if (!scroller && !roomy.matches()) return null;
+
+  const view = (scroller ?? pageOf(list)).clientHeight;
+  const style = getComputedStyle(list);
+  const styles = found.map((card) => getComputedStyle(card));
+  // Things stick below the padding of a box that scrolls.
+  const from =
+    (scroller ? read(getComputedStyle(scroller).paddingTop) : 0) +
+    read(styles[0]?.scrollMarginTop ?? "");
+  const corners = found.map((card) => {
+    const held = card.firstElementChild?.firstElementChild;
+    return (held && getComputedStyle(held).borderRadius) || "0px";
+  });
+  return {
+    ids: found.map((card) => card.dataset.stickyCardsCard ?? ""),
+    cards: pileCards(
+      // The styles' height has its fractions, and nobody's transform.
+      styles.map(({ height }) => read(height)),
+      {
+        view,
+        top: from,
+        peek: read(style.columnGap),
+        gap: read(style.rowGap),
+        before: read(style.borderTopWidth) + read(style.paddingTop),
+      },
+    ),
+    corners,
+    radius: Math.max(...corners.map(read)),
+    view,
+    way: view + read(style.height),
+    from,
+  };
+}
+
+/**
+ * How far the list has to go past the edge of the view, which stands at `start`, until nothing lies on
+ * `target` any more. `null` when nothing does now, while it has gone `gone`.
+ */
+export function freeAt(
+  { cards, view, radius, from }: Pile,
+  list: Element,
+  target: Element,
+  gone: number,
+  start: number,
+): number | null {
+  const all = cardsOf(list);
+  const index = all.findIndex((card) => card.contains(target));
+  const card = cards[index];
+  if (!card) return null;
+  const box = target.getBoundingClientRect();
+  const inCard = box.top - (all[index]?.getBoundingClientRect().top ?? 0);
+  const next = all[index + 1]?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+  const wiped = cutsOf(cards, gone, view, radius)[index]?.top ?? 0;
+  if (box.top >= start && box.bottom <= next + 1 && inCard >= wiped) return null;
+  // Where it is held, and nothing has come yet. A high one further back, until this part is in the view.
+  return card.tall ? Math.min(card.held, card.held + card.top + inCard - from) : card.held;
 }

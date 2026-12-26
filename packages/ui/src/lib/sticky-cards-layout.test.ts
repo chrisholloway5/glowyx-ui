@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   cutsOf,
   descentsOf,
+  freeAt,
+  type Pile,
   type PiledCard,
   type PileSizes,
   pileCards,
@@ -157,5 +159,65 @@ describe("cutsOf", () => {
       expect(cutsOf(cards, gone, 800, radius)).toEqual(cards.map(() => ({ top: 0, bottom: 0 })));
     }
     expect(cutsOf([], 0, 800, radius)).toEqual([]);
+  });
+});
+
+describe("freeAt", () => {
+  /** A list whose cards stand at the given places, each with a button `down` px further. */
+  function draw(tops: readonly number[], down: number) {
+    const list = document.createElement("ul");
+    const buttons = tops.map((top) => {
+      const card = document.createElement("li");
+      const button = document.createElement("button");
+      card.setAttribute("data-sticky-cards-card", "");
+      card.getClientRects = () => [new DOMRect()] as unknown as DOMRectList;
+      card.getBoundingClientRect = () => new DOMRect(0, top, 100, 300);
+      button.getBoundingClientRect = () => new DOMRect(0, top + down, 50, 30);
+      card.append(button);
+      list.append(card);
+      return button;
+    });
+    return { list, buttons };
+  }
+  const measured = (heights: readonly number[]): Pile => ({
+    ids: [],
+    cards: pile(heights),
+    corners: [],
+    radius: 16,
+    view: 800,
+    way: 2000,
+    from: 24,
+  });
+  const ask = (heights: readonly number[], tops: readonly number[], down: number, gone: number) => {
+    const { list, buttons } = draw(tops, down);
+    return buttons.map((button) => freeAt(measured(heights), list, button, gone, 0));
+  };
+
+  it("says when the card of a covered control is held, and nothing for one that is free", () => {
+    const heights = [300, 300, 300];
+    // All are held: at 24, 40 and 56.
+    expect(ask(heights, [24, 40, 56], 100, 640)).toEqual([-24, 308, null]);
+    // The first strip is 16 high, which is too little for a button.
+    expect(ask(heights, [24, 40, 56], 2, 640)).toEqual([-24, 308, null]);
+    // None is held yet.
+    expect(ask(heights, [200, 548, 896], 100, -200)).toEqual([null, null, null]);
+    // The pile has left the view, and even the last one is above it.
+    expect(ask(heights, [-300, -284, -268], 100, 964)).toEqual([-24, 308, 640]);
+  });
+
+  it("goes back in a high card until the control is in the view", () => {
+    const heights = [1200, 300];
+    const [high] = measured(heights).cards;
+    const held = high?.held ?? 0;
+    expect(held).toBe(1200 + 24 - 800);
+    // Near its end: where it is held, everything down there can be seen.
+    expect(ask(heights, [-424, 24], 1000, 1224)[0]).toBe(held);
+    // At its beginning: so far back that it stands where a card is held.
+    expect(ask(heights, [-424, 24], 10, 1224)[0]).toBe(held - 424 + 10 - 24);
+  });
+
+  it("knows nothing about what isn't in a card", () => {
+    const { list } = draw([24, 40], 0);
+    expect(freeAt(measured([300, 300]), list, document.body, 0, 0)).toBeNull();
   });
 });

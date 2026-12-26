@@ -23,13 +23,15 @@ import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
-import { mediaStore } from "../../lib/media-store.js";
-import { findScroller, pageOf, placeInView } from "../../lib/scroll-range.js";
+import { findScroller, placeInView } from "../../lib/scroll-range.js";
 import {
+  cardsOf,
   cutsOf,
   descentsOf,
-  type PiledCard,
-  pileCards,
+  freeAt,
+  type Pile,
+  pileOf,
+  roomy,
   sticksOut,
 } from "../../lib/sticky-cards-layout.js";
 
@@ -54,22 +56,6 @@ const styles = [
   "@media print,(forced-colors:active){[data-sticky-cards-edge],[data-sticky-cards-shade]{display:none}}",
 ].join("");
 
-/** A window that is lower than this keeps its room for reading: the cards stay a plain list. */
-const roomy = "(min-height:480px)";
-
-interface Pile {
-  ids: string[];
-  cards: PiledCard[];
-  /** The round corners of what each card holds, as CSS writes them, and the largest of them in px. */
-  corners: string[];
-  radius: number;
-  view: number;
-  /** The whole way of the list, from the lower edge of the view to the upper one. */
-  way: number;
-  /** Where the first card is held. */
-  from: number;
-}
-
 interface PileContextValue {
   list: RefObject<HTMLElement | null>;
   pile: Pile | null;
@@ -78,63 +64,6 @@ interface PileContextValue {
 const PileContext = createContext<PileContextValue | null>(null);
 
 const px = (value: number) => `${Math.round(value * 100) / 100}px`;
-const read = (value: string) => Number.parseFloat(value) || 0;
-
-const cardsOf = (list: Element) =>
-  [...list.children].filter(
-    (child): child is HTMLElement =>
-      child.hasAttribute("data-sticky-cards-card") && child.getClientRects().length > 0,
-  );
-
-/** What sticks holds on to the nearest box that could scroll, even to one that only cuts off. */
-function holdsOnTo(list: Element): Element | null {
-  const { body, documentElement } = list.ownerDocument;
-  for (let box = list.parentElement; box && box !== documentElement; box = box.parentElement) {
-    // The body's overflow is the page's, unless the html element has one too.
-    if (box === body && getComputedStyle(documentElement).overflowY === "visible") break;
-    if (!/^(visible|clip|)$/.test(getComputedStyle(box).overflowY)) return box;
-  }
-  return null;
-}
-
-/** Measures the list and says where its cards are held, or `null` when they aren't. */
-function pileOf(list: HTMLElement): Pile | null {
-  const scroller = findScroller(list, "y");
-  const found = cardsOf(list);
-  if (found.length < 2 || holdsOnTo(list) !== scroller) return null;
-  if (!scroller && !mediaStore(roomy).matches()) return null;
-
-  const view = (scroller ?? pageOf(list)).clientHeight;
-  const style = getComputedStyle(list);
-  const styles = found.map((card) => getComputedStyle(card));
-  // Things stick below the padding of a box that scrolls.
-  const from =
-    (scroller ? read(getComputedStyle(scroller).paddingTop) : 0) +
-    read(styles[0]?.scrollMarginTop ?? "");
-  const corners = found.map((card) => {
-    const held = card.firstElementChild?.firstElementChild;
-    return (held && getComputedStyle(held).borderRadius) || "0px";
-  });
-  return {
-    ids: found.map((card) => card.dataset.stickyCardsCard ?? ""),
-    cards: pileCards(
-      // The styles' height has its fractions, and nobody's transform.
-      styles.map(({ height }) => read(height)),
-      {
-        view,
-        top: from,
-        peek: read(style.columnGap),
-        gap: read(style.rowGap),
-        before: read(style.borderTopWidth) + read(style.paddingTop),
-      },
-    ),
-    corners,
-    radius: Math.max(...corners.map(read)),
-    view,
-    way: view + read(style.height),
-    from,
-  };
-}
 
 export interface StickyCardsOwnProps {
   /**
@@ -193,6 +122,8 @@ export const StickyCards = forwardRef<HTMLElement, StickyCardsProps>(function St
     (element: HTMLElement) => {
       const view = element.ownerDocument.defaultView;
       view?.addEventListener("resize", measure);
+      // While Safari says that the window is another, it still answers for the old one.
+      const forget = roomy.subscribe(measure);
       if (typeof ResizeObserver !== "undefined") {
         const observer = new ResizeObserver(measure);
         sizes.current = { observer, watched: new Set() };
@@ -203,6 +134,7 @@ export const StickyCards = forwardRef<HTMLElement, StickyCardsProps>(function St
       }
       return () => {
         view?.removeEventListener("resize", measure);
+        forget();
         sizes.current?.observer.disconnect();
         sizes.current = null;
       };
@@ -244,22 +176,10 @@ export const StickyCards = forwardRef<HTMLElement, StickyCardsProps>(function St
   });
 
   useFocusInSight(list, (target) => {
-    const now = pile && look();
-    const all = now && list.current ? cardsOf(list.current) : [];
-    const index = all.findIndex((card) => card.contains(target));
-    const [first] = pile?.cards ?? [];
-    const card = pile?.cards[index];
-    if (!pile || !now || !first || !card) return null;
-    const box = target.getBoundingClientRect();
-    const inCard = box.top - (all[index]?.getBoundingClientRect().top ?? 0);
-    const next = all[index + 1]?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
-    const wiped = cutsOf(pile.cards, now.gone, pile.view, pile.radius)[index]?.top ?? 0;
-    if (box.top >= now.view.start && box.bottom <= next + 1 && inCard >= wiped) return null;
-    // Where nothing lies on its card yet. In a high one further back, until it is in the window.
-    const gone = card.tall
-      ? Math.min(card.held, card.held + card.top + inCard - first.top)
-      : card.held;
-    return now.offset + gone - now.gone;
+    const now = look();
+    if (!pile || !now || !list.current) return null;
+    const free = freeAt(pile, list.current, target, now.gone, now.view.start);
+    return free === null ? null : now.offset + free - now.gone;
   });
 
   const size = (value = Number.NaN) =>

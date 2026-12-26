@@ -32,19 +32,17 @@ const seen = (page: Page) =>
     });
   });
 
-/** Whether the whole element with the focus can be seen: nothing lies on it, and it is in the window. */
+/** Which element has the focus, and whether another lies on it. Firefox is content when most of it is in the window. */
 const focusSeen = (page: Page) =>
   page.evaluate(() => {
     const focused = document.activeElement;
     if (!focused || focused === document.body) return "nothing has the focus";
     const { left, right, top, bottom } = focused.getBoundingClientRect();
-    const free = [
-      [left + 2, top + 2],
-      [right - 2, top + 2],
-      [left + 2, bottom - 2],
-      [right - 2, bottom - 2],
-    ].every(([x = 0, y = 0]) => document.elementFromPoint(x, y) === focused);
-    return `${focused.textContent}${free ? "" : " is covered"}`;
+    const sides = [left + 2, right - 2];
+    const free = [top + 2, (top + bottom) / 2, Math.min(bottom - 2, innerHeight - 1)].every((y) =>
+      sides.every((x) => document.elementFromPoint(x, y) === focused),
+    );
+    return `${focused.textContent}${free ? "" : ` is covered at ${top}`}`;
   });
 
 const held = (page: Page) => page.locator("[data-sticky-cards-card][data-held]").count();
