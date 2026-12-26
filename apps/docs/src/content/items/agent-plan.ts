@@ -180,4 +180,17 @@ export default {
     limit: 5600,
     why: "It is a list to read, an editor with adding, moving and removing, and a bar over the prompt.",
   },
+  variables: [
+    {
+      name: "--glowyx-agent-plan-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the card, or of the bar over a field.",
+    },
+    {
+      name: "--glowyx-agent-plan-list-height",
+      default: "18rem",
+      description: "The most height of the steps before they scroll.",
+    },
+  ],
 } as const satisfies Item;

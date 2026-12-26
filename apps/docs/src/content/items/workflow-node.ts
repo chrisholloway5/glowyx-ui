@@ -243,4 +243,22 @@ export default {
     limit: 4000,
     why: "It draws the step, its joints and seven states, and opens the whole of an error.",
   },
+  variables: [
+    {
+      name: "--glowyx-workflow-node-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-workflow-node-width",
+      default: "15rem",
+      description: "How wide it is.",
+    },
+    {
+      name: "--glowyx-workflow-node-pad",
+      default: "0.75rem",
+      description: "The space inside it.",
+    },
+  ],
 } as const satisfies Item;

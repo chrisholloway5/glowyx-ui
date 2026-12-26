@@ -197,4 +197,12 @@ export default {
     "The line is a button that says whether it is open. The seconds change without being read, and once it has ended its name holds the time in words. The thoughts are a group with that name, so that nobody takes them for the answer, and they aren't read aloud as they come.",
   motion:
     "The words shimmer while it thinks. The thoughts unfold in 150 ms, and where nobody sees them they fold at once. With reduced motion all of it stands still.",
+  variables: [
+    {
+      name: "--glowyx-reasoning-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a `card`.",
+    },
+  ],
 } as const satisfies Item;

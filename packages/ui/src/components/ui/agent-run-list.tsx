@@ -381,7 +381,7 @@ export const AgentRunList = forwardRef<HTMLElement, AgentRunListProps>(function 
                 "m-0 list-none p-0",
                 layout === "grid"
                   ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3"
-                  : "overflow-clip rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+                  : "overflow-clip rounded-(--glowyx-agent-run-list-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
               )}
             >
               {rowsOf(null)}
@@ -564,7 +564,7 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
       "wrap-anywhere min-w-0 rounded-sm border-0 bg-transparent p-0 text-start font-medium text-foreground leading-5 no-underline focus-visible:outline-hidden",
       isPressable
         ? // The whole row takes the press, and wears the ring inside its edge, where nothing cuts it off.
-          "cursor-(--glowyx-cursor-action,pointer) after:absolute after:inset-0 after:rounded-xl focus-visible:after:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:after:inset-ring-ring forced-colors:focus-visible:after:outline-[3px] forced-colors:focus-visible:after:-outline-offset-3 forced-colors:focus-visible:after:outline-[Highlight]"
+          "cursor-(--glowyx-cursor-action,pointer) after:absolute after:inset-0 after:rounded-(--glowyx-agent-run-list-radius,--theme(--radius-xl)) focus-visible:after:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:after:inset-ring-ring forced-colors:focus-visible:after:outline-[3px] forced-colors:focus-visible:after:-outline-offset-3 forced-colors:focus-visible:after:outline-[Highlight]"
         : "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     ),
     {
@@ -616,7 +616,7 @@ export const AgentRun = forwardRef<HTMLLIElement, AgentRunProps>(function AgentR
       className={cn(
         "relative min-w-0",
         layout === "grid"
-          ? "flex flex-col overflow-clip rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs"
+          ? "flex flex-col overflow-clip rounded-(--glowyx-agent-run-list-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs"
           : "border-border [li+&]:border-t",
         layout === "grid" && status === "waiting" && "border-warning/60",
         className,

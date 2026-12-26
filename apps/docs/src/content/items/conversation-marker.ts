@@ -131,4 +131,12 @@ export default {
   },
   accessibility:
     "The words are read as text in their place among the messages; the lines and the icon are hidden. The marker isn't a separator, because screen readers pass over what is inside one. To let people jump from day to day, make it a heading: render={<h3 />}. Say in an action's aria-label what it is about: \"Restore to 14:32\". The marker announces nothing by itself.",
+  variables: [
+    {
+      name: "--glowyx-conversation-marker-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) * 4), 0.875rem)",
+      description: "The corner of a frame round a day or a note.",
+    },
+  ],
 } as const satisfies Item;

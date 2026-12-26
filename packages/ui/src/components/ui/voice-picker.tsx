@@ -630,7 +630,7 @@ export const VoicePickerContent = forwardRef<HTMLDivElement, VoicePickerContentP
             true
           }
           className={cn(
-            "max-h-[min(24rem,var(--available-height))] w-[max(var(--anchor-width),20rem)] gap-0 overflow-hidden p-0",
+            "max-h-[min(var(--glowyx-voice-picker-list-height,24rem),var(--available-height))] w-[max(var(--anchor-width),20rem)] gap-0 overflow-hidden p-0",
             className,
           )}
           {...props}

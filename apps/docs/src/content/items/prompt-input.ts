@@ -236,4 +236,12 @@ export default {
   motion:
     "The border changes its colour over 150 ms, and Send turns into Stop. While a question is on its way a ring turns on the button. With reduced motion all of it changes at once.",
   size: { limit: 5600, why: "Drafts, files, sending, stopping and growing are one box." },
+  variables: [
+    {
+      name: "--glowyx-prompt-input-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

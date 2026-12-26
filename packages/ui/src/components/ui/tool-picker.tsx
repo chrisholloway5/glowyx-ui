@@ -376,7 +376,7 @@ export const ToolPickerContent = forwardRef<HTMLDivElement, ToolPickerContentPro
             className={mergeClassName(
               [
                 popupClasses.surface,
-                "relative w-80 max-h-(--available-height) scroll-py-12 overflow-y-auto overscroll-contain [scrollbar-color:var(--input)_transparent]",
+                "relative w-(--glowyx-tool-picker-list-width,--spacing(80)) max-h-(--available-height) scroll-py-12 overflow-y-auto overscroll-contain [scrollbar-color:var(--input)_transparent]",
               ],
               className,
             )}

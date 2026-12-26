@@ -180,10 +180,10 @@ function usePlan(part: string): Plan {
 }
 
 const rootClasses = {
-  card: "rounded-lg border border-border bg-card shadow-foreground/6 shadow-xs",
+  card: "rounded-(--glowyx-agent-plan-radius,--theme(--radius-lg)) border border-border bg-card shadow-foreground/6 shadow-xs",
   bar: [
     // The prompt below it closes the shape.
-    "rounded-t-lg border border-border border-b-0 bg-muted",
+    "rounded-t-(--glowyx-agent-plan-radius,--theme(--radius-lg)) border border-border border-b-0 bg-muted",
     "transition-[height,opacity,visibility] duration-150 [interpolate-size:allow-keywords] motion-reduce:transition-none",
     "data-gone:invisible data-gone:h-0 data-gone:overflow-hidden data-gone:border-0 data-gone:opacity-0",
   ].join(" "),
@@ -389,7 +389,7 @@ export const AgentPlanHeader = forwardRef<HTMLElement, AgentPlanHeaderProps>(
           <>
             <CollapsibleTrigger
               className={cn(
-                "flex w-full items-center rounded-[calc(var(--radius)-1px)] text-start",
+                "flex w-full items-center rounded-[calc(var(--glowyx-agent-plan-radius,var(--radius))-1px)] text-start",
                 "[:where(&)]:hover:bg-foreground/4",
                 isBar ? "min-h-10 gap-2.5 px-3 py-1.5" : "gap-3 px-4 py-3",
               )}
@@ -559,7 +559,11 @@ export const AgentPlanList = forwardRef<HTMLDivElement, AgentPlanListProps>(func
       {...props}
     >
       {variant === "bar" ? (
-        <ScrollBox axis="y" label={label} className="max-h-72 px-3 py-2">
+        <ScrollBox
+          axis="y"
+          label={label}
+          className="max-h-(--glowyx-agent-plan-list-height,--spacing(72)) px-3 py-2"
+        >
           {list}
         </ScrollBox>
       ) : (

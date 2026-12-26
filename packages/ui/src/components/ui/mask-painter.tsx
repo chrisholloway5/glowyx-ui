@@ -930,7 +930,7 @@ export const MaskPainterCanvas = forwardRef<HTMLElement, MaskPainterCanvasProps>
       "div",
       "mask-painter-canvas",
       cn(
-        "isolate mx-auto max-w-full shrink-0 select-none rounded-xl bg-muted [-webkit-touch-callout:none]",
+        "isolate mx-auto max-w-full shrink-0 select-none rounded-(--glowyx-mask-painter-radius,--theme(--radius-xl)) bg-muted [-webkit-touch-callout:none]",
         "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
         "forced-colors:border forced-colors:border-[CanvasText]",
         disabled && "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50",
@@ -1104,7 +1104,7 @@ export const MaskPainterTools = forwardRef<HTMLElement, MaskPainterToolsProps>(
       "div",
       "mask-painter-tools",
       cn(
-        "mx-auto flex w-fit min-w-0 max-w-full flex-wrap items-center justify-center gap-x-2 rounded-3xl border border-border bg-popover p-1 text-popover-foreground shadow-sm",
+        "mx-auto flex w-fit min-w-0 max-w-full flex-wrap items-center justify-center gap-x-2 rounded-(--glowyx-mask-painter-bar-radius,--theme(--radius-3xl)) border border-border bg-popover p-1 text-popover-foreground shadow-sm",
       ),
       {
         ...props,

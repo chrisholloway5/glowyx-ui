@@ -236,4 +236,17 @@ export default {
     limit: 5600,
     why: "It is a picture with its waiting, its failure, its versions and its buttons.",
   },
+  variables: [
+    {
+      name: "--glowyx-generated-image-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-generated-image-width",
+      default: "20rem",
+      description: "The most width.",
+    },
+  ],
 } as const satisfies Item;

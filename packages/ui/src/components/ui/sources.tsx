@@ -245,7 +245,8 @@ function itemsIn(children: ReactNode, path = ""): { key: string; item: ReactNode
 export type SourcesListProps = PartProps<"ol">;
 
 const listClasses: Record<Variant, string> = {
-  stack: "rounded-lg border border-border bg-card p-1 text-card-foreground",
+  stack:
+    "rounded-(--glowyx-sources-radius,--theme(--radius-lg)) border border-border bg-card p-1 text-card-foreground",
   cards: "gap-3",
   list: "flex flex-col gap-4",
 };
@@ -465,7 +466,7 @@ export const SourceItem = forwardRef<HTMLElement, SourceItemProps>(
         itemClasses[variant][size],
         variant === "stack" && "rounded-md",
         cards && [
-          "flex-col rounded-lg border border-border bg-card text-card-foreground transition-[border-color] duration-150 has-[a:hover,button:hover]:border-input motion-reduce:transition-none",
+          "flex-col rounded-(--glowyx-sources-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground transition-[border-color] duration-150 has-[a:hover,button:hover]:border-input motion-reduce:transition-none",
           "[:where([data-slot=sources-row])_&]:w-56",
         ],
       ),

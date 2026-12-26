@@ -114,4 +114,11 @@ export default {
     limit: 4100,
     why: "It is four drawings in six states, which all blend into each other and follow a sound.",
   },
+  variables: [
+    {
+      name: "--glowyx-voice-orb-size",
+      default: "4.5rem",
+      description: "How large it is.",
+    },
+  ],
 } as const satisfies Item;

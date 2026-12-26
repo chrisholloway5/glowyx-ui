@@ -191,9 +191,9 @@ export type AgentQuestionProps = AgentQuestionOwnProps &
   Omit<PartProps<"div">, keyof AgentQuestionOwnProps>;
 
 const variantClasses = {
-  card: "rounded-xl border border-border bg-card p-4 text-card-foreground shadow-foreground/6 shadow-xs",
+  card: "rounded-(--glowyx-agent-question-radius,--theme(--radius-xl)) border border-border bg-card p-(--glowyx-agent-question-pad,--spacing(4)) text-card-foreground shadow-foreground/6 shadow-xs",
   // It hides what is written behind it, so it never covers more than most of the window.
-  bar: "max-h-[75dvh] overflow-y-auto overscroll-contain rounded-xl border border-input bg-card p-3 text-card-foreground shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]",
+  bar: "max-h-[75dvh] overflow-y-auto overscroll-contain rounded-(--glowyx-agent-question-radius,--theme(--radius-xl)) border border-input bg-card p-(--glowyx-agent-question-pad,--spacing(3)) text-card-foreground shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]",
 };
 
 const receiptClasses = "border-border border-s-2 ps-3";

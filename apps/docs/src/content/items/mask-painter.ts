@@ -192,4 +192,18 @@ function SendButton() {
     limit: 7300,
     why: "A brush, an eraser and a box, each by mouse, pen, fingers and keys, with the row of tools, the menu and a hook for tools of your own.",
   },
+  variables: [
+    {
+      name: "--glowyx-mask-painter-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the picture.",
+    },
+    {
+      name: "--glowyx-mask-painter-bar-radius",
+      type: "radius",
+      default: "1.5rem",
+      description: "The corner of the bar with the tools.",
+    },
+  ],
 } as const satisfies Item;

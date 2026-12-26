@@ -182,4 +182,12 @@ export default {
     "A form with a named text box, whose description is the hint: people hear what will be replaced before they send. An Enter that confirms a word in Japanese, Chinese or Korean doesn't send. The question after the first Escape and an error are read out, and both describe the text box. When the editor closes, the focus goes back to the button that opened it. If that one has gone, it goes to the message, so that Tab goes on from there.",
   motion:
     "Nothing moves but the ring in the button while it saves, which stands still with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-message-editor-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

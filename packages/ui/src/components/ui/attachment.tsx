@@ -236,7 +236,11 @@ function useAttachment(part: string): AttachmentState {
 }
 
 const boxes: Record<Variant, Record<Size, string>> = {
-  tile: { sm: "size-12", md: "size-16", lg: "size-20" },
+  tile: {
+    sm: "size-(--glowyx-attachment-tile-size,--spacing(12))",
+    md: "size-(--glowyx-attachment-tile-size,--spacing(16))",
+    lg: "size-(--glowyx-attachment-tile-size,--spacing(20))",
+  },
   row: {
     sm: "min-h-10 w-56 gap-2.5 px-2 py-0.5",
     md: "min-h-12 w-64 gap-3 px-2.5 py-1",
@@ -387,7 +391,9 @@ export const Attachment = forwardRef<HTMLElement, AttachmentProps>(function Atta
         title={tile ? name : undefined}
         className={cn(
           "group/attachment flex min-w-0 max-w-full items-center border border-border bg-card text-start text-card-foreground focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-offset-2",
-          variant === "chip" ? "rounded-md" : "rounded-lg",
+          variant === "chip"
+            ? "rounded-(--glowyx-attachment-radius,--theme(--radius-md))"
+            : "rounded-(--glowyx-attachment-radius,--theme(--radius-lg))",
           tile && failed ? failedTiles[size] : boxes[variant][size],
           tile && "shrink-0",
           tile && !failed && "flex-col justify-center gap-0.5",
@@ -466,7 +472,10 @@ export const AttachmentMedia = forwardRef<HTMLElement, AttachmentMediaProps>(
         "flex shrink-0 items-center justify-center",
         alone ? "absolute inset-0 rounded-[inherit]" : "relative",
         wide
-          ? ["self-stretch rounded-s-[calc(var(--radius)-1px)] bg-muted", failedPictures[size]]
+          ? [
+              "self-stretch rounded-s-[calc(var(--glowyx-attachment-radius,var(--radius))-1px)] bg-muted",
+              failedPictures[size],
+            ]
           : !alone && pictures[variant][size],
         image && ["overflow-hidden bg-muted", !alone && !wide && "rounded-sm"],
       ),

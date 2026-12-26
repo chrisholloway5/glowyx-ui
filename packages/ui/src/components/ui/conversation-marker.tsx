@@ -159,7 +159,7 @@ export const ConversationMarker = forwardRef<HTMLElement, ConversationMarkerProp
                 variant === "note" ? "flex items-start gap-1.5" : "text-pretty text-center",
                 isPill && [
                   // Round with one row, and with more no rounder than that.
-                  "rounded-[min(calc(var(--radius)*4),0.875rem)] border border-transparent px-3 py-1",
+                  "rounded-(--glowyx-conversation-marker-radius,min(calc(var(--radius)*4),0.875rem)) border border-transparent px-3 py-1",
                   kind === "unread"
                     ? "bg-[color-mix(in_oklab,--theme(--color-primary)_10%,--theme(--color-card))]"
                     : "bg-muted",

@@ -229,4 +229,12 @@ export default {
     limit: 5600,
     why: "Sorting that holds still, helpers, silence and the buttons for each state are one list.",
   },
+  variables: [
+    {
+      name: "--glowyx-agent-run-list-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the frame, or of each card.",
+    },
+  ],
 } as const satisfies Item;

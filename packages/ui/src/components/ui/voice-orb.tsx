@@ -292,7 +292,12 @@ const styles = [
 
 const between = `color-mix(in oklab, ${cobalt}, ${coral})`;
 
-const sizes: Record<Size, string> = { sm: "size-8", md: "size-18", lg: "size-36", xl: "size-60" };
+const sizes: Record<Size, string> = {
+  sm: "size-(--glowyx-voice-orb-size,--spacing(8))",
+  md: "size-(--glowyx-voice-orb-size,--spacing(18))",
+  lg: "size-(--glowyx-voice-orb-size,--spacing(36))",
+  xl: "size-(--glowyx-voice-orb-size,--spacing(60))",
+};
 
 const icons: Record<VoiceOrbState, LucideIcon> = {
   idle: AudioLinesIcon,

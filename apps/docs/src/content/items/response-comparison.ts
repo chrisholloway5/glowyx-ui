@@ -180,4 +180,12 @@ export default {
     limit: 4700,
     why: "It is columns and tabs in one, scrolls them together, and holds the blind choice with its words.",
   },
+  variables: [
+    {
+      name: "--glowyx-response-comparison-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

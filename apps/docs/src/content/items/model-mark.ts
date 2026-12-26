@@ -100,4 +100,12 @@ export default {
   },
   accessibility:
     "The mark is hidden from screen readers, because the name stands beside it. Where it doesn't, pass decorative={false}: then it is an image with the name. The letters have at least 4.5:1 on every tone, in light and dark. Two makers may share a colour, so never let the mark alone say which model it is. In forced colours the outline and the letters stay.",
+  variables: [
+    {
+      name: "--glowyx-model-mark-radius",
+      type: "radius",
+      default: "33%",
+      description: "The corner of a `rounded` one.",
+    },
+  ],
 } as const satisfies Item;

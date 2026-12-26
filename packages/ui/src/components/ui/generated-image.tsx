@@ -227,7 +227,11 @@ function useShown(target: string | undefined) {
   return { shown, broken: target !== undefined && broken === target, fail };
 }
 
-const widths = { sm: "max-w-40", md: "max-w-80", lg: "max-w-lg" };
+const widths = {
+  sm: "max-w-(--glowyx-generated-image-width,--spacing(40))",
+  md: "max-w-(--glowyx-generated-image-width,--spacing(80))",
+  lg: "max-w-(--glowyx-generated-image-width,--theme(--container-lg))",
+};
 const surround =
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background";
 
@@ -403,7 +407,7 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         data-size={size}
         data-paused={busy && !running ? "" : undefined}
         className={cn(
-          "relative isolate grid aspect-(--glowyx-generated-image-ratio) w-full min-w-0 rounded-xl bg-muted text-foreground forced-colors:border",
+          "relative isolate grid aspect-(--glowyx-generated-image-ratio) w-full min-w-0 rounded-(--glowyx-generated-image-radius,--theme(--radius-xl)) bg-muted text-foreground forced-colors:border",
           surround,
           group ? "" : widths[size],
           className,

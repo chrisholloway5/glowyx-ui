@@ -228,9 +228,9 @@ const frameClasses = {
     ].join(" "),
   },
   size: {
-    sm: "rounded-lg",
-    md: "rounded-xl",
-    lg: "rounded-[calc(var(--radius)*1.5)]",
+    sm: "rounded-(--glowyx-prompt-input-radius,--theme(--radius-lg))",
+    md: "rounded-(--glowyx-prompt-input-radius,--theme(--radius-xl))",
+    lg: "rounded-(--glowyx-prompt-input-radius,calc(var(--radius)*1.5))",
   },
 };
 

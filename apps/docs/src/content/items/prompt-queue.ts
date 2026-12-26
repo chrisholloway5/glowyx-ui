@@ -168,4 +168,17 @@ export default {
     limit: 4600,
     why: "Five actions as buttons and as a menu, undo in place, dragging, and the focus that goes on when a prompt leaves.",
   },
+  variables: [
+    {
+      name: "--glowyx-prompt-queue-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The two corners at the top, over the field.",
+    },
+    {
+      name: "--glowyx-prompt-queue-list-height",
+      default: "12rem",
+      description: "The most height of the prompts before they scroll.",
+    },
+  ],
 } as const satisfies Item;
