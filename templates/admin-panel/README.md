@@ -51,7 +51,7 @@ A list of orders is asked for with what is searched, filtered and sorted, and wi
 
 ## What the browser keeps
 
-The look that somebody has chosen, the views they have saved and a half-filled product stay in this browser (`localStorage`), also after they have gone. What was changed in the sample goes with the tab (`sessionStorage`).
+The look that somebody has chosen, the views they have saved and a half-filled product stay in this browser (`localStorage`), also after they have gone, and so does whether the bar at the side is folded (a cookie, `panel`). What was changed in the sample goes with the tab (`sessionStorage`).
 
 ## Before it goes live
 

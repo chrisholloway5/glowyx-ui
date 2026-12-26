@@ -628,3 +628,29 @@ test("runs from right to left without anything sticking out", async ({ page }) =
 test("the address of an order names its list, so that a link leads into the same work", () => {
   expect(orderHref("58213", pack)).toContain(`id=58213&${pack}`);
 });
+
+test("keeps the bar at the side folded for whoever has folded it", async ({ page }) => {
+  await open(page, "/orders/");
+  const bar = page.locator("[data-slot=sidebar]").first();
+  const wide = (await bar.boundingBox())?.width ?? 0;
+  await page.keyboard.press("ControlOrMeta+b");
+  await expect.poll(async () => (await bar.boundingBox())?.width ?? wide).toBeLessThan(wide / 2);
+  await page.reload();
+  await expect(rows(page)).toHaveCount(50);
+  await expect.poll(async () => (await bar.boundingBox())?.width ?? wide).toBeLessThan(wide / 2);
+  // Its links are signs alone now, and still have their names.
+  await expect(page.getByRole("link", { name: "Customers" })).toBeVisible();
+});
+
+test("prints an order without what stands round it", async ({ page }) => {
+  await open(page, "/orders/order/?id=58201");
+  await expect(h1(page)).toContainText("58201");
+  await expect(page.getByRole("table", { name: "What is in it" })).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("table", { name: "What is in it" })).toBeVisible();
+  await expect(page.getByText(`${site.name}, order`)).toBeVisible();
+  for (const name of ["Mark packed", "Hold", "Change"]) {
+    await expect(page.getByRole("button", { name })).toHaveCount(0);
+  }
+  await expect(page.getByRole("navigation", { name: "Pages" })).toBeHidden();
+});

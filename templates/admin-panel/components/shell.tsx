@@ -101,7 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
             onPress={() => router.push(page.href.slice(addressOf("").length) || "/")}
           />
         ))}
-      <AppShell headerHeight={12} regionKey="f6">
+      <AppShell headerHeight={12} regionKey="f6" saveAs="panel">
         <AppShellHeader className="gap-2 border-border border-b px-4">
           <SidebarTrigger size="sm" />
           <Button
