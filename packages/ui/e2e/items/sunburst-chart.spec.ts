@@ -67,6 +67,21 @@ test("the keys go round and outwards, open and come back", everywhere, async ({ 
   await expect(slider(page)).toHaveAttribute("aria-valuetext", /^Home: 137,/);
 });
 
+test("a key goes up from the path too, and the focus stays on it", everywhere, async ({ page }) => {
+  await open(page, "Spending");
+  await slider(page).focus();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Home", exact: true }).focus();
+  // Once more than there are levels. From a lost focus the last one would leave the page in some browsers.
+  for (const name of ["Home", "Year", "Year"]) {
+    await page.keyboard.press("Backspace");
+    await expect(here(page)).toHaveText(name);
+    await expect(here(page)).toBeFocused();
+  }
+});
+
 for (const { width, dir, scene } of [
   { width: 800, dir: "ltr", scene: "Spending" },
   { width: 800, dir: "rtl", scene: "Around" },
