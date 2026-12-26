@@ -78,6 +78,10 @@ export function TeamHiringCount({
   );
 }
 
+/** How many stand in a row: the first of these numbers with which nobody sits alone in the last one. */
+const rowOf = (count: number, sizes: readonly [number, ...number[]]) =>
+  sizes.find((size) => count % size !== 1) ?? sizes[0];
+
 /** The faces, and the empty chairs among them. On a phone, where no role fits between faces, they come below. */
 export function TeamHiringPlaces({
   people = ourPeople,
@@ -97,11 +101,14 @@ export function TeamHiringPlaces({
   };
   return (
     <div
-      className={cn(
-        "relative grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(4.5rem,(100%-2rem)/3)),1fr))] gap-x-4 gap-y-6 border-foreground border-t pt-8 @2xl:grid-cols-4 @5xl:gap-x-8 @5xl:gap-y-10",
-        // Five in a row, or six where the last one would sit alone.
-        total % 5 === 1 && total % 6 !== 1 ? "@5xl:grid-cols-6" : "@5xl:grid-cols-5",
-      )}
+      className="relative grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(4.5rem,(100%-(var(--phone)-1)*1rem)/var(--phone))),1fr))] gap-x-4 gap-y-6 border-foreground border-t pt-8 @2xl:grid-cols-[repeat(var(--tablet),minmax(0,1fr))] @5xl:grid-cols-[repeat(var(--desk),minmax(0,1fr))] @5xl:gap-x-8 @5xl:gap-y-10"
+      style={
+        {
+          "--phone": rowOf(people.length, [3, 4]),
+          "--tablet": rowOf(total, [4, 5, 3]),
+          "--desk": rowOf(total, [5, 6, 4]),
+        } as CSSProperties
+      }
     >
       <SectionItemTitle className="sr-only">{labels.people}</SectionItemTitle>
       <ul

@@ -43,6 +43,36 @@ test("the chairs stand among the faces, and in rows below them on a phone", { ta
   }
 });
 
+test("nobody sits alone in the last row", { tag }, async ({ page }) => {
+  const people = (count: number) =>
+    Array.from({ length: count }, (_, at) => ({ id: `p${at}`, name: `P${at}` }));
+  for (const [width, props] of [
+    [768, {}],
+    [1280, {}],
+    [1280, { people: people(19) }],
+    [768, { people: people(19) }],
+    [1280, { people: people(29) }],
+    [390, { people: people(10) }],
+    [390, { people: people(4), places: [] }],
+    [768, { people: people(5), places: [] }],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, props);
+    // On a phone each chair has a row of its own.
+    const items = width < 700 ? page.locator("ul").first().locator("li") : page.locator("li");
+    const tops = await items.evaluateAll((all) =>
+      all.map((item) => Math.round(item.getBoundingClientRect().top)),
+    );
+    const last = Math.max(...tops);
+    const said = `${tops.length} at ${width} px`;
+    expect(tops.filter((top) => Math.abs(top - last) < 8).length, said).toBeGreaterThan(1);
+    expect(
+      tops.filter((top) => Math.abs(top - Math.min(...tops)) < 8).length,
+      said,
+    ).toBeGreaterThan(2);
+  }
+});
+
 test("a chair is as large as a face, and opens wherever it is pressed", { tag }, async ({
   page,
 }) => {
