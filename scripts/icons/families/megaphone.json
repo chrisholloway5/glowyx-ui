@@ -1,0 +1,9 @@
+{
+  "id": "megaphone",
+  "title": "Megaphone",
+  "category": "marketing",
+  "names": ["announcement", "campaign"],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "zap", "search", "play"]
+}
