@@ -1,0 +1,21 @@
+{
+  "id": "stairs-up",
+  "title": "Stairs with arrow up",
+  "category": "buildings",
+  "tags": [
+    "escalator up",
+    "upload stairs",
+    "stairs up",
+    "send stairs",
+    "raise stairs",
+    "upload steps",
+    "moving stairs",
+    "mall",
+    "rise"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-arrow-up", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

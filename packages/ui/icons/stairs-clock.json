@@ -1,0 +1,18 @@
+{
+  "id": "stairs-clock",
+  "title": "Stairs with clock",
+  "category": "buildings",
+  "tags": [
+    "stairs history",
+    "recent stairs",
+    "scheduled stairs",
+    "stairs time",
+    "steps history",
+    "recent steps"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

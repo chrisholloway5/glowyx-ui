@@ -1,0 +1,18 @@
+{
+  "id": "stairs-alert",
+  "title": "Stairs with alert",
+  "category": "buildings",
+  "tags": [
+    "stairs warning",
+    "stairs problem",
+    "stairs error",
+    "check stairs",
+    "steps warning",
+    "steps problem"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "stairs-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
