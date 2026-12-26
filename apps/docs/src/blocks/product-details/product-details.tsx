@@ -265,7 +265,7 @@ export function ProductDetails({
   );
 
   const part = ({ id, title, content }: (typeof parts)[number], className?: string) => (
-    <div key={id} className={cn("grid min-w-0 grid-cols-1 gap-3", className)}>
+    <div key={id} className={cn("grid min-w-0 grid-cols-1 content-start gap-3", className)}>
       <SectionItemTitle>{title}</SectionItemTitle>
       <ShowMore
         height="var(--fold)"

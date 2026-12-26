@@ -145,3 +145,18 @@ test("a folded part that is open doesn't say its first facts twice", async ({ pa
   await expect(said).toBeHidden();
   await expect(page.getByRole("definition").filter({ hasText: "Cotton with" })).toBeVisible();
 });
+
+test("beside a longer part a short one keeps its facts under its title", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await openPiece(page, show, { props: { story: [], highlights: [] } });
+  /** From the upper edge of the title to that of its facts: a title that is stretched counts too. */
+  const depthOf = async (title: string) => {
+    const heading = page.getByRole("heading", { name: title });
+    const above = await heading.boundingBox();
+    const below = await heading.locator("xpath=following-sibling::*[1]").boundingBox();
+    return (below?.y ?? 0) - (above?.y ?? 0);
+  };
+  const longest = await depthOf("Measures");
+  for (const title of ["Material", "Origin", "Care"])
+    expect(Math.abs((await depthOf(title)) - longest), title).toBeLessThanOrEqual(1);
+});
