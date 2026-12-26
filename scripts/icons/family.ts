@@ -83,8 +83,9 @@ export function membersOf(family: Family, badges: Badges): DrawingSource[] {
 }
 
 const WIDTH = 100;
-/** JSON as the formatter leaves it: what fits stays on its line. */
-function text(value: unknown, indent = "", before = 0): string {
+const comma = (at: number, { length }: readonly unknown[]) => (at < length - 1 ? 1 : 0);
+/** JSON as the formatter leaves it: what fits stays on its line, with the comma that follows it. */
+function text(value: unknown, indent = "", before = 0, after = 0): string {
   const flat = (one: unknown): string => {
     if (Array.isArray(one)) return `[${one.map(flat).join(", ")}]`;
     if (typeof one !== "object" || one === null) return JSON.stringify(one);
@@ -95,15 +96,15 @@ function text(value: unknown, indent = "", before = 0): string {
   };
   const line = flat(value);
   const isTop = indent === "" && !Array.isArray(value);
-  if (!isTop && indent.length + before + line.length < WIDTH) return line;
+  if (!isTop && indent.length + before + line.length + after <= WIDTH) return line;
   const inner = `${indent}  `;
   if (Array.isArray(value)) {
-    return `[\n${value.map((one) => inner + text(one, inner)).join(",\n")}\n${indent}]`;
+    return `[\n${value.map((one, at) => inner + text(one, inner, 0, comma(at, value))).join(",\n")}\n${indent}]`;
   }
   if (typeof value !== "object" || value === null) return line;
-  const lines = Object.entries(value).map(([key, one]) => {
+  const lines = Object.entries(value).map(([key, one], at, all) => {
     const name = `${JSON.stringify(key)}: `;
-    return `${inner}${name}${text(one, inner, name.length)}`;
+    return `${inner}${name}${text(one, inner, name.length, comma(at, all))}`;
   });
   return `{\n${lines.join(",\n")}\n${indent}}`;
 }
