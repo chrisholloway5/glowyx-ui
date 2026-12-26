@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 773,
+    "components": 777,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -434,6 +434,10 @@
       "two-step-setup": "Two-step Setup | Switches on the second step: an app, a passkey or messages, one try, and codes to save."
     },
     "sections-work": {
+      "bulk-change": "Bulk Change | Changes some fields of many records at once, with a look at the result before.",
+      "form-create": "Create Form | A form page in sections, each with its explanation beside the fields, then Create.",
+      "export-dialog": "Export Dialog | Which rows, which columns and in what form: a file that arrives as expected.",
+      "form-drawer": "Quick Create Drawer | A short form that opens over the list, saves, and can begin the next one at once.",
       "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
     },
     "templates": {

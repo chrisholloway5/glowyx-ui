@@ -4,7 +4,7 @@ import { openPiece } from "./page.js";
 
 const show = { id: "export-dialog", show: "block" };
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name });
-const look = (page: Page) => page.getByRole("region", { name: "First five lines" });
+const look = (page: Page) => page.getByRole("region", { name: "First lines" });
 
 async function open(
   page: Page,

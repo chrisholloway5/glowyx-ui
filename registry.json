@@ -9210,6 +9210,46 @@
       ]
     },
     {
+      "name": "bulk-change",
+      "type": "registry:block",
+      "title": "Bulk Change",
+      "description": "Changes some fields of many records at once, with a look at the result before.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-apply.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-done.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-look.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/bulk-change/bulk-change-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "check-inbox",
       "type": "registry:block",
       "title": "Check Your Inbox",
@@ -9234,6 +9274,38 @@
       ]
     },
     {
+      "name": "form-create",
+      "type": "registry:block",
+      "title": "Create Form",
+      "description": "A form page in sections, each with its explanation beside the fields, then Create.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/form-create/form-create.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-create/form-create-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-create/form-create-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-create/form-create-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-create/form-create-preview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-create/form-create-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-sessions",
       "type": "registry:block",
       "title": "Devices and Sessions",
@@ -9253,6 +9325,42 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-sessions/settings-sessions-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "export-dialog",
+      "type": "registry:block",
+      "title": "Export Dialog",
+      "description": "Which rows, which columns and in what form: a file that arrives as expected.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-choices.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-file.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-look.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/export-dialog/export-dialog-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -9393,6 +9501,34 @@
         },
         {
           "path": "apps/docs/src/blocks/settings-profile/settings-profile-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-drawer",
+      "type": "registry:block",
+      "title": "Quick Create Drawer",
+      "description": "A short form that opens over the list, saves, and can begin the next one at once.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/form-drawer/form-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-drawer/form-drawer-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-drawer/form-drawer-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-drawer/form-drawer-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/form-drawer/form-drawer-sample.ts",
           "type": "registry:component"
         }
       ]

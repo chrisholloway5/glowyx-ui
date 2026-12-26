@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
 [Website sections](#website-sections) (77) ·
-[App sections](#app-sections) (22) ·
+[App sections](#app-sections) (26) ·
 [Shop sections](#shop-sections) (14) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -849,14 +849,18 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Accept an Invitation](https://glowyx-ui.com/docs/blocks/invite-accept/) | Says who invites whom into what, with a way for the wrong account and a dead link. |
 | [Account Settings](https://glowyx-ui.com/docs/blocks/settings-account/) | The address you sign in with, the ones that get you back in, a phone number, and the end. |
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
+| [Bulk Change](https://glowyx-ui.com/docs/blocks/bulk-change/) | Changes some fields of many records at once, with a look at the result before. |
 | [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
+| [Create Form](https://glowyx-ui.com/docs/blocks/form-create/) | A form page in sections, each with its explanation beside the fields, then Create. |
 | [Devices and Sessions](https://glowyx-ui.com/docs/blocks/settings-sessions/) | Every device and program that is signed in, and one press to end any of it. |
+| [Export Dialog](https://glowyx-ui.com/docs/blocks/export-dialog/) | Which rows, which columns and in what form: a file that arrives as expected. |
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
 | [Forgot Password](https://glowyx-ui.com/docs/blocks/forgot-password/) | Asks for the address and sends a link, without telling who has an account. |
 | [Needs You Now](https://glowyx-ui.com/docs/blocks/panel-attention/) | What has to be dealt with today, worst first, each with its next step and an Undo. |
 | [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the mail, and says what happens to other devices. |
 | [Password Settings](https://glowyx-ui.com/docs/blocks/settings-password/) | Changes the password, or adds a first one for people who came in through a provider. |
 | [Profile Settings](https://glowyx-ui.com/docs/blocks/settings-profile/) | Picture, name, short name and a few lines about yourself, beside the card that others see. |
+| [Quick Create Drawer](https://glowyx-ui.com/docs/blocks/form-drawer/) | A short form that opens over the list, saves, and can begin the next one at once. |
 | [Security Settings](https://glowyx-ui.com/docs/blocks/settings-security/) | What protects the account at a glance, the next thing to do, and what happened lately. |
 | [Settings on One Page](https://glowyx-ui.com/docs/blocks/settings-page/) | Every setting of a small product on one page, with jump links and one Save bar. |
 | [Settings Shell](https://glowyx-ui.com/docs/blocks/settings-shell/) | The frame of a settings area: grouped pages, a search, and a list of its own on phones. |

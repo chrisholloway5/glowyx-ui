@@ -105,7 +105,7 @@ test("a picture is in the preview at once, and Create ends on a result that has 
   await expect(page.getByText("Stage.png").first()).toBeVisible();
   await expect(async () => {
     await button(page, "Create event").click({ timeout: 1000 });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("is in the calendar", {
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("is created", {
       timeout: 1500,
     });
   }).toPass();

@@ -48,6 +48,8 @@ export const blocks = {
     })),
   "blog-topic": () =>
     import("../blocks/blog-topic/blog-topic.tsx").then((file) => ({ default: file.BlogTopic })),
+  "bulk-change": () =>
+    import("../blocks/bulk-change/bulk-change.tsx").then((file) => ({ default: file.BulkChange })),
   "cart-drawer": () =>
     import("../blocks/cart-drawer/cart-drawer.tsx").then((file) => ({ default: file.CartDrawer })),
   "cart-page": () =>
@@ -104,6 +106,10 @@ export const blocks = {
     })),
   "docs-page": () =>
     import("../blocks/docs-page/docs-page.tsx").then((file) => ({ default: file.DocsPage })),
+  "export-dialog": () =>
+    import("../blocks/export-dialog/export-dialog.tsx").then((file) => ({
+      default: file.ExportDialog,
+    })),
   "features-grid": () =>
     import("../blocks/features-grid/features-grid.tsx").then((file) => ({
       default: file.FeaturesGrid,
@@ -138,6 +144,10 @@ export const blocks = {
     import("../blocks/forgot-password/forgot-password.tsx").then((file) => ({
       default: file.ForgotPassword,
     })),
+  "form-create": () =>
+    import("../blocks/form-create/form-create.tsx").then((file) => ({ default: file.FormCreate })),
+  "form-drawer": () =>
+    import("../blocks/form-drawer/form-drawer.tsx").then((file) => ({ default: file.FormDrawer })),
   "hero-picture-full": () =>
     import("../blocks/hero-picture-full/hero-picture-full.tsx").then((file) => ({
       default: file.HeroPictureFull,

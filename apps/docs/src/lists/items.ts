@@ -132,6 +132,7 @@ import boxPlotItem from "../content/items/box-plot.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
 import browserFrameItem from "../content/items/browser-frame.ts";
+import bulkChangeItem from "../content/items/bulk-change.ts";
 import bumpChartItem from "../content/items/bump-chart.ts";
 import bumpChartPathsItem from "../content/items/bump-chart-paths.ts";
 import bumpChartRanksItem from "../content/items/bump-chart-ranks.ts";
@@ -431,6 +432,7 @@ import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
+import exportDialogItem from "../content/items/export-dialog.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import featuresGridItem from "../content/items/features-grid.ts";
 import featuresProjectsItem from "../content/items/features-projects.ts";
@@ -1065,7 +1067,9 @@ import forceLayoutItem from "../content/items/force-layout.ts";
 import forgotPasswordItem from "../content/items/forgot-password.ts";
 import formItem from "../content/items/form.ts";
 import formChangesItem from "../content/items/form-changes.ts";
+import formCreateItem from "../content/items/form-create.ts";
 import formDataItem from "../content/items/form-data.ts";
+import formDrawerItem from "../content/items/form-drawer.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formNamesContextItem from "../content/items/form-names-context.ts";
 import formValueItem from "../content/items/form-value.ts";
@@ -2702,14 +2706,18 @@ export const items = listOf(
   inviteAcceptItem,
   settingsAccountItem,
   analyticsDashboardItem,
+  bulkChangeItem,
   checkInboxItem,
+  formCreateItem,
   settingsSessionsItem,
+  exportDialogItem,
   figuresRowItem,
   forgotPasswordItem,
   panelAttentionItem,
   newPasswordItem,
   settingsPasswordItem,
   settingsProfileItem,
+  formDrawerItem,
   settingsSecurityItem,
   settingsPageItem,
   settingsShellItem,

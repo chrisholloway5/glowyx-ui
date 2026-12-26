@@ -76,6 +76,27 @@ test("one after the other goes in from the keyboard, with the day and the projec
   await expect(page.getByText(/in 11 expenses/)).toBeVisible();
 });
 
+test("Undo in the open form takes the last one out, and leaves the focus at the line", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  await button(page, "Add expense").click();
+  await fill(page, "Taxi", "18.40");
+  await fillRest(page);
+  await form(page).getByRole("checkbox", { name: "Add another" }).click();
+  await box(page, "Amount").press("Enter");
+  await expect(box(page, "What")).toBeFocused();
+  await form(page).getByRole("button", { name: "Undo" }).press("Enter");
+  const line = form(page).getByText("Taxi was taken out again.");
+  await expect(line).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(box(page, "What")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(form(page)).toBeHidden();
+  await expect(page.getByText(/in 9 expenses/)).toBeVisible();
+});
+
 test("a large amount opens More details at the receipt, and the form stays", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await openPiece(page, show);
