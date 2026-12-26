@@ -1,0 +1,14 @@
+{
+  "id": "inbox-heart",
+  "title": "Inbox with heart",
+  "category": "mail",
+  "tags": [
+    "loved inbox",
+    "liked inbox",
+    "inbox wishlist",
+    "health inbox",
+    "loved incoming mail",
+    "liked incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-heart" }]
+}
