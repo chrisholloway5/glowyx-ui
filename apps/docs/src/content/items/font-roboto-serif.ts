@@ -46,6 +46,7 @@ export default {
         default: 400,
       },
     ],
+    axesCss: "full.css",
     italic: true,
     latinKb: 66,
     suits: "articles inside apps set in Roboto",

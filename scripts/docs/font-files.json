@@ -3111,6 +3111,9 @@
       "roboto-serif-vietnamese-wght-normal.woff2": 12144,
       "roboto-serif-latin-wght-normal.woff2": 66088
     },
+    "axes": {
+      "roboto-serif-latin-full-normal.woff2": 627164
+    },
     "italic": {
       "roboto-serif-latin-wght-italic.woff2": 73828
     },
