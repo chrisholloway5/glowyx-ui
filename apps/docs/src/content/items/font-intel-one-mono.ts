@@ -31,7 +31,7 @@ export default {
     ],
     italic: true,
     latinKb: 20,
-    suits: "code and terminals for tired or weak eyes",
+    suits: "code, terminals and logs in small sizes",
     goesWith: [
       {
         font: "font-atkinson-hyperlegible-next",

@@ -4,7 +4,7 @@ export default {
   kind: "font",
   id: "font-signika",
   title: "Signika",
-  description: "A soft sans made for wayfinding, still clear from far away.",
+  description: "A soft, rather narrow sans made for wayfinding and signs.",
   category: "typography",
   keywords: ["wayfinding", "signage", "museum", "map"],
   font: {

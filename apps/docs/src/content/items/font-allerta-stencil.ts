@@ -5,7 +5,7 @@ export default {
   kind: "font",
   id: "font-allerta-stencil",
   title: "Allerta Stencil",
-  description: "A clear sign sans with stencil cuts, still easy to read from afar.",
+  description: "A sign sans with stencil cuts, drawn to be read from a distance.",
   category: "typography",
   keywords: ["stencil", "signage", "crate", "warehouse", "one weight"],
   notes: [oneWeight],

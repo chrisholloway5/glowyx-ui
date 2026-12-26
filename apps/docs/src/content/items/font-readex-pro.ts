@@ -4,7 +4,7 @@ export default {
   kind: "font",
   id: "font-readex-pro",
   title: "Readex Pro",
-  description: "Lexend carried over to Arabic, with wide spacing for easier reading.",
+  description: "Lexend carried over to Arabic, as wide and as widely spaced.",
   category: "typography",
   keywords: ["arabic font", "lexend", "legibility", "learning", "rtl"],
   font: {

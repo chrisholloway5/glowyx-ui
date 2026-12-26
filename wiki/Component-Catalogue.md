@@ -746,7 +746,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Alex Brush](https://glowyx-ui.com/docs/fonts/font-alex-brush/) | A flowing brush script with short stems, so its lines can stand close. |
 | [Alexandria](https://glowyx-ui.com/docs/fonts/font-alexandria/) | Montserrat's Arabic companion, wide and geometric. |
 | [Alfa Slab One](https://glowyx-ui.com/docs/fonts/font-alfa-slab-one/) | A single, very heavy slab weight, for badges and packaging. |
-| [Allerta Stencil](https://glowyx-ui.com/docs/fonts/font-allerta-stencil/) | A clear sign sans with stencil cuts, still easy to read from afar. |
+| [Allerta Stencil](https://glowyx-ui.com/docs/fonts/font-allerta-stencil/) | A sign sans with stencil cuts, drawn to be read from a distance. |
 | [Allura](https://glowyx-ui.com/docs/fonts/font-allura/) | A clean formal script with plain capitals, legible for its kind. |
 | [Almarai](https://glowyx-ui.com/docs/fonts/font-almarai/) | A clear Arabic sans, wide in its small shapes, for screens and packages. |
 | [Alumni Sans](https://glowyx-ui.com/docs/fonts/font-alumni-sans/) | A narrow family that began as Impact and thinned out to a hairline. |
@@ -1040,7 +1040,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Metal Mania](https://glowyx-ui.com/docs/fonts/font-metal-mania/) | The spiked capitals of heavy-metal record sleeves. |
 | [Michroma](https://glowyx-ui.com/docs/fonts/font-michroma/) | The rounded square of 1960s science fiction, very wide and light. |
 | [Micro 5](https://glowyx-ui.com/docs/fonts/font-micro-5/) | A five-stitch alphabet for knitters, about as small as letters can get. |
-| [Miriam Libre](https://glowyx-ui.com/docs/fonts/font-miriam-libre/) | A one-line Hebrew sans after the Miriam type of 1908. |
+| [Miriam Libre](https://glowyx-ui.com/docs/fonts/font-miriam-libre/) | A Hebrew sans of even strokes, after the Miriam type of 1908. |
 | [Mitr](https://glowyx-ui.com/docs/fonts/font-mitr/) | A broad, rounded Thai whose name means friend, dark even in regular. |
 | [Modak](https://glowyx-ui.com/docs/fonts/font-modak/) | Devanagari as plump as the sweet it is named after, with thin gaps inside. |
 | [Mogra](https://glowyx-ui.com/docs/fonts/font-mogra/) | Heavy marker letters for Gujarati, with a swinging stroke at the end. |
@@ -1188,12 +1188,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Raleway](https://glowyx-ui.com/docs/fonts/font-raleway/) | A slender sans with a crossed w, at home in light headings and portfolios. |
 | [Ramabhadra](https://glowyx-ui.com/docs/fonts/font-ramabhadra/) | Round, heavy Telugu letters with small temple-shaped tips, for headlines. |
 | [Rasa](https://glowyx-ui.com/docs/fonts/font-rasa/) | A Gujarati text serif for long articles, grown together with Yrsa's Latin. |
-| [Readex Pro](https://glowyx-ui.com/docs/fonts/font-readex-pro/) | Lexend carried over to Arabic, with wide spacing for easier reading. |
+| [Readex Pro](https://glowyx-ui.com/docs/fonts/font-readex-pro/) | Lexend carried over to Arabic, as wide and as widely spaced. |
 | [Recursive](https://glowyx-ui.com/docs/fonts/font-recursive/) | One family that slides from strict to casual, and from natural to fixed widths. |
 | [Red Hat Display](https://glowyx-ui.com/docs/fonts/font-red-hat-display/) | The headline cut of Red Hat's sans, wide and round with tight spacing. |
 | [Red Hat Mono](https://glowyx-ui.com/docs/fonts/font-red-hat-mono/) | Red Hat's fixed-width face, whose round shapes match its brand sans. |
 | [Red Hat Text](https://glowyx-ui.com/docs/fonts/font-red-hat-text/) | The text cut of Red Hat's brand sans, with open shapes for small sizes. |
-| [Redacted](https://glowyx-ui.com/docs/fonts/font-redacted/) | Every word becomes a black block, as in a censored file. |
+| [Redacted](https://glowyx-ui.com/docs/fonts/font-redacted/) | Every word becomes a black block, for the look of a censored file. |
 | [Reddit Mono](https://glowyx-ui.com/docs/fonts/font-reddit-mono/) | A humanist mono from Reddit, for code between ordinary comments. |
 | [Reddit Sans](https://glowyx-ui.com/docs/fonts/font-reddit-sans/) | A humanist sans for threads and comments, with open, sturdy letters. |
 | [Reem Kufi](https://glowyx-ui.com/docs/fonts/font-reem-kufi/) | A display kufi after the masters of early Quran manuscripts. |
@@ -1231,7 +1231,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Share Tech Mono](https://glowyx-ui.com/docs/fonts/font-share-tech-mono/) | A squared, narrow technical face in one weight, for readouts and labels. |
 | [Shippori Mincho](https://glowyx-ui.com/docs/fonts/font-shippori-mincho/) | A mincho for novels, after the type of an old Tokyo foundry. |
 | [Siblings Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-siblings/) | Roboto three times on one skeleton: with slabs, without, and at a fixed width. |
-| [Signika](https://glowyx-ui.com/docs/fonts/font-signika/) | A soft sans made for wayfinding, still clear from far away. |
+| [Signika](https://glowyx-ui.com/docs/fonts/font-signika/) | A soft, rather narrow sans made for wayfinding and signs. |
 | [Silkscreen](https://glowyx-ui.com/docs/fonts/font-silkscreen/) | Tiny pixel capitals from the early web, made for labels of 8 px. |
 | [Six Caps](https://glowyx-ui.com/docs/fonts/font-six-caps/) | Extremely narrow capitals, many times taller than wide, for a few words. |
 | [Sixtyfour](https://glowyx-ui.com/docs/fonts/font-sixtyfour/) | Home-computer letters of 1982 with the scan lines of a tube screen. |

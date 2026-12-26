@@ -7295,7 +7295,7 @@
       "name": "font-allerta-stencil",
       "type": "registry:font",
       "title": "Allerta Stencil",
-      "description": "A clear sign sans with stencil cuts, still easy to read from afar.",
+      "description": "A sign sans with stencil cuts, drawn to be read from a distance.",
       "files": [],
       "font": {
         "family": "'Allerta Stencil', ui-sans-serif, system-ui, sans-serif",
@@ -12273,7 +12273,7 @@
       "name": "font-miriam-libre",
       "type": "registry:font",
       "title": "Miriam Libre",
-      "description": "A one-line Hebrew sans after the Miriam type of 1908.",
+      "description": "A Hebrew sans of even strokes, after the Miriam type of 1908.",
       "files": [],
       "font": {
         "family": "'Miriam Libre Variable', ui-sans-serif, system-ui, sans-serif",
@@ -14696,7 +14696,7 @@
       "name": "font-readex-pro",
       "type": "registry:font",
       "title": "Readex Pro",
-      "description": "Lexend carried over to Arabic, with wide spacing for easier reading.",
+      "description": "Lexend carried over to Arabic, as wide and as widely spaced.",
       "files": [],
       "font": {
         "family": "'Readex Pro Variable', ui-sans-serif, system-ui, sans-serif",
@@ -14774,7 +14774,7 @@
       "name": "font-redacted",
       "type": "registry:font",
       "title": "Redacted",
-      "description": "Every word becomes a black block, as in a censored file.",
+      "description": "Every word becomes a black block, for the look of a censored file.",
       "files": [],
       "font": {
         "family": "'Redacted', ui-sans-serif, system-ui, sans-serif",
@@ -15423,7 +15423,7 @@
       "name": "font-signika",
       "type": "registry:font",
       "title": "Signika",
-      "description": "A soft sans made for wayfinding, still clear from far away.",
+      "description": "A soft, rather narrow sans made for wayfinding and signs.",
       "files": [],
       "font": {
         "family": "'Signika Variable', ui-sans-serif, system-ui, sans-serif",

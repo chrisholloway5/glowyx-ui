@@ -30,7 +30,7 @@ export default {
     ],
     italic: true,
     latinKb: 29,
-    suits: "public pages, forms and accessible products",
+    suits: "public pages, forms and signs",
     goesWith: [
       {
         font: "font-atkinson-hyperlegible-mono",

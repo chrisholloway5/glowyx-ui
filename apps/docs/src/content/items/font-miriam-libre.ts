@@ -4,7 +4,7 @@ export default {
   kind: "font",
   id: "font-miriam-libre",
   title: "Miriam Libre",
-  description: "A one-line Hebrew sans after the Miriam type of 1908.",
+  description: "A Hebrew sans of even strokes, after the Miriam type of 1908.",
   category: "typography",
   keywords: ["hebrew font", "miriam", "monoline", "israel", "rtl"],
   font: {
