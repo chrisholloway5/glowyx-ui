@@ -63,15 +63,18 @@ export function phoneHref(phone: string | null | undefined): string | undefined 
     // Arabic and Persian digits.
     .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => String(digit.charCodeAt(0) & 15))
     .trim();
+  // Looks from the first space of a row only: from each of them, a long row would take too long.
   const [, written = "", extension] =
-    /^([\s\S]*?)(?:[\s,;]*(?:extension|ext\.?|x|#)[\s:=.]*(\d+))?$/i.exec(plain) ?? [];
-  const isInDigits = /^[(\s]*[+*]?[\d\s().[\]/\-\u2010-\u2015\u2212\u30fc\u00b7]*$/.test(written);
+    /^([\s\S]*?)(?:(?<![\s,;])[\s,;]*(?:extension|ext\.?|x|#)[\s:=.]*(\d+))?$/i.exec(plain) ?? [];
+  const isInDigits = /^(?:[(\s]*[+*])?[\d\s().[\]/\-\u2010-\u2015\u2212\u30fc\u00b7]*$/.test(
+    written,
+  );
   // "030 / 1234567" is one number. With seven digits or more on both sides of the slash it is two.
-  const isTwo = /^(?:\D*\d){7}[\s\S]*\/(?:\D*\d){7}/.test(written);
+  const isTwo = /^(?:\D*\d){7}[^/]*\/(?:\D*\d){7}/.test(written);
   // The 0 in brackets is dialled at home only, but in Italy and San Marino it is part of the number.
   const isAbroad = /^[(\s]*(?:\+|00)/.test(written);
   const kept =
-    isAbroad && !/^\D*(?:00)?\s*(?:39|378)(?!\d)/.test(written)
+    isAbroad && !/^\D*(?:00\s*)?(?:39|378)(?!\d)/.test(written)
       ? written.replace(/[([]\s*0\s*[)\]]/, "")
       : written;
   const digits = kept.replace(/\D/g, "");
