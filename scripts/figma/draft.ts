@@ -689,7 +689,15 @@ export class Drafter {
 
   #drawn(raw: RawBox, look: Look, common: Common, root: boolean): Draft[] {
     if (look.of("visibility") === "hidden" && raw.kids.length === 0) return [];
-    if (raw.tag === "svg") return this.#art(raw, common);
+    if (raw.tag === "svg") {
+      const cuts =
+        look.of("overflow-x") !== "visible" && look.corners(raw.box).some((corner) => corner > 0);
+      if (!cuts && !this.paints(look, raw.box)) return this.#art(raw, common);
+      // It is a box too, with a ground of its own under the drawing, or round corners that cut it.
+      const { stack: _, ...rest } = common;
+      const kids = this.#art(raw, { ...rest, opacity: 1, loose: true });
+      return [{ ...common, is: "box", look, kids, said: ["set", "set"] }];
+    }
     if (raw.turned && !raw.image) return this.#askew(raw, raw.turned, look, common);
     const cut = this.#cutOf(raw, look);
     if (typeof cut === "object" && this.#isFill(raw, look))

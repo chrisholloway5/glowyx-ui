@@ -567,6 +567,18 @@ describe("a drawing", () => {
     expect(drawing.clips).toBeUndefined();
   });
 
+  it("lies on its own ground, and is cut at its round corners", async () => {
+    const full = (from: SmallPage) => [from.shape("M0 0H20V20H0Z", [0, 0], ink)];
+    const plain = await drawn(full);
+    expect(plain.drawing.fills).toBeUndefined();
+    const { drawing } = await drawn(full, {
+      ...{ ...fill, "overflow-x": "hidden", "border-top-left-radius": "8px" },
+    });
+    expect(drawing).toMatchObject({ clips: true, radius: [8, 0, 0, 0] });
+    expect(drawing.fills).toHaveLength(1);
+    expect(drawing.children).toMatchObject([{ kind: "frame", children: [{ kind: "vector" }] }]);
+  });
+
   it("has a fill and a line of its own where only the line stays open", async () => {
     const blue = { fill: "rgb(0, 0, 255)" };
     const shown = async (path: string) => {
