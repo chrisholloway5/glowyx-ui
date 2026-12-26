@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { type ComponentPropsWithoutRef, Fragment, useEffect, useRef, useState } from "react";
 import { wear } from "./looks";
-import { useOpened } from "./tabs";
+import { useOpened } from "./tab-opened";
 
 const messages = {
   idle: "",

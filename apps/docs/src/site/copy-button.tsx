@@ -4,7 +4,7 @@ import { Button } from "glowyx-ui";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { wear } from "./looks";
-import { useOpened } from "./tabs";
+import { useOpened } from "./tab-opened";
 
 const messages = {
   idle: "",

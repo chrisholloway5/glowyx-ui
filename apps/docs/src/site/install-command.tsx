@@ -5,7 +5,7 @@ import { Command } from "./command";
 import { wear } from "./looks";
 import { inManager, managers, setManager, useManager } from "./package-manager";
 import { InlineCode } from "./prose";
-import { useOpened } from "./tabs";
+import { useOpened } from "./tab-opened";
 
 function ManagerChoice() {
   const manager = useManager();

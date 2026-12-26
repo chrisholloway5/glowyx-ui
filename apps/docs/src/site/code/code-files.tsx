@@ -3,7 +3,7 @@
 import { ChevronRight } from "lucide-react";
 import { CopyButton } from "../copy-button";
 import { TextLink } from "../prose";
-import { useOpened } from "../tabs";
+import { useOpened } from "../tab-opened";
 import type { CodeFile } from "./code-file";
 import { LateCode } from "./late-code";
 import { loadCode } from "./load-code";

@@ -41,6 +41,16 @@ async function scriptsOf(page: Page, path: string): Promise<string[]> {
   return Promise.all(bodies);
 }
 
+// A copy button asks whether the tab that it stands in is open (site/tab-opened.ts), on every page.
+test("the library's Tabs come with the pages that have tabs", async ({ page }) => {
+  const withTabs: string[] = [];
+  for (const path of ["/", "/docs/vite/", "/docs/components/button/"]) {
+    const scripts = await scriptsOf(page, path);
+    if (scripts.some((text) => text.includes('"tabs-list"'))) withTabs.push(path);
+  }
+  expect(withTabs).toEqual(["/docs/components/button/"]);
+});
+
 // With hundreds of pieces, a page that carried the others' code would take many seconds to open.
 for (const id of ["combobox", "line-chart", "separator"]) {
   test(`the page of ${id} carries its own examples and no other piece's`, async ({ page }) => {

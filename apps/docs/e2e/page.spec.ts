@@ -74,7 +74,7 @@ test("nothing moves when code arrives, whether its box scrolls or shows all of i
   expect(await heights()).toEqual(before);
 });
 
-// Until then it holds words, commands and links alone (site/tabs.tsx).
+// Until then it holds words, commands and links alone (site/tab-opened.ts).
 for (const title of ["CLI", "Manual"]) {
   test(`the installation's ${title} tab is whole in the first frame that shows it`, async ({
     page,
