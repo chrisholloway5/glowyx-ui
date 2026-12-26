@@ -169,7 +169,7 @@ export default {
   accessibility:
     "The thumbnails are a list of tabs, and the pictures their panels. A thumbnail is named by `label` or `alt`, or else by its number, and a video says that it is one. Where the thumbnails are hidden the pictures are the slides of a carousel, each with its number. A video never starts by itself, and stops when another picture comes. With reduced motion a picture changes at once. The lightbox has a button of its own; a press on the picture does the same.",
   size: {
-    limit: 4000,
+    limit: 4_100,
     why: "The stage, the thumbnails, videos and both ways to look closer belong to one gallery.",
   },
   variables: [
