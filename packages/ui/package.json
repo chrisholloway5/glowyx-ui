@@ -396,6 +396,10 @@
       "types": "./dist/lib/button-variants.d.ts",
       "default": "./dist/lib/button-variants.js"
     },
+    "./buy-box": {
+      "types": "./dist/components/ui/buy-box.d.ts",
+      "default": "./dist/components/ui/buy-box.js"
+    },
     "./calendar": {
       "types": "./dist/components/ui/calendar.d.ts",
       "default": "./dist/components/ui/calendar.js"
@@ -567,6 +571,10 @@
     "./checkbox-tree": {
       "types": "./dist/components/ui/checkbox-tree.d.ts",
       "default": "./dist/components/ui/checkbox-tree.js"
+    },
+    "./checkout-parts": {
+      "types": "./dist/components/ui/checkout-parts.d.ts",
+      "default": "./dist/components/ui/checkout-parts.js"
     },
     "./checkout-section": {
       "types": "./dist/components/ui/checkout-section.d.ts",
@@ -1635,6 +1643,10 @@
     "./local-time": {
       "types": "./dist/components/ui/local-time.d.ts",
       "default": "./dist/components/ui/local-time.js"
+    },
+    "./locator-map": {
+      "types": "./dist/components/ui/locator-map.d.ts",
+      "default": "./dist/components/ui/locator-map.js"
     },
     "./locked-content": {
       "types": "./dist/components/ui/locked-content.d.ts",

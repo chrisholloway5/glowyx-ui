@@ -128,6 +128,7 @@ import bundlePickerItem from "../content/items/bundle-picker.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
+import buyBoxItem from "../content/items/buy-box.ts";
 import calendarItem from "../content/items/calendar.ts";
 import calendarControlItem from "../content/items/calendar-control.ts";
 import calendarHeatmapItem from "../content/items/calendar-heatmap.ts";
@@ -205,6 +206,7 @@ import chatNoticeItem from "../content/items/chat-notice.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import checkboxListItem from "../content/items/checkbox-list.ts";
 import checkboxTreeItem from "../content/items/checkbox-tree.ts";
+import checkoutPartsItem from "../content/items/checkout-parts.ts";
 import checkoutSectionItem from "../content/items/checkout-section.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
@@ -1162,6 +1164,8 @@ import loadStateItem from "../content/items/load-state.ts";
 import loadWebFontItem from "../content/items/load-web-font.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
+import locatorMapItem from "../content/items/locator-map.ts";
+import locatorMapPlacesItem from "../content/items/locator-map-places.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
 import logoItem from "../content/items/logo.ts";
 import logosMarqueeItem from "../content/items/logos-marquee.ts";
@@ -2102,6 +2106,7 @@ export const items = listOf(
   imageMarkupItem,
   imagePlaceholderItem,
   lightboxItem,
+  locatorMapItem,
   logoItem,
   mediaPickerItem,
   mediaPlayerItem,
@@ -2473,9 +2478,11 @@ export const items = listOf(
   appStoreButtonItem,
   balanceCardItem,
   bundlePickerItem,
+  buyBoxItem,
   cartItem,
   cartButtonItem,
   cartLineItem,
+  checkoutPartsItem,
   checkoutSectionItem,
   couponFieldItem,
   deliveryEstimateItem,
@@ -3535,6 +3542,7 @@ export const items = listOf(
   linkPreviewAddressItem,
   liveChartMathItem,
   loadWebFontItem,
+  locatorMapPlacesItem,
   looseDateItem,
   mapFrameItem,
   marimekkoLayoutItem,

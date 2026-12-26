@@ -678,11 +678,15 @@ function createMover(first: PanZoomView) {
         return Math.min(Math.max(at, last - reach), first + reach);
       };
       const { width, height } = room as Size;
-      go({
+      const to = {
         x: along(from.x, start.x, end.x, one.width, width),
         y: along(from.y, start.y, end.y, one.height, height),
         zoom: from.zoom,
-      });
+      };
+      if (same(to, from) && !glide) return;
+      go(to);
+      // The browser scrolls the page to where it was, which can be far from the frame.
+      requestAnimationFrame(() => frame?.scrollIntoView?.({ block: "nearest", inline: "nearest" }));
     },
   };
 }

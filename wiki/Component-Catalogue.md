@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->649 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->652 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,7 +13,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (44) ·
 [Data display](#data-display) (56) ·
-[Media](#media) (34) ·
+[Media](#media) (35) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (22) ·
 [Overlays](#overlays) (25) ·
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (35) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
-[Commerce](#commerce) (55) ·
+[Commerce](#commerce) (57) ·
 [Templates](#templates) (5) ·
 [Website sections](#website-sections) (48) ·
 [App sections](#app-sections) (1) ·
@@ -264,6 +264,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Image Markup](https://glowyx-ui.com/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |
 | [Image Placeholder](https://glowyx-ui.com/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Lightbox](https://glowyx-ui.com/docs/components/lightbox/) | Shows a page's pictures and videos large, one after the other. |
+| [Locator Map](https://glowyx-ui.com/docs/components/locator-map/) | Shows where your offices or shops are, with a list, on a map that loads nothing. |
 | [Logo](https://glowyx-ui.com/docs/components/logo/) | Shows your own logo: light or dark, whole or only its sign. |
 | [Media Picker](https://glowyx-ui.com/docs/components/media-picker/) | Chooses pictures and other files from a library, with search, folders and uploads. |
 | [Media Player](https://glowyx-ui.com/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
@@ -690,9 +691,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [App Store Button](https://glowyx-ui.com/docs/components/app-store-button/) | Leads to your app for a phone or a computer, in a neutral look of its own. |
 | [Balance Card](https://glowyx-ui.com/docs/components/balance-card/) | An account with its balance and what can be spent, and a button that covers both. |
 | [Bundle Picker](https://glowyx-ui.com/docs/components/bundle-picker/) | Offers things that go together, each to take or leave, with one price for all. |
+| [Buy Box](https://glowyx-ui.com/docs/components/buy-box/) | Price, options, stock, quantity and the buy button of one product, in one state. |
 | [Cart](https://glowyx-ui.com/docs/components/cart/) | The shopping cart: its lines, what was removed, its total and the way to pay. |
 | [Cart Button](https://glowyx-ui.com/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
 | [Cart Line](https://glowyx-ui.com/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
+| [Checkout Parts](https://glowyx-ui.com/docs/components/checkout-parts/) | The page of a checkout: contact, address, delivery and payment, with the order beside them. |
 | [Checkout Section](https://glowyx-ui.com/docs/components/checkout-section/) | One step of a checkout: open to fill in, then folded to what was entered. |
 | [Coupon Field](https://glowyx-ui.com/docs/components/coupon-field/) | Takes a discount code, checks it, and lists the codes that count. |
 | [Delivery Estimate](https://glowyx-ui.com/docs/components/delivery-estimate/) | Says on the product page when it would arrive, and until when to order for that. |

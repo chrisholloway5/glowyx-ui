@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 698,
+    "components": 701,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1082,
+    "variables": 1084,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -90,6 +90,7 @@
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
       "image-gallery": "Image Gallery | One large picture with thumbnails to switch it, as on a product page.",
+      "locator-map": "Locator Map | Shows where your offices or shops are, with a list, on a map that loads nothing.",
       "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
       "media-picker": "Media Picker | Chooses pictures and other files from a library, with search, folders and uploads.",
       "pan-zoom": "Pan Zoom | A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
@@ -244,7 +245,9 @@
       "allergen-filter": "Allergen Filter | Asks what somebody can't eat, and marks what is in each dish of a menu.",
       "balance-card": "Balance Card | An account with its balance and what can be spent, and a button that covers both.",
       "bundle-picker": "Bundle Picker | Offers things that go together, each to take or leave, with one price for all.",
+      "buy-box": "Buy Box | Price, options, stock, quantity and the buy button of one product, in one state.",
       "cart": "Cart | The shopping cart: its lines, what was removed, its total and the way to pay.",
+      "checkout-parts": "Checkout Parts | The page of a checkout: contact, address, delivery and payment, with the order beside them.",
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
       "journey-card": "Journey Card | One connection by train, bus or plane, with its times, its changes and its price.",

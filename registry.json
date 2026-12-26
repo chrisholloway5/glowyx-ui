@@ -2504,6 +2504,18 @@
       ]
     },
     {
+      "name": "locator-map",
+      "type": "registry:ui",
+      "title": "Locator Map",
+      "description": "Shows where your offices or shops are, with a list, on a map that loads nothing.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/locator-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "logo",
       "type": "registry:ui",
       "title": "Logo",
@@ -6966,6 +6978,18 @@
       ]
     },
     {
+      "name": "buy-box",
+      "type": "registry:ui",
+      "title": "Buy Box",
+      "description": "Price, options, stock, quantity and the buy button of one product, in one state.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/buy-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart",
       "type": "registry:ui",
       "title": "Cart",
@@ -6997,6 +7021,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/cart-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkout-parts",
+      "type": "registry:ui",
+      "title": "Checkout Parts",
+      "description": "The page of a checkout: contact, address, delivery and payment, with the order beside them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/checkout-parts.tsx",
           "type": "registry:ui"
         }
       ]
@@ -22472,6 +22508,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/load-web-font.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "locator-map-places",
+      "type": "registry:lib",
+      "title": "Locator Map Places",
+      "description": "Where pins stand on a map, which of them join, and on which side their names go.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/locator-map-places.ts",
           "type": "registry:lib"
         }
       ]
