@@ -1,0 +1,14 @@
+{
+  "id": "plane-camera",
+  "title": "Plane with camera",
+  "category": "aviation",
+  "tags": [
+    "photo of flight",
+    "flight picture",
+    "scan flight",
+    "flight snapshot",
+    "photo of airplane",
+    "airplane picture"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-camera" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plane-alert",
+  "title": "Plane with alert",
+  "category": "aviation",
+  "tags": [
+    "flight warning",
+    "flight problem",
+    "flight error",
+    "check flight",
+    "airplane warning",
+    "airplane problem"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-alert" }]
+}

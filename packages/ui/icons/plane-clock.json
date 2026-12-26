@@ -1,0 +1,17 @@
+{
+  "id": "plane-clock",
+  "title": "Plane with clock",
+  "category": "aviation",
+  "tags": [
+    "airplane delay",
+    "flight history",
+    "recent flight",
+    "scheduled flight",
+    "flight time",
+    "airplane history",
+    "late flight",
+    "wait",
+    "board"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-clock" }]
+}

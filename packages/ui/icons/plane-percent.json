@@ -1,0 +1,14 @@
+{
+  "id": "plane-percent",
+  "title": "Plane with percent sign",
+  "category": "aviation",
+  "tags": [
+    "flight discount",
+    "flight rate",
+    "flight offer",
+    "flight sale",
+    "airplane discount",
+    "airplane rate"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-percent" }]
+}

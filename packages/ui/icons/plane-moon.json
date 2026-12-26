@@ -1,0 +1,14 @@
+{
+  "id": "plane-moon",
+  "title": "Plane with moon",
+  "category": "aviation",
+  "tags": [
+    "flight at night",
+    "night flight",
+    "sleeping flight",
+    "flight do not disturb",
+    "airplane at night",
+    "night airplane"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-moon" }]
+}

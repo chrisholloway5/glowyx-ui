@@ -1,0 +1,14 @@
+{
+  "id": "plane-user",
+  "title": "Plane with person",
+  "category": "aviation",
+  "tags": [
+    "my flight",
+    "assigned flight",
+    "flight owner",
+    "personal flight",
+    "my airplane",
+    "assigned airplane"
+  ],
+  "shapes": [{ "part": "plane" }, { "part": "badge-user" }]
+}
