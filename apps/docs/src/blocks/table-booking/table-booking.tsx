@@ -1,12 +1,4 @@
-import {
-  Link,
-  OpeningHours,
-  OpeningHoursTable,
-  Section,
-  SectionHeader,
-  type SectionProps,
-  SectionTitle,
-} from "glowyx-ui";
+import { Link, Section, SectionHeader, type SectionProps, SectionTitle } from "glowyx-ui";
 import type { ReactNode } from "react";
 import {
   at as ourAt,
@@ -19,6 +11,7 @@ import {
   text,
 } from "./table-booking-data";
 import { TableBookingDesk, type TableBookingDeskProps } from "./table-booking-desk";
+import { TableBookingHours } from "./table-booking-hours";
 
 export interface TableBookingProps
   extends Omit<SectionProps, "title" | "children" | "headingLevel">,
@@ -26,6 +19,8 @@ export interface TableBookingProps
   title?: ReactNode;
   /** The address and a picture, which stand beside the choices with the hours. `null` for the choices alone. */
   place?: typeof ourPlace;
+  /** Days with hours of their own, beside those of the week. */
+  holidays?: typeof ourHolidays;
   /** That of the title. What follows a booking is one below. */
   headingLevel?: 1 | 2 | 3 | 4;
 }
@@ -93,17 +88,7 @@ export function TableBooking({
             <div className="grid min-w-0 grid-cols-1 gap-x-10 gap-y-6 @2xl/section:grid-cols-2">
               <div className="grid min-w-0 content-start gap-2">
                 <Heading className="m-0 font-semibold text-base">{labels.hours}</Heading>
-                <OpeningHours
-                  hours={hours}
-                  size="sm"
-                  locale={locale}
-                  weekStartsOn={1}
-                  labels={labels.table}
-                  {...(at && { at })}
-                  className="max-w-none"
-                >
-                  <OpeningHoursTable aria-label={labels.hours} />
-                </OpeningHours>
+                <TableBookingHours {...{ hours, at, locale }} labels={ownLabels} />
               </div>
               <address className="wrap-anywhere grid min-w-0 content-start justify-items-start gap-1 text-sm not-italic">
                 <span className="font-semibold text-base">{place.name}</span>
