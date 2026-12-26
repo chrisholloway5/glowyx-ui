@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-x",
+  "title": "Light switch with cross",
+  "category": "energy",
+  "tags": [
+    "delete light switch",
+    "cancel light switch",
+    "light switch failed",
+    "close light switch",
+    "delete lighting",
+    "cancel lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "light-switch",
+  "title": "Light switch",
+  "category": "electricity",
+  "names": ["light switch", "lighting"],
+  "shapes": [{ "part": "light-switch-beside" }],
+  "badges": ["plus", "check", "x", "alert", "wifi", "heart", "zap", "clock", "moon"],
+  "own": {
+    "plus": { "category": "energy" },
+    "check": { "category": "energy" },
+    "x": { "category": "energy" },
+    "alert": { "category": "energy" },
+    "wifi": { "category": "energy" },
+    "heart": { "category": "energy" },
+    "zap": { "category": "energy" },
+    "clock": { "category": "energy" },
+    "moon": { "category": "energy" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "light-switch-wifi",
+  "title": "Light switch with wireless signal",
+  "category": "energy",
+  "tags": [
+    "wireless light switch",
+    "connected light switch",
+    "smart light switch",
+    "light switch online",
+    "wireless lighting",
+    "connected lighting"
+  ],
+  "shapes": [{ "part": "light-switch-beside" }, { "part": "badge-wifi" }]
+}
