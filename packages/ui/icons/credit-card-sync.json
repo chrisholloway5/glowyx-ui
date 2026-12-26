@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-sync",
+  "title": "Credit card with round arrow",
+  "category": "payments",
+  "tags": [
+    "refresh bank card",
+    "sync bank card",
+    "update bank card",
+    "renew bank card",
+    "refresh payment card",
+    "sync payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-sync" }]
+}

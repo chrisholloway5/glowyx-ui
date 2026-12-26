@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-swap",
+  "title": "Credit card with two arrows",
+  "category": "payments",
+  "tags": [
+    "transfer bank card",
+    "exchange bank card",
+    "swap bank card",
+    "replace bank card",
+    "transfer payment card",
+    "exchange payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-swap" }]
+}

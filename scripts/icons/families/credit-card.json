@@ -1,0 +1,98 @@
+{
+  "id": "credit-card",
+  "title": "Credit card",
+  "category": "payments",
+  "names": ["bank card", "payment card"],
+  "shapes": [{ "part": "card" }],
+  "badges": [
+    "x",
+    "alert",
+    "swap",
+    "minus",
+    "wifi",
+    "search",
+    "key",
+    "clock",
+    "pencil",
+    "star",
+    "camera",
+    "heart",
+    "user",
+    "lock",
+    "dollar",
+    "percent",
+    "share",
+    "down",
+    "up",
+    "sync",
+    "undo",
+    "right",
+    "left",
+    "question",
+    "cog",
+    "pin",
+    "home",
+    "shield",
+    "bell",
+    "ban",
+    "sparkle",
+    "crown",
+    "flag",
+    "info",
+    "eye"
+  ],
+  "own": {
+    "minus": {
+      "tags": [
+        "debit",
+        "remove bank card",
+        "take away bank card",
+        "fewer bank card",
+        "less bank card",
+        "remove payment card",
+        "account",
+        "withdraw",
+        "direct"
+      ]
+    },
+    "clock": {
+      "tags": [
+        "pay later",
+        "bank card history",
+        "recent bank card",
+        "scheduled bank card",
+        "bank card time",
+        "payment card history",
+        "buy now",
+        "credit",
+        "instalments"
+      ]
+    },
+    "share": {
+      "tags": [
+        "game card",
+        "contact share",
+        "share bank card",
+        "open bank card",
+        "export bank card",
+        "external bank card",
+        "memory",
+        "switch",
+        "console"
+      ]
+    },
+    "crown": {
+      "tags": [
+        "premium card",
+        "premium bank card",
+        "vip bank card",
+        "bank card leader",
+        "top bank card",
+        "premium payment card",
+        "platinum",
+        "status",
+        "benefits"
+      ]
+    }
+  }
+}

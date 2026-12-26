@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-pencil",
+  "title": "Credit card edit",
+  "category": "payments",
+  "tags": [
+    "edit bank card",
+    "change bank card",
+    "rename bank card",
+    "write bank card",
+    "edit payment card",
+    "change payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-pencil" }]
+}

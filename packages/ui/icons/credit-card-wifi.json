@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-wifi",
+  "title": "Credit card with wireless signal",
+  "category": "payments",
+  "tags": [
+    "wireless bank card",
+    "connected bank card",
+    "smart bank card",
+    "bank card online",
+    "wireless payment card",
+    "connected payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-wifi" }]
+}

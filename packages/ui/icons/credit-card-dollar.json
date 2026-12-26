@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-dollar",
+  "title": "Credit card with dollar sign",
+  "category": "payments",
+  "tags": [
+    "bank card price",
+    "bank card cost",
+    "paid bank card",
+    "bank card payment",
+    "payment card price",
+    "payment card cost"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-dollar" }]
+}
