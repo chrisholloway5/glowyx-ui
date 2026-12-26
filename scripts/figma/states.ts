@@ -37,7 +37,8 @@ const CONTROLS =
 
 /**
  * Marks these of the elements that a selector finds, and finds the one control in each. False when one
- * has none or several: then nobody can say which of them the state is of.
+ * has none or several: then nobody can say which of them the state is of. In a toolbar the Tab key stops
+ * at one of several, and at another one next time.
  */
 async function markControls(page: Page, selector: string, at: readonly number[]): Promise<boolean> {
   return page.evaluate(
@@ -48,7 +49,9 @@ async function markControls(page: Page, selector: string, at: readonly number[])
           const element = all[index];
           element?.setAttribute(mark, "");
           const found = [...(element?.querySelectorAll<HTMLElement>(controls) ?? [])].filter(
-            (one) => one.tabIndex >= 0 && one.getClientRects().length > 0,
+            (one) =>
+              (one.tabIndex >= 0 || one.closest('[role="toolbar"]')) &&
+              one.getClientRects().length > 0,
           );
           const [control] = found;
           control?.setAttribute(`${mark}-control`, "");
