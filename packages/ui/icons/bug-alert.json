@@ -1,0 +1,14 @@
+{
+  "id": "bug-alert",
+  "title": "Bug with alert",
+  "category": "development",
+  "tags": [
+    "bug warning",
+    "bug problem",
+    "bug error",
+    "check bug",
+    "defect warning",
+    "defect problem"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-alert" }]
+}

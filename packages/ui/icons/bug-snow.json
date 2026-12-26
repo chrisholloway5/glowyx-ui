@@ -1,0 +1,7 @@
+{
+  "id": "bug-snow",
+  "title": "Bug with snowflake",
+  "category": "development",
+  "tags": ["cold bug", "frozen bug", "winter bug", "bug cooling", "cold defect", "frozen defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-snow" }]
+}

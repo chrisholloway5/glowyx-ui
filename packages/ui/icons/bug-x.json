@@ -1,0 +1,7 @@
+{
+  "id": "bug-x",
+  "title": "Bug with cross",
+  "category": "development",
+  "tags": ["delete bug", "cancel bug", "bug failed", "close bug", "delete defect", "cancel defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bug-sync",
+  "title": "Bug with round arrow",
+  "category": "development",
+  "tags": ["refresh bug", "sync bug", "update bug", "renew bug", "refresh defect", "sync defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-sync" }]
+}
