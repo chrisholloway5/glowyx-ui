@@ -92,8 +92,15 @@ export default {
     "columns",
   ],
   imports: ["Masonry"],
-  usage:
-    "export function GuestBook({ notes }) {\n  return (\n    <Masonry items={notes} getKey={(note) => note.id} columns={{ base: 1, sm: 2, lg: 3 }}>\n      {(note) => <Card>{note.text}</Card>}\n    </Masonry>\n  );\n}",
+  usage: `export function GuestBook() {
+  return (
+    <Masonry columns={{ base: 1, sm: 2, lg: 3 }} gap={4}>
+      <p>Quiet.</p>
+      <p>We came for one night and stayed for four. The bread is baked in the house.</p>
+      <p>See you in May!</p>
+    </Masonry>
+  );
+}`,
   examples: ["masonry-basic", "masonry-pictures", "masonry-by-width", "masonry-adding"],
   exampleTitles: {
     "masonry-pictures": "Pictures in their own shapes",

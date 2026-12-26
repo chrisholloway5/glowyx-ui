@@ -681,6 +681,8 @@ import marqueeItem from "../content/items/marquee.ts";
 import maskPainterItem from "../content/items/mask-painter.ts";
 import maskPainterDrawingItem from "../content/items/mask-painter-drawing.ts";
 import maskedInputItem from "../content/items/masked-input.ts";
+import masonryItem from "../content/items/masonry.ts";
+import masonryPlanItem from "../content/items/masonry-plan.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import matrixCellsItem from "../content/items/matrix-cells.ts";
 import matrixPlotItem from "../content/items/matrix-plot.ts";
@@ -1573,6 +1575,7 @@ export const items = listOf(
   labelledSeparatorItem,
   layoutItemItem,
   listDetailItem,
+  masonryItem,
   overflowListItem,
   resizablePanelsItem,
   scrollAreaItem,
@@ -2427,6 +2430,7 @@ export const items = listOf(
   markStepsItem,
   markedTextItem,
   maskPainterDrawingItem,
+  masonryPlanItem,
   matchScoreItem,
   matrixCellsItem,
   matrixPlotItem,

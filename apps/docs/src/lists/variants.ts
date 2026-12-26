@@ -276,6 +276,7 @@ export const drawings = {
   marquee: () => import("../variants/marquee.tsx"),
   "mask-painter": () => import("../variants/mask-painter.tsx"),
   "masked-input": () => import("../variants/masked-input.tsx"),
+  masonry: () => import("../variants/masonry.tsx"),
   "media-backdrop": () => import("../variants/media-backdrop.tsx"),
   "media-player": () => import("../variants/media-player.tsx"),
   "media-player-options": () => import("../variants/media-player-options.tsx"),

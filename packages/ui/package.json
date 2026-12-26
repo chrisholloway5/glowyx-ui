@@ -1516,6 +1516,10 @@
       "types": "./dist/components/ui/masked-input.d.ts",
       "default": "./dist/components/ui/masked-input.js"
     },
+    "./masonry": {
+      "types": "./dist/components/ui/masonry.d.ts",
+      "default": "./dist/components/ui/masonry.js"
+    },
     "./match-score": {
       "types": "./dist/lib/match-score.d.ts",
       "default": "./dist/lib/match-score.js"

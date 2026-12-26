@@ -3653,6 +3653,7 @@ export {
   type MaskedInputOwnProps,
   type MaskedInputProps,
 } from "./components/ui/masked-input.js";
+export { Masonry, type MasonryOwnProps, type MasonryProps } from "./components/ui/masonry.js";
 export {
   MediaButton,
   type MediaButtonOwnProps,

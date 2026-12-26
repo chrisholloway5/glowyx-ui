@@ -7120,6 +7120,16 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/text-mask",
   ],
+  masonry: [
+    "components/ui/masonry",
+    "components/ui/grid",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-merged-refs",
+    "hooks/use-part",
+    "lib/layout-props",
+    "lib/masonry-plan",
+    "lib/unwrap-element",
+  ],
   "media-backdrop": [
     "components/effects/media-backdrop",
     "hooks/use-background",

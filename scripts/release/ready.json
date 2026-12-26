@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 611,
+    "components": 612,
     "templates": 1,
     "icons": 1245,
     "fonts": 130,
@@ -96,6 +96,7 @@
     "layout": {
       "backdrop": "Backdrop | A part of a page with an effect or a picture behind its content.",
       "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle.",
+      "masonry": "Masonry | Packs cards of different heights into columns without holes between them.",
       "section-parts": "Section Parts | The width, space, ground and heading that every section of a website shares."
     },
     "overlays": {

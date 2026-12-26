@@ -3035,6 +3035,18 @@
       ]
     },
     {
+      "name": "masonry",
+      "type": "registry:ui",
+      "title": "Masonry",
+      "description": "Packs cards of different heights into columns without holes between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/masonry.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "overflow-list",
       "type": "registry:ui",
       "title": "Overflow List",
@@ -13974,6 +13986,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/mask-painter-drawing.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "masonry-plan",
+      "type": "registry:lib",
+      "title": "Masonry plan",
+      "description": "Which column each card goes into, and the grid that has no holes then.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/masonry-plan.ts",
           "type": "registry:lib"
         }
       ]

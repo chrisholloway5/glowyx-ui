@@ -32,7 +32,7 @@ export interface MasonryOwnProps<Item>
   /** What the cards show, in the order in which people read it. */
   items?: readonly Item[] | undefined;
   /** Draws the card of one item. Or the cards themselves, without `items`. */
-  children?: ReactNode | ((item: Item, index: number) => ReactNode);
+  children?: (ReactNode | ((item: Item, index: number) => ReactNode)) | undefined;
   /**
    * What tells an item from the others. Default: the item itself when it is a text or a number, else its
    * place in the list.
