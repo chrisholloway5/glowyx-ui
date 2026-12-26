@@ -1,0 +1,14 @@
+{
+  "id": "barcode-down",
+  "title": "Barcode with arrow down",
+  "category": "offers",
+  "tags": [
+    "download barcode",
+    "barcode down",
+    "save barcode",
+    "lower barcode",
+    "download product code",
+    "product code down"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-arrow-down" }]
+}

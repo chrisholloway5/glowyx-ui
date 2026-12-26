@@ -1,0 +1,14 @@
+{
+  "id": "barcode-search",
+  "title": "Barcode search",
+  "category": "offers",
+  "tags": [
+    "find barcode",
+    "look for barcode",
+    "browse barcode",
+    "barcode lookup",
+    "find product code",
+    "look for product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-search" }]
+}

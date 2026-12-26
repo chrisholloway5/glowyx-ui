@@ -1,0 +1,14 @@
+{
+  "id": "barcode-question",
+  "title": "Barcode with question mark",
+  "category": "offers",
+  "tags": [
+    "barcode help",
+    "unknown barcode",
+    "barcode missing",
+    "which barcode",
+    "product code help",
+    "unknown product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-question" }]
+}

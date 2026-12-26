@@ -1,0 +1,14 @@
+{
+  "id": "barcode-clock",
+  "title": "Barcode with clock",
+  "category": "offers",
+  "tags": [
+    "barcode history",
+    "recent barcode",
+    "scheduled barcode",
+    "barcode time",
+    "product code history",
+    "recent product code"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-clock" }]
+}

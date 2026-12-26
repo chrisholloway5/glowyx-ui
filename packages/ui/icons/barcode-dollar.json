@@ -1,0 +1,14 @@
+{
+  "id": "barcode-dollar",
+  "title": "Barcode with dollar sign",
+  "category": "offers",
+  "tags": [
+    "barcode price",
+    "barcode cost",
+    "paid barcode",
+    "barcode payment",
+    "product code price",
+    "product code cost"
+  ],
+  "shapes": [{ "part": "barcode" }, { "part": "badge-dollar" }]
+}
