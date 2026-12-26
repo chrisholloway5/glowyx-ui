@@ -1,0 +1,17 @@
+{
+  "id": "stamp-x",
+  "title": "Rubber stamp with cross",
+  "category": "law",
+  "tags": [
+    "rejection",
+    "delete approval",
+    "cancel approval",
+    "approval failed",
+    "close approval",
+    "delete stamp",
+    "deny",
+    "no",
+    "stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-cross" }]
+}

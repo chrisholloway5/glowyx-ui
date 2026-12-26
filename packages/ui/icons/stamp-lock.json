@@ -1,0 +1,14 @@
+{
+  "id": "stamp-lock",
+  "title": "Rubber stamp with lock",
+  "category": "law",
+  "tags": [
+    "private approval",
+    "locked approval",
+    "protected approval",
+    "secure approval",
+    "private stamp",
+    "locked stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-lock" }]
+}

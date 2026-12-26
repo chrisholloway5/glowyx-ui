@@ -1,0 +1,50 @@
+{
+  "id": "stamp",
+  "title": "Rubber stamp",
+  "category": "law",
+  "names": ["approval", "stamp"],
+  "shapes": [{ "part": "stamp" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "star",
+    "user",
+    "search",
+    "down",
+    "clock",
+    "undo",
+    "lock",
+    "flag"
+  ],
+  "own": {
+    "check": {
+      "tags": [
+        "approval",
+        "approval done",
+        "approved approval",
+        "confirmed approval",
+        "approval complete",
+        "stamp done",
+        "sign off",
+        "yes",
+        "stamp"
+      ]
+    },
+    "x": {
+      "tags": [
+        "rejection",
+        "delete approval",
+        "cancel approval",
+        "approval failed",
+        "close approval",
+        "delete stamp",
+        "deny",
+        "no",
+        "stamp"
+      ]
+    }
+  }
+}

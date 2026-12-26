@@ -1,0 +1,17 @@
+{
+  "id": "stamp-check",
+  "title": "Rubber stamp with check",
+  "category": "law",
+  "tags": [
+    "approval",
+    "approval done",
+    "approved approval",
+    "confirmed approval",
+    "approval complete",
+    "stamp done",
+    "sign off",
+    "yes",
+    "stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-check" }]
+}

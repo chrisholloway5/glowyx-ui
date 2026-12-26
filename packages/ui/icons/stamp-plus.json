@@ -1,0 +1,14 @@
+{
+  "id": "stamp-plus",
+  "title": "Rubber stamp with plus",
+  "category": "law",
+  "tags": [
+    "add approval",
+    "new approval",
+    "create approval",
+    "extra approval",
+    "add stamp",
+    "new stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-plus" }]
+}

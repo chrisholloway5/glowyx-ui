@@ -1,0 +1,14 @@
+{
+  "id": "stamp-user",
+  "title": "Rubber stamp with person",
+  "category": "law",
+  "tags": [
+    "my approval",
+    "assigned approval",
+    "approval owner",
+    "personal approval",
+    "my stamp",
+    "assigned stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-user" }]
+}

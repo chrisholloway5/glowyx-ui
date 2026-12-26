@@ -1,0 +1,14 @@
+{
+  "id": "stamp-down",
+  "title": "Rubber stamp with arrow down",
+  "category": "law",
+  "tags": [
+    "download approval",
+    "approval down",
+    "save approval",
+    "lower approval",
+    "download stamp",
+    "stamp down"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-arrow-down" }]
+}
