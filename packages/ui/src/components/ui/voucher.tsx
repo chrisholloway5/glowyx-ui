@@ -528,7 +528,7 @@ export const VoucherValue = forwardRef<HTMLDivElement, VoucherValueProps>(functi
           "font-semibold tabular-nums tracking-tight",
           size === "sm" ? "text-[1.375rem] leading-7" : "text-[1.75rem] leading-9",
           // On the narrow card of a phone the figure is smaller, rather than in two lines.
-          isCard && size !== "sm" && "text-[clamp(1.25rem,20cqi,1.75rem)]",
+          isCard && size !== "sm" && "text-[clamp(1.25rem,20cqi,1.75rem)] leading-9",
           !isCard && (isOver ? "text-muted-foreground" : "text-primary"),
         )}
       >
