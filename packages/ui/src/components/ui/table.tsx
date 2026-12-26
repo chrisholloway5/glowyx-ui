@@ -384,7 +384,7 @@ export const TableBody = forwardRef<HTMLElement, TableBodyProps>(function TableB
         "[:where(&)>:where(tr:nth-child(even))]:bg-(--glowyx-table-stripe,--theme(--color-muted/40%)) [:where(&)>:where(tr:nth-child(even):has(>[data-pin]))]:[--glowyx-table-fill:var(--glowyx-table-stripe,--theme(--color-muted/40%))]",
       // What takes the focus is scrolled clear of a header that stays on the page.
       sticky &&
-        "[[data-sticks=page]>*>&_:is(a,button,input,select,textarea,summary,[tabindex])]:scroll-mt-[calc(var(--glowyx-table-head,2.5rem)_+_var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_0.5rem)]",
+        "[[data-sticks=page]>*>&_:is(a,button,input,select,textarea,summary,[tabindex])]:scroll-mt-[calc(var(--glowyx-table-head,2.5rem)_+_max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))_+_0.5rem)]",
     ),
     props,
     ref,

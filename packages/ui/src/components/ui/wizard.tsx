@@ -862,7 +862,7 @@ export const WizardTitle = forwardRef<HTMLElement, WizardTitleProps>(function Wi
   return usePart(
     `h${headingLevel}` as "h2",
     "wizard-title",
-    "m-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] text-balance font-semibold text-xl leading-tight tracking-tight wrap-break-word focus:outline-hidden",
+    "m-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] text-balance font-semibold text-xl leading-tight tracking-tight wrap-break-word focus:outline-hidden",
     {
       ...props,
       children: (

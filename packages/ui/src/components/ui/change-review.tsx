@@ -520,7 +520,7 @@ const Change = memo(function Change({
         currentTarget.querySelector<HTMLElement>("[data-decides]")?.focus({ preventScroll: true });
       }}
       className={cn(
-        "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] scroll-mb-36 cursor-(--glowyx-cursor-action,pointer) rounded-[2px] [box-decoration-break:clone]",
+        "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] scroll-mb-36 cursor-(--glowyx-cursor-action,pointer) rounded-[2px] [box-decoration-break:clone]",
         isCurrent && "outline-2 outline-ring outline-offset-2",
       )}
     >

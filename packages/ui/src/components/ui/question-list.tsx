@@ -182,7 +182,8 @@ const Plain = forwardRef<HTMLElement, PartProps<"div">>(function Plain(props, re
 const pad = "py-(--glowyx-accordion-pad,--spacing(4))";
 
 /** Where the page comes to rest when a link leads to a question. */
-const place = "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]";
+const place =
+  "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)]";
 
 /** On paper no page ends between a question and its answer. */
 const whole = "print:break-inside-avoid-page";

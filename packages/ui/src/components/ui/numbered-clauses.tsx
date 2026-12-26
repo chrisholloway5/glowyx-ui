@@ -425,7 +425,7 @@ export const Clause = forwardRef<HTMLElement, ClauseProps>(function Clause(
     "li",
     "clause",
     cn(
-      "relative grid min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)] grid-cols-[minmax(var(--glowyx-clauses-column),max-content)_minmax(0,1fr)] gap-x-1 self-stretch",
+      "relative grid min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1.5rem)] grid-cols-[minmax(var(--glowyx-clauses-column),max-content)_minmax(0,1fr)] gap-x-1 self-stretch",
       level === 1
         ? size === "md"
           ? "gap-y-4"

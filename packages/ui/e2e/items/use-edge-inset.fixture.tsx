@@ -1,4 +1,5 @@
 import {
+  AnchorHeading,
   AppShell,
   AppShellBody,
   AppShellFooter,
@@ -9,6 +10,7 @@ import {
   FloatingButton,
   FormActions,
   Navbar,
+  Prose,
   SaveBar,
   SelectionBar,
   SelectionBarCount,
@@ -271,3 +273,43 @@ export function Notice() {
     </>
   );
 }
+
+/** What an address with a hash leads to, by each part that keeps clear of the bars by itself. */
+const places = (
+  <>
+    <div style={{ height: 900 }} />
+    <AnchorHeading id="prices">Prices</AnchorHeading>
+    <div style={{ height: 900 }} />
+    <Prose>
+      <h2 id="hours">Hours</h2>
+    </Prose>
+    <div style={{ height: 1200 }} />
+  </>
+);
+export const Jumps = () => (
+  <>
+    <Bar name="Head" edge="top">
+      {paragraph}
+    </Bar>
+    {places}
+  </>
+);
+export const ShellJumps = () => (
+  <AppShell headerHeight={20}>
+    <AppShellHeader aria-label="Head" role="region">
+      Orders
+    </AppShellHeader>
+    <AppShellBody>
+      <AppShellMain>{places}</AppShellMain>
+    </AppShellBody>
+  </AppShell>
+);
+/** A bar of the app's own, which no script measures: the parts keep clear of it alone. */
+export const OwnBar = () => (
+  <div style={{ "--glowyx-inset-top": "90px" } as CSSProperties}>
+    <section aria-label="Head" style={{ position: "sticky", top: 0, background: "Canvas" }}>
+      <div style={{ height: 90 }}>Orders</div>
+    </section>
+    {places}
+  </div>
+);

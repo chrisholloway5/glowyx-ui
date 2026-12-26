@@ -96,7 +96,7 @@ export default {
     {
       id: "below-a-bar",
       title: "Below a bar that sticks",
-      text: "Whoever follows the link sees the heading below the bar and not under it, when the page says how high its bar is: set `--glowyx-sticky-top` on the page. App Shell does so by itself.",
+      text: "Whoever follows the link sees the heading below the bar and not under it, when the page says how high its bar is: set `--glowyx-sticky-top` on the page. App Shell, Site Page and useEdgeInset do so by themselves.",
     },
     {
       id: "margin",

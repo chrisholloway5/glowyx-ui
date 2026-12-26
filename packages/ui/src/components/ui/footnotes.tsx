@@ -400,7 +400,7 @@ export const FootnoteRef = forwardRef<HTMLElement, FootnoteRefProps>(function Fo
       marked,
       "font-medium text-primary no-underline tabular-nums hover:underline",
       // Lines before the place stay in view, since one goes on reading there.
-      "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+25vh)]",
+      "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+25vh)]",
     ),
     {
       ...props,
@@ -536,7 +536,7 @@ export const FootnoteList = forwardRef<HTMLElement, FootnoteListProps>(function 
                 data-slot="footnote-item"
                 className={cn(
                   marked,
-                  "-mx-1.5 flex min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] gap-1.5 rounded-md px-1.5 py-0.5",
+                  "-mx-1.5 flex min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] gap-1.5 rounded-md px-1.5 py-0.5",
                 )}
               >
                 <span

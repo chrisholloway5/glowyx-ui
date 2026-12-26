@@ -149,7 +149,7 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
     "section",
     cn(
       // Clip along the width only: what is sticky inside goes on sticking, and no shadow is cut below.
-      "group/section @container/section relative isolate w-full min-w-0 scroll-mt-[var(--glowyx-inset-top,0px)] overflow-x-clip",
+      "group/section @container/section relative isolate w-full min-w-0 scroll-mt-[max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))] overflow-x-clip",
       // All text in it takes this over: a word that is longer than its line breaks, and is not clipped.
       "wrap-break-word",
       "pt-(--glowyx-section-space) pb-(--glowyx-section-below) [--glowyx-section-below:var(--glowyx-section-space)]",

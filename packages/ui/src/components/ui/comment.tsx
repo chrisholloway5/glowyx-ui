@@ -993,7 +993,7 @@ export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
     "article",
     "comment",
     cn(
-      "relative flex min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)] text-foreground",
+      "relative flex min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)] text-foreground",
       nested ? "gap-2" : "gap-2.5",
       textSizes[thread.size],
     ),

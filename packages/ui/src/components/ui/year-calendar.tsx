@@ -312,7 +312,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
       className={cn(
         "relative isolate h-(--glowyx-year-calendar-day) p-0 text-center tabular-nums",
         // A day that gets the focus must not lie under the heading, which stays at the top.
-        "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+3.5rem)]",
+        "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+3.5rem)]",
         interactive &&
           "cursor-(--glowyx-cursor-action,pointer) rounded-(--glowyx-year-calendar-corner) focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         interactive &&
@@ -410,7 +410,7 @@ const Month = memo(
     return (
       <div
         data-slot="year-calendar-month"
-        className="relative isolate min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2.5rem)] break-inside-avoid"
+        className="relative isolate min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+2.5rem)] break-inside-avoid"
       >
         {busy && (
           <span

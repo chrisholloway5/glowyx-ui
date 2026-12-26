@@ -703,7 +703,7 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
       className={cn(
         "rounded-lg border border-border bg-background",
         // What gets the focus doesn't stop below the names, nor below the head.
-        "scroll-ps-32 [&_[role=checkbox]]:scroll-mt-[calc(4.5rem_+_var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))]",
+        "scroll-ps-32 [&_[role=checkbox]]:scroll-mt-[calc(4.5rem_+_max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px)))]",
         isMeasured && !overflowing && "overflow-visible",
       )}
     >

@@ -47,12 +47,15 @@ const toContent: readonly SkipLinkItem[] = [{ href: "#main", label: "Skip to con
  * The room that bars take. `!important`, since `useEdgeInset` writes its own sum into the page's style
  * attribute, on top of what stands here. It would count the header twice; the variable it writes there
  * wins by itself. The half rem is for the ring of what has the focus.
+ *
+ * `--glowyx-kept-top` is what the padding keeps clear already, and headings take it off their scroll margin.
+ * A frame in a page doesn't scroll by itself, so its padding does nothing and its headings need their margin.
  */
 function insetRules(header: string, bar: string, page: string, whole: boolean): string {
   const top = cssLength(header, "headerHeight");
   const bottom = cssLength(bar, "barHeight");
   return [
-    `${page}{--glowyx-inset-top:${top};--glowyx-inset-bottom:${bottom};--glowyx-site-page-bar:${bottom};`,
+    `${page}{--glowyx-inset-top:${top};--glowyx-inset-bottom:${bottom};--glowyx-site-page-bar:${bottom};--glowyx-kept-top:${whole ? "var(--glowyx-inset-top)" : "0px"};`,
     "scroll-padding-top:calc(var(--glowyx-inset-top) + 0.5rem)!important;",
     "scroll-padding-bottom:calc(var(--glowyx-inset-bottom) + 0.5rem)!important}",
     whole && `@media (prefers-reduced-motion:no-preference){${page}{scroll-behavior:smooth}}`,

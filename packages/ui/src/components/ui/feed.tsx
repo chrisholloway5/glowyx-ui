@@ -124,7 +124,8 @@ class Before extends Component<BeforeProps> {
 }
 
 /** What it scrolls to stands 16px below the upper edge, or below a bar that stays there. */
-const below = "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]";
+const below =
+  "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+1rem)]";
 
 /** Where an item stands. A size of -1 says that nobody knows it. */
 const PlaceContext = createContext<{ index: number; size: number } | null>(null);
@@ -312,8 +313,12 @@ const Stream = forwardRef(function Feed<Item>(
 
     if (!wantsTop.current) return;
     wantsTop.current = false;
-    const room = Number.parseFloat(getComputedStyle(start).scrollMarginTop) || 0;
-    if (start.getBoundingClientRect().top < topOf(scrollerOf(start)) + room) {
+    const scroller = scrollerOf(start);
+    // The page's scroll padding may hold the room for the bars, and the margin the rest.
+    const room =
+      (Number.parseFloat(getComputedStyle(start).scrollMarginTop) || 0) +
+      (Number.parseFloat(getComputedStyle(scroller ?? pageOf(start)).scrollPaddingTop) || 0);
+    if (start.getBoundingClientRect().top < topOf(scroller) + room) {
       start.scrollIntoView?.({ block: "start", behavior: "instant" });
     }
     drawn[0]?.focus({ preventScroll: true });

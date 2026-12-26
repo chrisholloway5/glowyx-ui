@@ -71,7 +71,8 @@ interface Look {
 
 const muted = "text-muted-foreground";
 /** What comes into view, by the focus or because it is lit, stays clear of the heads at the top. */
-const clear = "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4.5rem)]";
+const clear =
+  "scroll-mt-[calc(max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))+4.5rem)]";
 
 function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>; look: Look }) {
   const { step, from, to, gap, number, bars } = row;
