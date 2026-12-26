@@ -1,0 +1,7 @@
+{
+  "id": "calendar-day-5",
+  "title": "5th of the month",
+  "category": "time",
+  "tags": ["5", "day 5", "date 5", "5th day"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["5", 12, 12.75] }]
+}
