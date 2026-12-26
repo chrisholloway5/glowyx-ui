@@ -140,15 +140,25 @@ for (const { id, pages, size } of templates) {
       expect(heavy).toEqual([]);
     });
 
-    test("goes from page to page without loading anew", async ({ page }) => {
-      const [first = "/", second] = paths;
-      test.skip(second === undefined, "it has one page");
+    test("goes from page to page without loading anew", async ({ page, context }) => {
+      const [first = "/", ...others] = paths;
+      test.skip(others.length === 0, "it has one page");
+      const pathIn = (address: string) =>
+        new URL(address, "http://localhost").pathname.replace(pathOf(id), "").replace(/\/?$/, "/");
       await openTemplate(page, { id, show: first });
+      const inside = `a[href^="${pathOf(id)}/"]:not([href*="#"]):visible`;
+      const links = await attributes(page, inside, "href");
+      // The logo leads to the page that is open.
+      const target = links.find((link) => others.includes(pathIn(link)));
+      if (!target) throw new Error(`nobody sees a link to another page on ${first}`);
+      const there = await context.newPage();
+      await openTemplate(there, { id, show: pathIn(target) });
+      const title = await there.title();
+      await there.close();
       await page.evaluate(() => Object.assign(window, { stayed: true }));
-      const link = page.locator(`a[href^="${pathOf(id)}/"]:not([href*="#"]):visible`).first();
-      const target = await link.getAttribute("href");
-      await link.click();
-      await expect(page).toHaveURL(new RegExp(`${target}/?$`));
+      await page.locator(`a[href="${target}"]:visible`).first().click();
+      await expect(page).toHaveURL(({ pathname }) => pathIn(pathname) === pathIn(target));
+      await expect(page).toHaveTitle(title);
       expect(await page.evaluate(() => "stayed" in window)).toBe(true);
     });
 
