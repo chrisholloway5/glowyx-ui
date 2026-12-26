@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-check",
+  "title": "Card terminal with check",
+  "category": "payments",
+  "tags": [
+    "card reader done",
+    "approved card reader",
+    "confirmed card reader",
+    "card reader complete",
+    "payment terminal done",
+    "approved payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-check" }]
+}

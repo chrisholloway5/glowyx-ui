@@ -1,0 +1,23 @@
+{
+  "id": "card-terminal",
+  "title": "Card terminal",
+  "category": "payments",
+  "names": ["card reader", "payment terminal"],
+  "shapes": [{ "part": "card-terminal" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "dollar",
+    "search",
+    "wifi",
+    "clock",
+    "user",
+    "lock",
+    "sync",
+    "cog",
+    "undo",
+    "off"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-search",
+  "title": "Card terminal search",
+  "category": "payments",
+  "tags": [
+    "find card reader",
+    "look for card reader",
+    "browse card reader",
+    "card reader lookup",
+    "find payment terminal",
+    "look for payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-search" }]
+}
