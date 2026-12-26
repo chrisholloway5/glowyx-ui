@@ -80,6 +80,17 @@ for (const name of ["Side", "Full", "Top", "Drill", "TopDrill"]) {
   });
 }
 
+test("a link that looks like a button breaks in the footer too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "Linked");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await menu(page).click();
+  const link = page.getByRole("link", { name: "Book a journey" });
+  await expect(link).toBeInViewport({ ratio: 1 });
+  const [needed, there] = await link.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+  expect(needed).toBeLessThanOrEqual(there as number);
+});
+
 test("the browser's Back closes it and stays on the page", async ({ page }) => {
   await open(page, "Back");
   const address = page.url();
