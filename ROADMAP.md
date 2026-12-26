@@ -547,10 +547,10 @@ Each of them goes through the same steps:
 **The docs site for templates:**
 
 - [x] What it needs to know of a template, and the command to start one.
-- [ ] The word "section" wherever a part of a page is meant. So far the docs call that a template.
-- [ ] A page with all templates, and one for each: the live site as wide as a phone, a tablet and a screen, its pages, its sections, and what to change.
-- [ ] The live sites and the downloads, built together with the docs.
-- [ ] Templates in the search, in the menu and on the front page.
+- [x] The word "section" wherever a part of a page is meant, where the docs used to say template.
+- [x] A page with all templates, and one for each: the live site as wide as a phone, a tablet and a screen, its pages, its sections, and what to change.
+- [x] The live sites and the downloads, built together with the docs.
+- [x] Templates in the search, in the menu and on the front page.
 
 **The CSS variables.** They will be settings for one component at a time, such as its corners and the space inside.
 
