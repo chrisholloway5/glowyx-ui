@@ -14,7 +14,6 @@ import {
 } from "react";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
-import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import {
   combine,
   layoutWriter,
@@ -80,15 +79,15 @@ interface Look {
   glides: boolean;
 }
 
-/** What was done last. */
-interface Packed extends MasonryPlan {
-  cards: readonly HTMLElement[];
-  count: number;
-}
-
 /** What a server makes of the guesses for one width. */
 interface Guess extends MasonryPlan {
   count: number;
+}
+
+/** What was done last. */
+interface Packed extends Guess {
+  tolerance: number;
+  cards: readonly HTMLElement[];
 }
 
 const GLIDE = 200;
@@ -117,7 +116,7 @@ function pack(
   }
 
   const styles = cards.map((card) => getComputedStyle(card));
-  const isSame = last?.count === count;
+  const isSame = last?.count === count && last.tolerance === tolerance;
   const changed = isSame ? cards.findIndex((card, at) => card !== last.cards[at]) : -1;
   const gap = px(columnGap);
   // One that people see keeps its column, whatever grows: only what is below it moves. Those further down
@@ -134,11 +133,16 @@ function pack(
   host.style.gridTemplateRows = stacks ? "" : plan.rows.map((row) => `${row}px`).join(" ");
   host.style.rowGap = stacks ? "" : "0px";
   const step = (px(tracks[0] ?? "") + gap) * (direction === "rtl" ? -1 : 1);
+  const isMoving =
+    glides &&
+    isSame &&
+    changed >= 0 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   cards.forEach((card, at) => {
     const column = plan.columns[at] ?? 0;
     const top = plan.tops[at] ?? 0;
     card.style.gridArea = stacks ? `auto / ${column + 1}` : (plan.areas[at] ?? "");
-    const from = glides && isSame && changed >= 0 ? last.cards.indexOf(card) : -1;
+    const from = isMoving ? last.cards.indexOf(card) : -1;
     const x = ((last?.columns[from] ?? column) - column) * step;
     const y = (last?.tops[from] ?? top) - top;
     if (x || y) {
@@ -150,7 +154,7 @@ function pack(
       });
     }
   });
-  return { ...plan, cards, count };
+  return { ...plan, cards, count, tolerance };
 }
 
 /** Packs the cards in `host` before they are painted, whenever one of them or the room changes its size. */
@@ -265,7 +269,6 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
 
   const root = useRef<HTMLElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
-  const glides = !useReducedMotion() && animate;
   const packing = useRef<ReturnType<typeof packer> | null>(null);
   // After each render, since only the page says whether the cards are the same.
   useIsomorphicLayoutEffect(() => {
@@ -274,7 +277,7 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
       packing.current?.stop();
       packing.current = host && typeof ResizeObserver !== "undefined" ? packer(host) : null;
     }
-    packing.current?.ask({ tolerance: slack, glides });
+    packing.current?.ask({ tolerance: slack, glides: animate });
   });
   useIsomorphicLayoutEffect(
     () => () => {
@@ -285,16 +288,22 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
   );
 
   // What a server can do: rows in the shares of the guesses, all as high as the fullest one needs.
-  const guesses = isDrawn && estimate && minItemWidth === undefined ? items.map(estimate) : [];
+  const guesses =
+    isDrawn && estimate && minItemWidth === undefined
+      ? // Whole numbers, and none without a height: two cards would lie on each other.
+        items.map((item, at) => Math.max(1, Math.round(estimate(item, at)) || 1))
+      : [];
   const isGuessed = guesses.length > 0;
-  const counts = stepsOf(columns, (count) => (count > 0 ? count : undefined));
+  const counts = stepsOf(columns, (count) =>
+    Number.isInteger(count) && count > 0 ? count : undefined,
+  );
   const gaps = stepsOf(gap, pxOf);
   const plans: Steps<Guess> = isGuessed
     ? combine([counts, gaps], (now) => {
         const count = now(counts) ?? 1;
         return {
           count,
-          ...masonryPlan(guesses, { count, gap: now(gaps) ?? 0, tolerance: slack }),
+          ...masonryPlan(guesses, { count, gap: Math.round(now(gaps) ?? 0), tolerance: slack }),
         };
       })
     : {};
@@ -304,7 +313,7 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
     "masonry-rows",
     "not-supports-[display:grid-lanes]:grid-rows-(--glowyx-masonry-rows)",
     guessed(({ count, rows }) =>
-      count > 1 ? rows.map((row) => `minmax(0,${Math.round(row)}fr)`).join(" ") : "none",
+      count > 1 ? rows.map((row) => `minmax(0,${row}fr)`).join(" ") : "none",
     ),
   );
 
@@ -313,6 +322,8 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
     <Grid
       data-slot="masonry"
       data-order={order}
+      // Safari forgets that it is a list once the bullets are gone.
+      role={Tag === "li" ? "list" : undefined}
       {...props}
       ref={ref}
       columns={columns}

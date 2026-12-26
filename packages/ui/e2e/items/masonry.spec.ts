@@ -110,12 +110,19 @@ test("packs the cards as browsers do that can do it themselves", { tag: "@engine
   expect(wall?.height).toBeCloseTo(end, 0);
 });
 
-test("deals them out in turn", { tag: "@engines" }, async ({ page }) => {
-  await open(page, "Turns");
-  await expect(async () => expectPacked(await boxes(page), 3)).toPass();
-  const all = await boxes(page);
-  const step = (all[0]?.width ?? 0) + 24;
-  expect(all.map(({ x }) => Math.round(x / step))).toEqual(all.map((_, at) => at % 3));
+test("deals them out in turn, also when that is asked for later", { tag: "@engines" }, async ({
+  page,
+}) => {
+  for (const scene of ["Turns", "Three"]) {
+    await open(page, scene);
+    if (scene === "Three") await press(page, "Deal out");
+    await expect(async () => {
+      const all = await boxes(page);
+      expectPacked(all, 3);
+      const step = (all[0]?.width ?? 0) + 24;
+      expect(all.map(({ x }) => Math.round(x / step))).toEqual(all.map((_, at) => at % 3));
+    }).toPass();
+  }
 });
 
 test("one that grows moves only what is below it", { tag: "@engines" }, async ({ page }) => {

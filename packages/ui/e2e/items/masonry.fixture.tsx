@@ -31,6 +31,7 @@ function Board({ count = 14, ...props }: Partial<MasonryOwnProps<Card>> & { coun
   const [cards, setCards] = useState(() => cardsOf(count));
   const [width, setWidth] = useState<number>();
   const [isShown, setShown] = useState(true);
+  const [isDealt, setDealt] = useState(false);
   const change = (id: string, height: number) =>
     setCards(cards.map((card) => (card.id === id ? { ...card, height } : card)));
   return (
@@ -57,9 +58,12 @@ function Board({ count = 14, ...props }: Partial<MasonryOwnProps<Card>> & { coun
         <button type="button" onClick={() => setShown(!isShown)}>
           Hide or show
         </button>
+        <button type="button" onClick={() => setDealt(true)}>
+          Deal out
+        </button>
       </div>
       <div style={{ display: isShown ? "block" : "none" }}>
-        <Masonry items={cards} getKey={keyOf} {...props}>
+        <Masonry items={cards} getKey={keyOf} order={isDealt ? "rows" : undefined} {...props}>
           {draw}
         </Masonry>
       </div>
