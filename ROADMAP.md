@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 253 finished, 6 being made, 150 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 316 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 256 finished, 6 being made, 148 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 315 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 511 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
@@ -37,11 +37,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +245 | +5 | **667** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +248 | +5 | **670** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +2 | 0 | **2** | 10 or more | 0.3.0 | 20 % `■■□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +311 | 0 | **947** | 2,000 or more | 0.6.0 | 47 % `■■■■□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +313 | 0 | **949** | 2,000 or more | 0.6.0 | 47 % `■■■■□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +3 | 0 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
@@ -63,10 +63,10 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**689 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**692 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 166</summary>
+<summary>Components: 169</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Query Builder, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
 - **Dates and times:** Add to Calendar, Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Event Form, Event Tray, Interval Timer, Period Stepper, Recurrence Editor, Time Grid, Time Range Field, Time Slots, Weekday Picker
@@ -76,7 +76,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 - **Layout:** Backdrop, Bento Grid, Masonry, Section Parts
 - **Overlays:** Action Sheet, Floating Window, Help Panel, Responsive Popover, Session Timeout, Tour
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification Center, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
-- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Ask Selection, Attachment, Change Review, Chat Notice, Citation, Conversation, Generated Label, Message Actions, Message Versions, Model Picker, Prompt Suggestions, Reasoning, Sandbox Preview, Sources, Streaming Text, Thinking Indicator, Tool Call
+- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Answer Feedback, Artifact, Ask Selection, Attachment, Change Review, Chat Notice, Citation, Conversation, Generated Label, Inline Assist, Message Actions, Message Versions, Model Picker, Prompt Suggestions, Reasoning, Sandbox Preview, Sources, Streaming Text, Thinking Indicator, Tool Call
 - **Commerce:** Address Check, Address Form, Allergen Filter, Balance Card, Bundle Picker, Cart, Delivery Estimate, Invoice, Journey Card, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Compare, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Tax ID Field, Transfer Details, Voucher
 - **Typography:** Blockquote, Font Pairing Picker, Font Specimen, Footnotes, Heading, Heading Anchor, Heading Group, Icon Text, Inline Code, Numbered Clauses, Prose, Text
 
@@ -383,11 +383,11 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 253 finished, 6 being made, 150 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 806 React components.
+**By name:** 256 finished, 6 being made, 148 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 807 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 166 | 2 | 23 |
+| Components | 169 | 2 | 21 |
 | Charts | 12 | 2 | 0 |
 | Effects | 21 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
@@ -401,14 +401,13 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 Still to come in 0.3.0:
 
 <details>
-<summary>Components: 23</summary>
+<summary>Components: 21</summary>
 
 - **Forms and inputs:** Request Builder
 - **Data display:** Data Table, Data Table Cards, Data Table Cells, Data Table Columns, Email Code, Parameter List, Record Panel, Support Table
 - **Media:** Clip Feed, Email Image, Locator Map, Media Picker
 - **Navigation:** Email Foot
 - **Layout:** Email Columns, Email Frame
-- **Chat and AI:** Artifact, Inline Assist
 - **Commerce:** Buy Box, Checkout Parts, Email Button, Email Lines
 - **Typography:** Email Text
 
@@ -537,20 +536,20 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 245 more React components, 2 more whole templates, 5,840 more icons, 402 more fonts, 311 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 248 more React components, 2 more whole templates, 5,840 more icons, 402 more fonts, 313 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 631 | 215 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 29,102 | 8,918 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 634 | 218 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 29,138 | 8,954 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 31 | 30 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 947 | 311 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 949 | 313 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 631 by group</summary>
+<summary>The 634 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -567,7 +566,7 @@ Each of them goes through the same steps:
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 34 | 11 | Confetti, Smooth List, Preview List, Scroll Stage, Sideways Scroll, Floating Reactions |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
-| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 42 | 20 | Tool Call, Attachment, Agent Question, Citation, Reasoning, Chat Notice |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 45 | 23 | Tool Call, Attachment, Agent Question, Artifact, Citation, Reasoning |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 55 | 23 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 23 | 12 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
@@ -588,11 +587,11 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 316 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,089 React components.
+**By name:** 1 being made, 315 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,089 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 1 | 68 |
+| Components | 0 | 1 | 67 |
 | Charts | 0 | 0 | 8 |
 | Effects | 0 | 0 | 24 |
 | Sections and pages for websites | 0 | 0 | 87 |
@@ -605,7 +604,7 @@ Each of them goes through the same steps:
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 68</summary>
+<summary>Components: 67</summary>
 
 - **Forms and inputs:** Account Number Field, Alt Text Field, Checklist Editor, Declaration, Fill in the Blanks, Guest Picker, Hand-in, Leave Request, Linked Numbers, Match Pairs, Place Search, Quiz Question, Reply Composer, Rubric, Scan Field, Trip Search
 - **Dates and times:** Focus Timer, Resource Scheduler, Session Planner
@@ -615,7 +614,7 @@ Still to come in 0.4.0:
 - **Layout:** Area Select, Transform Box, Whiteboard
 - **Overlays:** Display Settings, Find and Replace, Saved Replies
 - **Feedback:** Hint Ladder, Reply Deadline, Streak
-- **Chat and AI:** Agent Steps, Answer Feedback, Usage Breakdown
+- **Chat and AI:** Agent Steps, Usage Breakdown
 - **Commerce:** Dish Builder
 - **Tools for themes:** Theme Picker
 

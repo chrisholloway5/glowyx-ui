@@ -6195,6 +6195,30 @@
       ]
     },
     {
+      "name": "answer-feedback",
+      "type": "registry:ui",
+      "title": "Answer Feedback",
+      "description": "Asks what was wrong, or right, with an answer: a few reasons and a note.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/answer-feedback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "artifact",
+      "type": "registry:ui",
+      "title": "Artifact",
+      "description": "A panel beside the chat for what the assistant made: preview, source, versions.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/artifact.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ask-selection",
       "type": "registry:ui",
       "title": "Ask Selection",
@@ -6310,6 +6334,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/generated-label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-assist",
+      "type": "registry:ui",
+      "title": "Inline Assist",
+      "description": "Has the assistant write or change a text where it stands, for you to keep or not.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inline-assist.tsx",
           "type": "registry:ui"
         }
       ]
@@ -21672,6 +21708,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/image-markup-edit.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "inline-assist-text",
+      "type": "registry:lib",
+      "title": "Inline Assist Text",
+      "description": "Reads what is marked in a field, and writes there so that Undo knows it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/inline-assist-text.ts",
           "type": "registry:lib"
         }
       ]

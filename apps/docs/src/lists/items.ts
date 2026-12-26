@@ -46,6 +46,7 @@ import animatedPeopleItem from "../content/items/animated-people.ts";
 import animatedTransfersItem from "../content/items/animated-transfers.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
+import answerFeedbackItem from "../content/items/answer-feedback.ts";
 import appScreenItem from "../content/items/app-screen.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import appStoreButtonItem from "../content/items/app-store-button.ts";
@@ -60,6 +61,7 @@ import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articleEndItem from "../content/items/article-end.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
+import artifactItem from "../content/items/artifact.ts";
 import askSelectionItem from "../content/items/ask-selection.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import assistantStateIconItem from "../content/items/assistant-state-icon.ts";
@@ -1082,6 +1084,8 @@ import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import imageTrailItem from "../content/items/image-trail.ts";
 import indicatorItem from "../content/items/indicator.ts";
 import infoTipItem from "../content/items/info-tip.ts";
+import inlineAssistItem from "../content/items/inline-assist.ts";
+import inlineAssistTextItem from "../content/items/inline-assist-text.ts";
 import inlineCodeItem from "../content/items/inline-code.ts";
 import inlineEditItem from "../content/items/inline-edit.ts";
 import inlineListItem from "../content/items/inline-list.ts";
@@ -2357,6 +2361,8 @@ export const items = listOf(
   agentQuestionItem,
   agentRunListItem,
   agentScreenItem,
+  answerFeedbackItem,
+  artifactItem,
   askSelectionItem,
   attachmentItem,
   changeReviewItem,
@@ -2367,6 +2373,7 @@ export const items = listOf(
   conversationMarkerItem,
   generatedImageItem,
   generatedLabelItem,
+  inlineAssistItem,
   linkGuardItem,
   maskPainterItem,
   messageItem,
@@ -3420,6 +3427,7 @@ export const items = listOf(
   imageExportItem,
   imageMarksItem,
   imageMarkupEditItem,
+  inlineAssistTextItem,
   inputGroupContextItem,
   intervalPlanItem,
   invoiceCheckItem,

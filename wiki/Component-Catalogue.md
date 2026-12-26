@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->631 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->634 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -23,7 +23,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (8) ·
 [Interactive effects](#interactive-effects) (34) ·
 [Animated icons](#animated-icons) (38) ·
-[Chat and AI](#chat-and-ai) (42) ·
+[Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (55) ·
 [Templates](#templates) (2) ·
 [Website sections](#website-sections) (30) ·
@@ -621,6 +621,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Agent Question](https://glowyx-ui.com/docs/components/agent-question/) | Lets the assistant ask back: a few choices or your own words, then a line with the answer. |
 | [Agent Run List](https://glowyx-ui.com/docs/components/agent-run-list/) | Agents at work side by side: what each does, how far it is, and who waits for you. |
 | [Agent Screen](https://glowyx-ui.com/docs/components/agent-screen/) | Watches an agent use a browser or a computer, and lets people take over. |
+| [Answer Feedback](https://glowyx-ui.com/docs/components/answer-feedback/) | Asks what was wrong, or right, with an answer: a few reasons and a note. |
+| [Artifact](https://glowyx-ui.com/docs/components/artifact/) | A panel beside the chat for what the assistant made: preview, source, versions. |
 | [Ask Selection](https://glowyx-ui.com/docs/components/ask-selection/) | Offers to ask about, quote or explain the words somebody has just marked. |
 | [Attachment](https://glowyx-ui.com/docs/components/attachment/) | A file in a prompt or a message, with its picture, its upload and a way out. |
 | [Change Review](https://glowyx-ui.com/docs/components/change-review/) | Shows what is to change in a text, to accept or reject piece by piece. |
@@ -631,6 +633,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Conversation Marker](https://glowyx-ui.com/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
 | [Generated Image](https://glowyx-ui.com/docs/components/generated-image/) | Keeps the place of a picture that a model is making, then shows it sharp. |
 | [Generated Label](https://glowyx-ui.com/docs/components/generated-label/) | Marks what a machine wrote, explains how it came about, and can put it back. |
+| [Inline Assist](https://glowyx-ui.com/docs/components/inline-assist/) | Has the assistant write or change a text where it stands, for you to keep or not. |
 | [Link Guard](https://glowyx-ui.com/docs/components/link-guard/) | Shows where a link in an answer really leads, before people leave your site. |
 | [Mask Painter](https://glowyx-ui.com/docs/components/mask-painter/) | Paint over the part of a picture that should be made anew, and get the mask. |
 | [Message](https://glowyx-ui.com/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |

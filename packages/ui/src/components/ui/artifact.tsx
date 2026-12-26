@@ -562,7 +562,7 @@ export interface ArtifactContentOwnProps {
    */
   live?: boolean | undefined;
   /** The content, or a function that gets the version on the screen, from 0. */
-  children?: ReactNode | ((version: number) => ReactNode);
+  children?: (ReactNode | ((version: number) => ReactNode)) | undefined;
 }
 export type ArtifactContentProps = ArtifactContentOwnProps &
   Pick<TabsContentProps, "keepMounted"> &
@@ -571,7 +571,7 @@ export type ArtifactContentProps = ArtifactContentOwnProps &
 interface BodyProps {
   isView: boolean;
   bodyRef: Ref<HTMLDivElement>;
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 /** What scrolls. When its view goes by itself, as the source does once it is written, the next one gets its focus. */

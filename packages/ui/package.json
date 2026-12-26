@@ -168,6 +168,10 @@
       "types": "./dist/lib/answer-calls.d.ts",
       "default": "./dist/lib/answer-calls.js"
     },
+    "./answer-feedback": {
+      "types": "./dist/components/ui/answer-feedback.d.ts",
+      "default": "./dist/components/ui/answer-feedback.js"
+    },
     "./app-shell": {
       "types": "./dist/components/ui/app-shell.d.ts",
       "default": "./dist/components/ui/app-shell.js"
@@ -195,6 +199,10 @@
     "./article-parts": {
       "types": "./dist/components/ui/article-parts.d.ts",
       "default": "./dist/components/ui/article-parts.js"
+    },
+    "./artifact": {
+      "types": "./dist/components/ui/artifact.d.ts",
+      "default": "./dist/components/ui/artifact.js"
     },
     "./ask-selection": {
       "types": "./dist/components/ui/ask-selection.d.ts",
@@ -1415,6 +1423,10 @@
     "./info-tip": {
       "types": "./dist/components/ui/info-tip.d.ts",
       "default": "./dist/components/ui/info-tip.js"
+    },
+    "./inline-assist": {
+      "types": "./dist/components/ui/inline-assist.d.ts",
+      "default": "./dist/components/ui/inline-assist.js"
     },
     "./inline-code": {
       "types": "./dist/components/ui/inline-code.d.ts",

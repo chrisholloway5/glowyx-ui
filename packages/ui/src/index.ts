@@ -1475,6 +1475,16 @@ export {
   type AngleSliderValueProps,
 } from "./components/ui/angle-slider.js";
 export {
+  AnswerFeedback,
+  type AnswerFeedbackAnswer,
+  type AnswerFeedbackLabels,
+  type AnswerFeedbackOpenDetails,
+  type AnswerFeedbackOwnProps,
+  type AnswerFeedbackProps,
+  type AnswerFeedbackReason,
+  type AnswerRating,
+} from "./components/ui/answer-feedback.js";
+export {
   AppShell,
   AppShellBody,
   type AppShellBodyProps,
@@ -1547,6 +1557,39 @@ export {
   type ArticleTopicsOwnProps,
   type ArticleTopicsProps,
 } from "./components/ui/article-parts.js";
+export {
+  Artifact,
+  ArtifactActions,
+  type ArtifactActionsProps,
+  ArtifactCard,
+  type ArtifactCardLabels,
+  type ArtifactCardOwnProps,
+  type ArtifactCardProps,
+  ArtifactContent,
+  type ArtifactContentOwnProps,
+  type ArtifactContentProps,
+  ArtifactCopy,
+  type ArtifactCopyOwnProps,
+  type ArtifactCopyProps,
+  ArtifactDownload,
+  type ArtifactDownloadOwnProps,
+  type ArtifactDownloadProps,
+  ArtifactHeader,
+  type ArtifactHeaderProps,
+  type ArtifactLabels,
+  type ArtifactOwnProps,
+  type ArtifactProps,
+  ArtifactTab,
+  type ArtifactTabProps,
+  ArtifactTabs,
+  type ArtifactTabsOwnProps,
+  type ArtifactTabsProps,
+  ArtifactTitle,
+  type ArtifactTitleOwnProps,
+  type ArtifactTitleProps,
+  ArtifactVersions,
+  type ArtifactVersionsProps,
+} from "./components/ui/artifact.js";
 export {
   AskSelection,
   AskSelectionAction,
@@ -3581,6 +3624,18 @@ export {
   type InfoTipOwnProps,
   type InfoTipProps,
 } from "./components/ui/info-tip.js";
+export {
+  InlineAssist,
+  type InlineAssistAnswer,
+  type InlineAssistCommand,
+  type InlineAssistLabels,
+  type InlineAssistMode,
+  type InlineAssistOwnProps,
+  type InlineAssistProps,
+  type InlineAssistRequest,
+  InlineAssistTrigger,
+  type InlineAssistTriggerProps,
+} from "./components/ui/inline-assist.js";
 export { Code, type CodeOwnProps, type CodeProps } from "./components/ui/inline-code.js";
 export {
   InlineEdit,

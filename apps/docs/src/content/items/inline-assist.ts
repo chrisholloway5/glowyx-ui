@@ -134,7 +134,8 @@ export default {
     { keys: "Ctrl + Enter or ⌘ + Enter", action: "Accepts the suggestion." },
     {
       keys: "Escape",
-      action: "Closes it. With a suggestion it asks first, and a second Escape goes back to it.",
+      action:
+        "Closes it. With a suggestion it asks first, and a second Escape goes back to it. While a suggestion is being changed it only stops the writing.",
     },
   ],
   accessibility:
