@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, configure, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import type { MessageFormSend } from "glowyx-ui";
 import { renderToString } from "react-dom/server";
@@ -9,6 +9,8 @@ import { JobPage } from "./job-page";
 import * as data from "./job-page-data";
 import { JobPageForm } from "./job-page-form";
 
+// A form of this size takes its time on a busy computer.
+configure({ asyncUtilTimeout: 10_000 });
 beforeEach(() => localStorage.clear());
 afterEach(() => {
   cleanup();

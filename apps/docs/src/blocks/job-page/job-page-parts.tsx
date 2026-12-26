@@ -123,7 +123,11 @@ export function JobPageBar({
       edge="bottom"
       stuckOnly
       variant="surface"
-      className="mx-[calc(-1*var(--glowyx-container-reach,0px))] w-auto px-[var(--glowyx-container-reach,0px)] @5xl/section:hidden print:hidden"
+      className={cn(
+        "mx-[calc(-1*var(--glowyx-container-reach,0px))] w-auto px-[var(--glowyx-container-reach,0px)] @5xl/section:hidden print:hidden",
+        // Whoever goes on fast with Tab is on it when it leaves: then it waits for them.
+        "has-focus-visible:visible has-focus-visible:translate-y-0 has-focus-visible:opacity-100",
+      )}
     >
       <div className="flex min-w-0 items-center justify-between gap-4 py-3">
         {/* Large text on a phone needs all the room for the button. */}
