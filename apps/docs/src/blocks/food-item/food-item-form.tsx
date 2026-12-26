@@ -25,7 +25,7 @@ import {
   Textarea,
   useAnnounce,
 } from "glowyx-ui";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import {
   type FoodDish,
   type FoodOption,
@@ -109,11 +109,19 @@ export function FoodItemForm({
   const { announce, region } = useAnnounce({ delay: 1200 });
   const note = useRef<HTMLTextAreaElement>(null);
   const allergensId = useId();
+  /** The answer may come when the window is closed, and another dish stands in it. */
+  const isHere = useRef(false);
+  useEffect(() => {
+    isHere.current = true;
+    return () => {
+      isHere.current = false;
+    };
+  }, []);
 
   const priceOf = (one: AddOnPickerValue, count: number) =>
     formatMoney(sumOf(dish, one, count, currency), { currency, locale });
   const sum = priceOf(choices, quantity);
-  const contains = containsOf(dish, choices);
+  const { contains, isWhole } = containsOf(dish, choices);
   const detailOf = ({ contains }: FoodOption) => {
     if (!contains) return labels.marks.unknown;
     const names = allergens.filter(({ id }) => contains.includes(id)).map(({ label }) => label);
@@ -123,7 +131,7 @@ export function FoodItemForm({
   const change = (next: AddOnPickerValue, count: number) => {
     setChoices(next);
     setQuantity(count);
-    setState("open");
+    setState((now) => (now === "sending" ? now : "open"));
     announce(labels.sum(priceOf(next, count)));
   };
 
@@ -136,7 +144,7 @@ export function FoodItemForm({
       const done = labels.added(quantity, dish.name);
       setAnswer(problem || (onAdd ? done : `${done} ${labels.sample}`));
       setState(problem ? "failed" : "added");
-      if (!problem) onAdded?.();
+      if (!problem && isHere.current) onAdded?.();
     } catch {
       setAnswer(labels.failed);
       setState("failed");
@@ -156,7 +164,7 @@ export function FoodItemForm({
     >
       <Body className="grid min-w-0 grid-cols-1 content-start gap-6">
         {children}
-        {(dish.groups?.length || dish.leaveOut?.length) && (
+        {Boolean(dish.groups?.length || dish.leaveOut?.length) && (
           <AddOnPicker
             value={choices}
             onValueChange={(next) => change(next, quantity)}
@@ -180,9 +188,9 @@ export function FoodItemForm({
                 ))}
               </AddOnGroup>
             ))}
-            {dish.leaveOut?.length && (
+            {Boolean(dish.leaveOut?.length) && (
               <AddOnGroup name={leaveOut} label={labels.leaveOut} layout="chips">
-                {dish.leaveOut.map(({ id, name }) => (
+                {dish.leaveOut?.map(({ id, name }) => (
                   <AddOnOption key={id} value={id} label={name} />
                 ))}
               </AddOnGroup>
@@ -195,11 +203,12 @@ export function FoodItemForm({
           </p>
           <AllergenMarks
             aria-labelledby={allergensId}
-            contains={contains}
-            traces={dish.traces?.filter((id) => !contains?.includes(id))}
+            contains={isWhole || contains.length > 0 ? contains : undefined}
+            traces={dish.traces?.filter((id) => !contains.includes(id))}
             allergens={allergens}
             labels={labels.marks}
           />
+          {!isWhole && contains.length > 0 && <p className="m-0 text-sm">{labels.moreUnknown}</p>}
         </div>
         {noteLength > 0 && (
           <Field

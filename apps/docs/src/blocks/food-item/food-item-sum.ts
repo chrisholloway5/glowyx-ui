@@ -23,16 +23,21 @@ export function sumOf(
 }
 
 /**
- * What is in the dish as it is chosen now. `undefined` as soon as nobody has said it of one part. What the kitchen
+ * What is known to be in the dish as it is chosen now, and whether that was said of every part. What the kitchen
  * leaves out stays in this list: the board and the knife are the same.
  */
-export function containsOf(dish: FoodDish, choices: AddOnPickerValue): string[] | undefined {
+export function containsOf(
+  dish: FoodDish,
+  choices: AddOnPickerValue,
+): { contains: string[]; isWhole: boolean } {
   const parts = [
     dish.contains,
     ...(dish.groups ?? []).flatMap(({ id, options }) =>
       chosenIn(options, choices[id]).map(({ contains }) => contains),
     ),
   ];
-  const known = parts.filter((part) => part !== undefined);
-  return known.length < parts.length ? undefined : [...new Set(known.flat())];
+  return {
+    contains: [...new Set(parts.flatMap((part) => part ?? []))],
+    isWhole: !parts.includes(undefined),
+  };
 }

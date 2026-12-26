@@ -157,6 +157,8 @@ export const labels = {
   contains: (names: string) => `Contains ${names}`,
   /** The heading of what is in the dish as it is chosen now. */
   allergens: "In it as you have chosen it",
+  /** Below them, where nobody has said what is in one part of it. */
+  moreUnknown: "Not stated for all of it, so there may be more.",
   note: "A note to the kitchen",
   /** Stands below the note, and the telephone behind it. */
   allergy: "With an allergy, please ring: a note can be overlooked.",

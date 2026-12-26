@@ -30,6 +30,7 @@ testSectionContract(FoodItem, {
     labels.failed,
     labels.remove,
     labels.marks.unknown,
+    labels.moreUnknown,
     labels.marks.avoided,
     labels.marks.unknownDiet,
     labels.close,
@@ -106,9 +107,11 @@ it("keeps the choices when it can't be added, and says why", async () => {
   render(<FoodItem value={value} onAdd={onAdd} />);
   fireEvent.click(button());
   expect(await screen.findByText("The green chilli has just run out.")).toBeTruthy();
-  fireEvent.click(button());
+  // On a slow machine the button says for a moment longer that it is adding.
+  fireEvent.click(await screen.findByRole("button", { name: /^Change, / }));
   expect(await screen.findByText(labels.failed)).toBeTruthy();
-  expect(button().textContent).toContain(euro("27.00"));
+  const change = await screen.findByRole("button", { name: /^Change, / });
+  expect(change.textContent).toContain(euro("27.00"));
 });
 
 it("explains the most instead of a dead extra", () => {
@@ -123,13 +126,65 @@ it("never says that all is well where nobody has said what is in it", () => {
     { id: "sauce", name: "Sauce", options: [{ id: "house", name: "Of the house" }] },
   ];
   const plain = { ...dish, contains: [], groups: [sauce] };
-  expect(containsOf(plain, {})).toEqual([]);
-  expect(containsOf(plain, { sauce: { house: 1 } })).toBeUndefined();
-  expect(containsOf({ ...plain, contains: undefined }, {})).toBeUndefined();
+  const house = { sauce: { house: 1 } };
+  expect(containsOf(plain, {})).toEqual({ contains: [], isWhole: true });
+  expect(containsOf(plain, house)).toEqual({ contains: [], isWhole: false });
+  expect(containsOf({ ...plain, contains: undefined }, {})).toEqual({
+    contains: [],
+    isWhole: false,
+  });
+  render(<FoodItem dish={plain} value={{ dish: "x", choices: house, quantity: 1, note: "" }} />);
+  expect(screen.queryByText(labels.marks.none(14))).toBeNull();
+  cleanup();
   render(<FoodItem />);
   expect(screen.queryByText("Nuts")).toBeNull();
   choose(/^Walnut/);
   expect(screen.getByText("Nuts")).toBeTruthy();
+});
+
+it("goes on naming the nuts when nobody has said what is in an extra", () => {
+  const extras = { id: "extras", name: "Extras", options: [{ id: "dip", name: "Dip of the day" }] };
+  render(<FoodItem dish={{ ...dish, contains: ["nuts"], groups: [extras] }} />);
+  expect(screen.getByText("Nuts")).toBeTruthy();
+  expect(screen.queryByText(labels.moreUnknown)).toBeNull();
+  take(/^Dip/);
+  expect(screen.getByText("Nuts")).toBeTruthy();
+  expect(screen.getByText(labels.moreUnknown)).toBeTruthy();
+});
+
+it("draws nothing for lists that are empty", () => {
+  render(<FoodItem dish={{ ...dish, groups: [], leaveOut: [] }} noteLength={0} phone={null} />);
+  expect(screen.queryByText("0")).toBeNull();
+  cleanup();
+  render(<FoodItem dish={{ ...dish, leaveOut: [] }} />);
+  expect(document.body.textContent).not.toMatch(/0${labels.allergens}/);
+});
+
+it("leaves the next dish open when the answer to the last one comes late", async () => {
+  let answer = (_: undefined) => {};
+  const onAdd = () => new Promise<undefined>((resolve) => (answer = resolve));
+  const onClose = vi.fn();
+  const soup = { id: "soup", name: "Lentil soup", description: "With cumin.", price: "6.50" };
+  const { rerender } = render(<FoodItemDialog dish={soup} onAdd={onAdd} onClose={onClose} />);
+  const first = await screen.findByRole("dialog", { name: "Lentil soup" });
+  fireEvent.click(within(first).getByRole("button", { name: /^Add, / }));
+  rerender(<FoodItemDialog dish={dish} onAdd={onAdd} onClose={onClose} />);
+  await screen.findByRole("dialog", { name: dish.name });
+  await act(async () => answer(undefined));
+  expect(onClose).not.toHaveBeenCalled();
+});
+
+it("sends a dish once, also when it is changed on the way", async () => {
+  const onAdd = vi.fn(() => new Promise<undefined>(() => {}));
+  const soup = { id: "soup", name: "Lentil soup", description: "With cumin.", price: "6.50" };
+  render(<FoodItem dish={soup} onAdd={onAdd} />);
+  const add = button();
+  fireEvent.click(add);
+  await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(1));
+  fireEvent.click(screen.getByRole("button", { name: labels.more }));
+  fireEvent.click(add);
+  await act(async () => {});
+  expect(onAdd).toHaveBeenCalledTimes(1);
 });
 
 it("changes a line in the window over the menu, and closes", async () => {
