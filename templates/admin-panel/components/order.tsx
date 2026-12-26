@@ -116,6 +116,10 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
     setShown(id);
   }, [id, shown]);
 
+  const here = useRef(id);
+  useEffect(() => {
+    here.current = id;
+  }, [id]);
   const goNext = (from: string) => {
     if (walk) open(nextOf(walk, from) ?? END);
   };
@@ -133,7 +137,8 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
     });
     if (!done?.change || !list || !moves) return;
     markDone(list, mine, true);
-    if (goOn) goNext(mine);
+    // Whoever has gone on by themselves in the meantime stays where they are.
+    if (goOn && here.current === mine) goNext(mine);
   }
 
   const [busy, setBusy] = useState(false);
