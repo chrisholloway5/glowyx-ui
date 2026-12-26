@@ -1,4 +1,4 @@
-import { ContactDetail, ContactDetails } from "glowyx-ui";
+import { ContactDetail, ContactDetails, Link } from "glowyx-ui";
 import { Hang } from "@/components/hang";
 import { LetterForm } from "@/components/letter-form";
 import { budgets, files, sentence, steps, topics } from "@/content/contact";
@@ -19,7 +19,7 @@ export default function Contact() {
         spacing="sm"
         margin={
           <ContactDetails icons={false} size="sm" className="max-lg:mb-8">
-            <ContactDetail kind="email" copy={false}>
+            <ContactDetail kind="email" term={words.email} copy={false}>
               {site.email}
             </ContactDetail>
             <ContactDetail term={words.studio}>{site.place}</ContactDetail>
@@ -27,7 +27,10 @@ export default function Contact() {
           </ContactDetails>
         }
       >
-        <div className="max-w-[42rem]">
+        <p className="hidden max-w-[42rem] text-lg noscript:block">
+          {words.form.withoutScripts} <Link href={`mailto:${site.email}`}>{site.email}</Link>
+        </p>
+        <div className="max-w-[42rem] noscript:hidden">
           <LetterForm
             {...{ topics, budgets, files }}
             reply={site.reply}
