@@ -1,0 +1,14 @@
+{
+  "id": "tv-heart",
+  "title": "Television with heart",
+  "category": "video",
+  "tags": [
+    "loved television",
+    "liked television",
+    "television wishlist",
+    "health television",
+    "loved tv set",
+    "liked tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-heart", "inside": true, "move": [-9, -4.5] }]
+}

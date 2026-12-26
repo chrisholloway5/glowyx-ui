@@ -1,0 +1,14 @@
+{
+  "id": "tv-play",
+  "title": "Television with play",
+  "category": "video",
+  "tags": [
+    "start television",
+    "run television",
+    "play television",
+    "resume television",
+    "start tv set",
+    "run tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-play", "inside": true, "move": [-9, -4.5] }]
+}

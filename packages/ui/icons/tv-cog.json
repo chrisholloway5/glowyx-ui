@@ -1,0 +1,14 @@
+{
+  "id": "tv-cog",
+  "title": "Television settings",
+  "category": "video",
+  "tags": [
+    "television settings",
+    "configure television",
+    "manage television",
+    "television options",
+    "tv set settings",
+    "configure tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-gear", "inside": true, "move": [-9, -4.5] }]
+}

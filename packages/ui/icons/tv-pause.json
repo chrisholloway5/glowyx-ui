@@ -1,0 +1,14 @@
+{
+  "id": "tv-pause",
+  "title": "Television with pause",
+  "category": "video",
+  "tags": [
+    "pause television",
+    "television on hold",
+    "hold television",
+    "suspended television",
+    "pause tv set",
+    "tv set on hold"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-pause", "inside": true, "move": [-9, -4.5] }]
+}

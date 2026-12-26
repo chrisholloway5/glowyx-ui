@@ -1,0 +1,14 @@
+{
+  "id": "tv-x",
+  "title": "Television with cross",
+  "category": "video",
+  "tags": [
+    "delete television",
+    "cancel television",
+    "television failed",
+    "close television",
+    "delete tv set",
+    "cancel tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-cross", "inside": true, "move": [-9, -4.5] }]
+}

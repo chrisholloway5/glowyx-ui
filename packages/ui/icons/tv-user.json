@@ -1,0 +1,14 @@
+{
+  "id": "tv-user",
+  "title": "Television with person",
+  "category": "video",
+  "tags": [
+    "my television",
+    "assigned television",
+    "television owner",
+    "personal television",
+    "my tv set",
+    "assigned tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-user", "inside": true, "move": [-9, -4.5] }]
+}

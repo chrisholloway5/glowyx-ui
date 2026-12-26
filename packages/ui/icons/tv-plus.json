@@ -1,0 +1,14 @@
+{
+  "id": "tv-plus",
+  "title": "Television with plus",
+  "category": "video",
+  "tags": [
+    "add television",
+    "new television",
+    "create television",
+    "extra television",
+    "add tv set",
+    "new tv set"
+  ],
+  "shapes": [{ "part": "tv" }, { "part": "badge-plus", "inside": true, "move": [-9, -4.5] }]
+}
