@@ -10,7 +10,7 @@ Calm and exact, with soft corners and light between the parts.
 3. **Soft corners, round ends.** Radius 3.75 for frames, 3 for upright sheets, 2.25 for parts 6 to 10 wide, 1.5 for small ones, 0.75 inside a drawing.
 4. **Keylines,** as ink and as the middle of the line: circle 21 (radius 9.75 at 12,12); square 18 (3.75 to 20.25); upright 15 to 18 × 21 (x 5.25 to 18.75 or 3.75 to 20.25, y 2.25 to 21.75); lying 21 × 15 to 18 (y 5.25 to 18.75 or 3.75 to 20.25). Ink stays inside 1.5 to 22.5, the larger side is at least 18, and the drawing sits in the middle.
 5. **Angles** of 45° and 90° first. Things that lean do so at 45°; light comes from the top left.
-6. **One idea.** Mostly two to six shapes, never more than twelve. If it isn't known at 16 px, leave something out. Openings are 2.25 or wider, so that bold keeps them open.
+6. **One idea.** Mostly two to six shapes, never more than twelve (a badge isn't counted). If it isn't known at 16 px, leave something out. Openings are 2.25 or wider, so that bold keeps them open.
 
 ## The file
 ```json

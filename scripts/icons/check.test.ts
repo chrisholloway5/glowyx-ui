@@ -70,6 +70,16 @@ describe("inspect", () => {
     expect(await names([square, small])).toContain("opening");
   });
 
+  it("counts the shapes of a thing without those of its badge", async () => {
+    const dots = [7.5, 12, 16.5].flatMap((x) =>
+      [7.5, 12, 16.5].map((y) => ({ role: "dot", circle: [x, y, 0.75] })),
+    );
+    const lines = [{ role: "line", line: [2.25, 2.25, 21.75, 2.25] }];
+    const twelve = [square, ...dots, ...lines, ...lines];
+    expect(await names([...twelve, { part: "badge-alert" }])).not.toContain("shapes");
+    expect(await names([...twelve, ...lines])).toContain("shapes");
+  });
+
   it("weighs the ink", async () => {
     const lines = [5.25, 8.25, 11.25, 14.25, 17.25].flatMap((at) => [
       { role: "line", line: [2.25, at, 21.75, at] },
