@@ -80,10 +80,10 @@ const watch = (page: Page) =>
       "margin-top margin-right margin-bottom margin-left font-size font-weight line-height",
       "border-top-width border-right-width border-bottom-width border-left-width",
       "border-top-left-radius border-bottom-right-radius border-top-color border-bottom-color",
-      "color background-color background-image mask-image fill stroke stroke-width fill-opacity",
+      "color background-color background-image background-size mask-image fill stroke stroke-width fill-opacity",
       "text-decoration-color text-decoration-thickness text-underline-offset",
       "flood-color box-shadow opacity filter animation-duration transition-duration",
-      "--tw-ring-offset-width",
+      "--tw-ring-offset-width -webkit-text-stroke-width translate",
     ].flatMap((names) => names.split(" "));
     const pieceOf = (element: Element) =>
       element.closest("[data-piece]")?.getAttribute("data-piece") ?? "over the page";
@@ -135,11 +135,12 @@ const meant: Readonly<Record<string, RegExp>> = {
   indent: /^(padding|margin|width|left|right)/,
   height: /^((max-|min-)?height|mask-image)$/,
   width: /^((max-|min-)?width|mask-image)$/,
-  size: /^(max-|min-)?(width|height)$/,
+  size: /^((max-|min-)?(width|height)|mask-image)$/,
   fill: /^(color|background|border-.*-color|text-decoration-color|fill|stroke|box-shadow)/,
   shadow: /^(box-shadow|filter)$/,
-  line: /^(border-.*-width|stroke-width|width|height|box-shadow|text-decoration-thickness)$/,
-  offset: /offset$/,
+  line: /^(border-.*-width|(-webkit-text-)?stroke-width|width|height|box-shadow|text-decoration-thickness|background-size|mask-image)$/,
+  offset: /offset$|^padding-bottom$/,
+  distance: /^translate$/,
   duration: /duration$/,
 };
 /** A name may say at which size it counts, after that: "button-height-sm". */
@@ -226,6 +227,12 @@ const drag = async (page: Page) => {
   await page.mouse.move(...at(0.7), { steps: 4 });
   await expect(page.locator("[data-slot=chart-zoom-box]")).toBeVisible();
 };
+/** Puts what comes and goes back to where it begins. */
+const begin = (what: string) => (page: Page) =>
+  page.evaluate((what) => {
+    for (const element of document.querySelectorAll(what))
+      element.setAttribute("data-starting-style", "");
+  }, what);
 /** What is there only after a press or a word: the example, and how it opens. */
 const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
@@ -249,6 +256,21 @@ const opens: Readonly<
   "data-table-filters": ["data-table-filters-buttons", press],
   "date-filter": ["date-filter-table", press],
   "drawer-layout": ["drawer-layout-bar", press],
+  "enter-exit": ["enter-exit-message", begin("[data-glowyx-enter-exit]")],
+  "expanding-card": [
+    "expanding-card-product",
+    async (page) => {
+      await page.locator("[data-slot=expanding-card-trigger]").first().click();
+      await expect(page.locator("[data-slot=expanding-card-content]")).toBeVisible();
+    },
+  ],
+  "floating-reactions": [
+    "floating-reactions-article",
+    async (page) => {
+      await page.getByRole("button").first().click();
+      await expect(page.locator("[data-floating-reactions-one]")).toBeAttached();
+    },
+  ],
   footnotes: [
     "footnotes-article",
     async (page) => {
@@ -257,6 +279,15 @@ const opens: Readonly<
     },
   ],
   "hover-card": ["hover-card-basic", hover("hover-card")],
+  // It glides from one item to the next.
+  "hover-highlight": [
+    "hover-highlight-navigation",
+    async (page) => {
+      await page.getByRole("link").first().hover();
+      await page.getByRole("link").last().hover();
+      await expect(page.locator("[data-hover-highlight-pane][data-glide]")).toBeAttached();
+    },
+  ],
   lightbox: [
     "lightbox-mixed",
     (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
@@ -301,6 +332,7 @@ const opens: Readonly<
     },
   ],
   "user-menu": ["user-menu-basic", press],
+  "view-swap": ["view-swap-choice", begin("[data-view-swap-panel]")],
   "voice-picker": ["voice-picker-basic", press],
   "workspace-switcher": ["workspace-switcher-basic", press],
 };
