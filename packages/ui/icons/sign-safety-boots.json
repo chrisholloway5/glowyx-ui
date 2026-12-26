@@ -1,0 +1,10 @@
+{
+  "id": "sign-safety-boots",
+  "title": "Wear safety boots",
+  "category": "signs",
+  "tags": ["must", "protect", "feet", "site"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "dot", "path": "M8.25 6.75h4.25V11l3.25 1.5a2 2 0 0 1 1.25 1.75v2.5h-8.75z" }
+  ]
+}

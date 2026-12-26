@@ -1,0 +1,24 @@
+{
+  "id": "sign-stop-octagon",
+  "title": "Stop sign",
+  "category": "signs",
+  "tags": ["halt", "traffic", "eight sides", "red"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8, 2.25],
+        [16, 2.25],
+        [21.75, 8],
+        [21.75, 16],
+        [16, 21.75],
+        [8, 21.75],
+        [2.25, 16],
+        [2.25, 8]
+      ],
+      "r": 1.5,
+      "close": true
+    },
+    { "role": "dot", "rect": [6, 10.5, 12, 3, 0.75] }
+  ]
+}

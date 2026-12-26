@@ -1,0 +1,11 @@
+{
+  "id": "sign-one-way",
+  "title": "One way",
+  "category": "signs",
+  "tags": ["traffic", "direction", "arrow", "street"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 6.75, 19.5, 10.5, 2.25] },
+    { "role": "cut", "line": [6, 12, 18, 12] },
+    { "role": "cut", "points": [[15.75, 9.75], [18, 12], [15.75, 14.25]] }
+  ]
+}
