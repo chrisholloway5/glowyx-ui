@@ -1,0 +1,14 @@
+{
+  "id": "coffee-alert",
+  "title": "Coffee cup with alert",
+  "category": "drinks",
+  "tags": [
+    "coffee warning",
+    "coffee problem",
+    "coffee error",
+    "check coffee",
+    "hot drink warning",
+    "hot drink problem"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-alert" }]
+}

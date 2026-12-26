@@ -1,0 +1,14 @@
+{
+  "id": "coffee-zap",
+  "title": "Coffee cup with bolt",
+  "category": "drinks",
+  "tags": [
+    "fast coffee",
+    "instant coffee",
+    "coffee power",
+    "coffee automation",
+    "fast hot drink",
+    "instant hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-bolt" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "coffee-x",
+  "title": "Coffee cup with cross",
+  "category": "drinks",
+  "tags": [
+    "delete coffee",
+    "cancel coffee",
+    "coffee failed",
+    "close coffee",
+    "delete hot drink",
+    "cancel hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-cross" }]
+}

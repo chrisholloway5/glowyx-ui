@@ -1,0 +1,8 @@
+{
+  "id": "coffee",
+  "title": "Coffee cup",
+  "category": "drinks",
+  "names": ["coffee", "hot drink"],
+  "shapes": [{ "part": "coffee-beside" }],
+  "badges": ["plus", "check", "x", "alert", "moon", "star", "zap", "heart", "user"]
+}
