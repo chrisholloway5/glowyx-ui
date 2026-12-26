@@ -1,0 +1,14 @@
+{
+  "id": "tram-star",
+  "title": "Tram with star",
+  "category": "rail",
+  "tags": [
+    "favorite tram",
+    "featured tram",
+    "best tram",
+    "rate tram",
+    "favorite streetcar",
+    "featured streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "tram-lock",
+  "title": "Tram with lock",
+  "category": "rail",
+  "tags": [
+    "private tram",
+    "locked tram",
+    "protected tram",
+    "secure tram",
+    "private streetcar",
+    "locked streetcar"
+  ],
+  "shapes": [{ "part": "tram" }, { "part": "badge-lock" }]
+}
