@@ -4,11 +4,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Item } from "../../apps/docs/src/content/item.ts";
+import { loadLibrary } from "../items/library.ts";
 import {
   asMarkdown,
   asText,
   byPage,
   chunkWith,
+  exceptions,
   judge,
   kindOf,
   limits,
@@ -179,6 +181,25 @@ describe("judge", () => {
     expect(rows[0]?.largest[0]).toEqual({ name: "/docs/components/a/", size: script + 1 });
   });
 
+  it("holds a page that has a limit of its own to that, and no other page", () => {
+    const own = exceptions["/docs/components/event-form/"]?.script ?? 0;
+    const pages = (weight: number) => [
+      page("docs/components/event-form/index.html", { script: weight }),
+      page("docs/components/a/index.html", { script }),
+      ...lightest(),
+    ];
+    const { rows, problems } = judge(weights({ pages: pages(own) }));
+    expect(problems).toEqual([]);
+    const title = "Component: script, gzipped";
+    expect(rows.find((row) => row.title === title)).toMatchObject({ count: 11, limit: script });
+    expect(
+      rows.find((row) => row.title === `${title}, /docs/components/event-form/`),
+    ).toMatchObject({ count: 1, limit: own, state: "near" });
+    expect(judge(weights({ pages: pages(own + 1) })).problems).toEqual([
+      `/docs/components/event-form/: ${show(own)} of script, gzipped, over ${show(own)}`,
+    ]);
+  });
+
   it("finds what has grown on every page, however heavy the pieces are that come", () => {
     const heavy = Array.from({ length: 90 }, (_, i) =>
       page(`docs/components/${i}/index.html`, {
@@ -267,6 +288,19 @@ describe("judge", () => {
       `| **Component: script, gzipped (over)** | 1 | ${weight} | ${weight} |`,
     );
   });
+});
+
+it("gives a limit of its own only to a page there is, and only above its kind's", async () => {
+  const known = byPage((await loadLibrary()).items);
+  for (const [address, { why, ...own }] of Object.entries(exceptions)) {
+    const path = `${address.slice(1)}index.html`;
+    expect(known.has(path), address).toBe(true);
+    const usual = limits[kindOf(path, known) ?? "guide"];
+    for (const key of ["script", "html", "gz"] as const) {
+      if (own[key]) expect(own[key], `${address} ${key}`).toBeGreaterThan(usual[key]);
+    }
+    expect(why).not.toBe("");
+  }
 });
 
 it("reads an export", async () => {

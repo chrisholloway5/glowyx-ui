@@ -86,6 +86,19 @@ export const limits = {
 
 export type PageKind = keyof typeof limits;
 
+/**
+ * Pages that need more than their kind has, by their address: what each may weigh, with a little room, and
+ * what for. Its kind's limit stays as it is, or every page could grow by what one of them needs.
+ */
+export const exceptions: Readonly<
+  Record<string, Partial<Pick<Limit, "script" | "html" | "gz">> & { why: string }>
+> = {
+  "/docs/components/event-form/": {
+    script: 440 * kB,
+    why: "Two date pickers, the times of a day, all time zones, the editor of a repeat and a dialog.",
+  },
+};
+
 /** What is fetched later, gzipped: each file, or all of them together. */
 const later: readonly { title: string; files: RegExp; most: number; together?: true }[] = [
   {
@@ -350,11 +363,22 @@ export function judge({ pages, files, late, problems: found }: Weights) {
     if (own.length === 0) continue;
     const by = (key: "html" | "data" | "gz" | "script") =>
       own.map((page) => [nameOf(page.path), page[key]] as const);
-    rows.push(
-      row(`${limit.title}: script, gzipped`, by("script"), limit.script),
-      row(`${limit.title}: HTML`, by("html"), limit.html),
-      row(`${limit.title}: HTML, gzipped`, by("gz"), limit.gz),
-    );
+    for (const [key, what, says] of [
+      ["script", "script, gzipped", "of script, gzipped"],
+      ["html", "HTML", "of HTML"],
+      ["gz", "HTML, gzipped", "of HTML, gzipped"],
+    ] as const) {
+      const title = `${limit.title}: ${what}`;
+      const usual = by(key).filter(([name]) => !exceptions[name]?.[key]);
+      rows.push(row(title, usual, limit[key]));
+      for (const [name, size] of usual) over(name, size, limit[key], says);
+      for (const [name, size] of by(key)) {
+        const most = exceptions[name]?.[key];
+        if (!most) continue;
+        rows.push(row(`${title}, ${name}`, [[name, size]], most));
+        over(name, size, most, says);
+      }
+    }
     for (const [key, what] of [
       ["script", "script, gzipped,"],
       ["html", "HTML"],
@@ -369,11 +393,6 @@ export function judge({ pages, files, late, problems: found }: Weights) {
       const title = `${limit.title}: ${what} of the ten lightest`;
       rows.push(row(title, light, most, average));
       over(title, average, most, "on average");
-    }
-    for (const { path, script, html, gz } of own) {
-      over(nameOf(path), script, limit.script, "of script, gzipped");
-      over(nameOf(path), html, limit.html, "of HTML");
-      over(nameOf(path), gz, limit.gz, "of HTML, gzipped");
     }
   }
   for (const { title, files: which, most, together } of later) {
