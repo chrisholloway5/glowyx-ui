@@ -563,6 +563,8 @@ export function useEventDrag<Data = unknown>(
       if (source) {
         const [x, y] = [at.x - start.x, at.y - start.y];
         source.style.transform = isOutside ? `translate(${x}px, ${y}px)` : "";
+        // For what stands around it: a style in a `:has()` would cost the page a look at each step.
+        source.toggleAttribute("data-carried", isOutside);
         if (isOutside) {
           now.result = null;
           setPreview(null);
@@ -609,7 +611,10 @@ export function useEventDrag<Data = unknown>(
       if (!isRunning) return;
       isRunning = false;
       grid.style.cursor = "";
-      if (source) source.style.transform = source.style.zIndex = "";
+      if (source) {
+        source.style.transform = source.style.zIndex = "";
+        source.removeAttribute("data-carried");
+      }
       if (grid.hasPointerCapture?.(pointerId)) grid.releasePointerCapture(pointerId);
     };
 
