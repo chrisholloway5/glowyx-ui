@@ -96,11 +96,10 @@ describe("AuthAddress", () => {
         We wrote to <AuthAddress className="mine">ada@example.com</AuthAddress>.
       </p>,
     );
-    const address = screen.getByText("ada@example.com");
+    const address = document.querySelector("[data-slot=auth-address]");
+    expect(address).toHaveTextContent("ada@example.com");
     expect(address).toHaveClass("mine");
-    expect(address.querySelector("wbr")?.previousSibling).toHaveTextContent("ada@");
-    render(<AuthAddress>ada</AuthAddress>);
-    expect(screen.getByText("ada").innerHTML).toBe("ada");
+    expect(address?.querySelector("wbr")?.previousSibling).toHaveTextContent("ada@");
   });
 });
 

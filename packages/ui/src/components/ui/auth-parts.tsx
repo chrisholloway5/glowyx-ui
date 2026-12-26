@@ -274,7 +274,8 @@ const wrapping = (address: string) => {
     <>
       {address.slice(0, end)}
       {end > 0 && <wbr />}
-      {address.slice(end)}
+      {/* A block of its own, or it would break at the hyphen of a long domain before that. */}
+      <span className="inline-block max-w-full">{address.slice(end)}</span>
     </>
   );
 };
