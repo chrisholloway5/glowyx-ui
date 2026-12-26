@@ -31,6 +31,8 @@ export const linkTo = (
 interface LinkLike {
   href?: unknown;
   to?: unknown;
+  /** What `href` was called inside a drawing. Browsers still follow it there. */
+  xlinkHref?: unknown;
   render?: unknown;
   children?: ReactNode;
 }
@@ -49,7 +51,7 @@ export function withoutScript<Props extends object>(
   if (href === undefined && render === undefined) return props;
   const element = unwrapElement(render);
   const own = isValidElement<LinkLike>(element) ? element.props : {};
-  if (![href, own.href, own.to].some(runsScript)) return props;
+  if (![href, own.href, own.to, own.xlinkHref].some(runsScript)) return props;
   const words = own.children === undefined ? {} : { children: own.children };
   return {
     ...rest,

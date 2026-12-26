@@ -267,6 +267,11 @@ const own: Record<string, ReactElement> = {
   FileItem: <Ui.FileItem name={name} href={script} />,
   FileUpload: <Ui.FileUpload defaultValue={[{ id: "a", name, size: 3, url: script }]} />,
   GeneratedImage: <Ui.GeneratedImage src="/a.png" alt={name} href={script} />,
+  LightboxTrigger: (
+    <Ui.Lightbox items={[{ src: script, alt: name }]}>
+      <Ui.LightboxTrigger index={0}>{name}</Ui.LightboxTrigger>
+    </Ui.Lightbox>
+  ),
   LoadMore: (
     <Ui.LoadMore onLoadMore={async () => {}} hasMore href={script} labels={{ load: name }} />
   ),
@@ -281,9 +286,23 @@ const own: Record<string, ReactElement> = {
       </Ui.MobileNavContent>
     </Ui.MobileNav>
   ),
+  NavLevelsTitle: (
+    <Ui.NavLevels label="Pages">
+      <Ui.NavLevelsPanel>
+        <Ui.NavLevelsTitle href={script}>{name}</Ui.NavLevelsTitle>
+      </Ui.NavLevelsPanel>
+    </Ui.NavLevels>
+  ),
   OrderCard: <Ui.OrderCard number={7} status={{ label: name }} href={script} />,
   Pager: <Ui.Pager total={50} hrefFor={() => script} labels={{ next: name }} />,
   RatingSummaryCount: <Ui.RatingSummary average={4} count={12} countHref={script} />,
+  SettingsRow: (
+    <Ui.SettingsList>
+      <Ui.SettingsRow href={script}>
+        <Ui.SettingsRowLabel>{name}</Ui.SettingsRowLabel>
+      </Ui.SettingsRow>
+    </Ui.SettingsList>
+  ),
   SkipLink: <Ui.SkipLink href={script}>{name}</Ui.SkipLink>,
   TagGroup: <Ui.TagGroup label="Tags" items={[{ value: "a", label: name, href: script }]} />,
 };
@@ -291,7 +310,7 @@ const own: Record<string, ReactElement> = {
 const runs = (address: string) => /^javascript:/i.test(address.replace(/[\t\n\r]/g, "").trim());
 const scripts = () =>
   [...document.querySelectorAll("*")].flatMap((element) =>
-    ["href", "src", "action", "formaction"]
+    ["href", "xlink:href", "src", "action", "formaction"]
       .map((attribute) => element.getAttribute(attribute) ?? "")
       .filter(runs),
   );
@@ -348,6 +367,16 @@ describe("an address that runs a script", () => {
       check((drawn.Button as (link: ReactElement) => ReactElement)(createElement("a", { href })));
       check(<Ui.FigureCredit href={href}>{name}</Ui.FigureCredit>);
     });
+  });
+
+  it("is left out of a link inside a drawing, where it may have its older name", () => {
+    const link = createElement("a", { xlinkHref: script }, <text>{name}</text>);
+    check(
+      <svg aria-label="Map" role="img">
+        <Ui.Badge render={link} />
+        <Ui.HoverReveal render={link} />
+      </svg>,
+    );
   });
 
   it("is no reason to fail for a router's place that has no text", () => {
