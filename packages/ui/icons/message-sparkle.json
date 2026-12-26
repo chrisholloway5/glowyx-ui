@@ -4,12 +4,11 @@
   "category": "ai",
   "tags": ["assistant", "ai message", "chatbot", "ask ai"],
   "shapes": [
-    {
-      "part": "message"
-    },
+    { "part": "message" },
     {
       "role": "dot",
       "path": "M11.5 5A0.5 0.5 0 0 1 12.5 5C13 7.75 14 8.75 16.75 9.25A0.5 0.5 0 0 1 16.75 10.25C14 10.75 13 11.75 12.5 14.5A0.5 0.5 0 0 1 11.5 14.5C11 11.75 10 10.75 7.25 10.25A0.5 0.5 0 0 1 7.25 9.25C10 8.75 11 7.75 11.5 5Z"
     }
-  ]
+  ],
+  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
 }

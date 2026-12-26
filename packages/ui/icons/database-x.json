@@ -3,15 +3,5 @@
   "title": "Database with cross",
   "category": "data",
   "tags": ["connection failed", "drop database", "data error", "delete data"],
-  "allow": {
-    "gap": "the badge's own gap, as in every drawing with it: the cut ends where the light begins"
-  },
-  "shapes": [
-    {
-      "part": "database"
-    },
-    {
-      "part": "badge-cross"
-    }
-  ]
+  "shapes": [{ "part": "database" }, { "part": "badge-cross" }]
 }

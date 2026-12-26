@@ -1,7 +1,7 @@
 {
   "title": "Badge: magnifying glass",
   "shapes": [
-    { "role": "line", "circle": [18, 18, 2.25], "clear": { "rect": [13.5, 13.5, 12, 12, 5.25] } },
+    { "role": "line", "circle": [18, 18, 2.25], "clear": { "rect": [13.5, 13.5, 12, 12, 4.5] } },
     { "role": "line", "line": [19.75, 19.75, 21.75, 21.75] }
   ]
 }
