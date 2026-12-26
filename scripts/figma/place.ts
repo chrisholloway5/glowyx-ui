@@ -645,7 +645,13 @@ export class Placer {
       paint({ kind: "image", picture: item.image, fit });
     }
     let stroke = look.border(box, this.#odd);
-    const { soft, rings, style } = look.shadows();
+    const { soft: shadows, rings, style: named } = look.shadows();
+    // In CSS a shadow inside the box begins where the border ends, and in Figma at the edge.
+    const edge = look.of("border-top-style") === "none" ? 0 : look.px("border-top-width");
+    const soft = shadows.map((one) =>
+      one.inner && edge > 0 ? { ...one, spread: one.spread + edge } : one,
+    );
+    const style = soft.every((one, at) => one === shadows[at]) ? named : undefined;
     const radius = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
       (corner) => {
         // Figma has no corner that is wider than high, so a share is one of the shorter side.

@@ -410,6 +410,22 @@ describe("a shadow inside a box that is thicker than the box", () => {
   });
 });
 
+describe("a shadow inside a box with a border", () => {
+  it("is as much wider as the border, which Figma draws over it", async () => {
+    const from = page();
+    const sides = ["top", "right", "bottom", "left"].map((side) => ({
+      [`border-${side}-style`]: "solid",
+      [`border-${side}-width`]: "1px",
+    }));
+    const look = { ...fill, "box-shadow": "rgb(255, 255, 255) 0px 1px 0px 0px inset" };
+    const lined = Object.assign({}, look, ...sides);
+    const shadowOf = async (look: Drawn["look"]) =>
+      (await layersOf(from, from.box([0, 0, 40, 20], { look }))).kit.shadows;
+    expect(await shadowOf(look)).toMatchObject([{ inner: true, y: 1, spread: 0 }]);
+    expect(await shadowOf(lined)).toMatchObject([{ inner: true, y: 1, spread: 1 }]);
+  });
+});
+
 describe("words", () => {
   it("in several looks are one text", async () => {
     const from = page();
