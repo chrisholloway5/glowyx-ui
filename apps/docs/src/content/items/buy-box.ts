@@ -154,12 +154,17 @@ export default {
     {
       id: "nothing-chosen",
       title: "Nothing is chosen for people",
-      text: "Until every option is chosen, the price is the lowest one that is still possible, and the button says what is missing. A press on it leads there. An option with a single value counts as chosen.",
+      text: "Until every option is chosen, the price is the lowest one that is still possible, and the button says what is missing. A press on it leads there. An option with a single value counts as chosen. A value that this product doesn't have, as an old link may say, counts as open.",
     },
     {
       id: "stock",
       title: "What a variant says about itself",
-      text: "Each variant has an `id`, its `options` and a `price`, and as you have them `was`, `stock`, `available` and `ahead`. At a `stock` of 0 it is sold out. With `available: true` it can be bought all the same. `ahead` is for what is sold before it is there, as `pre-order` or `back-order`.",
+      text: "Each variant has an `id`, its `options` and a `price`, and as you have them `was`, `stock`, `available` and `ahead`. At a `stock` of 0 it is sold out. With `available: true` it can be bought all the same, in any quantity, and nothing is said of the stock. `ahead` is for what is sold before it is there, as `pre-order` or `back-order`.",
+    },
+    {
+      id: "meanwhile",
+      title: "Another choice while it is added",
+      text: "People can go on choosing while a request is on its way. The answer is about the one that was sent: when that one can't be added, the reason comes with its name, and the button adds what shows now.",
     },
     {
       id: "fewer",
@@ -325,7 +330,7 @@ export default {
     },
   },
   size: {
-    limit: 4600,
+    limit: 4700,
     why: "Ten parts and the rules between them: what is still open, what it costs until then, how many are left, one request for all buttons, and the notice for what is sold out.",
   },
   keyboard: [

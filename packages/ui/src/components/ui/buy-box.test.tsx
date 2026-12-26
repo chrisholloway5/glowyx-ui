@@ -171,6 +171,12 @@ it("takes the quantity down with the stock, and says so", async () => {
   expect(slot("buy-box-fewer")).toBeNull();
 });
 
+it("adds nothing without a cart, and doesn't say that it did", async () => {
+  render(<Shop defaultValue={mossM} />);
+  await userEvent.click(button());
+  expect(echo()).toBe("Moss-M Linz Moss,M 1 idle");
+});
+
 it("goes no higher than one order may have", () => {
   render(<Shop max={4} defaultQuantity={9} defaultValue={{ Colour: "Moss", Size: "S" }} />);
   expect(echo()).toContain("Moss,S 4");
@@ -226,6 +232,96 @@ describe("adding", () => {
     await waitFor(() => expect(onError).toHaveBeenCalledExactlyOnceWith(broken));
     expect(slot("inline-message")).toHaveTextContent("That didn't work. Please try again.");
   });
+});
+
+describe("another choice while a request is on its way", () => {
+  function wait() {
+    let answer: (answer?: BuyBoxAnswer) => void = () => {};
+    const request = () =>
+      new Promise<BuyBoxAnswer>((resolve) => {
+        answer = resolve;
+      });
+    return { request, answer: (what?: BuyBoxAnswer) => act(async () => answer(what)) };
+  }
+
+  it("says of the one that was added that it is in the cart, and not of the one that shows", async () => {
+    const { request, answer } = wait();
+    render(<Shop defaultValue={mossM} onAdd={request} />);
+    await userEvent.click(button());
+    await choose("S");
+    await answer();
+    const said = await screen.findByText(/added to cart/);
+    expect(said).toHaveTextContent("Rain coat, Moss, M added to cart");
+  });
+
+  it("names the one that couldn't be added, and offers to add the one that shows", async () => {
+    const { request, answer } = wait();
+    render(<Shop defaultValue={mossM} onAdd={request} />);
+    await userEvent.click(button());
+    await choose("S");
+    await answer({ error: "Somebody else took the last one." });
+    expect(slot("inline-message")).toHaveTextContent(
+      "Rain coat, Moss, M: Somebody else took the last one.",
+    );
+    expect(button().closest("[data-status]")).toHaveAttribute("data-status", "idle");
+  });
+
+  it("leaves the focus where it is when the notice of another one is noted late", async () => {
+    const { request, answer } = wait();
+    render(<Shop defaultValue={{ Colour: "Moss", Size: "L" }} onNotify={request} />);
+    await userEvent.click(button());
+    await userEvent.type(screen.getByRole("textbox", { name: "Your email" }), "a@example.com");
+    await userEvent.keyboard("{Enter}");
+    await choose("S");
+    await answer();
+    await choose(/^L/);
+    expect(slot("buy-box-noted")).toHaveTextContent("a@example.com");
+    expect(screen.getByRole("radio", { name: /^L/ })).toHaveFocus();
+  });
+});
+
+it("has the button again when what was out of stock is left for what isn't", async () => {
+  const { rerender } = render(
+    <Shop defaultValue={{ Colour: "Moss", Size: "L" }} onNotify={() => {}} />,
+  );
+  await userEvent.click(button());
+  await choose("M");
+  button().focus();
+  const variants = coat.variants.map((each) => ({ ...each, stock: 0 }));
+  rerender(<Shop product={{ ...coat, variants }} onNotify={() => {}} />);
+  expect(button()).toHaveFocus();
+  expect(button()).toHaveTextContent("Tell me when it is back");
+});
+
+describe("a choice that came from a link", () => {
+  it("leads to the size that this product doesn't have", async () => {
+    render(<Shop defaultValue={{ Colour: "Moss", Size: "XXL" }} />);
+    expect(button()).toHaveTextContent("Choose a size");
+    expect(echo()).toContain("Moss 1");
+    await userEvent.click(button());
+    expect(screen.getByRole("radio", { name: "S" })).toHaveFocus();
+  });
+
+  it("leads to the last option when the values were never made together", async () => {
+    const product = { ...coat, variants: coat.variants.filter(({ id }) => id !== "Clay-M") };
+    render(<Shop product={product} defaultValue={{ Colour: "Clay", Size: "M" }} />);
+    expect(button()).toHaveTextContent("Choose a size");
+    expect(price()).toHaveTextContent(/From.*€119\.00/);
+    await userEvent.click(button());
+    expect(screen.getAllByRole("radio")[2]).toHaveFocus();
+  });
+});
+
+it("sells on without a limit where the shop says so, whatever the stock", async () => {
+  const onAdd = vi.fn();
+  const product = {
+    ...coat,
+    variants: coat.variants.map((each) => ({ ...each, stock: 0, available: true })),
+  };
+  render(<Shop product={product} defaultValue={mossM} defaultQuantity={3} onAdd={onAdd} />);
+  expect(slot("buy-box-stock")).not.toHaveTextContent("Out of stock");
+  await userEvent.click(button());
+  expect(onAdd).toHaveBeenCalledExactlyOnceWith({ variant: product.variants[1], quantity: 3 });
 });
 
 describe("what is sold out", () => {
@@ -342,6 +438,22 @@ it("takes options in another order, with a size guide beside one", () => {
   );
   expect(screen.getAllByRole("radiogroup")[0]).toHaveAccessibleName(/Size/);
   expect(screen.getByRole("link", { name: "Size guide" })).toBeInTheDocument();
+});
+
+it("asks for the option that comes first on the page, and leads to it", async () => {
+  render(
+    <BuyBox product={coat} currency="EUR">
+      <BuyBoxOptions>
+        <VariantOption name="Size" />
+        <VariantOption name="Colour" />
+      </BuyBoxOptions>
+      <BuyBoxAction />
+    </BuyBox>,
+  );
+  await userEvent.click(button());
+  // The words of the button and the place it leads to are about the same option.
+  expect(slot("field-error")).toHaveTextContent("Choose a colour");
+  expect(screen.getByRole("radio", { name: "Moss" })).toHaveFocus();
 });
 
 it("draws the whole box on a server", () => {

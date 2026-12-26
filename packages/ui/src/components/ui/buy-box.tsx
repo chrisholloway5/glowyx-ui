@@ -147,6 +147,7 @@ class Refusal extends Error {}
 interface Run {
   /** The button that began it. Two of them share one state, and only one says how it went. */
   by: string;
+  /** What it is about. By the time it ends, another one may be chosen. */
   item: string;
   ended?: "added" | "error" | undefined;
   reason?: string | undefined;
@@ -258,8 +259,16 @@ function goTo(element: HTMLElement | null | undefined) {
 }
 
 const nothing: ChosenOptions = {};
-const openOption =
-  "[data-slot=variant-option][data-open] :is([data-slot=variant-option-value],[data-slot=variant-option-select])";
+
+/** Where to choose what is open: the option with that title, else the first one that is open. */
+function findOpen(picker: HTMLElement | null, title: string | undefined) {
+  const open = [...(picker?.querySelectorAll("[data-slot=variant-option][data-open]") ?? [])];
+  const titleOf = (each: Element) =>
+    each.querySelector("[data-slot=variant-option-name]")?.textContent;
+  return (open.find((each) => titleOf(each) === title) ?? open[0])?.querySelector<HTMLElement>(
+    "[data-slot=variant-option-value],[data-slot=variant-option-select]",
+  );
+}
 
 const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
   {
@@ -297,19 +306,25 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
   });
 
   const value: Record<string, string> = {};
-  const names: string[] = [];
   let open: ProductOption | undefined;
   for (const option of options) {
     const { values } = option;
-    // Where there is nothing to choose, nobody has to.
-    const picked = values.length === 1 ? values[0]?.value : chosen[option.name];
-    if (!picked) open ??= option;
-    else {
-      value[option.name] = picked;
-      names.push(values.find((each) => each.value === picked)?.label ?? picked);
-    }
+    // Where there is nothing to choose, nobody has to. And an old link may say a size that is gone.
+    const picked =
+      values.length === 1 ? values[0] : values.find((each) => each.value === chosen[option.name]);
+    if (picked) value[option.name] = picked.value;
+    else open ??= option;
   }
   const at = variants.indexOf(findVariant(variants, value) as (typeof variants)[number]);
+  if (at < 0 && !open) {
+    // Values that were never made together: the last of them has to be chosen again.
+    open = options.filter(({ values }) => values.length > 1).pop();
+    if (open) delete value[open.name];
+  }
+  const names = options.flatMap(({ name, values }) => {
+    const picked = values.find((each) => each.value === value[name]);
+    return picked ? [picked.label ?? picked.value] : [];
+  });
   // The one that was handed in, and not our copy of it.
   const variant = given[at];
   const isSoldOut = at >= 0 && variants[at]?.available === false;
@@ -320,9 +335,10 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
       : (variant.ahead ?? "available");
   const item = [name, ...names].join(", ");
 
-  const inStock = variant && !variant.ahead && !isSoldOut ? variant.stock : undefined;
-  const max =
-    inStock === undefined ? mostInOrder : Math.max(1, Math.min(inStock, mostInOrder ?? inStock));
+  // At 0 and still for sale, the shop sells on without counting.
+  const isCounted = variant && !variant.ahead && !isSoldOut && Number(variant.stock) > 0;
+  const inStock = isCounted ? variant.stock : undefined;
+  const max = inStock === undefined ? mostInOrder : Math.min(inStock, mostInOrder ?? inStock);
   const quantity = max === undefined ? wanted : Math.min(wanted, max);
 
   const { announce, region } = useAnnounce();
@@ -381,7 +397,7 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
     if (adding.pending) return false;
     if (!variant) {
       setAsked(true);
-      goTo(pickerRef.current?.querySelector<HTMLElement>(openOption));
+      goTo(findOpen(pickerRef.current, open?.label ?? open?.name));
       return false;
     }
     if (isSoldOut) {
@@ -393,6 +409,8 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
       }
       return false;
     }
+    // Without a cart nothing is added, and nobody says so.
+    if (!onAdd) return false;
     const next = { by, item };
     setRun(next);
     return (await adding.run({ variant, quantity }, next)).ok;
@@ -419,6 +437,8 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
       setChosen(next);
       setAsked(false);
       setFewer(undefined);
+      // Or the field would take the button's place when this one sells out, too.
+      if (details.variant?.available !== false) setOpen(false);
       // What went wrong with another one is over.
       if (!adding.pending) setRun(null);
     },
@@ -441,7 +461,12 @@ const Root = forwardRef<HTMLElement, BuyBoxProps>(function BuyBox(
             onError(error);
             return { error: words.failed };
           }
-          wantsFocus.current = true;
+          const { activeElement, body } = document;
+          const form = place.current?.closest("form");
+          // Not from somebody who has gone on by now.
+          if (form && (activeElement === body || form.contains(activeElement))) {
+            wantsFocus.current = true;
+          } else announce(words.noted(email, item));
           setNoted((last) => ({ ...last, [variant.id]: email }));
         }),
       takePlace,
@@ -628,17 +653,17 @@ export const BuyBoxStock = forwardRef<HTMLSpanElement, BuyBoxStockProps>(functio
   ref,
 ) {
   const { variant } = useBox("BuyBoxStock");
-  const known = variant?.ahead ?? (variant?.available ? "in-stock" : undefined);
+  const { stock, ahead, available } = variant ?? {};
+  // At 0 and still for sale, neither "in stock" nor "out of stock" is true.
+  const known = ahead ?? (available && stock === undefined ? "in-stock" : undefined);
   return (
     <div data-slot="buy-box-stock" className={cn("flex min-h-5 min-w-0 items-center", className)}>
       {variant && (
         <StockStatus
           ref={ref}
           {...props}
-          count={variant.stock}
-          status={
-            isGone(variant) ? "out-of-stock" : variant.stock === undefined ? known : variant.ahead
-          }
+          count={Number(stock) > 0 ? stock : undefined}
+          status={isGone(variant) ? "out-of-stock" : known}
         />
       )}
     </div>
@@ -702,6 +727,7 @@ export type BuyBoxActionProps = BuyBoxActionOwnProps &
     AddToCartButtonProps,
     | "onAdd"
     | "onError"
+    | "confirmFor"
     | "availability"
     | "onUnavailablePress"
     | "quantity"
@@ -722,7 +748,10 @@ export const BuyBoxAction = forwardRef<HTMLElement, BuyBoxActionProps>(function 
   const { availability, words, run, press, notice, variant } = box;
   const id = useId();
   const isMissing = availability === "choose" || availability === "sold-out";
-  const own = run?.by === id || box.status === "pending" ? box.status : "idle";
+  // It ended while another one was chosen, which nothing has gone wrong with.
+  const isOther = run?.ended === "error" && run.item !== box.item;
+  const isOwn = run?.by === id || box.status === "pending";
+  const own = isOwn && !isOther ? box.status : "idle";
   const isNoted = variant !== undefined && notice.noted[variant.id] !== undefined;
   const hasNotice =
     !buttonOnly && availability === "sold-out" && notice.send && (notice.isOpen || isNoted);
@@ -732,7 +761,7 @@ export const BuyBoxAction = forwardRef<HTMLElement, BuyBoxActionProps>(function 
       ref={ref}
       size={buttonOnly ? "md" : "lg"}
       fullWidth={!buttonOnly}
-      itemName={box.item}
+      itemName={own === "idle" ? box.item : run?.item}
       {...props}
       className={
         buttonOnly
@@ -768,8 +797,8 @@ export const BuyBoxAction = forwardRef<HTMLElement, BuyBoxActionProps>(function 
       </div>
       {run?.ended === "error" && (
         // The button that was pressed says it aloud. One of your own can't.
-        <InlineMessage tone="error" live={run.by ? false : "assertive"}>
-          {run.reason}
+        <InlineMessage tone="error" live={run.by && !isOther ? false : "assertive"}>
+          {isOther ? `${run.item}: ${run.reason}` : run.reason}
         </InlineMessage>
       )}
     </div>
