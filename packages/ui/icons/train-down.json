@@ -1,0 +1,14 @@
+{
+  "id": "train-down",
+  "title": "Train with arrow down",
+  "category": "rail",
+  "tags": [
+    "download train",
+    "train down",
+    "save train",
+    "lower train",
+    "download railway",
+    "railway down"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-arrow-down" }]
+}

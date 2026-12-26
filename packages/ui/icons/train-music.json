@@ -1,0 +1,14 @@
+{
+  "id": "train-music",
+  "title": "Train with note",
+  "category": "rail",
+  "tags": [
+    "train music",
+    "train song",
+    "train sound",
+    "train audio",
+    "railway music",
+    "railway song"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-music" }]
+}
