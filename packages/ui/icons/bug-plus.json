@@ -1,0 +1,7 @@
+{
+  "id": "bug-plus",
+  "title": "Bug with plus",
+  "category": "development",
+  "tags": ["add bug", "new bug", "create bug", "extra bug", "add defect", "new defect"],
+  "shapes": [{ "part": "bug" }, { "part": "badge-plus" }]
+}

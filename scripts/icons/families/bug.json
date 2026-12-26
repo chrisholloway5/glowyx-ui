@@ -1,0 +1,42 @@
+{
+  "id": "bug",
+  "title": "Bug",
+  "category": "development",
+  "names": ["bug", "defect"],
+  "shapes": [{ "part": "bug" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "user",
+    "search",
+    "play",
+    "clock",
+    "zap",
+    "lock",
+    "pencil",
+    "cog",
+    "eye",
+    "sync",
+    "question",
+    "flag",
+    "dollar",
+    "snow"
+  ],
+  "own": {
+    "play": {
+      "tags": [
+        "debugger",
+        "start bug",
+        "run bug",
+        "play bug",
+        "resume bug",
+        "start defect",
+        "step through",
+        "breakpoint",
+        "find bug"
+      ]
+    }
+  }
+}

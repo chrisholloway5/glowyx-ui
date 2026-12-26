@@ -1,0 +1,14 @@
+{
+  "id": "bug-search",
+  "title": "Bug search",
+  "category": "development",
+  "tags": [
+    "find bug",
+    "look for bug",
+    "browse bug",
+    "bug lookup",
+    "find defect",
+    "look for defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-search" }]
+}

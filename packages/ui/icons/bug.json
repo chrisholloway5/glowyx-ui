@@ -3,50 +3,5 @@
   "title": "Bug",
   "category": "development",
   "tags": ["error", "issue", "defect", "debug", "insect"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [6.75, 4.5, 10.5, 17.25, 5.25]
-    },
-    {
-      "role": "cut",
-      "line": [7, 8.25, 17, 8.25]
-    },
-    {
-      "role": "cut",
-      "line": [12, 8.25, 12, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [9, 5.5, 7.5, 2.5]
-    },
-    {
-      "role": "line",
-      "line": [15, 5.5, 16.5, 2.5]
-    },
-    {
-      "role": "line",
-      "line": [6.75, 12.25, 3, 8.5]
-    },
-    {
-      "role": "line",
-      "line": [17.25, 12.25, 21, 8.5]
-    },
-    {
-      "role": "line",
-      "line": [2.25, 15.75, 6.75, 15.75]
-    },
-    {
-      "role": "line",
-      "line": [21.75, 15.75, 17.25, 15.75]
-    },
-    {
-      "role": "line",
-      "line": [7, 18.5, 3.75, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [17, 18.5, 20.25, 21.75]
-    }
-  ]
+  "shapes": [{ "part": "bug" }]
 }

@@ -1,0 +1,14 @@
+{
+  "id": "bug-lock",
+  "title": "Bug with lock",
+  "category": "development",
+  "tags": [
+    "private bug",
+    "locked bug",
+    "protected bug",
+    "secure bug",
+    "private defect",
+    "locked defect"
+  ],
+  "shapes": [{ "part": "bug" }, { "part": "badge-lock" }]
+}
