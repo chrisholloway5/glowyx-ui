@@ -41,6 +41,8 @@ Tabbershaw is an invented orchard, and all its papers and conversations are inve
 
 Conversations and files are in the browser of whoever asks, and nowhere else. `lib/database.ts` has the five functions that read and write them. Put your server in their place if people should find their conversations on every device.
 
+A question that is asked without a connection stays in view, is kept, and goes out by itself once there is one, also when the page was closed meanwhile. That is why the first page opens a conversation in its place and doesn't fetch another page for it. Pages that weren't open yet need a connection.
+
 A question goes to your server with the last 41 messages and the files of that conversation, and `lib/limits.ts` says how much that may be. The server keeps none of it.
 
 Text from the assistant is never trusted. `lib/markdown.ts` reads it into paragraphs, lists, tables and code, and has no way for HTML. A link that isn't a whole address for the web or for mail stays plain words, and a picture is a link and isn't loaded: its address could carry what was said to somebody else.

@@ -50,7 +50,7 @@ export function AppSidebar() {
       <SidebarHeader className="gap-3">
         <a
           href={pages.start.href}
-          className="flex h-10 w-fit items-center rounded-md px-1.5 focus-visible:outline-2 focus-visible:outline-ring"
+          className="flex min-h-10 w-fit max-w-full items-center rounded-md px-1.5 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <Brand />
         </a>
