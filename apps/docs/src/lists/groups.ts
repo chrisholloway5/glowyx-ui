@@ -114,7 +114,7 @@ export const variableGroups: Readonly<Record<string, Group>> = {
   "components-media": { title: "Components: Media", count: 43 },
   "components-navigation": { title: "Components: Navigation", count: 44 },
   "components-layout": { title: "Components: Layout", count: 6 },
-  "components-overlays": { title: "Components: Overlays", count: 26 },
+  "components-overlays": { title: "Components: Overlays", count: 44 },
   "components-feedback": { title: "Components: Feedback", count: 46 },
   "components-text-effects": { title: "Components: Text effects", count: 3 },
   "components-background-effects": { title: "Components: Background effects", count: 4 },

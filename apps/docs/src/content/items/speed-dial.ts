@@ -240,7 +240,7 @@ export default {
       name: "--glowyx-speed-dial-size",
       default: "3rem",
       description: "How large the round button is.",
-      part: "speed-dial-trigger",
+      part: ["speed-dial-trigger", "floating-button"],
     },
     {
       name: "--glowyx-speed-dial-action-size",
