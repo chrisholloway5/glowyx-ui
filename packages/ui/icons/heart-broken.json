@@ -1,10 +1,13 @@
 {
   "id": "heart-broken",
-  "title": "Heart broken",
+  "title": "Broken heart",
   "category": "emotions",
   "tags": ["breakup", "sad", "love lost", "crack"],
   "shapes": [
-    { "part": "heart" },
-    { "role": "cut", "points": [[12, 8.25], [9.75, 11.25], [14.25, 13.5], [11.25, 17.25]] }
+    {
+      "role": "body",
+      "path": "M10 4A5.5 5.5 0 0 0 4.25 13c1.75 1.75 3 3.5 4.5 5.25L10.75 12l-3-3z"
+    },
+    { "role": "body", "path": "M14 4A5.5 5.5 0 0 1 19.75 13c-2.5 2.5-4.75 5.25-6.75 8L15 12l-3-3z" }
   ]
 }
