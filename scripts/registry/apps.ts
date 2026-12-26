@@ -3,10 +3,12 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   chmodSync,
+  closeSync,
   cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
+  openSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -43,35 +45,45 @@ interface Result {
  * Runs a command to its end, whatever its exit code. What it says goes to stderr in one piece, so that
  * commands which run side by side don't mix. Async on purpose: the registry's server lives in this
  * process, and a blocking spawnSync would stop it answering the shadcn CLI. `silent` is for output
- * that only the caller reads.
+ * that only the caller reads. `into` is a file that takes stdout, for a command that ends itself with
+ * process.exit(): outside Windows that cuts off what a pipe hasn't taken yet, and a file takes all.
  */
 export function run(
   command: string,
   args: readonly string[],
   cwd: string,
-  { env = {}, silent = false }: { env?: Record<string, string>; silent?: boolean } = {},
+  {
+    env = {},
+    silent = false,
+    into,
+  }: { env?: Record<string, string>; silent?: boolean; into?: string } = {},
 ): Promise<Result> {
   const started = Date.now();
-  return new Promise((resolve, reject) => {
+  const file = into === undefined ? undefined : openSync(into, "w");
+  return new Promise<Result>((resolve, reject) => {
     // No stdin, so nothing can wait on a prompt. npm is a .cmd file on Windows, which only starts
     // through a shell; Node starts without one, which would split a path with a space in it.
     const child = spawn(command, args, {
       cwd,
       env: { ...process.env, ...env },
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["ignore", file ?? "pipe", "pipe"],
       shell: isWindows && command !== process.execPath,
     });
     let output = "";
     let stdout = "";
-    child.stdout.setEncoding("utf8").on("data", (text: string) => {
+    child.stdout?.setEncoding("utf8").on("data", (text: string) => {
       output += text;
       stdout += text;
     });
-    child.stderr.setEncoding("utf8").on("data", (text: string) => {
+    child.stderr?.setEncoding("utf8").on("data", (text: string) => {
       output += text;
     });
     child.once("error", reject);
     child.once("close", (code) => {
+      if (into !== undefined) {
+        stdout = readFileSync(into, "utf8");
+        output = stdout + output;
+      }
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
       const line = `${basename(command)} ${args.join(" ")}`;
       console.error(
@@ -79,7 +91,7 @@ export function run(
       );
       resolve({ code, output, stdout });
     });
-  });
+  }).finally(() => file !== undefined && closeSync(file));
 }
 
 /** Runs the command that a package in the app's node_modules brings. */
@@ -87,7 +99,7 @@ export function runTool(
   app: string,
   name: string,
   args: readonly string[],
-  options: { env?: Record<string, string>; silent?: boolean } = {},
+  options: { env?: Record<string, string>; silent?: boolean; into?: string } = {},
 ): Promise<Result> {
   const folder = join(app, "node_modules", name);
   const { bin } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8")) as {
@@ -125,12 +137,18 @@ export async function add(
 
 /** What `shadcn search --json` or `shadcn view` answers. */
 export async function ask(app: string, args: readonly string[]): Promise<unknown> {
-  const { code, output, stdout } = await runTool(app, "shadcn", args, { silent: true });
-  if (code !== 0) throw new Problems([`shadcn ${args[0]}: ${ending(output)}`]);
+  const folder = mkdtempSync(join(tmpdir(), "glowyx-registry-answer-"));
+  const into = join(folder, "answer.json");
   try {
-    return JSON.parse(stdout);
-  } catch {
-    throw new Problems([`shadcn ${args[0]}: answered no JSON: ${ending(output)}`]);
+    const { code, output, stdout } = await runTool(app, "shadcn", args, { silent: true, into });
+    if (code !== 0) throw new Problems([`shadcn ${args[0]}: ${ending(output)}`]);
+    try {
+      return JSON.parse(stdout);
+    } catch {
+      throw new Problems([`shadcn ${args[0]}: answered no JSON: ${ending(output).slice(-300)}`]);
+    }
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
   }
 }
 
