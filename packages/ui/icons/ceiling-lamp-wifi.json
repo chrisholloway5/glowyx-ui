@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-wifi",
+  "title": "Ceiling lamp with wireless signal",
+  "category": "furniture",
+  "tags": [
+    "wireless light",
+    "connected light",
+    "smart light",
+    "light online",
+    "wireless lamp",
+    "connected lamp"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-wifi", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-zap",
+  "title": "Ceiling lamp with bolt",
+  "category": "furniture",
+  "tags": [
+    "fast light",
+    "instant light",
+    "light power",
+    "light automation",
+    "fast lamp",
+    "instant lamp"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-bolt", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

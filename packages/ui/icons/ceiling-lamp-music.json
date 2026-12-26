@@ -1,0 +1,10 @@
+{
+  "id": "ceiling-lamp-music",
+  "title": "Ceiling lamp with note",
+  "category": "furniture",
+  "tags": ["light music", "light song", "light sound", "light audio", "lamp music", "lamp song"],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-music", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

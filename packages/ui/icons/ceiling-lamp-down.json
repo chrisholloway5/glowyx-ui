@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-down",
+  "title": "Ceiling lamp with arrow down",
+  "category": "furniture",
+  "tags": [
+    "download light",
+    "light down",
+    "save light",
+    "lower light",
+    "download lamp",
+    "lamp down"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-arrow-down", "clear": 0, "move": [-6.75, 0] }
+  ]
+}

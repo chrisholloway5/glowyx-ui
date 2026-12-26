@@ -1,0 +1,9 @@
+{
+  "id": "ceiling-lamp",
+  "title": "Ceiling lamp",
+  "category": "furniture",
+  "names": ["light", "lamp"],
+  "shapes": [{ "part": "ceiling-lamp-beside" }],
+  "badges": ["plus", "check", "x", "alert", "down", "cog", "up", "clock", "music", "wifi", "zap"],
+  "at": [12, 18.75]
+}

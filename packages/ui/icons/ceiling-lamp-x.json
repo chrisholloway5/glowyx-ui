@@ -1,0 +1,17 @@
+{
+  "id": "ceiling-lamp-x",
+  "title": "Ceiling lamp with cross",
+  "category": "furniture",
+  "tags": [
+    "delete light",
+    "cancel light",
+    "light failed",
+    "close light",
+    "delete lamp",
+    "cancel lamp"
+  ],
+  "shapes": [
+    { "part": "ceiling-lamp-beside" },
+    { "part": "badge-cross", "clear": 0, "move": [-6.75, 0] }
+  ]
+}
