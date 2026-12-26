@@ -44,6 +44,7 @@ import {
   type SentTexts,
   settingsForms,
   tellSettingsForm,
+  textsFor,
   textsIn,
   withTexts,
 } from "../../lib/settings-forms.js";
@@ -434,7 +435,10 @@ export interface SettingsLastChangeOwnProps {
   at?: InstantLike | null | undefined;
   /** Who did that, by their name. */
   by?: string | undefined;
-  /** Whether it goes over to what is saved on this page, by "you". Default `true`. */
+  /**
+   * Whether it goes over to what is saved on this page, by "you", until `at` and `by` tell of somebody
+   * later. Default `true`.
+   */
   follow?: boolean | undefined;
   /** The words, for another language. */
   labels?: Partial<SettingsLastChangeLabels> | undefined;
@@ -459,7 +463,8 @@ export const SettingsLastChange = forwardRef<HTMLElement, SettingsLastChangeProp
   ) {
     const own = useContext(FormPanelContext)?.savedAt ?? null;
     const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
-    const isOwn = follow && own !== null;
+    // Unless somebody else has changed it since.
+    const isOwn = follow && own !== null && !(by && at != null && Number(new Date(at)) > own);
     const moment = isOwn ? own : at;
     const written =
       moment != null &&
@@ -472,7 +477,11 @@ export const SettingsLastChange = forwardRef<HTMLElement, SettingsLastChangeProp
       "wrap-break-word",
       { ...props, children: written && say(written, who) },
       ref,
-      { dateTime: moment == null ? undefined : new Date(moment).toISOString() },
+      {
+        dateTime: moment == null ? undefined : new Date(moment).toISOString(),
+        // The server may be in another place, or write a date a little differently.
+        suppressHydrationWarning: true,
+      },
     );
     return written ? time : null;
   },
@@ -611,7 +620,8 @@ export interface SettingsFormOwnProps<Values extends object> extends SettingsPan
   action: SubmitAction<Values, Partial<Values>>;
   /**
    * What is saved now, by the names of the Fields. When a value changes, its field follows, unless
-   * somebody has typed in it: theirs stays, and a line offers the new one.
+   * somebody has typed in it: theirs stays, and a line offers the new one. Where rows come and go, pass
+   * `[]` for one that is gone: `"links[2]": links[2] ?? []`.
    */
   values?: Partial<Values> | undefined;
   /**
@@ -717,8 +727,10 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
       // The answer to what they sent themselves, while they typed on, is nobody else's change.
       const isAnswer = awaited.current.delete(name);
       if (hasSameTexts(texts, before)) continue;
-      if (hasSameTexts(now.get(name), before)) write.set(name, texts);
-      else if (!isAnswer) offers.push(name);
+      const own = now.get(name);
+      if (hasSameTexts(own, before)) write.set(name, texts);
+      // A row may have come or gone with them already.
+      else if (!isAnswer && !hasSameTexts(own, texts)) offers.push(name);
     }
     saved.current = withTexts(saved.current, news);
     if (write.size > 0) {
@@ -756,7 +768,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
         setTold("saved");
         setSavedAt(Date.now());
         if (!inBar) announce(say.saved);
-        if (data && typeof data === "object") take(textsIn(form, data));
+        if (data && typeof data === "object") take(textsIn(form, data, saved.current));
         else look();
       },
     },
@@ -767,10 +779,10 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   useEffect(() => {
     const form = element.current;
     if (pending || !form || !values || known.current === values) return;
-    const before = textsIn(form, known.current ?? {});
+    const before: Partial<Values> = known.current ?? {};
     known.current = values;
-    const news = [...textsIn(form, values)].filter(
-      ([name, texts]) => !hasSameTexts(texts, before.get(name)),
+    const news = [...textsIn(form, values, saved.current)].filter(
+      ([name, texts]) => !hasSameTexts(texts, textsFor(form, name, before[name as keyof Values])),
     );
     if (news.length > 0) take(new Map(news));
   });

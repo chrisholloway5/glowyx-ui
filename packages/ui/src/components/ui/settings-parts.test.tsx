@@ -343,6 +343,42 @@ describe("SettingsForm", () => {
     expect(state("Profile")).toBe("saved");
   });
 
+  it("follows rows that somebody else has added or removed, and asks nobody about them", async () => {
+    const heard = vi.fn();
+    const drawn = (links: string[]) => (
+      <SettingsForm<Values>
+        values={{ "links[0]": links[0] ?? [], "links[1]": links[1] ?? [] }}
+        action={ok}
+        labels={{ changedElsewhere: "News" }}
+      >
+        <SettingsPanelHeader>
+          <SettingsPanelTitle>Links</SettingsPanelTitle>
+        </SettingsPanelHeader>
+        <SettingsPanelBody>
+          {links.map((link, at) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a row is its place
+            <input key={at} aria-label={`links[${at}]`} name={`links[${at}]`} defaultValue={link} />
+          ))}
+        </SettingsPanelBody>
+      </SettingsForm>
+    );
+    const { container, rerender } = render(drawn(["a"]));
+    const observer = new MutationObserver(() => {
+      if (container.textContent?.includes("News")) heard();
+    });
+    observer.observe(container, { subtree: true, childList: true, characterData: true });
+    rerender(drawn(["a", "b"]));
+    await nextLook();
+    expect(state("Links")).toBe("clean");
+    rerender(drawn(["a"]));
+    await nextLook();
+    expect(state("Links")).toBe("clean");
+    // It is said aloud a moment later, if at all.
+    await act(() => new Promise((done) => setTimeout(done, 400)));
+    expect(heard).not.toHaveBeenCalled();
+    observer.disconnect();
+  });
+
   it("takes what is switched on while it saves for a change", async () => {
     let answer = () => {};
     const action = vi.fn(() => new Promise<void>((done) => (answer = done)));
@@ -548,6 +584,30 @@ describe("SettingsLastChange", () => {
     await waitFor(() => expect(said("Team")).toHaveTextContent(/by you$/));
     expect(Date.parse(said("Team")?.dateTime ?? "")).toBeGreaterThan(Date.now() - 60_000);
     expect(said("Other")).toHaveTextContent(/by Priyanka$/);
+  });
+});
+
+describe("SettingsLastChange after a save of one's own", () => {
+  const foot = (at: string, by?: string) => (
+    <Panel
+      title="Team"
+      values={{ name: "Ada" }}
+      action={ok}
+      extra={<SettingsLastChange at={at} by={by} locale="en-US" timeZone="UTC" />}
+    />
+  );
+  const later = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString();
+
+  it("says so when somebody else has changed it since", async () => {
+    const { container, rerender } = render(foot("2026-05-12T14:20:00Z", "Priyanka"));
+    await type("name", "Bo");
+    await save("Team");
+    await waitFor(() => expect(container.querySelector("time")).toHaveTextContent(/by you$/));
+    // The server's clock is a little ahead, and names nobody: it is still one's own.
+    rerender(foot(later(1)));
+    expect(container.querySelector("time")).toHaveTextContent(/by you$/);
+    rerender(foot(later(5), "Priyanka"));
+    expect(container.querySelector("time")).toHaveTextContent(/by Priyanka$/);
   });
 });
 
