@@ -22,9 +22,7 @@ const TurnView = memo(
     return (
       <>
         <QuestionCard chat={chat} turn={turn} place={place} />
-        {answer && (
-          <AnswerView key={answer.id} chat={chat} answer={answer} answers={answers} isNew={isNew} />
-        )}
+        {answer && <AnswerView chat={chat} answer={answer} answers={answers} isNew={isNew} />}
       </>
     );
   },
@@ -47,7 +45,9 @@ interface TurnsProps {
 export const Turns = memo(function Turns({ chat, turns, since }: TurnsProps) {
   return turns.map((turn, place) => (
     <TurnView
-      key={turn.question.id}
+      // All ways in which a question was put are one card, so that the arrow between them keeps the focus. A new one
+      // is a new card, which the view goes to.
+      key={`${turn.questions[0]}-${turn.questions.length}`}
       chat={chat}
       turn={turn}
       place={place}

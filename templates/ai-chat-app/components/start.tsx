@@ -50,7 +50,7 @@ function Box() {
         </Heading>
         <ul aria-label="Questions to begin with" className="flex list-none flex-col p-0">
           {starters.map(({ tab, question }, place) => (
-            <li key={tab} style={paint(place)} className="-mb-7 flex flex-col">
+            <li key={tab} style={paint(place)} className="isolate -mb-7 flex flex-col">
               <button
                 type="button"
                 onClick={() => ask(question)}

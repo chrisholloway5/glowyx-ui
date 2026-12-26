@@ -23,7 +23,7 @@ import {
   ToolCall,
   ToolCallTrigger,
 } from "glowyx-ui";
-import { useContext, useMemo } from "react";
+import { Fragment, useContext, useMemo } from "react";
 import { fileHref } from "@/content/site";
 import { askAgain, look } from "@/lib/chats";
 import { citationOf } from "@/lib/source";
@@ -79,78 +79,83 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
         statusLabels={{ pending: "Waiting for a connection" }}
         className="mt-0! px-4 pt-5 pb-3 @lg/talk:px-8 @2xl/talk:ps-20 @2xl/talk:pe-12"
       >
-        {thought && (
-          <Reasoning
-            status={thinking?.to ? "done" : isRunning ? "running" : "stopped"}
-            startedAt={thinking?.from}
-            endedAt={thinking?.to}
-            size="sm"
-            className="w-full max-w-2xl"
-          >
-            <ReasoningTrigger />
-            <ReasoningContent maxHeight="10rem">{thought}</ReasoningContent>
-          </Reasoning>
-        )}
-        {steps.map((step) => (
-          <ToolCall
-            key={step.id}
-            name={step.id}
-            status={step.state}
-            variant="line"
-            className="max-w-2xl"
-          >
-            <ToolCallTrigger title={step.title} summary={step.says} />
-          </ToolCall>
-        ))}
-        {isSilent && !thought && <ThinkingIndicator label="Reading the question" />}
-        {text && (
-          <MessageContent>
-            <Prose
-              measure="none"
-              className="max-w-[44rem]"
-              render={
-                <StreamingText
-                  text={text}
-                  streaming={isRunning}
-                  renderMarkdown={state === "done" ? drawWhole : drawPart}
-                />
-              }
-            />
-          </MessageContent>
-        )}
-        {request && <LeaveToSave chat={chat} answer={answer} />}
-        <AnswerNotice chat={chat} answer={answer} isNew={isNew} />
-        {sources.length > 0 && !isRunning && (
-          <Sources variant="list" size="sm" className="mt-1 w-full max-w-2xl print:hidden">
-            <SourcesTrigger />
-            <SourcesList>
-              {sources.map((source) => (
-                <SourceItem
-                  key={source.index}
-                  {...citationOf(source)}
-                  render={
-                    source.file &&
-                    ((props) => (
-                      <FollowLink
-                        {...props}
-                        href={fileHref(source.file?.id ?? "", source.file?.at)}
-                        onFollow={() => onOpen?.(source)}
-                      />
-                    ))
-                  }
-                />
+        {/* The row of buttons below stays the same for all answers, so that a button that was pressed keeps the focus. */}
+        <Fragment key={id}>
+          {thought && (
+            <Reasoning
+              status={thinking?.to ? "done" : isRunning ? "running" : "stopped"}
+              startedAt={thinking?.from}
+              endedAt={thinking?.to}
+              size="sm"
+              className="w-full max-w-2xl"
+            >
+              <ReasoningTrigger />
+              <ReasoningContent maxHeight="10rem">{thought}</ReasoningContent>
+            </Reasoning>
+          )}
+          {steps.map((step) => (
+            <ToolCall
+              key={step.id}
+              name={step.id}
+              status={step.state}
+              variant="line"
+              className="max-w-2xl"
+            >
+              <ToolCallTrigger title={step.title} summary={step.says} />
+            </ToolCall>
+          ))}
+          {isSilent && !thought && <ThinkingIndicator label="Reading the question" />}
+          {text && (
+            <MessageContent>
+              <Prose
+                measure="none"
+                className="max-w-[44rem]"
+                render={
+                  <StreamingText
+                    text={text}
+                    streaming={isRunning}
+                    renderMarkdown={state === "done" ? drawWhole : drawPart}
+                  />
+                }
+              />
+            </MessageContent>
+          )}
+          {request && <LeaveToSave chat={chat} answer={answer} />}
+          <AnswerNotice chat={chat} answer={answer} isNew={isNew} />
+          {sources.length > 0 && !isRunning && (
+            <Sources variant="list" size="sm" className="mt-1 w-full max-w-2xl print:hidden">
+              <SourcesTrigger />
+              <SourcesList>
+                {sources.map((source) => (
+                  <SourceItem
+                    key={source.index}
+                    {...citationOf(source)}
+                    render={
+                      source.file &&
+                      ((props) => (
+                        <FollowLink
+                          {...props}
+                          href={fileHref(source.file?.id ?? "", source.file?.at)}
+                          onFollow={() => onOpen?.(source)}
+                        />
+                      ))
+                    }
+                  />
+                ))}
+              </SourcesList>
+            </Sources>
+          )}
+          {sources.length > 0 && (
+            // The list above is folded, and paper can't open it.
+            <ol aria-label="Sources" className="hidden text-sm print:block">
+              {sources.map(({ index, title, place, href }) => (
+                <li key={index}>
+                  {[`${index}. ${title}`, place, href].filter(Boolean).join(", ")}
+                </li>
               ))}
-            </SourcesList>
-          </Sources>
-        )}
-        {sources.length > 0 && (
-          // The list above is folded, and paper can't open it.
-          <ol aria-label="Sources" className="hidden text-sm print:block">
-            {sources.map(({ index, title, place, href }) => (
-              <li key={index}>{[`${index}. ${title}`, place, href].filter(Boolean).join(", ")}</li>
-            ))}
-          </ol>
-        )}
+            </ol>
+          )}
+        </Fragment>
         {!isRunning && (text || answers.length > 1) && (
           <MessageFooter className="-ms-2 print:hidden">
             <MessageActions>

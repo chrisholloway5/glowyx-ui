@@ -79,7 +79,13 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
                 : "max-w-2xl font-medium text-base text-ink"
             }
           >
-            {text.length <= 900 ? text : <ShowMore lines={8}>{text}</ShowMore>}
+            {text.length <= 900 ? (
+              text
+            ) : (
+              <ShowMore key={id} lines={8}>
+                {text}
+              </ShowMore>
+            )}
           </MessageContent>
           <IconButton
             size="sm"

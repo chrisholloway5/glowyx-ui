@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { repo } from "../../../../scripts/items/load.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { POST } from "../../../../templates/ai-chat-app/app/api/chat/route.ts";
@@ -1027,6 +1027,61 @@ test.describe("for everybody", () => {
     await settled(page);
     await expect.poll(() => said(page)).toMatch(/The answer is complete\. It has \d+ words\./);
     expect(await said(page)).not.toContain("February");
+  });
+
+  test("the focus is never lost with the button that was pressed", async ({ page }) => {
+    const press = async (name: string) => {
+      await page.getByRole("button", { name, exact: true }).first().focus();
+      await page.keyboard.press("Enter");
+    };
+    await open(page);
+    await page
+      .getByRole("list", { name: "Questions to begin with" })
+      .locator("button")
+      .first()
+      .focus();
+    await page.keyboard.press("Enter");
+    await expect(field(page)).toBeFocused();
+    await settled(page);
+    await press("Put it in other words");
+    await page.keyboard.type(" Please.");
+    await press("Ask");
+    await expect(cards(page)).toContainText("2 / 2");
+    await expect(field(page)).toBeFocused();
+    await settled(page);
+    await press("Answer once more");
+    await expect(field(page)).toBeFocused();
+    await settled(page);
+    // Of the arrows it stays on the one that was pressed, to go on with it.
+    for (const name of ["The answer before", "The way it was put before"]) {
+      const arrow = page.getByRole("button", { name });
+      await press(name);
+      await expect(arrow.locator("xpath=..")).toContainText("1 / 2");
+      await expect(arrow).toBeFocused();
+    }
+  });
+
+  test("a card that is lifted leaves the next one its tab", async ({ page }) => {
+    const covered = (all: Locator, tab: string) =>
+      all.evaluateAll((buttons, tab) => {
+        const next = buttons[buttons.indexOf(document.activeElement as HTMLElement) + 1];
+        const box = next?.querySelector(tab)?.getBoundingClientRect();
+        if (!next || !box) return "nothing after it";
+        const top = document.elementFromPoint(box.x + 8, box.y + 4);
+        return next.contains(top) ? null : (top?.textContent ?? "nothing");
+      }, tab);
+    await open(page);
+    const starters = page.getByRole("list", { name: "Questions to begin with" }).locator("button");
+    await starters.first().focus();
+    await page.waitForTimeout(300);
+    expect(await covered(starters, "span")).toBeNull();
+
+    await keep(page, [talk("rows", "Rows", 4, () => "Yes.")], "/chat/?c=rows");
+    await page.getByRole("button", { name: /^Register/ }).click();
+    const all = page.getByRole("region", { name: /^Register/ }).locator("ol a");
+    await all.first().focus();
+    await page.waitForTimeout(300);
+    expect(await covered(all, "span")).toBeNull();
   });
 
   test("goes from question to question by headings, and reaches all by keyboard", async ({

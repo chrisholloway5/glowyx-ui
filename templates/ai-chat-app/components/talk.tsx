@@ -31,7 +31,7 @@ import {
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { keys } from "@/content/keys";
 import { chatHref } from "@/content/site";
-import { askNext, rename, stop, useHeads } from "@/lib/chats";
+import { askNext, rename, stop, useAnswering, useHeads } from "@/lib/chats";
 import { entryOf } from "@/lib/entries";
 import { plainOf } from "@/lib/gist";
 import { saveFile } from "@/lib/save-file";
@@ -142,6 +142,17 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
     entries.findIndex((entry) => entry.id === reading.id),
   );
   const current = entries[at];
+  const last = turns.at(-1)?.answer?.id;
+  const isAnswering = useAnswering(id);
+
+  // What was pressed to ask is often gone by now, and the focus with it. Then it goes to where the next question is
+  // written, but not where that would open a keyboard over the answer.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: again for each answer
+  useEffect(() => {
+    const isLost = !document.activeElement || document.activeElement === document.body;
+    if (isAnswering && isLost && matchMedia("(any-pointer: fine)").matches)
+      field.current?.focus({ preventScroll: true });
+  }, [isAnswering, last]);
 
   const go = (question: string, how: { behavior?: "instant"; focus?: boolean } = {}) => {
     setClosed(false);

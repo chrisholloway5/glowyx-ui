@@ -60,7 +60,7 @@ export function Register({ chat, entries, current, onGo }: RegisterProps) {
         {shown.map(({ id, number, question, gist, marks }) => {
           const isCurrent = id === current;
           return (
-            <li key={id} style={paint(number - 1)} className="group/card not-last:-mb-5">
+            <li key={id} style={paint(number - 1)} className="group/card isolate not-last:-mb-5">
               <FollowLink
                 ref={isCurrent ? here : undefined}
                 href={chatHref(chat.id, id)}
