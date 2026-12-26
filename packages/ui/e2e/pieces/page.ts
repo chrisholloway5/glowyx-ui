@@ -34,6 +34,8 @@ export interface PieceOptions {
   styles?: "tailwind" | "prebuilt";
   /** Two of it at once, taken away and put back. */
   twice?: boolean;
+  /** Props for it, in JSON: the other look of a section, or a list of another length. */
+  props?: Readonly<Record<string, unknown>>;
   /** Hears of each request for something that isn't the app's own. It gets no answer. */
   onForeign?: (url: string) => void;
 }
@@ -45,7 +47,7 @@ export interface PieceOptions {
 export async function openPiece(
   page: Page,
   { id, show }: Pick<Shown, "id" | "show">,
-  { mode, dir, styles = "tailwind", twice = false, onForeign }: PieceOptions = {},
+  { mode, dir, styles = "tailwind", twice = false, props, onForeign }: PieceOptions = {},
 ): Promise<void> {
   await page.route(/^https?:/, async (route) => {
     const url = new URL(route.request().url());
@@ -69,6 +71,7 @@ export async function openPiece(
   if (mode) address.set("mode", mode);
   if (dir) address.set("dir", dir);
   if (twice) address.set("twice", "");
+  if (props) address.set("props", JSON.stringify(props));
   await page.goto(`${origin}/?${address}`);
   const ready = page.locator("html[data-ready]");
   await ready.waitFor({ state: "attached" });
