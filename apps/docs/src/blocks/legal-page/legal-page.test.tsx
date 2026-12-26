@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { LegalPage } from "./legal-page";
 import * as data from "./legal-page-data";
@@ -62,6 +62,23 @@ describe("LegalPage", () => {
     );
     expect(screen.queryByText(/says nothing about/)).toBeNull();
     expect(screen.getByText("Only the full text below counts.")).toBeTruthy();
+  });
+
+  it("takes two sentences on one part, and notices that are more than words", () => {
+    const complaint = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <LegalPage
+        notices={[{ text: <b>An old version.</b> }, { text: <b>A new one comes.</b> }]}
+        parts={three}
+        summary={[
+          { text: "You pay ahead.", part: "a" },
+          { text: "You can stop at any time.", part: "a" },
+        ]}
+      />,
+    );
+    expect(screen.getAllByRole("link", { name: "Part 1" })).toHaveLength(2);
+    expect(complaint).not.toHaveBeenCalled();
+    complaint.mockRestore();
   });
 
   it("writes days in its language, with the day itself for machines", () => {

@@ -115,8 +115,8 @@ export function LegalPage({
           </SectionActions>
         </div>
 
-        {notices.map(({ tone = "info", text: words, link }) => (
-          <Callout key={String(words)} tone={tone} toneLabel={labels.notice} className="mt-6">
+        {[...notices.entries()].map(([at, { tone = "info", text: words, link }]) => (
+          <Callout key={at} tone={tone} toneLabel={labels.notice} className="mt-6">
             <CalloutContent>
               {words}
               {link && (
@@ -138,9 +138,9 @@ export function LegalPage({
               <SectionPanel size="sm" className="mb-14 print:border print:border-border">
                 <SectionItemTitle size="md">{labels.summary}</SectionItemTitle>
                 <ul className="mt-3">
-                  {summary.map(({ text: words, part }) => (
+                  {[...summary.entries()].map(([at, { text: words, part }]) => (
                     <li
-                      key={part}
+                      key={at}
                       className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-border border-b py-3"
                     >
                       <span className="min-w-0 grow basis-72">{words}</span>
@@ -169,7 +169,7 @@ export function LegalPage({
             <Clauses
               headingLevel={Math.min(headingLevel + 1, 6) as 2}
               removedLabel={labels.removed}
-              className="max-w-3xl @5xl:max-w-none"
+              className={cn("max-w-3xl", hasNotes && "@5xl:max-w-none")}
             >
               {parts.map(({ id: place, title: name, clauses, note, changed, removed }) => (
                 <Clause

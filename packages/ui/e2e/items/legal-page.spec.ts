@@ -51,6 +51,18 @@ test("has the plain words beside a part, and on a phone above its clauses", asyn
   expect(small.note.y + small.note.height).toBeLessThanOrEqual(small.first.y);
 });
 
+test("keeps lines of a length that can be read, also without words in the margin", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  const parts = [
+    { id: "one", title: "One", clauses: ["A sentence that goes on for long. ".repeat(12)] },
+    { id: "two", title: "Two", clauses: ["Another."] },
+  ];
+  await open(page, { parts, summary: [] });
+  expect((await boxOf(page, "#one [data-slot=clause]")).width).toBeLessThan(780);
+});
+
 test("scrolls a long list of parts by itself", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 600 });
   const parts = Array.from({ length: 45 }, (_, at) => ({
