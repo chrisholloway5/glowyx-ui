@@ -25,6 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (28) ·
 [Chat and AI](#chat-and-ai) (26) ·
 [Commerce](#commerce) (39) ·
+[Website templates](#website-templates) (8) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
@@ -605,6 +606,19 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |
 | [Voucher](https://glowyx-ui.com/docs/components/voucher/) | A coupon or gift card as a thing: its worth, code, terms and until when it holds. |
 | [Wishlist Button](https://glowyx-ui.com/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
+
+## Website templates
+
+| Name | What it is |
+|---|---|
+| [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
+| [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
+| [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
+| [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
+| [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
+| [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
+| [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
+| [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
 
 ## App templates
 

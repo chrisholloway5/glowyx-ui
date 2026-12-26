@@ -185,6 +185,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Animated icons** (28)](https://glowyx-ui.com/docs/categories/icons/): Menu Close Icon, Copy Check Icon, Theme Icon, Play Pause Icon, Favourite Icons, Chevron Toggle Icon, Task Status Icon, Animated Weather Icons
 - [**Chat and AI** (26)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
 - [**Commerce** (39)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
+- [**Website templates** (8)](https://glowyx-ui.com/docs/blocks/): Centred Call to Action, Features in Rows, Features in Tabs, Hero with a Screen Below, Logos in a Row, Pricing Cards, Pricing Table, Site Footer with Columns
 - [**App templates** (1)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard
 - [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
 - [**Typography** (16)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight

@@ -5964,6 +5964,134 @@
       ]
     },
     {
+      "name": "cta-centered",
+      "type": "registry:block",
+      "title": "Centred Call to Action",
+      "description": "One sentence and one button in a panel in the middle: the usual end of a page.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cta-centered/cta-centered.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cta-centered/cta-centered-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-rows",
+      "type": "registry:block",
+      "title": "Features in Rows",
+      "description": "Three or four features in turn, picture and text changing sides from row to row.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-rows/features-rows.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-rows/features-rows-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-tabs",
+      "type": "registry:block",
+      "title": "Features in Tabs",
+      "description": "Switch between a few features; each shows its own picture and points.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-tabs/features-tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-tabs/features-tabs-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-screen-below",
+      "type": "registry:block",
+      "title": "Hero with a Screen Below",
+      "description": "Centred words with a wide product screen beneath, the top of it above the fold.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/hero-screen-below/hero-screen-below.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/hero-screen-below/hero-screen-below-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logos-row",
+      "type": "registry:block",
+      "title": "Logos in a Row",
+      "description": "A quiet row of customer or partner marks under a short sentence.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/logos-row/logos-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/logos-row/logos-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-cards",
+      "type": "registry:block",
+      "title": "Pricing Cards",
+      "description": "Two to four plans side by side with a switch between monthly and yearly.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/pricing-cards/pricing-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/pricing-cards/pricing-cards-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing Table",
+      "description": "Every feature of every plan in one table whose heads stay in view.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/pricing-table/pricing-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/pricing-table/pricing-table-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-columns",
+      "type": "registry:block",
+      "title": "Site Footer with Columns",
+      "description": "Your pages in four named columns, with logo, a line of text and the legal row.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-columns/site-footer-columns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-columns/site-footer-columns-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analytics-dashboard",
       "type": "registry:block",
       "title": "Analytics dashboard",

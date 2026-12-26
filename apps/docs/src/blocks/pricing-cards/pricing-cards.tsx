@@ -91,7 +91,13 @@ function PlanCard({
         </div>
         <p className="mt-2 text-pretty text-muted-foreground text-sm">{plan.description}</p>
       </div>
-      <PlanPrice plan={plan} size="lg" labels={labels} />
+      <PlanPrice
+        plan={plan}
+        size="lg"
+        labels={labels}
+        // Its second line has room for two, to stay level with its neighbours. A phone has none beside it.
+        className="@max-2xl:[&_[data-slot=plan-price-charge]]:min-h-5"
+      />
       <div className="flex items-start">
         <PlanAction plan={plan} size="lg" />
       </div>

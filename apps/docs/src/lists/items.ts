@@ -220,6 +220,7 @@ import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
+import ctaCenteredItem from "../content/items/cta-centered.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
@@ -314,6 +315,8 @@ import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
+import featuresRowsItem from "../content/items/features-rows.ts";
+import featuresTabsItem from "../content/items/features-tabs.ts";
 import feedItem from "../content/items/feed.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
 import feedbackPromptItem from "../content/items/feedback-prompt.ts";
@@ -517,6 +520,7 @@ import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import helpPanelItem from "../content/items/help-panel.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
+import heroScreenBelowItem from "../content/items/hero-screen-below.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
@@ -594,6 +598,7 @@ import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
 import logoItem from "../content/items/logo.ts";
+import logosRowItem from "../content/items/logos-row.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import looseDateItem from "../content/items/loose-date.ts";
 import magneticItem from "../content/items/magnetic.ts";
@@ -731,7 +736,9 @@ import previewListItem from "../content/items/preview-list.ts";
 import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
 import priceTiersItem from "../content/items/price-tiers.ts";
+import pricingCardsItem from "../content/items/pricing-cards.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
+import pricingTableItem from "../content/items/pricing-table.ts";
 import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
@@ -863,6 +870,7 @@ import signatureInkItem from "../content/items/signature-ink.ts";
 import signaturePadItem from "../content/items/signature-pad.ts";
 import signaturePictureItem from "../content/items/signature-picture.ts";
 import siteFooterItem from "../content/items/site-footer.ts";
+import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
@@ -1674,6 +1682,14 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  ctaCenteredItem,
+  featuresRowsItem,
+  featuresTabsItem,
+  heroScreenBelowItem,
+  logosRowItem,
+  pricingCardsItem,
+  pricingTableItem,
+  siteFooterColumnsItem,
   analyticsDashboardItem,
   presetBrandItem,
   modeSignalsItem,
