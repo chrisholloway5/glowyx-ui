@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-phone",
+  "title": "Map pin with phone",
+  "category": "maps",
+  "tags": [
+    "call location",
+    "location by phone",
+    "location hotline",
+    "ring location",
+    "call place",
+    "place by phone"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-phone", "inside": true, "move": [-6.75, -8.25] }]
+}

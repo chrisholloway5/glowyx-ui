@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-toilet",
+  "title": "Map pin with toilet",
+  "category": "maps",
+  "tags": [
+    "restroom location",
+    "wc location",
+    "bathroom location",
+    "toilet location",
+    "restroom place",
+    "wc place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-toilet", "inside": true, "move": [-6.75, -8.25] }]
+}

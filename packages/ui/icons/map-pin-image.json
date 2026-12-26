@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-image",
+  "title": "Map pin with picture",
+  "category": "maps",
+  "tags": [
+    "location picture",
+    "location photo",
+    "location thumbnail",
+    "location cover",
+    "place picture",
+    "place photo"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-image", "inside": true, "move": [-6.75, -8.25] }]
+}

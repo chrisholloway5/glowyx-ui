@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-up",
+  "title": "Map pin with arrow up",
+  "category": "maps",
+  "tags": [
+    "upload location",
+    "location up",
+    "send location",
+    "raise location",
+    "upload place",
+    "place up"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

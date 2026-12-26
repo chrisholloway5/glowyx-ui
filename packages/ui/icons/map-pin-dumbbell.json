@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-dumbbell",
+  "title": "Map pin with dumbbell",
+  "category": "maps",
+  "tags": [
+    "gym location",
+    "fitness location",
+    "training location",
+    "workout location",
+    "gym place",
+    "fitness place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-dumbbell", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

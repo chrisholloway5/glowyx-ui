@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-gift",
+  "title": "Map pin with present",
+  "category": "maps",
+  "tags": [
+    "location gift",
+    "free location",
+    "location reward",
+    "bonus location",
+    "place gift",
+    "free place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-gift", "inside": true, "move": [-6.75, -8.25] }]
+}

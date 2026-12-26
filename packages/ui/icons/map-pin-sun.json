@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-sun",
+  "title": "Map pin with sun",
+  "category": "maps",
+  "tags": [
+    "location by day",
+    "sunny location",
+    "summer location",
+    "daylight location",
+    "place by day",
+    "sunny place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-sun", "inside": true, "move": [-6.75, -8.25] }]
+}

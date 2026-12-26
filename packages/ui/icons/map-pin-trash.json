@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-trash",
+  "title": "Map pin with bin",
+  "category": "maps",
+  "tags": [
+    "delete location",
+    "throw away location",
+    "remove location",
+    "discard location",
+    "delete place",
+    "throw away place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-trash", "inside": true, "move": [-6.75, -8.25] }]
+}

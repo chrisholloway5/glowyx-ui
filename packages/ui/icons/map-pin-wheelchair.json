@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-wheelchair",
+  "title": "Map pin with wheelchair",
+  "category": "maps",
+  "tags": [
+    "accessible location",
+    "step-free location",
+    "location for wheelchairs",
+    "disabled location",
+    "accessible place",
+    "step-free place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-wheelchair", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

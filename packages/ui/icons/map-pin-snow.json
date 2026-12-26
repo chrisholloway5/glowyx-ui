@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-snow",
+  "title": "Map pin with snowflake",
+  "category": "maps",
+  "tags": [
+    "cold location",
+    "frozen location",
+    "winter location",
+    "location cooling",
+    "cold place",
+    "frozen place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-snow", "inside": true, "move": [-6.75, -8.25] }]
+}

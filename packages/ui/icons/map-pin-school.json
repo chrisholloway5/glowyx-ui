@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-school",
+  "title": "Map pin with graduation cap",
+  "category": "maps",
+  "tags": [
+    "school location",
+    "student location",
+    "location course",
+    "learning location",
+    "school place",
+    "student place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-school", "inside": true, "move": [-6.75, -8.25] }]
+}

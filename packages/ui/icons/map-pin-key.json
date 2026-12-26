@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-key",
+  "title": "Map pin with key",
+  "category": "maps",
+  "tags": [
+    "location access",
+    "location permission",
+    "unlock location",
+    "location credentials",
+    "place access",
+    "place permission"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-key", "inside": true, "move": [-6.75, -8.25] }]
+}

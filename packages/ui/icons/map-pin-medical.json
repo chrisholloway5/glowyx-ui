@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-medical",
+  "title": "Map pin with medical cross",
+  "category": "maps",
+  "tags": [
+    "medical location",
+    "health location",
+    "location for patients",
+    "emergency location",
+    "medical place",
+    "health place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-medical", "inside": true, "move": [-6.75, -8.25] }]
+}

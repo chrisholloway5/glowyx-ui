@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-play",
+  "title": "Map pin with play",
+  "category": "maps",
+  "tags": [
+    "start location",
+    "run location",
+    "play location",
+    "resume location",
+    "start place",
+    "run place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-play", "inside": true, "move": [-6.75, -8.25] }]
+}

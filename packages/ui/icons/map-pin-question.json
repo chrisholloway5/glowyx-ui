@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-question",
+  "title": "Map pin with question mark",
+  "category": "maps",
+  "tags": [
+    "location help",
+    "unknown location",
+    "location missing",
+    "which location",
+    "place help",
+    "unknown place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-question", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

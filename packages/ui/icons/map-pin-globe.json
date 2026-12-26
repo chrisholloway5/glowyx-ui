@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-globe",
+  "title": "Map pin with globe",
+  "category": "maps",
+  "tags": [
+    "location online",
+    "public location",
+    "world location",
+    "location language",
+    "place online",
+    "public place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-globe", "inside": true, "move": [-6.75, -8.25] }]
+}

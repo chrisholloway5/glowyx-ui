@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-flame",
+  "title": "Map pin with flame",
+  "category": "maps",
+  "tags": [
+    "hot location",
+    "location heat",
+    "popular location",
+    "trending location",
+    "hot place",
+    "place heat"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-flame", "inside": true, "move": [-6.75, -8.25] }]
+}

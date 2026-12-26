@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-info",
+  "title": "Map pin with info",
+  "category": "maps",
+  "tags": [
+    "about location",
+    "location details",
+    "location information",
+    "more about location",
+    "about place",
+    "place details"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-info", "inside": true, "move": [-6.75, -8.25] }]
+}

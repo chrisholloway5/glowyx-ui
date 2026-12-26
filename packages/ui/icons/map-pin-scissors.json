@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-scissors",
+  "title": "Map pin with scissors",
+  "category": "maps",
+  "tags": [
+    "hairdresser location",
+    "barber location",
+    "cut location",
+    "location salon",
+    "hairdresser place",
+    "barber place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-scissors", "inside": true, "move": [-6.75, -8.25] }
+  ]
+}

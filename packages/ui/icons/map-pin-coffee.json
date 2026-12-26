@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-coffee",
+  "title": "Map pin with cup",
+  "category": "maps",
+  "tags": [
+    "location break",
+    "coffee location",
+    "cafe location",
+    "location for drinks",
+    "place break",
+    "coffee place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-coffee", "inside": true, "move": [-6.75, -8.25] }]
+}

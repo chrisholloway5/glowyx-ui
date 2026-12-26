@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-clock",
+  "title": "Map pin with clock",
+  "category": "maps",
+  "tags": [
+    "location history",
+    "recent location",
+    "scheduled location",
+    "location time",
+    "place history",
+    "recent place"
+  ],
+  "shapes": [{ "part": "pin" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -8.25] }]
+}
