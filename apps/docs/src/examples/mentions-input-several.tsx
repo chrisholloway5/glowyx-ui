@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldDescription, FieldLabel, MentionsInput } from "glowyx-ui";
 import { ListTodo, Table, Vote } from "lucide-react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { ChartExport, LineChart } from "glowyx-ui";
 
 const weeks = [
