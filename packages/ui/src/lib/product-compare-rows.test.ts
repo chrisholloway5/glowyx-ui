@@ -17,6 +17,7 @@ describe("isSameRow", () => {
     ["one that isn't known", row("USB-C", null, "USB-C"), false],
     ["no and not known", row(false, null, false), false],
     ["none that is known", row(null, undefined, ""), true],
+    ["a number that couldn't be worked out", row(Number.NaN, null, ""), true],
     ["elements", row(createElement("i"), createElement("i"), createElement("i")), false],
   ])("knows %s", (_, given, same) => {
     expect(isSameRow(given, ids)).toBe(same);

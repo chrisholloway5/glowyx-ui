@@ -2024,6 +2024,10 @@
       "types": "./dist/components/ui/product-card.d.ts",
       "default": "./dist/components/ui/product-card.js"
     },
+    "./product-compare": {
+      "types": "./dist/components/ui/product-compare.d.ts",
+      "default": "./dist/components/ui/product-compare.js"
+    },
     "./product-filters": {
       "types": "./dist/components/ui/product-filters.d.ts",
       "default": "./dist/components/ui/product-filters.js"
@@ -2735,6 +2739,14 @@
     "./task-tray": {
       "types": "./dist/components/ui/task-tray.d.ts",
       "default": "./dist/components/ui/task-tray.js"
+    },
+    "./tax-id": {
+      "types": "./dist/lib/tax-id.d.ts",
+      "default": "./dist/lib/tax-id.js"
+    },
+    "./tax-id-field": {
+      "types": "./dist/components/ui/tax-id-field.d.ts",
+      "default": "./dist/components/ui/tax-id-field.js"
     },
     "./text": {
       "types": "./dist/components/ui/text.d.ts",

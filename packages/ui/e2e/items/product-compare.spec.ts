@@ -73,6 +73,26 @@ test("the labels stay while many products scroll sideways", { tag: "@engines" },
   expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
 });
 
+test("the labels take no more room with many products than with few", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Many");
+  // Whatever they take stays covered while the products scroll below them.
+  const label = await box(page.getByRole("rowheader", { name: "Row 1", exact: true }));
+  expect(label.width).toBeLessThan(620 / 3);
+});
+
+test("the lists over the columns stay in them with large text", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Large");
+  for (const [at, name] of ["Arlo", "Bern"].entries()) {
+    const column = await box(head(page, name));
+    const list = await box(page.getByRole("combobox", { name: `Product in column ${at + 1}` }));
+    expect(list.x + list.width).toBeLessThanOrEqual(column.x + column.width);
+  }
+});
+
 test("the focus goes on to the next cross", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Wide");
   await page.getByRole("button", { name: "Remove Cleo" }).focus();

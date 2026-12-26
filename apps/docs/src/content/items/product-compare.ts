@@ -65,7 +65,7 @@ const rows: PropDocs<ProductCompareOwnProps> = {
   labels: {
     type: "Partial<ProductCompareLabels>",
     description:
-      'The words, for another language. Texts: differences, allSame, yes, no, unknown, best, highlight, feature, overview, add and empty. Functions: hidden, about, column, remove and removed. Defaults: "Only differences", "They are the same in all of this", "Yes", "No", "Not known", "Best", "Recommended", "Feature", "Overview", "Add a product", "Nothing to compare yet", "3 rows are the same", "About weight", "Product in column 1", "Remove Arlo", "Arlo removed".',
+      'The words, for another language. Texts: differences, allSame, yes, no, unknown, best, highlight, feature, overview, add and empty. Functions: hidden, about, column, remove and removed. Defaults: "Only differences", "They are the same in all of this", "Yes", "No", "Not known", "Best", "Recommended", "Feature", "Overview", "Add a product", "Nothing to compare yet", "3 rows are the same", "About Weight", "Product in column 1", "Remove Arlo", "Arlo removed".',
   },
 };
 

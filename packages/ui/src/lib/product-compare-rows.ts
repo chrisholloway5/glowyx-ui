@@ -22,8 +22,9 @@ export interface ProductCompareRow {
   same?: boolean | undefined;
 }
 
-const known = (value: ReactNode) =>
-  typeof value === "string" ? value.trim() || null : (value ?? null);
+/** The value, or null for one that isn't known: nothing, an empty text, or a number that is none. */
+export const known = (value: ReactNode) =>
+  typeof value === "string" ? value.trim() || null : Number.isNaN(value) ? null : (value ?? null);
 
 /** Whether all of `ids` have the same value. One that isn't known differs from one that is. */
 export function isSameRow({ values, same }: ProductCompareRow, ids: readonly string[]): boolean {

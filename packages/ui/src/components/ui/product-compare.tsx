@@ -18,7 +18,12 @@ import { useFocusHandover } from "../../hooks/use-focus-handover.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { bestIn, isSameRow, type ProductCompareRow } from "../../lib/product-compare-rows.js";
+import {
+  bestIn,
+  isSameRow,
+  known,
+  type ProductCompareRow,
+} from "../../lib/product-compare-rows.js";
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
 import { InfoTip } from "./info-tip.js";
@@ -74,7 +79,7 @@ export interface ProductCompareLabels {
   feature: string;
   /** The head of the row with pictures and buttons, for screen readers. Default "Overview". */
   overview: string;
-  /** The name of the small button behind a row's label. Default "About weight". */
+  /** The name of the small button behind a row's label. Default "About Weight". */
   about: (label: string) => string;
   /** On a phone, the name of the list that changes a column. Default "Product in column 1". */
   column: (position: number) => string;
@@ -104,7 +109,7 @@ const defaultLabels: ProductCompareLabels = {
   highlight: "Recommended",
   feature: "Feature",
   overview: "Overview",
-  about: (label) => `About ${label.toLowerCase()}`,
+  about: (label) => `About ${label}`,
   column: (position) => `Product in column ${position}`,
   remove: (name) => `Remove ${name}`,
   removed: (name) => `${name} removed`,
@@ -268,7 +273,7 @@ export const ProductCompare = forwardRef<HTMLElement, ProductCompareProps>(funct
         </span>
       );
     }
-    if (value == null || (typeof value === "string" && !value.trim())) {
+    if (known(value) === null) {
       return (
         <span data-slot="product-compare-unknown" className="text-muted-foreground italic">
           {words.unknown}
@@ -316,7 +321,8 @@ export const ProductCompare = forwardRef<HTMLElement, ProductCompareProps>(funct
             role="columnheader"
             scope="col"
             pin="start"
-            className={cn("w-1/4 min-w-36", wideOnly)}
+            // A quarter of many columns would leave them little room, as it stays while they scroll.
+            className={cn(columns.length > 3 ? "w-44" : "w-1/4 min-w-36", wideOnly)}
           >
             <span data-slot="product-compare-word" className="sr-only">
               {words.feature}
@@ -357,7 +363,7 @@ export const ProductCompare = forwardRef<HTMLElement, ProductCompareProps>(funct
                   <NativeSelect
                     size="sm"
                     aria-label={words.column(index + 1)}
-                    className={cn("min-w-24 flex-1", narrowOnly)}
+                    className={cn("min-w-[min(6rem,100%)] flex-1", narrowOnly)}
                     value={item.id}
                     onValueChange={(next) => {
                       const swapped = [...ids];

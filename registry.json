@@ -6950,6 +6950,18 @@
       ]
     },
     {
+      "name": "product-compare",
+      "type": "registry:ui",
+      "title": "Product Compare",
+      "description": "Sets products or plans side by side, row by row, and shows what differs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-compare.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "product-filters",
       "type": "registry:ui",
       "title": "Product Filters",
@@ -7113,6 +7125,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/subscription-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tax-id-field",
+      "type": "registry:ui",
+      "title": "Tax ID Field",
+      "description": "A company's VAT or tax number in its country's shape, checked by your server.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tax-id-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -22340,6 +22364,18 @@
       ]
     },
     {
+      "name": "product-compare-rows",
+      "type": "registry:lib",
+      "title": "Product Compare Rows",
+      "description": "Whether a row of Product Compare is the same for all, and which value is best.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/product-compare-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "prompt-template-parts",
       "type": "registry:lib",
       "title": "Prompt Template Parts",
@@ -23308,6 +23344,18 @@
         {
           "path": "packages/ui/src/components/ui/task-parts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tax-id",
+      "type": "registry:lib",
+      "title": "Tax ID",
+      "description": "The shapes of companies' tax numbers by country, and how to tidy one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tax-id.ts",
+          "type": "registry:lib"
         }
       ]
     },

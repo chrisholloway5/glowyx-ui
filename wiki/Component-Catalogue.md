@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->618 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->620 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (32) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (42) ·
-[Commerce](#commerce) (53) ·
+[Commerce](#commerce) (55) ·
 [Templates](#templates) (1) ·
 [Website sections](#website-sections) (27) ·
 [App sections](#app-sections) (1) ·
@@ -689,6 +689,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Price](https://glowyx-ui.com/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://glowyx-ui.com/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Product Card](https://glowyx-ui.com/docs/components/product-card/) | One product in a list: picture, name, price, stars, colours and a quick add. |
+| [Product Compare](https://glowyx-ui.com/docs/components/product-compare/) | Sets products or plans side by side, row by row, and shows what differs. |
 | [Product Filters](https://glowyx-ui.com/docs/components/product-filters/) | Filters a list by brand, size, colour and more, with counts and what is applied. |
 | [Product Grid](https://glowyx-ui.com/docs/components/product-grid/) | A list of products in columns that fit, with loading, none found and load more. |
 | [Quantity Stepper](https://glowyx-ui.com/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
@@ -703,6 +704,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Stock Status](https://glowyx-ui.com/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Store Credit](https://glowyx-ui.com/docs/components/store-credit/) | Pays a part with a gift card, credit or points, and says what is left to pay. |
 | [Subscription Options](https://glowyx-ui.com/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
+| [Tax ID Field](https://glowyx-ui.com/docs/components/tax-id-field/) | A company's VAT or tax number in its country's shape, checked by your server. |
 | [Transfer Details](https://glowyx-ui.com/docs/components/transfer-details/) | What to type for a bank transfer, each part to copy, with a code for the bank's app. |
 | [Variant Matrix](https://glowyx-ui.com/docs/components/variant-matrix/) | Orders many variants at once: sizes across, colours down, a number in each cell. |
 | [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |

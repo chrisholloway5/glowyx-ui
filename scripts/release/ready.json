@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 646,
+    "components": 648,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
@@ -226,12 +226,14 @@
       "payment-method-picker": "Payment Method Picker | Chooses how to pay: a saved card, a new one, a bank, a wallet or later.",
       "payment-schedule": "Payment Schedule | Shows what is due when: instalments, a deposit and the rest, or coming renewals.",
       "plan-picker": "Plan Picker | Chooses or changes a subscription inside an app, and shows what the change costs.",
+      "product-compare": "Product Compare | Sets products or plans side by side, row by row, and shows what differs.",
       "product-filters": "Product Filters | Filters a list by brand, size, colour and more, with counts and what is applied.",
       "product-grid": "Product Grid | A list of products in columns that fit, with loading, none found and load more.",
       "review-form": "Review Form | Lets a customer give stars, words and pictures, and saves what was begun.",
       "shipping-options": "Shipping Options | Chooses how and when an order arrives, by the day it comes and what it costs.",
       "size-guide": "Size Guide | A table of sizes in centimetres and inches that finds the size for your measures.",
       "store-credit": "Store Credit | Pays a part with a gift card, credit or points, and says what is left to pay.",
+      "tax-id-field": "Tax ID Field | A company's VAT or tax number in its country's shape, checked by your server.",
       "transfer-details": "Transfer Details | What to type for a bank transfer, each part to copy, with a code for the bank's app.",
       "voucher": "Voucher | A coupon or gift card as a thing: its worth, code, terms and until when it holds."
     },

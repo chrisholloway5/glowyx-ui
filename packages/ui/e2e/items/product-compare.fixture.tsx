@@ -45,6 +45,14 @@ export const Two = () => <Lamps count={2} width={270} />;
 
 export const Many = () => <Lamps count={5} width={620} />;
 
+/** Large text on a phone. */
+export const Large = () => (
+  <>
+    <style>{"html { font-size: 200% }"}</style>
+    <Lamps width={400} />
+  </>
+);
+
 /** Below an app's own bar, which stays at the top. */
 export const UnderBar = () => (
   <div style={{ "--glowyx-inset-top": "50px" } as CSSProperties}>

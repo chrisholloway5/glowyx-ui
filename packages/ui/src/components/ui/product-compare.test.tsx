@@ -207,10 +207,10 @@ describe("ProductCompare", () => {
   it("explains a row behind a small button", () => {
     render(
       <Lamps
-        groups={[{ rows: [{ label: "Dimmer", help: "Works with any switch", values: {} }] }]}
+        groups={[{ rows: [{ label: "USB ports", help: "Works with any switch", values: {} }] }]}
       />,
     );
-    expect(screen.getByRole("button", { name: "About dimmer" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "About USB ports" })).toBeInTheDocument();
   });
 
   it("passes on what a div takes", () => {

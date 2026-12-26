@@ -1302,6 +1302,8 @@ import pricingTableItem from "../content/items/pricing-table.ts";
 import printAreaItem from "../content/items/print-area.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productCardItem from "../content/items/product-card.ts";
+import productCompareItem from "../content/items/product-compare.ts";
+import productCompareRowsItem from "../content/items/product-compare-rows.ts";
 import productFiltersItem from "../content/items/product-filters.ts";
 import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
@@ -1532,6 +1534,8 @@ import taskListItem from "../content/items/task-list.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import taskTrayItem from "../content/items/task-tray.ts";
+import taxIdItem from "../content/items/tax-id.ts";
+import taxIdFieldItem from "../content/items/tax-id-field.ts";
 import testimonialSingleItem from "../content/items/testimonial-single.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
@@ -2383,6 +2387,7 @@ export const items = listOf(
   priceItem,
   priceTiersItem,
   productCardItem,
+  productCompareItem,
   productFiltersItem,
   productGridItem,
   quantityStepperItem,
@@ -2397,6 +2402,7 @@ export const items = listOf(
   stockStatusItem,
   storeCreditItem,
   subscriptionOptionsItem,
+  taxIdFieldItem,
   transferDetailsItem,
   variantMatrixItem,
   variantPickerItem,
@@ -3440,6 +3446,7 @@ export const items = listOf(
   portraitFiguresItem,
   pricingMathItem,
   printAreaItem,
+  productCompareRowsItem,
   promptTemplatePartsItem,
   pyramidLayersItem,
   qrCodeRefreshItem,
@@ -3521,6 +3528,7 @@ export const items = listOf(
   tabsRowItem,
   tabsVariantsItem,
   taskPartsItem,
+  taxIdItem,
   textCopiesItem,
   textHueItem,
   textMaskItem,

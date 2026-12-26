@@ -4979,6 +4979,15 @@ export {
   type ProductCardTitleProps,
 } from "./components/ui/product-card.js";
 export {
+  ProductCompare,
+  type ProductCompareGroup,
+  type ProductCompareItem,
+  type ProductCompareLabels,
+  type ProductCompareOwnProps,
+  type ProductCompareProps,
+  type ProductCompareRow,
+} from "./components/ui/product-compare.js";
+export {
   ProductFilterApplied,
   type ProductFilterAppliedOwnProps,
   type ProductFilterAppliedProps,
@@ -6412,6 +6421,14 @@ export {
   type UseTaskTrayReturn,
   useTaskTray,
 } from "./components/ui/task-tray.js";
+export {
+  TaxIdField,
+  type TaxIdFieldChangeDetails,
+  type TaxIdFieldLabels,
+  type TaxIdFieldOwnProps,
+  type TaxIdFieldProps,
+  type TaxIdResult,
+} from "./components/ui/tax-id-field.js";
 export { Text, type TextOwnProps, type TextProps } from "./components/ui/text.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
@@ -8411,6 +8428,7 @@ export {
   pivotRows,
 } from "./lib/table-totals.js";
 export type { TabsListLabels } from "./lib/tabs-row.js";
+export { normalizeTaxId, type TaxIdFormat, taxIdCountry, taxIdFormat } from "./lib/tax-id.js";
 export { textCopies } from "./lib/text-copies.js";
 export { type Hue, hueClasses, hueFor } from "./lib/text-hue.js";
 export {
