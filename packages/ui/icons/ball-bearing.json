@@ -1,0 +1,11 @@
+{
+  "id": "ball-bearing",
+  "title": "Ball bearing",
+  "category": "manufacturing",
+  "tags": ["rolling", "machine part", "drive", "transmission", "mechanics"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "dot", "circle": [12, 5.5, 1.25], "repeat": [8, 12, 12] },
+    { "role": "cut", "circle": [12, 12, 3] }
+  ]
+}
