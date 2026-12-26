@@ -62,6 +62,8 @@ describe("the variables of the kit", () => {
         token("ring", { derives: "var(--primary)" }),
         token("hover", { derives: "color-mix(in oklab, var(--primary), black)" }),
         token("shadow-sm", { type: "shadow" }),
+        token("corner", { type: "radius" }),
+        token("mark-corner", { type: "radius" }),
       ],
     } as unknown as TokenGroup,
   ];
@@ -70,6 +72,8 @@ describe("the variables of the kit", () => {
     ring: "rgb(0, 0, 255)",
     hover: "rgb(0, 0, 200)",
     "shadow-sm": "rgba(0, 0, 0, 0.1) 0px 1px 2px 0px",
+    corner: "8px",
+    "mark-corner": "33%",
   };
   const night = { ...day, primary: "rgb(150, 150, 255)", ring: "rgb(150, 150, 255)" };
   const nameIn = (value: string) => /--([\w-]+)/.exec(value)?.[1] ?? "";
@@ -86,6 +90,8 @@ describe("the variables of the kit", () => {
     expect(byName.get("ring")).toMatchObject({ alias: "primary" });
     expect(byName.get("hover")?.alias).toBeUndefined();
     expect(byName.has("shadow-sm")).toBe(false);
+    expect(byName.get("corner")).toMatchObject({ light: 8, type: "FLOAT" });
+    expect(byName.has("mark-corner")).toBe(false);
     expect(effectStyles).toMatchObject([
       { name: "shadow-sm", shadows: [{ y: 1, blur: 2, inner: false, color: [0, 0, 0, 0.1] }] },
     ]);

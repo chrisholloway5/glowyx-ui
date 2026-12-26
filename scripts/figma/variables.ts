@@ -102,13 +102,17 @@ export async function readVariables(
 ): Promise<Variables> {
   const tokens = groups.flatMap(({ tokens }) => tokens).filter((token) => !token.switch);
   const shadows = tokens.filter(({ type }) => type === "shadow");
-  const kept = tokens.filter((token) => collectionOf(token));
-  const asked = [...kept, ...shadows].filter(({ type }) => type !== "font");
+  const wanted = tokens.filter((token) => collectionOf(token));
+  const asked = [...wanted, ...shadows].filter(({ type }) => type !== "font");
   const { light, dark } = await resolve(
     asked.map((token) => [properties[token.type] ?? "width", readOf(token)] as const),
   );
   const byDay = new Map(asked.map(({ name }, at) => [name, light[at] ?? ""]));
   const byNight = new Map(asked.map(({ name }, at) => [name, dark[at] ?? ""]));
+
+  // Figma's corners and lengths are in pixels: it has no number for a third of a side.
+  const isShare = ({ name, type }: Token) => type !== "color" && /%$/.test(byDay.get(name) ?? "");
+  const kept = wanted.filter((token) => !isShare(token));
 
   const kitValue = ({ name, type }: Token, from: ReadonlyMap<string, string>): KitValue => {
     if (type === "font")
