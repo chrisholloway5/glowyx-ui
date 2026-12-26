@@ -227,10 +227,13 @@ describe("NotificationList", () => {
 
   it("opens by a press on the time, with the keys that were held", () => {
     const onOpen = vi.fn((event: React.MouseEvent) => event.preventDefault());
+    // Without a language of its own it writes the date as the machine does that runs this.
     render(
-      <NotificationList>
-        <Row name="Ana" href="/a" onOpen={onOpen} />
-      </NotificationList>,
+      <DateSettingsProvider locale="en-GB">
+        <NotificationList>
+          <Row name="Ana" href="/a" onOpen={onOpen} />
+        </NotificationList>
+      </DateSettingsProvider>,
     );
     const time = screen.getByText("3 hours ago");
     expect(time).toHaveAttribute("title", expect.stringContaining("24 December 2026"));
