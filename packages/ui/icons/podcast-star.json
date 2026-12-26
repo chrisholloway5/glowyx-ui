@@ -1,0 +1,14 @@
+{
+  "id": "podcast-star",
+  "title": "Podcast with star",
+  "category": "audio",
+  "tags": [
+    "favorite podcast",
+    "featured podcast",
+    "best podcast",
+    "rate podcast",
+    "favorite episode",
+    "featured episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-star" }]
+}

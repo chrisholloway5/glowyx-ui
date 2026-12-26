@@ -1,0 +1,14 @@
+{
+  "id": "podcast-stop",
+  "title": "Podcast with stop",
+  "category": "audio",
+  "tags": [
+    "stop podcast",
+    "end podcast",
+    "halt podcast",
+    "podcast ended",
+    "stop episode",
+    "end episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-stop" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "podcast-x",
+  "title": "Podcast with cross",
+  "category": "audio",
+  "tags": [
+    "delete podcast",
+    "cancel podcast",
+    "podcast failed",
+    "close podcast",
+    "delete episode",
+    "cancel episode"
+  ],
+  "shapes": [{ "part": "podcast-beside" }, { "part": "badge-cross" }]
+}
