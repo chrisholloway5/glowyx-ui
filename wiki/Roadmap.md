@@ -478,6 +478,10 @@ This needs no version.
 - [x] A repair of our registry's list: `npx shadcn search` finds the components, also on the live site.
 - [x] Sending the entries, to the shadcn directory and to six lists. One list has taken it in. The others are waiting for their maintainers.
 - [x] A small starter app that opens in the browser, with [StackBlitz](https://stackblitz.com/github/chrisholloway5/glowyx-ui/tree/main/examples/vite). The readme leads to it.
+- [x] The site, the repository and the package on npm say that they are one library, and the package has the words that people search npm for. A file tells documentation services which folders to read. All of it goes online with 0.3.0.
+- [ ] Search engines hear after each release which pages have changed.
+- [ ] The whole documentation as one text file, for tools that read it at once.
+- [ ] An icon at the old address `/favicon.ico` too, for programs that look only there.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
 ### The rich text editor
