@@ -1,0 +1,7 @@
+{
+  "id": "brain-plus",
+  "title": "Brain with plus",
+  "category": "ai",
+  "tags": ["add brain", "new brain", "create brain", "extra brain", "add mind", "new mind"],
+  "shapes": [{ "part": "brain" }, { "part": "badge-plus" }]
+}
