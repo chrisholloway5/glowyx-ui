@@ -1,0 +1,78 @@
+import type { Item } from "../item.ts";
+
+export default {
+  kind: "template",
+  id: "software-site",
+  title: "Software Product",
+  description:
+    "A website for a product that teams buy on the web, with prices and a page per feature.",
+  category: "templates",
+  keywords: [
+    "saas",
+    "startup",
+    "landing page",
+    "product website",
+    "pricing page",
+    "marketing site",
+  ],
+  trades: ["software"],
+  since: "0.3.0",
+  pages: [
+    {
+      path: "/",
+      title: "Home",
+      does: "Shows what the product does, on a screen that stands up as people scroll and in tabs that change what is seen.",
+      sections: [
+        "site-header-menus",
+        "hero-screen-below",
+        "logos-row",
+        "features-tabs",
+        "features-rows",
+        "testimonials-grid",
+        "cta-centered",
+        "site-footer-columns",
+      ],
+    },
+    {
+      path: "/pricing",
+      title: "Prices",
+      does: "Compares the plans. Monthly or yearly turns every price, the table says what is in each, and below stand the questions that keep people from buying.",
+      sections: ["pricing-cards", "pricing-table", "questions-accordion", "cta-bar"],
+    },
+    {
+      path: "/features/board",
+      title: "A feature",
+      does: "Tells one thing the product does in full. Each comes from one list.",
+      sections: ["page-intro-plain", "features-split", "features-grid", "cta-bar"],
+    },
+    {
+      path: "/contact",
+      title: "Contact",
+      does: "Says who answers and when. The form keeps what somebody wrote when it can't be sent, and offers to send it as an email.",
+      sections: ["contact-split"],
+    },
+  ],
+  look: {
+    pairing: "font-pairing-launch",
+    settings: { brand: "violet", gray: "gray", corners: "large", depth: "soft" },
+  },
+  makeItYours: [
+    {
+      text: "The name, the address and every page stand in `content/site.ts`. The words, the menus, the links, the sitemap and the pictures of shared links follow from it. The logo of the header and the footer is in `content/brand.tsx`, and that of the browser's tab in `app/icon.svg`.",
+    },
+    {
+      text: "The look stands in `content/look.ts` and `app/look.css`. Two places don't follow a new colour by themselves: `colour` in `content/site.ts`, which the pictures of shared links and the bar on a phone take, and `app/icon.svg`.",
+    },
+    {
+      text: "Prices, currency and what is in each plan stand once, in `content/prices.ts`: the cards, the table, the form and the sentences about the free plan take them from there. The features stand in `content/features.ts`, and what their pages say in `content/feature-pages.tsx`.",
+    },
+    {
+      text: "The site runs without a server, and its two forms send nothing until one answers. Put your requests into `startPlan` in `lib/start.ts` and `send` in `components/contact-split/contact-split-form.tsx`.",
+    },
+    {
+      text: "Before it goes live, change the web address in `content/site.ts`, the phone number and the street in `components/contact-split/contact-split-data.tsx`, and the customers and quotes, who are invented. The readme lists all of it.",
+    },
+  ],
+  accessibility:
+    "Each page has one h1 and a title of its own, and begins with a link to its content.",
+} as const satisfies Item;

@@ -1576,6 +1576,20 @@ export {
   type BarsLoaderProps,
 } from "./components/ui/bars-loader.js";
 export {
+  BentoGrid,
+  type BentoGridOwnProps,
+  type BentoGridProps,
+  BentoTile,
+  BentoTileMedia,
+  type BentoTileMediaOwnProps,
+  type BentoTileMediaProps,
+  type BentoTileOwnProps,
+  type BentoTileProps,
+  BentoTileText,
+  type BentoTileTextOwnProps,
+  type BentoTileTextProps,
+} from "./components/ui/bento-grid.js";
+export {
   Blockquote,
   type BlockquoteOwnProps,
   type BlockquoteProps,
@@ -1783,6 +1797,27 @@ export {
   CardTitle,
   type CardTitleProps,
 } from "./components/ui/card.js";
+export {
+  Carousel,
+  CarouselIndicator,
+  type CarouselIndicatorOwnProps,
+  type CarouselIndicatorProps,
+  type CarouselLabels,
+  CarouselNext,
+  type CarouselNextProps,
+  type CarouselOwnProps,
+  CarouselPrevious,
+  type CarouselPreviousProps,
+  type CarouselProps,
+  CarouselRotation,
+  type CarouselRotationProps,
+  CarouselSlide,
+  type CarouselSlideProps,
+  CarouselViewport,
+  type CarouselViewportProps,
+  type UseCarouselReturn,
+  useCarousel,
+} from "./components/ui/carousel.js";
 export {
   Cart,
   type CartAmounts,
@@ -2971,6 +3006,17 @@ export {
   type FloatingLabelOwnProps,
   type FloatingLabelProps,
 } from "./components/ui/floating-label.js";
+export {
+  type FootnoteItem,
+  FootnoteList,
+  type FootnoteListOwnProps,
+  type FootnoteListProps,
+  FootnoteRef,
+  type FootnoteRefOwnProps,
+  type FootnoteRefProps,
+  Footnotes,
+  type FootnotesProps,
+} from "./components/ui/footnotes.js";
 export { Form, type FormProps } from "./components/ui/form.js";
 export {
   FieldMark,
@@ -3051,6 +3097,11 @@ export {
   type GridLoaderProps,
 } from "./components/ui/grid-loader.js";
 export { Heading, type HeadingOwnProps, type HeadingProps } from "./components/ui/heading.js";
+export {
+  AnchorHeading,
+  type AnchorHeadingOwnProps,
+  type AnchorHeadingProps,
+} from "./components/ui/heading-anchor.js";
 export {
   HelpLink,
   type HelpLinkOwnProps,
@@ -3291,6 +3342,15 @@ export {
   type ItemTitleProps,
 } from "./components/ui/item-list.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
+export {
+  KeyValueEditor,
+  type KeyValueEditorChange,
+  type KeyValueEditorCounts,
+  type KeyValueEditorLabels,
+  type KeyValueEditorOwnProps,
+  type KeyValueEditorProps,
+  type KeyValuePair,
+} from "./components/ui/key-value-editor.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
@@ -3928,6 +3988,30 @@ export {
   type NavigationMenuTriggerProps,
 } from "./components/ui/navigation-menu.js";
 export {
+  NotificationActions,
+  type NotificationActionsOwnProps,
+  type NotificationActionsProps,
+  NotificationContent,
+  type NotificationContentOwnProps,
+  type NotificationContentProps,
+  NotificationGroup,
+  type NotificationGroupOwnProps,
+  type NotificationGroupProps,
+  NotificationItem,
+  type NotificationItemOwnProps,
+  type NotificationItemProps,
+  NotificationList,
+  type NotificationListLabels,
+  type NotificationListOwnProps,
+  type NotificationListProps,
+  NotificationMedia,
+  type NotificationMediaOwnProps,
+  type NotificationMediaProps,
+  NotificationTime,
+  type NotificationTimeProps,
+  type NotificationUnreadChange,
+} from "./components/ui/notification-list.js";
+export {
   NumberField,
   type NumberFieldOwnProps,
   type NumberFieldProps,
@@ -4300,6 +4384,15 @@ export {
   type PhotoCollageProps,
 } from "./components/ui/photo-collage.js";
 export {
+  PhotoGrid,
+  PhotoGridItem,
+  type PhotoGridItemOwnProps,
+  type PhotoGridItemProps,
+  type PhotoGridOwnProps,
+  type PhotoGridPhoto,
+  type PhotoGridProps,
+} from "./components/ui/photo-grid.js";
+export {
   PickupPicker,
   PickupPickerItem,
   type PickupPickerItemOwnProps,
@@ -4655,6 +4748,13 @@ export {
   PromptTemplateText,
   type PromptTemplateTextProps,
 } from "./components/ui/prompt-template.js";
+export {
+  Prose,
+  type ProseOwnProps,
+  type ProseProps,
+  ProseSkip,
+  type ProseSkipProps,
+} from "./components/ui/prose.js";
 export {
   PullQuote,
   type PullQuoteOwnProps,
@@ -5132,6 +5232,11 @@ export {
   type ScrollFadeOwnProps,
   type ScrollFadeProps,
 } from "./components/ui/scroll-fade.js";
+export {
+  ScrollProgress,
+  type ScrollProgressOwnProps,
+  type ScrollProgressProps,
+} from "./components/ui/scroll-progress.js";
 export {
   ScrollRow,
   ScrollRowItem,
@@ -7066,6 +7171,13 @@ export {
   type EncodedBarcode,
   encodeBarcode,
 } from "./lib/barcode-encode.js";
+export {
+  type BentoPlan,
+  type BentoSpan,
+  closePlan,
+  planTiles,
+  readPlan,
+} from "./lib/bento-grid-plan.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export {
   type CanvasPoint,
@@ -7430,6 +7542,7 @@ export {
   projection,
 } from "./lib/geo-projection.js";
 export type { GraphLink, GraphNode } from "./lib/graph-data.js";
+export { headingId } from "./lib/heading-id.js";
 export {
   fromRows,
   type HierarchyKeys,

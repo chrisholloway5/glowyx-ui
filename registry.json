@@ -412,6 +412,18 @@
       ]
     },
     {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "Key Value Editor",
+      "description": "Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/key-value-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -2094,6 +2106,18 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides to swipe, press or key through, one or several at a time.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
@@ -2281,6 +2305,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/photo-collage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-grid",
+      "type": "registry:ui",
+      "title": "Photo Grid",
+      "description": "Many photos in even rows or squares, laid out before any of them loads.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/photo-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2636,6 +2672,18 @@
       ]
     },
     {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "Scroll Progress",
+      "description": "A thin line or ring that shows how far one has read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shortcuts-help",
       "type": "registry:ui",
       "title": "Shortcuts Help",
@@ -2813,6 +2861,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/backdrop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento Grid",
+      "description": "Tiles of different sizes that always close to a full rectangle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bento-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3535,6 +3595,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-list",
+      "type": "registry:ui",
+      "title": "Notification List",
+      "description": "Rows of what happened: who, what, when, read or not, and what to do about it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7730,6 +7802,18 @@
       ]
     },
     {
+      "name": "footnotes",
+      "type": "registry:ui",
+      "title": "Footnotes",
+      "description": "Numbered notes in a text, readable in place and listed at the end.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/footnotes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-frank-ruhl-libre",
       "type": "registry:font",
       "title": "Frank Ruhl Libre",
@@ -7897,6 +7981,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heading-anchor",
+      "type": "registry:ui",
+      "title": "Heading Anchor",
+      "description": "A heading with an address of its own and a button that copies the link to it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading-anchor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9170,6 +9266,18 @@
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
       }
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Styles a whole text from Markdown or a CMS, and leaves components inside it alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prose.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "font-pairing-public",
@@ -11379,6 +11487,18 @@
       ]
     },
     {
+      "name": "bento-grid-plan",
+      "type": "registry:lib",
+      "title": "Bento Grid Plan",
+      "description": "Works out where tiles of different sizes lie, and lets them grow over the holes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bento-grid-plan.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "box-geometry",
       "type": "registry:lib",
       "title": "Box Geometry",
@@ -11494,6 +11614,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-carousel-scroll",
+      "type": "registry:hook",
+      "title": "Carousel Scroll",
+      "description": "Keeps a row of slides that the browser scrolls in step with a number.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-carousel-scroll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "carousel-stops",
+      "type": "registry:lib",
+      "title": "Carousel Stops",
+      "description": "Works out where a row of slides comes to rest, and which slide is there.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/carousel-stops.ts",
           "type": "registry:lib"
         }
       ]
@@ -13083,6 +13227,18 @@
       ]
     },
     {
+      "name": "heading-id",
+      "type": "registry:lib",
+      "title": "Heading Id",
+      "description": "Makes the id of a heading out of its words, in any language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/heading-id.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "heatmap-values",
       "type": "registry:lib",
       "title": "Heatmap Values",
@@ -13282,6 +13438,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/keep-open-on-toast-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor-pairs",
+      "type": "registry:lib",
+      "title": "Key Value Editor Pairs",
+      "description": "Reads a pasted .env file or a block of headers, puts the pairs among others and finds names that are wrong.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/key-value-editor-pairs.ts",
           "type": "registry:lib"
         }
       ]

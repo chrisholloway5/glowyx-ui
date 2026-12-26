@@ -91,6 +91,8 @@ import barsLoaderItem from "../content/items/bars-loader.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
+import bentoGridItem from "../content/items/bento-grid.ts";
+import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
@@ -122,6 +124,8 @@ import candlestickChartItem from "../content/items/candlestick-chart.ts";
 import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
+import carouselItem from "../content/items/carousel.ts";
+import carouselStopsItem from "../content/items/carousel-stops.ts";
 import cartItem from "../content/items/cart.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
 import cartFillIconItem from "../content/items/cart-fill-icon.ts";
@@ -531,6 +535,7 @@ import fontVictorMonoItem from "../content/items/font-victor-mono.ts";
 import fontWorkSansItem from "../content/items/font-work-sans.ts";
 import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
+import footnotesItem from "../content/items/footnotes.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
 import formItem from "../content/items/form.ts";
 import formChangesItem from "../content/items/form-changes.ts";
@@ -557,6 +562,8 @@ import gridLoaderItem from "../content/items/grid-loader.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
 import handFocusOnItem from "../content/items/hand-focus-on.ts";
 import headingItem from "../content/items/heading.ts";
+import headingAnchorItem from "../content/items/heading-anchor.ts";
+import headingIdItem from "../content/items/heading-id.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
 import helpPanelItem from "../content/items/help-panel.ts";
@@ -607,6 +614,8 @@ import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
+import keyValueEditorItem from "../content/items/key-value-editor.ts";
+import keyValueEditorPairsItem from "../content/items/key-value-editor-pairs.ts";
 import labelItem from "../content/items/label.ts";
 import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
@@ -703,6 +712,7 @@ import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
+import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
 import numberScrubItem from "../content/items/number-scrub.ts";
@@ -763,6 +773,7 @@ import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import photoCollageItem from "../content/items/photo-collage.ts";
+import photoGridItem from "../content/items/photo-grid.ts";
 import pickerPartsItem from "../content/items/picker-parts.ts";
 import pickupPickerItem from "../content/items/pickup-picker.ts";
 import pictureFrameItem from "../content/items/picture-frame.ts";
@@ -815,6 +826,7 @@ import promptQueueItem from "../content/items/prompt-queue.ts";
 import promptSuggestionsItem from "../content/items/prompt-suggestions.ts";
 import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
+import proseItem from "../content/items/prose.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pullToRefreshItem from "../content/items/pull-to-refresh.ts";
 import pulseLoaderItem from "../content/items/pulse-loader.ts";
@@ -897,6 +909,7 @@ import screenPartsItem from "../content/items/screen-parts.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
+import scrollProgressItem from "../content/items/scroll-progress.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollRowItem from "../content/items/scroll-row.ts";
 import scrollSceneItem from "../content/items/scroll-scene.ts";
@@ -959,6 +972,7 @@ import slopeChartLinesItem from "../content/items/slope-chart-lines.ts";
 import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
+import softwareSiteItem from "../content/items/software-site.ts";
 import sortIconItem from "../content/items/sort-icon.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
 import sortableTreeItem from "../content/items/sortable-tree.ts";
@@ -1105,6 +1119,7 @@ import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
 import useBackgroundItem from "../content/items/use-background.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
+import useCarouselScrollItem from "../content/items/use-carousel-scroll.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
@@ -1316,6 +1331,7 @@ export const items = listOf(
   inlineEditItem,
   inputItem,
   inputGroupItem,
+  keyValueEditorItem,
   labelItem,
   likeButtonItem,
   listboxItem,
@@ -1456,6 +1472,7 @@ export const items = listOf(
   browserFrameItem,
   callGridItem,
   cameraCaptureItem,
+  carouselItem,
   deviceFrameItem,
   documentViewerItem,
   figureItem,
@@ -1472,6 +1489,7 @@ export const items = listOf(
   mediaPlayerItem,
   mediaPlayerOptionsItem,
   photoCollageItem,
+  photoGridItem,
   transcriptItem,
   videoEmbedItem,
   videoPlayerItem,
@@ -1501,6 +1519,7 @@ export const items = listOf(
   previousNextItem,
   pullToRefreshItem,
   routeAnnouncerItem,
+  scrollProgressItem,
   shortcutsHelpItem,
   sidebarItem,
   siteFooterItem,
@@ -1516,6 +1535,7 @@ export const items = listOf(
   workspaceSwitcherItem,
   aspectRatioItem,
   backdropItem,
+  bentoGridItem,
   containerItem,
   gridItem,
   labelledSeparatorItem,
@@ -1576,6 +1596,7 @@ export const items = listOf(
   loadStateItem,
   loadingOverlayItem,
   lockedContentItem,
+  notificationListItem,
   passwordStrengthItem,
   permissionPromptItem,
   presenceItem,
@@ -1834,6 +1855,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  softwareSiteItem,
   ctaBarItem,
   ctaCenteredItem,
   changelogPageItem,
@@ -1906,6 +1928,7 @@ export const items = listOf(
   fontFigtreeItem,
   fontFiraCodeItem,
   fitTextItem,
+  footnotesItem,
   fontFrankRuhlLibreItem,
   fontFrauncesItem,
   fontFredokaItem,
@@ -1917,6 +1940,7 @@ export const items = listOf(
   fontGreatVibesItem,
   fontHankenGroteskItem,
   headingItem,
+  headingAnchorItem,
   fontHeeboItem,
   fontIbmPlexMonoItem,
   fontIbmPlexSansItem,
@@ -1998,6 +2022,7 @@ export const items = listOf(
   fontPlusJakartaSansItem,
   fontPoppinsItem,
   fontPairingPosterItem,
+  proseItem,
   fontPairingPublicItem,
   fontPublicSansItem,
   pullQuoteItem,
@@ -2171,6 +2196,7 @@ export const items = listOf(
   barcodeCheckItem,
   barcodeEncodeItem,
   beamConnectorPathItem,
+  bentoGridPlanItem,
   boxGeometryItem,
   bumpChartPathsItem,
   bumpChartRanksItem,
@@ -2181,6 +2207,8 @@ export const items = listOf(
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
+  useCarouselScrollItem,
+  carouselStopsItem,
   cartLinesItem,
   changeDetailsItem,
   chartAxisMathItem,
@@ -2314,6 +2342,7 @@ export const items = listOf(
   gradientCssItem,
   graphDataItem,
   handFocusOnItem,
+  headingIdItem,
   heatmapValuesItem,
   heroPartsItem,
   hierarchyDataItem,
@@ -2331,6 +2360,7 @@ export const items = listOf(
   inputGroupContextItem,
   journeyMapMoodItem,
   keepOpenOnToastPressItem,
+  keyValueEditorPairsItem,
   labelClassesItem,
   landDotsItem,
   languageStylesItem,
