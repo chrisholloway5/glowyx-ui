@@ -212,7 +212,7 @@ interface Notice {
   back: string;
   /** Leaves alone whatever else has changed since. */
   undo: (pairs: Pairs) => KeyValuePair[];
-  /** The row that gets the focus then, or the empty one at the end. */
+  /** The row that comes back and gets the focus then. Without one, the empty one at the end does. */
   focus?: string | undefined;
 }
 
@@ -346,7 +346,7 @@ const Row = memo(function Row({
   if (locked && !wasLocked) setWasLocked(true);
   // It stays an area as long as somebody writes in it, also with one line left.
   const [wasArea, setWasArea] = useState(false);
-  const hasLines = value.includes("\n");
+  const hasLines = /[\r\n]/.test(value);
   if (hasLines && !wasArea) setWasArea(true);
 
   const isSecret =
@@ -542,6 +542,8 @@ const Row = memo(function Row({
             {...valueProps}
             data-slot="key-value-editor-input"
             type={isHidden ? "password" : "text"}
+            // With "off" a browser may still put somebody's own password for the page into it.
+            autoComplete={isHidden ? "new-password" : "off"}
             // It holds one line, and would lose the ends of the others.
             readOnly={readOnly || hasLines}
             data-1p-ignore=""
@@ -791,6 +793,8 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
     const [asked, setAsked] = useState("");
     // An owner may refuse a change, or show another list by now: there is nothing to take back then.
     const isNoted = notice !== null && !readOnly && idsOf(pairs) === asked;
+    // Another pair may have taken the place of the one that has gone.
+    const canUndo = !disabled && !(isFull && notice?.focus !== undefined);
     /** Whether nothing was written since. */
     const isFresh = useRef(false);
     /** The row whose name is being written. */
@@ -979,7 +983,9 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
         const key = fields?.querySelector<HTMLInputElement>("[data-part=key]")?.value ?? row.key;
         const field = fields?.querySelector<HTMLInputElement>("[data-part=value]");
         const isField = field && !field.matches("button") && !field.readOnly;
-        const next = { ...row, key, value: isField ? field.value : row.value };
+        // A field writes the ends of its lines in its own way.
+        const isTyped = isField && field.value !== row.value.replace(/\r\n?/g, "\n");
+        const next = { ...row, key, value: isTyped ? field.value : row.value };
         if (isSameObject(next, row)) return row;
         hasTyped = true;
         return next;
@@ -992,7 +998,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
       // The browser knows nothing of a paste that was made into rows, or of a row that has gone.
       const isUndo = (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey;
       if (!isUndo || event.key.toLowerCase() !== "z" || !isFresh.current) return;
-      if (!isNoted || disabled) return;
+      if (!isNoted || !canUndo) return;
       event.preventDefault();
       undo();
     });
@@ -1012,7 +1018,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
           variant="link"
           size="sm"
           data-slot="key-value-editor-undo"
-          disabled={disabled}
+          disabled={!canUndo}
           className="px-1"
           onClick={undo}
         >

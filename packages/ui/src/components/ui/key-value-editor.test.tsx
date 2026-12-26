@@ -467,6 +467,36 @@ describe("KeyValueEditor", () => {
     expect(shown()).toHaveLength(3);
   });
 
+  it("brings no row back into a list that is full again", async () => {
+    render(<KeyValueEditor defaultValue={two} max={2} />);
+    await press("Remove PORT");
+    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+    await userEvent.type(nameOf(2), "USER");
+    expect(screen.getByRole("button", { name: "Undo" })).toBeDisabled();
+    await press("Remove USER");
+    await press("Undo");
+    expect(shown().map(([name]) => name)).toEqual(["HOST", "USER"]);
+  });
+
+  it("changes nothing by itself in a value from Windows", () => {
+    const onValueChange = vi.fn();
+    render(
+      <KeyValueEditor
+        defaultValue={[pair("a", "KEY", "one\r\ntwo"), pair("b", "OLD", "one\rtwo")]}
+        onValueChange={onValueChange}
+      />,
+    );
+    expect(valueIn("KEY")).toHaveValue("one\ntwo");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("asks the browser for no password of somebody's own", async () => {
+    render(<KeyValueEditor defaultValue={two} secrets="all" />);
+    expect(valueIn("PORT")).toHaveAttribute("autocomplete", "new-password");
+    await press("Show value of PORT");
+    expect(valueIn("PORT")).toHaveAttribute("autocomplete", "off");
+  });
+
   it("can be controlled, and an owner can refuse a change", async () => {
     const onValueChange = vi.fn();
     const { rerender } = render(<Owned aria-label="Variables" onValueChange={onValueChange} />);
