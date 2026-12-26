@@ -30,10 +30,20 @@ function App() {
   const [pressed, setPressed] = useState("nothing");
   const [width, setWidth] = useState(1000);
   const [isOpen, setIsOpen] = useState(true);
+  const [locale, setLocale] = useState("en-GB");
   return (
     <main style={{ padding: 10 }}>
       <button type="button" onClick={() => setWidth(340)}>
         Narrow
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          setWidth(655);
+          setLocale("en-US");
+        }}
+      >
+        American
       </button>
       <button type="button" onClick={() => setIsOpen(!isOpen)}>
         Open or close
@@ -43,7 +53,7 @@ function App() {
           events={events}
           defaultDate="2026-12-16"
           views={["week", "day"]}
-          locale="en-GB"
+          locale={locale}
           timeZone="Europe/London"
           canDrop={({ start }) => (start.startsWith("2026-12-20") ? "Closed" : true)}
           onEventPress={({ title }) => setPressed(title)}
