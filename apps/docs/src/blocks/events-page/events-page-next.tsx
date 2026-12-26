@@ -51,7 +51,7 @@ export function EventsPageNext({
           <EventFacts date={date} words={words} />
           {price && <span>{price}</span>}
         </p>
-        <div className="mt-3 flex flex-wrap gap-3 empty:hidden">
+        <div className="mt-3 flex flex-wrap gap-3 self-stretch empty:hidden">
           <BookLink date={date} words={words} large />
           {event.href && (
             <a

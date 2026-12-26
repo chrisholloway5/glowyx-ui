@@ -46,7 +46,13 @@ export function EventsPage({
   ...props
 }: EventsPageProps) {
   const inCalendar = feed && (
-    <a href={feed} className={buttonVariants({ variant: "outline" })}>
+    <a
+      href={feed}
+      className={buttonVariants({
+        variant: "outline",
+        className: "h-auto min-h-10 max-w-full whitespace-normal py-2",
+      })}
+    >
       <CalendarPlusIcon />
       {labels?.feed ?? ourLabels.feed}
     </a>
