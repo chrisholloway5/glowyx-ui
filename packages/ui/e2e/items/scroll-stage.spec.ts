@@ -66,10 +66,11 @@ for (const dir of ["ltr", "rtl"] as const) {
     tag: "@engines",
   }, async ({ page }) => {
     await open(page, "Bleed", { dir });
-    const { width, left, over, page: room, clipPath } = await look(page);
+    const { width, left, over, page: room } = await look(page);
     expect({ width, over }).toEqual({ width: room, over: 0 });
     expect(left).toBeCloseTo(0, 0);
-    expect(clipPath).toContain("34%");
+    // Without scroll timelines it begins a frame after the script, while it is still out of sight.
+    await expect.poll(async () => (await look(page)).clipPath).toContain("34%");
     await jump(page, 750);
     await expect.poll(async () => (await look(page)).clipPath).not.toContain("34%");
     expect((await look(page)).clipPath).toMatch(/^inset\(0(px|%)?/);

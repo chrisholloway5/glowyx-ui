@@ -11,7 +11,8 @@ function Page({ before = 900, after = 900, ...props }: ScrollStageProps & Room) 
           <button
             type="button"
             onClick={() => setPressed((times) => times + 1)}
-            style={{ position: "absolute", left: 0, top: 0, width: 80, height: 40 }}
+            // Safari's own colour for a button is see-through, which the check of the printed page refuses.
+            style={{ position: "absolute", left: 0, top: 0, width: 80, height: 40, color: "black" }}
           >
             Play
           </button>
