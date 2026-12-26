@@ -260,16 +260,15 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
       : prose;
   return said
     .replace(/(?<=\d)--(?=\d)/g, "–")
-    .replace(ranges, (all, from: string, to: string) => (isRange(from, to) ? `${from}–${to}` : all))
     .replace(
-      /(?<=[^\s\ue001-])([ \t\u00a0]*)--(?!-)([ \t\u00a0]*)/g,
+      /(?<=[^\s\ue001–—-])([ \t\u00a0]*)--(?!-)([ \t\u00a0]*)/g,
       (all, left: string, right: string, at: number, whole: string) => {
         const next = whole[at + all.length] ?? " ";
         const previous = whole[at - 1] ?? " ";
         const begins =
           left !== "" ||
           before.test(previous) ||
-          (/["']/.test(previous) && before.test(whole[at - 2] ?? " "));
+          (/["'’”]/.test(previous) && before.test(whole[at - 2] ?? " "));
         if (begins && !right && word.test(next)) {
           // An option of a command, --watch, or in Spanish the first dash of a pair: --dice--.
           if (dash !== "es" || !isPaired(whole, at + all.length)) return all;
@@ -285,6 +284,9 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
         inside = !inside && !ends;
         return inside ? " —" : `—${ends ? "" : " "}`;
       },
+    )
+    .replace(ranges, (all, from: string, to: string) =>
+      isRange(from, to) ? `${from}–${to}` : all,
     );
 }
 

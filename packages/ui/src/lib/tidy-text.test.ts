@@ -225,6 +225,7 @@ describe("tidyText", () => {
     `See https://example.com/a--b, "report.pdf" and \`it's\`; "'nested' here"....`,
     `"" ' " '' -- ... "`,
     `<p>L'"été" -- **"Note" :** ¿"Qué"? <br>--Hola --dijo-- 'nen</p>`,
+    `Pages 10-12--or 13--15-17, a -- -- and '--b`,
   ];
 
   it("changes nothing more the second time, in any language", () => {
