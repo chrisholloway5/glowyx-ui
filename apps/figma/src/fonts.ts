@@ -32,11 +32,15 @@ export function styleOf(name: string): { weight: number; italic: boolean } | und
 
 type Look = Pick<KitRun, "family" | "weight"> & { italic?: boolean };
 
+const nameOf = ({ family, style }: FontName) => `${family}/${style}`;
+
+/** A computer has thousands of fonts and the kit tens of thousands of texts, so each look is searched for once. */
 export class Fonts {
   readonly #figma: Figma;
   readonly #families: KitHead["fonts"];
-  #known: readonly FontName[] = [];
+  #known: ReadonlyMap<string, FontName> = new Map();
   readonly #loaded = new Map<string, Promise<void>>();
+  readonly #found = new Map<string, Promise<FontName>>();
   /** Families that aren't there, and are shown in Inter. */
   readonly missing = new Set<string>();
 
@@ -46,13 +50,14 @@ export class Fonts {
   }
 
   async open(): Promise<void> {
-    this.#known = (await this.#figma.listAvailableFontsAsync()).map(({ fontName }) => fontName);
+    const all = await this.#figma.listAvailableFontsAsync();
+    this.#known = new Map(all.map(({ fontName }) => [nameOf(fontName), fontName]));
     // Every new text begins with it.
     await this.#load({ family: "Inter", style: "Regular" });
   }
 
   #load(font: FontName): Promise<void> {
-    const name = `${font.family}/${font.style}`;
+    const name = nameOf(font);
     const loading = this.#loaded.get(name) ?? this.#figma.loadFontAsync(font);
     this.#loaded.set(name, loading);
     return loading;
@@ -60,17 +65,22 @@ export class Fonts {
 
   /** Loads the font of a text that is there already. False when this computer doesn't have it. */
   async has(font: FontName): Promise<boolean> {
-    const { family, style } = font;
-    if (!this.#known.some((one) => one.family === family && one.style === style)) return false;
+    if (!this.#known.has(nameOf(font))) return false;
     await this.#load(font);
     return true;
   }
 
   /** The font that comes nearest to a look, loaded. */
-  async get({ family, weight, italic = false }: Look): Promise<FontName> {
-    const wanted = this.#families[family];
+  get({ family, weight, italic = false }: Look): Promise<FontName> {
+    const look = `${family}/${weight}/${italic}`;
+    const found = this.#found.get(look) ?? this.#find(this.#families[family], weight, italic);
+    this.#found.set(look, found);
+    return found;
+  }
+
+  async #find(wanted: string, weight: number, italic: boolean): Promise<FontName> {
     const of = (name: string) =>
-      this.#known.flatMap((font) => {
+      [...this.#known.values()].flatMap((font) => {
         const style = font.family === name ? styleOf(font.style) : undefined;
         return style ? [{ font, style }] : [];
       });
@@ -81,7 +91,7 @@ export class Fonts {
     }
     const off = ({ style }: (typeof list)[number]) =>
       Math.abs(style.weight - weight) + (style.italic === italic ? 0 : 1000);
-    const [best] = [...list].sort((a, b) => off(a) - off(b));
+    const [best] = list.sort((a, b) => off(a) - off(b));
     const font = best?.font ?? { family: "Inter", style: "Regular" };
     await this.#load(font);
     return font;

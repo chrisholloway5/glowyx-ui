@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SolidPaint } from "../../apps/figma/src/api.ts";
-import type { Kit, KitFrame } from "../../apps/figma/src/kit.ts";
+import type { Kit, KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
 import { makeKit, type Wish } from "../../apps/figma/src/make.ts";
 import { markOf } from "../../apps/figma/src/marks.ts";
 import { sourceOf } from "./gather.ts";
@@ -280,6 +280,26 @@ describe("a second run", () => {
     expect(after?.id).toBe(before?.id);
     expect(after?.children[0]?.id).toBe(text?.id);
     expect(after?.bottomRightRadius).toBe(4);
+  });
+
+  it("changes a layer for one of another kind and keeps those beside it", async () => {
+    const line = { kind: "rect", name: "line", x: 0, y: 0, width: 9, height: 9 } as const;
+    const middle: KitNode[] = [
+      { ...line, across: "FIXED", down: "FIXED" },
+      button([], { name: "box" }),
+    ];
+    const card = (at: number) =>
+      only(button([words("One"), ...middle.slice(at, at + 1), words("Two")]));
+    const standIn = await made({}, card(0));
+    const layersOf = () =>
+      marked(standIn.document, "set:card").children.map(({ id, type }) => ({ id, type }));
+    const before = layersOf();
+    await run(standIn, card(1));
+    const after = layersOf();
+    expect(after.map(({ type }) => type)).toEqual(["TEXT", "FRAME", "TEXT"]);
+    expect([after[0], after[2]]).toEqual([before[0], before[2]]);
+    await run(standIn, only(button([words("One")])));
+    expect(layersOf()).toEqual([before[0]]);
   });
 
   it("ties the colours of a changed variant anew, the line under a word too", async () => {

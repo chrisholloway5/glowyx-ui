@@ -70,14 +70,21 @@ export class Pen {
     this.#tie(frame, kit, [...fields, ...(kit.layout ? layoutFields : [])]);
   }
 
-  /** Makes a layer in a parent, or changes the one that is there. */
-  async #child(parent: FrameNode, at: number, kit: KitNode): Promise<void> {
-    const old = parent.children[at];
+  /** Makes a layer in a parent, or changes the one that an earlier run put in its place. */
+  async #child(
+    parent: FrameNode,
+    at: number,
+    kit: KitNode,
+    old: SceneNode | undefined,
+  ): Promise<DrawnNode> {
     const same =
       old?.type === kinds[kit.kind] && (await this.#canChange(old, kit)) ? old : undefined;
     const node = (same ?? this.#make(kit)) as DrawnNode;
     if (same) this.#clear(same as FilledNode);
-    else parent.insertChild(at, node as SceneNode);
+    else {
+      old?.remove();
+      parent.insertChild(at, node as SceneNode);
+    }
     const layout = parent.layoutMode !== "NONE";
     node.name = kit.name || kit.kind;
     node.opacity = kit.opacity ?? 1;
@@ -108,6 +115,7 @@ export class Pen {
     if (kit.kind === "frame") this.#hug(node as FrameNode, kit);
     const tied = kit.kind === "frame" && kit.layout ? [...fields, ...layoutFields] : fields;
     if (kit.kind === "frame" || kit.kind === "rect") this.#tie(node as BoxNode, kit, tied);
+    return node;
   }
 
   /** A text can only be changed once its fonts are loaded. One whose fonts aren't there is made anew. */
@@ -242,11 +250,14 @@ export class Pen {
     }
     if (node.minHeight !== (kit.minHeight ?? null)) node.minHeight = kit.minHeight ?? null;
     node.resize(fits(kit.width), fits(kit.height));
-    for (const [at, child] of kit.children.entries()) await this.#child(node, at, child);
-    for (const old of (node as Parent).children.slice(kit.children.length)) old.remove();
+    const before = (node as Parent).children;
+    const nodes: DrawnNode[] = [];
+    for (const [at, child] of kit.children.entries())
+      nodes.push(await this.#child(node, at, child, before[at]));
+    for (const old of before.slice(kit.children.length)) old.remove();
     // Now that the frame has its size, what lies loose in it finds its place.
     for (const [at, child] of kit.children.entries())
-      if (child.loose || !layout) this.#hold(node, node.children[at] as DrawnNode, child, kit);
+      if (child.loose || !layout) this.#hold(node, nodes[at] as DrawnNode, child, kit);
     await this.#effects(node, kit);
   }
 

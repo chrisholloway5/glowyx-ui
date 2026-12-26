@@ -139,8 +139,9 @@ export async function makeSet({
   } else {
     const set = isSet(before) ? before : figma.combineAsVariants(nodes, place);
     if (set.parent?.id !== place.id) place.appendChild(set);
-    for (const [at, node] of nodes.entries())
-      if (set.children[at]?.id !== node.id) set.insertChild(at, node);
+    const order = set.children.map(({ id }) => id);
+    if (nodes.some(({ id }, at) => order[at] !== id))
+      for (const [at, node] of nodes.entries()) set.insertChild(at, node);
     for (const node of gone) node.remove();
     if (single && nodes[0]) nodes[0].name = "example=default";
     const [width, height] = arrange(nodes, columnsOf(kit.variants));
