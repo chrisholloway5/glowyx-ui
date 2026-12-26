@@ -30,8 +30,22 @@ export const labels = {
   play: "Play",
 };
 
+/** On a phone a picture shows a quarter of itself, as the whole would be too small to read. */
+const onPhones = { crop: "start", className: "@2xl:[--glowyx-sample-scenes-crop:0]" } as const;
+
 /** Three to five. */
 export const features: readonly TabFeature[] = [
+  {
+    id: "places",
+    label: "Places",
+    icon: <TableIcon />,
+    title: "Ten places, and how far each one is",
+    description:
+      "When more than one door opens at once, a table says which is ready, which waits for somebody, and for whom.",
+    points: ["Sort by what is late", "Send it as a page to those who pay"],
+    link: { label: "How places work", href: "#places" },
+    picture: <SceneTable {...onPhones} label="A table of places with their states" />,
+  },
   {
     id: "board",
     label: "Board",
@@ -41,7 +55,7 @@ export const features: readonly TabFeature[] = [
       "Jobs move from left to right. What nobody has taken yet is always at the start, where it can't be missed.",
     points: ["Give a job away by dropping it on a name", "See at once who has too much"],
     link: { label: "How boards work", href: "#board" },
-    picture: <SceneBoard label="A board with jobs in four columns" />,
+    picture: <SceneBoard {...onPhones} label="A board with jobs in four columns" />,
   },
   {
     id: "calendar",
@@ -52,7 +66,7 @@ export const features: readonly TabFeature[] = [
       "The lights take two hours and need a ladder. The calendar keeps both free, and asks before two people want the same ladder.",
     points: ["Shifts on everybody's own phone", "Swaps need one tap from you"],
     link: { label: "How calendars work", href: "#calendar" },
-    picture: <SceneCalendar label="A calendar of a week with jobs at their hours" />,
+    picture: <SceneCalendar {...onPhones} label="A calendar of a week with jobs at their hours" />,
   },
   {
     id: "day",
@@ -63,17 +77,6 @@ export const features: readonly TabFeature[] = [
       "From the first chair to the open door: one list, in order, for all who are there. A tap ticks something off for everybody.",
     points: ["Works without a connection", "Large type for a tablet by the door"],
     link: { label: "How checklists work", href: "#checklists" },
-    picture: <SceneChecklist label="A list of nine jobs, two of them done" />,
-  },
-  {
-    id: "places",
-    label: "Places",
-    icon: <TableIcon />,
-    title: "Ten places, and how far each one is",
-    description:
-      "When more than one door opens at once, a table says which is ready, which waits for somebody, and for whom.",
-    points: ["Sort by what is late", "Send it as a page to those who pay"],
-    link: { label: "How places work", href: "#places" },
-    picture: <SceneTable label="A table of places with their states" />,
+    picture: <SceneChecklist {...onPhones} label="A list of nine jobs, two of them done" />,
   },
 ];
