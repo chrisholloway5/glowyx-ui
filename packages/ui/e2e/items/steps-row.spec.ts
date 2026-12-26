@@ -24,7 +24,7 @@ test("texts begin in one line though one title is longer", async ({ page }) => {
 for (const dir of ["ltr", "rtl"] as const) {
   test(`the line of a step ends just before the next number, ${dir}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await openPiece(page, show, { dir });
+    await openPiece(page, show, dir === "rtl" ? { dir } : {});
     const gaps = await page.locator("ol > li").evaluateAll((all) => {
       const box = (el: Element | undefined, part: string) =>
         el?.querySelector(part)?.getBoundingClientRect();

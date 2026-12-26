@@ -5,7 +5,7 @@ import { openPiece } from "./page.js";
 // and the bar at the foot.
 const show = { id: "site-header-one-page", show: "block" };
 
-async function openPage(page: Page, width: number, props?: object) {
+async function openPage(page: Page, width: number, props?: Record<string, unknown>) {
   await page.setViewportSize({ width, height: 700 });
   await openPiece(page, show, props && { props });
 }
