@@ -159,8 +159,8 @@ jobs:
           retention-days: 30
 
   # The only job that may write to the repository, so it runs nothing that lies in it.
-  # A second run gets here only if npm took its file. That one then replaces the first run's, so that
-  # the release has the same file as npm.
+  # A run gets here only if npm took its file. A second run for the same release replaces the files of
+  # the first, so that the release has the same file as npm.
   attach:
     name: Add the files to the release
     needs: [pack, sign]
@@ -175,15 +175,25 @@ jobs:
           path: ${{ runner.temp }}/files
           merge-multiple: true
       # Nothing is added unless the provenance is for this very file, from this workflow at this tag.
+      # A release can be deleted and made again under the same tag, from another commit. If somebody then
+      # runs the old run again, its file must not replace the new one: so the tag still has to have the
+      # release and the commit that started this run.
       - name: Check both files and add them
         working-directory: ${{ runner.temp }}/files
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
+          RELEASE: ${{ github.event.release.id }}
           FILE: ${{ needs.pack.outputs.file }}
         run: |
           mv attestation.json "$FILE.intoto.jsonl"
           gh attestation verify "$FILE" --bundle "$FILE.intoto.jsonl" --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
             --source-ref "refs/tags/$TAG" --source-digest "$GITHUB_SHA"
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$TAG" --jq .sha)
+          if [ "$release $commit" != "$RELEASE $GITHUB_SHA" ]; then
+            echo "::error::$TAG is no longer the release that started this run, so nothing was added."
+            exit 1
+          fi
           gh release upload "$TAG" "$FILE" "$FILE.intoto.jsonl" --clobber --repo "$GITHUB_REPOSITORY"
