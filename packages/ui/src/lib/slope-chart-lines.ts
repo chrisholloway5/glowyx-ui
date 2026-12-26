@@ -1,3 +1,4 @@
+import { spreadLabels } from "./chart-layout.js";
 import { linePath, type Point, round } from "./chart-utils.js";
 
 // The ways of Slope Chart's lines, and which of their names have room. No state, no DOM.
@@ -96,4 +97,24 @@ export function keptLabels(
     kept.add(i);
   }
   return kept;
+}
+
+/** Where labels stand that would like to be at `wishes`, in pixels: those kept apart from each other, the rest as asked. */
+export function spreadKept(
+  wishes: readonly number[],
+  heights: readonly number[],
+  kept: ReadonlySet<number>,
+  height: number,
+): number[] {
+  const tops = [...wishes];
+  const shown = wishes.map((_, i) => i).filter((i) => kept.has(i));
+  const spread = spreadLabels(
+    shown.map((i) => wishes[i] as number),
+    shown.map((i) => heights[i] as number),
+    height,
+  );
+  shown.forEach((i, n) => {
+    tops[i] = spread[n] as number;
+  });
+  return tops;
 }

@@ -83,6 +83,30 @@ describe("SlopeChart", () => {
     ]);
   });
 
+  it("keeps the names of lines that stop close together apart, and those that changed most", () => {
+    const gone = Array.from({ length: 20 }, (_, i) => ({
+      land: `Land ${i}`,
+      before: 50,
+      middle: 50 + i / 10,
+      after: i === 0 ? 0 : null,
+    }));
+    render(chart({ data: gone, columns: three, size: "sm" }));
+    const all = slots("stopped").filter((name) => !name.classList.contains("invisible"));
+    // 124px of plot for names of 16px.
+    expect(all.map(({ textContent }) => textContent)).toEqual(
+      [13, 14, 15, 16, 17, 18, 19].map((i) => `Land ${i}`),
+    );
+    for (const place of ["under", "beside"]) {
+      const tops = all
+        .map((name) => name.style.getPropertyValue(`--glowyx-slope-chart-${place}`))
+        .map((top) => (Number.parseFloat(top) / 100) * 124)
+        .sort((a, b) => a - b);
+      tops.slice(1).forEach((top, i) => {
+        expect(top - (tops[i] as number)).toBeGreaterThan(15.9);
+      });
+    }
+  });
+
   it("passes dashed over a column without a value", () => {
     render(chart({ columns: three }));
     const paths = (line: string) =>
@@ -118,6 +142,9 @@ describe("SlopeChart", () => {
     expect(slots("line").at(-1)?.dataset.series).toBe("Peru");
     rerender(chart({ highlight: "Atlantis" }));
     expect(colorOfLine("Norway")).toContain("--chart-up");
+    // The picked line has left the data: the highlighted one is in front again.
+    rerender(chart({ highlight: "Peru", value: "Atlantis" }));
+    expect(colorOfLine("Norway")).toContain("22%");
   });
 
   it("says every column and the change, in the order of the data", async () => {

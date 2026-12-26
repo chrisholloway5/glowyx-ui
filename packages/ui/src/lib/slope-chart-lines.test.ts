@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { keptLabels, nearestSlope, slopeMiddle, slopePaths } from "./slope-chart-lines.js";
+import {
+  keptLabels,
+  nearestSlope,
+  slopeMiddle,
+  slopePaths,
+  spreadKept,
+} from "./slope-chart-lines.js";
 
 const xs = [0, 50, 100];
 
@@ -52,5 +58,11 @@ describe("keptLabels", () => {
 
   it("lets a low one stay where a high one has no room", () => {
     expect([...keptLabels([16, 32, 16], [3, 2, 1], 40)].sort()).toEqual([0, 2]);
+  });
+});
+
+describe("spreadKept", () => {
+  it("moves those that are kept apart, and leaves the others where they are", () => {
+    expect(spreadKept([50, 51, 50], [16, 16, 16], new Set([0, 2]), 100)).toEqual([42, 51, 58]);
   });
 });

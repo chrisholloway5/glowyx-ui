@@ -7,8 +7,9 @@ for (const width of [320, 1280]) {
   test(`thirty names at one side don't cover each other, ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await open(page);
+    const chart = page.getByRole("figure", { name: "Visitors by shop" });
     for (const side of ["start", "end"]) {
-      const labels = page.locator(`[data-side="${side}"] [data-slot="slope-chart-label"]`);
+      const labels = chart.locator(`[data-side="${side}"] [data-slot="slope-chart-label"]`);
       // Those without room are there for the measuring, and don't show.
       const shown = labels.filter({ visible: true });
       await expect(labels).toHaveCount(30);
@@ -33,6 +34,7 @@ test("a press on a name picks its line", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page);
   const label = page
+    .getByRole("figure", { name: "Visitors by shop" })
     .locator('[data-side="end"] [data-slot="slope-chart-label"]')
     .filter({ visible: true })
     .last();
@@ -40,3 +42,18 @@ test("a press on a name picks its line", async ({ page }) => {
   await label.click();
   await expect(page.locator("output")).toHaveText(name ?? "");
 });
+
+for (const width of [320, 1280]) {
+  test(`long names of two columns don't cover each other, ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const heads = page
+      .getByRole("figure", { name: "Long heads" })
+      .locator('[data-slot="slope-chart-head"]');
+    const [first, last] = [await heads.first().boundingBox(), await heads.last().boundingBox()];
+    if (!first || !last) throw new Error("No heads.");
+    expect(first.x).toBeGreaterThanOrEqual(0);
+    expect(last.x).toBeGreaterThanOrEqual(first.x + first.width);
+    expect(last.x + last.width).toBeLessThanOrEqual(width);
+  });
+}

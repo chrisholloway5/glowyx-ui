@@ -29,6 +29,18 @@ function Page() {
         style={{ maxWidth: "24rem" }}
       />
       <output>{shop}</output>
+      <SlopeChart
+        data={data.slice(0, 3).map((row) => ({ ...row, shop: `${row.shop} at the old harbour` }))}
+        index="shop"
+        columns={[
+          { key: "before", label: "Before the great move of all offices" },
+          { key: "after", label: "After the great move of all offices" },
+        ]}
+        label="Long heads"
+        locale="en-US"
+        animate="none"
+        style={{ maxWidth: "24rem" }}
+      />
     </>
   );
 }

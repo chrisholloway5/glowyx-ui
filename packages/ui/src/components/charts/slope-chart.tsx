@@ -24,7 +24,6 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { linesOf, placesOf } from "../../lib/bump-chart-ranks.js";
 import { longestText } from "../../lib/chart-axis-math.js";
-import { spreadLabels } from "../../lib/chart-layout.js";
 import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import {
@@ -43,10 +42,11 @@ import {
   type SlopeLine,
   slopeMiddle,
   slopePaths,
+  spreadKept,
 } from "../../lib/slope-chart-lines.js";
 import { type ChartBaseProps, ChartFrame, type ChartFrameText, ChartPlot } from "./chart-frame.js";
 
-// Physical sides: ml-(--glowyx-slope-chart-start) mr-(--glowyx-slope-chart-end) left-full right-full pl-2.5 pr-2.5 text-left text-right left-0.5 right-0.5 pl-2. A plot runs from left to right on every page, the first column on the left.
+// Physical sides: ml-(--glowyx-slope-chart-start) mr-(--glowyx-slope-chart-end) left-full right-full pl-2.5 pr-2.5 -mr-1.5 pr-1.5 text-left text-right left-0.5 right-0.5 pl-2. A plot runs from left to right on every page, the first column on the left.
 
 /** One upright axis: the number field it reads, and its name. */
 export interface SlopeChartColumn<K extends string = string> {
@@ -162,8 +162,7 @@ interface Slope {
   color: string;
   /** The value or the place on each axis as written, null for none. */
   texts: readonly (string | null)[];
-  /** The first and the last column with a value. */
-  first: number;
+  /** The last column with a value, -1 for none. */
   last: number;
   /** How far it went, with more on top. Null with fewer than two values. */
   change: number | null;
@@ -338,7 +337,10 @@ function ActiveLine({ slopes, xs }: { slopes: readonly Slope[]; xs: readonly num
   );
 }
 
-/** The names of the columns, each over its axis. The outer ones may reach into the room beside the plot. */
+/**
+ * The names of the columns, each over its axis. The outer ones may reach into the room beside the plot, and none goes
+ * more than half the way to the next axis.
+ */
 function Heads() {
   const { visible, x, rows } = useChartFrame("SlopeChart");
   const step = 100 / Math.max(1, visible.length - 1);
@@ -352,6 +354,8 @@ function Heads() {
       {visible.map((column, i) => {
         const room = `var(--glowyx-slope-chart-${i === 0 ? "start" : "end"})`;
         const outer = i === 0 || i === last;
+        // Half the way to the next axis, as the stage measures it: the plot is what the rooms leave of that.
+        const inner = `(${round(step / 200)} * (100cqi - var(--glowyx-slope-chart-start) - var(--glowyx-slope-chart-end)) - 2px)`;
         return (
           <span
             key={column}
@@ -370,11 +374,11 @@ function Heads() {
                 last === 0 || !outer
                   ? "-50%"
                   : i === 0
-                    ? `max(-50%, -1 * ${room})`
-                    : `min(-50%, ${room} - 100%)`,
+                    ? `min(${inner} - 100%, max(-50%, -1 * ${room}))`
+                    : `max(-1 * ${inner}, min(-50%, ${room} - 100%))`,
               ...(outer
                 ? {
-                    maxWidth: last === 0 ? "100%" : `calc(${round(step / 2)}% + ${room} - 4px)`,
+                    maxWidth: last === 0 ? "100%" : `calc(${inner} + ${room})`,
                   }
                 : { width: `calc(${round(step)}% - 4px)` }),
             }}
@@ -387,31 +391,9 @@ function Heads() {
   );
 }
 
-/** The labels of the lines beside one outer axis: they keep the order of their dots, and none covers the next. */
-function Labels({
-  side,
-  slopes,
-  named,
-}: {
-  side: "start" | "end";
-  slopes: readonly Slope[];
-  named: boolean;
-}) {
-  const frame = useChartFrame("SlopeChart");
-  const { size, pick, visible } = frame;
-  const { mark, cursor } = useChartActive("SlopeChart");
-  const ref = useRef<HTMLDivElement>(null);
+/** The heights of a box and of the labels in it, once there is a page. `key` says which labels they are. */
+function useHeights(ref: { readonly current: HTMLElement | null }, key: string) {
   const [measured, setMeasured] = useState<{ height: number; heights: readonly number[] }>();
-  const end = side === "end";
-  const column = end ? visible.length - 1 : 0;
-
-  const places = placesIn(frame);
-  const own = slopes.flatMap((slope, s) => {
-    const place = places[s]?.[column] ?? null;
-    return place === null ? [] : [{ slope, s, place }];
-  });
-  const key = own.map(({ slope }) => `${slope.name} ${slope.texts[column]}`).join("\n");
-
   // biome-ignore lint/correctness/useExhaustiveDependencies: other labels are other heights
   useEffect(() => {
     const box = ref.current;
@@ -427,30 +409,49 @@ function Labels({
     for (const element of [box, ...labels]) observer.observe(element);
     return () => observer.disconnect();
   }, [key]);
+  return measured;
+}
 
+/** How much a label counts where not all have room. */
+const weightOf = ({ front, change }: Slope, active: boolean) =>
+  front || active ? Number.POSITIVE_INFINITY : Math.abs(change ?? -1e-9);
+
+/** The labels of the lines beside one outer axis: they keep the order of their dots, and none covers the next. */
+function Labels({
+  side,
+  slopes,
+  named,
+}: {
+  side: "start" | "end";
+  slopes: readonly Slope[];
+  named: boolean;
+}) {
+  const frame = useChartFrame("SlopeChart");
+  const { size, pick, visible } = frame;
+  const { mark, cursor } = useChartActive("SlopeChart");
+  const ref = useRef<HTMLDivElement>(null);
+  const end = side === "end";
+  const column = end ? visible.length - 1 : 0;
+
+  const places = placesIn(frame);
+  const own = slopes.flatMap((slope, s) => {
+    const place = places[s]?.[column] ?? null;
+    return place === null ? [] : [{ slope, s, place }];
+  });
+  const measured = useHeights(
+    ref,
+    own.map(({ slope }) => `${slope.name} ${slope.texts[column]}`).join("\n"),
+  );
   const height = measured?.height || nominal[size];
   const heights = own.map((_, i) => measured?.heights[i] || LINE);
   const kept = keptLabels(
     heights,
-    own.map(({ slope, s }) =>
-      slope.front || mark?.series === s
-        ? Number.POSITIVE_INFINITY
-        : Math.abs(slope.change ?? -1e-9),
-    ),
+    own.map(({ slope, s }) => weightOf(slope, mark?.series === s)),
     // Half a line may stand out at either end of the plot.
     height + LINE,
   );
-  const shown = own.map((_, i) => i).filter((i) => kept.has(i));
   const wishes = own.map(({ place }) => (place / 100) * height);
-  const spread = spreadLabels(
-    shown.map((i) => wishes[i] as number),
-    shown.map((i) => heights[i] as number),
-    height,
-  );
-  const tops = wishes.slice();
-  shown.forEach((i, n) => {
-    tops[i] = spread[n] as number;
-  });
+  const tops = spreadKept(wishes, heights, kept, height);
 
   /** The place of a line among those the slider walks. */
   const walked = (s: number) => frame.marks?.findIndex(({ series }) => series === s) ?? -1;
@@ -482,13 +483,14 @@ function Labels({
             {slope.texts[column]}
           </bdi>
         );
+        // Chromium hangs the dots of a cut name out at the right, where the padding keeps them in sight.
         const name = named ? (
           <span
             data-slot={`${slot}-name`}
             dir="auto"
             className={cn(
               "line-clamp-2 min-w-0 wrap-break-word",
-              end ? "text-left" : "text-right @max-md:hidden",
+              end ? "text-left" : "-mr-1.5 pr-1.5 text-right @max-md:hidden",
               slope.sunk && !active && "text-muted-foreground",
               strong && "font-medium",
             )}
@@ -543,46 +545,85 @@ function Labels({
   );
 }
 
+/** How far a name stands above or below its dot where it has no room beside it. */
+const ASIDE = 12;
+
 /**
- * The names of lines that stop before the last axis, each beside its last dot. A narrow plot has no room there: they
- * stand over or under it, on the side that the line doesn't come from.
+ * The names of the lines that stop at one axis before the last, each beside its last dot. A narrow plot has no room
+ * there: they stand over or under it, on the side that the line doesn't come from. Either way none covers the next.
  */
-function Stopped({ slopes, both }: { slopes: readonly Slope[]; both: boolean }) {
+function Stopped({
+  column,
+  slopes,
+  both,
+}: {
+  column: number;
+  slopes: readonly Slope[];
+  both: boolean;
+}) {
   const frame = useChartFrame("SlopeChart");
-  const { visible, x } = frame;
+  const { mark } = useChartActive("SlopeChart");
+  const ref = useRef<HTMLDivElement>(null);
   const places = placesIn(frame);
-  return slopes.map(({ id, name, last }, s) => {
+  const own = slopes.flatMap((slope, s) => {
     const line = places[s] ?? [];
-    const y = line[last] ?? null;
-    if (y === null || last === visible.length - 1) return null;
+    const y = line[column] ?? null;
+    if (slope.last !== column || y === null) return [];
     const before = line.filter((at) => at !== null).at(-2) ?? y;
-    const room = 100 - x(last);
-    return (
-      <span
-        key={id}
-        data-slot={`${slot}-stopped`}
-        dir="auto"
-        aria-hidden="true"
-        className={cn(
-          "absolute max-w-full -translate-y-1/2 truncate text-foreground leading-4 @3xs:max-w-(--glowyx-slope-chart-room) @3xs:translate-x-0 @3xs:pl-2",
-          "translate-x-[min(0px,var(--glowyx-slope-chart-room)-100%)]",
-          before > y ? "-mt-3 @3xs:mt-0" : "mt-3 @3xs:mt-0",
-          "[text-shadow:0_0_2px_var(--card),0_0_2px_var(--card)]",
-          // A wide chart has the name at the other side of the dot already.
-          last === 0 && both && "opacity-[calc(1-var(--chart-both))]",
-        )}
-        style={
-          {
-            left: `${round(x(last))}%`,
-            top: `${round(y)}%`,
-            "--glowyx-slope-chart-room": `${round(room)}cqi`,
-          } as CSSProperties
-        }
-      >
-        {name}
-      </span>
-    );
+    return [{ slope, s, y, aside: before > y ? -ASIDE : ASIDE }];
   });
+  const measured = useHeights(ref, own.map(({ slope }) => slope.name).join("\n"));
+  const height = measured?.height || nominal[frame.size];
+  const heights = own.map((_, i) => measured?.heights[i] || LINE);
+  const kept = keptLabels(
+    heights,
+    own.map(({ slope, s }) => weightOf(slope, mark?.series === s)),
+    height,
+  );
+  const beside = own.map(({ y }) => (y / 100) * height);
+  const wide = spreadKept(beside, heights, kept, height);
+  const narrow = spreadKept(
+    beside.map((wish, i) => wish + (own[i]?.aside ?? 0)),
+    heights,
+    kept,
+    height,
+  );
+  const x = frame.x(column);
+  return (
+    <div
+      ref={ref}
+      data-slot={`${slot}-stopped-names`}
+      aria-hidden="true"
+      className="absolute inset-0"
+    >
+      {own.map(({ slope }, i) => (
+        <span
+          key={slope.id}
+          data-slot={`${slot}-stopped`}
+          data-series={slope.id}
+          dir="auto"
+          className={cn(
+            "absolute top-(--glowyx-slope-chart-under) max-w-full -translate-y-1/2 truncate text-foreground leading-4 @3xs:top-(--glowyx-slope-chart-beside) @3xs:max-w-(--glowyx-slope-chart-room) @3xs:translate-x-0 @3xs:pl-2",
+            "translate-x-[min(0px,var(--glowyx-slope-chart-room)-100%)]",
+            "[text-shadow:0_0_2px_var(--card),0_0_2px_var(--card)]",
+            !kept.has(i) && "invisible",
+            // A wide chart has the name at the other side of the dot already.
+            column === 0 && both && "opacity-[calc(1-var(--chart-both))]",
+          )}
+          style={
+            {
+              left: `${round(x)}%`,
+              "--glowyx-slope-chart-under": `${round(((narrow[i] as number) / height) * 100)}%`,
+              "--glowyx-slope-chart-beside": `${round(((wide[i] as number) / height) * 100)}%`,
+              "--glowyx-slope-chart-room": `${round(100 - x)}cqi`,
+            } as CSSProperties
+          }
+        >
+          {slope.name}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
@@ -668,7 +709,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
   };
 
   // A name that isn't there, or no longer, must not leave all lines grey.
-  const chosen = picked ?? highlight;
+  const chosen = picked !== null && ids.includes(picked) ? picked : highlight;
   const front = (typeof chosen === "string" ? [chosen] : chosen).filter((id) => ids.includes(id));
   const good = rank || goodWhen === "up";
   const tones = { up: good ? "up" : "down", down: good ? "down" : "up" } as const;
@@ -687,7 +728,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
       name: names[s] ?? "",
       color: sunk ? grey : colorAt(s),
       texts: (places[s] ?? []).map((at) => (at === null ? null : write(at))),
-      first: own.findIndex((at) => at !== null),
       last: own.reduce<number>((last, at, i) => (at === null ? last : i), -1),
       change: changes[s] ?? null,
       front: front.includes(id),
@@ -707,7 +747,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
     const note = noteAt(s, column);
     return `${own ?? noValueLabel}${note ? ` (${note})` : ""}`;
   };
-  const moveOf = (s: number) => changes[s] ?? null;
   const marksOf = ({ visible, x, y }: ChartFrameView) => {
     const xs = visible.map(x);
     return walk.flatMap((s): ChartFrameMark[] => {
@@ -715,7 +754,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
         xs,
         (lines[s] ?? []).map((at) => (at === null ? null : y(at))),
       );
-      const { id, name, last } = slopes[s] as Slope;
+      const { id, name, last, change } = slopes[s] as Slope;
       if (!middle) return [];
       return [
         {
@@ -732,14 +771,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
               text: slopes[s]?.texts[column] ?? noValueLabel,
               note: noteAt(s, column),
             })),
-            ...(moveOf(s) === null
+            ...(change === null
               ? []
               : [
                   {
                     key: "change of the line",
                     label: text.moved,
-                    value: moveOf(s),
-                    text: changeText(moveOf(s)),
+                    value: change,
+                    text: changeText(change),
                   },
                 ]),
           ],
@@ -758,7 +797,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
   const xsOf = columns.map((_, i) => (columns.length > 1 ? (i / (columns.length - 1)) * 100 : 50));
 
   const moves = walk.flatMap((s) => {
-    const change = moveOf(s);
+    const change = changes[s] ?? null;
     return change === null ? [] : [{ s, change }];
   });
   const most = moves.reduce<(typeof moves)[number] | undefined>(
@@ -834,7 +873,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
         textAt: (i) => {
           const s = walk[i] ?? 0;
           const parts = columns.map(({ label }, column) => `${label} ${cellAt(s, column)}`);
-          if (moveOf(s) !== null) parts.push(changeText(moveOf(s)));
+          const change = changes[s] ?? null;
+          if (change !== null) parts.push(changeText(change));
           if (picked !== null && ids[s] === picked) parts.push(text.selected);
           return `${names[s]}: ${parts.join(", ")}`;
         },
@@ -844,7 +884,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
         head: [indexLabel ?? index, ...columns.map(({ label }) => label), text.moved],
         rows: names.map((header, s) => ({
           header,
-          cells: [...columns.map((_, column) => cellAt(s, column)), changeText(moveOf(s))],
+          cells: [...columns.map((_, column) => cellAt(s, column)), changeText(changes[s] ?? null)],
         })),
       }}
       format={format}
@@ -872,7 +912,13 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
     >
       <ChartPlot>
         <Lines slopes={slopes} screenRef={screenRef} />
-        {labels === "values" ? null : <Stopped slopes={slopes} both={labels === "both"} />}
+        {labels === "values"
+          ? null
+          : columns
+              .slice(0, -1)
+              .map(({ key }, column) => (
+                <Stopped key={key} column={column} slopes={slopes} both={labels === "both"} />
+              ))}
       </ChartPlot>
       <Heads />
       {columns.length > 1 ? (
