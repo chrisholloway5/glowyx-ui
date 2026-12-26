@@ -676,6 +676,12 @@ export {
 } from "./components/effects/magnetic.js";
 export { Marquee, type MarqueeOwnProps, type MarqueeProps } from "./components/effects/marquee.js";
 export {
+  MediaBackdrop,
+  type MediaBackdropOwnProps,
+  type MediaBackdropProps,
+  type MediaBackdropSource,
+} from "./components/effects/media-backdrop.js";
+export {
   MediaText,
   type MediaTextOwnProps,
   type MediaTextProps,
@@ -767,6 +773,13 @@ export {
   type SpotlightCardOwnProps,
   type SpotlightCardProps,
 } from "./components/effects/spotlight-card.js";
+export {
+  StickyCard,
+  type StickyCardProps,
+  StickyCards,
+  type StickyCardsOwnProps,
+  type StickyCardsProps,
+} from "./components/effects/sticky-cards.js";
 export {
   TextHighlight,
   type TextHighlightOwnProps,

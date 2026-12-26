@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->560 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->562 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -20,8 +20,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Feedback](#feedback) (42) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (12) ·
-[Background effects](#background-effects) (7) ·
-[Interactive effects](#interactive-effects) (26) ·
+[Background effects](#background-effects) (8) ·
+[Interactive effects](#interactive-effects) (27) ·
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (37) ·
 [Commerce](#commerce) (45) ·
@@ -489,6 +489,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Aurora](https://glowyx-ui.com/docs/components/aurora/) | Soft, drifting light behind your content. |
 | [Beams](https://glowyx-ui.com/docs/components/beams/) | Three beams of light that hang above a section and swing slowly across it. |
 | [Grid Pattern](https://glowyx-ui.com/docs/components/grid-pattern/) | A sheet of dots or lines, lit from behind by a passing light. |
+| [Media Backdrop](https://glowyx-ui.com/docs/components/media-backdrop/) | A picture or a silent film that fills a section, with words readable on top. |
 | [Particles](https://glowyx-ui.com/docs/components/particles/) | Dust in a beam of light: specks glow as the light passes over them, then cool. |
 | [Pause Motion](https://glowyx-ui.com/docs/components/pause-motion/) | One button that stops everything moving on the page, and remembers it. |
 | [Seeded Art](https://glowyx-ui.com/docs/components/seeded-art/) | A small picture made from a name, for covers and avatars that have none. |
@@ -523,6 +524,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Scroll Scene](https://glowyx-ui.com/docs/components/scroll-scene/) | Holds a stage on the screen while scrolling moves what is on it. |
 | [Scroll Stage](https://glowyx-ui.com/docs/components/scroll-stage/) | A screen or video that rises, straightens or grows to full width on scroll. |
 | [Spotlight Card](https://glowyx-ui.com/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
+| [Sticky Cards](https://glowyx-ui.com/docs/components/sticky-cards/) | Cards that are held at the top and pile up while people scroll. |
 | [Tilt Card](https://glowyx-ui.com/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
 
 ## Animated icons

@@ -659,6 +659,7 @@ import matchScoreItem from "../content/items/match-score.ts";
 import matrixCellsItem from "../content/items/matrix-cells.ts";
 import matrixPlotItem from "../content/items/matrix-plot.ts";
 import measureScaleItem from "../content/items/measure-scale.ts";
+import mediaBackdropItem from "../content/items/media-backdrop.ts";
 import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
 import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
@@ -981,6 +982,8 @@ import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
 import stickyBuyBarItem from "../content/items/sticky-buy-bar.ts";
+import stickyCardsItem from "../content/items/sticky-cards.ts";
+import stickyCardsLayoutItem from "../content/items/sticky-cards-layout.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
 import storeCreditItem from "../content/items/store-credit.ts";
 import streamingTextItem from "../content/items/streaming-text.ts";
@@ -1670,6 +1673,7 @@ export const items = listOf(
   auroraItem,
   beamsItem,
   gridPatternItem,
+  mediaBackdropItem,
   particlesItem,
   pauseMotionItem,
   seededArtItem,
@@ -1699,6 +1703,7 @@ export const items = listOf(
   scrollSceneItem,
   scrollStageItem,
   spotlightCardItem,
+  stickyCardsItem,
   tiltCardItem,
   animatedActionsItem,
   animatedAlertsItem,
@@ -2445,6 +2450,7 @@ export const items = listOf(
   stateIconItem,
   stateMarksItem,
   statusStylesItem,
+  stickyCardsLayoutItem,
   structuredDataItem,
   submitKeyItem,
   systemFontsItem,

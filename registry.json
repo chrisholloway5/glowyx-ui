@@ -4802,6 +4802,18 @@
       ]
     },
     {
+      "name": "media-backdrop",
+      "type": "registry:ui",
+      "title": "Media Backdrop",
+      "description": "A picture or a silent film that fills a section, with words readable on top.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/media-backdrop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "particles",
       "type": "registry:ui",
       "title": "Particles",
@@ -5145,6 +5157,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sticky-cards",
+      "type": "registry:ui",
+      "title": "Sticky Cards",
+      "description": "Cards that are held at the top and pile up while people scroll.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/sticky-cards.tsx",
           "type": "registry:ui"
         }
       ]
@@ -14782,6 +14806,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/status-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sticky-cards-layout",
+      "type": "registry:lib",
+      "title": "Sticky Cards Layout",
+      "description": "Where the cards of a pile are held, what covers them, and what is cut off them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sticky-cards-layout.ts",
           "type": "registry:lib"
         }
       ]

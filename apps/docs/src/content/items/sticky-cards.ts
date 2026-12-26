@@ -122,6 +122,10 @@ export default {
       peek: ["none", "small", "large"],
     },
   },
+  size: {
+    limit: 2600,
+    why: "It measures its cards, because one that is higher than the window has to be read to its end before the next one covers it, and it cuts what would stick out below a lower one.",
+  },
   accessibility:
     "It is a list, read in order. The page scrolls as it always does, by wheel, finger, keys and scroll bar. If somebody comes with the Tab key to something in a card that others cover, the page scrolls to where that card is free. The browser's search finds words in covered cards too, but it doesn't uncover them.",
   motion:
