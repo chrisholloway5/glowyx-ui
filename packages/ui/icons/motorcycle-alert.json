@@ -1,0 +1,18 @@
+{
+  "id": "motorcycle-alert",
+  "title": "Motorcycle with alert",
+  "category": "transport",
+  "tags": [
+    "motorbike warning",
+    "motorbike problem",
+    "motorbike error",
+    "check motorbike",
+    "bike warning",
+    "bike problem"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "motorcycle-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

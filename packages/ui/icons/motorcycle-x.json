@@ -1,0 +1,18 @@
+{
+  "id": "motorcycle-x",
+  "title": "Motorcycle with cross",
+  "category": "transport",
+  "tags": [
+    "delete motorbike",
+    "cancel motorbike",
+    "motorbike failed",
+    "close motorbike",
+    "delete bike",
+    "cancel bike"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "motorcycle-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

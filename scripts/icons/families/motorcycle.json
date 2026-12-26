@@ -1,0 +1,24 @@
+{
+  "id": "motorcycle",
+  "title": "Motorcycle",
+  "category": "transport",
+  "names": ["motorbike", "bike"],
+  "mirror": true,
+  "shapes": [{ "part": "motorcycle-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "clock",
+    "user",
+    "search",
+    "zap",
+    "star",
+    "heart",
+    "dollar",
+    "lock"
+  ],
+  "corner": "top"
+}

@@ -5,22 +5,10 @@
   "tags": ["motorbike", "bike", "rider", "two wheels"],
   "mirror": true,
   "shapes": [
-    {
-      "role": "line",
-      "circle": [5.25, 16.5, 3]
-    },
-    {
-      "role": "line",
-      "circle": [18.75, 16.5, 3]
-    },
-    {
-      "role": "line",
-      "line": [3.75, 9.75, 8, 9.75]
-    },
-    {
-      "role": "line",
-      "line": [8.25, 16.25, 11, 15]
-    },
+    { "role": "line", "circle": [5.25, 16.5, 3] },
+    { "role": "line", "circle": [18.75, 16.5, 3] },
+    { "role": "line", "line": [3.75, 9.75, 8, 9.75] },
+    { "role": "line", "line": [8.25, 16.25, 11, 15] },
     {
       "role": "body",
       "points": [
@@ -33,10 +21,6 @@
       ],
       "close": true
     },
-    {
-      "role": "line",
-      "points": [[12.75, 3.75], [14.5, 3.75], [17.75, 13.5]],
-      "r": 1
-    }
+    { "role": "line", "points": [[12.75, 3.75], [14.5, 3.75], [17.75, 13.5]], "r": 1 }
   ]
 }
