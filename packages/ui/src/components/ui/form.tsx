@@ -37,20 +37,21 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
   const submittedFrom = useRef<Element | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const speakIfFocusStayed = useCallback(() => {
+  const lookAfterFocus = useCallback(() => {
     clearTimeout(timer.current);
     // Late enough for the errors to be on the page and the focus to have moved.
     timer.current = setTimeout(() => {
       const spoken = spokenRef.current;
       const control = submittedFrom.current;
-      if (
-        !spoken ||
-        !control ||
-        control !== focusedBeside(spoken) ||
-        control.getAttribute("aria-invalid") !== "true"
-      ) {
-        return;
+      if (!spoken) return;
+      const focused = focusedBeside(spoken);
+      if (focused?.getAttribute("aria-invalid") !== "true") return;
+      // Safari's engine leaves the window where it is when the focus moves while a form is being sent.
+      if (spoken.parentElement?.contains(focused)) {
+        const field = focused.closest("[data-slot=field]") ?? focused;
+        field.scrollIntoView?.({ block: "nearest" });
       }
+      if (!control || control !== focused) return;
       submittedFrom.current = null;
       const messages = control
         .closest("[data-slot=field]")
@@ -65,8 +66,8 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: new errors are a server's reply
   useEffect(() => {
-    if (submittedFrom.current) speakIfFocusStayed();
-  }, [errors, speakIfFocusStayed]);
+    if (submittedFrom.current) lookAfterFocus();
+  }, [errors, lookAfterFocus]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   // React 19 resets a form after its action, also when the reply holds errors. A Radio Group or
@@ -111,7 +112,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
         }
         submittedFrom.current = focusedBeside(event.currentTarget);
         if (spokenRef.current) spokenRef.current.textContent = "";
-        speakIfFocusStayed();
+        lookAfterFocus();
       }}
       {...props}
     >
