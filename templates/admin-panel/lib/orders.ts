@@ -125,7 +125,7 @@ const byDay = [{ column: "due", direction: "ascending" }] as const;
 
 /** The views that everybody begins with. What people save themselves stands beside them. */
 export const orderViews: readonly TableView[] = [
-  { id: "all", name: "All", locked: true, state: { filters: [], sort: orderDefaults.sort } },
+  { id: "all", name: "All", state: { filters: [], sort: orderDefaults.sort } },
   { id: "late", name: "Late", state: { filters: [is("due", "late")], sort: byDay } },
   { id: "pack", name: "To pack", state: { filters: [is("state", "new")], sort: byDay } },
   { id: "send", name: "To send", state: { filters: [is("state", "packed")], sort: byDay } },

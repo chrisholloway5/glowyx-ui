@@ -1,5 +1,5 @@
 import { ThemeProvider, ThemeScript, type ThemeScriptOptions, themeClasses } from "glowyx-ui";
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { RouterLinks } from "@/components/router-links";
 import { Shell } from "@/components/shell";
@@ -14,8 +14,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: site.colour };
-
 const theme = { defaultSettings: look } satisfies ThemeScriptOptions;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -26,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeScript {...theme} />
       </head>
       <body className="bg-background text-foreground antialiased">
-        <ThemeProvider {...theme}>
+        <ThemeProvider {...theme} themeColor>
           <Shell>
             <noscript>
               <p className="border-border border-b px-4 py-3 text-sm lg:px-6">

@@ -315,13 +315,14 @@ function averageOf(all: readonly Figures[]): Figures {
   };
 }
 
+/** The last `days` whole days: today isn't over, and would make every figure fall. */
 export const getOverview = (
   days: number,
   compared: Compared,
   signal?: AbortSignal,
 ): Promise<Overview> =>
   ask("report", signal, ({ orders }) => {
-    const end = today();
+    const end = addDays(today(), -1);
     const start = addDays(end, 1 - days);
     const oldest = orders.at(-1)?.placed;
     const whole = oldest === undefined ? 0 : daysFrom(dayOf(oldest), end).length;
@@ -497,14 +498,14 @@ export interface Report {
   total: Figures;
 }
 
-/** `days` back from today, or everything there is. */
+/** The last `days` whole days, as on the first page, or everything until now. */
 export const getReport = (
   grouping: Grouping,
   days: number | null,
   signal?: AbortSignal,
 ): Promise<Report> =>
   ask("report", signal, ({ orders, customers, products }) => {
-    const end = today();
+    const end = days ? addDays(today(), -1) : today();
     const oldest = orders.at(-1)?.placed;
     const start = days ? addDays(end, 1 - days) : oldest === undefined ? null : dayOf(oldest);
     const list = (start ? placedIn(orders, start, end) : []).filter(counts);

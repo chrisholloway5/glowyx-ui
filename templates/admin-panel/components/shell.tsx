@@ -96,6 +96,22 @@ export function Shell({ children }: { children: ReactNode }) {
           />
         ))}
       <AppShell headerHeight={12} regionKey="f6">
+        <AppShellHeader className="gap-2 border-border border-b px-2 sm:px-3">
+          <SidebarTrigger size="sm" />
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setFinding(true)}
+            className="min-w-0 flex-1 justify-start gap-2 font-normal text-muted-foreground"
+          >
+            <Search aria-hidden="true" className="size-4 shrink-0" />
+            <span className="truncate">
+              Find anything<span className="max-sm:hidden">: a number, a name, a page</span>
+            </span>
+            <ShortcutKeys keys="mod+k" className="ms-auto max-sm:hidden" />
+          </Button>
+          <AccountMenu onKeys={() => setHelping(true)} />
+        </AppShellHeader>
         <AppShellBody>
           <Sidebar label="Panel" width="13.5rem" folds="icons" drawerBelow="lg">
             <SidebarHeader>
@@ -151,27 +167,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <SampleMenu />
             </SidebarFooter>
           </Sidebar>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <AppShellHeader className="gap-2 border-border border-b px-2 sm:px-3">
-              <SidebarTrigger size="sm" />
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setFinding(true)}
-                className="min-w-0 flex-1 justify-start gap-2 font-normal text-muted-foreground"
-              >
-                <Search aria-hidden="true" className="size-4 shrink-0" />
-                <span className="truncate">
-                  Find anything<span className="max-sm:hidden">: a number, a name, a page</span>
-                </span>
-                <ShortcutKeys keys="mod+k" className="ms-auto max-sm:hidden" />
-              </Button>
-              <AccountMenu onKeys={() => setHelping(true)} />
-            </AppShellHeader>
-            <AppShellMain padding={0} className="flex flex-col">
-              {children}
-            </AppShellMain>
-          </div>
+          <AppShellMain padding={0} className="flex flex-col">
+            {children}
+          </AppShellMain>
         </AppShellBody>
       </AppShell>
       {finding !== undefined && (

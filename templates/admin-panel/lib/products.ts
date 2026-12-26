@@ -1,4 +1,10 @@
-import type { DataColumn, DataTableState, TableView } from "glowyx-ui";
+import {
+  type DataColumn,
+  type DataTableState,
+  type TableView,
+  tableFromSearch,
+  tableToSearch,
+} from "glowyx-ui";
 import type { ProductGroup, ProductRow } from "./types";
 
 export type Stock = "out" | "low" | "enough";
@@ -59,6 +65,13 @@ export const productColumns: readonly DataColumn<ProductRow>[] = [
     searchable: false,
     value: ({ price }) => price / 100,
   },
+  {
+    id: "quantity",
+    header: "In quantities",
+    align: "end",
+    searchable: false,
+    value: ({ quantityPrices }) => quantityPrices.length,
+  },
 ];
 
 export const productDefaults = {
@@ -69,11 +82,21 @@ export const productDefaults = {
 const is = (field: string, ...value: string[]) => ({ id: field, field, operator: "is", value });
 
 export const productViews: readonly TableView[] = [
-  { id: "all", name: "All", locked: true, state: { filters: [] } },
+  { id: "all", name: "All", state: { filters: [] } },
   {
     id: "low",
     name: "To order again",
-    locked: true,
     state: { filters: [is("stock", "out", "low")] },
   },
 ];
+
+const options = { columns: productColumns, defaults: productDefaults };
+
+/** What a query of the products page asks for, and the query for a state of its table. */
+export const readProducts = (search: string) => tableFromSearch(search, options);
+export const writeProducts = (state: Parameters<typeof tableToSearch>[0], search = "") =>
+  tableToSearch(state, { ...options, search });
+
+/** For how many days the stock lasts, as they sell now. `null` for one that doesn't sell. */
+export const lastsFor = ({ stock, sold }: Pick<ProductRow, "stock" | "sold">) =>
+  sold === 0 ? null : Math.floor((stock * 30) / sold);

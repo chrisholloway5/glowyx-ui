@@ -79,7 +79,7 @@ export default {
       brand: "blue",
       gray: "slate",
       corners: "small",
-      depth: "line",
+      depth: "flat",
       density: "compact",
       motion: "quick",
     },

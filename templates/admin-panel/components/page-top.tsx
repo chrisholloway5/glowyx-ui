@@ -9,18 +9,26 @@ export function PageTop({
   title,
   about,
   children,
+  line = true,
 }: {
   title: ReactNode;
   about?: ReactNode;
   /** `PageHeaderAction`s. */
   children?: ReactNode;
+  /** Whether a line parts it from what follows. Default true. */
+  line?: boolean;
 }) {
   return (
-    <PageHeader size="sm" className={`${gutter} min-h-15 content-center py-3`}>
+    <PageHeader
+      size="sm"
+      className={`${gutter} ${line ? "border-border border-b" : ""} content-center py-3`}
+    >
       <PageHeaderTitle headingLevel={1} className="text-xl">
         {title}
       </PageHeaderTitle>
-      {about !== undefined && <PageHeaderDescription>{about}</PageHeaderDescription>}
+      {about !== undefined && (
+        <PageHeaderDescription className="mt-0">{about}</PageHeaderDescription>
+      )}
       {children && <PageHeaderActions>{children}</PageHeaderActions>}
     </PageHeader>
   );

@@ -35,11 +35,14 @@ export interface RecordsTableProps<Row> {
   empty: ReactNode;
   /** Whether single letters move through the rows. */
   letters: boolean;
+  /** What J and K go to in each row. By default the link that opens it. */
+  start?: string;
 }
 
 const edges = "first:ps-4 last:pe-4 lg:first:ps-6 lg:last:pe-6";
 /** The link that opens a row, wherever its cell puts it. */
 export const OPENS = "data-opens-row";
+const OPENING = `a[${OPENS}]`;
 
 /**
  * A table from edge to edge, whose head stays. J and K go through its rows, X ticks one, and a press
@@ -55,6 +58,7 @@ export function RecordsTable<Row>({
   answer,
   empty,
   letters,
+  start = OPENING,
 }: RecordsTableProps<Row>) {
   const body = useRef<HTMLTableSectionElement>(null);
   const { announce, region } = useAnnounce();
@@ -63,7 +67,8 @@ export function RecordsTable<Row>({
   const selects = selectionMode === "multiple";
   const width = visibleColumns.length + (selects ? 1 : 0);
 
-  const links = () => [...(body.current?.querySelectorAll<HTMLElement>(`a[${OPENS}]`) ?? [])];
+  const opens = start === OPENING;
+  const links = () => [...(body.current?.querySelectorAll<HTMLElement>(start) ?? [])];
   const here = () =>
     links().findIndex((link) => link.closest("tr")?.contains(document.activeElement));
   const step = (by: number) => {
@@ -87,7 +92,7 @@ export function RecordsTable<Row>({
     if (target.closest("a, button, input, label, [role=checkbox], [role=button]")) return;
     // Somebody marks a text to copy it.
     if (window.getSelection()?.toString()) return;
-    event.currentTarget.querySelector<HTMLElement>(`a[${OPENS}]`)?.click();
+    event.currentTarget.querySelector<HTMLElement>(OPENING)?.click();
   }
 
   if (answer.status === "error") return <Failure of={answer} />;
@@ -147,8 +152,8 @@ export function RecordsTable<Row>({
                     key={id}
                     tone={toneOf?.(row) ?? "default"}
                     data-selected={selects && table.isSelected(row)}
-                    onClick={open}
-                    className="cursor-pointer hover:bg-muted/60 has-[a[data-opens-row]:focus-visible]:bg-muted"
+                    onClick={opens ? open : undefined}
+                    className={`hover:bg-muted/60 has-[:focus-visible]:bg-muted ${opens ? "cursor-pointer" : ""}`}
                   >
                     {selects && (
                       <TableCell className={edges}>

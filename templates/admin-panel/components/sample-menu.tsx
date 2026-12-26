@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Button,
   confirm,
   Menu,
   MenuCheckboxItem,
@@ -14,7 +15,7 @@ import {
   MenuTrigger,
   toast,
 } from "glowyx-ui";
-import { FlaskConical } from "lucide-react";
+import { ChevronDown, FlaskConical } from "lucide-react";
 import { type Pretending, people, pretend } from "@/lib/pretend";
 import { resetSample } from "@/lib/server";
 import { forget } from "@/lib/use-answer";
@@ -36,7 +37,7 @@ const roles: Record<Pretending["role"], string> = {
  * Says on every page that nothing here is real, and shows the panel in each of its states: slow, failing,
  * empty, and as somebody who may do less. Take it out of the sidebar once lib/server.ts asks your server.
  */
-export function SampleMenu() {
+export function SampleMenu({ plain = false }: { plain?: boolean }) {
   const now = usePretending();
   const change = (next: Partial<Pretending>) => {
     pretend(next);
@@ -66,18 +67,25 @@ export function SampleMenu() {
 
   return (
     <Menu>
-      <MenuTrigger
-        aria-label="Sample: what the pretend server does"
-        className="flex w-full items-start gap-2 rounded-sm px-2 py-1.5 text-start text-muted-foreground text-xs hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-folded/sidebar:justify-center group-data-folded/sidebar:px-0"
-      >
-        <FlaskConical aria-hidden="true" className="mt-px size-4 shrink-0" />
-        <span className="group-data-folded/sidebar:hidden">
-          <b className="block font-medium text-foreground">
-            {isUsual ? "Sample data" : `Sample: ${said.join(", ")}`}
-          </b>
-          Changes stay in this tab
-        </span>
-      </MenuTrigger>
+      {plain ? (
+        <MenuTrigger render={<Button variant="outline" size="sm" />}>
+          {isUsual ? "As usual" : said.join(", ")}
+          <ChevronDown />
+        </MenuTrigger>
+      ) : (
+        <MenuTrigger
+          aria-label="Sample: what the pretend server does"
+          className="flex w-full items-start gap-2 rounded-sm px-2 py-1.5 text-start text-muted-foreground text-xs hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-folded/sidebar:justify-center group-data-folded/sidebar:px-0"
+        >
+          <FlaskConical aria-hidden="true" className="mt-px size-4 shrink-0" />
+          <span className="group-data-folded/sidebar:hidden">
+            <b className="block font-medium text-foreground">
+              {isUsual ? "Sample data" : `Sample: ${said.join(", ")}`}
+            </b>
+            Changes stay in this tab
+          </span>
+        </MenuTrigger>
+      )}
       <MenuContent side="top" align="start">
         <MenuGroup>
           <MenuGroupLabel>The pretend server</MenuGroupLabel>

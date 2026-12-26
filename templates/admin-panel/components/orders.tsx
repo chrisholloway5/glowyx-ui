@@ -200,6 +200,7 @@ function OrdersAt({
   return (
     <>
       <PageTop
+        line={false}
         title={pages.orders.title}
         about={
           <span className="tabular-nums" aria-live="polite">
@@ -234,11 +235,12 @@ function OrdersAt({
           table={table}
           label="Search orders"
           placeholder="Number, customer"
-          className="sm:max-w-56"
+          className="@xl/data-table-toolbar:max-w-52 @xl/data-table-toolbar:basis-40"
         />
         <DataTableFilters
           table={table}
           counts={data?.counts ?? "none"}
+          className="@xl/data-table-toolbar:w-auto @xl/data-table-toolbar:flex-1"
           loadOptions={{
             customer: async () =>
               (await findCustomers()).map(({ name }) => ({ value: name, label: name })),

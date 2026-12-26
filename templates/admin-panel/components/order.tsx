@@ -35,18 +35,19 @@ import { CirclePause, Ellipsis, PackageX } from "lucide-react";
 import dynamic from "next/dynamic";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { customerHref, orderHref, pages } from "@/content/site";
-import { act, undoOne } from "@/lib/act";
+import { act } from "@/lib/act";
 import { holdReasons, isHere, states } from "@/lib/orders";
 import { cancelOrders, getOrder, holdOrders, type OrderDetail, stepOrders } from "@/lib/server";
-import type { Change, HoldReason, Order } from "@/lib/types";
+import type { HoldReason, Order } from "@/lib/types";
 import { prepare, useAnswer } from "@/lib/use-answer";
 import { useGo } from "@/lib/use-go";
 import { useMe } from "@/lib/use-me";
 import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { END, FIRST, listOf, markDone, readOrders, useWalk } from "@/lib/walk";
+import { entryOf } from "./change-entry";
 import { Failure } from "./failure";
-import { Money, numberText } from "./money";
+import { Money } from "./money";
 import { DueText, OrderStatus } from "./order-parts";
 import { gutter } from "./page-top";
 import { nextOf, WalkBar, WalkEnd } from "./walk-bar";
@@ -381,7 +382,9 @@ function Sheet({
             aria-labelledby="history"
             size="sm"
             sticky={false}
-            items={history.map((change) => entryOf(change, me.may("orders:change")))}
+            items={history.map((change) =>
+              entryOf(change, { mayUndo: me.may("orders:change"), ofOne: true }),
+            )}
             labels={{ system: "The order" }}
           />
         </section>
@@ -443,27 +446,6 @@ function Sheet({
       </div>
     </div>
   );
-}
-
-function entryOf(change: Change, mayUndo: boolean) {
-  const { id, at, by, did, count, fields, undone, canUndo } = change;
-  return {
-    id,
-    actor: by ? { name: by } : null,
-    action: count > 1 ? `${did}, with ${numberText(count - 1)} more` : did,
-    time: at,
-    changes: fields.map(({ field, from, to }) => ({ field, from, to })),
-    ...(undone
-      ? { detail: <span className="text-muted-foreground">Taken back</span> }
-      : canUndo &&
-        mayUndo && {
-          detail: (
-            <Button variant="outline" size="sm" onClick={() => void undoOne(change)}>
-              Take back
-            </Button>
-          ),
-        }),
-  };
 }
 
 function Lines({ order }: { order: Order }) {
