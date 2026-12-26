@@ -160,11 +160,9 @@ export function SettingsProfile({
       }}
       action={async (_, options) => {
         sent.current = { draft, picture };
-        const { picture: _old, ...values } = draft;
-        const answer = await (onSave ?? pretendToSave)(
-          { ...values, ...(picture !== undefined && { picture }) },
-          options,
-        );
+        const values: ProfileValues = { ...draft, picture };
+        if (picture === undefined) delete values.picture;
+        const answer = await (onSave ?? pretendToSave)(values, options);
         if (!answer || answer.ok) {
           const is = { ...sent.current.draft, ...answer?.data };
           setLast({ of: profile, is, picture: sent.current.picture });
