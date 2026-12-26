@@ -35,6 +35,7 @@ Both work as they stand, send nothing, and say so to whoever tries them. No addr
 
 - [ ] `url` in `content/site.ts` is your address. Until then every page tells search engines that it belongs to `loomferry.example`, and a shared link has no picture.
 - [ ] `email` there, and the phone number, the street and the hours of the contact page, are yours.
+- [ ] What the site promises is true: `reply` in `content/site.ts` says how soon you answer, `content/prices.ts` what is in each plan, and `components/questions-accordion/questions-accordion-data.tsx` how people leave and when you delete what they had.
 - [ ] Both forms reach your server.
 - [ ] The logo and `app/icon.svg` are yours.
 - [ ] Nobody invented is left among the customers. Search for `sample` in the project, in small and large letters: it finds the quotes, the forms, the logos and the drawn portraits.
