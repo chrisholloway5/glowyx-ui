@@ -63,6 +63,22 @@ export function withAnswer(chat: Chat, id: string, change: (answer: Answer) => A
   return { ...chat, entries };
 }
 
+/** What another tab has stored, with what was asked in this one meanwhile. The answer with this id is written here. */
+export function joined(theirs: Chat, mine: Chat, answerId: string): Chat {
+  const known = new Set(theirs.entries.map(({ id }) => id));
+  const answer = mine.entries.find(({ id }) => id === answerId);
+  const next = {
+    ...theirs,
+    changed: Math.max(theirs.changed, mine.changed),
+    entries: [
+      ...theirs.entries.map((entry) => (answer && entry.id === answerId ? answer : entry)),
+      ...mine.entries.filter(({ id }) => !known.has(id)),
+    ],
+    shown: { ...theirs.shown, ...mine.shown },
+  };
+  return { ...next, questions: turnsOf(next).length };
+}
+
 export const questionOf = (chat: Chat, answer: Answer): Question | undefined =>
   chat.entries.find(
     (entry): entry is Question => entry.id === answer.after && entry.from === "you",

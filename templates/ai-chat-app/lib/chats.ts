@@ -6,8 +6,8 @@ import { filesReady, forgetFiles, ownFile } from "./files";
 import { fit } from "./fit";
 import { newId } from "./id";
 import { settings } from "./settings";
-import { alone, hear, isAnswering, tell } from "./tabs";
-import { questionOf, titleOf, turnsOf, withAnswer, withEntry } from "./tree";
+import { alone, aloneAfter, hear, isAnswering, tell } from "./tabs";
+import { joined, questionOf, titleOf, turnsOf, withAnswer, withEntry } from "./tree";
 import type { Answer, Asked, Chat, Head, Piece, Question } from "./types";
 
 /*
@@ -113,8 +113,14 @@ export function chatsReady(): Promise<void> {
     hear((news) => {
       if (news.kind === "stop") running.get(news.id)?.stopper.abort();
       if (news.kind === "changed") void takeOver(news.id);
-      if (news.kind === "gone") forget(news.id);
-      if (news.kind === "cleared") become({ heads: [], chats: new Map() });
+      if (news.kind === "gone" || news.kind === "cleared") {
+        const ids = news.kind === "gone" ? [news.id] : allIds();
+        const written = ids.filter((id) => running.has(id));
+        // One that was written here may have been stored once more before the news came.
+        void forget(ids)
+          .then(() => remove(["heads", "chats"], written))
+          .catch(() => {});
+      }
     });
     window.addEventListener("online", () => void sendWaiting());
   }
@@ -123,20 +129,34 @@ export function chatsReady(): Promise<void> {
 
 /** Another tab has changed one. */
 async function takeOver(id: string) {
-  if (running.has(id)) return;
   const [head, chat] = await Promise.all([
     readOne<Head>("heads", id),
-    state.chats.get(id) ? readOne<Chat>("chats", id) : undefined,
+    state.chats.has(id) ? readOne<Chat>("chats", id) : undefined,
   ]).catch(() => []);
-  if (chat) hold(chat);
+  if (running.has(id)) {
+    // What is said in it is written here. Its name and its place may come from there.
+    if (head)
+      change(id, (last) => ({
+        ...last,
+        pinned: head.pinned,
+        ...(head.named && { title: head.title, named: true }),
+      }));
+  } else if (chat) hold(chat);
   else if (head) {
     become({ heads: newestFirst([...state.heads.filter((each) => each.id !== id), head]) });
   }
 }
 
-function forget(id: string) {
-  const chats = new Map(state.chats).set(id, null);
-  become({ chats, heads: state.heads.filter((head) => head.id !== id) });
+const allIds = () => [...new Set([...state.heads.map(({ id }) => id), ...state.chats.keys()])];
+
+/** Takes some out of the state, and stops what is written in them. Resolves once nothing is any more. */
+async function forget(ids: readonly string[]) {
+  const runs = ids.flatMap((id) => running.get(id) ?? []);
+  for (const { stopper } of runs) stopper.abort();
+  const chats = new Map(state.chats);
+  for (const id of ids) chats.set(id, null);
+  become({ chats, heads: state.heads.filter(({ id }) => !ids.includes(id)) });
+  await Promise.all(runs.map(({ over }) => over));
 }
 
 /** Opens one. Gives `null` for one that isn't in this browser. */
@@ -173,6 +193,8 @@ const quiet = (answer: Answer): Answer => ({
     ),
   }),
 });
+
+const stopped = (answer: Answer): Answer => ({ ...quiet(answer), state: "stopped" });
 
 function change(id: string, work: (chat: Chat) => Chat): Chat | undefined {
   const chat = state.chats.get(id);
@@ -311,11 +333,13 @@ async function sendWaiting() {
       withAnswer(last, waiting.id, (answer) => ({ ...answer, state: "running" })),
     );
     // There may be another one after it.
-    void run(id, waiting.id).then(sendWaiting);
+    void run(id, waiting.id, { yields: true }).then(sendWaiting);
   }
 }
 
 interface RunOptions {
+  /** Whether it is left to another tab that is writing in the same conversation. If not, that one stops. */
+  yields?: boolean;
   goesOn?: boolean;
   leave?: Asked["leave"];
 }
@@ -354,12 +378,23 @@ function run(id: string, answerId: string, options: RunOptions = {}): Promise<vo
   const before = running.get(id);
   before?.stopper.abort();
   const stopper = new AbortController();
+  const write = () => writeAnswer(id, answerId, options, stopper.signal);
   const work = async () => {
     await before?.over;
-    const isAlone = await alone(id, () => writeAnswer(id, answerId, options, stopper.signal));
+    const isAlone = await alone(id, write);
+    if (!isAlone && !options.yields) {
+      tell({ kind: "stop", id });
+      const writeOn = async () => {
+        const theirs = await readOne<Chat>("chats", id).catch(() => undefined);
+        if (theirs) change(id, (mine) => joined(theirs, mine, answerId));
+        await write();
+      };
+      // It throws when this one is stopped before the other has ended.
+      await aloneAfter(id, stopper.signal, writeOn).catch(writeOn);
+    }
     if (running.get(id)?.stopper === stopper) running.delete(id);
     become({ answering: new Set(running.keys()) });
-    if (!isAlone) void takeOver(id);
+    if (!isAlone && options.yields) void takeOver(id);
   };
   const over = work();
   running.set(id, { stopper, over });
@@ -372,9 +407,9 @@ async function writeAnswer(id: string, answerId: string, options: RunOptions, si
   let drawing: ReturnType<typeof setTimeout> | undefined;
   let storing = Date.now();
   let isOver = false;
+  /** What becomes of it when it doesn't come to its end. */
+  let broken = ended("lost");
 
-  const changeIt = (work: (answer: Answer) => Answer) =>
-    change(id, (chat) => withAnswer(chat, answerId, work));
   const draw = () => {
     clearTimeout(drawing);
     drawing = undefined;
@@ -399,24 +434,21 @@ async function writeAnswer(id: string, answerId: string, options: RunOptions, si
       isOver ||= piece.kind === "end" || piece.kind === "error";
       drawing ??= setTimeout(draw, DRAWN);
     }
-    draw();
-    if (signal.aborted) changeIt((last) => ({ ...quiet(last), state: "stopped" }));
-    else if (!isOver) changeIt(ended("lost"));
   } catch (error) {
-    draw();
-    if (signal.aborted) changeIt((last) => ({ ...quiet(last), state: "stopped" }));
-    else if (error instanceof SyntaxError)
-      changeIt((last) => ({
+    if (error instanceof SyntaxError)
+      broken = (last) => ({
         ...quiet(last),
         state: "failed",
         trouble: "failed",
         says: error.message,
-      }));
-    else {
-      changeIt((last) =>
-        navigator.onLine || last.text ? ended("lost")(last) : { ...quiet(last), state: "waiting" },
-      );
-    }
+      });
+    else if (!navigator.onLine)
+      broken = (last) => (last.text ? ended("lost")(last) : { ...quiet(last), state: "waiting" });
+  }
+  draw();
+  // Behind its last piece nothing can go wrong any more.
+  if (!isOver) {
+    change(id, (last) => withAnswer(last, answerId, signal.aborted ? stopped : broken));
   }
   const chat = state.chats.get(id);
   if (chat) await store(chat);
@@ -510,12 +542,10 @@ export async function drop(id: string): Promise<(() => Promise<void>) | undefine
     ...found,
     // What was on its way has been stopped by this.
     entries: found.entries.map((entry) =>
-      entry.from === "assistant" && entry.state === "running"
-        ? { ...quiet(entry), state: "stopped" as const }
-        : entry,
+      entry.from === "assistant" && entry.state === "running" ? stopped(entry) : entry,
     ),
   };
-  forget(id);
+  void forget([id]);
   await remove(["heads", "chats"], [id]).catch(() => {});
   tell({ kind: "gone", id });
   return async () => {
@@ -536,8 +566,7 @@ export async function allChats(): Promise<Chat[]> {
 
 /** Deletes all conversations and files that this browser keeps. */
 export async function dropAll() {
-  for (const { stopper } of running.values()) stopper.abort();
-  become({ heads: [], chats: new Map() });
+  void forget(allIds());
   forgetFiles();
   await removeAll().catch(() => {});
   tell({ kind: "cleared" });

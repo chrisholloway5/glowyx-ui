@@ -189,6 +189,20 @@ test.describe("on the server", () => {
     expect(written).toBe(before);
   });
 
+  test("comes to an end when it is stopped before its first word", async () => {
+    const stop = new AbortController();
+    async function* silent(): AsyncGenerator<Piece> {
+      await new Promise((_, fail) => {
+        stop.signal.addEventListener("abort", () => fail(stop.signal.reason));
+      });
+      yield { kind: "text", text: "too late" };
+    }
+    const reading = piecesOf(new Response(streamOf(silent(), stop)));
+    setTimeout(() => stop.abort(), 20);
+    const late = new Promise((done) => setTimeout(done, 2_000, "still waiting"));
+    expect(await Promise.race([reading, late])).toEqual([]);
+  });
+
   test("tells nobody outside what went wrong inside", async () => {
     const logged: unknown[] = [];
     const { error } = console;
@@ -461,6 +475,16 @@ test.describe("asking", () => {
     const whole = await words(page).innerText();
     expect(whole.startsWith(kept.slice(0, -12))).toBe(true);
     expect(whole.match(/January/g)?.length).toBe(textOf("year").match(/January/g)?.length);
+  });
+
+  test("can be stopped before its first word", async ({ page }) => {
+    await open(page, "/chat/?c=sample-plums");
+    await settled(page);
+    await ask(page, askOf("year"));
+    await page.getByRole("button", { name: /^Stop/ }).click();
+    await expect(answer(page)).toContainText("You stopped this answer", { timeout: 3_000 });
+    await settled(page);
+    await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
   });
 
   test("another answer stands beside the first, and both can be looked at", async ({ page }) => {
@@ -834,6 +858,70 @@ test.describe("many conversations", () => {
     await ask(other, askOf("windfalls"));
     await expect(page.locator("main")).toContainText("7 conversations");
     await settled(other);
+  });
+
+  test("another tab can ask in other words while an answer comes, and nothing is lost", async ({
+    page,
+    context,
+  }) => {
+    await open(page);
+    await ask(page, askOf("year"));
+    await expect(words(page)).toContainText("January", { timeout: 10_000 });
+    const other = await context.newPage();
+    await open(other, `/chat/${new URL(page.url()).search}`);
+    await other.getByRole("button", { name: "Put it in other words" }).click();
+    await other
+      .getByRole("textbox", { name: "Put the question in other words" })
+      .fill(askOf("windfalls"));
+    await other.getByRole("button", { name: "Ask", exact: true }).first().click();
+    await settled(other);
+    for (const tab of [other, page]) {
+      await expect(words(tab)).toContainText("on the day they fall");
+      await expect(cards(tab)).toContainText("2 / 2");
+      await cards(tab).getByRole("button", { name: "The way it was put before" }).click();
+      // What the first tab had of its answer by then is kept as well.
+      await expect(words(tab)).toContainText("January");
+      await expect(answer(tab)).toContainText("You stopped this answer");
+      await cards(tab).getByRole("button", { name: "The way it was put next" }).click();
+      await expect(words(tab)).toContainText("on the day they fall");
+    }
+  });
+
+  test("a title given in another tab stays, also while an answer comes", async ({
+    page,
+    context,
+  }) => {
+    await open(page);
+    await ask(page, askOf("year"));
+    await expect(words(page)).toContainText("January", { timeout: 10_000 });
+    const other = await context.newPage();
+    await open(other, `/chat/${new URL(page.url()).search}`);
+    await other.getByRole("button", { name: "What to do with this conversation" }).click();
+    await other.getByRole("menuitem", { name: "Rename" }).click();
+    await other.keyboard.type("Our year");
+    await other.keyboard.press("Enter");
+    await expect(page.locator("main")).toContainText("Our year");
+    await settled(page);
+    await page.reload();
+    await expect(page.locator("main")).toContainText("Our year");
+  });
+
+  test("one that is deleted in another tab stops here, and comes back whole", async ({
+    page,
+    context,
+  }) => {
+    await open(page);
+    await ask(page, askOf("year"));
+    await expect(words(page)).toContainText("January", { timeout: 10_000 });
+    const other = await context.newPage();
+    await open(other, `/chat/${new URL(page.url()).search}`);
+    await other.getByRole("button", { name: "What to do with this conversation" }).click();
+    await other.getByRole("menuitem", { name: "Delete" }).click();
+    await expect(page.locator("main")).toContainText("No conversation here");
+    await other.getByRole("button", { name: "Undo" }).click();
+    await expect(answer(page)).toContainText("You stopped this answer");
+    await page.reload();
+    await expect(answer(page)).toContainText("You stopped this answer");
   });
 });
 

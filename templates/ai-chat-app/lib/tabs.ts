@@ -30,6 +30,11 @@ export async function alone(id: string, work: () => Promise<void>): Promise<bool
   });
 }
 
+/** The same once the other tab has ended. It throws when the signal comes first. */
+export async function aloneAfter(id: string, signal: AbortSignal, work: () => Promise<void>) {
+  await navigator.locks.request(nameOf(id), { signal }, work);
+}
+
 /** Whether a tab, this or another one, is writing an answer in it. */
 export async function isAnswering(id: string): Promise<boolean> {
   const { held = [] } = (await navigator.locks?.query()) ?? {};
