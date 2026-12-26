@@ -1,0 +1,21 @@
+{
+  "id": "clock-cuckoo",
+  "title": "Clock cuckoo",
+  "category": "time",
+  "tags": ["bird", "wood", "pendulum", "black forest"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 9], [12, 2.25], [18.75, 9], [18.75, 16.5], [5.25, 16.5]],
+      "close": true,
+      "r": 0.75
+    },
+    { "role": "line", "line": [3.25, 11, 5.25, 9] },
+    { "role": "line", "line": [20.75, 11, 18.75, 9] },
+    { "role": "cut", "circle": [12, 10.5, 2.75] },
+    { "role": "line", "line": [8.25, 16.5, 8.25, 19.5] },
+    { "role": "dot", "circle": [8.25, 21, 1.5] },
+    { "role": "line", "line": [15.75, 16.5, 15.75, 18.5] },
+    { "role": "dot", "circle": [15.75, 20, 1.5] }
+  ]
+}
