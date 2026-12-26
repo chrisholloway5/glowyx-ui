@@ -147,7 +147,7 @@ export default {
     {
       id: "services",
       title: "Your address service",
-      text: "`onLookup` and `onPostalCode` ask your server, which asks the service you use. Both get the country and a signal to hand to `fetch`, an old answer never replaces a newer one, and people can always type the address by hand. If your service gives the parts only for the address that was chosen, `address` is a function.",
+      text: "`onLookup` and `onPostalCode` ask your server, which asks the service you use. Both get the country and a signal to hand to `fetch`, an old answer never replaces a newer one, and people can always type the address by hand. The browser's own suggestions stay away while they search, as they would lie over yours. If your service gives the parts only for the address that was chosen, `address` is a function.",
       code: '<AddressForm\n  onLookup={async (q, country, signal) => {\n    const answer = await fetch("/api/addresses?" + new URLSearchParams({ q, country }), { signal });\n    const found = await answer.json();\n    return found.map(({ id, text }) => ({\n      id,\n      label: text,\n      address: async (signal) => (await fetch("/api/addresses/" + id, { signal })).json(),\n    }));\n  }}\n/>',
     },
     {

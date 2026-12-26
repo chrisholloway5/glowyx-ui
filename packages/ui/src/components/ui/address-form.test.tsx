@@ -579,4 +579,28 @@ describe("the search for an address", () => {
     await userEvent.keyboard("{Escape}{Escape}");
     expect(street()).toHaveValue("Hauptstr. 5");
   });
+
+  it("opens no list any more after an Escape that came before the answer", async () => {
+    const onLookup = vi.fn(async () => found);
+    render(<Kept start={{ country: "DE" }} onLookup={onLookup} />);
+    await userEvent.type(street(), "Haupt{Escape}");
+    await act(() => new Promise((resolve) => setTimeout(resolve, 400)));
+    expect(offers()).toEqual([]);
+    expect(street()).toHaveValue("Haupt");
+  });
+
+  it("keeps the browser's own list away while it searches, and no longer", async () => {
+    render(<Kept start={{ country: "DE" }} onLookup={async () => found} />);
+    expect(street()).toHaveAttribute("autocomplete", "address-line1");
+    await userEvent.type(street(), "Haupt");
+    expect(street()).toHaveAttribute("autocomplete", "off");
+    await userEvent.tab();
+    expect(street()).toHaveAttribute("autocomplete", "address-line1");
+    // Whoever types it by hand may take what the browser knows.
+    await userEvent.clear(street());
+    await userEvent.type(street(), "Haupt");
+    await userEvent.click(await screen.findByRole("option", { name: "Enter by hand" }));
+    await userEvent.type(street(), "s");
+    expect(street()).toHaveAttribute("autocomplete", "address-line1");
+  });
 });

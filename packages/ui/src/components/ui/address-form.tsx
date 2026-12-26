@@ -690,9 +690,11 @@ function CodeInput(props: InputProps) {
 }
 
 /** In a list that is closed, Escape would empty the field. An address is too much work for that. */
-function keepOnEscape(event: KeyboardEvent<HTMLElement>) {
-  if (event.key !== "Escape" || event.currentTarget.getAttribute("aria-expanded") === "true")
-    return;
+function keepOnEscape(
+  event: KeyboardEvent<HTMLElement>,
+  isOpen = event.currentTarget.getAttribute("aria-expanded") === "true",
+) {
+  if (event.key !== "Escape" || isOpen) return;
   event.preventDefault();
   (event as typeof event & { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
 }
@@ -736,6 +738,10 @@ function StreetSearch({
       },
     },
   );
+  // Open already while it waits for an answer. Escape then keeps the list from coming up.
+  const isOpen = useRef(false);
+  /** Somebody types. The browser's own list would lie over this one, so it stays away until they leave. */
+  const [isSearching, setIsSearching] = useState(false);
   const isBusy = useSteadyPending(search.status === "loading" || parts.pending);
   const hasFailed = search.status === "error" || parts.error !== null;
 
@@ -753,7 +759,10 @@ function StreetSearch({
         itemToStringValue={(item) => item.label}
         required={required}
         disabled={disabled}
-        onOpenChange={search.onOpenChange}
+        onOpenChange={(open) => {
+          isOpen.current = open;
+          search.onOpenChange(open);
+        }}
         onValueChange={(next, { reason, event }) => {
           // The text of a suggestion is all of the address, and this is one line of it.
           if (reason === "item-press") return;
@@ -765,11 +774,13 @@ function StreetSearch({
             type === "compositionend" || (inputType && inputType !== "insertReplacementText");
           // Whoever begins anew may want to be helped again.
           if (!next.trim()) patch({ byHand: false });
+          setIsSearching(Boolean(isTyped && next && !state.byHand));
           search.setQuery(isTyped && !state.byHand && isEnough(next) ? next : "");
         }}
         onItemSelect={(item) => {
           if (item === byHand) {
             patch({ byHand: true });
+            setIsSearching(false);
             search.setQuery("");
           } else void parts.run(item);
         }}
@@ -779,10 +790,11 @@ function StreetSearch({
           icon={<SearchIcon />}
           loading={isBusy}
           placeholder={words.search}
-          autoComplete={autoComplete}
+          autoComplete={isSearching ? "off" : autoComplete}
+          onBlur={() => setIsSearching(false)}
           // Without the last entry, which is no address.
           statusLabel={(count) => (count > 1 ? words.results(count - 1) : "")}
-          onKeyDown={keepOnEscape}
+          onKeyDown={(event) => keepOnEscape(event, isOpen.current)}
         />
         <AutocompleteContent container={container}>
           <AutocompleteList>
@@ -855,7 +867,7 @@ export const AddressFormField = forwardRef<HTMLDivElement, AddressFormFieldProps
           labels={words.countries}
           value={(text || null) as CountryCode | null}
           onValueChange={(code) => edit(code ?? "")}
-          onKeyDown={keepOnEscape}
+          onKeyDown={(event) => keepOnEscape(event)}
         />
       );
     } else if (field === "region" && format.regions) {
