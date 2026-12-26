@@ -106,10 +106,13 @@ interface ClothesProps {
   wide: number;
   color: string;
   shadow: string;
+  isHead: boolean;
   children?: ReactNode | undefined;
 }
 
-function Clothes({ wide, color, shadow, children }: ClothesProps) {
+/** Below the edge of a picture of the head alone nobody sees them, and they would be half of its weight. */
+function Clothes({ wide, color, shadow, isHead, children }: ClothesProps) {
+  if (isHead) return null;
   return (
     <>
       <path fill={color} d={torso(wide)} />
@@ -125,8 +128,8 @@ function Clothes({ wide, color, shadow, children }: ClothesProps) {
 }
 
 interface Figure {
-  /** What stands behind the head, in the order from the back. */
-  draw: (fills: Fills) => ReactNode;
+  /** What stands behind the head, in the order from the back. `isHead`: the picture ends at the neck. */
+  draw: (fills: Fills, isHead: boolean) => ReactNode;
   /** The colour of the wall. */
   wall: string;
 }
@@ -142,14 +145,14 @@ export const figures: readonly Figure[] = [
   // Wavy hair to the shoulders, a jumper with a round neck.
   {
     wall: walls.air,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <path
           fill={hairs.brown}
           d="M270 300c-10-116 52-176 132-176 84 0 142 62 130 178-4 54 38 84 22 152-8 38 14 60-8 92-24 34-84 30-96-8H350c-12 38-72 42-98 6-20-30 2-52-6-88-14-66 28-100 24-156z"
         />
         <Head skin={skins[1]} ears={false} />
-        <Clothes wide={248} color={cloth.clay} shadow={shadow}>
+        <Clothes wide={248} color={cloth.clay} shadow={shadow} isHead={isHead}>
           <path
             fill="none"
             stroke={c.deep}
@@ -168,7 +171,7 @@ export const figures: readonly Figure[] = [
   // Short grey hair, a beard, a shirt with a collar.
   {
     wall: walls.cream,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <Head skin={skins[0]} />
         <path
@@ -179,7 +182,7 @@ export const figures: readonly Figure[] = [
           fill={hairs.grey}
           d="M286 330c-24-118 28-190 114-190s138 72 114 190c-8-22-12-42-14-62-32-6-52-22-64-46-38 22-86 24-120 14-12 26-22 54-30 94z"
         />
-        <Clothes wide={272} color={cloth.sky} shadow={shadow}>
+        <Clothes wide={272} color={cloth.sky} shadow={shadow} isHead={isHead}>
           <path fill={cloth.paper} d="M336 566l64 84-54 62-54-104zM464 566l-64 84 54 62 54-104z" />
           <path {...line} d="M400 656v344" />
           <g fill={cloth.paper}>
@@ -194,9 +197,9 @@ export const figures: readonly Figure[] = [
   // A scarf over the head and the shoulders, a coat.
   {
     wall: walls.rose,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
-        <Clothes wide={250} color={cloth.ink} shadow={shadow} />
+        <Clothes wide={250} color={cloth.ink} shadow={shadow} isHead={isHead} />
         <path
           fill={cloth.blue}
           d="M254 330c-12-134 54-216 146-216s158 82 146 216c-6 96 14 178 74 250 6 96-116 170-220 170s-226-74-220-170c60-72 80-154 74-250z"
@@ -224,7 +227,7 @@ export const figures: readonly Figure[] = [
   // No hair, a dark beard, a high collar.
   {
     wall: walls.dusk,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <Head skin={skins[4]} />
         <path
@@ -244,7 +247,7 @@ export const figures: readonly Figure[] = [
           fill={hairs.black}
           d="M294 330c10 26 20 46 36 62 24-18 48-24 70-18 22-6 46 0 70 18 16-16 26-36 36-62 4 96-36 172-106 172s-110-76-106-172z"
         />
-        <Clothes wide={280} color={cloth.ink} shadow={shadow}>
+        <Clothes wide={280} color={cloth.ink} shadow={shadow} isHead={isHead}>
           <path fill={cloth.ink} d="M340 500c38 24 82 24 120 0l14 96c-46 34-102 34-148 0z" />
           <path fill={shadow} d="M340 500c38 24 82 24 120 0l14 96c-46 34-102 34-148 0z" />
           <path
@@ -261,12 +264,12 @@ export const figures: readonly Figure[] = [
   // Hair in a knot, a blouse with an open neck.
   {
     wall: walls.cream,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <circle cx="416" cy="96" r="62" fill={hairs.copper} />
         <path {...line} d="M382 88c22-24 52-24 70 0M386 112c20 16 44 16 62 0" />
         <Head skin={skins[1]} />
-        <Clothes wide={236} color={cloth.blue} shadow={shadow}>
+        <Clothes wide={236} color={cloth.blue} shadow={shadow} isHead={isHead}>
           <path fill={skins[1]} d="M336 568l64 158 64-158c-20 26-108 26-128 0z" />
           <path
             fill="none"
@@ -290,7 +293,7 @@ export const figures: readonly Figure[] = [
   // Round, thick curls, a jumper with a hood.
   {
     wall: walls.rose,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <g fill={hairs.black}>
           <circle cx="400" cy="250" r="176" />
@@ -304,7 +307,7 @@ export const figures: readonly Figure[] = [
         </g>
         <path fill={cloth.clay} d="M268 640c-10-86 30-124 132-124s142 38 132 124z" />
         <Head skin={skins[5]} ears={false} />
-        <Clothes wide={255} color={cloth.clay} shadow={shadow}>
+        <Clothes wide={255} color={cloth.clay} shadow={shadow} isHead={isHead}>
           <path
             fill={cloth.clay}
             d="M330 566c-54 8-86 32-90 74 60 52 110 78 160 78s100-26 160-78c-4-42-36-66-90-74 2 44-28 76-70 76s-72-32-70-76z"
@@ -326,14 +329,14 @@ export const figures: readonly Figure[] = [
   // Long, straight hair, a jacket over a plain shirt.
   {
     wall: walls.cream,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <path
           fill={hairs.black}
           d="M272 310c-12-120 48-186 128-186s140 66 128 186l26 400c-60 24-100 10-110-40H356c-10 50-50 64-110 40z"
         />
         <Head skin={skins[2]} ears={false} />
-        <Clothes wide={245} color={cloth.paper} shadow={shadow}>
+        <Clothes wide={245} color={cloth.paper} shadow={shadow} isHead={isHead}>
           <Side wide={245} color={cloth.ink} inner="l64 238v190" />
           <path
             fill="none"
@@ -354,14 +357,14 @@ export const figures: readonly Figure[] = [
   // A knitted cap, a jacket with a zip.
   {
     wall: walls.dusk,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <path
           fill={hairs.sand}
           d="M280 250h240c10 70 4 130-14 176-8-40-12-70-14-100H308c-2 30-6 60-14 100-18-46-24-106-14-176z"
         />
         <Head skin={skins[0]} />
-        <Clothes wide={265} color={cloth.blue} shadow={shadow}>
+        <Clothes wide={265} color={cloth.blue} shadow={shadow} isHead={isHead}>
           <path
             fill={cloth.blue}
             d="M332 548c-22 18-34 46-34 84l102 60 102-60c0-38-12-66-34-84-6 44-30 72-68 72s-62-28-68-72z"
@@ -391,14 +394,14 @@ export const figures: readonly Figure[] = [
   // White hair to the chin with a fringe, round glasses, a cardigan.
   {
     wall: walls.air,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <path
           fill={hairs.white}
           d="M264 310c-14-122 48-190 136-190s150 68 136 190c-4 52 22 86 12 138-12 40-66 40-90-4H342c-24 44-78 44-90 4-10-52 16-86 12-138z"
         />
         <Head skin={skins[3]} ears={false} />
-        <Clothes wide={253} color={cloth.paper} shadow={shadow}>
+        <Clothes wide={253} color={cloth.paper} shadow={shadow} isHead={isHead}>
           <Side wide={253} color={cloth.sky} inner="c10 110 34 200 38 428" />
           <g fill={cloth.ink}>
             <circle cx="358" cy="800" r="9" />
@@ -421,14 +424,14 @@ export const figures: readonly Figure[] = [
   // A turban, a full beard, a shirt with a small collar.
   {
     wall: walls.dusk,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <Head skin={skins[3]} />
         <path
           fill={hairs.black}
           d="M292 320c10 30 20 52 38 68 24-20 48-26 70-18 22-8 46-2 70 18 18-16 28-38 38-68 10 122-28 214-108 214s-118-92-108-214z"
         />
-        <Clothes wide={268} color={cloth.paper} shadow={shadow}>
+        <Clothes wide={268} color={cloth.paper} shadow={shadow} isHead={isHead}>
           <path
             fill={cloth.paper}
             d="M334 566c-14 14-20 34-18 60l84 34 84-34c2-26-4-46-18-60-14 40-38 56-66 56s-52-16-66-56z"
@@ -454,14 +457,14 @@ export const figures: readonly Figure[] = [
   // A plait over the shoulder, straps over a striped shirt.
   {
     wall: walls.rose,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <path
           fill={hairs.chestnut}
           d="M274 316c-14-122 44-188 126-188s140 66 126 188c-4 44-6 84-26 124H300c-20-40-22-80-26-124z"
         />
         <Head skin={skins[0]} ears={false} />
-        <Clothes wide={241} color={cloth.paper} shadow={shadow}>
+        <Clothes wide={241} color={cloth.paper} shadow={shadow} isHead={isHead}>
           <path
             fill="none"
             stroke={cloth.clay}
@@ -493,10 +496,10 @@ export const figures: readonly Figure[] = [
   // Short hair combed to one side, an open shirt over a plain one.
   {
     wall: walls.cream,
-    draw: ({ shadow }) => (
+    draw: ({ shadow }, isHead) => (
       <>
         <Head skin={skins[5]} />
-        <Clothes wide={285} color={cloth.paper} shadow={shadow}>
+        <Clothes wide={285} color={cloth.paper} shadow={shadow} isHead={isHead}>
           <path
             fill="none"
             stroke={c.deep}

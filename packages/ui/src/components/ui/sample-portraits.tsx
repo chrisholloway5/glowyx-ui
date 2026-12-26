@@ -58,7 +58,7 @@ export const SamplePortrait = forwardRef<SVGSVGElement, SamplePortraitProps>(
                 <circle fill={fills.halo} opacity="0.55" cx="120" cy="80" r="620" />
               </>
             )}
-            {figure?.draw(fills)}
+            {figure?.draw(fills, crop === "head")}
           </>
         )}
         className={cn(shapes[crop], className)}
