@@ -9,6 +9,7 @@ export default function RequestBuilderVariant({
 }: CombinationOf<typeof requestBuilder>) {
   return (
     <RequestBuilder
+      className="w-lg max-w-full"
       size={size}
       tabs={tabs === "all" ? undefined : ["query", "headers"]}
       pending={state === "pending"}

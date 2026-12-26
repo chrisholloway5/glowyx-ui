@@ -16,7 +16,7 @@ export default function KeyValueEditorSwitchesExample() {
   const query = new URLSearchParams(used.map(({ key, value }) => [key, value]));
 
   return (
-    <div className="grid gap-3">
+    <div className="grid w-full max-w-xl grid-cols-1 gap-3">
       <KeyValueEditor
         aria-label="Parameters"
         switches

@@ -23,7 +23,7 @@ export default function RequestBuilderBasic() {
   const [response, setResponse] = useState("");
 
   return (
-    <div className="grid gap-4">
+    <div className="grid w-full max-w-2xl grid-cols-1 gap-4">
       <RequestBuilder
         defaultValue={{
           method: "GET",

@@ -7,7 +7,7 @@ export default function RequestBuilderBody() {
   const [sent, setSent] = useState<ReadyRequest>();
 
   return (
-    <div className="grid gap-3">
+    <div className="grid w-full max-w-2xl grid-cols-1 gap-3">
       <RequestBuilder
         tabs={["body", "headers"]}
         bodyKinds={["json", "form"]}

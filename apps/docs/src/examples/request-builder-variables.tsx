@@ -5,6 +5,7 @@ import { RequestBuilder } from "glowyx-ui";
 export default function RequestBuilderVariables() {
   return (
     <RequestBuilder
+      className="max-w-2xl"
       variables={{
         host: "https://staging.example.com",
         token: { value: "stg_4f81c2", secret: true },
