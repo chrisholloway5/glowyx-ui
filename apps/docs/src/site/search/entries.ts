@@ -63,7 +63,7 @@ export const entriesOf = (groups: readonly HitGroup[]): readonly EntryGroup[] =>
     return { label: headingOf(folder), items };
   });
 
-/** "5 of 34 templates", or "12 of 80 results" when they are of several kinds. */
+/** "5 of 34 sections", or "12 of 80 results" when they are of several kinds. */
 export function sayCount(groups: readonly HitGroup[]): string {
   let shown = 0;
   let found = 0;

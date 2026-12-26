@@ -46,6 +46,8 @@ export interface HitGroup {
 /** Words that say which kind of thing is meant: "calendar icon", "pricing page", "serif font". */
 const kindWords: Readonly<Partial<Record<Folder, ReadonlySet<string>>>> = {
   icons: new Set(["icon", "svg", "glyph", "symbol"]),
+  // People call a page to copy a template too: "dashboard template".
+  templates: new Set(["template", "starter", "site", "website"]),
   blocks: new Set(["template", "page", "section", "block", "screen"]),
   fonts: new Set(["font", "typeface"]),
   themes: new Set(["theme", "preset", "palette"]),

@@ -35,6 +35,7 @@ function doorsOf(items: readonly PageItem[]) {
   const themes = items.filter(({ kind, id }) => kind === "theme" && themeSort(id) === "theme");
   const numbers: Readonly<Record<string, number>> = {
     "/docs/components/": many("components"),
+    "/docs/templates/": many("templates"),
     "/docs/blocks/": many("blocks"),
     "/docs/icons/": counts.drawings,
     "/docs/themes/": themes.length,
@@ -49,7 +50,7 @@ function doorsOf(items: readonly PageItem[]) {
 
 /**
  * What the sidebar and the menu list: the guides, the pages with all pieces of a kind, and each
- * category of drawn pieces with its pages. Templates, themes, fonts and icons are a page each:
+ * category of drawn pieces with its pages. Templates, sections, themes, fonts and icons are a page each:
  * nobody finds one of hundreds in a column.
  */
 export const navList: PageWriter = (all) => {

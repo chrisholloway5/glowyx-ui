@@ -43,8 +43,15 @@ const doors = (guides: number): readonly Door[] => [
   },
   {
     title: "Templates",
+    to: ["/docs/templates/"],
+    what: "Whole sites to begin with",
+    count: counts.kinds.template,
+    icon: "window",
+  },
+  {
+    title: "Sections",
     to: ["/docs/blocks/"],
-    what: "Sections and whole pages",
+    what: "Parts of pages, and whole pages",
     count: counts.kinds.block,
     icon: "layout-list",
   },

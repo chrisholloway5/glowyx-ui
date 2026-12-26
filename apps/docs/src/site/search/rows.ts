@@ -7,6 +7,7 @@ import { iconRows } from "../icons/rows.ts";
 export const folders = [
   "components",
   "hooks",
+  "templates",
   "blocks",
   "icons",
   "themes",
