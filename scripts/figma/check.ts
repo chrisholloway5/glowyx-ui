@@ -238,7 +238,7 @@ async function main(): Promise<number> {
   });
   const most = Number(values.most ?? (ids.length > 0 ? Number.POSITIVE_INFINITY : 6));
   const layers = Number(values.layers);
-  const { kit } = await makeKitData(
+  const { kit, failed: unread } = await makeKitData(
     { ids, layers, icons: ids.length > 0 ? 0 : Infinity, again: false, built: values.built },
     (line) => console.log(line),
   );
@@ -273,6 +273,7 @@ async function main(): Promise<number> {
   );
   await browser.close();
   if (out) writeFileSync(join(out, "numbers.json"), JSON.stringify(results));
+  failed.unshift(...unread);
   if (ids.length === 0) failed.push(...(await checkWhole(kit)));
   for (const line of failed) console.error(line);
   return failed.length > 0 ? 1 : 0;
