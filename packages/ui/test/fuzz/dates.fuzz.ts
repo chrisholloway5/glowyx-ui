@@ -274,7 +274,7 @@ const repeats = [
   ..."=;:,-+0123456789",
   ...["RRULE:", "FREQ=", "DAILY", "WEEKLY", "MONTHLY", "YEARLY", ";BYDAY=", "MO", "-1FR", "\n"],
   ...[";COUNT=", ";INTERVAL=", ";UNTIL=20261224T000000Z", ";BYMONTHDAY=", ";BYMONTH=", "\r\n "],
-  ...[";BYSETPOS=", ";WKST=SU"],
+  ...[";BYSETPOS=", ";WKST=SU", " "],
 ];
 reads("parseRecurrence", repeats, (text) => {
   const rule = parseRecurrence(text);
