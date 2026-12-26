@@ -28,8 +28,20 @@ export interface Spot extends Omit<Found, "node"> {
   set: string;
 }
 
+/** A set as it was read. It may have more variants than the kit has room for. */
+export interface ReadSet extends Omit<KitSet, "description"> {
+  /** What its description says, a paragraph each. */
+  about: readonly string[];
+  /** The properties whose values were only read one by one. */
+  alone: readonly string[];
+}
+
+export interface ReadComponent extends Omit<KitComponent, "sets"> {
+  sets: readonly ReadSet[];
+}
+
 export interface Piece extends Pick<Taking, "pictures" | "odd" | "gave"> {
-  component: KitComponent;
+  component: ReadComponent;
   spots: Spot[];
   /** Why it can't be in the kit. */
   left?: string;
@@ -98,7 +110,7 @@ async function readTake(
   taking: Taking,
   take: Take,
   first: Values,
-): Promise<{ set: KitSet; spots: Spot[]; left: string | undefined }> {
+): Promise<{ set: ReadSet; spots: Spot[]; left: string | undefined }> {
   const { item } = taking;
   const looks = withStates(await readAllLooks(taking, tools.browser, take, first), first);
   const { left } = taking;
@@ -110,20 +122,14 @@ async function readTake(
   const without = missing(left, looks);
   const drawn = looks.map(({ node, values }) => ({ values, node, print: "" }));
   const { variants, texts } = shareTexts(ordered(drawn, first));
-  const { alone = [] } = take;
-  const thin = `Each value of ${alone.join(" and ")} is here once, and not with all the others.`;
   return {
     left: wholeLeft(left, looks, usual?.values),
     spots: looks.map(({ node: _, ...where }) => ({ ...where, set: take.id })),
     set: {
       id: take.id,
       name: take.name,
-      description: [
-        item.description,
-        ...(alone.length > 0 ? [thin] : []),
-        ...(without ? [without] : []),
-        item.keywords.join(", "),
-      ].join("\n\n"),
+      about: [item.description, ...(without ? [without] : []), item.keywords.join(", ")],
+      alone: take.alone ?? [],
       link: `${tools.site}${itemHref(item)}`,
       texts,
       variants: variants.map((variant) => ({ ...variant, print: printOf(variant.node) })),

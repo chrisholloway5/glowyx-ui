@@ -50,6 +50,13 @@ describe("a set that would be too large", () => {
     const { kept } = thinned(all, first, 8);
     expect([...kept].some(({ tone }) => tone === "red")).toBe(true);
   });
+
+  it("goes by what each of them weighs, where they aren't alike", () => {
+    const all = combine(axes);
+    const weigh = ({ size }: Record<string, string>) => (size === "sm" ? 1 : 3);
+    expect(thinned(all, first, 24, weigh).alone).toEqual([]);
+    expect(thinned(all, first, 23, weigh).alone).toEqual(["tone"]);
+  });
 });
 
 const items = (await loadItems()).filter((item): item is DrawnItem => isDrawn(item));

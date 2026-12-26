@@ -1,9 +1,11 @@
 /**
  * Holds the kit against the library. The plugin itself draws the kit in the stand-in for Figma, and each
  * component's picture is laid beside one of the real page, by day and by night.
- *   node scripts/figma/check.ts                   a few variants of every component
+ *   node scripts/figma/check.ts                   a few variants of every component, and whether the
+ *                                                 whole kit fits into a file on Figma's free plan
  *   node scripts/figma/check.ts button dialog     every variant of these
  *     --most 12         at most so many variants of each
+ *     --layers 1000     as for run.ts: how many layers of a component set go into the kit
  *     --out <folder>    puts the numbers and a sheet for each component there: the real one, the kit's,
  *                       and in red what differs
  *     --built           takes the page of the pieces as it was built last
@@ -16,20 +18,20 @@ import { parseArgs } from "node:util";
 import type { Browser, Page } from "@playwright/test";
 import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
-import type { Kit } from "../../apps/figma/src/kit.ts";
+import type { Kit, KitPart } from "../../apps/figma/src/kit.ts";
 import { makeKit } from "../../apps/figma/src/make.ts";
 import { byMark, markOf } from "../../apps/figma/src/marks.ts";
 import { nameOf } from "../../apps/figma/src/sets.ts";
 import { workThrough } from "../docs/pictures/queue.ts";
 import { loadItems } from "../items/load.ts";
 import { compare, type Difference, sheet, shoot, type Three } from "./compare.ts";
-import { sourceOf } from "./gather.ts";
+import { LAYERS, sourceOf } from "./gather.ts";
 import { openUp, viewOf } from "./looks.ts";
 import { type Mode, openPage } from "./open.ts";
 import type { Rect } from "./page/read.ts";
 import { recipeFor } from "./recipes.ts";
 import { makeKitData } from "./run.ts";
-import type { Document } from "./stand-in/document.ts";
+import { type Document, type Plan, plans } from "./stand-in/document.ts";
 import { makeStandIn } from "./stand-in/figma.ts";
 import { StandInComponentSet, type StandInNode, StandInSection } from "./stand-in/nodes.ts";
 import { Picture } from "./stand-in/picture.ts";
@@ -62,13 +64,41 @@ function drawnIn(file: Document): Map<string, StandInNode> {
   return found;
 }
 
-export async function drawKit(kit: Kit): Promise<{ file: Document; notes: string[] }> {
+/** Draws the kit as the plugin does it. `again` runs the plugin a second time in the same file. */
+async function drawKit(kit: Kit, plan: Plan = plans.professional) {
   const ruler = new Ruler();
   for (const { component } of Object.values(kit.parts))
     for (const { variants } of component.sets) for (const { node } of variants) ruler.note(node);
-  const { figma, document: file } = makeStandIn({ measure: ruler.measure });
-  const { notes } = await makeKit(figma, sourceOf(kit), { icons: true, components: "all" });
-  return { file, notes };
+  const { figma, document: file } = makeStandIn({ measure: ruler.measure, plan });
+  const run = () => makeKit(figma, sourceOf(kit), { icons: true, components: "all" });
+  return { file, notes: (await run()).notes, again: run };
+}
+
+/** Figma's canvas ends about 65,000 pixels from its middle, on each side. */
+const CANVAS = 65_000;
+
+/** Looks at what only shows with the whole kit in a file: that there is room for it, and that it is found again. */
+async function checkWhole(kit: Kit): Promise<string[]> {
+  const { file, again } = await drawKit(kit, plans.starter);
+  const layers = (nodes: readonly StandInNode[]): number =>
+    nodes.reduce(
+      (sum, node) => sum + 1 + ("children" in node ? layers(node.children as StandInNode[]) : 0),
+      0,
+    );
+  const count = file.pages.reduce((sum, { children }) => sum + layers(children), 0);
+  const { drawn } = await again();
+  const beyond = file.pages.filter(({ children }) =>
+    children.some(({ x, y, width, height }) =>
+      [x, y, x + width, y + height].some((side) => Math.abs(side) > CANVAS),
+    ),
+  );
+  console.log(
+    `On the free plan the file has ${file.pages.length} pages and ${count} layers. A second run draws ${drawn} again.`,
+  );
+  return [
+    ...(drawn > 0 ? [`A second run drew ${drawn} variants again`] : []),
+    ...beyond.map(({ name }) => `The page "${name}" is larger than Figma's canvas`),
+  ];
 }
 
 interface Shown extends Difference {
@@ -126,21 +156,29 @@ async function checkPage(
   return shown;
 }
 
+/** The variants that found room in the kit, and where on the page they are. */
+function spotsIn({ component }: KitPart, { spots }: Kept): Kept["spots"] {
+  const names = component.sets.flatMap(({ id, variants }) =>
+    variants.map(({ values }) => `${id}|${nameOf(values)}`),
+  );
+  const all = new Set(names);
+  return spots.filter(({ set, values }) => all.has(`${set}|${nameOf(values)}`));
+}
+
 async function checkPiece(
   browser: Browser,
   item: DrawnItem,
-  kept: Kept,
+  all: Kept["spots"],
   file: Document,
   most: number,
 ): Promise<Shown[]> {
   const drawn = drawnIn(file);
   const shown: Shown[] = [];
-  const wanted = new Set(some(kept.spots, most));
+  const wanted = some(all, most);
   for (const { id: set, pages } of recipeFor(item).takes) {
     for (const { show, open, within, select } of pages) {
-      const spots = kept.spots
+      const spots = wanted
         .filter((spot) => spot.set === set && spot.show === show && spot.within === within)
-        .filter((spot) => wanted.has(spot))
         .map(({ box, values, held, at }) => {
           const name = nameOf(values);
           const node = drawn.get(`${set}|${name}`);
@@ -193,13 +231,16 @@ async function main(): Promise<number> {
     allowPositionals: true,
     options: {
       most: { type: "string" },
+      layers: { type: "string", default: String(LAYERS) },
       out: { type: "string" },
       built: { type: "boolean", default: false },
     },
   });
   const most = Number(values.most ?? (ids.length > 0 ? Number.POSITIVE_INFINITY : 6));
-  const { kit } = await makeKitData({ ids, icons: 0, again: false, built: values.built }, (line) =>
-    console.log(line),
+  const layers = Number(values.layers);
+  const { kit } = await makeKitData(
+    { ids, layers, icons: ids.length > 0 ? 0 : Infinity, again: false, built: values.built },
+    (line) => console.log(line),
   );
   const { file, notes } = await drawKit(kit);
   for (const note of notes) console.log(note);
@@ -212,13 +253,8 @@ async function main(): Promise<number> {
   const { failed } = await workThrough(
     items,
     async (item) => {
-      const shown = await checkPiece(
-        browser,
-        item as DrawnItem,
-        readKept(item.id) as Kept,
-        file,
-        most,
-      );
+      const spots = spotsIn(kit.parts[item.id] as KitPart, readKept(item.id) as Kept);
+      const shown = await checkPiece(browser, item as DrawnItem, spots, file, most);
       for (const mode of modes) {
         const own = shown.filter((one) => one.mode === mode);
         console.log(`${item.id}, ${mode}: ${own.length} variants, ${lineOf(own)}`);
@@ -237,6 +273,7 @@ async function main(): Promise<number> {
   );
   await browser.close();
   if (out) writeFileSync(join(out, "numbers.json"), JSON.stringify(results));
+  if (ids.length === 0) failed.push(...(await checkWhole(kit)));
   for (const line of failed) console.error(line);
   return failed.length > 0 ? 1 : 0;
 }

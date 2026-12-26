@@ -4,7 +4,8 @@ import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
 import type { KitVariable } from "../../apps/figma/src/kit.ts";
 import { loadItems } from "../items/load.ts";
 import { gather } from "./gather.ts";
-import { icon, smallKit } from "./small-kit.ts";
+import type { ReadSet } from "./piece.ts";
+import { button, icon, smallKit, variant, words } from "./small-kit.ts";
 import type { Kept } from "./store.ts";
 
 const items = (await loadItems()).filter(
@@ -29,9 +30,9 @@ const readAs = (id: string, more: Partial<Kept> = {}): Kept => ({
   ...{ made: [grey], pictures: {}, odd: {}, gave: {}, spots: [] },
   ...more,
 });
-const gathered = (kept: (id: string) => Kept | undefined) =>
+const gathered = (kept: (id: string) => Kept | undefined, layers?: number) =>
   gather({
-    ...{ items, version: "1.2.3", kept },
+    ...{ items, version: "1.2.3", kept, ...(layers && { layers }) },
     variables: {
       ...{ hash: "1", variables: [...variables], made: [] },
       ...{ textStyles: [...textStyles], effectStyles: [...effectStyles] },
@@ -60,6 +61,49 @@ describe("the kit", () => {
     const { kit, left } = gathered((id) => readAs(id, { without }));
     expect(kit.parts.button).toBeDefined();
     expect(left).toEqual(without);
+  });
+
+  describe("a component with many layers", () => {
+    // Three layers in each of six variants.
+    const read: ReadSet = {
+      ...{ id: "button", name: "Button", link: "https://example.com/", texts: {} },
+      about: ["Starts something.", "press, action"],
+      alone: [],
+      variants: ["plain", "soft", "strong"].flatMap((tone) =>
+        ["md", "sm"].map((size) =>
+          variant({ tone, size }, button([words("Save"), words("Ctrl S")], { name: tone + size })),
+        ),
+      ),
+    };
+    const setOf = (layers: number, more: Partial<ReadSet> = {}) => {
+      const component = { id: "button", title: "Button", category: "actions" };
+      const sets = [{ ...read, ...more }];
+      const { kit } = gathered((id) => readAs(id, { component: { ...component, sets } }), layers);
+      return kit.parts.button?.component.sets[0];
+    };
+
+    it("has all its variants while there is room for them", () => {
+      expect(setOf(18)?.variants).toEqual(read.variants);
+      expect(setOf(18)?.description).toBe("Starts something.\n\npress, action");
+    });
+
+    it("has each value of its longest property only once when there isn't, and says so", () => {
+      const set = setOf(17);
+      expect(set?.variants.map(({ values }) => `${values.tone} ${values.size}`)).toEqual([
+        "plain md",
+        "plain sm",
+        "soft md",
+        "strong md",
+      ]);
+      expect(set?.description).toBe(
+        "Starts something.\n\nEach value of tone is here once, and not with all the others.\n\npress, action",
+      );
+    });
+
+    it("names what was thinned before together with it", () => {
+      expect(setOf(17, { alone: ["size"] })?.description).toMatch(/value of size and tone is/);
+      expect(setOf(17, { alone: ["tone"] })?.description).toMatch(/value of tone is/);
+    });
   });
 
   it("counts the icons of a category, whose drawings come later", () => {

@@ -1,11 +1,43 @@
 /** Puts the kit together from what was read of each piece. */
 import type { DrawnItem, Item } from "../../apps/docs/src/content/item.ts";
 import { categories, inOrder } from "../../apps/docs/src/content/kinds.ts";
-import type { Kit, KitPart, KitVariable } from "../../apps/figma/src/kit.ts";
+import type { Kit, KitNode, KitPart, KitSet, KitVariable } from "../../apps/figma/src/kit.ts";
 import type { Source } from "../../apps/figma/src/make.ts";
 import { kitFonts } from "./fonts.ts";
 import type { IconCategory } from "./icons.ts";
+import type { ReadSet } from "./piece.ts";
+import { thinned } from "./recipes.ts";
 import type { Kept, KeptVariables } from "./store.ts";
+
+/**
+ * The most layers of one set. Figma names no number, but a file has to do with 2 GB of memory, and every
+ * layer takes some. On the free plan each set is there twice, by day and by night.
+ */
+export const LAYERS = 600;
+
+/** How many layers Figma gets for it. */
+export const layersOf = (node: KitNode): number =>
+  node.kind === "frame" ? node.children.reduce((sum, child) => sum + layersOf(child), 1) : 1;
+
+/** The set with as many of its variants as there is room for. */
+function fitted({ about, alone, ...set }: ReadSet, most: number): KitSet {
+  const layers = new Map(set.variants.map(({ values, node }) => [values, layersOf(node)]));
+  const weigh = (values: ReadSet["variants"][number]["values"]) => layers.get(values) ?? 0;
+  const { kept, alone: more } = thinned(
+    [...layers.keys()],
+    set.variants[0]?.values ?? {},
+    most,
+    weigh,
+  );
+  const single = [...new Set([...alone, ...more])].join(" and ");
+  const [purpose = "", ...rest] = about;
+  const thin = `Each value of ${single} is here once, and not with all the others.`;
+  return {
+    ...set,
+    description: [purpose, ...(single ? [thin] : []), ...rest].join("\n\n"),
+    variants: set.variants.filter(({ values }) => kept.has(values)),
+  };
+}
 
 export interface Gathered {
   kit: Kit;
@@ -20,9 +52,18 @@ export interface Ingredients {
   variables: KeptVariables;
   icons: readonly IconCategory[];
   kept(id: string): Kept | undefined;
+  /** The most layers of one set. */
+  layers?: number;
 }
 
-export function gather({ items, version, variables, icons, kept }: Ingredients): Gathered {
+export function gather({
+  items,
+  version,
+  variables,
+  icons,
+  kept,
+  layers = LAYERS,
+}: Ingredients): Gathered {
   const parts: Record<string, KitPart> = {};
   const left: Record<string, string> = {};
   const made = new Map<string, KitVariable>(variables.made.map((one) => [one.name, one]));
@@ -34,7 +75,8 @@ export function gather({ items, version, variables, icons, kept }: Ingredients):
       continue;
     }
     Object.assign(left, piece.without);
-    parts[id] = { component: piece.component, pictures: piece.pictures };
+    const sets = piece.component.sets.map((set) => fitted(set, layers));
+    parts[id] = { component: { ...piece.component, sets }, pictures: piece.pictures };
     // Their names say what they are, so two pieces that need the same colour mean the same.
     for (const variable of piece.made) made.set(variable.name, variable);
   }

@@ -165,10 +165,7 @@ export function ordered<T extends { values: Readonly<Record<string, string>> }>(
   });
 }
 
-/**
- * The most variants of one set. Figma has no limit of its own, but every variant is a frame with all its
- * layers, a file has 2 GB of memory, and on the free plan each is there by day and by night.
- */
+/** The most variants of one set. Figma has no limit of its own, but nobody finds anything among more. */
 export const MOST = 144;
 
 /**
@@ -179,6 +176,7 @@ export function thinned(
   all: readonly Values[],
   first: Values,
   most = MOST,
+  weigh: (values: Values) => number = () => 1,
 ): { kept: ReadonlySet<Values>; alone: string[] } {
   const axes = Object.keys(all[0] ?? {});
   const usual = (axis: string) => first[axis] ?? all[0]?.[axis];
@@ -186,7 +184,8 @@ export function thinned(
   const queue = [...axes].sort((a, b) => valuesOf(b).size - valuesOf(a).size);
   const alone: string[] = [];
   let kept = new Set(all);
-  while (kept.size > most && queue.length > 0) {
+  const weight = () => [...kept].reduce((sum, values) => sum + weigh(values), 0);
+  while (weight() > most && queue.length > 0) {
     alone.push(queue.shift() as string);
     kept = new Set(
       all.filter((values) => {

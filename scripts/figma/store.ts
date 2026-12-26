@@ -1,15 +1,10 @@
 /** Keeps what was read, a file for each piece, so that only what has changed is read again. */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type {
-  KitComponent,
-  KitEffectStyle,
-  KitTextStyle,
-  KitVariable,
-} from "../../apps/figma/src/kit.ts";
+import type { KitEffectStyle, KitTextStyle, KitVariable } from "../../apps/figma/src/kit.ts";
 import { repo } from "../items/load.ts";
 import type { IconCategory } from "./icons.ts";
-import type { Spot } from "./piece.ts";
+import type { ReadComponent, Spot } from "./piece.ts";
 
 /** In no commit: it can always be made again. */
 export const STORE = join(repo, "node_modules", ".cache", "glowyx", "figma");
@@ -22,7 +17,7 @@ export interface Kept {
   left?: string;
   /** Why some of its parts aren't, by the ids of their sets. */
   without?: Record<string, string>;
-  component?: KitComponent;
+  component?: ReadComponent;
   /** Colours without a name in the library that it needs. */
   made: KitVariable[];
   /** PNG files as base64. */

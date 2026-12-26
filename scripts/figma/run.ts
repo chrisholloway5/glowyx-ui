@@ -4,6 +4,8 @@
  *   node scripts/figma/run.ts                     all of it. Only what has changed is read again
  *   node scripts/figma/run.ts button dialog       a kit of only these, to try something
  *     --icons 20        only so many icons
+ *     --layers 1000     more or fewer layers for each component set than usual, for a file that has
+ *                       room or that Figma finds too large
  *     --again           reads them even if nothing has changed
  *     --built           takes the page of the pieces as it was built last
  * A component that Figma can't show truthfully is left out, and the last lines say why. What Figma's
@@ -21,7 +23,7 @@ import { drawingIds } from "../icons/drawing.ts";
 import { type Library, loadLibrary, SOURCES } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { componentGroups } from "../theme/tokens.ts";
-import { type Gathered, gather } from "./gather.ts";
+import { type Gathered, gather, LAYERS, layersOf } from "./gather.ts";
 import { type IconCategory, readIcons } from "./icons.ts";
 import { buildPlugin, OUT } from "./plugin.ts";
 import { readAll } from "./read-all.ts";
@@ -99,6 +101,8 @@ const variablesHash = (library: Library) =>
 export interface Wanted {
   ids: readonly string[];
   icons: number;
+  /** The most layers of one set. */
+  layers: number;
   again: boolean;
   built: boolean;
 }
@@ -112,7 +116,7 @@ const version = () =>
 
 /** Reads what isn't read yet and puts the kit together. */
 export async function makeKitData(
-  { ids, icons, again, built }: Wanted,
+  { ids, icons, layers, again, built }: Wanted,
   say: (line: string) => void,
 ): Promise<Gathered & { failed: string[] }> {
   const library = await loadLibrary();
@@ -142,6 +146,7 @@ export async function makeKitData(
     failed,
     ...gather({
       items,
+      layers,
       version: version(),
       variables,
       icons: icons > 0 ? someIcons(allIcons(library), icons) : [],
@@ -160,25 +165,27 @@ async function main(): Promise<number> {
     allowPositionals: true,
     options: {
       icons: { type: "string", default: "Infinity" },
+      layers: { type: "string", default: String(LAYERS) },
       again: { type: "boolean", default: false },
       built: { type: "boolean", default: false },
     },
   });
   const { again, built } = values;
   const { kit, left, failed } = await makeKitData(
-    { ids, icons: Number(values.icons), again, built },
+    { ids, icons: Number(values.icons), layers: Number(values.layers), again, built },
     (line) => console.log(line),
   );
   const { bytes } = await buildPlugin(kit);
   const sets = Object.values(kit.parts).flatMap(({ component }) => component.sets);
-  const variants = sets.reduce((sum, set) => sum + set.variants.length, 0);
+  const nodes = sets.flatMap(({ variants }) => variants.map(({ node }) => node));
+  const layers = nodes.reduce((sum, node) => sum + layersOf(node), 0);
   const icons = kit.icons.reduce((sum, { count }) => sum + count, 0);
   for (const [id, why] of Object.entries(left)) console.log(`Not in the kit: ${id}, ${why}`);
   for (const line of failed) console.error(line);
   console.log(
     [
       `${kit.variables.length} variables, ${kit.textStyles.length} text styles, ${kit.effectStyles.length} shadows,`,
-      `${icons} icons, ${Object.keys(kit.parts).length} components with ${variants} variants.`,
+      `${icons} icons, ${Object.keys(kit.parts).length} components with ${nodes.length} variants and ${layers} layers.`,
       `The plugin is in ${OUT} (${(bytes / 1e6).toFixed(1)} MB).`,
     ].join(" "),
   );
