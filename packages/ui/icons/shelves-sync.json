@@ -1,0 +1,17 @@
+{
+  "id": "shelves-sync",
+  "title": "Shelves with round arrow",
+  "category": "logistics",
+  "tags": [
+    "refresh shelf",
+    "sync shelf",
+    "update shelf",
+    "renew shelf",
+    "refresh stock",
+    "sync stock"
+  ],
+  "shapes": [
+    { "part": "shelves-beside" },
+    { "part": "badge-sync", "clear": 0, "move": [-1.5, -13.5] }
+  ]
+}
