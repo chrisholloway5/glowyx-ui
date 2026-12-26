@@ -135,6 +135,21 @@ export const exceptions: Readonly<
     gz: 26 * kB,
     why: "Twenty articles, each with who wrote it and when, and React's data has them again. Its pictures are drawn, 17 kB of script that photos don't need.",
   },
+  "/blocks/two-step-setup/": {
+    script: 380 * kB,
+    why: "Three second steps in one: a QR code made in the page, a passkey, and a phone number with all countries to search in, then the recovery codes to copy, save and print.",
+  },
+  "/blocks/article-page/": {
+    script: 365 * kB,
+    html: 325 * kB,
+    gz: 47 * kB,
+    why: "A whole article with its contents, notes that open in the text, a table and coloured code, 38 kB of script by itself, and React's data has all of it again. Its pictures are drawn, 20 kB that photos don't need.",
+  },
+  "/blocks/blog-magazine/": {
+    html: 275 * kB,
+    gz: 35 * kB,
+    why: "The front page of a magazine: about thirty pieces with their dates and links, the pictures of six drawn in the page, and React's data has them again.",
+  },
   "/blocks/site-header-publication/": {
     html: 185 * kB,
     gz: 25 * kB,
