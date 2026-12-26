@@ -37,13 +37,13 @@ export default {
       path: "/pricing",
       title: "Prices",
       does: "Compares the plans. Monthly or yearly turns every price, the table says what is in each, and below stand the questions that keep people from buying.",
-      sections: ["pricing-cards", "pricing-table", "questions-accordion"],
+      sections: ["pricing-cards", "pricing-table", "questions-accordion", "cta-bar"],
     },
     {
       path: "/features/board",
       title: "A feature",
       does: "Tells one thing the product does in full. Each comes from one list.",
-      sections: ["cta-centered"],
+      sections: ["page-intro-plain", "features-split", "features-grid", "cta-bar"],
     },
   ],
   look: {
