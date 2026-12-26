@@ -105,7 +105,7 @@ import {
   type ChartTableView,
   chartHeights,
 } from "./chart-figure.js";
-import { ChartLegend } from "./chart-legend.js";
+import { ChartLegend, ChartSwatch } from "./chart-legend.js";
 import { ChartTooltip, type ChartTooltipOptions } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
 
@@ -284,7 +284,11 @@ export interface ChartFrameOwnProps<T extends object = object> extends ChartBase
         end?: readonly string[] | number | undefined;
       }
     | undefined;
-  /** The axis of the series with `axis: "end"`. Both have their zero on one line unless `align` is "free". */
+  /**
+   * The axis of the series with `axis: "end"`. Both have their zero on one line unless `align` is "free". Each title then
+   * begins with the samples of the series that are read there, which an empty one shows alone, and an axis goes while none
+   * of its series shows.
+   */
   secondAxis?:
     | {
         min?: number | undefined;
@@ -383,6 +387,8 @@ interface Look {
   indexAxis: ChartIndexAxisProps;
   groups: readonly string[] | undefined;
   valueAxis: ChartValueAxisProps;
+  /** Whether only the second value axis has series to read. */
+  isAlone: boolean;
   grid: ChartGridProps;
   guide: ChartGuideProps["show"];
   tooltip: ChartTooltipOptions | null;
@@ -740,6 +746,14 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       end = scaleOf(second, { ...scaling, min: secondAxis?.min, max: secondAxis?.max });
     } else [start, end] = alignedScales(ownReach, second, count);
   }
+  // Without anything to read on it the first axis goes, and the gridlines are those of the second.
+  const isAlone =
+    upright &&
+    end !== null &&
+    !allHidden &&
+    placedReach.length === 0 &&
+    shown.every((item) => item.axis === "end");
+  if (isAlone && end) start = end;
 
   const y = (at: number, axis: ChartAxisSide = "start") => {
     const from = ((axis === "end" && end) || start).at(at);
@@ -993,7 +1007,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const firstSide = valueAxis.side ?? "start";
   const room = { start: 0, end: 0 };
   if (outside) {
-    room[firstSide] = Math.max(ownGutter, groupValue?.least?.gutter ?? 0);
+    room[firstSide] = Math.max(isAlone ? 0 : ownGutter, groupValue?.least?.gutter ?? 0);
     if (end) {
       const other = firstSide === "start" ? "end" : "start";
       room[other] = longestText(endTicks.map((tick) => tick.text)) + 1;
@@ -1030,6 +1044,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const beside = shown.filter((item) => !item.muted).length;
   const look: Look = {
     indexAxis,
+    isAlone,
     groups: indexAxis.group
       ? data.map((row) => labelOf(row, indexAxis.group as string))
       : undefined,
@@ -1081,7 +1096,10 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
         showFewerLabel={text.showFewer}
       />
     ) : null;
-  const titles = upright ? [valueAxis.title, end ? secondAxis?.title : undefined] : [];
+  const titles = [
+    { axis: "start", title: upright && !isAlone ? valueAxis.title : undefined },
+    { axis: "end", title: upright && end ? secondAxis?.title : undefined },
+  ];
   if (firstSide === "end") titles.reverse();
 
   const sentences = [
@@ -1122,21 +1140,39 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
         <LookContext.Provider value={look}>
           <Cursor groupId={id} group={groupValue}>
             {legendPlacement === "top" ? legendElement : null}
-            {titles.some(Boolean) ? (
+            {titles.some(({ title }) => title || (end && title !== undefined)) ? (
               <div
                 data-slot={`${slot}-axis-titles`}
                 dir="ltr"
                 className="-mb-1 flex shrink-0 justify-between gap-4 font-medium text-muted-foreground"
               >
-                {titles.map((title, i) => (
+                {titles.map(({ axis, title }) => (
                   <span
-                    // biome-ignore lint/suspicious/noArrayIndexKey: one for each side
-                    key={i}
+                    key={axis}
                     data-slot={`${slot}-axis-title`}
-                    dir="auto"
-                    className="min-w-0 truncate"
+                    className="flex min-h-4 min-w-0 items-center gap-1.5"
                   >
-                    {title}
+                    {end && title !== undefined
+                      ? shown.map((item) =>
+                          item.axis === axis && !item.muted ? (
+                            <ChartSwatch
+                              key={item.key}
+                              swatch={item.swatch}
+                              index={item.index}
+                              color={given[item.index]?.color}
+                            />
+                          ) : null,
+                        )
+                      : null}
+                    {title ? (
+                      <span
+                        data-slot={`${slot}-axis-title-text`}
+                        dir="auto"
+                        className="min-w-0 truncate"
+                      >
+                        {title}
+                      </span>
+                    ) : null}
                   </span>
                 ))}
               </div>
@@ -1599,7 +1635,8 @@ function PlotShell({ children }: { children: ReactNode }) {
   const { cursor, own, mark } = useChartActive("ChartPlot");
   const group = useContext(ChartGroupContext);
   const { slot, visible, orientation, plotRef } = frame;
-  const { gutter, gutterEnd, rowWidth, scrollRef, innerRef, valueAxis, startsAtEnd } = look;
+  const { gutter, gutterEnd, rowWidth, scrollRef, innerRef, valueAxis, startsAtEnd, isAlone } =
+    look;
   const { namesEnd, allHidden } = look;
   const upright = orientation === "vertical";
   const count = visible.length;
@@ -1619,7 +1656,7 @@ function PlotShell({ children }: { children: ReactNode }) {
   const numbers = <ChartValueAxis {...valueProps} />;
   const axes = (
     <>
-      {numbers}
+      {isAlone ? null : numbers}
       {frame.valueScales.end ? (
         <ChartValueAxis
           scale="end"

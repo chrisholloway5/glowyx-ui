@@ -75,7 +75,7 @@ const ownRows = {
   secondAxis: {
     type: "{ min?, max?, title?, format?, align? }",
     description:
-      'The axis of the series with axis: "end". Both have their zero on one line unless align is "free".',
+      'The axis of the series with axis: "end". Both have their zero on one line unless align is "free". Each title begins with the samples of its series, and an axis goes while none of its series shows.',
   },
   swatch: {
     type: "ChartSwatchKind",

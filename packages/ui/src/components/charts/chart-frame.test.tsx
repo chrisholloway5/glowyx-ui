@@ -220,6 +220,39 @@ describe("ChartFrame", () => {
     expect(zeros[0]?.style.top).toBe(zeros[1]?.style.top);
   });
 
+  it("says what is read on which of two axes, and drops one that nothing is read on", () => {
+    const props = {
+      series: [
+        { key: "sales", label: "Sales" },
+        { key: "cost", label: "Cost", axis: "end" },
+      ],
+      valueAxis: { title: "Euro" },
+      secondAxis: { title: "" },
+    } as const;
+    const samples = () =>
+      slots("axis-title").map(
+        (title) => title.querySelectorAll('[data-slot="chart-swatch"]').length,
+      );
+    const { rerender } = render(chart(props));
+    expect(slots("axis-title").map((title) => title.textContent)).toEqual(["Euro", ""]);
+    expect(samples()).toEqual([1, 1]);
+    rerender(chart({ ...props, hiddenSeries: ["sales"] }));
+    expect(samples()).toEqual([0, 1]);
+    expect(slots("value-axis").map((axis) => axis.dataset.side)).toEqual(["end"]);
+    // A goal is still read on the first axis.
+    rerender(
+      chart({
+        ...props,
+        hiddenSeries: ["sales"],
+        annotations: [{ type: "line", axis: "value", at: 95, label: "Goal" }],
+      }),
+    );
+    expect(slots("value-axis")).toHaveLength(2);
+    // One axis alone keeps a plain title.
+    rerender(chart({ valueAxis: { title: "Euro" } }));
+    expect(samples()).toEqual([0, 0]);
+  });
+
   it("shows the texts for no data and for loading", () => {
     const { rerender } = render(chart({ data: [], emptyLabel: "Nothing sold" }));
     expect(screen.getByText("Nothing sold")).toBeInTheDocument();
