@@ -1,0 +1,14 @@
+{
+  "id": "task-minus",
+  "title": "Task with minus",
+  "category": "work",
+  "tags": [
+    "remove task",
+    "take away task",
+    "fewer task",
+    "less task",
+    "remove to-do",
+    "take away to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-minus" }]
+}

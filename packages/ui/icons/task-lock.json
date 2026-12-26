@@ -1,0 +1,14 @@
+{
+  "id": "task-lock",
+  "title": "Task with lock",
+  "category": "work",
+  "tags": [
+    "private task",
+    "locked task",
+    "protected task",
+    "secure task",
+    "private to-do",
+    "locked to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "task-clock",
+  "title": "Task with clock",
+  "category": "work",
+  "tags": [
+    "task history",
+    "recent task",
+    "scheduled task",
+    "task time",
+    "to-do history",
+    "recent to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "task-moon",
+  "title": "Task with moon",
+  "category": "work",
+  "tags": [
+    "task at night",
+    "night task",
+    "sleeping task",
+    "task do not disturb",
+    "to-do at night",
+    "night to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-moon" }]
+}

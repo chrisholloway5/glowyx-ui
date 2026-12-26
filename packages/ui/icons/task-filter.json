@@ -1,0 +1,14 @@
+{
+  "id": "task-filter",
+  "title": "Task with funnel",
+  "category": "work",
+  "tags": [
+    "filter task",
+    "sort task",
+    "narrow task",
+    "task criteria",
+    "filter to-do",
+    "sort to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-filter" }]
+}

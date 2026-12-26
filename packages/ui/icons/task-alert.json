@@ -1,0 +1,14 @@
+{
+  "id": "task-alert",
+  "title": "Task with alert",
+  "category": "work",
+  "tags": [
+    "task warning",
+    "task problem",
+    "task error",
+    "check task",
+    "to-do warning",
+    "to-do problem"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-alert" }]
+}

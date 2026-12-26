@@ -1,0 +1,14 @@
+{
+  "id": "task-search",
+  "title": "Task search",
+  "category": "work",
+  "tags": [
+    "find task",
+    "look for task",
+    "browse task",
+    "task lookup",
+    "find to-do",
+    "look for to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-search" }]
+}
