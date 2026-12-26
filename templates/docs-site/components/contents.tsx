@@ -45,7 +45,7 @@ export function Contents({ items }: { items: readonly TableOfContentsItem[] }) {
       variant="plain"
       size="sm"
       wideFrom="xl"
-      className="print:hidden"
+      className="[--glowyx-inset-before:3.5rem] print:hidden"
     >
       <TableOfContentsProgress className="xl:hidden" />
       <TableOfContentsList ref={list} className="xl:ms-0 xl:pt-4">
@@ -64,7 +64,11 @@ export function Contents({ items }: { items: readonly TableOfContentsItem[] }) {
           </li>
         ))}
         <li aria-hidden="true" className="pointer-events-none absolute inset-0 max-xl:hidden">
-          <svg className="size-full overflow-visible" fill="none" aria-hidden="true">
+          <svg
+            className="size-full overflow-visible rtl:-scale-x-100"
+            fill="none"
+            aria-hidden="true"
+          >
             <path ref={pen.guide} className="stroke-foreground/30" />
             <path ref={pen.ink} className="stroke-2 stroke-primary" strokeLinecap="round" />
             {/* The nib, whose point is at 0, 0. */}

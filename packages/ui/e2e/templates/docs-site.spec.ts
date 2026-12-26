@@ -250,6 +250,49 @@ test("draws the line beside the contents as far as somebody has read, and leaves
   await expect.poll(drawn).toBeCloseTo(whole, 0);
 });
 
+test("stops a link to a heading below all that sticks to the top, with scripts and without", async ({
+  page,
+  browser,
+}) => {
+  /** How far the heading stands below the lowest bar at the top of the window. */
+  const below = (on: Page) =>
+    on.evaluate(() => {
+      const bars = document.querySelectorAll(
+        "[data-slot=navbar], [data-slot=table-of-contents]:has([data-slot=table-of-contents-trigger])",
+      );
+      const ends = [...bars]
+        .map((bar) => bar.getBoundingClientRect())
+        .filter(({ top, height }) => height > 0 && height < 100 && top < 100)
+        .map(({ bottom }) => bottom);
+      const heading = document.getElementById("text") as HTMLElement;
+      return heading.getBoundingClientRect().top - Math.max(...ends);
+    });
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const quiet = await context.newPage();
+  for (const width of [390, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, "/docs/reference/sheet/#text");
+    await expect.poll(() => below(page), `at ${width}`).toBeGreaterThan(6);
+    expect(await below(page), `at ${width}`).toBeLessThan(30);
+
+    await quiet.setViewportSize({ width, height: 800 });
+    await openTemplate(quiet, { id, show: "/docs/reference/sheet/#text" }, { scripts: false });
+    expect(await below(quiet), `at ${width} without scripts`).toBeGreaterThan(6);
+  }
+  await context.close();
+});
+
+test("leaves the text of a sheet its room beside both lists where letters are twice as large", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, "/docs/guides/fill-an-area/");
+  // As a browser does it that enlarges text alone: the page's limits of width stay as they were.
+  await page.addStyleTag({ content: "html{font-size:200%!important}" });
+  const { width = 0 } = (await page.locator("main").boundingBox()) ?? {};
+  expect(width).toBeGreaterThan(560);
+});
+
 test("changes the language of all code at once, and has it on the next sheet and tomorrow", async ({
   page,
 }) => {

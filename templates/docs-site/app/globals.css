@@ -2,6 +2,7 @@
 @import "glowyx-ui/theme-only.css";
 @import "./glowyx-ui.css";
 @import "./look.css";
+@import "./drawing.css";
 
 /* `dark:` follows the class that ThemeScript sets, and not the device. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -25,6 +26,22 @@
   --glowyx-text-title-lg-line: 1.05;
   --glowyx-text-title-xl-line: 1;
 }
+
+/*
+ * How high the strip at the top is, and on a narrow screen the list of headings below it. It stands here, and
+ * not only in the script that measures them, so that a link to a heading stops below both from the start.
+ */
+html {
+  --glowyx-inset-top: 3.5rem;
+  /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, where the script adds its own measure to this one */
+  scroll-padding-top: calc(var(--glowyx-inset-top) + 0.5rem) !important;
+}
+@media (width < 80rem) {
+  html:has([data-slot="table-of-contents"]) {
+    --glowyx-inset-top: 6.25rem;
+  }
+}
+
 @layer base {
   * {
     border-color: color-mix(in oklab, var(--border), var(--foreground) var(--glowyx-depth-ink, 0%));
@@ -35,68 +52,4 @@
   font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: -0.005em;
-}
-
-/* The lines of a drawing keep their width, whatever the size of the drawing is. */
-.drawing path {
-  fill: none;
-  stroke: var(--muted-foreground);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.drawing .ink {
-  stroke: var(--primary);
-  stroke-width: 1.5;
-}
-.drawing .ink-second {
-  stroke: var(--foreground);
-  stroke-width: 1.25;
-}
-.drawing .air {
-  stroke-dasharray: 3 4;
-}
-
-/*
- * The first page's drawing, from its first point to its last, with a pen of half a millimetre. Its tip is a dash
- * without a length. Both are measured in the drawing's own units, since a dash of a fixed width comes round again.
- */
-.drawing .plotted,
-.drawing .plotted-tip {
-  stroke-width: 0.5;
-  vector-effect: none;
-}
-@media screen and (prefers-reduced-motion: no-preference) {
-  .drawing .plotted {
-    stroke-dasharray: 1;
-    animation: plot 4.6s cubic-bezier(0.3, 0, 0.5, 1) both;
-  }
-  .drawing .plotted-tip {
-    stroke: var(--foreground);
-    stroke-width: 2.2;
-    stroke-dasharray: 0 1;
-    animation:
-      plot-tip 4.6s cubic-bezier(0.3, 0, 0.5, 1) both,
-      lift 0.3s 4.6s both;
-  }
-}
-@media print, (prefers-reduced-motion: reduce) {
-  .plotted-tip {
-    display: none;
-  }
-}
-@keyframes plot {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-@keyframes plot-tip {
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-@keyframes lift {
-  to {
-    opacity: 0;
-  }
 }

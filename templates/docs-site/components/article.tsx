@@ -179,7 +179,8 @@ const Blocks = ({ blocks }: { blocks: readonly Block[] }) =>
 /** The text of a sheet. */
 export function Article({ blocks }: { blocks: readonly Block[] }) {
   return (
-    <Prose measure="none" className="text-[1.0625rem]/[1.65]">
+    // The page's scroll padding in app/globals.css has the room of what sticks to the top, so a heading adds little.
+    <Prose measure="none" className="text-[1.0625rem]/[1.65] [&_:is(h2,h3)]:scroll-mt-2">
       <Blocks blocks={blocks} />
     </Prose>
   );
