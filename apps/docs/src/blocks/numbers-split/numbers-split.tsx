@@ -44,6 +44,9 @@ export function NumbersSplit({
 }: NumbersSplitProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const isLed = lead && figures.length % 2 === 1;
+  const written = figures.map((figure) => write(figure, locale, labels));
+  const widest = Math.max(0, ...written.map((one, at) => (isLed && at === 0 ? 0 : one.widest)));
+  const { columns, last } = pairs.find(({ upTo }) => widest <= upTo) ?? alone;
   return (
     <Section {...props}>
       <div className="grid grid-cols-1 gap-x-8 gap-y-12 @5xl:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)]">
@@ -75,16 +78,17 @@ export function NumbersSplit({
           )}
         </div>
         {figures.length > 0 && (
-          <dl className="grid grid-cols-1 content-start gap-x-5 [--room:100cqi] @[21.25rem]:grid-cols-2 @2xl:gap-x-8 @5xl:[--room:calc(min(100cqi,72rem)*0.58)]">
+          <dl className={cn("grid grid-cols-1 content-start gap-x-5 @2xl:gap-x-8", rooms, columns)}>
             {figures.map((figure, at) => (
               <Figure
                 key={figure.label}
                 figure={figure}
+                written={written[at] as Written}
+                last={last}
                 large={isLed && at === 0}
                 // Of an odd number, one would stand alone in half of a row.
                 wide={figures.length % 2 === 1 && at === (isLed ? 0 : figures.length - 1)}
-                locale={locale}
-                labels={labels}
+                unknown={labels.unknown}
               />
             ))}
           </dl>
@@ -94,15 +98,39 @@ export function NumbersSplit({
   );
 }
 
+/** How wide the figures are together, and one of two: the section without its edges and the gap. */
+const rooms = [
+  "[--room:calc(100cqi_-_2*var(--glowyx-container-side,0rem))]",
+  "@5xl:[--room:calc(min(100cqi_-_2*var(--glowyx-container-side,0rem),72rem)*0.5833_-_0.84rem)]",
+  "[--half:calc(var(--room)/2_-_0.625rem)] @2xl:[--half:calc(var(--room)/2_-_1rem)]",
+];
+
+/** From which width of the section two stand beside each other: the longest number, in rem, has room in one half. */
+const pairs = [
+  { upTo: 9, columns: "@[21.25rem]:grid-cols-2", last: "@[21.25rem]:nth-last-[-n+2]:pb-0" },
+  { upTo: 10.5, columns: "@[24.25rem]:grid-cols-2", last: "@[24.25rem]:nth-last-[-n+2]:pb-0" },
+  { upTo: 18.5, columns: "@2xl:grid-cols-2", last: "@2xl:nth-last-[-n+2]:pb-0" },
+] as const;
+const alone = { columns: "", last: "" };
+
 interface Written {
   before: string;
+  /** Nothing, when it isn't known. */
   number: string;
   after: string;
+  /** About how wide it is, in ems of the number. What stands beside it has two fifths of its size. */
+  widest: number;
 }
 
 /** The number, and apart from it its currency or unit, which is written smaller. */
-function write(value: number, format: Intl.NumberFormatOptions, locale: string): Written {
-  const parts = new Intl.NumberFormat(locale, format).formatToParts(value);
+function write(
+  { value, of: whole, format }: ExplainedFigure,
+  locale: string,
+  labels: typeof ourLabels,
+): Written {
+  if (value === null) return { before: "", number: "", after: "", widest: 0 };
+  const numbers = new Intl.NumberFormat(locale, format);
+  const parts = numbers.formatToParts(value);
   const isSign = ({ type }: Intl.NumberFormatPart) =>
     /^(?:unit|percentSign|currency|literal|compact)$/.test(type);
   // A minus stays with the digits, unless the currency stands between the two.
@@ -111,40 +139,34 @@ function write(value: number, format: Intl.NumberFormatOptions, locale: string):
   const rest = parts.slice(first).findIndex(isSign);
   const last = rest < 0 ? parts.length : first + rest;
   const say = (some: Intl.NumberFormatPart[]) => some.map((part) => part.value).join("");
-  return {
-    before: say(parts.slice(0, first)),
-    number: say(parts.slice(first, last)),
-    after: say(parts.slice(last)),
-  };
+  const before = say(parts.slice(0, first));
+  const number = say(parts.slice(first, last));
+  const after =
+    whole === undefined ? say(parts.slice(last)) : ` ${labels.of(numbers.format(whole))}`;
+  const widest = Array.from(number).length * 0.6 + Array.from(before + after).length * 0.6 * 0.4;
+  return { before, number, after, widest };
 }
 
 function Figure({
-  figure: { label, value, of: whole, format = {}, text: words },
+  figure: { label, text: words },
+  written: { before, number, after, widest },
+  last,
   large,
   wide,
-  locale,
-  labels,
+  unknown,
 }: {
   figure: ExplainedFigure;
+  written: Written;
+  last: string;
   large: boolean;
   wide: boolean;
-  locale: string;
-  labels: typeof ourLabels;
+  unknown: string;
 }) {
-  const known = value === null ? null : write(value, format, locale);
-  const rest =
-    known && whole !== undefined
-      ? ` ${labels.of(new Intl.NumberFormat(locale, format).format(whole))}`
-      : known?.after;
-  // In ems of the number. What stands beside it has two fifths of its size.
-  const widest =
-    known &&
-    Array.from(known.number).length * 0.6 +
-      Array.from(`${known.before}${rest ?? ""}`).length * 0.6 * 0.4;
   return (
     <div
       className={cn(
-        "row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-0 border-border border-t pt-5 pb-10 last:pb-0 @[21.25rem]:nth-last-[-n+2]:pb-0",
+        "row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-0 border-border border-t pt-5 pb-10 last:pb-0",
+        last,
         wide && "col-span-full",
         large && "border-foreground @5xl:not-last:pb-12!",
       )}
@@ -156,24 +178,24 @@ function Figure({
       <dd
         className={cn(
           "wrap-anywhere row-start-1 min-w-0 self-baseline",
-          !known && "text-muted-foreground text-xl/7",
-          known && "font-semibold tabular-nums tracking-[-0.04em]",
+          !number && "text-muted-foreground text-xl/7",
+          number && "font-semibold tabular-nums tracking-[-0.04em]",
           // As large as the page allows, and never wider than its own column.
-          known &&
+          number &&
             (large
-              ? "text-[length:clamp(1rem,min(4rem+8cqi,(var(--room)-2rem)/var(--widest)),10rem)] leading-[0.9]"
-              : "text-[length:clamp(1rem,min(2.5rem+0.6cqi,(var(--room)/2-1.5rem)/var(--widest)),3.25rem)] leading-none"),
+              ? "text-[length:clamp(1rem,min(4rem+8cqi,var(--room)/var(--widest)),10rem)] leading-[0.9]"
+              : "text-[length:clamp(1rem,min(2.5rem+0.6cqi,var(--half)/var(--widest)),3.25rem)] leading-none"),
         )}
       >
-        {known ? (
+        {number ? (
           // The language of the number says which way it goes, and not the page.
           <bdi>
-            <Sign>{known.before}</Sign>
-            {known.number}
-            <Sign>{rest}</Sign>
+            <Sign>{before}</Sign>
+            {number}
+            <Sign>{after}</Sign>
           </bdi>
         ) : (
-          labels.unknown
+          unknown
         )}
       </dd>
       {words && (
