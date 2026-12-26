@@ -1,0 +1,14 @@
+{
+  "id": "wine-moon",
+  "title": "Wine glass with moon",
+  "category": "drinks",
+  "tags": [
+    "wine at night",
+    "night wine",
+    "sleeping wine",
+    "wine do not disturb",
+    "drink at night",
+    "night drink"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-moon" }]
+}

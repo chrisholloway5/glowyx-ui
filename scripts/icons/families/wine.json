@@ -1,0 +1,8 @@
+{
+  "id": "wine",
+  "title": "Wine glass",
+  "category": "drinks",
+  "names": ["wine", "drink"],
+  "shapes": [{ "part": "wine" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "music", "heart", "moon"]
+}
