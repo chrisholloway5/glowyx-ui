@@ -367,9 +367,7 @@ export function ProductListBrowse({
                     {isSoldOut ? (
                       <Badge variant="secondary">{labels.soldOut}</Badge>
                     ) : was ? (
-                      <Badge>
-                        <PriceSaving now={value} was={was} label={labels.saving} />
-                      </Badge>
+                      <PriceSaving now={value} was={was} label={labels.saving} />
                     ) : (
                       <Badge variant="secondary">{labels.isNew}</Badge>
                     )}
@@ -474,7 +472,7 @@ export function ProductListBrowse({
               value={sort}
               onValueChange={(next) => next && setState({ sort: next })}
             >
-              <SelectTrigger aria-label={labels.sort} className="min-w-0 max-w-full">
+              <SelectTrigger aria-label={labels.sort} className="w-auto min-w-0 max-w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent align="end">

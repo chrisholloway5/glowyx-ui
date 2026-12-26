@@ -104,7 +104,7 @@ export const labels = {
     to: "To",
     lowest: "Lowest price",
     highest: "Highest price",
-    open: (limit: string, end: "from" | "to") => (end === "from" ? limit : `${limit} or more`),
+    open: (limit: string, end: "from" | "to") => (end === "from" ? limit : `${limit}+`),
   },
   none: "Nothing here is all of that at once",
   /** Without one filter there would be so many. */
