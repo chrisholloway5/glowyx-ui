@@ -44,7 +44,11 @@ export function Rows<One extends { id: string }>(props: RowsProps<One>) {
     (row?.querySelector<HTMLElement>("button") ?? box.current)?.focus();
   }, [next]);
   return (
-    <div ref={box} tabIndex={-1} className="flex min-w-0 flex-col gap-4 outline-hidden">
+    <div
+      ref={box}
+      tabIndex={-1}
+      className="flex min-w-0 flex-col gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4"
+    >
       {rows.length === 0 ? (
         <p className="py-2 text-muted-foreground text-sm">{empty}</p>
       ) : (
