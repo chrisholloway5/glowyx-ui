@@ -2,7 +2,7 @@
   "id": "dynamics-forte",
   "title": "Forte",
   "category": "music",
-  "tags": ["loud", "dynamics", "notation", "f"],
+  "tags": ["loud", "dynamics", "notation", "f", "florin", "guilder", "function"],
   "shapes": [
     {
       "role": "line",

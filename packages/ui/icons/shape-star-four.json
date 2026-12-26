@@ -1,7 +1,0 @@
-{
-  "id": "shape-star-four",
-  "title": "Four-point star",
-  "category": "shapes",
-  "tags": ["sparkle", "geometry", "form", "shine"],
-  "shapes": [{ "role": "body", "star": [12, 12, 10.5, 4.5, 4], "r": 0.75 }]
-}

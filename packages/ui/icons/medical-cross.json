@@ -2,7 +2,7 @@
   "id": "medical-cross",
   "title": "Medical cross",
   "category": "health",
-  "tags": ["health", "pharmacy", "clinic", "medical", "plus"],
+  "tags": ["health", "pharmacy", "clinic", "medical", "plus", "cross shape", "first aid"],
   "shapes": [
     {
       "role": "body",

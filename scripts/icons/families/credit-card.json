@@ -3,7 +3,11 @@
   "title": "Credit card",
   "category": "payments",
   "names": ["bank card", "payment card"],
-  "shapes": [{ "part": "card" }],
+  "shapes": [
+    {
+      "part": "card"
+    }
+  ],
   "badges": [
     "x",
     "alert",
@@ -24,7 +28,6 @@
     "share",
     "down",
     "up",
-    "sync",
     "undo",
     "right",
     "left",
