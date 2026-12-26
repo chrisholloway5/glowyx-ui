@@ -25,7 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (34) ·
 [Commerce](#commerce) (39) ·
-[Website templates](#website-templates) (14) ·
+[Website templates](#website-templates) (15) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
@@ -641,6 +641,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
 | [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
+| [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |

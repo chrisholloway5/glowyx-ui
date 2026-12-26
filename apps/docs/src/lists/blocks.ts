@@ -14,6 +14,10 @@ export const blocks = {
     import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
       default: file.CtaCentered,
     })),
+  "features-grid": () =>
+    import("../blocks/features-grid/features-grid.tsx").then((file) => ({
+      default: file.FeaturesGrid,
+    })),
   "features-rows": () =>
     import("../blocks/features-rows/features-rows.tsx").then((file) => ({
       default: file.FeaturesRows,
