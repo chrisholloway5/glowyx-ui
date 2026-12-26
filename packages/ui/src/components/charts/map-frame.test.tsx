@@ -115,8 +115,11 @@ describe("MapFrame", () => {
     const { unmount } = render(<RoomMap start={0} />);
     expect(slider()).toHaveValue("2");
     unmount();
-    render(<RoomMap start={-1} />);
-    expect(slider()).toHaveValue("0");
+    for (const start of [-1, 99]) {
+      const { unmount } = render(<RoomMap start={start} />);
+      expect(slider()).toHaveValue("0");
+      unmount();
+    }
   });
 
   it("goes to the next mark that way with the arrows", () => {
@@ -176,6 +179,16 @@ describe("MapFrame", () => {
     expect(at("small")).toEqual(["20%", "50%"]);
     fireEvent.keyDown(slider(), { key: "0" });
     expect(svg()).toHaveAttribute("viewBox", "0 0 200 100");
+  });
+
+  it("enlarges the map round the mark that the keyboard is on", () => {
+    render(<RoomMap zoom maxZoom={2} />);
+    act(() => slider().focus());
+    expect(says()).toBe("large");
+    fireEvent.keyDown(slider(), { key: "+" });
+    fireEvent.keyDown(slider(), { key: "+" });
+    expect(svg()).toHaveAttribute("viewBox", "90 25 100 50");
+    expect(at("large")).toEqual(["90%", "50%"]);
   });
 
   it("leaves the browser's own zoom alone, and has no keys without zoom", () => {

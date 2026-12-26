@@ -141,7 +141,7 @@ export function useMapFrame({
   const cursor = useChartCursor({
     items: order.map((i) => (marks[i] as MapMark).id),
     plotRef,
-    start: start === null || start === undefined || start < 0 ? 0 : order.indexOf(start),
+    start: typeof start === "number" ? Math.max(0, order.indexOf(start)) : 0,
     step,
     locate: (pointer) => {
       const mark = meant(pointer);
@@ -180,8 +180,11 @@ export function useMapFrame({
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === "+" || event.key === "=") pan.zoomBy(KEY_ZOOM);
-    else if (event.key === "-") pan.zoomBy(1 / KEY_ZOOM);
+    // Round the reader's mark, or it would leave the frame, and its tooltip would stand beside the map.
+    const mark = reached === null ? undefined : marks[reached];
+    const at = mark && { x: mark.x / map.width, y: mark.y / map.height };
+    if (event.key === "+" || event.key === "=") pan.zoomBy(KEY_ZOOM, at);
+    else if (event.key === "-") pan.zoomBy(1 / KEY_ZOOM, at);
     else if (event.key === "0") pan.fit();
     else return;
     event.preventDefault();
@@ -197,6 +200,7 @@ export function useMapFrame({
     maxZoom,
     pan,
     detail: zoom ? 0.3 / maxZoom : 0.3,
+    // The type of `plot` has no keys, but whoever spreads it onto the plot takes them along.
     cursor: zoom ? { ...cursor, plot: { ...cursor.plot, ...{ onKeyDown } } } : cursor,
     plotRef,
   };
