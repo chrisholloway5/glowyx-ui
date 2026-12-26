@@ -34,7 +34,7 @@ npm run docs:dev         # starts the docs site on http://localhost:4321
 
 If something else has port 4321 already, ask for another: `npm run docs:dev -- --port 4322`.
 
-After you change a component, run `npm run build` again and reload the page. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read. Don't commit those lists: whoever merges writes them again ([how](docs/adding-a-piece.md#the-lists)).
+After you change a component, run `npm run build` again and reload the page. The site's own tabs and buttons follow when you start `npm run docs:dev` again. When you add, rename or remove a file or an export, run `npm run sync` first: it writes the lists that the package and the docs read. Don't commit those lists: whoever merges writes them again ([how](docs/adding-a-piece.md#the-lists)).
 
 [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) says what is where.
 

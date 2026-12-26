@@ -12,6 +12,7 @@ import {
   useState,
 } from "react";
 import { LoadFailed } from "../load-failed";
+import { wear } from "../looks";
 import { MadeUpLinks } from "../made-up-links";
 import { useMotionPaused } from "../motion";
 import { MotionNote } from "../motion-note";
@@ -303,9 +304,8 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
                 >
                   {ends ? (
                     <Button
+                      {...wear("look-small")}
                       id={FIRST_BUTTON}
-                      variant="outline"
-                      size="sm"
                       onClick={() => {
                         setStopped(false);
                         start();
@@ -319,9 +319,8 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
                   ) : null}
                   {canPause ? (
                     <Button
+                      {...wear("look-small")}
                       id={ends ? undefined : FIRST_BUTTON}
-                      variant="outline"
-                      size="sm"
                       onClick={() => setStopped(!paused)}
                     >
                       <span>
@@ -357,12 +356,10 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
             }}
           >
             <Button
-              variant="ghost"
-              size="sm"
+              {...wear("look-reset")}
               disabled={!changed}
               focusableWhenDisabled
               onClick={reset}
-              className="absolute end-2 top-2.5 h-7 px-2.5 text-muted-foreground"
             >
               Reset
             </Button>
@@ -399,13 +396,7 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
               </fieldset>
             ))}
             {folded > 0 ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="self-start"
-                aria-expanded={all}
-                onClick={() => setAll(!all)}
-              >
+              <Button {...wear("look-more")} aria-expanded={all} onClick={() => setAll(!all)}>
                 {all ? "Show fewer" : `${folded} more`}
               </Button>
             ) : null}
