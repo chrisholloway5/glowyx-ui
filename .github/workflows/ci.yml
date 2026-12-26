@@ -134,9 +134,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run sync
-      # The peer range promises React 18.2, so run the ui tests on 18.3 too, with its types.
-      - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1 @types/react@18.3 @types/react-dom@18.3
-      # That install can quietly keep React 19, so stop unless all four packages are on React 18.
+      # The peer range promises React 18.2, so run the ui tests on 18.3 too, with its types. npm ci has
+      # brought both, each as the lock file has it, and here the older one takes the place of the newer.
+      - name: Put React 18 in the place of the newest
+        working-directory: node_modules
+        run: |
+          rm -r react react-dom @types/react @types/react-dom
+          mv react-18 react
+          mv react-dom-18 react-dom
+          mv types-react-18 @types/react
+          mv types-react-dom-18 @types/react-dom
+      # Stop unless all four packages are on React 18: the tests would pass on 19 as well.
       - name: Check that React 18 is installed
         run: |
           node -e '

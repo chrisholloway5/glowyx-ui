@@ -178,8 +178,8 @@ export function readTime(value: TimeValue | null | undefined, timeZone = "UTC"):
   const day = Number(match[3] ?? 1);
   if (month < 0 || month > 11 || day < 1) return null;
   const start = utcDay(part(1), month, day);
-  // 30 February would become 2 March.
-  if (day > 28 && new Date(start).getUTCDate() !== day) return null;
+  // A Date ends in the year 275760. And 30 February would become 2 March.
+  if (Number.isNaN(start) || (day > 28 && new Date(start).getUTCDate() !== day)) return null;
 
   const clock =
     part(4) * HOUR +

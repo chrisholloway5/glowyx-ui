@@ -40,10 +40,11 @@ export interface ParseCsvOptions {
 }
 
 // The full-width signs count too: Japanese and Chinese spreadsheets read them as the plain ones.
-// A sign alone is no formula, and "-" often stands for "nothing".
-const formula = /^[=+\-@\t\r\n＝＋－＠][\s\S]/;
+// A sign alone is no formula, and "-" often stands for "nothing". At the start of a file, a byte order mark
+// is taken for the file's own, and what follows it for the first cell.
+const formula = /^\ufeff*[=+\-@\t\r\n＝＋－＠][\s\S]/;
 // "-12.50" from a database starts like a formula and is none.
-const plainNumber = /^[+-]?\d+(?:[.,]\d+)*%?$/;
+const plainNumber = /^\ufeff*[+-]?\d+(?:[.,]\d+)*%?$/;
 
 const pad = (value: number, length = 2) => String(value).padStart(length, "0");
 
@@ -98,10 +99,10 @@ export function toCsv<Row>(
   { separator = ",", bom = true, ...options }: ToCsvOptions = {},
 ): string {
   // Quoted as well: every other sign that readers may split by, so that they find the right one, and
-  // spaces at the ends, which some cut off. An empty field that is alone needs quotes because an
-  // empty line would be no row at all.
+  // spaces at the ends and a byte order mark at the start, which some cut off. An empty field that is
+  // alone needs quotes because an empty line would be no row at all.
   const alone = columns.filter(({ value }) => value).length === 1;
-  const needsQuotes = alone ? /[",;\t|\r\n]|^ | $|^$/ : /[",;\t|\r\n]|^ | $/;
+  const needsQuotes = alone ? /[",;\t|\r\n]|^[ \ufeff]| $|^$/ : /[",;\t|\r\n]|^[ \ufeff]| $/;
   return `${bom ? "\ufeff" : ""}${write(rows, columns, options, separator, needsQuotes)}`;
 }
 
@@ -111,7 +112,7 @@ export function toTsv<Row>(
   columns: readonly TableFileColumn<Row>[],
   options: ToTsvOptions = {},
 ): string {
-  return write(rows, columns, options, "\t", /^"|[\t\r\n]/);
+  return write(rows, columns, options, "\t", /^["\ufeff]|[\t\r\n]/);
 }
 
 /** Where the quotes opened at `open` close, or -1 when what follows shows that they are plain text. */

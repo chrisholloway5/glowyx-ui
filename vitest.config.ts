@@ -49,6 +49,16 @@ export default defineConfig({
           globalSetup: "../../scripts/docs/write-pages.ts",
         },
       },
+      {
+        // Rules for every input, tried on inputs that nobody thought of (packages/ui/test/fuzz/fuzz.ts).
+        test: {
+          name: "fuzz",
+          environment: "node",
+          include: ["packages/ui/test/fuzz/*.fuzz.ts", "scripts/**/*.fuzz.ts"],
+          // Long enough to make what it found as short as it gets.
+          testTimeout: 300_000 + Number(process.env.FUZZ_SECONDS ?? 0) * 1000,
+        },
+      },
     ],
   },
 });

@@ -117,6 +117,16 @@ Whole`;
     expect(parseVtt("")).toEqual([]);
     expect(parseVtt("WEBVTT")).toEqual([]);
   });
+
+  it("takes nothing but spaces for no name", () => {
+    expect(cue("<v  >Hello <v Ada>world")).toMatchObject({ speaker: "Ada", text: "Hello world" });
+  });
+
+  it("is done at once with a long row of spaces in a name that never ends", () => {
+    const began = performance.now();
+    expect(cue(`Hello <v${" ".repeat(100_000)}`)?.text).toBe("Hello <v");
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
 });
 
 describe("thumbnailAt", () => {

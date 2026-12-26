@@ -331,8 +331,9 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
     /** What is typed, as a number, or null when nothing is or it can't be read. */
     const readTyped = () => {
       if (typed === null) return null;
-      // The unit may be typed too: "1,5 kg".
-      const read = parseDecimal(unit ? typed.replace(/[\p{L}\s]+$/u, "") : typed, locale);
+      // The unit may be typed too: "1,5 kg". It is tried from its first letter only, not from each.
+      const number = unit ? typed.replace(/(?<![\p{L}\s])[\p{L}\s]+$/u, "") : typed;
+      const read = parseDecimal(number, locale);
       return read === null ? null : Number(read);
     };
 

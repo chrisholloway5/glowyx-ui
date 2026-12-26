@@ -203,6 +203,13 @@ describe("CodeField's checks", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Line 2: a comma is missing");
   });
 
+  it("finds the place at once where something is missing behind a very long word", () => {
+    const began = performance.now();
+    render(<Settings {...jsonRules} defaultValue={`["${"a".repeat(100_000)}"`} />);
+    expect(all("code-field-mark")[0]?.textContent).toBe('"');
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
   it("goes to a problem at a press", async () => {
     Element.prototype.scrollIntoView = vi.fn();
     render(<Settings {...jsonRules} defaultValue={'[\n  "a",\n  b\n]'} />);

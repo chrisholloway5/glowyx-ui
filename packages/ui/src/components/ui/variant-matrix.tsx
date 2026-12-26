@@ -216,6 +216,8 @@ interface Section {
 const NOTHING: VariantMatrixValue = {};
 /** So many numbers that are too high have a line of their own. */
 const PROBLEMS = 3;
+/** What a spreadsheet puts behind the last cell. Tried from the first sign of a row, not from each. */
+const lastBreaks = /(?<![\r\n])[\r\n]+$/;
 
 const labelOf = ({ label, value }: OptionValue) => label ?? value;
 
@@ -428,7 +430,7 @@ function Quantity({ cell, quantity, disabled, look }: QuantityProps) {
         onPaste={(event: ClipboardEvent<HTMLInputElement>) => {
           const text = event.clipboardData.getData("text/plain");
           // One number is typed text, which the browser puts where the caret is.
-          if (!/[\t\n\r]/.test(text.replace(/[\r\n]+$/, ""))) return;
+          if (!/[\t\n\r]/.test(text.replace(lastBreaks, ""))) return;
           event.preventDefault();
           setTyped(null);
           look.paste(variant, text, event.nativeEvent);
@@ -775,7 +777,7 @@ export const VariantMatrix = forwardRef<HTMLDivElement, VariantMatrixProps>(func
   });
 
   const paste = useStableCallback((from: VariantMatrixVariant, text: string, event: Event) => {
-    const copied = parseTsv(text.replace(/[\r\n]+$/, ""));
+    const copied = parseTsv(text.replace(lastBreaks, ""));
     const given = onPasteCells ? onPasteCells(copied) : copied;
     if (!given) return;
     const rows = sections.find(({ rows }) =>

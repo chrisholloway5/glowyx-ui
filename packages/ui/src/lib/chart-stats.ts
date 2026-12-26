@@ -116,8 +116,9 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
   // Freedman and Diaconis: twice the box, divided by the cube root of the count. When half the values
   // are equal there is no box, and Sturges's rule goes by the count alone.
   const box = valueAt(values, 75) - valueAt(values, 25);
-  const wished = count
-    ? span / Math.min(MOST_BINS, Math.max(1, Math.round(count)))
+  const parts = count && Math.min(MOST_BINS, Math.max(1, Math.round(count)));
+  const wished = parts
+    ? span / parts
     : box > 0
       ? (2 * box) / Math.cbrt(values.length)
       : span / Math.ceil(Math.log2(values.length) + 1);
@@ -127,7 +128,7 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
 
   // Equal parts of the room. Whole numbers keep whole steps: parts of 5.2 hold six of them, then five.
   if (span > 0 && min !== undefined && max !== undefined && !width && (count || !whole)) {
-    return between(min, max, Math.max(1, Math.round(span / (count ? wished : step))));
+    return between(min, max, parts || Math.max(1, Math.round(span / step)));
   }
   // A bin for each whole number has it in its middle. With the edges on the numbers, the last bin, closed
   // at both ends, would hold two of them.
@@ -136,7 +137,9 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
     return Array.from({ length: span + 2 }, (_, i) => start - 0.5 + i);
   }
   if (span === 0) {
-    step = width ?? roundStep(Math.abs(start) / 10 || 1, false);
+    // A width that is lost in the last digits of the value would make no bin at all.
+    const isSeen = width && clean(start - width) < start && clean(start + width) > start;
+    step = isSeen ? width : roundStep(Math.abs(start) / 10 || 1, false);
     if (min !== undefined) return [min, clean(min + step)];
     if (max !== undefined) return [clean(max - step), max];
     const from = clean(Math.floor(start / step + 1e-9) * step);

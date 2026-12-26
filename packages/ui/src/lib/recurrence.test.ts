@@ -227,6 +227,12 @@ describe("the text of iCalendar", () => {
   ])("says that %s holds something it doesn't know, and leaves the text alone", (text, part) => {
     expect(parseRecurrence(text)).toEqual({ unsupported: part, text });
   });
+
+  it("is done at once with a long row of spaces", () => {
+    const began = performance.now();
+    expect(parseRecurrence(`FREQ=DAILY${" ".repeat(100_000)}x`)).toHaveProperty("unsupported");
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
 });
 
 describe("describeRecurrence", () => {

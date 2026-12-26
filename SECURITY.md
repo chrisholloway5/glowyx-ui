@@ -47,6 +47,7 @@ Out of scope:
 - Workflows run with read-only permissions by default.
 - Secret scanning with push protection is on.
 - CodeQL scans all code.
+- Fuzz tests try the code that reads texts, numbers, dates and files on inputs that nobody thought of: a few with every change, and many more every week.
 - OpenSSF Scorecard checks the project's supply-chain practices every week.
 - Dependency review fails a pull request that adds a dependency with a known vulnerability of moderate severity or worse.
 - A version reaches npm from the Release workflow, with a record of where it was built (provenance), and only after a person approves it with a second factor.
