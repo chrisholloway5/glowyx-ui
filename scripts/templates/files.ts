@@ -4,12 +4,12 @@
  * says; and its sections, whose files are those of their own pages. All else there is the template's own.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import type { FontItem, TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { presetOf } from "../../apps/docs/src/content/template-look.ts";
 import { cssSnippet, fontUses } from "../../apps/docs/src/site/fonts/install.ts";
 import { fontFallbackCss } from "../../packages/ui/src/lib/font-fallbacks.ts";
-import { BLOCKS, blockFiles, byPath, type Library } from "../items/library.ts";
+import { BLOCKS, blockFiles, byPath, type Library, sourcesOf } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 
 type Settings = TemplateItem["look"]["settings"];
@@ -54,8 +54,8 @@ const ALWAYS_TO_BUILD = [
   "typescript",
 ];
 
-/** Where the code is that a template may get as a file of its own. */
-const LIB = "packages/ui/src/lib";
+/** Where the code is that a template may get as a file of its own, by the ending of that file. */
+const LIBS = { ts: "packages/ui/src/lib", tsx: "packages/ui/src/components/ui" };
 
 export const templatesIn = ({ items }: Pick<Library, "items">): TemplateItem[] =>
   items.filter((item) => item.kind === "template");
@@ -93,8 +93,9 @@ export function isWritten(path: string, root = repo): boolean {
   const [, section] = /^components\/(.+\/.+)$/.exec(inside) ?? [];
   if (section) return !isOwn(section) && existsSync(join(root, BLOCKS, section));
   // By its name it can't be told from a file of one's own, so that one mustn't have the name of any there.
-  const [, lib] = /^lib\/([\w-]+\.ts)$/.exec(inside) ?? [];
-  return (!!lib && existsSync(join(root, LIB, lib))) || existsSync(join(repo, BASE, inside));
+  const [, lib, ending] = /^lib\/([\w-]+\.(tsx?))$/.exec(inside) ?? [];
+  if (lib && existsSync(join(root, LIBS[ending === "tsx" ? "tsx" : "ts"], lib))) return true;
+  return existsSync(join(repo, BASE, inside));
 }
 
 /** The files of all templates that sync writes, once it has. */
@@ -125,15 +126,14 @@ export function templateFiles(library: Library, item: TemplateItem): Written {
     }
   }
 
-  for (const id of item.libs ?? []) {
-    // What stands beside it there is part of the package here.
-    const code = library
-      .read(`${LIB}/${id}.ts`)
-      .replace(/(\bfrom )"\.\/[\w-]+\.js"/g, '$1"glowyx-ui"');
-    copies.set(`${folder}/lib/${id}.ts`, code);
-  }
-
   const made = new Map<string, string>();
+  for (const id of item.libs ?? []) {
+    for (const path of sourcesOf(library, id)) {
+      // What it takes from its neighbours there is part of the package here, so several lines may become one.
+      const code = library.read(path).replace(/(\bfrom )"\.[\w./-]+\.js"/g, '$1"glowyx-ui"');
+      made.set(`${folder}/lib/${posix.basename(path)}`, code);
+    }
+  }
   const pairing = library.byId.get(item.look.pairing);
   if (pairing?.kind === "font") {
     made.set(`${folder}/${LOOK_CSS}`, lookCss(library, item.look.settings, pairing));

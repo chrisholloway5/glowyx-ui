@@ -57,9 +57,12 @@ const files = {
   ...entry("lib", "feed"),
   "packages/ui/src/lib/feed.ts":
     'import { day } from "./days.js";\n\nexport const feed = () => day;\n',
-  ...entry("lib", "days", { exports: ["day"] }),
-  "packages/ui/src/lib/days.ts": "export const day = 1;\n",
-  ...shop({ libs: ["feed"] }),
+  ...entry("lib", "days", { exports: ["day", "hour"] }),
+  "packages/ui/src/lib/days.ts": "export const day = 24;\nexport const hour = 1;\n",
+  ...entry("lib", "facts"),
+  "packages/ui/src/components/ui/facts.tsx":
+    'import { hour } from "../../lib/days.js";\nimport { day } from "../../lib/days.js";\n\nexport const Facts = () => day / hour;\n',
+  ...shop({ libs: ["feed", "facts"] }),
   [`${site}/README.md`]: "# Shop\n",
   [`${site}/app/globals.css`]: '@import "tailwindcss";\n',
   [`${site}/app/icon.svg`]: "<svg/>\n",
@@ -104,6 +107,10 @@ describe("sync of a template", () => {
       'import { day } from "glowyx-ui";\n\nexport const feed = () => day;\n',
     );
     expect(isWritten(`${site}/lib/feed.ts`, root)).toBe(true);
+    expect(read("lib/facts.tsx")).toBe(
+      'import { day, hour } from "glowyx-ui";\n\nexport const Facts = () => day / hour;\n',
+    );
+    expect(isWritten(`${site}/lib/facts.tsx`, root)).toBe(true);
     expect(isWritten(`${site}/lib/start.ts`, root)).toBe(false);
   });
 

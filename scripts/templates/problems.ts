@@ -2,7 +2,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, posix } from "node:path";
 import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
-import { BLOCKS, blockFiles, type Library } from "../items/library.ts";
+import { BLOCKS, blockFiles, type Library, stemOf } from "../items/library.ts";
 import { ENTRIES, repo } from "../items/load.ts";
 import {
   BASE,
@@ -76,14 +76,14 @@ export function templateProblems(
     say(itsEntry, `"${item.look.pairing}" is no pairing of fonts`);
   }
 
-  const libs = item.libs ?? [];
+  const libs: readonly string[] = item.libs ?? [];
   for (const id of libs) {
     const lib = byId.get(id);
     if (lib?.kind !== "lib") say(itsEntry, `"${id}" is no lib`);
     else if (lib.exports) say(itsEntry, `"${id}" is in glowyx-ui, so it needs no file of its own`);
   }
   for (const path of filesIn(root, `${folder}/lib`)) {
-    if (isWritten(path, root) && !libs.some((id) => path.endsWith(`/lib/${id}.ts`))) {
+    if (isWritten(path, root) && !libs.includes(stemOf(path))) {
       const name = posix.basename(path);
       if (!shared.includes(`lib/${name}`)) {
         say(path, "has the name of a lib of ours that the entry doesn't name");
