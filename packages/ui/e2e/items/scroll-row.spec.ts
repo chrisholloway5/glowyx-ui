@@ -56,12 +56,21 @@ test("a plain wheel over it moves the page", async ({ page }) => {
   expect(await at(page)).toBe(0);
 });
 
-test("Tab brings a cut item wholly into sight", async ({ page }) => {
+test("Tab brings a cut item wholly into sight", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   await open(page);
+  // With motion: a smooth scroll is the one that a browser's own scrolling to the focus stops.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await row(page).evaluate((el) => el.scrollTo({ left: 100, behavior: "instant" }));
-  await page.getByRole("link", { name: "Picture 3" }).focus();
+  const [before, cut] = [3, 4].map((n) => page.getByRole("link", { name: `Picture ${n}` }));
+  if (!before || !cut) throw new Error("no pictures");
+  await before.focus();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Picture 4" })).toBeFocused();
+  // Safari's Tab leaves links out unless people set it otherwise. The key still says who is there.
+  if (browserName === "webkit") await cut.focus();
+  await expect(cut).toBeFocused();
   await expect
     .poll(async () => {
       const [start = 0, end = 999] = await spot(page, 4);
