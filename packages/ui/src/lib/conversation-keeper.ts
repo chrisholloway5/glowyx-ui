@@ -237,7 +237,11 @@ export function createConversationKeeper() {
       pinned = null;
       if (!ride || !viewport || !column) return;
       ride = null;
-      // To where it stands already: that stops whatever still glides.
+      const { scrollTop, scrollHeight, clientHeight } = viewport;
+      // Whatever still glides there stops. In Firefox only for a place other than the one that the page
+      // last heard of, so it is a pixel on.
+      const step = scrollHeight - clientHeight - scrollTop < 1 ? -1 : 1;
+      viewport.scrollTo({ top: scrollTop + step, behavior: "instant" });
       const offset = topOf(viewport, column) - GAP;
       void scrollToElement(column, { within: viewport, offset, smooth: false });
     },
