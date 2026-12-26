@@ -367,7 +367,10 @@ describe("the jobs that are left out", () => {
     // The checks of the whole templates run with the site's.
     const first =
       /^packages\/ui\/(?!e2e\/templates\/)|^(?:scripts\/(?:icons|package|registry)|apps\/docs\/src\/(?:content\/items|examples|blocks|variants))\/(?!.*\.test\.tsx?$)/;
-    expect(readers(first, (path) => isOfTheSite(path) || isWords(path))).toEqual([]);
+    // sourceOf names the readme of a whole template, and only the site's pages ask for that one.
+    const known = "apps/docs/src/content/source-file.ts reads templates/";
+    const lines = readers(first, (path) => isOfTheSite(path) || isWords(path));
+    expect(lines.filter((line) => line !== known)).toEqual([]);
   });
 
   it("are there for every whole template when a file changes that all of them are made with", () => {
