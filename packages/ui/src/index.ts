@@ -1576,6 +1576,20 @@ export {
   type BarsLoaderProps,
 } from "./components/ui/bars-loader.js";
 export {
+  BentoGrid,
+  type BentoGridOwnProps,
+  type BentoGridProps,
+  BentoTile,
+  BentoTileMedia,
+  type BentoTileMediaOwnProps,
+  type BentoTileMediaProps,
+  type BentoTileOwnProps,
+  type BentoTileProps,
+  BentoTileText,
+  type BentoTileTextOwnProps,
+  type BentoTileTextProps,
+} from "./components/ui/bento-grid.js";
+export {
   Blockquote,
   type BlockquoteOwnProps,
   type BlockquoteProps,
@@ -1783,6 +1797,27 @@ export {
   CardTitle,
   type CardTitleProps,
 } from "./components/ui/card.js";
+export {
+  Carousel,
+  CarouselIndicator,
+  type CarouselIndicatorOwnProps,
+  type CarouselIndicatorProps,
+  type CarouselLabels,
+  CarouselNext,
+  type CarouselNextProps,
+  type CarouselOwnProps,
+  CarouselPrevious,
+  type CarouselPreviousProps,
+  type CarouselProps,
+  CarouselRotation,
+  type CarouselRotationProps,
+  CarouselSlide,
+  type CarouselSlideProps,
+  CarouselViewport,
+  type CarouselViewportProps,
+  type UseCarouselReturn,
+  useCarousel,
+} from "./components/ui/carousel.js";
 export {
   Cart,
   type CartAmounts,
@@ -4299,6 +4334,15 @@ export {
   type PhotoCollageOwnProps,
   type PhotoCollageProps,
 } from "./components/ui/photo-collage.js";
+export {
+  PhotoGrid,
+  PhotoGridItem,
+  type PhotoGridItemOwnProps,
+  type PhotoGridItemProps,
+  type PhotoGridOwnProps,
+  type PhotoGridPhoto,
+  type PhotoGridProps,
+} from "./components/ui/photo-grid.js";
 export {
   PickupPicker,
   PickupPickerItem,
@@ -7066,6 +7110,13 @@ export {
   type EncodedBarcode,
   encodeBarcode,
 } from "./lib/barcode-encode.js";
+export {
+  type BentoPlan,
+  type BentoSpan,
+  closePlan,
+  planTiles,
+  readPlan,
+} from "./lib/bento-grid-plan.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export {
   type CanvasPoint,

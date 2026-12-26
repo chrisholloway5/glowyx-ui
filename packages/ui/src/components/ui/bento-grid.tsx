@@ -494,7 +494,7 @@ export interface BentoTileTextOwnProps {
   /** A small picture at the head of the tile, for the eye only. */
   icon?: ReactNode | undefined;
   /** The size of the title. Default `"sm"`. */
-  size?: SectionItemTitleOwnProps["size"];
+  size?: SectionItemTitleOwnProps["size"] | undefined;
   /** Where the lines begin. Default `"start"`. */
   align?: "start" | "center" | undefined;
   /** The level of this title, in place of the grid's `headingLevel`. */

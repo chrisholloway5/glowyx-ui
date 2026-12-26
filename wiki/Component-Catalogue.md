@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->568 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->571 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,9 +13,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (82) ·
 [Dates and times](#dates-and-times) (37) ·
 [Data display](#data-display) (48) ·
-[Media](#media) (28) ·
+[Media](#media) (30) ·
 [Navigation](#navigation) (37) ·
-[Layout](#layout) (19) ·
+[Layout](#layout) (20) ·
 [Overlays](#overlays) (23) ·
 [Feedback](#feedback) (42) ·
 [Charts](#charts) (68) ·
@@ -229,6 +229,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Browser Frame](https://glowyx-ui.com/docs/components/browser-frame/) | Puts a page of yours in a plain browser or app window, live or as a picture. |
 | [Call Grid](https://glowyx-ui.com/docs/components/call-grid/) | Tiles for the people in a video call: who speaks, who is muted, whose camera is off. |
 | [Camera Capture](https://glowyx-ui.com/docs/components/camera-capture/) | Takes a photo with the device's camera, with a guide and a second try. |
+| [Carousel](https://glowyx-ui.com/docs/components/carousel/) | A row of slides to swipe, press or key through, one or several at a time. |
 | [Device Frame](https://glowyx-ui.com/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
 | [Figure](https://glowyx-ui.com/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
@@ -245,6 +246,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Media Player](https://glowyx-ui.com/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Media Player Options](https://glowyx-ui.com/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
 | [Photo Collage](https://glowyx-ui.com/docs/components/photo-collage/) | The photos of a post or a message as one tidy block, however many there are. |
+| [Photo Grid](https://glowyx-ui.com/docs/components/photo-grid/) | Many photos in even rows or squares, laid out before any of them loads. |
 | [Transcript](https://glowyx-ui.com/docs/components/transcript/) | The words of a video or recording, marked as they are said and pressed to jump. |
 | [Video Embed](https://glowyx-ui.com/docs/components/video-embed/) | Another site's video that loads only when somebody presses play. |
 | [Video Player](https://glowyx-ui.com/docs/components/video-player/) | A video with captions, chapters, speed, picture in picture and fullscreen. |
@@ -299,6 +301,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Aspect Ratio](https://glowyx-ui.com/docs/components/aspect-ratio/) | Holds a fixed shape for a picture, video or map, so that the page doesn't jump. |
 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/) | A part of a page with an effect or a picture behind its content. |
+| [Bento Grid](https://glowyx-ui.com/docs/components/bento-grid/) | Tiles of different sizes that always close to a full rectangle. |
 | [Container](https://glowyx-ui.com/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
 | [Grid](https://glowyx-ui.com/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://glowyx-ui.com/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |

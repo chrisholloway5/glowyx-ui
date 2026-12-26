@@ -91,6 +91,8 @@ import barsLoaderItem from "../content/items/bars-loader.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
+import bentoGridItem from "../content/items/bento-grid.ts";
+import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
@@ -122,6 +124,8 @@ import candlestickChartItem from "../content/items/candlestick-chart.ts";
 import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
+import carouselItem from "../content/items/carousel.ts";
+import carouselStopsItem from "../content/items/carousel-stops.ts";
 import cartItem from "../content/items/cart.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
 import cartFillIconItem from "../content/items/cart-fill-icon.ts";
@@ -763,6 +767,7 @@ import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
 import photoCollageItem from "../content/items/photo-collage.ts";
+import photoGridItem from "../content/items/photo-grid.ts";
 import pickerPartsItem from "../content/items/picker-parts.ts";
 import pickupPickerItem from "../content/items/pickup-picker.ts";
 import pictureFrameItem from "../content/items/picture-frame.ts";
@@ -1105,6 +1110,7 @@ import useAutoAdvanceItem from "../content/items/use-auto-advance.ts";
 import useBackgroundItem from "../content/items/use-background.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
+import useCarouselScrollItem from "../content/items/use-carousel-scroll.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
@@ -1456,6 +1462,7 @@ export const items = listOf(
   browserFrameItem,
   callGridItem,
   cameraCaptureItem,
+  carouselItem,
   deviceFrameItem,
   documentViewerItem,
   figureItem,
@@ -1472,6 +1479,7 @@ export const items = listOf(
   mediaPlayerItem,
   mediaPlayerOptionsItem,
   photoCollageItem,
+  photoGridItem,
   transcriptItem,
   videoEmbedItem,
   videoPlayerItem,
@@ -1516,6 +1524,7 @@ export const items = listOf(
   workspaceSwitcherItem,
   aspectRatioItem,
   backdropItem,
+  bentoGridItem,
   containerItem,
   gridItem,
   labelledSeparatorItem,
@@ -2171,6 +2180,7 @@ export const items = listOf(
   barcodeCheckItem,
   barcodeEncodeItem,
   beamConnectorPathItem,
+  bentoGridPlanItem,
   boxGeometryItem,
   bumpChartPathsItem,
   bumpChartRanksItem,
@@ -2181,6 +2191,8 @@ export const items = listOf(
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
+  useCarouselScrollItem,
+  carouselStopsItem,
   cartLinesItem,
   changeDetailsItem,
   chartAxisMathItem,

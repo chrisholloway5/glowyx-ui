@@ -284,6 +284,14 @@
       "types": "./dist/components/effects/beams.d.ts",
       "default": "./dist/components/effects/beams.js"
     },
+    "./bento-grid": {
+      "types": "./dist/components/ui/bento-grid.d.ts",
+      "default": "./dist/components/ui/bento-grid.js"
+    },
+    "./bento-grid-plan": {
+      "types": "./dist/lib/bento-grid-plan.d.ts",
+      "default": "./dist/lib/bento-grid-plan.js"
+    },
     "./blockquote": {
       "types": "./dist/components/ui/blockquote.d.ts",
       "default": "./dist/components/ui/blockquote.js"
@@ -371,6 +379,10 @@
     "./card": {
       "types": "./dist/components/ui/card.d.ts",
       "default": "./dist/components/ui/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/components/ui/carousel.d.ts",
+      "default": "./dist/components/ui/carousel.js"
     },
     "./cart": {
       "types": "./dist/components/ui/cart.d.ts",
@@ -1767,6 +1779,10 @@
     "./photo-collage": {
       "types": "./dist/components/ui/photo-collage.d.ts",
       "default": "./dist/components/ui/photo-collage.js"
+    },
+    "./photo-grid": {
+      "types": "./dist/components/ui/photo-grid.d.ts",
+      "default": "./dist/components/ui/photo-grid.js"
     },
     "./pickup-picker": {
       "types": "./dist/components/ui/pickup-picker.d.ts",

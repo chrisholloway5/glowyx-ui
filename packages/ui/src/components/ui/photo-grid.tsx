@@ -161,7 +161,7 @@ export interface PhotoGridItemOwnProps {
   /** The photo. */
   photo: PhotoGridPhoto;
   /** What lies on it, such as a menu or a ring while it is uploaded. Place it with `absolute`. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 export type PhotoGridItemProps = PhotoGridItemOwnProps & Omit<PartProps<"li">, "children">;
 

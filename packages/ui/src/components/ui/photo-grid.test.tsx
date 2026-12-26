@@ -334,6 +334,21 @@ describe("PhotoGrid", () => {
       expect(screen.getAllByRole("button", { name: "More" })).toHaveLength(2);
     });
 
+    it("selects a run of them with Shift, over what is no photo", () => {
+      render(
+        <PhotoGrid selectable>
+          <Own photo={photos[0] as PhotoGridPhoto} />
+          <Own photo={photos[1] as PhotoGridPhoto} />
+          <li>Add photos</li>
+          <Own photo={photos[3] as PhotoGridPhoto} />
+          <Own photo={photos[4] as PhotoGridPhoto} />
+        </PhotoGrid>,
+      );
+      fireEvent.click(check("Select The tower"));
+      pressWithShift(check("Select The hut"));
+      expect(chosen()).toEqual(["The tower", "The bay", "The hut"]);
+    });
+
     it("asks a component of your own for the photo that it hides", () => {
       const log = vi.spyOn(console, "warn").mockImplementation(() => {});
       render(

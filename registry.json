@@ -2094,6 +2094,18 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides to swipe, press or key through, one or several at a time.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
@@ -2281,6 +2293,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/photo-collage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "photo-grid",
+      "type": "registry:ui",
+      "title": "Photo Grid",
+      "description": "Many photos in even rows or squares, laid out before any of them loads.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/photo-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2813,6 +2837,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/backdrop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento Grid",
+      "description": "Tiles of different sizes that always close to a full rectangle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bento-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11379,6 +11415,18 @@
       ]
     },
     {
+      "name": "bento-grid-plan",
+      "type": "registry:lib",
+      "title": "Bento Grid Plan",
+      "description": "Works out where tiles of different sizes lie, and lets them grow over the holes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bento-grid-plan.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "box-geometry",
       "type": "registry:lib",
       "title": "Box Geometry",
@@ -11494,6 +11542,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-carousel-scroll",
+      "type": "registry:hook",
+      "title": "Carousel Scroll",
+      "description": "Keeps a row of slides that the browser scrolls in step with a number.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-carousel-scroll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "carousel-stops",
+      "type": "registry:lib",
+      "title": "Carousel Stops",
+      "description": "Works out where a row of slides comes to rest, and which slide is there.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/carousel-stops.ts",
           "type": "registry:lib"
         }
       ]
