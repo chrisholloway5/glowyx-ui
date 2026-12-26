@@ -25,7 +25,7 @@ Report it privately through GitHub instead:
 - An assessment and a planned fix date within **10 working days**.
 - Credit in the release notes and the published advisory, unless you'd rather stay anonymous.
 
-If the report is confirmed, we fix it in a private branch, publish a patched version and then publish a GitHub Security Advisory.
+If the report is confirmed, we fix it in a private branch, publish a patched version whose release notes name the weakness, with its CVE if it has one, and then publish a GitHub Security Advisory.
 
 ## Check the package you have
 
@@ -60,6 +60,25 @@ Out of scope:
 
 - Vulnerabilities in third-party dependencies that are already publicly known. Dependabot tracks these. Report them upstream, though a heads-up is still welcome.
 - Problems that need a compromised developer machine or a malicious browser extension.
+
+## What the library does, and what stays yours
+
+The components draw what your app gives them, in the browser or on your server. They guard no secrets and check nobody's rights.
+
+You can count on this:
+
+- **Text stays text.** No component has a prop of its own for HTML, so what somebody typed is shown and never run. React's `dangerouslySetInnerHTML` works on them as on any element.
+- **Nothing is sent by itself.** There is no tracking. A component asks another server only when you give it an address there, such as that of a picture, a sound or a video.
+- **A `Link` doesn't follow `javascript:`.** When such an address is in its `href`, or in the `href` or `to` of the router's link in `render`, the words stay, and nobody can press them.
+- **`toCsv` and `toTsv` keep a spreadsheet from running a cell as a formula**, unless you ask for it.
+- **A Content Security Policy can be on.** The docs say [what it has to allow](https://glowyx-ui.com/docs/content-security-policy/).
+
+This is yours to do:
+
+- **Check everything again on your server.** Required fields, limits and file types help people to get it right. Anybody can go round them.
+- **Check addresses that strangers or a model wrote.** Most components use an address as it is. Ask [`safeUrl`](packages/ui/src/lib/safe-url.ts) first, or put a [Link Guard](https://glowyx-ui.com/docs/components/link-guard/) around the links.
+- **Clean HTML that you put on a page yourself.** The library has nothing for that.
+- **Keep up to date.** Only the latest version gets fixes.
 
 ## How the project protects itself
 
