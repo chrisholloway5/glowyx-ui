@@ -20,6 +20,16 @@ const faultOf = (text: string) => {
   return "fault" in read ? [read.fault.line, read.fault.column] : null;
 };
 
+describe("a map whose key can't be written", () => {
+  const map = new Map<unknown, unknown>([[Object.create(null), 1]]);
+
+  it("still has its lines, and can be copied", () => {
+    const { root, childrenOf } = jsonTree(map, { pageSize: 100, sortKeys: false });
+    expect(childrenOf(root).map(({ name }) => name)).toEqual(["[object Object]"]);
+    expect(JSON.parse(jsonText(map))).toEqual({ "[object Object]": 1 });
+  });
+});
+
 describe("parseJson", () => {
   it("reads what JSON.parse reads", () => {
     for (const text of [
@@ -39,6 +49,12 @@ describe("parseJson", () => {
     expect(read.map(String)).toEqual(["123456789012345678", "0.1", "1.0", "1e3", "1e999", "-0"]);
     expect(read[1]).toBe(0.1);
     expect(read[0]).toBeInstanceOf(JsonNumber);
+  });
+
+  it("counts no column for the mark that some programs put in front", () => {
+    expect(parsed("\ufeff[1]")).toEqual([1]);
+    expect(faultOf("\ufeff[1,]")).toEqual([1, 4]);
+    expect(faultOf("\ufeff[1,\n]")).toEqual([2, 1]);
   });
 
   it("takes __proto__ for a key like any other", () => {

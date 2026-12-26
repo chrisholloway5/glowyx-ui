@@ -81,7 +81,9 @@ function put(target: Record<string, unknown>, key: string, value: unknown) {
  * the fault is. It doesn't call itself: a text of ten thousand brackets would overflow the stack.
  */
 export function parseJson(text: string): { value: unknown } | { fault: JsonFault } {
-  let at = 0;
+  // The byte order mark that some programs put in front, which nobody sees.
+  const start = text.startsWith("\ufeff") ? 1 : 0;
+  let at = start;
   const take = (pattern: RegExp): string | undefined => {
     pattern.lastIndex = at;
     const found = pattern.exec(text)?.[0];
@@ -89,7 +91,7 @@ export function parseJson(text: string): { value: unknown } | { fault: JsonFault
     return found;
   };
   const fault = (): { fault: JsonFault } => {
-    const before = text.slice(0, at).split(/\r\n?|\n/);
+    const before = text.slice(start, at).split(/\r\n?|\n/);
     return {
       fault: { offset: at, line: before.length, column: (before.at(-1)?.length ?? 0) + 1 },
     };
@@ -151,8 +153,6 @@ export function parseJson(text: string): { value: unknown } | { fault: JsonFault
     return true;
   };
 
-  // The byte order mark that some programs put in front.
-  if (text.startsWith("\ufeff")) at = 1;
   for (;;) {
     take(space);
     const sign = text[at];
@@ -236,11 +236,20 @@ type Entry = readonly [name: string, value: unknown, place: string, isIndex: boo
 const plainKey = /^[\p{L}_$][\p{L}\p{N}_$]*$/u;
 const placeOf = (key: string) => (plainKey.test(key) ? `.${key}` : `[${JSON.stringify(key)}]`);
 
+/** An object may have a toString that throws, or none at all. */
+function wordOf(value: unknown): string {
+  try {
+    return String(value);
+  } catch {
+    return Object.prototype.toString.call(value);
+  }
+}
+
 /** A key of a map can be anything. One that is no text or number is known by its place. */
 function entryOfMap([key, value]: [unknown, unknown], at: number): Entry {
   if (typeof key === "string") return [key, value, placeOf(key), false];
   if (typeof key === "number") return [String(key), value, `[${key}]`, false];
-  return [String(key), value, `[#${at}]`, false];
+  return [wordOf(key), value, `[#${at}]`, false];
 }
 
 /** What a getter gives, or the error that it throws. */
@@ -379,12 +388,7 @@ export function writtenValue({ value, kind }: JsonNode): string {
   if (kind === "function") return `\u0192 ${(value as { name: string }).name || "anonymous"}()`;
   if (typeof value === "bigint") return `${value}n`;
   if (Object.is(value, -0)) return "-0";
-  try {
-    return String(value);
-  } catch {
-    // An object may have a toString that throws.
-    return Object.prototype.toString.call(value);
-  }
+  return wordOf(value);
 }
 
 // ---- Copying.
@@ -453,7 +457,7 @@ export function jsonText(value: unknown): string {
       continue;
     }
     const [key, one] = next.value;
-    const before = `${count > 0 ? "," : ""}${line()}${isList ? "" : `${JSON.stringify(String(key))}: `}`;
+    const before = `${count > 0 ? "," : ""}${line()}${isList ? "" : `${JSON.stringify(wordOf(key))}: `}`;
     if (begin(one, before)) inner.count += 1;
     else if (isList) {
       text += `${before}null`;
