@@ -18,6 +18,7 @@ export default function JsonViewerInvalid() {
         <FieldLabel>Webhook body</FieldLabel>
         <Textarea
           rows={6}
+          dir="ltr"
           value={text}
           onChange={(event) => setText(event.target.value)}
           spellCheck={false}

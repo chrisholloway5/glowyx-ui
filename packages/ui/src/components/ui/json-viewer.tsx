@@ -697,79 +697,88 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
           {toolbar && content.state !== "empty" && (
             <div
               data-slot="json-viewer-toolbar"
-              className="flex flex-wrap items-center gap-1 border-border border-b p-2 font-sans"
+              className="@container shrink-0 border-border border-b font-sans"
             >
-              {data && (
-                <>
-                  <SearchField
-                    size="sm"
-                    aria-label={words.search}
-                    placeholder={words.search}
-                    value={typed}
-                    onValueChange={(text) => setTyped(text)}
-                    // Whoever can't see the marked line hears which one it is.
-                    resultText={current ? `${count}: ${describe(current)}` : count}
-                    onKeyDown={(event) => {
-                      if (event.nativeEvent.isComposing) return;
-                      if (event.key === "Enter") turn(event.shiftKey ? -1 : 1);
-                      else if (event.key === "ArrowDown") enter();
-                      else return;
-                      event.preventDefault();
-                    }}
-                    className="min-w-32 flex-1"
-                  />
-                  {query && (
-                    <span
-                      data-slot="json-viewer-count"
-                      className="px-1 text-muted-foreground text-xs tabular-nums"
-                    >
-                      {count}
-                    </span>
+              <div data-slot="json-viewer-tools" className="flex flex-wrap items-center gap-1 p-2">
+                {data && (
+                  <>
+                    <SearchField
+                      size="sm"
+                      aria-label={words.search}
+                      placeholder={words.search}
+                      value={typed}
+                      onValueChange={(text) => setTyped(text)}
+                      // Whoever can't see the marked line hears which one it is.
+                      resultText={current ? `${count}: ${describe(current)}` : count}
+                      onKeyDown={(event) => {
+                        if (event.nativeEvent.isComposing) return;
+                        if (event.key === "Enter") turn(event.shiftKey ? -1 : 1);
+                        else if (event.key === "ArrowDown") enter();
+                        else return;
+                        event.preventDefault();
+                      }}
+                      className="@md:flex-1 @md:basis-32 basis-full"
+                    />
+                    <div data-slot="json-viewer-steps" className="flex items-center">
+                      {query && (
+                        <span
+                          data-slot="json-viewer-count"
+                          className="whitespace-nowrap px-1 text-muted-foreground text-xs tabular-nums"
+                        >
+                          {count}
+                        </span>
+                      )}
+                      <IconButton
+                        label={words.previous}
+                        variant="ghost"
+                        size="sm"
+                        disabled={total === 0}
+                        onClick={() => turn(-1)}
+                      >
+                        <ChevronUpIcon />
+                      </IconButton>
+                      <IconButton
+                        label={words.next}
+                        variant="ghost"
+                        size="sm"
+                        disabled={total === 0}
+                        onClick={() => turn(1)}
+                      >
+                        <ChevronDownIcon />
+                      </IconButton>
+                    </div>
+                  </>
+                )}
+                <div data-slot="json-viewer-whole" className="ms-auto flex items-center">
+                  {data && (
+                    <>
+                      <IconButton
+                        label={words.openAll}
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => change(openable(data, Number.POSITIVE_INFINITY))}
+                      >
+                        <ChevronsUpDownIcon />
+                      </IconButton>
+                      <IconButton
+                        label={words.closeAll}
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => change([WHOLE])}
+                      >
+                        <ChevronsDownUpIcon />
+                      </IconButton>
+                    </>
                   )}
-                  <IconButton
-                    label={words.previous}
-                    variant="ghost"
+                  <CopyButton
+                    value={all}
+                    label={words.copyAll}
+                    copiedLabel={words.copied}
+                    errorLabel={words.notCopied}
                     size="sm"
-                    disabled={total === 0}
-                    onClick={() => turn(-1)}
-                  >
-                    <ChevronUpIcon />
-                  </IconButton>
-                  <IconButton
-                    label={words.next}
-                    variant="ghost"
-                    size="sm"
-                    disabled={total === 0}
-                    onClick={() => turn(1)}
-                  >
-                    <ChevronDownIcon />
-                  </IconButton>
-                  <IconButton
-                    label={words.openAll}
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => change(openable(data, Number.POSITIVE_INFINITY))}
-                  >
-                    <ChevronsUpDownIcon />
-                  </IconButton>
-                  <IconButton
-                    label={words.closeAll}
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => change([WHOLE])}
-                  >
-                    <ChevronsDownUpIcon />
-                  </IconButton>
-                </>
-              )}
-              <CopyButton
-                value={all}
-                label={words.copyAll}
-                copiedLabel={words.copied}
-                errorLabel={words.notCopied}
-                size="sm"
-                className="ms-auto"
-              />
+                  />
+                </div>
+              </div>
             </div>
           )}
           {body}

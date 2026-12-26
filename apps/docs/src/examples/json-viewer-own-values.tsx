@@ -25,7 +25,7 @@ function drawValue(value: unknown) {
     return (
       <span className="inline-flex items-center gap-1.5">
         <span
-          className="size-3 rounded-sm border border-foreground/20"
+          className="size-3 rounded-sm border border-foreground/20 forced-color-adjust-none"
           style={{ backgroundColor: value }}
         />
         {value}
