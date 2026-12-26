@@ -121,6 +121,9 @@ describe("completeMarkdown", () => {
     ["You need\n==", "You need\n"],
     // A point or bold, nobody knows yet.
     ["a **b\n*", "a **b**\n"],
+    ["- *", "- "],
+    ["- a\n  1. *", "- a\n  1. "],
+    ["> - *", "> - "],
     ["- [", "- "],
     ["- [x", "- "],
   ])("leaves out marks that have nothing behind them yet: %j", (text, whole) => {

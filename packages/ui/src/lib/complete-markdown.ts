@@ -455,11 +455,11 @@ export function completeMarkdown(text: string): string {
     return half ? text + open.char.repeat(open.size - mark.length) : `${text}\n${end}`;
   }
   if (arriving && !literal) {
-    // A single star may become a point or bold. Below words, a line or two would make a heading of them,
-    // and the marks of a quote alone would end what they have open. All of these at once: a call for each
-    // is too much for a long row of them.
+    // A single star may become a point or bold, also behind the mark of a point. Below words, a line or
+    // two would make a heading of them, and the marks of a quote alone would end what they have open. All
+    // of these at once: a call for each is too much for a long row of them.
     const held =
-      /^[ \t>]*(?=\*$)/.exec(words) ??
+      /^(?:[ \t>]|(?:[-*+]|\d{1,9}[.)])[ \t])*(?=\*$)/.exec(words) ??
       (apart || list
         ? null
         : /^(?:[ \t]*(?=>[ \t>]*$)|[ \t>]*(?=(?:-{1,2}|={1,2})[ \t]*$))/.exec(words));
