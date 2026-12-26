@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type RefAttributes } from "react";
+import { createRef, type Ref } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
@@ -34,21 +34,28 @@ const many: DataColumn<Room>[] = Array.from({ length: 12 }, (_, i) => ({
 let model: DataTableModel<Room>;
 type Options = Partial<UseDataTableOptions<Room>>;
 
+// React 18 gives a function no `ref`, so these two take that of the part as `partRef`.
 function List({
   options,
+  partRef,
   ...props
-}: Partial<ColumnListProps<Room>> &
-  RefAttributes<HTMLDivElement> & { options?: Options | undefined }) {
+}: Partial<ColumnListProps<Room>> & {
+  options?: Options | undefined;
+  partRef?: Ref<HTMLDivElement> | undefined;
+}) {
   model = useDataTable({ rows, columns, getRowId: ({ id }) => id, ...options });
-  return <ColumnList table={model} {...props} />;
+  return <ColumnList ref={partRef} table={model} {...props} />;
 }
 function Popup({
   options,
+  partRef,
   ...props
-}: Partial<Omit<DataTableColumnsProps<Room>, "ref">> &
-  RefAttributes<HTMLElement> & { options?: Options | undefined }) {
+}: Partial<Omit<DataTableColumnsProps<Room>, "ref">> & {
+  options?: Options | undefined;
+  partRef?: Ref<HTMLElement> | undefined;
+}) {
   model = useDataTable({ rows, columns, getRowId: ({ id }) => id, ...options });
-  return <DataTableColumns table={model} locale="en" {...props} />;
+  return <DataTableColumns ref={partRef} table={model} locale="en" {...props} />;
 }
 
 const box = (name: string) => screen.getByRole("checkbox", { name });
@@ -59,7 +66,7 @@ const listed = () => screen.getAllByRole("checkbox").map((each) => each.closest(
 describe("ColumnList", () => {
   it("shows and hides columns at once", async () => {
     const ref = createRef<HTMLDivElement>();
-    const { container } = render(<List ref={ref} className="p-2" id="settings" />);
+    const { container } = render(<List partRef={ref} className="p-2" id="settings" />);
     expect(ref.current).toHaveClass("p-2");
     expect(ref.current).toHaveAttribute("id", "settings");
     await userEvent.click(box("Floor"));
@@ -221,7 +228,7 @@ describe("DataTableColumns", () => {
   it("is a button that says how many are hidden, and opens the list", async () => {
     const ref = createRef<HTMLElement>();
     render(
-      <Popup ref={ref} className="ms-auto" options={{ defaultState: { hidden: ["floor"] } }} />,
+      <Popup partRef={ref} className="ms-auto" options={{ defaultState: { hidden: ["floor"] } }} />,
     );
     expect(ref.current).toBe(button("Columns, 1 hidden"));
     expect(ref.current).toHaveClass("ms-auto");
