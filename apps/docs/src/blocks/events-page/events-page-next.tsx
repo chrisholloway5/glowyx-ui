@@ -56,11 +56,10 @@ export function EventsPageNext({
           {event.href && (
             <a
               href={event.href}
-              className={buttonVariants({
-                variant: "outline",
-                size: "lg",
-                className: "h-auto min-h-11 max-w-full whitespace-normal py-2",
-              })}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-auto min-h-11 max-w-full whitespace-normal py-2",
+              )}
               aria-label={`${labels.details}: ${event.title}`}
             >
               {labels.details}

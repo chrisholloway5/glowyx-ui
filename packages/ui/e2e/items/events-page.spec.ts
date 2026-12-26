@@ -137,6 +137,20 @@ test("is as wide as a small phone, with buttons for a thumb", { tag }, async ({ 
   expect((await book.boundingBox())?.height).toBeGreaterThanOrEqual(44);
 });
 
+test("keeps the words of its links in their buttons where the text is twice as large", {
+  tag,
+}, async ({ page }) => {
+  await open(page, 390, 844);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  for (const name of [/^All events in your calendar/, /^More about it/]) {
+    const link = page.getByRole("link", { name }).filter({ visible: true }).first();
+    await expect(link).toBeVisible();
+    const over = await link.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(over).toBeLessThanOrEqual(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
 test("is a plain list without scripts, and has no button that does nothing", { tag }, async ({
   browser,
   page,

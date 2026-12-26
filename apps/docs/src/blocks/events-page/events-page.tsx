@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   buttonVariants,
   Section,
@@ -48,10 +49,10 @@ export function EventsPage({
   const inCalendar = feed && (
     <a
       href={feed}
-      className={buttonVariants({
-        variant: "outline",
-        className: "h-auto min-h-10 max-w-full whitespace-normal py-2",
-      })}
+      className={cn(
+        buttonVariants({ variant: "outline" }),
+        "h-auto min-h-10 max-w-full whitespace-normal py-2",
+      )}
     >
       <CalendarPlusIcon />
       {labels?.feed ?? ourLabels.feed}
