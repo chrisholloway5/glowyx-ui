@@ -71,6 +71,17 @@ test("a zone from the list inside the popup leaves the popup open", { tag: "@eng
   await expect(page.locator("output")).toHaveText("2026-12-10T14:30 2026-12-10T19:30:00Z");
 });
 
+test("is as high as a Date Field, also where the page sets the height of its fields", async ({
+  page,
+}) => {
+  await open(page);
+  const high = page.getByTestId("high");
+  const date = await box(high.locator("[data-slot=date-field]"));
+  const both = await box(high.locator("[data-slot=date-time-picker-field]"));
+  expect(date.height).toBe(52);
+  expect(both.height).toBe(52);
+});
+
 test("the times stand beside the calendar, as high as it is", async ({ page }) => {
   await open(page);
   for (const id of ["start", "end"]) {

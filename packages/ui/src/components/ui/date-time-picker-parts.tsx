@@ -81,11 +81,7 @@ export interface DateTimeFrameProps
 }
 
 // As a DateField's, so that the two line up in one form.
-const heights: Record<FieldSize, string> = {
-  sm: "min-h-8 gap-1.5",
-  md: "min-h-10 gap-2 py-1",
-  lg: "min-h-11 gap-2 py-1",
-};
+const gaps: Record<FieldSize, string> = { sm: "gap-1.5", md: "gap-2", lg: "gap-2" };
 
 const partClasses = [
   "h-6 min-w-6 items-center rounded-sm px-1",
@@ -97,11 +93,11 @@ const partClasses = [
 ];
 
 const buttonClasses = [
-  "-me-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground",
+  "-me-1 inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-  "data-popup-open:bg-(--field-hover,var(--muted)) data-popup-open:text-foreground",
+  "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+  "data-popup-open:bg-(--field-hover,--theme(--color-muted)) data-popup-open:text-foreground",
   "disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
 
@@ -219,7 +215,8 @@ export const DateTimeFrame = forwardRef<HTMLDivElement, DateTimeFrameProps>(func
         "relative flex cursor-text items-center",
         fieldClasses.padding[size],
         fieldClasses.text[size],
-        heights[size],
+        fieldClasses.growing[size],
+        gaps[size],
         fieldVariants[variant ?? inherited],
         className,
       )}
@@ -296,7 +293,7 @@ export const DateTimeFrame = forwardRef<HTMLDivElement, DateTimeFrameProps>(func
           <XIcon aria-hidden="true" />
         </button>
       )}
-      {/* Not date-picker-parts' own, which can't stand outside a Field. */}
+      {/* As date-picker-parts' own, with a clock on it. */}
       <PopoverTrigger
         ref={opener}
         data-slot="date-time-picker-button"

@@ -1013,6 +1013,18 @@
       ]
     },
     {
+      "name": "date-time-picker",
+      "type": "registry:ui",
+      "title": "Date Time Picker",
+      "description": "A day and a time in one field, with the time zone when it matters.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-calendar",
       "type": "registry:ui",
       "title": "Event Calendar",
@@ -10648,6 +10660,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/date-segments.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-time-picker-parts",
+      "type": "registry:component",
+      "title": "Date Time Picker Parts",
+      "description": "The date and time one types part by part, with the moment that a form gets for it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-time-picker-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-time-picker-value",
+      "type": "registry:lib",
+      "title": "Date Time Picker Value",
+      "description": "Limits, steps and the days on which the clocks change, for a date and a time as one value.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-time-picker-value.ts",
           "type": "registry:lib"
         }
       ]

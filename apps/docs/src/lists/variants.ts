@@ -114,6 +114,7 @@ export const drawings = {
   "date-range-field": () => import("../variants/date-range-field.tsx"),
   "date-range-picker": () => import("../variants/date-range-picker.tsx"),
   "date-strip": () => import("../variants/date-strip.tsx"),
+  "date-time-picker": () => import("../variants/date-time-picker.tsx"),
   "delivery-tracker": () => import("../variants/delivery-tracker.tsx"),
   "density-chart": () => import("../variants/density-chart.tsx"),
   "description-list": () => import("../variants/description-list.tsx"),

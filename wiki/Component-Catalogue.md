@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->459 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->460 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (75) ·
-[Dates and times](#dates-and-times) (24) ·
+[Dates and times](#dates-and-times) (25) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
@@ -128,6 +128,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Date Range Field](https://glowyx-ui.com/docs/components/date-range-field/) | A start and an end typed into one frame, checked as one range. |
 | [Date Range Picker](https://glowyx-ui.com/docs/components/date-range-picker/) | A first and a last day in one field, with two months and ready periods. |
 | [Date Strip](https://glowyx-ui.com/docs/components/date-strip/) | One row of days to pick from, a week at a time, for phones and narrow places. |
+| [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/) | A day and a time in one field, with the time zone when it matters. |
 | [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/) | The frame of a full calendar: its events, its views, its heading and its days. |
 | [Local Time](https://glowyx-ui.com/docs/components/local-time/) | A moment shown as date and time in the reader's own zone, or in several at once. |
 | [Month Picker](https://glowyx-ui.com/docs/components/month-picker/) | A month, a quarter or a year, or a span of them, from one small grid. |

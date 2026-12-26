@@ -1,5 +1,6 @@
 // A date and time in a form, one with a choice of zones, and one with columns of hours and minutes.
 import {
+  DateField,
   DateTimePicker,
   DateTimePickerContent,
   DateTimePickerField,
@@ -7,7 +8,7 @@ import {
   Field,
   FieldLabel,
 } from "glowyx-ui";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 const settings = { locale: "en-GB", now: "2026-12-01T10:00:00Z" } as const;
@@ -53,6 +54,17 @@ function Page() {
           <DateTimePickerContent />
         </DateTimePicker>
       </Field>
+      {/* A page may set the height of its fields. */}
+      <div
+        data-testid="high"
+        style={{ "--glowyx-control-md": "3.25rem", maxWidth: 280 } as CSSProperties}
+      >
+        <DateField aria-label="Day" locale="en-GB" />
+        <DateTimePicker {...settings}>
+          <DateTimePickerField aria-label="Day and time" />
+          <DateTimePickerContent />
+        </DateTimePicker>
+      </div>
     </main>
   );
 }

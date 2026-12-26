@@ -230,6 +230,9 @@ import dateRangePickerPartsItem from "../content/items/date-range-picker-parts.t
 import dateRangeTextItem from "../content/items/date-range-text.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateStripItem from "../content/items/date-strip.ts";
+import dateTimePickerItem from "../content/items/date-time-picker.ts";
+import dateTimePickerPartsItem from "../content/items/date-time-picker-parts.ts";
+import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
@@ -1189,6 +1192,7 @@ export const items = listOf(
   dateRangeFieldItem,
   dateRangePickerItem,
   dateStripItem,
+  dateTimePickerItem,
   eventCalendarItem,
   localTimeItem,
   monthPickerItem,
@@ -1940,6 +1944,8 @@ export const items = listOf(
   dateRangePickerPartsItem,
   dateRangeTextItem,
   dateSegmentsItem,
+  dateTimePickerPartsItem,
+  dateTimePickerValueItem,
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
