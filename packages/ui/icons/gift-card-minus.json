@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-minus",
+  "title": "Gift card with minus",
+  "category": "offers",
+  "tags": [
+    "remove gift card",
+    "take away gift card",
+    "fewer gift card",
+    "less gift card",
+    "remove voucher",
+    "take away voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-minus", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

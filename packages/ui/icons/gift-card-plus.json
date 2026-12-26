@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-plus",
+  "title": "Gift card with plus",
+  "category": "offers",
+  "tags": [
+    "add gift card",
+    "new gift card",
+    "create gift card",
+    "extra gift card",
+    "add voucher",
+    "new voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-plus", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "gift-card",
+  "title": "Gift card",
+  "category": "commerce",
+  "names": ["gift card", "voucher"],
+  "shapes": [{ "part": "gift-card-blank" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "mail",
+    "minus",
+    "message",
+    "search",
+    "zap",
+    "clock",
+    "pencil",
+    "star",
+    "heart",
+    "user"
+  ],
+  "own": {
+    "plus": { "category": "offers" },
+    "check": { "category": "offers" },
+    "x": { "category": "offers" },
+    "alert": { "category": "offers" },
+    "mail": { "category": "offers" },
+    "minus": { "category": "offers" },
+    "message": { "category": "offers" },
+    "search": { "category": "offers" },
+    "zap": { "category": "offers" },
+    "clock": { "category": "offers" },
+    "pencil": { "category": "offers" },
+    "star": { "category": "offers" },
+    "heart": { "category": "offers" },
+    "user": { "category": "offers" }
+  },
+  "inside": [15, 14.25]
+}
