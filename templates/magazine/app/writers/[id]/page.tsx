@@ -1,3 +1,4 @@
+import { Band } from "@/components/band";
 import { BlogAuthor } from "@/components/blog-author/blog-author";
 import { Frame } from "@/components/frame";
 import { Picture } from "@/components/picture";
@@ -30,19 +31,19 @@ export async function generateMetadata(props: Props) {
 
 export default async function WriterRoute(props: Props) {
   const writer = await find(props);
-  const { id, name, role, bio, desk, until, ways, tool, href } = writer;
+  const { id, name, role, bio, desk, until, ways, tool, band, href } = writer;
   return (
     <Frame path={href}>
       <StructuredData data={profileOf(writer)} />
+      {band && <Band name={band} alt="" />}
       <BlogAuthor
-        className="afloat"
         person={{
           id,
           name,
           role,
           bio,
           feed: feeds.of(id),
-          picture: <Picture name={tool} isFirst />,
+          ...(!band && { picture: <Picture name={tool} isFirst /> }),
           ...(desk && { desk }),
           ...(until && { until }),
           ...(ways && { links: ways }),

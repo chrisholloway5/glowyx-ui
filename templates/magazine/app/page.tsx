@@ -54,6 +54,7 @@ export default function FrontPage() {
       />
       {latest && (
         <NewsletterPreview
+          className="in-sky"
           latest={{
             number: latest.number,
             subject: latest.subject,

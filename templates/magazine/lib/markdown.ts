@@ -1,5 +1,6 @@
 import { headingId } from "glowyx-ui/heading-id";
 import { paper } from "@/content/paper";
+import { hasPicture, sizeOfPicture } from "./files";
 
 /*
  * Reads the Markdown of articles, briefs and letters while the site is built. It knows what a magazine needs, and
@@ -38,7 +39,14 @@ export type Block =
   | { kind: "code"; text: string }
   | { kind: "note"; tone: NoteTone; title: Inline[]; inside: Block[] }
   | { kind: "quote"; inside: Block[]; source: Inline[] }
-  | { kind: "picture"; src: string; alt: string; caption: Inline[] }
+  | {
+      kind: "picture";
+      src: string;
+      alt: string;
+      caption: Inline[];
+      width: number;
+      height: number;
+    }
   | { kind: "table"; head: Inline[][]; numeric: boolean[]; rows: Inline[][][] };
 
 /** What a file says beside its text. */
@@ -309,7 +317,14 @@ function readBlocks(lines: readonly string[], options: ReadOptions): Block[] {
     if (picture) {
       const [, alt = "", src = "", caption = ""] = picture;
       if (!alt.trim()) stop("say between the square brackets what this picture shows");
-      blocks.push({ kind: "picture", src, alt: typeset(alt), caption: readInline(caption) });
+      if (!hasPicture(src)) stop(`public/pictures/${src} isn't there`);
+      blocks.push({
+        kind: "picture",
+        src,
+        alt: typeset(alt),
+        caption: readInline(caption),
+        ...sizeOfPicture(src),
+      });
       at++;
       continue;
     }

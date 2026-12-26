@@ -52,7 +52,8 @@ export function Frame({
         slim={!isFront}
         lettering={isFront ? <Lettering /> : undefined}
         motto={
-          <span className="flex flex-wrap justify-between gap-x-6">
+          // To the left of the last letter, which hangs down there.
+          <span className="piece-below flex flex-wrap gap-x-10 pr-[22%] pt-2 text-start">
             <span>{paper.motto}</span>
             <span>{paper.level.says}</span>
           </span>

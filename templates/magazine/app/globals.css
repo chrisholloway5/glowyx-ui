@@ -47,6 +47,7 @@
   --primary-foreground: #ffffff;
   --border: rgb(13 42 51 / 0.28);
   --ring: #0d2a33;
+  --input: rgb(13 42 51 / 0.7);
   --accent: rgb(13 42 51 / 0.1);
   --muted: rgb(13 42 51 / 0.1);
   background-color: var(--background);
@@ -59,10 +60,13 @@
   --primary-foreground: #0d2a33;
   --border: rgb(238 244 241 / 0.24);
   --ring: #f5c62f;
+  --input: rgb(238 244 241 / 0.6);
   --accent: rgb(238 244 241 / 0.12);
   --muted: rgb(238 244 241 / 0.12);
 }
-.in-water {
+.in-water,
+.front .piece-below,
+.front > [data-slot="container"] {
   --background: var(--water);
   --foreground: #f1f6f4;
   --muted-foreground: #bcd3d6;
@@ -78,8 +82,10 @@
   --muted: rgb(241 246 244 / 0.1);
   --accent: rgb(241 246 244 / 0.12);
   --destructive: #ffb4a2;
-  background-color: var(--background);
   color: var(--foreground);
+}
+.in-water {
+  background-color: var(--background);
 }
 .in-water.is-deep {
   --water: var(--deep);
@@ -108,6 +114,14 @@ h3,
 h4 {
   overflow-wrap: anywhere;
 }
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: var(--glowyx-heading-weight);
+  }
+}
 
 /*
  * The name on the front page. It stands there twice, once for each side of the line, and the lower half is a
@@ -124,6 +138,8 @@ h4 {
   line-height: 0.74;
   letter-spacing: -0.035em;
   white-space: nowrap;
+  /* The room that the first letter has at its left. */
+  margin-left: -0.045em;
 }
 .name > span {
   display: block;
@@ -139,9 +155,18 @@ h4 {
   translate: 0.03em 0;
   clip-path: inset(var(--cut) -5% -40% -5%);
 }
+/* The words and the menu under the name stand in the water too, which is drawn behind them. */
 .front {
-  isolation: isolate;
+  z-index: 40;
   overflow: clip;
+}
+.front .piece-below {
+  color: var(--muted-foreground);
+}
+.front > [data-slot="container"] > [data-slot="navbar"] {
+  background: none;
+  backdrop-filter: none;
+  border-block-color: var(--border);
 }
 .name::before {
   position: absolute;
@@ -157,12 +182,18 @@ h4 {
 }
 
 /*
- * The title of every other page is cut by the same line, by its lowest row. What lies behind it is drawn by its
- * own border, as wide as the window: sky up to the bar, and below the line a strip of water.
+ * The title of every other page is cut by the same line, by its lowest row. Behind it is what the window would
+ * show of the harbour there: sky up to the bar, and below the line a strip of water.
  */
+.afloat {
+  isolation: isolate;
+  overflow-x: clip;
+}
 .afloat h1 {
   --cut: 0.36em;
-  --below: 0.85rem;
+  --strip: 1.1rem;
+  position: relative;
+  margin-bottom: calc(var(--strip) + 1.5rem);
   color: transparent;
   background: linear-gradient(
       to top,
@@ -170,13 +201,25 @@ h4 {
       var(--on-sky) var(--cut)
     )
     text;
-  border: 0 solid;
-  border-image:
-    linear-gradient(
-      to top,
-      var(--water) calc(var(--cut) + var(--below) - 2px),
-      var(--line) calc(var(--cut) + var(--below) - 2px) calc(var(--cut) + var(--below)),
-      var(--sky) calc(var(--cut) + var(--below))
-    )
-    fill 0 / 0 / 20rem 100vw var(--below);
+}
+.afloat h1::before {
+  position: absolute;
+  inset: -40rem -100vw calc(var(--strip) * -1);
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    var(--water) calc(var(--cut) + var(--strip) - 2px),
+    var(--line) calc(var(--cut) + var(--strip) - 2px) calc(var(--cut) + var(--strip)),
+    var(--sky) calc(var(--cut) + var(--strip))
+  );
+  content: "";
+}
+@media print, (forced-colors: active) {
+  .afloat h1 {
+    color: inherit;
+    background: none;
+  }
+  .afloat h1::before {
+    display: none;
+  }
 }

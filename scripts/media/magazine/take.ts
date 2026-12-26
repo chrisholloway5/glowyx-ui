@@ -9,21 +9,30 @@ import sharp from "sharp";
 import { repo } from "../../items/load.ts";
 import { kitchenAndGarden, tools } from "./garden.ts";
 import { boatsAndHarbour } from "./harbour.ts";
-import { type Drawn, HEIGHT, LEFT, picture, WIDTH } from "./kit.ts";
+import { type Drawn, HEIGHT, LEFT, moved, picture, WIDTH } from "./kit.ts";
 import { workshopAndPeople } from "./workshop.ts";
 
 const FOLDER = join(repo, "templates/magazine/public/pictures");
 /** The most that one may weigh, in bytes, before it is packed. */
 const MOST = 60_000;
 
+/** Those that stand for a writer, on a square of this size. */
+const SQUARE = 400;
 const pictures: Record<string, Drawn> = {
   ...boatsAndHarbour,
   ...workshopAndPeople,
   ...kitchenAndGarden,
   ...tools,
 };
-/** Those that stand for a writer, on a square of this size. */
-const SQUARE = 400;
+/** Each of them once more in the middle of a wide one, twice as large, for the top of the writer's own page. */
+for (const [name, tool] of Object.entries(tools)) {
+  pictures[`${name}-wide`] = {
+    ...tool,
+    level: tool.level * 2,
+    aside: 16,
+    thing: (inks) => moved(WIDTH / 2 - SQUARE, 0, tool.thing(inks), 2),
+  };
+}
 
 const only = process.argv.slice(2);
 const names = Object.keys(pictures).filter((name) => only.length === 0 || only.includes(name));

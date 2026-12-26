@@ -12,9 +12,9 @@ export function Cover({ piece }: { piece: Piece }) {
     <section className="dark in-water" aria-labelledby="cover">
       <LinkArea
         render={<article />}
-        className="mx-auto grid max-w-(--breakpoint-2xl) grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:ps-[max(2rem,calc(50%-36rem))]"
       >
-        <div className="flex min-w-0 flex-col items-start px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex min-w-0 flex-col items-start px-4 pt-8 pb-10 sm:px-6 lg:ps-0 lg:pe-12 lg:py-16">
           <p className="text-muted-foreground">
             {series ? labels.part(series.part, series.parts) : front.cover}
             {series && `, ${series.title}`}
