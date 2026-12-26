@@ -1,0 +1,17 @@
+{
+  "id": "headphones-music",
+  "title": "Headphones with note",
+  "category": "audio",
+  "tags": [
+    "headphones music",
+    "headphones song",
+    "headphones sound",
+    "headphones audio",
+    "headset music",
+    "headset song"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-music", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

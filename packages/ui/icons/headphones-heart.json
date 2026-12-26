@@ -1,0 +1,17 @@
+{
+  "id": "headphones-heart",
+  "title": "Headphones with heart",
+  "category": "audio",
+  "tags": [
+    "loved headphones",
+    "liked headphones",
+    "headphones wishlist",
+    "health headphones",
+    "loved headset",
+    "liked headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-heart", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

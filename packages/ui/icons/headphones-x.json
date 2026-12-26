@@ -1,0 +1,17 @@
+{
+  "id": "headphones-x",
+  "title": "Headphones with cross",
+  "category": "audio",
+  "tags": [
+    "delete headphones",
+    "cancel headphones",
+    "headphones failed",
+    "close headphones",
+    "delete headset",
+    "cancel headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-cross", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

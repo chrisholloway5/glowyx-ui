@@ -1,0 +1,17 @@
+{
+  "id": "headphones-sync",
+  "title": "Headphones with round arrow",
+  "category": "audio",
+  "tags": [
+    "refresh headphones",
+    "sync headphones",
+    "update headphones",
+    "renew headphones",
+    "refresh headset",
+    "sync headset"
+  ],
+  "shapes": [
+    { "part": "headphones-around" },
+    { "part": "badge-sync", "clear": 0, "move": [-6.75, -3] }
+  ]
+}

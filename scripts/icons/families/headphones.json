@@ -1,0 +1,29 @@
+{
+  "id": "headphones",
+  "title": "Headphones",
+  "category": "audio",
+  "names": ["headphones", "headset"],
+  "shapes": [{ "part": "headphones-around" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "star",
+    "music",
+    "heart",
+    "zap",
+    "search",
+    "user",
+    "clock",
+    "sync",
+    "lock",
+    "moon",
+    "cog",
+    "question",
+    "off",
+    "message"
+  ],
+  "at": [12, 15.75]
+}
