@@ -1,0 +1,36 @@
+{
+  "id": "tooth",
+  "title": "Tooth",
+  "category": "medicine",
+  "names": ["dentist", "teeth"],
+  "shapes": [{ "part": "tooth" }],
+  "badges": ["plus", "check", "x", "alert", "shield", "star", "sparkle", "heart", "zap", "search"],
+  "own": {
+    "sparkle": {
+      "tags": [
+        "tooth clean",
+        "dentist with ai",
+        "generate dentist",
+        "smart dentist",
+        "magic dentist",
+        "teeth with ai",
+        "white",
+        "sparkle",
+        "hygiene"
+      ]
+    },
+    "zap": {
+      "tags": [
+        "toothache",
+        "fast dentist",
+        "instant dentist",
+        "dentist power",
+        "dentist automation",
+        "fast teeth",
+        "dentist",
+        "pain",
+        "cavity"
+      ]
+    }
+  }
+}
