@@ -319,31 +319,34 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
     box.current = findBox();
     setHasBox(box.current !== null);
   });
-  const near = useInView(root, {
-    rootMargin: `${Math.max(0, ahead || 0)}px 0px`,
-    root: hasBox ? box : undefined,
-  });
+  const rootMargin = `${Math.max(0, ahead || 0)}px 0px`;
+  const near = useInView(root, { rootMargin, root: hasBox ? box : undefined });
 
   // Each time it comes to rest it looks again, so a tall window fills up.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new key counts from the beginning
   useEffect(() => {
-    if (!watches || !near) return;
-    let frame = 0;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    // Two frames, in which the browser says whether the end is still near after the last answer.
-    frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => {
-        timer = setTimeout(() => {
-          const { auto, empty } = counts.current;
-          if (auto < times && empty < EMPTY) void load("auto");
-        });
-      });
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
+    const element = root.current;
+    if (!watches || !near || !element) return;
+    const go = () => {
+      const { auto, empty } = counts.current;
+      if (auto < times && empty < EMPTY) void load("auto");
     };
-  }, [watches, near, times, resetKey, load]);
+    if (typeof IntersectionObserver === "undefined") {
+      const timer = setTimeout(go);
+      return () => clearTimeout(timer);
+    }
+    // `near` may still be from before the last answer, and a busy browser corrects it late. A new
+    // observer is told how things are now, with the new entries in the page.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        observer.disconnect();
+        if (entries[entries.length - 1]?.isIntersecting) go();
+      },
+      { root: box.current, rootMargin },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [watches, near, times, resetKey, load, rootMargin]);
 
   const Arrow = failed ? RotateCwIcon : at === "end" ? ArrowDownIcon : ArrowUpIcon;
   const buttonVariant = variant === "text" ? "link" : "outline";

@@ -29,6 +29,24 @@ test("fills a tall window, then waits, and two fast scrolls send one request", {
   expect(await requests(page)).toBe(4);
 });
 
+test("asks for no more than a window holds where the browser is late to say what is in it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.addInitScript(() => {
+    const Real = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        super((entries, observer) => setTimeout(() => callback(entries, observer), 200), options);
+      }
+    };
+  });
+  await page.setViewportSize({ width: 600, height: 880 });
+  await open(page, "Auto");
+  await expect(entry(page, 20)).toBeAttached();
+  await page.waitForTimeout(800);
+  expect(await requests(page)).toBe(3);
+});
+
 test("the old entries stay where they are, and a key leads to the first new one", {
   tag: "@engines",
 }, async ({ page }) => {
