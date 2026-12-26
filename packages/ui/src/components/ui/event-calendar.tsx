@@ -773,7 +773,12 @@ export const EventCalendarNav = forwardRef<HTMLDivElement, EventCalendarNavProps
             className="rtl:rotate-180"
           />
         </Button>
-        <Button variant="outline" size={size} onClick={goToToday}>
+        <Button
+          variant="outline"
+          size={size}
+          className="@max-[14rem]/event-calendar:px-2"
+          onClick={goToToday}
+        >
           {labels.today}
         </Button>
         <Button {...arrow} aria-label={next.label} onClick={next.go}>

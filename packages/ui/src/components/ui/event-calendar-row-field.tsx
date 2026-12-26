@@ -11,12 +11,14 @@ export interface EventCalendarRowFieldProps {
   onValueChange: (id: string) => void;
   size?: "sm" | "md" | undefined;
   disabled?: boolean | undefined;
+  className?: string | undefined;
 }
 
 /** Asks whose row an event is for, where dragging it there isn't the only way. */
 export function EventCalendarRowField({
   resources,
   onValueChange,
+  className,
   ...props
 }: EventCalendarRowFieldProps) {
   type Row = (typeof resources.list)[number];
@@ -27,7 +29,7 @@ export function EventCalendarRowField({
     else groups.push({ name: row.group, rows: [row] });
   }
   return (
-    <Field>
+    <Field className={className}>
       <FieldLabel>{resources.label}</FieldLabel>
       <NativeSelect {...props} onValueChange={(next) => onValueChange(next ?? "")}>
         {groups.map(({ name, rows }) => {

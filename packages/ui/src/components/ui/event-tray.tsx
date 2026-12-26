@@ -203,6 +203,7 @@ function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
       {resources && rows.length > 0 && (
         <EventCalendarRowField
           {...{ resources, size }}
+          className="px-1"
           value={resourceId ?? ""}
           onValueChange={(row) => {
             setResourceId(row);
