@@ -1,0 +1,8 @@
+{
+  "id": "cloud-rain",
+  "title": "Rain cloud",
+  "category": "weather",
+  "names": ["rain", "shower"],
+  "shapes": [{ "part": "cloud-rain" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "search", "zap", "clock", "percent"]
+}

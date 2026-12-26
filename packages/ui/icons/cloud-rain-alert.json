@@ -1,0 +1,14 @@
+{
+  "id": "cloud-rain-alert",
+  "title": "Rain cloud with alert",
+  "category": "weather",
+  "tags": [
+    "rain warning",
+    "rain problem",
+    "rain error",
+    "check rain",
+    "shower warning",
+    "shower problem"
+  ],
+  "shapes": [{ "part": "cloud-rain" }, { "part": "badge-alert" }]
+}
