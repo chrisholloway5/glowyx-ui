@@ -117,6 +117,18 @@ describe("LinkGuard", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it("asks at once also when the words hold a long row of points", () => {
+    render(
+      <LinkGuard>
+        <a href="https://evil.example/">{`Prices${".".repeat(100_000)}12`}</a>
+      </LinkGuard>,
+    );
+    const began = performance.now();
+    fireEvent.click(document.querySelector("a") as HTMLElement);
+    expect(performance.now() - began).toBeLessThan(1000);
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+  });
+
   it.each(["bank.example", "bank.example/bill.pdf"])(
     "says first that the words %s name another site, and offers no trust then",
     async (name) => {
