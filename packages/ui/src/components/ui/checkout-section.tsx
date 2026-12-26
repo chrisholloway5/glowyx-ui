@@ -477,14 +477,18 @@ export const CheckoutSectionSummary = forwardRef<HTMLDivElement, CheckoutSection
     const element = usePart(
       "div",
       "checkout-section-summary",
-      cn("mt-1 flex min-w-0 items-start justify-between gap-3 text-sm", numbered && indent),
+      // The button goes below where there is little room, or what was entered had one letter in a row.
+      cn(
+        "mt-1 flex min-w-0 flex-wrap items-start justify-between gap-x-3 text-sm",
+        numbered && indent,
+      ),
       {
         ...props,
         children: (
           <>
             <div
               data-slot="checkout-section-entered"
-              className="min-w-0 py-1.5 text-muted-foreground wrap-anywhere"
+              className="min-w-0 flex-[1_1_7rem] py-1.5 text-muted-foreground wrap-anywhere"
             >
               {children}
             </div>

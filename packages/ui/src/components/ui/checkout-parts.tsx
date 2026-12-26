@@ -256,7 +256,7 @@ export const CheckoutHeader = forwardRef<HTMLElement, CheckoutHeaderProps>(funct
           {title != null && title !== "" && (
             <Heading
               data-slot="checkout-title"
-              className="m-0 min-w-0 border-border border-s ps-3 font-normal text-base/6 text-muted-foreground"
+              className="m-0 min-w-0 border-border border-s ps-3 font-normal text-base/6 text-muted-foreground wrap-anywhere"
             >
               {title}
             </Heading>
@@ -264,7 +264,7 @@ export const CheckoutHeader = forwardRef<HTMLElement, CheckoutHeaderProps>(funct
           {children != null && (
             <div
               data-slot="checkout-header-end"
-              className="ms-auto flex items-center gap-3 text-sm"
+              className="ms-auto flex min-w-0 flex-wrap items-center gap-3 text-sm wrap-anywhere [&>*]:min-w-0"
             >
               {children}
             </div>
