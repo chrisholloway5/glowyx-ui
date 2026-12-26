@@ -300,7 +300,9 @@ const TileContext = createContext<Tile | null>(null);
 function mediaIn(children: ReactNode): Placement | undefined {
   for (const child of Children.toArray(children)) {
     const element = unwrapElement(child);
-    if (isValidElement<BentoTileMediaOwnProps>(element) && typeOf(element) === BentoTileMedia)
+    if (!isValidElement<BentoTileMediaOwnProps>(element)) continue;
+    // A component of somebody's own with the media in it hands the placement on.
+    if (typeOf(element) === BentoTileMedia || element.props.placement)
       return element.props.placement ?? "top";
   }
   return undefined;

@@ -10,6 +10,7 @@ import {
   type BentoGridProps,
   BentoTile,
   BentoTileMedia,
+  type BentoTileMediaProps,
   type BentoTileProps,
   BentoTileText,
 } from "./bento-grid.js";
@@ -308,6 +309,9 @@ describe("BentoGrid with a layout", () => {
   });
 });
 
+/** A media in a component of somebody's own. */
+const Boats = (props: Pick<BentoTileMediaProps, "placement">) => <BentoTileMedia {...props} />;
+
 describe("BentoTile", () => {
   it("is one link that is called by its title, and other buttons in it work", async () => {
     const press = vi.fn();
@@ -368,7 +372,7 @@ describe("BentoTile", () => {
     await expectNoA11yViolations(container);
   });
 
-  it("knows where its picture stands", () => {
+  it("knows where its picture stands, also in a component of your own that hands it on", () => {
     render(
       <BentoGrid>
         <BentoTile>
@@ -380,6 +384,9 @@ describe("BentoTile", () => {
           </BentoTile>
         ))}
         <Tile name="Without" />
+        <BentoTile>
+          <Boats placement="side" />
+        </BentoTile>
       </BentoGrid>,
     );
     expect(tiles().map(({ tile }) => tile.dataset.media)).toEqual([
@@ -388,6 +395,7 @@ describe("BentoTile", () => {
       "side",
       "behind",
       undefined,
+      "side",
     ]);
   });
 

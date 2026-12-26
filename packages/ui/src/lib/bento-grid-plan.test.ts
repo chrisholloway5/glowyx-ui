@@ -34,7 +34,7 @@ function lay(spans: readonly BentoSpan[], columns: number) {
 }
 
 /** The same numbers in the same order on every computer. */
-function* dice(seed: number) {
+function* dice(seed: number): Generator<number, never> {
   let state = seed;
   for (;;) {
     state = (state * 48271) % 2147483647;

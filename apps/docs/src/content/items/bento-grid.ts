@@ -157,6 +157,8 @@ export default {
     controls: {
       BentoGrid: { layout: false, headingLevel: false, respondTo: false },
       BentoTile: { area: false, href: false },
+      // A tile looks for its media among its own children, and wouldn't know it with a panel round it.
+      BentoTileMedia: { placement: false, fade: false },
     },
   },
   notes: [
@@ -174,7 +176,7 @@ export default {
     {
       id: "own-tiles",
       title: "Tiles as components of your own",
-      text: "The grid reads `size`, `columnSpan`, `rowSpan` and `area` from its own children, also through fragments. If a child is a component of yours with a tile in it, give that component the same props and hand them on. If it may draw nothing, leave it out of the grid instead: the grid can't know that it stays empty.",
+      text: "The grid reads `size`, `columnSpan`, `rowSpan` and `area` from its own children, also through fragments. If a child is a component of yours with a tile in it, give that component the same props and hand them on. A tile reads the `placement` of its BentoTileMedia in the same way. If it may draw nothing, leave it out of the grid instead: the grid can't know that it stays empty.",
       code: 'function Weather({ size }: { size?: "sm" | "wide" }) {\n  return (\n    <BentoTile size={size}>\n      <BentoTileText title="Weather" />\n    </BentoTile>\n  );\n}\n\n<BentoGrid>{hasWeather && <Weather size="wide" />}</BentoGrid>',
     },
     {
