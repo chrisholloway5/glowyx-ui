@@ -280,13 +280,7 @@ test("dots, the arc of an open side and what is cut to nothing look as on the pa
       <div style="box-sizing:border-box;width:40px;height:40px;border:4px solid rgb(0,0,255);border-left:0;border-radius:0 40px 40px 0/0 20px 20px 0"></div>
       <div style="height:0;overflow:hidden">Cut</div>`;
     const svg = window.chartToSvg(own, { background: "transparent", include: [] });
-    const image = new Image();
-    image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-    await image.decode();
-    const pen = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
-    pen.drawImage(image, 0, 0);
-    // The drawing begins 24 px from the edges.
-    const at = (x: number, y: number) => [...pen.getImageData(24 + x, 24 + y, 1, 1).data].join(" ");
+    const at = await window.coloursIn(svg);
     return {
       svg,
       seen: {
@@ -326,4 +320,102 @@ test("a picture in a right-to-left page keeps its words in their places", async 
   // The room around the drawing, and not the width of the word to the left of it.
   expect(inset).toBeGreaterThan(20);
   expect(inset).toBeLessThan(28);
+});
+
+test("a ring's dashes begin where they do on the page, and an edge that shows only while scrolling stays out", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const seen = await page.evaluate(async () => {
+    const own = document.body.appendChild(document.createElement("div"));
+    own.style.width = "40px";
+    // The first quarter from the top on, and a strip that is there but can't be seen.
+    own.innerHTML = `
+      <style>.edge::after{content:"";position:absolute;left:0;top:0;width:40px;height:20px;background:rgb(255,0,0);opacity:0}</style>
+      <svg viewBox="0 0 40 40" style="display:block;width:40px;height:40px">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="rgb(0,0,255)" stroke-width="8" stroke-dasharray="25.13 100" transform="rotate(-90 20 20)"/>
+      </svg>
+      <div class="edge" style="position:relative;height:20px;background:rgb(0,255,0)"></div>`;
+    const at = await window.coloursIn(
+      window.chartToSvg(own, { background: "transparent", include: [] }),
+    );
+    return {
+      quarters: [at(31, 9), at(31, 31), at(9, 31), at(9, 9)],
+      strip: at(20, 50),
+    };
+  });
+  const nothing = "0 0 0 0";
+  expect(seen).toEqual({
+    quarters: ["0 0 255 255", nothing, nothing, nothing],
+    strip: "0 255 0 255",
+  });
+});
+
+test("a row whose button stays out keeps its words under those of the others", async ({ page }) => {
+  await open(page);
+  const places = await page.evaluate(() => {
+    const own = document.body.appendChild(document.createElement("div"));
+    own.innerHTML = `
+      <button data-slot="chart-toggle" style="display:block;height:100px">Pause</button>
+      <div role="row" style="display:flex"><button data-slot="tree-toggle" style="width:24px;padding:0">x</button><span>Open</span></div>
+      <div role="row" style="display:flex"><span style="width:24px"></span><span>Leaf</span></div>`;
+    const svg = window.chartToSvg(own, { include: [] });
+    return [...svg.matchAll(/<text x="([\d.]+)"[^>]*>(\w+)<|<svg [^>]*height="(\d+)"/g)].map(
+      ([, x, word, height]) => (word ? [word, x] : Number(height) < 140),
+    );
+  });
+  const [low, open_, leaf] = places as [boolean, string[], string[]];
+  // A button above the chart leaves no gap.
+  expect(low).toBe(true);
+  expect([open_[0], leaf[0]]).toEqual(["Open", "Leaf"]);
+  expect(open_[1]).toBe(leaf[1]);
+});
+
+test("from right to left, a colon stays behind its word and a dash before its line", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const seen = await page.evaluate(async () => {
+    const own = document.body.appendChild(document.createElement("div"));
+    own.dir = "rtl";
+    own.style.cssText = "width:200px;font:16px/20px sans-serif";
+    own.innerHTML = `
+      <style>.dash::before{content:"";width:20px;height:4px;margin-top:8px;flex-shrink:0;background:rgb(0,0,255)}</style>
+      <p style="margin:0"><b>From:</b> Browser</p>
+      <p style="margin:0">Alone:</p>
+      <div class="dash" style="display:flex;gap:10px;height:40px"><span style="width:20px"></span></div>`;
+    const svg = window.chartToSvg(own, { background: "transparent", include: [] });
+    const at = await window.coloursIn(svg);
+    const there = document.body.appendChild(document.createElement("div"));
+    there.innerHTML = svg;
+    const colons = [...there.querySelectorAll("text")].flatMap((text) => {
+      const words = text.textContent ?? "";
+      if (!words.endsWith(":")) return [];
+      const [first, last] = [0, words.length - 1].map((i) => text.getExtentOfChar(i).x);
+      return [[words, (last ?? 0) > (first ?? 0) ? "right" : "left"]];
+    });
+    const { width } = there.querySelector("svg")?.getBoundingClientRect() ?? { width: 0 };
+    return { colons, dash: [at(width - 58, 50), at(width - 58, 60), at(10, 50)] };
+  });
+  // The second one has no words after it, and stands on the left on the page too.
+  expect(seen.colons).toEqual([
+    ["From:", "right"],
+    ["Alone:", "left"],
+  ]);
+  expect(seen.dash).toEqual(["0 0 255 255", "0 0 0 0", "0 0 0 0"]);
+});
+
+test("a gauge, which is no figure, has its name on top too, unless the drawing says it", async ({
+  page,
+}) => {
+  await open(page);
+  const names = await page.evaluate(() =>
+    ["<p>70%</p>", "<p>70%</p><p>Disk &amp; tape</p>"].map((inside) => {
+      const own = document.body.appendChild(document.createElement("div"));
+      own.setAttribute("aria-label", "Disk & tape");
+      own.innerHTML = inside;
+      return window.chartToSvg(own).match(/>Disk &amp; tape<\/text>/g)?.length;
+    }),
+  );
+  expect(names).toEqual([1, 1]);
 });

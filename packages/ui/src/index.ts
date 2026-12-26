@@ -96,6 +96,17 @@ export {
   ChartBars,
   type ChartBarsProps,
 } from "./components/charts/chart-bars.js";
+export {
+  ChartExport,
+  type ChartExportFile,
+  type ChartExportFormat,
+  type ChartExportLabels,
+  type ChartExportOwnProps,
+  type ChartExportProps,
+  type UseChartExportOptions,
+  type UseChartExportReturn,
+  useChartExport,
+} from "./components/charts/chart-export.js";
 export type { ChartFigureProps, ChartTableView } from "./components/charts/chart-figure.js";
 export {
   type ChartBaseProps,
@@ -5559,6 +5570,12 @@ export {
   watchChartCanvas,
 } from "./lib/chart-canvas.js";
 export type { ColorScaleOptions } from "./lib/chart-color-scale.js";
+export { type ChartNumbers, type ChartToCsvOptions, chartToCsv } from "./lib/chart-export-csv.js";
+export {
+  type ChartExportPart,
+  type ChartToSvgOptions,
+  chartToSvg,
+} from "./lib/chart-export-svg.js";
 export {
   type AverageConvergence,
   averageConvergence,

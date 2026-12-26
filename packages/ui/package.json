@@ -305,6 +305,18 @@
       "types": "./dist/lib/chart-canvas.d.ts",
       "default": "./dist/lib/chart-canvas.js"
     },
+    "./chart-export": {
+      "types": "./dist/components/charts/chart-export.d.ts",
+      "default": "./dist/components/charts/chart-export.js"
+    },
+    "./chart-export-csv": {
+      "types": "./dist/lib/chart-export-csv.d.ts",
+      "default": "./dist/lib/chart-export-csv.js"
+    },
+    "./chart-export-svg": {
+      "types": "./dist/lib/chart-export-svg.d.ts",
+      "default": "./dist/lib/chart-export-svg.js"
+    },
     "./chart-frame": {
       "types": "./dist/components/charts/chart-frame.d.ts",
       "default": "./dist/components/charts/chart-frame.js"

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->458 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->459 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (21) ·
 [Feedback](#feedback) (31) ·
-[Charts](#charts) (67) ·
+[Charts](#charts) (68) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
 [Interactive effects](#interactive-effects) (23) ·
@@ -350,6 +350,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Cause Diagram](https://glowyx-ui.com/docs/components/cause-diagram/) | A problem and its causes by group, along one spine. |
 | [Chart Annotations](https://glowyx-ui.com/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
 | [Chart Axis](https://glowyx-ui.com/docs/components/chart-axis/) | The axes, gridlines and cursor lines of every chart, with labels that never collide. |
+| [Chart Export](https://glowyx-ui.com/docs/components/chart-export/) | Saves a chart as PNG, SVG or CSV, copies it, or prints it, exactly as it looks. |
 | [Chart Frame](https://glowyx-ui.com/docs/components/chart-frame/) | The base every x and y chart stands on, and the way to build one of your own. |
 | [Chart Group](https://glowyx-ui.com/docs/components/chart-group/) | Ties several charts together: one cursor, one range, one legend, one scale. |
 | [Chart Legend](https://glowyx-ui.com/docs/components/chart-legend/) | Names the series of a chart, and lets people hide them or single one out. |

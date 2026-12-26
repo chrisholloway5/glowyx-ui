@@ -59,6 +59,7 @@ export const drawings = {
   "character-count": () => import("../variants/character-count.tsx"),
   "chart-annotations": () => import("../variants/chart-annotations.tsx"),
   "chart-axis": () => import("../variants/chart-axis.tsx"),
+  "chart-export": () => import("../variants/chart-export.tsx"),
   "chart-frame": () => import("../variants/chart-frame.tsx"),
   "chart-legend": () => import("../variants/chart-legend.tsx"),
   "chart-panel": () => import("../variants/chart-panel.tsx"),

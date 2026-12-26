@@ -106,6 +106,12 @@ import chartBoxesItem from "../content/items/chart-boxes.ts";
 import chartCanvasItem from "../content/items/chart-canvas.ts";
 import chartColorScaleItem from "../content/items/chart-color-scale.ts";
 import chartContextItem from "../content/items/chart-context.ts";
+import chartExportItem from "../content/items/chart-export.ts";
+import chartExportCsvItem from "../content/items/chart-export-csv.ts";
+import chartExportPaintItem from "../content/items/chart-export-paint.ts";
+import chartExportPathItem from "../content/items/chart-export-path.ts";
+import chartExportPngItem from "../content/items/chart-export-png.ts";
+import chartExportSvgItem from "../content/items/chart-export-svg.ts";
 import chartFigureItem from "../content/items/chart-figure.ts";
 import chartFrameItem from "../content/items/chart-frame.ts";
 import chartGroupItem from "../content/items/chart-group.ts";
@@ -1370,6 +1376,7 @@ export const items = listOf(
   causeDiagramItem,
   chartAnnotationsItem,
   chartAxisItem,
+  chartExportItem,
   chartFrameItem,
   chartGroupItem,
   chartLegendItem,
@@ -1869,6 +1876,11 @@ export const items = listOf(
   chartCanvasItem,
   chartColorScaleItem,
   chartContextItem,
+  chartExportCsvItem,
+  chartExportPaintItem,
+  chartExportPathItem,
+  chartExportPngItem,
+  chartExportSvgItem,
   chartFigureItem,
   chartIndicatorsItem,
   chartLayoutItem,

@@ -3264,6 +3264,18 @@
       ]
     },
     {
+      "name": "chart-export",
+      "type": "registry:ui",
+      "title": "Chart Export",
+      "description": "Saves a chart as PNG, SVG or CSV, copies it, or prints it, exactly as it looks.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-export.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-frame",
       "type": "registry:ui",
       "title": "Chart Frame",
@@ -9869,6 +9881,66 @@
         {
           "path": "packages/ui/src/hooks/chart-context.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "chart-export-csv",
+      "type": "registry:lib",
+      "title": "Chart Export CSV",
+      "description": "Writes the numbers of a chart as comma-separated text.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-export-csv.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-export-paint",
+      "type": "registry:lib",
+      "title": "Chart Export Paint",
+      "description": "Writes the colours and the striped fills of a page as SVG.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-export-paint.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-export-path",
+      "type": "registry:lib",
+      "title": "Chart Export Path",
+      "description": "Carries the paths and boxes of a page into the pixels of a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-export-path.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-export-png",
+      "type": "registry:lib",
+      "title": "Chart Export PNG",
+      "description": "Draws the text of an SVG file as a PNG, with the page's web fonts.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-export-png.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-export-svg",
+      "type": "registry:lib",
+      "title": "Chart Export SVG",
+      "description": "Reads a finished chart from the page and writes it as an SVG file.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-export-svg.ts",
+          "type": "registry:lib"
         }
       ]
     },

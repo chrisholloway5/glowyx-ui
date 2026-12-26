@@ -215,7 +215,7 @@ export interface ChartExportOwnProps extends UseChartExportOptions {
   /** What the button shows: an icon, or a word beside it. Default "icon". */
   trigger?: "icon" | "text" | undefined;
   /** How much the button stands out. Default "ghost". */
-  variant?: ButtonProps["variant"];
+  variant?: ButtonProps["variant"] | undefined;
   /** The height: 32 or 40px. Default "sm". */
   size?: "sm" | "md" | undefined;
   /**

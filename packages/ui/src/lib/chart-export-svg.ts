@@ -568,22 +568,41 @@ class Drawing {
     place: Place,
   ): string {
     const style = getComputedStyle(element, which);
-    if (!style.content || /^(none|normal)$/.test(style.content) || style.display === "none")
+    const opacity = Number(style.opacity || 1);
+    if (
+      !style.content ||
+      /^(none|normal)$/.test(style.content) ||
+      style.display === "none" ||
+      !visible(style) ||
+      opacity === 0
+    ) {
       return "";
+    }
     const [width, height] = [Number.parseFloat(style.width), Number.parseFloat(style.height)];
     if (!(width > 0 && height > 0)) return "";
     const px = (value: string) => Number.parseFloat(value) || 0;
-    const free = style.position === "absolute";
-    const box = {
-      x: own.x + px(around.borderLeftWidth) + (free ? px(style.left) : px(around.paddingLeft)),
-      y: free
-        ? own.y + px(around.borderTopWidth) + px(style.top)
-        : own.y + (own.height - height) / 2,
-      width,
-      height,
-    };
+    let x = own.x + px(around.borderLeftWidth);
+    let y = own.y + px(around.borderTopWidth);
+    if (style.position === "absolute") {
+      x += px(style.left);
+      y += px(style.top);
+    } else {
+      // The first or the last in its line, from whichever side that runs.
+      const last = which === "::after" && element.hasChildNodes();
+      if (last === (around.direction === "rtl")) x += px(around.paddingLeft) + px(style.marginLeft);
+      else {
+        const right = [around.borderRightWidth, around.paddingRight, style.marginRight];
+        x = own.x + own.width - width - right.reduce((sum, value) => sum + px(value), 0);
+      }
+      // At the top of a row, and in the middle of one that centres what is in it, or of a line of text.
+      if (/flex/.test(around.display) && !/center/.test(around.alignItems)) {
+        y += px(around.paddingTop) + px(style.marginTop);
+      } else y = own.y + (own.height - height) / 2;
+    }
+    const box = { x, y, width, height };
     const { self, shape } = this.within(box, style, place, false);
-    return this.cut(this.box(box, style, self), shape);
+    const markup = this.cut(this.box(box, style, self), shape);
+    return markup && opacity < 1 ? `<g opacity="${short(opacity)}">${markup}</g>` : markup;
   }
 
   /** The letters' height in a font, of which a line's box is made. */
@@ -660,7 +679,7 @@ class Drawing {
     const struck = /line-through/.test(style.textDecorationLine ?? "")
       ? ' text-decoration="line-through"'
       : "";
-    const out: { text: string; box: Rect; whole: boolean }[] = [];
+    const out: { text: string; box: Rect; whole: boolean; back: boolean }[] = [];
     let dropped = false;
     for (const [from, to] of lines) {
       if (from >= to) continue;
@@ -672,6 +691,9 @@ class Drawing {
       }
       let text = data.slice(from, to);
       let whole = true;
+      // Beside others in its line, a text may run the other way than one that stands alone would.
+      const [first, last] = [rectOf(from, from + 1).left, rectOf(to - 1, to).left];
+      let back = first === last ? rtl : last < first;
       const over = clip ? Math.max(clip.x - box.x, box.x + box.width - clip.x - clip.width) : 0;
       if (clip && over > 0.5 && place.cut) {
         // As much as fits beside the ellipsis.
@@ -684,11 +706,12 @@ class Drawing {
         if (end === from) continue;
         text = `${data.slice(from, end).trimEnd()}…`;
         whole = false;
+        back = rtl;
         const width = Math.min(clip.width, rectOf(from, end).width + size * 0.9);
         box.x = rtl ? clip.x + clip.width - width : Math.max(box.x, clip.x);
         box.width = width;
       }
-      out.push({ text: keeps ? text : text.replace(/\s+/g, " "), box, whole });
+      out.push({ text: keeps ? text : text.replace(/\s+/g, " "), box, whole, back });
     }
     const end = out[out.length - 1];
     if (dropped && place.cut && end) {
@@ -697,7 +720,7 @@ class Drawing {
     }
 
     return out
-      .map(({ text, box, whole }) => {
+      .map(({ text, box, whole, back }) => {
         const words =
           style.textTransform === "uppercase"
             ? text.toUpperCase()
@@ -712,8 +735,8 @@ class Drawing {
         const up = this.ascent(style);
         const where = upright
           ? ` transform="translate(${short(box.x + box.width * (1 - up))} ${short(box.y)}) rotate(90)"`
-          : ` x="${short(rtl ? box.x + box.width : box.x)}" y="${short(box.y + box.height * up)}"`;
-        const way = rtl && !upright ? ' direction="rtl"' : "";
+          : ` x="${short(back ? box.x + box.width : box.x)}" y="${short(box.y + box.height * up)}"`;
+        const way = back && !upright ? ' direction="rtl"' : "";
         const kept = keeps ? ' xml:space="preserve"' : "";
         return this.add(
           `<text${where}${this.font(style)}${paint}${struck}${way}${kept}${width}>${xml(words)}</text>`,
@@ -1141,6 +1164,8 @@ function putAway(chart: Element, unwanted: (element: Element) => boolean): () =>
   const gone = [...chart.querySelectorAll<HTMLElement>("*")].filter((element) => {
     // What lies over the chart leaves no gap, and the slider among it may have the focus.
     if (!unwanted(element) || !("style" in element)) return false;
+    // What stands in a row keeps its room, or the words beside it would leave their column.
+    if (chart.contains(element.closest('tr,[role="row"]'))) return false;
     return !/^(absolute|fixed|sticky)$/.test(getComputedStyle(element).position);
   });
   const { height } = chart.getBoundingClientRect();
@@ -1234,8 +1259,11 @@ export function chartToSvg(
       element.remove();
     }
   };
-  const headed =
-    include.includes("title") && !captioned && (title || chart.tagName === "FIGURE") ? name : "";
+  // Its own name isn't written twice, where a part of the drawing has it.
+  const named =
+    (chart.tagName === "FIGURE" || chart.hasAttribute("aria-label")) &&
+    !drawn.includes(`>${xml(name)}</text>`);
+  const headed = include.includes("title") && !captioned && (title || named) ? name : "";
   const [large, small] = [
     "font-size:16px;line-height:24px;font-weight:600;color:var(--foreground,CanvasText)",
     "font-size:12px;line-height:16px;color:var(--muted-foreground,CanvasText)",

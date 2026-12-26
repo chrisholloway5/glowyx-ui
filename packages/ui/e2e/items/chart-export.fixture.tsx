@@ -23,12 +23,25 @@ const answers = [
   { question: "Fair price", no: 45, maybe: 25, yes: 30 },
 ];
 
+/** The colour at places of an exported picture, counted from where its drawing begins, 24 px from the edges. */
+async function coloursIn(svg: string) {
+  const image = new Image();
+  image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  await image.decode();
+  const pen = document.createElement("canvas").getContext("2d");
+  pen?.drawImage(image, 0, 0);
+  return (x: number, y: number) =>
+    [...(pen?.getImageData(24 + x, 24 + y, 1, 1).data ?? [])].join(" ");
+}
+
 declare global {
   interface Window {
     chartToSvg: typeof chartToSvg;
+    coloursIn: typeof coloursIn;
   }
 }
 window.chartToSvg = chartToSvg;
+window.coloursIn = coloursIn;
 
 function Columns() {
   const { visible, values, x, y } = useChartFrame();
