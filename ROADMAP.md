@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 300 finished, 4 being made, 116 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 316 finished, 4 being made, 101 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 780 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -37,11 +37,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +288 | +3 | **708** | 6,000 or more | 0.6.0 | 11 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +304 | +3 | **724** | 6,000 or more | 0.6.0 | 12 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 30 or more | 0.6.0 | 16 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +457 | 0 | **1,093** | 6,000 or more | 0.6.0 | 18 % `■□□□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +497 | 0 | **1,133** | 6,000 or more | 0.6.0 | 18 % `■□□□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 180 or more | 0.6.0 | 0 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +3 | 0 | **105** | 600 or more | 0.6.0 | 17 % `■□□□□□□□□□` |
@@ -79,7 +79,7 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Overlays | 19 | +6 | 44 | 61 | 130 | 19 % `■□□□□□□□□□` |
 | Feedback | 29 | +15 | 63 | 103 | 210 | 20 % `■■□□□□□□□□` |
 | Chat and AI | 22 | +23 | 49 | 106 | 200 | 22 % `■■□□□□□□□□` |
-| Commerce | 32 | +27 | 51 | 140 | 250 | 23 % `■■□□□□□□□□` |
+| Commerce | 32 | +28 | 51 | 139 | 250 | 24 % `■■□□□□□□□□` |
 | Typography | 11 | +13 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
 | Tools for themes | 0 | 0 | 17 | 3 | 20 | 0 % `□□□□□□□□□□` |
 | Charts | 56 | +15 | 136 | 183 | 390 | 18 % `■□□□□□□□□□` |
@@ -87,10 +87,10 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Background effects | 6 | +3 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
 | Interactive effects | 23 | +12 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
-| Sections and pages for websites | 0 | +48 | 480 | 482 | 1,010 | 4 % `□□□□□□□□□□` |
-| Sections and pages for apps | 1 | 0 | 472 | 547 | 1,020 | 0 % `□□□□□□□□□□` |
-| Sections and pages for shops and bookings | 0 | 0 | 140 | 120 | 260 | 0 % `□□□□□□□□□□` |
-| **Together** | 417 | +288 | 2,456 | 3,199 | 6,360 | 11 % `■□□□□□□□□□` |
+| Sections and pages for websites | 0 | +49 | 479 | 482 | 1,010 | 4 % `□□□□□□□□□□` |
+| Sections and pages for apps | 1 | +8 | 464 | 547 | 1,020 | 0 % `□□□□□□□□□□` |
+| Sections and pages for shops and bookings | 0 | +6 | 134 | 120 | 260 | 2 % `□□□□□□□□□□` |
+| **Together** | 417 | +304 | 2,441 | 3,198 | 6,360 | 11 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -242,10 +242,10 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**736 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**752 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 185</summary>
+<summary>Components: 186</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Query Builder, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
 - **Dates and times:** Add to Calendar, Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Event Form, Event Tray, Interval Timer, Period Stepper, Recurrence Editor, Time Grid, Time Range Field, Time Slots, Weekday Picker
@@ -256,7 +256,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 - **Overlays:** Action Sheet, Floating Window, Help Panel, Responsive Popover, Session Timeout, Tour
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification Center, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
 - **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Answer Feedback, Artifact, Ask Selection, Attachment, Change Review, Chat Notice, Citation, Conversation, Generated Label, Inline Assist, Message Actions, Message Versions, Model Picker, Prompt Suggestions, Reasoning, Sandbox Preview, Sources, Streaming Text, Thinking Indicator, Tool Call
-- **Commerce:** Address Check, Address Form, Allergen Filter, Balance Card, Bundle Picker, Buy Box, Cart, Checkout Parts, Delivery Estimate, Email Button, Email Lines, Invoice, Journey Card, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Compare, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Tax ID Field, Transfer Details, Voucher
+- **Commerce:** Address Check, Address Form, Allergen Filter, Balance Card, Bundle Picker, Buy Box, Cart, Checkout Parts, Delivery Estimate, Email Button, Email Lines, Goods Shelf, Invoice, Journey Card, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Compare, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Tax ID Field, Transfer Details, Voucher
 - **Typography:** Blockquote, Email Text, Font Pairing Picker, Font Specimen, Footnotes, Heading, Heading Anchor, Heading Group, Icon Text, Inline Code, Numbered Clauses, Prose, Text
 
 </details>
@@ -285,7 +285,7 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for websites: 48</summary>
+<summary>Sections and pages for websites: 49</summary>
 
 - **Heroes:** Hero with a Screen Below, Portfolio Hero, Statement Hero
 - **Landing pages:** CV Page
@@ -295,7 +295,23 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 - **Customers and proof:** Customer Stories, Logos in a Row, Logos: Moving Rows, Numbers in a Row, Numbers: With a Story, Single Testimonial, Testimonials in a Grid
 - **Contact and calls to action:** Call to Action in One Row, Call to Action: Over Light, Centred Call to Action, Contact Form and Facts, Contact: About a Project, Questions in One Column, Questions with a Person
 - **Articles and docs:** Article Opening, Article: Ending, Blog: Titles and Dates, Changelog
-- **Company and small pages:** Legal Page, Page Not Found, Team Portraits
+- **Company and small pages:** Legal Page, Page Not Found, Site Search Results, Team Portraits
+
+</details>
+
+<details>
+<summary>Sections and pages for apps: 8</summary>
+
+- **Dashboards:** Figures in a Row
+- **Sign-in and first steps:** Check Your Inbox, Forgot Password, New Password, Sign-in Card, Sign-up Card, Verify Code
+- **Work screens:** Sidebar Shell
+
+</details>
+
+<details>
+<summary>Sections and pages for shops and bookings: 6</summary>
+
+- **Shop:** Category Tiles, Product Details, Product List, Product Reviews, Product Shelf, Shop Campaign
 
 </details>
 
@@ -489,6 +505,10 @@ This needs no version.
 - [x] A repair of our registry's list: `npx shadcn search` finds the components, also on the live site.
 - [x] Sending the entries, to the shadcn directory and to six lists. One list has taken it in. The others are waiting for their maintainers.
 - [x] A small starter app that opens in the browser, with [StackBlitz](https://stackblitz.com/github/chrisholloway5/glowyx-ui/tree/main/examples/vite). The readme leads to it.
+- [x] The site, the repository and the package on npm say that they are one library, and the package has the words that people search npm for. A file tells documentation services which folders to read. All of it goes online with 0.3.0.
+- [ ] Search engines hear after each release which pages have changed.
+- [ ] The whole documentation as one text file, for tools that read it at once.
+- [ ] An icon at the old address `/favicon.ico` too, for programs that look only there.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
 ### The rich text editor
@@ -589,17 +609,17 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 300 finished, 4 being made, 116 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 816 React components.
+**By name:** 316 finished, 4 being made, 101 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 817 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 185 | 2 | 7 |
+| Components | 186 | 2 | 7 |
 | Charts | 15 | 0 | 0 |
 | Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
-| Sections and pages for websites | 48 | 0 | 38 |
-| Sections and pages for apps | 0 | 0 | 45 |
-| Sections and pages for shops and bookings | 0 | 0 | 19 |
+| Sections and pages for websites | 49 | 0 | 37 |
+| Sections and pages for apps | 8 | 0 | 37 |
+| Sections and pages for shops and bookings | 6 | 0 | 13 |
 | Whole templates | 5 | 0 | 5 |
 | For developers | 5 | 2 | 2 |
 | Fonts | 436 | 0 | 0 |
@@ -616,34 +636,34 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for websites: 38</summary>
+<summary>Sections and pages for websites: 37</summary>
 
 - **Heroes:** Full Picture Hero
 - **Headers and footers:** Announcement Line, Contact Footer, Documentation Footer, Documentation Header, Footer with Large Name, Full Screen Menu Header, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Site Header over a Picture
 - **Features:** Bento: A Place at a Glance, Features: Strip of Promises
 - **Customers and proof:** Customer Story: Page, Testimonial: Portrait and Results, Testimonials: Slides
 - **Contact and calls to action:** Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One
-- **Articles and docs:** API Reference Page, Article: About the Author, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Topic Page, Documentation Home Page, Documentation Page, Site Search Results
+- **Articles and docs:** API Reference Page, Article: About the Author, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Topic Page, Documentation Home Page, Documentation Page
 - **Company and small pages:** Events, Job Page, Team: Few and Large, Team: With Free Places
 
 </details>
 
 <details>
-<summary>Sections and pages for apps: 45</summary>
+<summary>Sections and pages for apps: 37</summary>
 
-- **Dashboards:** Dashboard: start page, Figures: row, Panel: needs you now, Panel: trend with breakdown
-- **Sign-in and first steps:** Accept an Invitation, Check Your Inbox, Forgot Password, Invite People, New Password, Sign-in Card, Sign-up Card, Two-step Challenge, Verify Code
+- **Dashboards:** Dashboard: start page, Panel: needs you now, Panel: trend with breakdown
+- **Sign-in and first steps:** Accept an Invitation, Invite People, Two-step Challenge
 - **Settings:** Account Settings, Appearance Settings, Assistant Settings, Billing Settings, Change Plan, Devices and Sessions, Members, Notification Settings, Password Settings, Payment Failed, Profile Settings, Security Settings, Settings on One Page, Settings Shell, Two-step Setup, Usage and Limits
-- **Work screens:** Bulk Change, Create Form, Export Dialog, Quick Create Drawer, Record Page, Report Page, Sidebar Shell, Table Screen, Table with Detail Panel
+- **Work screens:** Bulk Change, Create Form, Export Dialog, Quick Create Drawer, Record Page, Report Page, Table Screen, Table with Detail Panel
 - **AI:** AI: ask your documents, AI: chat, AI: chat with a canvas, AI: project space, AI: start
 - **E-mails:** Confirm Address Email, Digest Email
 
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 19</summary>
+<summary>Sections and pages for shops and bookings: 13</summary>
 
-- **Shop:** Cart Drawer, Cart Page, Category Tiles, Checkout in Steps, Dish Options, Food Checkout, Order Confirmation, Order List, Order on Its Way, Parcel Tracking, Product Details, Product List, Product Page, Product Reviews, Product Shelf, Restaurant Menu to Order, Send Something Back, Shop Campaign
+- **Shop:** Cart Drawer, Cart Page, Checkout in Steps, Dish Options, Food Checkout, Order Confirmation, Order List, Order on Its Way, Parcel Tracking, Product Page, Restaurant Menu to Order, Send Something Back
 - **Bookings and tickets:** Table Booking
 
 </details>
@@ -741,7 +761,7 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 288 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 457 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 304 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 497 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
 
@@ -765,7 +785,7 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,083 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,827 React components.
+**By name:** 1 being made, 1,083 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,828 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -939,7 +959,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 780 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,551 React components.
+**By name:** 780 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -1085,7 +1105,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 643 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,161 React components.
+**By name:** 643 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,162 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
