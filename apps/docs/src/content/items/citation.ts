@@ -170,7 +170,7 @@ export default {
   description: "A small number in a sentence that shows which source backs it.",
   category: "ai",
   keywords: ["footnote", "reference", "source", "grounding", "rag", "inline citation", "evidence"],
-  imports: ["Citation", "CitationGroup"],
+  imports: ["Citation"],
   usage:
     '<p>\n  Bees fly from about 10 °C.\n  <Citation\n    index={1}\n    source={{\n      title: "The year of a beekeeper",\n      href: "https://bees.example/year",\n      quote: "They leave the hive once it is warmer than 10 °C.",\n    }}\n  />\n</p>',
   examples: [
