@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
@@ -61,4 +62,25 @@ it("is a button in the server's page, and says that it opens something", async (
   const html = renderToString(await example());
   expect(html).toContain('aria-haspopup="dialog"');
   expect(html).toContain("Why?");
+});
+
+it("takes the server's button over as it is, also when the popover is there already", async () => {
+  // As on a page with several of them: the first one fetches it while React hasn't come to the others.
+  const piece = await example();
+  const html = renderToString(piece);
+  const first = render(piece);
+  const early = screen.getByRole("button", { name: "Why?" });
+  await vi.waitFor(() => expect(early.isConnected).toBe(false));
+  first.unmount();
+  const page = document.createElement("div");
+  document.body.append(page);
+  page.innerHTML = html;
+  const onRecoverableError = vi.fn();
+  const said = vi.spyOn(console, "error").mockImplementation(() => {});
+  const root = await act(async () => hydrateRoot(page, piece, { onRecoverableError }));
+  expect(said.mock.calls).toEqual([]);
+  expect(onRecoverableError).not.toHaveBeenCalled();
+  said.mockRestore();
+  act(() => root.unmount());
+  page.remove();
 });

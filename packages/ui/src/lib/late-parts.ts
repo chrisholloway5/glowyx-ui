@@ -1,5 +1,6 @@
 import { type ForwardedRef, useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useHydrated } from "../hooks/use-hydrated.js";
 import { useMergedRefs } from "../hooks/use-merged-refs.js";
 
 /** Components that come after the page, and the way to fetch them. One of these stands outside of any piece. */
@@ -15,7 +16,9 @@ export interface LateParts<Parts> {
  * had. `ref` is for both of them.
  */
 export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<HTMLButtonElement>) {
-  const [parts, setParts] = useState(() => late.parts);
+  // A server has none of them, so its button is taken over as it is, even if another piece has fetched them by now.
+  const isHydrated = useHydrated();
+  const [parts, setParts] = useState(() => (isHydrated ? late.parts : undefined));
   const button = useRef<HTMLButtonElement>(null);
   const isPressed = useRef(false);
   const isHere = useRef(false);
