@@ -36,4 +36,4 @@ export const features = {
     description:
       "When more than one door opens at once, a table says which is ready and which waits for somebody.",
   },
-} satisfies Record<Feature["id"], Feature>;
+} satisfies { [Id in Feature["id"]]: Feature & { id: Id } };
