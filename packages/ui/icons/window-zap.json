@@ -1,0 +1,14 @@
+{
+  "id": "window-zap",
+  "title": "Window with bolt",
+  "category": "interface",
+  "tags": [
+    "fast browser window",
+    "instant browser window",
+    "browser window power",
+    "browser window automation",
+    "fast program",
+    "instant program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-bolt", "inside": true, "move": [-6.75, -4.5] }]
+}

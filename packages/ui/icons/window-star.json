@@ -1,0 +1,14 @@
+{
+  "id": "window-star",
+  "title": "Window with star",
+  "category": "interface",
+  "tags": [
+    "favorite browser window",
+    "featured browser window",
+    "best browser window",
+    "rate browser window",
+    "favorite program",
+    "featured program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-star", "inside": true, "move": [-6.75, -4.5] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "window-share",
+  "title": "Window with arrow out",
+  "category": "interface",
+  "tags": [
+    "share browser window",
+    "open browser window",
+    "export browser window",
+    "external browser window",
+    "share program",
+    "open program"
+  ],
+  "shapes": [
+    { "part": "window" },
+    { "part": "badge-arrow-out", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

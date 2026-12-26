@@ -1,0 +1,14 @@
+{
+  "id": "window-user",
+  "title": "Window with person",
+  "category": "interface",
+  "tags": [
+    "my browser window",
+    "assigned browser window",
+    "browser window owner",
+    "personal browser window",
+    "my program",
+    "assigned program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-user", "inside": true, "move": [-6.75, -4.5] }]
+}

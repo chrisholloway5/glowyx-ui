@@ -1,0 +1,14 @@
+{
+  "id": "window-play",
+  "title": "Window with play",
+  "category": "interface",
+  "tags": [
+    "start browser window",
+    "run browser window",
+    "play browser window",
+    "resume browser window",
+    "start program",
+    "run program"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-play", "inside": true, "move": [-6.75, -4.5] }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "window-clock",
+  "title": "Window with clock",
+  "category": "interface",
+  "tags": [
+    "coming soon",
+    "browser window history",
+    "recent browser window",
+    "scheduled browser window",
+    "browser window time",
+    "program history",
+    "launch",
+    "waiting list",
+    "countdown"
+  ],
+  "shapes": [{ "part": "window" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -4.5] }]
+}
