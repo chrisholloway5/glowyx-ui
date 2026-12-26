@@ -389,6 +389,7 @@ export const SettingsPanelFooter = forwardRef<HTMLElement, SettingsPanelFooterPr
                   <Button
                     type="submit"
                     size="sm"
+                    className="wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal"
                     // Quiet and not disabled: a dead button doesn't say why it is dead.
                     variant={
                       form.changes === 0 && !form.pending
