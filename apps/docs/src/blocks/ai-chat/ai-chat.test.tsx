@@ -98,6 +98,16 @@ describe("an answer", () => {
     expect(screen.queryByRole("button", { name: "Copy the answer" })).toBeNull();
   });
 
+  it("and a question lead to their other versions", () => {
+    const version = { index: 1, count: 2 };
+    const chat = chatWith([{ ...asked, version }, turn({ version })]);
+    render(<AiChat chat={chat} />);
+    fireEvent.click(screen.getByRole("button", { name: "The way you asked it before" }));
+    expect(chat.showVersion).toHaveBeenLastCalledWith("q", 0);
+    fireEvent.click(screen.getByRole("button", { name: "The answer before" }));
+    expect(chat.showVersion).toHaveBeenLastCalledWith("a", 0);
+  });
+
   it("keeps the mark that somebody gave it, and says so in words", async () => {
     const onRate = vi.fn();
     render(<AiChat chat={chatWith([asked, turn({})])} onRate={onRate} />);
@@ -187,7 +197,7 @@ describe("the box", () => {
   });
 
   it("refuses a file in words, and sends none that can't be read", async () => {
-    const chat = chatWith([], { chatId: null, chats: [] });
+    const chat = chatWith([], { chatId: "files" });
     const readFile = vi.fn().mockRejectedValue(new Error("gone"));
     const { container } = render(<AiChat chat={chat} readFile={readFile} />);
     const input = container.querySelector("input[type=file]") as HTMLInputElement;

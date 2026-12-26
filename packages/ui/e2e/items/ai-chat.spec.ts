@@ -19,6 +19,7 @@ const sample = {
   otherwise: text("Yes."),
   chats: [],
 };
+const loaves = Array.from({ length: 9 }, (_, at) => `Loaf ${at + 1} is fresh.`).join(" ");
 
 test("the answer and what it stands on stand side by side where there is room", async ({
   page,
@@ -28,7 +29,7 @@ test("the answer and what it stands on stand side by side where there is room", 
     await openPiece(page, show);
     const answer = talk(page).getByRole("article").last();
     const about = answer.getByRole("group", { name: "About this answer" });
-    const words = answer.getByText("Five to seven days");
+    const words = answer.getByText("Five to seven days, in paper");
     const [left, right] = [await words.boundingBox(), await about.boundingBox()];
     const isBeside = (right?.x ?? 0) >= (left?.x ?? 0) + (left?.width ?? 0);
     expect(isBeside, `${width} px`).toBe(width >= 1440);
@@ -55,13 +56,15 @@ test("the view stays where somebody reads, while the answer goes on", async ({ p
   await openPiece(page, show, { props: { sample, previews: {} } });
   await box(page).fill("A long one, please");
   await box(page).press("Enter");
-  await expect(talk(page)).toContainText("Line 12 ");
+  await expect(talk(page)).toContainText("Line 24 ");
   await talk(page).hover();
-  await page.mouse.wheel(0, 200);
-  await expect.poll(() => scrolled(page)).toBeGreaterThan(0);
+  await page.mouse.wheel(0, 4000);
+  await page.waitForTimeout(300);
+  await page.mouse.wheel(0, -300);
   await page.waitForTimeout(400);
   const before = await scrolled(page);
-  await expect(talk(page)).toContainText("Line 30 ");
+  expect(before).toBeGreaterThan(0);
+  await expect(talk(page)).toContainText("Line 45 ");
   expect(Math.abs((await scrolled(page)) - before)).toBeLessThanOrEqual(1);
   await expect(page.getByRole("button", { name: "Go to the latest answer" })).toBeVisible();
 });
@@ -73,16 +76,20 @@ test("an answer is stopped in the middle, keeps its words, and goes on", async (
   await expect(talk(page)).toContainText("Line 2 ");
   await page.getByRole("button", { name: "Stop the answer" }).click();
   await expect(talk(page)).toContainText("You stopped this answer");
+  // Words that had come already are still drawn.
+  await page.waitForTimeout(800);
   const words = await talk(page).getByRole("article").last().textContent();
   await page.waitForTimeout(300);
   expect(await talk(page).getByRole("article").last().textContent()).toBe(words);
   await page.getByRole("button", { name: "Go on" }).click();
   await expect(talk(page)).not.toContainText("You stopped this answer");
-  await expect(talk(page)).toContainText("Line 6 ");
+  await expect(talk(page)).toContainText("Line 12 ");
 });
 
 test("a screen reader is told of the answer, and not each word of it", async ({ page }) => {
-  await openPiece(page, show, { props: { sample, previews: {} } });
+  await openPiece(page, show, {
+    props: { sample: { ...sample, otherwise: text(loaves) }, previews: {} },
+  });
   await page.evaluate(() => {
     const said: string[] = [];
     Object.assign(window, { said });
@@ -96,14 +103,14 @@ test("a screen reader is told of the answer, and not each word of it", async ({ 
       }
     }).observe(document.body, { childList: true, characterData: true, subtree: true });
   });
-  await box(page).fill("Short?");
+  await box(page).fill("Are they fresh?");
   await box(page).press("Enter");
   const said = () =>
     page.evaluate(() => (window as unknown as { said: string[] }).said.join(" | "));
   await expect.poll(said).toContain("The answer is complete");
   expect(await said()).toContain("The answer has begun");
-  expect(await said()).not.toContain("Yes.");
-  await expect(talk(page)).toContainText("Yes.");
+  expect(await said()).not.toContain("Loaf");
+  await expect(talk(page)).toContainText("Loaf 9 is fresh.");
 });
 
 test("a question that is changed stays one press away, with its answer", async ({ page }) => {

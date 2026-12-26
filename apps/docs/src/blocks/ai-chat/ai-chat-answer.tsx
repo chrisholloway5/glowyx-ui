@@ -154,16 +154,16 @@ function Question({
           <MessageContent>{words}</MessageContent>
           <div className="flex max-w-full flex-wrap items-center justify-end gap-1 text-muted-foreground text-xs">
             <MessageTime value={turn.createdAt} />
-            <MessageVersions
-              count={version?.count ?? 1}
-              index={version?.index ?? 0}
-              onIndexChange={(index) => showVersion(id, index)}
-              label={labels.versions}
-              previousLabel={labels.versionBefore}
-              nextLabel={labels.versionAfter}
-              describe={labels.versionOf}
-            />
-            <MessageActions label={labels.edit} size="sm">
+            <MessageActions label={labels.yours} size="sm">
+              <MessageVersions
+                count={version?.count ?? 1}
+                index={version?.index ?? 0}
+                onIndexChange={(index) => showVersion(id, index)}
+                label={labels.versions}
+                previousLabel={labels.versionBefore}
+                nextLabel={labels.versionAfter}
+                describe={labels.versionOf}
+              />
               <MessageAction
                 label={labels.edit}
                 icon={<PencilIcon />}

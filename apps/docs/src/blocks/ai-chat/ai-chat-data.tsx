@@ -176,6 +176,7 @@ export const labels = {
   answerAfter: "The next answer",
   answerOf: (index: number, count: number) => `Answer ${index + 1} of ${count}`,
   /** Your own questions. */
+  yours: "What to do with your question",
   edit: "Change the question",
   editHint: "What followed it stays beside it, one press away.",
   save: "Ask again",
