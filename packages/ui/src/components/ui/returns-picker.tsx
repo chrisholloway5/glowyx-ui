@@ -263,6 +263,7 @@ interface ItemContextValue {
 
 const ItemContext = createContext<ItemContextValue | null>(null);
 
+/** For a control alone: those that share a Field share its id as well. */
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
@@ -521,15 +522,17 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                             density === "compact" ? "min-h-9 py-1.5" : "min-h-11 py-2.5",
                           )}
                         >
-                          <Checkbox
-                            checked={count === most}
-                            indeterminate={count > 0 && count < most}
-                            disabled={disabled}
-                            aria-labelledby={`${id}-all`}
-                            aria-describedby={errorId ? `${id}-count ${errorId}` : `${id}-count`}
-                            aria-invalid={errorId ? true : undefined}
-                            onCheckedChange={(all, { event }) => changeAll(all, event)}
-                          />
+                          <BaseField.Root render={contentsOnly}>
+                            <Checkbox
+                              checked={count === most}
+                              indeterminate={count > 0 && count < most}
+                              disabled={disabled}
+                              aria-labelledby={`${id}-all`}
+                              aria-describedby={errorId ? `${id}-count ${errorId}` : `${id}-count`}
+                              aria-invalid={errorId ? true : undefined}
+                              onCheckedChange={(all, { event }) => changeAll(all, event)}
+                            />
+                          </BaseField.Root>
                           <span
                             id={`${id}-all`}
                             data-slot="returns-picker-all-label"
@@ -800,15 +803,17 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
               : "cursor-(--glowyx-cursor-action,pointer) [@media(hover:hover)]:hover:bg-[--theme(--color-foreground/4%)]",
           )}
         >
-          <Checkbox
-            checked={open}
-            disabled={disabled}
-            aria-labelledby={labelledBy}
-            aria-describedby={describedBy || undefined}
-            aria-invalid={errorId && !isBlocked ? true : undefined}
-            onCheckedChange={(next, { event }) => change(item.id, next ? {} : null, event)}
-            className="mt-0.5"
-          />
+          <BaseField.Root render={contentsOnly}>
+            <Checkbox
+              checked={open}
+              disabled={disabled}
+              aria-labelledby={labelledBy}
+              aria-describedby={describedBy || undefined}
+              aria-invalid={errorId && !isBlocked ? true : undefined}
+              onCheckedChange={(next, { event }) => change(item.id, next ? {} : null, event)}
+              className="mt-0.5"
+            />
+          </BaseField.Root>
           <Picture image={item.image} density={density} faded={isBlocked} />
           <span
             data-slot="returns-picker-text"
