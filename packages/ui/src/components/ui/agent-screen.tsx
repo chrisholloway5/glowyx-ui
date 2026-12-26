@@ -1261,7 +1261,13 @@ export const AgentScreenView = forwardRef<HTMLElement, AgentScreenViewProps>(
             )}
             {isThumbnail && (
               <>
-                {/* Between the two parts of the button's name. */}{" "}
+                {/* The picture's words name the button. Without them, what it is does. */}
+                {!(shown && (past || alt)) && (
+                  <span data-slot="agent-screen-name" className="sr-only">
+                    {screen.title}
+                  </span>
+                )}
+                {/* Between the two parts of the name. */}{" "}
                 <span
                   data-slot="agent-screen-word"
                   className="absolute start-2 bottom-2 z-2 block max-w-[calc(100%-1rem)] truncate rounded-[calc(var(--radius)*4)] bg-background/85 px-2.5 py-1 font-medium text-foreground text-xs forced-colors:border"

@@ -483,6 +483,16 @@ describe("AgentScreen", () => {
     expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 
+  it("says what it is as a thumbnail that has no picture or no words for it", async () => {
+    const { rerender } = render(
+      <AgentScreen variant="thumbnail" status="pending" alt="A booking form" />,
+    );
+    expect(screen.getByRole("button")).toHaveAccessibleName("The agent’s screen Connecting");
+    rerender(<AgentScreen variant="thumbnail" src="/1.png" />);
+    await arrive("/1.png");
+    expect(screen.getByRole("button")).toHaveAccessibleName("The agent’s screen Working");
+  });
+
   it("takes a video in place of pictures, and keeps it while an earlier action is shown", () => {
     const parts = (value: string | null) => (
       <AgentScreen actions={actions} value={value} label="Browser">
