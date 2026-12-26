@@ -87,9 +87,12 @@ for (const dir of ["ltr", "rtl"] as const) {
       .evaluate((el, by) => el.scrollBy(by, 0), dir === "ltr" ? 300 : -300);
     await page.waitForTimeout(100);
     const after = await check();
-    // Each lies up to a pixel over the one before it, so that no gap shows.
+    // Each lies a pixel over the one further out, so that no gap shows, and the widths are rounded: a pixel
+    // and a half for each that is further out. Here these are none, one and two at the start, and one and
+    // none at the end.
     const moved = after.map(({ x }, i) => Math.abs(x - (before[i]?.x ?? 0)));
-    expect(Math.max(...moved), moved.join(" ")).toBeLessThanOrEqual(2);
+    for (const [i, further] of [0, 1, 2, 1, 0].entries())
+      expect(moved[i], moved.join(" ")).toBeLessThanOrEqual(further * 1.5 + 0.05);
   });
 }
 
