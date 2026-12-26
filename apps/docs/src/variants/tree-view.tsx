@@ -32,7 +32,8 @@ export default function TreeViewVariant({
 }: CombinationOf<typeof treeView>) {
   return (
     <TreeView
-      label="Papers"
+      // A branch fails only once it has been asked for, so the first picture of both is the same.
+      label={state === "failed-branch" ? "Papers that can't be loaded" : "Papers"}
       nodes={state === "ready" ? ready : coming}
       defaultExpanded={["house"]}
       defaultSelected={state === "ready" ? ["contract"] : ["car"]}

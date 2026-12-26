@@ -122,13 +122,11 @@ export default {
   keywords: [
     "link preview",
     "link card",
-    "url preview",
     "unfurl",
     "rich link",
     "bookmark card",
     "open graph",
     "embed",
-    "website preview",
     "mention",
   ],
   imports: ["LinkPreview"],
