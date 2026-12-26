@@ -148,6 +148,10 @@ test("posts without a script, with the field's own name", everywhere, async ({ p
     });
   });
   await open(page, "Posting", { hydrate: "never" });
+  // The browser itself holds back an empty form then.
+  await button(page).click();
+  await expect(input(page).first()).toBeFocused();
+  expect(body).toBe("");
   await page.getByRole("textbox", { name: "Email address" }).fill("ines@example.com");
   await button(page).click();
   await expect(page).toHaveTitle("Thanks");

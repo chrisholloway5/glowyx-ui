@@ -13,6 +13,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { useFormSubmit } from "../../hooks/use-form-submit.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -426,6 +427,7 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(function 
   ref: ForwardedRef<HTMLFormElement>,
 ) {
   const words = { ...defaultLabels, ...labels };
+  const isAwake = useHydrated();
   const signup = useSignupForm(onSubscribe, {
     defaultState,
     onError,
@@ -479,6 +481,8 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(function 
       aria-label={
         props["aria-labelledby"] || typeof buttonLabel !== "string" ? undefined : buttonLabel
       }
+      // Until the script is there, the browser says what is missing.
+      noValidate={isAwake}
       action={action}
       // Without a script a form would put the address into that of the page. React sees to a function itself.
       method={typeof action === "function" ? undefined : "post"}
