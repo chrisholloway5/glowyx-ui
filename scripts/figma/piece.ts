@@ -6,7 +6,7 @@ import { itemHref } from "../../apps/docs/src/content/kinds.ts";
 import type { KitComponent, KitFrame, KitSet } from "../../apps/figma/src/kit.ts";
 import type { Dyes } from "./dyes.ts";
 import { type Found, openUp, readLooks, readStates, type Taking, viewOf } from "./looks.ts";
-import { markAt, openPage } from "./open.ts";
+import { markAt, onlyAt, openPage } from "./open.ts";
 import type { Palette } from "./paints.ts";
 import { ordered, recipeFor, type Take, type Values } from "./recipes.ts";
 import { STATE } from "./states.ts";
@@ -49,6 +49,7 @@ async function readAllLooks(taking: Taking, browser: Browser, take: Take, first:
       const count = await markAt(page, select, places, TAKEN);
       if (count !== values.length)
         throw new Error(`${show} has ${count} of ${values.length} looks`);
+      if (places.length < count) await onlyAt(page, select, places);
       const about = { page, show, wanted, names: `${take.id}-${show}` };
       const bare = open !== undefined;
       looks.push(...(await readLooks(taking, { ...about, select: `[${TAKEN}]`, bare })));

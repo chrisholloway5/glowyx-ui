@@ -350,7 +350,7 @@ function valuesOf(element: Element, pseudo?: string): string[] {
 }
 
 /** The style of every element that was read, and of these pseudo-elements. */
-export function styles(pseudo: readonly string[] = []): Styles {
+function all(pseudo: readonly string[]): Styles {
   const found: Styles = {};
   known.forEach((element, at) => {
     if (element.isConnected) found[at] = valuesOf(element);
@@ -363,6 +363,28 @@ export function styles(pseudo: readonly string[] = []): Styles {
     if (element?.isConnected) found[key] = valuesOf(element, `::${which}`);
   }
   return found;
+}
+
+let plain: Styles = {};
+export function styles(pseudo: readonly string[] = []): Styles {
+  plain = all(pseudo);
+  return plain;
+}
+
+/** For each element whose style isn't what `styles` found: the places in the list, and what is there now. */
+export type Changes = Readonly<Record<string, readonly (readonly [at: number, value: string])[]>>;
+
+/** What is other now. All of it would be megabytes, and most of it the same. */
+export function changes(pseudo: readonly string[] = []): Changes {
+  return Object.fromEntries(
+    Object.entries(all(pseudo)).flatMap(([key, values]) => {
+      const before = plain[key];
+      const other = values.flatMap((value, at) =>
+        value === before?.[at] ? [] : [[at, value] as const],
+      );
+      return other.length > 0 ? [[key, other] as const] : [];
+    }),
+  );
 }
 
 /** Every gradient of the page by its id. Their stops become known elements, with a style. */

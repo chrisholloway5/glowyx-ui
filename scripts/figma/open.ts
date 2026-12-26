@@ -5,7 +5,7 @@ import { openPiece } from "../../packages/ui/e2e/pieces/page.ts";
 import type { Dyes } from "./dyes.ts";
 import { fontFiles } from "./fonts.ts";
 import type * as figmaRead from "./page/read.ts";
-import type { RawBox, RawGradient, Rect, Styles } from "./page/read.ts";
+import type { Changes, RawBox, RawGradient, Rect, Styles } from "./page/read.ts";
 
 declare global {
   interface Window {
@@ -177,6 +177,41 @@ export const markAt = (
     [selector, at, mark] as const,
   );
 
+const IDLE = "data-figma-idle";
+/**
+ * Empties the elements that a selector finds, all but these. They keep their size, so that nothing else
+ * moves. A page of variants has thousands of elements, and the browser works out the style of each anew
+ * whenever a variable changes, unless it isn't shown.
+ */
+export async function onlyAt(page: Page, selector: string, at: readonly number[]): Promise<void> {
+  await page.evaluate(
+    ([selector, at, idle]) => {
+      const wanted = new Set(at);
+      const others = [...document.querySelectorAll<HTMLElement>(selector)]
+        .filter((_, index) => !wanted.has(index))
+        .map((element) => [element, element.getBoundingClientRect()] as const);
+      for (const [element, { width, height }] of others) {
+        element.setAttribute(idle, "");
+        const size = { width: `${width}px`, height: `${height}px` };
+        Object.assign(element.style, { boxSizing: "border-box", flex: "none", ...size });
+      }
+      const sheet = document.createElement("style");
+      sheet.textContent = `[${idle}]>*{display:none!important}`;
+      document.head.append(sheet);
+    },
+    [selector, at, IDLE] as const,
+  );
+}
+
+/** Styles with what has changed in them. */
+const changed = (styles: Styles, changes: Changes): Styles =>
+  Object.fromEntries(
+    Object.entries(styles).map(([key, values]) => {
+      const other = new Map(changes[key]);
+      return [key, other.size > 0 ? values.map((value, at) => other.get(at) ?? value) : values];
+    }),
+  );
+
 /** Reads every element that a selector finds, and their styles in each light. */
 export async function readPage(page: Page, selector: string, dyes: Dyes): Promise<Reading> {
   const tools = await page.context().newCDPSession(page);
@@ -192,16 +227,19 @@ export async function readPage(page: Page, selector: string, dyes: Dyes): Promis
       selector,
     );
     const pseudos = await measurePseudos(tools, wanted);
-    const look = (values: Readonly<Record<string, string>> | null) =>
-      page.evaluate(
-        ([values, wanted]) => {
-          window.figmaRead.dye(null);
-          if (values) window.figmaRead.dye(values);
-          return window.figmaRead.styles(wanted);
-        },
-        [values, wanted] as const,
+    const light = await page.evaluate((wanted) => window.figmaRead.styles(wanted), wanted);
+    const look = async (values: Readonly<Record<string, string>> | null) =>
+      changed(
+        light,
+        await page.evaluate(
+          ([values, wanted]) => {
+            window.figmaRead.dye(null);
+            if (values) window.figmaRead.dye(values);
+            return window.figmaRead.changes(wanted);
+          },
+          [values, wanted] as const,
+        ),
       );
-    const light = await look(null);
     const byDay: Styles[] = [];
     const sizes: (readonly [Styles, Styles])[] = [];
     for (const coat of dyes.coats) {
@@ -213,7 +251,7 @@ export async function readPage(page: Page, selector: string, dyes: Dyes): Promis
     const byNight: Styles[] = [];
     for (const coat of dyes.coats) byNight.push(await look(coat.colours));
     await setMode(page, "light");
-    await look(null);
+    await page.evaluate(() => window.figmaRead.dye(null));
     const coats = sizes.map((sizes, at) => ({
       colours: { light: byDay[at] as Styles, dark: byNight[at] as Styles },
       sizes,

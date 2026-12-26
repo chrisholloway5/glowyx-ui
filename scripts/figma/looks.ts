@@ -4,7 +4,7 @@ import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
 import type { KitFrame } from "../../apps/figma/src/kit.ts";
 import { type BoxDraft, type Draft, Drafter, union } from "./draft.ts";
 import type { Dyes } from "./dyes.ts";
-import { calm, readPage, type View } from "./open.ts";
+import { calm, onlyAt, readPage, type View } from "./open.ts";
 import type { Rect } from "./page/read.ts";
 import type { Palette } from "./paints.ts";
 import { Placer } from "./place.ts";
@@ -147,12 +147,11 @@ export async function readStates(
   const resting = restingOnes(values, first).flatMap((at) => wanted[at] ?? []);
   const fits = wanted.length + resting.length * others.length <= MOST_WITH_STATES;
   const chosen = fits ? resting : resting.slice(0, 1);
-  const holder = await Holder.of(
-    page,
-    select,
-    chosen.map(({ at }) => at),
-  );
+  const places = chosen.map(({ at }) => at);
+  const holder = await Holder.of(page, select, places);
   if (!holder) return [];
+  // The others have been read, and nothing is wanted of them any more.
+  await onlyAt(page, select, places);
   const found: Found[] = [];
   try {
     for (const held of others) {
