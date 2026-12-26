@@ -51,7 +51,7 @@ export function ChangelogPage({
           {description && <SectionDescription>{description}</SectionDescription>}
         </SectionHeader>
         {follow.length > 0 && (
-          <SectionActions className="not-first:mt-0 @3xl:w-auto @3xl:shrink-0">
+          <SectionActions className="not-first:mt-0 @3xl:w-auto @3xl:shrink-0 print:hidden">
             {follow.map(({ label, href, icon }) => (
               <a key={label} href={href} className={buttonVariants({ variant: "outline" })}>
                 {icon}

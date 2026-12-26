@@ -105,7 +105,7 @@ const Entry = memo(function Entry({
             "group-target/release:before:border-primary",
           )}
         />
-        <SectionItemTitle size="lg">
+        <SectionItemTitle size="lg" className="print:break-after-avoid-page">
           <a
             href={`#${id}`}
             className="rounded-xs underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
@@ -124,7 +124,7 @@ const Entry = memo(function Entry({
           </Callout>
         )}
         {!brief && release.picture && (
-          <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card">
+          <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card print:break-inside-avoid-page">
             {release.picture}
           </div>
         )}
@@ -210,7 +210,7 @@ export function ChangelogPageList({
   return (
     <>
       {/* Without scripts neither could do anything, and every release is in sight. */}
-      <div className="mb-12 flex flex-col gap-4 border-border border-b pb-6 noscript:hidden @2xl:flex-row @2xl:items-center @2xl:justify-between">
+      <div className="mb-12 flex flex-col gap-4 border-border border-b pb-6 noscript:hidden print:hidden @2xl:flex-row @2xl:items-center @2xl:justify-between">
         <ChoiceChips
           aria-label={labels.filter}
           overflow="scroll"
@@ -255,7 +255,7 @@ export function ChangelogPageList({
         ))}
       </ol>
       {(asked || shown < releases.length) && (
-        <div className="mt-10 @5xl:ms-[25%] @5xl:ps-14">
+        <div className="mt-10 @5xl:ms-[25%] @5xl:ps-14 print:hidden">
           {asked ? (
             <Button variant="outline" onClick={() => setAddress({ q: "", kind: null })}>
               {labels.reset}
