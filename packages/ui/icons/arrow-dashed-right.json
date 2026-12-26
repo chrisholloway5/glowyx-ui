@@ -1,0 +1,13 @@
+{
+  "id": "arrow-dashed-right",
+  "title": "Arrow dashed right",
+  "category": "arrows",
+  "tags": ["optional", "future", "next", "direction"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 3.75, 12] },
+    { "role": "line", "line": [8.25, 12, 9.75, 12] },
+    { "role": "line", "line": [14.25, 12, 21.75, 12] },
+    { "role": "line", "points": [[15, 5.25], [21.75, 12], [15, 18.75]] }
+  ]
+}

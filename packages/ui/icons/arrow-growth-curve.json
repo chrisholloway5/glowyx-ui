@@ -1,0 +1,11 @@
+{
+  "id": "arrow-growth-curve",
+  "title": "Arrow growth curve",
+  "category": "arrows",
+  "tags": ["exponential", "rise", "hockey stick", "increase"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "path": "M2.25 20.25C11.25 20.25 17.25 15 17.25 3.75" },
+    { "role": "line", "points": [[12.75, 8.25], [17.25, 3.75], [21.75, 8.25]] }
+  ]
+}
