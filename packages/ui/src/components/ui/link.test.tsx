@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type AnchorHTMLAttributes, createRef, forwardRef } from "react";
+import { type AnchorHTMLAttributes, createElement, createRef, forwardRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -209,6 +209,31 @@ describe("Link", () => {
     }
     rerender(<Link href="/javascript:notes">A</Link>);
     expect(link()).toHaveAttribute("href", "/javascript:notes");
+  });
+
+  it("drops such an address of a router's link too, and keeps the words", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const script = "javascript:alert(1)";
+    const { rerender } = render(<Link>Notes</Link>);
+    for (const [name, element] of Object.entries({
+      "a plain link's": createElement("a", { href: script }),
+      "a plain link's, with the words": <a href={script}>Notes</a>,
+      "a framework's": <FrameworkLink href={`\n${script}`} />,
+      "a framework's, as a URL": <FrameworkLink href={new URL(script) as unknown as string} />,
+      "a router's": <RouterLink to={script} go={() => {}} />,
+    })) {
+      for (const href of [undefined, "/notes"]) {
+        const words = name.endsWith("words") ? undefined : "Notes";
+        rerender(
+          <Link href={href} render={element}>
+            {words}
+          </Link>,
+        );
+        expect(link(), name).not.toHaveAttribute("href");
+        expect(link(), name).toHaveAttribute("aria-disabled", "true");
+        expect(link(), name).toHaveTextContent(/^Notes$/);
+      }
+    }
   });
 
   it("renders a router's link, and keeps its click and its address", async () => {

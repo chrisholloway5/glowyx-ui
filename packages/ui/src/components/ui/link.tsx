@@ -58,8 +58,9 @@ function warnOfNoAddress() {
 }
 
 /** Browsers skip spaces and control characters in front of an address, and line breaks and tabs within. */
-function runsScript(href: string): boolean {
-  const address = href.replace(/[\t\n\r]/g, "");
+function runsScript(place: unknown): boolean {
+  if (typeof place !== "string" && !(place instanceof URL)) return false;
+  const address = String(place).replace(/[\t\n\r]/g, "");
   let start = 0;
   while (start < address.length && address.charAt(start) <= " ") start++;
   return /^javascript:/i.test(address.slice(start));
@@ -132,13 +133,16 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
   },
   ref,
 ) {
-  const own = unwrapElement(render);
-  const inner = isValidElement<{ href?: unknown }>(own) ? own.props.href : undefined;
-  const address = href ?? (typeof inner === "string" ? inner : undefined);
-  // React 18 lets such an address through, and one that somebody typed would run in the page.
-  const safe = !href || !runsScript(href) ? (href ?? undefined) : undefined;
-  // A router's link may name its place in another way, such as `to`.
-  const leads = safe !== undefined || (render !== undefined && href == null);
+  const element = unwrapElement(render);
+  const own = isValidElement<{ href?: unknown; to?: unknown; children?: ReactNode }>(element)
+    ? element.props
+    : {};
+  const address = href ?? (typeof own.href === "string" ? own.href : undefined);
+  // React 18 lets such an address through, and one that somebody typed would run in the page. A router's
+  // link has its own in `href` or `to`, and that one counts more than ours.
+  const runs = [href, own.href, own.to].some(runsScript);
+  // Without an address of ours, a router's link knows by itself where it leads.
+  const leads = !runs && (href != null || render !== undefined);
   const opens = newTab && leads;
   const outside = external === "auto" ? leadsOutside(address ?? "", ownHosts) : external;
   if (address === "#" || (!leads && props.onClick)) warnOfNoAddress();
@@ -174,7 +178,7 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
       onClick: leads ? props.onClick : undefined,
       children: (
         <>
-          {children}
+          {leads ? children : (own.children ?? children)}
           {leads && icon !== null && (icon !== undefined || outside || opens) && mark(icon)}
           {opens && (
             <span data-slot="link-note" className="sr-only">
@@ -190,7 +194,7 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
       "data-variant": variant,
       "data-tone": tone,
       // Left out rather than undefined, which would take away what a router's link has set itself.
-      ...(safe !== undefined && { href: safe }),
+      ...(leads && href != null && { href }),
       ...(opens
         ? {
             target: "_blank",
