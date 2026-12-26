@@ -1,0 +1,14 @@
+{
+  "id": "milk-x",
+  "title": "Milk with cross",
+  "category": "drinks",
+  "tags": [
+    "delete milk",
+    "cancel milk",
+    "milk failed",
+    "close milk",
+    "delete dairy",
+    "cancel dairy"
+  ],
+  "shapes": [{ "part": "milk" }, { "part": "badge-cross" }]
+}
