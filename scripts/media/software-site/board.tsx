@@ -35,7 +35,7 @@ const columns: readonly { name: string; jobs: readonly Job[] }[] = [
         due: "Tue",
         who: "Kwabena",
         steps: [2, 3],
-        notes: 4,
+        notes: 3,
       },
       { title: "Hang the lights", kind: "Hall", due: "Wed", who: "Tendai", picture: "stage" },
       { title: "Map on the wall", kind: "Print", tone: "info", due: "Thu", who: "Linh" },

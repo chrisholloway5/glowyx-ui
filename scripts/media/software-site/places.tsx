@@ -28,16 +28,16 @@ interface Place {
 
 /** The latest first, as the arrow above the column says. */
 const places: readonly Place[] = [
-  { name: "Boat house", state: "Late", who: "Hemi", doors: "17:00", done: 4, jobs: 12 },
-  { name: "Old laundry", state: "Waits", doors: "18:00", done: 5, jobs: 10 },
-  { name: "North garden", state: "Waits", who: "Layla", doors: "17:30", done: 6, jobs: 9 },
-  { name: "Main hall", state: "On its way", who: "Tendai", doors: "18:00", done: 11, jobs: 14 },
-  { name: "Print shop", state: "On its way", who: "Linh", doors: "18:00", done: 6, jobs: 8 },
-  { name: "River terrace", state: "On its way", who: "Elena", doors: "17:30", done: 8, jobs: 9 },
-  { name: "Reading room", state: "Ready", who: "Ada", doors: "18:00", done: 9, jobs: 9 },
-  { name: "Music room", state: "Ready", who: "Bo", doors: "19:00", done: 7, jobs: 7 },
-  { name: "Tool shed", state: "Ready", who: "Kwabena", doors: "17:00", done: 5, jobs: 5 },
-  { name: "Roof garden", state: "Ready", who: "Elena", doors: "18:00", done: 6, jobs: 6 },
+  { name: "Boat house", state: "Late", who: "Hemi", doors: "5:00 PM", done: 4, jobs: 12 },
+  { name: "Old laundry", state: "Waits", doors: "6:00 PM", done: 5, jobs: 10 },
+  { name: "North garden", state: "Waits", who: "Layla", doors: "5:30 PM", done: 6, jobs: 9 },
+  { name: "Main hall", state: "On its way", who: "Tendai", doors: "6:00 PM", done: 11, jobs: 14 },
+  { name: "Print shop", state: "On its way", who: "Linh", doors: "6:00 PM", done: 6, jobs: 8 },
+  { name: "River terrace", state: "On its way", who: "Elena", doors: "5:30 PM", done: 8, jobs: 9 },
+  { name: "Reading room", state: "Ready", who: "Ada", doors: "6:00 PM", done: 9, jobs: 9 },
+  { name: "Music room", state: "Ready", who: "Bo", doors: "7:00 PM", done: 7, jobs: 7 },
+  { name: "Tool shed", state: "Ready", who: "Kwabena", doors: "5:00 PM", done: 5, jobs: 5 },
+  { name: "Roof garden", state: "Ready", who: "Elena", doors: "6:00 PM", done: 6, jobs: 6 },
 ];
 
 const tones: Record<Place["state"], StatusProps["tone"]> = {
