@@ -200,7 +200,7 @@ export default {
     {
       id: "items",
       title: "What is in it",
-      text: "An item has an `id`, a `name`, a `quantity` and the `price` of one. All else is up to you. Pass `total` where a line doesn't cost its price times its quantity, as with three for two. What has a `unit` is weighed and counts as one thing. What is `unavailable` stays in the list, and is neither counted nor added up.",
+      text: "An item has an `id`, a `name`, a `quantity` and the `price` of one. All else is up to you. `image` is an address, or a picture of your own such as an `<svg>`. Pass `total` where a line doesn't cost its price times its quantity, as with three for two. What has a `unit` is weighed and counts as one thing. What is `unavailable` stays in the list, and is neither counted nor added up.",
       code: 'const items: CartItem[] = [\n  {\n    id: "shirt-moss-m",\n    name: "Linen shirt",\n    quantity: 2,\n    price: "49.00",\n    was: "65.00",\n    image: "/linen-shirt.jpg",\n    href: "/linen-shirt",\n    options: { Colour: "Moss", Size: "M" },\n    max: 6,\n    note: "Only 6 left",\n    noteTone: "warning",\n  },\n];',
     },
     {

@@ -435,6 +435,16 @@ describe("removing", () => {
     expect(line("Mug").querySelector("[data-slot=cart-line-image]")).toBe(room);
   });
 
+  it("takes a picture of your own in place of an address", () => {
+    const drawn = <svg data-testid="drawn" aria-hidden="true" />;
+    render(<Page start={[{ ...shirt, image: drawn }, mug]} />);
+    expect(line("Linen shirt").querySelector("[data-slot=cart-line-image] svg")).toBe(
+      screen.getByTestId("drawn"),
+    );
+    // The other one has the room, and the drawing for goods without a picture.
+    expect(line("Mug").querySelector("[data-slot=cart-line-image]")).not.toBeNull();
+  });
+
   it("puts the line back when it can't be removed", async () => {
     render(<Page before={{ onRemove: () => Promise.reject(new Error("offline")) }} />);
     fireEvent.click(button("Remove Mug"));

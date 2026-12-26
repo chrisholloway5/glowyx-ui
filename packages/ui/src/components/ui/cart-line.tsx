@@ -273,14 +273,18 @@ export interface CartLineImageOwnProps {
   alt?: string | undefined;
   /** Shows a number at its corner, where no other part says how many there are. */
   count?: number | undefined;
+  /** A picture of your own, such as an `<svg>`, in place of an address. */
+  children?: ReactNode | undefined;
 }
 
-export type CartLineImageProps = CartLineImageOwnProps & Omit<ImageProps, "alt" | "ratio">;
+export type CartLineImageProps = CartLineImageOwnProps &
+  Omit<ImageProps, "alt" | "ratio" | "children">;
 
 /** The picture. It has its room from the start, and a drawing takes its place when there is none. */
 export const CartLineImage = forwardRef<HTMLImageElement, CartLineImageProps>(
-  function CartLineImage({ alt = "", count, className, ...props }, ref) {
+  function CartLineImage({ alt = "", count, className, children, ...props }, ref) {
     const { status, words } = useContext(CartLineContext);
+    const isOff = status === "unavailable";
     const locale = useMoney().locale;
     const number = count === undefined ? "" : new Intl.NumberFormat(locale).format(count);
     return (
@@ -288,21 +292,30 @@ export const CartLineImage = forwardRef<HTMLImageElement, CartLineImageProps>(
         data-slot="cart-line-image"
         className="relative col-start-1 row-span-12 row-start-1 block w-(--cart-line-picture)"
       >
-        <Image
-          ref={ref}
-          alt={alt}
-          ratio="square"
-          frame="line"
-          fallback={
-            <ImagePlaceholder render={<span />} kind="product" size="sm" className="size-full" />
-          }
-          className={cn(
-            "rounded-md",
-            status === "unavailable" && "opacity-50 grayscale",
-            className,
-          )}
-          {...props}
-        />
+        {children != null ? (
+          <span
+            data-slot="cart-line-picture"
+            className={cn(
+              "block aspect-square overflow-hidden rounded-md border border-border [&>*]:size-full [&>*]:object-cover",
+              isOff && "opacity-50 grayscale",
+              className,
+            )}
+          >
+            {children}
+          </span>
+        ) : (
+          <Image
+            ref={ref}
+            alt={alt}
+            ratio="square"
+            frame="line"
+            fallback={
+              <ImagePlaceholder render={<span />} kind="product" size="sm" className="size-full" />
+            }
+            className={cn("rounded-md", isOff && "opacity-50 grayscale", className)}
+            {...props}
+          />
+        )}
         {number && (
           <span
             data-slot="cart-line-count"

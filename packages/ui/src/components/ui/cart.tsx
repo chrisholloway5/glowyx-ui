@@ -537,7 +537,12 @@ function UsualLine({ item, line, children }: UsualLineProps) {
   const options = Object.entries(item.options ?? {});
   return (
     <CartLine {...line.lineProps}>
-      {hasPictures && <CartLineImage src={item.image || undefined} />}
+      {hasPictures &&
+        (isValidElement(item.image) ? (
+          <CartLineImage>{item.image}</CartLineImage>
+        ) : (
+          <CartLineImage src={(item.image as string | null | undefined) || undefined} />
+        ))}
       <CartLineTitle
         // biome-ignore lint/a11y/useAnchorContent: the title puts its words into it.
         render={item.href === undefined ? undefined : <a href={item.href} />}

@@ -56,6 +56,10 @@ const image: PropDocs<CartLineImageOwnProps> = {
     type: "number",
     description: "A number at its corner, where no other part says how many there are.",
   },
+  children: {
+    type: "ReactNode",
+    description: "A picture of your own, such as an `<svg>`, in place of an address.",
+  },
 };
 
 const option: PropDocs<CartLineOptionOwnProps> = {

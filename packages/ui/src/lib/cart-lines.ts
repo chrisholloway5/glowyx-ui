@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { type MoneyAmount, multiplyMoney, sumMoney } from "./money.js";
 
 export interface CartItem {
@@ -17,8 +17,8 @@ export interface CartItem {
   was?: MoneyAmount | null | undefined;
   /** What all of them cost, where that isn't the price times the quantity, as with three for two. */
   total?: MoneyAmount | null | undefined;
-  /** The address of its picture. */
-  image?: string | null | undefined;
+  /** The address of its picture, or a picture of your own such as an `<svg>`. */
+  image?: string | ReactElement | null | undefined;
   /** The address of its page. */
   href?: string | undefined;
   /** What was chosen: `{ Colour: "Moss", Size: "M" }`. */
