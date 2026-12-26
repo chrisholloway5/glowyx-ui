@@ -223,11 +223,13 @@ export default {
       name: "--glowyx-data-table-filters-list-height",
       default: "18rem",
       description: "The most height of the choices before they scroll.",
+      part: "data-table-filters-list",
     },
     {
       name: "--glowyx-data-table-filters-width",
       default: "15rem",
       description: "How wide the popup of one filter is.",
+      part: "popover-content",
     },
   ],
 } as const satisfies Item;

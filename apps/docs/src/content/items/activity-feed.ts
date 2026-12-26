@@ -337,11 +337,13 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corner of a `card`.",
+      part: "activity-item",
     },
     {
       name: "--glowyx-activity-feed-pad",
       default: "0.75rem",
       description: "The space inside a `card`.",
+      part: "activity-item",
     },
   ],
 } as const satisfies Item;

@@ -307,6 +307,7 @@ export default {
       name: "--glowyx-reactions-height",
       default: "1.75rem",
       description: "The height of a reaction.",
+      part: "reaction-button",
     },
     {
       name: "--glowyx-reactions-gap",
@@ -318,6 +319,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The edge and the tint of a reaction of one's own.",
+      part: "reaction-button",
     },
   ],
 } as const satisfies Item;

@@ -218,6 +218,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the ground.",
+      part: "qr-code-plate",
     },
   ],
 } as const satisfies Item;

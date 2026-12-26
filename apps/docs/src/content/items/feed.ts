@@ -261,6 +261,7 @@ export default {
       name: "--glowyx-feed-gap",
       default: "1rem",
       description: "The space between two posts. A line stands in the middle of it.",
+      part: "feed-items",
     },
   ],
 } as const satisfies Item;

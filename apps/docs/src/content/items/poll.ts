@@ -282,22 +282,26 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of an answer.",
+      part: "poll-option",
     },
     {
       name: "--glowyx-poll-height",
       default: "2.5rem",
       description: "The least height of an answer.",
+      part: "poll-option",
     },
     {
       name: "--glowyx-poll-gap",
       default: "0.5rem",
       description: "The space between two answers.",
+      part: ["radio-group", "poll-results"],
     },
     {
       name: "--glowyx-poll-fill",
       type: "color",
       default: "var(--primary)",
       description: "The tint that shows an answer's share. The one in front has more of it.",
+      part: "poll-bar",
     },
   ],
 } as const satisfies Item;

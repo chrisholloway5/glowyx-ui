@@ -251,7 +251,9 @@ export function Head() {
       name: "--glowyx-person-parts-radius",
       type: "radius",
       default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
-      description: "The corner of a picture that isn't a circle.",
+      description:
+        "The corner of a picture that isn't a circle, and of the ring round a card that is a link.",
+      part: "person-media",
     },
   ],
 } as const satisfies Item;

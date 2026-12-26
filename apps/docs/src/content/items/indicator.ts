@@ -133,6 +133,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The mark, unless `tone` names another colour.",
+      part: "indicator-mark",
     },
   ],
 } as const satisfies Item;

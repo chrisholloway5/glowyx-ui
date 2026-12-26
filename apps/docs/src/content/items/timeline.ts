@@ -157,11 +157,13 @@ export default {
       name: "--glowyx-timeline-mark-size",
       default: "0.75rem",
       description: "How large the mark of an entry is.",
+      part: "timeline-marker",
     },
     {
       name: "--glowyx-timeline-gap",
       default: "1.5rem",
       description: "The space between two entries.",
+      part: "timeline-item",
     },
     {
       name: "--glowyx-timeline-done-fill",
@@ -169,6 +171,7 @@ export default {
       default: "var(--primary)",
       description:
         "The mark and the line of what is done, and the edge of the mark of what is going on.",
+      part: ["timeline-item", "timeline-marker"],
     },
   ],
 } as const satisfies Item;

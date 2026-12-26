@@ -390,7 +390,8 @@ export default {
       name: "--glowyx-diff-viewer-radius",
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
-      description: "The corner.",
+      description: "The corner of the frame round a file.",
+      part: "diff-file",
     },
   ],
 } as const satisfies Item;

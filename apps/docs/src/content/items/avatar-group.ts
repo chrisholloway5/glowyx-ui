@@ -217,6 +217,7 @@ export default {
       name: "--glowyx-avatar-group-list-height",
       default: "21.25rem",
       description: "The most height of the list of the others before it scrolls.",
+      part: "popover-body",
     },
   ],
 } as const satisfies Item;

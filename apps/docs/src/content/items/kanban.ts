@@ -409,31 +409,30 @@ export function Board() {
   },
   variables: [
     {
-      name: "--glowyx-kanban-column-width",
-      default: "18rem",
-      description: "How wide a column is, unless `columnWidth` says it.",
-    },
-    {
       name: "--glowyx-kanban-gap",
       default: "0.75rem",
       description: "The space between two columns.",
+      part: ["kanban-columns", "kanban-lane-cells"],
     },
     {
       name: "--glowyx-kanban-radius",
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corner of a column.",
+      part: "kanban-column",
     },
     {
       name: "--glowyx-kanban-card-radius",
       type: "radius",
       default: "var(--radius)",
       description: "The corner of a card.",
+      part: "kanban-card",
     },
     {
       name: "--glowyx-kanban-card-pad",
       default: "0.75rem",
       description: "The space inside a card.",
+      part: "kanban-card",
     },
   ],
 } as const satisfies Item;

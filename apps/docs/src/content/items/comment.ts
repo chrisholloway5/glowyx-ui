@@ -339,11 +339,13 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of a comment that stands in a `bubble` or a `card`.",
+      part: "comment-content",
     },
     {
       name: "--glowyx-comment-gap",
       default: "1.5rem",
       description: "The space between two comments that aren't replies.",
+      part: "comment-thread-list",
     },
   ],
 } as const satisfies Item;

@@ -229,16 +229,19 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corner of the frame round the rows, or of each row that has one.",
+      part: ["item", "item-list"],
     },
     {
       name: "--glowyx-item-list-height",
       default: "3.5rem",
       description: "The least height of a row.",
+      part: "item",
     },
     {
       name: "--glowyx-item-list-picture-size",
       default: "2.25rem",
       description: "How large the picture of a row is.",
+      part: "item-media",
     },
   ],
 } as const satisfies Item;

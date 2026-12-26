@@ -300,17 +300,20 @@ export default {
       name: "--glowyx-sortable-list-gap",
       default: "0.5rem",
       description: "The space between two items that don't touch.",
+      part: "sortable-list-items",
     },
     {
       name: "--glowyx-sortable-list-height",
       default: "2.5rem",
       description: "The least height of a row.",
+      part: "sortable-item",
     },
     {
       name: "--glowyx-sortable-list-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of an item, or of the whole list where its items touch.",
+      part: "sortable-item",
     },
   ],
 } as const satisfies Item;

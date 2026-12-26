@@ -277,6 +277,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The line under the view that is shown.",
+      part: "data-table-views-tab",
     },
   ],
 } as const satisfies Item;

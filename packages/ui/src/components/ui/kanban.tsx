@@ -579,7 +579,7 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
     lanes,
     size = "md",
     surface = "tinted",
-    columnWidth = "var(--glowyx-kanban-column-width,18rem)",
+    columnWidth = "18rem",
     collapsible = false,
     collapsed,
     defaultCollapsed = none,

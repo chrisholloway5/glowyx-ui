@@ -263,6 +263,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a row that has a frame.",
+      part: "sortable-tree-row",
     },
   ],
 } as const satisfies Item;

@@ -235,11 +235,13 @@ export default {
       name: "--glowyx-stat-value-text",
       default: "1.875rem",
       description: "How large the number is written.",
+      part: "stat-value",
     },
     {
       name: "--glowyx-stat-gap",
       default: "1rem",
       description: "The space between the numbers of a group without lines.",
+      part: "stat-group",
     },
   ],
 } as const satisfies Item;

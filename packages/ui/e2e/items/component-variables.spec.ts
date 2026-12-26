@@ -205,8 +205,10 @@ const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
 > = {
   "anchored-toast": ["anchored-toast-basic", (page) => page.getByRole("button").first().click()],
+  "avatar-group": ["avatar-group-basic", press],
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
   "command-palette": ["command-palette-basic", press],
+  "data-table-filters": ["data-table-filters-buttons", press],
   lightbox: [
     "lightbox-mixed",
     (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
