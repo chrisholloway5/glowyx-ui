@@ -1,0 +1,13 @@
+{
+  "id": "mail-sent",
+  "title": "Mail sent",
+  "category": "mail",
+  "tags": ["delivered", "outgoing", "paper plane", "done"],
+  "shapes": [
+    { "role": "body", "rect": [8.25, 5.25, 13.5, 13.5, 3] },
+    { "role": "cut", "points": [[12, 10.5], [15, 12.75], [18, 10.5]], "r": 0.75 },
+    { "role": "line", "line": [3, 7.5, 5.25, 7.5] },
+    { "role": "line", "line": [2.25, 12, 5.25, 12] },
+    { "role": "line", "line": [3.75, 16.5, 5.25, 16.5] }
+  ]
+}
