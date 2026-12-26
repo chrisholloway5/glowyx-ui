@@ -284,16 +284,19 @@ function Enquiry({
     );
   }
 
-  let index = -1;
-  const part = (title: string) => {
-    index += 1;
-    return {
-      title,
-      isFilled: filled[index] ?? false,
-      headingLevel,
-      onLeave: () => setFilled(partsOf(values)),
-    };
-  };
+  /** The parts that are there, in the order of `partsOf`. */
+  const names: readonly PartName[] = [
+    ...(services.length > 0 ? (["need"] as const) : []),
+    ...(hasTerms ? (["terms"] as const) : []),
+    "about",
+    "you",
+  ];
+  const part = (name: PartName) => ({
+    title: labels[name],
+    isFilled: filled[names.indexOf(name)] ?? false,
+    headingLevel,
+    onLeave: () => setFilled(partsOf(values)),
+  });
   const optional = <FieldMark label={labels.optional} className="ms-0" />;
   const count = filled.filter(Boolean).length;
 
@@ -379,7 +382,7 @@ function Enquiry({
         )}
 
         {services.length > 0 && (
-          <Part {...part(labels.need)}>
+          <Part {...part("need")}>
             <Field name="services" validate={() => faultAt("services")}>
               <FieldLabel className="text-muted-foreground">{labels.services}</FieldLabel>
               <ChoiceChips
@@ -402,7 +405,7 @@ function Enquiry({
         )}
 
         {hasTerms && (
-          <Part {...part(labels.terms)}>
+          <Part {...part("terms")}>
             <div className="grid grid-cols-1 gap-8 @2xl/section:grid-cols-2">
               {times.length > 0 && (
                 <div className="flex min-w-0 flex-col gap-4">
@@ -446,7 +449,7 @@ function Enquiry({
           </Part>
         )}
 
-        <Part {...part(labels.about)}>
+        <Part {...part("about")}>
           <Field name="message" validate={() => faultAt("message")}>
             <FieldLabel>{labels.message}</FieldLabel>
             <FieldDescription>{labels.messageHint}</FieldDescription>
@@ -485,7 +488,7 @@ function Enquiry({
           )}
         </Part>
 
-        <Part {...part(labels.you)}>
+        <Part {...part("you")}>
           <div className="grid grid-cols-1 gap-6 @2xl/section:grid-cols-2 @2xl/section:gap-x-4">
             <Field name="name" validate={() => faultAt("name")}>
               <FieldLabel>{labels.name}</FieldLabel>
@@ -578,12 +581,12 @@ function Enquiry({
   );
 }
 
+type PartName = "need" | "terms" | "about" | "you";
+
 /** Puts the focus on the first question of a part. */
 function focusPart(root: HTMLElement | null, part: number) {
-  root
-    ?.querySelectorAll("[data-part]")
-    [part]?.querySelector<HTMLElement>("[tabindex='0'],input:not([aria-hidden]),textarea")
-    ?.focus();
+  const box = root?.querySelectorAll("[data-part]").item(part);
+  box?.querySelector<HTMLElement>("[tabindex='0'],input:not([aria-hidden]),textarea")?.focus();
 }
 
 /** Today by the visitor's own calendar, as `2026-12-26`. */

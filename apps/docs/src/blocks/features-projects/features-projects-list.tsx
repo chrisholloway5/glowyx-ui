@@ -42,7 +42,7 @@ function columnsOf(projects: readonly Project[]): ("start" | "end")[] {
   });
 }
 
-function Name({ name, href }: Pick<Project, "name" | "href">) {
+function Name({ name, href }: { name: string; href: string | undefined }) {
   return (
     <SectionItemTitle>
       {href ? (
