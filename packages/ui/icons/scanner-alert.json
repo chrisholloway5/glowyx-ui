@@ -1,0 +1,14 @@
+{
+  "id": "scanner-alert",
+  "title": "Scanner with alert",
+  "category": "hardware",
+  "tags": [
+    "scanner warning",
+    "scanner problem",
+    "scanner error",
+    "check scanner",
+    "scan warning",
+    "scan problem"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "scanner",
+  "title": "Scanner",
+  "category": "hardware",
+  "names": ["scanner", "scan"],
+  "shapes": [{ "part": "scanner" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "search",
+    "down",
+    "clock",
+    "user",
+    "lock",
+    "sync",
+    "cog",
+    "zap",
+    "off",
+    "mail",
+    "cloud"
+  ]
+}
