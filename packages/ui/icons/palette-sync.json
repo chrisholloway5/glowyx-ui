@@ -1,0 +1,14 @@
+{
+  "id": "palette-sync",
+  "title": "Palette with round arrow",
+  "category": "design",
+  "tags": [
+    "refresh colors",
+    "sync colors",
+    "update colors",
+    "renew colors",
+    "refresh theme",
+    "sync theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-sync" }]
+}

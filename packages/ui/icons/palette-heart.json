@@ -1,0 +1,14 @@
+{
+  "id": "palette-heart",
+  "title": "Palette with heart",
+  "category": "design",
+  "tags": [
+    "loved colors",
+    "liked colors",
+    "colors wishlist",
+    "health colors",
+    "loved theme",
+    "liked theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-heart" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "palette-star",
+  "title": "Palette with star",
+  "category": "design",
+  "tags": [
+    "favorite colors",
+    "featured colors",
+    "best colors",
+    "rate colors",
+    "favorite theme",
+    "featured theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-star" }]
+}

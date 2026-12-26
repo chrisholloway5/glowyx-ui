@@ -1,0 +1,14 @@
+{
+  "id": "palette-sparkle",
+  "title": "Palette with spark",
+  "category": "design",
+  "tags": [
+    "colors with ai",
+    "generate colors",
+    "smart colors",
+    "magic colors",
+    "theme with ai",
+    "generate theme"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-sparkle" }]
+}

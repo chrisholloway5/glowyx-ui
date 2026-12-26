@@ -1,0 +1,14 @@
+{
+  "id": "palette-alert",
+  "title": "Palette with alert",
+  "category": "design",
+  "tags": [
+    "colors warning",
+    "colors problem",
+    "colors error",
+    "check colors",
+    "theme warning",
+    "theme problem"
+  ],
+  "shapes": [{ "part": "palette" }, { "part": "badge-alert" }]
+}
