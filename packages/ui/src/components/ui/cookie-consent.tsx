@@ -696,7 +696,7 @@ const Panel = forwardRef<HTMLElement, CookieConsentProps & { variant: "bar" | "c
       cn(
         "fixed bottom-[var(--glowyx-inset-before,0px)] z-40 max-h-[calc(100dvh-3rem-var(--glowyx-inset-before,0px))] overflow-y-auto border-border bg-popover text-popover-foreground print:hidden",
         popupClasses.shadow,
-        "transition-[opacity,translate] duration-200 ease-out starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none",
+        "transition-[opacity,translate] duration-200 ease-out starting:translate-x-0 starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none",
         frames[variant],
         textClasses[size],
         // At the very edge it covers the strip that a phone keeps for itself.

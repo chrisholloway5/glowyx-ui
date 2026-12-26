@@ -600,8 +600,8 @@ const letterClasses = [
 /** Coming from below on the way on, and from above on the way back. */
 const motionClasses = {
   slide: {
-    on: "motion-safe:starting:translate-y-4",
-    back: "motion-safe:starting:-translate-y-4",
+    on: "motion-safe:starting:translate-x-0 motion-safe:starting:translate-y-4",
+    back: "motion-safe:starting:translate-x-0 motion-safe:starting:-translate-y-4",
   },
   fade: { on: "", back: "" },
 };

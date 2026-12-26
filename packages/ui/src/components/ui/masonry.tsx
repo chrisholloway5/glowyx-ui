@@ -380,7 +380,7 @@ const Wall = forwardRef<HTMLElement, MasonryProps>(function Masonry(
               "grid min-w-0 list-none grid-cols-[minmax(0,1fr)] empty:hidden",
               "print:break-inside-avoid print:[grid-area:auto]!",
               animate &&
-                "transition-[opacity,translate] duration-200 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none",
+                "transition-[opacity,translate] duration-200 ease-out starting:translate-x-0 starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none",
               own.classes,
             )}
             style={own.style}

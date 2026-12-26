@@ -144,8 +144,8 @@ const barClasses = {
 /** It comes from the edge it stands at. */
 const moves = {
   bottom:
-    "starting:translate-y-2 starting:opacity-0 data-ending-style:translate-y-2 data-ending-style:opacity-0",
-  top: "starting:-translate-y-2 starting:opacity-0 data-ending-style:-translate-y-2 data-ending-style:opacity-0",
+    "starting:translate-x-0 starting:translate-y-2 starting:opacity-0 data-ending-style:translate-y-2 data-ending-style:opacity-0",
+  top: "starting:translate-x-0 starting:-translate-y-2 starting:opacity-0 data-ending-style:-translate-y-2 data-ending-style:opacity-0",
 };
 
 const paddings = {

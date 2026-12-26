@@ -541,7 +541,7 @@ function Rolling({ text, className }: { text: string; className: string }) {
       <span
         key={text}
         data-slot="countdown-digits"
-        className="block transition-[translate,opacity] duration-200 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none"
+        className="block transition-[translate,opacity] duration-200 ease-out starting:translate-x-0 starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none"
       >
         {text}
       </span>
