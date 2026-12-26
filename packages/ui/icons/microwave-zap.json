@@ -1,0 +1,17 @@
+{
+  "id": "microwave-zap",
+  "title": "Microwave with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast microwave",
+    "instant microwave",
+    "microwave power",
+    "microwave automation",
+    "fast reheat",
+    "instant reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-bolt", "inside": true, "move": [-9, -7.5] }
+  ]
+}

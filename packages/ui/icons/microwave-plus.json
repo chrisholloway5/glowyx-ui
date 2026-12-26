@@ -1,0 +1,17 @@
+{
+  "id": "microwave-plus",
+  "title": "Microwave with plus",
+  "category": "appliances",
+  "tags": [
+    "add microwave",
+    "new microwave",
+    "create microwave",
+    "extra microwave",
+    "add reheat",
+    "new reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-plus", "inside": true, "move": [-9, -7.5] }
+  ]
+}
