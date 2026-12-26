@@ -535,6 +535,24 @@ test.describe("when it goes wrong", () => {
     await expect(cards(page)).toHaveCount(1);
   });
 
+  test("a conversation opens also when something fetched ahead of it breaks off", async ({
+    page,
+  }) => {
+    await open(page, "/chats/");
+    await page.waitForLoadState("networkidle");
+    // Next.js draws nothing where a page should be if its prefetch breaks off just after the page's own answer.
+    await page.route(/_rsc=/, async (route) => {
+      const headers = route.request().headers();
+      const isAhead = (headers["next-router-segment-prefetch"] ?? "").includes("__PAGE__");
+      if (isAhead || !headers["next-router-prefetch"]) {
+        await new Promise((done) => setTimeout(done, 200));
+      }
+      await (isAhead ? route.abort("connectionreset") : route.fallback());
+    });
+    await page.getByRole("main").getByRole("link", { name: "The orchard year" }).click();
+    await expect(answer(page)).toBeInViewport();
+  });
+
   test("a page closed in the middle of an answer keeps what had come", async ({ page }) => {
     await open(page);
     await ask(page, askOf("year"));
