@@ -326,6 +326,37 @@ describe("the stand-in lays out as Figma does", () => {
     expect(parts()).toEqual(["data", "even"]);
   });
 
+  it("draws what lies over a mask through it, up to a frame that cuts off", () => {
+    const { figma, document } = makeStandIn();
+    const around = figma.createFrame();
+    const [mask, box, cutting] = [
+      figma.createRectangle(),
+      figma.createRectangle(),
+      figma.createFrame(),
+    ];
+    for (const [name, node] of Object.entries({ mask, box, cutting })) {
+      node.name = name;
+      around.appendChild(node);
+    }
+    const parts = () => {
+      const drawn = new Picture(document, "Light").draw(around as StandInFrame);
+      return [...drawn.matchAll(/mask-mode:\w+|data-name="(?:box|cutting)/g)].map(([part]) => part);
+    };
+    expect(parts()).toEqual(['data-name="box', 'data-name="cutting']);
+    mask.isMask = true;
+    expect(parts()).toEqual(["mask-mode:alpha", 'data-name="box', 'data-name="cutting']);
+    const open = new Picture(document, "Light").draw(around as StandInFrame);
+    cutting.clipsContent = false;
+    // The frame is now masked too, and stands further in.
+    const deep = (html: string) => {
+      const before = html.slice(0, html.indexOf('data-name="cutting'));
+      return before.split("<div").length - before.split("</div").length;
+    };
+    expect(deep(new Picture(document, "Light").draw(around as StandInFrame)) - deep(open)).toBe(2);
+    mask.maskType = "LUMINANCE";
+    expect(parts()[0]).toBe("mask-mode:luminance");
+  });
+
   it("asks how large a text is, and breaks it at the width it is given", async () => {
     const { figma } = makeStandIn({
       measure: ({ characters }, wide) =>

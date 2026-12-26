@@ -359,6 +359,21 @@ describe("a second run", () => {
     expect(marked(standIn.document, "set:card").width).toBe(90);
   });
 
+  it("makes a layer a mask, and lets it be none again", async () => {
+    const shade = (more: Partial<KitNode>): KitNode => ({
+      ...{ kind: "rect", name: "shade", x: 0, y: 0, width: 80, height: 36 },
+      ...{ across: "FIXED", down: "FIXED", loose: true },
+      ...(more as object),
+    });
+    const card = (more: Partial<KitNode>) =>
+      only(button([shade(more), words("Hello")], { name: "card" }));
+    const standIn = await made({}, card({ masks: "LUMINANCE" }));
+    const [mask] = marked(standIn.document, "set:card").children as unknown as StandInFrame[];
+    expect(mask).toMatchObject({ isMask: true, maskType: "LUMINANCE" });
+    await run(standIn, card({}));
+    expect(mask?.isMask).toBe(false);
+  });
+
   it("adds a variant and takes away one that is gone, and leaves a designer's own alone", async () => {
     const standIn = await made();
     const { document, figma } = standIn;

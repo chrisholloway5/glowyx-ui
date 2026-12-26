@@ -107,6 +107,11 @@ interface KitBase {
   /** Which sides of a loose layer stay where they are when its parent grows. */
   hold?: readonly [across: Hold, down: Hold];
   opacity?: number;
+  /**
+   * It isn't shown itself. What lies over it in the same frame shows only where it has something, or only
+   * where that is light. A frame that cuts off what lies outside it isn't touched by a mask.
+   */
+  masks?: "ALPHA" | "LUMINANCE";
   bound?: Bindings;
 }
 export type Hold = "MIN" | "MAX" | "CENTER" | "STRETCH" | "SCALE";

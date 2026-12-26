@@ -17,6 +17,7 @@ import {
   type StandInBox,
   StandInFrame,
   type StandInNode,
+  StandInPainted,
   StandInText,
   StandInVector,
   stretchesOf,
@@ -185,7 +186,7 @@ export class Picture {
   #svg(inside: string): string {
     return (
       inside &&
-      `<svg width="1" height="1" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">${inside}</svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">${inside}</svg>`
     );
   }
 
@@ -267,6 +268,38 @@ export class Picture {
     );
   }
 
+  /**
+   * The layers in a frame of this size. A mask hides those after it where it has nothing itself, up to the
+   * next mask. What cuts off its own content is a mask too, and isn't hidden.
+   */
+  #layers(layers: readonly StandInNode[], width: number, height: number): string {
+    const isMask = (node?: StandInNode) => node instanceof StandInPainted && node.isMask;
+    const stops = (node: StandInNode) =>
+      isMask(node) || (node instanceof StandInFrame && node.clipsContent);
+    const first = layers.findIndex(isMask);
+    const [mask, ...after] = first < 0 ? [] : layers.slice(first);
+    if (!(mask instanceof StandInPainted)) return layers.map((layer) => this.draw(layer)).join("");
+    const end = after.findIndex(stops);
+    const masked = after.slice(0, end < 0 ? after.length : end);
+    // A mask may be larger than the frame, and show what lies outside it.
+    const more = 64;
+    const [wide, high] = [n(width + 2 * more), n(height + 2 * more)];
+    const shown = this.draw(mask, [mask.x + more, mask.y + more]);
+    const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}"><foreignObject width="${wide}" height="${high}"><div xmlns="http://www.w3.org/1999/xhtml">${shown}</div></foreignObject></svg>`;
+    const style = [
+      `position:absolute;left:${-more}px;top:${-more}px;width:${wide}px;height:${high}px`,
+      `mask-image:url(&quot;data:image/svg+xml,${encodeURIComponent(image).replace(/'/g, "%27")}&quot;)`,
+      `mask-mode:${mask.maskType === "LUMINANCE" ? "luminance" : "alpha"}`,
+    ];
+    return [
+      ...layers.slice(0, first).map((layer) => this.draw(layer)),
+      `<div style="${style.join(";")}"><div style="position:absolute;left:${more}px;top:${more}px">`,
+      ...masked.map((layer) => this.draw(layer)),
+      "</div></div>",
+      this.#layers(after.slice(masked.length), width, height),
+    ].join("");
+  }
+
   /** A layer and all in it. Its corner goes where it is told, or where the layer lies in its parent. */
   draw(node: StandInNode, [x, y]: readonly [number, number] = [node.x, node.y]): string {
     const { width, height } = node;
@@ -308,7 +341,7 @@ export class Picture {
       const layers = node instanceof StandInFrame ? [...node.children] : [];
       if (node instanceof StandInFrame && node.layoutMode !== "NONE" && node.itemReverseZIndex)
         layers.reverse();
-      const children = layers.map((child) => this.draw(child)).join("");
+      const children = this.#layers(layers, width, height);
       const clipped =
         node instanceof StandInFrame && node.clipsContent && children
           ? `<div style="position:absolute;inset:0;overflow:hidden;${round}">${children}</div>`

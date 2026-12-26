@@ -185,6 +185,9 @@ export interface PaintedNode extends DrawnNode {
   get effects(): readonly unknown[];
   set effects(effects: readonly Effect[]);
   setEffectStyleIdAsync(id: string): Promise<void>;
+  /** Whether it hides the layers after it in the same parent. */
+  isMask: boolean;
+  maskType: "ALPHA" | "VECTOR" | "LUMINANCE";
 }
 export interface BoxNode extends PaintedNode {
   strokeTopWeight: number;

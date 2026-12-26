@@ -410,6 +410,8 @@ export class StandInPainted extends StandInNode {
   effectStyleId = "";
   #dash: readonly number[] = [];
   strokeAlign: "INSIDE" | "CENTER" | "OUTSIDE" = "INSIDE";
+  #masks = false;
+  #maskType: "ALPHA" | "VECTOR" | "LUMINANCE" = "ALPHA";
 
   constructor(document: Document, type: string, name: string, fill: readonly Paint[]) {
     super(document, type, name);
@@ -435,6 +437,23 @@ export class StandInPainted extends StandInNode {
     // Without a line its weights are no longer tied.
     if (paints.length === 0) for (const field of strokeFields) this.bound.delete(field);
     this.touch();
+  }
+  get isMask(): boolean {
+    return this.#masks;
+  }
+  set isMask(value: boolean) {
+    this.alive("set_isMask");
+    if (typeof value !== "boolean") throw new Refused("set_isMask", "expected a boolean");
+    this.#masks = value;
+  }
+  get maskType(): "ALPHA" | "VECTOR" | "LUMINANCE" {
+    return this.#maskType;
+  }
+  set maskType(value: "ALPHA" | "VECTOR" | "LUMINANCE") {
+    this.alive("set_maskType");
+    if (!["ALPHA", "VECTOR", "LUMINANCE"].includes(value))
+      throw new Refused("set_maskType", `no kind of mask: ${value}`);
+    this.#maskType = value;
   }
   get dashPattern(): readonly number[] {
     return this.#dash;

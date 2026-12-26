@@ -96,6 +96,7 @@ export class Pen {
     const [horizontal, vertical] = kit.hold ?? ["MIN", "MIN"];
     if (constraints.horizontal !== horizontal || constraints.vertical !== vertical)
       (node as PaintedNode).constraints = { horizontal, vertical };
+    this.#mask(node as PaintedNode, kit);
 
     /** Whether nothing but the kit says where it lies. */
     const free = !layout || kit.loose === true;
@@ -116,6 +117,11 @@ export class Pen {
     const tied = kit.kind === "frame" && kit.layout ? [...fields, ...layoutFields] : fields;
     if (kit.kind === "frame" || kit.kind === "rect") this.#tie(node as BoxNode, kit, tied);
     return node;
+  }
+
+  #mask(node: PaintedNode, { masks }: KitNode): void {
+    if (node.isMask !== (masks !== undefined)) node.isMask = masks !== undefined;
+    if (masks && node.maskType !== masks) node.maskType = masks;
   }
 
   /** A text can only be changed once its fonts are loaded. One whose fonts aren't there is made anew. */
