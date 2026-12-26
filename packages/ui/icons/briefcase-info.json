@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-info",
+  "title": "Briefcase with info",
+  "category": "business",
+  "tags": [
+    "about job",
+    "job details",
+    "job information",
+    "more about job",
+    "about portfolio",
+    "portfolio details"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-info" }]
+}

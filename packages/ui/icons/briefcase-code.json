@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-code",
+  "title": "Briefcase with angle brackets",
+  "category": "business",
+  "tags": [
+    "job code",
+    "job source",
+    "embed job",
+    "developer job",
+    "portfolio code",
+    "portfolio source"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-code" }]
+}
