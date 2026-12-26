@@ -66,7 +66,7 @@ it("leads each order with how it stands, and names what was in it", () => {
   expect(card("5301").textContent).toContain("Ready to collect until Wednesday, 21 January");
   expect(card("5260").textContent).toContain("Cancelled");
   // No name and no address: a list needs neither.
-  expect(words).not.toMatch(/\bIda\b|Lindengasse/);
+  expect(words).not.toMatch(/\bIda\b|Quittengasse/);
 });
 
 it("says how many parcels of an order have come", () => {
@@ -173,6 +173,17 @@ it("buys again what is still sold, and names what isn't", async () => {
   ).toBeTruthy();
   expect(onAgain).toHaveBeenCalledWith({ number: "4803", lines: [mixed.lines[1]] });
   expect(screen.getByRole("link", { name: "Go to the cart" })).toBeTruthy();
+});
+
+it("leads from what came long ago to a second purchase and its invoice, and not to its way", () => {
+  show({ orders: [orderOf("5031")] });
+  const actions = card("5031").querySelector("[data-slot=order-card-actions]") as HTMLElement;
+  const [first, second] = [...actions.querySelectorAll("a, button")].map(
+    (action) => action.firstChild?.textContent,
+  );
+  expect([first, second]).toEqual(["Buy again", "Invoice"]);
+  // One order needs no count of how many are shown.
+  expect(screen.queryByText("1 of 1 orders")).toBeNull();
 });
 
 it("offers no second purchase of an order of which nothing is sold any more", () => {

@@ -269,7 +269,8 @@ export function OrderListView({
             ))}
           </div>
         )}
-        {visible.length > 0 && (
+        {/* What came whole needs no count of how much of it is there. */}
+        {all > Math.min(step, orders.length) && visible.length > 0 && (
           <LoadMore
             className="mt-6"
             hasMore={visible.length < all && !pages.isAsking}
@@ -395,8 +396,10 @@ function OrderListCard({
     returnDays,
     labels: { actions: labels.actions },
   }).filter(({ id, allowed }) => allowed && (id === "again" ? sold.length > 0 : links[id]));
-  // First what cannot wait. For what has arrived long ago that is to buy it again.
-  const first = closed.has(order.status) ? ["return", "again"] : ["pay", "track"];
+  // First what cannot wait. What has arrived is sent back or bought again, and nobody follows it any more.
+  const first: readonly string[] = closed.has(order.status)
+    ? ["return", "again", "invoice", "review", "help", "track"]
+    : ["pay", "track", "return"];
   const rank = ({ id }: { id: string }) => (first.includes(id) ? first.indexOf(id) : first.length);
   const actions: OrderCardAction[] = [...possible]
     .sort((a, b) => rank(a) - rank(b))
