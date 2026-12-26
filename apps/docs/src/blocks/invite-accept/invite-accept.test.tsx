@@ -212,7 +212,9 @@ it("says in words how long somebody has to wait who has asked too often", async 
   render(<InviteAccept state="expired" onAsk={onAsk} />);
   await userEvent.setup().click(button("Ask Ines Farrow for a new one"));
   expect(await screen.findByText(labels.ask.tooMany)).toBeInTheDocument();
-  expect(button("Ask Ines Farrow for a new one")).toHaveAccessibleDescription("You can ask again in 1 day.");
+  expect(button("Ask Ines Farrow for a new one")).toHaveAccessibleDescription(
+    "You can ask again in 1 day.",
+  );
 });
 
 it("keeps what was typed when no answer came, and says when it goes on", async () => {
