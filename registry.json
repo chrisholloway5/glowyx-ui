@@ -5053,6 +5053,18 @@
       ]
     },
     {
+      "name": "cart-fill-icon",
+      "type": "registry:ui",
+      "title": "Cart Fill Icon",
+      "description": "A cart that fills as things are put in and shakes when one is refused.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/cart-fill-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chevron-toggle-icon",
       "type": "registry:ui",
       "title": "Chevron Toggle Icon",
@@ -5065,6 +5077,18 @@
       ]
     },
     {
+      "name": "cloud-state-icon",
+      "type": "registry:ui",
+      "title": "Cloud State Icon",
+      "description": "A cloud that shows saved, saving, offline or a clash.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/cloud-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "copy-check-icon",
       "type": "registry:ui",
       "title": "Copy Check Icon",
@@ -5072,6 +5096,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/copy-check-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "document-state-icon",
+      "type": "registry:ui",
+      "title": "Document State Icon",
+      "description": "A page that is a draft, in review, signed, published or put away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/document-state-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5137,6 +5173,18 @@
       ]
     },
     {
+      "name": "message-state-icon",
+      "type": "registry:ui",
+      "title": "Message State Icon",
+      "description": "Ticks that tell whether a message was sent, delivered or read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/message-state-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "open-close-icons",
       "type": "registry:ui",
       "title": "Open Close Icons",
@@ -5144,6 +5192,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/open-close-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "parcel-state-icon",
+      "type": "registry:ui",
+      "title": "Parcel State Icon",
+      "description": "A parcel from packed to on its way to handed over, or on its way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/parcel-state-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -14049,6 +14109,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/state-icon.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "state-marks",
+      "type": "registry:lib",
+      "title": "State Marks",
+      "description": "What draws the marks of an icon in a state, and cuts out the room they need.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/state-marks.tsx",
           "type": "registry:lib"
         }
       ]

@@ -907,15 +907,30 @@ export {
   AnimatedWindIcon,
 } from "./components/icons/animated-weather.js";
 export {
+  CartFillIcon,
+  type CartFillIconOwnProps,
+  type CartFillIconProps,
+} from "./components/icons/cart-fill-icon.js";
+export {
   ChevronToggleIcon,
   type ChevronToggleIconOwnProps,
   type ChevronToggleIconProps,
 } from "./components/icons/chevron-toggle-icon.js";
 export {
+  CloudStateIcon,
+  type CloudStateIconOwnProps,
+  type CloudStateIconProps,
+} from "./components/icons/cloud-state-icon.js";
+export {
   CopyCheckIcon,
   type CopyCheckIconOwnProps,
   type CopyCheckIconProps,
 } from "./components/icons/copy-check-icon.js";
+export {
+  DocumentStateIcon,
+  type DocumentStateIconOwnProps,
+  type DocumentStateIconProps,
+} from "./components/icons/document-state-icon.js";
 export {
   BookmarkToggleIcon,
   type BookmarkToggleIconProps,
@@ -967,6 +982,11 @@ export {
   type MenuCloseIconProps,
 } from "./components/icons/menu-close-icon.js";
 export {
+  MessageStateIcon,
+  type MessageStateIconOwnProps,
+  type MessageStateIconProps,
+} from "./components/icons/message-state-icon.js";
+export {
   BookToggleIcon,
   type BookToggleIconProps,
   BoxToggleIcon,
@@ -986,6 +1006,11 @@ export {
   type PlugToggleIconProps,
   type SheetToggleIconOwnProps,
 } from "./components/icons/open-close-icons.js";
+export {
+  ParcelStateIcon,
+  type ParcelStateIconOwnProps,
+  type ParcelStateIconProps,
+} from "./components/icons/parcel-state-icon.js";
 export {
   PlayPauseIcon,
   type PlayPauseIconOwnProps,

@@ -341,6 +341,10 @@
       "types": "./dist/components/ui/cart-button.d.ts",
       "default": "./dist/components/ui/cart-button.js"
     },
+    "./cart-fill-icon": {
+      "types": "./dist/components/icons/cart-fill-icon.d.ts",
+      "default": "./dist/components/icons/cart-fill-icon.js"
+    },
     "./cart-line": {
       "types": "./dist/components/ui/cart-line.d.ts",
       "default": "./dist/components/ui/cart-line.js"
@@ -488,6 +492,10 @@
     "./click-burst": {
       "types": "./dist/components/effects/click-burst.d.ts",
       "default": "./dist/components/effects/click-burst.js"
+    },
+    "./cloud-state-icon": {
+      "types": "./dist/components/icons/cloud-state-icon.d.ts",
+      "default": "./dist/components/icons/cloud-state-icon.js"
     },
     "./code-block": {
       "types": "./dist/components/ui/code-block.d.ts",
@@ -812,6 +820,10 @@
     "./dock": {
       "types": "./dist/components/effects/dock.d.ts",
       "default": "./dist/components/effects/dock.js"
+    },
+    "./document-state-icon": {
+      "types": "./dist/components/icons/document-state-icon.d.ts",
+      "default": "./dist/components/icons/document-state-icon.js"
     },
     "./document-viewer": {
       "types": "./dist/components/ui/document-viewer.d.ts",
@@ -1417,6 +1429,10 @@
       "types": "./dist/components/ui/message-form.d.ts",
       "default": "./dist/components/ui/message-form.js"
     },
+    "./message-state-icon": {
+      "types": "./dist/components/icons/message-state-icon.d.ts",
+      "default": "./dist/components/icons/message-state-icon.js"
+    },
     "./meter": {
       "types": "./dist/components/ui/meter.d.ts",
       "default": "./dist/components/ui/meter.js"
@@ -1560,6 +1576,10 @@
     "./pagination-range": {
       "types": "./dist/lib/pagination-range.d.ts",
       "default": "./dist/lib/pagination-range.js"
+    },
+    "./parcel-state-icon": {
+      "types": "./dist/components/icons/parcel-state-icon.d.ts",
+      "default": "./dist/components/icons/parcel-state-icon.js"
     },
     "./pareto-chart": {
       "types": "./dist/components/charts/pareto-chart.d.ts",

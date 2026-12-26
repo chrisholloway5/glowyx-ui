@@ -1671,6 +1671,11 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/region-data",
     "lib/unwrap-element",
   ],
+  "cart-fill-icon": [
+    "components/icons/cart-fill-icon",
+    "hooks/use-reduced-motion",
+    "lib/state-icon",
+  ],
   "cart-line": [
     "components/ui/cart-line",
     "components/ui/badge",
@@ -2227,6 +2232,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-reduced-motion",
     "lib/effect-numbers",
     "lib/glow",
+  ],
+  "cloud-state-icon": [
+    "components/icons/cloud-state-icon",
+    "hooks/use-steady-pending",
+    "lib/state-icon",
+    "lib/state-marks",
   ],
   "code-block": [
     "components/ui/code-block",
@@ -3847,6 +3858,11 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
   ],
+  "document-state-icon": [
+    "components/icons/document-state-icon",
+    "lib/state-icon",
+    "lib/state-marks",
+  ],
   "document-viewer": [
     "components/ui/document-viewer",
     "components/ui/button",
@@ -5408,7 +5424,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "layout-item": ["components/ui/layout-item", "hooks/use-part", "lib/layout-props"],
   "layout-toggle-icons": ["components/icons/layout-toggle-icons", "lib/state-icon"],
-  "level-icons": ["components/icons/level-icons", "lib/state-icon"],
+  "level-icons": ["components/icons/level-icons", "lib/state-icon", "lib/state-marks"],
   lightbox: [
     "components/ui/lightbox",
     "components/ui/button",
@@ -6215,6 +6231,11 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
   ],
+  "message-state-icon": [
+    "components/icons/message-state-icon",
+    "lib/state-icon",
+    "lib/state-marks",
+  ],
   meter: [
     "components/ui/meter",
     "hooks/use-format-locale",
@@ -6769,6 +6790,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/button-variants",
     "lib/pagination-range",
   ],
+  "parcel-state-icon": ["components/icons/parcel-state-icon", "lib/state-icon", "lib/state-marks"],
   "pareto-chart": [
     "components/charts/pareto-chart",
     "components/charts/chart-annotations",

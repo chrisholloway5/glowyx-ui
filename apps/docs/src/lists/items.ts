@@ -112,6 +112,7 @@ import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
+import cartFillIconItem from "../content/items/cart-fill-icon.ts";
 import cartLineItem from "../content/items/cart-line.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
@@ -176,6 +177,7 @@ import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
+import cloudStateIconItem from "../content/items/cloud-state-icon.ts";
 import codeBlockItem from "../content/items/code-block.ts";
 import codeBlockPartsItem from "../content/items/code-block-parts.ts";
 import codeFieldItem from "../content/items/code-field.ts";
@@ -281,6 +283,7 @@ import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
+import documentStateIconItem from "../content/items/document-state-icon.ts";
 import documentViewerItem from "../content/items/document-viewer.ts";
 import documentViewerLayoutItem from "../content/items/document-viewer-layout.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
@@ -645,6 +648,7 @@ import messageActionsItem from "../content/items/message-actions.ts";
 import messageEditorItem from "../content/items/message-editor.ts";
 import messageFormItem from "../content/items/message-form.ts";
 import messageFormMailItem from "../content/items/message-form-mail.ts";
+import messageStateIconItem from "../content/items/message-state-icon.ts";
 import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
@@ -692,6 +696,7 @@ import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
+import parcelStateIconItem from "../content/items/parcel-state-icon.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
 import partContextItem from "../content/items/part-context.ts";
 import partialJsonItem from "../content/items/partial-json.ts";
@@ -927,6 +932,7 @@ import stackedBarChartItem from "../content/items/stacked-bar-chart.ts";
 import statItem from "../content/items/stat.ts";
 import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
+import stateMarksItem from "../content/items/state-marks.ts";
 import statusItem from "../content/items/status.ts";
 import statusButtonItem from "../content/items/status-button.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
@@ -1630,14 +1636,19 @@ export const items = listOf(
   animatedNavigationItem,
   animatedTransfersItem,
   animatedWeatherItem,
+  cartFillIconItem,
   chevronToggleIconItem,
+  cloudStateIconItem,
   copyCheckIconItem,
+  documentStateIconItem,
   favoriteIconsItem,
   iconSwapItem,
   layoutToggleIconsItem,
   levelIconsItem,
   menuCloseIconItem,
+  messageStateIconItem,
   openCloseIconsItem,
+  parcelStateIconItem,
   playPauseIconItem,
   plusToggleIconItem,
   repeatModeIconItem,
@@ -2326,6 +2337,7 @@ export const items = listOf(
   springItem,
   statFigureItem,
   stateIconItem,
+  stateMarksItem,
   statusStylesItem,
   structuredDataItem,
   submitKeyItem,
