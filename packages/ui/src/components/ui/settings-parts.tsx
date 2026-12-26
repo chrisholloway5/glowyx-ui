@@ -22,11 +22,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useDateSettings } from "../../hooks/use-date-settings.js";
 import { type SubmitAction, useFormSubmit } from "../../hooks/use-form-submit.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type LeaveRouter, useLeaveGuard } from "../../hooks/use-leave-guard.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { formatDate } from "../../lib/date-format.js";
 import {
   changedIn,
   changedNames,
@@ -45,6 +47,7 @@ import {
   textsIn,
   withTexts,
 } from "../../lib/settings-forms.js";
+import { type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
 import { typeOf } from "../../lib/unwrap-element.js";
 import {
   AlertDialog,
@@ -84,6 +87,8 @@ interface FormPanel {
   pending: boolean;
   message: string | null;
   told: "saved" | "nothing" | null;
+  /** When it was saved last on this page. */
+  savedAt: number | null;
   hasOffer: boolean;
   takeOffer: () => void;
 }
@@ -410,6 +415,63 @@ export const SettingsPanelFooter = forwardRef<HTMLElement, SettingsPanelFooterPr
   },
 );
 
+/** The words of a SettingsLastChange. */
+export interface SettingsLastChangeLabels {
+  /** Default `"Last changed May 12, 2026, 2:20 PM by Priyanka"`, without `by` if nobody knows. */
+  changed: (when: string, by: string | undefined) => string;
+  /** Who saved it on this page. Default `"you"`. */
+  you: string;
+}
+
+export interface SettingsLastChangeOwnProps {
+  /** When it was last changed: a moment. Without one it says nothing until this panel is saved. */
+  at?: InstantLike | null | undefined;
+  /** Who did that, by their name. */
+  by?: string | undefined;
+  /** Whether it goes over to what is saved on this page, by "you". Default `true`. */
+  follow?: boolean | undefined;
+  /** The words, for another language. */
+  labels?: Partial<SettingsLastChangeLabels> | undefined;
+  /** How the time is written. Default: that of DateSettingsProvider, else the visitor's. */
+  locale?: Intl.LocalesArgument | undefined;
+  /** Default: that of DateSettingsProvider, else the visitor's. */
+  timeZone?: TimeZoneId | undefined;
+}
+
+export type SettingsLastChangeProps = SettingsLastChangeOwnProps &
+  Omit<PartProps<"time">, "children">;
+
+/**
+ * Says when the settings of a panel were last changed, and by whom: the `note` of a SettingsPanelFooter
+ * where several people look after the same thing. It writes the whole date, which stays true for as long
+ * as the page is open.
+ */
+export const SettingsLastChange = forwardRef<HTMLElement, SettingsLastChangeProps>(
+  function SettingsLastChange(
+    { at, by, follow = true, labels, locale: ownLocale, timeZone: ownZone, ...props },
+    ref,
+  ) {
+    const own = useContext(FormPanelContext)?.savedAt ?? null;
+    const { locale, timeZone } = useDateSettings({ locale: ownLocale, timeZone: ownZone });
+    const isOwn = follow && own !== null;
+    const moment = isOwn ? own : at;
+    const written =
+      moment != null &&
+      formatDate(toWallTime(moment, timeZone), { locale, dateStyle: "medium", timeStyle: "short" });
+    const who = isOwn ? (labels?.you ?? "you") : by;
+    const say = labels?.changed ?? ((when, by) => `Last changed ${when}${by ? ` by ${by}` : ""}`);
+    const time = usePart(
+      "time",
+      "settings-last-change",
+      "wrap-break-word",
+      { ...props, children: written && say(written, who) },
+      ref,
+      { dateTime: moment == null ? undefined : new Date(moment).toISOString() },
+    );
+    return written ? time : null;
+  },
+);
+
 export interface SettingsPanelLockOwnProps {
   /** Why nothing can be changed: "Managed by your organisation". Without one the panel isn't locked. */
   reason: ReactNode;
@@ -610,6 +672,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   const isUsed = useRef(false);
   const [changes, setChanges] = useState(0);
   const [told, setTold] = useState<"saved" | "nothing" | null>(null);
+  const [savedAt, setSavedAt] = useState<number | null>(null);
   /** The names whose newer values are offered. */
   const [offered, setOffered] = useState<readonly string[]>([]);
 
@@ -682,6 +745,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
         isTouched.current = isUsed.current;
         setOffered([]);
         setTold("saved");
+        setSavedAt(Date.now());
         if (!inBar) announce(say.saved);
         if (data && typeof data === "object") take(textsIn(form, data));
         else look();
@@ -795,6 +859,7 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     pending,
     message: pending ? null : problem,
     told,
+    savedAt,
     hasOffer: offered.length > 0 && !pending,
     takeOffer,
   };
@@ -849,6 +914,19 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
 }) as <Values extends object = Record<string, unknown>>(
   props: SettingsFormProps<Values> & RefAttributes<HTMLElement>,
 ) => ReactElement;
+
+/**
+ * How many fields of this page's SettingsForms differ from what is saved, for a mark beside the page's
+ * name in a list of settings pages. Nothing that a lock keeps from being saved counts.
+ */
+export function useSettingsChanges(): number {
+  const all = useSyncExternalStore(
+    settingsForms.subscribe,
+    settingsForms.get,
+    settingsForms.getOnServer,
+  );
+  return all.reduce((sum, { changes }) => sum + changes, 0);
+}
 
 /**
  * Joins every SettingsForm of the page with `save="bar"` for one Save Bar, which stands outside of

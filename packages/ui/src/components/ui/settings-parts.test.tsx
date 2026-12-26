@@ -11,6 +11,7 @@ import { SaveBar } from "./save-bar.js";
 import {
   SettingsForm,
   type SettingsFormProps,
+  SettingsLastChange,
   SettingsPanel,
   SettingsPanelBody,
   SettingsPanelDescription,
@@ -19,6 +20,7 @@ import {
   SettingsPanelLock,
   SettingsPanelTitle,
   useSettingsBar,
+  useSettingsChanges,
   useSettingsLock,
 } from "./settings-parts.js";
 import { Switch } from "./switch.js";
@@ -115,6 +117,7 @@ function Page({ reply }: { reply: (values: Values) => Values }) {
 
 const Plan = () => <SettingsPanelLock reason="Part of the Studio plan" />;
 const Bar = () => <SaveBar {...useSettingsBar()} />;
+const Count = () => <output>{useSettingsChanges()}</output>;
 
 const ok = async () => {};
 const field = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
@@ -501,6 +504,71 @@ describe("SettingsForm", () => {
     await reaches("Profile", "saved");
     await userEvent.click(screen.getByRole("link"));
     expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("SettingsLastChange", () => {
+  const known = { at: "2026-05-12T14:20:00Z", locale: "en-US", timeZone: "UTC" };
+
+  it("says when and by whom, with the whole date, and nothing without a time", () => {
+    const { container, rerender } = render(<SettingsLastChange {...known} by="Priyanka" />);
+    expect(container).toHaveTextContent(/^Last changed May 12, 2026, 2:20.PM by Priyanka$/);
+    expect(container.querySelector("time")).toHaveAttribute("datetime", "2026-05-12T14:20:00.000Z");
+    rerender(<SettingsLastChange {...known} labels={{ changed: (when) => `Zuletzt: ${when}` }} />);
+    expect(container).toHaveTextContent(/^Zuletzt: May 12/);
+    rerender(<SettingsLastChange {...known} at={null} by="Priyanka" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("goes over to what is saved on the page, by you, unless it is told not to", async () => {
+    const foot = (follow?: boolean) => (
+      <SettingsPanelFooter note={<SettingsLastChange {...known} by="Priyanka" follow={follow} />} />
+    );
+    const action = vi.fn(async () => ({ ok: true }) as const);
+    render(
+      <>
+        <Panel title="Team" values={{ name: "Ada", news: true }} action={action} extra={foot()} />
+        <Panel
+          title="Other"
+          values={{ name: "Ada", news: true }}
+          action={action}
+          extra={foot(false)}
+        />
+      </>,
+    );
+    const user = userEvent.setup();
+    for (const title of ["Team", "Other"]) {
+      const panel = within(screen.getByRole("region", { name: title }));
+      await user.type(panel.getByLabelText("name"), "!");
+      await user.click(panel.getAllByRole("button", { name: "Save" })[0] as HTMLElement);
+    }
+    await waitFor(() => expect(action).toHaveBeenCalledTimes(2));
+    const said = (title: string) =>
+      screen.getByRole("region", { name: title }).querySelector("time");
+    await waitFor(() => expect(said("Team")).toHaveTextContent(/by you$/));
+    expect(Date.parse(said("Team")?.dateTime ?? "")).toBeGreaterThan(Date.now() - 60_000);
+    expect(said("Other")).toHaveTextContent(/by Priyanka$/);
+  });
+});
+
+describe("useSettingsChanges", () => {
+  it("counts what isn't saved on the page, and nothing that is locked", async () => {
+    const values = { name: "Ada", news: true };
+    render(
+      <>
+        <Count />
+        <Panel title="Team" values={values} action={async () => {}} />
+        <Panel title="Bar" values={values} action={async () => {}} save="bar" />
+      </>,
+    );
+    const user = userEvent.setup();
+    const field = (title: string) =>
+      within(screen.getByRole("region", { name: title })).getByLabelText("name");
+    await user.type(field("Team"), "!");
+    await user.type(field("Bar"), "!");
+    await waitFor(() => expect(document.querySelector("output")).toHaveTextContent("2"));
+    await user.type(field("Bar"), "{Backspace}");
+    await waitFor(() => expect(document.querySelector("output")).toHaveTextContent("1"));
   });
 });
 
