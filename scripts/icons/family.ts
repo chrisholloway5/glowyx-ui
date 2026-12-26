@@ -47,6 +47,8 @@ export interface Family {
    * it is there: 1.25 keeps its lines on whole pixels. Default: bottom right, as large as it is.
    */
   inside?: readonly [x: number, y: number, scale?: number];
+  /** The middle of a badge that stands where the thing has nothing, between two ear cups for instance. */
+  at?: readonly [x: number, y: number];
   /** The badges stand at the top right, where a telephone receiver has nothing. Default: bottom right. */
   corner?: "top";
   /** What is different for some badges. */
@@ -69,13 +71,14 @@ const AT_TOP: Omit<ShapeSource, "part"> = {
 };
 
 /** A badge in its place. */
-function placed(part: string, { inside, corner }: Family): ShapeSource {
+function placed(part: string, { inside, at, corner }: Family): ShapeSource {
   // These two are always where they are.
   if (part === "slash" || part === "badge-dot") return { part };
   if (inside) {
     const [x, y, scale] = inside;
     return { part, inside: true, ...(scale && { scale }), move: [x - MIDDLE, y - MIDDLE] };
   }
+  if (at) return { part, clear: 0, move: [at[0] - MIDDLE, at[1] - MIDDLE] };
   return corner === "top" ? { part, ...AT_TOP } : { part };
 }
 
