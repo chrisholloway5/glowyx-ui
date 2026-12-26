@@ -157,7 +157,16 @@ export const ResultTitle = forwardRef<HTMLElement, ResultTitleProps>(function Re
   useEffect(() => {
     if (!focusOnMount) return;
     // After the first paint, and after a dialog that has just lost its focused button has seen to it.
-    const frame = requestAnimationFrame(() => title.current?.focus({ preventScroll: true }));
+    const frame = requestAnimationFrame(() => {
+      const heading = title.current;
+      heading?.focus({ preventScroll: true });
+      // The page stays where it is, unless nothing of the result would be seen, as after a long form.
+      const result = heading?.closest("[data-status][data-size]");
+      const last = (result?.lastElementChild ?? heading)?.getBoundingClientRect();
+      if (!heading || !last) return;
+      if (last.bottom <= 0 || heading.getBoundingClientRect().top >= window.innerHeight)
+        (result ?? heading).scrollIntoView?.({ block: "nearest" });
+    });
     return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, []);

@@ -3185,6 +3185,64 @@ export {
   type FloatingLabelProps,
 } from "./components/ui/floating-label.js";
 export {
+  FloatingWindow,
+  FloatingWindowBody,
+  type FloatingWindowBodyProps,
+  FloatingWindowContent,
+  type FloatingWindowContentProps,
+  FloatingWindowControls,
+  type FloatingWindowControlsOwnProps,
+  type FloatingWindowControlsProps,
+  FloatingWindowGroup,
+  type FloatingWindowGroupActions,
+  type FloatingWindowGroupProps,
+  FloatingWindowHeader,
+  type FloatingWindowHeaderProps,
+  type FloatingWindowLabels,
+  type FloatingWindowPlacement,
+  type FloatingWindowPosition,
+  type FloatingWindowProps,
+  type FloatingWindowSize,
+  type FloatingWindowStage,
+  FloatingWindowTitle,
+  type FloatingWindowTitleProps,
+  FloatingWindowTrigger,
+  type FloatingWindowTriggerProps,
+} from "./components/ui/floating-window.js";
+export {
+  type ApplyFontPairingOptions,
+  applyFontPairing,
+  FontPairingPicker,
+  type FontPairingPickerLabels,
+  type FontPairingPickerOwnProps,
+  type FontPairingPickerProps,
+  FontPairingPreview,
+  type FontPairingPreviewOwnProps,
+  type FontPairingPreviewProps,
+  type FontPairingWords,
+} from "./components/ui/font-pairing-picker.js";
+export {
+  FontGlyphs,
+  type FontGlyphsOwnProps,
+  type FontGlyphsProps,
+  type FontPartOwnProps,
+  FontSpecimen,
+  type FontSpecimenLabels,
+  type FontSpecimenOwnProps,
+  type FontSpecimenProps,
+  FontTester,
+  type FontTesterControl,
+  type FontTesterOwnProps,
+  type FontTesterProps,
+  type FontTesterSettings,
+  FontWaterfall,
+  type FontWaterfallOwnProps,
+  type FontWaterfallProps,
+  FontWeights,
+  type FontWeightsOwnProps,
+  type FontWeightsProps,
+} from "./components/ui/font-specimen.js";
+export {
   type FootnoteItem,
   FootnoteList,
   type FootnoteListOwnProps,
@@ -7619,6 +7677,12 @@ export {
 } from "./hooks/use-voice-recorder.js";
 export { type UseWakeLockReturn, useWakeLock } from "./hooks/use-wake-lock.js";
 export {
+  type UseWebFontOptions,
+  type UseWebFontReturn,
+  useWebFont,
+  type WebFontStatus,
+} from "./hooks/use-web-font.js";
+export {
   type UseWhyRenderOptions,
   useWhyRender,
   type WhyRenderChange,
@@ -8141,6 +8205,13 @@ export {
   type Space,
 } from "./lib/layout-props.js";
 export { shortAddress } from "./lib/link-preview-address.js";
+export {
+  type LoadWebFontOptions,
+  loadWebFont,
+  type WebFont,
+  type WebFontRequest,
+  type WebFontSource,
+} from "./lib/load-web-font.js";
 export {
   type LooseDateReading,
   type ParseLooseDateOptions,

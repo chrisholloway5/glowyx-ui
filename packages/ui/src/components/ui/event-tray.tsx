@@ -356,7 +356,7 @@ function OneItem<Data>({
               <IconButton
                 label={words.plan(title)}
                 size="sm"
-                className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground in-[[data-slot=event-tray-item]:has(>[data-dragging])]:invisible in-[[data-slot=event-tray-item]:has(>[style*=translate])]:invisible"
+                className="absolute end-1 top-1/2 -translate-y-1/2 text-muted-foreground in-[[data-slot=event-tray-item]:has(>[data-dragging])]:invisible in-[[data-slot=event-tray-item]:has(>[data-carried])]:invisible"
               />
             }
           >
@@ -698,7 +698,7 @@ function TrayWithRef<Data>(
                   className={cn(
                     "relative w-52 shrink-0 before:absolute before:inset-0 before:hidden before:rounded-md before:border before:border-muted-foreground/50 before:border-dashed",
                     // Its place, while it is held here or stands in the calendar.
-                    "has-[>[data-dragging]]:before:block has-[>[style*=translate]]:before:block",
+                    "has-[>[data-dragging]]:before:block has-[>[data-carried]]:before:block",
                     layout.item,
                   )}
                 >

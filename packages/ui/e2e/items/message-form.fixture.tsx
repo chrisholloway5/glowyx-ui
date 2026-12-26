@@ -1,5 +1,6 @@
 import {
   FileUpload,
+  Link,
   MessageForm,
   type MessageFormAnswer,
   type MessageFormProps,
@@ -33,6 +34,10 @@ function Boxed({ width = 520, ...props }: MessageFormProps & { width?: number })
 }
 
 export const Basic = () => <Boxed />;
+/** Higher than the window, whose foot is where the button is. */
+export const Tall = () => (
+  <Boxed layout="stacked" size="lg" fields={["name", "email", "phone", "company", "message"]} />
+);
 export const Stacked = () => <Boxed layout="stacked" />;
 
 export const Topics = () => {
@@ -77,6 +82,18 @@ export const InARow = () => (
     <h2>Write to us</h2>
     <MessageForm />
   </div>
+);
+
+/** A link of the page's own beside the library's, which draws its focus by itself. */
+export const Links = () => (
+  <Boxed
+    privacy={
+      <>
+        We keep it for a year. <a href="#kept">What we keep</a>,{" "}
+        <Link href="#asked">what you may ask</Link>
+      </>
+    }
+  />
 );
 
 export const Posting = () => (

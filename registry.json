@@ -3432,6 +3432,18 @@
       ]
     },
     {
+      "name": "floating-window",
+      "type": "registry:ui",
+      "title": "Floating Window",
+      "description": "A window over the page that can be moved, resized and folded, while work goes on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/floating-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "help-panel",
       "type": "registry:ui",
       "title": "Help Panel",
@@ -10644,6 +10656,30 @@
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/flow-circular"
       }
+    },
+    {
+      "name": "font-pairing-picker",
+      "type": "registry:ui",
+      "title": "Font Pairing Picker",
+      "description": "Shows headings and text in matched fonts to choose from, as small page samples.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/font-pairing-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "font-specimen",
+      "type": "registry:ui",
+      "title": "Font Specimen",
+      "description": "A page about one font: its weights, sizes, letters and a line to type in.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/font-specimen.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "footnotes",
@@ -19048,6 +19084,18 @@
       ]
     },
     {
+      "name": "use-web-font",
+      "type": "registry:hook",
+      "title": "useWebFont",
+      "description": "Loads a font when it is first needed and says when it is there.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-web-font.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-why-render",
       "type": "registry:hook",
       "title": "useWhyRender",
@@ -21136,6 +21184,18 @@
       ]
     },
     {
+      "name": "font-specimen-letters",
+      "type": "registry:lib",
+      "title": "Font Specimen Letters",
+      "description": "Sentences and alphabets of many scripts, and a check whether a font has a letter.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/font-specimen-letters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "force-layout",
       "type": "registry:lib",
       "title": "Force layout",
@@ -21695,6 +21755,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/live-chart-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "load-web-font",
+      "type": "registry:lib",
+      "title": "Load Web Font",
+      "description": "Loads a font once for the whole page, without React, and says when it is there.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/load-web-font.ts",
           "type": "registry:lib"
         }
       ]
@@ -24292,6 +24364,18 @@
       ]
     },
     {
+      "name": "use-window-order",
+      "type": "registry:hook",
+      "title": "useWindowOrder",
+      "description": "Which of the open windows is in front, and F6 between them and the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-window-order.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "variant-options",
       "type": "registry:lib",
       "title": "Variant Options",
@@ -24395,6 +24479,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/window-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "window-place",
+      "type": "registry:lib",
+      "title": "Window Place",
+      "description": "Keeps a window's size and place where people can still take hold of it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/window-place.ts",
           "type": "registry:lib"
         }
       ]

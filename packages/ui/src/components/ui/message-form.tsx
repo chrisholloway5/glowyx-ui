@@ -416,7 +416,7 @@ export type MessageFormFieldsProps = MessageFormFieldsOwnProps &
 
 /** Links in a sentence of the caller's. */
 const links =
-  "[:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-4 [:where(&_a)]:focus-visible:outline-hidden [:where(&_a)]:focus-visible:ring-(length:--glowyx-ring-width,3px) [:where(&_a)]:focus-visible:ring-ring";
+  "[:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-4 [:where(&_a)]:outline-ring [:where(&_a)]:focus-visible:outline-(length:--glowyx-ring-width,3px) [:where(&_a)]:focus-visible:outline-offset-2";
 
 const isWide = ({ kind, span }: Drawn) =>
   span ? span === "full" : kind === "textarea" || kind === "files" || kind === "checkbox";
@@ -810,9 +810,20 @@ export const MessageFormSent = forwardRef<HTMLElement, MessageFormSentProps>(
   ) {
     const words = useWords(labels);
     const Heading = `h${headingLevel}` as "h2";
+    const answer = useRef<HTMLElement>(null);
+    // The button was at the foot of the form, and the answer is where the form began.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: only once, as it appears
+    useEffect(() => {
+      if (!focusOnMount) return;
+      const frame = requestAnimationFrame(() =>
+        answer.current?.scrollIntoView?.({ block: "nearest" }),
+      );
+      return () => cancelAnimationFrame(frame);
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
+    }, []);
     return (
       <Result
-        ref={ref}
+        ref={useMergedRefs(answer, ref)}
         data-slot="message-form-sent"
         size="md"
         // The title says it already.

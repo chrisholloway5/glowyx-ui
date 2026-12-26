@@ -1,12 +1,12 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 651,
+    "components": 654,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
     "variables": 885,
-    "hooks": 104,
+    "hooks": 105,
     "themes": 1,
     "kits": 0
   },
@@ -110,6 +110,7 @@
     },
     "overlays": {
       "action-sheet": "Action Sheet | A menu on wide screens that is a sheet of large buttons on phones.",
+      "floating-window": "Floating Window | A window over the page that can be moved, resized and folded, while work goes on.",
       "help-panel": "Help Panel | Help beside the work: a panel that any label or heading can open at its own topic.",
       "responsive-popover": "Responsive Popover | A popover on wide screens that is a bottom sheet on phones.",
       "session-timeout": "Session Timeout | Warns before somebody is signed out and lets them stay with one press.",
@@ -239,6 +240,8 @@
     },
     "typography": {
       "blockquote": "Blockquote | A quotation with its source, from a short line to several paragraphs.",
+      "font-pairing-picker": "Font Pairing Picker | Shows headings and text in matched fonts to choose from, as small page samples.",
+      "font-specimen": "Font Specimen | A page about one font: its weights, sizes, letters and a line to type in.",
       "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
       "heading": "Heading | A heading whose level for the page's outline and whose size are chosen apart.",
       "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
@@ -251,7 +254,8 @@
     },
     "hooks": {
       "use-event-drag": "useEventDrag | Moves, stretches and draws events by pointer, touch and keyboard, with a preview.",
-      "use-router-links": "useRouterLinks | Lets your router open the plain links of a page, whoever wrote them."
+      "use-router-links": "useRouterLinks | Lets your router open the plain links of a page, whoever wrote them.",
+      "use-web-font": "useWebFont | Loads a font when it is first needed and says when it is there."
     },
     "sections-landing": {
       "cv-page": "CV Page | One person's working life on a page that reads in a minute and prints on two sheets."

@@ -31,3 +31,23 @@ export function Sent() {
     </>
   );
 }
+
+/** In a place that stays as high as it was, with its button far below the result. */
+export function SentFromFarBelow() {
+  const [sent, setSent] = useState(false);
+  return (
+    <>
+      <div style={{ height: 3000 }}>
+        {sent && (
+          <Result focusOnMount>
+            <ResultIcon />
+            <ResultTitle>Sent</ResultTitle>
+          </Result>
+        )}
+      </div>
+      <button type="button" onClick={() => setSent(true)}>
+        Send
+      </button>
+    </>
+  );
+}

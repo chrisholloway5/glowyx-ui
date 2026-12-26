@@ -55,6 +55,23 @@ test("an item goes to its place, as long as it is", engines, async ({ page }) =>
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("a dashed line keeps its place while it is carried", engines, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await open(page, "Column");
+  const paint = card(page, "Paint");
+  const line = () =>
+    paint.evaluate((element) => {
+      const item = element.closest("li") as HTMLElement;
+      return getComputedStyle(item, "::before").display;
+    });
+  expect(await line()).toBe("none");
+  const from = await middle(paint);
+  await drag(page, from, { x: from.x + 20, y: from.y + 30 });
+  await expect.poll(line).toBe("block");
+  await page.mouse.up();
+  await expect.poll(line).toBe("none");
+});
+
 test("one of whole days goes above the hours", engines, async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1000 });
   await open(page, "Column");

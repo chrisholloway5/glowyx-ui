@@ -309,10 +309,12 @@ export const PreviewList = forwardRef<HTMLElement, PreviewListProps>(function Pr
   useEffect(() => {
     if (!frame || !isNear || typeof frame.showPopover !== "function") return undefined;
     frame.showPopover();
+    // The focus can be there before it, and until now it had no height to be placed by.
+    stand();
     return () => {
       if (frame.isConnected) frame.hidePopover();
     };
-  }, [frame, isNear]);
+  }, [frame, isNear, stand]);
 
   // The styles decide what is narrow, and this asks them.
   const watch = useCallback((element: HTMLElement) => {

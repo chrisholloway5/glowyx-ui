@@ -411,6 +411,7 @@ import flipCardItem from "../content/items/flip-card.ts";
 import floatingCardItem from "../content/items/floating-card.ts";
 import floatingLabelItem from "../content/items/floating-label.ts";
 import floatingReactionsItem from "../content/items/floating-reactions.ts";
+import floatingWindowItem from "../content/items/floating-window.ts";
 import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
 import fontAbeezeeItem from "../content/items/font-abeezee.ts";
 import fontAbhayaLibreItem from "../content/items/font-abhaya-libre.ts";
@@ -827,6 +828,7 @@ import fontPairingManyLanguagesItem from "../content/items/font-pairing-many-lan
 import fontPairingNewsroomItem from "../content/items/font-pairing-newsroom.ts";
 import fontPairingOrbitItem from "../content/items/font-pairing-orbit.ts";
 import fontPairingPersianItem from "../content/items/font-pairing-persian.ts";
+import fontPairingPickerItem from "../content/items/font-pairing-picker.ts";
 import fontPairingPosterItem from "../content/items/font-pairing-poster.ts";
 import fontPairingPublicItem from "../content/items/font-pairing-public.ts";
 import fontPairingQuietItem from "../content/items/font-pairing-quiet.ts";
@@ -939,6 +941,8 @@ import fontSpaceMonoItem from "../content/items/font-space-mono.ts";
 import fontSpecialEliteItem from "../content/items/font-special-elite.ts";
 import fontSpecialGothicItem from "../content/items/font-special-gothic.ts";
 import fontSpecialGothicExpandedOneItem from "../content/items/font-special-gothic-expanded-one.ts";
+import fontSpecimenItem from "../content/items/font-specimen.ts";
+import fontSpecimenLettersItem from "../content/items/font-specimen-letters.ts";
 import fontSpectralItem from "../content/items/font-spectral.ts";
 import fontSplineSansItem from "../content/items/font-spline-sans.ts";
 import fontSplineSansMonoItem from "../content/items/font-spline-sans-mono.ts";
@@ -1124,6 +1128,7 @@ import liveChartItem from "../content/items/live-chart.ts";
 import liveChartMathItem from "../content/items/live-chart-math.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
+import loadWebFontItem from "../content/items/load-web-font.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lockedContentItem from "../content/items/locked-content.ts";
@@ -1765,7 +1770,9 @@ import useUndoItem from "../content/items/use-undo.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
+import useWebFontItem from "../content/items/use-web-font.ts";
 import useWhyRenderItem from "../content/items/use-why-render.ts";
+import useWindowOrderItem from "../content/items/use-window-order.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import userMenuItem from "../content/items/user-menu.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
@@ -1800,6 +1807,7 @@ import weekPickerItem from "../content/items/week-picker.ts";
 import weekdayPickerItem from "../content/items/weekday-picker.ts";
 import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
+import windowPlaceItem from "../content/items/window-place.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
 import wizardItem from "../content/items/wizard.ts";
 import workHoursItem from "../content/items/work-hours.ts";
@@ -2098,6 +2106,7 @@ export const items = listOf(
   dialogLayoutItem,
   drawerItem,
   drawerLayoutItem,
+  floatingWindowItem,
   helpPanelItem,
   hoverCardItem,
   menuItem,
@@ -2625,6 +2634,8 @@ export const items = listOf(
   fitTextItem,
   fontFjallaOneItem,
   fontFlowCircularItem,
+  fontPairingPickerItem,
+  fontSpecimenItem,
   footnotesItem,
   fontForumItem,
   fontFrankRuhlLibreItem,
@@ -3170,6 +3181,7 @@ export const items = listOf(
   useVirtualRowsItem,
   useVoiceRecorderItem,
   useWakeLockItem,
+  useWebFontItem,
   useWhyRenderItem,
   useWindowSizeItem,
   aboveKeyboardItem,
@@ -3345,6 +3357,7 @@ export const items = listOf(
   focusAfterMenuItem,
   fontFallbacksItem,
   fontListItem,
+  fontSpecimenLettersItem,
   forceLayoutItem,
   formChangesItem,
   formDataItem,
@@ -3392,6 +3405,7 @@ export const items = listOf(
   linkClickItem,
   linkPreviewAddressItem,
   liveChartMathItem,
+  loadWebFontItem,
   looseDateItem,
   mapFrameItem,
   marimekkoLayoutItem,
@@ -3608,6 +3622,7 @@ export const items = listOf(
   useTextOverlayItem,
   useThemeScopeItem,
   useTightRowItem,
+  useWindowOrderItem,
   variantOptionsItem,
   vennCirclesItem,
   vennLabelsItem,
@@ -3617,6 +3632,7 @@ export const items = listOf(
   waterfallStepsItem,
   webvttItem,
   windowLayoutItem,
+  windowPlaceItem,
   workHoursItem,
   workflowGraphItem,
   workflowNodeContextItem,
