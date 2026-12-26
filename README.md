@@ -6,12 +6,60 @@
 
 **Accessible React components, charts and animated effects. Install the package or copy the source.**
 
-[![npm](https://img.shields.io/npm/v/glowyx-ui)](https://www.npmjs.com/package/glowyx-ui)
-[![CI](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
+[![Version on npm](https://img.shields.io/npm/v/glowyx-ui?logo=npm)](https://www.npmjs.com/package/glowyx-ui)
+[![Downloads a month from npm](https://img.shields.io/npm/dm/glowyx-ui)](https://www.npmjs.com/package/glowyx-ui)
+[![Requests a month from jsDelivr](https://img.shields.io/jsdelivr/npm/hm/glowyx-ui)](https://www.jsdelivr.com/package/npm/glowyx-ui)
+[![Types included](https://img.shields.io/npm/types/glowyx-ui?logo=typescript&logoColor=white)](https://www.npmjs.com/package/glowyx-ui)
+[![React 18.2 or later](https://img.shields.io/npm/dependency-version/glowyx-ui/peer/react?logo=react&logoColor=white)](https://github.com/chrisholloway5/glowyx-ui#get-started)
+[![Base UI](https://img.shields.io/npm/dependency-version/glowyx-ui/@base-ui/react)](https://base-ui.com)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)](https://glowyx-ui.com/docs/getting-started/)
+[![shadcn registry](https://img.shields.io/badge/shadcn-registry-18181b?logo=shadcnui)](#or-copy-the-source)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<!-- sync:badges -->
+
+[![549 components](https://img.shields.io/badge/components-549-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![68 charts](https://img.shields.io/badge/charts-68-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
+[![45 effects](https://img.shields.io/badge/effects-45-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
+[![33 animated icons](https://img.shields.io/badge/animated%20icons-33-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
+[![130 fonts](https://img.shields.io/badge/fonts-130-7c3aed)](https://glowyx-ui.com/docs/fonts/)
+[![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
+
+<!-- /sync:badges -->
+
+[![CI](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
+[![Docs site](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/docs.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/docs.yml)
+[![Guides](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/guides.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/guides.yml)
+[![Release](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/release.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/release.yml)
+[![GitHub Packages](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/github-packages.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/github-packages.yml)
+[![Wiki](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/wiki.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/wiki.yml)
+[![The site is up](https://img.shields.io/website?url=https%3A%2F%2Fglowyx-ui.com&label=glowyx-ui.com)](https://glowyx-ui.com/)
+[![Tested in Chromium, Firefox and WebKit](https://img.shields.io/badge/tested_in-Chromium_%7C_Firefox_%7C_WebKit-2ea44f)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
+[![Built to WCAG 2.2, level AA](https://img.shields.io/badge/built_to-WCAG_2.2_AA-2ea44f)](https://glowyx-ui.com/docs/accessibility/)
+
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728/badge)](https://www.bestpractices.dev/projects/18728)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
+[![CodeQL](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml)
+[![Fuzzing](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml)
+[![Dependency review](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/dependency-review.yml)
+[![Published with provenance](https://img.shields.io/badge/provenance-signed-2ea44f?logo=npm)](https://www.npmjs.com/package/glowyx-ui#provenance)
+[![Socket score](https://badge.socket.dev/npm/package/glowyx-ui)](https://socket.dev/npm/package/glowyx-ui)
+[![Dependabot](https://img.shields.io/badge/Dependabot-on-2ea44f?logo=dependabot)](.github/dependabot.yml)
+[![Security policy](https://img.shields.io/badge/security-policy-2ea44f)](SECURITY.md)
+
+[![Latest release](https://img.shields.io/github/release-date/chrisholloway5/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/releases)
+[![Last commit](https://img.shields.io/github/last-commit/chrisholloway5/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/commits/main)
+[![Commits a month](https://img.shields.io/github/commit-activity/m/chrisholloway5/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/graphs/commit-activity)
+[![Open issues](https://img.shields.io/github/issues/chrisholloway5/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/issues)
+[![Closed pull requests](https://img.shields.io/github/issues-pr-closed/chrisholloway5/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/pulls?q=is%3Apr+is%3Aclosed)
+[![Share of TypeScript](https://img.shields.io/github/languages/top/chrisholloway5/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/search?l=typescript)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Contributor Covenant 2.0](https://img.shields.io/badge/Contributor_Covenant-2.0-4baaaa.svg)](CODE_OF_CONDUCT.md)
+[![Versions kept with Changesets](https://img.shields.io/badge/maintained_with-Changesets-176de3)](docs/releasing.md)
+[![Checked with Biome](https://img.shields.io/badge/checked_with-Biome-60a5fa?logo=biome)](biome.json)
+[![Tested with Vitest](https://img.shields.io/badge/tested_with-Vitest-6e9f18?logo=vitest&logoColor=white)](vitest.config.ts)
+[![Tested with Playwright](https://img.shields.io/badge/tested_with-Playwright-2ead33)](playwright.config.ts)
 
 [Get started](#get-started) ·
 [What's in it](#whats-in-it) ·

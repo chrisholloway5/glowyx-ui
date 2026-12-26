@@ -1,5 +1,29 @@
 # glowyx-ui
 
+[![Version on npm](https://img.shields.io/npm/v/glowyx-ui?logo=npm)](https://www.npmjs.com/package/glowyx-ui)
+[![Types included](https://img.shields.io/npm/types/glowyx-ui?logo=typescript&logoColor=white)](https://www.npmjs.com/package/glowyx-ui)
+[![React 18.2 or later](https://img.shields.io/npm/dependency-version/glowyx-ui/peer/react?logo=react&logoColor=white)](https://github.com/chrisholloway5/glowyx-ui#get-started)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)](https://glowyx-ui.com/docs/getting-started/)
+[![License: MIT](https://img.shields.io/npm/l/glowyx-ui)](https://github.com/chrisholloway5/glowyx-ui/blob/main/LICENSE)
+[![CI](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728/badge)](https://www.bestpractices.dev/projects/18728)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
+[![Published with provenance](https://img.shields.io/badge/provenance-signed-2ea44f?logo=npm)](https://www.npmjs.com/package/glowyx-ui#provenance)
+[![Socket score](https://badge.socket.dev/npm/package/glowyx-ui)](https://socket.dev/npm/package/glowyx-ui)
+[![Built to WCAG 2.2, level AA](https://img.shields.io/badge/built_to-WCAG_2.2_AA-2ea44f)](https://glowyx-ui.com/docs/accessibility/)
+
+<!-- sync:badges -->
+
+[![549 components](https://img.shields.io/badge/components-549-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![68 charts](https://img.shields.io/badge/charts-68-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
+[![45 effects](https://img.shields.io/badge/effects-45-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
+[![33 animated icons](https://img.shields.io/badge/animated%20icons-33-7c3aed)](https://glowyx-ui.com/docs/categories/icons/)
+[![130 fonts](https://img.shields.io/badge/fonts-130-7c3aed)](https://glowyx-ui.com/docs/fonts/)
+[![104 hooks](https://img.shields.io/badge/hooks-104-7c3aed)](https://glowyx-ui.com/docs/hooks/)
+
+<!-- /sync:badges -->
+
 Glowyx UI gives React <!-- sync:components -->549 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->.
 
 Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
