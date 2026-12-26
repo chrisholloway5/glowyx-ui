@@ -168,7 +168,7 @@ const rowClasses = {
   },
   variant: {
     lines: "",
-    separated: "rounded-md border border-border bg-card",
+    separated: "rounded-md border-(length:--glowyx-line,1px) border-border bg-card",
   },
   // A small card beside the pointer, so that the line where it lands and the level of it stay in sight.
   dragging:
@@ -190,12 +190,12 @@ const gaps = { sm: "gap-1.5", md: "gap-2", lg: "gap-3" };
 const nestedGaps = { sm: "mt-1.5", md: "mt-2", lg: "mt-3" };
 
 const buttonClasses =
-  "flex shrink-0 items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground transition-[color,background-color,opacity] duration-150 hover:bg-muted hover:text-foreground focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4";
+  "flex shrink-0 items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground transition-[color,background-color,opacity] duration-150 hover:bg-muted hover:text-foreground focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4";
 const handleClasses = {
   base: cn(
     buttonClasses,
-    "cursor-grab touch-none select-none group-hover/sortable-tree-row:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground",
-    "in-data-dragging:cursor-grabbing in-data-refused:cursor-not-allowed",
+    "cursor-(--glowyx-cursor-drag,grab) touch-none select-none group-hover/sortable-tree-row:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground",
+    "in-data-dragging:cursor-grabbing in-data-refused:cursor-(--glowyx-cursor-disabled,not-allowed)",
     "disabled:cursor-default disabled:bg-transparent disabled:opacity-50 aria-disabled:cursor-default aria-disabled:bg-transparent",
     // Only the grip is dimmed: the handle keeps the focus, and its ring has to be seen.
     "aria-disabled:[&_svg]:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:aria-disabled:text-[GrayText]",
@@ -627,7 +627,7 @@ function Item({ row, look }: { row: TreeRow<SortableTreeNode>; look: Look }) {
           rowClasses.variant[variant],
           isJoined && (level > 1 || position > 1) && "border-border border-t",
           isHeld &&
-            "cursor-grab select-none data-dragging:cursor-grabbing data-refused:cursor-not-allowed",
+            "cursor-(--glowyx-cursor-drag,grab) select-none data-dragging:cursor-grabbing data-refused:cursor-(--glowyx-cursor-disabled,not-allowed)",
           isDragged && [rowClasses.dragging, "border-transparent"],
         )}
       >
@@ -643,7 +643,7 @@ function Item({ row, look }: { row: TreeRow<SortableTreeNode>; look: Look }) {
                 measure();
                 setOpen(id, !isOpen);
               }}
-              className={cn(buttonClasses, "size-6 cursor-pointer")}
+              className={cn(buttonClasses, "size-6 cursor-(--glowyx-cursor-action,pointer)")}
             >
               <ChevronRightIcon
                 aria-hidden="true"
@@ -760,7 +760,9 @@ const Root = forwardRef<HTMLDivElement, SortableTreeProps>(function SortableTree
     "sortable-tree",
     cn(
       "relative w-full min-w-0",
-      variant === "lines" && nodes.length > 0 && "rounded-md border border-border bg-card",
+      variant === "lines" &&
+        nodes.length > 0 &&
+        "rounded-md border-(length:--glowyx-line,1px) border-border bg-card",
     ),
     {
       ...props,

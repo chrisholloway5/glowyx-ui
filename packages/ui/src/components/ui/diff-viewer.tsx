@@ -276,7 +276,7 @@ export const DiffComments = forwardRef<HTMLDivElement, DiffCommentsProps>(
     return usePart(
       "div",
       "diff-comments",
-      "flex max-w-2xl min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground text-sm shadow-xs wrap-anywhere",
+      "flex max-w-2xl min-w-0 flex-col gap-3 rounded-lg border-(length:--glowyx-line,1px) border-border bg-card p-3 text-card-foreground text-sm shadow-xs wrap-anywhere",
       props,
       ref as ForwardedRef<HTMLElement>,
     );
@@ -392,9 +392,9 @@ function LineNumber({
           onClick={(event) => onLineClick({ side, line: value, file }, event)}
           className={cn(
             inner,
-            "cursor-pointer border-0 bg-transparent font-[inherit] text-inherit",
+            "cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent font-[inherit] text-inherit",
             "hover:bg-primary hover:text-primary-foreground",
-            "focus-visible:relative focus-visible:z-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset",
+            "focus-visible:relative focus-visible:z-2 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
           )}
         />
       ) : (
@@ -654,7 +654,7 @@ function Lines({
               tabIndex: isStop ? 0 : -1,
               "aria-label": labels.change(change, starts.size),
             })}
-          className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-[3px] focus-visible:-outline-offset-[3px]"
+          className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px]"
         >
           {split ? (
             <>
@@ -1167,7 +1167,7 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
   return usePart(
     "div",
     "diff-file",
-    "@container relative w-full min-w-0 overflow-clip rounded-xl border border-border bg-card text-card-foreground",
+    "@container relative w-full min-w-0 overflow-clip rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
     {
       ...props,
       children: (
@@ -1245,7 +1245,7 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
               {hasTick && (
                 <label
                   data-slot="diff-file-viewed"
-                  className="flex min-h-6 cursor-pointer items-center gap-1.5 text-muted-foreground text-xs"
+                  className="flex min-h-6 cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 text-muted-foreground text-xs"
                 >
                   <Checkbox
                     checked={viewed}
