@@ -3475,6 +3475,34 @@ export {
   modelInitials,
 } from "./components/ui/model-mark.js";
 export {
+  ModelPicker,
+  ModelPickerContent,
+  type ModelPickerContentProps,
+  ModelPickerEffort,
+  type ModelPickerEffortOwnProps,
+  type ModelPickerEffortProps,
+  ModelPickerGroup,
+  type ModelPickerGroupOwnProps,
+  type ModelPickerGroupProps,
+  ModelPickerItem,
+  type ModelPickerItemOwnProps,
+  type ModelPickerItemProps,
+  type ModelPickerLabels,
+  type ModelPickerLevel,
+  ModelPickerList,
+  type ModelPickerListOwnProps,
+  type ModelPickerListProps,
+  type ModelPickerModel,
+  type ModelPickerModelGroup,
+  type ModelPickerOwnProps,
+  type ModelPickerProps,
+  ModelPickerSearch,
+  type ModelPickerSearchProps,
+  ModelPickerTrigger,
+  type ModelPickerTriggerOwnProps,
+  type ModelPickerTriggerProps,
+} from "./components/ui/model-picker.js";
+export {
   type ModelChoiceSetting,
   type ModelNumberSetting,
   type ModelRangeSetting,
@@ -5132,6 +5160,20 @@ export {
   type SortableTreeProps,
   type SortableTreeState,
 } from "./components/ui/sortable-tree.js";
+export {
+  SourceItem,
+  type SourceItemOwnProps,
+  type SourceItemProps,
+  Sources,
+  type SourcesLabels,
+  SourcesList,
+  type SourcesListProps,
+  type SourcesOwnProps,
+  type SourcesProps,
+  SourcesTrigger,
+  type SourcesTriggerOwnProps,
+  type SourcesTriggerProps,
+} from "./components/ui/sources.js";
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
 export {
   FloatingButton,
@@ -5259,6 +5301,15 @@ export {
   type StockStatusProps,
   type StockStatusValue,
 } from "./components/ui/stock-status.js";
+export {
+  StreamingText,
+  type StreamingTextBlock,
+  StreamingTextCaret,
+  type StreamingTextCaretOwnProps,
+  type StreamingTextCaretProps,
+  type StreamingTextOwnProps,
+  type StreamingTextProps,
+} from "./components/ui/streaming-text.js";
 export {
   type SubscriptionInterval,
   type SubscriptionOnce,

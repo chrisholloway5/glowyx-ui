@@ -5,7 +5,7 @@ import type {
   SourcesTriggerOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote } from "../shared/parts.ts";
+import { classNameRow, renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const sourcesProps: PropDocs<SourcesOwnProps> = {
@@ -128,7 +128,7 @@ export default {
   keywords: ["citations", "references", "links", "web search", "retrieval", "answer"],
   imports: ["SourceItem", "Sources", "SourcesList", "SourcesTrigger"],
   usage:
-    "<Sources>\n  <SourcesTrigger />\n  <SourcesList>\n    {pages.map((page) => (\n      <SourceItem key={page.url} title={page.title} href={page.url} />\n    ))}\n  </SourcesList>\n</Sources>",
+    '<Sources>\n  <SourcesTrigger />\n  <SourcesList>\n    <SourceItem title="Tides of the west coast" href="https://tides.example/west" />\n    <SourceItem title="Harbour rules" href="https://harbour.example/rules" />\n  </SourcesList>\n</Sources>',
   examples: ["sources-basic", "sources-cards", "sources-passages", "sources-documents"],
   exampleTitles: {
     "sources-basic": "Pages behind one button",
@@ -176,7 +176,7 @@ export default {
     },
     {
       component: "SourcesList",
-      rows: {},
+      rows: { render: renderRow, className: classNameRow },
       inherits: {
         ...renderNote("ol"),
         text: "Takes any attribute of an ordered list. More on render in",

@@ -5545,6 +5545,18 @@
       ]
     },
     {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model Picker",
+      "description": "Chooses the model that answers, with what each is good at and how hard it should think.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/model-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "model-settings",
       "type": "registry:ui",
       "title": "Model Settings",
@@ -5624,6 +5636,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/response-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "The pages and documents an answer stands on, as a short list that opens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sources.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "description": "Shows an answer while it arrives, with the Markdown engine of your choice or none.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/streaming-text.tsx",
           "type": "registry:ui"
         }
       ]

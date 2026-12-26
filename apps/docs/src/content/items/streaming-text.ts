@@ -4,7 +4,7 @@ import type {
   StreamingTextOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote } from "../shared/parts.ts";
+import { classNameRow, renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const props: PropDocs<StreamingTextOwnProps> = {
@@ -66,7 +66,8 @@ export default {
   category: "ai",
   keywords: ["markdown", "token stream", "typewriter", "caret", "chat", "llm", "answer"],
   imports: ["StreamingText"],
-  usage: "<StreamingText text={answer} streaming={isStreaming} />",
+  usage:
+    "export function Answer({ text, streaming }: { text: string; streaming: boolean }) {\n  return <StreamingText text={text} streaming={streaming} />;\n}",
   examples: [
     "streaming-text-basic",
     "streaming-text-markdown",
@@ -101,7 +102,7 @@ export default {
     {
       id: "own-pace",
       title: "A pace of your own",
-      text: "With `useSmoothText` you choose how late a piece may come, and hear when the last word is drawn, which is a little after the stream has ended. Hand its text on with `smooth={false}`.",
+      text: "With `useSmoothText` you choose how late a piece may come, and hear when the last word is drawn, which is a little after the stream has ended. Hand its text on with `smooth={false}`. For text that you draw yourself there is StreamingTextCaret: put it right behind the last word.",
       code: "const { text, done } = useSmoothText(answer, { streaming: isStreaming, lag: 500 });\n\n<StreamingText text={text} streaming={!done} smooth={false} />",
     },
   ],
@@ -110,8 +111,7 @@ export default {
     { component: "StreamingTextBlock", rows: block },
     {
       component: "StreamingTextCaret",
-      rows: caretProps,
-      inherits: "Takes any attribute of a span. For text that you draw yourself.",
+      rows: { ...caretProps, className: classNameRow },
     },
   ],
   variants: {

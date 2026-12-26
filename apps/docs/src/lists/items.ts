@@ -660,6 +660,7 @@ import mobileNavItem from "../content/items/mobile-nav.ts";
 import modeContrastItem from "../content/items/mode-contrast.ts";
 import modeSignalsItem from "../content/items/mode-signals.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
+import modelPickerItem from "../content/items/model-picker.ts";
 import modelSettingsItem from "../content/items/model-settings.ts";
 import moneyItem from "../content/items/money.ts";
 import monthPickerItem from "../content/items/month-picker.ts";
@@ -922,6 +923,7 @@ import sortIconItem from "../content/items/sort-icon.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
 import sortableTreeItem from "../content/items/sortable-tree.ts";
 import sortableTreePlacesItem from "../content/items/sortable-tree-places.ts";
+import sourcesItem from "../content/items/sources.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
 import speedDialItem from "../content/items/speed-dial.ts";
@@ -947,6 +949,7 @@ import stepperItem from "../content/items/stepper.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
 import stickyBuyBarItem from "../content/items/sticky-buy-bar.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
+import streamingTextItem from "../content/items/streaming-text.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import subscriptionOptionsItem from "../content/items/subscription-options.ts";
@@ -1684,6 +1687,7 @@ export const items = listOf(
   messageEditorItem,
   microphonePickerItem,
   modelMarkItem,
+  modelPickerItem,
   modelSettingsItem,
   promptCommandsItem,
   promptInputItem,
@@ -1691,6 +1695,8 @@ export const items = listOf(
   promptSuggestionsItem,
   promptTemplateItem,
   responseComparisonItem,
+  sourcesItem,
+  streamingTextItem,
   toolApprovalItem,
   toolPickerItem,
   voiceInputItem,

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->529 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->532 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -23,7 +23,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (33) ·
-[Chat and AI](#chat-and-ai) (29) ·
+[Chat and AI](#chat-and-ai) (32) ·
 [Commerce](#commerce) (39) ·
 [Website templates](#website-templates) (13) ·
 [App templates](#app-templates) (1) ·
@@ -566,6 +566,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Message Editor](https://glowyx-ui.com/docs/components/message-editor/) | Edits a sent prompt in its place, and says what sending it again will do. |
 | [Microphone Picker](https://glowyx-ui.com/docs/components/microphone-picker/) | Lets people choose a microphone or a speaker by name, and test it. |
 | [Model Mark](https://glowyx-ui.com/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
+| [Model Picker](https://glowyx-ui.com/docs/components/model-picker/) | Chooses the model that answers, with what each is good at and how hard it should think. |
 | [Model Settings](https://glowyx-ui.com/docs/components/model-settings/) | Sets how a model answers, such as its randomness and length, and shows what is untouched. |
 | [Prompt Commands](https://glowyx-ui.com/docs/components/prompt-commands/) | A list that opens as you type / or @ in a prompt, for commands, people and files. |
 | [Prompt Input](https://glowyx-ui.com/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
@@ -573,6 +574,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Prompt Suggestions](https://glowyx-ui.com/docs/components/prompt-suggestions/) | Questions people can ask with one press, before the first message or after an answer. |
 | [Prompt Template](https://glowyx-ui.com/docs/components/prompt-template/) | A ready-made prompt with gaps to fill in, so people needn't start from an empty box. |
 | [Response Comparison](https://glowyx-ui.com/docs/components/response-comparison/) | Two or more answers to one prompt side by side, to read together and choose the better. |
+| [Sources](https://glowyx-ui.com/docs/components/sources/) | The pages and documents an answer stands on, as a short list that opens. |
+| [Streaming Text](https://glowyx-ui.com/docs/components/streaming-text/) | Shows an answer while it arrives, with the Markdown engine of your choice or none. |
 | [Tool Approval](https://glowyx-ui.com/docs/components/tool-approval/) | Asks a person before the assistant does something, and shows exactly what it will do. |
 | [Tool Picker](https://glowyx-ui.com/docs/components/tool-picker/) | Switches on what the assistant may use in this chat: search, files, connected apps. |
 | [Voice Input](https://glowyx-ui.com/docs/components/voice-input/) | A microphone button for a prompt: speak, see that you are heard, and get text or sound. |

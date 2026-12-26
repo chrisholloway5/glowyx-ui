@@ -1461,6 +1461,10 @@
       "types": "./dist/components/ui/model-mark.d.ts",
       "default": "./dist/components/ui/model-mark.js"
     },
+    "./model-picker": {
+      "types": "./dist/components/ui/model-picker.d.ts",
+      "default": "./dist/components/ui/model-picker.js"
+    },
     "./model-settings": {
       "types": "./dist/components/ui/model-settings.d.ts",
       "default": "./dist/components/ui/model-settings.js"
@@ -2217,6 +2221,10 @@
       "types": "./dist/components/ui/sortable-tree.d.ts",
       "default": "./dist/components/ui/sortable-tree.js"
     },
+    "./sources": {
+      "types": "./dist/components/ui/sources.d.ts",
+      "default": "./dist/components/ui/sources.js"
+    },
     "./spam-trap": {
       "types": "./dist/components/ui/spam-trap.d.ts",
       "default": "./dist/components/ui/spam-trap.js"
@@ -2296,6 +2304,10 @@
     "./stock-status": {
       "types": "./dist/components/ui/stock-status.d.ts",
       "default": "./dist/components/ui/stock-status.js"
+    },
+    "./streaming-text": {
+      "types": "./dist/components/ui/streaming-text.d.ts",
+      "default": "./dist/components/ui/streaming-text.js"
     },
     "./submit-key": {
       "types": "./dist/lib/submit-key.d.ts",

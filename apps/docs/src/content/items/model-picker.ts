@@ -10,7 +10,7 @@ import type {
   ModelPickerTriggerOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { everyPropOf } from "../shared/parts.ts";
+import { classNameRow, everyPropOf, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const pickerProps: PropDocs<ModelPickerOwnProps> = {
@@ -266,12 +266,12 @@ export default {
     },
     {
       component: "ModelPickerContent",
-      rows: {},
+      rows: { render: renderRow, className: classNameRow },
       inherits: everyPropOf("combobox", "Base UI Combobox's Popup"),
     },
     {
       component: "ModelPickerSearch",
-      rows: {},
+      rows: { className: { ...classNameRow, description: "Classes for the row of the search." } },
       inherits: {
         text: "Takes the props of ComboboxSearch. See",
         label: "Searchable Select",
@@ -283,8 +283,7 @@ export default {
     { component: "ModelPickerItem", rows: itemProps },
     {
       component: "ModelPickerEffort",
-      rows: effortProps,
-      inherits: "Its other props go to the row, a div.",
+      rows: { ...effortProps, className: classNameRow },
     },
     { component: "ModelPickerLevel", rows: level },
     { component: "ModelPickerLabels", rows: labels },
