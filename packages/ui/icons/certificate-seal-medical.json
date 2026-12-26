@@ -1,0 +1,17 @@
+{
+  "id": "certificate-seal-medical",
+  "title": "Seal with medical cross",
+  "category": "law",
+  "tags": [
+    "medical award",
+    "health award",
+    "award for patients",
+    "emergency award",
+    "medical quality mark",
+    "health quality mark"
+  ],
+  "shapes": [
+    { "part": "rosette" },
+    { "part": "badge-medical", "inside": true, "move": [-6.75, -9] }
+  ]
+}

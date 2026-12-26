@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-lock",
+  "title": "Seal with lock",
+  "category": "law",
+  "tags": [
+    "private award",
+    "locked award",
+    "protected award",
+    "secure award",
+    "private quality mark",
+    "locked quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -9] }]
+}

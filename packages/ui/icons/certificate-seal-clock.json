@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-clock",
+  "title": "Seal with clock",
+  "category": "law",
+  "tags": [
+    "award history",
+    "recent award",
+    "scheduled award",
+    "award time",
+    "quality mark history",
+    "recent quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -9] }]
+}

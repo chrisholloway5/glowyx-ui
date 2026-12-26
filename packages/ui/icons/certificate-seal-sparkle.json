@@ -1,0 +1,17 @@
+{
+  "id": "certificate-seal-sparkle",
+  "title": "Seal with spark",
+  "category": "law",
+  "tags": [
+    "award with ai",
+    "generate award",
+    "smart award",
+    "magic award",
+    "quality mark with ai",
+    "generate quality mark"
+  ],
+  "shapes": [
+    { "part": "rosette" },
+    { "part": "badge-sparkle", "inside": true, "move": [-6.75, -9] }
+  ]
+}

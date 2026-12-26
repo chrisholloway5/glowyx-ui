@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-crown",
+  "title": "Seal with crown",
+  "category": "law",
+  "tags": [
+    "premium award",
+    "vip award",
+    "award leader",
+    "top award",
+    "premium quality mark",
+    "vip quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-crown", "inside": true, "move": [-6.75, -9] }]
+}

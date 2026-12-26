@@ -1,0 +1,7 @@
+{
+  "id": "certificate-seal",
+  "title": "Seal with ribbons",
+  "category": "law",
+  "tags": ["award", "quality mark", "certified", "rosette"],
+  "shapes": [{ "part": "rosette" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-check",
+  "title": "Seal with check",
+  "category": "law",
+  "tags": [
+    "award done",
+    "approved award",
+    "confirmed award",
+    "award complete",
+    "quality mark done",
+    "approved quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-check", "inside": true, "move": [-6.75, -9] }]
+}

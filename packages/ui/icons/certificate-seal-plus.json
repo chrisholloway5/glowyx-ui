@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-plus",
+  "title": "Seal with plus",
+  "category": "law",
+  "tags": [
+    "add award",
+    "new award",
+    "create award",
+    "extra award",
+    "add quality mark",
+    "new quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -9] }]
+}
