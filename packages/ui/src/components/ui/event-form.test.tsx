@@ -127,7 +127,9 @@ describe("EventForm", () => {
     await press("Save");
     expect(onSubmit).not.toHaveBeenCalled();
     await type("Ends", "hour", "23");
-    expect(screen.queryByText("It ends before it begins.")).toBeNull();
+    // Form has said it aloud as well, and keeps those words for five seconds.
+    const aloud = { ignore: "[data-slot=form-live-error]" };
+    expect(screen.queryByText("It ends before it begins.", aloud)).toBeNull();
     await press("Save");
     expect(saved(onSubmit)).toMatchObject({ start: "2027-01-14T20:00", end: "2027-01-14T23:00" });
   });
