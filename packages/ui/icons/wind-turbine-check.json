@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-check",
+  "title": "Wind turbine with check",
+  "category": "energy",
+  "tags": [
+    "wind power done",
+    "approved wind power",
+    "confirmed wind power",
+    "wind power complete",
+    "wind energy done",
+    "approved wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-check" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

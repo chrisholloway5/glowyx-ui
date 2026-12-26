@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-pin",
+  "title": "Wind turbine with map pin",
+  "category": "energy",
+  "tags": [
+    "wind power location",
+    "wind power place",
+    "nearby wind power",
+    "track wind power",
+    "wind energy location",
+    "wind energy place"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-pin" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

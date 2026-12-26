@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-plus",
+  "title": "Wind turbine with plus",
+  "category": "energy",
+  "tags": [
+    "add wind power",
+    "new wind power",
+    "create wind power",
+    "extra wind power",
+    "add wind energy",
+    "new wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-plus" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

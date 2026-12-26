@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-dollar",
+  "title": "Wind turbine with dollar sign",
+  "category": "energy",
+  "tags": [
+    "wind power price",
+    "wind power cost",
+    "paid wind power",
+    "wind power payment",
+    "wind energy price",
+    "wind energy cost"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-dollar" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}
