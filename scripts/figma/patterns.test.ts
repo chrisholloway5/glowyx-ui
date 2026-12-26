@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { gradientOf } from "./gradients.ts";
+import { chequersOf, dotsOf, stripesOf } from "./patterns.ts";
+import { boundsOf, moved } from "./shapes.ts";
+
+const stripes = (css: string, width: number, height: number) => {
+  const gradient = gradientOf(css, width, height);
+  return gradient && stripesOf(gradient, [width, height]);
+};
+/** How far each shape of a path reaches: left, top, right, bottom. */
+const reaches = (data: string) =>
+  moved(data, [1, 0, 0, 1, 0, 0]).map((subpath) => {
+    const { left, top, right, bottom } = boundsOf([subpath]);
+    return [left, top, right, bottom].map((x) => Math.round(x * 10) / 10);
+  });
+
+describe("the stripes of a gradient that begins again", () => {
+  it("are a shape for each, cut off at the edges of the box", () => {
+    const found = stripes(
+      "repeating-linear-gradient(90deg, red 0px, red 2px, lime 2px, lime 6px)",
+      ...([15, 10] as const),
+    );
+    expect(found?.map(({ colour }) => colour)).toEqual([0, 2]);
+    expect(reaches(found?.[0]?.data ?? "")).toEqual([
+      [0, 0, 2, 10],
+      [6, 0, 8, 10],
+      [12, 0, 14, 10],
+    ]);
+    expect(reaches(found?.[1]?.data ?? "")).toEqual([
+      [2, 0, 6, 10],
+      [8, 0, 12, 10],
+      [14, 0, 15, 10],
+    ]);
+  });
+
+  it("run aslant from corner to corner", () => {
+    const [found] =
+      stripes("repeating-linear-gradient(135deg, red 0px, red 1px, lime 1px, lime 5px)", 20, 20) ??
+      [];
+    const all = reaches(found?.data ?? "");
+    // The way is as long as the diagonal, 28.3 pixels.
+    expect(all).toHaveLength(6);
+    expect(all[0]).toEqual([0, 0, 1.4, 1.4]);
+  });
+
+  it("aren't stripes when one colour turns into the next, or when there are too many", () => {
+    expect(stripes("repeating-linear-gradient(90deg, red 0px, lime 6px)", 20, 20)).toBeUndefined();
+    const fine = "repeating-linear-gradient(90deg, red 0px, red 1px, lime 1px, lime 2px)";
+    expect(stripes(fine, 4000, 20)).toBeUndefined();
+  });
+});
+
+describe("the dots of a small gradient that lies there again and again", () => {
+  const dots = (css: string) => {
+    const gradient = gradientOf(css, 5, 5);
+    return gradient && dotsOf(gradient, [0, 0, 5, 5], [12, 10]);
+  };
+  it("are round dashes on lines", () => {
+    const found = dots("radial-gradient(circle, red 1.25px, lime 1.5px)");
+    expect(found).toMatchObject({ colour: 0, around: [1], weight: 2.75, dash: [0.01, 4.99] });
+    expect(found?.cap).toBe("ROUND");
+    // Three on each line: the last one is only just in the box.
+    expect(reaches(found?.data ?? "")).toEqual([
+      [2.5, 2.5, 12.5, 2.5],
+      [2.5, 7.5, 12.5, 7.5],
+    ]);
+  });
+  it("aren't dots when they are wider than high", () => {
+    expect(dots("radial-gradient(2px 1px, red 90%, lime)")).toBeUndefined();
+  });
+});
+
+describe("chequers", () => {
+  it("are broad dashes that change places from line to line", () => {
+    const css = "repeating-conic-gradient(red 0deg, red 25%, lime 0deg, lime 50%)";
+    const found = chequersOf(css, [0, 0, 8, 8], [16, 8]);
+    expect(found).toMatchObject({ colour: 0, around: [2], weight: 4, dash: [4, 4], cap: "NONE" });
+    expect(reaches(found?.data ?? "")).toEqual([
+      [4, 2, 16, 2],
+      [0, 6, 16, 6],
+    ]);
+  });
+  it("aren't there in another round of colours", () => {
+    const [tile, size] = [[0, 0, 8, 8] as const, [16, 8] as const];
+    expect(chequersOf("conic-gradient(red, lime)", tile, size)).toBeUndefined();
+    const uneven = "repeating-conic-gradient(red 0deg, red 10%, lime 0deg, lime 50%)";
+    expect(chequersOf(uneven, tile, size)).toBeUndefined();
+  });
+});
