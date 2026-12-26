@@ -32,6 +32,7 @@ h1 {
 /* By day the page is the plaster of the wall, and what lies on it is white. */
 html:not(.dark) {
   --background: oklch(0.962 0.012 78);
+  --glowyx-depth-step: 0%;
 }
 
 /* The light of the lamp on what hangs below it, behind the words. By day it is out. */
