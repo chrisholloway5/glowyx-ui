@@ -181,18 +181,17 @@ export function FoodMenuBoard({
     return course ? servedText(course, labels.notNow) : "";
   };
   /** What the guest leaves out and a line has all the same, or may have. */
-  const warningOf = (line: MenuLine): string => {
+  const warningsOf = (line: MenuLine): string[] => {
     const dish = placeOf(courses, line)?.dish;
-    if (!dish || choice.without.length === 0) return "";
+    if (!dish || choice.without.length === 0) return [];
     const { contains, isWhole } = containsOf(dish, line.choices);
     const fit = allergenFit({ contains, traces: dish.traces }, { without: choice.without });
+    const isKnown = contains.length + fit.traces.length > 0;
     return [
       fit.contains.length > 0 && labels.contains(namesOf(allergens, fit.contains)),
       fit.traces.length > 0 && labels.mayContain(namesOf(allergens, fit.traces)),
-      !isWhole && labels.notStated,
-    ]
-      .filter(Boolean)
-      .join(". ");
+      !isWhole && (isKnown ? labels.moreUnknown : labels.notStated),
+    ].filter((text) => text !== false);
   };
 
   /** Why the filter leaves a dish out, or `null` where it fits. */
@@ -319,7 +318,7 @@ export function FoodMenuBoard({
     reason ? [labels.hiddenDish(name, reason.toLowerCase())] : [],
   );
   const withWarning = (line: MenuLine, name: string) => {
-    const warning = warningOf(line);
+    const warning = warningsOf(line).join(", ");
     return warning ? labels.hiddenDish(name, warning.toLowerCase()) : name;
   };
 
@@ -332,7 +331,7 @@ export function FoodMenuBoard({
       sums={sums}
       way={way}
       obstacleOf={obstacle}
-      warningOf={warningOf}
+      warningOf={(line) => warningsOf(line).join(". ")}
       timeOf={(course) => servedText(course, labels.notNow)}
       onSend={() => void send()}
       isSending={isSending}

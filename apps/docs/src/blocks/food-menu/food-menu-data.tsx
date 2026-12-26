@@ -376,6 +376,8 @@ export const labels = {
   contains: (names: string) => `Contains ${names}`,
   mayContain: (names: string) => `Traces of ${names}`,
   notStated: "Allergens not stated",
+  /** Of a line in the order of which some is known, and one part isn't. */
+  moreUnknown: "Not stated for all of it",
   none: "None of the 14 allergens",
   nothing: (query: string) => `Nothing on the menu is called “${query}”.`,
   nothingFits: "Nothing on the menu fits. Ring us: the kitchen can often leave something out.",

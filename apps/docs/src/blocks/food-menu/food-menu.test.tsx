@@ -153,7 +153,8 @@ it("warns of all that is known of a line, and that something isn't", async () =>
     },
   ];
   const lines = ["cake", "rice", "soup"].map((dish) => line(dish, 1, { sauce: { house: 1 } }));
-  render(<FoodMenu courses={menu} lines={[...lines, line("soup")]} last={[line("cake")]} />);
+  const last = [line("cake"), ...lines.slice(0, 1)];
+  render(<FoodMenu courses={menu} lines={[...lines, line("soup")]} last={last} />);
   const texts = () =>
     within(order())
       .getAllByRole("listitem")
@@ -163,12 +164,16 @@ it("warns of all that is known of a line, and that something isn't", async () =>
   const nuts = await screen.findByRole("group", { name: labels.leaveOut });
   fireEvent.click(within(nuts).getByText("Nuts"));
   expect(texts()).toEqual([
-    "Contains nuts. Allergens not stated",
-    "Traces of nuts. Allergens not stated",
+    "Contains nuts. Not stated for all of it",
+    "Traces of nuts. Not stated for all of it",
     "Allergens not stated",
     "",
   ]);
-  expect(screen.getByText("1 × Cake (contains nuts)")).toBeTruthy();
+  expect(
+    screen.getByText(
+      "1 × Cake (contains nuts), 1 × Cake (contains nuts, not stated for all of it)",
+    ),
+  ).toBeTruthy();
 });
 
 it("can leave out what is only in a sauce", async () => {
