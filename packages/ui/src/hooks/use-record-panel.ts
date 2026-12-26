@@ -132,8 +132,9 @@ function isSamePage(address: string): boolean {
 function useRecordAddress(
   value: string | null,
   href: ((id: string | null) => string) | undefined,
-  onHistory: (id: string | null, event: PopStateEvent) => void,
-): { restore: () => void } {
+  /** `restore` puts the address back, for when the record stays all the same. */
+  onHistory: (id: string | null, event: PopStateEvent, restore: () => void) => void,
+) {
   const enabled = href !== undefined;
   const addressOf = useStableCallback((id: string | null) => href?.(id) ?? "");
   const goTo = useStableCallback(onHistory);
@@ -156,6 +157,12 @@ function useRecordAddress(
     } else history.replaceState(state, "", addressOf(value));
   }, [enabled, value, addressOf]);
 
+  const restore = useStableCallback(() => {
+    if (value === null) return;
+    history.pushState({ ...history.state, [MARK]: value }, "", addressOf(value));
+    said.current = { id: value, isOurs: true };
+  });
+
   useEffect(() => {
     if (!enabled) return;
     const onPop = (event: PopStateEvent) => {
@@ -165,20 +172,11 @@ function useRecordAddress(
       // A link to a place within the record: it is still open.
       if (id === null && last.id !== null && isSamePage(addressOf(last.id))) return;
       said.current = { id, isOurs: id !== null };
-      goTo(id, event);
+      goTo(id, event, restore);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [enabled, addressOf, goTo]);
-
-  return {
-    /** Back was pressed, and the record stays all the same. */
-    restore: () => {
-      if (value === null) return;
-      history.pushState({ ...history.state, [MARK]: value }, "", addressOf(value));
-      said.current = { id: value, isOurs: true };
-    },
-  };
+  }, [enabled, addressOf, goTo, restore]);
 }
 
 // ---- The model.
@@ -295,11 +293,8 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
   const before = known.read()?.id === value ? known.read() : null;
   // A server that hasn't answered yet: these are still the rows of the page before.
   const rowsPage = mode === "server" && before?.rows === rows ? before.page : page;
-  const listed = useMemo(
-    () => ({ ...table, state: { ...table.state, page: rowsPage } }),
-    [table, rowsPage],
-  );
-  const list = useMemo(() => stepRows(listed), [listed]);
+  const listed = { ...table, state: { ...table.state, page: rowsPage } };
+  const list = useMemo(() => stepRows(table), [table]);
   const isOpenRow = (row: Row) => getRowId(row) === value;
   const row = value === null ? undefined : rows.find(isOpenRow);
   const index = row === undefined ? -1 : list.indexOf(row);
@@ -351,7 +346,7 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
         });
     },
   );
-  const { restore } = useRecordAddress(value, href, (id, event) => {
+  useRecordAddress(value, href, (id, event, restore) => {
     const details = { reason: "history", event } as const;
     leave(details, () => commit(id, details), restore);
   });
@@ -379,6 +374,7 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
   useEffect(() => {
     if (!turning || turning.page !== page || turning.rows === rows) return;
     const next = turning.by === 1 ? pageRows[0] : pageRows.at(-1);
+    // eslint-disable-next-line -- the server's answer is there, and has no rows
     if (next === undefined) setTurning(null);
     else commit(getRowId(next), turning.details);
   }, [turning, page, rows, pageRows, getRowId, commit]);

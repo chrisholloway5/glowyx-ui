@@ -330,7 +330,7 @@ export default {
   motion:
     "What is there dims over 150 ms while the next record loads, and not at all when that comes quickly. The drawer slides in. With reduced motion both happen at once.",
   size: {
-    limit: 4600,
+    limit: 4900,
     why: "Two frames, beside the table and over it, with five states, the arrows and an edge that people drag.",
   },
   variables: [

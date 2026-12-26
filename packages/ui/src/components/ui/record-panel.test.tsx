@@ -297,6 +297,17 @@ describe("RecordPanel beside a table", () => {
     noPanel();
   });
 
+  it("takes Escape from an arrow at the end of the list, too", async () => {
+    render(<Orders using={{ defaultValue: "A-1" }} />);
+    const previous = screen.getByRole("button", { name: "Previous record" });
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    act(() => previous.focus());
+    await userEvent.keyboard("{Escape}");
+    // The first one takes its tooltip away.
+    await userEvent.keyboard("{Escape}");
+    noPanel();
+  });
+
   it("leaves a focus alone that is elsewhere", async () => {
     render(
       <>

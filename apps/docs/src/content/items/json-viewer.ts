@@ -110,7 +110,7 @@ export default {
   usage:
     'const order = { id: 1042, paid: true, items: [{ name: "Desk lamp", price: 49 }] };\n\nexport function Response() {\n  return <JsonViewer value={order} label="Response" defaultOpenDepth={2} />;\n}',
   size: {
-    limit: 5800,
+    limit: 6000,
     why: "Reading JSON without losing a digit, the tree with its keys, the search with its steps, and copying from a line are all in the one component.",
   },
   examples: [

@@ -698,8 +698,10 @@ const Root = forwardRef<HTMLElement, RecordPanelProps>(function RecordPanel(
           }}
           onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
             onKeyDown?.(event);
-            if (event.key !== "Escape" || event.defaultPrevented) return;
             const target = event.target as Element;
+            // An arrow at the end of the list, which is switched off, prevents every key but Tab.
+            const isTaken = event.defaultPrevented && !target.closest("[aria-disabled=true]");
+            if (event.key !== "Escape" || isTaken) return;
             // What was opened from here reports its keys here too, though it is elsewhere on the page.
             if (event.nativeEvent.isComposing || !event.currentTarget.contains(target)) return;
             if (keepsEscape(target)) return;

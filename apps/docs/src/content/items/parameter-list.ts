@@ -229,6 +229,10 @@ export default {
   accessibility:
     "A list of terms: the name is the term, and its type, default and meaning belong to it. A screen reader hears “Type” before a type, which others tell by its colours. Required and deprecated are words and not only colours. What opens says what is in it, “3 fields of address”, and the browser itself tells whether it is open. The link of a row is called “Link to size”.",
   motion: "The arrow of what opens turns. With reduced motion it is simply turned.",
+  size: {
+    limit: 3700,
+    why: "Names, types, defaults, limits, choices and examples of a parameter are drawn here, with the parameters inside it at any depth.",
+  },
   variables: [
     {
       name: "--glowyx-parameter-list-gap",

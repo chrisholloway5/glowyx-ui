@@ -12,7 +12,7 @@ export default {
     "useRecordPanel",
   ],
   size: {
-    limit: 3600,
+    limit: 2700,
     why: "The place in the list with its gaps, the pages of a server, the record that is fetched and the browser's history hang together: each step asks all four.",
   },
 } as const satisfies Item;
