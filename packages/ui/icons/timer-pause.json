@@ -1,0 +1,14 @@
+{
+  "id": "timer-pause",
+  "title": "Timer with pause",
+  "category": "time",
+  "tags": [
+    "pause countdown",
+    "countdown on hold",
+    "hold countdown",
+    "suspended countdown",
+    "pause timer",
+    "timer on hold"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-pause" }]
+}

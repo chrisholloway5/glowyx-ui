@@ -1,0 +1,14 @@
+{
+  "id": "timer-heart",
+  "title": "Timer with heart",
+  "category": "time",
+  "tags": [
+    "loved countdown",
+    "liked countdown",
+    "countdown wishlist",
+    "health countdown",
+    "loved timer",
+    "liked timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-heart" }]
+}

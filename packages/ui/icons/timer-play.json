@@ -1,0 +1,14 @@
+{
+  "id": "timer-play",
+  "title": "Timer with play",
+  "category": "time",
+  "tags": [
+    "start countdown",
+    "run countdown",
+    "play countdown",
+    "resume countdown",
+    "start timer",
+    "run timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-play" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "timer-alert",
+  "title": "Timer with alert",
+  "category": "time",
+  "tags": [
+    "countdown warning",
+    "countdown problem",
+    "countdown error",
+    "check countdown",
+    "timer warning",
+    "timer problem"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-alert" }]
+}
