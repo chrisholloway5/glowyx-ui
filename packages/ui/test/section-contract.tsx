@@ -357,6 +357,14 @@ export function testSectionContract<Props extends object>(
       }
     });
 
+    it("keeps an empty place for news in the page, or a screen reader won't read what comes there", () => {
+      for (const look of all) {
+        const places = show(look).querySelectorAll("[aria-live], [role=alert], [role=status]");
+        const gone = [...places].filter(({ classList }) => classList.contains("empty:hidden"));
+        expect(gone.map(({ outerHTML }) => outerHTML)).toEqual([]);
+      }
+    });
+
     it("has nothing that axe objects to", async () => {
       for (const props of [...all, optional]) await expectNoA11yViolations(show(props));
     });
