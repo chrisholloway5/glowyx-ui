@@ -1,0 +1,14 @@
+{
+  "id": "footprints-pin",
+  "title": "Footprints with map pin",
+  "category": "health",
+  "tags": [
+    "steps location",
+    "steps place",
+    "nearby steps",
+    "track steps",
+    "walking location",
+    "walking place"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-pin" }]
+}

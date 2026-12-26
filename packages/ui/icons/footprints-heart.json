@@ -1,0 +1,14 @@
+{
+  "id": "footprints-heart",
+  "title": "Footprints with heart",
+  "category": "health",
+  "tags": [
+    "loved steps",
+    "liked steps",
+    "steps wishlist",
+    "health steps",
+    "loved walking",
+    "liked walking"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-heart" }]
+}

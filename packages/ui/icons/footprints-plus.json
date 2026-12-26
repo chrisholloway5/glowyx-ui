@@ -1,0 +1,7 @@
+{
+  "id": "footprints-plus",
+  "title": "Footprints with plus",
+  "category": "health",
+  "tags": ["add steps", "new steps", "create steps", "extra steps", "add walking", "new walking"],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-plus" }]
+}
