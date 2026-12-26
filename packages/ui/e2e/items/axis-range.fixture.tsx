@@ -24,7 +24,7 @@ function Range({ from, ...props }: Props) {
 /** A line as the axis of a chart, with the range in its middle. */
 const Axis = ({ children, lying = false }: { children: ReactNode; lying?: boolean }) => (
   <div
-    className="border-border"
+    className="glowyx border-border"
     style={{
       position: "relative",
       display: "flex",
@@ -44,7 +44,7 @@ const kinds = ["Small", "Medium", "Large", "Extra large"];
 
 function App() {
   return (
-    <main className="bg-card text-foreground" style={{ padding: 24 }}>
+    <main className="glowyx bg-card text-foreground" style={{ padding: 24 }}>
       <div style={{ display: "flex", gap: 90, marginBottom: 40 }}>
         <Axis>
           <Range label="Weight" min={0} max={2000} formatValue={(value) => `${value} g`} />

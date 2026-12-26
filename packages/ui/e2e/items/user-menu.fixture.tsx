@@ -77,7 +77,7 @@ function Header({ children }: { children: ReactNode }) {
 export function Plain() {
   return (
     <Header>
-      <Mine mark={<span className="bg-success" />} markLabel="Online" />
+      <Mine mark={<span className="glowyx bg-success" />} markLabel="Online" />
     </Header>
   );
 }
