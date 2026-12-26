@@ -3,6 +3,7 @@ import { dirname, join, posix } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recipes } from "../../apps/docs/src/content/recipes.ts";
 import { browsers, secondsForPage, shardsFor } from "../../packages/ui/e2e/pieces/shards.ts";
+import { everyJob } from "./jobs.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const folder = join(repo, ".github", "workflows");
@@ -15,6 +16,8 @@ function jobsOf(name: string): Map<string, string> {
   return new Map(jobs.map((job) => [job.slice(0, job.indexOf(":")), job]));
 }
 
+/** An expression as a workflow writes it. */
+const expression = (words: string) => `\${{ ${words} }}`;
 const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1);
 const minutesOf = (text: string) => Number(/timeout-minutes: (\d+)/.exec(text)?.[1]);
 
@@ -67,26 +70,100 @@ describe("ci.yml", () => {
     );
   });
 
-  // touched.test.ts says why each of these can be left out.
-  it("leaves out what a pull request can't have changed, and nothing else", () => {
-    const only = (output: string) => `    if: needs.detect.outputs.${output} == 'true'\n`;
-    const having = (text: string) =>
-      [...jobs].flatMap(([id, job]) => (job.includes(text) ? id : []));
-    expect(having(only("pieces")).sort()).toEqual(
-      ["browser", "icons", "package", "pieces", "react18", "registry", "server"].sort(),
+  // What a pull request left out is checked on main, so a push to it may never be without.
+  it("runs for every pull request, on each push to main, by hand and for a release", () => {
+    const [, starts] = /^on:\n((?: {2}.+\n)+)/m.exec(workflow("ci.yml")) ?? [];
+    expect(starts?.replace(/ *#.*$/gm, "")).toBe(
+      "  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n  workflow_call:\n",
     );
-    expect(having(only("site"))).toEqual(["docs"]);
-    // docs-browser needs the site that docs builds, so it goes with it.
-    expect(jobs.get("docs-browser")).toContain("    needs: docs\n");
-    const always = [...jobs].filter(([, job]) => !/^ {4}if:/m.test(job)).map(([id]) => id);
-    expect(always.sort()).toEqual(["detect", "docs-browser", "lint", "test"]);
   });
 
-  it("knows what a pull request changes from the merge that is checked out", () => {
+  it("lets no step fail without failing its job", () => {
+    expect(workflow("ci.yml")).not.toMatch(/continue-on-error|\|\| true/);
+  });
+
+  // jobs.test.ts says which jobs run for what, and passed.test.ts what comes of one that didn't.
+  it("asks for each job whether it has to run, and never leaves one out by another word", () => {
+    expect([...jobs.keys()].sort()).toEqual([...everyJob, "passed"].sort());
+    for (const [id, job] of jobs) {
+      const conditions = Array.from(job.matchAll(/^ {4}if: (.*)$/gm), ([, text]) => text);
+      const asks = `contains(fromJSON(needs.detect.outputs.jobs), '${id}')`;
+      // docs-browser needs the site that docs builds, so it goes with it.
+      const always = ["detect", "lint", "test", "docs-browser"].includes(id);
+      expect(conditions, id).toEqual(always ? [] : [id === "passed" ? "always()" : asks]);
+      if (conditions[0] === asks) expect(job, id).toContain("    needs: detect\n");
+    }
+    expect(jobs.get("docs-browser")).toContain("    needs: docs\n");
+  });
+
+  it("leaves nothing out but in a pull request, which it knows from the merge that is checked out", () => {
     const choosing = jobs.get("detect") ?? "";
     expect(choosing).toMatch(/^ +fetch-depth: 2$/m);
-    expect(choosing).toMatch(/BEFORE: .+ == 'pull_request' && 'HEAD\^1' \|\| '' \}\}$/m);
-    expect(choosing).toContain('node scripts/repo/touched.ts "$BEFORE" >> "$GITHUB_OUTPUT"\n');
+    expect(choosing).toContain(
+      `BEFORE: ${expression("github.event_name == 'pull_request' && 'HEAD^1' || ''")}\n`,
+    );
+    expect(choosing).toContain('run: node scripts/repo/jobs.ts "$BEFORE" >> "$GITHUB_OUTPUT"\n');
+    const [, outputs = ""] = /^ {4}outputs:\n((?: {6}.+\n)+)/m.exec(choosing) ?? [];
+    const names = ["shards", "parts"].flatMap((name) => [name, `browser_${name}`, `test_${name}`]);
+    expect(outputs.trim().split(/\n */).sort()).toEqual(
+      ["jobs", "only", ...names]
+        .map((name) => `${name}: ${expression(`steps.check.outputs.${name}`)}`)
+        .sort(),
+    );
+  });
+
+  // GitHub counts a job that was left out as a success, so nothing else would say that one is missing.
+  it("lets its last job hold the run to what had to run", () => {
+    const steps = stepsOf(last);
+    expect(steps).toHaveLength(3);
+    expect(steps[2]).toBe(
+      [
+        "env:",
+        `          NEEDS: ${expression("toJSON(needs)")}`,
+        `          EVENT: ${expression("github.event_name")}`,
+        "        run: node scripts/repo/passed.ts",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  it("takes the pieces to check from the first job, in every job that checks them one by one", () => {
+    const having = [...jobs].filter(([, job]) => job.includes("ONLY_PIECES: "));
+    expect(having.map(([id]) => id).sort()).toEqual(["browser", "pieces", "react18", "test"]);
+    for (const [id, job] of having) {
+      expect(job, id).toContain(
+        `    env:\n      ONLY_PIECES: ${expression("needs.detect.outputs.only")}\n`,
+      );
+    }
+  });
+
+  // vitest.config.ts leaves the pieces' own tests out, by ONLY_PIECES. The site's and the scripts' always run.
+  it("runs all unit tests that there are, whatever a pull request touches", async () => {
+    expect(jobs.get("test")).toContain(
+      `- run: npm test -- --shard=${expression("matrix.part")}/${expression("needs.detect.outputs.test_shards")}\n`,
+    );
+    const { default: config } = await import("../../vitest.config.ts");
+    const projects = config.test?.projects as { test: { name: string } }[];
+    expect(projects.map(({ test }) => test.name)).toEqual(["ui", "scripts", "docs"]);
+    expect(jobs.get("react18")).toContain("- run: npx vitest run --project ui\n");
+    const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
+    expect(scripts.test).toBe("vitest run");
+  });
+
+  it("splits each kind of test into the parts that the first job counted", () => {
+    for (const [id, kind] of [
+      ["test", "test_"],
+      ["pieces", ""],
+      ["browser", "browser_"],
+    ] as const) {
+      const job = jobs.get(id) ?? "";
+      expect(job, id).toContain(
+        `        part: ${expression(`fromJSON(needs.detect.outputs.${kind}parts)`)}\n`,
+      );
+      expect(job, id).toContain(
+        ` --shard=${expression("matrix.part")}/${expression(`needs.detect.outputs.${kind}shards`)}\n`,
+      );
+    }
   });
 
   it.each(["ci.yml", "docs.yml"])("%s gets its browsers with a second try", (name) => {
@@ -111,7 +188,7 @@ describe("ci.yml", () => {
   // 500 pieces have about 1,300 pages. Installing and building come on top, and CI is to take 15 minutes.
   it("splits the pieces so that no job checks them for longer than seven minutes", () => {
     expect(jobs.get("pieces")).toContain(`--project=pieces --workers=${browsers} --shard=`);
-    for (const pages of [1, 106, 400, 1300]) {
+    for (const pages of [1, 106, 400, 1300, 2440]) {
       const minutes = ((pages / shardsFor(pages)) * secondsForPage) / browsers / 60;
       expect(minutes, `${pages} pages`).toBeLessThan(7);
     }

@@ -1,12 +1,21 @@
 /**
- * What a pull request can change, as outputs of a step: `pieces=true` and `site=true`. ci.yml leaves out
- * the jobs that check the pieces, the package and the registry when all it touches is the docs site, and
- * those of the site too when it is only words for people.
+ * What a pull request can change, so that ci.yml checks that and nothing else: which pieces, by their
+ * ids, whether the library has to be looked at as a whole, and whether the docs site has.
  *   node scripts/repo/touched.ts HEAD^1     what the commit that is checked out changes against that one
- *   node scripts/repo/touched.ts            both true: on main, by hand and before a release all is checked
+ *   node scripts/repo/touched.ts main       the same against main
+ * A piece is touched when a file of its own changed, or when one of its files uses one that did, all the
+ * way up: its source, its tests, its examples, its table of variants. A file that isn't clearly one
+ * piece's own touches every piece. scripts/repo/jobs.ts makes the jobs of it.
  */
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { ownerIn } from "../item/pieces.ts";
+import { BLOCKS, FOLDERS, type Library, loadLibrary, SOURCES } from "../items/library.ts";
+import { ENTRIES, repo } from "../items/load.ts";
+import { usersIn } from "../items/users.ts";
+import { byHand, written } from "../sync/lists.ts";
 
 /** What people read on GitHub. Only unit tests open it, and no job leaves those out. */
 const WORDS: readonly string[] = [
@@ -17,6 +26,9 @@ const WORDS: readonly string[] = [
   "docs/",
   "wiki/",
 ];
+
+/** A note for the changelog, which a release reads. */
+const NOTE = /^\.changeset\/[\w-]+\.md$/;
 
 /** The docs site and its scripts. */
 const SITE: readonly string[] = ["apps/docs/", "scripts/docs/"];
@@ -42,26 +54,134 @@ export const SHARED: readonly string[] = [
   "apps/docs/tsconfig.json",
 ];
 
+const EXAMPLES = "apps/docs/src/examples/";
+
+/** The files that are one piece's own. A theme's sheet isn't among them: many tests read it. */
+const OWN: readonly RegExp[] = [
+  new RegExp(`^${SOURCES}/(?:${FOLDERS.join("|")})/[\\w-]+(?:\\.test)?\\.tsx?$`),
+  /^packages\/ui\/e2e\/items\/[\w-]+\.(?:spec\.ts|fixture\.tsx)$/,
+  new RegExp(`^${EXAMPLES}[\\w-]+\\.tsx$`),
+  /^apps\/docs\/src\/variants\/[\w-]+\.tsx$/,
+  new RegExp(`^${ENTRIES}/[\\w-]+\\.ts$`),
+  new RegExp(`^${BLOCKS}/[\\w-]+/`),
+];
+
+/**
+ * A drawing of the icon set: its own file, and no piece is made of it. The set is checked, built and shown
+ * as a whole. What several drawings share, in icons/parts, isn't one.
+ */
+const DRAWING = /^packages\/ui\/icons\/[\w-]+\.json$/;
+
 const isIn = (path: string, places: readonly string[]) =>
   places.some((place) => path.startsWith(place));
 
 /** Whether it is only there for people to read. */
-export const isWords = (path: string): boolean => isIn(path, WORDS);
+export const isWords = (path: string): boolean => isIn(path, WORDS) || NOTE.test(path);
 
 /** Whether nothing but the site is made of it. */
 export const isOfTheSite = (path: string): boolean => isIn(path, SITE) && !isIn(path, SHARED);
 
+/** Whether it is a drawing of the icon set. */
+export const isDrawing = (path: string): boolean => DRAWING.test(path);
+
+/** Whether it is, or was, one piece's own file. */
+export const isOwn = (path: string): boolean => OWN.some((own) => own.test(path));
+
+export interface Touched {
+  /** Whether the package and the registry can be another: every check of the whole library runs then. */
+  pieces: boolean;
+  site: boolean;
+  /** The pieces to check one by one, in the lists' order. */
+  only: "all" | readonly string[];
+  /** The files that touch every piece. */
+  because: readonly string[];
+}
+
 /** Without any file nobody knows, so then it is everything. */
-export const touched = (paths: readonly string[]): { pieces: boolean; site: boolean } => ({
-  pieces: paths.length === 0 || paths.some((path) => !isWords(path) && !isOfTheSite(path)),
-  site: paths.length === 0 || !paths.every(isWords),
-});
+const EVERYTHING: Touched = { pieces: true, site: true, only: "all", because: [] };
+
+/**
+ * What these files touch. `written` are those among them in which only what `npm run sync` writes is
+ * another: every job writes it again, from files that are in the list themselves.
+ */
+export function touched(
+  paths: readonly string[],
+  library: Library,
+  written: ReadonlySet<string> = new Set(),
+): Touched {
+  if (paths.length === 0) return EVERYTHING;
+  const matter = paths.filter((path) => !isWords(path) && !isOfTheSite(path));
+  const sorted = {
+    pieces: matter.length > 0,
+    site: !paths.every(isWords),
+  };
+  const owner = ownerIn(library);
+  const ids = new Set<string>();
+  const because: string[] = [];
+  const own: string[] = [];
+  for (const path of matter) {
+    if (isDrawing(path) || written.has(path)) continue;
+    const owners = isOwn(path) ? ownersOf(library, owner, path) : undefined;
+    if (!owners) because.push(path);
+    else {
+      own.push(path);
+      for (const id of owners) ids.add(id);
+    }
+  }
+  if (because.length > 0) return { ...sorted, only: "all", because };
+  for (const path of usersIn(library)(own)) {
+    const id = isOwn(path) ? owner(path) : undefined;
+    if (id !== undefined) ids.add(id);
+  }
+  const only = library.items.filter(({ id }) => ids.has(id)).map(({ id }) => id);
+  return { ...sorted, only, because };
+}
+
+/** The pieces whose own file this is: none when it left with its piece, `undefined` when nobody knows. */
+function ownersOf(
+  library: Library,
+  owner: (path: string) => string | undefined,
+  path: string,
+): string[] | undefined {
+  const id = owner(path);
+  if (id !== undefined) return [id];
+  // An example that no entry names: it is new, or it is gone. Its name begins with its piece's.
+  const name = path.startsWith(EXAMPLES) ? path.slice(EXAMPLES.length, -".tsx".length) : "";
+  const likely = library.items.filter(({ id }) => name.startsWith(`${id}-`)).map(({ id }) => id);
+  if (likely.length > 0) return likely;
+  return existsSync(join(library.root, path)) ? undefined : [];
+}
+
+export interface Changes {
+  paths: string[];
+  /** Those in which only what `npm run sync` writes is another. */
+  written: Set<string>;
+}
+
+/** What HEAD changes against another commit. */
+export function changesSince(before: string, root = repo): Changes {
+  const git = (...args: string[]) =>
+    execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+  // Without --no-renames only the new name of a moved file would be there.
+  const changed = git("diff", "--name-only", "--no-renames", "-z", before, "HEAD");
+  const paths = changed.split("\0").filter(Boolean);
+  const textAt = (commit: string, path: string) =>
+    git("ls-tree", "--name-only", commit, "--", path) ? git("show", `${commit}:${path}`) : "";
+  const same = (path: string) =>
+    byHand(path, textAt(before, path)) === byHand(path, textAt("HEAD", path));
+  return { paths, written: new Set(paths.filter((path) => written.includes(path) && same(path))) };
+}
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const [before] = process.argv.slice(2);
-  // Without --no-renames only the new name of a moved file would be there.
-  const asked = ["diff", "--name-only", "--no-renames", "-z", before ?? "", "HEAD"];
-  const changed = before ? execFileSync("git", asked, { encoding: "utf8" }) : "";
-  const { pieces, site } = touched(changed.split("\0").filter(Boolean));
-  console.log(`pieces=${pieces}\nsite=${site}`);
+  const [before = "HEAD^1"] = process.argv.slice(2);
+  const changes = changesSince(before);
+  const { pieces, site, only, because } = touched(
+    changes.paths,
+    await loadLibrary(),
+    changes.written,
+  );
+  console.log(`the whole library: ${pieces}\nthe docs site: ${site}`);
+  if (only === "all")
+    console.log(`every piece, because of:\n${because.join("\n") || "nothing known"}`);
+  else console.log(`${only.length} pieces: ${only.join(" ")}`);
 }
