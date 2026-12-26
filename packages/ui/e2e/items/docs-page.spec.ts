@@ -27,9 +27,9 @@ test("two hundred pages: the link that was pressed stays where it is on the next
   await page.evaluate(() => addEventListener("click", (event) => event.preventDefault()));
   await list(page).getByRole("button", { name: "Publish" }).click();
   const link = () => list(page).getByRole("link", { name: "Publish 31", exact: true });
-  await link().scrollIntoViewIfNeeded();
-  const before = (await link().boundingBox())?.y ?? 0;
   await link().click();
+  // Where it was pressed: before, its group may still be opening, and the list moves with it.
+  const before = (await link().boundingBox())?.y ?? 0;
   await openPiece(page, show, { props: { tree, path: "/docs/2/31" } });
   await expect(link()).toHaveAttribute("aria-current", "page");
   await expect
