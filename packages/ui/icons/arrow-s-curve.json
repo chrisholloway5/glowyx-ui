@@ -1,0 +1,11 @@
+{
+  "id": "arrow-s-curve",
+  "title": "S-curve",
+  "category": "arrows",
+  "tags": ["winding", "smooth", "direction", "change"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "path": "M2.25 18.75H6C12.5 18.75 10.5 8.25 17 8.25H21.75" },
+    { "role": "line", "points": [[17.25, 3.75], [21.75, 8.25], [17.25, 12.75]] }
+  ]
+}

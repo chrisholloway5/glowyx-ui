@@ -1,0 +1,11 @@
+{
+  "id": "arrow-curve-right",
+  "title": "Arrow curve right",
+  "category": "arrows",
+  "tags": ["swoop", "forward", "direction", "sketch"],
+  "mirror": true,
+  "shapes": [
+    { "role": "line", "path": "M3 20.25C3 13.5 7.5 8.25 14.25 8.25H20.25" },
+    { "role": "line", "points": [[15, 3], [20.25, 8.25], [15, 13.5]] }
+  ]
+}

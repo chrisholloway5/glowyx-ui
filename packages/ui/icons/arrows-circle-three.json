@@ -1,0 +1,10 @@
+{
+  "id": "arrows-circle-three",
+  "title": "Cycle of three",
+  "category": "arrows",
+  "tags": ["recycle", "process", "repeat", "stages"],
+  "shapes": [
+    { "role": "line", "arc": [12, 12, 7.5, 282, 360], "repeat": [3, 12, 12] },
+    { "role": "line", "points": [[17.25, 9.75], [19.5, 12], [21.75, 9.75]], "repeat": [3, 12, 12] }
+  ]
+}
