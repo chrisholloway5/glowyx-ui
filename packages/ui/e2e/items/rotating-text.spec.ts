@@ -88,19 +88,21 @@ test("paused at any moment, it ends on a whole word and stands still", { tag: "@
     await page.getByRole("button", { name: "Pause motion" }).click();
     // Asked, not timed: on a busy machine a change can take longer to begin than it lasts.
     await expect(root).toHaveAttribute("data-paused", "asked");
-    await expect.poll(() => running(root), `pause ${i}`).toBe(0);
-    const shown = await root.evaluate((el) => {
-      const left = (piece: Element | null) => piece?.getBoundingClientRect().x ?? Number.NaN;
-      const pair = el.querySelector("[data-rotating-text-pair]") as Element;
-      const now = [...pair.querySelectorAll("[data-rotating-text-hold]")].at(-1)?.parentElement;
-      const old = pair.querySelector("[data-state=out]");
-      return {
-        moved: Math.abs(left(now ?? null) - left(pair)),
-        oldIsGone: !old || left(old) >= pair.getBoundingClientRect().right - 1,
-      };
-    });
-    expect(shown.moved, `pause ${i}`).toBeLessThan(1);
-    expect(shown.oldIsGone, `pause ${i}`).toBe(true);
+    // Asked at once: when a turn ends as the button is pressed, one more change begins a moment later.
+    const shown = () =>
+      root.evaluate((el) => {
+        const left = (piece: Element | null) => piece?.getBoundingClientRect().x ?? Number.NaN;
+        const pair = el.querySelector("[data-rotating-text-pair]") as Element;
+        const now = [...pair.querySelectorAll("[data-rotating-text-hold]")].at(-1)?.parentElement;
+        const old = pair.querySelector("[data-state=out]");
+        return {
+          running: el.getAnimations({ subtree: true }).filter((a) => a.playState === "running")
+            .length,
+          whole: Math.abs(left(now ?? null) - left(pair)) < 1,
+          oldIsGone: !old || left(old) >= pair.getBoundingClientRect().right - 1,
+        };
+      });
+    await expect.poll(shown, `pause ${i}`).toEqual({ running: 0, whole: true, oldIsGone: true });
     await page.getByRole("button", { name: "Resume motion" }).click();
   }
 });

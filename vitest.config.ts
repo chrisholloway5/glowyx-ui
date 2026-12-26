@@ -1,8 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import { onlyPieces, unitTestsOf } from "./scripts/items/only.ts";
 
 /** These read files and start programs, which takes long when other work shares the machine. */
 const patience = { testTimeout: 60_000, hookTimeout: 60_000 };
+
+const only = onlyPieces();
 
 export default defineConfig({
   test: {
@@ -16,7 +19,7 @@ export default defineConfig({
           environment: "jsdom",
           // In this order: React looks for AnimationEvent once, when setup.ts imports it.
           setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
-          include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
+          include: only ? unitTestsOf(only) : ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
         },
       },
       {

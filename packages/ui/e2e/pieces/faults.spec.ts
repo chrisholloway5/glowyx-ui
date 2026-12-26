@@ -55,6 +55,7 @@ const soundPages = [
   "sound-countdown",
   "sound-covered",
   "sound-folded",
+  "sound-going",
   "sound-loading",
   "sound-marquee",
   "sound-squeezed",

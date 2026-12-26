@@ -98,6 +98,8 @@ describe("useOverlayBody", () => {
       </Body>,
     );
     expect(body()).toHaveAttribute("tabindex", "0");
+    // The first look is over by then: it would see the button enabled anyway.
+    await frames();
     screen.getByRole("button").removeAttribute("disabled");
     await frames();
     expect(body()).not.toHaveAttribute("tabindex");
@@ -128,6 +130,7 @@ describe("useOverlayBody", () => {
     await frames();
     expect(body()).not.toHaveAttribute("data-more-below");
     expect(body()).toHaveFocus();
+    expect(body()).toHaveAttribute("tabindex", "0");
     act(() => body().blur());
     await frames();
     expect(body()).not.toHaveAttribute("tabindex");
