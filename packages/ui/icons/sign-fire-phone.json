@@ -1,0 +1,12 @@
+{
+  "id": "sign-fire-phone",
+  "title": "Fire telephone",
+  "category": "signs",
+  "tags": ["call", "safety sign", "emergency", "first response", "green sign"],
+  "allow": { "weight": "a sign is a whole plate" },
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 3] },
+    { "part": "badge-phone", "inside": true, "move": [-10.5, -3] },
+    { "part": "badge-flame", "inside": true, "move": [-3, -10.5] }
+  ]
+}
