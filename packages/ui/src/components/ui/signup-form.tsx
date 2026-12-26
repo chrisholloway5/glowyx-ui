@@ -196,7 +196,7 @@ const defaultLabels: SignupFormLabels = {
 
 /** Links in a sentence of the caller's, and ours beside it. */
 const links =
-  "[:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-4 [:where(&_a)]:outline-ring [:where(&_a)]:focus-visible:outline-(length:--glowyx-ring-width,3px) [:where(&_a)]:focus-visible:outline-offset-2";
+  "[:where(&)_:where(a)]:rounded-xs [:where(&)_:where(a)]:underline [:where(&)_:where(a)]:underline-offset-4 [:where(&)_:where(a)]:outline-ring [:where(&)_:where(a)]:focus-visible:outline-(length:--glowyx-ring-width,3px) [:where(&)_:where(a)]:focus-visible:outline-offset-2";
 
 export interface SignupFormNoteOwnProps {
   /** The address of your privacy notice, for a link after the text. */

@@ -413,10 +413,10 @@ export const PanZoomContent = forwardRef<HTMLElement, PanZoomContentProps>(funct
     "div",
     "pan-zoom-content",
     cn(
-      "[:where(&>:is(img,svg,picture,video,canvas):not([data-fixed-size]))]:block [:where(&>:is(img,svg,picture,video,canvas):not([data-fixed-size]))]:size-full",
+      "[:where(&)>:where(img,svg,picture,video,canvas):where(:not([data-fixed-size]))]:block [:where(&)>:where(img,svg,picture,video,canvas):where(:not([data-fixed-size]))]:size-full",
       "[&_[data-fixed-size]]:[scale:calc(1/var(--glowyx-pan-zoom-level,1))]",
       // In a drawing it would shrink towards the corner of the whole.
-      "[:where(&_svg_[data-fixed-size])]:origin-center [:where(&_svg_[data-fixed-size])]:[transform-box:fill-box]",
+      "[:where(&)_:where(svg_[data-fixed-size])]:origin-center [:where(&)_:where(svg_[data-fixed-size])]:[transform-box:fill-box]",
       "print:[--glowyx-pan-zoom-level:var(--glowyx-pan-zoom-paper)]! print:[transform:translate(-50%,-50%)_scale(var(--glowyx-pan-zoom-paper))]!",
     ),
     {
@@ -753,7 +753,7 @@ export const PanZoomMinimap = forwardRef<HTMLElement, PanZoomMinimapProps>(funct
           {children !== undefined && (
             <span
               data-slot="pan-zoom-minimap-picture"
-              className="block size-full [:where(&>*)]:block [:where(&>*)]:size-full"
+              className="block size-full [:where(&)>*]:block [:where(&)>*]:size-full"
               {...inert}
             >
               {children}

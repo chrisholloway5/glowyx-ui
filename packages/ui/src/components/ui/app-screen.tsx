@@ -441,7 +441,7 @@ export const AppScreenPane = forwardRef<HTMLElement, AppScreenPaneProps>(functio
           ? "flex-1 text-card-foreground [--glowyx-app-screen-ground:var(--card)]"
           : "w-(--glowyx-app-screen-pane-width) max-w-full shrink-0 [--glowyx-app-screen-ground:var(--background)]",
         scroll
-          ? "overscroll-contain [:where(&>*)]:shrink-0"
+          ? "overscroll-contain [:where(&)>*]:shrink-0"
           : "overflow-clip print:overflow-visible",
         className,
       )}

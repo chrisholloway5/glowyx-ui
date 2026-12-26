@@ -586,7 +586,7 @@ const shared = cn(
   "[&>:not([data-slot^=field-])]:row-start-2",
   "[&>[data-slot=field-label]]:row-start-1 [&>[data-slot=field-label]]:mb-(--glowyx-field-gap,--spacing(1.5)) [&>[data-slot=field-label]]:self-end",
   "[&>[data-slot=field-description]]:row-start-3 [&>[data-slot=field-description]]:mt-(--glowyx-field-gap,--spacing(1.5))",
-  "[&>[data-slot=field-error]]:row-start-3 [&>[data-slot=field-error]]:mt-(--glowyx-field-gap,--spacing(1.5)) [&>[data-slot=field-description]~[data-slot=field-error]]:row-start-4",
+  "[&>[data-slot=field-error]]:row-start-3 [&>[data-slot=field-error]]:mt-(--glowyx-field-gap,--spacing(1.5)) [&:has(>[data-slot=field-description])>[data-slot=field-error]]:row-start-4",
 );
 
 /** The country's own layout. */

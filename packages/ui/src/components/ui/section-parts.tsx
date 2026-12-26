@@ -311,7 +311,7 @@ export const SectionActions = forwardRef<HTMLElement, SectionActionsProps>(funct
       "@max-md/section:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:py-2 @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:text-center",
       "@3xl/section:group-data-[layout=split]/section-header:col-start-2 @3xl/section:group-data-[layout=split]/section-header:row-start-3",
       // Without a text they stand at the end of the title's last line.
-      "@3xl/section:group-data-[layout=split]/section-header:mt-0 @3xl/section:group-data-[layout=split]/section-header:not-[[data-slot=section-description]+*]:justify-end",
+      "@3xl/section:group-data-[layout=split]/section-header:mt-0 @3xl/section:group-data-[layout=split]/section-header:[&:not([data-slot=section-description]+:where(&))]:justify-end",
       "@3xl/section:group-data-[layout=split]/section-header:[[data-slot=section-description]+&]:mt-5",
     ),
     props,

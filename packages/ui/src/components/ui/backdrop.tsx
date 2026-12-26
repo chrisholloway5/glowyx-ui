@@ -142,7 +142,7 @@ export const BackdropContent = forwardRef<HTMLElement, BackdropContentProps>(
         "flex w-[calc(100%-2*var(--glowyx-backdrop-gutter))] max-w-2xl flex-col gap-4 [--glowyx-backdrop-gutter:1rem] sm:[--glowyx-backdrop-gutter:2rem]",
         "mx-(--glowyx-backdrop-gutter) my-12 min-w-0 wrap-break-word sm:my-16",
         // A column that isn't stretched is as wide as its longest word, unless it is told not to.
-        "[:where(&>*)]:max-w-full",
+        "[:where(&)>*]:max-w-full",
         aligns[align],
         panels[panel],
       ),

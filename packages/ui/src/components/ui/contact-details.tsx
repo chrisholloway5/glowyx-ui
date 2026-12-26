@@ -438,8 +438,8 @@ export const ContactDetails = forwardRef<HTMLElement, ContactDetailsProps>(funct
         layout === "grid" && ["gap-x-8", columns.two, columns.three, columns.four],
         icons
           ? layout === "grid"
-            ? "[:where(&>*):not(br)]:pt-7.5"
-            : "[:where(&>*):not(br)]:ps-7.5"
+            ? "[:where(&)>:not(br)]:pt-7.5"
+            : "[:where(&)>:not(br)]:ps-7.5"
           : "[&_[data-slot=contact-detail-icon]]:hidden",
         className,
       )}

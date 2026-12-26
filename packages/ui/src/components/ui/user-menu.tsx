@@ -309,7 +309,7 @@ export const UserMenuContent = forwardRef<HTMLDivElement, UserMenuContentProps>(
         align={align}
         sideOffset={sideOffset}
         className={mergeClassName(
-          "w-[max(15rem,var(--anchor-width,0px))] [:where(&_[role^=menuitem]:not([data-choice])>svg)]:text-muted-foreground",
+          "w-[max(15rem,var(--anchor-width,0px))] [:where(&)_:where([role^=menuitem]:not([data-choice])>svg)]:text-muted-foreground",
           className,
         )}
         {...props}

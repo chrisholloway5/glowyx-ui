@@ -210,7 +210,7 @@ export const ArticleMeta = forwardRef<HTMLElement, ArticleMetaProps>(
         // The box begins a little before the line, for the focus ring of a link there.
         "-ms-1.5 flex min-w-0 flex-wrap gap-x-5 gap-y-0.5 overflow-x-clip ps-1.5",
         textClasses({ size: "body-sm", tone: "muted" }),
-        "[&>*]:min-w-0 [&>*]:max-w-full [:where(&>*)]:relative",
+        "[&>*]:min-w-0 [&>*]:max-w-full [:where(&)>*]:relative",
         // Drawn with a border: a screen reader would say the sign, and forced colours drop a fill.
         "[&>*]:before:absolute [&>*]:before:-start-[0.71875rem] [&>*]:before:top-[calc(0.5lh-1.5px)] [&>*]:before:rounded-full [&>*]:before:border-[1.5px] [&>*]:before:border-current [&>*]:before:content-['']",
       ),
