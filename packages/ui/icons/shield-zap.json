@@ -1,0 +1,14 @@
+{
+  "id": "shield-zap",
+  "title": "Shield with bolt",
+  "category": "security",
+  "tags": [
+    "fast protection",
+    "instant protection",
+    "protection power",
+    "protection automation",
+    "fast security",
+    "instant security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-bolt", "inside": true, "move": [-6.75, -7.5] }]
+}

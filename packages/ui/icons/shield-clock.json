@@ -1,0 +1,14 @@
+{
+  "id": "shield-clock",
+  "title": "Shield with clock",
+  "category": "security",
+  "tags": [
+    "protection history",
+    "recent protection",
+    "scheduled protection",
+    "protection time",
+    "security history",
+    "recent security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -7.5] }]
+}

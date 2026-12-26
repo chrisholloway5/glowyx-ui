@@ -1,0 +1,17 @@
+{
+  "id": "shield-up",
+  "title": "Shield with arrow up",
+  "category": "security",
+  "tags": [
+    "upload protection",
+    "protection up",
+    "send protection",
+    "raise protection",
+    "upload security",
+    "security up"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shield-sync",
+  "title": "Shield with round arrow",
+  "category": "security",
+  "tags": [
+    "refresh protection",
+    "sync protection",
+    "update protection",
+    "renew protection",
+    "refresh security",
+    "sync security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-sync", "inside": true, "move": [-6.75, -7.5] }]
+}

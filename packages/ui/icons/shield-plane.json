@@ -1,0 +1,14 @@
+{
+  "id": "shield-plane",
+  "title": "Shield with plane",
+  "category": "security",
+  "tags": [
+    "protection by air",
+    "flight protection",
+    "protection airport",
+    "travel protection",
+    "security by air",
+    "flight security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-plane", "inside": true, "move": [-6.75, -7.5] }]
+}

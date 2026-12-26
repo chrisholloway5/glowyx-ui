@@ -1,0 +1,14 @@
+{
+  "id": "shield-globe",
+  "title": "Shield with globe",
+  "category": "security",
+  "tags": [
+    "protection online",
+    "public protection",
+    "world protection",
+    "protection language",
+    "security online",
+    "public security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-globe", "inside": true, "move": [-6.75, -7.5] }]
+}

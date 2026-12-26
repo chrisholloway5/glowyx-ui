@@ -1,0 +1,14 @@
+{
+  "id": "shield-minus",
+  "title": "Shield with minus",
+  "category": "security",
+  "tags": [
+    "remove protection",
+    "take away protection",
+    "fewer protection",
+    "less protection",
+    "remove security",
+    "take away security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -7.5] }]
+}

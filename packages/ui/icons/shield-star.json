@@ -1,0 +1,14 @@
+{
+  "id": "shield-star",
+  "title": "Shield with star",
+  "category": "security",
+  "tags": [
+    "favorite protection",
+    "featured protection",
+    "best protection",
+    "rate protection",
+    "favorite security",
+    "featured security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-star", "inside": true, "move": [-6.75, -7.5] }]
+}

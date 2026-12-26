@@ -1,0 +1,14 @@
+{
+  "id": "shield-drop",
+  "title": "Shield with drop",
+  "category": "security",
+  "tags": [
+    "protection water",
+    "wet protection",
+    "protection moisture",
+    "protection liquid",
+    "security water",
+    "wet security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-drop", "inside": true, "move": [-6.75, -7.5] }]
+}

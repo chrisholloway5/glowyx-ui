@@ -1,0 +1,14 @@
+{
+  "id": "shield-leaf",
+  "title": "Shield with leaf",
+  "category": "security",
+  "tags": [
+    "green protection",
+    "eco protection",
+    "sustainable protection",
+    "natural protection",
+    "green security",
+    "eco security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-leaf", "inside": true, "move": [-6.75, -7.5] }]
+}

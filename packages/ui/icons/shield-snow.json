@@ -1,0 +1,14 @@
+{
+  "id": "shield-snow",
+  "title": "Shield with snowflake",
+  "category": "security",
+  "tags": [
+    "cold protection",
+    "frozen protection",
+    "winter protection",
+    "protection cooling",
+    "cold security",
+    "frozen security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-snow", "inside": true, "move": [-6.75, -7.5] }]
+}

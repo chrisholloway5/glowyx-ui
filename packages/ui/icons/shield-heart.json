@@ -1,0 +1,14 @@
+{
+  "id": "shield-heart",
+  "title": "Shield with heart",
+  "category": "security",
+  "tags": [
+    "loved protection",
+    "liked protection",
+    "protection wishlist",
+    "health protection",
+    "loved security",
+    "liked security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-heart", "inside": true, "move": [-6.75, -7.5] }]
+}

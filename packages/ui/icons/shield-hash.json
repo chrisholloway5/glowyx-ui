@@ -1,0 +1,14 @@
+{
+  "id": "shield-hash",
+  "title": "Shield with number sign",
+  "category": "security",
+  "tags": [
+    "protection number",
+    "protection channel",
+    "numbered protection",
+    "protection topic",
+    "security number",
+    "security channel"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-hash", "inside": true, "move": [-6.75, -7.5] }]
+}

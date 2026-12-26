@@ -1,0 +1,14 @@
+{
+  "id": "shield-link",
+  "title": "Shield with chain link",
+  "category": "security",
+  "tags": [
+    "protection link",
+    "linked protection",
+    "connect protection",
+    "protection url",
+    "security link",
+    "linked security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-link", "inside": true, "move": [-6.75, -7.5] }]
+}

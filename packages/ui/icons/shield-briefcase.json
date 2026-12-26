@@ -1,0 +1,17 @@
+{
+  "id": "shield-briefcase",
+  "title": "Shield with briefcase",
+  "category": "security",
+  "tags": [
+    "protection for work",
+    "business protection",
+    "protection job",
+    "office protection",
+    "security for work",
+    "business security"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-briefcase", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shield-cog",
+  "title": "Shield settings",
+  "category": "security",
+  "tags": [
+    "protection settings",
+    "configure protection",
+    "manage protection",
+    "protection options",
+    "security settings",
+    "configure security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -7.5] }]
+}

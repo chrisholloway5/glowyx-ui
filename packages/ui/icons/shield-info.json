@@ -1,0 +1,14 @@
+{
+  "id": "shield-info",
+  "title": "Shield with info",
+  "category": "security",
+  "tags": [
+    "about protection",
+    "protection details",
+    "protection information",
+    "more about protection",
+    "about security",
+    "security details"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-info", "inside": true, "move": [-6.75, -7.5] }]
+}
