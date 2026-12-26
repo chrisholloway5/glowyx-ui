@@ -73,8 +73,8 @@ export interface KeyValueEditorLabels {
   row: (number: number) => string;
   /** Names a field for a name. Default `"Name, row 3"`. */
   keyInRow: (label: string, number: number) => string;
-  /** Names a field for a value. Default `"Value of PORT"`. */
-  valueOf: (label: string, name: string) => string;
+  /** Names a field for a value. Default `"Value of PORT"`. Not `valueOf`, which every object has. */
+  valueIn: (label: string, name: string) => string;
   /** Default `"Show value of PORT"`. */
   show: (name: string) => string;
   /** Default `"Hide value of PORT"`. */
@@ -123,7 +123,7 @@ export interface KeyValueEditorCounts {
 const english: KeyValueEditorLabels = {
   row: (number) => `row ${number}`,
   keyInRow: (label, number) => `${label}, row ${number}`,
-  valueOf: (label, name) => `${label} of ${name}`,
+  valueIn: (label, name) => `${label} of ${name}`,
   show: (name) => `Show value of ${name}`,
   hide: (name) => `Hide value of ${name}`,
   secret: (name) => `Keep ${name} secret`,
@@ -856,7 +856,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
 
     const leave = useStableCallback((id: string, isRow = false) => {
       const row = pairs.find((each) => each.id === id);
-      const trimmed = row?.key.trim();
+      const trimmed = row?.key.trim() ?? "";
       if (row && trimmed !== row.key) edit(id, { key: trimmed });
       // Somebody may begin with the value, and write the name after it.
       if (!isRow && !trimmed) return;
@@ -1072,7 +1072,7 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(
                 const isDraft = index === pairs.length;
                 const texts: RowTexts = {
                   key: words.keyInRow(keyLabel, index + 1),
-                  value: words.valueOf(valueLabel, called),
+                  value: words.valueIn(valueLabel, called),
                   keyHint: isDraft ? keyLabel : undefined,
                   valueHint: isDraft ? valueLabel : undefined,
                   show: words.show(called),
