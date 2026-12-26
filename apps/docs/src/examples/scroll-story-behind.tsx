@@ -45,6 +45,7 @@ export default function ScrollStoryBehind() {
               <SamplePicture
                 key={scene}
                 scene={scene}
+                label=""
                 className={`absolute inset-0 size-full transition-opacity duration-500 motion-reduce:transition-none ${i <= index ? "opacity-100" : "opacity-0"}`}
               />
             ))
