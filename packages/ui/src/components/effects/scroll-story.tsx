@@ -224,6 +224,9 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
 
   /** What had the focus when the window lost it. It gets it back with the window, wherever the page is. */
   const left = useRef<EventTarget | null>(null);
+  const leave = useStableCallback(({ target }: FocusEvent) => {
+    left.current = target === target.ownerDocument.activeElement ? target : null;
+  });
   /** Somebody who comes by Tab reads the step they are in, wherever on the screen the browser puts it. */
   const read = useStableCallback((next: string, event: Event) => {
     if (next === value || event.target === left.current) return;
@@ -249,9 +252,7 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
     "data-layout": layout,
     "data-side": side,
     "data-narrow": copies ? "inline" : "sticky",
-    onBlur: ({ target }: FocusEvent) => {
-      left.current = target === target.ownerDocument.activeElement ? target : null;
-    },
+    onBlur: leave,
     className: cn(
       "glowyx group/story @container relative block w-full min-w-0 wrap-break-word",
       className,
