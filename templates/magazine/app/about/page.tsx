@@ -1,4 +1,4 @@
-import { Container, formatArticleDate, formatDate, Link, Prose } from "glowyx-ui";
+import { Container, formatDate, Link, Prose } from "glowyx-ui";
 import { Blocks } from "@/components/article-text";
 import { Frame } from "@/components/frame";
 import { PageHead } from "@/components/page-head";
@@ -31,7 +31,7 @@ function OneOfUs({ writer: { name, role, tool, until, href } }: { writer: Writer
       </h3>
       <p className="mt-1 text-muted-foreground">
         {until
-          ? `${words.left} ${formatArticleDate(until, { locale: paper.locale, parts: { month: "long", year: "numeric" } })}`
+          ? `${words.left} ${formatDate(until, { locale: paper.locale, dateStyle: "long" })}`
           : role}
       </p>
     </li>

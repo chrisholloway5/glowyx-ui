@@ -173,7 +173,7 @@ h4 {
   top: var(--cut);
   left: 50%;
   z-index: -1;
-  width: 100vw;
+  width: 200vw;
   height: 100rem;
   background: var(--water);
   border-top: 2px solid var(--line);
@@ -194,6 +194,8 @@ h4 {
   --strip: 1.1rem;
   position: relative;
   margin-bottom: calc(var(--strip) + 1.5rem);
+  font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
+  line-height: 1.05;
   color: transparent;
   background: linear-gradient(
       to top,
@@ -201,6 +203,11 @@ h4 {
       var(--on-sky) var(--cut)
     )
     text;
+}
+/* What stands above it is in the sky. */
+.afloat :has(~ h1),
+.afloat :has(~ h1) * {
+  color: var(--on-sky);
 }
 .afloat h1::before {
   position: absolute;

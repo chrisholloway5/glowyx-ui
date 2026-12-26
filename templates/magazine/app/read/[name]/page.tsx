@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Avatar, AvatarGroup, formatDate, formatTimeOfDay } from "glowyx-ui";
 import { ArticleAuthor } from "@/components/article-author/article-author";
 import { ArticlePage } from "@/components/article-page/article-page";
@@ -75,6 +76,9 @@ export default async function ArticleRoute(props: Props) {
   const parts = series ? partsOf(series.id) : [];
   const at = parts.findIndex((part) => part.id === id);
   const [previous, next] = [parts[at - 1], parts[at + 1]];
+  const headings = headingsOf(piece);
+  // A piece with so few has none of the contents beside it.
+  const hasColumn = headings.length > 2;
   const faces = authors.flatMap(({ id, name }) => {
     const writer = writerOf(id);
     return writer ? (
@@ -110,7 +114,7 @@ export default async function ArticleRoute(props: Props) {
         article={inShort(piece)}
         seriesHref={piece.topics[0]?.href ?? null}
         portraits={faces.length > 1 ? <AvatarGroup>{faces}</AvatarGroup> : faces}
-        contents={headingsOf(piece)}
+        contents={headings}
         corrections={corrections.map(({ date, inside }) => ({
           date,
           text: <Blocks blocks={inside} />,
@@ -142,7 +146,12 @@ export default async function ArticleRoute(props: Props) {
         })}
         checker={null}
         locale={paper.locale}
-        className="print:hidden"
+        // As wide as the text above it, and where that stands.
+        width="lg"
+        className={cn(
+          "print:hidden",
+          hasColumn ? "*:*:max-w-2xl lg:*:*:ms-64 xl:*:*:ms-68" : "*:*:mx-auto *:*:max-w-220",
+        )}
       />
     </Frame>
   );
