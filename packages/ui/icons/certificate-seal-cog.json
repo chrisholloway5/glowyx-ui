@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-cog",
+  "title": "Seal settings",
+  "category": "law",
+  "tags": [
+    "award settings",
+    "configure award",
+    "manage award",
+    "award options",
+    "quality mark settings",
+    "configure quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -9] }]
+}

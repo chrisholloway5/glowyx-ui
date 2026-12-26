@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-alert",
+  "title": "Seal with alert",
+  "category": "law",
+  "tags": [
+    "award warning",
+    "award problem",
+    "award error",
+    "check award",
+    "quality mark warning",
+    "quality mark problem"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "certificate-seal-star",
+  "title": "Seal with star",
+  "category": "law",
+  "tags": [
+    "favorite award",
+    "featured award",
+    "best award",
+    "rate award",
+    "favorite quality mark",
+    "featured quality mark"
+  ],
+  "shapes": [{ "part": "rosette" }, { "part": "badge-star", "inside": true, "move": [-6.75, -9] }]
+}
