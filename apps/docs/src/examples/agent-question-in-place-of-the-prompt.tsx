@@ -58,7 +58,8 @@ export default function AgentQuestionInPlaceOfThePrompt() {
         <>
           <AgentQuestionReceipt items={[{ question, answer }]} />
           <PromptInput>
-            <PromptInputTextarea placeholder="Write to the assistant" />
+            {/* It takes the question's place, and so the focus. */}
+            <PromptInputTextarea autoFocus placeholder="Write to the assistant" />
             <PromptInputToolbar>
               <PromptInputSubmit />
             </PromptInputToolbar>

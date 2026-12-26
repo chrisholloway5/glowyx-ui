@@ -198,6 +198,12 @@ export default {
       code: '<AgentQuestion\n  status={hasGoneOn ? "skipped" : "open"}\n  skippedLabel="No answer for an hour, so it runs in Frankfurt."\n>',
     },
     {
+      id: "next",
+      title: "When the next question comes",
+      text: "Give each question a `key` of its own, such as the id it has from your agent. Without one, React takes the next question for the same one, and it stays closed.",
+      code: "<AgentQuestion key={question.id} onAnswer={answer}>",
+    },
+    {
       id: "history",
       title: "In a chat that is opened again",
       text: 'Draw an old question with AgentQuestionReceipt, from the words you stored. If you still have the options, an AgentQuestion with `status="answered"` and the answers as `defaultValue` looks the same.',
