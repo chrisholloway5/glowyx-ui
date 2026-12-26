@@ -1,0 +1,14 @@
+{
+  "id": "cheese-star",
+  "title": "Cheese with star",
+  "category": "food",
+  "tags": [
+    "favorite cheese",
+    "featured cheese",
+    "best cheese",
+    "rate cheese",
+    "favorite dairy",
+    "featured dairy"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-star" }]
+}
