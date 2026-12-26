@@ -219,6 +219,7 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
             aria-label="Revenue view"
             variant="outline"
             size="sm"
+            className="noscript:hidden"
             value={[view]}
             onValueChange={([next]) => next && setView(next)}
           >
@@ -478,6 +479,7 @@ export function AnalyticsDashboard({ className, ...props }: AnalyticsDashboardPr
           <ToggleGroup
             aria-label="Period"
             variant="outline"
+            className="noscript:hidden"
             value={[periodKey]}
             onValueChange={([next]) => next && setPeriodKey(next)}
           >

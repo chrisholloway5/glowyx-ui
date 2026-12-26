@@ -309,7 +309,7 @@ export function PricingTable({
                                   variant="ghost"
                                   size="xs"
                                   // Going back with the keyboard, it stops below the heads and not under them.
-                                  className="scroll-mt-[calc(var(--glowyx-inset-top,0px)+10rem)] text-muted-foreground @max-3xl:hidden"
+                                  className="scroll-mt-[calc(var(--glowyx-inset-top,0px)+10rem)] text-muted-foreground noscript:hidden @max-3xl:hidden"
                                 />
                               }
                             >
@@ -322,7 +322,9 @@ export function PricingTable({
                         )}
                       </span>
                       {line.about && (
-                        <span className="mt-0.5 hidden text-xs @max-3xl:block">{line.about}</span>
+                        <span className="mt-0.5 hidden text-xs noscript:block @max-3xl:block">
+                          {line.about}
+                        </span>
                       )}
                     </th>
                     {plans.map((plan) => (
