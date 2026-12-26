@@ -19,7 +19,9 @@ import { type Contents, contentsOf, lastRelease, RELEASED, stylesOf } from "../r
 import {
   day,
   type Goal,
+  type GroupGoal,
   goalsTable,
+  groupsTable,
   ICON_PAGE,
   iconPage,
   makingPart,
@@ -28,10 +30,13 @@ import {
   planPart,
   readyPart,
   standing,
+  stepsTable,
   versionPage,
 } from "../roadmap/lists.ts";
 import {
   byVersion,
+  groupOf,
+  groupTitle,
   type Names,
   newNames,
   type Piece,
@@ -39,6 +44,7 @@ import {
   piecesOf,
   readMaking,
   readPlan,
+  shelves,
 } from "../roadmap/plan.ts";
 import { countsOf, drawingFiles, iconsByCategory } from "./docs-lists.ts";
 import { formatted } from "./files.ts";
@@ -454,6 +460,25 @@ function goalsOf(
   });
 }
 
+/** The React components by group, each with its goal: a group that has one of its own, or its whole shelf. */
+function groupGoals(
+  library: Library,
+  released: ReadonlySet<string>,
+  pieces: readonly Piece[],
+): GroupGoal[] {
+  const out = library.items.filter(({ id }) => released.has(id)).map(groupOf);
+  return Object.entries(readPlan(library).groups).map(([name, goal]) => {
+    const own = new Set(shelves[name] ?? [name]);
+    const mine = pieces.filter((piece) => piece.isReact && own.has(piece.group));
+    const ready = mine.filter(({ state }) => state === "ready").length;
+    return {
+      ...{ title: shelves[name] ? name : groupTitle(name), goal, ready },
+      released: out.filter((group) => own.has(group)).length,
+      named: mine.length - ready,
+    };
+  });
+}
+
 /** What the page and those of docs/roadmap are made from. */
 function standOf(library: Library) {
   const last = lastRelease(library);
@@ -474,6 +499,12 @@ export function roadmapParts(library: Library): Record<string, Part> {
   const { last, next, section, ready, pieces, versions } = standOf(library);
   const released = tally(library, last.pieces, last.counts);
   const goals = goalsOf(library, released, ready?.counts ?? released, pieces);
+  const groups = groupGoals(library, releasedIds(last), pieces);
+  const steps = Object.entries(readPlan(library).steps).map(([what, by]) => ({
+    title: goalTitles[what as keyof Tally].replace(/\*\*(.+?)\*\*.*/, "$1"),
+    released: released[what as keyof Tally],
+    by,
+  }));
   const news = ready ? moreIn(ready.counts, released) : "";
   const page = library.read(ROADMAP);
   const { counted } = readMaking(library);
@@ -482,6 +513,10 @@ export function roadmapParts(library: Library): Record<string, Part> {
     version: { words: last.version },
     "next-version": { words: next },
     goals: { lines: goals.length > 0 ? goalsTable(goals, next) : "" },
+    steps: {
+      lines: steps.length > 0 ? stepsTable(steps, last.version) : "",
+    },
+    groups: { lines: groups.length > 0 ? groupsTable(groups, next) : "" },
     versions: { lines: versionsTable(page, pieces) },
     begun: { lines: begunTable(page) },
     counted: { words: counted ? day(counted) : "" },

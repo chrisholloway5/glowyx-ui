@@ -147,6 +147,64 @@ export const goalsTable = (goals: readonly Goal[], next: string): string =>
     }),
   ].join("\n");
 
+/** What each version on the way shall have of each: one column for a version, and one for the newest that is out. */
+export function stepsTable(
+  steps: readonly { title: string; released: number; by: Readonly<Record<string, number>> }[],
+  last: string,
+): string {
+  const versions = [...new Set(steps.flatMap(({ by }) => Object.keys(by)))].sort(byVersion);
+  return [
+    `| | ${last}, out | ${versions.join(" | ")} |`,
+    `|:---|---:|${versions.map(() => "---:|").join("")}`,
+    ...steps.map(({ title, released, by }) => {
+      const cells = versions.map((version) => (by[version] ? number(by[version]) : ""));
+      return `| ${title} | ${number(released)} | ${cells.join(" | ")} |`;
+    }),
+  ].join("\n");
+}
+
+export interface GroupGoal {
+  /** The group or the shelf, in words. */
+  title: string;
+  released: number;
+  ready: number;
+  /** With its name in the plan, begun or not. */
+  named: number;
+  goal: number;
+}
+
+/** The React components by group: what there is, what has a name, and what the goal still wants a name for. */
+export function groupsTable(rows: readonly GroupGoal[], next: string): string {
+  const all = rows.reduce(
+    (sum, row) => ({
+      title: "**Together**",
+      released: sum.released + row.released,
+      ready: sum.ready + row.ready,
+      named: sum.named + row.named,
+      goal: sum.goal + row.goal,
+    }),
+    { title: "", released: 0, ready: 0, named: 0, goal: 0 },
+  );
+  return [
+    `| Group | Released | Finished for ${next} | Planned by name | Still without a name | Goal | Finished in all |`,
+    "|:---|---:|---:|---:|---:|---:|:---|",
+    ...[...rows, all].map((row) => {
+      const { title, released, ready, named, goal } = row;
+      const done = released + ready;
+      const cells = [
+        title,
+        number(released),
+        ready > 0 ? `+${number(ready)}` : "0",
+        number(named),
+        number(Math.max(0, goal - done - named)),
+        number(goal),
+        `${Math.floor((done / goal) * 100)}\u00a0% \`${bar({ ...row, ready: done, made: done, version: "" })}\``,
+      ];
+      return `| ${cells.join(" | ")} |`;
+    }),
+  ].join("\n");
+}
+
 /** What is finished and waits for the next version. */
 export function readyPart(pieces: readonly Piece[], next: string): string {
   const own = pieces.filter(stands.finished);
@@ -378,8 +436,8 @@ export function iconPage(
     : `are drawn, and ${number(sum(there))} of them are in the library. The others wait for a second look. Counted on ${day(counted)}`;
   return `${[
     FIRST_LINE,
-    "# The way to 10,000 icons",
-    `An icon counts once, however many styles it has. **${number(sum(drawn))}** ${state}. The list has ${number(left)} more names. That is more than are needed, because some fall away when they are drawn: they look like another one, or can't be read when they are small. [Back to the roadmap](../../ROADMAP.md)`,
+    `# The way to ${number(readPlan(library).goals.icons?.[0] ?? sum(drawn))} icons`,
+    `An icon counts once, however many styles it has. **${number(sum(drawn))}** ${state}. The list has ${number(left)} more names. Some of them fall away when they are drawn: they look like another one, or can't be read when they are small. The other icons up to the goal still need a name. [Back to the roadmap](../../ROADMAP.md)`,
     "## By category",
     [
       "| Category | Drawn | Still to draw |",

@@ -1,13 +1,79 @@
 {
   "goals": {
-    "components": [2000, "0.6.0"],
-    "templates": [10, "0.3.0"],
-    "icons": [10000, "0.5.0"],
-    "fonts": [500, "0.3.0"],
-    "variables": [2000, "0.6.0"],
-    "themes": [60, "0.6.0"],
-    "hooks": [200, ""],
+    "components": [6000, "0.6.0"],
+    "templates": [30, "0.6.0"],
+    "icons": [30000, "0.6.0"],
+    "fonts": [1500, "0.6.0"],
+    "variables": [6000, "0.6.0"],
+    "themes": [180, "0.6.0"],
+    "hooks": [600, "0.6.0"],
     "kits": [1, "0.3.0"]
+  },
+  "steps": {
+    "components": {
+      "0.3.0": 800,
+      "0.4.0": 2000,
+      "0.5.0": 4000,
+      "0.6.0": 6000
+    },
+    "templates": {
+      "0.3.0": 10,
+      "0.4.0": 18,
+      "0.5.0": 24,
+      "0.6.0": 30
+    },
+    "icons": {
+      "0.3.0": 7000,
+      "0.4.0": 14000,
+      "0.5.0": 22000,
+      "0.6.0": 30000
+    },
+    "fonts": {
+      "0.3.0": 500,
+      "0.4.0": 800,
+      "0.5.0": 1150,
+      "0.6.0": 1500
+    },
+    "variables": {
+      "0.3.0": 1450,
+      "0.4.0": 2500,
+      "0.5.0": 4200,
+      "0.6.0": 6000
+    },
+    "themes": {
+      "0.3.0": 1,
+      "0.4.0": 40,
+      "0.5.0": 110,
+      "0.6.0": 180
+    },
+    "hooks": {
+      "0.3.0": 105,
+      "0.4.0": 250,
+      "0.5.0": 430,
+      "0.6.0": 600
+    }
+  },
+  "groups": {
+    "forms": 560,
+    "dates": 190,
+    "data-display": 620,
+    "media": 240,
+    "navigation": 175,
+    "layout": 105,
+    "overlays": 130,
+    "feedback": 210,
+    "ai": 200,
+    "commerce": 250,
+    "typography": 140,
+    "theme-tools": 20,
+    "charts": 390,
+    "text-effects": 105,
+    "background-effects": 160,
+    "interactive-effects": 265,
+    "icons": 310,
+    "Sections and pages for websites": 1010,
+    "Sections and pages for apps": 1020,
+    "Sections and pages for shops and bookings": 260
   },
   "pieces": {
     "0.3.0": {
@@ -2289,14 +2355,14 @@
         "title": "Documentation",
         "for": "Projects with an interface or a library that has to be explained.",
         "pages": {
-          "Front door": "Begin here, find a guide, see what is new.",
+          "Front door": "Begin here, find a sheet, see what is new.",
           "Guide": "Tree, contents that follow, next and previous, copies code, was it helpful.",
-          "Interface": "Every call with examples in three languages that switch together; a try-out.",
-          "Search": "Finds words inside pages, offline, from an index made at build time.",
-          "Versions": "One page for each version, with what breaks on top.",
-          "Support by version": "Filters by the version one has."
+          "Reference": "Every call with examples whose languages switch together.",
+          "Search": "Finds words inside the sheets, in the browser, from an index made at build time.",
+          "Versions": "What is new in each, with what people have to change on top, and the sheets of an older one.",
+          "Not found": "Guesses the sheet that was meant."
         },
-        "parts": "site-header-docs docs-home-page site-footer-docs docs-page api-reference-page request-builder search-results-page changelog-page support-table command-palette theme-toggle steps-row section-parts heading-anchor heading parameter-list tabs-sync key-value-editor site-footer-directory site-header-simple page-intro-plain media-backdrop backdrop pause-motion signup-form status-button site-footer-simple footnotes"
+        "parts": "changelog-page not-found-page navbar mobile-nav menu nav-list command-palette theme-toggle table-of-contents heading-anchor prose code-block tabs-sync callout figure list table feedback-prompt previous-next search-field search-highlight choice-chips section-parts link-overlay skip-link"
       },
       "software-site": {
         "title": "Software Product",
@@ -2348,7 +2414,7 @@
           "Order": "Sizes and extras with rules; an earliest time that holds; the minute it comes.",
           "A table": "People, day, time; full evenings offer the next free one; change or cancel by link.",
           "Events": "Into one's calendar.",
-          "Way here": "A map without a foreign service until one wants it."
+          "Way here": "By train, by bicycle, by car and with a pram; a map on OpenStreetMap that loads nothing before a press."
         },
         "parts": "site-header-over-hero hero-picture-full bento-local testimonials-carousel site-footer-contact food-menu allergen-filter food-item food-checkout food-order-tracking table-booking events-page contact-map media-backdrop backdrop pause-motion section-parts bento-grid locator-map pan-zoom quote-parts carousel cart nutrition-table checkout-parts address-form shipping-options payment-method-picker time-slots progress-sections action-sheet add-to-calendar ics event-calendar-agenda event-calendar date-tile site-footer-columns site-header-simple contact-details"
       },
