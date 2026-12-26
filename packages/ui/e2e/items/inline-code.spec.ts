@@ -44,6 +44,21 @@ test("its size is 0.875 of the text's, in any font", everywhere, async ({ page }
   }
 });
 
+test("no line of it sticks out of its text, whatever the width", everywhere, async ({ page }) => {
+  await open(page);
+  const out = await page.getByTestId("path").evaluate((text) =>
+    Array.from({ length: 80 }, (_, i) => 160 + i).filter((width) => {
+      text.style.width = `${width}px`;
+      const { right } = text.getBoundingClientRect();
+      const lines = [...text.querySelectorAll("code")].flatMap((code) => [
+        ...code.getClientRects(),
+      ]);
+      return lines.some((line) => line.right > right + 0.5);
+    }),
+  );
+  expect(out).toEqual([]);
+});
+
 test(
   "a long path breaks after its slashes, and is copied as it was written",
   everywhere,

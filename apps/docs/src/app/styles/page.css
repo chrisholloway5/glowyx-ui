@@ -230,7 +230,7 @@ html[data-motion] [data-held] *::after {
   }
 
   .prose-code {
-    @apply box-decoration-clone wrap-break-word rounded-sm px-1.5 py-0.5 font-mono text-[0.875em];
+    @apply wrap-break-word rounded-sm px-1.5 py-0.5 font-mono text-[0.875em];
   }
 
   .code-box {

@@ -58,8 +58,7 @@ const rules = [
   "[:is(sub,sup):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:leading-[0]",
   "[mark:not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:text-inherit",
   "[mark:not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:bg-[color-mix(in_oklab,var(--glow-3,oklch(0.87_0.16_95))_calc(55%_-_15%_*_var(--glow-dark,0)),transparent)]",
-  "[:is(mark,code,kbd,samp):not(br):where(&_:not(pre_*,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:box-decoration-clone",
-  // Code.
+  // Code. Without box-decoration-break: clone, for which InlineCode says why.
   "[:is(pre,code,kbd,samp):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:[font-family:var(--glowyx-font-mono,var(--font-mono,ui-monospace,monospace)),ui-monospace,monospace]",
   "[:is(pre,code,kbd,samp):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:[direction:ltr]",
   "[:is(pre,code,kbd,samp):not(br):where(&_:not([data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:hyphens-none",
