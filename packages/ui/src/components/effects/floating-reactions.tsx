@@ -278,14 +278,14 @@ export const FloatingReactions = forwardRef<HTMLElement, FloatingReactionsProps>
         const list = now.current;
         const isFull = list.length >= Math.round(within(max, 1, 60, 24));
         const early = (time * 1000) / 2;
-        const twin = list.findLast(
-          (other) =>
-            word !== undefined &&
-            other.word === word &&
-            other.from === place &&
-            (!names || other.name === name) &&
-            at - other.at < (isFull ? early : TOGETHER),
-        );
+        const isTwin = (other: Shown) =>
+          word !== undefined &&
+          other.word === word &&
+          other.from === place &&
+          (!names || other.name === name) &&
+          at - other.at < (isFull ? early : TOGETHER);
+        // The youngest one: it has the longest way before it.
+        const twin = list.filter(isTwin).pop();
         if (twin) {
           put(list.map((other) => (other === twin ? { ...twin, count: twin.count + 1 } : other)));
           return;
