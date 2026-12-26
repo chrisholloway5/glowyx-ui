@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-minus",
+  "title": "Contact book with minus",
+  "category": "people",
+  "tags": [
+    "remove contacts",
+    "take away contacts",
+    "fewer contacts",
+    "less contacts",
+    "remove address book",
+    "take away address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-minus" }]
+}

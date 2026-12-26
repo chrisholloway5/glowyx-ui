@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-search",
+  "title": "Contact book search",
+  "category": "people",
+  "tags": [
+    "find contacts",
+    "look for contacts",
+    "browse contacts",
+    "contacts lookup",
+    "find address book",
+    "look for address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-search" }]
+}

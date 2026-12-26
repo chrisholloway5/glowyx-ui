@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-phone",
+  "title": "Contact book with phone",
+  "category": "people",
+  "tags": [
+    "call contacts",
+    "contacts by phone",
+    "contacts hotline",
+    "ring contacts",
+    "call address book",
+    "address book by phone"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-phone" }]
+}

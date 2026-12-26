@@ -1,0 +1,14 @@
+{
+  "id": "contact-book-check",
+  "title": "Contact book with check",
+  "category": "people",
+  "tags": [
+    "contacts done",
+    "approved contacts",
+    "confirmed contacts",
+    "contacts complete",
+    "address book done",
+    "approved address book"
+  ],
+  "shapes": [{ "part": "contact-book" }, { "part": "badge-check" }]
+}
