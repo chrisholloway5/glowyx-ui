@@ -186,6 +186,7 @@ describe("a new piece of every kind", () => {
   for (const path of [
     ".gitignore",
     "biome.json",
+    "docs/roadmap",
     "package.json",
     "registry.json",
     "README.md",

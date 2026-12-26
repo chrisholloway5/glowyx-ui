@@ -924,9 +924,17 @@
       "types": "./dist/components/ui/drop-cap.d.ts",
       "default": "./dist/components/ui/drop-cap.js"
     },
+    "./due-date": {
+      "types": "./dist/components/ui/due-date.d.ts",
+      "default": "./dist/components/ui/due-date.js"
+    },
     "./dumbbell-chart": {
       "types": "./dist/components/charts/dumbbell-chart.d.ts",
       "default": "./dist/components/charts/dumbbell-chart.js"
+    },
+    "./duration-field": {
+      "types": "./dist/components/ui/duration-field.d.ts",
+      "default": "./dist/components/ui/duration-field.js"
     },
     "./duration-format": {
       "types": "./dist/lib/duration-format.d.ts",
@@ -1327,6 +1335,10 @@
     "./input-group": {
       "types": "./dist/components/ui/input-group.d.ts",
       "default": "./dist/components/ui/input-group.js"
+    },
+    "./invoice": {
+      "types": "./dist/components/ui/invoice.d.ts",
+      "default": "./dist/components/ui/invoice.js"
     },
     "./item-list": {
       "types": "./dist/components/ui/item-list.d.ts",
@@ -1823,6 +1835,10 @@
     "./plan-parts": {
       "types": "./dist/components/ui/plan-parts.d.ts",
       "default": "./dist/components/ui/plan-parts.js"
+    },
+    "./plan-picker": {
+      "types": "./dist/components/ui/plan-picker.d.ts",
+      "default": "./dist/components/ui/plan-picker.js"
     },
     "./play-pause-icon": {
       "types": "./dist/components/icons/play-pause-icon.d.ts",

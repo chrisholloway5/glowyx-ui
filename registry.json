@@ -1181,6 +1181,30 @@
       ]
     },
     {
+      "name": "due-date",
+      "type": "registry:ui",
+      "title": "Due Date",
+      "description": "Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/due-date.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "duration-field",
+      "type": "registry:ui",
+      "title": "Duration Field",
+      "description": "A length of time as hours and minutes, typed in parts or as 1h 30m.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/duration-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-calendar",
       "type": "registry:ui",
       "title": "Event Calendar",
@@ -6350,6 +6374,18 @@
       ]
     },
     {
+      "name": "invoice",
+      "type": "registry:ui",
+      "title": "Invoice",
+      "description": "A bill people can read, print and check, with several tax rates and any currency.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/invoice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "nutrition-table",
       "type": "registry:ui",
       "title": "Nutrition Table",
@@ -6465,6 +6501,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/pickup-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan-picker",
+      "type": "registry:ui",
+      "title": "Plan Picker",
+      "description": "Chooses or changes a subscription inside an app, and shows what the change costs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/plan-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20068,6 +20116,18 @@
       ]
     },
     {
+      "name": "duration-parts",
+      "type": "registry:lib",
+      "title": "Duration Parts",
+      "description": "The sums of a length of time that somebody fills in part by part.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/duration-parts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "edge-inset",
       "type": "registry:lib",
       "title": "Edge inset",
@@ -20699,6 +20759,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/input-group-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "invoice-check",
+      "type": "registry:lib",
+      "title": "Invoice Check",
+      "description": "Finds out whether the lines, the taxes and the total of a bill agree.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/invoice-check.ts",
           "type": "registry:lib"
         }
       ]
