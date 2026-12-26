@@ -134,7 +134,7 @@ export default {
     {
       id: "ways",
       title: "Three ways to a time",
-      text: "People drag an item, with a mouse or with a finger that rests on it for a quarter of a second. They press Space and move it with the arrow keys. Or they press the clock at its end, which asks for a day and a time and opens at the first gap from nine o'clock on that is long enough. That last way works beside every view, also beside a list of days, which has nowhere to drag to.",
+      text: "People drag an item, with a mouse or with a finger that rests on it for a quarter of a second. They press Space and move it with the arrow keys. Or they press the clock at its end, which asks for a day and a time and opens at the first gap from nine o'clock on that is long enough. Beside a Resource Scheduler it asks whose row it is for as well, and looks for the gap in that row. That last way works beside every view, also beside a list of days, which has nowhere to drag to.",
     },
     {
       id: "length",
@@ -170,8 +170,8 @@ export default {
   accessibility:
     "A region with a heading that says how many items there are, and a list. Each item is a button. Space picks it up and takes the focus into the calendar, to today or the first day that is shown, the arrow keys move it, Enter puts it down, and Escape brings the focus back. The button behind each item does the same without a drag, as WCAG 2.5.7 asks. After an item has gone, the focus is on the next. What happens is said to screen readers, with the reason where a place is refused.",
   size: {
-    limit: 5300,
-    why: "It takes items into the calendar by pointer and by keys, takes events out again, asks for a day and a time, and is a column, a strip, folded or compact.",
+    limit: 5500,
+    why: "It takes items into the calendar by pointer and by keys, takes events out again, asks for a day, a time and a row and finds the first gap there, and is a column, a strip, folded or compact.",
   },
   motion:
     "An item follows the pointer. Nothing else moves but the arrow of the fold, and that not with reduced motion.",

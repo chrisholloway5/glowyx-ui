@@ -48,7 +48,7 @@ function Plan({ first = planned, plan, tray, ...calendar }: PlanProps) {
         views={["resources"]}
         locale="en-GB"
         timeZone="Europe/Berlin"
-        canDrop={(event) =>
+        canDrop={(event, { events }) =>
           isResourceFree(event, events, { timeZone: "Europe/Berlin", nights: plan?.nights }) ||
           "Not free then"
         }

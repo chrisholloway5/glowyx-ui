@@ -253,9 +253,12 @@ export function Rota() {
     {
       id: "free",
       title: "One at a time",
-      text: "Two events at the same time stand below each other, and the row grows. Where that can't be, such as in a room, let `canDrop` ask `isResourceFree`. The calendar then refuses the place with your words, however the event comes there. The same function works on a server.",
+      text: "Two events at the same time stand below each other, and the row grows. Where that can't be, such as in a room, let `canDrop` ask `isResourceFree` with the `events` it is given. The calendar then refuses the place with your words, however the event comes there, also one that somebody else has taken while the event was held. Two people can still book at the same moment, so the last word is the server's. The same function works there: name the `timeZone`, since a server has its own. Return a promise from `onEventChange`, and when the server refuses, the event goes back and people are told.",
       code: `<EventCalendar
-  canDrop={(event) => isResourceFree(event, stays, { nights: true }) || "Taken"}
+  canDrop={(event, { events }) =>
+    isResourceFree(event, events, { nights: true }) || "Taken"
+  }
+  onEventChange={(event, change) => save(event.id, change)}
 />`,
     },
     {
@@ -266,7 +269,7 @@ export function Rota() {
     {
       id: "scales",
       title: "Hours, days and weeks",
-      text: "Among days an event takes the whole width of its day, also one of some hours, and a shift over midnight stands on the day it begins. On the scale of hours it is as long as it really lasts: a day on which the clocks change has 23 or 25 hours. When `scale` changes, the day in the middle of the view stays there.",
+      text: "Among days an event takes the whole width of its day, also one of some hours, and a shift over midnight stands on the day it begins. On the scale of hours it is as long as it really lasts: a day on which the clocks change has 23 or 25 hours, and an event goes over midnight into the next day. Of two equal hours only an event with a zone in its times can have the second. When `scale` changes, the day in the middle of the view stays there.",
     },
     {
       id: "many",

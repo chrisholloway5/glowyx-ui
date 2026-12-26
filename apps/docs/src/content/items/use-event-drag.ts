@@ -34,9 +34,9 @@ const options: PropDocs<UseEventDragOptions> = {
     description: "Something from outside, with getSourceProps, was put into the grid.",
   },
   canDrop: {
-    type: "(event: CalendarEvent, details: { reason, slot, from }) => boolean | string",
+    type: "(event: CalendarEvent, details: { reason, slot, from, events }) => boolean | string",
     description:
-      "Asked with the event as it would be, at each new place. false refuses the place, and so does a text, which is read to people as the reason.",
+      "Asked with the event as it would be, at each new place, and once more when it is let go or the others change. false refuses the place, and so does a text, which is read to people as the reason. events are yours with those that are being saved in their new place.",
   },
   canMove: {
     type: "(event: CalendarEvent) => boolean",
@@ -95,7 +95,13 @@ const slot: PropDocs<EventSlot> = {
   orientation: {
     type: '"vertical" | "horizontal"',
     default: '"vertical"',
-    description: "Which way its minutes run.",
+    description:
+      "Which way its minutes run. A row of hours takes whole days as well, and an event goes over midnight into the next slot.",
+  },
+  offset: {
+    type: "number",
+    description:
+      "How many minutes its clock is ahead of UTC, for slots in which each hour is as long as it really lasts. A day on which the clocks change is then two slots, and each of two equal hours is a place of its own.",
   },
 };
 
@@ -276,12 +282,12 @@ export function Plan() {
     {
       id: "times",
       title: "Lengths and clocks",
-      text: "An event keeps its real length: moved over the hour that is skipped when clocks go forward, one hour stays one hour. A `start` with a zone, such as `2026-12-24T14:00:00Z`, comes back with one, a time without a zone comes back without, and a day stays a day. One that is drawn or brought in among the hours has times with a zone. An all-day event that is put among the hours lasts one hour. An event is never stretched to less than one snap.",
+      text: "An event keeps its real length: moved over the hour that is skipped when clocks go forward, one hour stays one hour. A `start` with a zone, such as `2026-12-24T14:00:00Z`, comes back with one, a time without a zone comes back without, and a day stays a day. One that is drawn or brought in among the hours has times with a zone. An all-day event that is put among the hours lasts one hour. An event is never stretched to less than one snap. When clocks go back, one hour comes twice: only an event with a zone can be put into the second one, and only where the slots have an `offset`.",
     },
     {
       id: "refuse",
       title: "Places that are taken",
-      text: "`canDrop` gets the event as it would be. Return the reason as a text, such as `The studio is taken`, and it is read aloud. The event is still drawn there with `data-refused`, so that people see why, and letting go puts it back.",
+      text: "`canDrop` gets the event as it would be. Return the reason as a text, such as `The studio is taken`, and it is read aloud. The event is still drawn there with `data-refused`, so that people see why, and letting go puts it back. Look for others in the `events` that `canDrop` is given, and not in your own state: an event that is still being saved is there in its old place and in its new one, since nobody knows yet which it will be. If the others change while an event is held, the place is asked for again.",
     },
     {
       id: "server",
@@ -323,6 +329,7 @@ export function Plan() {
     "slot.allDay": slot.allDay,
     "slot.resourceId": slot.resourceId,
     "slot.orientation": slot.orientation,
+    "slot.offset": slot.offset,
     "item.id": item.id,
     "item.title": item.title,
     "item.duration": item.duration,

@@ -56,7 +56,7 @@ export default function ResourceSchedulerShifts() {
       defaultDate="2026-12-16"
       weekStartsOn={1}
       views={["resources"]}
-      canDrop={(event) => isResourceFree(event, shifts) || "Already at work then"}
+      canDrop={(event, { events }) => isResourceFree(event, events) || "Already at work then"}
       onEventChange={(event, change) =>
         setShifts((all) => all.map((own) => (own.id === event.id ? { ...own, ...change } : own)))
       }

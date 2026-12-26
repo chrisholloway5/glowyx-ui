@@ -37,24 +37,18 @@ export default function ResourceSchedulerHours() {
     tour("d", "v2", "Restaurants", "09:00", "11:45"),
     { ...tour("e", "v3", "At the garage", "07:00", "13:00"), readOnly: true, tone: "default" },
   ]);
-  const isFree = (event: CalendarEvent) => isResourceFree(event, tours);
   return (
     <EventCalendar
       events={tours}
       defaultDate="2026-12-16"
       views={["resources"]}
-      canDrop={(event) => isFree(event) || "This van is out then"}
+      canDrop={(event, { events }) => isResourceFree(event, events) || "This van is out then"}
       onEventChange={(event, change) =>
         setTours((all) => all.map((own) => (own.id === event.id ? { ...own, ...change } : own)))
       }
       onEventPlace={({ id, title, tone }, change) => {
-        const added = { id, title, tone, ...change };
-        // Given a time in its panel it has no van yet, so it goes to the first that is free.
-        const van = vans.find((one) => isFree({ ...added, resourceId: one.id }));
-        const resourceId = change.resourceId ?? van?.id;
-        if (!resourceId) return;
         setOpen((all) => all.filter((item) => item.id !== id));
-        setTours((all) => [...all, { ...added, resourceId }]);
+        setTours((all) => [...all, { id, title, tone, ...change }]);
       }}
       className="w-full max-w-5xl"
     >

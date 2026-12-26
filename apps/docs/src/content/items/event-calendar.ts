@@ -74,9 +74,9 @@ const root: PropDocs<EventCalendarOwnProps> = {
     description: "Something from outside was put into the calendar.",
   },
   canDrop: {
-    type: "(event: CalendarEvent, details: { reason, slot, from }) => boolean | string",
+    type: "(event: CalendarEvent, details: { reason, slot, from, events }) => boolean | string",
     description:
-      "Asked with the event as it would be. false, or the reason in words, refuses the place.",
+      "Asked with the event as it would be. false, or the reason in words, refuses the place. events are all of yours, also those of a hidden calendar, with those that are being saved in their new place.",
   },
   canEdit: {
     type: "(event: CalendarEvent) => boolean",
@@ -237,6 +237,15 @@ const returned: PropDocs<UseEventCalendarReturn> = {
     type: "UseEventDragOptions",
     description:
       "Hand it to useEventDrag in a view of your own, and its events can be moved and drawn.",
+  },
+  resources: {
+    type: "{ label, list: { id, label, group? }[] } | null",
+    description:
+      "The people or things that the view has rows for, as Resource Scheduler tells it. An Event Tray asks for one of them.",
+  },
+  setResources: {
+    type: "(resources: EventCalendarResources | null) => void",
+    description: "For a view of your own with such rows. Call it with null when the view goes.",
   },
   contentRef: {
     type: "RefObject<HTMLDivElement | null>",

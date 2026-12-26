@@ -61,7 +61,7 @@ export default function ResourceSchedulerRooms() {
       defaultDate="2026-12-14"
       eventVariant="solid"
       views={["resources"]}
-      canDrop={(event) => isResourceFree(event, stays, { nights: true }) || "Taken"}
+      canDrop={(event, { events }) => isResourceFree(event, events, { nights: true }) || "Taken"}
       onEventChange={(event, change) =>
         setStays((all) => all.map((own) => (own.id === event.id ? { ...own, ...change } : own)))
       }
