@@ -5,6 +5,7 @@ import { Menu as MenuIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { type ComponentType, useState } from "react";
 import { withBasePath } from "./base-path";
+import { wear } from "./looks";
 import type { MenuDrawerProps } from "./menu-drawer";
 
 /** The button for all pages of the docs, below 1024 px. What it opens is fetched with the first press. */
@@ -32,8 +33,7 @@ export function Menu() {
   return (
     <div data-needs-script="" className="lg:hidden">
       <Button
-        variant="ghost"
-        size="icon"
+        {...wear("look-icon")}
         aria-label="Menu"
         aria-haspopup="dialog"
         aria-expanded={open}

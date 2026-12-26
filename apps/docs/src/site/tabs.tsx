@@ -1,7 +1,9 @@
 "use client";
 
 import { TabsContent, TabsList, Tabs as TabsRoot, TabsTrigger } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
+import { wear } from "./looks";
+import { TabOpened } from "./tab-opened";
 
 export interface TabItem {
   title: string;
@@ -13,11 +15,17 @@ export interface TabItem {
  * show each panel, and every panel stays in the static HTML.
  */
 export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
+  const [opened, setOpened] = useState<readonly number[]>([0]);
   return (
-    <TabsRoot defaultValue={0}>
-      <TabsList aria-label={label}>
+    <TabsRoot
+      defaultValue={0}
+      onValueChange={(value: number) =>
+        setOpened((before) => (before.includes(value) ? before : [...before, value]))
+      }
+    >
+      <TabsList {...wear("look-tabs")} aria-label={label}>
         {items.map((item, index) => (
-          <TabsTrigger key={item.title} value={index}>
+          <TabsTrigger key={item.title} {...wear("look-tab")} value={index}>
             {item.title}
           </TabsTrigger>
         ))}
@@ -32,9 +40,9 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           data-tab={item.title}
           keepMounted
           inert={false}
-          className="rounded-lg"
+          {...wear("look-tab-panel")}
         >
-          {item.content}
+          <TabOpened value={opened.includes(index)}>{item.content}</TabOpened>
         </TabsContent>
       ))}
     </TabsRoot>
