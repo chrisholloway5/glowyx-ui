@@ -12,6 +12,7 @@ import {
 import { Search } from "lucide-react";
 import {
   type ComponentType,
+  useCallback,
   useDeferredValue,
   useEffect,
   useId,
@@ -20,8 +21,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { iconWord } from "../../content/icon-word.ts";
-import { icons } from "../../generated/icons";
+import { iconTitle, iconWord } from "../../content/icon-word.ts";
+import { counts } from "../../lists/counts";
 import { iconGroups } from "../../lists/groups";
 import { findPieces } from "../find-pieces";
 import { focusFilter, type Press } from "../focus-on-navigate";
@@ -41,30 +42,14 @@ import {
 } from "./art";
 import { IconGrid, type IconGroup } from "./icon-grid";
 import type { IconSheetProps } from "./icon-sheet";
-import { loadTags } from "./load";
 import { ColorSettings, SizeSlider, StyleSwitch } from "./look-settings";
-import { type IconName, iconRow, suggestions, type Tags } from "./rows";
+import { type IconList, suggestions } from "./rows";
+import { useNames } from "./use-names";
 import { useOpened } from "./use-opened";
-import { useShapes } from "./use-shapes";
 
 const NAMES = ["category", "style", "size", "color", "tone", "icon"] as const;
 const isCategory = (text: string | undefined): text is string =>
   text !== undefined && Object.hasOwn(iconGroups, text);
-const titleOf = (category: string) => iconGroups[category]?.title ?? category;
-
-/** Each icon by its id, with its category. */
-const byId = new Map(
-  icons.flatMap(([category, names]) =>
-    names.map((icon): [string, { icon: IconName; category: string }] => [
-      icon[0],
-      { icon, category },
-    ]),
-  ),
-);
-
-const partsOf = ({ icon: [id] }: { icon: IconName }) => id.split("-").length;
-/** Of icons that fit equally well, the plain thing comes first: Trash before File with minus. */
-const plainFirst = [...byId.values()].sort((a, b) => partsOf(a) - partsOf(b));
 
 /** Under what stays at the top, the list fades out. */
 const FADE =
@@ -73,7 +58,7 @@ const FADE =
 const ALL = "all";
 const choices = [
   { value: ALL, label: "All categories" },
-  ...icons.map(([category]) => ({ value: category, label: titleOf(category) })),
+  ...Object.entries(iconGroups).map(([value, { title }]) => ({ value, label: title })),
 ];
 
 /** A number of the address between two others, or 0. */
@@ -82,34 +67,16 @@ const numberOf = (text: string | undefined, min: number, max: number) => {
   return value >= min && value <= max ? value : 0;
 };
 
-/** What the address says of the looks. What it can't mean is left out. */
-function lookOf(values: Readonly<Record<string, string>>): Look {
-  const { size, color = "", tone } = values;
-  return {
-    size: numberOf(size, SIZES[0], SIZES[1]) || DEFAULT_LOOK.size,
-    color: isTheme(color) ? color : (readHex(color) ?? ""),
-    tone: numberOf(tone, 1, 100),
-  };
-}
-
-/** The tags of all icons, a moment after the page has woken up. Names are found without them. */
-function useTags(): { tags?: Tags; settled: boolean } {
-  const [state, setState] = useState<{ tags?: Tags; settled: boolean }>({ settled: false });
-  useEffect(() => {
-    let current = true;
-    loadTags().then(
-      (loaded) => {
-        if (current) setState({ tags: loaded, settled: true });
-      },
-      () => {
-        if (current) setState({ settled: true });
-      },
-    );
-    return () => {
-      current = false;
-    };
-  }, []);
-  return state;
+/** What the address says of the looks. What it can't mean is left out. The same while nobody changes it. */
+function useLook({ size, color = "", tone }: Readonly<Record<string, string>>): Look {
+  return useMemo(
+    () => ({
+      size: numberOf(size, SIZES[0], SIZES[1]) || DEFAULT_LOOK.size,
+      color: isTheme(color) ? color : (readHex(color) ?? ""),
+      tone: numberOf(tone, 1, 100),
+    }),
+    [size, color, tone],
+  );
 }
 
 /** The part that shows one icon, which is fetched when somebody is about to open one. */
@@ -117,7 +84,7 @@ function useSheet() {
   const [Sheet, setSheet] = useState<ComponentType<IconSheetProps>>();
   const [failed, setFailed] = useState(false);
   const asked = useRef(false);
-  const load = () => {
+  const load = useCallback(() => {
     if (asked.current) return;
     asked.current = true;
     setFailed(false);
@@ -128,13 +95,15 @@ function useSheet() {
         setFailed(true);
       },
     );
-  };
+  }, []);
   return { Sheet, load, failed };
 }
 
 export interface IconFinderProps {
   /** The page of one category. Without it, all icons and a way to choose. */
   category?: string;
+  /** The names that stand in the HTML: of the category, or of the first ones of all. */
+  names: IconList;
   /** Shapes that stand in the HTML, in outline: those a visitor sees first. */
   first: Shapes;
   /** One icon in all its styles, for the switch between them. */
@@ -147,20 +116,23 @@ export interface IconFinderProps {
  * All drawn icons, to find one by its name or its use, see all of them in a style, size and colour,
  * and open one to copy it. Everything that is chosen stands in the address.
  */
-export function IconFinder({ category: only, first, sample, onNpm }: IconFinderProps) {
+export function IconFinder({ category: only, names, first, sample, onNpm }: IconFinderProps) {
   const inputId = useId();
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, change] = useListQuery(NAMES);
   const { q, values } = query;
   const { open, close } = useOpened(query, NAMES, change);
-  const { tags, settled } = useTags();
   const { Sheet, load: loadSheet, failed: sheetFailed } = useSheet();
 
   const chosen = isCategory(values.category) ? values.category : undefined;
   const category = only ?? chosen;
   const style = isIconStyle(values.style) ? values.style : "outline";
-  const look = lookOf(values);
+  const look = useLook(values);
+  // The page of one category has all it shows. Who looks for something may mean one of the others.
+  const [asked, setAsked] = useState(!only);
+  if (!asked && (q !== "" || values.icon)) setAsked(true);
+  const { list, tags, rows, byId, whole, settled, failed, retry } = useNames(names, asked);
   const opened = byId.get(values.icon ?? "");
   // It stays while its sheet closes.
   const [last, setLast] = useState(opened);
@@ -168,18 +140,15 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
   const shown = opened ?? last;
   const words = useDeferredValue(q.trim());
 
-  const rows = useMemo(
-    () => plainFirst.map(({ icon, category }) => iconRow(icon, titleOf(category), tags?.[icon[0]])),
-    [tags],
-  );
   const { groups, elsewhere } = useMemo(() => {
-    const within = icons.filter(([id]) => !category || id === category);
     if (!words) {
+      const within = list.filter(([id]) => !category || id === category);
       const all = within.map(
         ([id, names]): IconGroup => ({
           id,
-          title: titleOf(id),
-          icons: names,
+          title: iconTitle(id),
+          icons: names.map((icon) => ({ icon, category: id })),
+          count: iconGroups[id]?.count ?? names.length,
           // The page of one category has its name already.
           ...(only ? { quiet: true } : { href: `/docs/icons/${id}/` }),
         }),
@@ -191,12 +160,13 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
     const best: IconGroup = {
       id: "found",
       title: `Best matches for “${words}”`,
-      icons: here.map(({ icon }) => icon),
+      icons: here,
+      found: true,
     };
     return { groups: here.length > 0 ? [best] : [], elsewhere: found.length - here.length };
-  }, [words, category, rows, only]);
-  const count = groups.reduce((sum, group) => sum + group.icons.length, 0);
-  const total = category ? (iconGroups[category]?.count ?? 0) : byId.size;
+  }, [words, category, list, rows, byId, only]);
+  const total = category ? (iconGroups[category]?.count ?? 0) : counts.drawings;
+  const count = words ? groups.reduce((sum, group) => sum + group.icons.length, 0) : total;
 
   const jump = useRef(false);
   const start = useRef<HTMLDivElement>(null);
@@ -210,7 +180,6 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
       start.current.scrollIntoView({ block: "start", behavior: "instant" });
   }, [groups]);
 
-  const shapes = useShapes(root, { style, category, first, list: groups });
   const isOpen = opened !== undefined;
   useEffect(() => {
     if (isOpen) loadSheet();
@@ -233,12 +202,14 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
   const setCategory = (next: string) => seek({ values: { category: next } });
 
   // The icons before and after the open one, in the order of the list and round its ends.
-  const inList = groups.flatMap(({ icons: names }) => names);
-  const at = inList.findIndex(([id]) => id === shown?.icon[0]);
-  const beside = (by: number) => {
-    const next = inList[(at + by + inList.length) % inList.length];
-    return at >= 0 && inList.length > 1 && next ? byId.get(next[0]) : undefined;
-  };
+  const shownId = shown?.icon[0];
+  const [previous, next] = useMemo(() => {
+    if (!shownId) return [];
+    const inList = groups.flatMap(({ icons }) => icons);
+    const at = inList.findIndex(({ icon }) => icon[0] === shownId);
+    if (at < 0 || inList.length < 2) return [];
+    return [inList.at(at - 1), inList[(at + 1) % inList.length]];
+  }, [groups, shownId]);
 
   return (
     <div className="@container flex flex-col">
@@ -262,6 +233,7 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
             spellCheck={false}
             placeholder="A thing or a job, such as delete"
             value={q}
+            onFocus={() => setAsked(true)}
             onValueChange={(next) => seek({ q: next })}
             onKeyDown={(event) => {
               const cell = root.current?.querySelector<HTMLElement>("[data-icon]");
@@ -329,15 +301,15 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
         ref={start}
         className="scroll-mt-[calc(var(--head)+3.75rem)] pt-4 [@media(min-height:44rem)]:@2xl:scroll-mt-[calc(var(--head)+8.25rem)]"
       />
-      {shapes.failed || (sheetFailed && opened) ? (
+      {failed || (sheetFailed && opened) ? (
         <div className="pb-6">
-          <LoadFailed what="style" retry={shapes.failed ? shapes.retry : loadSheet} />
+          <LoadFailed what={failed ? "list" : "icon"} retry={failed ? retry : loadSheet} />
         </div>
       ) : null}
-      {count === 0 && settled ? (
+      {groups.length === 0 && settled ? (
         <NothingFound
           words={words}
-          where={category ? titleOf(category) : undefined}
+          where={category ? iconTitle(category) : undefined}
           elsewhere={elsewhere}
           hints={suggestions(rows, words)}
           onWords={(next) => {
@@ -356,11 +328,17 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
         root={root}
         groups={groups}
         first={first}
+        whole={only}
+        style={style}
         look={look}
-        waiting={shapes.waiting}
+        opened={shownId}
         onOpen={open}
         onWarm={loadSheet}
       />
+      {/* The rest of the list is on its way, and what comes after it stays below the window. */}
+      {whole || only || failed ? null : (
+        <div className="h-dvh [@media(scripting:none)]:hidden" aria-hidden="true" />
+      )}
       {Sheet && shown ? (
         <Sheet
           open={isOpen}
@@ -368,7 +346,7 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
           title={shown.icon[1]}
           mirror={shown.icon[2] === 1}
           category={shown.category}
-          word={iconWord(titleOf(shown.category))}
+          word={iconWord(iconTitle(shown.category))}
           tags={tags?.[shown.icon[0]] ?? []}
           style={style}
           look={look}
@@ -378,13 +356,16 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
             jump.current = true;
             close({ q: next, ...(!only && { values: { category: "" } }) });
           }}
-          previous={beside(-1)}
-          next={beside(1)}
+          previous={previous}
+          next={next}
           onMove={open}
           onClose={close}
-          focusAfter={(id) =>
-            root.current?.querySelector<HTMLElement>(`[data-icon="${id}"]`) ?? input.current
-          }
+          focusAfter={(id) => {
+            const cell = root.current?.querySelector<HTMLElement>(`[data-icon="${id}"]`);
+            // Who went on to other icons may have left the window far behind.
+            cell?.scrollIntoView({ block: "nearest", behavior: "instant" });
+            return cell ?? input.current;
+          }}
         />
       ) : null}
     </div>
