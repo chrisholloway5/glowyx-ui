@@ -1,0 +1,7 @@
+{
+  "id": "file-eml",
+  "title": "EML file",
+  "category": "files",
+  "tags": ["saved mail", "message file", "e-mail", "archive"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["EML", 12, 14.25] }]
+}

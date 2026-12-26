@@ -1,0 +1,8 @@
+{
+  "id": "file-yml",
+  "title": "YML file",
+  "category": "files",
+  "tags": ["yaml", "configuration", "pipeline", "settings"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["YML", 12, 14.25] }],
+  "allow": { "double": "the letters tell the two kinds apart, also at 16 px" }
+}

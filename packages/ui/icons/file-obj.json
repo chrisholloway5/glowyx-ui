@@ -1,0 +1,7 @@
+{
+  "id": "file-obj",
+  "title": "OBJ file",
+  "category": "files",
+  "tags": ["3d model", "mesh", "object", "print"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["OBJ", 12, 14.25] }]
+}
