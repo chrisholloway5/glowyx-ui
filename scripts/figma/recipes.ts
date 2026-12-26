@@ -27,6 +27,9 @@ export interface Take {
 export type Values = Readonly<Record<string, string>>;
 export type Opening = "press" | "hover" | "right";
 
+/** What isn't there for somebody who asks for less motion. */
+export const moving: ReadonlySet<string> = new Set(["pause-motion"]);
+
 export const VARIANTS = ".piece-variants > [data-variant]";
 const EXAMPLE = ".piece-example";
 
@@ -170,6 +173,7 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
 export const named: readonly { id: string; show?: string }[] = [
   ...[opened, openedEach].flatMap((list) => Object.keys(list).map((id) => ({ id }))),
   ...Object.entries(parts).map(([id, { show }]) => ({ id, show })),
+  ...[...moving].map((id) => ({ id })),
 ];
 
 const word = (value: string | number | boolean) => String(value);

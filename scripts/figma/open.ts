@@ -6,6 +6,7 @@ import type { Dyes } from "./dyes.ts";
 import { fontFiles } from "./fonts.ts";
 import type * as figmaRead from "./page/read.ts";
 import type { Changes, RawBox, RawGradient, Rect, Styles, Turned } from "./page/read.ts";
+import { moving } from "./recipes.ts";
 
 declare global {
   interface Window {
@@ -94,7 +95,7 @@ html body{font-family:Inter;-webkit-font-smoothing:antialiased}
   const page = await browser.newPage({
     viewport: { width, height },
     deviceScaleFactor: scale,
-    reducedMotion: "reduce",
+    reducedMotion: moving.has(shown.id) ? "no-preference" : "reduce",
     ...HERE,
   });
   page.setDefaultTimeout(60_000);

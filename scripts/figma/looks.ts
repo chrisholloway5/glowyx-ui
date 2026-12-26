@@ -40,8 +40,12 @@ export async function openUp(
     .waitFor({ timeout: 5000 })
     .catch(() => {});
   await calm(page);
-  // A field that has the focus shows its ring, and this is the piece at rest.
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  // A field that has the focus shows its ring, and this is the piece at rest. What opened it may keep the
+  // focus, for some close without it.
+  await page.evaluate((select) => {
+    const focused = document.activeElement as HTMLElement | null;
+    if (focused?.closest(select)) focused.blur();
+  }, select);
 }
 
 /** What a variant is without the box that the page puts round it. */
@@ -70,6 +74,8 @@ export interface Found extends Wanted {
   /** The place of the variant that was opened, on a page of variants. */
   within?: number;
   box: Rect;
+  /** How far that is from the corner of the element that the page's selector finds, which may be a box around it. */
+  off: readonly [number, number];
   /** The state in which it was held. */
   held?: State;
 }
@@ -140,7 +146,8 @@ export async function readLooks(
       return [];
     }
     ruler.note(node);
-    return [{ ...about, node, box: root.box, show, ...(held && { held }) }];
+    const off = [root.box[0] - (raw?.box[0] ?? 0), root.box[1] - (raw?.box[1] ?? 0)] as const;
+    return [{ ...about, node, box: root.box, off, show, ...(held && { held }) }];
   });
   const found: Found[] = [];
   for (const one of made) {

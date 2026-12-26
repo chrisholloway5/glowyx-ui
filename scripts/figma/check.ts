@@ -180,11 +180,11 @@ async function checkPiece(
     for (const { show, open, within, select } of pages) {
       const spots = wanted
         .filter((spot) => spot.set === set && spot.show === show && spot.within === within)
-        .map(({ box, values, held, at }) => {
+        .map(({ box, off, values, held, at }) => {
           const name = nameOf(values);
           const node = drawn.get(`${set}|${name}`);
           if (!node) throw new Error(`The plugin made no ${set} for "${name}"`);
-          return { name: [set, name].filter(Boolean).join(" "), box, node, held, at };
+          return { name: [set, name].filter(Boolean).join(" "), box, off, node, held, at };
         });
       if (spots.length === 0) continue;
       const page = await openPage(
@@ -206,8 +206,12 @@ async function checkPiece(
           }),
         );
         for (const spot of spots) {
-          const [x, y] = now[open ? 0 : spot.at] ?? spot.box;
-          spot.box = [x, y, spot.box[2], spot.box[3]];
+          const place = now[open ? 0 : spot.at];
+          if (place)
+            spot.box = [
+              ...([place[0] + spot.off[0], place[1] + spot.off[1]] as const),
+              ...([spot.box[2], spot.box[3]] as const),
+            ];
         }
         for (const state of [undefined, ...states]) {
           const own = spots.filter(({ held }) => held === state);
