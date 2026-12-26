@@ -170,6 +170,8 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     if (mark.current[0] !== index) onIndexChange?.(mark.current[0]);
   });
   useScrollProgress(track, tell);
+  // In the row that people swipe. Once a frame, as above, which a scroll event isn't.
+  useScrollProgress(list, tell, { axis: "x", disabled: way !== null });
 
   /** Leaves people at the item where they were. */
   const settle = useStableCallback(() => {
@@ -237,7 +239,6 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
             ref={frame}
             data-sideways-scroll-frame=""
             {...(isStop && { role: "group", "aria-label": label, tabIndex: 0 })}
-            onScroll={tell}
             // Both paddings are taken back by a margin: they are there for focus rings and shadows.
             className={cn(
               "glowyx @container box-border mx-[calc(-1*var(--glowyx-sideways-scroll-bleed,0.375rem))] -my-2 py-2 print:overflow-visible",

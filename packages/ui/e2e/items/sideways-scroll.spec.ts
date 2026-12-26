@@ -271,3 +271,16 @@ test("all items are on paper", async ({ page }) => {
     expect(right).toBeLessThanOrEqual(1000);
   }
 });
+
+test("the light goes with a swiped row, and tells its items", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "Row");
+  const row = page.locator("[data-sideways-scroll-frame]");
+  const light = () => boxOf(page, "[data-sideways-scroll-light]");
+  expect((await light()).left).toBeCloseTo(24, 0);
+  await row.evaluate((el) => el.scrollTo({ left: 99_999, behavior: "instant" }));
+  await expect.poll(async () => Math.round((await light()).right)).toBe(366);
+  expect(await page.evaluate(() => window.told.at(-1))).toBe(5);
+});
