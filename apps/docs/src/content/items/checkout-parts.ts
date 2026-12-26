@@ -38,6 +38,16 @@ const frame: PropDocs<CheckoutFrameOwnProps> = {
     description:
       "The lines, rows and total of an Order Summary, for the bar on a narrow page and the aside on a wide one.",
   },
+  summaryLabels: {
+    type: "Partial<OrderSummaryLabels>",
+    description:
+      "The words of that Order Summary, for another language: its title, and the line of the bar.",
+  },
+  summaryLevel: {
+    type: "1 | 2 | 3 | 4 | 5 | 6",
+    default: "2",
+    description: "Which heading the title of that Order Summary is.",
+  },
   defaultValues: {
     type: "CheckoutValues",
     description:
@@ -127,7 +137,7 @@ const contact: PropDocs<CheckoutContactOwnProps> = {
   labels: {
     type: "Partial<CheckoutContactLabels>",
     description:
-      "The words: email, emailHint, emailMissing, phone, phoneHint, phoneMissing, optional and news.",
+      "The words: email, emailHint, emailMissing, emailCheck, emailField, phone, phoneHint, phoneMissing, optional and news.",
   },
 };
 

@@ -29,12 +29,12 @@ import { AddressForm, type AddressFormOwnProps } from "./address-form.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { ChoiceCardGroup, ChoiceCardTitle, RadioCard } from "./choice-card.js";
-import { EmailField } from "./email-field.js";
+import { EmailField, type EmailFieldLabels } from "./email-field.js";
 import { Field, FieldDescription, FieldError, FieldItem, FieldLabel } from "./field.js";
 import { FieldMark } from "./form-layout.js";
 import { InlineMessage } from "./inline-message.js";
 import { Input } from "./input.js";
-import { OrderSummary, OrderSummaryHeader } from "./order-summary.js";
+import { OrderSummary, OrderSummaryHeader, type OrderSummaryLabels } from "./order-summary.js";
 import { type PayAnswer, PayButton, type PayButtonProps } from "./pay-button.js";
 import { RadioGroup } from "./radio-group.js";
 import { ShippingOptions, type ShippingOptionsOwnProps } from "./shipping-options.js";
@@ -133,12 +133,16 @@ interface OrderContextValue {
   total: MoneyAmount | null | undefined;
   busy: boolean;
   summary: ReactNode;
+  summaryLabels: Partial<OrderSummaryLabels> | undefined;
+  summaryLevel: HeadingLevel | undefined;
 }
 
 const OrderContext = createContext<OrderContextValue>({
   total: undefined,
   busy: false,
   summary: undefined,
+  summaryLabels: undefined,
+  summaryLevel: undefined,
 });
 
 const RestoredContext = createContext<CheckoutDraft | undefined>(undefined);
@@ -153,6 +157,10 @@ export interface CheckoutFrameOwnProps {
    * aside where it is wide.
    */
   summary?: ReactNode | undefined;
+  /** The words of that Order Summary, for another language: its title, and the line of the bar. */
+  summaryLabels?: Partial<OrderSummaryLabels> | undefined;
+  /** Which heading its title is, for the outline of your page. Default `2`. */
+  summaryLevel?: HeadingLevel | undefined;
   /** What the fields start with, by their names: `{ email: "ida@example.com", "delivery.country": "AT" }`. */
   defaultValues?: CheckoutValues | undefined;
   /** What `useCheckoutDraft` gives. The fields are kept in it, and filled in from it. */
@@ -166,10 +174,23 @@ export type CheckoutFrameProps = CheckoutFrameOwnProps & PartProps<"div">;
  * is one column. It may stand outside or inside your form.
  */
 export const CheckoutFrame = forwardRef<HTMLElement, CheckoutFrameProps>(function CheckoutFrame(
-  { total, busy = false, summary, defaultValues = nothing, draft, children, ...props },
+  {
+    total,
+    busy = false,
+    summary,
+    summaryLabels,
+    summaryLevel,
+    defaultValues = nothing,
+    draft,
+    children,
+    ...props
+  },
   ref,
 ) {
-  const order = useMemo(() => ({ total, busy, summary }), [total, busy, summary]);
+  const order = useMemo(
+    () => ({ total, busy, summary, summaryLabels, summaryLevel }),
+    [total, busy, summary, summaryLabels, summaryLevel],
+  );
   const turn = draft?.turn ?? 0;
   const [start, setStart] = useState({
     turn,
@@ -354,7 +375,7 @@ export const CheckoutAside = forwardRef<HTMLElement, CheckoutAsideProps>(functio
   { children, ...props },
   ref,
 ) {
-  const { total, busy, summary } = useContext(OrderContext);
+  const { total, busy, summary, summaryLabels, summaryLevel } = useContext(OrderContext);
   return usePart(
     "div",
     "checkout-aside",
@@ -370,8 +391,8 @@ export const CheckoutAside = forwardRef<HTMLElement, CheckoutAsideProps>(functio
           className="mx-auto w-full max-w-[34rem] @5xl/checkout:sticky @5xl/checkout:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+3rem)] @5xl/checkout:ms-0 @5xl/checkout:max-w-md"
         >
           {summary != null && (
-            <OrderSummary variant="plain" total={total} busy={busy}>
-              <OrderSummaryHeader />
+            <OrderSummary variant="plain" total={total} busy={busy} labels={summaryLabels}>
+              <OrderSummaryHeader headingLevel={summaryLevel} />
               {summary}
             </OrderSummary>
           )}
@@ -400,7 +421,7 @@ export type CheckoutSummaryBarProps = CheckoutSummaryBarOwnProps & PartProps<"di
  */
 export const CheckoutSummaryBar = forwardRef<HTMLElement, CheckoutSummaryBarProps>(
   function CheckoutSummaryBar({ open, defaultOpen, onOpenChange, children, ...props }, ref) {
-    const { total, busy, summary } = useContext(OrderContext);
+    const { total, busy, summary, summaryLabels, summaryLevel } = useContext(OrderContext);
     return usePart(
       "div",
       "checkout-summary-bar",
@@ -412,9 +433,10 @@ export const CheckoutSummaryBar = forwardRef<HTMLElement, CheckoutSummaryBarProp
             variant="plain"
             collapsible="always"
             className="mx-auto max-w-[34rem]"
+            labels={summaryLabels}
             {...{ total, busy, open, defaultOpen, onOpenChange }}
           >
-            <OrderSummaryHeader />
+            <OrderSummaryHeader headingLevel={summaryLevel} />
             {summary}
             {children}
           </OrderSummary>
@@ -523,6 +545,10 @@ export interface CheckoutContactLabels {
   emailHint: string;
   /** Default `"Enter your email address."` */
   emailMissing: string;
+  /** The question about a mistyped one, around the address. Default `(email) => <>Did you mean {email}?</>`. */
+  emailCheck: ((email: ReactNode) => ReactNode) | undefined;
+  /** The other words of the Email Field, such as those for a wrong address. */
+  emailField: Partial<EmailFieldLabels>;
   /** Default `"Phone"`. */
   phone: string;
   /** Why you ask for it. Default `"Only so that the driver can reach you."` */
@@ -539,6 +565,9 @@ const contactLabels: CheckoutContactLabels = {
   email: "Email",
   emailHint: "For the receipt and news of your parcel.",
   emailMissing: "Enter your email address.",
+  // The Email Field has its own.
+  emailCheck: undefined,
+  emailField: {},
   phone: "Phone",
   phoneHint: "Only so that the driver can reach you.",
   phoneMissing: "Enter a number the driver can call.",
@@ -579,6 +608,8 @@ export const CheckoutContact = forwardRef<HTMLElement, CheckoutContactProps>(
                 required
                 autoComplete="email"
                 defaultValue={text(initial.email)}
+                suggestionText={words.emailCheck}
+                labels={words.emailField}
                 onValueChange={(email) => keep({ email })}
               />
               <FieldDescription>{words.emailHint}</FieldDescription>

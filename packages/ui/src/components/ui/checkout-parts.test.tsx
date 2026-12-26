@@ -131,6 +131,53 @@ it("says one total in the bar, in the aside and on the button", () => {
   says("€68.90");
 });
 
+it("has the summary's words and its heading from the page, in the bar and in the aside", () => {
+  render(
+    <MoneyProvider currency="EUR" locale="de">
+      <CheckoutFrame
+        total="64.90"
+        summary={<OrderSummaryTotal />}
+        summaryLabels={{
+          title: "Deine Bestellung",
+          total: "Summe",
+          barTotal: (total) => `, zusammen ${total}`,
+        }}
+        summaryLevel={3}
+      >
+        <CheckoutSummaryBar />
+        <CheckoutAside />
+      </CheckoutFrame>
+    </MoneyProvider>,
+  );
+  const names = screen.getAllByRole("heading", { level: 3 }).map((one) => one.textContent);
+  expect(names[0]).toContain("Deine Bestellung, zusammen");
+  expect(names[1]).toBe("Deine Bestellung");
+  expect(document.body.textContent).not.toMatch(/Order summary|, total|Total/);
+});
+
+it("asks about a mistyped address in the page's language, and says what is wrong with one", async () => {
+  const user = userEvent.setup();
+  render(
+    <CheckoutFrame>
+      <CheckoutContact
+        labels={{
+          emailCheck: (email) => <>Meinst du {email}?</>,
+          emailField: { use: (email) => `${email} nehmen`, invalid: "Das ist keine Adresse" },
+        }}
+      />
+    </CheckoutFrame>,
+  );
+  const email = screen.getByRole("textbox", { name: "Email" });
+  await user.type(email, "ida@gmial.com");
+  await user.tab();
+  expect(await screen.findByRole("button", { name: "ida@gmail.com nehmen" })).toBeDefined();
+  expect(document.body.textContent).toContain("Meinst du ida@gmail.com?");
+  await user.clear(email);
+  await user.type(email, "ida@");
+  await user.tab();
+  expect(await screen.findByText("Das ist keine Adresse")).toBeDefined();
+});
+
 it("shows its own words for what is missing, and the summary leads to the first wrong field", async () => {
   const onPlaceOrder = vi.fn();
   render(<Shop onPlaceOrder={onPlaceOrder} />);
