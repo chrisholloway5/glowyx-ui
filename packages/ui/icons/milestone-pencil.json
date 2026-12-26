@@ -1,0 +1,15 @@
+{
+  "id": "milestone-pencil",
+  "title": "Milestone edit",
+  "category": "work",
+  "tags": [
+    "edit milestone",
+    "change milestone",
+    "rename milestone",
+    "write milestone",
+    "edit checkpoint",
+    "change checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-pencil" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "milestone-dollar",
+  "title": "Milestone with dollar sign",
+  "category": "work",
+  "tags": [
+    "milestone price",
+    "milestone cost",
+    "paid milestone",
+    "milestone payment",
+    "checkpoint price",
+    "checkpoint cost"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-dollar" }]
+}

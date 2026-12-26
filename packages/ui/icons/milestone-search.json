@@ -1,0 +1,15 @@
+{
+  "id": "milestone-search",
+  "title": "Milestone search",
+  "category": "work",
+  "tags": [
+    "find milestone",
+    "look for milestone",
+    "browse milestone",
+    "milestone lookup",
+    "find checkpoint",
+    "look for checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-search" }]
+}
