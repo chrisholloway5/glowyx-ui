@@ -49,8 +49,6 @@ const config = (id: string) => `export default ${JSON.stringify({
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: { root: rootOfAll() },
-  // check.ts looks at the types.
-  typescript: { ignoreBuildErrors: true },
   agentRules: false,
   experimental: { agentUpgrade: false },
 })};
@@ -123,7 +121,7 @@ export async function copyOf(id: string): Promise<string> {
 /** Builds one, and gives back the folder with its pages. */
 export async function buildTemplate(id: string): Promise<string> {
   const folder = await copyOf(id);
-  rmSync(join(folder, "next.config.ts"), { force: true });
+  // Next takes this one before the template's next.config.ts, which stays for the check of its types.
   writeFileSync(join(folder, "next.config.mjs"), config(id));
   await run("node_modules/next/dist/bin/next", ["build"], folder, {
     NEXT_PUBLIC_BASE_PATH: pathOf(id),

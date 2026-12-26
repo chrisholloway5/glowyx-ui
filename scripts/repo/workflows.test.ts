@@ -165,6 +165,12 @@ describe("ci.yml", () => {
     expect(job).toContain('- run: node scripts/templates/build.ts "$ONLY_PIECES"\n');
   });
 
+  // Next looks at the types of what it builds, unless it is told not to. Nothing else does for a template.
+  it("lets no template through that has a type error", () => {
+    const build = readFileSync(join(repo, "scripts/templates/build.ts"), "utf8");
+    expect(build).not.toContain("ignoreBuildErrors");
+  });
+
   it("splits each kind of test into the parts that the first job counted", () => {
     for (const [id, kind] of [
       ["test", "test_"],
