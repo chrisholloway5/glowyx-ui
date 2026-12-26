@@ -102,6 +102,37 @@ describe("the list of pages", () => {
       list().getByRole("button", { name }).getAttribute("aria-expanded");
     expect([isOpen("One"), isOpen("Two"), isOpen("Three")]).toEqual(["false", "true", "true"]);
   });
+
+  it("keeps it too where no link of the list was pressed, with a router and without", () => {
+    const isOpen = (name: string) =>
+      list().getByRole("button", { name }).getAttribute("aria-expanded");
+    const { rerender, unmount } = render(<DocsPage tree={many} path="/docs/two/1" />);
+    fireEvent.click(list().getByRole("button", { name: "Three" }));
+    rerender(<DocsPage tree={many} path="/docs/two/2" />);
+    expect([isOpen("One"), isOpen("Two"), isOpen("Three")]).toEqual(["false", "true", "true"]);
+    unmount();
+    render(<DocsPage tree={many} path="/docs/one/1" />);
+    expect([isOpen("One"), isOpen("Two"), isOpen("Three")]).toEqual(["true", "true", "true"]);
+  });
+
+  it("keeps a group folded that people have folded, also in a short list", () => {
+    const short = many.map(({ title, pages }) => ({ title, pages: pages.slice(3, 6) }));
+    const under = () => list().getByRole("button", { name: `${labels.unfold} One 5` });
+    const { unmount } = render(<DocsPage tree={short} path="/docs/two/4" />);
+    expect(under().getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(under());
+    unmount();
+    render(<DocsPage tree={short} path="/docs/two/6" />);
+    expect(under().getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("takes the link that jumps over the list for no page of it", () => {
+    const { unmount } = render(<DocsPage tree={many} path="/docs/two/1" />);
+    const jump = screen.getByRole("link", { name: labels.skipTree });
+    fireEvent.click(jump);
+    unmount();
+    expect(JSON.stringify(Object.values(sessionStorage))).not.toContain("top");
+  });
 });
 
 describe("the text", () => {

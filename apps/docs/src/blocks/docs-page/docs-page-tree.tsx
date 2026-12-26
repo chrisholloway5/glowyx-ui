@@ -15,6 +15,7 @@ import {
   NavListSubTrigger,
   useEdgeInset,
   useIsomorphicLayoutEffect,
+  useStableCallback,
 } from "glowyx-ui";
 import { MenuIcon } from "lucide-react";
 import { type MouseEvent, useRef, useState } from "react";
@@ -30,46 +31,57 @@ export interface DocsTreeProps {
 /** Up to here all pages are in sight, and more than these fold up by group. */
 const MOST_OPEN = 24;
 
-const KEY = "docs-page-tree";
-
-/** What the page before left behind: the link that was pressed, how far down it stood, and what was open. */
+/** What the page before left behind. */
 interface Left {
-  href: string;
-  top: number;
   open: readonly string[];
+  /** How far down the list was. */
+  scroll: number;
+  /** The link in it that led here, and how far below the top of the list it stood. */
+  pressed?: { href: string; top: number } | undefined;
 }
+
+/** A list is known by its first page: the guide and the API have a place each. */
+const keyOf = (tree: readonly DocsTreeGroup[]) => `docs-page-tree ${pagesIn(tree)[0]?.href}`;
 
 /** Where the browser keeps nothing, it lasts as long as the pages change without a reload. */
-let last: Left | undefined;
+const inMemory = new Map<string, Left>();
 
-function readLeft(): Left | undefined {
+function readLeft(key: string): Left | undefined {
   try {
-    const left = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Left | null;
-    if (left && typeof left.top === "number" && Array.isArray(left.open)) return left;
+    const left = JSON.parse(sessionStorage.getItem(key) ?? "null") as Left | null;
+    if (left && typeof left.scroll === "number" && Array.isArray(left.open)) return left;
+    return undefined;
   } catch {
     // Turned off, or not ours.
+    return inMemory.get(key);
   }
-  return last;
 }
 
-function leave(left: Left) {
-  last = left;
+function leave(key: string, left: Left) {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(left));
+    sessionStorage.setItem(key, JSON.stringify(left));
   } catch {
     // Full, or turned off.
+    inMemory.set(key, left);
   }
 }
+
+/** By then all groups are open that open with the page, in ms. */
+const SETTLED = 600;
+const HOLDS = ["pointerdown", "wheel", "touchstart", "keydown", "click"] as const;
 
 const groupKey = (title: string) => `group ${title}`;
 
-/** The branches that have to be open for the current page to be in sight. In a short list all are. */
-function branchesOf(tree: readonly DocsTreeGroup[], path: string) {
+/** The branches that have to be open for the current page to be in sight. */
+function wayTo(tree: readonly DocsTreeGroup[], path: string) {
+  const own = pagesIn(tree).find(({ href }) => plainPath(href) === plainPath(path));
+  return own ? [groupKey(own.section), ...own.above.map(({ href }) => href), own.href] : [];
+}
+
+/** What is open at first: in a short list all, in a long one the way to the current page. */
+function openAtFirst(tree: readonly DocsTreeGroup[], path: string) {
   const all = pagesIn(tree);
-  if (all.length <= MOST_OPEN) return all.map(({ href }) => href);
-  const own = all.find(({ href }) => plainPath(href) === path);
-  if (!own) return [];
-  return [groupKey(own.section), ...own.above.map(({ href }) => href), own.href];
+  return all.length <= MOST_OPEN ? all.map(({ href }) => href) : wayTo(tree, path);
 }
 
 function Page({ page, path, labels }: { page: DocsTreePage } & Omit<DocsTreeProps, "tree">) {
@@ -127,49 +139,88 @@ function List({ tree, path: address, labels, open, setOpen }: ListProps) {
 /** What is open, with the way to the current page always among it. */
 function useOpenBranches({ tree, path }: DocsTreeProps) {
   const [at, setAt] = useState(path);
-  const [open, setOpen] = useState<readonly string[]>(() => branchesOf(tree, plainPath(path)));
-  const add = (more: readonly string[]) => setOpen((now) => [...new Set([...now, ...more])]);
+  const [open, setOpen] = useState<readonly string[]>(() => openAtFirst(tree, path));
+  /** What was open is so again, and the way to the page is open too. */
+  const goOn = (before: readonly string[]) =>
+    setOpen([...new Set([...before, ...wayTo(tree, path)])]);
   if (at !== path) {
     setAt(path);
-    add(branchesOf(tree, plainPath(path)));
+    goOn(open);
   }
-  return { open, setOpen, add };
+  return { open, setOpen, goOn };
 }
 
 /**
- * The list beside the text. It scrolls by itself, and stands on the next page where it stood on this one:
- * the link that was pressed is still under the pointer.
+ * The list beside the text. It scrolls by itself, and stands on the next page where it stood on this one,
+ * whichever link led there: one that was pressed in it is still under the pointer.
  */
 export function DocsTreeColumn({ skipTo, ...props }: DocsTreeProps & { skipTo: string }) {
   const { path } = props;
+  const key = keyOf(props.tree);
   const box = useRef<HTMLDivElement>(null);
-  const { open, setOpen, add } = useOpenBranches(props);
-  /** The page whose list has been put in its place. */
-  const [placed, setPlaced] = useState<string>();
+  const { open, setOpen, goOn } = useOpenBranches(props);
+  /** The page whose list has been put in its place, and which list that is. */
+  const [placed, setPlaced] = useState<{ path: string; key: string; isOther: boolean }>();
+  const pressed = useRef<Left["pressed"]>(undefined);
 
   const topOf = (link: Element) =>
     link.getBoundingClientRect().top - (box.current?.getBoundingClientRect().top ?? 0);
+  const keep = useStableCallback(() => {
+    // Not before it has found its own place, or that of the page before would be lost.
+    if (placed === undefined || !box.current) return;
+    leave(placed.key, { open, scroll: box.current.scrollTop, pressed: pressed.current });
+  });
 
   // First what was open, and then the place, which is only right with that.
   useIsomorphicLayoutEffect(() => {
-    const left = readLeft();
-    if (left?.href === plainPath(path)) add(left.open);
-    setPlaced(path);
+    keep();
+    goOn(readLeft(key)?.open ?? openAtFirst(props.tree, path));
+    setPlaced({ path, key, isOther: placed !== undefined && placed.key !== key });
   }, [path]);
   useIsomorphicLayoutEffect(() => {
     const list = box.current;
-    const link = list?.querySelector<HTMLElement>("[aria-current=page]");
-    if (placed === undefined || !list || !link) return;
-    const left = readLeft();
-    const top = topOf(link);
-    if (left?.href === plainPath(placed)) list.scrollTop += top - left.top;
-    else if (top < 0 || top + link.offsetHeight > list.clientHeight)
-      list.scrollTop += top - list.clientHeight / 3;
+    if (placed === undefined || !list) return;
+    const left = readLeft(placed.key);
+    pressed.current = undefined;
+    // Without a place of its own it is where the browser has put it.
+    const start = left || placed.isOther ? (left?.scroll ?? 0) : list.scrollTop;
+    const put = () => {
+      list.scrollTop = start;
+      const link = list.querySelector<HTMLElement>("[aria-current=page]");
+      if (!link) return;
+      const top = topOf(link);
+      const room = list.clientHeight - link.offsetHeight;
+      if (left?.pressed?.href === plainPath(placed.path)) list.scrollTop += top - left.pressed.top;
+      else if (top < 0 || top > room) list.scrollTop += top - room / 2;
+    };
+    put();
+    // A group opens over a few frames, and until then the list is too short for its place.
+    // Whoever takes hold of it in the meantime has it.
+    const grown = new ResizeObserver(put);
+    for (const each of list.children) grown.observe(each);
+    const end = () => grown.disconnect();
+    const timer = setTimeout(end, SETTLED);
+    for (const type of HOLDS) list.addEventListener(type, end, { capture: true, passive: true });
+    return () => {
+      end();
+      clearTimeout(timer);
+      for (const type of HOLDS) list.removeEventListener(type, end, { capture: true });
+    };
   }, [placed]);
+  // However people leave: by a link in the text, the search or the button Back.
+  useIsomorphicLayoutEffect(() => {
+    window.addEventListener("pagehide", keep);
+    return () => {
+      window.removeEventListener("pagehide", keep);
+      keep();
+    };
+  }, [keep]);
 
   const note = ({ target }: MouseEvent) => {
-    const link = (target as Element).closest("a");
-    if (link) leave({ href: plainPath(link.pathname), top: topOf(link), open });
+    const link = (target as Element).closest<HTMLAnchorElement>("nav a");
+    if (!link) return;
+    pressed.current = { href: plainPath(link.pathname), top: topOf(link) };
+    keep();
   };
 
   return (
@@ -182,7 +233,9 @@ export function DocsTreeColumn({ skipTo, ...props }: DocsTreeProps & { skipTo: s
         "min-w-0 overflow-y-auto overscroll-contain",
         "lg:sticky lg:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--docs-bar,0px))] lg:max-h-[calc(100dvh-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+var(--docs-bar,0px))] lg:self-start lg:py-8 lg:pe-2",
         // Before the script the browser itself brings the current page into sight, where it can do that.
-        "[&_[aria-current=page]]:[scroll-initial-target:nearest]",
+        // It would do so again with each group that opens, so it ends once the list has its place.
+        placed === undefined &&
+          "[&_[aria-current=page]]:[scroll-initial-target:nearest] [&_[aria-current=page]]:[scroll-snap-align:center]",
         // On a phone a button opens it. Without scripts it is a small window above the text.
         "max-lg:hidden max-lg:noscript:mt-4 max-lg:noscript:block max-lg:noscript:max-h-56 max-lg:noscript:rounded-lg max-lg:noscript:border max-lg:noscript:border-border max-lg:noscript:p-3 print:hidden!",
       )}
