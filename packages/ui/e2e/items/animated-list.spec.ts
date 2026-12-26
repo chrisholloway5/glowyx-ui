@@ -53,11 +53,14 @@ const atRest = async (page: Page) => {
   await page.evaluate(() => new Promise(requestAnimationFrame));
 };
 
+const topOf = (item: Locator) => item.evaluate((el) => el.getBoundingClientRect().top);
+
 /**
- * Clicks `button`, which adds an item, waits until React has drawn it, and stops every animation there:
- * on a busy machine one could end before the test's next look. Gives how each item starts to slide.
+ * Clicks `button`, which adds an item or takes one away, waits until React has drawn that, and stops
+ * every animation there: on a busy machine one could end before the test's next look. Gives how each
+ * item starts to slide.
  */
-const add = (page: Page, button = "Add") =>
+const press = (page: Page, button = "Add") =>
   page.evaluate(async (button) => {
     const items = () => [...document.querySelectorAll("li")];
     const { length } = items();
@@ -70,6 +73,21 @@ const add = (page: Page, button = "Add") =>
       return frames.flatMap(({ translate }) => (translate ? [String(translate)] : []));
     });
   }, button);
+
+/** Where `item` sets out, once `press` has stopped it. */
+const startOf = (item: Locator) =>
+  item.evaluate((el) => {
+    for (const animation of el.getAnimations()) animation.currentTime = 0;
+    return el.getBoundingClientRect().top;
+  });
+
+/** Lets what `press` has stopped go on to its end. */
+const goOn = async (page: Page) => {
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) animation.play();
+  });
+  await atRest(page);
+};
 
 test("an item rises over its light, and keeps nothing of it", { tag: "@engines" }, async ({
   page,
@@ -128,13 +146,11 @@ test("the others move over for an item put on top", { tag: "@engines" }, async (
   await page.waitForTimeout(300);
   await atRest(page);
   const old = root.locator("li", { hasText: "Row 1" });
-  // An engine may show the new place for some frames before the slide takes hold.
-  const { before, tops } = await follow(old, "Add", 10);
-  expect(Math.min(...tops)).toBeGreaterThanOrEqual(before);
-  expect(Math.min(...tops)).toBeLessThan(before + 72);
-  // WebKit says that nothing runs any more a frame before the last piece of the way is gone.
-  await expect.poll(() => old.evaluate((el) => getComputedStyle(el).translate)).toBe("none");
-  expect(await old.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(before + 72, 0);
+  const before = await topOf(old);
+  await press(page);
+  expect(await startOf(old)).toBeCloseTo(before, 0);
+  await goOn(page);
+  expect(await topOf(old)).toBeCloseTo(before + 72, 0);
 });
 
 test("a second item on top of a moving list makes nothing jump", { tag: "@engines" }, async ({
@@ -155,9 +171,9 @@ test("a second item on top of a moving list makes nothing jump", { tag: "@engine
       },
       { index, ms },
     );
-  await add(page);
+  await press(page);
   const before = await hold(0, 100);
-  await add(page);
+  await press(page);
   expect(await hold(1, 0)).toBeCloseTo(before, 0);
 });
 
@@ -173,7 +189,7 @@ test("something above the list that grows doesn't count as a move", { tag: "@eng
   });
   // One row and a gap.
   const slide = ["0px -72px"];
-  expect(await add(page)).toEqual([[], slide, slide, slide, slide]);
+  expect(await press(page)).toEqual([[], slide, slide, slide, slide]);
 });
 
 test("under reduced motion an item is simply there, and nothing slides", {
@@ -268,15 +284,14 @@ for (const [scene, scroller, top] of [
     await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
     await atRest(page);
     const above = page.getByTestId("row-4");
-    const start = await above.evaluate((el) => el.getBoundingClientRect().top);
-    const { before, tops } = await follow(page.getByTestId("row-6"), "Dismiss 5", 2);
-    // Within two frames it has set out, and is not there yet.
-    expect(tops[1]).toBeLessThanOrEqual(before + 1);
-    expect(tops[1]).toBeGreaterThan(before - 60);
-    expect(await above.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(start, 0);
-    await atRest(page);
-    const end = await page.getByTestId("row-6").evaluate((el) => el.getBoundingClientRect().top);
-    expect(end).toBeCloseTo(before - 60, 0);
+    const below = page.getByTestId("row-6");
+    const start = await topOf(above);
+    const before = await topOf(below);
+    await press(page, "Dismiss 5");
+    expect(await startOf(below)).toBeCloseTo(before, 0);
+    expect(await topOf(above)).toBeCloseTo(start, 0);
+    await goOn(page);
+    expect(await topOf(below)).toBeCloseTo(before - 60, 0);
   });
 }
 
@@ -289,7 +304,7 @@ test("a list that is shown with a new item in it has nothing to slide from", {
   await expect(page.locator("li").first()).toBeHidden();
   // Long enough for whatever watches the sizes of the items to have run.
   await page.waitForTimeout(200);
-  expect(await add(page, "Show with news")).toEqual([[], [], [], []]);
+  expect(await press(page, "Show with news")).toEqual([[], [], [], []]);
 });
 
 test("a list that gets a new item just after it is shown slides by one row", {
@@ -301,7 +316,7 @@ test("a list that gets a new item just after it is shown slides by one row", {
   await expect(page.locator("li").first()).toBeHidden();
   await page.waitForTimeout(200);
   const slide = ["0px -60px"];
-  expect(await add(page, "Show, then get news")).toEqual([[], slide, slide, slide]);
+  expect(await press(page, "Show, then get news")).toEqual([[], slide, slide, slide]);
 });
 
 test("an item that grew is where the next one starts from", { tag: "@engines" }, async ({
@@ -311,8 +326,10 @@ test("an item that grew is where the next one starts from", { tag: "@engines" },
   await atRest(page);
   await page.getByRole("button", { name: "More" }).click();
   await page.waitForTimeout(200);
-  const { before, tops } = await follow(page.getByTestId("second"), "Add");
-  expect(Math.min(...tops)).toBeGreaterThanOrEqual(before - 0.5);
-  expect(tops[0]).toBeLessThan(before + 60);
-  expect(tops.at(-1)).toBeGreaterThan(before);
+  const second = page.getByTestId("second");
+  const before = await topOf(second);
+  await press(page);
+  expect(await startOf(second)).toBeCloseTo(before, 0);
+  await goOn(page);
+  expect(await topOf(second)).toBeGreaterThan(before);
 });
