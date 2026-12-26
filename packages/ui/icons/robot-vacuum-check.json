@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-check",
+  "title": "Robot vacuum with check",
+  "category": "cleaning",
+  "tags": [
+    "robot vacuum done",
+    "approved robot vacuum",
+    "confirmed robot vacuum",
+    "robot vacuum complete",
+    "cleaner done",
+    "approved cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-check" }]
+}

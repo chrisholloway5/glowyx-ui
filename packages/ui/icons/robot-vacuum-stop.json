@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-stop",
+  "title": "Robot vacuum with stop",
+  "category": "cleaning",
+  "tags": [
+    "stop robot vacuum",
+    "end robot vacuum",
+    "halt robot vacuum",
+    "robot vacuum ended",
+    "stop cleaner",
+    "end cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-stop" }]
+}
