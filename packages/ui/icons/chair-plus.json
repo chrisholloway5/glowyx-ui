@@ -1,0 +1,10 @@
+{
+  "id": "chair-plus",
+  "title": "Chair with plus",
+  "category": "furniture",
+  "tags": ["add chair", "new chair", "create chair", "extra chair", "add seat", "new seat"],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

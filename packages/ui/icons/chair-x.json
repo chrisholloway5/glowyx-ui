@@ -1,0 +1,17 @@
+{
+  "id": "chair-x",
+  "title": "Chair with cross",
+  "category": "furniture",
+  "tags": [
+    "delete chair",
+    "cancel chair",
+    "chair failed",
+    "close chair",
+    "delete seat",
+    "cancel seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

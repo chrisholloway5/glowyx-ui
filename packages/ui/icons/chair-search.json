@@ -1,0 +1,17 @@
+{
+  "id": "chair-search",
+  "title": "Chair search",
+  "category": "furniture",
+  "tags": [
+    "find chair",
+    "look for chair",
+    "browse chair",
+    "chair lookup",
+    "find seat",
+    "look for seat"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

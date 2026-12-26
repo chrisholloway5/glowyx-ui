@@ -1,0 +1,21 @@
+{
+  "id": "chair",
+  "title": "Chair",
+  "category": "furniture",
+  "names": ["chair", "seat"],
+  "shapes": [{ "part": "chair-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "dollar",
+    "star",
+    "percent",
+    "heart",
+    "user",
+    "search",
+    "minus"
+  ],
+  "corner": "top"
+}

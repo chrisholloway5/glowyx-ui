@@ -3,30 +3,16 @@
   "title": "Chair",
   "category": "home",
   "tags": ["seat", "dining room", "furniture", "sit"],
-  "allow": {
-    "pixels": "a thinner seat on the grid would nearly close in bold"
-  },
+  "allow": { "pixels": "a thinner seat on the grid would nearly close in bold" },
   "shapes": [
     {
       "role": "line",
       "points": [[6.75, 11.25], [6.75, 2.25], [17.25, 2.25], [17.25, 11.25]],
       "r": 1.5
     },
-    {
-      "role": "line",
-      "line": [6.75, 6.75, 17.25, 6.75]
-    },
-    {
-      "role": "body",
-      "rect": [5.25, 11.25, 13.5, 3.75, 1.5]
-    },
-    {
-      "role": "line",
-      "line": [6.75, 15, 6.75, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [17.25, 15, 17.25, 21.75]
-    }
+    { "role": "line", "line": [6.75, 6.75, 17.25, 6.75] },
+    { "role": "body", "rect": [5.25, 11.25, 13.5, 3.75, 1.5] },
+    { "role": "line", "line": [6.75, 15, 6.75, 21.75] },
+    { "role": "line", "line": [17.25, 15, 17.25, 21.75] }
   ]
 }
