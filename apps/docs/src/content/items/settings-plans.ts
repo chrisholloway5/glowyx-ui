@@ -39,9 +39,7 @@ export default {
       code: 'coming={{ plan: "starter", period: "month", seats: 5, date: "2026-07-15" }}',
     },
   ],
-  keyboard: [
-    { keys: "Arrow keys", action: "Chooses another plan, or one person more or less." },
-  ],
+  keyboard: [{ keys: "Arrow keys", action: "Chooses another plan, or one person more or less." }],
   accessibility:
     "The plans are a group of radio buttons, and the present one says so in its name. A new sum is read out once, after a pause. What another plan has less is a list in words and not only struck through. After a change the focus goes to the title, and what was done stands below it.",
   motion: "None of its own.",
