@@ -100,12 +100,15 @@ test("it doesn't take the focus, scroll your page or lead it back by itself", {
   await page.evaluate(() => history.pushState(null, "", "#second"));
   const field = page.getByRole("textbox", { name: "Your question" });
   await field.focus();
-  await page.evaluate(() => {
+  const state = await page.evaluate(async () => {
     scrollTo(0, 0);
     // A press by a script leaves the focus where it is.
     document.querySelector<HTMLElement>("[data-slot=sandbox-preview-bar] button")?.click();
+    // Read at once: it may be running again before anybody asks from outside.
+    await Promise.resolve();
+    return document.querySelector<HTMLElement>("[data-slot=sandbox-preview]")?.dataset.state;
   });
-  await expect(root(page)).toHaveAttribute("data-state", "loading");
+  expect(state).toBe("loading");
   await expect(inside(page).locator("#end")).toBeAttached();
   await ready(page);
   await page.getByRole("button", { name: "Console" }).evaluate((e: HTMLElement) => e.click());
