@@ -1,0 +1,14 @@
+{
+  "id": "dice-check",
+  "title": "Dice with check",
+  "category": "games",
+  "tags": [
+    "dice done",
+    "approved dice",
+    "confirmed dice",
+    "dice complete",
+    "chance done",
+    "approved chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dice-heart",
+  "title": "Dice with heart",
+  "category": "games",
+  "tags": [
+    "loved dice",
+    "liked dice",
+    "dice wishlist",
+    "health dice",
+    "loved chance",
+    "liked chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-heart" }]
+}

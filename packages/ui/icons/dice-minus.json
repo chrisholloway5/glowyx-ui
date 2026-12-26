@@ -1,0 +1,14 @@
+{
+  "id": "dice-minus",
+  "title": "Dice with minus",
+  "category": "games",
+  "tags": [
+    "remove dice",
+    "take away dice",
+    "fewer dice",
+    "less dice",
+    "remove chance",
+    "take away chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-minus" }]
+}

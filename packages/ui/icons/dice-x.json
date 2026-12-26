@@ -1,0 +1,14 @@
+{
+  "id": "dice-x",
+  "title": "Dice with cross",
+  "category": "games",
+  "tags": [
+    "delete dice",
+    "cancel dice",
+    "dice failed",
+    "close dice",
+    "delete chance",
+    "cancel chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-cross" }]
+}

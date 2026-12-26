@@ -1,0 +1,14 @@
+{
+  "id": "dice-user",
+  "title": "Dice with person",
+  "category": "games",
+  "tags": [
+    "my dice",
+    "assigned dice",
+    "dice owner",
+    "personal dice",
+    "my chance",
+    "assigned chance"
+  ],
+  "shapes": [{ "part": "dice" }, { "part": "badge-user" }]
+}
