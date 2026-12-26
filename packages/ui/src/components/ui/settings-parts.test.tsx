@@ -437,6 +437,7 @@ describe("SettingsForm", () => {
     await userEvent.click(screen.getByRole("link"));
     await userEvent.click(await screen.findByRole("button", { name: "Leave" }));
     await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     await act(() => new Promise((done) => setTimeout(done, 50)));
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });

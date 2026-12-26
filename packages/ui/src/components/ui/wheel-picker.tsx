@@ -369,6 +369,11 @@ function Column<Value extends WheelPickerValue>(
     if (roll.asked && open >= 0 && items[at]) setValue(items[at].value);
   });
 
+  /** Browsers say it a moment later. By then the next key may have sent it on to another row. */
+  const onScrollEnd = useStableCallback(() => {
+    if (roll.target === null || roll.target === placeNow()) settle();
+  });
+
   /**
    * A roll that hasn't moved for a while is over. Older browsers don't say so, and Safari doesn't after
    * each turn of a mouse wheel. Where one does, it has the time to speak first.
@@ -384,6 +389,8 @@ function Column<Value extends WheelPickerValue>(
   const rollTo = (place: number) => {
     const element = box.current;
     if (!element) return;
+    // A roll that was sent off hasn't moved yet, perhaps. It is called back by the next one, and only then over.
+    const wasMoving = roll.moving;
     roll.moving = true;
     roll.target = place;
     roll.at = mod(place, count);
@@ -392,7 +399,7 @@ function Column<Value extends WheelPickerValue>(
     if (reducedMotion || typeof element.scrollTo !== "function") {
       element.scrollTop = top;
       settle();
-    } else if (Math.abs(element.scrollTop - top) < 1) settle();
+    } else if (!wasMoving && Math.abs(element.scrollTop - top) < 1) settle();
     else {
       element.scrollTo({ top, behavior: "smooth" });
       // In a box that isn't drawn nothing scrolls, so nothing would come to rest either.
@@ -449,15 +456,15 @@ function Column<Value extends WheelPickerValue>(
   useEffect(() => {
     const element = box.current;
     if (!element) return;
-    element.addEventListener("scrollend", settle);
+    element.addEventListener("scrollend", onScrollEnd);
     // A wheel in a closed popover has no height, and can't be put into its place before it opens.
     const stop = observeSize(element, onSize);
     return () => {
-      element.removeEventListener("scrollend", settle);
+      element.removeEventListener("scrollend", onScrollEnd);
       stop();
       clearTimeout(roll.timer);
     };
-  }, [settle, onSize, roll]);
+  }, [onScrollEnd, onSize, roll]);
 
   const byHand = () => {
     roll.target = null;

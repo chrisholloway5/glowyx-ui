@@ -87,8 +87,14 @@ test("on a phone nothing can be resized, and a floating drawer keeps its gap", a
   expect((await box(drawer)).width).toBe(327);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Floating" }).click();
-  const floating = await box(page.getByRole("dialog", { name: "Floating" }));
-  expect([floating.y, 375 - floating.right, 600 - floating.bottom]).toEqual([8, 8, 8]);
+  const floating = page.getByRole("dialog", { name: "Floating" });
+  // Until its second frame it stands outside of the window, where it comes in from.
+  await expect
+    .poll(async () => {
+      const { y, right, bottom } = await box(floating);
+      return [y, 375 - right, 600 - bottom];
+    })
+    .toEqual([8, 8, 8]);
 });
 
 test("the inner edge says the width that a new size gives", async ({ page }) => {

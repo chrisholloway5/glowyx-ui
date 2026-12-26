@@ -63,6 +63,8 @@ function draw(props: Partial<Omit<ReturnsPickerProps, "ref">> = {}) {
 async function choose(name: string, reason: string) {
   await userEvent.click(within(details(name)).getByRole("combobox", { name: /^Reason/ }));
   await userEvent.click(await screen.findByRole("option", { name: reason }));
+  // The list goes before another one opens.
+  await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
 }
 
 function Owner({ onSend }: { onSend: (data: FormData) => void }) {

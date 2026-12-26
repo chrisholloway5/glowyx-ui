@@ -172,12 +172,13 @@ test("dragging the rail resizes it, folds it, and is remembered", { tag: "@engin
     await page.mouse.up();
   };
   await drag(300);
-  await expect.poll(() => mainLeft(page)).toBeGreaterThan(290);
-  const left = await mainLeft(page);
-  expect(left).toBeLessThan(310);
+  // The rail says it at once. The page beside it glides there on the last step.
+  const width = Number(await rail.getAttribute("aria-valuenow"));
+  expect(width).toBeGreaterThan(290);
+  expect(width).toBeLessThan(310);
+  await expect.poll(() => mainLeft(page)).toBe(width);
   await page.reload();
-  // It may have been on its last step still when it was measured.
-  await expect.poll(async () => Math.abs((await mainLeft(page)) - left)).toBeLessThan(4);
+  await expect.poll(() => mainLeft(page)).toBe(width);
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
 
   await rail.dblclick();
@@ -197,4 +198,34 @@ test("a pointer at the edge brings a closed one up over the page", async ({ page
   expect(await mainLeft(page)).toBe(0);
   await page.mouse.move(700, 300);
   await expect(panel(page)).toBeHidden();
+});
+
+test("goes again when the pointer leaves just as the rows take the place of the icons", async ({
+  page,
+}) => {
+  // Only Chromium can lose sight of the pointer here, and only when the next move comes before it has looked
+  // what is under the pointer now. The page is busy as the sidebar comes up, which brings that order about in
+  // some of the rounds.
+  test.slow();
+  let came = 0;
+  for (let round = 0; round < 10; round += 1) {
+    await open(page, "PeekingIcons");
+    const sidebar = page.locator("[data-slot=sidebar]");
+    await sidebar.evaluate((el) =>
+      new MutationObserver((_, observer) => {
+        observer.disconnect();
+        document.documentElement.dataset.came = "";
+        const start = performance.now();
+        while (performance.now() - start < 100);
+      }).observe(el, { attributeFilter: ["data-peek"] }),
+    );
+    const icon = await boxOf(page, "[data-slot=sidebar] li:first-child a");
+    await page.mouse.move(icon.x + icon.width / 2, icon.y + icon.height / 2);
+    await page.waitForTimeout(200);
+    await page.mouse.move(700, 300);
+    // Asked before the pointer left, it would give the browser the time to look.
+    if (await page.evaluate(() => "came" in document.documentElement.dataset)) came += 1;
+    await expect(sidebar).not.toHaveAttribute("data-peek", { timeout: 2000 });
+  }
+  expect(came).toBeGreaterThan(5);
 });

@@ -97,6 +97,25 @@ describe("Expanding Panels", () => {
     expect(open()).toEqual(["Lake"]);
   });
 
+  // React draws what a timer asks for a little later, and the pointer may be back by then.
+  it.each([
+    ["rests", () => fireEvent.pointerEnter(panelOf("Coast"), { pointerType: "mouse" })],
+    ["presses", () => fireEvent.click(button("Coast"))],
+  ])("opens the last one again for a pointer that %s there just as another opens", (_, back) => {
+    vi.useFakeTimers();
+    const onValueChange = vi.fn();
+    show({ onValueChange });
+    fireEvent.pointerEnter(panelOf("Forest"), { pointerType: "mouse" });
+    act(() => {
+      vi.advanceTimersByTime(100);
+      fireEvent.pointerLeave(panelOf("Forest"), { pointerType: "mouse" });
+      back();
+    });
+    act(() => void vi.advanceTimersByTime(100));
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(["forest", "coast"]);
+    expect(open()).toEqual(["Coast"]);
+  });
+
   it.each([
     ["a finger", {}, "touch"],
     ["any pointer when only a press may", { expandOn: "press" as const }, "mouse"],

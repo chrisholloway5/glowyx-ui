@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { frames } from "../../../test/frames.js";
 import { dateRangePresets } from "../../lib/date-periods.js";
 import type { DateRange } from "../../lib/date-utils.js";
 import {
@@ -176,6 +177,8 @@ describe("with a field", () => {
     render(<Typed />);
     await at.click(opener());
     await popup();
+    // The calendar takes the focus once it is drawn.
+    await frames();
     await at.click(screen.getAllByRole("spinbutton")[0] as HTMLElement);
     await at.paste("24/12/2027 - 28/12/2027");
     expect(texts()).toBe("24 12 2027 28 12 2027");

@@ -378,6 +378,8 @@ export const FloatingCard = forwardRef<HTMLElement, FloatingCardProps>(function 
         // React also hands on the keys of a menu that was opened from here, and stands elsewhere.
         if (!event.currentTarget.contains(event.target as Node)) return;
         event.preventDefault();
+        // It closes the card, not the dialog around it.
+        event.stopPropagation();
         close("escape-key", event.nativeEvent);
       },
     },

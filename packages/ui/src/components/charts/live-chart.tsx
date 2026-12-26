@@ -361,30 +361,8 @@ const keyframes =
 /** The row one is on. It is in the layer that glides, and goes along. */
 function Reading() {
   const frame = useChartFrame("LiveChart");
-  const { row, own, cursor, show } = useChartActive("LiveChart");
-  const { ids, visible, series, values } = frame;
-  const id = row === null ? null : (ids[row] ?? null);
-  const inSight = `${ids[visible[0] ?? -1]} ${visible.length}`;
-  const last = useRef({ id, inSight });
-
-  // A pointer that rests would be on the next row as soon as the oldest is gone. The row it chose is what counts. It is
-  // asked for twice: right after these effects the cursor goes back to where the keyboard was.
-  const wanted = useRef(-1);
-  useIsomorphicLayoutEffect(() => {
-    const before = last.current;
-    last.current = { id, inSight };
-    if (before.inSight === inSight || before.id === null || !own || !cursor.byPointer) return;
-    const at = ids.indexOf(before.id);
-    if (!visible.includes(at)) return cursor.hide();
-    wanted.current = at;
-    show(at);
-  });
-  useEffect(() => {
-    if (wanted.current < 0) return;
-    show(wanted.current);
-    wanted.current = -1;
-  });
-
+  const { row } = useChartActive("LiveChart");
+  const { series, values } = frame;
   if (row === null) return null;
   const left = `${round(frame.x(row))}%`;
   return (
@@ -885,6 +863,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
           onHiddenSeriesChange?.(keys);
         }}
         cursor={{
+          // The row under a pointer that rests goes along with the lines.
+          holds: true,
           locate: ({ x, width }) => {
             const shift = scene.pace && scene.clock ? scene.clock.time - scene.base : 0;
             const at = from + shift + (x / width) * span;

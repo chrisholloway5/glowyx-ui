@@ -1,5 +1,14 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { StrictMode, useRef, useState } from "react";
+import {
+  type ReactNode,
+  StrictMode,
+  startTransition,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { flushSync } from "react-dom";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
@@ -17,10 +26,11 @@ const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 interface PlotProps extends Partial<Omit<UseChartCursorOptions, "plotRef">> {
   name?: string;
   onCursor?: (cursor: ChartCursor) => void;
+  children?: (cursor: ChartCursor) => ReactNode;
 }
 
 /** The least that a chart draws around the hook. */
-function Plot({ name = "Sales", items = days, onCursor, ...options }: PlotProps) {
+function Plot({ name = "Sales", items = days, onCursor, children, ...options }: PlotProps) {
   const plotRef = useRef<HTMLDivElement>(null);
   const cursor = useChartCursor({
     items,
@@ -45,8 +55,39 @@ function Plot({ name = "Sales", items = days, onCursor, ...options }: PlotProps)
           {cursor.pinned ? <button type="button">Open {items[cursor.active]}</button> : null}
         </div>
       )}
+      {children?.(cursor)}
     </div>
   );
+}
+
+/** A part of a chart that goes to the last mark as soon as others are there, before the chart's own effects. */
+function ToLast({ show, items }: { show: ChartCursor["show"]; items: string[] }) {
+  useLayoutEffect(() => show(items.length - 1), [show, items]);
+  return null;
+}
+
+/** Shows the last three marks. New ones are first drawn where the old ones were, so they change twice at once. */
+function LastThree({ items = days, ...props }: PlotProps) {
+  const [from, setFrom] = useState(0);
+  useLayoutEffect(() => setFrom(items.length - 3), [items]);
+  return <Plot {...props} items={items.slice(from, from + 3)} />;
+}
+
+/** Marks that are kept outside of React, as many apps keep their rows. New ones are drawn together with a key or a click. */
+const store = {
+  items: days,
+  tell: () => {},
+  listen: (listener: () => void) => {
+    store.tell = listener;
+    return () => {};
+  },
+  set: (items: string[]) => {
+    store.items = items;
+    store.tell();
+  },
+};
+function StoredPlot(props: PlotProps) {
+  return <Plot {...props} items={useSyncExternalStore(store.listen, () => store.items)} />;
 }
 
 /** Two charts that share their cursor, as those of a group do. */
@@ -541,6 +582,188 @@ describe("useChartCursor", () => {
     });
   });
 
+  describe("when the marks change together with what the reader does", () => {
+    const later = ["Tue", "Wed", "Thu", "Fri", "Sat"];
+    const step = (to: string) => fireEvent.change(slider(), { target: { value: to } });
+
+    it("goes on with an arrow key from the mark that it was on", () => {
+      store.items = days;
+      render(<StoredPlot />);
+      act(() => slider().focus());
+      step("1");
+      act(() => {
+        store.set(later);
+        step("2");
+      });
+      expect(tooltip()).toHaveTextContent("Wed");
+      expect(slider()).toHaveValue("1");
+    });
+
+    it("pins what a click is on, and not what was pinned before", () => {
+      store.items = days;
+      render(<StoredPlot pinnable />);
+      layOut();
+      click(100);
+      expect(tooltip()).toHaveTextContent("Tue");
+      act(() => {
+        store.set(later);
+        click(300);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+      expect(tooltip()).toHaveAttribute("data-pinned", "true");
+    });
+
+    it("goes where a list beside the chart or an id sends it", () => {
+      store.items = days;
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      render(<StoredPlot onCursor={onCursor} />);
+      act(() => cursor?.show(1));
+      act(() => {
+        store.set(later);
+        cursor?.show(3);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+      act(() => {
+        store.set(days);
+        cursor?.goTo("Fri");
+      });
+      expect(tooltip()).toHaveTextContent("Fri");
+    });
+
+    it("goes there also when something else is drawn first", () => {
+      store.items = days;
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      render(<StoredPlot onCursor={onCursor} />);
+      act(() => cursor?.show(1));
+      act(() => {
+        startTransition(() => cursor?.show(3));
+        flushSync(() => store.set([...days]));
+        store.set(later);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+
+    it("goes to the one of the new marks that a part of the chart asks for right then", () => {
+      const toLast = (items: string[]) => (
+        <Plot items={items}>{({ show }) => <ToLast show={show} items={items} />}</Plot>
+      );
+      const { rerender } = render(toLast(days));
+      expect(tooltip()).toHaveTextContent("Fri");
+      rerender(toLast(later));
+      expect(tooltip()).toHaveTextContent("Sat");
+    });
+  });
+
+  describe("with a pointer at rest while the marks change", () => {
+    const later = ["Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    it("stays at its place among the marks, whichever stands there", () => {
+      const { rerender } = render(<Plot />);
+      layOut();
+      move(100);
+      expect(tooltip()).toHaveTextContent("Tue");
+      rerender(<Plot items={later} />);
+      expect(tooltip()).toHaveTextContent("Wed");
+    });
+
+    it("stays on its mark with holds, until that is gone for good", () => {
+      let cursor: ChartCursor | undefined;
+      const holding = (items: string[]) => (
+        <Plot
+          holds
+          items={items}
+          onCursor={(next) => {
+            cursor = next;
+          }}
+        />
+      );
+      const { rerender } = render(holding(days));
+      layOut();
+      move(100);
+      rerender(holding(later));
+      expect(tooltip()).toHaveTextContent("Tue");
+      expect(cursor?.byPointer).toBe(true);
+      rerender(holding(later.slice(1)));
+      expect(tooltip()).toBeNull();
+      expect(cursor?.byPointer).toBe(false);
+      // It would come back where the pointer has long been elsewhere.
+      rerender(holding(days));
+      expect(tooltip()).toBeNull();
+      move(101);
+      expect(tooltip()).toHaveTextContent("Tue");
+    });
+
+    it("is with holds on the mark of a move that is drawn together with other marks", () => {
+      const { rerender } = render(<Plot holds />);
+      layOut();
+      move(0);
+      act(() => {
+        move(400);
+        rerender(<Plot holds items={["Thu", "Fri"]} />);
+      });
+      expect(tooltip()).toHaveTextContent("Fri");
+      // The marks it moves over are the new ones.
+      move(0);
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+
+    it("stays on its mark when it is told to hold it, until it moves again", () => {
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      const { rerender } = render(<Plot onCursor={onCursor} />);
+      layOut();
+      act(() => cursor?.hold());
+      expect(tooltip()).toBeNull();
+      move(100);
+      act(() => cursor?.hold());
+      rerender(<Plot onCursor={onCursor} items={later} />);
+      expect(tooltip()).toHaveTextContent("Tue");
+      expect(cursor?.byPointer).toBe(true);
+      // From here on it is at its place among the marks again.
+      move(101);
+      expect(tooltip()).toHaveTextContent("Wed");
+      rerender(<Plot onCursor={onCursor} />);
+      expect(tooltip()).toHaveTextContent("Tue");
+      // Also on the mark of a move that isn't drawn yet.
+      act(() => {
+        move(300);
+        cursor?.hold();
+        rerender(<Plot onCursor={onCursor} items={later} />);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+
+    it("takes with holds one of several that stand side by side, and none that stand apart", () => {
+      const { rerender } = render(<Plot holds items={["a", "b", "c", "c"]} />);
+      layOut();
+      move(267);
+      rerender(<Plot holds items={["c", "c", "d", "e"]} />);
+      expect(tooltip()).toHaveTextContent("c");
+      // Nobody knows which of these it was.
+      rerender(<Plot holds items={["c", "d", "e", "c"]} />);
+      expect(tooltip()).toBeNull();
+    });
+
+    it("draws nothing while it moves about on one mark", () => {
+      const drawn = vi.fn();
+      render(<Plot onCursor={drawn} />);
+      layOut();
+      // React draws once more after a change before it lets equal ones go by.
+      for (const x of [100, 101]) move(x);
+      drawn.mockClear();
+      for (const x of [102, 103, 104]) move(x);
+      expect(drawn).not.toHaveBeenCalled();
+    });
+  });
+
   describe("sent to a mark by its id", () => {
     it("goes there when the marks have it, and back", () => {
       render(<Branch />);
@@ -570,6 +793,18 @@ describe("useChartCursor", () => {
     });
   });
 
+  it("goes to a mark by its id also when the marks change twice at once", () => {
+    let cursor: ChartCursor | undefined;
+    const onCursor = (next: ChartCursor) => {
+      cursor = next;
+    };
+    const { rerender } = render(<LastThree onCursor={onCursor} />);
+    act(() => slider().focus());
+    act(() => cursor?.goTo("Sat"));
+    rerender(<LastThree onCursor={onCursor} items={["Wed", "Thu", "Fri", "Sat", "Sun", "Mon"]} />);
+    expect(tooltip()).toHaveTextContent("Sat");
+  });
+
   it("goes on from the mark whose id was kept while the plot was away", () => {
     const place = { current: null as string | null };
     const { rerender } = render(<Plot key="a" place={place} />);
@@ -595,6 +830,7 @@ describe("useChartCursor", () => {
       expect(tooltip()).toBeNull();
       expect(new Set(seen.map(({ show }) => show)).size).toBe(1);
       expect(new Set(seen.map(({ hide }) => hide)).size).toBe(1);
+      expect(new Set(seen.map(({ hold }) => hold)).size).toBe(1);
     });
 
     it("takes a mark past the last for the last, and what is no mark for nothing", () => {

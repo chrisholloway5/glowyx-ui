@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { frames } from "../../test/frames.js";
 import { type UseHashOptions, useHash } from "./use-hash.js";
 
 let setHash: ReturnType<typeof useHash>[1];
@@ -114,7 +115,8 @@ describe("useHash", () => {
       </>,
     );
     fireEvent.click(screen.getByText("Prices"));
-    await waitFor(() => expect(shown()).toEqual(["prices"]));
+    await frames();
+    expect(shown()).toEqual(["prices"]);
   });
 
   it("still changes what is shown when the browser refuses to write", () => {

@@ -1,5 +1,12 @@
 import { AnimatedList, Card } from "glowyx-ui";
-import { type CSSProperties, type ReactNode, useState } from "react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { flushSync } from "react-dom";
 
 const plain: CSSProperties = { margin: 0, padding: 0, listStyle: "none" };
@@ -74,23 +81,23 @@ export function Below() {
   );
 }
 
-/** Forty rows, a button that puts `row-0` on top of them, and two that take one away. */
-function Long({ before, around, ...props }: LongProps) {
+/** Forty rows, a button that puts `row-0` on top of them, then `row--1`, and two that take one away. */
+function Long({ before, around, item: Item = "li", ...props }: LongProps) {
   const [shown, setShown] = useState(() => Array.from({ length: 40 }, (_, i) => i + 1));
   const dismiss = (row: number) => setShown(shown.filter((n) => n !== row));
   const list = (
     <AnimatedList {...props} style={{ ...plain, ...props.style }}>
       {shown.map((n) => (
-        <li key={n} data-testid={`row-${n}`} style={row}>
+        <Item key={n} data-testid={`row-${n}`} style={row}>
           {`Row ${n}`}
-        </li>
+        </Item>
       ))}
     </AnimatedList>
   );
   return (
     <>
       <div style={{ position: "fixed", zIndex: 1 }}>
-        <button type="button" onClick={() => setShown([0, ...shown])}>
+        <button type="button" onClick={() => setShown([(shown[0] ?? 1) - 1, ...shown])}>
           Add
         </button>
         <button type="button" onClick={() => dismiss(3)}>
@@ -110,12 +117,29 @@ interface LongProps {
   /** Space above the list, in pixels. */
   before: number;
   around?: (list: ReactNode) => ReactNode;
+  /** What each row is. Default: a plain `<li>`. */
+  item?: "li" | typeof Measured;
+  duration?: number;
   style?: CSSProperties;
   "data-testid"?: string;
 }
 
+/** Asks for its size in every commit, before the list's own effects. */
+function Measured({ style, ...props }: ComponentProps<"li">) {
+  const ref = useRef<HTMLLIElement>(null);
+  useLayoutEffect(() => {
+    ref.current?.getBoundingClientRect();
+  });
+  return <li {...props} ref={ref} style={{ ...row, ...style }} />;
+}
+
 export function LongInPage() {
   return <Long before={300} />;
+}
+
+/** The rows take their time to arrive. */
+export function LongArriving() {
+  return <Long before={300} duration={30} item={Measured} />;
 }
 
 export function LongInItself() {

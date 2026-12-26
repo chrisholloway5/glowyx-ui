@@ -1,5 +1,5 @@
-import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
-import { Profiler, StrictMode } from "react";
+import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { Profiler, StrictMode, useSyncExternalStore } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setReducedMotion, triggerIntersection } from "../../../test/observers.js";
@@ -29,6 +29,19 @@ const chart = (props: Partial<LiveChartProps<Row>> = {}) => (
     {...props}
   />
 );
+/** Rows that are kept outside of React, as many apps do. */
+const store = {
+  rows: [] as Row[],
+  tell: () => {},
+  listen: (listener: () => void) => {
+    store.tell = listener;
+    return () => {};
+  },
+};
+function FromStore() {
+  const data = useSyncExternalStore(store.listen, () => store.rows);
+  return chart({ data, window: 20_000, animate: "none" });
+}
 const slot = (name: string) =>
   document.querySelector<HTMLElement>(`[data-slot="live-chart-${name}"]`);
 const texts = (name: string) =>
@@ -271,6 +284,131 @@ describe("LiveChart", () => {
     await pass(3000);
     expect(slider).toHaveAttribute("aria-valuetext", said);
     expect(slot("guide")).toBeInTheDocument();
+  });
+
+  it("comes back from a hidden tab on the row where the reader was, by keyboard or by mouse", async () => {
+    const box = new DOMRect(0, 0, 400, 200);
+    const sized = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(box);
+    const said = () => screen.getByRole("slider").getAttribute("aria-valuetext");
+    const { rerender } = render(chart());
+    let second = 0;
+    const away = async (seconds: number) => {
+      hidePage(true);
+      for (let i = 0; i < seconds; i++) {
+        await pass(1000);
+        rerender(chart({ data: rowsTo(++second) }));
+      }
+      hidePage(false);
+    };
+    act(() => screen.getByRole("slider").focus());
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "50" } });
+    const byKey = said();
+    expect(byKey).toMatch(/1:59:48 PM: Load \d+$/);
+    await away(30);
+    expect(said()).toBe(byKey);
+
+    act(() => screen.getByRole("slider").blur());
+    fireEvent.pointerMove(slot("view") as HTMLElement, { clientX: 380, pointerType: "mouse" });
+    const byMouse = said();
+    expect(byMouse).toMatch(/2:00:25 PM: Load \d+$/);
+    await away(40);
+    expect(said()).toBe(byMouse);
+    expect(slot("guide")).toBeInTheDocument();
+    sized.mockRestore();
+  });
+
+  describe("a pointer that rests", () => {
+    const title = () => document.querySelector("[data-slot=chart-tooltip-title]")?.textContent;
+    const view = () => slot("view") as HTMLElement;
+    const point = (clientX: number) =>
+      fireEvent.pointerMove(view(), { clientX, pointerType: "mouse" });
+    beforeEach(() => {
+      // React 18 leaves the first event it handled there while developing, such as a click of an earlier test, and would
+      // take the window's next step for a part of it.
+      vi.stubGlobal("event", undefined);
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 0, 400, 200),
+      );
+      render(chart({ data: rowsTo(20, -80), window: 20_000 }));
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    });
+
+    it.each([
+      ["moved", 300, 100],
+      ["moved the other way", 100, 300],
+      ["only just arrived", null, 200],
+    ])("holds on to its row when the window moves on as it has %s", async (_, before, after) => {
+      point(after);
+      const wanted = title();
+      if (before === null) fireEvent.pointerLeave(view(), { pointerType: "mouse" });
+      else point(before);
+      expect(title()).not.toBe(wanted);
+      const drawn = path();
+      // A browser sends the move right before the frame that moves the window on, and React draws both at once.
+      await act(async () => {
+        point(after);
+        await vi.advanceTimersByTimeAsync(1100);
+      });
+      expect(path()).not.toBe(drawn);
+      expect(title()).toBe(wanted);
+      await pass(1100);
+      expect(title()).toBe(wanted);
+    });
+
+    it.each([
+      ["moved there", 200],
+      ["only just arrived", null],
+    ])("shows the newest row when an older one leaves as it has %s", async (_, before) => {
+      const rows = () => Number(screen.getByRole("slider").getAttribute("max")) + 1;
+      // Until the last of them is in the window. None come after it.
+      await pass(3000);
+      point(400);
+      const newest = title();
+      expect(newest).toMatch(/2:00:20 PM$/);
+      if (before === null) fireEvent.pointerLeave(view(), { pointerType: "mouse" });
+      else point(before);
+      const inSight = rows();
+      await act(async () => {
+        point(400);
+        await vi.advanceTimersByTimeAsync(1100);
+      });
+      expect(rows()).toBeLessThan(inSight);
+      expect(title()).toBe(newest);
+    });
+
+    it("is on the row of a move that comes right before a new row from a store", () => {
+      cleanup();
+      store.rows = rowsTo(20, -80);
+      render(<FromStore />);
+      point(300);
+      expect(title()).toMatch(/2:00:15 PM$/);
+      point(100);
+      expect(title()).toMatch(/2:00:05 PM$/);
+      const drawn = path();
+      // React 18 draws a store's rows first, and the move that has waited since before them only then.
+      act(() => {
+        point(300);
+        store.rows = rowsTo(21, -80);
+        store.tell();
+      });
+      expect(path()).not.toBe(drawn);
+      expect(title()).toMatch(/2:00:15 PM$/);
+    });
+
+    it("holds on to the newest row while older ones leave and none come", async () => {
+      // Until the last of them is in the window.
+      await pass(3000);
+      point(400);
+      const newest = title();
+      expect(newest).toMatch(/2:00:20 PM$/);
+      const left = Number.parseFloat(slot("guide")?.style.left ?? "");
+      await pass(4000);
+      expect(title()).toBe(newest);
+      expect(Number.parseFloat(slot("guide")?.style.left ?? "")).toBeLessThan(left - 10);
+    });
   });
 
   it("waits for data, and starts with the first row", async () => {

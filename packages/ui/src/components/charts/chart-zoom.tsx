@@ -139,7 +139,14 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
     const [from, to] = indexScale.domain;
     const [before, after] = beyond(frame);
     const level = orientation === "horizontal";
-    const button = (label: string, Icon: typeof ZoomIn, disabled: boolean, press: () => void) => (
+    const active = useRef<ChartActiveView | null>(null);
+    const button = (
+      label: string,
+      Icon: typeof ZoomIn,
+      disabled: boolean,
+      press: () => void,
+      zooms = true,
+    ) => (
       <Button
         key={label}
         variant="ghost"
@@ -148,7 +155,11 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
         // The one that has just done its last step keeps the focus.
         focusableWhenDisabled
         disabled={disabled}
-        onClick={press}
+        onClick={() => {
+          // A key may press it while the mouse rests on the plot. The tooltip stays on that row.
+          if (zooms) active.current?.cursor.hold();
+          press();
+        }}
         className="text-muted-foreground hover:text-foreground"
       >
         <Icon aria-hidden="true" />
@@ -162,15 +173,24 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
         ...props,
         children: (
           <>
+            <Follow into={active} />
             {/* Only while there is somewhere to go. The three after them keep their places. */}
             {range.isFull ? null : (
               // Back is to the left on every page, as the plot is.
               <span data-slot="chart-zoom-moves" dir="ltr" className="flex gap-0.5">
-                {button(text.back, level ? ChevronUp : ChevronLeft, !before, () =>
-                  range.pan(-BUTTON_MOVE),
+                {button(
+                  text.back,
+                  level ? ChevronUp : ChevronLeft,
+                  !before,
+                  () => range.pan(-BUTTON_MOVE),
+                  false,
                 )}
-                {button(text.forward, level ? ChevronDown : ChevronRight, !after, () =>
-                  range.pan(BUTTON_MOVE),
+                {button(
+                  text.forward,
+                  level ? ChevronDown : ChevronRight,
+                  !after,
+                  () => range.pan(BUTTON_MOVE),
+                  false,
                 )}
               </span>
             )}
@@ -244,13 +264,7 @@ function listen(latest: { current: Latest }, show: Show): () => void {
    * Keeps the tooltip on its row while the rows move under a resting pointer: the cursor counts the rows in sight, and
    * would go on with the same number.
    */
-  const hold = () => {
-    const now = show.active.current;
-    const at = now?.cursor.active;
-    if (now?.own && now.cursor.byPointer && at !== null && at !== undefined) {
-      flushSync(() => now.cursor.show(at));
-    }
-  };
+  const hold = () => show.active.current?.cursor.hold();
 
   // Steps wait for the next frame, however many events come before it. They are then drawn at once, so that the next one
   // goes on from what is on the screen.
@@ -269,6 +283,8 @@ function listen(latest: { current: Latest }, show: Show): () => void {
   /** Zooms so that the value at `at` of the plot stays there. */
   const zoomAt = (factor: number, at: number) => {
     const { from, to } = view();
+    // Only now, and not when the zoom was asked for: the pointer may have moved since.
+    hold();
     latest.current.frame.range.zoom(factor, from + at * (to - from));
   };
 
@@ -303,13 +319,14 @@ function listen(latest: { current: Latest }, show: Show): () => void {
       // In full view a swipe stays the browser's own, which goes back a page with it.
       if (!isZoomed()) return;
       event.preventDefault();
-      hold();
+      // Before the step, and not with it: a pointer that moves until then is on the row that comes to it. Drawn at once, or
+      // React 18 may draw the step first.
+      flushSync(hold);
       shifted += (sideways * lines) / box().length;
     } else if (held) {
       // At the limits too, or the browser would zoom the page from there on.
       event.preventDefault();
       noHint();
-      hold();
       // A pinch sends many small steps, a wheel one of a hundred and more.
       turned *= Math.exp(-Math.min(25, Math.max(-25, event.deltaY * lines)) / 100);
     } else {
@@ -391,7 +408,7 @@ function listen(latest: { current: Latest }, show: Show): () => void {
       plot.setPointerCapture?.(press.id);
       if (press.marks) window.addEventListener("keydown", onEscape, true);
       else {
-        hold();
+        flushSync(hold);
         plot.style.cursor = "grabbing";
       }
     }
@@ -426,6 +443,7 @@ function listen(latest: { current: Latest }, show: Show): () => void {
             return value !== null && value >= first && value <= last ? [value] : [];
           })
         : [];
+    hold();
     range.set([rows[0] ?? first, rows[rows.length - 1] ?? last]);
   };
 
@@ -474,7 +492,6 @@ function listen(latest: { current: Latest }, show: Show): () => void {
     const gesture = event as SafariGesture;
     if (event.type === "gesturestart") {
       scale = 1;
-      hold();
       return;
     }
     turned *= gesture.scale / scale;
@@ -491,6 +508,8 @@ function listen(latest: { current: Latest }, show: Show): () => void {
     // Ctrl with plus is the browser's own zoom.
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     if (!(slider instanceof HTMLInputElement) || slider.type !== "range") return;
+    // The slider is on the row of a mouse that rests over the plot, once its last move is drawn.
+    if (/^[-+=_0]$/.test(event.key)) flushSync(hold);
     const { range, visible, marks, indexScale } = latest.current.frame;
     const place = Number(slider.value);
     const row = marks ? marks[place]?.row : visible[place];

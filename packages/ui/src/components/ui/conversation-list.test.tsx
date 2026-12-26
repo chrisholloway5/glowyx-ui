@@ -84,6 +84,7 @@ const link = (name: string | RegExp) => screen.getByRole("link", { name });
 const choose = async (chat: string, entry: string) => {
   await userEvent.click(screen.getByRole("button", { name: `Options for ${chat}` }));
   await userEvent.click(await screen.findByRole("menuitem", { name: entry }));
+  await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
 };
 const rename = async (chat = "Trip to Porto") => {
   await choose(chat, "Rename");

@@ -91,6 +91,8 @@ export interface OpenOptions {
   hydrate?: "now" | "never" | number;
   /** `"none"`: no base styles. `"reset"`: an ordinary unlayered reset. Default `"none"`. */
   host?: "none" | "reset";
+  /** A scene for the end of the head: a script that has to run before the first frame. */
+  head?: string;
   dark?: boolean;
   dir?: "ltr" | "rtl";
 }
@@ -137,7 +139,7 @@ export function itemPage(slug: string) {
     async open(
       page: Page,
       scene: string,
-      { hydrate = "now", host = "none", dark = false, dir = "ltr" }: OpenOptions = {},
+      { hydrate = "now", host = "none", head, dark = false, dir = "ltr" }: OpenOptions = {},
     ): Promise<Locator> {
       // A real address, so that the page has a first paint of its own and init scripts run.
       const url = `http://127.0.0.1:4320/items-fixture/${slug}/${scene}`;
@@ -157,7 +159,7 @@ export function itemPage(slug: string) {
             `<!doctype html><html lang="en" dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
             `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scene}</title><link rel="icon" href="data:,">` +
             `<style>${styles}</style><style>body{margin:0;background:var(--background);` +
-            `color:var(--foreground);font-family:Georgia,serif}${host === "reset" ? reset : ""}</style></head>` +
+            `color:var(--foreground);font-family:Georgia,serif}${host === "reset" ? reset : ""}</style>${head ? built.html(head) : ""}</head>` +
             `<body><div id="root" data-scene="${scene}">${built.html(scene)}</div>${load}</body></html>`,
         }),
       );

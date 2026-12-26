@@ -14,6 +14,8 @@ const names = ["Overview", "Orders", "Products", "Reports"];
 const shownTabs = () => screen.getAllByRole("tab").map((tab) => tab.textContent);
 
 let tabs: typeof TabsParts;
+/** The menu's real file. It is read before each test: the first time takes a while, and none may end meanwhile. */
+let file: unknown;
 /** Is asked for the menu's file each time that the row is. */
 let load: () => Promise<unknown>;
 const asked = vi.fn();
@@ -25,8 +27,9 @@ beforeEach(async () => {
     asked();
     return load();
   });
+  file = await vi.importActual("./menu.js");
   tabs = await import("./tabs.js");
-});
+}, 30_000);
 
 function Shop({ width = 200 }: { width?: number }) {
   const { Tabs, TabsList, TabsTrigger } = tabs;
@@ -52,12 +55,12 @@ function held() {
   const wait = new Promise<void>((resolve) => {
     arrive = resolve;
   });
-  load = () => wait.then(() => vi.importActual("./menu.js"));
+  load = () => wait.then(() => file);
   return () => arrive();
 }
 
 it("asks for the menu's file only when a tab has no room", async () => {
-  load = () => vi.importActual("./menu.js");
+  load = () => Promise.resolve(file);
   const { rerender } = render(<Shop width={300} />);
   await new Promise((resolve) => setTimeout(resolve, 50));
   expect(shownTabs()).toEqual(names);

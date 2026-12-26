@@ -21,6 +21,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
@@ -77,7 +78,10 @@ const styles = [
   // The whole of a closed panel is its button. An open one leaves the press to what is in it.
   `${part("button")}{font:inherit;color:inherit;text-align:start;margin:0;padding:0;border:0;background:none;outline:none;cursor:pointer}`,
   // An attribute that isn't there is an empty text. Quotes may not stand here: React 18 escapes them.
-  `${closed} ${part("button")}::after{content:attr(data-none);position:absolute;inset:0}`,
+  `${part("button")}::after{content:attr(data-none);position:absolute;inset:0}`,
+  // Hidden and not gone. Chromium sends no pointerout for a thing that goes from under the pointer, and
+  // without it React doesn't hear that the pointer has left the panel, or come to the next one.
+  `${panel}[data-open] ${part("button")}::after{visibility:hidden}`,
   `${panel}[data-open] ${part("button")}{cursor:default}`,
   `${part("side")}{position:absolute;inset:auto auto 0 50%;translate:-50%;rotate:180deg;writing-mode:vertical-rl;`,
   "box-sizing:border-box;width:3rem;max-height:75%;padding:1.25rem 0;line-height:3rem;font-size:.9375rem;font-weight:500;",
@@ -211,7 +215,10 @@ export const ExpandingPanels = forwardRef<HTMLElement, ExpandingPanelsProps>(
           timer.current = window.setTimeout(() => {
             // Somebody who types or tabs in the open panel would lose their place with it.
             const row = (details.event.target as Element).closest(part("row"));
-            if (!row?.querySelector(`${part("content")} :focus-visible`)) setAsked(next, details);
+            if (row?.querySelector(`${part("content")} :focus-visible`)) return;
+            // Drawn at once. Until then the panel that shuts still counts as the open one, and a
+            // pointer that comes back to it, or presses it, would ask for nothing.
+            flushSync(() => setAsked(next, details));
           }, rest);
       },
       [forget, setAsked],

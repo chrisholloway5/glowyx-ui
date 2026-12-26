@@ -81,6 +81,41 @@ test("opens under a pointer that rests, and stays under it", async ({ page }) =>
   );
 });
 
+for (const [way, place] of [
+  ["back to the last one", 1],
+  ["on to the next one", 4],
+] as const)
+  test(`opens under a mouse that goes ${way} just as another one opens`, async ({ page }) => {
+    // The third one opens a moment after the mouse came. Chromium could lose sight of the mouse when it
+    // went on right then, so it goes on a little later each time.
+    test.slow();
+    for (let wait = 88; wait <= 127; wait += 3) {
+      await open(page, "Row");
+      const third = await boxOf(panels(page).nth(2));
+      const { x, y } = await boxOf(panels(page).nth(place - 1));
+      await page.mouse.move(third.x + 3, third.y + 40);
+      await page.waitForTimeout(wait);
+      await page.mouse.move(x + 3, y + 40);
+      await page.waitForTimeout(250);
+      await expect(
+        page.getByRole("button", { name: `Place ${place}` }),
+        `after ${wait} ms`,
+      ).toHaveAttribute("aria-expanded", "true");
+    }
+  });
+
+test("only a closed panel's button lies over the whole of it", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Row");
+  const cover = (place: number) =>
+    page
+      .getByRole("button", { name: `Place ${place}` })
+      .evaluate((button) => getComputedStyle(button, "::after").visibility);
+  expect(await cover(1)).toBe("hidden");
+  for (const place of [2, 3, 4, 5]) expect(await cover(place)).toBe("visible");
+});
+
 test("Tab passes the titles and the open link, and opens nothing", async ({ page }) => {
   await open(page, "Row");
   const stops: string[] = [];

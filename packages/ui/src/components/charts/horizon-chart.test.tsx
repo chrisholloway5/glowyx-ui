@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ChartZoom } from "./chart-zoom.js";
 import { HorizonChart, type HorizonChartProps } from "./horizon-chart.js";
 
 interface Row {
@@ -44,7 +45,10 @@ const movesOf = (key: string) => layersOf(key).map((layer) => layer.getAttribute
 /** The ranges of the key, as a screen reader hears them. */
 const ranges = () => texts("key-range");
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe("HorizonChart", () => {
   it("folds a value into as many layers as it has bands", () => {
@@ -202,6 +206,37 @@ describe("HorizonChart", () => {
     fireEvent.pointerLeave(view, { pointerType: "mouse" });
     expect(document.querySelector('[data-slot="chart-tooltip"]')).toBeNull();
     expect(texts("value")).toEqual(["75%", "30%", "0%"]);
+  });
+
+  it("stays on the row under a pointer that rests while a ChartZoom zooms, and that drags", () => {
+    vi.useFakeTimers();
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 200, 90),
+    );
+    const data = Array.from({ length: 21 }, (_, i) => ({ time: `T${i}`, a: i, b: 50, c: 90 }));
+    render(chart({ data, children: <ChartZoom /> }));
+    const view = slots("view")[0] as HTMLElement;
+    const mouse = { clientX: 100, clientY: 45, pointerType: "mouse", pointerId: 1, button: 0 };
+    const frame = () => act(() => vi.advanceTimersByTime(20));
+    const isOnIt = () => {
+      expect(document.querySelector('[data-slot="chart-tooltip"]')).toHaveTextContent("T10db-250%");
+      expect(slots("row").map((row) => row.hasAttribute("data-active"))).toEqual([
+        false,
+        true,
+        false,
+      ]);
+    };
+    fireEvent.pointerMove(view, { ...mouse, buttons: 0 });
+    isOnIt();
+    fireEvent.wheel(view, { ...mouse, deltaY: -100, ctrlKey: true });
+    frame();
+    isOnIt();
+    fireEvent.pointerDown(view, { ...mouse, buttons: 1 });
+    for (const clientX of [90, 80]) {
+      fireEvent.pointerMove(view, { ...mouse, buttons: 1, clientX });
+      frame();
+      isOnIt();
+    }
   });
 
   it("has a column for each row in the table", () => {

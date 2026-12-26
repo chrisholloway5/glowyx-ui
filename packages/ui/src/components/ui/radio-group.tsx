@@ -52,7 +52,7 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
       data-slot="radio-group-item"
       className={mergeClassName(
         [
-          "peer inline-flex size-(--glowyx-radio-group-size,--spacing(4)) shrink-0 items-center justify-center rounded-full border-(length:--glowyx-radio-group-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
+          "peer inline-flex align-middle size-(--glowyx-radio-group-size,--spacing(4)) shrink-0 items-center justify-center rounded-full border-(length:--glowyx-radio-group-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
           "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
