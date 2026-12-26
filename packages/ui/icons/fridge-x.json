@@ -1,0 +1,17 @@
+{
+  "id": "fridge-x",
+  "title": "Fridge with cross",
+  "category": "appliances",
+  "tags": [
+    "delete refrigerator",
+    "cancel refrigerator",
+    "refrigerator failed",
+    "close refrigerator",
+    "delete fridge",
+    "cancel fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

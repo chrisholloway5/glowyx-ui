@@ -1,0 +1,11 @@
+{
+  "title": "Wind turbine further left, for a badge",
+  "shapes": [
+    { "role": "line", "line": [8.25, 6.75, 8.25, 2.25] },
+    { "role": "line", "line": [8.25, 6.75, 8.25, 2.25], "turn": [120, 8.25, 9] },
+    { "role": "line", "line": [8.25, 6.75, 8.25, 2.25], "turn": [240, 8.25, 9] },
+    { "role": "body", "circle": [8.25, 9, 2.25] },
+    { "role": "line", "line": [8.25, 11.25, 8.25, 21.75] },
+    { "role": "line", "line": [5.25, 21.75, 11.25, 21.75] }
+  ]
+}
