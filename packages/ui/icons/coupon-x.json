@@ -10,8 +10,5 @@
     "delete promo code",
     "cancel promo code"
   ],
-  "shapes": [
-    { "part": "ticket-notched" },
-    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
-  ]
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-cross" }]
 }
