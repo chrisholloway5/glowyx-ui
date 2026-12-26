@@ -155,7 +155,7 @@ export default {
   category: "ai",
   keywords: ["iframe", "artifact", "playground", "live preview", "generated page", "html", "csp"],
   imports: ["SandboxPreview"],
-  usage: '<SandboxPreview title="Water counter" html={answer.html} />',
+  usage: '<SandboxPreview title="Greeting" html="<h1>Hello</h1>" />',
   examples: [
     "sandbox-preview-basic",
     "sandbox-preview-errors",
@@ -210,7 +210,17 @@ export default {
       },
       inherits: div,
     },
-    { component: "SandboxPreviewFrame", rows: {}, inherits: div },
+    {
+      component: "SandboxPreviewFrame",
+      rows: {
+        className: {
+          type: "string",
+          description:
+            "Your classes. basis-96 makes it 384px high where the preview has no height of its own.",
+        },
+      },
+      inherits: div,
+    },
     {
       component: "SandboxPreviewConsole",
       rows: {
@@ -233,7 +243,7 @@ export default {
     axes: {
       variant: ["framed", "plain"],
       device: ["full", "tablet", "phone"],
-      state: ["idle", "running", "error"],
+      state: ["idle", "running"],
     },
   },
   size: {

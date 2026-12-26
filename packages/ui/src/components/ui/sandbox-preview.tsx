@@ -445,14 +445,19 @@ function Page({ stage }: { stage: { width: number; height: number } | undefined 
     const own = element.current?.ownerDocument;
     const view = own?.defaultView;
     let isTab = false;
-    const press = ({ key }: KeyboardEvent) => {
-      isTab = key === "Tab";
-      // The focus moves before that. A press of the pointer in the frame comes later.
-      if (isTab) setTimeout(() => (isTab = false));
-    };
     const look = () => {
-      const isWithin = isTab && own?.activeElement === element.current;
-      element.current?.parentElement?.toggleAttribute("data-focus-within", isWithin);
+      const ground = element.current?.parentElement;
+      if (own?.activeElement !== element.current) ground?.removeAttribute("data-focus-within");
+      else if (isTab) ground?.setAttribute("data-focus-within", "");
+    };
+    const press = ({ key }: KeyboardEvent) => {
+      if (key !== "Tab") return;
+      isTab = true;
+      // Firefox says only after the blur where the focus went. A press of the pointer comes later.
+      setTimeout(() => {
+        look();
+        isTab = false;
+      }, 50);
     };
     view?.addEventListener("keydown", press, true);
     view?.addEventListener("blur", look);
@@ -485,7 +490,7 @@ function Page({ stage }: { stage: { width: number; height: number } | undefined 
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] data-focus-within:after:ring-(length:--glowyx-ring-width,3px) data-focus-within:after:ring-ring data-focus-within:after:ring-inset forced-colors:data-focus-within:after:outline-2 forced-colors:data-focus-within:after:-outline-offset-2",
         width ? "rounded-lg shadow-sm outline outline-border" : "inset-0",
       )}
-      // Physical sides: it is measured from the left, whichever way the text runs.
+      // Measured from the left, whichever way the text runs.
       style={
         width && stage
           ? { width: width * scale, height, top: EDGE, left: (stage.width - width * scale) / 2 }
