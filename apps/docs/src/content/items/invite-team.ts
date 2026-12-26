@@ -19,7 +19,7 @@ export default {
   makeItYours: [
     {
       text: "Pass `team` with the addresses that are in it or invited already, and `actions`. Without `actions` the section says that it is a sample.",
-      code: '"use client";\n\n<InviteTeam\n  team={team}\n  roles={rolesFor(me, roles)}\n  actions={{ send, makeLink, endLink }}\n/>',
+      code: '"use client";\n\n<InviteTeam\n  team={team}\n  roles={roles}\n  actions={{ send, makeLink, endLink }}\n/>',
     },
     {
       text: "`send` gets only the addresses that can go out. Give back the ones that didn't, each with the reason: they stay in the field, and the others are gone.",
