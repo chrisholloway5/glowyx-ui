@@ -371,6 +371,19 @@ describe("parts", () => {
     expect(ref.current).toHaveAttribute("id", "spent");
     expect(inputRef.current).toBe(part("hours"));
   });
+
+  it("hands out the new first part when the parts change", () => {
+    const inputRef = createRef<HTMLInputElement>();
+    const field = (props: DurationFieldProps) => (
+      <DurationField inputRef={inputRef} locale="en-US" {...props} />
+    );
+    const { rerender } = render(field({ units: ["hour", "minute"] }));
+    expect(inputRef.current).toBe(part("hours"));
+    rerender(field({ units: ["minute"] }));
+    expect(inputRef.current).toBe(part("minutes"));
+    rerender(field({ entry: "text" }));
+    expect(inputRef.current).toBe(screen.getByRole("textbox"));
+  });
 });
 
 describe("one text", () => {

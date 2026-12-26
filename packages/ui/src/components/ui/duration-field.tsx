@@ -258,10 +258,12 @@ export const DurationField = forwardRef<HTMLDivElement, DurationFieldProps>(func
 
   const root = useRef<HTMLDivElement>(null);
   useImperativeHandle(forwardedRef, () => root.current as HTMLDivElement, []);
-  const control = () =>
-    root.current?.querySelector("[data-field-group-part]") as HTMLInputElement | null;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: another first part is another input
-  useImperativeHandle(inputRef, () => control() as HTMLInputElement, [isText, firstUnit]);
+  /** Another first part is another input. */
+  const first = isText ? "[data-field-group-part]" : `[data-date-segment=${firstUnit}]`;
+  const control = () => root.current?.querySelector<HTMLInputElement>(first);
+  useImperativeHandle(inputRef, () => root.current?.querySelector(first) as HTMLInputElement, [
+    first,
+  ]);
   const inherited = useContext(FieldVariantContext);
   const lineId = useId();
   const { announce, region } = useAnnounce();
