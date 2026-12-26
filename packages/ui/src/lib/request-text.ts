@@ -56,17 +56,6 @@ export interface ReadyRequest {
 
 const variable = /\{\{\s*([^{}]+?)\s*\}\}/g;
 
-/** Puts the values in the place of `{{name}}`. What nobody knows stays as it is. */
-function fill(text: string, variables: RequestVariables, showSecrets: boolean): string {
-  return text.replace(variable, (whole, name: string) => {
-    // Not `variables[name]` alone: every object has a "constructor".
-    const known = Object.hasOwn(variables, name) ? variables[name] : undefined;
-    if (known === undefined) return whole;
-    if (typeof known === "string") return known;
-    return showSecrets ? known.value : whole;
-  });
-}
-
 /** Every text of a request that may hold a variable. */
 function textsOf({ url, query = [], headers = [], auth, body }: RequestValue): string[] {
   const pairs = [...query, ...headers, ...(body?.kind === "form" ? body.pairs : [])];
@@ -109,10 +98,12 @@ function decode(text: string): string {
   }
 }
 
-/** Keeps `{{a b}}` whole, which is no part of an address yet. */
+const encodeField = (text: string) => new URLSearchParams([["", text]]).toString().slice(1);
+
+/** Keeps `{{a b}}` whole, which is no part of an address yet, and what stands for a secret. */
 const outsideVariables = (text: string, change: (part: string) => string) =>
   text
-    .split(/(\{\{[^{}]*\}\})/)
+    .split(/(\{\{[^{}]*\}\}|<secret>)/)
     .map((part, i) => (i % 2 ? part : change(part)))
     .join("");
 
@@ -177,17 +168,20 @@ export function isSecretName(name: string): boolean {
 /** Whether the value of a pair is kept to itself. What people have said about it counts first. */
 export const isSecretPair = ({ key, secret }: RequestPair): boolean => secret ?? isSecretName(key);
 
-/** "user:password@" before the name of a server. */
-const userInfo = /^([a-z][a-z\d+.-]*:\/\/)([^/?#@]*):([^/?#@]*)@/i;
+/** "user:password@" before the name of a server. The last "@" ends it, as in a browser. */
+const userInfo = /^([a-z][a-z\d+.-]*:\/\/)([^/?#:]*)(?::([^/?#]*))?@/i;
 
-/** What in the address is a secret, by its name. "password" is one before the server's name. */
+/**
+ * What in the address is a secret, by its name. "password" is one before the server's name, and "user" is
+ * what stands there alone: with many services that is the token.
+ */
 export function secretsInAddress({ url, query = [] }: RequestValue): string[] {
   const { pairs } = splitAddress(url);
   const names = [...pairs.map((pair) => ({ id: "", ...pair })), ...query]
     .filter((pair) => isSent(pair) && pair.value !== "" && isSecretPair(pair))
     .map(({ key }) => key.trim());
-  const [, , , password] = userInfo.exec(url) ?? [];
-  return [...new Set([...(password ? ["password"] : []), ...names])];
+  const [, , user, password] = userInfo.exec(url) ?? [];
+  return [...new Set([...(password ? ["password"] : user ? ["user"] : []), ...names])];
 }
 
 /** Stands in copied text where a secret was. */
@@ -239,20 +233,28 @@ export const hasNoBody = (method: string): boolean => /^(?:GET|HEAD)$/i.test(met
 
 function make(request: RequestValue, { variables = {}, secrets }: ReadyOptions) {
   const left = new Set<string>();
-  const write = (text: string) => {
-    if (!secrets) {
-      for (const [, name = ""] of text.matchAll(variable)) {
-        if (Object.hasOwn(variables, name) && typeof variables[name] === "object") left.add(name);
+  /**
+   * Puts the values in the place of `{{name}}`. What nobody knows stays as it is, and so does a secret.
+   * Where a secret belongs, any variable is one, also if nobody has said so.
+   */
+  const write = (text: string, isSecret = false) =>
+    text.replace(variable, (whole, name: string) => {
+      // Not `variables[name]` alone: every object has a "constructor".
+      const known = Object.hasOwn(variables, name) ? variables[name] : undefined;
+      if (known === undefined) return whole;
+      if (secrets || (typeof known === "string" && !isSecret)) {
+        return typeof known === "string" ? known : known.value;
       }
-    }
-    return fill(text, variables, secrets);
-  };
+      left.add(name);
+      return whole;
+    });
   const writePair = (pair: RequestPair): RequestPair => {
     const key = write(pair.key).trim();
+    const isSecret = isSecretPair(pair);
     // A variable is no secret itself, only what it stands for.
     const bare = pair.value.replace(variable, "").trim();
-    const isHidden = !secrets && isSecretPair(pair) && bare !== "" && bare !== "Bearer";
-    if (!isHidden) return { ...pair, key, value: write(pair.value) };
+    const isHidden = !secrets && isSecret && bare !== "" && bare !== "Bearer";
+    if (!isHidden) return { ...pair, key, value: write(pair.value, isSecret) };
     left.add(key);
     const [scheme] = /^(?:Bearer|Basic|Digest|Token) /i.exec(pair.value) ?? [""];
     return { ...pair, key, value: `${scheme}${HIDDEN}` };
@@ -260,9 +262,10 @@ function make(request: RequestValue, { variables = {}, secrets }: ReadyOptions) 
 
   let start = write(request.url.trim());
   if (!secrets) {
-    start = start.replace(userInfo, (_, scheme: string, user: string, password: string) => {
-      if (password) left.add("password");
-      return `${scheme}${user}:${password ? HIDDEN : ""}@`;
+    start = start.replace(userInfo, (whole, scheme: string, user: string, password?: string) => {
+      if (!password && !user) return whole;
+      left.add(password ? "password" : "user");
+      return `${scheme}${password ? `${user}:` : ""}${HIDDEN}@`;
     });
   }
   const { url, pairs } = splitAddress(start);
@@ -299,18 +302,23 @@ function make(request: RequestValue, { variables = {}, secrets }: ReadyOptions) 
       type = body.file?.type || "application/octet-stream";
     } else if (body.kind === "form") {
       const fields = body.pairs.filter(isSent).map(writePair);
-      sent = new URLSearchParams(fields.map(({ key, value }) => [key, value])).toString();
+      // What is only looked at stays readable. What is sent is encoded to the last sign.
+      const encode = (text: string) =>
+        secrets ? encodeField(text) : outsideVariables(text, encodeField);
+      sent = fields.map(({ key, value }) => `${encode(key)}=${encode(value)}`).join("&");
       type = contentTypes.form;
     } else {
-      const text =
-        secrets || body.kind !== "json"
-          ? body.text
-          : body.text.replace(textField, (whole, start: string, name: string, value: string) => {
-              if (!isSecretName(name) || value.replace(variable, "").trim() === "") return whole;
-              left.add(name);
-              return `${start}"${HIDDEN}"`;
-            });
-      sent = write(text);
+      let at = 0;
+      sent = "";
+      for (const field of body.kind === "json" && !secrets ? body.text.matchAll(textField) : []) {
+        const [whole, start = "", name = "", value = ""] = field;
+        if (!isSecretName(name)) continue;
+        const isVariable = value.replace(variable, "").trim() === "";
+        if (!isVariable) left.add(name);
+        sent += `${write(body.text.slice(at, field.index) + start)}"${isVariable ? write(value, true) : HIDDEN}"`;
+        at = field.index + whole.length;
+      }
+      sent += write(body.text.slice(at));
       type = contentTypes[body.kind];
     }
     if (!sent) sent = undefined;

@@ -178,6 +178,59 @@ describe("secrets", () => {
     expect(text).not.toContain(btoa("ada:pw-1"));
   });
 
+  // Nobody has said of these variables that they hold a secret.
+  const plain = { token: "pw-1", host: "https://api.example.com" };
+  it.each<[string, Partial<RequestValue>]>([
+    ["the authorization", { auth: { type: "bearer", token: "{{token}}" } }],
+    ["a header", { headers: [pair("Authorization", "Bearer {{token}}")] }],
+    ["a parameter", { query: [pair("api_key", "{{token}}")] }],
+    [
+      "a form",
+      { method: "POST", body: { kind: "form", pairs: [pair("password", "{{ token }}")] } },
+    ],
+    [
+      "a text in JSON",
+      {
+        method: "POST",
+        body: { kind: "json", text: '{"at": "{{host}}", "password": "{{token}}"}' },
+      },
+    ],
+  ])("in a variable stay out of %s", (_, part) => {
+    const request = get({ url: "{{host}}/v1", ...part });
+    const text = requestToText(request, "curl", { variables: plain });
+    expect(text).not.toContain("pw-1");
+    expect(text).toContain("https://api.example.com/v1");
+    expect(text).not.toContain("{{host}}");
+    expect(text).toMatch(/\{\{ ?token ?\}\}/);
+    expect(secretsOf(request, plain)).toEqual(["token"]);
+    expect(requestToText(request, "curl", { variables: plain, secrets: true })).toContain("pw-1");
+  });
+
+  it.each([
+    ["https://pw-1@api.example.com/v1", "https://<secret>@api.example.com/v1", "user"],
+    ["https://pw-1:@api.example.com/v1", "https://<secret>@api.example.com/v1", "user"],
+    ["https://ada:pw-1@pw-2@api.example.com", "https://ada:<secret>@api.example.com", "password"],
+  ])("before the server's name stay out of the text: %s", (url, written, name) => {
+    expect(requestToText(get({ url }), "curl")).toContain(`'${written}'`);
+    expect(secretsInAddress(get({ url }))).toEqual([name]);
+    expect(secretsOf(get({ url }))).toEqual([name]);
+    expect(readyRequest(get({ url })).url).toBe(url);
+  });
+  it("in a form leave a sign that can be read", () => {
+    const body = {
+      kind: "form",
+      pairs: [pair("pass word", "pw-1"), pair("token", "pw 1")],
+    } as const;
+    const request = get({ method: "POST", body });
+    expect(requestToText(request, "curl")).toContain("'pass+word=pw-1&token=<secret>'");
+    expect(readyRequest(request).body).toBe("pass+word=pw-1&token=pw+1");
+  });
+  it("aren't seen in an @ of a path or a parameter", () => {
+    const url = "https://api.example.com/@ada:x/a@b?mail=a:b@c";
+    expect(requestToText(get({ url }), "curl")).toContain(url);
+    expect(secretsInAddress(get({ url }))).toEqual([]);
+  });
+
   it("in the address are named", () => {
     expect(secretsInAddress(request)).toEqual(["password", "api_key", "token"]);
     expect(secretsInAddress(get({ query: [pair("token", "x", { off: true })] }))).toEqual([]);
