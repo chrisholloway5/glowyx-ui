@@ -40,6 +40,7 @@ export function UnitSwitch({
   );
 }
 
+/** A piece of its own, so that "104 cm" keeps its order in a page that runs from right to left. */
 export function Measure(measures: { metric: string; imperial: string }) {
-  return measures[useContext(UnitsContext)[0]];
+  return <bdi>{measures[useContext(UnitsContext)[0]]}</bdi>;
 }

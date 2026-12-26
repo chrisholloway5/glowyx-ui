@@ -82,6 +82,13 @@ function factsFor(
 const folding =
   "[--fold:7.5rem] @2xl:[--fold:none] @2xl:**:data-[slot=show-more-content]:[mask-image:none]! @2xl:**:data-[slot=show-more-action]:hidden";
 
+/** Two facts beside each other where one would be so wide that its value is far from its name. */
+const pairs = {
+  columns: "",
+  sheet: "@4xl:grid-cols-2 @4xl:gap-x-8",
+  folded: "@2xl:grid-cols-2 @2xl:gap-x-8",
+};
+
 /** What people want to know who aren't sure yet: a story, facts, how to look after it, papers. */
 export function ProductDetails({
   look = "columns",
@@ -105,18 +112,20 @@ export function ProductDetails({
     .filter(({ facts }) => facts.length > 0);
   const measured = shown.some(({ facts }) => facts.some(({ value }) => isPair(value)));
 
+  /** Between the first words of a part. A line may have a comma of its own. */
+  const apart = " · ";
   const parts: { id: string; title: string; summary: ReactNode; content: ReactNode }[] = [
     ...shown.map(({ title, facts }) => ({
       id: title,
       title,
       summary: facts.slice(0, 2).map(({ label, value }, at) => (
         <Fragment key={label}>
-          {at > 0 && ", "}
+          {at > 0 && apart}
           {label}: {isPair(value) ? <Measure {...value} /> : value}
         </Fragment>
       )),
       content: (
-        <DescriptionList layout="between" lines size="sm">
+        <DescriptionList layout="between" lines size="sm" className={pairs[look]}>
           {facts.map(({ label, value, when }) => (
             <DescriptionItem key={label}>
               <DescriptionTerm>{label}</DescriptionTerm>
@@ -136,7 +145,7 @@ export function ProductDetails({
           {
             id: "care",
             title: labels.care,
-            summary: care.slice(0, 2).join(", "),
+            summary: care.slice(0, 2).join(apart),
             content: (
               <ul className="m-0 flex list-disc flex-col gap-2 ps-5 text-sm marker:text-muted-foreground">
                 {care.map((line) => (
@@ -154,7 +163,7 @@ export function ProductDetails({
           {
             id: "downloads",
             title: labels.downloads,
-            summary: downloads.map(({ name }) => name).join(", "),
+            summary: downloads.map(({ name }) => name).join(apart),
             content: (
               <ul className="m-0 grid list-none gap-3 p-0 text-sm">
                 {downloads.map(({ name, href, bytes }) => (
@@ -164,13 +173,19 @@ export function ProductDetails({
                       className="group/file flex min-w-0 items-center gap-3 rounded-md text-foreground no-underline focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-4"
                     >
                       <FileThumb name={name} size="md" />
-                      <span className="min-w-0 wrap-anywhere">
+                      {/* In a sheet the part's title takes its line from the name, not from the drawing. */}
+                      <span
+                        className={cn(
+                          "min-w-0 wrap-anywhere",
+                          bytes !== undefined && "self-baseline",
+                        )}
+                      >
                         <span className="font-medium underline-offset-4 group-hover/file:underline">
                           {name}
                         </span>{" "}
                         {bytes !== undefined && (
                           <span className="block text-muted-foreground">
-                            {formatBytes(bytes, { locale })}
+                            <bdi>{formatBytes(bytes, { locale })}</bdi>
                           </span>
                         )}
                       </span>
@@ -234,7 +249,12 @@ export function ProductDetails({
   );
 
   const heading = (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 @2xl:mb-10">
+    <div
+      className={cn(
+        "mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 @2xl:mb-10",
+        look === "folded" && "max-w-3xl",
+      )}
+    >
       <SectionTitle size="sm" className="min-w-0">
         {title}
       </SectionTitle>
@@ -245,14 +265,14 @@ export function ProductDetails({
   );
 
   const part = ({ id, title, content }: (typeof parts)[number], className?: string) => (
-    <div key={id} className={cn("min-w-0", className)}>
+    <div key={id} className={cn("grid min-w-0 grid-cols-1 gap-3", className)}>
       <SectionItemTitle>{title}</SectionItemTitle>
       <ShowMore
         height="var(--fold)"
         moreLabel={labels.more}
         lessLabel={labels.less}
         hiddenLabel={title}
-        className={cn(folding, "mt-3 min-w-0")}
+        className={cn(folding, "min-w-0")}
       >
         {content}
       </ShowMore>
@@ -291,7 +311,7 @@ export function ProductDetails({
                 {parts.map((one) =>
                   part(
                     one,
-                    "@2xl:grid @2xl:grid-cols-[14rem_minmax(0,1fr)] @2xl:gap-x-8 @2xl:border-border @2xl:border-b @2xl:py-8",
+                    "@2xl:grid-cols-[14rem_minmax(0,1fr)] @2xl:items-baseline @2xl:gap-x-8 @2xl:border-border @2xl:border-b @2xl:py-8",
                   ),
                 )}
               </div>
@@ -300,7 +320,7 @@ export function ProductDetails({
           </div>
         )}
         {look === "folded" && (words || reasons || parts.length > 0) && (
-          <div className="grid grid-cols-1 gap-12">
+          <div className="grid max-w-3xl grid-cols-1 gap-12">
             {words}
             {parts.length > 0 && (
               // What is folded is found by the browser's own search, and opens then.
@@ -313,7 +333,9 @@ export function ProductDetails({
                     >
                       <span className="grid min-w-0 gap-0.5">
                         <span>{title}</span>{" "}
-                        <span className="font-normal text-muted-foreground text-sm">{summary}</span>
+                        <span className="font-normal text-muted-foreground text-sm in-data-panel-open:hidden">
+                          {summary}
+                        </span>
                       </span>
                     </AccordionTrigger>
                     <AccordionContent>{content}</AccordionContent>

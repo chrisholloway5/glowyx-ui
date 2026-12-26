@@ -57,14 +57,29 @@ it("switches all measures at once, and has no switch where nothing is measured",
 });
 
 it("begins with the measures it is told", () => {
-  render(<ProductDetails units="imperial" />);
+  const { rerender } = render(<ProductDetails units="imperial" />);
   expect(factOf("Length")).toBe("41 in");
+  rerender(<ProductDetails units="imperial" chosen={{ Size: "L" }} />);
+  expect(factOf("Length")).toBe("42 in for L");
 });
 
 it("names a file with its size, and links it", () => {
   render(<ProductDetails />);
   const link = screen.getByRole("link", { name: "Coating it again.pdf 1.2 MB" });
   expect(link.getAttribute("href")).toBe("/files/coating-it-again.pdf");
+});
+
+it("keeps a measure and the size of a file in one piece in a page that runs the other way", () => {
+  render(<ProductDetails chosen={{ Size: "L" }} />);
+  for (const text of ["107 cm", "26 by 18 cm", "1.2 MB"])
+    expect(screen.getByText(text).tagName).toBe("BDI");
+});
+
+it("keeps apart what a folded part has in it, also where a line of its own has a comma", () => {
+  render(<ProductDetails look="folded" />);
+  const said = screen.getAllByRole("button").map((one) => one.textContent);
+  expect(said).toContain("Origin Sewn in: Guimarães, Portugal · Article: MW-1042-RC");
+  expect(said).toContain(`Care ${data.care.slice(0, 2).join(" · ")}`);
 });
 
 it("says on a folded part what is in it", () => {

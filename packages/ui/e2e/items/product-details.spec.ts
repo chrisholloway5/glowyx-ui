@@ -68,3 +68,80 @@ test("an article number without a space breaks, and moves nothing out of the pag
       ).toBeLessThanOrEqual(0);
     }
 });
+
+test("in a sheet the title of a part stands on the line of its first fact", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openPiece(page, show, { props: { look: "sheet" } });
+  /** Where the letters stand: an empty box without a height sits on the line that they stand on. */
+  const lineOf = (text: string) =>
+    page
+      .getByText(text, { exact: true })
+      .first()
+      .evaluate((it) => {
+        const mark = document.createElement("span");
+        mark.style.display = "inline-block";
+        it.prepend(mark);
+        const { bottom } = mark.getBoundingClientRect();
+        mark.remove();
+        return bottom;
+      });
+  for (const [title, first] of [
+    ["Measures", "Length"],
+    ["Origin", "Sewn in"],
+    ["Care", "Wash at 30 degrees, gently"],
+    ["To download", "Coating it again.pdf"],
+  ] as const)
+    expect(Math.abs((await lineOf(title)) - (await lineOf(first))), title).toBeLessThanOrEqual(1.5);
+});
+
+test("a value stands near its name, however wide the page is", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const look of ["columns", "sheet", "folded"]) {
+    await openPiece(page, show, { props: { look } });
+    const pairs = page.locator("dl > div", { visible: true });
+    await expect(pairs.first()).toBeVisible();
+    const widest = await pairs.evaluateAll((all) =>
+      Math.max(...all.map((it) => it.getBoundingClientRect().width)),
+    );
+    expect(widest, look).toBeLessThanOrEqual(480);
+  }
+});
+
+test("a measure reads from its number on in a page that runs from right to left", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openPiece(page, show, { props: { chosen: { Size: "L" } }, dir: "rtl" });
+  for (const [text, from, to] of [
+    ["107 cm", "107", "cm"],
+    ["26 by 18 cm", "26", "cm"],
+    ["1.2 MB", "1.2", "MB"],
+  ] as const) {
+    const [number = 0, unit = 0] = await page.getByText(text).evaluate(
+      (it, words) => {
+        const node = document.createTreeWalker(it, NodeFilter.SHOW_TEXT).nextNode() as Text;
+        return words.map((word) => {
+          const range = document.createRange();
+          range.setStart(node, node.data.indexOf(word));
+          range.setEnd(node, node.data.indexOf(word) + word.length);
+          return range.getBoundingClientRect().left;
+        });
+      },
+      [from, to],
+    );
+    expect(number, text).toBeLessThan(unit);
+  }
+});
+
+test("a folded part that is open doesn't say its first facts twice", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openPiece(page, show, { props: { look: "folded" } });
+  const material = page.getByRole("button", { name: /^Material/ });
+  const said = material.getByText("Cotton with a coating free of wax");
+  await expect(said).toBeVisible();
+  await material.click();
+  await expect(said).toBeHidden();
+  await expect(page.getByRole("definition").filter({ hasText: "Cotton with" })).toBeVisible();
+});
