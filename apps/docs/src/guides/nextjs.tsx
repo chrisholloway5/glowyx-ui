@@ -68,6 +68,28 @@ import Link from "next/link";
       ),
     },
     {
+      id: "links-that-fetch-ahead",
+      title: "Links that fetch ahead",
+      content: (
+        <>
+          <P>
+            <InlineCode>next/link</InlineCode> fetches a page ahead as soon as its link is in view.
+            In Next.js 16.5 the new page stays empty if that breaks off or is refused just after the
+            click, as it does on a weak connection. In a static export that was built on Windows it
+            is always refused, because the files have other names there. With{" "}
+            <InlineCode>prefetch={"{false}"}</InlineCode> a link asks when it is followed, and the
+            page comes:
+          </P>
+          <CodeBlock
+            lang="tsx"
+            code={`<Link href="/pricing" prefetch={false}>
+  See prices
+</Link>`}
+          />
+        </>
+      ),
+    },
+    {
       id: "with-webpack",
       title: "With webpack",
       content: (
