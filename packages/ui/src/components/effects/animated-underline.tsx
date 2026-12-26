@@ -21,7 +21,8 @@ const of = (variant: string, declarations: string) =>
 
 const color = v("color");
 const line = `linear-gradient(${color},${color})`;
-const faint = `color-mix(in oklab,${color} 45%,transparent)`;
+/** With the theme's primary and text colours it still has 3:1 on the page: it says that this is a link. */
+const faint = `color-mix(in oklab,${color} 70%,transparent)`;
 const tint = `color-mix(in oklab,${color} 14%,transparent)`;
 /** From nothing at rest to `size` when it is on. */
 const grown = (size: string) => `calc(${size}*${v("on")})`;
@@ -49,7 +50,7 @@ const styles = [
   ),
   of(
     "lift",
-    `background-image:${line},linear-gradient(${faint},${faint});background-size:100% ${grown(v("thick"))},100% max(1px,${v("thick")}/2)`,
+    `background-image:${line},linear-gradient(${faint},${faint});background-size:100% ${grown(`(${v("thick")} + 1px)`)},100% max(1px,${v("thick")}/2)`,
   ),
   of(
     "wave",

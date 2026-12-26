@@ -36,7 +36,7 @@ describe("Animated Underline", () => {
   });
 
   it("can be the link itself, with its own name", () => {
-    render(<AnimatedUnderline render={<a href="/hours">Opening hours</a>} />);
+    render(<AnimatedUnderline render={<a href="/hours" />}>Opening hours</AnimatedUnderline>);
     const link = screen.getByRole("link", { name: "Opening hours" });
     expect(link).toHaveAttribute("href", "/hours");
     expect(link).toHaveAttribute("data-glowyx-animated-underline");
