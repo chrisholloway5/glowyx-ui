@@ -1,0 +1,14 @@
+{
+  "id": "cloud-stop",
+  "title": "Cloud with stop",
+  "category": "cloud",
+  "tags": [
+    "stop hosting",
+    "end hosting",
+    "halt hosting",
+    "hosting ended",
+    "stop online storage",
+    "end online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-stop" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-question",
+  "title": "Cloud with question mark",
+  "category": "cloud",
+  "tags": [
+    "hosting help",
+    "unknown hosting",
+    "hosting missing",
+    "which hosting",
+    "online storage help",
+    "unknown online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-question" }]
+}

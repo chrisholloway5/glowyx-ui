@@ -1,0 +1,17 @@
+{
+  "id": "cloud-dollar",
+  "title": "Cloud with dollar sign",
+  "category": "cloud",
+  "tags": [
+    "cloud cost",
+    "hosting price",
+    "hosting cost",
+    "paid hosting",
+    "hosting payment",
+    "online storage price",
+    "spending",
+    "billing",
+    "finops"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-dollar" }]
+}

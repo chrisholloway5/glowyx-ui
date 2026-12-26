@@ -1,0 +1,14 @@
+{
+  "id": "cloud-user",
+  "title": "Cloud with person",
+  "category": "cloud",
+  "tags": [
+    "my hosting",
+    "assigned hosting",
+    "hosting owner",
+    "personal hosting",
+    "my online storage",
+    "assigned online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-eye",
+  "title": "Cloud with eye",
+  "category": "cloud",
+  "tags": [
+    "view hosting",
+    "preview hosting",
+    "watch hosting",
+    "visible hosting",
+    "view online storage",
+    "preview online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-eye" }]
+}

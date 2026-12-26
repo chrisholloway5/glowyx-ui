@@ -1,0 +1,14 @@
+{
+  "id": "cloud-swap",
+  "title": "Cloud with two arrows",
+  "category": "cloud",
+  "tags": [
+    "transfer hosting",
+    "exchange hosting",
+    "swap hosting",
+    "replace hosting",
+    "transfer online storage",
+    "exchange online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-swap" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-code",
+  "title": "Cloud with angle brackets",
+  "category": "cloud",
+  "tags": [
+    "hosting code",
+    "hosting source",
+    "embed hosting",
+    "developer hosting",
+    "online storage code",
+    "online storage source"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-code" }]
+}

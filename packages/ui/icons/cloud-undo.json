@@ -1,0 +1,15 @@
+{
+  "id": "cloud-undo",
+  "title": "Cloud with arrow back",
+  "category": "cloud",
+  "tags": [
+    "restore hosting",
+    "undo hosting",
+    "return hosting",
+    "revert hosting",
+    "restore online storage",
+    "undo online storage"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cloud" }, { "part": "badge-undo" }]
+}

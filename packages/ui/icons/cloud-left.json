@@ -1,0 +1,15 @@
+{
+  "id": "cloud-left",
+  "title": "Cloud with arrow left",
+  "category": "cloud",
+  "tags": [
+    "previous hosting",
+    "hosting back",
+    "incoming hosting",
+    "receive hosting",
+    "previous online storage",
+    "online storage back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cloud" }, { "part": "badge-arrow-left" }]
+}

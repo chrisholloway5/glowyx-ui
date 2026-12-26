@@ -1,0 +1,14 @@
+{
+  "id": "cloud-trend",
+  "title": "Cloud with line going up",
+  "category": "cloud",
+  "tags": [
+    "hosting growth",
+    "rising hosting",
+    "hosting trend",
+    "hosting performance",
+    "online storage growth",
+    "rising online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-trend" }]
+}
