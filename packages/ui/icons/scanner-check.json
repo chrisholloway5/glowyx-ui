@@ -1,0 +1,14 @@
+{
+  "id": "scanner-check",
+  "title": "Scanner with check",
+  "category": "hardware",
+  "tags": [
+    "scanner done",
+    "approved scanner",
+    "confirmed scanner",
+    "scanner complete",
+    "scan done",
+    "approved scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-check" }]
+}

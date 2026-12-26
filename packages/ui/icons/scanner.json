@@ -3,10 +3,5 @@
   "title": "Flatbed scanner",
   "category": "devices",
   "tags": ["digitize", "digitise", "scan document", "copy"],
-  "shapes": [
-    { "role": "line", "line": [4.5, 11.25, 20.25, 3.75] },
-    { "role": "body", "rect": [2.25, 11.25, 19.5, 9, 3] },
-    { "role": "cut", "line": [6.75, 14.25, 17.25, 14.25] },
-    { "role": "dot", "circle": [17, 17.25, 1] }
-  ]
+  "shapes": [{ "part": "scanner" }]
 }

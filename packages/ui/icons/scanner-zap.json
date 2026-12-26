@@ -1,0 +1,14 @@
+{
+  "id": "scanner-zap",
+  "title": "Scanner with bolt",
+  "category": "hardware",
+  "tags": [
+    "fast scanner",
+    "instant scanner",
+    "scanner power",
+    "scanner automation",
+    "fast scan",
+    "instant scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-bolt" }]
+}

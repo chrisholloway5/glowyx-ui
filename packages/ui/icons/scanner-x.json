@@ -1,0 +1,14 @@
+{
+  "id": "scanner-x",
+  "title": "Scanner with cross",
+  "category": "hardware",
+  "tags": [
+    "delete scanner",
+    "cancel scanner",
+    "scanner failed",
+    "close scanner",
+    "delete scan",
+    "cancel scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-cross" }]
+}

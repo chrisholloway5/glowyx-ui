@@ -1,0 +1,14 @@
+{
+  "id": "scanner-lock",
+  "title": "Scanner with lock",
+  "category": "hardware",
+  "tags": [
+    "private scanner",
+    "locked scanner",
+    "protected scanner",
+    "secure scanner",
+    "private scan",
+    "locked scan"
+  ],
+  "shapes": [{ "part": "scanner" }, { "part": "badge-lock" }]
+}
