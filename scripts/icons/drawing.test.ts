@@ -125,3 +125,13 @@ it("lays a part on a body without a gap, its lines cut out", () => {
   expect(inside.shapes[1]?.clear).toBeUndefined();
   expect(badge({ inside: true, clear: 1.5 }).problems[0]).toContain('"inside" is true');
 });
+
+it("makes a part larger where there is room for it, with pens as thick as before", () => {
+  const on = (shape: object) => drawing({ ...about, shapes: [disc, shape] }, "x");
+  const wide = on({ part: "badge-check", scale: 1.25, inside: true, move: [-6.75, -6.75] });
+  expect(wide.problems).toEqual([]);
+  // The middle of the badge, 18.75, ends up at 12, and its left end 1.25 times as far from it as it was.
+  expect(wide.shapes[1]?.subpaths[0]?.segments[0]?.from).toEqual([8.25, 12.3125]);
+  expect(on({ part: "badge-check", scale: 3 }).problems[0]).toContain('"scale" is a number');
+  expect(on({ role: "cut", line: [6, 6, 9, 9], scale: 1.25 }).problems[0]).toContain("a part");
+});

@@ -519,13 +519,25 @@ export const moved = (dx: number, dy: number): Matrix => [1, 0, 0, 1, dx, dy];
 export const flipped = (axis: "x" | "y"): Matrix =>
   axis === "x" ? [-1, 0, 0, 1, 24, 0] : [1, 0, 0, -1, 0, 24];
 
-/** Applies a move, a turn or a flip. Anything that stretches would spoil the arcs. */
+/** Larger or smaller around a point. */
+export const scaled = (by: number, cx: number, cy: number): Matrix => [
+  by,
+  0,
+  0,
+  by,
+  cx - by * cx,
+  cy - by * cy,
+];
+
+/** Applies a move, a turn, a flip or a scale. Anything that stretches one way would spoil the arcs. */
 export function transform(subpaths: readonly Subpath[], m: Matrix): Subpath[] {
   const at = ([x, y]: Point): Point => [
     tidy(m[0] * x + m[2] * y + m[4]),
     tidy(m[1] * x + m[3] * y + m[5]),
   ];
-  const mirrored = m[0] * m[3] - m[1] * m[2] < 0;
+  const area = m[0] * m[3] - m[1] * m[2];
+  const mirrored = area < 0;
+  const by = Math.sqrt(Math.abs(area));
   return subpaths.map((subpath) => ({
     closed: subpath.closed,
     segments: subpath.segments.map((segment): Segment => {
@@ -542,6 +554,7 @@ export function transform(subpaths: readonly Subpath[], m: Matrix): Subpath[] {
         from,
         to,
         center,
+        radius: tidy(segment.radius * by),
         start,
         sweep: mirrored ? -segment.sweep : segment.sweep,
       };
