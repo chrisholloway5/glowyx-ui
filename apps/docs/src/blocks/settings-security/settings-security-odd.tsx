@@ -124,7 +124,13 @@ export function Odd({
                     {labels.signOutOthers}
                   </Button>
                 )}
-                <InlineMessage size="md" tone="error" live="assertive" className="empty:hidden">
+                <InlineMessage
+                  size="md"
+                  tone="error"
+                  toneLabel={labels.error}
+                  live="assertive"
+                  className="empty:hidden"
+                >
                   {out.message}
                 </InlineMessage>
               </Step>
@@ -176,7 +182,13 @@ export function Odd({
               {labels.oddNo}
             </Button>
           </div>
-          <InlineMessage size="md" tone="error" live="assertive" className="empty:hidden">
+          <InlineMessage
+            size="md"
+            tone="error"
+            toneLabel={labels.error}
+            live="assertive"
+            className="empty:hidden"
+          >
             {yes.message}
           </InlineMessage>
         </SettingsPanelBody>

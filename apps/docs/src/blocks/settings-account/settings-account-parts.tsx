@@ -61,6 +61,7 @@ export function useAct(labels: Labels, isSample: boolean) {
       <InlineMessage
         size="md"
         tone={message ? "error" : isSample ? "info" : "success"}
+        toneLabel={message ? labels.error : undefined}
         live="polite"
         className="empty:hidden"
       >
@@ -177,7 +178,13 @@ export function InPlace({
       className="max-w-md gap-4"
     >
       {children}
-      <InlineMessage size="md" tone="error" live="assertive" className="empty:hidden">
+      <InlineMessage
+        size="md"
+        tone="error"
+        toneLabel={labels.error}
+        live="assertive"
+        className="empty:hidden"
+      >
         {message}
       </InlineMessage>
       <div className="flex min-w-0 flex-wrap gap-2">

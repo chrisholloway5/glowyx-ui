@@ -156,7 +156,13 @@ export function SessionRow({
             </Button>
           )}
         </div>
-        <InlineMessage size="md" tone="error" live="assertive" className="empty:hidden">
+        <InlineMessage
+          size="md"
+          tone="error"
+          toneLabel={labels.error}
+          live="assertive"
+          className="empty:hidden"
+        >
           {message}
         </InlineMessage>
       </div>

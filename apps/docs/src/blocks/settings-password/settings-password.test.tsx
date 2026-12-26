@@ -27,7 +27,7 @@ testSectionContract(SettingsPassword, {
     ...[labels.firstTitle, labels.submitFirst, labels.doneFirst, labels.again, labels.sample],
     ...[labels.noCurrent, labels.noPassword, labels.weakPassword, labels.samePassword],
     ...[labels.hidePassword, labels.passwordShown, labels.passwordHidden, labels.capsLock],
-    ...[labels.offline, data.account],
+    ...[labels.error, labels.offline, data.account],
   ],
 });
 

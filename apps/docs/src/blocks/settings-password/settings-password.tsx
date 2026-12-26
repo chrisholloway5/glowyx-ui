@@ -248,6 +248,7 @@ export function SettingsPassword({
                 <FieldError />
                 <InlineMessage
                   tone={forgot.message ? "error" : "info"}
+                  toneLabel={forgot.message ? labels.error : undefined}
                   live="polite"
                   className="empty:hidden"
                 >
@@ -296,7 +297,13 @@ export function SettingsPassword({
                 </FieldItem>
               </Field>
             )}
-            <InlineMessage size="md" tone="error" live="assertive" className="empty:hidden">
+            <InlineMessage
+              size="md"
+              tone="error"
+              toneLabel={labels.error}
+              live="assertive"
+              className="empty:hidden"
+            >
               {problem}
             </InlineMessage>
           </Form>

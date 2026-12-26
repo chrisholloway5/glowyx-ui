@@ -77,6 +77,8 @@ export const labels = {
   capsLock: "Caps Lock is on",
   /** After too many tries. `time` is a time of day, such as "2:32 PM". */
   wait: (time: string) => `That was one try too many. It goes on at ${time}.`,
+  /** What a screen reader hears before an error, since it can't see the sign. */
+  error: "Error:",
   offline: "No answer came. Check your connection and try again. What you typed is still here.",
   /** In place of the other messages, as long as no `onSave` or `onForgot` is given. */
   sample: "This is a sample: nothing was changed or sent.",

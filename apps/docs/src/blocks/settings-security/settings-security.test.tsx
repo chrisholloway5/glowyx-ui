@@ -53,7 +53,7 @@ testSectionContract(SettingsSecurity, {
     ...[labels.odd, labels.oddYes, labels.oddNo, labels.oddThanks, labels.secure],
     ...[labels.secureText, labels.signOutOthers, labels.newPassword, labels.newPasswordText],
     ...[labels.checkProviders, labels.checkProvidersText, labels.secured],
-    ...[labels.offline, labels.sample],
+    ...[labels.error, labels.offline, labels.sample],
     ...events.map(({ place = "" }) => place),
   ],
 });

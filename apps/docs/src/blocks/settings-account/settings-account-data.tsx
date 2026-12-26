@@ -137,6 +137,8 @@ export const labels = {
     "You are signed out everywhere at once, and your keys stop working. What you have planned stays with Harbour Studio, under your name.",
   closeAction: "Close my account",
 
+  /** What a screen reader hears before an error, since it can't see the sign. */
+  error: "Error:",
   offline: "No answer came, so nothing has changed. Check your connection and try again.",
   retry: "Try again",
   /** In place of the other messages, as long as no `actions` are given. */

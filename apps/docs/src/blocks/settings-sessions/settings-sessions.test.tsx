@@ -35,6 +35,7 @@ testSectionContract(SettingsSessions, {
     labels.cancel,
     labels.retry,
     labels.onlyHere,
+    labels.error,
     labels.offline,
     labels.sample,
     ...sessions.map(({ address }) => address ?? ""),

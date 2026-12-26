@@ -32,7 +32,14 @@ testSectionContract(SettingsAccount, {
     ...[labels.removePhoneAsk, labels.removePhoneText, labels.phoneRemoved, labels.phoneNeeded],
     ...[labels.findCountry, labels.suggested, labels.noCountry, labels.onlyDigits],
     ...Object.values(labels.phoneProblem),
-    ...[labels.closeAction, labels.offline, labels.retry, labels.sample, data.country],
+    ...[
+      labels.closeAction,
+      labels.error,
+      labels.offline,
+      labels.retry,
+      labels.sample,
+      data.country,
+    ],
   ],
 });
 
