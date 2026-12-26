@@ -76,6 +76,10 @@ describe("leftInEnglish", () => {
     expect(leftInEnglish(holds(html), ["NY"])).toEqual(["Any NY"]);
     expect(leftInEnglish(holds(html))).toEqual(["Any NY", "Москва, NY 10013"]);
   });
+
+  it("leaves out what is printed on a key", () => {
+    expect(leftInEnglish(holds("<button>Искать <kbd>Ctrl</kbd></button>"))).toEqual([]);
+  });
 });
 
 describe("speakGerman", () => {
