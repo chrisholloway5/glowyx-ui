@@ -1411,6 +1411,7 @@ import resizableTextareaItem from "../content/items/resizable-textarea.ts";
 import responseComparisonItem from "../content/items/response-comparison.ts";
 import responsiveDialogItem from "../content/items/responsive-dialog.ts";
 import responsivePopoverItem from "../content/items/responsive-popover.ts";
+import restaurantItem from "../content/items/restaurant.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
@@ -2495,6 +2496,7 @@ export const items = listOf(
   wishlistButtonItem,
   docsSiteItem,
   portfolioItem,
+  restaurantItem,
   softwareSiteItem,
   articleHeaderItem,
   articleEndItem,

@@ -2,7 +2,7 @@
   "version": "0.3.0",
   "counts": {
     "components": 682,
-    "templates": 3,
+    "templates": 4,
     "icons": 7085,
     "fonts": 532,
     "variables": 951,
@@ -336,6 +336,7 @@
     "templates": {
       "docs-site": "Documentation | A handbook for a product: guides and reference from Markdown files, with a search.",
       "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
+      "restaurant": "Restaurant | A website for a restaurant, with a menu, tables to book and dishes to take home.",
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
     },
     "helpers": {
