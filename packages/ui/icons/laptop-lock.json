@@ -1,0 +1,14 @@
+{
+  "id": "laptop-lock",
+  "title": "Laptop with lock",
+  "category": "devices",
+  "tags": [
+    "private notebook computer",
+    "locked notebook computer",
+    "protected notebook computer",
+    "secure notebook computer",
+    "private computer",
+    "locked computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -9] }]
+}

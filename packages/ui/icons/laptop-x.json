@@ -1,0 +1,14 @@
+{
+  "id": "laptop-x",
+  "title": "Laptop with cross",
+  "category": "devices",
+  "tags": [
+    "delete notebook computer",
+    "cancel notebook computer",
+    "notebook computer failed",
+    "close notebook computer",
+    "delete computer",
+    "cancel computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -9] }]
+}

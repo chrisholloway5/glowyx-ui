@@ -1,0 +1,17 @@
+{
+  "id": "laptop-down",
+  "title": "Laptop with arrow down",
+  "category": "devices",
+  "tags": [
+    "download notebook computer",
+    "notebook computer down",
+    "save notebook computer",
+    "lower notebook computer",
+    "download computer",
+    "computer down"
+  ],
+  "shapes": [
+    { "part": "laptop" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -9] }
+  ]
+}

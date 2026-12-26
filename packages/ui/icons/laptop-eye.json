@@ -1,0 +1,14 @@
+{
+  "id": "laptop-eye",
+  "title": "Laptop with eye",
+  "category": "devices",
+  "tags": [
+    "view notebook computer",
+    "preview notebook computer",
+    "watch notebook computer",
+    "visible notebook computer",
+    "view computer",
+    "preview computer"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-eye", "inside": true, "move": [-6.75, -9] }]
+}

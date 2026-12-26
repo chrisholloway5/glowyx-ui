@@ -1,0 +1,14 @@
+{
+  "id": "laptop-alert",
+  "title": "Laptop with alert",
+  "category": "devices",
+  "tags": [
+    "notebook computer warning",
+    "notebook computer problem",
+    "notebook computer error",
+    "check notebook computer",
+    "computer warning",
+    "computer problem"
+  ],
+  "shapes": [{ "part": "laptop" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -9] }]
+}

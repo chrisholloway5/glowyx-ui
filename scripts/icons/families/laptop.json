@@ -1,0 +1,29 @@
+{
+  "id": "laptop",
+  "title": "Laptop",
+  "category": "devices",
+  "names": ["notebook computer", "computer"],
+  "shapes": [{ "part": "laptop" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "eye",
+    "minus",
+    "home",
+    "search",
+    "mail",
+    "lock",
+    "music",
+    "cog",
+    "camera",
+    "wifi",
+    "chart",
+    "user",
+    "pencil",
+    "shield",
+    "down"
+  ],
+  "inside": [12, 9.75]
+}
