@@ -14,6 +14,8 @@ export const serverSafe: readonly string[] = [
   "dist/components/charts/sequence-diagram-lines.js",
   "dist/components/effects/hover-swap.js",
   "dist/components/effects/seeded-art.js",
+  "dist/components/icons/animated-health.js",
+  "dist/components/icons/animated-weather.js",
   "dist/components/icons/chevron-toggle-icon.js",
   "dist/components/icons/copy-check-icon.js",
   "dist/components/icons/favorite-icons.js",
@@ -81,4 +83,5 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/timeline.js",
   "dist/hooks/use-loader.js",
   "dist/hooks/use-part.js",
+  "dist/hooks/use-render.js",
 ];

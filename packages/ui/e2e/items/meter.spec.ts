@@ -21,6 +21,45 @@ test("reads a group with its name and the words where there is no value", async 
   `);
 });
 
+for (const size of ["sm", "md", "lg"]) {
+  test(`the first and the last piece are as round inside the row as the others, ${size}`, async ({
+    page,
+  }) => {
+    await open(page);
+    // As a browser draws them: where two corners don't fit, it makes all four of the box smaller.
+    const corners = await page
+      .getByRole("meter", { name: `Pieces ${size}` })
+      .locator("[data-slot=meter-piece]")
+      .evaluateAll((all) =>
+        all.map((piece) => {
+          const style = getComputedStyle(piece);
+          const [topLeft = 0, topRight = 0, bottomRight = 0, bottomLeft = 0] = [
+            style.borderTopLeftRadius,
+            style.borderTopRightRadius,
+            style.borderBottomRightRadius,
+            style.borderBottomLeftRadius,
+          ].map(Number.parseFloat);
+          const { width, height } = piece.getBoundingClientRect();
+          const fit = Math.min(
+            1,
+            width / (topLeft + topRight),
+            width / (bottomLeft + bottomRight),
+            height / (topLeft + bottomLeft),
+            height / (topRight + bottomRight),
+          );
+          return { start: topLeft * fit, end: topRight * fit, height };
+        }),
+      );
+    const [first, second] = corners;
+    const last = corners.at(-1);
+    expect(first?.end).toBe(second?.end);
+    expect(last?.start).toBe(second?.start);
+    // The ends of the whole row are half circles.
+    expect(first?.start).toBe((first?.height ?? 0) / 2);
+    expect(last?.end).toBe(first?.start);
+  });
+}
+
 for (const dir of ["ltr", "rtl"] as const) {
   test(`fills from the start, and keeps its marks on the bar, ${dir}`, async ({ page }) => {
     await open(page, { dir });

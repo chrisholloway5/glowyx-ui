@@ -62,6 +62,62 @@ function SignUp() {
   );
 }
 
+/** A server that takes a moment, and finds something else wrong each time. */
+function Picky() {
+  const [errors, setErrors] = useState({});
+  const [count, setCount] = useState(0);
+  return (
+    <Form
+      errors={errors}
+      onFormSubmit={async () => {
+        setCount(count + 1);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        setErrors(count === 0 ? { name: "Too short." } : { email: "Taken." });
+      }}
+    >
+      {["name", "email"].map((name) => (
+        <Field key={name} name={name}>
+          <FieldLabel>{name}</FieldLabel>
+          <Input defaultValue="a" />
+          <FieldError />
+        </Field>
+      ))}
+      <Button type="submit">Send</Button>
+    </Form>
+  );
+}
+
+const forTheGuest = { guest: "Not a guest of ours." };
+
+/** A field that goes, and another that takes over its name later. */
+function Guest({ onSubmit }: { onSubmit: () => void }) {
+  const [guest, setGuest] = useState<string | null>("Bo");
+  return (
+    <Form
+      errors={forTheGuest}
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+    >
+      {guest && (
+        <Field key={guest} name="guest">
+          <FieldLabel>{guest}</FieldLabel>
+          <Input defaultValue={guest} />
+          <FieldError />
+        </Field>
+      )}
+      <button type="button" onClick={() => setGuest(null)}>
+        Remove
+      </button>
+      <button type="button" onClick={() => setGuest("Cy")}>
+        Add
+      </button>
+      <Button type="submit">Send</Button>
+    </Form>
+  );
+}
+
 /** A form that a reset leaves without errors, as Form's page describes. */
 function Resettable({ onFormSubmit }: { onFormSubmit: (values: object) => void }) {
   const [round, setRound] = useState(0);
@@ -204,6 +260,35 @@ describe("Form", () => {
     await userEvent.clear(field("Email"));
     await submit();
     expect(field("Email")).toHaveAccessibleDescription("Enter your email.");
+  });
+
+  it("moves the focus to what a server finds wrong, also the second time", async () => {
+    const user = userEvent.setup();
+    render(<Picky />);
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(field("name")).toHaveFocus());
+    expect(field("name")).toBeInvalid();
+    await user.keyboard("Ada");
+    expect(field("name")).toBeValid();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(field("email")).toHaveFocus());
+    expect(field("email")).toBeInvalid();
+    expect(field("name")).toBeValid();
+  });
+
+  it("keeps an error for a field that has gone from the one that takes over its name", async () => {
+    const user = userEvent.setup();
+    const sent = vi.fn();
+    render(<Guest onSubmit={sent} />);
+    expect(field("Bo")).toBeInvalid();
+    await user.click(screen.getByRole("button", { name: "Remove" }));
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(sent).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole("button", { name: "Add" }));
+    expect(field("Cy")).toBeValid();
+    expect(field("Cy")).not.toHaveAccessibleDescription();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(sent).toHaveBeenCalledTimes(2);
   });
 
   it("starts clean after a reset that gives it a new key and no errors", async () => {

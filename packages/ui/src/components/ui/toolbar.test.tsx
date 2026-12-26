@@ -54,6 +54,20 @@ describe("Toolbar", () => {
     expect(toolbar).toHaveAttribute("id", "text");
   });
 
+  it("takes the same kind of ref on every tool", () => {
+    const refs = [createRef<HTMLElement>(), createRef<HTMLElement>(), createRef<HTMLElement>()];
+    render(
+      <Toolbar label="Text">
+        <ToolbarButton ref={refs[0]}>Undo</ToolbarButton>
+        <ToolbarToggle ref={refs[1]}>Bold</ToolbarToggle>
+        <ToolbarLink ref={refs[2]} href="#help">
+          Help
+        </ToolbarLink>
+      </Toolbar>,
+    );
+    expect(refs.map((ref) => ref.current?.textContent)).toEqual(["Undo", "Bold", "Help"]);
+  });
+
   it("is one Tab stop, which returns to the tool used last", async () => {
     render(
       <>

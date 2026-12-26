@@ -31,6 +31,22 @@ test("marks by dragging in any direction, and no text", everywhere, async ({ pag
   expect(await range(page)).toBe("3:2>4:3");
 });
 
+test("ends a drag with Escape, and marks nothing after it", everywhere, async ({ page }) => {
+  await open(page);
+  const from = await middleOf(cell(page, "1/1"));
+  const to = await middleOf(cell(page, "3/2"));
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(to.x, to.y, { steps: 4 });
+  expect(await range(page)).toBe("1:1>3:2");
+  await page.keyboard.press("Escape");
+  expect(await range(page)).toBe("none");
+  await page.mouse.move(from.x, from.y, { steps: 4 });
+  await page.mouse.up();
+  expect(await range(page)).toBe("none");
+  await expect(cell(page, "3/2")).toBeFocused();
+});
+
 test("scrolls when a drag comes to the edge, and on past it", everywhere, async ({ page }) => {
   await open(page);
   const box = page.getByTestId("box");

@@ -258,7 +258,7 @@ export const NavbarBrand = forwardRef<HTMLElement, NavbarBrandProps>(function Na
   const link = usePart(
     "a",
     "navbar-brand",
-    "relative inline-flex min-h-8 min-w-0 max-w-full items-center gap-2 rounded-sm font-semibold text-foreground no-underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring [&_svg]:shrink-0",
+    "relative inline-flex min-h-8 min-w-0 max-w-full items-center gap-2 rounded-sm font-semibold text-foreground no-underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring [&_svg]:shrink-0",
     {
       ...props,
       href,
@@ -387,14 +387,13 @@ export const NavbarLink = forwardRef<HTMLElement, NavbarLinkProps>(function Navb
       children: (
         <>
           {children}
-          {isCurrent && (
-            <span
-              ref={mark}
-              aria-hidden="true"
-              data-slot="navbar-mark"
-              className="pointer-events-none absolute start-3 bottom-0.5 h-0.5 w-[calc(100%-1.5rem)] rounded-full bg-primary shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:hidden"
-            />
-          )}
+          {/* In every link, for the line to glide from the last one: one that is gone is nowhere. */}
+          <span
+            ref={mark}
+            aria-hidden="true"
+            data-slot="navbar-mark"
+            className="pointer-events-none absolute start-3 bottom-0.5 h-0.5 w-[calc(100%-1.5rem)] rounded-full bg-primary opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:hidden [[aria-current]:not([aria-current=false])>&]:opacity-100"
+          />
         </>
       ),
     },

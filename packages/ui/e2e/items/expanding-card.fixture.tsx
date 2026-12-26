@@ -8,7 +8,7 @@ import {
   ExpandingCardTitle,
   ExpandingCardTrigger,
 } from "glowyx-ui";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const picture = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><path fill="teal" d="M0 0h400v300H0z"/></svg>')}`;
 
@@ -62,6 +62,40 @@ export function Disabled() {
         <ExpandingCardTrigger disabled>Story</ExpandingCardTrigger>
       </ExpandingCardPreview>
     </ExpandingCard>
+  );
+}
+
+function Message() {
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => field.current?.focus(), []);
+  return <input ref={field} aria-label="Message" />;
+}
+
+/** The view closes for something else in the page. */
+export function LeadsOn() {
+  const [open, setOpen] = useState(false);
+  const [writes, setWrites] = useState(false);
+  return (
+    <>
+      <ExpandingCard open={open} onOpenChange={setOpen}>
+        <ExpandingCardPreview style={{ width: 220 }}>
+          <ExpandingCardTrigger>Story</ExpandingCardTrigger>
+        </ExpandingCardPreview>
+        <ExpandingCardContent>
+          <ExpandingCardTitle>The whole story</ExpandingCardTitle>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setWrites(true);
+            }}
+          >
+            Write to us
+          </button>
+        </ExpandingCardContent>
+      </ExpandingCard>
+      {writes && <Message />}
+    </>
   );
 }
 

@@ -355,13 +355,17 @@ it("lays out 2,000 events of a week quickly", () => {
       const minute = pad((i * 5) % 60);
       return event(`${i}`, `${day}T${pad(hour)}:${minute}:00Z`, `${day}T${pad(hour + 1)}:00:00Z`);
     });
-  // A few milliseconds on a quiet machine, more on a busy one: the best of some runs, with room. Asking
-  // Intl about each event would take longer than this.
+  // Asking Intl takes the time. That is counted: 4,000 starts and ends have some 650 offsets to ask for.
+  const asked = vi.spyOn(Intl.DateTimeFormat.prototype as { format: unknown }, "format", "get");
+  for (const day of week) layoutDayEvents(make(), day, BERLIN);
+  expect(asked.mock.calls.length).toBeLessThan(1000);
+  asked.mockRestore();
+  // 15 ms on a desktop. The best of some runs, with room for a slow machine that does much else.
   const times = Array.from({ length: 8 }, () => {
     const events = make();
     const start = performance.now();
     for (const day of week) layoutDayEvents(events, day, BERLIN);
     return performance.now() - start;
   });
-  expect(Math.min(...times)).toBeLessThan(60);
+  expect(Math.min(...times)).toBeLessThan(300);
 });

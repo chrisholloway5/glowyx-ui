@@ -1,10 +1,11 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { usePointerFollow } from "../../hooks/use-pointer-follow.js";
+import { useRender } from "../../hooks/use-render.js";
 import { cardClasses } from "../../lib/card-classes.js";
 import { within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, pickColors, sun } from "../../lib/glow.js";
@@ -52,7 +53,7 @@ export interface SpotlightCardOwnProps {
   intensity?: number | undefined;
 }
 
-export type SpotlightCardProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type SpotlightCardProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   SpotlightCardOwnProps;
 
 /**

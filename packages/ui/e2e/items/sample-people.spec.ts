@@ -20,7 +20,8 @@ test("a name of 34 letters keeps inside 8rem, and a stop of Tab shows it whole",
   await name.evaluate((element) => element.focus());
   await page.keyboard.press("Tab");
   await page.keyboard.press("Shift+Tab");
-  await expect(page.locator("[data-slot=tooltip-content]")).toHaveText(
+  // The tooltip that the stop between opened may still be on its way out.
+  await expect(page.locator("[data-slot=tooltip-content][data-open]")).toHaveText(
     /^Wilhelmina Rautenbach-Oosterhuizen$/,
   );
 });

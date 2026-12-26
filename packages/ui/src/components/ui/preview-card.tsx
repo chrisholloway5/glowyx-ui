@@ -6,6 +6,7 @@ import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { withoutScript } from "../../lib/script-address.js";
 
 /** Holds the open state of a link and the preview of where it goes. */
 export const PreviewCard = BasePreviewCard.Root;
@@ -24,7 +25,7 @@ export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTrigg
           "rounded-xs font-medium underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           className,
         )}
-        {...props}
+        {...withoutScript(props)}
       />
     );
   },

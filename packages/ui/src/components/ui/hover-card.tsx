@@ -519,7 +519,7 @@ const HoverCardPopup = forwardRef<
           // the scrolling and make the page longer.
           "relative flex max-h-(--available-height) w-80 scroll-py-4 flex-col gap-3 overflow-y-auto overscroll-contain p-4 text-sm",
           // In a column, the cover would otherwise be squashed before the card scrolls.
-          "[:where(&>*)]:shrink-0",
+          "[:where(&)>*]:shrink-0",
           // Browsers draw a scrollbar's track square, over the round corners.
           "[scrollbar-color:var(--input)_transparent]",
         ),
@@ -579,7 +579,7 @@ export const HoverCardMedia = forwardRef<HTMLElement, HoverCardMediaProps>(funct
   return usePart(
     "div",
     "hover-card-media",
-    "-mx-4 -mt-4 h-20 overflow-hidden bg-muted [:where(&>img)]:size-full [:where(&>img)]:object-cover",
+    "-mx-4 -mt-4 h-20 overflow-hidden bg-muted [:where(&)>:where(img)]:size-full [:where(&)>:where(img)]:object-cover",
     props,
     ref,
   );
@@ -605,9 +605,15 @@ export const HoverCardHeader = forwardRef<HTMLElement, HoverCardHeaderProps>(
     return usePart(
       "div",
       "hover-card-header",
-      // With large text on a small screen, what stands beside the words goes above and below them.
-      // Below a cover the picture reaches half into it, with a ring in the colour of the card.
-      "flex flex-wrap items-start gap-3 [[data-slot=hover-card-media]+&>[data-slot=avatar]]:-mt-9 [[data-slot=hover-card-media]+&>[data-slot=avatar]]:ring-4 [[data-slot=hover-card-media]+&>[data-slot=avatar]]:ring-popover",
+      cn(
+        // With large text on a small screen, what stands beside the words goes above and below them.
+        "flex flex-wrap items-start gap-3",
+        // Below a cover the picture reaches half into it, with a ring in the colour of the card. The header
+        // says so in variables: a rule that goes from the cover to the picture would have a browser style
+        // the pictures and buttons of a whole page again, as a menu opens beside them.
+        "[[data-slot=hover-card-media]+&]:[--glowyx-hover-card-lift:--spacing(-9)] [[data-slot=hover-card-media]+&]:[--glowyx-hover-card-ring:4px] [[data-slot=hover-card-media]+&]:[--glowyx-hover-card-ring-color:var(--popover)]",
+        "[:where(&)>:not(br):where([data-slot=avatar])]:mt-(--glowyx-hover-card-lift,0px) [:where(&)>:not(br):where([data-slot=avatar])]:ring-(length:--glowyx-hover-card-ring,0px) [:where(&)>:not(br):where([data-slot=avatar])]:ring-(color:--glowyx-hover-card-ring-color,currentcolor)",
+      ),
       {
         ...props,
         children: (

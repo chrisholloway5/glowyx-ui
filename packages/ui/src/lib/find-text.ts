@@ -155,14 +155,21 @@ function toWholeSigns(text: string, locale: string | undefined) {
 }
 
 /** Says whether a place begins and ends where a word does. `\b` knows Latin letters only. */
-function atWords(text: string, locale: string | undefined) {
+function wordsOf(text: string, locale: string | undefined) {
   const words = segmentsOf(text, locale, "word");
-  const wordAt = words && segmentAt(words);
+  // Where a place ends the next word begins. So each end keeps a word of its own: with one for both,
+  // a long word would be handed over twice for every place in it.
+  const [atStart, atEnd] = words ? [segmentAt(words), segmentAt(words)] : [];
   const inWord = /[\p{L}\p{M}\p{N}_]{2}/u;
-  const isEdge = (at: number) =>
+  const isEdge = (at: number, wordAt: typeof atStart) =>
     at === text.length ||
     (wordAt ? wordAt(at).start === at : !inWord.test(text.slice(at - 1, at + 1)));
-  return (start: number, end: number) => isEdge(start) && isEdge(end);
+  return {
+    begins: (start: number) => isEdge(start, atStart),
+    ends: (end: number) => isEdge(end, atEnd),
+    /** Where the word around a place is over, as far as anybody can tell. */
+    over: (start: number) => atStart?.(start).end ?? start + 1,
+  };
 }
 
 /** The terms a query stands for, as typed. */
@@ -198,17 +205,27 @@ export function findText(
 
   const { text: folded, places } = fold(text, rules);
   const whole = toWholeSigns(text, locale);
-  const isWord = wholeWords ? atWords(text, locale) : undefined;
+  const words = wholeWords ? wordsOf(text, locale) : undefined;
 
   /** The next place of a term, from a position in the folded text on. */
   function next(needle: string, term: string, from: number) {
-    for (let at = folded.indexOf(needle, from); at >= 0; at = folded.indexOf(needle, at + 1)) {
+    let at = folded.indexOf(needle, from);
+    while (at >= 0) {
       const after = at + needle.length;
       const rest = folded.slice(after, after + 1);
+      let on = at + 1;
       // e finds no é when accents count, though é is an e with an accent after it here.
-      if (startsWithVoicing.test(rest) || (matchAccents && startsWithAccent.test(rest))) continue;
-      const [start, end] = whole(places?.starts[at] ?? at, places?.ends[after - 1] ?? after);
-      if (!isWord || isWord(start, end)) return { needle, term, start, end, after };
+      if (!startsWithVoicing.test(rest) && !(matchAccents && startsWithAccent.test(rest))) {
+        const [start, end] = whole(places?.starts[at] ?? at, places?.ends[after - 1] ?? after);
+        if (!words || (words.begins(start) && words.ends(end)))
+          return { needle, term, start, end, after };
+        // From the middle of a word on to the next one: a long word has a place at each of its letters.
+        if (!words.begins(start)) {
+          const over = words.over(start);
+          while (on < folded.length && (places?.starts[on] ?? on) < over) on += 1;
+        }
+      }
+      at = folded.indexOf(needle, on);
     }
   }
 

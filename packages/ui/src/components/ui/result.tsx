@@ -222,11 +222,11 @@ export const ResultDetails = forwardRef<HTMLElement, ResultDetailsProps>(
       [
         "w-full max-w-md rounded-lg bg-muted px-4 py-3 text-foreground text-sm wrap-anywhere forced-colors:border",
         size === "lg" ? "mt-8" : "mt-5",
-        "[:where(&_dl)]:m-0 [:where(&_dl)]:grid [:where(&_dl)]:gap-2 [:where(&_dd)]:m-0",
+        "[:where(&)_:where(dl)]:m-0 [:where(&)_:where(dl)]:grid [:where(&)_:where(dl)]:gap-2 [:where(&)_:where(dd)]:m-0",
         // Name and value share a line while both have room. The value alone then stands at the end.
-        "[:where(&_dl>div)]:flex [:where(&_dl>div)]:flex-wrap [:where(&_dl>div)]:justify-between [:where(&_dl>div)]:gap-x-4 [:where(&_dl>div)]:text-start",
-        "[:where(&_dt)]:text-muted-foreground [:where(&_dd)]:min-w-0",
-        "[:where(&_code)]:select-all [:where(&_code)]:font-mono [:where(&_code)]:text-[0.9375em]",
+        "[:where(&)_:where(dl)>:where(div)]:flex [:where(&)_:where(dl)>:where(div)]:flex-wrap [:where(&)_:where(dl)>:where(div)]:justify-between [:where(&)_:where(dl)>:where(div)]:gap-x-4 [:where(&)_:where(dl)>:where(div)]:text-start",
+        "[:where(&)_:where(dt)]:text-muted-foreground [:where(&)_:where(dd)]:min-w-0",
+        "[:where(&)_:where(code)]:select-all [:where(&)_:where(code)]:font-mono [:where(&)_:where(code)]:text-[0.9375em]",
       ].join(" "),
       props,
       ref,

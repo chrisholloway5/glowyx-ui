@@ -317,6 +317,8 @@ function Chips({
         {hidden.size > 0 && (
           <span
             ref={moreRef}
+            // Or a page from right to left writes "3+".
+            dir="auto"
             data-slot="field-trigger-more"
             className="shrink-0 text-muted-foreground tabular-nums"
           >

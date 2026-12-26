@@ -146,11 +146,11 @@ const MOST = 500;
 const stripes =
   "[mask-image:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]";
 
-/** The same on the first swatches of the key: those of the bands below the center. */
+/** The same on the first swatches of the key, by a variable on their steps: those of the bands below the center. */
 const stripedKey = {
-  2: "[&_li:nth-child(-n+2)>[data-slot=horizon-chart-key-swatch]]:[mask-image:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]",
-  3: "[&_li:nth-child(-n+3)>[data-slot=horizon-chart-key-swatch]]:[mask-image:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]",
-  4: "[&_li:nth-child(-n+4)>[data-slot=horizon-chart-key-swatch]]:[mask-image:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]",
+  2: "[&_li:nth-child(-n+2)]:[--glowyx-horizon-chart-stripes:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]",
+  3: "[&_li:nth-child(-n+3)]:[--glowyx-horizon-chart-stripes:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]",
+  4: "[&_li:nth-child(-n+4)]:[--glowyx-horizon-chart-stripes:repeating-linear-gradient(-45deg,black_0_3px,rgb(0_0_0/0.4)_3px_4.5px)]",
 } as const;
 
 /** How the rows lie and fold. The parts below get it from the chart. */
@@ -538,7 +538,10 @@ function Key({ folding, own, low, high, format, words, text, rangeLabel }: KeyPr
         className={cn(
           // Without its colours the key would say nothing.
           "[&_[data-slot=horizon-chart-key-swatch]]:forced-color-adjust-none",
-          below && stripedKey[bands],
+          below && [
+            stripedKey[bands],
+            "[&_[data-slot=horizon-chart-key-swatch]]:[mask-image:var(--glowyx-horizon-chart-stripes,none)]",
+          ],
         )}
       />
     </div>

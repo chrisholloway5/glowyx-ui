@@ -26,6 +26,18 @@ test("choosing a country goes on to the number, Escape goes back to the button",
   expect(await sent(page)).toBe("+43301234567");
 });
 
+test("a press elsewhere closes the list, and the focus stays there", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await openPage(page);
+  await page.getByRole("combobox", { name: /^Country/ }).click();
+  const search = page.getByPlaceholder("Find a country");
+  await expect(search).toBeFocused();
+  await number(page).click();
+  await expect(search).toHaveCount(0);
+  await expect(number(page)).toBeFocused();
+});
+
 test("the caret stays where a digit goes in and where a letter is refused", {
   tag: "@engines",
 }, async ({ page }) => {

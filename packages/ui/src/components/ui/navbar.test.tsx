@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { recordAnimate, setReducedMotion } from "../../../test/observers.js";
 import { Input } from "./input.js";
 import {
   Navbar,
@@ -84,6 +85,18 @@ describe("Navbar", () => {
       </Navbar>,
     );
     expect(current()).toEqual([link("B")]);
+  });
+
+  it("slides the line from the last current link to the next, but not at first or with reduced motion", () => {
+    const animations = recordAnimate();
+    const { rerender } = render(site({ path: "/shop" }));
+    expect(animations).toHaveLength(0);
+    rerender(site({ path: "/events" }));
+    expect(animations).toHaveLength(1);
+    expect(link("Events")).toContainElement(animations[0]?.target as HTMLElement);
+    setReducedMotion(true);
+    rerender(site({ path: "/shop" }));
+    expect(animations).toHaveLength(1);
   });
 
   it("says where the brand leads, and names a logo without words", () => {

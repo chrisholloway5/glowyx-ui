@@ -13,7 +13,9 @@ export default function AvatarGroupExample() {
         <AvatarFallback>JD</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarFallback>+2</AvatarFallback>
+        <AvatarFallback>
+          <span dir="ltr">+2</span>
+        </AvatarFallback>
       </Avatar>
     </AvatarGroup>
   );

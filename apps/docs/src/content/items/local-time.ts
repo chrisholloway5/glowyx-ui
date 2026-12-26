@@ -171,7 +171,7 @@ export default {
   motion:
     "The tooltip fades in. With reduced motion it appears at once. A clock changes its text once a minute, or once a second with seconds, and rests in a hidden tab.",
   size: {
-    limit: 3300,
-    why: "Spans, clocks, a list and a tooltip of zones are one element that writes the same moment, and most apps need two of them.",
+    limit: 3350,
+    why: "Spans, clocks, a list and a tooltip of zones are one element that writes the same moment, and most apps need two of them. 65 bytes keep it on one line in Firefox.",
   },
 } as const satisfies Item;

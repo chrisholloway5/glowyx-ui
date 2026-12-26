@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import {
   TextHighlight,
   type TextHighlightProps,
@@ -94,6 +94,28 @@ export const Tight = () => (
     ))}
   </h2>
 );
+
+const boxes: CSSProperties[] = [
+  { float: "left" },
+  { display: "inline-block" },
+  { width: "fit-content" },
+  {},
+];
+/** Words in boxes that are as wide as they are: a float, a block in a line, a fitted block and a flex item. */
+export const Fitted = () =>
+  variants.flatMap((variant) =>
+    boxes.map((style, i) => (
+      <div
+        // biome-ignore lint/suspicious/noArrayIndexKey: the boxes stay as they are.
+        key={`${variant} ${i}`}
+        style={{ display: i === 3 ? "flex" : "flow-root" }}
+      >
+        <div style={style}>
+          <TextHighlight variant={variant}>before noon on Friday</TextHighlight>
+        </div>
+      </div>
+    )),
+  );
 
 export const Links = () => (
   <Page>

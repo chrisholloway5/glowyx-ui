@@ -28,6 +28,7 @@ import {
 } from "../../lib/date-format.js";
 import { isPlainDate } from "../../lib/date-utils.js";
 import { observeSize } from "../../lib/observe-size.js";
+import { linkTo } from "../../lib/script-address.js";
 import {
   epochOf,
   type InstantLike,
@@ -390,7 +391,7 @@ export const DeliveryTrackerHeader = forwardRef<HTMLDivElement, DeliveryTrackerH
                 >
                   {href ? (
                     <a
-                      href={href}
+                      {...linkTo(href)}
                       data-slot="delivery-tracker-link"
                       className="wrap-anywhere rounded-sm text-foreground underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
                     >
