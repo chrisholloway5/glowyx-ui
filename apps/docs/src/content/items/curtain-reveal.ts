@@ -98,4 +98,8 @@ export default {
     "Both parts are in the page in the order in which they are read. If somebody comes with the Tab key to something in the back that is covered, the page scrolls until the back is free. The page scrolls as it always does, by wheel, finger, keys and scroll bar.",
   motion:
     "Things move only while people scroll, and as far as they scroll. With reduced motion the back is still held, because that follows the scrolling alone, but `depth` does nothing. While the back is covered nothing in it runs, and on paper the two follow each other.",
+  size: {
+    limit: 2700,
+    why: "It holds a back of any height at either end, brings what has the focus out from behind the front, leads links to it, and keeps in its place what people press in it.",
+  },
 } as const satisfies Item;

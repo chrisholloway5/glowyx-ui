@@ -4730,6 +4730,18 @@
       ]
     },
     {
+      "name": "spoiler-text",
+      "type": "registry:ui",
+      "title": "Spoiler Text",
+      "description": "Covers a few words until the reader asks to see them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/spoiler-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "text-highlight",
       "type": "registry:ui",
       "title": "Text Highlight",
@@ -4761,6 +4773,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/typewriter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wave-text",
+      "type": "registry:ui",
+      "title": "Wave Text",
+      "description": "A soft wave that runs through the letters, for waiting or for play.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/wave-text.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4917,6 +4941,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/click-burst.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "curtain-reveal",
+      "type": "registry:ui",
+      "title": "Curtain Reveal",
+      "description": "The page slides up off a footer that waited below it, or over a title.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/curtain-reveal.tsx",
           "type": "registry:ui"
         }
       ]
