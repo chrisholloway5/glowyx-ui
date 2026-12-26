@@ -4,7 +4,7 @@ description: What you can do from a terminal without a line of code, with all op
 changed: 2026-12-08
 ---
 
-`nibfarer help` shows this list too, and `nibfarer help draw` what a command takes.
+The terminal has this list too: type `nibfarer help`.
 
 ## All commands
 

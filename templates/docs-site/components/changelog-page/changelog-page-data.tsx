@@ -67,11 +67,11 @@ export const releases: readonly Release[] = [
       "Each pen can draw small crosses in the corners first. If they don't meet, you see it before the drawing is spoiled.",
     changes: {
       new: [
-        "crosses in plot, for drawings in several colours",
-        "warmUp draws a line in the margin, so a dry pen skips there and not in the drawing",
+        "Crosses in the corners, one from each pen, for drawings in several colours",
+        "With warmUp the pen draws a line in the margin first, so a dry one skips there",
         "A plot that was cut off goes on from the line where it stopped",
       ],
-      better: ["preview names everything in an SVG file that a pen can't draw"],
+      better: ["The command preview names everything in an SVG file that a pen can't draw"],
       fixed: ["Hatching no longer leaves out the last line of a flat shape"],
     },
   },
@@ -80,13 +80,14 @@ export const releases: readonly Release[] = [
     date: "2026-11-19",
     version: "3.1",
     title: "Know how long it takes",
-    description: "estimate counts the ink, the way in the air and the minutes, and moves nothing.",
+    description:
+      "The new call estimate counts the ink, the way in the air and the minutes, and moves nothing.",
     changes: {
-      new: ["estimate, in both languages and as a command", "The size letter for paper"],
+      new: ["The call estimate, in both languages and as a command", "Paper in the size letter"],
       better: ["Sorting ten thousand lines takes a second, where it took eight"],
       fixed: [
         "The margin holds for text as well",
-        "release switches the motors off on machines with a third axis",
+        "After release the motors are off, also on machines with a third axis",
       ],
     },
   },
@@ -98,12 +99,12 @@ export const releases: readonly Release[] = [
     description:
       "The pen spends less time in the air by itself, and fill turns an area into lines.",
     notice:
-      "open is now connect, layer is pen, and the settings have moved to nibfarer.json. The sheet Move from 2 to 3 goes through all of it.",
+      "The call open is now connect, layer is now pen, and the settings have moved to nibfarer.json. The sheet Move from 2 to 3 goes through all of it.",
     changes: {
       new: [
-        "fill, with a gap and an angle",
+        "Closed shapes can be filled with lines, at the gap and the angle you want",
         "Lines are sorted unless you ask for your own order",
-        "nibfarer upgrade turns the old settings into the new file",
+        "The command nibfarer upgrade turns the old settings into the new file",
       ],
       better: ["A line that crosses the margin is cut there, and no longer left out"],
     },
@@ -124,9 +125,9 @@ export const releases: readonly Release[] = [
     date: "2026-03-04",
     version: "2.7",
     title: "Writing with single strokes",
-    description: "text writes letters that are made for a pen, with accents.",
+    description: "Letters that are made for a pen, with accents and in any height.",
     changes: {
-      new: ["text on a sheet, in any height"],
+      new: ["The call text writes on a sheet"],
       fixed: ["The arm goes to its corner after a plot that was stopped"],
     },
   },

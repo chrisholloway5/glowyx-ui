@@ -22,7 +22,7 @@ page.svg("harbour.svg", fit="inside")
 nibfarer draw harbour.svg --paper A4 --margin 15 --fit inside
 ```
 
-`inside` makes the drawing as large as the margin allows, in the middle of the sheet. `none` keeps the size that the file says, with its corner at `0, 0`. That is what you want for a drawing that has to have exact measures.
+With `inside` the drawing is as large as the margin allows, in the middle of the sheet. With `none` it keeps the size that the file says, and its corner is at `0, 0`. That is what you want for a drawing that has to have exact measures.
 
 ## What a pen can't draw
 

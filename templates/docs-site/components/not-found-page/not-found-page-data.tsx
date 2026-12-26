@@ -96,7 +96,7 @@ export const picture = (
     <path d="M20 66h200v48H20z" />
     <path
       className="ink"
-      d="M8 74h224l-14 40H22zM100 92h40v9h-40zM100 53a6 6 0 0 0 12 6h16a6 6 0 0 0 12-6M100 127a6 6 0 0 0 12 6h16a6 6 0 0 0 12-6"
+      d="M8 74h224l-14 40H22zM100 92h40v9h-40zM106 50h28v3a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6zM106 124h28v3a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6z"
     />
   </svg>
 );

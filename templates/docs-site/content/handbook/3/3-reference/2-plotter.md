@@ -37,20 +37,20 @@ plotter.plot(page, order="nearest", crosses=False)
 | `join` | number | `0.1` | Ends nearer than this become one line, in mm |
 | `crosses` | boolean | `false` | Whether each pen draws crosses in the corners |
 | `warmUp` | boolean | `false` | Whether each pen first draws a line in the margin |
-| `onPenChange` | function | none | Called with the name of the next pen. In Python `on_pen_change` |
+| `onPenChange` | function | none | Called with the name of the next pen |
 
-Python writes `warm_up`, too: all names there have an underscore between two words.
+Python writes `warm_up` and `on_pen_change`: all names there have an underscore between two words.
 
 ## estimate
 
 Says what a plot will take, and moves nothing. The time counts the way in the air, the lifting of the pen, and how long the arm takes to get up to speed.
 
 ```js tab="JavaScript"
-plotter.estimate(page); // { seconds: 212, ink: 11980, air: 140 }
+plotter.estimate(page); // { seconds: 205, ink: 11980, air: 140 }
 ```
 
 ```python tab="Python"
-plotter.estimate(page)  # Plan(seconds=212, ink=11980, air=140)
+plotter.estimate(page)  # Plan(seconds=205, ink=11980, air=140)
 ```
 
 ## home and release

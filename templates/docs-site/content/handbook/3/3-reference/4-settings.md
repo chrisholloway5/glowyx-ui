@@ -20,7 +20,7 @@ Settings that belong to the machine, and not to a drawing, stand in `nibfarer.js
 ## The pen
 
 | Name | Default | What it is |
-|---|--:|---|
+|---|---|---|
 | `speed` | `60` | How fast the pen draws, in mm/s |
 | `airSpeed` | `120` | How fast it goes while it is up |
 | `penUp` | `4` | Its height while it is up, in mm above the paper |
@@ -30,7 +30,7 @@ Settings that belong to the machine, and not to a drawing, stand in `nibfarer.js
 ## The machine
 
 | Name | Default | What it is |
-|---|--:|---|
+|---|---|---|
 | `lift` | `"servo"` | [What lifts the pen](../1-start/3-which-machines-work.md#how-the-pen-is-lifted) |
 | `baud` | `115200` | How fast it is spoken to |
 | `table` | asked | Its size as `[width, height]`, if it doesn't tell |
