@@ -17,7 +17,7 @@ const { values } = parseArgs({
 
 async function run(): Promise<number> {
   if (values.list) {
-    console.log(written.join("\n"));
+    console.log(written().join("\n"));
     return 0;
   }
   const { pieces, looks, outOfDate } = await lists();

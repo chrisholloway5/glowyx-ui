@@ -72,7 +72,7 @@ describe("the lists", () => {
     expect(first.pieces).toBe(7);
     // Four of Switch and one of Bar Chart.
     expect(first.looks).toBe(5);
-    expect([...first.outOfDate.keys()].sort()).toEqual([...written].sort());
+    expect([...first.outOfDate.keys()].sort()).toEqual(written(root).sort());
     expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
 
     writeFileSync(join(root, "wiki/Home.md"), read("wiki/Home.md").replace("5 comp", "6 comp"));
@@ -85,7 +85,7 @@ describe("the lists", () => {
   });
 
   it("start with a line that says who writes them", () => {
-    for (const path of written.filter((path) => path.endsWith(".ts"))) {
+    for (const path of written(root).filter((path) => path.endsWith(".ts"))) {
       expect(read(path), path).toMatch(
         /^\/\/ Written by `npm run sync` from the pieces' own files\. Don't edit it\.\n\n\S/,
       );
@@ -341,7 +341,7 @@ export type { Side } from "./lib/types.js";
       cwd: repo,
       encoding: "utf8",
     });
-    expect(stdout.trim().split("\n")).toEqual(written);
+    expect(stdout.trim().split("\n")).toEqual(written());
   });
 });
 
@@ -370,7 +370,7 @@ describe("what people wrote in a file", () => {
   });
 
   it("is less than all of it in every file that sync writes", () => {
-    for (const path of written) {
+    for (const path of written()) {
       const text = readFileSync(join(repo, path), "utf8");
       expect(byHand(path, text).length, path).toBeLessThan(text.length);
     }

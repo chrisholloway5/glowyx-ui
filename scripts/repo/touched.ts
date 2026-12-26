@@ -15,7 +15,7 @@ import { ownerIn } from "../item/pieces.ts";
 import { BLOCKS, FOLDERS, type Library, loadLibrary, SOURCES } from "../items/library.ts";
 import { ENTRIES, repo } from "../items/load.ts";
 import { usersIn } from "../items/users.ts";
-import { byHand, written } from "../sync/lists.ts";
+import { byHand, isBySync } from "../sync/lists.ts";
 
 /** What people read on GitHub. Only unit tests open it, and no job leaves those out. */
 const WORDS: readonly string[] = [
@@ -169,7 +169,7 @@ export function changesSince(before: string, root = repo): Changes {
     git("ls-tree", "--name-only", commit, "--", path) ? git("show", `${commit}:${path}`) : "";
   const same = (path: string) =>
     byHand(path, textAt(before, path)) === byHand(path, textAt("HEAD", path));
-  return { paths, written: new Set(paths.filter((path) => written.includes(path) && same(path))) };
+  return { paths, written: new Set(paths.filter((path) => isBySync(path) && same(path))) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

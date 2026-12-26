@@ -11,5 +11,6 @@
     "paths": { "glowyx-ui": ["../packages/ui/src/index.ts"] }
   },
   "include": ["**/*.ts", "media/*.tsx", "../packages/ui/e2e/pieces", "../packages/ui/e2e/items"],
-  "exclude": ["registry/fixture"]
+  // The files that all templates have in common are part of an app each time.
+  "exclude": ["registry/fixture", "templates/base"]
 }
