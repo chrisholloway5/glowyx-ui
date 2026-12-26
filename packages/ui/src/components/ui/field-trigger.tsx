@@ -305,8 +305,8 @@ function Chips({
               chipClasses.chip,
               chipClasses.tone.default,
               chipClasses.size[size],
-              // Leaves room for the number beside a long first one.
-              "shrink-0 not-only:max-w-[70%]",
+              // Leaves room for the number beside a long first one, in a narrow field with large text too.
+              "shrink-0 not-only:max-w-[min(70%,100%-2rem)]",
             )}
           >
             <span data-slot="field-trigger-chip-label" className={chipClasses.label}>
