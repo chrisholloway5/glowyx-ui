@@ -52,14 +52,14 @@ function Ways({ ways, note, currency, locale, labels }: WaysProps) {
           >
             <dt className="min-w-0 wrap-anywhere">
               <span className="block font-medium">{label}</span>
-              <span className="block text-muted-foreground text-sm">
+              <span className="block text-muted-foreground text-sm" suppressHydrationWarning>
                 {labels.days(number.format(least), number.format(most))}
               </span>
             </dt>
             <dd className="m-0 ms-auto text-end">
               <Price value={price} free={labels.free} currency={currency} locale={locale} />
               {freeFrom !== undefined && (
-                <span className="block text-muted-foreground text-sm">
+                <span className="block text-muted-foreground text-sm" suppressHydrationWarning>
                   {labels.freeFrom(formatMoney(freeFrom, { currency, locale, trimZeros: true }))}
                 </span>
               )}

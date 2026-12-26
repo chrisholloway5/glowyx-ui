@@ -187,10 +187,14 @@ function Amount({
   locale,
 }: Written & { animate: boolean; locale: string }) {
   const sign = (words: string) =>
-    words && <span className="text-[0.5em] text-muted-foreground tracking-normal">{words}</span>;
+    words && (
+      <span className="text-[0.5em] text-muted-foreground tracking-normal" suppressHydrationWarning>
+        {words}
+      </span>
+    );
   const drawn = (
     // The language of the number says which way it goes, and not the page.
-    <bdi>
+    <bdi suppressHydrationWarning>
       {sign(before)}
       {animate && count ? <CountUp {...count} locale={locale} /> : number}
       {sign(after)}
@@ -199,7 +203,9 @@ function Amount({
   if (spoken === before + number + after) return drawn;
   return (
     <>
-      <span className="sr-only select-none">{spoken}</span>
+      <span className="sr-only select-none" suppressHydrationWarning>
+        {spoken}
+      </span>
       <span aria-hidden="true">{drawn}</span>
     </>
   );

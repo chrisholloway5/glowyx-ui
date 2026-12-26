@@ -28,14 +28,23 @@ const columns: DataColumn<Line>[] = [
     // Of the rows that match, on every page.
     footer: (rows) => rows.reduce((sum, { count }) => sum + count, 0),
   },
-  { id: "price", header: "Price", align: "end", cell: ({ price }) => euros.format(price) },
+  {
+    id: "price",
+    header: "Price",
+    align: "end",
+    cell: ({ price }) => <span suppressHydrationWarning>{euros.format(price)}</span>,
+  },
   {
     id: "sum",
     header: "Sum",
     align: "end",
     value: ({ count, price }) => count * price,
-    cell: ({ count, price }) => euros.format(count * price),
-    footer: (rows) => euros.format(rows.reduce((sum, { count, price }) => sum + count * price, 0)),
+    cell: ({ count, price }) => <span suppressHydrationWarning>{euros.format(count * price)}</span>,
+    footer: (rows) => (
+      <span suppressHydrationWarning>
+        {euros.format(rows.reduce((sum, { count, price }) => sum + count * price, 0))}
+      </span>
+    ),
   },
 ];
 

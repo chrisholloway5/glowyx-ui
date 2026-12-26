@@ -309,7 +309,7 @@ export function CvPage({
                           {paper.until && (
                             <span className="text-muted-foreground">
                               , {labels.until}{" "}
-                              <time dateTime={paper.until}>
+                              <time dateTime={paper.until} suppressHydrationWarning>
                                 {formatDate(paper.until, { locale, dateStyle: "medium" })}
                               </time>
                             </span>

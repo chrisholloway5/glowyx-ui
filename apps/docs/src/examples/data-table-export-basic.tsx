@@ -36,7 +36,12 @@ const columns: DataColumn<Order>[] = [
   { id: "buyer", header: "Buyer" },
   { id: "placed", header: "Placed" },
   // On paper as here, and in the file a plain number that can be added up.
-  { id: "total", header: "Total", align: "end", cell: ({ total }) => euros.format(total) },
+  {
+    id: "total",
+    header: "Total",
+    align: "end",
+    cell: ({ total }) => <span suppressHydrationWarning>{euros.format(total)}</span>,
+  },
 ];
 
 export default function DataTableExportBasic() {
@@ -83,7 +88,9 @@ export default function DataTableExportBasic() {
               <TableCell>{order.id}</TableCell>
               <TableCell>{order.buyer}</TableCell>
               <TableCell>{order.placed}</TableCell>
-              <TableCell numeric>{euros.format(order.total)}</TableCell>
+              <TableCell numeric suppressHydrationWarning>
+                {euros.format(order.total)}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

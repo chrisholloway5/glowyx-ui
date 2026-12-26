@@ -48,7 +48,11 @@ export function BlogMagazineFresh({
   return (
     // As high as its button from the start, so that the page below stays where it is.
     <div className="flex min-h-9 min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-1">
-      <p role="status" className="min-w-0 text-muted-foreground text-sm/5 tabular-nums">
+      <p
+        role="status"
+        className="min-w-0 text-muted-foreground text-sm/5 tabular-nums"
+        suppressHydrationWarning
+      >
         {count > 0 ? labels.fresh(count, time) : children}
       </p>
       {count > 0 && (

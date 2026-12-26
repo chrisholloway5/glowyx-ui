@@ -172,7 +172,7 @@ export function BlogTopic({
           >
             {title}
           </SectionTitle>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground" suppressHydrationWarning>
             {isFirst
               ? oldest &&
                 labels.count(
@@ -240,6 +240,7 @@ export function BlogTopic({
                 <span
                   aria-hidden="true"
                   className="text-4xl/[1] text-primary tabular-nums tracking-tight [font-family:var(--glowyx-font-heading,var(--font-heading,inherit))] [font-weight:var(--glowyx-heading-weight,700)] @5xl:text-7xl/[1]"
+                  suppressHydrationWarning
                 >
                   {new Intl.NumberFormat(locale).format(at + 1)}
                 </span>
@@ -294,6 +295,7 @@ export function BlogTopic({
                       <span
                         aria-hidden="true"
                         className="w-5 shrink-0 text-muted-foreground tabular-nums leading-6"
+                        suppressHydrationWarning
                       >
                         {new Intl.NumberFormat(locale).format(place + 1)}
                       </span>

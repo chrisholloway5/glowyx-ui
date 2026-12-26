@@ -105,7 +105,7 @@ export default function DataTableFiltersServer() {
           ))}
         </TableBody>
       </Table>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-muted-foreground text-sm" suppressHydrationWarning>
         {shown.rowCount.toLocaleString("en-GB")} visits
       </p>
     </div>

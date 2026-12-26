@@ -16,7 +16,9 @@ function PriceList() {
         {items.map(({ name, price }) => (
           <div key={name} className="flex justify-between gap-4 py-2.5">
             <dt>{name}</dt>
-            <dd className="font-medium tabular-nums">{format(price)}</dd>
+            <dd className="font-medium tabular-nums" suppressHydrationWarning>
+              {format(price)}
+            </dd>
           </div>
         ))}
       </dl>

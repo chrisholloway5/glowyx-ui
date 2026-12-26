@@ -154,7 +154,9 @@ export function ArticleAuthor({
               )}{" "}
               <span className="text-muted-foreground">
                 · <bdi>{role}</bdi> ·{" "}
-                <time dateTime={day}>{formatArticleDate(day, { locale })}</time>
+                <time dateTime={day} suppressHydrationWarning>
+                  {formatArticleDate(day, { locale })}
+                </time>
               </span>
             </span>
           </p>

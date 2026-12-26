@@ -67,7 +67,7 @@ const columns: DataColumn<Order>[] = [
     align: "end",
     sortable: true,
     filter: "number",
-    cell: ({ amount }) => money.format(amount),
+    cell: ({ amount }) => <span suppressHydrationWarning>{money.format(amount)}</span>,
   },
 ];
 

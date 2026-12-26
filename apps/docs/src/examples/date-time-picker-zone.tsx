@@ -29,7 +29,7 @@ export default function DateTimePickerZone() {
         <DateTimePickerField />
         <DateTimePickerContent />
       </DateTimePicker>
-      <FieldDescription>
+      <FieldDescription suppressHydrationWarning>
         {call
           ? `In London it is ${formatDate(toWallTime(call, "Europe/London"), {
               locale: "en-GB",

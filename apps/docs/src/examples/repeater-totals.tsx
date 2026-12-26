@@ -26,7 +26,7 @@ export default function RepeaterTotals() {
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
           <RepeaterAdd className="w-auto">Add a line</RepeaterAdd>
-          <p className="font-medium text-sm tabular-nums">
+          <p className="font-medium text-sm tabular-nums" suppressHydrationWarning>
             Total {euros.format(lines.reduce((sum, line) => sum + costOf(line), 0))}
           </p>
         </div>
@@ -54,7 +54,9 @@ export default function RepeaterTotals() {
               onValueChange={(rate) => update({ rate })}
             />
           </Field>
-          <output className="text-end text-sm tabular-nums">{euros.format(costOf(line))}</output>
+          <output className="text-end text-sm tabular-nums" suppressHydrationWarning>
+            {euros.format(costOf(line))}
+          </output>
         </RepeaterItem>
       )}
     </Repeater>

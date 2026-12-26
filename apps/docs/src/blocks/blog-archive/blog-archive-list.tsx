@@ -144,6 +144,7 @@ const Year = memo(function Year({
             "text-3xl/tight tabular-nums tracking-tight",
             !brief && "@5xl:text-5xl/tight",
           )}
+          suppressHydrationWarning
         >
           {first
             ? formatArticleDate(first.published, { locale, timeZone, parts: { year: "numeric" } })
@@ -167,6 +168,7 @@ const Year = memo(function Year({
             size="sm"
             render={createElement(`h${Math.min(6, headingLevel + 2)}`)}
             className="py-1 font-normal text-muted-foreground text-sm/6"
+            suppressHydrationWarning
           >
             {formatArticleDate((articles[0] as Article).published, {
               locale,
@@ -189,6 +191,7 @@ const Year = memo(function Year({
                 <time
                   dateTime={articleDay(piece.published, { timeZone })}
                   className="col-start-1 row-start-1 text-end text-muted-foreground text-sm/6 tabular-nums"
+                  suppressHydrationWarning
                 >
                   {formatArticleDate(piece.published, {
                     locale,

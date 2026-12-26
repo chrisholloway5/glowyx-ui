@@ -86,7 +86,9 @@ export function BlogList({
   const labels = { ...ourLabels, ...ownLabels };
   const shown = notes.slice(0, max);
   const day = ({ date }: Note) => (
-    <time dateTime={date}>{formatDate(date, { locale, dateStyle: "medium" })}</time>
+    <time dateTime={date} suppressHydrationWarning>
+      {formatDate(date, { locale, dateStyle: "medium" })}
+    </time>
   );
 
   return (

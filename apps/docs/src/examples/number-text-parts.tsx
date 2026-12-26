@@ -16,7 +16,11 @@ export default function NumberTextParts() {
             type === "integer" || type === "group" ? (
               value
             ) : (
-              <span key={type} className="font-normal text-lg text-muted-foreground">
+              <span
+                key={type}
+                className="font-normal text-lg text-muted-foreground"
+                suppressHydrationWarning
+              >
                 {value}
               </span>
             ),

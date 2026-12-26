@@ -60,7 +60,7 @@ export function TeamHiringCount({
   if (count > 0) {
     const form = labels.count[new Intl.PluralRules(locale).select(count)] ?? labels.count.other;
     return (
-      <p className="font-medium">
+      <p className="font-medium" suppressHydrationWarning>
         {form?.replace("{count}", new Intl.NumberFormat(locale).format(count))}
       </p>
     );

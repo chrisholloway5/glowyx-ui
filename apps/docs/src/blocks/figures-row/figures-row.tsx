@@ -372,7 +372,9 @@ function ChangeLine({ change, rate, better = "more", labels, locale }: ChangeLin
   const Arrow = isUp ? ArrowUpIcon : ArrowDownIcon;
   return (
     <p className={changePlace}>
-      <span className="sr-only">{judge(isUp ? labels.up(amount) : labels.down(amount))}</span>
+      <span className="sr-only" suppressHydrationWarning>
+        {judge(isUp ? labels.up(amount) : labels.down(amount))}
+      </span>
       <span
         aria-hidden="true"
         className={cn(
@@ -383,7 +385,9 @@ function ChangeLine({ change, rate, better = "more", labels, locale }: ChangeLin
       >
         <Arrow className="mt-[0.2em] size-3.5 shrink-0" />
         {/* An arrow down is bad news to the eye. Where less is better, the word stands beside it. */}
-        <bdi className="min-w-0 tabular-nums">{better === "less" ? judge(amount) : amount}</bdi>
+        <bdi className="min-w-0 tabular-nums" suppressHydrationWarning>
+          {better === "less" ? judge(amount) : amount}
+        </bdi>
       </span>
     </p>
   );

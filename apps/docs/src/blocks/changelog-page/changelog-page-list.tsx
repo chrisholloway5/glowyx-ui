@@ -85,7 +85,9 @@ const Entry = memo(function Entry({
     >
       <div className="@5xl:col-span-3">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-sm @5xl:sticky @5xl:top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)] @5xl:pt-1.5">
-          <time dateTime={date}>{formatDate(date, { locale, dateStyle: "long" })}</time>
+          <time dateTime={date} suppressHydrationWarning>
+            {formatDate(date, { locale, dateStyle: "long" })}
+          </time>
           {version && (
             <Badge variant="outline" className="h-auto max-w-full whitespace-normal wrap-anywhere">
               <span className="sr-only">{labels.version} </span>

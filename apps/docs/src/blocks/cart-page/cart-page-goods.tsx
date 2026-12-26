@@ -169,9 +169,13 @@ export function CartPageGoods({
       if (priceThen === undefined) return null;
       const difference = sumMoney([price, `-${priceThen}`], currency);
       if (Number(difference) === 0) return null;
-      return Number(difference) < 0
-        ? labels.cheaper(format(difference.slice(1)))
-        : labels.dearer(format(difference));
+      return (
+        <span suppressHydrationWarning>
+          {Number(difference) < 0
+            ? labels.cheaper(format(difference.slice(1)))
+            : labels.dearer(format(difference))}
+        </span>
+      );
     };
     return (list: readonly CartPageItem[]) =>
       list.map((item): ShownItem => {

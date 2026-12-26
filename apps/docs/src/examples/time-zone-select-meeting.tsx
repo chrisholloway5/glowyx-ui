@@ -18,7 +18,7 @@ export default function TimeZoneSelectMeeting() {
     <Field className="w-full max-w-sm">
       <FieldLabel>Show the meeting in</FieldLabel>
       <TimeZoneSelect value={zone} onValueChange={setZone} at={meeting} locale="en-GB" />
-      <FieldDescription>
+      <FieldDescription suppressHydrationWarning>
         {zone
           ? `It starts there on ${formatDate(toWallTime(meeting, zone), {
               locale: "en-GB",

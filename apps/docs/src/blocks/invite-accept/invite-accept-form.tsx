@@ -514,7 +514,7 @@ export function InviteAcceptForm({
         )}
       </AuthPanel>
       {isOpen && lastDay && (
-        <AuthLegal>
+        <AuthLegal suppressHydrationWarning>
           {labels.until(
             // The day on the calendar, wherever the server and whoever reads it are.
             new Intl.DateTimeFormat(locale, {

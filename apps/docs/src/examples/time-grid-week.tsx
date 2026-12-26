@@ -72,7 +72,7 @@ export default function TimeGridWeek() {
               className="flex min-h-6 flex-col items-start overflow-hidden rounded-md border border-transparent border-s-2 border-s-primary bg-secondary px-1.5 py-0.5 text-start text-secondary-foreground text-xs focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
             >
               {outside ? (
-                <span className="max-w-full truncate">
+                <span className="max-w-full truncate" suppressHydrationWarning>
                   {formatTimeOfDay(event.start, { hourCycle: 24, locale: "en-GB" })} {event.title}
                 </span>
               ) : (

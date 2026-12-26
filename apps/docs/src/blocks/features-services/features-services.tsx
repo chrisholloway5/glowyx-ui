@@ -119,7 +119,9 @@ function Sum({ sum, words = (text) => text }: { sum: string; words?: typeof ourL
   return (
     <span dir="auto" className="font-semibold text-base">
       {before && <span className={lesser}>{before}</span>}
-      <span className="whitespace-nowrap">{sum}</span>
+      <span className="whitespace-nowrap" suppressHydrationWarning>
+        {sum}
+      </span>
       {after && <span className={lesser}>{after}</span>}
     </span>
   );

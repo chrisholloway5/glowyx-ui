@@ -60,7 +60,9 @@ export default function EventCalendarOwnEvent() {
             <span className="min-w-0 flex-1 wrap-anywhere">{title}</span>
             {data?.repeats && <Repeat aria-hidden="true" className="mt-0.5 size-3 shrink-0" />}
           </span>
-          <span className="tabular-nums">{time}</span>
+          <span className="tabular-nums" suppressHydrationWarning>
+            {time}
+          </span>
           <span className="flex items-start gap-1 text-muted-foreground">
             <MapPin aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
             {data?.place}
@@ -97,6 +99,7 @@ function Days() {
           <h3
             aria-current={date === today ? "date" : undefined}
             className="text-muted-foreground aria-[current]:font-medium aria-[current]:text-primary"
+            suppressHydrationWarning
           >
             {formatDate(date, { locale, parts: { weekday: "short", day: "numeric" } })}
           </h3>

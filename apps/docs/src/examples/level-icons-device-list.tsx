@@ -30,7 +30,7 @@ export default function LevelIconsDeviceList() {
           <ItemMeta className="flex items-center gap-3 text-foreground">
             {/* No figure stands beside the signal, so the icon says it. */}
             <SignalLevelIcon level={signal} label={`Signal ${percent.format(signal)}`} />
-            <span className="flex w-20 items-center gap-2 tabular-nums">
+            <span className="flex w-20 items-center gap-2 tabular-nums" suppressHydrationWarning>
               <BatteryLevelIcon level={battery} charging={charging} />
               {battery === null ? "Unknown" : percent.format(battery)}
               {charging && <span className="sr-only">, charging</span>}

@@ -78,7 +78,10 @@ export function NumbersSplit({
           )}
         </div>
         {figures.length > 0 && (
-          <dl className={cn("grid grid-cols-1 content-start gap-x-5 @2xl:gap-x-8", rooms, columns)}>
+          <dl
+            className={cn("grid grid-cols-1 content-start gap-x-5 @2xl:gap-x-8", rooms, columns)}
+            suppressHydrationWarning
+          >
             {figures.map((figure, at) => (
               <Figure
                 key={figure.label}
@@ -171,6 +174,7 @@ function Figure({
         large && "border-foreground @5xl:not-last:pb-12!",
       )}
       style={widest ? ({ "--widest": widest.toFixed(2) } as CSSProperties) : undefined}
+      suppressHydrationWarning
     >
       <dt className={cn("row-start-2 mt-3 text-pretty font-medium", large && "mt-4 text-xl/7")}>
         {label}
@@ -189,7 +193,7 @@ function Figure({
       >
         {number ? (
           // The language of the number says which way it goes, and not the page.
-          <bdi>
+          <bdi suppressHydrationWarning>
             <Sign>{before}</Sign>
             {number}
             <Sign>{after}</Sign>
@@ -211,7 +215,10 @@ function Sign({ children }: { children: string | undefined }) {
   if (!children) return null;
   // Beside a very long number on a phone, two fifths of its size would be too small to read.
   return (
-    <span className="font-medium text-[length:max(0.4em,0.625rem)] tracking-normal">
+    <span
+      className="font-medium text-[length:max(0.4em,0.625rem)] tracking-normal"
+      suppressHydrationWarning
+    >
       {children}
     </span>
   );

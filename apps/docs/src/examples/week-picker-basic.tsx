@@ -7,7 +7,7 @@ export default function WeekPickerBasic() {
   const [week, setWeek] = useState<string | null>("2026-W52");
   return (
     <WeekPicker value={week} onValueChange={setWeek} className="max-w-xs">
-      <WeekPickerTrigger aria-label="Week of the timesheet" />
+      <WeekPickerTrigger aria-label="Week of the timesheet" suppressHydrationWarning />
       <WeekPickerContent />
     </WeekPicker>
   );

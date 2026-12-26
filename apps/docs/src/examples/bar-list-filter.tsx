@@ -26,7 +26,7 @@ export default function BarListFilter() {
         label="Visits by source"
         locale="en-US"
       />
-      <p className="text-muted-foreground text-sm" aria-live="polite">
+      <p className="text-muted-foreground text-sm" aria-live="polite" suppressHydrationWarning>
         {`${visits.toLocaleString("en-US")} visits from ${source ?? "all sources"}`}
       </p>
     </div>

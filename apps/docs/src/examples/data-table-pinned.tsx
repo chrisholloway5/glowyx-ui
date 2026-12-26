@@ -40,7 +40,7 @@ const columns: DataColumn<Station>[] = [
     header: "Year",
     align: "end",
     sortable: true,
-    cell: ({ total }) => count.format(total),
+    cell: ({ total }) => <span suppressHydrationWarning>{count.format(total)}</span>,
   },
 ];
 

@@ -79,7 +79,11 @@ export function ShopCampaign({
         {(kicker || lastDay) && (
           <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 font-medium text-sm">
             {kicker && <span className="min-w-0 text-primary">{kicker}</span>}
-            {lastDay && <span className="min-w-0 text-muted-foreground">{lastDay}</span>}
+            {lastDay && (
+              <span className="min-w-0 text-muted-foreground" suppressHydrationWarning>
+                {lastDay}
+              </span>
+            )}
           </p>
         )}
         {isPair ? (

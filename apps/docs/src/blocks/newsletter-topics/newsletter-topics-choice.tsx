@@ -162,7 +162,7 @@ export function NewsletterTopicsChoice({
         {/* What the sentence above says, as a picture. */}
         <div aria-hidden="true" className="mb-8 grid grid-cols-7 gap-1.5 text-center text-xs">
           {month.slice(0, 7).map((day) => (
-            <span key={day} className="text-muted-foreground">
+            <span key={day} className="text-muted-foreground" suppressHydrationWarning>
               {/* 1 January 2024 was a Monday. */}
               {formatDate(`2024-01-0${day + 1}`, { locale, parts: { weekday: "narrow" } })}
             </span>

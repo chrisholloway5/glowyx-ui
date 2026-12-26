@@ -332,6 +332,7 @@ export function SearchResultsList({
                 ref={heading}
                 tabIndex={-1}
                 className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+5rem)] rounded-sm font-(--glowyx-heading-weight,700) font-heading text-xl leading-snug focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-solid"
+                suppressHydrationWarning
               >
                 {title}
               </Heading>
@@ -440,6 +441,7 @@ export function SearchResultsList({
                               // At once, as the answer to the press: the results follow.
                               current={one === page}
                               aria-label={labels.page(number.format(one))}
+                              suppressHydrationWarning
                               {...to({ page: one })}
                             >
                               {number.format(one)}

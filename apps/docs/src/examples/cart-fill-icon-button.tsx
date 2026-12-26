@@ -16,7 +16,7 @@ export default function CartFillIconButton() {
           locale="en-IE"
           indicator="dot"
           icon={<CartFillIcon count={count} />}
-          render={<a href="#cart" />}
+          render={<a href="#cart" suppressHydrationWarning />}
         />
       </header>
       <div className="flex flex-wrap justify-center gap-2">

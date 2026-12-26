@@ -148,7 +148,7 @@ function ChangeBadge({ change, metric }: { change: number; metric: Metric }) {
   const better = metric.lowerIsBetter ? change < 0 : change > 0;
   const Arrow = change > 0 ? ArrowUpIcon : ArrowDownIcon;
   return (
-    <Badge variant={better ? "success" : "error"}>
+    <Badge variant={better ? "success" : "error"} suppressHydrationWarning>
       <Arrow aria-hidden="true" />
       {metric.inPoints ? `${pointsChange.format(change)} pts` : percentChange.format(change)}
     </Badge>
@@ -166,7 +166,10 @@ function MetricCard({ metric, period }: { metric: Metric; period: PeriodData }) 
       </CardContent>
       <CardContent render={<dd />} className="flex flex-wrap items-center justify-between gap-4">
         {/* At least as wide in every card, so the sparklines move below their numbers together. */}
-        <span className="min-w-[min(7rem,100%)] font-semibold text-2xl tabular-nums">
+        <span
+          className="min-w-[min(7rem,100%)] font-semibold text-2xl tabular-nums"
+          suppressHydrationWarning
+        >
           {metric.format.format(metric.read(totals(period.revenue).now))}
         </span>
         <Sparkline area className="grow" data={trendOf(metric, period.revenue)} />
@@ -209,7 +212,7 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
       <CardHeader>
         <CardTitle render={<h2>Revenue</h2>} />
         {best ? (
-          <CardDescription>
+          <CardDescription suppressHydrationWarning>
             {`Best ${monthly ? "month" : "day"}: ${best.label}, ${money.format(best.revenue)}`}
           </CardDescription>
         ) : null}
@@ -382,7 +385,10 @@ function TargetCard({ period }: PeriodCardProps) {
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         <p className="pb-2 text-muted-foreground text-sm">
-          <span className="font-semibold text-2xl text-foreground tabular-nums">
+          <span
+            className="font-semibold text-2xl text-foreground tabular-nums"
+            suppressHydrationWarning
+          >
             {missing > 0 ? money.format(missing) : "Target reached"}
           </span>
           {missing > 0 ? " to go" : null}
@@ -391,7 +397,7 @@ function TargetCard({ period }: PeriodCardProps) {
           <ProgressLabel>{period.targetLabel}</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <p className="text-muted-foreground text-sm tabular-nums">
+        <p className="text-muted-foreground text-sm tabular-nums" suppressHydrationWarning>
           {`${money.format(revenue)} of ${money.format(period.target)}`}
         </p>
       </CardContent>
@@ -441,7 +447,7 @@ function OrdersCard() {
                 <TableCell>
                   <Badge variant={statusVariant[order.status]}>{order.status}</Badge>
                 </TableCell>
-                <TableCell className="text-end tabular-nums">
+                <TableCell className="text-end tabular-nums" suppressHydrationWarning>
                   {moneyAndCents.format(order.amount)}
                 </TableCell>
               </TableRow>

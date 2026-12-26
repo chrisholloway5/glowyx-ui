@@ -107,7 +107,7 @@ export function SiteFooterDocs({
               {changed && (
                 <span className="text-muted-foreground">
                   {labels.changed}{" "}
-                  <time dateTime={changed} className="whitespace-nowrap">
+                  <time dateTime={changed} className="whitespace-nowrap" suppressHydrationWarning>
                     {formatDate(changed, { locale, dateStyle: "long" })}
                   </time>
                 </span>

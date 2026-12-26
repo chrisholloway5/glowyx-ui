@@ -185,7 +185,7 @@ export function ProductDetails({
                         </span>{" "}
                         {bytes !== undefined && (
                           <span className="block text-muted-foreground">
-                            <bdi>{formatBytes(bytes, { locale })}</bdi>
+                            <bdi suppressHydrationWarning>{formatBytes(bytes, { locale })}</bdi>
                           </span>
                         )}
                       </span>

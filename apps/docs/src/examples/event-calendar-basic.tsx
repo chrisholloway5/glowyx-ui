@@ -68,6 +68,7 @@ function Days() {
           <h3
             aria-current={date === today ? "date" : undefined}
             className="text-muted-foreground aria-[current]:font-medium aria-[current]:text-primary"
+            suppressHydrationWarning
           >
             {formatDate(date, { locale, parts: { weekday: "short", day: "numeric" } })}
           </h3>

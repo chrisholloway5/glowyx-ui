@@ -267,7 +267,11 @@ export function ArticlePage({
                     {corrections.map(({ date, text }, at) => (
                       // biome-ignore lint/suspicious/noArrayIndexKey: two may be of one day, and the list stays as it is
                       <li key={`${date} ${at}`} className="text-pretty text-sm/6">
-                        <time dateTime={date} className="font-medium tabular-nums">
+                        <time
+                          dateTime={date}
+                          className="font-medium tabular-nums"
+                          suppressHydrationWarning
+                        >
                           {day(date)}
                         </time>
                         <span className="block text-muted-foreground">{text}</span>

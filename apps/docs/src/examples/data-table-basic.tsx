@@ -39,14 +39,14 @@ const columns: DataColumn<Invoice>[] = [
     id: "due",
     header: "Due",
     sortable: true,
-    cell: ({ due }) => days.format(new Date(due)),
+    cell: ({ due }) => <span suppressHydrationWarning>{days.format(new Date(due))}</span>,
   },
   {
     id: "amount",
     header: "Amount",
     align: "end",
     sortable: true,
-    cell: ({ amount }) => money.format(amount),
+    cell: ({ amount }) => <span suppressHydrationWarning>{money.format(amount)}</span>,
   },
 ];
 

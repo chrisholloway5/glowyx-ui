@@ -86,7 +86,10 @@ export function DeliveryReturns({
         <div className="min-w-0">
           <Heading className={heading}>{labels.returns}</Heading>
           <p className="m-0 mb-6">
-            <span className="block font-semibold text-4xl tracking-tight tabular-nums">
+            <span
+              className="block font-semibold text-4xl tracking-tight tabular-nums"
+              suppressHydrationWarning
+            >
               {labels.returnDays(new Intl.NumberFormat(locale ?? ourLocale).format(returnDays))}
             </span>{" "}
             <span className="mt-1 block text-muted-foreground">{labels.returnNote}</span>
@@ -98,6 +101,7 @@ export function DeliveryReturns({
                   <span
                     aria-hidden="true"
                     className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border font-semibold text-sm tabular-nums"
+                    suppressHydrationWarning
                   >
                     {new Intl.NumberFormat(locale ?? ourLocale).format(at + 1)}
                   </span>

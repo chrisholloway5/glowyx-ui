@@ -64,7 +64,7 @@ export function BlogAuthor({
               {name}
             </SectionTitle>
             {role && <p className="mt-1 text-foreground">{role}</p>}
-            <p className="mt-1 text-muted-foreground text-sm/6">
+            <p className="mt-1 text-muted-foreground text-sm/6" suppressHydrationWarning>
               {hasLeft
                 ? labels.left(formatDate(until, { locale, dateStyle: "long" }))
                 : oldest &&

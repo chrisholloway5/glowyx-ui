@@ -733,7 +733,9 @@ function Answers({
           <FieldItem key={option.value}>
             <FieldLabel className="py-2 font-normal">
               <RadioGroupItem value={option.value} />
-              <span className="wrap-anywhere min-w-0">{option.label}</span>
+              <span className="wrap-anywhere min-w-0" suppressHydrationWarning>
+                {option.label}
+              </span>
             </FieldLabel>
           </FieldItem>
         ))}

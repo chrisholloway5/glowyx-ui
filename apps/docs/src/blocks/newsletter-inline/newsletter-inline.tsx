@@ -82,18 +82,29 @@ export function NewsletterInline({
             <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 self-start border-foreground border-t-2 pt-2 text-muted-foreground text-xs/4 @md:grid-cols-1 @md:text-center">
               <span className="sr-only">
                 {labels.next}{" "}
-                <time dateTime={next}>{formatDate(next, { locale, dateStyle: "full" })}</time>
+                <time dateTime={next} suppressHydrationWarning>
+                  {formatDate(next, { locale, dateStyle: "full" })}
+                </time>
               </span>
-              <span aria-hidden="true" className="self-end @max-md:col-start-2 @max-md:row-start-1">
+              <span
+                aria-hidden="true"
+                className="self-end @max-md:col-start-2 @max-md:row-start-1"
+                suppressHydrationWarning
+              >
                 {part({ weekday: "long" })}
               </span>
               <span
                 aria-hidden="true"
                 className="text-5xl/none text-foreground tabular-nums tracking-tight [font-family:var(--glowyx-font-heading,var(--font-heading,inherit))] [font-weight:var(--glowyx-heading-weight,700)] @max-md:row-span-2 @max-md:row-start-1 @md:text-6xl/[1.1]"
+                suppressHydrationWarning
               >
                 {part({ day: "numeric" })}
               </span>
-              <span aria-hidden="true" className="self-start @max-md:col-start-2">
+              <span
+                aria-hidden="true"
+                className="self-start @max-md:col-start-2"
+                suppressHydrationWarning
+              >
                 {part({ month: "long" })}
               </span>
             </p>

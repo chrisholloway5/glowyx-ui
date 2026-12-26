@@ -36,7 +36,9 @@ const columns: DataColumn<Member>[] = [
     id: "joined",
     header: "Joined",
     sortable: true,
-    cell: ({ joined, left }) => (left ? "Has left" : days.format(new Date(joined))),
+    cell: ({ joined, left }) => (
+      <span suppressHydrationWarning>{left ? "Has left" : days.format(new Date(joined))}</span>
+    ),
   },
 ];
 

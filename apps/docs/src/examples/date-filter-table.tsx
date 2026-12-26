@@ -63,8 +63,8 @@ export default function DateFilterTable() {
                 {order.id}
               </TableHead>
               <TableCell>{order.customer}</TableCell>
-              <TableCell>{day.format(new Date(order.created))}</TableCell>
-              <TableCell>
+              <TableCell suppressHydrationWarning>{day.format(new Date(order.created))}</TableCell>
+              <TableCell suppressHydrationWarning>
                 {order.shipped ? day.format(new Date(order.shipped)) : "Not yet"}
               </TableCell>
             </TableRow>

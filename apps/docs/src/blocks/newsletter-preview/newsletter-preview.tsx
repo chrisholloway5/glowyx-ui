@@ -62,7 +62,7 @@ export function NewsletterPreview({
 }: NewsletterPreviewProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const day = (date: PlainDate, long = false) => (
-    <time dateTime={date} dir="auto">
+    <time dateTime={date} dir="auto" suppressHydrationWarning>
       {formatDate(date, { locale, dateStyle: long ? "long" : "medium" })}
     </time>
   );

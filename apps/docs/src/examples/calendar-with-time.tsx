@@ -13,7 +13,7 @@ export default function CalendarWithTime() {
         <FieldLabel>Time</FieldLabel>
         <TimeField value={time} onValueChange={setTime} minuteStep={15} />
       </Field>
-      <Button disabled={!day || !time}>
+      <Button disabled={!day || !time} suppressHydrationWarning>
         {day && time
           ? `Book ${formatDate(`${day}T${time}`, { locale: "en-GB", timeStyle: "short" })}`
           : "Choose a day and a time"}

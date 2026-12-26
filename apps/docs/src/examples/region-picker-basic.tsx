@@ -27,7 +27,7 @@ export default function RegionPickerBasic() {
 
   return (
     <footer className="flex w-full max-w-2xl flex-wrap items-center justify-between gap-x-6 gap-y-3 border-border border-t pt-4 text-sm">
-      <p className="m-0 text-muted-foreground">
+      <p className="m-0 text-muted-foreground" suppressHydrationWarning>
         Sending costs {formatMoney(amount, { currency: region.currency, locale: "en" })}.
       </p>
       <RegionPicker

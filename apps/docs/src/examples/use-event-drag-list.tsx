@@ -56,7 +56,7 @@ export default function UseEventDragList() {
             {...drag.getSlotProps({ date })}
             className="flex min-h-14 min-w-0 flex-wrap gap-x-3 gap-y-1 border-border p-2 not-first:border-t"
           >
-            <span className="w-14 shrink-0 text-muted-foreground">
+            <span className="w-14 shrink-0 text-muted-foreground" suppressHydrationWarning>
               {formatDate(date, { locale: "en-GB", parts: { weekday: "short", day: "numeric" } })}
             </span>
             <span className="grid min-w-24 flex-1 content-start gap-1">

@@ -184,7 +184,12 @@ export function BlogAuthorList({
               key={key}
               className="grid grid-cols-1 border-border py-3 not-last:border-b @2xl:grid-cols-[4rem_minmax(0,1fr)] @2xl:gap-x-6"
             >
-              <Title className="py-1 text-muted-foreground text-sm/6 tabular-nums">{label}</Title>
+              <Title
+                className="py-1 text-muted-foreground text-sm/6 tabular-nums"
+                suppressHydrationWarning
+              >
+                {label}
+              </Title>
               <ul className="m-0 min-w-0 list-none p-0">
                 {articles.map((piece) => {
                   const day = articleDay(piece.published, { timeZone });
@@ -204,7 +209,12 @@ export function BlogAuthorList({
                         {[
                           also && <Fragment key="also">{also}</Fragment>,
                           piece.topics[0] && <span key="topic">{piece.topics[0].name}</span>,
-                          <time key="day" dateTime={day} className="tabular-nums">
+                          <time
+                            key="day"
+                            dateTime={day}
+                            className="tabular-nums"
+                            suppressHydrationWarning
+                          >
                             {formatArticleDate(piece.published, {
                               locale,
                               timeZone,

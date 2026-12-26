@@ -9,7 +9,7 @@ function Amount({ value }: { value: MoneyAmount }) {
 
 function Range({ low, high }: { low: MoneyAmount; high: MoneyAmount }) {
   // On a page from right to left the two ends would change places without it.
-  return <bdi>{useMoney().formatRange(low, high)}</bdi>;
+  return <bdi suppressHydrationWarning>{useMoney().formatRange(low, high)}</bdi>;
 }
 
 function Offer({
@@ -27,7 +27,9 @@ function Offer({
         <span className="font-medium">{seller}</span>
         <span className="block text-muted-foreground">{place}</span>
       </span>
-      <span className="font-medium tabular-nums">{children}</span>
+      <span className="font-medium tabular-nums" suppressHydrationWarning>
+        {children}
+      </span>
     </li>
   );
 }

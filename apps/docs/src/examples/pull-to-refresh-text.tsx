@@ -18,7 +18,9 @@ export default function PullToRefreshText() {
       header={<h3 className="font-semibold">Steps today</h3>}
       className="w-full max-w-sm"
     >
-      <p className="py-3 text-3xl tabular-nums">{steps.toLocaleString("en-US")}</p>
+      <p className="py-3 text-3xl tabular-nums" suppressHydrationWarning>
+        {steps.toLocaleString("en-US")}
+      </p>
     </PullToRefresh>
   );
 }
