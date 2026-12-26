@@ -109,7 +109,7 @@ const library: PropDocs<MediaPickerBrowserOwnProps> = {
   onUpload: {
     type: "(task: MediaUploadTask) => Promise<MediaAsset>",
     description:
-      "Uploads one file and gives the new asset, which is chosen at once. When it rejects, the file can be tried again. Without it nothing can be uploaded.",
+      "Uploads one file and gives the new asset, which is chosen at once, unless only one is wanted and people have chosen another in the meantime. When it rejects, the file can be tried again. Without it nothing can be uploaded.",
   },
   accept: {
     type: "string",
@@ -444,13 +444,13 @@ export function Cover() {
     {
       id: "upload",
       title: "Uploads",
-      text: "`onUpload` gets one file and returns a promise of its asset. Three are sent at the same time. They go on while the window is closed, and stop when the picker leaves the page. Your server has to check each file again: `accept` and `maxSize` are only a help for people.",
+      text: "`onUpload` gets one file and returns a promise of its asset. Three are sent at the same time. They go on while the window is closed, and stop when the picker leaves the page. Put each new asset into your `assets` too: from then on it is there for as long as you have it. Your server has to check each file again: `accept` and `maxSize` are only a help for people.",
       code: 'async function upload({ file, signal }: MediaUploadTask): Promise<MediaAsset> {\n  const body = new FormData();\n  body.append("file", file);\n  const answer = await fetch("/api/media", { method: "POST", body, signal });\n  if (!answer.ok) throw new Error("The server refused it.");\n  return answer.json();\n}',
     },
     {
       id: "server",
       title: "A library on a server",
-      text: 'With `mode="server"` the picker only asks: `onQueryChange` runs once people pause, and `assets` is what you have found. Chosen files are remembered from one search to the next. Those from before the page was loaded belong into `known`, or their names are missing in `onValueChange`.',
+      text: 'With `mode="server"` the picker only asks: `onQueryChange` runs once people pause, and `assets` is what you have found. Chosen files are remembered from one search to the next. Those from before the page was loaded belong into `known`, or they are missing in `onValueChange` and Show chosen has only their ids.',
     },
     {
       id: "pictures",
