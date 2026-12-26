@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { createRef, useRef, useState } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -89,9 +89,12 @@ function Frame({ calendar, items: first = [gate, call, fair], ...tray }: FramePr
         onEventUnplace={
           onEventUnplace &&
           ((event, details) => {
-            onEventUnplace(event, details);
-            setEvents((all) => all.filter(({ id }) => id !== event.id));
-            setItems((all) => [...all, details.item]);
+            const answer = onEventUnplace(event, details) as Promise<void> | undefined;
+            const take = () => {
+              setEvents((all) => all.filter(({ id }) => id !== event.id));
+              setItems((all) => [...all, details.item]);
+            };
+            return answer ? answer.then(take) : take();
           })
         }
       >
@@ -559,6 +562,36 @@ describe("back into the list", () => {
     await userEvent.keyboard("{Delete}");
     expect(onEventUnplace).toHaveBeenCalledOnce();
     await waitFor(() => expect(card("Team lunch")).toHaveFocus());
+  });
+
+  it("lets go of the focus when somebody goes on before it is saved", async () => {
+    let done = () => {};
+    onEventUnplace.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        done = resolve;
+      }),
+    );
+    render(<Frame items={[call]} onEventUnplace={onEventUnplace} />);
+    act(() => inGrid("lunch")?.focus());
+    await userEvent.keyboard("{Delete}{ArrowDown}");
+    expect(said()).not.toContain("taken out");
+    await act(async () => done());
+    expect(card("Team lunch")).toBeVisible();
+    expect(card("Team lunch")).not.toHaveFocus();
+    await hears("Team lunch, taken out of the calendar");
+  });
+
+  it("says that it didn't work, and hands the error on", async () => {
+    const heard = hearErrors();
+    const error = new Error("Offline");
+    onEventUnplace.mockImplementationOnce(() => Promise.reject(error));
+    render(<Frame items={[call]} onEventUnplace={onEventUnplace} />);
+    act(() => inGrid("lunch")?.focus());
+    await userEvent.keyboard("{Delete}");
+    await hears("Team lunch couldn't be saved and was put back");
+    expect(inGrid("lunch")).toHaveFocus();
+    expect(titles()).toEqual(["Call the bank"]);
+    expect(heard).toHaveBeenCalledExactlyOnceWith(error, expect.anything());
   });
 
   it("leaves one that can't be moved where it is", () => {

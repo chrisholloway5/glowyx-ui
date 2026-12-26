@@ -436,7 +436,6 @@ function TrayWithRef<Data>(
         asGuest(preview.event, { refused: !preview.allowed, pending: false, others: pending }),
       );
     } else setGuest(first ? asGuest(first, { refused: false, pending: true, others }) : null);
-    // eslint-disable-next-line -- as said above
   }, [preview, pendingKey, setGuest]);
   useEffect(() => () => setGuest(null), [setGuest]);
 
@@ -471,6 +470,9 @@ function TrayWithRef<Data>(
   const [over, setOver] = useState<CalendarEvent<Data> | null>(null);
   /** Taken out with a key, which leaves the focus nowhere. */
   const wanted = useRef<string | null>(null);
+  const forget = () => {
+    wanted.current = null;
+  };
   const onTake = useStableCallback((event: CalendarEvent, cause: Event) => {
     const taken = event as CalendarEvent<Data>;
     wanted.current = cause.type === "keydown" ? taken.id : null;
@@ -514,9 +516,12 @@ function TrayWithRef<Data>(
   });
   useIsomorphicLayoutEffect(() => {
     const index = items.findIndex(({ id }) => id === wanted.current);
-    const { activeElement, body } = section.current?.ownerDocument ?? {};
-    if (index < 0 || (activeElement && activeElement !== body)) return;
+    if (index < 0) return;
     wanted.current = null;
+    const { activeElement, body } = section.current?.ownerDocument ?? {};
+    // A grid gives a focus that is lost to a slot. Elsewhere somebody wants it, such as a dialog.
+    const isFree = !activeElement || activeElement === body;
+    if (!isFree && !contentRef.current?.contains(activeElement)) return;
     (cards()[index] ?? section.current)?.focus();
   });
 
@@ -685,7 +690,13 @@ function TrayWithRef<Data>(
     >
       {side === "column" && list}
       {children && (
-        <div data-slot="event-tray-beside" className="min-w-0 flex-1">
+        <div
+          data-slot="event-tray-beside"
+          className="min-w-0 flex-1"
+          // Whoever goes on in the calendar keeps the focus there, however late the item comes.
+          onKeyDownCapture={forget}
+          onPointerDownCapture={forget}
+        >
           {children}
         </div>
       )}
