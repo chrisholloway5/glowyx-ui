@@ -1,0 +1,17 @@
+{
+  "id": "microwave-leaf",
+  "title": "Microwave with leaf",
+  "category": "appliances",
+  "tags": [
+    "green microwave",
+    "eco microwave",
+    "sustainable microwave",
+    "natural microwave",
+    "green reheat",
+    "eco reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-leaf", "inside": true, "move": [-9, -7.5] }
+  ]
+}

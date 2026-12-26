@@ -1,0 +1,17 @@
+{
+  "id": "microwave-alert",
+  "title": "Microwave with alert",
+  "category": "appliances",
+  "tags": [
+    "microwave warning",
+    "microwave problem",
+    "microwave error",
+    "check microwave",
+    "reheat warning",
+    "reheat problem"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-alert", "inside": true, "move": [-9, -7.5] }
+  ]
+}

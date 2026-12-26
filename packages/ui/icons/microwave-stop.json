@@ -1,0 +1,17 @@
+{
+  "id": "microwave-stop",
+  "title": "Microwave with stop",
+  "category": "appliances",
+  "tags": [
+    "stop microwave",
+    "end microwave",
+    "halt microwave",
+    "microwave ended",
+    "stop reheat",
+    "end reheat"
+  ],
+  "shapes": [
+    { "part": "microwave-blank" },
+    { "part": "badge-stop", "inside": true, "move": [-9, -7.5] }
+  ]
+}
