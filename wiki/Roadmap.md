@@ -26,7 +26,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | | Released | Ready for 0.3.0 | With what is being made | Goal | Planned for |
 |:---|---:|---:|---:|---:|:---|
 | **React components**, with sections and pages to copy | 417 | 595 | 621 | 2,000 or more | 0.6.0 |
-| **Whole templates**: a finished website or app to start from | 0 | 0 | 1 | 10 or more | 0.3.0 |
+| **Whole templates**: a finished website or app to start from | 0 | 1 | 1 | 10 or more | 0.3.0 |
 | **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | 1,245 | 1,245 | **7,131** | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 533 | 500 or more | 0.3.0 |
 | **CSS variables**: settings for colours, sizes and corners | 636 | 658 | 644 | 2,000 or more | 0.6.0 |
@@ -162,7 +162,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 178 more React components, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 178 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|

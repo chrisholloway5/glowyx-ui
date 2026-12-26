@@ -25,6 +25,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (37) ·
 [Commerce](#commerce) (48) ·
+[Templates](#templates) (1) ·
 [Website sections](#website-sections) (17) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -668,6 +669,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |
 | [Voucher](https://glowyx-ui.com/docs/components/voucher/) | A coupon or gift card as a thing: its worth, code, terms and until when it holds. |
 | [Wishlist Button](https://glowyx-ui.com/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
+
+## Templates
+
+| Name | What it is |
+|---|---|
+| [Software Product](https://glowyx-ui.com/docs/templates/software-site/) | A website for a product that teams buy on the web, with prices and a page per feature. |
 
 ## Website sections
 

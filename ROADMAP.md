@@ -28,7 +28,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | | Released | Ready for <!-- sync:next-version -->0.3.0<!-- /sync:next-version --> | With what is being made | Goal | Planned for |
 |:---|---:|---:|---:|---:|:---|
 | **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->595<!-- /sync:components-ready --> | 621 | 2,000 or more | 0.6.0 |
-| **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->0<!-- /sync:templates-ready --> | 1 | 10 or more | 0.3.0 |
+| **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->1<!-- /sync:templates-ready --> | 1 | 10 or more | 0.3.0 |
 | **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | **7,131** | 10,000 or more | 0.5.0 |
 | **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->130<!-- /sync:fonts-ready --> | 533 | 500 or more | 0.3.0 |
 | **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->658<!-- /sync:variables-ready --> | 644 | 2,000 or more | 0.6.0 |
@@ -166,7 +166,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 178 more React components, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 178 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
