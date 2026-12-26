@@ -15,6 +15,7 @@ function useArticle(id: string, what?: string) {
         return what ? (found?.querySelector(what) ?? null) : found;
       },
     }),
+    // eslint-disable-next-line -- another element is another target
     [id, what, times],
   );
   useEffect(() => {

@@ -203,6 +203,7 @@ import chartSelectionLayerItem from "../content/items/chart-selection-layer.ts";
 import chartShapesItem from "../content/items/chart-shapes.ts";
 import chartShareTableItem from "../content/items/chart-share-table.ts";
 import chartSharesItem from "../content/items/chart-shares.ts";
+import chartSizesItem from "../content/items/chart-sizes.ts";
 import chartSkeletonItem from "../content/items/chart-skeleton.ts";
 import chartStatsItem from "../content/items/chart-stats.ts";
 import chartSummaryItem from "../content/items/chart-summary.ts";
@@ -3472,6 +3473,7 @@ export const items = listOf(
   chartShapesItem,
   chartShareTableItem,
   chartSharesItem,
+  chartSizesItem,
   chartSkeletonItem,
   chartStatsItem,
   chartSummaryItem,

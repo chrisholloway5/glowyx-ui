@@ -21461,6 +21461,18 @@
       ]
     },
     {
+      "name": "chart-sizes",
+      "type": "registry:lib",
+      "title": "Chart Sizes",
+      "description": "Lets the charts measure their room and their labels before the browser paints.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-sizes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-skeleton",
       "type": "registry:component",
       "title": "Chart Skeleton",

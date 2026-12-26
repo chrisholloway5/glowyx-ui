@@ -64,7 +64,7 @@ export function ShopCampaign({
   ...props
 }: ShopCampaignProps) {
   const labels = { ...ourLabels, ...ownLabels };
-  const today = toWallTime(now ?? Date.now(), timeZone).slice(0, 10);
+  const today = toWallTime(now ?? new Date(), timeZone).slice(0, 10);
   const running = campaigns.filter((one) => runsOn(today, one));
   const shown = running.length > 0 ? running : fallback ? [fallback] : [];
   const [first] = shown;
