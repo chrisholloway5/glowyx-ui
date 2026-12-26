@@ -272,7 +272,7 @@ For 0.3.0. A website for a software product, to change into your own. It gathers
 
 For 0.3.0. They are on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500).
 
-- [x] 403 new fonts and 34 new pairings, each with its page.
+- [x] More than 400 new fonts and 34 new pairings, each with its page.
 - [x] Fonts for many more of the world's scripts, from Arabic and Devanagari to Thai, Chinese, Japanese and Korean.
 - [ ] A second look: some pages of each script, the pairings, and the licences.
 - [ ] Words on the pages of new scripts that say when nobody who reads them has checked the sample.
