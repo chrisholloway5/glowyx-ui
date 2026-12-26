@@ -21,6 +21,7 @@ import {
   TabsList,
   TabsTrigger,
   useAutoAdvance,
+  useHydrated,
 } from "glowyx-ui";
 import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
@@ -95,6 +96,9 @@ export function FeaturesTabs({
   const [chosen, setChosen] = useState(features[0]?.id ?? "");
   const [closed, setClosed] = useState(false);
   const region = useRef<HTMLDivElement>(null);
+  // A drawing weighs more than all the words here, and nobody sees another one until the script is there.
+  const withScript = useHydrated();
+  const pictureOf = ({ id, picture }: TabFeature) => (withScript || id === chosen) && picture;
   const advance = useAutoAdvance({
     ref: region,
     count: features.length,
@@ -147,12 +151,12 @@ export function FeaturesTabs({
             <TabsContent key={feature.id} value={feature.id} keepMounted className="rounded-2xl">
               {/* The picture has one shape and is the taller side, so every panel is equally high. */}
               <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card @5xl:grid-cols-12">
-                <div className="flex flex-col items-start justify-center p-8 @5xl:order-first @5xl:col-span-5 @5xl:p-12">
+                <div className="flex flex-col items-start justify-center p-8 *:max-w-full @5xl:order-first @5xl:col-span-5 @5xl:p-12">
                   <Words feature={feature} heading />
                 </div>
                 <div className="order-first border-border bg-primary/6 px-8 pt-8 @5xl:order-none @5xl:col-span-7 @5xl:border-s @5xl:py-12 @5xl:ps-12 @5xl:pe-0">
                   <div className="overflow-hidden rounded-t-xl border border-border bg-background shadow-lg shadow-primary/5 @max-5xl:border-b-0 @max-5xl:max-h-80 @5xl:rounded-s-xl @5xl:rounded-e-none @5xl:border-e-0">
-                    {feature.picture}
+                    {pictureOf(feature)}
                   </div>
                 </div>
               </div>
@@ -184,9 +188,11 @@ export function FeaturesTabs({
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              <div className="mb-5 overflow-hidden rounded-lg border border-border">
-                {feature.picture}
-              </div>
+              {pictureOf(feature) && (
+                <div className="mb-5 overflow-hidden rounded-lg border border-border">
+                  {feature.picture}
+                </div>
+              )}
               <Words feature={feature} heading={false} />
             </AccordionContent>
           </AccordionItem>
