@@ -2,7 +2,7 @@
 
 For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
 
-You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish by itself, and no npm token is stored anywhere.
+You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish on npm by itself, and no npm token is stored anywhere.
 
 The examples use 0.2.0, the release after 0.1.0. For another one, use its number.
 
@@ -116,6 +116,7 @@ npm view glowyx-ui version   # 0.2.0
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
 - [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
+- **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
 
 ## The site is broken
 
