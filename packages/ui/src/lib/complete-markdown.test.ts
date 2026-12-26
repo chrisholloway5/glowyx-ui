@@ -183,6 +183,8 @@ describe("completeMarkdown", () => {
     "``a ` b``",
     "a [1]",
     "f[0](x and y)",
+    "f[0](x (and (y",
+    `f[0]${"(".repeat(40)}`,
     "https://a.example/_b_c",
     "<https://a.example/*b>",
     '<a title="*">b</a>',
@@ -208,6 +210,13 @@ describe("completeMarkdown", () => {
     for (const marks of [">", "> >", ">>> ", ">".repeat(60_000)]) {
       expect(completeMarkdown(`*a\n${marks}`)).toBe("*a*\n");
     }
+  });
+
+  it.each(["[](", "[](a ("])("is quick with %j again and again", (part) => {
+    const text = `${part.repeat(20_000)}a b)c`;
+    const began = performance.now();
+    completeMarkdown(text);
+    expect(performance.now() - began).toBeLessThan(1000);
   });
 
   it("leaves no mark open wherever the text is cut", () => {

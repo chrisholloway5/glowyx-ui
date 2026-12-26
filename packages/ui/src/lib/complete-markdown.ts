@@ -216,15 +216,21 @@ function endOfAddress(words: string, at: number): number | undefined {
     for (let depth = 0; i < words.length; i++) {
       const char = words.charAt(i);
       if (char === "\\") i++;
-      else if (char === "(") depth++;
-      else if (space.test(char) || (char === ")" && depth-- === 0)) break;
+      else if (char === "(") {
+        // What draws Markdown goes no deeper either, and a text full of them would take very long.
+        if (++depth > 32) return -1;
+      } else if (space.test(char) || (char === ")" && depth-- === 0)) break;
     }
   }
   i = next(i);
   const quote = words.charAt(i);
   if (quote === '"' || quote === "'" || quote === "(") {
     const last = quote === "(" ? ")" : quote;
-    for (i++; i < words.length && words[i] !== last; i++) if (words[i] === "\\") i++;
+    for (i++; i < words.length && words[i] !== last; i++) {
+      if (words[i] === "\\") i++;
+      // A title in round brackets has none in it.
+      else if (words[i] === "(" && last === ")") return -1;
+    }
     i = next(i + 1);
   }
   if (i >= words.length) return undefined;
