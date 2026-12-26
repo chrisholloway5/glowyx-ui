@@ -4,20 +4,5 @@
   "category": "medicine",
   "names": ["temperature", "fever"],
   "shapes": [{ "part": "thermometer" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "heart", "down", "search", "up", "clock"],
-  "own": {
-    "heart": {
-      "tags": [
-        "fundraiser",
-        "loved temperature",
-        "liked temperature",
-        "temperature wishlist",
-        "health temperature",
-        "loved fever",
-        "charity",
-        "collect money",
-        "goal"
-      ]
-    }
-  }
+  "badges": ["plus", "check", "x", "alert", "minus", "down", "search", "up", "clock"]
 }

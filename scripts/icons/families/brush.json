@@ -4,5 +4,5 @@
   "category": "design",
   "names": ["brush", "painting"],
   "shapes": [{ "part": "brush" }],
-  "badges": ["plus", "check", "x", "alert", "sparkle", "star", "drop", "heart", "sync"]
+  "badges": ["plus", "check", "x", "alert", "sparkle", "star", "drop", "sync"]
 }

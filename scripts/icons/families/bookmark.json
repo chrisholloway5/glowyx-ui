@@ -28,8 +28,6 @@
     "sync",
     "eye",
     "filter",
-    "dollar",
-    "shield",
     "bell",
     "ban",
     "off"
@@ -58,8 +56,6 @@
     "sync": { "category": "favorites" },
     "eye": { "category": "favorites" },
     "filter": { "category": "favorites" },
-    "dollar": { "category": "favorites" },
-    "shield": { "category": "favorites" },
     "bell": { "category": "favorites" },
     "ban": { "category": "favorites" },
     "off": { "category": "favorites" },

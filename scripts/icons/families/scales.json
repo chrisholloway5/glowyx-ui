@@ -12,17 +12,14 @@
     "dollar",
     "star",
     "user",
-    "heart",
     "question",
     "search",
     "info",
     "clock",
     "down",
-    "lock",
     "up",
     "cog",
     "sync",
-    "pin",
-    "ban"
+    "pin"
   ]
 }

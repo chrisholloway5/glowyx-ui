@@ -37,13 +37,9 @@
     "globe",
     "pin",
     "trash",
-    "coffee",
-    "utensils",
     "swap",
     "sync",
-    "percent",
     "tree",
-    "toilet",
     "home"
   ],
   "own": {
@@ -138,11 +134,6 @@
       "title": "Hazardous waste",
       "tags": ["dispose", "chemical", "special waste", "container"]
     },
-    "coffee": { "title": "Caution, hot", "tags": ["hot drink", "burn", "scald", "cup"] },
-    "utensils": {
-      "title": "Allergy warning",
-      "tags": ["allergens", "food", "ingredients", "nuts"]
-    },
     "swap": {
       "title": "Two-way traffic",
       "tags": ["oncoming traffic", "both directions", "road sign", "narrow road"]
@@ -151,7 +142,6 @@
       "title": "Roundabout ahead",
       "tags": ["traffic circle", "road sign", "give way", "junction"]
     },
-    "percent": { "title": "Steep hill", "tags": ["gradient", "slope", "descent", "road sign"] },
     "cart": {
       "title": "Recall of a product",
       "tags": ["unsafe product", "shop", "return", "consumer"]
@@ -159,10 +149,6 @@
     "tree": {
       "title": "Falling branches",
       "tags": ["forest", "storm damage", "trees", "footpath"]
-    },
-    "toilet": {
-      "title": "Toilet out of order",
-      "tags": ["bathroom", "broken", "plumbing", "closed"]
     },
     "home": {
       "title": "Unsafe building",

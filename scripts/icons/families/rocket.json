@@ -48,5 +48,5 @@
     { "role": "hole", "circle": [12, 7.5, 2.25], "turn": 45 },
     { "role": "line", "line": [12, 18.75, 12, 22.5], "turn": 45 }
   ],
-  "badges": ["plus", "check", "x", "alert", "minus", "star", "play", "heart", "pause"]
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "play", "pause"]
 }

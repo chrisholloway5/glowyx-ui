@@ -4,5 +4,5 @@
   "category": "time",
   "names": ["countdown", "timer"],
   "shapes": [{ "part": "timer-beside" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "heart", "play", "clock", "pause"]
+  "badges": ["plus", "check", "x", "alert", "minus", "play", "pause"]
 }

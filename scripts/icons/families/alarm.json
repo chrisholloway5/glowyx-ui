@@ -4,5 +4,5 @@
   "category": "time",
   "names": ["alarm", "wake-up call"],
   "shapes": [{ "part": "alarm" }],
-  "badges": ["check", "x", "alert", "plus", "minus", "star", "zap", "heart", "moon"]
+  "badges": ["check", "x", "alert", "plus", "minus", "zap", "moon"]
 }

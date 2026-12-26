@@ -4,7 +4,7 @@
   "category": "favorites",
   "names": ["flag", "goal"],
   "shapes": [{ "part": "flag" }],
-  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "search", "trend"],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "search"],
   "own": {
     "plus": { "category": "favorites" },
     "check": { "category": "favorites" },
@@ -25,7 +25,6 @@
     "alert": { "category": "favorites" },
     "pencil": { "category": "favorites" },
     "minus": { "category": "favorites" },
-    "search": { "category": "favorites" },
-    "trend": { "category": "favorites" }
+    "search": { "category": "favorites" }
   }
 }

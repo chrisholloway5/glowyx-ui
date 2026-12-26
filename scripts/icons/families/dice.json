@@ -4,5 +4,5 @@
   "category": "games",
   "names": ["dice", "chance"],
   "shapes": [{ "part": "dice" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "star", "sync", "heart", "user"]
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "sync", "user"]
 }

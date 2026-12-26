@@ -4,5 +4,5 @@
   "category": "people",
   "names": ["baby", "infant"],
   "shapes": [{ "part": "baby-beside" }],
-  "badges": ["plus", "check", "x", "alert", "medical", "star", "moon", "heart", "bell", "search"]
+  "badges": ["plus", "check", "x", "alert", "medical", "moon", "heart", "bell", "search"]
 }

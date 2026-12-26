@@ -4,17 +4,5 @@
   "category": "bathroom",
   "names": ["sink", "basin"],
   "shapes": [{ "part": "washbasin" }],
-  "badges": [
-    "plus",
-    "check",
-    "x",
-    "alert",
-    "drop",
-    "heart",
-    "flame",
-    "search",
-    "snow",
-    "clock",
-    "leaf"
-  ]
+  "badges": ["plus", "check", "x", "alert", "drop", "flame", "search", "snow", "clock", "leaf"]
 }

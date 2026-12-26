@@ -20,17 +20,5 @@
     { "role": "line", "line": [6.75, 18.75, 6.75, 20.25], "flip": "x" },
     { "role": "line", "line": [17.25, 18.75, 17.25, 20.25], "flip": "x" }
   ],
-  "badges": [
-    "plus",
-    "check",
-    "x",
-    "alert",
-    "flame",
-    "heart",
-    "wifi",
-    "clock",
-    "zap",
-    "lock",
-    "leaf"
-  ]
+  "badges": ["plus", "check", "x", "alert", "flame", "wifi", "clock", "zap", "leaf"]
 }

@@ -4,5 +4,5 @@
   "category": "tools",
   "names": ["toolbox", "tools"],
   "shapes": [{ "part": "toolbox" }],
-  "badges": ["plus", "check", "x", "alert", "minus", "star", "user", "heart", "home"]
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "user", "home"]
 }

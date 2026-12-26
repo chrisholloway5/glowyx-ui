@@ -4,5 +4,5 @@
   "category": "bathroom",
   "names": ["tap", "water tap"],
   "shapes": [{ "part": "faucet-beside" }],
-  "badges": ["plus", "check", "x", "alert", "heart", "flame", "clock", "snow"]
+  "badges": ["plus", "check", "x", "alert", "flame", "clock", "snow"]
 }

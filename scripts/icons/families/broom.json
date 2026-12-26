@@ -4,5 +4,5 @@
   "category": "cleaning",
   "names": ["sweep", "clean up"],
   "shapes": [{ "part": "broom" }],
-  "badges": ["plus", "check", "x", "alert", "sparkle", "heart", "zap", "search", "sync"]
+  "badges": ["plus", "check", "x", "alert", "sparkle", "zap", "sync"]
 }
