@@ -1,8 +1,8 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 593,
-    "templates": 0,
+    "components": 595,
+    "templates": 1,
     "icons": 1245,
     "fonts": 130,
     "variables": 658,
@@ -16,6 +16,7 @@
       "async-combobox": "Async Combobox | Finds one or several options on a server, page by page, with all states shown.",
       "checkbox-tree": "Checkbox Tree | Nested checkboxes on the page, for rights and scopes, where parents tick children.",
       "floating-label": "Floating Label | A field with its label inside the frame, that moves up and stays readable.",
+      "key-value-editor": "Key Value Editor | Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
       "mentions-input": "Mentions Input | A text area that suggests people, topics or commands after @, # or /.",
       "message-form": "Message Form | A contact form with its errors, its sending and its answer already thought through.",
       "question-matrix": "Question Matrix | Several statements answered on one scale, as a table, and as cards on a phone.",
@@ -102,6 +103,7 @@
       "edit-notice": "Edit Notice | Says that someone else is editing, or has changed what you are working on.",
       "grid-loader": "Grid Loader | Small squares that light up in a pattern while work goes on.",
       "locked-content": "Locked Content | Shows that something is there but needs a sign-in, a plan or a right to be used.",
+      "notification-list": "Notification List | Rows of what happened: who, what, when, read or not, and what to do about it.",
       "password-strength": "Password Strength | Shows how good a new password is and what would make it better.",
       "progress-sections": "Progress Sections | One whole in its parts: storage by kind, votes, or a sum with a goal.",
       "pulse-loader": "Pulse Loader | Rings of light that spread from a point while something is found or connected.",
@@ -238,6 +240,9 @@
     },
     "sections-writing": {
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
+    },
+    "templates": {
+      "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
     },
     "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." }
   }

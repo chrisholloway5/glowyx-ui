@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 181 finished, 25 being made, 169 to come, 436 fonts and pairings being made |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 184 finished, 22 being made, 169 to come, 436 fonts and pairings being made |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 12 being made, 332 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -37,8 +37,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +176 | +34 | **627** | 2,000 or more | 0.6.0 | 29 % `■■▨□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 0 | 0 | +1 | **1** | 10 or more | 0.3.0 | 0 % `▨□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +178 | +32 | **627** | 2,000 or more | 0.6.0 | 29 % `■■▨□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | 0 | +402 | **532** | 500 or more | 0.3.0 | 26 % `■■▨▨▨▨▨▨▨▨` |
 | **CSS variables**: settings for colours, sizes and corners | 636 | +22 | 0 | **658** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
@@ -63,19 +63,19 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**181 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**184 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 122</summary>
+<summary>Components: 124</summary>
 
-- **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Floating Label, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Unit Input
+- **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
 - **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions
 - **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Logo, Photo Grid
 - **Navigation:** Command Palette, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, User Menu, Wizard, Workspace Switcher
 - **Layout:** Backdrop, Bento Grid, Section Parts
 - **Overlays:** Action Sheet, Help Panel, Responsive Popover, Session Timeout
-- **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
+- **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
 - **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Attachment, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
 - **Commerce:** Address Check, Address Form, Bundle Picker, Cart, Delivery Estimate, Nutrition Table, Payment Method Picker, Payment Schedule, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Transfer Details, Voucher
 - **Typography:** Blockquote, Footnotes, Heading, Heading Anchor, Icon Text, Inline Code, Prose, Text
@@ -119,6 +119,13 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
+<summary>Whole templates: 1</summary>
+
+Software Product
+
+</details>
+
+<details>
 <summary>For developers: 3</summary>
 
 - **Hooks:** useEventDrag, useRouterLinks
@@ -145,7 +152,7 @@ Finished too, beside these pieces:
 |:---|:---|:---|
 | [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
-| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 5 of 12 |
+| [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
 | [Fonts: from 130 to more than 500](#fonts-from-130-to-more-than-500) | 0.3.0 | 2 of 5 |
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
@@ -186,10 +193,8 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 Counted on 26 December 2026.
 
 <details>
-<summary>Built, and waiting for a second look: 10</summary>
+<summary>Built, and waiting for a second look: 8</summary>
 
-- **Key Value Editor** (forms and inputs): Pairs of a name and a value, for variables, headers and labels, pasted as a whole.
-- **Notification List** (feedback): Rows of what happened: who, what, when, read or not, and what to do about it.
 - **Numbered Clauses** (typography): Terms and contracts with numbers like 2.1(a), and references that keep up.
 - **Animated Files** (animated icons): Files, folders, archives, clipboards and attachments.
 - **Animated People** (animated icons): People, faces, keys and shields for teams, profiles and safety.
@@ -216,7 +221,7 @@ Counted on 26 December 2026.
 </details>
 
 <details>
-<summary>Begun, and not finished: 28</summary>
+<summary>Begun, and not finished: 27</summary>
 
 - **Filter Bar** (forms and inputs): Conditions as chips above a list: add one, change its value, take it away.
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
@@ -242,7 +247,6 @@ Counted on 26 December 2026.
 - **Sunburst Chart** (charts): A hierarchy as rings: the middle is the whole, each ring outwards a level deeper.
 - **Scroll Story** (interactive effects): Steps of text scroll past a picture that stays and follows along.
 - **Sideways Scroll** (interactive effects): A row of panels that goes sideways while the page scrolls down.
-- **Software Product** (whole templates): A website for a product that teams buy on the web, with prices and a page per feature.
 - **useWebFont** (hooks): Loads a font when it is first needed and says when it is there.
 - **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
 - **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
@@ -253,19 +257,21 @@ Counted on 26 December 2026.
 
 ### The first whole template: Software Product
 
-For 0.3.0. A website for a software product, to change into your own. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/t-software-site).
+For 0.3.0. A website for a software product, to change into your own. What it has so far is on [the branch where 0.3.0 gathers](https://github.com/chrisholloway5/glowyx-ui/tree/pieces), so it counts as finished above. It isn't complete before these steps are done.
 
 - [x] The front page, the prices, four pages about features, a page to get in touch, and one for a wrong address.
 - [x] A form to sign up that knows which plan somebody chose, and keeps what was typed before the page was awake.
 - [x] The name, the logo, the plans and the features stand in one file each.
 - [x] A readme that says how to make it yours, what isn't real yet, and what to do before it goes online.
 - [x] A review and a trial from scratch, which found 32 faults, in the template and in what builds it. The worst one stopped the finished website from building.
-- [ ] Holding the repairs against the 32, one by one. They are written, on several branches.
-- [ ] Bringing these branches together, in their order: the command, what all templates share, the sections, the template.
+- [x] All 32 are mended.
+- [x] The branches are brought together: the command, what all templates share, the sections, the template.
+- [x] A second trial outside this repository: a copy, the install, the build, and a website that answers on every page.
 - [ ] A page with news about the product and a feed of them.
 - [ ] Pages for terms and privacy, with words that say they are samples.
 - [ ] Four small screens of the product, made from real components, in place of drawn scenes.
-- [ ] A second trial outside this repository: a copy, the first command, a website that runs, and a press on each form.
+- [ ] The same trial in a browser, with a press on each form and button.
+- [ ] A small fault: a free plan that holds a single event says "1 events a year".
 - [ ] A page on the docs site with a preview and a download.
 
 ### Fonts: from 130 to more than 500
@@ -468,18 +474,18 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 181 finished, 25 being made, 169 to come, 436 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 772 React components.
+**By name:** 184 finished, 22 being made, 169 to come, 436 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 772 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 122 | 12 | 30 |
+| Components | 124 | 10 | 30 |
 | Charts | 12 | 2 | 0 |
 | Effects | 14 | 0 | 0 |
 | Animated icons | 13 | 5 | 0 |
 | Sections and pages for websites | 17 | 2 | 64 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
-| Whole templates | 0 | 1 | 9 |
+| Whole templates | 1 | 0 | 9 |
 | For developers | 3 | 3 | 2 |
 | Fonts | 0 | 436 | 0 |
 
@@ -625,7 +631,7 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 176 more React components, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 178 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
 
