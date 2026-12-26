@@ -1,0 +1,14 @@
+{
+  "id": "hospital-check",
+  "title": "Hospital with check",
+  "category": "medicine",
+  "tags": [
+    "hospital done",
+    "approved hospital",
+    "confirmed hospital",
+    "hospital complete",
+    "clinic done",
+    "approved clinic"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-check" }]
+}

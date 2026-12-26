@@ -1,0 +1,14 @@
+{
+  "id": "hospital-up",
+  "title": "Hospital with arrow up",
+  "category": "medicine",
+  "tags": [
+    "upload hospital",
+    "hospital up",
+    "send hospital",
+    "raise hospital",
+    "upload clinic",
+    "clinic up"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-arrow-up" }]
+}

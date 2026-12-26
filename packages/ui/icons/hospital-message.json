@@ -1,0 +1,14 @@
+{
+  "id": "hospital-message",
+  "title": "Hospital with speech bubble",
+  "category": "medicine",
+  "tags": [
+    "hospital comment",
+    "hospital chat",
+    "hospital feedback",
+    "discuss hospital",
+    "clinic comment",
+    "clinic chat"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-message" }]
+}

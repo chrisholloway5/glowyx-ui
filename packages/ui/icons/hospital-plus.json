@@ -1,0 +1,14 @@
+{
+  "id": "hospital-plus",
+  "title": "Hospital with plus",
+  "category": "medicine",
+  "tags": [
+    "add hospital",
+    "new hospital",
+    "create hospital",
+    "extra hospital",
+    "add clinic",
+    "new clinic"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-plus" }]
+}

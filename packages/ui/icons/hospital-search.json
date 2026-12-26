@@ -1,0 +1,14 @@
+{
+  "id": "hospital-search",
+  "title": "Hospital search",
+  "category": "medicine",
+  "tags": [
+    "find hospital",
+    "look for hospital",
+    "browse hospital",
+    "hospital lookup",
+    "find clinic",
+    "look for clinic"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-search" }]
+}
