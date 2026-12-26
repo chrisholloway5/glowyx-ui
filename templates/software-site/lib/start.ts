@@ -15,9 +15,11 @@ export interface Start {
 export const isPretend = true;
 
 /**
- * Where a new account begins. Put a request to your server in place of what is here:
+ * Where a new account begins. Put a request to your server in place of what is here. `addressOf` is in
+ * content/site.ts, and adds the path that the site stands below:
  *
- *   const answer = await fetch("/api/start", { method: "POST", body: JSON.stringify(start), signal });
+ *   const body = JSON.stringify(start);
+ *   const answer = await fetch(addressOf("/api/start"), { method: "POST", body, signal });
  *   if (answer.status === 409) return { error: "There is an account for this address already." };
  *   if (!answer.ok) throw new Error(`The server answers ${answer.status}`);
  *   return { confirm: true };
@@ -25,12 +27,12 @@ export const isPretend = true;
  * This one only waits a moment. Two addresses show the rest: taken@example.com is known already, and
  * offline@example.com gets no answer.
  */
-export async function startPlan({ email }: Start, signal: AbortSignal): Promise<SignupFormAnswer> {
+export async function startPlan(start: Start, signal: AbortSignal): Promise<SignupFormAnswer> {
   await new Promise((done) => setTimeout(done, 700));
   signal.throwIfAborted();
-  if (email === "taken@example.com") {
+  if (start.email === "taken@example.com") {
     return { error: "There is an account for this address already." };
   }
-  if (email === "offline@example.com") throw new Error("No server is there.");
+  if (start.email === "offline@example.com") throw new Error("No server is there.");
   return { confirm: true };
 }
