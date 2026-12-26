@@ -499,7 +499,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
       (key === "Enter" && event.shiftKey) ||
       ((key === "Enter" || key === " ") && cell !== null && !isOneSlot(cellsAt(cell)));
     if (!canPick || !cell || !isPressable || !isAsked || event.nativeEvent.isComposing) {
-      grid.gridProps.onKeyDownCapture(event);
+      grid.gridProps.onKeyDownCapture?.(event);
       return;
     }
     event.preventDefault();
