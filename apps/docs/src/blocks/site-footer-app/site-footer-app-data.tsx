@@ -30,7 +30,7 @@ export const labels = {
     unknown: "State unknown",
   },
   /** The name of the button with the version, on a smaller screen. */
-  about: (version: string) => `Version ${version}`,
+  about: (version: string, region: string) => (version ? `Version ${version}` : `Region ${region}`),
   aboutTitle: "What you are using",
   version: "Version",
   region: "Region",

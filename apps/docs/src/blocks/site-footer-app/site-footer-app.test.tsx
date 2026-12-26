@@ -156,6 +156,14 @@ describe("the theme", () => {
   });
 });
 
+it("never calls the region a version", () => {
+  installObserverMocks();
+  render(<SiteFooterApp version="" />);
+  expect(screen.getByRole("button", { name: "Region eu-west" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /Version/ })).toBeNull();
+  resetObserverMocks();
+});
+
 it("leaves the links out when there are none", () => {
   installObserverMocks();
   render(<SiteFooterApp links={[]} />);

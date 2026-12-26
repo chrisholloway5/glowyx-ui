@@ -168,7 +168,7 @@ export function AboutVersion({ version, region, labels: ownLabels }: AboutVersio
           )}
         >
           <InfoIcon aria-hidden="true" className="size-3.5 shrink-0" />
-          {labels.about(version || region)}
+          {labels.about(version, region)}
         </PopoverTrigger>
         <PopoverContent className="flex w-64 max-w-full flex-col gap-3">
           <PopoverTitle>{labels.aboutTitle}</PopoverTitle>
