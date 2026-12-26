@@ -16,6 +16,7 @@ import { hasPage } from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
 import { pageProblems, pagesOf } from "./check-page.ts";
 import { writeAssets } from "./write-assets.ts";
+import { writeLooks } from "./write-looks.ts";
 import { writePages } from "./write-pages.ts";
 
 /** The part of Next.js that is used here. */
@@ -64,6 +65,7 @@ async function prepare(items: Awaited<ReturnType<typeof loadItems>>, only: Reado
   }
   run(process.execPath, ["scripts/registry/build.ts", "--out", "apps/docs/public"]);
   writePages(items);
+  await writeLooks();
   await writeAssets(items, { only });
 }
 

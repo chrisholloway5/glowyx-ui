@@ -16,6 +16,7 @@
 @import "glowyx-ui/themes/preset-brand.css";
 @import "glowyx-ui/themes/preset-gray.css";
 @import "glowyx-ui/themes/preset-night.css";
+@import "../generated/looks.css";
 @import "./styles/page.css";
 @import "./styles/panel.css";
 @import "./styles/found.css";
