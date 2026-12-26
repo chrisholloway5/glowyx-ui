@@ -143,6 +143,7 @@ describe("the time it takes", () => {
     "lines of spaces": "\n   ",
     "pipes in yaml": "|\n",
     semicolons: ";a",
+    "equals signs": "a=",
   };
 
   it("reads what begins inside a list as fast", () => {
@@ -506,6 +507,18 @@ describe("the other languages", () => {
       "number:1",
       "keyword:export",
       "property:B",
+    ]);
+  });
+
+  it("Bash: a value is no command, whatever ends it", () => {
+    expect(words("A=on; B=80;(C=x) D=a$E; F=a=b", "bash")).toEqual([
+      "property:A",
+      "property:B",
+      "number:80",
+      "property:C",
+      "property:D",
+      "property:$E",
+      "property:F",
     ]);
   });
 

@@ -434,13 +434,17 @@ export function* listOccurrences(
     return { day, whole: written === "date", at: isExact ? epochOf(end) : placeOf(day, clock) };
   });
   const [low, high] = ends as [(typeof ends)[number], (typeof ends)[number]];
+  // Where the clocks go back over midnight, as in St John's until 2011, a later moment can be on the
+  // day before. So for a time as an end the days only say roughly where to look, and `at` decides.
+  const firstDay = low.whole ? low.day : addDays(low.day, -1);
+  const lastDay = high.whole ? high.day : addDays(high.day, 1);
 
   let nth = 0;
-  for (const day of daysOf(first, rule, low.day, high.day)) {
+  for (const day of daysOf(first, rule, firstDay, lastDay)) {
     nth++;
-    if (day > high.day || nth > count || left <= 0) return;
+    if (day > lastDay || nth > count || left <= 0) return;
     if (nth > 1 && until && day > until) return;
-    if (day < low.day || except.includes(day)) continue;
+    if (day < firstDay || except.includes(day)) continue;
     const at = nth === 1 && form === "moment" ? epochOf(series.start) : placeOf(day, time);
     if ((!low.whole && at < low.at) || (!high.whole && at >= high.at)) continue;
     left--;
