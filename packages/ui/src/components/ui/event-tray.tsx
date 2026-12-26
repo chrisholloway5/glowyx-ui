@@ -265,14 +265,14 @@ function TrayItem<Data>({
   const inside = renderItem?.(item) ?? (
     <>
       <span data-slot="event-tray-title" className="wrap-anywhere line-clamp-3 font-medium">
-        {title}
+        <bdi>{title}</bdi>
       </span>
       {short && (
         <span
           data-slot="event-tray-length"
           className={cn("text-muted-foreground", isCompact ? "text-[0.6875rem]" : "text-xs")}
         >
-          <span aria-hidden="true">{short}</span>
+          <bdi aria-hidden="true">{short}</bdi>
           <span data-slot="event-tray-note" className="sr-only">
             {`, ${lengthOf(item, "long")}`}
           </span>
@@ -306,7 +306,7 @@ function TrayItem<Data>({
           look,
           "glowyx select-none focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           canPlan ? "cursor-grab" : onItemPress && "cursor-(--glowyx-cursor-action,pointer)",
-          // It is in the calendar now, and its place here stays as a dashed line.
+          // It is in the calendar now.
           "data-dragging:opacity-0",
         )}
         onKeyDown={(key: KeyboardEvent<HTMLElement>) => {
@@ -627,10 +627,10 @@ function TrayWithRef<Data>(
                     data-slot="event-tray-title"
                     className="wrap-anywhere line-clamp-3 font-medium"
                   >
-                    {incoming.title}
+                    <bdi>{incoming.title}</bdi>
                   </span>
                   <span data-slot="event-tray-length" className="text-muted-foreground text-xs">
-                    {lengthOf(incoming, "short")}
+                    <bdi>{lengthOf(incoming, "short")}</bdi>
                   </span>
                 </div>
               </li>
@@ -653,7 +653,9 @@ function TrayWithRef<Data>(
                     at.current = index;
                   }}
                   className={cn(
-                    "relative w-52 shrink-0 before:absolute before:inset-0 before:rounded-md before:border before:border-muted-foreground/50 before:border-dashed",
+                    "relative w-52 shrink-0 before:absolute before:inset-0 before:hidden before:rounded-md before:border before:border-muted-foreground/50 before:border-dashed",
+                    // Its place, while it is held here or stands in the calendar.
+                    "has-[>[data-dragging]]:before:block has-[>[style*=translate]]:before:block",
                     layout.item,
                   )}
                 >
