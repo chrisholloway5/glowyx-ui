@@ -28,6 +28,8 @@ export function timeRangeLength(
 
 export interface TimeRangeLimits {
   allowOvernight: boolean;
+  /** The first time allowed. After `max`, the night is between them. */
+  min?: PlainTime | null | undefined;
   /** The last end allowed. */
   max?: PlainTime | null | undefined;
   /** In minutes. */
@@ -48,6 +50,15 @@ export function lastEnd(start: PlainTime, limits: TimeRangeLimits): PlainTime | 
   return minutes >= DAY ? undefined : minutesToTime(from + minutes);
 }
 
+function isWithin(time: PlainTime, { min, max }: TimeRangeLimits): boolean {
+  const [at, first, last] = [time, min || "00:00", max || "23:59:59"].map(secondsOf) as [
+    number,
+    number,
+    number,
+  ];
+  return first > last ? at >= first || at <= last : at >= first && at <= last;
+}
+
 /** The end that keeps the length of `range` when it begins at `start`, or `null` when there is none. */
 export function movedEnd(
   range: WholeTimes,
@@ -60,9 +71,9 @@ export function movedEnd(
   if (at >= DAY * 60 && !limits.allowOvernight) return null;
   const seconds = at % 60;
   const end = minutesToTime(Math.floor(at / 60));
-  const { max } = limits;
-  if (max && end > max && start <= max) return null;
-  return range.end.length > 5 ? `${end}:${String(seconds).padStart(2, "0")}` : end;
+  const next = range.end.length > 5 ? `${end}:${String(seconds).padStart(2, "0")}` : end;
+  // Where the start is wrong already, the end may go along.
+  return isWithin(start, limits) && !isWithin(next, limits) ? null : next;
 }
 
 /** The time before noon and the one after it that a clock to 12 shows alike. */

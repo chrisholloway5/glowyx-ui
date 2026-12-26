@@ -44,6 +44,17 @@ it("moves the end along with the start, but not past the end of the day", () => 
   expect(movedEnd({ start: "09:00:30", end: "09:01:00" }, "10:00:45", day)).toBe("10:01:15");
 });
 
+it("leaves the end within limits that have the night between them", () => {
+  const shift = { start: "22:00", end: "05:00" };
+  const limits = { ...night, min: "22:00", max: "06:00" };
+  expect(movedEnd(shift, "23:00", limits)).toBe("06:00");
+  expect(movedEnd(shift, "23:30", limits)).toBeNull();
+  // Back before the first time allowed.
+  expect(
+    movedEnd({ start: "14:00", end: "06:00" }, "13:00", { ...night, min: "06:00" }),
+  ).toBeNull();
+});
+
 it("guesses the half of the day that people mean", () => {
   expect(
     ["07:00", "11:30", "12:00", "01:00", "06:45"].map((time) => guessStart(time, null)),
