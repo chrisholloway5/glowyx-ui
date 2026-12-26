@@ -4114,7 +4114,7 @@
     "typescript"
   ],
   "scripts": {
-    "build": "node ../../scripts/package/empty-dist.ts && tsc -p tsconfig.build.json && node ../../scripts/icons/build.ts && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts",
+    "build": "node ../../scripts/package/empty-dist.ts && tsc -p tsconfig.build.json && node ../../scripts/icons/build.ts && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts && node ../../scripts/package/check-icons.ts",
     "prepack": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

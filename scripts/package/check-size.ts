@@ -1,8 +1,8 @@
 /**
  * Verifies what an app bundles from the built package: Button brings no chart or effect code, each
  * chart and effect comes without the others (but a chart may bring the parts that charts are made
- * of), an icon brings only itself, and the effects of size-budgets.ts fit their budgets with all
- * that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with one line
+ * of), an icon brings only itself, and an icon and the effects of size-budgets.ts fit their budgets with
+ * all that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with one line
  * per problem, or prints `size ok (<n> charts and effects)`. Run:
  * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
  * node_modules (default: this repo).
@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, createLogger, type Rolldown } from "vite";
-import { effects } from "./size-budgets.ts";
+import { drawnIcons, effects } from "./size-budgets.ts";
 
 const app = process.argv[2] ?? join(import.meta.dirname, "..", "..");
 const modules = join(app, "node_modules");
@@ -167,8 +167,11 @@ async function checkIcon(): Promise<string[]> {
     .sort();
   if (!icon.code.includes("CalendarIcon")) return ["the CalendarIcon build has no CalendarIcon"];
   // There may be thousands of them, and a few tell enough.
-  return others.length > 0
-    ? [`the CalendarIcon build contains ${others.slice(0, 3).join(", ")}`]
+  if (others.length > 0)
+    return [`the CalendarIcon build contains ${others.slice(0, 3).join(", ")}`];
+  const size = gzipSync(icon.code).length;
+  return size > drawnIcons.alone
+    ? [`the CalendarIcon build is ${size} B gzipped, over its budget of ${drawnIcons.alone} B`]
     : [];
 }
 
