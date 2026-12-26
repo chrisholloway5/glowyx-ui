@@ -36,8 +36,8 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 - **Released** is what the newest version has.
 - **Ready** is all of that, and what is finished for the next version that brings new parts. You can't install those yet. They are counted from time to time, so there can be more by now.
-- **With what is being made** also has what is built or drawn on a branch and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are some 50 components, one template, 5,886 icons and 403 fonts. [Which steps they lack](#started-not-finished) is said below.
-- Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
+- **With what is being made** also has what is built or drawn and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are some 50 components, one template, 5,886 icons and 403 fonts. [Which steps they lack](#started-not-finished) is said below.
+- A component counts once: the same one in another size or colour isn't a new one, and neither is a helper that only other components use. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
 ## Started, not finished
 
@@ -57,6 +57,15 @@ A website for a software product, to change into your own. For 0.3.0. It gathers
 - [ ] A page on the docs site with a preview and a download.
 
 After it come the other nine: Portfolio, Accounts and Billing, Agency, Restaurant, Documentation, Admin Panel, Online Shop, AI Chat and Magazine. None of them is begun.
+
+### Some 50 more components
+
+For 0.3.0, as far as they are finished by then. They come to GitHub when they are checked.
+
+- [x] A first version of each: a carousel, a photo grid, a filter bar, an invoice, an appointment picker, a viewer for JSON and more.
+- [ ] Tests, examples and docs for those that still lack them.
+- [ ] A second look at each, by somebody who didn't build it.
+- [ ] Bringing them together with the rest of 0.3.0.
 
 ### Fonts: from 130 to more than 500
 
