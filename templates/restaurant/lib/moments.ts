@@ -1,5 +1,6 @@
 import { addDays, formatDate, type InstantLike, type PlainDate, toWallTime } from "glowyx-ui";
 import { hours, money } from "@/content/house";
+import { near } from "@/content/words";
 
 const { locale } = money;
 
@@ -19,10 +20,11 @@ export const sayDay = (day: PlainDate): string =>
 export function sayNear(moment: InstantLike, now: InstantLike): string {
   const day = dayOf(moment);
   const today = dayOf(now);
-  const near = { [today]: "today", [addDays(today, 1)]: "tomorrow" }[day];
-  return near ?? formatDate(day, { locale, parts: { weekday: "long" } });
+  if (day === today) return near.today;
+  if (day === addDays(today, 1)) return near.tomorrow;
+  return formatDate(day, { locale, parts: { weekday: "long" } });
 }
 
 /** "today at 19:05", "tomorrow at 12:00", "Friday at 17:30". */
 export const sayMoment = (moment: InstantLike, now: InstantLike): string =>
-  `${sayNear(moment, now)} at ${clockOf(moment)}`;
+  near.at(sayNear(moment, now), clockOf(moment));

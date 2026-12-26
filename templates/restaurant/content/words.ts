@@ -1,4 +1,4 @@
-import { chairs, kitchen, tables } from "./house";
+import { type Allergen, chairs, kitchen, tables } from "./house";
 import { site } from "./site";
 
 /**
@@ -23,6 +23,13 @@ const numbers: Record<number, string> = {
 };
 const inWords = (count: number) => numbers[count] ?? String(count);
 
+/** A day of this week, and a time on it. */
+export const near = {
+  today: "today",
+  tomorrow: "tomorrow",
+  at: (day: string, time: string) => `${day} at ${time}`,
+};
+
 export const lamp = {
   /** What a screen reader calls it. It says besides whether it is lit. */
   name: "The lamp",
@@ -36,6 +43,19 @@ export const header = {
   book: "Book a table",
   /** On a phone. */
   bookShort: "Book",
+};
+
+/** Without an answer to a booking's or an order's link. */
+export const lookUp = {
+  failed: "We can't look that up just now",
+  failedText: "Nothing is lost by it. Try again in a moment, or call us.",
+  retry: "Try again",
+};
+
+/** In place of a form, in a browser that runs no scripts. The phone number and the mail address follow. */
+export const withoutScripts = {
+  before: "This page needs scripts, and your browser runs none. We do it by hand as well: call",
+  or: "or write to",
 };
 
 export const home = {
@@ -81,6 +101,24 @@ export const menu = {
   print: "Print it on one sheet",
   foot: "Prices are in pounds, with tax. We don't add service.",
   order: "Have it at home",
+};
+
+/** What has to be named, as it stands within a sentence of the card. */
+export const allergens: Record<Allergen, string> = {
+  celery: "celery",
+  crustaceans: "crustaceans",
+  eggs: "eggs",
+  fish: "fish",
+  gluten: "gluten",
+  lupin: "lupin",
+  milk: "milk",
+  molluscs: "molluscs",
+  mustard: "mustard",
+  nuts: "nuts",
+  peanuts: "peanuts",
+  sesame: "sesame",
+  soya: "soya",
+  sulphites: "sulphites",
 };
 
 /** The fields that a booking and an order share. */
@@ -196,6 +234,8 @@ export const book = {
     looking: "One moment",
     title: "The table is yours",
     moved: "Moved. The table is yours",
+    /** Once its time has gone by. */
+    past: "The table was yours",
     for: "For",
     guests: (count: number) => (count === 1 ? "1 guest" : `${count} guests`),
     until: "Until",
@@ -221,7 +261,7 @@ export const book = {
 };
 
 export const evenings = {
-  text: "A few times a year we do one thing only, for everybody, at one hour.",
+  text: "Now and then we do one thing only, for everybody, at one hour.",
   price: "a guest",
   includes: "With it:",
   until: "until",

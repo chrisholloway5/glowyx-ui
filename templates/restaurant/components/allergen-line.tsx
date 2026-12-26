@@ -1,9 +1,6 @@
-import { type AllergenChoice, AllergenMarks, euAllergens } from "glowyx-ui";
+import { type AllergenChoice, AllergenMarks } from "glowyx-ui";
 import { type Dish, diets, factsOf } from "@/content/house";
-import { menu } from "@/content/words";
-
-const nameOf = (id: string) =>
-  euAllergens.find((each) => each.id === id)?.label.toLowerCase() ?? id;
+import { allergens, menu } from "@/content/words";
 
 export interface AllergenLineProps {
   dish: Dish;
@@ -20,9 +17,9 @@ export function AllergenLine({ dish, avoid }: AllergenLineProps) {
   const { contains, traces, diet } = { traces: [], ...dish };
   const parts = [
     contains.length > 0
-      ? menu.contains(contains.map(nameOf).join(", "))
+      ? menu.contains(contains.map((id) => allergens[id]).join(", "))
       : traces.length === 0 && menu.containsNone,
-    traces.length > 0 && menu.traces(traces.map(nameOf).join(", ")),
+    traces.length > 0 && menu.traces(traces.map((id) => allergens[id]).join(", ")),
   ].filter(Boolean);
   return (
     <p className="mt-1 text-muted-foreground text-xs/5 print:mt-0 print:text-[0.7rem]/4">
