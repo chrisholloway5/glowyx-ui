@@ -335,7 +335,12 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
       data-slot="pay-button"
       data-status={status}
       style={style}
-      className={cn("relative flex min-w-0 flex-col", fullWidth ? "w-full" : "w-fit", className)}
+      className={cn(
+        "relative flex min-w-0 flex-col",
+        // Only one that takes its width from outside can be asked how wide it is.
+        fullWidth ? "@container/pay-button w-full" : "w-fit",
+        className,
+      )}
     >
       {terms != null && terms !== false && (
         <div
@@ -365,7 +370,8 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
         className={cn(
           "h-auto max-w-full whitespace-normal text-center tabular-nums",
           heights[size],
-          fullWidth && "w-full",
+          // At large text on a small phone the sum needs the room of the icon and of the edges.
+          fullWidth && "w-full @max-[9rem]/pay-button:px-2",
           status === "paid" && "cursor-default",
           // Light that is only there in the dark.
           variant === "default" &&
@@ -397,6 +403,7 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
           aria-hidden="true"
           data-slot="pay-button-icon"
           className={cn(
+            "@max-[9rem]/pay-button:hidden",
             status === "paid" &&
               "starting:scale-50 starting:opacity-0 transition-[scale,opacity] duration-150 motion-reduce:transition-none",
           )}
