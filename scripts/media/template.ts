@@ -5,7 +5,7 @@
  *
  * The screens are drawn with the package's last build, in the look and the fonts of the template. Each is
  * taken by day and by night, whole and as the part of it that can be read on a phone, and goes to
- * templates/<id>/public/product/ as board-light.avif, board-dark.avif, board-detail-light.avif and so on.
+ * templates/<id>/public/product/ as board-light.webp, board-dark.webp, board-detail-light.webp and so on.
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -40,7 +40,7 @@ const templates: Record<
 };
 
 /** The most that one picture may weigh, in bytes. */
-const MOST = 60_000;
+const MOST = 75_000;
 
 /** The screens of a template as one script and one stylesheet, which holds its fonts. */
 async function bundle(id: string): Promise<{ code: string; css: string }> {
@@ -153,15 +153,16 @@ try {
       if (view === "wide" && !wanted.wide.includes(screen)) continue;
       for (const mode of ["light", "dark"] as const) {
         const shot = await take(browser, parts, { screen, view, mode, classes, now: wanted.now });
+        // Not AVIF, which weighs a quarter less: Edge shows it only from 121 on, and we support 111.
         const file = await sharp(shot)
-          .avif({ quality: 48, effort: 6, chromaSubsampling: "4:4:4" })
+          .webp({ quality: 72, effort: 6, smartSubsample: true })
           .toBuffer();
         const name = [screen, ...(view === "whole" ? [] : [view]), mode].join("-");
         if (process.env.PNG) writeFileSync(join(process.env.PNG, `${name}.png`), shot);
-        if (file.length > MOST) throw new Error(`${name}.avif would be ${file.length} bytes`);
-        writeFileSync(join(folder, `${name}.avif`), file);
+        if (file.length > MOST) throw new Error(`${name}.webp would be ${file.length} bytes`);
+        writeFileSync(join(folder, `${name}.webp`), file);
         sum += file.length;
-        console.log(`${name}.avif: ${file.length} bytes`);
+        console.log(`${name}.webp: ${file.length} bytes`);
       }
     }
   }

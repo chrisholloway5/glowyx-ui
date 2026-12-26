@@ -308,6 +308,26 @@ describe("useDragOrder with a pointer", () => {
     expect(names("two")).toBe("xay");
   });
 
+  it("closes the gap in a group that the item only passes on its way to a third", () => {
+    const groups: DragOrderGroup[] = [
+      { id: "one", items: ["a", "b"] },
+      { id: "two", items: ["x", "y"] },
+      { id: "three", items: ["d"] },
+    ];
+    render(<Lists groups={groups} />);
+    const at = (item: string) => screen.getByTestId(item).style.transform;
+    grab("a");
+    pointer("pointermove", window, 210, 5);
+    expect([at("x"), at("y")]).toEqual(["translate(0px, 40px)", "translate(0px, 40px)"]);
+    pointer("pointermove", window, 410, 5);
+    expect([at("x"), at("y"), at("d")]).toEqual(["", "", "translate(0px, 40px)"]);
+    pointer("pointermove", window, 210, 50);
+    expect([at("x"), at("y"), at("d")]).toEqual(["", "translate(0px, 40px)", ""]);
+    pointer("pointerup", window, 210, 50);
+    expect(names("two")).toBe("xay");
+    expect([at("x"), at("y"), at("d")]).toEqual(["", "", ""]);
+  });
+
   it("does nothing while it is disabled", () => {
     render(<Lists disabled grab="item" />);
     expect((handle("a") as HTMLButtonElement).disabled).toBe(true);

@@ -9,5 +9,8 @@ export const familyOf = ({ family, dependency }: Font): string =>
 /** A whole value for font-family. */
 export const stackOf = (font: Font): string => `"${familyOf(font)}", ${font.fallback}`;
 
+/** The id of an entry with this title: "Noto Sans Thai" is font-noto-sans-thai. */
+export const idOf = (title: string): string => `font-${title.toLowerCase().replaceAll(" ", "-")}`;
+
 /** The family that holds the axes beside the weight. The site loads it when somebody moves one. */
 export const axesFamilyOf = (font: Font): string => `${familyOf(font)} Axes`;

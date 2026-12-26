@@ -124,6 +124,8 @@ export function itemPage(slug: string) {
     errors.length = 0;
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("console", (message) => {
+      // Firefox's advice on every page where a menu goes along with its button while a box scrolls.
+      if (/scroll-linked positioning effect/.test(message.text())) return;
       if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
     });
   });

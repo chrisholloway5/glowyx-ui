@@ -138,11 +138,23 @@ describe("the metrics", () => {
     }
   });
 
-  it("never stretch a letter to less than half or more than one and a half times its size", () => {
+  it("never stretch a letter to less than half or more than one and a half times its size, but for the few fonts as narrow or as wide as that", () => {
+    const extreme = new Set(
+      [
+        "climate-crisis",
+        "press-start-2p",
+        "silkscreen",
+        "six-caps",
+        "sixtyfour",
+        "syncopate",
+        "ultra",
+      ].map((name) => `font-${name}`),
+    );
     for (const id of Object.keys(fontFallbacks)) {
+      const [least, most] = extreme.has(id) ? [40, 240] : [50, 150];
       for (const [, size] of fontFallbackCss(id).css.matchAll(/size-adjust: ([\d.]+)%/g)) {
-        expect(Number(size), id).toBeGreaterThan(50);
-        expect(Number(size), id).toBeLessThan(150);
+        expect(Number(size), id).toBeGreaterThan(least);
+        expect(Number(size), id).toBeLessThan(most);
       }
     }
   });

@@ -17,7 +17,8 @@ import { FontWeights } from "../fonts/font-weights";
 import { fontUses, italicSheet } from "../fonts/install";
 import { classTitles, type Family, isFamily, isLatin } from "../fonts/order";
 import { PairingWords, UseFonts, YourWords } from "../fonts/pairing-card";
-import { headlineAt, PairingSpecimen } from "../fonts/pairing-specimen";
+import { headlineAt, lookOf } from "../fonts/pairing-look";
+import { PairingSpecimen } from "../fonts/pairing-specimen";
 import { missingSigns, readSigns } from "../fonts/signs";
 import { LINE, ownSpecimen, passages, type Specimen, specimens } from "../fonts/specimens";
 import { headingWeight, weightName, weightRange, weightsOf } from "../fonts/weights";
@@ -71,21 +72,30 @@ function TextSizes({ item }: { item: Family }) {
   const { text } = own ?? passages[item.about.class];
   const code = item.about.class === "mono";
   return (
-    <dl className={`grid gap-x-10 gap-y-8 ${code ? "" : "sm:grid-cols-2"}`}>
-      {[20, 16, 14, 12].map((size) => (
-        <div key={size} className="flex min-w-0 flex-col gap-2">
-          <dt className="text-muted-foreground text-sm tabular-nums">{size} px</dt>
-          <dd
-            lang={own?.lang}
-            dir={own?.rtl && "rtl"}
-            style={{ fontFamily: stackOf(item.font), fontSize: `${size / 16}rem` }}
-            className={`wrap-anywhere leading-[1.6] ${code ? "whitespace-pre-wrap" : ""}`}
-          >
-            {text}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <dl className={`grid gap-x-10 gap-y-8 ${code ? "" : "sm:grid-cols-2"}`}>
+        {[20, 16, 14, 12].map((size) => (
+          <div key={size} className="flex min-w-0 flex-col gap-2">
+            <dt className="text-muted-foreground text-sm tabular-nums">{size} px</dt>
+            <dd
+              lang={own?.lang}
+              dir={own?.rtl && "rtl"}
+              style={{ fontFamily: stackOf(item.font), fontSize: `${size / 16}rem` }}
+              className={`wrap-anywhere leading-[1.6] ${code ? "whitespace-pre-wrap" : ""}`}
+            >
+              {text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {own ? (
+        <P>
+          The words are from the Universal Declaration of Human Rights. Nobody who reads{" "}
+          {item.about.scripts[0]} has checked this page for us yet. If a letter looks wrong, tell us
+          with &quot;Report a problem&quot; below.
+        </P>
+      ) : null}
+    </>
   );
 }
 
@@ -414,7 +424,7 @@ export function FontPage({ item }: { item: FontItem }) {
   return <FamilyPage item={item} />;
 }
 
-const jobs = { heading: "Headings", body: "Text", mono: "Code", arabic: "Text in Arabic" } as const;
+const jobs = { heading: "Headings", body: "Text", mono: "Code" } as const;
 
 /** The page of a pairing: its fonts at work together, what each is for, and how to load them all. */
 export function PairingPage({ item }: { item: FontItem }) {
@@ -422,7 +432,7 @@ export function PairingPage({ item }: { item: FontItem }) {
   if (!pairing) throw new Error(`${item.id} is no pairing`);
   const roles = Object.entries(pairing).flatMap(([job, id]) => {
     const font = byId.get(id);
-    return font ? [{ job: job as keyof typeof jobs, font }] : [];
+    return font ? [{ job, font }] : [];
   });
   const parts = [...new Set(roles.map(({ font }) => font))];
   const at = fonts.indexOf(item);
@@ -438,7 +448,7 @@ export function PairingPage({ item }: { item: FontItem }) {
             <PairingWords own={headlineAt(at)} />
             <UseFonts id={item.id} title={item.title} />
           </div>
-          <PairingSpecimen item={item} byId={byId} at={at} words={YourWords} large />
+          <PairingSpecimen look={lookOf(item, byId, at)} words={YourWords} large />
         </Faced>
       }
       sections={[
@@ -452,7 +462,11 @@ export function PairingPage({ item }: { item: FontItem }) {
                   key={job}
                   className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 border-border border-b py-4 @md:grid-cols-[9rem_minmax(0,1fr)]"
                 >
-                  <span className="text-muted-foreground text-sm">{jobs[job]}</span>
+                  <span className="text-muted-foreground text-sm">
+                    {job in jobs
+                      ? jobs[job as keyof typeof jobs]
+                      : `Text in ${font.about?.scripts[0]}`}
+                  </span>
                   <div className="flex min-w-0 flex-col gap-1">
                     <TextLink
                       href={itemHref(font)}
