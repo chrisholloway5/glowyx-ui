@@ -1,0 +1,7 @@
+{
+  "id": "gem-heart",
+  "title": "Gem with heart",
+  "category": "games",
+  "tags": ["loved gem", "liked gem", "gem wishlist", "health gem", "loved jewel", "liked jewel"],
+  "shapes": [{ "part": "gem" }, { "part": "badge-heart" }]
+}
