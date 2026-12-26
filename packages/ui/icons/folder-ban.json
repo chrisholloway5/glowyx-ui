@@ -1,0 +1,14 @@
+{
+  "id": "folder-ban",
+  "title": "Folder with stop sign",
+  "category": "files",
+  "tags": [
+    "blocked directory",
+    "no directory",
+    "forbidden directory",
+    "not allowed directory",
+    "blocked files",
+    "no files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-ban" }]
+}

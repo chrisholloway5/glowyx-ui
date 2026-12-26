@@ -1,0 +1,14 @@
+{
+  "id": "folder-key",
+  "title": "Folder with key",
+  "category": "files",
+  "tags": [
+    "directory access",
+    "directory permission",
+    "unlock directory",
+    "directory credentials",
+    "files access",
+    "files permission"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-key" }]
+}

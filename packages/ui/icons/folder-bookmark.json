@@ -1,0 +1,14 @@
+{
+  "id": "folder-bookmark",
+  "title": "Folder with ribbon",
+  "category": "files",
+  "tags": [
+    "saved directory",
+    "bookmark directory",
+    "keep directory",
+    "directory for later",
+    "saved files",
+    "bookmark files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-bookmark" }]
+}
