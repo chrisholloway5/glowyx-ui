@@ -2805,6 +2805,10 @@
       "types": "./dist/hooks/use-resize-observer.d.ts",
       "default": "./dist/hooks/use-resize-observer.js"
     },
+    "./use-router-links": {
+      "types": "./dist/hooks/use-router-links.d.ts",
+      "default": "./dist/hooks/use-router-links.js"
+    },
     "./use-roving-focus": {
       "types": "./dist/hooks/use-roving-focus.d.ts",
       "default": "./dist/hooks/use-roving-focus.js"

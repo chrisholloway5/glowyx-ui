@@ -9609,6 +9609,18 @@
       ]
     },
     {
+      "name": "use-router-links",
+      "type": "registry:hook",
+      "title": "useRouterLinks",
+      "description": "Lets your router open the plain links of a page, whoever wrote them.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-router-links.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-roving-focus",
       "type": "registry:hook",
       "title": "useRovingFocus",
@@ -12125,6 +12137,18 @@
         {
           "path": "packages/ui/src/components/charts/linear-gauge-texts.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link-click",
+      "type": "registry:lib",
+      "title": "Link click",
+      "description": "Which link a click follows in this tab, and where it leads.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/link-click.ts",
+          "type": "registry:lib"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->504 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->504 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -29,7 +29,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
 [Fonts and pairings](#fonts-and-pairings) (150) ·
-[Hooks](#hooks) (103)
+[Hooks](#hooks) (104)
 
 <!-- /sync:contents -->
 
@@ -882,6 +882,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useResend](https://glowyx-ui.com/docs/hooks/use-resend/) | Lets people ask for a mail or code again, with a wait that survives a reload. |
 | [useResizeHandle](https://glowyx-ui.com/docs/hooks/use-resize-handle/) | Makes a separator that people drag, or move with the keys, to change a size. |
 | [useResizeObserver](https://glowyx-ui.com/docs/hooks/use-resize-observer/) | Runs a function when an element changes its size, without rendering. |
+| [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) | Lets your router open the plain links of a page, whoever wrote them. |
 | [useRovingFocus](https://glowyx-ui.com/docs/hooks/use-roving-focus/) | One tab stop for a group of controls, and arrow keys to move inside it. |
 | [useScrollLock](https://glowyx-ui.com/docs/hooks/use-scroll-lock/) | Keeps the page behind from scrolling, without a jump, until the last one lets go. |
 | [useScrollProgress](https://glowyx-ui.com/docs/hooks/use-scroll-progress/) | Calls you with a number from 0 to 1 as an element travels through the view. |

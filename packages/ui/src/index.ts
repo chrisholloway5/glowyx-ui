@@ -6020,6 +6020,11 @@ export {
 } from "./hooks/use-resize-handle.js";
 export { type UseResizeObserverOptions, useResizeObserver } from "./hooks/use-resize-observer.js";
 export {
+  type LinkRouter,
+  type UseRouterLinksOptions,
+  useRouterLinks,
+} from "./hooks/use-router-links.js";
+export {
   type RovingFocusDetails,
   type RovingItemOptions,
   type RovingItemProps,

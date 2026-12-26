@@ -574,6 +574,7 @@ import linearGaugeItem from "../content/items/linear-gauge.ts";
 import linearGaugeLayoutItem from "../content/items/linear-gauge-layout.ts";
 import linearGaugeTextsItem from "../content/items/linear-gauge-texts.ts";
 import linkItem from "../content/items/link.ts";
+import linkClickItem from "../content/items/link-click.ts";
 import linkGuardItem from "../content/items/link-guard.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import liquidGaugeItem from "../content/items/liquid-gauge.ts";
@@ -1091,6 +1092,7 @@ import useResizeHandleItem from "../content/items/use-resize-handle.ts";
 import useResizeObserverItem from "../content/items/use-resize-observer.ts";
 import useRevealItem from "../content/items/use-reveal.ts";
 import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
+import useRouterLinksItem from "../content/items/use-router-links.ts";
 import useRovingFocusItem from "../content/items/use-roving-focus.ts";
 import useRunningItem from "../content/items/use-running.ts";
 import useScrollAnimationItem from "../content/items/use-scroll-animation.ts";
@@ -1914,6 +1916,7 @@ export const items = listOf(
   useResendItem,
   useResizeHandleItem,
   useResizeObserverItem,
+  useRouterLinksItem,
   useRovingFocusItem,
   useScrollLockItem,
   useScrollProgressItem,
@@ -2125,6 +2128,7 @@ export const items = listOf(
   lineChartAdditionsItem,
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
+  linkClickItem,
   liveChartMathItem,
   looseDateItem,
   mapFrameItem,
