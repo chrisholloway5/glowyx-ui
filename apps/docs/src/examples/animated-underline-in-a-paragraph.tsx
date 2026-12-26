@@ -6,7 +6,7 @@ export default function AnimatedUnderlineInAParagraph() {
       The ferry takes bicycles from April on. In winter there is{" "}
       <AnimatedUnderline
         variant="retreat"
-        className="text-primary outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        className="text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         render={<a href="#timetable" />}
       >
         a bus around the lake that waits for the last boat
@@ -14,7 +14,7 @@ export default function AnimatedUnderlineInAParagraph() {
       , and the driver knows everybody by name. If you miss both,{" "}
       <AnimatedUnderline
         variant="lift"
-        className="text-primary outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        className="text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         render={<a href="#rooms" />}
       >
         Maren rents two rooms

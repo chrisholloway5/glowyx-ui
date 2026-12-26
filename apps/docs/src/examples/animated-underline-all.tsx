@@ -18,7 +18,7 @@ export default function AnimatedUnderlineAll() {
           <AnimatedUnderline
             variant={variant}
             thickness="medium"
-            className="outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            className="focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             render={<a href={`#${variant}`} />}
           >
             {words}
