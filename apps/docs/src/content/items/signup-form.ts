@@ -262,8 +262,8 @@ export default {
     },
   },
   size: {
-    limit: 3600,
-    why: "The form in three layouts, one of them a frame that comes apart, with the answer that takes its place and the state behind both.",
+    limit: 3700,
+    why: "The form in three layouts, one of them a frame that comes apart, with the answer that takes its place, the state behind both, and a look at the address of the privacy notice.",
   },
   keyboard: [
     {
