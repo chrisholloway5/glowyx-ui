@@ -1,0 +1,8 @@
+{
+  "id": "heart-pulse",
+  "title": "Heart rate",
+  "category": "health",
+  "names": ["pulse", "heartbeat"],
+  "shapes": [{ "part": "heart-pulse" }],
+  "badges": ["plus", "check", "x", "alert", "zap", "search", "down", "clock", "up", "cog"]
+}

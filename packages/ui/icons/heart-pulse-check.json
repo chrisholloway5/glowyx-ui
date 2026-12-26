@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-check",
+  "title": "Heart rate with check",
+  "category": "health",
+  "tags": [
+    "pulse done",
+    "approved pulse",
+    "confirmed pulse",
+    "pulse complete",
+    "heartbeat done",
+    "approved heartbeat"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-cog",
+  "title": "Heart rate settings",
+  "category": "health",
+  "tags": [
+    "pulse settings",
+    "configure pulse",
+    "manage pulse",
+    "pulse options",
+    "heartbeat settings",
+    "configure heartbeat"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-gear" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-alert",
+  "title": "Heart rate with alert",
+  "category": "health",
+  "tags": [
+    "pulse warning",
+    "pulse problem",
+    "pulse error",
+    "check pulse",
+    "heartbeat warning",
+    "heartbeat problem"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-alert" }]
+}

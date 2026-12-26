@@ -1,0 +1,14 @@
+{
+  "id": "heart-pulse-up",
+  "title": "Heart rate with arrow up",
+  "category": "health",
+  "tags": [
+    "upload pulse",
+    "pulse up",
+    "send pulse",
+    "raise pulse",
+    "upload heartbeat",
+    "heartbeat up"
+  ],
+  "shapes": [{ "part": "heart-pulse" }, { "part": "badge-arrow-up" }]
+}
