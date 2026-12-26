@@ -314,7 +314,7 @@ export function FoodMenuBoard({
       : [collection?.time].filter(Boolean);
   const ring = phone && (
     <Link href={phone.href} className="whitespace-nowrap">
-      {phone.label}
+      <bdi dir="ltr">{phone.label}</bdi>
     </Link>
   );
 
