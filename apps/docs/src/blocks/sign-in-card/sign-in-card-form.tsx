@@ -151,6 +151,9 @@ export function SignInCardForm({
     },
     // Among the suggestions of the address field, too.
     suggest: Boolean(passkey),
+      // One from the suggestions of the address field comes without a press on the button.
+      reset();
+      setWay("passkey");
     labels: labels.passkeyFailures,
   });
 

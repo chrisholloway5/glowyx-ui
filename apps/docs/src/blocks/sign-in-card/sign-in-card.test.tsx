@@ -276,3 +276,21 @@ it("tries again with another address and the same password", async () => {
     password: "three words here",
   });
 });
+
+it("says that a passkey from the suggestions of the address field was refused", async () => {
+  const credential = { id: "key", toJSON: () => ({ id: "key" }) };
+  const get = vi
+    .fn()
+    .mockResolvedValueOnce(credential)
+    .mockReturnValue(new Promise(() => {}));
+  vi.stubGlobal("navigator", { ...navigator, credentials: { get } });
+  vi.stubGlobal("PublicKeyCredential", { isConditionalMediationAvailable: async () => true });
+  const passkey = {
+    getSignInOptions: async () => ({ challenge: "AQI" }),
+    onCredential: vi.fn(async () => ({ ok: false as const })),
+  };
+  render(<SignInCard passkey={passkey} />);
+  await waitFor(() => expect(passkey.onCredential).toHaveBeenCalled());
+  await waitFor(() => expect(said("alert")).toContain(labels.passkeyFailures.refused));
+  vi.unstubAllGlobals();
+});
