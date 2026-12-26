@@ -193,7 +193,7 @@ type Asked = Pick<InlineAssistRequest, "prompt" | "command">;
 
 /** Lives as long as the popover is open. */
 function Session({
-  field,
+  field: fieldRef,
   value = "",
   onRequest,
   onAccept,
@@ -201,8 +201,8 @@ function Session({
   commands,
   insertable,
   words,
-  line,
-  guard,
+  line: lineRef,
+  guard: guardRef,
   onClose,
 }: SessionProps) {
   const id = useId();
@@ -211,15 +211,15 @@ function Session({
   // The field stays in use beside the popover, so what is in it is asked for and not kept.
   const subscribe = useCallback(
     (tell: () => void) => {
-      const element = field?.current;
+      const element = fieldRef?.current;
       element?.addEventListener("input", tell);
       return () => element?.removeEventListener("input", tell);
     },
-    [field],
+    [fieldRef],
   );
   const read = (): AssistPassage =>
-    field?.current
-      ? readPassage(field.current)
+    fieldRef?.current
+      ? readPassage(fieldRef.current)
       : { whole: value, text: value, start: 0, end: value.length, isMarked: false };
   const whole = useSyncExternalStore(subscribe, () => read().whole, noText);
   const isMarked = useSyncExternalStore(
@@ -261,11 +261,11 @@ function Session({
   }, [isLeaving]);
   useEffect(() => {
     // The first Escape asks, the next one takes the question back.
-    guard.current = hasResult ? () => setLeaving((was) => !was) : null;
+    guardRef.current = hasResult ? () => setLeaving((was) => !was) : null;
     return () => {
-      guard.current = null;
+      guardRef.current = null;
     };
-  }, [guard, hasResult]);
+  }, [guardRef, hasResult]);
 
   const finish = (text: string, before: readonly string[]) => {
     running.current = null;
@@ -292,7 +292,7 @@ function Session({
     setActive(-1);
     setDraft("");
     announce(words.writing);
-    line.current?.focus({ preventScroll: true });
+    lineRef.current?.focus({ preventScroll: true });
     let text = "";
     try {
       const { signal } = control;
@@ -321,14 +321,14 @@ function Session({
 
   const accept = (mode: InlineAssistMode) => {
     if (last === undefined || !passage) return;
-    const element = field?.current;
+    const element = fieldRef?.current;
     // Asked again here: an app can set the text without an event.
     if (read().whole !== passage.whole) {
       setPassage({ ...passage });
       return;
     }
     // Before the field gets the focus, which would ask whether to leave.
-    guard.current = null;
+    guardRef.current = null;
     if (element) {
       const [from, text] =
         mode === "insert" ? [passage.end, gapOf(element) + last] : [passage.start, last];
@@ -381,14 +381,21 @@ function Session({
           className="absolute inset-x-0 top-0 h-0.5 animate-pulse bg-primary motion-reduce:animate-none forced-colors:bg-[Highlight]"
         />
       )}
-      <div data-slot="inline-assist-line" className="flex items-center gap-2 px-3 py-2">
+      <div
+        data-slot="inline-assist-line"
+        className={cn(
+          "flex items-center gap-2 border-border border-b px-3 py-2 [&+*]:border-t-0",
+          // It has no box, so the line under it shows the focus.
+          "has-[input:focus-visible]:border-ring has-[input:focus-visible]:shadow-[inset_0_-1px_0_var(--ring)] forced-colors:has-[input:focus-visible]:border-b-2 forced-colors:has-[input:focus-visible]:border-[Highlight]",
+        )}
+      >
         <SparklesIcon
           aria-hidden="true"
           data-slot="inline-assist-icon"
           className="size-4 shrink-0 text-primary"
         />
         <input
-          ref={line}
+          ref={lineRef}
           type="text"
           role="combobox"
           aria-label={invite}
@@ -499,7 +506,7 @@ function Session({
                   aria-describedby={`${id}-leave`}
                   onClick={() => {
                     setLeaving(false);
-                    line.current?.focus();
+                    lineRef.current?.focus();
                   }}
                 >
                   {words.stay}
