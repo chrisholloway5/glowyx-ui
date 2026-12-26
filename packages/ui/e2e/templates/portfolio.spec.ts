@@ -35,6 +35,45 @@ test("has its name, its address and its promises in one file", () => {
   }
 });
 
+test("has one place for what changes with a language or a year", () => {
+  // A German noun keeps its capital, so how a word stands in a sentence is said once, where the words are.
+  const ours = filesWith("toLowerCase()").filter((path) => !path.includes("/not-found-page/"));
+  expect(ours).toEqual(["content/words.ts"]);
+  expect(filesWith('"en-US"')).toEqual(["content/words.ts"]);
+  expect(filesWith("©")).toEqual(["components/site-end.tsx"]);
+  expect(filesWith("© 20")).toEqual([]);
+});
+
+test("shows all of a long name, and what stands beside it stays there", async ({ page }) => {
+  for (const width of [1280, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, "/");
+    const brand = page.locator("header [data-slot=navbar-brand]");
+    await brand.evaluate((node, name) => {
+      const text = document.createTreeWalker(node, NodeFilter.SHOW_TEXT).nextNode();
+      if (text) text.textContent = name;
+    }, "Friederike Schweinsteiger-Oberländerhausen");
+    const cut = () =>
+      brand.evaluate((node) =>
+        [node, ...node.querySelectorAll("*")].some(
+          (each) => !each.matches(".sr-only") && each.scrollWidth > each.clientWidth + 1,
+        ),
+      );
+    expect(await cut(), `cut off at ${width}`).toBe(false);
+    const [name, toggle, menu] = await Promise.all(
+      [brand, page.locator("header button"), page.locator("header nav a").first()].map(
+        async (each) => (await each.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 },
+      ),
+    );
+    if (!name || !toggle || !menu) throw new Error("not drawn");
+    expect(toggle.y, `beside the name at ${width}`).toBeLessThan(name.y + name.height);
+    expect(toggle.x).toBeGreaterThan(name.x + name.width - 1);
+    // Nothing of it lies on the menu.
+    if (width < 768) expect(menu.y).toBeGreaterThanOrEqual(name.y + name.height);
+    else expect(menu.x).toBeGreaterThanOrEqual(name.x + name.width);
+  }
+});
+
 test("each picture is there in every width, in the size that the list says", async () => {
   const folder = join(repo, folderOf(id), "public/work");
   const shown = [...projects.flatMap(({ cover, rows }) => [cover, ...rows.flat()]), desk];
@@ -290,6 +329,40 @@ test("a letter that was begun is still there after a reload", async ({ page }) =
   await write(page, "ines@example.com");
   await page.reload();
   await expect(letter(page).getByLabel("Your letter")).toHaveValue(/door that sticks/);
+});
+
+test("without scripts there is an address to write to, and no form that would lose a letter", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await openTemplate(page, { id, show: "/contact/" }, { scripts: false });
+  await expect(page.locator("main form")).toBeHidden();
+  const instead = page.locator("main p", { hasText: "script" });
+  await expect(instead.getByRole("link")).toHaveAttribute("href", `mailto:${site.email}`);
+  await expect(page.locator("header button")).toBeHidden();
+  await context.close();
+});
+
+test("keeps on the device what the privacy notice names, for as long as it says", async ({
+  page,
+}) => {
+  await open(page, "/contact/");
+  await page.locator("header button").click();
+  await write(page, "ines@example.com");
+  await expect
+    .poll(() => page.evaluate(() => Object.values(sessionStorage).join()))
+    .toContain("door that sticks");
+  const kept = await page.evaluate(() => ({
+    cookies: document.cookie,
+    forGood: Object.values(localStorage),
+  }));
+  expect(kept.cookies).toBe("");
+  expect(kept.forGood).toEqual([expect.stringMatching(/^"?(dark|light)"?$/)]);
+  await open(page, "/privacy/");
+  await expect(page.locator("main")).toContainText(
+    "Your browser remembers whether you chose day or night. It also keeps a letter that you haven’t sent yet, until you close the tab.",
+  );
 });
 
 test("says on every page that the person and the works are samples", async ({ page }) => {
