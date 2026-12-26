@@ -59,7 +59,7 @@ export default {
     {
       id: "height",
       title: "A back of any height",
-      text: "There is no height to write down, and a footer that wraps on a phone is no trouble. One that is higher than the window can be read from its first line: it is held until that has come out, and then goes on with the page. At the top the back scrolls until its lower edge is in the window, and the front slides over it from there.",
+      text: "There is no height to write down, and a footer that wraps on a phone is no trouble. One that is higher than the window can be read from its first line: it is held until that has come out, and then goes on with the page. What opens in it while people see it, such as a list of links, grows downwards, and what they pressed stays in its place. At the top the back scrolls until its lower edge is in the window, and the front slides over it from there.",
     },
     {
       id: "not-held",

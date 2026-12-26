@@ -272,6 +272,34 @@ test("goes on with the page when more comes after it", { tag: "@engines" }, asyn
   expect((await places(page))[1]).toBe(50);
 });
 
+test("what opens in the back grows downwards, and leaves what was pressed in its place", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Opens");
+  const button = page.getByRole("button", { name: "Opening hours" });
+  const top = () => button.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  // Uncovered in part, and whole.
+  for (const y of [960, 1100]) {
+    await jump(page, y);
+    const before = [await top(), await scrolled(page)];
+    await button.click();
+    await jump(page);
+    expect([await top(), await scrolled(page)]).toEqual(before);
+    await button.click();
+    await jump(page);
+    expect([await top(), await scrolled(page)]).toEqual(before);
+  }
+  await button.click();
+  await jump(page, 5000);
+  // The 200 that came, and the last line at the edge of the window.
+  expect(await scrolled(page)).toBe(1300);
+  expect((await places(page))[2]).toBe(700);
+  // Covered since, it waits at the lower edge again.
+  await jump(page, 0);
+  await jump(page, 1000);
+  expect((await places(page))[2]).toBe(700);
+});
+
 test("waits at the lower edge of a box that scrolls", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Boxed");
   const box = page.getByRole("region", { name: "Box" });

@@ -50,7 +50,7 @@ const styles = [
   edgeOf("top", -1),
   `${front}[data-edge=rounded]{overflow:clip}`,
   // Held at both edges, one that is higher than the window shows its first line, and goes on from there.
-  `${back}[data-at=bottom]:not([data-held=no]){position:sticky;top:${bar};bottom:0}`,
+  `${back}[data-at=bottom]:not([data-held=no]){position:sticky;top:${bar};bottom:var(--glowyx-curtain-reveal-below,0px)}`,
   `${back}[data-at=top][data-held=yes]{position:sticky;top:min(${bar},var(--glowyx-curtain-reveal-room))}`,
   // Until the script is there. The browser takes one that is held for one in view, and a link to it goes nowhere.
   `${back}:not([data-held]):target,${back}:not([data-held]):has(:target){position:relative;top:auto;bottom:auto}`,
@@ -109,6 +109,8 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
   const progress = useRef(0);
   /** How far the back is held from its own place, in px. */
   const away = useRef(0);
+  /** How high the back is, and how much of that came while people saw it, in px. */
+  const size = useRef({ height: 0, grown: 0 });
 
   const measure = useStableCallback(() => {
     const [element, under] = [root.current, backRef.current];
@@ -118,11 +120,21 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
     const height = under.offsetHeight;
     const room = view - height;
     under.style.setProperty("--glowyx-curtain-reveal-room", `${room}px`);
+    // What opens in a back that can be seen goes below the edge. Else all above it would move up, and
+    // what was pressed would be behind the front.
+    const last = size.current;
+    const shown = place.box.start + place.box.size - height < place.view.start + view;
+    const grown =
+      at === "bottom" && shown && last.height > 0
+        ? Math.max(0, last.grown + height - last.height)
+        : 0;
+    size.current = { height, grown };
+    under.style.setProperty("--glowyx-curtain-reveal-below", `${-grown}px`);
     // The room for bars is written there, and what `hold` has added.
     const top = (Number.parseFloat(getComputedStyle(under).scrollMarginTop) || 0) - away.current;
     const all = view + place.box.size;
     const from = at === "bottom" ? place.box.size - height : view - Math.min(top, room);
-    const to = at === "bottom" ? from + view - Math.max(top, room) : view + height;
+    const to = at === "bottom" ? from + view - Math.max(top, room + grown) : view + height;
     const next = { from: from / all, to: to / all, all, spare: view / 4 / all };
     progress.current = rangeProgress(place.box, place.view, "enter", "leave");
     setWay((now) =>
@@ -138,6 +150,8 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
     progress.current = now;
     const under = backRef.current;
     if (!way || !under) return;
+    // Nobody sees it any more, so it can wait at the edge again.
+    if (size.current.grown > 0 && now <= way.from) return measure();
     const held = at === "bottom" ? now > way.from - way.spare : now < way.to + way.spare;
     const off = at === "bottom" ? Math.min(0, now - way.to) : Math.max(0, now - way.from);
     away.current = held ? Math.round(off * way.all) : 0;

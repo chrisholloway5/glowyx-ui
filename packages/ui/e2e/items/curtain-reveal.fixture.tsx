@@ -5,7 +5,7 @@ import {
   type CurtainRevealProps,
   ShimmerText,
 } from "glowyx-ui";
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 
 /** The spec looks for this red: nothing else in the scenes has it. */
 const red = "rgb(200, 30, 30)";
@@ -106,6 +106,24 @@ export const Lively = () => (
     {back(300, <ShimmerText data-testid="light">The last boat</ShimmerText>)}
   </CurtainReveal>
 );
+
+/** A back that opens and closes a part of its own. */
+export function Opens() {
+  const [open, setOpen] = useState(false);
+  return (
+    <CurtainReveal>
+      {front(1500)}
+      <CurtainRevealBack data-testid="back" style={{ background: red, color: "white" }}>
+        <div style={{ height: 300 }}>
+          <button type="button" style={{ ...link, marginTop: 170 }} onClick={() => setOpen(!open)}>
+            Opening hours
+          </button>
+        </div>
+        {open && <div style={{ height: 200 }}>Every day but Monday</div>}
+      </CurtainRevealBack>
+    </CurtainReveal>
+  );
+}
 
 /** More of the page after it, below a bar. */
 export const Between = () => (
