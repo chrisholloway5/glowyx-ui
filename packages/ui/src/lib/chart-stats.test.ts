@@ -184,6 +184,9 @@ describe("bins", () => {
     // Even of a width that is lost in the last digit of the value.
     for (const limit of [{}, { min: -1_000_001 }, { max: -1_000_001 }])
       expect(bins([-1_000_001], { ...limit, width: 1e-9 })).toMatchObject([{ count: 1 }]);
+    // The smallest number there is: half of the way to it is 0 again.
+    const smallest = { count: 2, min: 0, max: 5e-324 };
+    expect(bins([5e-324], smallest)).toEqual([{ from: 0, to: 5e-324, count: 1 }]);
     expect(bins([])).toEqual([]);
     expect(bins(missing)).toEqual([]);
     expect(bins([1, 2], { min: 5 })).toEqual([]);
