@@ -178,16 +178,23 @@ describe("what people type", () => {
 describe("the search files", () => {
   makeReady(library);
 
-  it("find every page by its own title", () => {
-    const lost = folders.flatMap((folder) =>
-      (library.rows[folder] ?? [])
-        .filter(([, title]) => {
-          const group = rank(library, title).find((each) => each.folder === folder);
-          const best = group?.hits[0]?.score ?? 0;
-          return !group?.hits.some((hit) => hit.row[1] === title && hit.score === best);
-        })
-        .map(([id]) => id),
-    );
+  // In parts, each with a time of its own: every title is looked for among all pages.
+  const some = 2000;
+  const parts = folders.flatMap((folder) => {
+    const rows = library.rows[folder] ?? [];
+    return Array.from({ length: Math.ceil(rows.length / some) }, (_, index) => {
+      const from = index * some;
+      return { folder, from: from + 1, rows: rows.slice(from, from + some) };
+    });
+  });
+  it.each(parts)("find every page by its own title: $folder from $from on", ({ folder, rows }) => {
+    const lost = rows
+      .filter(([, title]) => {
+        const group = rank(library, title).find((each) => each.folder === folder);
+        const best = group?.hits[0]?.score ?? 0;
+        return !group?.hits.some((hit) => hit.row[1] === title && hit.score === best);
+      })
+      .map(([id]) => id);
     expect(lost).toEqual([]);
   });
 
