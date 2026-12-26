@@ -83,10 +83,14 @@ const some = <T>(list: readonly T[], most: number): T[] =>
     ? [...list]
     : Array.from({ length: most }, (_, at) => list[Math.floor((at * list.length) / most)] as T);
 
-/** Hides the page behind what is opened over it, which may be a part of the page itself. */
-const alone = (opened: string) => `main{visibility:hidden!important}
+/**
+ * Hides the page behind what is opened over it, which may be a part of the page itself. What stands apart
+ * may look for what it points to, and has to find it.
+ */
+const alone = (opened: string) => `main:not(:has(${opened})){opacity:0!important}
+main:has(${opened}){visibility:hidden!important}
 ${opened}{visibility:visible!important}
-[data-slot$="overlay"],[data-slot$="backdrop"]{display:none!important}`;
+[data-slot$="overlay"],[data-slot$="backdrop"],[data-slot$="spotlight"]{display:none!important}`;
 
 /** Hides what variants that are open have over the others. It isn't part of them in the kit either. */
 const CLOSED = "body>*:not(:has(main)):not(main){visibility:hidden!important}";
