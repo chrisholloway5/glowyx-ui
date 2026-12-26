@@ -253,7 +253,7 @@ for (const { id, tokens } of own) {
     const [show, open] = opens[id] ?? [];
     let left = tokens.flatMap((token) => (token.parts ?? [id]).map((part) => ({ token, part })));
     // The table of variants first: it has the most to change.
-    for (const each of [...pages.toReversed(), ...(show ? [{ id, show }] : [])]) {
+    for (const each of [...pages.reverse(), ...(show ? [{ id, show }] : [])]) {
       if (left.length === 0) break;
       await openPiece(page, each);
       await page.addStyleTag({ content: still });

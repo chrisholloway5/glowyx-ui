@@ -109,6 +109,7 @@ export const variableGroups: Readonly<Record<string, Group>> = {
   "code-colors": { title: "Code", count: 17 },
   sidebar: { title: "Sidebar", count: 8 },
   "components-forms": { title: "Components: Forms and inputs", count: 141 },
+  "components-dates": { title: "Components: Dates and times", count: 56 },
   "components-data-display": { title: "Components: Data display", count: 90 },
   "components-media": { title: "Components: Media", count: 43 },
   "components-navigation": { title: "Components: Navigation", count: 44 },
