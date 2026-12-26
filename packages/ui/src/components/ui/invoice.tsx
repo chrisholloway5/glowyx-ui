@@ -319,7 +319,11 @@ const long = { day: "numeric", month: "long", year: "numeric" } as const;
 const decimals = (amount: MoneyAmount) =>
   /\.(\d*[1-9])0*$/.exec(String(amount).trim())?.[1]?.length ?? 0;
 
-/** The word across the sheet, once for about each page. The chip in the header says it to everybody. */
+/**
+ * The word across the sheet, once for about each page. The chip in the header says it to everybody. No page ends
+ * inside of a drawing: one that is higher than Letter paper between its margins leaves out every second page. So on
+ * paper each is lower, which also leaves room for what stands above the sheet.
+ */
 function Watermark({ word }: { word: string }) {
   return (
     <div
@@ -334,7 +338,7 @@ function Watermark({ word }: { word: string }) {
           aria-hidden="true"
           viewBox="0 0 100 100"
           data-slot="invoice-watermark-page"
-          className="block h-240 w-full fill-destructive/15 font-bold uppercase first:max-h-full"
+          className="block h-240 w-full fill-destructive/15 font-bold uppercase first:max-h-full print:h-160"
         >
           <text
             x="50"
