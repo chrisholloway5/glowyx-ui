@@ -60,15 +60,15 @@ export interface CombinedChartOwnProps<T extends object = object> extends ChartB
    * is "free" or one of them has a `min` or a `max`. Above each stand the samples of its series, and its
    * `title`.
    */
-  endAxis?: ChartFrameOwnProps["secondAxis"];
+  endAxis?: ChartFrameOwnProps["secondAxis"] | undefined;
   /** The shape of lines and areas. Default "linear". */
   curve?: ChartCurve | undefined;
   /** A dot on every value of a line, or on the last. Default "none". */
-  dots?: ChartLinesProps["points"];
+  dots?: ChartLinesProps["points"] | undefined;
   /** The pattern of each series on its bars, or its full colour. Default "pattern". */
   fill?: "pattern" | "solid" | undefined;
   /** At most 3rem wide, 0.5rem, or the whole band. Default "auto". */
-  barSize?: ChartBarsProps["barSize"];
+  barSize?: ChartBarsProps["barSize"] | undefined;
   /** Rows one after the other, or at their date. Default "label". */
   indexScale?: "label" | "time" | undefined;
   /** The ends of the value axis. */

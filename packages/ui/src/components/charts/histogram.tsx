@@ -40,16 +40,16 @@ export interface HistogramValues<T extends object = object> {
   groupKey?: LabelKey<T> | undefined;
   /** Which groups show, in which order, with their names and colours. Default all, as they first appear. */
   series?: readonly ChartSeries[] | undefined;
-  ranges?: undefined;
+  ranges?: undefined | undefined;
 }
 
 /** Or ranges that are counted already, such as by a database. */
 export interface HistogramRanges {
   /** The ranges with their counts, instead of `data`. Their widths may differ. */
   ranges: readonly HistogramRange[];
-  data?: undefined;
-  valueKey?: undefined;
-  groupKey?: undefined;
+  data?: undefined | undefined;
+  valueKey?: undefined | undefined;
+  groupKey?: undefined | undefined;
   series?: readonly ChartSeries[] | undefined;
 }
 

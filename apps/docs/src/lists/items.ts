@@ -227,6 +227,7 @@ import colorPickerItem from "../content/items/color-picker.ts";
 import colorScalesItem from "../content/items/color-scales.ts";
 import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
+import combinedChartItem from "../content/items/combined-chart.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
 import commandPaletteItem from "../content/items/command-palette.ts";
@@ -1059,7 +1060,9 @@ import heroPartsItem from "../content/items/hero-parts.ts";
 import heroPortfolioItem from "../content/items/hero-portfolio.ts";
 import heroScreenBelowItem from "../content/items/hero-screen-below.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
+import hierarchyTrailItem from "../content/items/hierarchy-trail.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
+import histogramItem from "../content/items/histogram.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import holdNoticeItem from "../content/items/hold-notice.ts";
 import horizonChartItem from "../content/items/horizon-chart.ts";
@@ -1561,6 +1564,8 @@ import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import subscriptionOptionsItem from "../content/items/subscription-options.ts";
 import successIllustrationsItem from "../content/items/success-illustrations.ts";
+import sunburstChartItem from "../content/items/sunburst-chart.ts";
+import sunburstLayoutItem from "../content/items/sunburst-layout.ts";
 import swipeActionsItem from "../content/items/swipe-actions.ts";
 import switchItem from "../content/items/switch.ts";
 import systemFontsItem from "../content/items/system-fonts.ts";
@@ -2246,6 +2251,7 @@ export const items = listOf(
   chartTooltipItem,
   chartZoomItem,
   cohortChartItem,
+  combinedChartItem,
   commitGraphItem,
   controlChartItem,
   correlationMatrixItem,
@@ -2258,6 +2264,7 @@ export const items = listOf(
   editableChartItem,
   funnelChartItem,
   heatmapItem,
+  histogramItem,
   horizonChartItem,
   journeyMapItem,
   lineChartItem,
@@ -2282,6 +2289,7 @@ export const items = listOf(
   smallMultiplesItem,
   sparklineItem,
   stackedBarChartItem,
+  sunburstChartItem,
   tileMapItem,
   timelineChartItem,
   tornadoChartItem,
@@ -3452,6 +3460,7 @@ export const items = listOf(
   heatmapValuesItem,
   heroPartsItem,
   hierarchyDataItem,
+  hierarchyTrailItem,
   highlightCodeItem,
   holdHiddenInputsItem,
   holdNoticeItem,
@@ -3629,6 +3638,7 @@ export const items = listOf(
   stickyCardsLayoutItem,
   structuredDataItem,
   submitKeyItem,
+  sunburstLayoutItem,
   systemFontsItem,
   tabbableItem,
   tableAddressItem,

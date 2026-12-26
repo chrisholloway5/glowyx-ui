@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->642 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->645 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (22) ·
 [Overlays](#overlays) (25) ·
 [Feedback](#feedback) (44) ·
-[Charts](#charts) (68) ·
+[Charts](#charts) (71) ·
 [Text effects](#text-effects) (15) ·
 [Background effects](#background-effects) (8) ·
 [Interactive effects](#interactive-effects) (34) ·
@@ -460,6 +460,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Chart Tooltip](https://glowyx-ui.com/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Chart Zoom](https://glowyx-ui.com/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
 | [Cohort Chart](https://glowyx-ui.com/docs/components/cohort-chart/) | How many of each month's new customers are still there later. |
+| [Combined Chart](https://glowyx-ui.com/docs/components/combined-chart/) | Bars, lines, areas and points over the same rows, on one or two value axes. |
 | [Commit Graph](https://glowyx-ui.com/docs/components/commit-graph/) | The history of a project as a list of changes, with its branches as lines beside it. |
 | [Control Chart](https://glowyx-ui.com/docs/components/control-chart/) | Watches a process against its usual limits and marks what is out of the ordinary. |
 | [Correlation Matrix](https://glowyx-ui.com/docs/components/correlation-matrix/) | How strongly each pair of measures moves together, from -1 to 1. |
@@ -472,6 +473,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Editable Chart](https://glowyx-ui.com/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://glowyx-ui.com/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
 | [Heatmap](https://glowyx-ui.com/docs/components/heatmap/) | A table of numbers as shades, to find busy and quiet spots at a glance. |
+| [Histogram](https://glowyx-ui.com/docs/components/histogram/) | How values are spread: a bar for each range, as high as what falls into it. |
 | [Horizon Chart](https://glowyx-ui.com/docs/components/horizon-chart/) | Dozens of time series in thin rows, by folding high values into stronger layers. |
 | [Journey Map](https://glowyx-ui.com/docs/components/journey-map/) | What someone does, thinks and feels on the way through your service, stage by stage. |
 | [Line Chart](https://glowyx-ui.com/docs/components/line-chart/) | A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends. |
@@ -496,6 +498,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Small Multiples](https://glowyx-ui.com/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
 | [Sparkline](https://glowyx-ui.com/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://glowyx-ui.com/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
+| [Sunburst Chart](https://glowyx-ui.com/docs/components/sunburst-chart/) | A tree as rings: the middle is the whole, and each ring outwards a level deeper. |
 | [Tile Map](https://glowyx-ui.com/docs/components/tile-map/) | A country as equal tiles, so small states count as much as large ones. |
 | [Timeline Chart](https://glowyx-ui.com/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 | [Tornado Chart](https://glowyx-ui.com/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |

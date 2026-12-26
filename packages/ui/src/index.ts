@@ -236,6 +236,12 @@ export {
   type CohortChartProps,
 } from "./components/charts/cohort-chart.js";
 export {
+  CombinedChart,
+  type CombinedChartOwnProps,
+  type CombinedChartProps,
+  type CombinedChartSeries,
+} from "./components/charts/combined-chart.js";
+export {
   CommitGraph,
   type CommitGraphColumn,
   type CommitGraphCommit,
@@ -312,6 +318,16 @@ export {
   type HeatmapOwnProps,
   type HeatmapProps,
 } from "./components/charts/heatmap.js";
+export {
+  Histogram,
+  type HistogramBaseProps,
+  type HistogramMarker,
+  type HistogramOwnProps,
+  type HistogramProps,
+  type HistogramRange,
+  type HistogramRanges,
+  type HistogramValues,
+} from "./components/charts/histogram.js";
 export {
   HorizonChart,
   type HorizonChartAnnotation,
@@ -464,6 +480,12 @@ export {
   type StackedBarChartProps,
   type StackedBarChartSeries,
 } from "./components/charts/stacked-bar-chart.js";
+export {
+  SunburstChart,
+  type SunburstChartOwnProps,
+  type SunburstChartProps,
+  type SunburstChartText,
+} from "./components/charts/sunburst-chart.js";
 export {
   TileMap,
   type TileMapCategory,

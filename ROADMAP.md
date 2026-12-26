@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 271 finished, 6 being made, 135 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 315 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 275 finished, 4 being made, 135 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 313 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 509 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +262 | +5 | **684** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +265 | +3 | **685** | 2,000 or more | 0.6.0 | 34 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +3 | 0 | **3** | 10 or more | 0.3.0 | 30 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -63,7 +63,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**707 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**711 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 177</summary>
@@ -83,9 +83,9 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 </details>
 
 <details>
-<summary>Charts: 12</summary>
+<summary>Charts: 15</summary>
 
-Adjacency Matrix, Arc Diagram, Chart Export, Correlation Matrix, Drill-Down Bar Chart, Marimekko Chart, Pyramid Diagram, Radar Chart, Radial Bar Chart, Share Bar, Slope Chart, Venn Diagram
+Adjacency Matrix, Arc Diagram, Chart Export, Combined Chart, Correlation Matrix, Drill-Down Bar Chart, Histogram, Marimekko Chart, Pyramid Diagram, Radar Chart, Radial Bar Chart, Share Bar, Slope Chart, Sunburst Chart, Venn Diagram
 
 </details>
 
@@ -128,10 +128,10 @@ Documentation, Portfolio, Software Product
 </details>
 
 <details>
-<summary>For developers: 4</summary>
+<summary>For developers: 5</summary>
 
 - **Hooks:** useEventDrag, useRouterLinks, useWebFont
-- **Helpers without a page of their own:** ICS
+- **Helpers without a page of their own:** Hierarchy Trail, ICS
 
 </details>
 
@@ -192,13 +192,11 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 Counted on 26 December 2026.
 
 <details>
-<summary>Begun, and not finished: 7</summary>
+<summary>Begun, and not finished: 5</summary>
 
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
 - **JSON Viewer** (data display): Browses JSON as a tree that folds, searches and copies values or their paths.
 - **Live Value** (data display): Marks a value for a moment when it rises or falls, and shows when it is old.
-- **Histogram** (charts): Shows how values are spread, by counting how many fall into each range.
-- **Sunburst Chart** (charts): A hierarchy as rings: the middle is the whole, each ring outwards a level deeper.
 - **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
 - **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
 
@@ -385,19 +383,19 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 271 finished, 6 being made, 135 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 809 React components.
+**By name:** 275 finished, 4 being made, 135 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 810 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 177 | 2 | 15 |
-| Charts | 12 | 2 | 0 |
+| Charts | 15 | 0 | 0 |
 | Effects | 21 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 36 | 0 | 47 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
 | Whole templates | 3 | 0 | 7 |
-| For developers | 4 | 2 | 2 |
+| For developers | 5 | 2 | 2 |
 | Fonts | 436 | 0 | 0 |
 
 Still to come in 0.3.0:
@@ -537,12 +535,12 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 262 more React components, 3 more whole templates, 5,840 more icons, 402 more fonts, 315 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 265 more React components, 3 more whole templates, 5,840 more icons, 402 more fonts, 315 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 642 | 226 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 29,311 | 9,127 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 645 | 229 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 29,407 | 9,223 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 37 | 36 | Parts of a page and whole pages, to copy |
@@ -550,7 +548,7 @@ Each of them goes through the same steps:
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 951 | 315 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 642 by group</summary>
+<summary>The 645 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -562,7 +560,7 @@ Each of them goes through the same steps:
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 22 | 5 | Backdrop, Bento Grid, Masonry, Email Frame, Section Parts |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 25 | 6 | Tour, Floating Window, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 44 | 15 | Notification List, Notification Center, Watermark, Password Strength, Task Tray, Quick Exit |
-| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
+| [Charts](https://glowyx-ui.com/docs/categories/charts/) | 71 | 15 | Histogram, Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 15 | 6 | Outline Text, Text Ring, Media Text, Wave Text, Weight Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 34 | 11 | Confetti, Smooth List, Preview List, Scroll Stage, Sideways Scroll, Floating Reactions |
@@ -588,18 +586,18 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 315 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,091 React components.
+**By name:** 1 being made, 313 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,091 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 1 | 67 |
-| Charts | 0 | 0 | 8 |
+| Charts | 0 | 0 | 7 |
 | Effects | 0 | 0 | 24 |
 | Sections and pages for websites | 0 | 0 | 87 |
 | Sections and pages for apps | 0 | 0 | 81 |
 | Sections and pages for shops and bookings | 0 | 0 | 14 |
 | Whole templates | 0 | 0 | 4 |
-| For developers | 0 | 0 | 16 |
+| For developers | 0 | 0 | 15 |
 | Themes and styles | 0 | 0 | 14 |
 
 Still to come in 0.4.0:
@@ -622,9 +620,9 @@ Still to come in 0.4.0:
 </details>
 
 <details>
-<summary>Charts: 8</summary>
+<summary>Charts: 7</summary>
 
-Bullet Chart, Chart Brush, Combined Chart, Gauge, Sankey Chart, Scatter Chart, Treemap, Uptime Bar
+Bullet Chart, Chart Brush, Gauge, Sankey Chart, Scatter Chart, Treemap, Uptime Bar
 
 </details>
 
@@ -682,10 +680,10 @@ Course, Event, Help Desk, Project Tool
 </details>
 
 <details>
-<summary>For developers: 16</summary>
+<summary>For developers: 15</summary>
 
 - **Hooks:** useDashboardState, useHover, useListKeys, useRevealInvalid with tabs
-- **Helpers without a page of their own:** Component variables, Hierarchy Trail, Layer tokens, Layout tokens, Motion tokens, Pattern Tiles, Shader Parts, Theme file, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
+- **Helpers without a page of their own:** Component variables, Layer tokens, Layout tokens, Motion tokens, Pattern Tiles, Shader Parts, Theme file, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
 

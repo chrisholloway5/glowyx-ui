@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 679,
+    "components": 682,
     "templates": 3,
     "icons": 7085,
     "fonts": 532,
@@ -149,14 +149,17 @@
       "adjacency-matrix": "Adjacency Matrix | A dense network as a table: a filled cell where row and column are connected.",
       "arc-diagram": "Arc Diagram | A row of names with arcs between those that belong together.",
       "chart-export": "Chart Export | Saves a chart as PNG, SVG or CSV, copies it, or prints it, exactly as it looks.",
+      "combined-chart": "Combined Chart | Bars, lines, areas and points over the same rows, on one or two value axes.",
       "correlation-matrix": "Correlation Matrix | How strongly each pair of measures moves together, from -1 to 1.",
       "drill-bar-chart": "Drill-Down Bar Chart | Bars that open into the parts they are made of, with a way back to the top.",
+      "histogram": "Histogram | How values are spread: a bar for each range, as high as what falls into it.",
       "marimekko-chart": "Marimekko Chart | Shares inside columns whose width shows how big each column is.",
       "pyramid-diagram": "Pyramid Diagram | Layers that build on each other, from a broad base to a narrow top.",
       "radar-chart": "Radar Chart | Compares one to three profiles over the same five to eight qualities.",
       "radial-bar-chart": "Radial Bar Chart | A few values as concentric arcs, each on its own track.",
       "share-bar": "Share Bar | Parts of a whole on one line: storage used, a budget, a vote.",
       "slope-chart": "Slope Chart | Compares before and after for many things at once with one straight line each.",
+      "sunburst-chart": "Sunburst Chart | A tree as rings: the middle is the whole, and each ring outwards a level deeper.",
       "venn-diagram": "Venn Diagram | Two or three groups and what they have in common."
     },
     "text-effects": {
@@ -335,7 +338,10 @@
       "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
     },
-    "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." },
+    "helpers": {
+      "hierarchy-trail": "Hierarchy Trail | The way back up above a chart whose parts open.",
+      "ics": "ICS | Writes calendar files that every calendar app opens."
+    },
     "fonts-sans": {
       "font-abeezee": "ABeeZee | A sans for children who learn to read, with an italic that leads to handwriting.",
       "font-albert-sans": "Albert Sans | A geometric sans after Scandinavian architects of the early 20th century.",

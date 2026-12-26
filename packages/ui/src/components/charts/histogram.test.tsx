@@ -257,7 +257,7 @@ describe("Histogram", () => {
       data: [...halves(40, "a"), ...halves(20, "b")],
       groupKey: "group",
       curve: true,
-    };
+    } as const;
     const { rerender } = render(chart({ ...props, layout: "stacked" }));
     expect(slots("path")).toHaveLength(1);
     rerender(chart({ ...props, layout: "stacked", hiddenSeries: ["b"] }));

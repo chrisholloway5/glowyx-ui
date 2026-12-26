@@ -4566,6 +4566,18 @@
       ]
     },
     {
+      "name": "combined-chart",
+      "type": "registry:ui",
+      "title": "Combined Chart",
+      "description": "Bars, lines, areas and points over the same rows, on one or two value axes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/combined-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "commit-graph",
       "type": "registry:ui",
       "title": "Commit Graph",
@@ -4705,6 +4717,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "histogram",
+      "type": "registry:ui",
+      "title": "Histogram",
+      "description": "How values are spread: a bar for each range, as high as what falls into it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/histogram.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4993,6 +5017,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/stacked-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sunburst-chart",
+      "type": "registry:ui",
+      "title": "Sunburst Chart",
+      "description": "A tree as rings: the middle is the whole, and each ring outwards a level deeper.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/sunburst-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -21777,6 +21813,18 @@
       ]
     },
     {
+      "name": "hierarchy-trail",
+      "type": "registry:component",
+      "title": "Hierarchy Trail",
+      "description": "The way back up above a chart whose parts open.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/hierarchy-trail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "highlight-code",
       "type": "registry:lib",
       "title": "Highlight Code",
@@ -23896,6 +23944,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/submit-key.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sunburst-layout",
+      "type": "registry:lib",
+      "title": "Sunburst layout",
+      "description": "Where the slices of a Sunburst Chart lie, and which names have room on them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sunburst-layout.ts",
           "type": "registry:lib"
         }
       ]

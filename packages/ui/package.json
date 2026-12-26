@@ -644,6 +644,10 @@
       "types": "./dist/components/ui/color-swatch-picker.d.ts",
       "default": "./dist/components/ui/color-swatch-picker.js"
     },
+    "./combined-chart": {
+      "types": "./dist/components/charts/combined-chart.d.ts",
+      "default": "./dist/components/charts/combined-chart.js"
+    },
     "./combobox": {
       "types": "./dist/components/ui/combobox.d.ts",
       "default": "./dist/components/ui/combobox.js"
@@ -1339,6 +1343,10 @@
     "./highlight-code": {
       "types": "./dist/lib/highlight-code.d.ts",
       "default": "./dist/lib/highlight-code.js"
+    },
+    "./histogram": {
+      "types": "./dist/components/charts/histogram.d.ts",
+      "default": "./dist/components/charts/histogram.js"
     },
     "./horizon-chart": {
       "types": "./dist/components/charts/horizon-chart.d.ts",
@@ -2759,6 +2767,10 @@
     "./success-illustrations": {
       "types": "./dist/components/ui/success-illustrations.d.ts",
       "default": "./dist/components/ui/success-illustrations.js"
+    },
+    "./sunburst-chart": {
+      "types": "./dist/components/charts/sunburst-chart.d.ts",
+      "default": "./dist/components/charts/sunburst-chart.js"
     },
     "./swipe-actions": {
       "types": "./dist/components/ui/swipe-actions.d.ts",
