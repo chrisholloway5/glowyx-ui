@@ -17,13 +17,6 @@
     "feedback": {
       "notification-list": "Notification List | Rows of what happened: who, what, when, read or not, and what to do about it."
     },
-    "text-effects": {
-      "spoiler-text": "Spoiler Text | Covers a few words until the reader asks to see them.",
-      "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play."
-    },
-    "interactive-effects": {
-      "curtain-reveal": "Curtain Reveal | The page slides up off a footer that waited below it, or over a title."
-    },
     "icons": {
       "animated-files": "Animated Files | Files, folders, archives, clipboards and attachments.",
       "animated-people": "Animated People | People, faces, keys and shields for teams, profiles and safety.",
@@ -539,6 +532,9 @@
     },
     "hooks": {
       "use-web-font": "useWebFont | Loads a font when it is first needed and says when it is there."
+    },
+    "sections-pages": {
+      "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change."
     },
     "templates": {
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."

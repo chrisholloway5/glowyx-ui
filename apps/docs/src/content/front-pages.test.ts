@@ -18,6 +18,7 @@ import { readSnippet } from "./recipes.ts";
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const read = (path: string) => readFileSync(join(repo, path), "utf8");
 const pages = [
+  ...readdirSync(join(repo, "docs", "roadmap")).map((file) => `docs/roadmap/${file}`),
   "README.md",
   "packages/ui/README.md",
   "CONTRIBUTING.md",
@@ -25,11 +26,9 @@ const pages = [
   "SECURITY.md",
   "SUPPORT.md",
   "docs/adding-a-piece.md",
-  ...["docs/roadmap", "wiki"].flatMap((folder) =>
-    readdirSync(join(repo, folder))
-      .filter((file) => file.endsWith(".md"))
-      .map((file) => `${folder}/${file}`),
-  ),
+  ...readdirSync(join(repo, "wiki"))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => `wiki/${file}`),
 ];
 
 const site = "https://glowyx-ui.com";

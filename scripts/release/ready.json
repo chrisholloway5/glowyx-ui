@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 576,
+    "components": 586,
     "templates": 0,
     "icons": 1245,
     "fonts": 130,
-    "variables": 644,
+    "variables": 652,
     "hooks": 104,
     "themes": 1,
     "kits": 0
@@ -30,6 +30,7 @@
       "unit-input": "Unit Input | A number with its unit: weight, length, storage or time, converted when asked."
     },
     "dates": {
+      "appointment-picker": "Appointment Picker | Pick a day, then a free time, in one's own time zone: booking in one piece.",
       "countdown": "Countdown | The time left until a moment in days, hours, minutes and seconds.",
       "date-filter": "Date Filter | A table's date condition: is, before, after, between, in the last or empty.",
       "date-text-input": "Date Text Input | One text field that understands dates as people write them, and says what it read.",
@@ -37,6 +38,7 @@
       "date-time-picker": "Date Time Picker | A day and a time in one field, with the time zone when it matters.",
       "day-heading": "Day Heading | Today, Yesterday or the date, over a chat, a feed or a list grouped by day.",
       "event-calendar": "Event Calendar | The frame of a full calendar: its events, its views, its heading and its days.",
+      "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone.",
       "event-calendar-month": "Event Calendar Month | A month of events, with long ones running over its days and the rest behind a count.",
       "event-calendar-week": "Event Calendar Week | A week, some days or one day of events against the hours, with an all-day row.",
       "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
@@ -121,15 +123,22 @@
     "text-effects": {
       "media-text": "Media Text | Large letters that show a picture, a video or moving light.",
       "outline-text": "Outline Text | Outlined letters that fill with ink on view, hover or scroll, or near the pointer.",
-      "text-ring": "Text Ring | A round seal of slowly turning text, with an icon or a button in its middle."
+      "scramble-text-hover": "Scramble Text: on hover | Lets Scramble Text play when its link or button is hovered or focused.",
+      "split-text-order": "Split Text: order | Starts the letters or words from the middle, the ends or in a scattered order.",
+      "spoiler-text": "Spoiler Text | Covers a few words until the reader asks to see them.",
+      "text-ring": "Text Ring | A round seal of slowly turning text, with an icon or a button in its middle.",
+      "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play."
     },
     "background-effects": {
+      "media-backdrop": "Media Backdrop | A picture or a silent film that fills a section, with words readable on top.",
       "pause-motion": "Pause Motion | One button that stops everything moving on the page, and remembers it."
     },
     "interactive-effects": {
+      "curtain-reveal": "Curtain Reveal | The page slides up off a footer that waited below it, or over a title.",
       "floating-reactions": "Floating Reactions | Reactions that rise and drift away over a stream or a call.",
       "preview-list": "Preview List | A list of links that shows a picture of each one as you go through it.",
-      "scroll-stage": "Scroll Stage | A screen or video that rises, straightens or grows to full width on scroll."
+      "scroll-stage": "Scroll Stage | A screen or video that rises, straightens or grows to full width on scroll.",
+      "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll."
     },
     "icons": {
       "animated-actions": "Animated Actions | The verbs of every toolbar: add, edit, delete, save, search and more.",
@@ -169,11 +178,14 @@
       "bundle-picker": "Bundle Picker | Offers things that go together, each to take or leave, with one price for all.",
       "cart": "Cart | The shopping cart: its lines, what was removed, its total and the way to pay.",
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
+      "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
       "payment-method-picker": "Payment Method Picker | Chooses how to pay: a saved card, a new one, a bank, a wallet or later.",
       "payment-schedule": "Payment Schedule | Shows what is due when: instalments, a deposit and the rest, or coming renewals.",
+      "product-filters": "Product Filters | Filters a list by brand, size, colour and more, with counts and what is applied.",
       "product-grid": "Product Grid | A list of products in columns that fit, with loading, none found and load more.",
       "review-form": "Review Form | Lets a customer give stars, words and pictures, and saves what was begun.",
       "shipping-options": "Shipping Options | Chooses how and when an order arrives, by the day it comes and what it costs.",
+      "size-guide": "Size Guide | A table of sizes in centimetres and inches that finds the size for your measures.",
       "store-credit": "Store Credit | Pays a part with a gift card, credit or points, and says what is left to pay.",
       "transfer-details": "Transfer Details | What to type for a bank transfer, each part to copy, with a code for the bank's app.",
       "voucher": "Voucher | A coupon or gift card as a thing: its worth, code, terms and until when it holds."
@@ -219,6 +231,7 @@
     },
     "sections-writing": {
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
-    }
+    },
+    "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." }
   }
 }
