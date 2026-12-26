@@ -1,5 +1,6 @@
 import {
   FileUpload,
+  Link,
   MessageForm,
   type MessageFormAnswer,
   type MessageFormProps,
@@ -77,6 +78,18 @@ export const InARow = () => (
     <h2>Write to us</h2>
     <MessageForm />
   </div>
+);
+
+/** A link of the page's own beside the library's, which draws its focus by itself. */
+export const Links = () => (
+  <Boxed
+    privacy={
+      <>
+        We keep it for a year. <a href="#kept">What we keep</a>,{" "}
+        <Link href="#asked">what you may ask</Link>
+      </>
+    }
+  />
 );
 
 export const Posting = () => (
