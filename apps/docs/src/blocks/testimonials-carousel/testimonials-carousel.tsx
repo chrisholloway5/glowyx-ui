@@ -107,7 +107,11 @@ export function TestimonialsCarousel({
                 <TestimonialText
                   className={cn(isOne && "text-xl/snug tracking-tight @2xl:text-3xl/snug")}
                 />
-                <TestimonialPerson picture={isOne && quotes.length > 1 ? "none" : "start"}>
+                <TestimonialPerson
+                  picture={isOne && quotes.length > 1 ? "none" : "start"}
+                  // Beside the portrait there is no room for a name in large letters on a phone.
+                  className="@max-3xs/section:flex-col @max-3xs/section:*:self-start"
+                >
                   <TestimonialSource />
                 </TestimonialPerson>
               </TestimonialFigure>

@@ -122,3 +122,15 @@ test("all quotes can be read without scripts, in both looks", { tag }, async ({
     await plain.context().close();
   }
 });
+
+test("breaks no name where a phone has large letters", { tag }, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPiece(page, show);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  // "Customer name" has two words, so two lines at the most.
+  const lines = await page
+    .locator("[data-slot=testimonial-name] bdi")
+    .first()
+    .evaluate((element) => element.getClientRects().length);
+  expect(lines).toBeLessThanOrEqual(2);
+});
