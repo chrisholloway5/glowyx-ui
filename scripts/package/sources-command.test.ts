@@ -291,6 +291,8 @@ describe("the command", () => {
     for (const args of [[], ["--help"], ["sources", "-h"]]) {
       expect(run(...args)).toMatchObject({ status: 0, stderr: "" });
       expect(run(...args).stdout).toContain("glowyx-ui sources <file.css>");
+      // An app/ beside src/ would hide src/app from Next.js.
+      expect(run(...args).stdout).toContain("src/app/glowyx-ui.css if your app is in src");
     }
     const manifest = readFileSync(join(dirname(command), "..", "package.json"), "utf8");
     expect(run("--version").stdout).toBe(JSON.parse(manifest).version);
