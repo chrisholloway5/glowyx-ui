@@ -151,7 +151,7 @@ export function FeaturesTabs({
             <TabsContent key={feature.id} value={feature.id} keepMounted className="rounded-2xl">
               {/* The picture has one shape and is the taller side, so every panel is equally high. */}
               <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card @5xl:grid-cols-12">
-                <div className="flex flex-col items-start justify-center p-8 @5xl:order-first @5xl:col-span-5 @5xl:p-12">
+                <div className="flex flex-col items-start justify-center p-8 *:max-w-full @5xl:order-first @5xl:col-span-5 @5xl:p-12">
                   <Words feature={feature} heading />
                 </div>
                 <div className="order-first border-border bg-primary/6 px-8 pt-8 @5xl:order-none @5xl:col-span-7 @5xl:border-s @5xl:py-12 @5xl:ps-12 @5xl:pe-0">
