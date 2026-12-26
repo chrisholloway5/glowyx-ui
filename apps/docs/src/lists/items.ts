@@ -1236,6 +1236,9 @@ import orbitItem from "../content/items/orbit.ts";
 import orderCardItem from "../content/items/order-card.ts";
 import orderStatesItem from "../content/items/order-states.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
+import orgChartItem from "../content/items/org-chart.ts";
+import orgChartLinesItem from "../content/items/org-chart-lines.ts";
+import orgChartPeopleItem from "../content/items/org-chart-people.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import outlineTextItem from "../content/items/outline-text.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -2008,6 +2011,7 @@ export const items = listOf(
   kbdItem,
   linkPreviewItem,
   meterItem,
+  orgChartItem,
   personPartsItem,
   pollItem,
   productIllustrationsItem,
@@ -3481,6 +3485,8 @@ export const items = listOf(
   offsetBoxItem,
   optionTreeItem,
   orderStatesItem,
+  orgChartLinesItem,
+  orgChartPeopleItem,
   useOverlayBodyItem,
   overlayFrameItem,
   packingLayoutItem,

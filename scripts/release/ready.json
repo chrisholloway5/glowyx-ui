@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 665,
+    "components": 666,
     "templates": 2,
     "icons": 7085,
     "fonts": 532,
-    "variables": 949,
+    "variables": 951,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -71,6 +71,7 @@
       "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
       "kanban": "Kanban | A board of columns with cards that move from one to the next.",
       "link-preview": "Link Preview | Shows what a web address leads to: site, title, a line of text and a picture.",
+      "org-chart": "Org Chart | People and their teams as a tree of cards that opens level by level.",
       "person-parts": "Person Parts | A colleague's picture, name, role and links, for team pages of every shape.",
       "question-list": "Question List | Questions that open to their answers, with an address for each one.",
       "quote-parts": "Quote Parts | A customer's words with who said them, where and when, and a mark on sample text.",

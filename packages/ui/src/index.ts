@@ -4661,6 +4661,16 @@ export {
   type OrderSummaryTotalProps,
 } from "./components/ui/order-summary.js";
 export {
+  OrgChart,
+  type OrgChartLabels,
+  OrgChartNode,
+  type OrgChartNodeOwnProps,
+  type OrgChartNodeProps,
+  type OrgChartNodeState,
+  type OrgChartOwnProps,
+  type OrgChartProps,
+} from "./components/ui/org-chart.js";
+export {
   OTPField,
   OTPFieldGroup,
   type OTPFieldGroupProps,

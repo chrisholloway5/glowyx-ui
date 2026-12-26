@@ -307,6 +307,8 @@ function Team({
   );
 }
 
+const nobody: readonly string[] = [];
+
 const Root = forwardRef<HTMLElement, OrgChartProps>(function OrgChart(
   {
     label,
@@ -369,7 +371,7 @@ const Root = forwardRef<HTMLElement, OrgChartProps>(function OrgChart(
     defaultValue: undefined,
     onValueChange: (ids = []) => onExpandedChange?.([...ids]),
   });
-  const open = chosen ?? first ?? [];
+  const open = chosen ?? first ?? nobody;
 
   // ---- The one in focus: the way there is opened first, and with the next drawing it can be scrolled to.
 

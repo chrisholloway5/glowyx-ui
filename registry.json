@@ -1951,6 +1951,18 @@
       ]
     },
     {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org Chart",
+      "description": "People and their teams as a tree of cards that opens level by level.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/org-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "person-parts",
       "type": "registry:ui",
       "title": "Person Parts",
@@ -22356,6 +22368,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/order-states.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "org-chart-lines",
+      "type": "registry:lib",
+      "title": "Org Chart Lines",
+      "description": "Where the cards of an Org Chart stand, and the lines between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/org-chart-lines.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "org-chart-people",
+      "type": "registry:lib",
+      "title": "Org Chart People",
+      "description": "Reads the people of an Org Chart once: who is below whom, and how many.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/org-chart-people.ts",
           "type": "registry:lib"
         }
       ]

@@ -644,6 +644,8 @@ export const tokenNames = [
   "--glowyx-kbd-line",
   "--glowyx-kbd-shadow",
   "--glowyx-link-preview-radius",
+  "--glowyx-org-chart-card",
+  "--glowyx-org-chart-line",
   "--glowyx-table-cell-x",
   "--glowyx-table-cell-y",
   "--glowyx-table-head-text",
