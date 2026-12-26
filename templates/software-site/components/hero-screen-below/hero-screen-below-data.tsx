@@ -1,7 +1,7 @@
 import { SceneBoard } from "glowyx-ui";
 import { BellRingIcon, ListChecksIcon, UsersRoundIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { places } from "@/content/site";
+import { places, site } from "@/content/site";
 
 export interface ScreenCaption {
   title: string;
@@ -12,15 +12,14 @@ export interface ScreenCaption {
 export const text = {
   eyebrow: "For clubs, libraries and museums",
   title: "Your whole event on one page",
-  description:
-    "Loomferry turns a date into jobs and gives each one a name. Nobody has to ask what is next.",
+  description: `${site.name} turns a date into jobs and gives each one a name. Nobody has to ask what is next.`,
   action: { label: "Start a plan", href: places.start },
   secondAction: { label: "See a finished one", href: places.example },
   note: "Free for two events a year. No card.",
   /** What is seen on the screen, in one sentence, for those who don't see it. */
   screenLabel: "A board with the jobs for an open house in four columns, from to do until done",
   /** What the window's bar shows. */
-  address: "loomferry.example/open-house",
+  address: `${new URL(site.url).host}/open-house`,
 };
 
 /**

@@ -1,6 +1,10 @@
 /** What Software Product promises beyond what every template does. */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf } from "../../../../scripts/templates/build.ts";
+import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { prices, priceText } from "../../../../templates/software-site/content/prices.ts";
 import { site } from "../../../../templates/software-site/content/site.ts";
 import { openTemplate } from "./page.ts";
@@ -8,6 +12,22 @@ import { openTemplate } from "./page.ts";
 const id = "software-site";
 const open = (page: Page, show: string) => openTemplate(page, { id, show });
 const form = (page: Page) => page.locator("#start form");
+
+/** The files of the template in which a word stands, but for its readme and what comments say. */
+const filesWith = (word: string) =>
+  filesIn(repo, folderOf(id))
+    .filter((path) => !path.endsWith(".md"))
+    .filter((path) => {
+      const text = readFileSync(join(repo, path), "utf8");
+      const code = text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+      return new RegExp(`\\b${word}\\b`).test(code);
+    })
+    .map((path) => path.slice(folderOf(id).length + 1));
+
+test("has its name in one file, so that a site of another name says it everywhere", () => {
+  expect(filesWith(site.name)).toEqual(["content/site.ts"]);
+  expect(filesWith(new URL(site.url).host)).toEqual(["content/site.ts"]);
+});
 
 test("writes a price in one place: cards, table and form say the same", async ({ page }) => {
   await open(page, "/pricing/");
