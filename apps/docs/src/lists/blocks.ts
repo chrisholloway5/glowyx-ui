@@ -44,6 +44,10 @@ export const blocks = {
     })),
   "blog-topic": () =>
     import("../blocks/blog-topic/blog-topic.tsx").then((file) => ({ default: file.BlogTopic })),
+  "cart-drawer": () =>
+    import("../blocks/cart-drawer/cart-drawer.tsx").then((file) => ({ default: file.CartDrawer })),
+  "cart-page": () =>
+    import("../blocks/cart-page/cart-page.tsx").then((file) => ({ default: file.CartPage })),
   "category-tiles": () =>
     import("../blocks/category-tiles/category-tiles.tsx").then((file) => ({
       default: file.CategoryTiles,
@@ -54,6 +58,10 @@ export const blocks = {
     })),
   "check-inbox": () =>
     import("../blocks/check-inbox/check-inbox.tsx").then((file) => ({ default: file.CheckInbox })),
+  "checkout-steps": () =>
+    import("../blocks/checkout-steps/checkout-steps.tsx").then((file) => ({
+      default: file.CheckoutSteps,
+    })),
   "contact-booking": () =>
     import("../blocks/contact-booking/contact-booking.tsx").then((file) => ({
       default: file.ContactBooking,
@@ -76,6 +84,10 @@ export const blocks = {
     import("../blocks/cta-light/cta-light.tsx").then((file) => ({ default: file.CtaLight })),
   "cv-page": () =>
     import("../blocks/cv-page/cv-page.tsx").then((file) => ({ default: file.CvPage })),
+  "delivery-returns": () =>
+    import("../blocks/delivery-returns/delivery-returns.tsx").then((file) => ({
+      default: file.DeliveryReturns,
+    })),
   "features-grid": () =>
     import("../blocks/features-grid/features-grid.tsx").then((file) => ({
       default: file.FeaturesGrid,
@@ -179,6 +191,10 @@ export const blocks = {
   "product-list": () =>
     import("../blocks/product-list/product-list.tsx").then((file) => ({
       default: file.ProductList,
+    })),
+  "product-page": () =>
+    import("../blocks/product-page/product-page.tsx").then((file) => ({
+      default: file.ProductPage,
     })),
   "product-reviews": () =>
     import("../blocks/product-reviews/product-reviews.tsx").then((file) => ({

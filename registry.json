@@ -9098,6 +9098,62 @@
       ]
     },
     {
+      "name": "cart-drawer",
+      "type": "registry:block",
+      "title": "Cart Drawer",
+      "description": "The cart beside the page: what was just put in, the sum and the way to pay.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cart-drawer/cart-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-drawer/cart-drawer-back.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-drawer/cart-drawer-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-drawer/cart-drawer-goods.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-drawer/cart-drawer-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cart-page",
+      "type": "registry:block",
+      "title": "Cart Page",
+      "description": "The goods with their quantities, what they come to, and the way to pay.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/cart-page/cart-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-page/cart-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-page/cart-page-goods.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-page/cart-page-sample.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/cart-page/cart-page-sums.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "category-tiles",
       "type": "registry:block",
       "title": "Category Tiles",
@@ -9109,6 +9165,50 @@
         },
         {
           "path": "apps/docs/src/blocks/category-tiles/category-tiles-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkout-steps",
+      "type": "registry:block",
+      "title": "Checkout in Steps",
+      "description": "A checkout that asks one thing at a time and folds each answer into a line.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/checkout-steps/checkout-steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/checkout-steps/checkout-steps-answers.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/checkout-steps/checkout-steps-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/checkout-steps/checkout-steps-open.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "delivery-returns",
+      "type": "registry:block",
+      "title": "Delivery and Returns",
+      "description": "What sending costs and how long it takes, by country, and how to send something back.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/delivery-returns/delivery-returns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/delivery-returns/delivery-returns-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/delivery-returns/delivery-returns-ways.tsx",
           "type": "registry:component"
         }
       ]
@@ -9157,6 +9257,26 @@
         },
         {
           "path": "apps/docs/src/blocks/product-list/product-list-view.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-page",
+      "type": "registry:block",
+      "title": "Product Page",
+      "description": "One product with its pictures, choices, delivery day and the way into the cart.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/product-page/product-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-page/product-page-buy.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-page/product-page-data.tsx",
           "type": "registry:component"
         }
       ]

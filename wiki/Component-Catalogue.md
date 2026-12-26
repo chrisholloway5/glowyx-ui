@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Templates](#templates) (5) ·
 [Website sections](#website-sections) (66) ·
 [App sections](#app-sections) (12) ·
-[Shop sections](#shop-sections) (6) ·
+[Shop sections](#shop-sections) (11) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
@@ -850,9 +850,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Cart Drawer](https://glowyx-ui.com/docs/blocks/cart-drawer/) | The cart beside the page: what was just put in, the sum and the way to pay. |
+| [Cart Page](https://glowyx-ui.com/docs/blocks/cart-page/) | The goods with their quantities, what they come to, and the way to pay. |
 | [Category Tiles](https://glowyx-ui.com/docs/blocks/category-tiles/) | The departments of a shop as pictures with names, in a grid without a hole. |
+| [Checkout in Steps](https://glowyx-ui.com/docs/blocks/checkout-steps/) | A checkout that asks one thing at a time and folds each answer into a line. |
+| [Delivery and Returns](https://glowyx-ui.com/docs/blocks/delivery-returns/) | What sending costs and how long it takes, by country, and how to send something back. |
 | [Product Details](https://glowyx-ui.com/docs/blocks/product-details/) | The story, facts, care and papers of a product, open enough to be found. |
 | [Product List](https://glowyx-ui.com/docs/blocks/product-list/) | A department of a shop: filters with the number behind each, an order, and more. |
+| [Product Page](https://glowyx-ui.com/docs/blocks/product-page/) | One product with its pictures, choices, delivery day and the way into the cart. |
 | [Product Reviews](https://glowyx-ui.com/docs/blocks/product-reviews/) | What buyers say: the spread of stars, their pictures, filters and the reviews. |
 | [Product Shelf](https://glowyx-ui.com/docs/blocks/product-shelf/) | A handful of products and why they stand there: seen last, new, goes well with. |
 | [Shop Campaign](https://glowyx-ui.com/docs/blocks/shop-campaign/) | A season or a sale: a picture, a sentence, its terms, and goods that it is about. |

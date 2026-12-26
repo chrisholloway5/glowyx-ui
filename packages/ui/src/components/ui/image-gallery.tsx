@@ -335,9 +335,9 @@ interface OwnPictureProps {
   ratio: number;
   fit: "contain" | "cover";
   /** Default: that of its place. */
-  width?: string;
+  width?: string | undefined;
   /** Where a button around it has the name already. */
-  "aria-hidden"?: true;
+  "aria-hidden"?: true | undefined;
   children: ReactElement;
 }
 

@@ -8249,6 +8249,7 @@ export {
   type GroupActivitiesOptions,
   groupActivities,
 } from "./lib/activity-groups.js";
+export { addressFormat } from "./lib/address-formats.js";
 export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
 export {
   type Allergen,

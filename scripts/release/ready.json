@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 743,
+    "components": 748,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -378,9 +378,14 @@
       "team-hiring": "Team: With Free Places | The team's faces, and among them empty chairs that lead to the open jobs."
     },
     "sections-shop": {
+      "cart-drawer": "Cart Drawer | The cart beside the page: what was just put in, the sum and the way to pay.",
+      "cart-page": "Cart Page | The goods with their quantities, what they come to, and the way to pay.",
       "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
+      "checkout-steps": "Checkout in Steps | A checkout that asks one thing at a time and folds each answer into a line.",
+      "delivery-returns": "Delivery and Returns | What sending costs and how long it takes, by country, and how to send something back.",
       "product-details": "Product Details | The story, facts, care and papers of a product, open enough to be found.",
       "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
+      "product-page": "Product Page | One product with its pictures, choices, delivery day and the way into the cart.",
       "product-reviews": "Product Reviews | What buyers say: the spread of stars, their pictures, filters and the reviews.",
       "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."

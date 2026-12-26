@@ -68,6 +68,10 @@
       "types": "./dist/components/ui/address-form.d.ts",
       "default": "./dist/components/ui/address-form.js"
     },
+    "./address-formats": {
+      "types": "./dist/lib/address-formats.d.ts",
+      "default": "./dist/lib/address-formats.js"
+    },
     "./adjacency-matrix": {
       "types": "./dist/components/charts/adjacency-matrix.d.ts",
       "default": "./dist/components/charts/adjacency-matrix.js"

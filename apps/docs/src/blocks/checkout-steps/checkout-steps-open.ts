@@ -31,7 +31,7 @@ export function useOpenOrder(key: string | undefined) {
   const [found, setFound] = useState<string>();
   useEffect(() => {
     id.current = read(key);
-    // eslint-disable-next-line -- only an effect can read the browser's store
+    // Only an effect can read the browser's store.
     setFound(id.current);
   }, [key]);
 

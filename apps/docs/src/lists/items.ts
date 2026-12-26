@@ -157,9 +157,11 @@ import carouselItem from "../content/items/carousel.ts";
 import carouselStopsItem from "../content/items/carousel-stops.ts";
 import cartItem from "../content/items/cart.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
+import cartDrawerItem from "../content/items/cart-drawer.ts";
 import cartFillIconItem from "../content/items/cart-fill-icon.ts";
 import cartLineItem from "../content/items/cart-line.ts";
 import cartLinesItem from "../content/items/cart-lines.ts";
+import cartPageItem from "../content/items/cart-page.ts";
 import categoryTilesItem from "../content/items/category-tiles.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
@@ -220,6 +222,7 @@ import checkboxListItem from "../content/items/checkbox-list.ts";
 import checkboxTreeItem from "../content/items/checkbox-tree.ts";
 import checkoutPartsItem from "../content/items/checkout-parts.ts";
 import checkoutSectionItem from "../content/items/checkout-section.ts";
+import checkoutStepsItem from "../content/items/checkout-steps.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
 import choiceCardItem from "../content/items/choice-card.ts";
@@ -336,6 +339,7 @@ import dayHeadingItem from "../content/items/day-heading.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryEstimateItem from "../content/items/delivery-estimate.ts";
 import deliveryEstimateTimeItem from "../content/items/delivery-estimate-time.ts";
+import deliveryReturnsItem from "../content/items/delivery-returns.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
 import demoChatItem from "../content/items/demo-chat.ts";
 import densityChartItem from "../content/items/density-chart.ts";
@@ -1387,6 +1391,7 @@ import productFiltersItem from "../content/items/product-filters.ts";
 import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import productListItem from "../content/items/product-list.ts";
+import productPageItem from "../content/items/product-page.ts";
 import productReviewsItem from "../content/items/product-reviews.ts";
 import productShelfItem from "../content/items/product-shelf.ts";
 import progressItem from "../content/items/progress.ts";
@@ -2663,9 +2668,14 @@ export const items = listOf(
   twoStepChallengeItem,
   twoStepSetupItem,
   verifyCodeItem,
+  cartDrawerItem,
+  cartPageItem,
   categoryTilesItem,
+  checkoutStepsItem,
+  deliveryReturnsItem,
   productDetailsItem,
   productListItem,
+  productPageItem,
   productReviewsItem,
   productShelfItem,
   shopCampaignItem,

@@ -212,7 +212,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Templates** (5)](https://glowyx-ui.com/docs/templates/): Admin Panel, Documentation, Portfolio, Restaurant, Software Product
 - [**Website sections** (66)](https://glowyx-ui.com/docs/blocks/): Hero with a Screen Below, Site Header with Menus, Features in Tabs, Pricing Cards, Testimonials in a Grid, Questions in One Column, Centred Call to Action, Site Footer with Columns
 - [**App sections** (12)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard, Sign-in Card, Sign-up Card, Forgot Password, Verify Code, Two-step Setup, Sidebar Shell, Figures in a Row
-- [**Shop sections** (6)](https://glowyx-ui.com/docs/blocks/): Category Tiles, Product Details, Product List, Product Reviews, Product Shelf, Shop Campaign
+- [**Shop sections** (11)](https://glowyx-ui.com/docs/blocks/): Cart Drawer, Cart Page, Category Tiles, Checkout in Steps, Delivery and Returns, Product Details, Product List, Product Page
 - [**Themes and styles** (17)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Brand colour presets, Density presets, Corner presets, More contrast mode, Gradients, Shadows, Frosted surfaces
 - [**Typography** (24)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
 - [**Fonts and pairings** (586)](https://glowyx-ui.com/docs/fonts/): Inter, Geist, Playfair Display, JetBrains Mono, Atkinson Hyperlegible Next, Noto Sans Arabic, Noto Sans JP, Editorial Pairing

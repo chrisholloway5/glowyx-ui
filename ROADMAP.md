@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 338 finished, 4 being made, 80 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 343 finished, 4 being made, 76 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,084 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +326 | +3 | **746** | 6,000 or more | 0.6.0 | 12 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +331 | +3 | **751** | 6,000 or more | 0.6.0 | 12 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 30 or more | 0.6.0 | 16 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -89,8 +89,8 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
 | Sections and pages for websites | 0 | +66 | 462 | 482 | 1,010 | 6 % `□□□□□□□□□□` |
 | Sections and pages for apps | 1 | +11 | 461 | 547 | 1,020 | 1 % `□□□□□□□□□□` |
-| Sections and pages for shops and bookings | 0 | +6 | 134 | 120 | 260 | 2 % `□□□□□□□□□□` |
-| **Together** | 417 | +326 | 2,419 | 3,198 | 6,360 | 11 % `■□□□□□□□□□` |
+| Sections and pages for shops and bookings | 0 | +11 | 130 | 119 | 260 | 4 % `□□□□□□□□□□` |
+| **Together** | 417 | +331 | 2,415 | 3,197 | 6,360 | 11 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -242,7 +242,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**774 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**779 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 188</summary>
@@ -310,9 +310,9 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 6</summary>
+<summary>Sections and pages for shops and bookings: 11</summary>
 
-- **Shop:** Category Tiles, Product Details, Product List, Product Reviews, Product Shelf, Shop Campaign
+- **Shop:** Cart Drawer, Cart Page, Category Tiles, Checkout in Steps, Delivery and Returns, Product Details, Product List, Product Page, Product Reviews, Product Shelf, Shop Campaign
 
 </details>
 
@@ -610,7 +610,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 338 finished, 4 being made, 80 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 818 React components.
+**By name:** 343 finished, 4 being made, 76 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 819 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -620,7 +620,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 66 | 0 | 20 |
 | Sections and pages for apps | 11 | 0 | 33 |
-| Sections and pages for shops and bookings | 6 | 0 | 13 |
+| Sections and pages for shops and bookings | 11 | 0 | 9 |
 | Whole templates | 5 | 0 | 5 |
 | For developers | 5 | 2 | 2 |
 | Fonts | 436 | 0 | 0 |
@@ -662,9 +662,9 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 13</summary>
+<summary>Sections and pages for shops and bookings: 9</summary>
 
-- **Shop:** Cart Drawer, Cart Page, Checkout in Steps, Dish Options, Food Checkout, Order Confirmation, Order List, Order on Its Way, Parcel Tracking, Product Page, Restaurant Menu to Order, Send Something Back
+- **Shop:** Dish Options, Food Checkout, Order Confirmation, Order List, Order on Its Way, Parcel Tracking, Restaurant Menu to Order, Send Something Back
 - **Bookings and tickets:** Table Booking
 
 </details>
@@ -762,7 +762,7 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 326 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 619 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 331 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 619 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -770,7 +770,7 @@ Each of them goes through the same steps:
 | The same in every variant, size and state | 29,667 | 9,483 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 84 | 83 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 89 | 88 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 1,255 | 619 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
@@ -818,7 +818,7 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,084 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1 being made, 1,084 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,831 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -992,7 +992,7 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 778 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,552 React components.
+**By name:** 778 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,553 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -1138,7 +1138,7 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Trip Companion,
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 643 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,162 React components.
+**By name:** 643 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,163 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
