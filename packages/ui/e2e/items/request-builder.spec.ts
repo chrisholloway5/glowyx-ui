@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("request-builder");
@@ -130,22 +131,21 @@ test("stands in one line where there is room", async ({ page }) => {
   expect([method, field].map(({ height }) => height)).toEqual(Array(2).fill(send.height));
 });
 
-test("copies without secrets, and with them when somebody asks", async ({
-  page,
-  context,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "The others let no test read the clipboard.");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await open(page, "Whole");
-  await button(page, "Copy as cURL").click();
-  await expect(page.getByText("Copied without X-Api-Key and Authorization.")).toBeVisible();
-  const read = () => page.evaluate(() => navigator.clipboard.readText());
-  expect(await read()).toContain("--header 'X-Api-Key: <secret>'");
-  expect(await read()).not.toContain("hush");
-  await button(page, "Copy with secrets").click();
-  await expect.poll(read).toContain("Bearer hush-2");
-});
+withClipboard(
+  "copies without secrets, and with them when somebody asks",
+  async ({ page, context, browserName }) => {
+    test.skip(browserName !== "chromium", "The others let no test read the clipboard.");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await open(page, "Whole");
+    await button(page, "Copy as cURL").click();
+    await expect(page.getByText("Copied without X-Api-Key and Authorization.")).toBeVisible();
+    const read = () => page.evaluate(() => navigator.clipboard.readText());
+    expect(await read()).toContain("--header 'X-Api-Key: <secret>'");
+    expect(await read()).not.toContain("hush");
+    await button(page, "Copy with secrets").click();
+    await expect.poll(read).toContain("Bearer hush-2");
+  },
+);
 
 test("shows no secret in the page", async ({ page }) => {
   await open(page, "Whole", { hydrate: "never" });
