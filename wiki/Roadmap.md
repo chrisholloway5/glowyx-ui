@@ -13,9 +13,9 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 6 of 9 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished | 161 finished, 36 being made, 176 to come, 437 fonts and pairings being made |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 10 being made, 335 to come |
-| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 518 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished | 161 finished, 32 being made, 179 to come, 437 fonts and pairings being made |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 10 being made, 334 to come |
+| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 520 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -25,14 +25,14 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +159 | +43 | **619** | 2,000 or more | 0.6.0 | `██▒░░░░░░░` 28 % |
+| **React components**, with sections and pages to copy | 417 | +159 | +39 | **615** | 2,000 or more | 0.6.0 | `██▒░░░░░░░` 28 % |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | +1 | **1** | 10 or more | 0.3.0 | `▒░░░░░░░░░` 0 % |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,875 | **7,120** | 10,000 or more | 0.5.0 | `█▒▒▒▒▒▒░░░` 12 % |
 | **Fonts**, without the pairings | 130 | 0 | +403 | **533** | 500 or more | 0.3.0 | `██▒▒▒▒▒▒▒▒` 26 % |
 | **CSS variables**: settings for colours, sizes and corners | 636 | +8 | 0 | **644** | 2,000 or more | 0.6.0 | `███░░░░░░░` 32 % |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | `▒▒▒▒▒▒▒▒▒▒` 0 % |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | `░░░░░░░░░░` 1 % |
-| **Hooks**: small helpers for developers | 102 | +2 | 0 | **104** | 200 or more | not set | `█████░░░░░` 52 % |
+| **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | `█████░░░░░` 52 % |
 
 - **Released** is what the newest version has.
 - **Ready** is all of that, and what is finished for the next version that brings new parts. You can't install those yet. They are counted from time to time, so there can be more by now.
@@ -112,35 +112,26 @@ What somebody has begun and what is still missing, step by step. A tick means th
 Counted on 26 December 2026.
 
 <details>
-<summary>Built, and waiting for a second look: 27</summary>
+<summary>Built, and waiting for a second look: 18</summary>
 
 - **Key Value Editor** (forms and inputs): Pairs of a name and a value, for variables, headers and labels, pasted as a whole.
-- **Appointment Picker** (dates and times): Pick a day, then a free time, in one's own time zone: booking in one piece.
-- **Event Calendar Agenda** (dates and times): Events as a list under the day they are on: the view that works on every phone.
 - **Carousel** (media): A row of slides to swipe, press or key through, one or several at a time.
 - **Photo Grid** (media): Many photos in even rows or squares, laid out before any of them loads.
 - **Scroll Progress** (navigation): A thin line or ring that shows how far one has read.
 - **Bento Grid** (layout): Tiles of different sizes that always close to a full rectangle.
 - **Notification List** (feedback): Rows of what happened: who, what, when, read or not, and what to do about it.
-- **Nutrition Table** (commerce): What is in a food by 100 g and by portion, with its ingredients and allergens.
-- **Product Filters** (commerce): Filters a list by brand, size, colour and more, with counts and what is applied.
-- **Size Guide** (commerce): A table of sizes in centimetres and inches that finds the size for your measures.
 - **Footnotes** (typography): Numbered notes in a text, readable in place and listed at the end.
 - **Heading Anchor** (typography): A heading with an address of its own and a button that copies the link to it.
 - **Prose** (typography): Styles a whole text from Markdown or a CMS, and leaves components inside it alone.
-- **Scramble Text: on hover** (text effects): Lets Scramble Text play when its link or button is hovered or focused.
-- **Split Text: order** (text effects): Starts the letters or words from the middle, the ends or in a scattered order.
 - **Spoiler Text** (text effects): Covers a few words until the reader asks to see them.
 - **Wave Text** (text effects): A soft wave that runs through the letters, for waiting or for play.
-- **Media Backdrop** (background effects): A picture or a silent film that fills a section, with words readable on top.
 - **Curtain Reveal** (interactive effects): The page slides up off a footer that waited below it, or over a title.
-- **Sticky Cards** (interactive effects): Cards that are held at the top and pile up while people scroll.
 - **Animated Files** (animated icons): Files, folders, archives, clipboards and attachments.
 - **Animated People** (animated icons): People, faces, keys and shields for teams, profiles and safety.
 - **Assistant State Icon** (animated icons): One sign for an assistant that rests, listens, thinks, speaks or needs you.
 - **Mood Face Icon** (animated icons): A face whose mouth follows a value from unhappy to happy.
 - **Pie Progress Icon** (animated icons): A disc that fills like a cake with what is done, at the size of text.
-- **ICS** (helpers without a page of their own): Writes calendar files that every calendar app opens.
+- **Page Not Found** (company and small pages): Says the address leads nowhere, guesses what was meant and offers a search.
 
 </details>
 
@@ -159,7 +150,7 @@ Counted on 26 December 2026.
 </details>
 
 <details>
-<summary>Begun, and not finished: 20</summary>
+<summary>Begun, and not finished: 25</summary>
 
 - **Filter Bar** (forms and inputs): Conditions as chips above a list: add one, change its value, take it away.
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
@@ -171,14 +162,19 @@ Counted on 26 December 2026.
 - **Vote** (data display): Votes up, or up and down, with their sum, for ideas, answers and comments.
 - **Pan Zoom** (media): A frame in which a plan, a diagram or a large picture can be moved and enlarged.
 - **Language Switcher** (navigation): Lets people read the same page in another language, each named in itself.
+- **Floating Window** (overlays): A window over the page that can be moved, resized and folded, while work goes on.
 - **Tour** (overlays): Leads people through a screen, step by step, with a light on each part.
 - **Ask Selection** (chat and ai): Offers to ask about, quote or explain the words somebody has just marked.
 - **Change Review** (chat and ai): Shows what is to change in a text, to accept or reject piece by piece.
 - **Invoice** (commerce): A bill people can read, print and check, with several tax rates and any currency.
 - **Plan Picker** (commerce): Chooses or changes a subscription inside an app, and shows what the change costs.
+- **Numbered Clauses** (typography): Terms and contracts with numbers like 2.1(a), and references that keep up.
+- **Histogram** (charts): Shows how values are spread, by counting how many fall into each range.
+- **Sunburst Chart** (charts): A hierarchy as rings: the middle is the whole, each ring outwards a level deeper.
 - **Scroll Story** (interactive effects): Steps of text scroll past a picture that stays and follows along.
 - **Sideways Scroll** (interactive effects): A row of panels that goes sideways while the page scrolls down.
 - **Software Product** (whole templates): A website for a product that teams buy on the web, with prices and a page per feature.
+- **useWebFont** (hooks): Loads a font when it is first needed and says when it is there.
 - **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
 - **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
 
@@ -314,15 +310,15 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 161 finished, 36 being made, 176 to come, 437 fonts and pairings being made. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 772 React components.
+**By name:** 161 finished, 32 being made, 179 to come, 437 fonts and pairings being made. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 771 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 110 | 20 | 34 |
-| Charts | 12 | 0 | 0 |
-| Effects | 7 | 7 | 0 |
+| Components | 110 | 17 | 37 |
+| Charts | 12 | 2 | 0 |
+| Effects | 7 | 3 | 1 |
 | Animated icons | 13 | 5 | 0 |
-| Sections and pages for websites | 17 | 0 | 66 |
+| Sections and pages for websites | 17 | 1 | 65 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
 | Whole templates | 0 | 1 | 9 |
@@ -332,24 +328,30 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 Still to come in 0.3.0:
 
 <details>
-<summary>Components: 34</summary>
+<summary>Components: 37</summary>
 
 - **Forms and inputs:** Request Builder
-- **Dates and times:** Add to Calendar
+- **Dates and times:** Add to Calendar, Appointment Picker, Event Calendar Agenda
 - **Data display:** Data Table, Data Table Cards, Data Table Cells, Data Table Columns, Email Code, Parameter List, Record Panel, Support Table
 - **Media:** Clip Feed, Email Image, Image Gallery, Locator Map, Media Picker
 - **Navigation:** Email Foot
 - **Layout:** Email Columns, Email Frame
-- **Overlays:** Floating Window
 - **Feedback:** Notification Center
 - **Chat and AI:** Artifact, Citation, Inline Assist, Message Versions, Sandbox Preview
-- **Commerce:** Allergen Filter, Buy Box, Checkout Parts, Email Button, Email Lines
-- **Typography:** Email Text, Font Pairing Picker, Font Specimen, Numbered Clauses
+- **Commerce:** Allergen Filter, Buy Box, Checkout Parts, Email Button, Email Lines, Nutrition Table, Product Filters, Size Guide
+- **Typography:** Email Text, Font Pairing Picker, Font Specimen
 
 </details>
 
 <details>
-<summary>Sections and pages for websites: 66</summary>
+<summary>Effects: 1</summary>
+
+- **Background effects:** Media Backdrop
+
+</details>
+
+<details>
+<summary>Sections and pages for websites: 65</summary>
 
 - **Heroes:** Full Picture Hero, Portfolio Hero, Statement Hero
 - **Landing pages:** CV Page
@@ -358,7 +360,7 @@ Still to come in 0.3.0:
 - **Customers and proof:** Customer Stories: Cards, Customer Story: Page, Logos: Moving Rows, Numbers: With a Story, Testimonial: Portrait and Results, Testimonial: Single, Testimonials: Slides
 - **Contact and calls to action:** Call to Action: Over Light, Contact: About a Project, Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One, Questions: Title Beside
 - **Articles and docs:** API Reference Page, Article: About the Author, Article: Ending, Article: Opening, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Titles and Dates, Blog: Topic Page, Documentation Home Page, Documentation Page, Site Search Results
-- **Company and small pages:** Events, Job Page, Legal Page, Page Not Found, Team: Few and Large, Team: Portraits, Team: With Free Places
+- **Company and small pages:** Events, Job Page, Legal Page, Team: Few and Large, Team: Portraits, Team: With Free Places
 
 </details>
 
@@ -392,8 +394,7 @@ Accounts and Billing, Admin Panel, Agency, AI Chat, Documentation, Magazine, Onl
 <details>
 <summary>For developers: 3</summary>
 
-- **Hooks:** useWebFont
-- **Helpers without a page of their own:** Theme derive, Theme export
+- **Helpers without a page of their own:** ICS, Theme derive, Theme export
 
 </details>
 
@@ -412,12 +413,12 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
-**By name:** 10 being made, 335 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,083 React components.
+**By name:** 10 being made, 334 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,081 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 9 | 82 |
-| Charts | 0 | 0 | 9 |
+| Charts | 0 | 0 | 8 |
 | Effects | 0 | 1 | 28 |
 | Sections and pages for websites | 0 | 0 | 87 |
 | Sections and pages for apps | 0 | 0 | 81 |
@@ -447,9 +448,9 @@ Still to come in 0.4.0:
 </details>
 
 <details>
-<summary>Charts: 9</summary>
+<summary>Charts: 8</summary>
 
-Bullet Chart, Chart Brush, Combined Chart, Gauge, Histogram, Sankey Chart, Scatter Chart, Treemap, Uptime Bar
+Bullet Chart, Chart Brush, Combined Chart, Gauge, Sankey Chart, Scatter Chart, Treemap, Uptime Bar
 
 </details>
 
@@ -534,13 +535,13 @@ Course, Event, Help Desk, Project Tool
 - [ ] **About 65 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
 - [ ] **About 30 themes,** and a builder that makes one from a few choices.
 
-**By name:** 1 being made, 518 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,556 React components.
+**By name:** 1 being made, 520 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,556 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 0 | 204 |
-| Charts | 0 | 0 | 25 |
-| Effects | 0 | 1 | 60 |
+| Charts | 0 | 0 | 24 |
+| Effects | 0 | 1 | 63 |
 | Animated icons | 0 | 0 | 31 |
 | Sections and pages for websites | 0 | 0 | 152 |
 | For developers | 0 | 0 | 9 |
@@ -567,18 +568,18 @@ Still to come in 0.5.0:
 </details>
 
 <details>
-<summary>Charts: 25</summary>
+<summary>Charts: 24</summary>
 
-Beeswarm Chart, Bubble Map, Chart Limit, Chart Measure, Chord Diagram, Circle Packing, Elevation Chart, Energy Flow, Error Bars, Experiment Result, Flow Diagram, Icicle Chart, Interval Chart, Network Graph, Pictogram Chart, Polar Area Chart, Price Hours, Region Map, Request Waterfall, Risk Matrix, Sleep Chart, Status Grid, Sunburst Chart, Tree Diagram, Word Cloud
+Beeswarm Chart, Bubble Map, Chart Limit, Chart Measure, Chord Diagram, Circle Packing, Elevation Chart, Energy Flow, Error Bars, Experiment Result, Flow Diagram, Icicle Chart, Interval Chart, Network Graph, Pictogram Chart, Polar Area Chart, Price Hours, Region Map, Request Waterfall, Risk Matrix, Sleep Chart, Status Grid, Tree Diagram, Word Cloud
 
 </details>
 
 <details>
-<summary>Effects: 60</summary>
+<summary>Effects: 63</summary>
 
-- **Text effects:** Curved Text, Glitch Text, Gradient Text: patterns, Inline Media, Proximity Text, Scroll Marquee, Scroll Words, Shadow Text, Split Flap, Text Annotation, Weight Text
+- **Text effects:** Curved Text, Glitch Text, Gradient Text: patterns, Inline Media, Proximity Text, Scramble Text: on hover, Scroll Marquee, Scroll Words, Shadow Text, Split Flap, Split Text: order, Text Annotation, Weight Text
 - **Background effects:** Ambient Glow, Blob Shape, Dot Field, Dot Landscape, Floating Items, Glyph Field, Guide Lines, Horizon, Image Filter, Lamp, Light Blinds, Light Column, Light Curtain, Line Waves, Mist, Moving Pattern, Scan Beam, Section Divider, Shader Canvas, Shape Mask, Silk, Topography, Weather Effect
-- **Interactive effects:** Assembly Steps, Card Fan, Card Stack, Demo Cursor, Dim Siblings, Edge Blur, Glass Panel, Growing Popover, Hold Button, Logo Cycle, Marching Border, Nudge, Page Transition, Peek Through, Pointer Badge, Pointer Parallax, Scroll Compare, Scroll Draw, Scroll Path, Scroll Trace, Slide to Confirm, Stamp Mark, Swipe Deck, Tear-off, Tilt Card layers, Tilted Wall
+- **Interactive effects:** Assembly Steps, Card Fan, Card Stack, Demo Cursor, Dim Siblings, Edge Blur, Glass Panel, Growing Popover, Hold Button, Logo Cycle, Marching Border, Nudge, Page Transition, Peek Through, Pointer Badge, Pointer Parallax, Scroll Compare, Scroll Draw, Scroll Path, Scroll Trace, Slide to Confirm, Stamp Mark, Sticky Cards, Swipe Deck, Tear-off, Tilt Card layers, Tilted Wall
 
 </details>
 
