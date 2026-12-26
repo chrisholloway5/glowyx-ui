@@ -182,4 +182,28 @@ export default {
     'A nav with a name and a list of links, the current one with aria-current="page". Items without an address are buttons with aria-current="true", never tabs. A badge is part of the name: "Inbox, 4 new". Every item is at least 48px high, and five of them fit a screen 320px wide. The current one differs by the shape behind its icon and by its weight, not only by its colour. Labels stay on one line and are cut only when large text leaves no room.',
   motion:
     "The shape behind the icon glides to the new item over 200 ms, and the bar leaves and comes back in the same time. With reduced motion both happen at once, and the page jumps to its start.",
+  variables: [
+    {
+      name: "--glowyx-bottom-nav-height",
+      default: "3.5rem",
+      description: "The least height of a tab. On a phone that lies it's less.",
+    },
+    {
+      name: "--glowyx-bottom-nav-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.5)",
+      description: "The corner of a bar that floats.",
+    },
+    {
+      name: "--glowyx-bottom-nav-width",
+      default: "--theme(--container-md)",
+      description: "How wide a bar that floats gets.",
+    },
+    {
+      name: "--glowyx-bottom-nav-action-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The round button in the middle.",
+    },
+  ],
 } as const satisfies Item;

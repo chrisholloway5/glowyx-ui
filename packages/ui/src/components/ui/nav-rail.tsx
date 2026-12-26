@@ -519,7 +519,7 @@ export const NavRailItem = forwardRef<HTMLElement, NavRailItemProps>(function Na
               aria-hidden="true"
               data-slot="nav-rail-mark"
               className={cn(
-                "pointer-events-none absolute w-0.75 bg-primary shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:bg-[Highlight]",
+                "pointer-events-none absolute w-0.75 bg-(--glowyx-nav-rail-fill,--theme(--color-primary)) shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:bg-[Highlight]",
                 rail.rows ? "inset-y-3" : "top-2 h-6",
                 rail.side === "start" ? "start-0 rounded-e-full" : "end-0 rounded-s-full",
               )}
@@ -531,7 +531,7 @@ export const NavRailItem = forwardRef<HTMLElement, NavRailItemProps>(function Na
               "relative inline-flex h-8 shrink-0 items-center justify-center rounded-[calc(var(--radius)*1.25)] transition-colors duration-150 motion-reduce:transition-none",
               rail.size === "md" ? "w-11" : "w-14",
               isFilled
-                ? "bg-primary/14 text-primary forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none"
+                ? "bg-[color-mix(in_oklab,var(--glowyx-nav-rail-fill,--theme(--color-primary))_14%,transparent)] text-primary forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none"
                 : "group-hover/nav-rail-item:bg-foreground/6",
             )}
           >

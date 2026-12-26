@@ -606,7 +606,7 @@ export const Wizard = forwardRef<HTMLElement, WizardProps>(function Wizard(
           <div
             data-slot="wizard-layout"
             className={cn(
-              "flex flex-col gap-6",
+              "flex flex-col gap-(--glowyx-wizard-gap,--spacing(6))",
               // Without a progress there is no side.
               layout === "side" && [
                 "@2xl/wizard:has-[>[data-slot=wizard-progress]]:grid @2xl/wizard:grid-cols-[13rem_minmax(0,1fr)] @2xl/wizard:grid-rows-[auto_1fr] @2xl/wizard:gap-x-10",

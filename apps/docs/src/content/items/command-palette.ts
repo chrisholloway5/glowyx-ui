@@ -240,4 +240,17 @@ export default {
     "A modal dialog with a hidden title. The focus is in the field from the start, and Command's combobox does the rest. A page has a field of its own, named after it, which takes the focus, so a screen reader says where one is. The trigger tells its keys by aria-keyshortcuts and has room for them before it is known which system it is on, so nothing moves.",
   motion:
     "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+  variables: [
+    {
+      name: "--glowyx-command-palette-width",
+      default: "40rem",
+      description: "How wide the window gets.",
+    },
+    {
+      name: "--glowyx-command-palette-row-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a line.",
+    },
+  ],
 } as const satisfies Item;

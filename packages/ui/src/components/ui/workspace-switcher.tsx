@@ -615,7 +615,7 @@ export const WorkspaceSwitcherContent = forwardRef<HTMLDivElement, WorkspaceSwit
         className={mergeClassName(
           // Before it has its place it lies in the corner of the page, where the button often is. The
           // pointer would mark an entry there and leave it again, and no entry would be marked then.
-          "min-w-[min(16rem,var(--available-width))] data-starting-style:pointer-events-none",
+          "min-w-[min(var(--glowyx-workspace-switcher-width,16rem),var(--available-width))] data-starting-style:pointer-events-none",
           className,
         )}
       >

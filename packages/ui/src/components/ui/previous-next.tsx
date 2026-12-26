@@ -157,11 +157,14 @@ const linkClasses = cn(
   "focus-visible:outline-hidden transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
 );
 const variants = {
-  card: "rounded-lg border border-border bg-card text-card-foreground hover:border-primary hover:shadow-[0_0_1.25rem_-0.5rem_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*70%),transparent)] forced-colors:hover:border-[Highlight]",
+  card: "rounded-(--glowyx-previous-next-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground hover:border-primary hover:shadow-[0_0_1.25rem_-0.5rem_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*70%),transparent)] forced-colors:hover:border-[Highlight]",
   plain: "rounded-sm",
 };
 const sizes = {
-  card: { sm: "gap-3 px-3 py-2.5", md: "gap-4 p-4" },
+  card: {
+    sm: "gap-3 px-(--glowyx-previous-next-pad,--spacing(3)) py-(--glowyx-previous-next-pad,--spacing(2.5))",
+    md: "gap-4 p-(--glowyx-previous-next-pad,--spacing(4))",
+  },
   plain: { sm: "gap-3", md: "gap-4" },
 };
 

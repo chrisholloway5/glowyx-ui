@@ -320,4 +320,11 @@ export default {
     limit: 4_600,
     why: "One control that is a button, a skeleton, plain text or a folded picture, with a panel of entries, links and actions.",
   },
+  variables: [
+    {
+      name: "--glowyx-workspace-switcher-width",
+      default: "16rem",
+      description: "The least width of the menu.",
+    },
+  ],
 } as const satisfies Item;

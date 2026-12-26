@@ -125,7 +125,7 @@ const sheen =
   "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:mx-auto after:h-px after:max-w-xl after:bg-[linear-gradient(to_right,transparent,var(--glow-1,transparent),transparent)] after:opacity-[calc(var(--glow-dark,0)*0.7)] forced-colors:after:hidden";
 
 const floating =
-  "mx-auto mt-(--glowyx-navbar-gap) w-[calc(100%-1.5rem)] max-w-4xl rounded-[calc(var(--radius)*1.5)] border border-border bg-popover/90 shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))] backdrop-blur-md [--glowyx-navbar-gap:0.75rem] [@media(prefers-reduced-transparency:reduce)]:bg-popover";
+  "mx-auto mt-(--glowyx-navbar-gap) w-[calc(100%-1.5rem)] max-w-(--glowyx-navbar-width,--theme(--container-4xl)) rounded-(--glowyx-navbar-radius,calc(var(--radius)*1.5)) border border-border bg-popover/90 shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))] backdrop-blur-md [--glowyx-navbar-gap:0.75rem] [@media(prefers-reduced-transparency:reduce)]:bg-popover";
 
 /** The bar on top of a website or an app: a `NavbarBrand`, `NavbarContent` and `NavbarActions`. */
 export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
