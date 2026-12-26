@@ -1,0 +1,14 @@
+{
+  "id": "flip-flop",
+  "title": "Flip flop",
+  "category": "fashion",
+  "tags": ["beach", "summer", "pool", "shoe"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 6.75, 5.25, 6.75] },
+    { "role": "line", "line": [2.25, 15.75, 5.25, 15.75] },
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 1.5] },
+    { "role": "line", "line": [18.75, 6.75, 21.75, 6.75] },
+    { "role": "line", "line": [18.75, 15.75, 21.75, 15.75] },
+    { "role": "cut", "points": [[5.25, 12.75], [9.75, 15.75], [5.25, 18.75]] }
+  ]
+}
