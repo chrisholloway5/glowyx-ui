@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { addressOf, paper } from "@/content/paper";
-import { pages } from "@/content/site";
+import { pageAt, pages } from "@/content/site";
 import type { Writer } from "@/content/writers";
 import type { Piece } from "./articles";
-import { pictureOf } from "./metadata";
+import { metadataOf, pictureOf } from "./metadata";
+import { momentOf } from "./moments";
 import { articleSchema, breadcrumbSchema } from "./structured-data";
 
 const whole = (href: string) => new URL(href, paper.url).href;
@@ -33,7 +35,7 @@ export function dataOf(piece: Piece) {
   );
   const article = articleSchema(
     // Search engines take no drawing as SVG, so they get the picture of a shared link.
-    { ...piece, picture: addressOf(`/share/${pictureOf(piece)}`) },
+    { ...piece, picture: addressOf(`/share/${pictureOf(pageAt(piece.href))}`) },
     {
       type: "NewsArticle",
       publisher: { name: paper.name, href: pages.home.href },
@@ -55,3 +57,21 @@ export const profileOf = ({ name, role, href, until }: Writer) => ({
     [until ? "alumniOf" : "worksFor"]: { "@type": "NewsMediaOrganization", name: paper.name },
   },
 });
+
+/** The head of an article's page, with its days and its writers. */
+export function metadataOfArticle({ href, authors, published, updated, topics }: Piece): Metadata {
+  const { openGraph, ...rest } = metadataOf(pageAt(href));
+  const [topic] = topics;
+  return {
+    ...rest,
+    authors: authors.map(({ name, href }) => ({ name, ...(href && { url: href }) })),
+    openGraph: {
+      ...openGraph,
+      type: "article",
+      publishedTime: momentOf(published),
+      ...(updated && { modifiedTime: momentOf(updated) }),
+      authors: authors.map(({ name }) => name),
+      ...(topic && { section: topic.name }),
+    },
+  };
+}

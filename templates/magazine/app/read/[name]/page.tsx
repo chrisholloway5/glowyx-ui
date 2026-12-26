@@ -8,7 +8,6 @@ import { Band } from "@/components/band";
 import { Frame } from "@/components/frame";
 import { Picture } from "@/components/picture";
 import { paper } from "@/content/paper";
-import { pageAt } from "@/content/site";
 import { article as words } from "@/content/words";
 import { writerOf } from "@/content/writers";
 import {
@@ -20,8 +19,7 @@ import {
   partsOf,
   writtenBy,
 } from "@/lib/articles";
-import { dataOf } from "@/lib/facts";
-import { metadataOfArticle } from "@/lib/metadata";
+import { dataOf, metadataOfArticle } from "@/lib/facts";
 import { StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -40,7 +38,7 @@ async function find({ params }: Props): Promise<Piece> {
 
 export async function generateMetadata(props: Props) {
   const piece = await find(props);
-  return metadataOfArticle(pageAt(piece.href), piece);
+  return metadataOfArticle(piece);
 }
 
 /** News of a story that goes on, above its text. */
