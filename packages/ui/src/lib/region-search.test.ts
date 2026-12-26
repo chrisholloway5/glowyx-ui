@@ -123,4 +123,16 @@ describe("regionSearch", () => {
     expect(["Hongkong", "Palästina", "Palestine"].map(find)).toEqual(["HK", "PS", "PS"]);
     languages.mockRestore();
   });
+
+  // A browser fills in the code, and "RU" is short for the United Kingdom in Spanish.
+  it.each([
+    ["es", "RU", "GB"],
+    ["id", "AS", "US"],
+  ])("takes a code for its own country before a short name (%s, %s)", (language, code, other) => {
+    const languages = vi.spyOn(navigator, "languages", "get").mockReturnValue([language]);
+    const { find, search } = countries(language);
+    expect(find(code)).toBe(code);
+    expect(search(code).slice(0, 2)).toEqual([code, other]);
+    languages.mockRestore();
+  });
 });
