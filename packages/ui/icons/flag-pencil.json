@@ -1,0 +1,7 @@
+{
+  "id": "flag-pencil",
+  "title": "Flag edit",
+  "category": "favorites",
+  "tags": ["edit flag", "change flag", "rename flag", "write flag", "edit goal", "change goal"],
+  "shapes": [{ "part": "flag" }, { "part": "badge-pencil" }]
+}
