@@ -1,0 +1,164 @@
+import { expect, type Page, test } from "@playwright/test";
+import { openPiece } from "./page.js";
+import { withoutScripts } from "./without-scripts.js";
+
+const piece = { id: "site-header-fullscreen", show: "block" };
+const menuButton = (page: Page) => page.getByRole("button", { name: "Menu" });
+const stage = (page: Page) => page.getByRole("dialog", { name: "Menu" });
+
+const open = async (page: Page) => {
+  await menuButton(page).click();
+  await expect(stage(page)).toBeVisible();
+  await expect(stage(page).getByRole("link").nth(1)).toBeFocused();
+};
+
+const placeOf = (page: Page, name: "Menu" | "Close") =>
+  page.evaluate((word) => {
+    const button = [...document.querySelectorAll("button")].find(
+      (one) => one.getAttribute("aria-label") === word,
+    );
+    const boxOf = (element: Element | null | undefined) => {
+      const { left, top, width, height } = element?.getBoundingClientRect() ?? new DOMRect();
+      return [left, top, width, height].map((side) => Math.round(side * 2) / 2);
+    };
+    return { button: boxOf(button), lines: boxOf(button?.querySelector("svg")) };
+  }, name);
+
+test("the button that closes lies exactly over the one that opens, in any language and at any width", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const words = [undefined, { menu: "Menu", close: "Schließen und zurück" }];
+  for (const dir of [undefined, "rtl"] as const)
+    for (const labels of words)
+      for (const [width, height] of [
+        [390, 844],
+        [1280, 800],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        await openPiece(page, piece, { ...(dir && { dir }), props: labels ? { labels } : {} });
+        const before = await placeOf(page, "Menu");
+        const logo = await page.locator("header a").first().boundingBox();
+        await menuButton(page).click();
+        await expect(stage(page)).toBeVisible();
+        const about = `${dir ?? "ltr"} ${labels?.close ?? "Close"} ${width}`;
+        const name = (labels?.close ?? "Close") as "Close";
+        expect(await placeOf(page, name), about).toEqual(before);
+        // And the logo over the logo.
+        const inStage = await stage(page).getByRole("link").first().boundingBox();
+        expect(inStage?.x, about).toBeCloseTo(logo?.x ?? Number.NaN, 0);
+        // A second press on the same spot closes it.
+        await page.mouse.click(
+          (before.button[0] ?? 0) + (before.button[2] ?? 0) / 2,
+          (before.button[1] ?? 0) + (before.button[3] ?? 0) / 2,
+        );
+        await expect(stage(page)).toHaveCount(0);
+      }
+});
+
+test("the focus stays in the stage, and Escape and Back give it back to the button", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openPiece(page, piece);
+  await open(page);
+  const reached = new Set<string>();
+  for (let step = 0; step < 14; step++) {
+    await page.keyboard.press("Tab");
+    const where = await page.evaluate(() => {
+      const { activeElement } = document;
+      if (!activeElement?.closest("[role=dialog]")) return "outside";
+      return activeElement.getAttribute("href") ?? activeElement.getAttribute("aria-label") ?? "?";
+    });
+    reached.add(where);
+  }
+  expect([...reached]).not.toContain("outside");
+  expect([...reached]).toEqual(expect.arrayContaining(["#work", "#contact", "#letter", "Close"]));
+  await page.keyboard.press("Escape");
+  await expect(stage(page)).toHaveCount(0);
+  await expect(menuButton(page)).toBeFocused();
+
+  const address = page.url();
+  await open(page);
+  await page.goBack();
+  await expect(stage(page)).toHaveCount(0);
+  expect(page.url()).toBe(address);
+});
+
+test("everything is reachable in a window 400 px high, and with text of twice the size on a phone", {
+  tag: "@engines",
+}, async ({ page }) => {
+  for (const [width, height, size] of [
+    [1280, 400, "100%"],
+    [390, 700, "200%"],
+    [320, 480, "100%"],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await openPiece(page, piece);
+    await page.evaluate((to) => {
+      document.documentElement.style.fontSize = to;
+    }, size);
+    await open(page);
+    const last = stage(page).getByRole("link", { name: "A letter, four times a year" });
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    // The way out stays where it is.
+    await expect(stage(page).getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 0.9 });
+    expect(
+      await stage(page).evaluate((dialog) => dialog.scrollWidth - dialog.clientWidth),
+      `${width}`,
+    ).toBeLessThanOrEqual(0);
+  }
+});
+
+test("the page beneath doesn't scroll, and a link to a place on it closes the stage and goes there", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openPiece(page, piece);
+  await page.evaluate(() => {
+    const place = document.createElement("h2");
+    place.id = "people";
+    place.textContent = "People";
+    place.style.marginTop = "2000px";
+    document.body.append(place);
+    document.body.style.paddingBottom = "2000px";
+  });
+  await open(page);
+  await page.mouse.move(400, 400);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await stage(page)
+    .getByRole("link", { name: /^People/ })
+    .click();
+  await expect(stage(page)).toHaveCount(0);
+  await expect(page.locator("#people")).toBeInViewport();
+});
+
+test("a picture belongs to the link under the pointer or with the focus, on wide windows alone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, piece);
+  await open(page);
+  const shown = () =>
+    stage(page)
+      .locator("[aria-hidden=true] > div")
+      .evaluateAll((all) => all.findIndex((one) => getComputedStyle(one).opacity === "1"));
+  await expect.poll(shown).toBe(0);
+  await page.keyboard.press("Tab");
+  await expect.poll(shown).toBe(1);
+  await stage(page).getByRole("link", { name: /^Jobs/ }).hover();
+  await expect.poll(shown).toBe(3);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(stage(page).locator("[aria-hidden=true] > div")).toHaveCount(0);
+});
+
+test("without scripts all links stand below the logo, and no button that does nothing", async ({
+  page,
+  browser,
+}) => {
+  await openPiece(page, piece);
+  const still = await withoutScripts(browser, page);
+  await expect(still.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(5);
+  await expect(menuButton(still)).toBeHidden();
+  await still.context().close();
+});

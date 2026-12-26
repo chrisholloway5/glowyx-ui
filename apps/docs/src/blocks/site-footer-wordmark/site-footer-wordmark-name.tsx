@@ -53,6 +53,33 @@ const guess = (name: string): Ink => ({
       : 0.4,
 });
 
+/**
+ * How much empty edge a name has at its left and right, in ems. A canvas should say so, but Safari's says
+ * nothing of ink that begins after the edge: there the name is drawn and looked at.
+ */
+function edgesOf(pen: CanvasRenderingContext2D, name: string, size: number): [number, number] {
+  const drawn = pen.measureText(name);
+  const left = -drawn.actualBoundingBoxLeft;
+  const right = drawn.width - drawn.actualBoundingBoxRight;
+  if (Math.abs(left) > 0.01 || Math.abs(right) > 0.01) return [left / size, right / size];
+  const { canvas, font } = pen;
+  const width = Math.ceil(drawn.width);
+  canvas.width = width;
+  canvas.height = size * 2;
+  // A canvas of another size has forgotten it.
+  pen.font = font;
+  pen.fillText(name, 0, size * 1.4);
+  const { data } = pen.getImageData(0, 0, width, canvas.height);
+  let [first, last] = [width, 0];
+  for (let index = 3; index < data.length; index += 4) {
+    if ((data[index] ?? 0) < 128) continue;
+    const x = ((index - 3) / 4) % width;
+    first = Math.min(first, x);
+    last = Math.max(last, x + 1);
+  }
+  return first < last ? [first / size, (drawn.width - last) / size] : [0, 0];
+}
+
 /** The same as it really is, in the font that is there now. `null` for letters that aren't shown. */
 function inkOf(box: HTMLElement, name: string): Ink | null {
   const style = getComputedStyle(box);
@@ -68,11 +95,10 @@ function inkOf(box: HTMLElement, name: string): Ink | null {
   // The last letter's spacing is part of the box: at its right, or at its left where it is read that way.
   const spacing = (Number.parseFloat(style.letterSpacing) || 0) / size;
   const below = drawn.actualBoundingBoxDescent / large;
-  const left = -drawn.actualBoundingBoxLeft / large + (style.direction === "rtl" ? spacing : 0);
-  const right = (drawn.width - drawn.actualBoundingBoxRight) / large;
+  const [start, end] = edgesOf(pen, name, large);
   return {
-    left,
-    width: width / size - spacing - left - right + (style.direction === "rtl" ? spacing : 0),
+    left: start + (style.direction === "rtl" ? spacing : 0),
+    width: width / size - spacing - start - end,
     above: drawn.actualBoundingBoxAscent / large + 0.01,
     // Round letters go a hair below their line, which is no hanging.
     below: !standing.test(name) ? below + 0.02 : below > 0.08 ? below - HANGING_CUT : CUT,
@@ -89,14 +115,15 @@ function useInk(name: string) {
   useBeforePaint(() => {
     const element = box.current;
     if (!element) return;
+    let known = 0;
     const look = () => {
-      const next = inkOf(element, name);
-      if (!next) return;
-      setMeasured((last) =>
-        last?.name === name && Math.abs(last.ink.width - next.width) < 0.002
-          ? last
-          : { name, ink: next },
-      );
+      const { fontSize, width } = getComputedStyle(element);
+      const share = Number.parseFloat(width) / Number.parseFloat(fontSize);
+      // The same letters in another size.
+      if (!(share > 0) || Math.abs(share - known) < 0.002) return;
+      known = share;
+      const ink = inkOf(element, name);
+      if (ink) setMeasured({ name, ink });
     };
     look();
     if (typeof ResizeObserver === "undefined") return;
