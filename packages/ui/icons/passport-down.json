@@ -1,0 +1,14 @@
+{
+  "id": "passport-down",
+  "title": "Passport with arrow down",
+  "category": "travel",
+  "tags": [
+    "download passport",
+    "passport down",
+    "save passport",
+    "lower passport",
+    "download travel document",
+    "travel document down"
+  ],
+  "shapes": [{ "part": "passport" }, { "part": "badge-arrow-down" }]
+}
