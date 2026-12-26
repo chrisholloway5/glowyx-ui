@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  AnswerFeedback,
   type AnswerFeedbackAnswer,
   Attachment,
   AttachmentInfo,
@@ -30,21 +29,33 @@ import {
   Sources,
   SourcesList,
   ThinkingIndicator,
-  ToolCall,
-  ToolCallContent,
-  ToolCallError,
-  ToolCallInput,
-  ToolCallOutput,
-  ToolCallTrigger,
 } from "glowyx-ui";
 import { CircleAlertIcon, PencilIcon } from "lucide-react";
-import { Fragment, memo, type ReactNode } from "react";
+import { Fragment, memo, type ReactNode, useState } from "react";
 import type { Labels } from "./ai-chat-data";
+import { later } from "./ai-chat-later";
 import { AnswerText } from "./ai-chat-markdown";
+import type { ToolProps } from "./ai-chat-tools";
 import type { Chat, NoticePart, Part, Source, Turn } from "./ai-chat-types";
 
 export type Rating = "up" | "down";
 export type Feedback = AnswerFeedbackAnswer;
+
+const FeedbackForm = later(() => import("./ai-chat-feedback").then((file) => file.Feedback));
+/** Until it is there, its words stand in its place. */
+const Tool = later<ToolProps>(
+  () => import("./ai-chat-tools").then((file) => file.Tool),
+  ({ part: { title, summary, status }, labels }) => (
+    <p className="m-0 flex min-w-0 items-start gap-2.5 py-2 text-sm/5">
+      <span aria-hidden="true" className="size-6 shrink-0 rounded-md bg-muted" />
+      <span className="flex min-w-0 flex-1 flex-wrap gap-x-2.5 py-0.5">
+        <span className="wrap-anywhere min-w-0 font-medium">{title}</span>
+        <span className="sr-only">{`, ${labels.tool.status[status]}${summary ? "," : ""}`}</span>{" "}
+        <span className="wrap-anywhere min-w-0 text-muted-foreground">{summary}</span>
+      </span>
+    </p>
+  ),
+);
 
 const isOf =
   <Type extends Part["type"]>(...types: Type[]) =>
@@ -188,6 +199,8 @@ function Answer(props: TurnProps) {
   const notices = parts.filter(isOf("notice"));
   const body = parts.filter(isOf("text", "reasoning", "tool", "file"));
   const words = wordsIn(turn);
+  /** The answer that has been marked as wrong here, and not on another day. */
+  const [asked, setAsked] = useState<string | null>(null);
   const last = body.at(-1);
   // Between two steps nothing moves, and then it says that it goes on.
   const isWaiting =
@@ -206,7 +219,8 @@ function Answer(props: TurnProps) {
       className="[&>[data-slot=message-status]]:sr-only"
     >
       <div className={`w-full min-w-0 ${columns} @4xl/talk:grid-rows-[auto_1fr]`}>
-        <div className="flex min-w-0 flex-col gap-3">
+        {/* What stands below it stays the same for all answers to a question, so that the arrow between them keeps the focus. */}
+        <div key={id} className="flex min-w-0 flex-col gap-3">
           {(isWriting || body.length > 0) && (
             <MessageContent className="flex flex-col gap-3">
               {Object.entries(body).map(([key, part]) => (
@@ -214,6 +228,7 @@ function Answer(props: TurnProps) {
                   <Piece
                     part={part}
                     isWriting={isWriting && part === last}
+                    isWhole={status === "done" && !notices.some(({ kind }) => kind === "cut-off")}
                     sources={sources}
                     level={level}
                     locale={locale}
@@ -263,7 +278,10 @@ function Answer(props: TurnProps) {
               {!isBusy && <MessageActionRetry label={labels.again} onRetry={() => retry(id)} />}
               <MessageActionRating
                 value={rating}
-                onValueChange={(value) => onRate(id, value)}
+                onValueChange={(value) => {
+                  if (value === "down") setAsked(id);
+                  onRate(id, value);
+                }}
                 label={labels.rate}
                 upLabel={labels.right}
                 downLabel={labels.wrong}
@@ -278,8 +296,9 @@ function Answer(props: TurnProps) {
                 describe={labels.answerOf}
               />
             </MessageActions>
-            {onFeedback && (
-              <AnswerFeedback
+            {onFeedback && asked === id && (
+              <FeedbackForm
+                key={id}
                 rating={rating === "down" ? rating : null}
                 reasons={labels.reasons}
                 onSubmit={async (feedback) => {
@@ -299,17 +318,20 @@ function Answer(props: TurnProps) {
 interface PieceProps extends Pick<TurnProps, "level" | "locale" | "labels"> {
   part: Exclude<Part, Source | NoticePart>;
   isWriting: boolean;
+  /** Whether the answer ends where it should. */
+  isWhole: boolean;
   sources: readonly Source[];
 }
 
 /** A stretch of text, or what was done on the way to it. */
-function Piece({ part, isWriting, sources, level, locale, labels }: PieceProps) {
+function Piece({ part, isWriting, isWhole, sources, level, locale, labels }: PieceProps) {
   switch (part.type) {
     case "text":
       return (
         <AnswerText
           text={part.text}
           isWriting={isWriting}
+          isWhole={isWhole}
           sources={sources}
           level={level === 3 ? 4 : 5}
           labels={labels}
@@ -322,24 +344,8 @@ function Piece({ part, isWriting, sources, level, locale, labels }: PieceProps) 
           <ReasoningContent>{part.text}</ReasoningContent>
         </Reasoning>
       );
-    case "tool": {
-      const { name, title, summary, status, input, output, error } = part;
-      return (
-        <ToolCall
-          name={name}
-          status={status}
-          variant="line"
-          labels={{ ...labels.tool, status: (state) => labels.tool.status[state] }}
-        >
-          <ToolCallTrigger title={title} summary={summary} locale={locale} />
-          <ToolCallContent>
-            {input !== undefined && <ToolCallInput value={input} />}
-            {output !== undefined && <ToolCallOutput value={output} />}
-            {error && <ToolCallError message={error} />}
-          </ToolCallContent>
-        </ToolCall>
-      );
-    }
+    case "tool":
+      return <Tool part={part} locale={locale} labels={labels} />;
     default:
       return (
         <AttachmentList label={part.name}>

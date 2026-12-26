@@ -2,11 +2,11 @@
 
 import {
   Citation,
-  CodeBlock,
   Link,
   Prose,
   ProseSkip,
   StreamingText,
+  type StreamingTextBlock,
   safeUrl,
   Table,
   TableBody,
@@ -15,8 +15,10 @@ import {
   TableHeader,
   TableRow,
 } from "glowyx-ui";
-import { createContext, type ReactNode, useContext } from "react";
+import { createContext, Fragment, type ReactNode, useContext } from "react";
 import type { Labels } from "./ai-chat-data";
+import { later } from "./ai-chat-later";
+import { type Block, blocksOf, type Inline } from "./ai-chat-parse";
 import type { Source } from "./ai-chat-types";
 
 interface Around {
@@ -29,113 +31,153 @@ interface Around {
 
 const AroundContext = createContext<Around | null>(null);
 
-type Block =
-  | { kind: "paragraph" | "heading"; text: string }
-  | { kind: "list"; start: number | null; items: string[] }
-  | { kind: "code"; language: string; text: string }
-  | { kind: "table"; head: string[]; ends: boolean[]; rows: string[][] };
+/** Colours, copying and folding come along with the first answer that has code in it. Until then it stands in the same lines. */
+const Code = later(
+  () => import("./ai-chat-tools").then((file) => file.Code),
+  ({ code }) => (
+    <pre className="m-0 overflow-x-auto whitespace-pre rounded-lg border border-border bg-muted px-4 py-3 font-mono text-xs/5">
+      {code}
+    </pre>
+  ),
+);
 
-const point = /^\s{0,3}(?:[-*+]|(\d{1,9})[.)])\s+(.*)$/;
-const heading = /^#{1,6}\s+(.*)$/;
-const fence = /^\s{0,3}(`{3,}|~{3,})\s*(\S*)/;
-const rule = /^\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?$/;
-const cellsOf = (line: string) =>
-  line
-    .trim()
-    .replace(/^\||\|$/g, "")
-    .split("|")
-    .map((cell) => cell.trim());
+/** Nothing in an answer changes its place, so the place is a name that lasts. */
+const keyOf = (place: number) => `part-${place}`;
 
-/** Some close a heading with the signs that began it: "## Bread ##". That of "C#" belongs to the word. */
-function withoutEnd(title: string): string {
-  const text = title.trim();
-  let end = text.length;
-  while (text[end - 1] === "#") end--;
-  return end === 0 || text[end - 1] === " " ? text.slice(0, end).trimEnd() : text;
-}
+const Blocks = ({ children }: { children: readonly Block[] }) =>
+  children.map((block, place) => <View key={keyOf(place)} block={block} />);
 
-/** Paragraphs, headings, lists, tables and code. What it doesn't know, HTML among it, stays the text that it is. */
-export function blocksOf(markdown: string): Block[] {
-  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
-  const blocks: Block[] = [];
-  /** What the next line may go on with. */
-  let open: Block | null = null;
-  for (let at = 0; at < lines.length; at++) {
-    const line = lines[at] ?? "";
-    const [, marks, language = ""] = fence.exec(line) ?? [];
-    if (marks) {
-      const code: string[] = [];
-      while (++at < lines.length && !lines[at]?.trim().startsWith(marks))
-        code.push(lines[at] ?? "");
-      blocks.push({ kind: "code", language, text: code.join("\n") });
-      open = null;
-      continue;
+function View({ block }: { block: Block }) {
+  const { labels, level = 4 } = useContext(AroundContext) ?? {};
+  switch (block.kind) {
+    case "paragraph":
+      return (
+        <p>
+          <Words>{block.inside}</Words>
+        </p>
+      );
+    case "heading": {
+      const Heading = `h${block.level <= 2 ? level : level + 1}` as "h4";
+      return (
+        <Heading>
+          <Words>{block.inside}</Words>
+        </Heading>
+      );
     }
-    if (!line.trim()) {
-      // A list goes on over an empty line, a paragraph doesn't.
-      if (open?.kind !== "list") open = null;
-      continue;
+    case "quote":
+      return (
+        <blockquote>
+          <Blocks>{block.inside}</Blocks>
+        </blockquote>
+      );
+    case "list": {
+      const items = block.items.map((item, place) => (
+        <li key={keyOf(place)}>
+          <Item>{item}</Item>
+        </li>
+      ));
+      return block.start === null ? <ul>{items}</ul> : <ol start={block.start}>{items}</ol>;
     }
-    const below = lines[at + 1]?.trim() ?? "";
-    if (line.includes("|") && below.includes("|") && rule.test(below)) {
-      const head = cellsOf(line);
-      const ends = cellsOf(lines[++at] ?? "").map((cell) => /^-+:$/.test(cell));
-      const rows: string[][] = [];
-      while (lines[at + 1]?.includes("|")) {
-        const cells = cellsOf(lines[++at] ?? "");
-        rows.push(head.map((_, column) => cells[column] ?? ""));
-      }
-      blocks.push({ kind: "table", head, ends, rows });
-      open = null;
-      continue;
-    }
-    const title = heading.exec(line)?.[1];
-    const item = point.exec(line);
-    if (title) {
-      blocks.push({ kind: "heading", text: withoutEnd(title) });
-      open = null;
-    } else if (item) {
-      const [, number, text = ""] = item;
-      const isNumbered = number !== undefined;
-      if (open?.kind !== "list" || (open.start !== null) !== isNumbered) {
-        open = { kind: "list", start: isNumbered ? Number(number) : null, items: [] };
-        blocks.push(open);
-      }
-      open.items.push(text);
-    } else if (open?.kind === "list" && /^\s{2,}/.test(line)) {
-      open.items.push(`${open.items.pop() ?? ""} ${line.trim()}`);
-    } else if (open?.kind === "paragraph") {
-      open.text += ` ${line.trim()}`;
-    } else {
-      open = { kind: "paragraph", text: line.trim() };
-      blocks.push(open);
-    }
+    case "code":
+      return (
+        <ProseSkip className="my-4">
+          <Code code={block.text} language={block.language} labels={labels?.code} />
+        </ProseSkip>
+      );
+    case "table":
+      return (
+        <ProseSkip className="my-4">
+          <Table size="sm" lines="rows" containerClassName="rounded-lg border border-border">
+            <TableHeader>
+              <TableRow>
+                {block.head.map((cell, column) =>
+                  // The corner over the names of the rows is no heading of anything.
+                  cell.length > 0 ? (
+                    <TableHead key={keyOf(column)} numeric={block.sides[column] === "end"}>
+                      <Words>{cell}</Words>
+                    </TableHead>
+                  ) : (
+                    <TableCell key={keyOf(column)} />
+                  ),
+                )}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {block.rows.map((row, line) => (
+                <TableRow key={keyOf(line)}>
+                  {row.map((cell, column) => (
+                    <TableCell
+                      key={keyOf(column)}
+                      numeric={block.sides[column] === "end"}
+                      className={block.sides[column] === "center" ? "text-center" : undefined}
+                    >
+                      <Words>{cell}</Words>
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </ProseSkip>
+      );
+    default:
+      return <hr />;
   }
-  return blocks;
 }
 
-/** Code, bold, set apart, a source such as `[^1]`, and a link. */
-const marked =
-  /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\s][^*\n]*\*|\s{0,3}\[\^\d{1,3}\]|\[[^\]\n]{1,300}\]\([^\s()]{1,2000}\))/;
+/** An entry of a list that is one paragraph stands in its line without one. */
+function Item({ children: [first, ...others] }: { children: readonly Block[] }) {
+  if (first?.kind !== "paragraph") return first && <Blocks>{[first, ...others]}</Blocks>;
+  return (
+    <>
+      <Words>{first.inside}</Words>
+      <Blocks>{others}</Blocks>
+    </>
+  );
+}
 
-function Words({ children }: { children: string }): ReactNode {
-  return Object.entries(children.split(marked)).map(([key, part]) => {
-    if (Number(key) % 2 === 0) return part;
-    if (part.startsWith("`")) return <code key={key}>{part.slice(1, -1)}</code>;
-    if (part.startsWith("**")) return <strong key={key}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith("*")) return <em key={key}>{part.slice(1, -1)}</em>;
-    const source = /\[\^(\d+)\]$/.exec(part)?.[1];
-    if (source) return <Mark key={key} number={Number(source)} />;
-    const [, name = "", address = ""] = /^\[(.*)\]\((.*)\)$/.exec(part) ?? [];
-    // A model wrote the address. Only one of the web or for a mail is a link.
-    const url = safeUrl(address, { relative: false });
-    if (!url) return name;
-    return (
-      <Link key={key} href={url.href} target="_blank" rel="noopener noreferrer nofollow">
-        {name}
-      </Link>
-    );
+function Words({ children }: { children: readonly Inline[] }): ReactNode {
+  return children.map((part, place) => {
+    const key = keyOf(place);
+    switch (part.kind) {
+      case "text":
+        return <Fragment key={key}>{part.text}</Fragment>;
+      case "code":
+        return <code key={key}>{part.text}</code>;
+      case "strong":
+      case "em":
+      case "del": {
+        const Marked = part.kind;
+        return (
+          <Marked key={key}>
+            <Words>{part.inside}</Words>
+          </Marked>
+        );
+      }
+      case "link":
+        return (
+          <SafeLink key={key} href={part.href}>
+            <Words>{part.inside}</Words>
+          </SafeLink>
+        );
+      case "source":
+        return <Mark key={key} number={part.index} />;
+      default:
+        return <br key={key} />;
+    }
   });
+}
+
+/** A model wrote the address, so only one of the web or for a mail is a link. */
+function SafeLink({ href, children }: { href: string; children: ReactNode }) {
+  const url = safeUrl(href, { relative: false });
+  return url ? (
+    <Link href={url.href} target="_blank" rel="noopener noreferrer nofollow">
+      {children}
+    </Link>
+  ) : (
+    children
+  );
 }
 
 function Mark({ number }: { number: number }) {
@@ -158,96 +200,33 @@ function Mark({ number }: { number: number }) {
   );
 }
 
-function View({ block, level }: { block: Block; level: Around["level"] }) {
-  const { labels } = useContext(AroundContext) ?? {};
-  switch (block.kind) {
-    case "paragraph":
-      return (
-        <p>
-          <Words>{block.text}</Words>
-        </p>
-      );
-    case "heading": {
-      const Heading = `h${level}` as "h4";
-      return (
-        <Heading>
-          <Words>{block.text}</Words>
-        </Heading>
-      );
-    }
-    case "list": {
-      const items = Object.entries(block.items).map(([key, item]) => (
-        <li key={key}>
-          <Words>{item}</Words>
-        </li>
-      ));
-      return block.start === null ? <ul>{items}</ul> : <ol start={block.start}>{items}</ol>;
-    }
-    case "code":
-      return (
-        <ProseSkip className="my-4">
-          <CodeBlock code={block.text} language={block.language} size="sm" labels={labels?.code} />
-        </ProseSkip>
-      );
-    default:
-      return (
-        <ProseSkip className="my-4">
-          <Table size="sm" lines="rows" containerClassName="rounded-lg border border-border">
-            <TableHeader>
-              <TableRow>
-                {Object.entries(block.head).map(([key, cell]) =>
-                  // The corner over the names of the rows is no heading of anything.
-                  cell ? (
-                    <TableHead key={key} numeric={block.ends[Number(key)]}>
-                      <Words>{cell}</Words>
-                    </TableHead>
-                  ) : (
-                    <TableCell key={key} />
-                  ),
-                )}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {Object.entries(block.rows).map(([line, row]) => (
-                <TableRow key={line}>
-                  {Object.entries(row).map(([key, cell]) => (
-                    <TableCell key={key} numeric={block.ends[Number(key)]}>
-                      <Words>{cell}</Words>
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </ProseSkip>
-      );
-  }
-}
-
-function Markdown({ children }: { children: string }) {
-  const { level = 4 } = useContext(AroundContext) ?? {};
-  return Object.entries(blocksOf(children)).map(([key, block]) => (
-    <View key={key} block={block} level={level} />
-  ));
-}
-
-const draw = (markdown: string) => <Markdown>{markdown}</Markdown>;
+const draw = (markdown: string, isOpen: boolean) => <Blocks>{blocksOf(markdown, isOpen)}</Blocks>;
+const drawPart = (markdown: string) => draw(markdown, true);
+const drawWhole = (markdown: string, { settled }: StreamingTextBlock) => draw(markdown, !settled);
 
 export interface AnswerTextProps extends Around {
   /** Markdown. */
   text: string;
   /** Whether more of it is to come. */
   isWriting: boolean;
+  /** Whether it ends where it should, and wasn't stopped or cut off. */
+  isWhole: boolean;
 }
 
 /** The words of an answer, drawn as they come. With an engine for Markdown of your own, call it in `draw`. */
-export function AnswerText({ text, isWriting, ...around }: AnswerTextProps) {
+export function AnswerText({ text, isWriting, isWhole, ...around }: AnswerTextProps) {
   return (
     <AroundContext.Provider value={around}>
       <Prose
         measure="none"
         className="w-full min-w-0"
-        render={<StreamingText text={text} streaming={isWriting} renderMarkdown={draw} />}
+        render={
+          <StreamingText
+            text={text}
+            streaming={isWriting}
+            renderMarkdown={isWhole ? drawWhole : drawPart}
+          />
+        }
       />
     </AroundContext.Provider>
   );

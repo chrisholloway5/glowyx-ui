@@ -6,7 +6,7 @@ import { installObserverMocks } from "../../../../../packages/ui/test/observers"
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { AiChat } from "./ai-chat";
 import * as data from "./ai-chat-data";
-import { blocksOf } from "./ai-chat-markdown";
+import { type Block, blocksOf, type Inline, inlinesOf } from "./ai-chat-parse";
 import type { Chat, Turn } from "./ai-chat-types";
 
 beforeAll(() => {
@@ -34,6 +34,8 @@ testSectionContract(AiChat, {
     { sample: { ...data.sample, open: "allergens" } },
   ],
   optional: { starters: [], models: [], files: null },
+  // The list to choose from comes right after the page. A button with the same name stands in its place.
+  changing: "[data-slot=ai-chat-models-waiting], [data-slot=searchable-select-trigger]",
   data,
   // The words of an answer are drawn from Markdown, and most stand in conversations that aren't open. The
   // tests below look for them.
@@ -121,7 +123,8 @@ describe("an answer", () => {
   it("asks what is wrong with it where somebody reads that", async () => {
     render(<AiChat chat={chatWith([asked, turn({})])} onFeedback={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Something is wrong" }));
-    expect(screen.getByText("What is wrong with it?")).toBeTruthy();
+    // Its form comes along now, and not with every page.
+    expect(await screen.findByText("What is wrong with it?")).toBeTruthy();
   });
 
   it("that was stopped goes on, or is given once more", () => {
@@ -241,24 +244,60 @@ describe("the box", () => {
 });
 
 describe("the Markdown of an answer", () => {
-  it("reads what models write, and leaves the rest as text", () => {
+  const words = (text: string): Inline => ({ kind: "text", text });
+  const line = (text: string): Block => ({ kind: "paragraph", inside: [words(text)] });
+
+  it("reads what models write, also a block of code that hasn't ended", () => {
     expect(blocksOf("## A\n\none\ntwo\n\n- a\n- b\n\n3. c\n\n```js\nx\n")).toEqual([
-      { kind: "heading", text: "A" },
-      { kind: "paragraph", text: "one two" },
-      { kind: "list", start: null, items: ["a", "b"] },
-      { kind: "list", start: 3, items: ["c"] },
+      { kind: "heading", level: 2, inside: [words("A")] },
+      line("one two"),
+      { kind: "list", start: null, items: [[line("a")], [line("b")]] },
+      { kind: "list", start: 3, items: [[line("c")]] },
       { kind: "code", language: "js", text: "x\n" },
     ]);
-    expect(blocksOf("| a | b |\n|---|--:|\n| 1 |")).toEqual([
-      { kind: "table", head: ["a", "b"], ends: [false, true], rows: [["1", ""]] },
+  });
+
+  it("keeps a list within a list, and a quote", () => {
+    expect(blocksOf("1. Mix\n   - rye\n   - water\n2. Rest\n\n> slowly\n> and warm")).toEqual([
+      {
+        kind: "list",
+        start: 1,
+        items: [
+          [line("Mix"), { kind: "list", start: null, items: [[line("rye")], [line("water")]] }],
+          [line("Rest")],
+        ],
+      },
+      { kind: "quote", inside: [line("slowly and warm")] },
     ]);
+  });
+
+  it("reads a table, and one of which only the first words have come", () => {
+    const table = { kind: "table", head: [[words("a")], [words("b")]] };
+    const sides = ["start", "end"];
+    expect(blocksOf("| a | b |\n|---|--:|\n| 1 |")).toEqual([
+      { ...table, sides, rows: [[[words("1")]]] },
+    ]);
+    for (const half of ["| a | b |", "| a | b |\n|", "| a | b |\n|---|"]) {
+      expect(blocksOf(half, true)).toEqual([{ ...table, sides: ["start", "start"], rows: [] }]);
+      expect(blocksOf(half)[0]?.kind).toBe("paragraph");
+    }
   });
 
   it("takes the signs from the end of a heading, but not from a word", () => {
     const texts = blocksOf("## Bread ##\n# What is C#\n### #").map(
-      (one) => "text" in one && one.text,
+      (one) => one.kind === "heading" && one.inside,
     );
-    expect(texts).toEqual(["Bread", "What is C#", ""]);
+    expect(texts).toEqual([[words("Bread")], [words("What is C#")], []]);
+  });
+
+  it("gives a link whose words name another address its true one", () => {
+    expect(inlinesOf("[https://bank.example](https://evil.example/x)")).toEqual([
+      {
+        kind: "link",
+        href: "https://evil.example/x",
+        inside: [words("https://evil.example/x")],
+      },
+    ]);
   });
 
   it("reads a line of a hundred thousand spaces or signs in a moment", () => {
@@ -269,8 +308,17 @@ describe("the Markdown of an answer", () => {
       `# ${"#".repeat(many)}x`,
       `a | b\n|${" ".repeat(many)}x`,
       `a | b\n${"-|".repeat(many)}x`,
+      ">".repeat(many),
+      "- ".repeat(many),
+      "[".repeat(many),
+      "[a](".repeat(many / 4),
+      "**a ".repeat(many / 4),
+      "*a_b ".repeat(many / 5),
+      "`a``".repeat(many / 4),
+      "<https://".repeat(many / 9),
+      "- a\n".repeat(many / 4),
     ]) {
-      blocksOf(text);
+      blocksOf(text, true);
     }
     expect(performance.now() - before).toBeLessThan(2000);
   });

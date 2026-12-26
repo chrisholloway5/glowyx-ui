@@ -6,11 +6,12 @@ import {
   AttachmentList,
   AttachmentMedia,
   AttachmentRemove,
+  Button,
   type ChatStatus,
   checkFiles,
   formatBytes,
-  ModelPicker,
   type ModelPickerModel,
+  type ModelPickerProps,
   PromptInput,
   PromptInputAttach,
   PromptInputHeader,
@@ -22,6 +23,30 @@ import {
 } from "glowyx-ui";
 import { type RefObject, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { Labels } from "./ai-chat-data";
+import { later } from "./ai-chat-later";
+
+/** Nobody chooses before the page is there. Until then a button that can't be pressed yet names the choice in its place. */
+const Models = later<ModelPickerProps>(
+  () => import("./ai-chat-models").then((file) => file.Models),
+  ({ models, value, labels }) => {
+    const name = models.find(({ id }) => id === value)?.name ?? "";
+    return (
+      <Button
+        size="sm"
+        variant="ghost"
+        disabled
+        aria-busy="true"
+        aria-label={labels?.trigger?.(name)}
+        data-slot="ai-chat-models-waiting"
+        className="min-w-0 max-w-64 gap-1.5 ps-1.5 pe-2"
+      >
+        <span aria-hidden="true" className="size-5 shrink-0 rounded-[33%] bg-muted" />
+        <span className="truncate">{name}</span>
+        <span className="w-3.5 shrink-0" />
+      </Button>
+    );
+  },
+);
 
 export interface FileRules {
   /** As on a file input: endings and types, with commas between them. */
@@ -217,7 +242,7 @@ export function Prompt({
         <PromptInputToolbar>
           {rules && <PromptInputAttach label={labels.attach} tooltip={labels.attachHint} />}
           {models.length > 0 && (
-            <ModelPicker
+            <Models
               models={models}
               value={model}
               onValueChange={onModelChange}
