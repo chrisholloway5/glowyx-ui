@@ -326,7 +326,7 @@ This needs no version.
 - [x] The entries for the shadcn registry directory and for lists of React libraries are written.
 - [x] A repair of our registry's list: `npx shadcn search` finds the components, also on the live site.
 - [x] Sending the entries, to the shadcn directory and to six lists. One list has taken it in. The others are waiting for their maintainers.
-- [ ] A small starter app that opens in the browser. It is written, and nobody has opened it there yet. Then the readme leads to it.
+- [x] A small starter app that opens in the browser, with [StackBlitz](https://stackblitz.com/github/chrisholloway5/glowyx-ui/tree/main/examples/vite). The readme leads to it.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
 ### The rich text editor
@@ -345,6 +345,7 @@ All of it is meant for 0.3.0 where nothing else is said.
 
 In components that are out:
 
+- [ ] **Navbar, App Shell, Sticky Bar, Bottom Nav, Table of Contents and Data Table Pagination:** going with the Tab key into a bar that sticks to an edge moves the page. It is mended for 0.3.0.
 - [ ] **Button:** one without an icon grows when it starts to load.
 - [ ] **Checkbox, Radio Group, Switch and Slider:** a plain `<fieldset disabled>` around them doesn't switch them off. Their pages say how to get round it.
 - [ ] **Price, Reactions and Waterfall Chart:** on a page from a server, Safari's engine draws them twice and writes an error into the console. They work afterwards.
