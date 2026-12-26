@@ -40,6 +40,29 @@ describe("small letters", () => {
     }
   });
 
+  it("have a larger size for one sign or two, which stands in the very middle when it is alone", () => {
+    for (const char of letterSigns) {
+      if (!/[A-PR-Z0-9]/.test(char)) continue;
+      const { x, y } = boxOf(letters(char, 12, 8.25, 7.5));
+      expect((x[0] + x[1]) / 2, char).toBeCloseTo(12, 0);
+      expect(y[0], char).toBeCloseTo(8.25, 0);
+      expect(y[1], char).toBeCloseTo(15.75, 0);
+    }
+    expect(boxOf(letters("H", 12, 8.25, 7.5)).x).toEqual([9.75, 14.25]);
+    // Two signs keep to the pixels, as a word does.
+    expect(boxOf(letters("10", 12, 8.25, 7.5)).x).toEqual([8.25, 17.25]);
+  });
+
+  it("have level lines on the pixels in the larger size too", () => {
+    for (const char of "ABEFGHPRS45689") {
+      const levels = letters(char, 12, 8.25, 7.5)
+        .flatMap(({ segments }) => segments)
+        .filter(({ kind, from, to }) => kind === "line" && from[1] === to[1]);
+      for (const { from } of levels)
+        expect((from[1] - 0.75) / 1.5, char).toSatisfy(Number.isInteger);
+    }
+  });
+
   it("are a kind of geometry, and lines that stay fine", () => {
     const one = make({ role: "line", letters: ["PDF", 12, 14.25] });
     expect(one.problems).toEqual([]);
@@ -53,6 +76,8 @@ describe("small letters", () => {
     expect(problem(["C#", 12, 14.25])).toContain('there is no small "#"');
     expect(problem(["PDF", 12, 14.3])).toContain("14.3 is off the grid");
     expect(problem(["PDF"])).toContain("letters needs a word, x and y");
+    expect(problem(["A", 12, 8.25, 9])).toContain("6 high, or 7.5");
+    expect(problem(["A", 12, 8.25, 7.5])).toBeUndefined();
     expect(problem(["PDF", 12, 14.25], "dot")).toContain("lines");
   });
 });
