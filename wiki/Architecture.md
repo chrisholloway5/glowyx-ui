@@ -84,6 +84,8 @@ The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`
 
 A static export of Next.js. `npm run docs:build` builds the package, the registry and the files beside it (search, coloured code, share images, `sitemap.xml`, Markdown copies of pages), then the site, and then looks for dead links and other faults. A route for every piece is written before each build and isn't in Git. The pictures in the lists are taken separately, by `scripts/docs/pictures.ts`, and `scripts/docs/limits.ts` says when a kind of page has grown too heavy.
 
+Two things keep a page light. The site's own frame draws the same tabs, buttons and keys on every page, each with 2 kB of the library's class names, so it wears them by one name: `apps/docs/src/site/looks.ts` lists the looks, and `scripts/docs/write-looks.ts` writes the classes behind them before each build. And a tab that nobody has opened holds words, commands and links alone, until the press that opens it (`apps/docs/src/site/tab-opened.ts`).
+
 ## What CI checks
 
 The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request and on `main`, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`). A pull request that touches only the docs site, or only words such as this page, leaves out the jobs that it can't change anything for (`scripts/repo/touched.ts`).
