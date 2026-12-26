@@ -1,0 +1,11 @@
+{
+  "id": "kip",
+  "title": "Kip",
+  "category": "payments",
+  "tags": ["lak", "laos", "money", "currency"],
+  "shapes": [
+    { "role": "line", "line": [8.25, 3.75, 8.25, 20.25] },
+    { "role": "line", "points": [[18, 3.75], [8.25, 12], [18, 20.25]] },
+    { "role": "line", "line": [4.5, 12, 18.75, 12] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "dong",
+  "title": "Dong",
+  "category": "payments",
+  "tags": ["vnd", "vietnam", "money", "currency"],
+  "shapes": [
+    { "role": "line", "circle": [11.25, 12.75, 4.5] },
+    { "role": "line", "line": [15.75, 2.25, 15.75, 17.25] },
+    { "role": "line", "line": [12, 5.25, 19.5, 5.25] },
+    { "role": "line", "line": [6, 21, 18, 21] }
+  ]
+}

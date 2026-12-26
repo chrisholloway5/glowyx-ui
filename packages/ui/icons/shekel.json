@@ -1,0 +1,10 @@
+{
+  "id": "shekel",
+  "title": "Shekel",
+  "category": "payments",
+  "tags": ["ils", "israel", "money", "currency"],
+  "shapes": [
+    { "role": "line", "path": "M3.75 20.25V3.75H10.5a3.75 3.75 0 0 1 3.75 3.75v7.5" },
+    { "role": "line", "path": "M20.25 3.75V16.5a3.75 3.75 0 0 1-3.75 3.75H9.75V9" }
+  ]
+}
