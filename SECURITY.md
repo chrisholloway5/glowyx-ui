@@ -48,7 +48,7 @@ You can count on this:
 
 - **Text stays text.** No component has a prop of its own for HTML, so what somebody typed is shown and never run. React's `dangerouslySetInnerHTML` works on them as on any element.
 - **Nothing is sent by itself.** There is no tracking. A component asks another server only when you give it an address there, such as that of a picture, a sound or a video.
-- **A link doesn't follow `javascript:`.** When such an address is in the `href` of a component, or in the `href` or `to` of the link that a component which can be a link has in `render`, the words stay, and nobody can press them. `Link` does so wherever you put it.
+- **A link doesn't follow `javascript:`.** When such an address is in the `href` of a component, or in the `href` or `to` of the link that you give a button, a card or the like in `render`, the words stay, and nobody can press them. This is so from 0.2.2 on. Before, only `Link` did it.
 - **`toCsv` and `toTsv` keep a spreadsheet from running a cell as a formula**, unless you ask for it.
 - **A Content Security Policy can be on.** The docs say [what it has to allow](https://glowyx-ui.com/docs/content-security-policy/).
 
