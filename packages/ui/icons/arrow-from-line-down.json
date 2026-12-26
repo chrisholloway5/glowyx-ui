@@ -2,7 +2,7 @@
   "id": "arrow-from-line-down",
   "title": "Arrow from line down",
   "category": "arrows",
-  "tags": ["start", "leave", "hang", "drop from"],
+  "tags": ["start", "leave", "hang", "drop from", "depth"],
   "shapes": [
     { "role": "line", "line": [2.25, 5.25, 2.25, 18.75], "turn": 90 },
     { "role": "line", "line": [6.75, 12, 21.75, 12], "turn": 90 },
