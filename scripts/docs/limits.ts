@@ -135,7 +135,7 @@ export const exceptions: Readonly<
     why: "Reviews with photos that open large, filters, an order and a form. The photos are drawn here, 22 kB of script that yours don't need.",
   },
   "/blocks/contact-booking/": {
-    script: 445 * kB,
+    script: 435 * kB,
     why: "A booking from the day to the entry in a calendar: days, times, all time zones to search in, a form and a menu of calendars.",
   },
   "/blocks/blog-archive/": {
