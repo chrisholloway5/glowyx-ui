@@ -1,0 +1,14 @@
+{
+  "id": "upload-pause",
+  "title": "Upload with pause",
+  "category": "interface",
+  "tags": [
+    "pause upload",
+    "upload on hold",
+    "hold upload",
+    "suspended upload",
+    "pause send file",
+    "send file on hold"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-pause" }]
+}

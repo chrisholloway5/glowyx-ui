@@ -1,0 +1,14 @@
+{
+  "id": "upload-search",
+  "title": "Upload search",
+  "category": "interface",
+  "tags": [
+    "find upload",
+    "look for upload",
+    "browse upload",
+    "upload lookup",
+    "find send file",
+    "look for send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-search" }]
+}

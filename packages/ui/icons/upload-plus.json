@@ -1,0 +1,14 @@
+{
+  "id": "upload-plus",
+  "title": "Upload with plus",
+  "category": "interface",
+  "tags": [
+    "add upload",
+    "new upload",
+    "create upload",
+    "extra upload",
+    "add send file",
+    "new send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-plus" }]
+}

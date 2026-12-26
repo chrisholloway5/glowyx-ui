@@ -1,0 +1,14 @@
+{
+  "id": "upload-minus",
+  "title": "Upload with minus",
+  "category": "interface",
+  "tags": [
+    "remove upload",
+    "take away upload",
+    "fewer upload",
+    "less upload",
+    "remove send file",
+    "take away send file"
+  ],
+  "shapes": [{ "part": "upload" }, { "part": "badge-minus" }]
+}
