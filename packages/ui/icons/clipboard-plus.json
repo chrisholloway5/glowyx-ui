@@ -1,0 +1,11 @@
+{
+  "id": "clipboard-plus",
+  "title": "Clipboard with plus",
+  "category": "files",
+  "tags": ["add form", "new form", "create form", "extra form", "add checklist", "new checklist"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

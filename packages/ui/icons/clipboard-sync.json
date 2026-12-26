@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-sync",
+  "title": "Clipboard with round arrow",
+  "category": "files",
+  "tags": [
+    "refresh form",
+    "sync form",
+    "update form",
+    "renew form",
+    "refresh checklist",
+    "sync checklist"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-sync", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "clipboard-left",
+  "title": "Clipboard with arrow left",
+  "category": "files",
+  "tags": [
+    "previous form",
+    "form back",
+    "incoming form",
+    "receive form",
+    "previous checklist",
+    "checklist back"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-arrow-left", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

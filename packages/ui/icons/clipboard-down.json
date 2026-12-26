@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-down",
+  "title": "Clipboard with arrow down",
+  "category": "files",
+  "tags": [
+    "download form",
+    "form down",
+    "save form",
+    "lower form",
+    "download checklist",
+    "checklist down"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}
