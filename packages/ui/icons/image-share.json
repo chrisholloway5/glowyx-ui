@@ -1,0 +1,14 @@
+{
+  "id": "image-share",
+  "title": "Image with arrow out",
+  "category": "photography",
+  "tags": [
+    "share photo",
+    "open photo",
+    "export photo",
+    "external photo",
+    "share picture",
+    "open picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-arrow-out" }]
+}

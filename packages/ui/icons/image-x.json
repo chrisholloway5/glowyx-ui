@@ -1,0 +1,14 @@
+{
+  "id": "image-x",
+  "title": "Image with cross",
+  "category": "photography",
+  "tags": [
+    "delete photo",
+    "cancel photo",
+    "photo failed",
+    "close photo",
+    "delete picture",
+    "cancel picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-cross" }]
+}

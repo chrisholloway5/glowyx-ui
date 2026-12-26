@@ -1,0 +1,14 @@
+{
+  "id": "image-camera",
+  "title": "Image with camera",
+  "category": "photography",
+  "tags": [
+    "photo of photo",
+    "photo picture",
+    "scan photo",
+    "photo snapshot",
+    "photo of picture",
+    "picture picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-camera" }]
+}

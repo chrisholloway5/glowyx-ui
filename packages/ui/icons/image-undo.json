@@ -1,0 +1,15 @@
+{
+  "id": "image-undo",
+  "title": "Image with arrow back",
+  "category": "photography",
+  "tags": [
+    "restore photo",
+    "undo photo",
+    "return photo",
+    "revert photo",
+    "restore picture",
+    "undo picture"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "image" }, { "part": "badge-undo" }]
+}

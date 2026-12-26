@@ -1,0 +1,14 @@
+{
+  "id": "image-star",
+  "title": "Image with star",
+  "category": "photography",
+  "tags": [
+    "favorite photo",
+    "featured photo",
+    "best photo",
+    "rate photo",
+    "favorite picture",
+    "featured picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-star" }]
+}

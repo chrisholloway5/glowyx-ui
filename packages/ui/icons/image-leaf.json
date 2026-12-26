@@ -1,0 +1,14 @@
+{
+  "id": "image-leaf",
+  "title": "Image with leaf",
+  "category": "photography",
+  "tags": [
+    "green photo",
+    "eco photo",
+    "sustainable photo",
+    "natural photo",
+    "green picture",
+    "eco picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-leaf" }]
+}

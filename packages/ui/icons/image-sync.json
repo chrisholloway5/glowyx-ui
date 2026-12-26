@@ -1,0 +1,14 @@
+{
+  "id": "image-sync",
+  "title": "Image with round arrow",
+  "category": "photography",
+  "tags": [
+    "refresh photo",
+    "sync photo",
+    "update photo",
+    "renew photo",
+    "refresh picture",
+    "sync picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-sync" }]
+}

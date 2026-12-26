@@ -1,0 +1,14 @@
+{
+  "id": "image-filter",
+  "title": "Image with funnel",
+  "category": "photography",
+  "tags": [
+    "filter photo",
+    "sort photo",
+    "narrow photo",
+    "photo criteria",
+    "filter picture",
+    "sort picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-filter" }]
+}

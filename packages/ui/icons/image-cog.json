@@ -1,0 +1,14 @@
+{
+  "id": "image-cog",
+  "title": "Image settings",
+  "category": "photography",
+  "tags": [
+    "photo settings",
+    "configure photo",
+    "manage photo",
+    "photo options",
+    "picture settings",
+    "configure picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-gear" }]
+}
