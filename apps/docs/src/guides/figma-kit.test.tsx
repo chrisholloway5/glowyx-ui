@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { beforeAll, describe, expect, it } from "vitest";
-import { collections } from "../../../../apps/figma/src/kit";
 import { kitFonts } from "../../../../scripts/figma/fonts";
 import { readRepo } from "../content/repo";
 import { type DrawnGuide, drawnGuide } from "../site/drawn-guide.test-util";
@@ -27,7 +26,9 @@ describe("Figma kit", () => {
   });
 
   it("says what the variables are about", () => {
+    const [, names = ""] =
+      /export const collections = \[(.+)\]/.exec(readRepo("apps/figma/src/kit.ts")) ?? [];
     const [, listed = ""] = /Variables for ([^.]+)\./.exec(guide.text) ?? [];
-    expect(listed.split(/, | and /)).toEqual(collections.map((name) => name.toLowerCase()));
+    expect(listed.split(/, | and /)).toEqual(JSON.parse(`[${names.toLowerCase()}]`));
   });
 });
