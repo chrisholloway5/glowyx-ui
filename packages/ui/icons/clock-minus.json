@@ -1,0 +1,14 @@
+{
+  "id": "clock-minus",
+  "title": "Clock face with minus",
+  "category": "time",
+  "tags": [
+    "remove time",
+    "take away time",
+    "fewer time",
+    "less time",
+    "remove clock",
+    "take away clock"
+  ],
+  "shapes": [{ "part": "dial" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "clock-pencil",
+  "title": "Clock face edit",
+  "category": "time",
+  "tags": ["edit time", "change time", "rename time", "write time", "edit clock", "change clock"],
+  "shapes": [{ "part": "dial" }, { "part": "badge-pencil" }]
+}
