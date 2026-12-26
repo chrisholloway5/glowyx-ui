@@ -232,6 +232,23 @@ export const Conversation = forwardRef<HTMLElement, ConversationProps>(function 
 
   const { announce, region } = useAnnounce();
   const said = useRef(status);
+  const drawing = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const speakAnswer = (message: HTMLElement) => {
+    let tries = 20;
+    const look = () => {
+      // A StreamingText draws the last words a moment after they have come, and half an answer is none.
+      // It has another part's data-slot when it is that part's `render`, as in Prose.
+      if (tries-- > 0 && message.querySelector("[data-streaming]")) {
+        drawing.current = setTimeout(look, 50);
+        return;
+      }
+      const text = { ...words, ...labels };
+      const contents = message.querySelectorAll("[data-slot=message-content]");
+      const answer = Array.from(contents, (content) => readAloud(content, text)).join("\n");
+      announce(asSentences(answer) || text.finished);
+    };
+    look();
+  };
   const speak = useStableCallback(() => {
     const before = said.current;
     said.current = status;
@@ -246,18 +263,15 @@ export const Conversation = forwardRef<HTMLElement, ConversationProps>(function 
       announce(text.failed);
       return;
     }
-    const answer =
-      spoken === "answer" && message
-        ? Array.from(message.querySelectorAll("[data-slot=message-content]"), (content) =>
-            readAloud(content, text),
-          ).join("\n")
-        : "";
-    announce(
-      message?.dataset.status === "stopped" ? text.stopped : asSentences(answer) || text.finished,
-    );
+    if (message?.dataset.status === "stopped") announce(text.stopped);
+    else if (spoken === "answer" && message) speakAnswer(message);
+    else announce(text.finished);
   });
   // biome-ignore lint/correctness/useExhaustiveDependencies: it speaks when the status changes, and then only
-  useEffect(() => speak(), [status, speak]);
+  useEffect(() => {
+    speak();
+    return () => clearTimeout(drawing.current);
+  }, [status, speak]);
 
   const state = useMemo(
     () => ({

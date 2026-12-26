@@ -15,6 +15,8 @@ import {
   useConversation,
 } from "./conversation.js";
 import { Message, MessageContent, type MessageProps } from "./message.js";
+import { Prose } from "./prose.js";
+import { StreamingText } from "./streaming-text.js";
 
 let api: UseConversationReturn;
 function Api() {
@@ -192,6 +194,21 @@ describe("what a Conversation says", () => {
     expect(said()).toBe(
       "Boats. They leave at noon. Bring a coat. Come early! Code, 3 lines. Table, 2 rows.",
     );
+  });
+
+  it("waits with the answer until its last words are drawn", async () => {
+    const drawn = (text: string, streaming = false) => (
+      <Prose render={<StreamingText text={text} streaming={streaming} />} />
+    );
+    const { rerender } = render(
+      <Chat announce="answer" status="streaming" answer={drawn("It leaves", true)} />,
+    );
+    const whole = "It leaves at noon. In a storm it leaves an hour later.";
+    rerender(<Chat announce="answer" status="idle" answer={drawn(whole)} />);
+    expect(screen.queryByText(whole)).toBeNull();
+    // In steps, as React draws only between them.
+    for (let step = 0; step < 30; step++) await pass(50);
+    expect(said()).toBe(whole);
   });
 
   it("says nothing when it is told so, and takes other words", async () => {

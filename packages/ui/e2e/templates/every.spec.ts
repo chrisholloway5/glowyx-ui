@@ -157,7 +157,8 @@ for (const { id, pages, size } of templates) {
       const pathIn = (address: string) =>
         new URL(address, "http://localhost").pathname.replace(pathOf(id), "").replace(/\/?$/, "/");
       await openTemplate(page, { id, show: first });
-      const inside = `a[href^="${pathOf(id)}/"]:not([href*="#"]):visible`;
+      // What stands at an address with a question mark may come from the browser, and its title too.
+      const inside = `a[href^="${pathOf(id)}/"]:not([href*="#"], [href*="?"]):visible`;
       const links = await attributes(page, inside, "href");
       // The logo leads to the page that is open.
       const target = links.find((link) => others.includes(pathIn(link)));
