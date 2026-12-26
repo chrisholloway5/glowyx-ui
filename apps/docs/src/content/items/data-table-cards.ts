@@ -43,6 +43,11 @@ const cards: PropDocs<DataTableCardsOwnProps<unknown>> = {
     description:
       "Puts a list above the cards that sorts them. It isn't there when no column is sortable.",
   },
+  features: {
+    type: "readonly TableFeature<Row>[]",
+    description:
+      "The same as for the DataTable. Only those that open a row count here, such as Record Panel's.",
+  },
   rowHref: {
     type: "(row: Row) => string | undefined",
     description: "Where a row leads. The title holds the link, and the whole card opens it.",
@@ -174,7 +179,7 @@ export default {
     {
       id: "same",
       title: "One model for both",
-      text: "Order, filters, page and ticks are held by `useDataTable`, so they are the same in both, and Data Table's toolbar, filters, pagination and bulk bar work beside either. What `features` add, such as groups, is drawn by the table alone.",
+      text: "Order, filters, page and ticks are held by `useDataTable`, so they are the same in both, and Data Table's toolbar, filters, pagination and bulk bar work beside either. Give both the same `features`: Record Panel opens a record from a card as well. What other features add, such as groups, is drawn by the table alone.",
     },
     {
       id: "values",
@@ -209,7 +214,7 @@ export default {
     ],
   },
   size: {
-    limit: 5000,
+    limit: 5200,
     why: "Two components: cards with ticks, links, facts, their own order and all the states of a table, and the layout that changes between the two and hands the focus over.",
   },
   keyboard: [

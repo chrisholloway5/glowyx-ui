@@ -39,6 +39,7 @@ import {
   type DataColumn,
   leafColumns,
   type TableCellContext,
+  type TableFeature,
 } from "../../lib/table-model.js";
 import { Checkbox } from "./checkbox.js";
 import { LinkArea, LinkOverlay } from "./link-overlay.js";
@@ -134,6 +135,11 @@ export interface DataTableCardsOwnProps<Row> {
   renderLink?: ((link: { href: string }) => ReactElement) | undefined;
   /** Called when a card is pressed, but not on a link, a button or a field in it. With `rowHref` it isn't. */
   onRowAction?: ((row: Row, event: MouseEvent<HTMLElement>) => void) | undefined;
+  /**
+   * The same as for the DataTable. Only those that open a row count here, such as Record Panel's: groups
+   * and the like are drawn by the table alone.
+   */
+  features?: readonly TableFeature<Row, DataTableModel<Row>>[] | undefined;
   /** What stands at the end of a card's first line, such as a menu. */
   rowActions?: ((row: Row) => ReactNode) | undefined;
   /** What stands in place of the cards when there are no rows at all: a text, or an EmptyState. */
@@ -201,6 +207,8 @@ interface View {
   meta: readonly DataColumn<unknown>[];
   main: readonly DataColumn<unknown>[];
   tick: (id: string, selected: boolean, event: Event) => void;
+  /** The features that open a row. */
+  features: readonly TableFeature<unknown, DataTableModel<unknown>>[];
 }
 
 type Own = DataTableCardsOwnProps<unknown>;
@@ -340,33 +348,39 @@ function OneCard({
   );
 
   const card = (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: its title is a button, for the keyboard.
+    // A press on it is for the pointer. For the keyboard its title is a link or a button.
     <article
       aria-labelledby={titleId}
       data-slot="data-table-card"
       data-row={id}
       data-selected={isSelected ? "" : undefined}
-      onClick={
-        hasAction
-          ? (event) => {
-              if (isForRow(event, "[data-row]")) onRowAction(row, event);
-            }
-          : undefined
-      }
-      className={cn(
-        // Holds the hidden words, which would otherwise escape a scrolling container.
-        "@container/data-table-card relative h-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
-        surfaces[surface].card,
-        children ? surface !== "lines" && "overflow-hidden" : pads[size],
-        isSelected && [
-          "bg-[color-mix(in_oklab,--theme(--color-primary)_6%,--theme(--color-card))]",
-          surface === "lines"
-            ? "before:pointer-events-none before:absolute before:inset-y-0 before:start-0 before:border-primary before:border-s-2 before:content-['']"
-            : "border-primary forced-colors:border-[Highlight]",
-        ],
-        (isLink || hasAction) && pressed,
-        !isSelected && (isLink || hasAction) && "hover:bg-muted/50",
-      )}
+      {...mergePropsN<"article">([
+        {
+          onClick: hasAction
+            ? (event: MouseEvent<HTMLElement>) => {
+                if (isForRow(event, "[data-row]")) onRowAction(row, event);
+              }
+            : undefined,
+          className: cn(
+            // Holds the hidden words, which would otherwise escape a scrolling container.
+            "@container/data-table-card relative h-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
+            surfaces[surface].card,
+            children ? surface !== "lines" && "overflow-hidden" : pads[size],
+            isSelected && [
+              "bg-[color-mix(in_oklab,--theme(--color-primary)_6%,--theme(--color-card))]",
+              surface === "lines"
+                ? "before:pointer-events-none before:absolute before:inset-y-0 before:start-0 before:border-primary before:border-s-2 before:content-['']"
+                : "border-primary forced-colors:border-[Highlight]",
+            ],
+            (isLink || hasAction) && pressed,
+            !isSelected && (isLink || hasAction) && "hover:bg-muted/50",
+          ),
+        },
+        ...view.features.map(
+          ({ rowProps }) =>
+            rowProps?.({ key: id, kind: "row", id, row }, table) as object | undefined,
+        ),
+      ])}
     >
       {children ? (
         children(row, { id, isSelected, select: select || null, title, actions: actions || null })
@@ -530,9 +544,10 @@ const Cards = forwardRef<HTMLDivElement, DataTableCardsProps>(function DataTable
     surface = "card",
     headingLevel = 3,
     showSort = true,
-    rowHref,
+    features = [],
+    rowHref = features.find((feature) => feature.rowHref)?.rowHref,
     renderLink,
-    onRowAction,
+    onRowAction = features.find((feature) => feature.rowAction)?.rowAction,
     rowActions,
     empty,
     noMatches,
@@ -582,6 +597,7 @@ const Cards = forwardRef<HTMLDivElement, DataTableCardsProps>(function DataTable
     meta,
     main,
     tick,
+    features: features.filter((feature) => feature.rowHref || feature.rowAction),
   };
 
   const { message, alert, region } = useTableNotice(table, {

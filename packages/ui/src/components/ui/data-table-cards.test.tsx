@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type UseDataTableOptions, useDataTable } from "../../hooks/use-data-table.js";
+import { useRecordPanel } from "../../hooks/use-record-panel.js";
 import type { DataColumn } from "../../lib/table-model.js";
 import { DataTable } from "./data-table.js";
 import {
@@ -12,6 +13,7 @@ import {
   DataTableLayout,
   type DataTableLayoutProps,
 } from "./data-table-cards.js";
+import { RecordPanel, RecordPanelBody } from "./record-panel.js";
 
 interface Order {
   id: string;
@@ -60,6 +62,23 @@ function Both({ options, ...props }: Partial<DataTableLayoutProps> & { options?:
       table={<DataTable table={table} label="Orders" rowHref={({ id }) => `/orders/${id}`} />}
       cards={<DataTableCards table={table} label="Orders" rowHref={({ id }) => `/orders/${id}`} />}
     />
+  );
+}
+
+/** The cards with a Record Panel beside them. */
+function Recorded({ isLink }: { isLink: boolean }) {
+  const table = useDataTable({ rows: orders, columns, getRowId: ({ id }) => id });
+  const panel = useRecordPanel({
+    table,
+    href: isLink ? (id) => `?order=${id}` : undefined,
+  });
+  return (
+    <>
+      <DataTableCards table={table} label="Orders" features={[panel.feature]} />
+      <RecordPanel panel={panel} title={({ id }) => `Record ${id}`}>
+        {() => <RecordPanelBody>All of it.</RecordPanelBody>}
+      </RecordPanel>
+    </>
   );
 }
 
@@ -166,6 +185,26 @@ describe("DataTableCards", () => {
     await user.click(within(first).getByRole("button", { name: "Miller Bikes" }));
     expect(open.mock.calls).toEqual([["1042"], ["1042"]]);
   });
+
+  it.each([false, true])(
+    "opens a record as the table does, with an address: %s",
+    async (isLink) => {
+      const user = userEvent.setup();
+      render(<Recorded isLink={isLink} />);
+      const name = () =>
+        within(card("Miller Bikes")).getByRole(isLink ? "link" : "button", {
+          name: "Miller Bikes",
+        });
+      expect(card("Miller Bikes")).not.toHaveAttribute("aria-current");
+      await user.click(name());
+      expect(screen.getByRole("heading", { name: "Record 1042" })).toHaveFocus();
+      // Without room beside the cards it is a dialog, which hides them from a query by role.
+      expect(document.querySelector("[data-row='1042']")).toHaveAttribute("aria-current", "true");
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("heading", { name: "Record 1042" })).toBeNull();
+      expect(name()).toHaveFocus();
+    },
+  );
 
   it("gives a card of your own its parts", () => {
     render(
