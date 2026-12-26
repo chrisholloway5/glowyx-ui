@@ -78,7 +78,6 @@ function LogoWords({ children }: { children: string }) {
 function LogoFile({ src, words }: { src: string; words: string }) {
   const { status, ...image } = useImageStatus(src);
   if (status === "error") return <LogoWords>{words}</LogoWords>;
-  // eslint-disable-next-line -- a logo has one size, and its file is one the app serves itself
   return <img {...image} src={src} alt="" />;
 }
 

@@ -49,7 +49,8 @@ function SidebarLogo() {
       sign={<Tolverby signOnly />}
       signDark={<Tolverby signOnly dark />}
       show={open || drawer ? "full" : "sign"}
-      className="m-1"
+      // At its full width from the start, so that the sidebar uncovers it and doesn't squeeze it.
+      className="m-1 w-max max-w-none"
     />
   );
 }
