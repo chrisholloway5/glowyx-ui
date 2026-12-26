@@ -51,6 +51,28 @@ it("writes numbers as the language has them", () => {
   expect(said()).toEqual(["a: 60,5 %", "b: 1.234 von 5.678", "c: 1.200,00 €", "d: 0"]);
 });
 
+it("writes the digits large and the currency small, also below zero", () => {
+  const eur = { style: "currency", currency: "EUR", maximumFractionDigits: 0 } as const;
+  const { container } = render(
+    <NumbersSplit
+      figures={[
+        { label: "a", value: -1200, format: eur },
+        { label: "b", value: -0.12, format: { style: "percent" } },
+      ]}
+    />,
+  );
+  const parts = Array.from(container.querySelectorAll("bdi"), (one) =>
+    Array.from(
+      one.childNodes,
+      (part) => `${part.nodeName === "SPAN" ? "small" : "large"} ${part.textContent}`,
+    ),
+  );
+  expect(parts).toEqual([
+    ["small -€", "large 1,200"],
+    ["large -12", "small %"],
+  ]);
+});
+
 it("gives the first the whole width only where the others make pairs", () => {
   const isLarge = () => {
     const first = screen.getAllByRole("term")[0]?.parentElement;

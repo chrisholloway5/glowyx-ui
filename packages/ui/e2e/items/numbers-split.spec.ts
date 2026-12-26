@@ -38,6 +38,31 @@ test("what stands side by side begins on one line, however long the labels are",
   }
 });
 
+test("the second part begins at the sixth of twelve columns, as in Services List and Statement Hero", {
+  tag,
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page);
+  const title = await page.getByRole("heading", { level: 2 }).boundingBox();
+  const other = await page.locator("dl").boundingBox();
+  // Twelve columns of 1152 px, with 32 between them.
+  expect((other?.x ?? 0) - (title?.x ?? 0)).toBeCloseTo((5 * (1152 + 32)) / 12, 0);
+});
+
+test("the last figures bring no space of their own to the section's end", async ({ page }) => {
+  for (const width of [300, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    const room = await page.locator("dl").evaluate((list) => {
+      const last = Math.max(
+        ...Array.from(list.querySelectorAll("dd"), (one) => one.getBoundingClientRect().bottom),
+      );
+      return list.getBoundingClientRect().bottom - last;
+    });
+    expect(room, `${width} px`).toBeLessThan(1);
+  }
+});
+
 test("no number is cut or wider than its place", { tag }, async ({ page }) => {
   const money = { style: "currency", currency: "EUR" };
   const long = [12345678901, 98765432109, 5].map((value) => ({

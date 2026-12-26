@@ -46,7 +46,7 @@ export function NumbersSplit({
   const isLed = lead && figures.length % 2 === 1;
   return (
     <Section {...props}>
-      <div className="grid grid-cols-1 gap-x-8 gap-y-12 @5xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-12 @5xl:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col items-start *:max-w-full @5xl:pe-8">
           {eyebrow && <SectionEyebrow>{eyebrow}</SectionEyebrow>}
           <SectionTitle>{title}</SectionTitle>
@@ -105,7 +105,9 @@ function write(value: number, format: Intl.NumberFormatOptions, locale: string):
   const parts = new Intl.NumberFormat(locale, format).formatToParts(value);
   const isSign = ({ type }: Intl.NumberFormatPart) =>
     /^(?:unit|percentSign|currency|literal|compact)$/.test(type);
-  const first = parts.findIndex((part) => !isSign(part));
+  // A minus stays with the digits, unless the currency stands between the two.
+  const digits = parts.findIndex(({ type }) => /^(?:integer|infinity|nan)$/.test(type));
+  const first = /^(?:minus|plus)Sign$/.test(parts[digits - 1]?.type ?? "") ? digits - 1 : digits;
   const rest = parts.slice(first).findIndex(isSign);
   const last = rest < 0 ? parts.length : first + rest;
   const say = (some: Intl.NumberFormatPart[]) => some.map((part) => part.value).join("");
@@ -142,9 +144,9 @@ function Figure({
   return (
     <div
       className={cn(
-        "row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-0 border-border border-t pt-5 pb-10 @5xl:nth-last-[-n+2]:pb-0",
+        "row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-0 border-border border-t pt-5 pb-10 last:pb-0 @[21.25rem]:nth-last-[-n+2]:pb-0",
         wide && "col-span-full",
-        large && "border-foreground @5xl:pb-12!",
+        large && "border-foreground @5xl:not-last:pb-12!",
       )}
       style={widest ? ({ "--widest": widest.toFixed(2) } as CSSProperties) : undefined}
     >

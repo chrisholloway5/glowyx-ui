@@ -18,7 +18,7 @@ export const locale = "en-US";
 
 /** Sillmoor, the studio on all pages of this kind, and its figures are made up. */
 export const text = {
-  title: "We count what is left, not what was opened",
+  title: "We count the second summer, not the opening",
 };
 
 /** One or two paragraphs: what you count, and why. */
@@ -58,7 +58,7 @@ export const figures: readonly ExplainedFigure[] = [
     label: "trees came through their third winter",
     value: 212,
     of: 230,
-    text: "Planted since 2019. We replace the others and pay for them.",
+    text: "Planted from 2019 to 2023. We replace the others and pay for them.",
   },
   {
     label: "from the first walk to three plans",
