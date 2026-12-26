@@ -1,0 +1,8 @@
+{
+  "id": "table",
+  "title": "Table",
+  "category": "text",
+  "names": ["table", "spreadsheet"],
+  "shapes": [{ "part": "table" }],
+  "badges": ["check", "x", "alert", "pencil", "minus", "filter", "search", "code"]
+}

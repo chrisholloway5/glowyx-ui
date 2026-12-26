@@ -1,0 +1,14 @@
+{
+  "id": "table-minus",
+  "title": "Table with minus",
+  "category": "text",
+  "tags": [
+    "remove table",
+    "take away table",
+    "fewer table",
+    "less table",
+    "remove spreadsheet",
+    "take away spreadsheet"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-minus" }]
+}

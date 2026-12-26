@@ -1,0 +1,14 @@
+{
+  "id": "table-check",
+  "title": "Table with check",
+  "category": "text",
+  "tags": [
+    "table done",
+    "approved table",
+    "confirmed table",
+    "table complete",
+    "spreadsheet done",
+    "approved spreadsheet"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-check" }]
+}

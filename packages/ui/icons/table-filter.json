@@ -1,0 +1,14 @@
+{
+  "id": "table-filter",
+  "title": "Table with funnel",
+  "category": "text",
+  "tags": [
+    "filter table",
+    "sort table",
+    "narrow table",
+    "table criteria",
+    "filter spreadsheet",
+    "sort spreadsheet"
+  ],
+  "shapes": [{ "part": "table" }, { "part": "badge-filter" }]
+}
