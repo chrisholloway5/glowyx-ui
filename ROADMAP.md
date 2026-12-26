@@ -737,7 +737,7 @@ Each of them goes through the same steps:
 
 **Docs and what the package promises:**
 
-- [ ] A page with the changes of each version, and a feed of them.
+- [x] A page with the changes of each version, and a feed of them.
 - [ ] Every page says which version it describes.
 - [ ] A guide to forms with React Hook Form and Zod, and to sending them to a server.
 - [ ] A guide to other languages: which words the components bring, and how to keep yours in one file.
