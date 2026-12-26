@@ -5,18 +5,71 @@ const open = (page: Page, props?: Readonly<Record<string, unknown>>) =>
   openPiece(page, { id: "not-found-page", show: "block" }, { props });
 const search = (page: Page) => page.getByRole("searchbox");
 const topOf = async (page: Page) => (await search(page).boundingBox())?.y ?? 0;
+const invitations = ["helpers", "a house", "the press"].map((whom) => ({
+  title: `Invite ${whom}`,
+  href: `/guides/invite-${whom.replace(" ", "-")}`,
+}));
 
-for (const width of [320, 1280]) {
-  test(`keeps the search where it is, whether it has a guess or not, at ${width} px`, async ({
+for (const [look, width] of [
+  ["site", 320],
+  ["site", 1280],
+  ["picture", 320],
+  ["picture", 1280],
+] as const) {
+  test(`keeps the search where it is, whatever it knows of the address: ${look} at ${width} px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await open(page);
-    await expect(page.getByRole("link", { name: "Print the day plan" })).toHaveCount(2);
-    const withGuess = await topOf(page);
-    await open(page, { address: "/xq/zzkw" });
+    // What the server shows, which doesn't know the address.
+    await open(page, { look, address: "/xq/zzkw" });
     await expect(page.getByText("The address has a typing mistake")).toBeVisible();
-    expect(await topOf(page)).toBeCloseTo(withGuess, 0);
+    const without = await topOf(page);
+
+    await open(page, { look });
+    await expect(page.getByRole("link", { name: "Print the day plan" }).first()).toBeVisible();
+    expect(await topOf(page)).toBeCloseTo(without, 0);
+
+    await open(page, { look, address: "/plans/club" });
+    await expect(page.getByRole("link", { name: "The plan House" })).toBeVisible();
+    expect(await topOf(page)).toBeCloseTo(without, 0);
+
+    // On a phone they need more lines than one.
+    if (width < 1000) return;
+    await open(page, { look, address: "/guides/invite", pages: invitations });
+    await expect(page.getByRole("link", { name: "Invite the press" })).toBeVisible();
+    expect(await topOf(page)).toBeCloseTo(without, 0);
+  });
+}
+
+test("keeps the room of a long sentence of yours when a guess takes its place", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  const description = "The address has a typing mistake, or the page has moved. ".repeat(4);
+  await open(page, { address: "/xq/zzkw", description });
+  await expect(page.getByText("The address has a typing mistake")).toBeVisible();
+  const without = await topOf(page);
+  await open(page, { description });
+  await expect(page.getByText("The address has a typing mistake")).toBeHidden();
+  expect(await topOf(page)).toBeCloseTo(without, 0);
+});
+
+for (const look of ["site", "plain", "picture"]) {
+  test(`moves neither its title nor what follows when the way back comes: ${look}`, async ({
+    page,
+  }) => {
+    const back = page.getByRole("button", { name: "Back to the page before" });
+    const places = async () => [
+      (await page.getByRole("heading", { level: 1 }).boundingBox())?.y,
+      (await page.locator("section").first().boundingBox())?.height,
+    ];
+    await open(page, { look });
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(back).toBeHidden();
+    const alone = await places();
+    await open(page, { look, code: "405" });
+    await expect(back).toBeVisible();
+    expect(await places()).toEqual(alone);
   });
 }
 

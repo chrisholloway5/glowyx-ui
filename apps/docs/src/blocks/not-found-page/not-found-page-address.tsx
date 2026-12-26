@@ -1,9 +1,16 @@
 "use client";
 
+import { cn } from "cn";
 import { buttonVariants, formatDate, Link, SectionItemTitle, Truncate } from "glowyx-ui";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import { type ReactNode, useSyncExternalStore } from "react";
-import { type Action, labels as ourLabels, type RemovedPage } from "./not-found-page-data";
+import { type ReactNode, useMemo, useSyncExternalStore } from "react";
+import {
+  type Action,
+  labels as ourLabels,
+  pages as ourPages,
+  removed as ourRemoved,
+  type RemovedPage,
+} from "./not-found-page-data";
 import { closestPages, isSame, type PageLink, readable } from "./not-found-page-guess";
 
 type Labels = Partial<typeof ourLabels> | undefined;
@@ -28,7 +35,8 @@ function before() {
 
 function PageLinks({ pages }: { pages: readonly PageLink[] }) {
   return (
-    <ul className="mt-1 flex flex-col items-start gap-1 *:max-w-full">
+    // Side by side where there is room: a line more would push down what follows.
+    <ul className="mt-1 flex flex-wrap items-start gap-x-7 gap-y-1 *:max-w-full">
       {pages.map(({ title, href }) => (
         <li key={href}>
           <Link
@@ -47,8 +55,9 @@ function PageLinks({ pages }: { pages: readonly PageLink[] }) {
 
 export interface NotFoundPageAddressProps {
   address: string | undefined;
-  pages: readonly PageLink[];
-  removed: readonly RemovedPage[];
+  /** Only your own, since what a server hands over stands in the page twice. Default: those of the data file. */
+  pages: readonly PageLink[] | undefined;
+  removed: readonly RemovedPage[] | undefined;
   locale: string;
   labels: Labels;
   /** What stands in the place of a guess when there is none, and until the script is there. */
@@ -58,17 +67,22 @@ export interface NotFoundPageAddressProps {
 /** The address that was asked for, and what it may have meant. */
 export function NotFoundPageAddress({
   address,
-  pages,
-  removed,
+  pages = ourPages,
+  removed = ourRemoved,
   locale,
   labels: ownLabels,
   children,
 }: NotFoundPageAddressProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const inWindow = useBrowser(here);
-  const asked = readable(address ?? inWindow);
-  const gone = removed.find(({ href }) => isSame(href, asked));
-  const guesses = gone ? [] : closestPages(asked, pages);
+  const wanted = address ?? inWindow;
+  const asked = readable(wanted);
+  // A sitemap may have thousands of pages, and what this stands in may draw it again at any time.
+  const [gone, guesses] = useMemo(() => {
+    const taken = wanted ? removed.find(({ href }) => isSame(href, wanted)) : undefined;
+    return [taken, taken ? [] : closestPages(wanted, pages)];
+  }, [wanted, pages, removed]);
+  const knows = gone !== undefined || guesses.length > 0;
 
   return (
     <>
@@ -88,22 +102,27 @@ export function NotFoundPageAddress({
           </>
         )}
       </p>
-      <div className="mt-5 min-h-17">
-        {guesses.length > 0 ? (
-          <>
-            <SectionItemTitle size="sm">{labels.guess}</SectionItemTitle>
-            <PageLinks pages={guesses} />
-          </>
-        ) : gone ? (
-          <>
-            <p>
-              {labels.removed(formatDate(gone.date, { locale, dateStyle: "long" }))}
-              {gone.instead && ` ${labels.instead}`}
-            </p>
-            {gone.instead && <PageLinks pages={[gone.instead]} />}
-          </>
-        ) : (
-          children
+      {/* The room for it, and for the space to what follows, which three lines may take a part of. */}
+      <div className="mt-5 grid min-h-25 grid-cols-1 pb-3 *:col-start-1 *:row-start-1">
+        {/* It keeps its room when something better takes its place, or what follows would move up. */}
+        {children && <div className={cn(knows && "invisible")}>{children}</div>}
+        {knows && (
+          <div>
+            {gone ? (
+              <>
+                <p>
+                  {labels.removed(formatDate(gone.date, { locale, dateStyle: "long" }))}
+                  {gone.instead && ` ${labels.instead}`}
+                </p>
+                {gone.instead && <PageLinks pages={[gone.instead]} />}
+              </>
+            ) : (
+              <>
+                <SectionItemTitle size="sm">{labels.guess}</SectionItemTitle>
+                <PageLinks pages={guesses} />
+              </>
+            )}
+          </div>
         )}
       </div>
     </>
@@ -120,15 +139,22 @@ const letterTo = ({ href }: Action, subject: string, lines: readonly string[]) =
 export function NotFoundPageWay({
   report,
   labels: ownLabels,
+  className,
+  children,
 }: {
   report?: Action | null;
   labels: Labels;
+  className?: string;
+  /** What stands before it from the start. */
+  children?: ReactNode;
 }) {
   const labels = { ...ourLabels, ...ownLabels };
   const from = useBrowser(cameFrom);
   const canGoBack = useBrowser(before);
+  if (!children && !canGoBack && !(from && report)) return null;
   return (
-    <>
+    <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-3 *:max-w-full", className)}>
+      {children}
       {canGoBack && (
         <button
           type="button"
@@ -147,6 +173,6 @@ export function NotFoundPageWay({
           </Link>
         </p>
       )}
-    </>
+    </div>
   );
 }

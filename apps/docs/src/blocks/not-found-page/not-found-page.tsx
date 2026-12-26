@@ -21,10 +21,8 @@ import {
   address as ourAddress,
   labels as ourLabels,
   locale as ourLocale,
-  pages as ourPages,
   picture as ourPicture,
   popular as ourPopular,
-  removed as ourRemoved,
   report as ourReport,
   scene as ourScene,
   search as ourSearch,
@@ -83,9 +81,9 @@ export function NotFoundPage({
   title = text.title,
   description = text.description,
   address = ourAddress,
-  pages = ourPages,
+  pages,
   popular = ourPopular,
-  removed = ourRemoved,
+  removed,
   search = ourSearch,
   action = ourAction,
   report = ourReport,
@@ -154,7 +152,7 @@ export function NotFoundPage({
       </NotFoundPageAddress>
       {search && (
         <search>
-          <form action={search.action} className="mt-8 flex max-w-lg flex-wrap gap-2">
+          <form action={search.action} className="flex max-w-lg flex-wrap gap-2">
             <SearchField
               name={search.name}
               size="lg"
@@ -172,17 +170,12 @@ export function NotFoundPage({
       )}
     </>
   );
-  const way = (
-    <div className="mt-6 flex flex-col items-start gap-3 empty:hidden *:max-w-full">
-      <NotFoundPageWay report={report} labels={ownLabels} />
-    </div>
-  );
 
   if (look === "picture") {
     return (
       <Section
         headingLevel={headingLevel}
-        className={cn("flex min-h-[min(48rem,90svh)] flex-col justify-center", className)}
+        className={cn("min-h-[min(48rem,90svh)]", className)}
         {...props}
       >
         {picture && (
@@ -190,9 +183,12 @@ export function NotFoundPage({
             {picture}
           </div>
         )}
-        <SectionPanel tone="outlined" className="max-w-xl @max-2xl:mt-28">
+        {/* It hangs from above. In the middle, each line that comes with the script would lift the title. */}
+        <SectionPanel tone="outlined" className="mt-28 max-w-xl @2xl:mt-[min(3rem,5svh)]">
           {help}
-          {way}
+          <NotFoundPageWay report={report} labels={ownLabels} className="mt-6">
+            {button}
+          </NotFoundPageWay>
         </SectionPanel>
       </Section>
     );
@@ -225,7 +221,7 @@ export function NotFoundPage({
           >
             {popular.map(({ title: name, href, description: about }) => (
               <LinkArea
-                key={href}
+                key={`${href} ${name}`}
                 render={<li />}
                 className="min-w-0 border-border border-t py-4 @2xl:@max-5xl:last:odd:col-span-2"
               >
@@ -238,7 +234,12 @@ export function NotFoundPage({
           </ul>
         </div>
       )}
-      {way}
+      {/* Where there is one, it stands in the section's own space below, so that the footer stays where it is. */}
+      <NotFoundPageWay
+        report={report}
+        labels={ownLabels}
+        className={cn("mt-6 [&>button]:-ms-4", popular.length > 0 && "@2xl:mt-2 @2xl:-mb-12")}
+      />
     </Section>
   );
 }
