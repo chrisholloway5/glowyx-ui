@@ -5,8 +5,8 @@ import { guideHref, guideList } from "../../apps/docs/src/content/guides.ts";
 import { repo } from "../items/load.ts";
 
 /**
- * Our answers for the OpenSSF Best Practices badge. bestpractices.dev reads them from the file when the
- * maintainer opens the form there, and leaves out, without a word, whatever it doesn't know. So this
+ * Our answers for the OpenSSF Best Practices badge. bestpractices.dev fills what is still empty in the
+ * maintainer's form from this file, and leaves out, without a word, whatever it doesn't know. So this
  * looks at what a person would no longer see.
  */
 const text = readFileSync(join(repo, ".bestpractices.json"), "utf8");
