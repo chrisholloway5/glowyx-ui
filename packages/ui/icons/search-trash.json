@@ -10,5 +10,8 @@
     "delete find",
     "throw away find"
   ],
-  "shapes": [{ "part": "lens" }, { "part": "badge-trash", "inside": true, "move": [-8.25, -8.25] }]
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-trash", "inside": true, "scale": 1.25, "move": [-8.25, -8.25] }
+  ]
 }

@@ -10,5 +10,8 @@
     "find number",
     "find channel"
   ],
-  "shapes": [{ "part": "lens" }, { "part": "badge-hash", "inside": true, "move": [-8.25, -8.25] }]
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-hash", "inside": true, "scale": 1.25, "move": [-8.25, -8.25] }
+  ]
 }

@@ -10,6 +10,9 @@
     "remove place",
     "take away place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -8.25] }],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ],
   "allow": { "pixels": "the mark sits in the middle of the round head, like every mark in a pin" }
 }

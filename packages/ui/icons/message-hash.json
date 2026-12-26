@@ -10,5 +10,8 @@
     "chat number",
     "chat channel"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-hash", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-hash", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

@@ -10,5 +10,8 @@
     "medical place",
     "health place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-medical", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

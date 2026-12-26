@@ -42,7 +42,6 @@
     "minus": { "category": "favorites" },
     "zap": { "category": "favorites" },
     "search": { "category": "favorites" },
-    "sparkle": { "category": "favorites" },
     "clock": { "category": "favorites" },
     "question": { "category": "favorites" },
     "user": { "category": "favorites" },
@@ -63,6 +62,7 @@
     "shield": { "category": "favorites" },
     "bell": { "category": "favorites" },
     "ban": { "category": "favorites" },
-    "off": { "category": "favorites" }
+    "off": { "category": "favorites" },
+    "sparkle": { "category": "favorites" }
   }
 }

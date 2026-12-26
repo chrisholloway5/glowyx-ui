@@ -10,5 +10,8 @@
     "call place",
     "place by phone"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-phone", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-phone", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

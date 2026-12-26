@@ -12,7 +12,6 @@
   ],
   "shapes": [
     { "part": "message" },
-    { "part": "badge-medical", "inside": true, "move": [-6.75, -9] }
-  ],
-  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

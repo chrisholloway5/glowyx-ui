@@ -10,5 +10,8 @@
     "edit chat",
     "change chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-pencil", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-pencil", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

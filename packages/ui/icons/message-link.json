@@ -10,5 +10,8 @@
     "chat link",
     "linked chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-link", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-link", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

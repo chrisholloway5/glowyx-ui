@@ -10,5 +10,8 @@
     "filter chat",
     "sort chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-filter", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-filter", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

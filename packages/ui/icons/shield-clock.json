@@ -10,5 +10,8 @@
     "security history",
     "recent security"
   ],
-  "shapes": [{ "part": "shield" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -7.5] }]
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
+  ]
 }

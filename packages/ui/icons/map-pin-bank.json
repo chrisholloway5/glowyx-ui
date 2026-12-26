@@ -10,5 +10,8 @@
     "bank place",
     "financial place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-bank", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-bank", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

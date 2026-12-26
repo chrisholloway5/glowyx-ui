@@ -10,5 +10,8 @@
     "loved place",
     "liked place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-heart", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

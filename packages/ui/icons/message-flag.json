@@ -10,5 +10,8 @@
     "report chat",
     "mark chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-flag", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-flag", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

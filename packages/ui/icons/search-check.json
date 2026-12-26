@@ -10,5 +10,8 @@
     "find done",
     "approved find"
   ],
-  "shapes": [{ "part": "lens" }, { "part": "badge-check", "inside": true, "move": [-8.25, -8.25] }]
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-8.25, -8.25] }
+  ]
 }

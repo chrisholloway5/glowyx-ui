@@ -10,5 +10,8 @@
     "hot place",
     "place heat"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-flame", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

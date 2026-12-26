@@ -10,5 +10,8 @@
     "find online",
     "public find"
   ],
-  "shapes": [{ "part": "lens" }, { "part": "badge-globe", "inside": true, "move": [-8.25, -8.25] }]
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-8.25, -8.25] }
+  ]
 }

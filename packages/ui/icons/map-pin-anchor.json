@@ -10,5 +10,8 @@
     "harbor place",
     "port place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-anchor", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-anchor", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

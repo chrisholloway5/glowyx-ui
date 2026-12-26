@@ -3,6 +3,5 @@
   "title": "Message with star",
   "category": "communication",
   "tags": ["review", "testimonial", "rating", "praise"],
-  "shapes": [{ "part": "message" }, { "role": "dot", "star": [12, 10.25, 5, 2.5, 5], "r": 0.5 }],
-  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
+  "shapes": [{ "part": "message" }, { "role": "dot", "star": [12, 10.25, 5, 2.5, 5], "r": 0.5 }]
 }

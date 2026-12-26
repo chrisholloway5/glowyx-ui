@@ -12,6 +12,6 @@
   ],
   "shapes": [
     { "part": "shield" },
-    { "part": "badge-percent", "inside": true, "move": [-6.75, -7.5] }
+    { "part": "badge-percent", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
   ]
 }

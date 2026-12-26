@@ -10,5 +10,8 @@
     "place by car",
     "place for drivers"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-car", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-car", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

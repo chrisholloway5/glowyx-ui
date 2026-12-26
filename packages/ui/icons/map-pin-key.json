@@ -10,5 +10,8 @@
     "place access",
     "place permission"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-key", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

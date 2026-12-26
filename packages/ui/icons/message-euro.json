@@ -10,5 +10,8 @@
     "chat in euro",
     "euro chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-euro", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-euro", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

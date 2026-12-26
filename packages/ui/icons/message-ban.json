@@ -10,5 +10,8 @@
     "blocked chat",
     "no chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-ban", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-ban", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

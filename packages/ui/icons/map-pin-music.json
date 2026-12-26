@@ -10,5 +10,8 @@
     "place music",
     "place song"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-music", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-music", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

@@ -10,5 +10,8 @@
     "find place",
     "look for place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-search", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }
