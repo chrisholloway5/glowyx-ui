@@ -310,6 +310,21 @@ ${sourceLine(files.button ?? [])}`}
             A component's own page gives its full address instead of a short name. Both add the same
             files; the address works before you have named the registry.
           </P>
+          <SubHeading>Find pieces from the command line or your editor</SubHeading>
+          <P>Once the registry has its name, search it by words:</P>
+          <InstallCommand
+            command={'npx shadcn@latest search @glowyx -q "date picker"'}
+            what="the command to search our registry"
+          />
+          <P>
+            The shadcn CLI can also connect your editor to it. Run this, then ask for a piece by
+            what it does. In place of <InlineCode>vscode</InlineCode> it takes{" "}
+            <InlineCode>cursor</InlineCode> and the names of other editors, which its help lists.
+          </P>
+          <InstallCommand
+            command="npx shadcn@latest mcp init --client vscode"
+            what="the command that connects your editor"
+          />
           <SubHeading>With an older components.json</SubHeading>
           <P>
             Most components bring files for your <InlineCode>lib</InlineCode> and{" "}

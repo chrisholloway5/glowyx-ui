@@ -46,6 +46,14 @@ describe("what a page tells search engines", () => {
     expect(wrong).toEqual([]);
   });
 
+  it("is the site and the library on the front page", () => {
+    vi.stubEnv("NPM_VERSION", "0.9.0");
+    expect(structuredData("/")).toMatchObject([
+      { "@type": "WebSite", name: "Glowyx UI", url: `${HOST}/` },
+      { "@type": "SoftwareSourceCode", name: "Glowyx UI", version: "0.9.0" },
+    ]);
+  });
+
   it("is a piece's source too, with its version once npm has it", () => {
     vi.stubEnv("NPM_VERSION", "0.9.0");
     vi.stubEnv("NPM_EXPORTS", ". ./dialog");

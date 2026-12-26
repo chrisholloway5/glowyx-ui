@@ -20,6 +20,21 @@ export interface Packed {
   files: { path: string }[];
 }
 
+/** What npm has signed for a version, from its address /-/npm/v1/attestations. */
+export interface Signed {
+  attestations: { predicateType: string; bundle: { dsseEnvelope: { payload: string } } }[];
+}
+
+/** npm's record of where a file was built, as the one line that gh reads. Undefined if it has none. */
+export function npmProvenance({ attestations }: Signed, sha512: string): string | undefined {
+  const found = attestations.find(({ predicateType, bundle }) => {
+    if (predicateType !== "https://slsa.dev/provenance/v1") return false;
+    const { subject } = JSON.parse(Buffer.from(bundle.dsseEnvelope.payload, "base64").toString());
+    return subject.some(({ digest }: { digest: { sha512?: string } }) => digest.sha512 === sha512);
+  });
+  return found && `${JSON.stringify(found.bundle)}\n`;
+}
+
 /** The changelog's text for a version, or undefined if it says nothing about it. */
 export function changelogEntry(changelog: string, version: string): string | undefined {
   const [, ...sections] = changelog.split(/^## /m);
@@ -159,14 +174,14 @@ export function stagedSummary(packed: Packed, stageId?: string): string {
     : "";
   return `## glowyx-ui ${packed.version} is waiting for your approval
 
-It is staged on npm. Nobody can install it yet.
+It is staged on npm. Nobody can install it from there yet.
 
 ${packedTable(packed)}
 
 1. Sign in to [npmjs.com](https://www.npmjs.com) with the account that owns glowyx-ui.
 2. Open your account settings, then **Staged Packages**.
 3. Find glowyx-ui ${packed.version} and compare its SHASUM with the one above.
-4. Click **Approve** and confirm with your second factor. To stop the release, click **Reject** instead.
+4. Click **Approve** and confirm with your second factor. To stop the release, click **Reject** instead, and delete the GitHub Release and its tag: the same file is there, where anybody can download it.
 ${command}
 After that, npm scans the package. It can take 15 minutes or more before \`npm install glowyx-ui\` finds it.
 `;

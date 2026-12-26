@@ -1,4 +1,6 @@
 /** What a version holds. The roadmap counts from the last one what is new in the next. */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Kind } from "../../apps/docs/src/content/item.ts";
 import { hasPage, kinds } from "../../apps/docs/src/content/kinds.ts";
 import { byPath, type Library, SOURCES } from "../items/library.ts";
@@ -9,12 +11,15 @@ import { themeCounts } from "../theme/write-lists.ts";
 /** The contents of the last version. A release writes it (record.ts), and nobody edits it. */
 export const RELEASED = "scripts/release/released.json";
 
+/** The kit for Figma is there when its plugin is. */
+export const KIT = "apps/figma/manifest.json";
+
 export interface Contents {
   version: string;
   /** The ids of its pieces, by kind. Shared code isn't among them. */
   pieces: Readonly<Partial<Record<Kind, readonly string[]>>>;
   /** What has no ids. An icon counts once, however many styles it has. 0.1.0 had no icons and no ready-made styles, and didn't count the rest. */
-  counts: Readonly<Partial<Record<"looks" | "icons" | "styles" | "variables", number>>>;
+  counts: Readonly<Partial<Record<"looks" | "icons" | "styles" | "variables" | "kits", number>>>;
 }
 
 export function lastRelease({ read }: Pick<Library, "read">): Contents {
@@ -66,6 +71,7 @@ export function contentsOf(library: Library, version: string) {
       icons: drawingFiles(library).length,
       styles: stylesOf(library).reduce((sum, { count }) => sum + count, 0),
       variables: themeCounts(library).variables,
+      ...(existsSync(join(library.root, KIT)) ? { kits: 1 } : {}),
     },
   } satisfies Contents;
 }

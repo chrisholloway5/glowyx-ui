@@ -87,7 +87,7 @@ export function outputPathFor(repoPath: string): string {
  * wherever the components folder has another name. A package file's type says where it goes. A stylesheet
  * has no alias, so it goes into the folder `styles` beside package.json.
  */
-function targetFor(repoPath: string): string | undefined {
+export function targetFor(repoPath: string): string | undefined {
   if (repoPath.endsWith(".css")) return `~/styles/${posix.basename(repoPath)}`;
   const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
   return blockPath && `@components/${blockPath}`;

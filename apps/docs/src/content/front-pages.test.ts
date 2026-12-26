@@ -18,9 +18,11 @@ import { readSnippet } from "./recipes.ts";
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const read = (path: string) => readFileSync(join(repo, path), "utf8");
 const pages = [
+  ...readdirSync(join(repo, "docs", "roadmap")).map((file) => `docs/roadmap/${file}`),
   "README.md",
   "packages/ui/README.md",
   "CONTRIBUTING.md",
+  "ROADMAP.md",
   "SECURITY.md",
   "SUPPORT.md",
   "docs/adding-a-piece.md",
@@ -47,8 +49,12 @@ const numbers = (text = "") =>
 
 const sum = (list: readonly number[]) => list.reduce((total, one) => total + one, 0);
 
-/** The roadmap's sections on the versions, each from its number on. */
-const [, firstVersion = "", ...laterVersions] = read("wiki/Roadmap.md").split(/^## (?=\d+\.\d)/m);
+/** The roadmap's plans, and its sections on the versions that are out, each from its number on. */
+const [plans = "", isOut = ""] = read("ROADMAP.md").split("\n## What is out\n");
+const [, ...versions] = isOut.split(/^### (?=\d+\.\d)/m);
+const [firstVersion = "", ...laterVersions] = versions.reverse();
+/** What sync says of the version that is being built. Empty while nothing is new. */
+const readySoFar = plans.match(/<!-- sync:next -->\n([\s\S]*?)<!-- \/sync:next -->/)?.[1]?.trim();
 
 /** The rows of the tables in one: what, how many there are, how many of them are new, and words. */
 const rowsOf = (section: string) =>
@@ -164,7 +170,9 @@ describe("the front pages", () => {
   it("the roadmap's numbers for each later version fit each other, and the version before it", () => {
     expect(laterVersions.length).toBeGreaterThan(0);
     let before = Number(firstVersion.match(/(\d+) components\b/)?.[1]);
-    for (const section of laterVersions) {
+    // A branch where nothing is new says in a sentence how far the next version is, without its tables.
+    const next = readySoFar?.includes("\n| In ") ? [readySoFar] : [];
+    for (const section of [...laterVersions, ...next]) {
       const [heading = ""] = section.split("\n");
       // One that only fixes things has nothing to count, and lists them.
       if (/: fixes$/.test(heading)) {
@@ -185,14 +193,15 @@ describe("the front pages", () => {
         expect(sum(numbers(row(what)?.words)), `${heading}: ${what}`).toBe(row(what)?.all ?? 0);
       }
 
-      const [, from, to] = heading.match(/: from ([\d,]+) components to ([\d,]+)$/) ?? [];
-      if (!from) continue;
       const drawn = row("Components, charts, effects and animated icons");
-      expect([...numbers(from), ...numbers(to)], heading).toEqual([before, drawn?.all]);
-      before = drawn?.all ?? 0;
-      expect(sum(groups.map(({ added }) => added)), heading).toBe(drawn?.added);
-      if (section.includes(" by group:")) {
-        expect(sum(groups.map(({ all }) => all)), heading).toBe(drawn?.all);
+      if (!drawn) continue;
+      const [, from, to] = heading.match(/: from ([\d,]+) components to ([\d,]+)$/) ?? [];
+      if (section !== readySoFar)
+        expect([...numbers(from), ...numbers(to)], heading).toEqual([before, drawn.all]);
+      before = drawn.all;
+      expect(sum(groups.map(({ added }) => added)), heading).toBe(drawn.added);
+      if (section.includes(" by group</summary>")) {
+        expect(sum(groups.map(({ all }) => all)), heading).toBe(drawn.all);
       }
       for (const { what, added, words } of groups) {
         expect(new Set(words.split(", ")).size, `${heading}: ${what}`).toBe(Math.min(added, 6));
@@ -201,15 +210,35 @@ describe("the front pages", () => {
   });
 
   it("the roadmap has one place for the version that is being built", () => {
-    expect(read("wiki/Roadmap.md").match(/<!-- sync:(?:release|next) -->/g)).toHaveLength(1);
+    expect(read("ROADMAP.md").match(/<!-- sync:next -->/g)).toHaveLength(1);
   });
 
   it("the roadmap plans nothing that is there already", () => {
-    const list = read("wiki/Roadmap.md").match(/^- \*\*More components.+ among them (.+)\.$/m)?.[1];
-    const planned = names(list).map((name) => name.replace(/^an? /, ""));
+    const lists = [...plans.matchAll(/^- \[ \] .+ among them (.+)\.$/gm)];
+    const planned = lists
+      .flatMap(([, list]) => names(list))
+      .map((name) => name.replace(/^an? /, ""));
     expect(planned.length).toBeGreaterThan(1);
     const there = pieces.map(({ title }) => title.toLowerCase());
     expect(planned.filter((name) => there.includes(name))).toEqual([]);
+  });
+
+  // Sync drops what is there. What a piece is called on the plan alone would stay on it for good.
+  it("the roadmap names nothing twice, whether it is there or still to come", () => {
+    const toCome = [...plans.matchAll(/<!-- sync:plan-[\d.]+ -->([\s\S]*?)<!-- \/sync:plan-/g)]
+      .flatMap(([, part = ""]) => [...part.matchAll(/^(?:- \*\*[^*]+:\*\* )?(\w.*, .*)$/gm)])
+      .flatMap(([, list = ""]) => list.split(", "));
+    expect(toCome.length).toBeGreaterThan(1);
+    const there = new Set(pieces.map(({ title }) => title));
+    expect(toCome.filter((name) => there.has(name))).toEqual([]);
+    expect(toCome.filter((name, i) => toCome.indexOf(name) !== i)).toEqual([]);
+  });
+
+  it("the roadmap has a place for the pieces of every version that has some, and a page for each", () => {
+    const planned = readdirSync(join(repo, "docs", "roadmap")).filter((file) => /^\d/.test(file));
+    const isToCome = (file: string) => read(`docs/roadmap/${file}`).includes("# What comes in");
+    const marks = [...plans.matchAll(/<!-- sync:plan-([\d.]+) -->/g)].map(([, own]) => `${own}.md`);
+    expect(marks).toEqual(planned.filter(isToCome));
   });
 
   it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(
@@ -222,7 +251,7 @@ describe("the front pages", () => {
   );
 
   // A count that somebody writes is wrong as soon as the next piece is in.
-  it.each(pages.filter((page) => page !== "wiki/Roadmap.md"))(
+  it.each(pages.filter((page) => !/roadmap/i.test(page)))(
     "%s has no count but those that sync writes",
     (page) => {
       const text = read(page).replace(/<!-- sync:([\w-]+) -->[\s\S]*?<!-- \/sync:\1 -->/g, "");
