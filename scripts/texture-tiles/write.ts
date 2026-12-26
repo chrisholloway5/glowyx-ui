@@ -136,7 +136,7 @@ function flecks(): string {
   const size = 113;
   const random = dice(23);
   let d = "";
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 22; i++) {
     const [x, y] = [random() * size, random() * size];
     // Many small ones and a few large.
     const wide = 0.7 + random() ** 3 * 1.8;
@@ -158,7 +158,7 @@ function fibres(): string {
   const size = 181;
   const random = dice(11);
   let d = "";
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 13; i++) {
     let angle = random() * 2 * Math.PI;
     const long = 24 + random() * 44;
     let [x, y] = [0, 0];
