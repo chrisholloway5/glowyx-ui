@@ -21,8 +21,11 @@ interface Limit {
   /** Its HTML, as it is and gzipped. */
   html: number;
   gz: number;
-  /** What script and HTML may be on average: what grows on every page of the kind shows here first. */
-  average?: { script: number; html: number };
+  /**
+   * What may be on average of script, of HTML, and of React's data, which a link to the page fetches in
+   * place of it: what grows on every page of the kind shows here first.
+   */
+  average?: { script: number; html: number; data: number };
 }
 
 const kB = 1_000;
@@ -31,9 +34,10 @@ const MB = 1_000_000;
 /**
  * What a page may weigh, by its kind: what the heaviest one weighs, and 5 to 10% of room. Script is
  * what a visitor waits for. Every page has 137 kB of Next.js and React and about 40 of our header,
- * and one in the docs 12 more for the sidebar. HTML travels gzipped, at a tenth of its size: about
- * half of it is the class names of our components. As it is, it counts for the whole site, by its
- * average.
+ * and one in the docs 12 more for the sidebar. HTML travels gzipped, at a seventh of its size: about a
+ * third of it is the class names of our components. As it is, it counts for the whole site, by its
+ * average. What the site's own frame draws on every page weighs that much on each of them, which is why
+ * it has its looks by name (apps/docs/src/site/looks.ts).
  */
 export const limits = {
   drawn: {
@@ -41,31 +45,32 @@ export const limits = {
     // Period Picker has calendars, a select, tabs and the charts of its examples. Button's page has 235 kB.
     script: 430 * kB,
     // Year Calendar draws three years, and each of their days has its class names.
-    html: 1_290 * kB,
+    html: 1_000 * kB,
     // The curves and the tables of four Ridgeline Charts: numbers that differ hardly shrink.
-    gz: 110 * kB,
-    average: { script: 288 * kB, html: 500 * kB },
+    gz: 96 * kB,
+    average: { script: 288 * kB, html: 260 * kB, data: 79 * kB },
   },
   plain: {
     title: "Hook, theme, font",
     // Preset Field shows a form with a select, a number field and a segmented control.
     script: 318 * kB,
     // Preset Brand shows each of its eighteen colours on the same card, field, switches and buttons.
-    html: 715 * kB,
+    html: 615 * kB,
     // The code of all the files that Use Data Table brings along.
-    gz: 43 * kB,
+    gz: 37 * kB,
+    average: { script: 252 * kB, html: 137 * kB, data: 48 * kB },
   },
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
-  template: { title: "Template", script: 240 * kB, html: 235 * kB, gz: 27 * kB },
-  alone: { title: "Template alone", script: 314 * kB, html: 180 * kB, gz: 23 * kB },
+  template: { title: "Template", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
+  alone: { title: "Template alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
   // The names of 1,245 icons, to find one as you type, and a select and a slider for their look.
-  list: { title: "List", script: 323 * kB, html: 455 * kB, gz: 46 * kB },
+  list: { title: "List", script: 323 * kB, html: 420 * kB, gz: 44 * kB },
   // Getting Started has a dialog to try, and the steps for each way to begin.
-  guide: { title: "Guide", script: 260 * kB, html: 365 * kB, gz: 39 * kB },
+  guide: { title: "Guide", script: 260 * kB, html: 240 * kB, gz: 35 * kB },
   // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
-  tool: { title: "Theme maker", script: 423 * kB, html: 280 * kB, gz: 31 * kB },
+  tool: { title: "Theme maker", script: 423 * kB, html: 252 * kB, gz: 30 * kB },
   // As it goes live, with all its pictures and with what npm has, it is heavier than in a pull request.
-  landing: { title: "Landing page", script: 232 * kB, html: 270 * kB, gz: 38 * kB },
+  landing: { title: "Landing page", script: 232 * kB, html: 230 * kB, gz: 38 * kB },
 } as const satisfies Readonly<Record<string, Limit>>;
 
 export type PageKind = keyof typeof limits;
@@ -184,6 +189,8 @@ export interface Page {
   path: string;
   kind: PageKind;
   html: number;
+  /** Its `index.txt`, as it is. */
+  data: number;
   gz: number;
   script: number;
 }
@@ -237,7 +244,14 @@ export async function weigh(
     if (!kind || /<meta http-equiv="refresh"/i.test(html)) return;
     try {
       const script = await scriptWeight(html, out, weighFile);
-      pages.push({ path, kind, html: bytes.length, gz: (await pack(bytes)).length, script });
+      pages.push({
+        path,
+        kind,
+        html: bytes.length,
+        data: files.get(path.replace(/\.html$/, ".txt")) ?? 0,
+        gz: (await pack(bytes)).length,
+        script,
+      });
     } catch (error) {
       problems.push(`${path} names a script that isn't there: ${(error as Error).message}`);
     }
@@ -312,7 +326,7 @@ export function judge({ pages, files, late, problems: found }: Weights) {
   for (const [kind, limit] of Object.entries(limits) as [PageKind, Limit][]) {
     const own = pages.filter((page) => page.kind === kind);
     if (own.length === 0) continue;
-    const by = (key: "html" | "gz" | "script") =>
+    const by = (key: "html" | "data" | "gz" | "script") =>
       own.map((page) => [nameOf(page.path), page[key]] as const);
     rows.push(
       row(`${limit.title}: script, gzipped`, by("script"), limit.script),
@@ -322,6 +336,7 @@ export function judge({ pages, files, late, problems: found }: Weights) {
     for (const [key, what, unit] of [
       ["script", "script, gzipped,", "of script, gzipped"],
       ["html", "HTML", "of HTML"],
+      ["data", "data for a link", "of data"],
     ] as const) {
       const most = limit.average?.[key];
       if (!most) continue;

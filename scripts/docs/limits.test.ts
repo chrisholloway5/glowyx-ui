@@ -130,6 +130,7 @@ describe("judge", () => {
     path,
     kind: "drawn",
     html: 100_000,
+    data: 40_000,
     gz: 20_000,
     script: 200_000,
     ...weights,
@@ -156,6 +157,8 @@ describe("judge", () => {
           page("docs/components/a/index.html", { script: script + 1 }),
           page("docs/components/b/index.html", { gz: 0.95 * gz }),
           page("docs/components/c/index.html", { html: 0.94 * html }),
+          // Light ones beside them keep the averages within their limits.
+          ...["d", "e", "f"].map((id) => page(`docs/components/${id}/index.html`)),
         ],
       }),
     );
@@ -167,16 +170,25 @@ describe("judge", () => {
   });
 
   it("finds what has grown on every page in the average, where no single one is over", () => {
-    const heavier = { script: average.script + 1, html: average.html + 1 };
+    const heavier = {
+      script: average.script + 1,
+      html: average.html + 1,
+      data: average.data + 1,
+    };
     const { rows, problems } = judge(
       weights({ pages: ["a", "b"].map((id) => page(`docs/components/${id}/index.html`, heavier)) }),
     );
     expect(problems).toEqual([
       `Component: script, gzipped, on average: ${show(average.script)} of script, gzipped, over ${show(average.script)}`,
       `Component: HTML on average: ${show(average.html)} of HTML, over ${show(average.html)}`,
+      `Component: data for a link on average: ${show(average.data)} of data, over ${show(average.data)}`,
     ]);
     const over = rows.filter(({ state }) => state === "over").map(({ title }) => title);
-    expect(over).toEqual(["Component: script, gzipped, on average", "Component: HTML on average"]);
+    expect(over).toEqual([
+      "Component: script, gzipped, on average",
+      "Component: HTML on average",
+      "Component: data for a link on average",
+    ]);
   });
 
   it("adds up the lists of names, and holds each code file alone", () => {
@@ -234,6 +246,7 @@ describe("judge", () => {
 it("reads an export", async () => {
   await put("_next/a.js", heavy(3000));
   await put("index.html", '<title>Home</title><script src="/_next/a.js"></script>');
+  await put("index.txt", "0:{}");
   await put("docs/index.html", '<meta http-equiv="refresh" content="0;url=/">');
   await put("docs/components/button/index.html", '<script src="/_next/gone.js"></script>');
   const line = 'export const shopHome = "All the bikes that we have in the shop";';
@@ -245,7 +258,9 @@ it("reads an export", async () => {
     ["index.html", "landing"],
   ]);
   expect(weights.pages[1]?.script).toBeGreaterThan(3000);
-  expect(weights.files.size).toBe(6);
+  // The page's data, which a link to it fetches. The other page has none.
+  expect(weights.pages.map(({ data }) => data)).toEqual([0, 4]);
+  expect(weights.files.size).toBe(7);
   expect([...weights.late.keys()]).toEqual(["search/components.json"]);
   expect(weights.problems).toHaveLength(2);
   expect(weights.problems.join()).toMatch(/button.*gone\.js/);
