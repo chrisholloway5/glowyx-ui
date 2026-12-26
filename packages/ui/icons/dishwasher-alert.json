@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-alert",
+  "title": "Dishwasher with alert",
+  "category": "appliances",
+  "tags": [
+    "dishwasher warning",
+    "dishwasher problem",
+    "dishwasher error",
+    "check dishwasher",
+    "dishes warning",
+    "dishes problem"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

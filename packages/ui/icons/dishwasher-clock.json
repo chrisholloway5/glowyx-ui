@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-clock",
+  "title": "Dishwasher with clock",
+  "category": "appliances",
+  "tags": [
+    "dishwasher history",
+    "recent dishwasher",
+    "scheduled dishwasher",
+    "dishwasher time",
+    "dishes history",
+    "recent dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

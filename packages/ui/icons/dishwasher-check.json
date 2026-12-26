@@ -1,0 +1,17 @@
+{
+  "id": "dishwasher-check",
+  "title": "Dishwasher with check",
+  "category": "appliances",
+  "tags": [
+    "dishwasher done",
+    "approved dishwasher",
+    "confirmed dishwasher",
+    "dishwasher complete",
+    "dishes done",
+    "approved dishes"
+  ],
+  "shapes": [
+    { "part": "dishwasher-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
