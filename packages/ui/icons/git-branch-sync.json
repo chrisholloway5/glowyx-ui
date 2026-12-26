@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-sync",
+  "title": "Git branch with round arrow",
+  "category": "development",
+  "tags": [
+    "refresh branch",
+    "sync branch",
+    "update branch",
+    "renew branch",
+    "refresh version control",
+    "sync version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-sync" }]
+}

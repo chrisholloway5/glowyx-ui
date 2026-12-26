@@ -1,0 +1,15 @@
+{
+  "id": "git-branch-undo",
+  "title": "Git branch with arrow back",
+  "category": "development",
+  "tags": [
+    "restore branch",
+    "undo branch",
+    "return branch",
+    "revert branch",
+    "restore version control",
+    "undo version control"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-undo" }]
+}

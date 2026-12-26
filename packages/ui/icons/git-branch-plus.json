@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-plus",
+  "title": "Git branch with plus",
+  "category": "development",
+  "tags": [
+    "add branch",
+    "new branch",
+    "create branch",
+    "extra branch",
+    "add version control",
+    "new version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-plus" }]
+}

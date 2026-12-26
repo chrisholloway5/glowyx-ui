@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-down",
+  "title": "Git branch with arrow down",
+  "category": "development",
+  "tags": [
+    "download branch",
+    "branch down",
+    "save branch",
+    "lower branch",
+    "download version control",
+    "version control down"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-up",
+  "title": "Git branch with arrow up",
+  "category": "development",
+  "tags": [
+    "upload branch",
+    "branch up",
+    "send branch",
+    "raise branch",
+    "upload version control",
+    "version control up"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-arrow-up" }]
+}

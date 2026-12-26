@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-clock",
+  "title": "Git branch with clock",
+  "category": "development",
+  "tags": [
+    "branch history",
+    "recent branch",
+    "scheduled branch",
+    "branch time",
+    "version control history",
+    "recent version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-clock" }]
+}

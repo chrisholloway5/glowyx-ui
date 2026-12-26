@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-share",
+  "title": "Git branch with arrow out",
+  "category": "development",
+  "tags": [
+    "share branch",
+    "open branch",
+    "export branch",
+    "external branch",
+    "share version control",
+    "open version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-arrow-out" }]
+}

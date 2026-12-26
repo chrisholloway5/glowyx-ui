@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-x",
+  "title": "Git branch with cross",
+  "category": "development",
+  "tags": [
+    "delete branch",
+    "cancel branch",
+    "branch failed",
+    "close branch",
+    "delete version control",
+    "cancel version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-cross" }]
+}

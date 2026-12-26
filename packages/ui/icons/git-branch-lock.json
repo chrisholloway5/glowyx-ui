@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-lock",
+  "title": "Git branch with lock",
+  "category": "development",
+  "tags": [
+    "private branch",
+    "locked branch",
+    "protected branch",
+    "secure branch",
+    "private version control",
+    "locked version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-lock" }]
+}
