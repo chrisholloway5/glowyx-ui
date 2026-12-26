@@ -704,6 +704,19 @@ describe("a box that is turned", () => {
     expect(odd).toEqual([]);
   });
 
+  it("has a line on one side as a strip that is turned with it", async () => {
+    const from = page();
+    const line = { "border-left-style": "solid", "border-left-width": "2px" };
+    const look = { ...line, "border-left-color": "rgb(0, 0, 255)" };
+    const leaning = { matrix: [1, 0, 0.5, 1], size: [20, 10] } as const;
+    const root = from.box([0, 0, 40, 20], { look: fill }, [
+      from.box([0, 0, 25, 10], { look }, [], { turned: leaning }),
+    ]);
+    const { kit, odd } = await layersOf(from, root);
+    expect(JSON.stringify(kit)).toContain("M 0 0 L 2 0 L 7 10 L 5 10 Z");
+    expect(odd).toEqual([]);
+  });
+
   it("can't be shown with words in it", async () => {
     const from = page();
     const root = from.box([0, 0, 40, 40], {}, [

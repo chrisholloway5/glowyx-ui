@@ -3,7 +3,7 @@
  * in the page's own coordinates, with what the sheet says of their sizes. place.ts then lays it out.
  */
 import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
-import { rect } from "../icons/geometry.ts";
+import { rect, type Subpath } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import { filterOf, type Tint } from "./filters.ts";
 import { turnedWay } from "./gradients.ts";
@@ -440,14 +440,14 @@ export class Drafter {
     return [{ ...common, is: "box", kids: [], look }];
   }
 
-  /** A box without content that is turned, such as a small diamond: its shape as it stands there. */
-  #turned({ matrix, size }: Turned, box: Rect, look: Look, common: Common): Draft[] {
+  /** A box that is turned, such as a small diamond, without what is in it: its shape as it stands there. */
+  #turned(turned: Turned, box: Rect, look: Look, common: Common): Draft[] {
     if (!this.paints(look, box)) return [];
-    const [[a, b, c, d], [width, height]] = [matrix, size];
+    const [width, height] = turned.size;
     const own: Rect = [0, 0, width, height];
     const fills = look.fills(own, this.#odd).map((fill) => {
       if (fill.kind === "solid" || fill.kind === "image") return fill;
-      const transform = turnedWay(fill.transform, matrix, size, [box[2], box[3]]);
+      const transform = turnedWay(fill.transform, turned.matrix, turned.size, [box[2], box[3]]);
       return { ...fill, transform };
     });
     const border = look.border(own, this.#odd);
@@ -456,11 +456,10 @@ export class Drafter {
     const shape = (
       off: number,
       more: Pick<KitVector, "fills" | "stroke">,
-    ): KitVector | undefined => {
-      const [wide, high] = [width + 2 * off, height + 2 * off];
-      const round = corner > 0 ? Math.max(0, corner + off) : 0;
-      const outline = rect(-wide / 2, -high / 2, wide, high, round);
-      const subpaths = moved(pathData([outline]), [a, b, c, d, box[2] / 2, box[3] / 2]);
+      [x, y, wide, high]: Rect = [-off, -off, width + 2 * off, height + 2 * off],
+    ): KitVector => {
+      const outline = rect(x, y, wide, high, corner > 0 ? Math.max(0, corner + off) : 0);
+      const subpaths = turnedShape(pathData([outline]), turned, box);
       const { left, top, right, bottom } = boundsOf(subpaths);
       return {
         ...{ kind: "vector", name: "shape", x: left, y: top },
@@ -471,18 +470,32 @@ export class Drafter {
     };
     const line = (off: number, weight: number, paint: KitPaint) =>
       shape(off, { stroke: { paint, weight, align: "CENTER" } });
-    const weight = border?.weight ?? 0;
-    const isUneven = typeof weight !== "number" || border?.paint.kind === "linear";
-    if (isUneven || soft.length > 0) this.#odd("a turned box");
-    const parts = [
+    // Figma has no line on one side of a shape: each side is a strip of its own.
+    const { weight = 0, paint = undefined } = border ?? {};
+    const [top, right, bottom, left] = look.borders();
+    const isUneven = typeof weight !== "number";
+    const strips: Rect[] = isUneven
+      ? [
+          [0, 0, width, top],
+          [width - right, top, right, height - top - bottom],
+          [0, height - bottom, width, bottom],
+          [0, top, left, height - top - bottom],
+        ]
+      : [];
+    const isStrange = paint?.kind === "linear" || (isUneven && corner > 0);
+    if (isStrange || soft.length > 0) this.#odd("a turned box");
+    const parts: KitVector[] = [
       ...rings
         .filter(({ inner }) => !inner)
         .map(({ spread, color, variable }) =>
           line(spread / 2, spread, { kind: "solid", color, ...(variable && { variable }) }),
         ),
       ...(fills.length > 0 ? [shape(0, { fills })] : []),
-      ...(border && !isUneven ? [line(-Number(weight) / 2, Number(weight), border.paint)] : []),
-    ].filter((part) => part !== undefined);
+      ...(paint && !isUneven ? [line(-weight / 2, weight, paint)] : []),
+      ...strips
+        .filter(([, , wide, high]) => paint && wide > 0 && high > 0)
+        .map((strip) => shape(0, { fills: paint ? [paint] : [] }, strip)),
+    ];
     return [{ ...common, is: "art", parts, said: ["set", "set"] }];
   }
 
@@ -1101,11 +1114,13 @@ const inner = ([a, b, c, d]: Four, [top, right, bottom, left]: Four): Four => [
 ];
 
 /** Where a path of a turned box lies in the plain box around it. */
-function turnedPath(data: string, { matrix, size: [wide, high] }: Turned, box: Rect): string {
+function turnedShape(data: string, { matrix, size: [wide, high] }: Turned, box: Rect): Subpath[] {
   const [a, b, c, d] = matrix;
   const [x, y] = [(box[2] - a * wide - c * high) / 2, (box[3] - b * wide - d * high) / 2];
-  return pathData(moved(data, [a, b, c, d, x, y]));
+  return moved(data, [a, b, c, d, x, y]);
 }
+const turnedPath = (data: string, turned: Turned, box: Rect) =>
+  pathData(turnedShape(data, turned, box));
 
 /** What hides all of a box that isn't in a shape of it: a frame that cuts, or a mask. */
 function veilOf(cut: Exclude<Cut, string>, box: Rect): Veil {
