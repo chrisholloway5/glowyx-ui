@@ -63,6 +63,11 @@ describe("fontFallbackCss", () => {
     ]);
   });
 
+  it("has a stand-in on Linux for a font with serifs too, and not only for one without", () => {
+    const sources = rules(fontFallbackCss("font-instrument-serif").css).map(({ src }) => src);
+    expect(sources.join()).toContain('local("Liberation Serif"), local("LiberationSerif")');
+  });
+
   it("knows the library's fonts by their ids, and the names their packages give them", () => {
     const { css, fontFamily } = fontFallbackCss("font-inter");
     expect(fontFamily).toBe(

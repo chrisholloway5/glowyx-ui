@@ -55,19 +55,33 @@ export function SiteHeaderMenus({
   start = ourStart,
   labels: ownLabels,
   path,
+  className,
   ...props
 }: SiteHeaderMenusProps) {
   const labels = { ...ourLabels, ...ownLabels };
   return (
-    <Navbar height="lg" {...props}>
+    <Navbar
+      height="lg"
+      {...props}
+      // Without scripts neither the sheet nor a panel opens. So the plain links stand below the logo on a phone,
+      // and the pages of the panels have to be in the footer.
+      className={cn("noscript:max-md:*:data-[slot=navbar-row]:flex-wrap", className)}
+    >
       <NavbarBrand href={home} homeLabel={labels.home}>
         {brand}
       </NavbarBrand>
-      <NavbarContent align="center" showFrom="md">
+      <NavbarContent
+        align="center"
+        showFrom="md"
+        className="noscript:max-md:order-last noscript:max-md:-ms-3 noscript:max-md:flex noscript:max-md:basis-full"
+      >
         <NavigationMenu label={labels.main} moreLabel={labels.more} path={path} align="center">
           <NavigationMenuList>
             {entries.map((entry) => (
-              <NavigationMenuItem key={entry.label}>
+              <NavigationMenuItem
+                key={entry.label}
+                className={cn("pages" in entry && "noscript:hidden")}
+              >
                 {"pages" in entry ? (
                   <>
                     <NavigationMenuTrigger>{entry.label}</NavigationMenuTrigger>
@@ -112,7 +126,7 @@ export function SiteHeaderMenus({
           </a>
         )}
         <MobileNav path={path}>
-          <MobileNavTrigger label={labels.menu} hideFrom="md" className="-me-2.5" />
+          <MobileNavTrigger label={labels.menu} hideFrom="md" className="-me-2.5 noscript:hidden" />
           <MobileNavContent title={brand} closeLabel={labels.close}>
             <MobileNavList label={labels.main}>
               {entries.map((entry) =>

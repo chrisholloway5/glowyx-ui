@@ -235,6 +235,44 @@ test("finds a change by the keyboard alone, and says how many it found", async (
   await expect(search).toHaveValue("");
 });
 
+for (const width of [1280, 390]) {
+  test(`offers nothing that does nothing where no scripts run, and hides no words, at ${width} px`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width, height: 900 },
+    });
+    const page = await context.newPage();
+    const main = page.locator("main");
+    // A question is a button too, and its answer stands below it already.
+    const does = main
+      .locator("button:not([data-slot=question-trigger]), input, select, [role=radio]")
+      .filter({ visible: true });
+    const allSeen = async (what: string) => {
+      const all = await main.locator(what).all();
+      expect(all.length, what).toBeGreaterThan(2);
+      for (const each of all) await expect(each).toBeVisible();
+    };
+    const show = (path: string) => openTemplate(page, { id, show: path }, { scripts: false });
+    await show("/changelog/");
+    await expect(does).toHaveCount(0);
+    // Every release, also those that a button would bring.
+    await allSeen("ol > li[id]");
+    await show("/pricing/");
+    await expect(does).toHaveCount(0);
+    await allSeen("[data-slot=question-answer]");
+    for (const path of ["/terms/", "/privacy/"]) {
+      await show(path);
+      await expect(does).toHaveCount(0);
+      await allSeen("[data-slot=table-of-contents-list] a");
+    }
+    await show("/");
+    await allSeen("figure blockquote");
+    await context.close();
+  });
+}
+
 test("tells feed readers the news of the page, each at its own place there", async ({ page }) => {
   await open(page, "/changelog/");
   const feed = `${pathOf(id)}/changelog/feed.xml`;
@@ -292,16 +330,34 @@ test("keeps to what its privacy notice says of the site: no cookies, and nothing
 }) => {
   const asked: string[] = [];
   page.on("request", (request) => asked.push(request.url()));
-  for (const { href } of allPages()) {
-    await open(page, `${href.replace(/\/$/, "")}/`);
-    await page.locator("footer").scrollIntoViewIfNeeded();
-    const kept = await page.evaluate(() => [
+  const keepsNothing = async () => {
+    const kept = await page.evaluate(async () => [
       document.cookie,
       ...Object.keys(localStorage),
       ...Object.keys(sessionStorage),
+      ...(await caches.keys()),
+      ...(await indexedDB.databases()).map(({ name }) => name),
     ]);
     expect(kept).toEqual([""]);
+  };
+  for (const { href } of allPages()) {
+    await open(page, `${href.replace(/\/$/, "")}/`);
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await keepsNothing();
   }
+  // Nor what somebody chooses, looks for or writes.
+  await open(page, "/changelog/");
+  await page.getByRole("searchbox", { name: "Search the changes" }).fill("quotation");
+  await expect(page).toHaveURL(/[?&]q=quotation/);
+  await keepsNothing();
+  await open(page, "/pricing/");
+  await page.getByText("Yearly", { exact: true }).first().click();
+  await expect(page.getByRole("radio", { name: "Yearly" }).first()).toBeChecked();
+  await page.locator('main a[href*="plan=town"]').first().click();
+  await form(page).getByLabel("Your email address").fill("ines@example.com");
+  await form(page).getByRole("button", { name: "Start a plan" }).click();
+  await expect(form(page)).toContainText("nothing was sent to ines@example.com.");
+  await keepsNothing();
   const own = new URL(page.url()).origin;
   expect(asked.filter((url) => /^https?:/.test(url) && !url.startsWith(own))).toEqual([]);
 });

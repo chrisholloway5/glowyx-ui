@@ -139,6 +139,10 @@ export function Questions() {
     { component: "QuestionList", rows: listProps, inherits: partsNote },
     { component: "QuestionItem", rows: itemProps },
   ],
+  size: {
+    limit: 3100,
+    why: "It goes to the question that an address names once its answer has its height, and shows every answer on paper and where no scripts run, which takes more than an accordion.",
+  },
   variants: {
     axes: { layout: ["lines", "cards", "open"], state: ["closed", "open"] },
     except: [

@@ -145,7 +145,8 @@ export function PricingTable({
           </SectionHeader>
           <div
             className={cn(
-              "flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pb-4",
+              // Without scripts nothing in it does anything: the prices stay those by the month, and all lines are there.
+              "flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pb-4 noscript:*:hidden",
               // Room for the word above the recommended plan.
               plans.some(({ recommended }) => recommended) && "@3xl:pb-12",
             )}
@@ -204,7 +205,7 @@ export function PricingTable({
                       )}
                     >
                       <div className="flex w-full min-w-0 flex-col items-start">
-                        <span className="block font-semibold text-base @max-3xl:sr-only">
+                        <span className="block font-semibold text-base @max-3xl:sr-only noscript:@max-3xl:not-sr-only">
                           {plan.name}
                         </span>
                         {plan.recommended && (
@@ -218,7 +219,7 @@ export function PricingTable({
                             {labels.recommended}
                           </span>
                         )}
-                        <span className="hidden w-full @max-3xl:block">
+                        <span className="hidden w-full @max-3xl:block noscript:@max-3xl:hidden">
                           <Select
                             items={plans.map((one) => ({ value: one.id, label: one.name }))}
                             value={plan.id}
@@ -308,7 +309,7 @@ export function PricingTable({
                                   variant="ghost"
                                   size="xs"
                                   // Going back with the keyboard, it stops below the heads and not under them.
-                                  className="scroll-mt-[calc(var(--glowyx-inset-top,0px)+10rem)] text-muted-foreground @max-3xl:hidden"
+                                  className="scroll-mt-[calc(var(--glowyx-inset-top,0px)+10rem)] text-muted-foreground noscript:hidden @max-3xl:hidden"
                                 />
                               }
                             >
@@ -321,7 +322,9 @@ export function PricingTable({
                         )}
                       </span>
                       {line.about && (
-                        <span className="mt-0.5 hidden text-xs @max-3xl:block">{line.about}</span>
+                        <span className="mt-0.5 hidden text-xs noscript:block @max-3xl:block">
+                          {line.about}
+                        </span>
                       )}
                     </th>
                     {plans.map((plan) => (

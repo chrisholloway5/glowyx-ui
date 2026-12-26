@@ -72,8 +72,9 @@ export function TestimonialsGrid({
             tabIndex={-1}
             className={cn(
               "min-w-0 grow basis-full rounded-sm @2xl:basis-[calc(50%-1.25rem)] focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2",
-              // Folded by CSS alone: the words are in the page for search engines, and wide pages never fold.
-              index >= first && !all && "@max-2xl:hidden",
+              // Folded by CSS alone: the words are in the page for search engines, and wide pages never fold. Nor
+              // does a page without scripts, where nobody could unfold it.
+              index >= first && !all && "@max-2xl:hidden noscript:block!",
               widthOf(quotes, index),
             )}
           >
@@ -103,7 +104,7 @@ export function TestimonialsGrid({
       {quotes.length > first && !all && (
         <Button
           variant="outline"
-          className="w-full @2xl:hidden"
+          className="w-full @2xl:hidden noscript:hidden"
           onClick={() => {
             setAll(true);
             // The button goes: the focus moves on to the first quote that wasn't there.

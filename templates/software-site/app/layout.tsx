@@ -13,6 +13,7 @@ import { SiteFooterColumns } from "@/components/site-footer-columns/site-footer-
 import { SiteHeader } from "@/components/site-header";
 import { look } from "@/content/look";
 import { pages, site } from "@/content/site";
+import { preloadFonts } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export const viewport: Viewport = { themeColor: site.colour };
 const theme = { defaultSettings: look } satisfies ThemeScriptOptions;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preloadFonts();
   return (
     // The script sets day or night before the first paint, so React finds another class than it wrote.
     <html lang="en" className={themeClasses(look)} suppressHydrationWarning>

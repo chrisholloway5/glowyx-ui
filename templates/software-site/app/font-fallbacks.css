@@ -13,7 +13,9 @@
 }
 @font-face {
   font-family: "Instrument Serif Fallback";
-  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  src:
+    local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"),
+    local("LiberationSerif");
   font-weight: 100 900;
   size-adjust: 83.94%;
   ascent-override: 117.94%;

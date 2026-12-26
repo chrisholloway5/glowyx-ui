@@ -11,14 +11,14 @@ interface Step {
 }
 
 const steps: readonly Step[] = [
-  { at: "13:00", title: "Unlock the hall", where: "Main hall", who: "Ada" },
-  { at: "13:30", title: "Put out 200 chairs", where: "Main hall", who: "Kwabena" },
-  { at: "14:30", title: "Hang the signs", where: "Stairs and door", who: "Linh" },
-  { at: "15:00", title: "Test the sound", where: "Stage", who: "Bo" },
-  { at: "15:30", title: "Bread and glasses", where: "River terrace", who: "Layla" },
-  { at: "16:30", title: "Lights off, lights on", where: "Main hall", who: "Tendai" },
-  { at: "17:30", title: "Everybody at their door", where: "All places", who: "Ada" },
-  { at: "18:00", title: "Open", where: "All places", who: "Ada" },
+  { at: "1:00 PM", title: "Unlock the hall", where: "Main hall", who: "Ada" },
+  { at: "1:30 PM", title: "Put out 200 chairs", where: "Main hall", who: "Kwabena" },
+  { at: "2:30 PM", title: "Hang the signs", where: "Stairs and door", who: "Linh" },
+  { at: "3:00 PM", title: "Test the sound", where: "Stage", who: "Bo" },
+  { at: "3:30 PM", title: "Bread and glasses", where: "River terrace", who: "Layla" },
+  { at: "4:30 PM", title: "Lights off, lights on", where: "Main hall", who: "Tendai" },
+  { at: "5:30 PM", title: "Everybody at their door", where: "All places", who: "Ada" },
+  { at: "6:00 PM", title: "Open", where: "All places", who: "Ada" },
 ];
 /** Those before it are done, and this one is lit. */
 const next = 2;
@@ -86,7 +86,7 @@ export function Checklist({ narrow }: { narrow: boolean }) {
               )}
             >
               <Checkbox defaultChecked={done} aria-label={title} />
-              <span className="w-11 text-muted-foreground tabular-nums">{at}</span>
+              <span className="w-16 text-muted-foreground tabular-nums">{at}</span>
               <span className={cn("font-medium", done && "text-muted-foreground line-through")}>
                 {title}
               </span>

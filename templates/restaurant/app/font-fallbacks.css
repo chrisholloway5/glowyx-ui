@@ -22,7 +22,9 @@
 }
 @font-face {
   font-family: "Cormorant Garamond Fallback";
-  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  src:
+    local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"),
+    local("LiberationSerif");
   font-weight: 100 500;
   size-adjust: 96.98%;
   ascent-override: 95.27%;
@@ -31,7 +33,9 @@
 }
 @font-face {
   font-family: "Cormorant Garamond Fallback";
-  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT");
+  src:
+    local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"),
+    local("LiberationSerif-Bold");
   font-weight: 600 900;
   size-adjust: 92%;
   ascent-override: 100.44%;

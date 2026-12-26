@@ -149,8 +149,8 @@ export default {
     },
   ],
   size: {
-    limit: 3300,
-    why: "It works out each number twice, from the children for the server and from the page once there is one, so that a reference to a later clause is right in the first HTML.",
+    limit: 3400,
+    why: "It works out each number twice, from the children for the server and from the page once there is one, so that a reference to a later clause is right in the first HTML. And it has a second layout for paper, where a grid lets a title stand alone at the foot of a page.",
   },
   variants: { axes: { scheme: ["legal", "decimal", "articles"], size: ["sm", "md"] } },
   accessibility:

@@ -239,13 +239,14 @@ export function useHeadings(
  */
 const wide: Record<
   WideFrom,
-  Record<"nav" | "hides" | "shows" | "gone" | "progress" | "words" | "level", string>
+  Record<"nav" | "hides" | "shows" | "gone" | "rests" | "progress" | "words" | "level", string>
 > = {
   always: {
     nav: "top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)] max-h-[calc(100dvh-var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-3rem)]",
     hides: "",
     shows: "block",
     gone: "",
+    rests: "",
     progress: "relative mb-3 h-1 rounded-full",
     words: "sr-only",
     level: "ps-0",
@@ -255,6 +256,7 @@ const wide: Record<
     hides: "md:hidden",
     shows: "block max-md:hidden",
     gone: "max-md:hidden",
+    rests: "max-md:noscript:[position:static]",
     progress: "md:relative md:mb-3 md:h-1 md:rounded-full",
     words: "md:sr-only",
     level: "md:ps-0",
@@ -264,6 +266,7 @@ const wide: Record<
     hides: "lg:hidden",
     shows: "block max-lg:hidden",
     gone: "max-lg:hidden",
+    rests: "max-lg:noscript:[position:static]",
     progress: "lg:relative lg:mb-3 lg:h-1 lg:rounded-full",
     words: "lg:sr-only",
     level: "lg:ps-0",
@@ -273,6 +276,7 @@ const wide: Record<
     hides: "xl:hidden",
     shows: "block max-xl:hidden",
     gone: "max-xl:hidden",
+    rests: "max-xl:noscript:[position:static]",
     progress: "xl:relative xl:mb-3 xl:h-1 xl:rounded-full",
     words: "xl:sr-only",
     level: "xl:ps-0",
@@ -283,6 +287,7 @@ const wide: Record<
     hides: "",
     shows: "[display:none]",
     gone: "",
+    rests: "noscript:[position:static]",
     progress: "",
     words: "",
     level: "",
@@ -451,7 +456,8 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
         "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-10 flex w-full min-w-0 flex-col self-start",
         barFocusTop,
         wide[wideFrom].nav,
-        !hasBar && wide[wideFrom].gone,
+        // Where no script could unfold the bar, the whole list stands at its place, and none of the text goes under it.
+        hasBar ? wide[wideFrom].rests : wide[wideFrom].gone,
       ),
       {
         ...props,
@@ -470,7 +476,9 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
               data-slot="table-of-contents-label"
               className={cn(
                 "mb-2 font-medium text-foreground text-sm",
-                variant === "dots" ? "sr-only" : wide[wideFrom].shows,
+                variant === "dots"
+                  ? "sr-only"
+                  : [wide[wideFrom].shows, hasBar && "noscript:block!"],
               )}
             >
               {label}
@@ -486,6 +494,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
                 className={cn(
                   "flex min-h-11 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-2 border-border border-b bg-background px-3 py-2 text-start text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
                   wide[wideFrom].hides,
+                  "noscript:hidden",
                 )}
               >
                 <span data-slot="table-of-contents-trigger-label" className="font-medium">
@@ -658,6 +667,7 @@ export const TableOfContentsList = forwardRef<HTMLElement, TableOfContentsListPr
             ]
           : [
               wide.shows,
+              "noscript:block!",
               // The names stand below the heading, and the ring of a link has its room.
               variant === "plain" && "-ms-2",
             ],

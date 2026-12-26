@@ -19,7 +19,7 @@ export function LegalPagePrint({ area, title, children }: LegalPagePrintProps) {
   return (
     <Button
       variant="outline"
-      className="print:hidden"
+      className="print:hidden noscript:hidden"
       loading={printing}
       onClick={() => {
         paper.current = document.getElementById(area);
