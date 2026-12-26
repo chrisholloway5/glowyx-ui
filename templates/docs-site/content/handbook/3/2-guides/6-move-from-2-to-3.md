@@ -9,7 +9,7 @@ Version 3 reads all drawings of version 2. The code around them needs these chan
 ## What to change
 
 1. `open()` is `connect()`, since `open` hid a name that every language has.
-2. `page.layer()` is `page.pen()`. A layer has always been a pen.
+2. `page.layer()` is `page.pen()`, and `onLayer` is `onPenChange`. A layer has always been a pen.
 3. The settings are in `nibfarer.json`, and no longer in `.nibfarerrc`.
 4. JavaScript needs Node.js 20.
 

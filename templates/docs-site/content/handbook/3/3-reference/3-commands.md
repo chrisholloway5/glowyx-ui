@@ -33,6 +33,8 @@ The terminal has this list too: type `nibfarer help`.
 | `--angle <degrees>` | `45` | The direction of those lines |
 | `--order <way>` | `nearest` | `nearest`, or `as-drawn` |
 | `--pen-by <what>` | off | `color` makes each colour a pen, and `layer` each layer |
+| `--crosses` | off | Each pen draws crosses in the corners first |
+| `--settings <file>` | `nibfarer.json` | [What belongs to the machine](4-settings.md) |
 
 ## In a script
 
