@@ -72,6 +72,8 @@ describe("TaskList", () => {
     );
     expect(link("References")).toHaveAccessibleDescription("In review");
     expect(link("Budget")).toHaveAccessibleDescription("toString");
+    // "14 days left" would read "days left 14" in a page from right to left.
+    expect(screen.getByText("In review").tagName).toBe("BDI");
   });
 
   it("says why something is wrong", () => {

@@ -368,7 +368,7 @@ function Status({ id, status, words }: { id: string; status: string; words: Task
   const inside = (
     <>
       {Icon && <Icon aria-hidden="true" data-slot="task-list-mark" className="size-3 shrink-0" />}
-      <span data-slot="task-list-word">{isKnown(status) ? words[status] : status}</span>
+      <bdi data-slot="task-list-word">{isKnown(status) ? words[status] : status}</bdi>
     </>
   );
   return badge ? (
