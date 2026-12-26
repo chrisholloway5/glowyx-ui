@@ -15,6 +15,7 @@ import { kitFonts } from "./fonts.ts";
 import { withoutHidden } from "./hidden.ts";
 import type { IconCategory } from "./icons.ts";
 import type { ReadSet } from "./piece.ts";
+import { withNames } from "./properties.ts";
 import { thinned } from "./recipes.ts";
 import type { Kept, KeptVariables } from "./store.ts";
 
@@ -73,9 +74,7 @@ function thin({ about, alone, variants }: ReadSet, most: number) {
 /** A variant without what nobody sees of it. */
 function trimmed(variant: KitVariant): KitVariant {
   const node = withoutHidden(variant.node);
-  return layersOf(node) === layersOf(variant.node)
-    ? variant
-    : { ...variant, node, print: printFor(JSON.stringify(node)) };
+  return { ...variant, node, print: printFor(JSON.stringify(node)) };
 }
 
 /** The names of the properties that any text in a layer has its words from. */
@@ -87,8 +86,9 @@ const propertiesOf = (node: KitNode): string[] =>
       : [];
 
 /** The set with as many of its variants as there is room for, with those marked that a free plan has none for. */
-function fitted(read: ReadSet, most: number, few: number): KitSet {
-  const { about: _, alone: __, ...set } = { ...read, variants: read.variants.map(trimmed) };
+function fitted(read: ReadSet, piece: string, most: number, few: number): KitSet {
+  const named = withNames(read, piece);
+  const { about: _, alone: __, ...set } = { ...named, variants: named.variants.map(trimmed) };
   const { kept, description } = thin({ ...read, variants: set.variants }, most);
   const variants = set.variants.filter(({ values }) => kept.has(values));
   const less = thin({ ...read, variants }, few);
@@ -145,7 +145,7 @@ export function gather({
       continue;
     }
     Object.assign(left, piece.without);
-    const sets = piece.component.sets.map((set) => fitted(set, layers, few));
+    const sets = piece.component.sets.map((set) => fitted(set, id, layers, few));
     parts[id] = { component: { ...piece.component, sets }, pictures: piece.pictures };
     // Their names say what they are, so two pieces that need the same colour mean the same.
     for (const variable of piece.made) made.set(variable.name, variable);
