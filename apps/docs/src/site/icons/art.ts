@@ -18,10 +18,11 @@ export interface Art {
   fill?: string;
 }
 
-/** The icons of one style by id, as public/icons/<style>.json has them. */
+/** Icons in one style by id. public/icons/<style>/<category>.json has those of a category. */
 export type Shapes = Readonly<Record<string, Art>>;
-/** The icons of one category in every style, as public/icons/categories/<category>.json has them. */
-export type CategoryShapes = Readonly<Record<string, Readonly<Record<IconStyle, Art>>>>;
+
+/** So many of all icons stand in the HTML of their page: what a large window shows before anything is fetched. */
+export const START = 60;
 
 /** What a visitor chose for all icons. */
 export interface Look {

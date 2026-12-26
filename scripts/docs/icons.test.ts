@@ -147,22 +147,23 @@ describe("the files to fetch and to download", () => {
   const facts = iconFacts().filter(({ id }) => TEN.includes(id));
   const files = iconFilesOf(facts, drawn, "MIT License");
 
-  it("are one of shapes for each style and each category, and the tags", () => {
-    expect(JSON.parse(files.get("icons/solid.json") as string).cup).toEqual(
-      drawn.get("cup")?.solid,
-    );
-    expect(JSON.parse(files.get("icons/categories/time.json") as string)).toEqual({
-      calendar: drawn.get("calendar"),
-    });
-    expect(JSON.parse(files.get("icons/tags.json") as string).calendar).toContain("schedule");
+  it("are the shapes of each category in each style, the names and the tags", () => {
+    const read = (name: string) => JSON.parse(files.get(`icons/${name}.json`) as string);
+    expect(read("solid/time")).toEqual({ calendar: drawn.get("calendar")?.solid });
+    expect(read("names")).toContainEqual(["time", [["calendar", "Calendar"]]]);
+    expect(read("names").flat(2)).toContainEqual(["arrow-right", "Arrow right", 1]);
+    expect(read("tags").calendar).toContain("schedule");
+    // Each shape stands once.
+    const shapes = [...files.keys()].filter((name) => /^icons\/.+\/.+\.json$/.test(name));
+    expect(shapes).toHaveLength(read("names").length * iconStyles.length);
   });
 
-  it("are an archive of all icons and one of each style, with the licence", () => {
-    const all = unzip(files.get("icons/glowyx-icons.zip") as Buffer);
-    expect(all.size).toBe(TEN.length * iconStyles.length + 2);
-    expect(all.get("glowyx-icons/solid/cup.svg")).toBe(svg(drawn.get("cup")?.solid as Art));
+  it("are an archive of each style, with the licence", () => {
+    const archives = [...files.keys()].filter((name) => name.endsWith(".zip"));
+    expect(archives).toHaveLength(iconStyles.length);
     const solid = unzip(files.get("icons/glowyx-icons-solid.zip") as Buffer);
     expect(solid.size).toBe(TEN.length + 2);
+    expect(solid.get("glowyx-icons/solid/cup.svg")).toBe(svg(drawn.get("cup")?.solid as Art));
     expect(solid.get("glowyx-icons/LICENSE.txt")).toBe("MIT License");
   });
 });

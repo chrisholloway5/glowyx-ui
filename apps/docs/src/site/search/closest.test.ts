@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { searchFiles } from "../../../../../scripts/docs/assets/search.ts";
+import { drawingRows, searchFiles } from "../../../../../scripts/docs/assets/search.ts";
 import { items } from "../../lists/items.ts";
 import { closestIn } from "./closest";
 import type { Library } from "./rank";
@@ -7,7 +7,10 @@ import { folders } from "./rows";
 
 const files = await searchFiles(items);
 const rows = Object.fromEntries(
-  folders.map((folder) => [folder, JSON.parse(files.get(`search/${folder}.json`) as string)]),
+  folders.map((folder) => [
+    folder,
+    folder === "icons" ? drawingRows() : JSON.parse(files.get(`search/${folder}.json`) as string),
+  ]),
 ) as Library["rows"];
 const closest = (address: string) => closestIn({ rows }, address)?.href;
 

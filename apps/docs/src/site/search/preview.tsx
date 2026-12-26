@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useState } from "react";
+import { iconCategory } from "../../content/icon-word.ts";
 import { loadFace } from "../fonts/load-face";
 import { type Art, iconStyles } from "../icons/art";
 import { loadIcon } from "../icons/load";
@@ -63,7 +64,7 @@ function Styles({ id, category }: { id: string; category: string }) {
   const [arts, setArts] = useState<readonly Art[]>();
   useEffect(() => {
     return fetchAtRest(
-      () => loadIcon(id, category.toLowerCase()),
+      () => loadIcon(id, iconCategory(category)),
       (icon) => setArts(iconStyles.map((style) => icon[style])),
     );
   }, [id, category]);

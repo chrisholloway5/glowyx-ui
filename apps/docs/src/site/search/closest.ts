@@ -48,9 +48,11 @@ export function closestIn(
 
 /** The page that a wrong address most likely meant. Rejects when the lists can't be fetched. */
 export async function closestPage(address: string): Promise<ClosestPage | undefined> {
-  const rows = await Promise.all(folders.map(loadRows));
+  const drawings = readable(address).split("/").includes("icons");
+  const wanted = folders.filter((name) => (name === "icons") === drawings);
+  const rows = await Promise.all(wanted.map(loadRows));
   return closestIn(
-    { rows: Object.fromEntries(folders.map((name, at) => [name, rows[at]])) },
+    { rows: Object.fromEntries(wanted.map((name, at) => [name, rows[at]])) },
     address,
   );
 }

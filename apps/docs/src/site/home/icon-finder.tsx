@@ -2,10 +2,11 @@
 
 import { Button, Input, Label } from "glowyx-ui";
 import { useEffect, useId, useRef, useState } from "react";
+import { iconCategory } from "../../content/icon-word.ts";
 import { findPieces, type NameRow } from "../find-pieces";
 import { type Art, type IconStyle, iconStyles, inside } from "../icons/art";
-import { loadIcon, loadTags } from "../icons/load";
-import { iconRow, suggestions } from "../icons/rows";
+import { iconHere, loadIcon, loadNames, loadShapes, loadTags } from "../icons/load";
+import { iconRows, suggestions } from "../icons/rows";
 import { SiteLink } from "../site-link";
 
 type Arts = Readonly<Record<IconStyle, Art>>;
@@ -31,11 +32,7 @@ const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 let list: Promise<readonly NameRow[]> | undefined;
 /** Every icon by its names and jobs, fetched when somebody is about to look for one. */
 function loadList(): Promise<readonly NameRow[]> {
-  list ??= Promise.all([import("../../generated/icons"), loadTags()]).then(([{ icons }, tags]) =>
-    icons.flatMap(([category, names]) =>
-      names.map((name) => iconRow(name, category, tags[name[0]])),
-    ),
-  );
+  list ??= Promise.all([loadNames(), loadTags()]).then(([icons, tags]) => iconRows(icons, tags));
   list.catch(() => {
     list = undefined;
   });
@@ -92,12 +89,13 @@ export function IconFinder({ first, sample }: { first: readonly FirstIcon[]; sam
       if (gone) return;
       const hits = findPieces(rows, asked);
       const icons = await Promise.all(
-        hits.slice(0, MOST).map(async ([id, title, , category]) => ({
-          id,
-          title,
-          category,
-          arts: await loadIcon(id, category),
-        })),
+        hits.slice(0, MOST).map(async ([id, title, , group], at) => {
+          const category = iconCategory(group);
+          // The first one is shown in every style, and the others once somebody points at them.
+          if (at === 0) return { id, title, category, arts: await loadIcon(id, category) };
+          const outline = (await loadShapes("outline", category))[id];
+          return { id, title, category, arts: outline ? { outline } : {} };
+        }),
       );
       if (gone) return;
       setAnswer({
@@ -119,8 +117,9 @@ export function IconFinder({ first, sample }: { first: readonly FirstIcon[]; sam
   /** Shows an icon in all its styles, as soon as they are here. */
   function hold(icon: Found) {
     wanted.current = icon.id;
-    if (icon.arts.solid) {
-      setShown(icon);
+    const arts = icon.arts.solid ? icon.arts : iconHere(icon.id, icon.category);
+    if (arts) {
+      setShown({ ...icon, arts });
       return;
     }
     loadIcon(icon.id, icon.category).then(

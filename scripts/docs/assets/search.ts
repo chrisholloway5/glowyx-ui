@@ -15,17 +15,14 @@ import { otherNames } from "../../../apps/docs/src/content/other-names.ts";
 import { allPages, type SitePage } from "../../../apps/docs/src/content/pages.ts";
 import { plays } from "../../../apps/docs/src/content/plays.ts";
 import { sectionsOf } from "../../../apps/docs/src/content/sections.ts";
-import { iconGroups } from "../../../apps/docs/src/lists/groups.ts";
 import type { NameRow } from "../../../apps/docs/src/site/find-pieces.ts";
-import { iconRow } from "../../../apps/docs/src/site/icons/rows.ts";
+import { iconRows } from "../../../apps/docs/src/site/icons/rows.ts";
 import type { PartsRow } from "../../../apps/docs/src/site/search/rows.ts";
-import { drawingIds, readDrawing } from "../../icons/drawing.ts";
-import { art } from "../../icons/styles.ts";
 import { repo } from "../../items/load.ts";
-import { iconFacts } from "../icons.ts";
+import { iconFacts, listOf, tagsOf } from "../icons.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
-/** The folders of /docs/ whose pages are pieces. Each has a list of names, and so do the drawings and the other pages. */
+/** The folders of /docs/ whose pages are pieces. Each has a list of names, and so do the other pages. */
 const folders = ["components", "hooks", "blocks", "themes", "fonts"] as const;
 
 const sorts = { theme: "Theme", preset: "Preset", mode: "Mode", style: "Style" };
@@ -76,28 +73,9 @@ function rowOf(item: PageItem, pictures: string): NameRow {
   return [item.id, item.title, wordsOf(item), tagOf(item), flags];
 }
 
-/**
- * search/drawings/<category>.json: the outline of every drawing in one category, as its lines and its
- * filled parts, by id. Search asks for the categories of the drawings it shows, two or three kilobytes
- * each.
- */
-export function drawingFiles(): Map<string, string> {
-  const files = new Map<string, Record<string, readonly [lines: string, filled: string]>>();
-  for (const id of drawingIds()) {
-    const drawing = readDrawing(id);
-    const { stroke, fill } = art(drawing, "outline");
-    const file = files.get(drawing.category) ?? {};
-    file[id] = [stroke?.d ?? "", fill ?? ""];
-    files.set(drawing.category, file);
-  }
-  return new Map([...files].map(([name, file]) => [`search/drawings/${name}.json`, sheet(file)]));
-}
-
-/** Every drawn icon in the order of its gallery, which finds the same ones. */
-export const drawingRows = (): NameRow[] =>
-  iconFacts().map(({ id, title, tags, category }) =>
-    iconRow([id, title], iconGroups[category]?.title ?? "", tags),
-  );
+/** Every drawn icon as the search makes its row from icons/names.json and icons/tags.json. */
+export const drawingRows = (): readonly NameRow[] =>
+  iconRows(listOf(iconFacts()), tagsOf(iconFacts()));
 
 function pageTag({ path, group }: SitePage): string {
   if (group === "guides") return "Guide";
@@ -140,8 +118,7 @@ function partsOf(item: DrawnItem | HookItem): PartsRow {
 
 /**
  * search/<folder>.json, one list of names for each folder, which its gallery filters with too;
- * search/icons.json and search/pages.json for the drawings and all other pages; then what search asks
- * for once it is open: search/texts.json, a sentence for each page, and search/parts.json, its props,
+ * search/pages.json for all other pages; then what search asks for once it is open: search/texts.json, a sentence for each page, and search/parts.json, its props,
  * parts and headings. All small: what a piece adds to them comes from its entry alone.
  */
 export const searchFiles: AssetWriter = async (all: readonly Item[]) => {
@@ -157,10 +134,6 @@ export const searchFiles: AssetWriter = async (all: readonly Item[]) => {
       .map((item) => rowOf(item, pictures));
     files.set(`search/${folder}.json`, sheet(rows));
   }
-  // No drawing without a page to lead to.
-  const hasIcons = own.some(({ path }) => path === "/docs/icons/");
-  files.set("search/icons.json", sheet(hasIcons ? drawingRows() : []));
-  if (hasIcons) for (const [path, content] of drawingFiles()) files.set(path, content);
   files.set("search/pages.json", sheet(own.map(pageRow)));
   const texts = [
     ...pieces.map(({ id, description }) => [id, description]),

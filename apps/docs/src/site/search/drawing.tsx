@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { useEffect, useState } from "react";
-import { type Drawings, loadDrawings } from "./rows";
+import { iconCategory } from "../../content/icon-word.ts";
+import { loadShapes, shapesHere } from "../icons/load";
 
 /** One of our own drawings in outline, from its lines and its filled parts. */
 export function Outline({
@@ -50,10 +51,7 @@ export function fetchAtRest<T>(fetch: () => Promise<T>, use: (value: T) => void)
   };
 }
 
-/** The files that are here, so that a row that comes back has its drawing at once. */
-const here = new Map<string, Drawings>();
-
-/** A drawing by its id, from the file of its category. Empty until that has come. */
+/** A drawing by its id and the title of its category. Empty until the category's file has come. */
 export function IconDrawing({
   id,
   category,
@@ -63,16 +61,15 @@ export function IconDrawing({
   category: string;
   className?: string;
 }) {
+  const file = iconCategory(category);
   const [, setCome] = useState("");
   useEffect(() => {
-    if (here.has(category)) return;
+    if (shapesHere("outline", file)) return;
     return fetchAtRest(
-      () => loadDrawings(category),
-      (drawings) => {
-        here.set(category, drawings);
-        setCome(category);
-      },
+      () => loadShapes("outline", file),
+      () => setCome(file),
     );
-  }, [category]);
-  return <Outline drawing={here.get(category)?.[id] ?? ["", ""]} className={className} />;
+  }, [file]);
+  const { stroke, fill } = shapesHere("outline", file)?.[id] ?? {};
+  return <Outline drawing={[stroke?.d ?? "", fill ?? ""]} className={className} />;
 }

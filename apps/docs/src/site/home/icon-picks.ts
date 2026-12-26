@@ -26,12 +26,13 @@ const known = new Map(
 
 /** Twelve drawings of quite different things, in outline. */
 export function firstIcons(): readonly FirstIcon[] {
-  const shapes = firstShapes(wanted);
-  return wanted.map((id) => {
+  const picked = wanted.map((id) => {
     const icon = known.get(id);
     if (!icon) throw new Error(`No icon is called "${id}"`);
-    return { ...icon, art: shapes[id] };
+    return icon;
   });
+  const shapes = firstShapes(picked.map(({ id, title, category }) => [category, [[id, title]]]));
+  return picked.map((icon) => ({ ...icon, art: shapes[icon.id] }));
 }
 
 /** The first of them in all five styles. */

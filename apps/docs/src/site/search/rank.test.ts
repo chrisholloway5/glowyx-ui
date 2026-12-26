@@ -132,11 +132,9 @@ describe("rank", () => {
 const files = await searchFiles(items);
 const file = (name: string) => JSON.parse(files.get(`search/${name}.json`) as string);
 const library: Library = {
-  // With the drawings, also while they have no page yet.
-  rows: {
-    ...Object.fromEntries(folders.map((folder) => [folder, file(folder)])),
-    icons: drawingRows(),
-  } as Library["rows"],
+  rows: Object.fromEntries(
+    folders.map((folder) => [folder, folder === "icons" ? drawingRows() : file(folder)]),
+  ),
   texts: file("texts"),
   parts: file("parts"),
 };

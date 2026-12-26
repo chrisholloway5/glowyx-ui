@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findPieces } from "../find-pieces.ts";
-import { iconRow, lettersBetween, suggestions } from "./rows.ts";
+import { type IconList, iconRow, iconRows, lettersBetween, suggestions } from "./rows.ts";
 
 const rows = [
   iconRow(["calendar", "Calendar"], "Time", ["date", "month", "schedule"]),
@@ -16,6 +16,37 @@ describe("an icon's row", () => {
     expect(found("file check")).toEqual(["file-check"]);
     expect(found("remove")).toEqual(["trash"]);
     expect(found("transport")).toEqual(["car"]);
+  });
+});
+
+describe("the rows of all icons", () => {
+  const list: IconList = [
+    [
+      "files",
+      [
+        ["file-minus", "File with minus"],
+        ["folder", "Folder"],
+      ],
+    ],
+    ["interface", [["trash", "Trash"]]],
+  ];
+  const tags = { "file-minus": ["delete"], folder: ["directory"], trash: ["delete", "bin"] };
+
+  it("have the plain thing first among those that fit equally well", () => {
+    expect(findPieces(iconRows(list, tags), "delete").map(([id]) => id)).toEqual([
+      "trash",
+      "file-minus",
+    ]);
+  });
+
+  it("find names before the tags are here", () => {
+    expect(findPieces(iconRows(list), "delete")).toEqual([]);
+    expect(findPieces(iconRows(list), "minus").map(([id]) => id)).toEqual(["file-minus"]);
+  });
+
+  it("are made once, so that they are made ready for a search once", () => {
+    expect(iconRows(list, tags)).toBe(iconRows(list, tags));
+    expect(iconRows(list, { ...tags })).not.toBe(iconRows(list, tags));
   });
 });
 

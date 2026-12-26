@@ -8,7 +8,8 @@ import {
   type IconStyle,
   iconStyles,
 } from "../../apps/docs/src/site/icons/art.ts";
-import { type DrawingSource, drawingIds, iconsFolder } from "../icons/drawing.ts";
+import type { IconList, Tags } from "../../apps/docs/src/site/icons/rows.ts";
+import { categories, type DrawingSource, drawingIds, iconsFolder } from "../icons/drawing.ts";
 
 export type IconFacts = Pick<DrawingSource, "id" | "title" | "category" | "tags" | "mirror">;
 
@@ -21,6 +22,19 @@ export function iconFacts(): readonly IconFacts[] {
     .sort((a, b) => a.title.localeCompare(b.title, "en") || (a.id < b.id ? -1 : 1));
   return facts;
 }
+
+/** The names of these icons, each category by title. */
+export const listOf = (icons: readonly IconFacts[]): IconList =>
+  categories.flatMap((category) => {
+    const own = icons.filter((one) => one.category === category);
+    const names = own.map(({ id, title, mirror }) =>
+      mirror ? ([id, title, 1] as const) : ([id, title] as const),
+    );
+    return names.length > 0 ? [[category, names] as const] : [];
+  });
+
+export const tagsOf = (icons: readonly IconFacts[]): Tags =>
+  Object.fromEntries(icons.map(({ id, tags }) => [id, tags]));
 
 interface PathElement {
   props: {

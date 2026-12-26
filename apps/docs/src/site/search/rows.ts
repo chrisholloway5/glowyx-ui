@@ -1,5 +1,7 @@
 import { withBasePath } from "../base-path.ts";
 import type { NameRow } from "../find-pieces.ts";
+import { loadNames, loadTags } from "../icons/load.ts";
+import { iconRows } from "../icons/rows.ts";
 
 /** The lists of names: one for each folder of /docs/ with pieces, one for the drawings, one for all other pages. */
 export const folders = [
@@ -46,16 +48,16 @@ function load(name: string): Promise<unknown> {
   return answer;
 }
 
-/** The names of all pieces in a folder, for `findPieces`. */
-export const loadRows = (folder: Folder) => load(folder) as Promise<readonly NameRow[]>;
+/**
+ * The names of all pieces in a folder, for `findPieces`. Those of the drawings are the files of their
+ * own pages, and larger than all others together.
+ */
+export function loadRows(folder: Folder): Promise<readonly NameRow[]> {
+  if (folder !== "icons") return load(folder) as Promise<readonly NameRow[]>;
+  return Promise.all([loadNames(), loadTags()]).then(([list, tags]) => iconRows(list, tags));
+}
 export const loadTexts = () => load("texts") as Promise<Texts>;
 export const loadParts = () => load("parts") as Promise<Parts>;
-
-/** The outlines of the drawings in one category, by id: what is stroked, and what is filled. */
-export type Drawings = Readonly<Record<string, readonly [lines: string, filled: string]>>;
-/** By the title of the category, which is a drawing's tag. */
-export const loadDrawings = (category: string) =>
-  load(`drawings/${category.toLowerCase()}`) as Promise<Drawings>;
 
 /** The address of what a row stands for. */
 export function hrefOf(folder: Folder, id: string): string {

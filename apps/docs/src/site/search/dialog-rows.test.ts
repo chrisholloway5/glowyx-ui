@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  drawingFiles,
-  drawingRows,
-  searchFiles,
-} from "../../../../../scripts/docs/assets/search.ts";
+import { drawingRows, searchFiles } from "../../../../../scripts/docs/assets/search.ts";
+import { iconFacts } from "../../../../../scripts/docs/icons.ts";
+import { iconCategory } from "../../content/icon-word.ts";
 import { notHere } from "../../content/not-here";
 import { allPages } from "../../content/pages.ts";
 import { doors, examples } from "../../generated/search";
@@ -17,7 +15,9 @@ import { folders } from "./rows";
 const files = await searchFiles(items);
 const file = (name: string) => JSON.parse(files.get(`search/${name}.json`) as string);
 const library: Library = {
-  rows: Object.fromEntries(folders.map((folder) => [folder, file(folder)])),
+  rows: Object.fromEntries(
+    folders.map((folder) => [folder, folder === "icons" ? drawingRows() : file(folder)]),
+  ),
   texts: file("texts"),
   parts: file("parts"),
 };
@@ -71,15 +71,11 @@ describe("the rows", () => {
   });
 });
 
-it("every drawing is in the file of its row's tag", () => {
-  const drawn = drawingFiles();
-  const ofTag = new Map<string, Record<string, readonly string[]>>();
-  for (const [id, , , tag] of drawingRows()) {
-    if (!ofTag.has(tag)) {
-      ofTag.set(tag, JSON.parse(drawn.get(`search/drawings/${tag.toLowerCase()}.json`) ?? "{}"));
-    }
-    expect(ofTag.get(tag)?.[id]?.join(""), id).toBeTruthy();
-  }
+it("every drawing's row says in which files its shapes are", () => {
+  const categories = new Map(iconFacts().map(({ id, category }) => [id, category]));
+  const rows = drawingRows();
+  expect(rows).toHaveLength(categories.size);
+  for (const [id, , , tag] of rows) expect(iconCategory(tag), id).toBe(categories.get(id));
 });
 
 describe("the notes", () => {
