@@ -574,7 +574,49 @@ describe("a drawing", () => {
     });
     expect(odd).toEqual([]);
     expect((await cut([10, 10, 20, 20])).drawing.children[0]?.kind).toBe("vector");
-    expect((await cut("shape")).odd).toEqual(["a clip path"]);
+    expect((await cut("strange")).odd).toEqual(["a clip path"]);
+  });
+
+  it("has a mask where other shapes cut it, or a drawing hides it where that is dark", async () => {
+    const line = (from: SmallPage, more: Partial<RawShape>) => [
+      from.shape("M0 5L20 5", [10, 10], ink, more),
+    ];
+    const round = {
+      data: "M0 0L20 0L10 20Z",
+      matrix: [1, 0, 0, 1, 10, 10],
+      rule: "NONZERO",
+    } as const;
+    const cut = await drawn((from) => line(from, { clip: { shapes: [round] } }));
+    expect(cut.odd).toEqual([]);
+    expect(cut.drawing.children[0]).toMatchObject({
+      kind: "frame",
+      children: [
+        { kind: "vector", masks: "ALPHA", paths: [{ data: "M 0 0 L 20 0 L 10 20 Z" }] },
+        { kind: "frame", children: [{ kind: "vector" }] },
+      ],
+    });
+
+    const white = { fill: "rgb(255, 255, 255)" };
+    const all = (from: SmallPage) => from.shape("M0 0H20V20H0Z", [10, 10], white);
+    const gap = (from: SmallPage) =>
+      from.shape("M4 0L4 20", [10, 10], { ...ink, stroke: "rgb(0, 0, 0)" });
+    const masked = await drawn((from) =>
+      line(from, { mask: { key: "1", kids: [all(from), gap(from)] } }),
+    );
+    expect(masked.drawing.children[0]).toMatchObject({
+      children: [
+        {
+          kind: "frame",
+          name: "mask",
+          masks: "LUMINANCE",
+          children: [{ fills: [{}] }, { stroke: {} }],
+        },
+        { kind: "frame" },
+      ],
+    });
+    // One that is light all over hides nothing.
+    const open = await drawn((from) => line(from, { mask: { key: "1", kids: [all(from)] } }));
+    expect(open.drawing.children[0]?.kind).toBe("vector");
   });
 
   it("has a ring only as far as its first dash goes", async () => {

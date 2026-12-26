@@ -10,7 +10,16 @@ import { type Mask, maskOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
 import { said } from "./page/props.ts";
-import type { RawBox, RawKid, RawLabel, RawShape, RawText, Rect, Turned } from "./page/read.ts";
+import type {
+  RawBox,
+  RawKid,
+  RawLabel,
+  RawMask,
+  RawShape,
+  RawText,
+  Rect,
+  Turned,
+} from "./page/read.ts";
 import { Look, type Palette, svgGradient } from "./paints.ts";
 import { boundsOf, closeAll, dashed, moved, pathData } from "./shapes.ts";
 
@@ -59,9 +68,13 @@ export interface BoxDraft extends Common {
   image?: string;
   /** Shows nothing of its own, and hides of its content what lies outside it. */
   cuts?: true;
-  /** Shows nothing of its own, and of its content only what the mask lets through. */
-  mask?: Mask;
+  /** Shows nothing of its own, and of its content only what the mask lets through: a drawing, where it is light. */
+  mask?: Mask | ArtDraft;
 }
+
+/** What hides a part of something: a frame that cuts, or a mask. */
+type Veil = Pick<BoxDraft, "box" | "cuts" | "mask">;
+type ShapeVeil = Veil & { by: string };
 
 export type Draft = TextDraft | ArtDraft | BoxDraft;
 
@@ -503,7 +516,7 @@ export class Drafter {
   }
 
   /** What hides a part of an element: a frame that cuts, where a rectangle is left of it, or a mask. */
-  #veil(raw: RawBox, look: Look): { box: Rect; cuts?: true; mask?: Mask } | undefined {
+  #veil(raw: RawBox, look: Look): Veil | undefined {
     const mask = this.#mask(look, raw.box);
     const cut = this.#cutOf(look, raw.box);
     if (cut === "strange") this.#odd("a clip path");
@@ -736,20 +749,21 @@ export class Drafter {
     const [left, top, width, height] = raw.box;
     if (width < 0.05 || height < 0.05) return [];
     const all: ArtDraft["parts"] = [];
-    /** What a rectangle cuts, by the rectangle. */
-    let cutting: { by: string; parts: ArtDraft["parts"] } | undefined;
+    /** What is hidden in part, by what hides it. */
+    let hiding: { by: string; parts: ArtDraft["parts"] } | undefined;
     for (const kid of raw.kids) {
       if (kid.is === "shape") {
         const vector = this.#vector(kid, left, top);
         if (!vector) continue;
-        const clip = this.#cutter(kid, vector, left, top);
-        if (clip && cutting?.by !== clip.join()) {
+        const veil = this.#shapeVeil(kid, vector, raw);
+        if (veil && hiding?.by !== veil.by) {
           const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
           const art: ArtDraft = { ...plain, is: "art", parts: [] };
-          all.push({ ...plain, name: "place", is: "box", box: clip, cuts: true, kids: [art] });
-          cutting = { by: clip.join(), parts: art.parts };
-        } else if (!clip) cutting = undefined;
-        const parts = cutting?.parts ?? all;
+          const { by, ...hides } = veil;
+          all.push({ ...plain, name: "place", is: "box", kids: [art], ...hides });
+          hiding = { by, parts: art.parts };
+        } else if (!veil) hiding = undefined;
+        const parts = hiding?.parts ?? all;
         const before = parts.at(-1);
         // Lines that are drawn alike are one layer: an icon is then one thing to colour.
         const joined = before && "kind" in before ? together(before, vector) : undefined;
@@ -757,7 +771,7 @@ export class Drafter {
         else parts.push(vector);
         continue;
       }
-      cutting = undefined;
+      hiding = undefined;
       if (kid.is === "other") {
         this.#odd(`a drawing with <${kid.tag}>`);
       } else if (kid.is === "label") {
@@ -777,7 +791,6 @@ export class Drafter {
     const subpaths = moved(shape.data, [a, b, c, d, e - left, f - top]);
     if (subpaths.length === 0) return undefined;
     this.#filtered(look);
-    if (look.of("mask-image") !== "none") this.#odd("a mask");
     const { left: x, top: y, right, bottom } = boundsOf(subpaths);
     const [width, height] = [right - x, bottom - y];
     const box: Rect = [x + left, y + top, width, height];
@@ -863,10 +876,49 @@ export class Drafter {
     };
   }
 
+  /** What hides a part of a shape of a drawing, with a word to tell it by. */
+  #shapeVeil(shape: RawShape, vector: KitVector, raw: RawBox): ShapeVeil | undefined {
+    const [left, top, width, height] = raw.box;
+    const { clip, mask } = shape;
+    if (clip === "strange") this.#odd("a clip path");
+    if (mask === "strange") this.#odd("a mask");
+    else if (mask) {
+      const light = this.#light(mask, raw);
+      if (light && clip) this.#odd("a clip path");
+      if (light) return { by: mask.key, box: raw.box, mask: light };
+    }
+    if (!clip || clip === "strange") return undefined;
+    if ("shapes" in clip) {
+      const own: Rect = [0, 0, width, height];
+      const masks = clip.shapes.map(({ data, matrix: [a, b, c, d, e, f], rule }) =>
+        shapeMask(pathData(moved(data, [a, b, c, d, e - left, f - top])), rule, own),
+      );
+      const all = masks.reduce((sum, one): Mask => ({ is: "either", of: [sum, one] }));
+      return { by: JSON.stringify(clip), box: raw.box, mask: all };
+    }
+    const box = this.#cutter(clip, vector, left, top);
+    return box && { by: box.join(), box, cuts: true };
+  }
+
+  /** A mask that is a drawing. Nothing when it lets through all there is. */
+  #light({ key, kids }: RawMask, raw: RawBox): ArtDraft | undefined {
+    const [draft] = this.#art(
+      { is: "box", key: raw.key, tag: "svg", box: raw.box, kids },
+      {
+        ...this.#common(this.look(key), raw.box, "mask"),
+        opacity: 1,
+      },
+    );
+    if (draft?.is !== "art") return undefined;
+    const isLight = (part: ArtDraft["parts"][number]) =>
+      "kind" in part &&
+      !part.stroke &&
+      part.fills?.every((fill) => fill.kind === "solid" && fill.color.every((one) => one > 0.99));
+    return draft.parts.every(isLight) ? undefined : draft;
+  }
+
   /** The rectangle that cuts something off a shape, if there is one. */
-  #cutter({ clip }: RawShape, vector: KitVector, left: number, top: number): Rect | undefined {
-    if (clip === "shape") this.#odd("a clip path");
-    if (!clip || clip === "shape") return undefined;
+  #cutter(clip: Rect, vector: KitVector, left: number, top: number): Rect | undefined {
     const pen = Number(vector.stroke?.weight ?? 0) / 2;
     const [x, y] = [clip[0] - left - vector.x, clip[1] - top - vector.y];
     const inside =

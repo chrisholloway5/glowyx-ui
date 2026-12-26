@@ -72,8 +72,23 @@ export interface RawShape {
   matrix: readonly [number, number, number, number, number, number];
   /** Every element around it up to the svg, whose opacity counts too. */
   within: string[];
-  /** What a clip path leaves of the page around it, or that it is no plain rectangle. */
-  clip?: Rect | "shape";
+  /** What a clip path leaves of the page around it: a rectangle, some shapes, or what can't be read. */
+  clip?: Rect | RawClip | "strange";
+  /** What a mask lets through of it, or that it can't be read. */
+  mask?: RawMask | "strange";
+}
+
+type RawMatrix = RawShape["matrix"];
+
+/** The shapes of a clip path, in the units of the page. */
+export interface RawClip {
+  shapes: { data: string; matrix: RawMatrix; rule: "NONZERO" | "EVENODD" }[];
+}
+
+/** A drawing that hides what lies over it where it is dark. */
+export interface RawMask {
+  key: string;
+  kids: RawKid[];
 }
 
 /** Text of an SVG. */
@@ -210,18 +225,67 @@ function cutRect(shape: SVGGeometryElement) {
   return typeof cut === "object" ? { ...cut, x: number(x), y: number(y) } : undefined;
 }
 
-/** The part of the page that a clip path leaves, when it is a plain rectangle, or that it is another shape. */
-function clipOf(element: Element): Rect | "shape" | undefined {
+/** The element that a property names: `url("#a")`. */
+const named = (value: string): Element | null => {
+  const id = /^url\("?#([^")]+)"?\)$/.exec(value)?.[1];
+  return id === undefined ? null : document.getElementById(id);
+};
+const partsOf = ({ a, b, c, d, e, f }: DOMMatrix): RawMatrix => [a, b, c, d, e, f];
+/** From the units of an element of a drawing to those of the page. */
+const onPage = (element: Element | null): DOMMatrix | undefined => {
+  const matrix = (element as SVGGraphicsElement | null)?.getScreenCTM();
+  return matrix ? DOMMatrix.fromMatrix(matrix) : undefined;
+};
+
+/** What a clip path leaves of the page around an element of a drawing. */
+function clipOf(element: Element): RawShape["clip"] {
   const { clipPath } = getComputedStyle(element);
-  const id = /^url\("?#([^")]+)"?\)$/.exec(clipPath)?.[1];
-  if (!id) return cutOf(clipPath, [0, 0, 1, 1]) === "whole" ? undefined : "shape";
-  const [rect, ...others] = document.getElementById(id)?.children ?? [];
-  if (!(rect instanceof SVGRectElement) || others.length > 0) return "shape";
-  const matrix = (element as SVGGraphicsElement).getScreenCTM();
+  const path = named(clipPath);
+  if (!path) return cutOf(clipPath, [0, 0, 1, 1]) === "whole" ? undefined : "strange";
+  const matrix = onPage(element);
   if (!matrix) return undefined;
-  const { x, y, width, height } = rect;
-  const from = new DOMPoint(x.baseVal.value, y.baseVal.value).matrixTransform(matrix);
-  return [from.x, from.y, width.baseVal.value * matrix.a, height.baseVal.value * matrix.d];
+  const parts = [...path.children].filter(({ tagName }) => !silent.test(tagName));
+  const shapes = parts.filter((part) => part instanceof SVGGeometryElement);
+  const isBox = path.getAttribute("clipPathUnits") === "objectBoundingBox";
+  if (isBox || shapes.length < parts.length || shapes.length === 0) return "strange";
+  const [only] = shapes;
+  const data = shapes.map(pathOf);
+  if (shapes.length === 1 && only instanceof SVGRectElement && !/A/.test(data[0] ?? "")) {
+    const { x, y, width, height } = only;
+    const from = new DOMPoint(x.baseVal.value, y.baseVal.value).matrixTransform(matrix);
+    return [from.x, from.y, width.baseVal.value * matrix.a, height.baseVal.value * matrix.d];
+  }
+  return {
+    shapes: shapes.map((shape, at) => {
+      const own = shape.transform.baseVal.consolidate()?.matrix;
+      const isHole = getComputedStyle(shape).clipRule === "evenodd";
+      return {
+        data: data[at] ?? "",
+        matrix: partsOf(own ? matrix.multiply(own) : matrix),
+        rule: isHole ? "EVENODD" : "NONZERO",
+      };
+    }),
+  };
+}
+
+/** What a mask that is a drawing lets through of an element. It is drawn in the element's own units. */
+function maskOf(element: Element): RawShape["mask"] {
+  const { maskImage } = getComputedStyle(element);
+  const mask = named(maskImage);
+  if (!mask) return maskImage === "none" || maskImage === "" ? undefined : "strange";
+  const [own, there] = [onPage(element), onPage(mask.closest("svg"))];
+  if (!own || !there) return undefined;
+  const kids: RawKid[] = [];
+  drawings(mask, { within: [] }, kids);
+  const onto = own.multiply(there.inverse());
+  return {
+    key: keyOf(element),
+    kids: kids.map((kid) =>
+      kid.is === "shape"
+        ? { ...kid, matrix: partsOf(onto.multiply(new DOMMatrix([...kid.matrix]))) }
+        : kid,
+    ),
+  };
 }
 
 /** The dashes of a line. A page may say how long it takes the line to be, and count them in that. */
@@ -241,18 +305,19 @@ function dashesOf(shape: SVGGeometryElement, style: CSSStyleDeclaration): RawSha
 const silent =
   /^(defs|symbol|title|desc|style|metadata|linearGradient|radialGradient|clipPath|mask|pattern|marker|filter|animate|animateTransform|animateMotion|set|view)$/;
 
-function drawings(
-  parent: Element,
-  within: string[],
-  clip: Rect | "shape" | undefined,
-  found: RawKid[],
-): void {
+/** What the groups around a part of a drawing do to it. */
+type Around = Pick<RawShape, "within" | "clip" | "mask">;
+
+function drawings(parent: Element, around: Around, found: RawKid[]): void {
+  const { within, clip } = around;
   for (const element of parent.children) {
     const style = getComputedStyle(element);
     if (style.display === "none" || Number(style.opacity) === 0) continue;
     const key = keyOf(element);
     const shape = element instanceof SVGGeometryElement ? cutRect(element) : undefined;
     const cut = (shape ? undefined : clipOf(element)) ?? clip;
+    const mask = maskOf(element) ?? around.mask;
+    const hidden = { ...(cut && { clip: cut }), ...(mask && { mask }) };
     if (element instanceof SVGTextElement) {
       const text = element.textContent?.trim();
       const matrix = element.getScreenCTM();
@@ -281,7 +346,7 @@ function drawings(
         ...(dashes && { dashes }),
         matrix: [a, b, c, d, e, f],
         within,
-        ...(cut && { clip: cut }),
+        ...hidden,
       });
     } else if (element.tagName === "foreignObject") {
       for (const child of element.children) {
@@ -289,7 +354,7 @@ function drawings(
         if (box) found.push(box);
       }
     } else if (element.tagName === "g" || element.tagName === "svg" || element.tagName === "a") {
-      drawings(element, [...within, key], cut, found);
+      drawings(element, { within: [...within, key], ...hidden }, found);
     } else if (!silent.test(element.tagName)) found.push({ is: "other", tag: element.tagName });
   }
 }
@@ -449,7 +514,7 @@ function readBox(element: Element, around: number): RawBox | undefined {
       : undefined;
   const field = fieldOf(element, style);
   const kids: RawKid[] = [];
-  if (element instanceof SVGSVGElement) drawings(element, [], undefined, kids);
+  if (element instanceof SVGSVGElement) drawings(element, { within: [] }, kids);
   else if (!field) {
     for (const child of element.childNodes) {
       if (child instanceof Text) {

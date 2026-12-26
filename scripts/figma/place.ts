@@ -22,7 +22,7 @@ import type {
 import { layersOf, type Patch } from "./backgrounds.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
 import { union } from "./draft.ts";
-import { maskLayer } from "./masks.ts";
+import { type Mask, maskLayer } from "./masks.ts";
 import { Order } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
@@ -876,11 +876,23 @@ export class Placer {
   #pane(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
     const { cuts, mask, box } = item;
     const kids = item.kids.flatMap((kid) => this.#loose(kid, box));
+    const layer = (hides: Mask | ArtDraft): KitNode => {
+      if (typeof hides === "string" || hides.is !== "art")
+        return maskLayer(hides, [round(box[2]), round(box[3])]);
+      const art = this.#art(hides, ["FIXED", "FIXED"], box);
+      return {
+        ...art,
+        name: "mask",
+        loose: true,
+        hold: ["STRETCH", "STRETCH"],
+        masks: "LUMINANCE",
+      };
+    };
     return {
       kind: "frame",
       ...this.#base(item, sizing, from),
       ...(cuts && { clips: true }),
-      children: mask ? [maskLayer(mask, [round(box[2]), round(box[3])]), ...kids.map(uncut)] : kids,
+      children: mask ? [layer(mask), ...kids.map(uncut)] : kids,
     };
   }
 
