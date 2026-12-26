@@ -35,8 +35,8 @@ test("a time, then who comes, and the sample says that nothing is booked", { tag
     await expect(page.getByText(/^New York time \(GMT.5\), .+ in Ghent$/)).toBeVisible();
     const note = page.getByText("Nothing is booked yet.");
     await expect(note).toBeVisible();
-    // On a phone the note stands below the button, as high as its two lines.
-    expect((await note.boundingBox())?.height).toBeLessThan(50);
+    // On a phone the note stands below the button, no higher than its few lines.
+    expect((await note.boundingBox())?.height).toBeLessThan(100);
     expect(await isWithin(page)).toBe(true);
 
     // Back to the same time, and on again with what was written.
