@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-user",
+  "title": "Umbrella with person",
+  "category": "weather",
+  "tags": [
+    "my insurance",
+    "assigned insurance",
+    "insurance owner",
+    "personal insurance",
+    "my rain cover",
+    "assigned rain cover"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-user" }]
+}

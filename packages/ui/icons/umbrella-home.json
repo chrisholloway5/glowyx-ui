@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-home",
+  "title": "Umbrella with house",
+  "category": "weather",
+  "tags": [
+    "home insurance",
+    "insurance at home",
+    "household insurance",
+    "house insurance",
+    "home rain cover",
+    "rain cover at home"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-home" }]
+}

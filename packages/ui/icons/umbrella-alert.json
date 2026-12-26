@@ -1,0 +1,14 @@
+{
+  "id": "umbrella-alert",
+  "title": "Umbrella with alert",
+  "category": "weather",
+  "tags": [
+    "insurance warning",
+    "insurance problem",
+    "insurance error",
+    "check insurance",
+    "rain cover warning",
+    "rain cover problem"
+  ],
+  "shapes": [{ "part": "umbrella-beside" }, { "part": "badge-alert" }]
+}
