@@ -1,0 +1,17 @@
+{
+  "id": "morse-code",
+  "title": "Morse code",
+  "category": "communication",
+  "tags": ["telegraph", "dots dashes", "signal", "sos"],
+  "shapes": [
+    { "role": "dot", "circle": [5.25, 4.5, 1.5] },
+    { "role": "dot", "circle": [12, 4.5, 1.5] },
+    { "role": "dot", "circle": [18.75, 4.5, 1.5] },
+    { "role": "line", "line": [3.75, 12, 6.75, 12] },
+    { "role": "line", "line": [10.5, 12, 13.5, 12] },
+    { "role": "line", "line": [17.25, 12, 20.25, 12] },
+    { "role": "dot", "circle": [5.25, 19.5, 1.5] },
+    { "role": "dot", "circle": [12, 19.5, 1.5] },
+    { "role": "dot", "circle": [18.75, 19.5, 1.5] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "phone-booth",
+  "title": "Phone booth",
+  "category": "calls",
+  "tags": ["telephone box", "london", "public", "call"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 2.25] },
+    { "role": "cut", "line": [5.25, 6.75, 18.75, 6.75] },
+    {
+      "role": "dot",
+      "path": "M16 15h1.5a.75.75 0 0 1 .75.5l.75 2-1.25 1A5 5 0 0 0 19 19.75l1-1.25 2 .75a.75.75 0 0 1 .5.75v1.5a1 1 0 0 1-1 1A6.5 6.5 0 0 1 15 16a1 1 0 0 1 1-1z",
+      "move": [-6.75, -4.5]
+    }
+  ]
+}
