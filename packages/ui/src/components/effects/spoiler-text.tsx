@@ -22,13 +22,13 @@ const closed = `${root}[data-closed]`;
 const words = "[data-spoiler-text-words]";
 const dust = "var(--glowyx-spoiler-text-dust)";
 
-/** Where a grain lies in its tile, in percent, and how large the tile is, in em. No two sizes meet soon. */
-const grains = [
-  [30, 40, 0.31, 0.37],
-  [70, 20, 0.43, 0.29],
-  [20, 75, 0.53, 0.47],
-  [60, 60, 0.37, 0.59],
-] as const;
+/** A number between 0 and 1. Its multiples, without their whole part, are spread evenly and in no row. */
+const spread = (grain: number, by: number) => ((grain + 1) * by) % 1;
+/** Each grain lies somewhere in a tile of its own size, so that no eye finds a pattern. */
+const grains = Array.from({ length: 20 }, (_, i) => ({
+  at: `${Math.round(spread(i, 0.618) * 100)}% ${Math.round(spread(i, 0.755) * 100)}%`,
+  size: `${(0.8 + spread(i, 0.47)).toFixed(2)}em ${(0.5 + spread(i, 0.83) * 0.7).toFixed(2)}em`,
+}));
 
 const styles = [
   `${root}{--glowyx-spoiler-text-dust:0}`,
@@ -38,8 +38,7 @@ const styles = [
   `@media (hover:hover){${closed}:hover{--glowyx-spoiler-text-band:22%}}`,
   `${root}:is([data-closed],[data-opening]):not([data-variant=blur]){background-color:color-mix(in oklab,currentColor calc(${dust}*var(--glowyx-spoiler-text-band,12%)),transparent)}`,
   `${root}:is([data-closed],[data-opening])[data-variant=dust]{--glowyx-spoiler-text-grain:color-mix(in oklab,currentColor calc(${dust}*80%),transparent) .5px,transparent 1px;`,
-  `background-image:${grains.map(([x, y]) => `radial-gradient(circle at ${x}% ${y}%,var(--glowyx-spoiler-text-grain))`).join()};`,
-  `background-size:${grains.map(([, , width, height]) => `${width}em ${height}em`).join()}}`,
+  `background-image:${grains.map(({ at }) => `radial-gradient(circle at ${at},var(--glowyx-spoiler-text-grain))`).join()};background-size:${grains.map(({ size }) => size).join()}}`,
   `${closed}[data-variant=bar]{--glowyx-spoiler-text-band:100%}`,
   `@media (hover:hover){${closed}[data-variant=bar]:hover{--glowyx-spoiler-text-band:85%}}`,
   `${closed}[data-variant=blur] ${words}{visibility:visible;filter:blur(.35em);opacity:.75}`,
@@ -53,7 +52,7 @@ const styles = [
   `${root}[data-opening][data-variant=blur] ${words}{animation-name:glowyx-spoiler-text-clear}}`,
   // Paper has no backgrounds, so a line says that something is missing.
   `@media print{${closed}:not([data-variant=blur]){border-bottom:1px solid}}`,
-  `@media (forced-colors:active){${root}{border:0}${closed}{forced-color-adjust:none;background:ButtonText;outline-color:Highlight}${closed}[data-variant] ${words}{visibility:hidden}}`,
+  `@media (forced-colors:active){${root}{border:0}${closed}[data-variant]{forced-color-adjust:none;background:ButtonText;outline-color:Highlight}${closed}[data-variant] ${words}{visibility:hidden}}`,
   // Nobody could lift the cover.
   `@media (scripting: none){${closed}[data-variant]{background:none}${closed}[data-variant] ${words}{visibility:visible;filter:none;opacity:1}}`,
 ].join("");
@@ -157,7 +156,7 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
     // The focus stays here when it opens, or it would fall back to the top of the page.
     tabIndex: covered ? 0 : -1,
     className: cn(
-      "glowyx -mx-[0.15em] rounded-[0.25em] box-decoration-clone px-[0.15em]",
+      "glowyx relative rounded-[0.25em] box-decoration-clone",
       // As high as a finger needs, and only the inner part is painted.
       "border-0 border-y-[max(0px,calc(12px_-_0.62em))] border-transparent border-solid bg-clip-padding",
       covered && "cursor-(--glowyx-cursor-action,pointer) select-none",
@@ -169,7 +168,6 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
     },
     ...(covered && {
       role: "button",
-      "aria-label": label,
       onClick: (event: MouseEvent) => uncover(event.nativeEvent, event.clientX, event.clientY),
       onKeyDown: (event: KeyboardEvent) => {
         if (event.key === "Enter") uncover(event.nativeEvent);
@@ -182,6 +180,7 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
     }),
     children: (
       <>
+        {covered && <span className="glowyx sr-only">{label}</span>}
         <span
           data-spoiler-text-words=""
           aria-hidden={covered || undefined}
@@ -199,7 +198,7 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
               ring,
             )}
           >
-            <EyeOff aria-hidden="true" className="size-4" />
+            <EyeOff aria-hidden="true" className="glowyx size-4" />
           </button>
         )}
         {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
