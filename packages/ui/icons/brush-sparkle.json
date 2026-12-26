@@ -1,0 +1,14 @@
+{
+  "id": "brush-sparkle",
+  "title": "Brush with spark",
+  "category": "design",
+  "tags": [
+    "brush with ai",
+    "generate brush",
+    "smart brush",
+    "magic brush",
+    "painting with ai",
+    "generate painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-sparkle" }]
+}

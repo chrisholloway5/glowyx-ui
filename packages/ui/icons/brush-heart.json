@@ -1,0 +1,14 @@
+{
+  "id": "brush-heart",
+  "title": "Brush with heart",
+  "category": "design",
+  "tags": [
+    "loved brush",
+    "liked brush",
+    "brush wishlist",
+    "health brush",
+    "loved painting",
+    "liked painting"
+  ],
+  "shapes": [{ "part": "brush" }, { "part": "badge-heart" }]
+}
