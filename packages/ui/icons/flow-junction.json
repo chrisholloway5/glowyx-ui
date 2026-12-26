@@ -1,0 +1,13 @@
+{
+  "id": "flow-junction",
+  "title": "Summing junction",
+  "category": "diagrams",
+  "tags": ["flowchart", "add up", "join", "logical and"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 5.25] },
+    { "role": "body", "circle": [12, 12, 6.75] },
+    { "role": "line", "line": [12, 18.75, 12, 21.75] },
+    { "role": "cut", "line": [7.25, 7.25, 16.75, 16.75] },
+    { "role": "cut", "line": [16.75, 7.25, 7.25, 16.75] }
+  ]
+}

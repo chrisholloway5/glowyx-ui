@@ -1,0 +1,11 @@
+{
+  "id": "flow-display",
+  "title": "Display step",
+  "category": "diagrams",
+  "tags": ["flowchart", "show", "screen output", "message"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 6.75] },
+    { "role": "body", "path": "M6.75 6.75h9.75a5.25 5.25 0 0 1 0 10.5H6.75L2.25 12z" },
+    { "role": "line", "line": [12, 17.25, 12, 21.75] }
+  ]
+}

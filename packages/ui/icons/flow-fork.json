@@ -1,0 +1,14 @@
+{
+  "id": "flow-fork",
+  "title": "Fork of a flow",
+  "category": "diagrams",
+  "tags": ["activity diagram", "parallel", "split", "at once"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 9.75] },
+    { "role": "dot", "rect": [2.25, 9.25, 19.5, 3.75, 1] },
+    { "role": "line", "line": [6.75, 13, 6.75, 21.75] },
+    { "role": "line", "points": [[3.75, 18.75], [6.75, 21.75], [9.75, 18.75]] },
+    { "role": "line", "line": [17.25, 13, 17.25, 21.75] },
+    { "role": "line", "points": [[14.25, 18.75], [17.25, 21.75], [20.25, 18.75]] }
+  ]
+}
