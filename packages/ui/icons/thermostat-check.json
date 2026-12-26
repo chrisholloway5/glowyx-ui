@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-check",
+  "title": "Thermostat with check",
+  "category": "appliances",
+  "tags": [
+    "thermostat done",
+    "approved thermostat",
+    "confirmed thermostat",
+    "thermostat complete",
+    "room temperature done",
+    "approved room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-check" }]
+}

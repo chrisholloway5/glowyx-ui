@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-home",
+  "title": "Thermostat with house",
+  "category": "appliances",
+  "tags": [
+    "home thermostat",
+    "thermostat at home",
+    "household thermostat",
+    "house thermostat",
+    "home room temperature",
+    "room temperature at home"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-home" }]
+}

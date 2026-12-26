@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-alert",
+  "title": "Thermostat with alert",
+  "category": "appliances",
+  "tags": [
+    "thermostat warning",
+    "thermostat problem",
+    "thermostat error",
+    "check thermostat",
+    "room temperature warning",
+    "room temperature problem"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-alert" }]
+}
