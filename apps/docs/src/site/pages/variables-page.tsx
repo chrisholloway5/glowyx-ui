@@ -2,6 +2,7 @@ import { variables } from "../../generated/variables";
 import { CodeBlock } from "../code-block";
 import { InlineCode, P, PageHeader, TextLink } from "../prose";
 import { SiteLink } from "../site-link";
+import { MovedVariable } from "../variables/moved-variable";
 import { countOf, type VariableGroup } from "../variables/rows.ts";
 import { VariableFinder } from "../variables/variable-finder";
 import { VariableParts } from "../variables/variable-table";
@@ -121,6 +122,7 @@ export function ComponentVariablesPage() {
           </section>
         ))}
       </VariableFinder>
+      <MovedVariable />
     </div>
   );
 }
