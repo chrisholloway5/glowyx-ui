@@ -79,6 +79,20 @@ test("the field can be changed beside a suggestion, which then isn't written ove
   await expect(page.getByRole("button", { name: "Copy" })).toBeVisible();
 });
 
+test("one line stands between two parts, never two on top of each other", async ({ page }) => {
+  const partOf = (part: string) => page.locator(`[data-slot=inline-assist-${part}]`);
+  await open(page, "InTextarea");
+  await mark(page, 4, 7);
+  await page.getByRole("button", { name: "Assistant" }).click();
+  await expect(partOf("line")).toHaveCSS("border-bottom-width", "1px");
+  await expect(partOf("list")).toHaveCSS("border-top-width", "0px");
+  await page.getByRole("combobox").fill("louder");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: /^Accept/ })).toBeVisible();
+  await expect(partOf("suggestion")).toHaveCSS("border-top-width", "0px");
+  await expect(partOf("end")).toHaveCSS("border-top-width", "1px");
+});
+
 test("nothing hangs out of a narrow window, right to left", {
   tag: "@engines",
 }, async ({ page }) => {
