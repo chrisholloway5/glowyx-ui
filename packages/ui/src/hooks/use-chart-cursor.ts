@@ -62,7 +62,9 @@ export interface UseChartCursorOptions {
   start?: number | null | undefined;
   /**
    * Where a key goes from a mark, for charts that aren't one row of marks. `null` leaves the key to the
-   * slider, which goes on or back by one, and by a tenth with the Page keys.
+   * slider, which goes on or back by one, and by a tenth with the Page keys. For Backspace, which a slider has no use
+   * for, answer `from` where the chart goes up a level with it, at the top too: nothing moves, and the key is kept from
+   * the browser, for there are some that go back a page with it.
    */
   step?: ((from: number, key: ChartCursorKey) => number | null) | undefined;
   /**
@@ -109,7 +111,7 @@ export interface ChartCursor {
   /**
    * Puts the reader on the mark with this id, also one that only comes with the next `items`: the first child of a branch
    * that opens, or the branch itself on the way back. Until then nothing moves, and a step by the reader calls it off.
-   * In `step`, answer `null` after it. The function never changes.
+   * In `step`, answer `null` after it, or `from` for Backspace. The function never changes.
    */
   goTo: (id: string) => void;
   /**
@@ -637,10 +639,10 @@ export function useChartCursor({
         const to = key && step ? step(current, key) : null;
         if (to !== null && Number.isFinite(to)) {
           event.preventDefault();
-          show(clamp(to));
+          // The chart has gone up a level with it, or stays at the top. A step here would call off its `goTo`.
+          if (key !== "Backspace" || to !== current) show(clamp(to));
           return;
         }
-        // It moves nothing here, but the chart may have gone up a level with it.
         if (key === "Backspace") return;
         if (event.key === "PageUp" || event.key === "PageDown") {
           event.preventDefault();

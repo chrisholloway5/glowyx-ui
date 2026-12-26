@@ -9,7 +9,6 @@ import {
   forwardRef,
   type KeyboardEvent,
   type ReactNode,
-  type RefObject,
   useEffect,
   useMemo,
   useRef,
@@ -25,22 +24,18 @@ import { fillTemplate } from "../../lib/chart-summary.js";
 import { exactFormat, round, valueFormat } from "../../lib/chart-utils.js";
 import { type DrillNode, drillTree } from "../../lib/drill-bar-chart-tree.js";
 import type { HierarchyNode, HierarchyRecord } from "../../lib/hierarchy-data.js";
-import {
-  Breadcrumbs,
-  BreadcrumbsItem,
-  BreadcrumbsLink,
-  BreadcrumbsList,
-  BreadcrumbsSeparator,
-} from "../ui/breadcrumbs.js";
 import { Button } from "../ui/button.js";
 import { type ChartBarLabels, ChartBars } from "./chart-bars.js";
 import { type ChartBaseProps, ChartFrame, type ChartFrameText, ChartPlot } from "./chart-frame.js";
+import { HierarchyTrail } from "./hierarchy-trail.js";
 import { MarkAction } from "./mark-action.js";
 
 /** The words the chart writes itself, for another language. Places in braces are filled in. */
 export interface DrillBarChartText extends ChartFrameText {
   /** Names the way back, a list of buttons. Default "{label}, path". */
   path: string;
+  /** Names the button that shows all steps of a long way. Default "Show the whole path". */
+  wholePath: string;
   /** Names the top where the data has no name for it. Default "All". */
   top: string;
   /** Stands below the chart before anybody was on a bar. Default "Point at a bar to open it". */
@@ -56,6 +51,7 @@ export interface DrillBarChartText extends ChartFrameText {
 
 const english = {
   path: "{label}, path",
+  wholePath: "Show the whole path",
   top: "All",
   hint: "Point at a bar to open it",
   opens: "can be opened",
@@ -159,74 +155,6 @@ function unlike(names: readonly string[]): string[] {
     taken.add(own);
     return own;
   });
-}
-
-/** The way from the top to the open branch, all but the last as buttons. */
-function Trail({
-  path,
-  label,
-  topLabel,
-  onOpen,
-}: {
-  path: readonly Branch[];
-  label: string;
-  topLabel: string;
-  onOpen(id: string): void;
-}) {
-  const hereRef = useRef<HTMLSpanElement>(null);
-  /** Whether the focus is on a button that is about to go. */
-  const pressedRef = useRef(false);
-  const last = path.length - 1;
-  const here = path[last]?.id;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: it goes with the open branch
-  useEffect(() => {
-    if (pressedRef.current) hereRef.current?.focus({ preventScroll: true });
-    pressedRef.current = false;
-  }, [here]);
-  return (
-    <Breadcrumbs label={label} data-slot={`${slot}-path`} className="shrink-0">
-      <BreadcrumbsList size="sm">
-        {path.map(({ id, name }, i) => (
-          <Fragment key={id}>
-            {i > 0 ? <BreadcrumbsSeparator /> : null}
-            <BreadcrumbsItem>
-              {i === last ? (
-                <span
-                  ref={hereRef as RefObject<HTMLSpanElement>}
-                  data-slot={`${slot}-here`}
-                  aria-current="location"
-                  tabIndex={-1}
-                  dir="auto"
-                  className="inline-flex min-h-6 min-w-0 items-center rounded-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
-                >
-                  {name || topLabel}
-                </span>
-              ) : (
-                <BreadcrumbsLink
-                  render={
-                    <button
-                      type="button"
-                      onClick={() => {
-                        pressedRef.current = true;
-                        onOpen(id);
-                      }}
-                      onBlur={() => {
-                        pressedRef.current = false;
-                      }}
-                    />
-                  }
-                  dir="auto"
-                  className="inline-flex min-h-6 items-center text-start"
-                >
-                  {name || topLabel}
-                </BreadcrumbsLink>
-              )}
-            </BreadcrumbsItem>
-          </Fragment>
-        ))}
-      </BreadcrumbsList>
-    </Breadcrumbs>
-  );
 }
 
 /** Beside the name of a bar that opens. */
@@ -537,14 +465,27 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
   });
   Object.assign(icons, indexAxis?.icons);
 
+  /**
+   * For a button that goes when it is pressed. The slider stays, and knows where to stand on the next level. Without bars there
+   * is the box that says so, which hands the focus on to them once they are there.
+   */
+  const toPlot = () =>
+    figureRef.current
+      ?.querySelector<HTMLElement>(`[data-slot="${slot}-cursor"], [data-slot="${slot}-empty"]`)
+      ?.focus({ preventScroll: true });
+  /**
+   * Backspace goes up, from the path and the buttons too. At the top it does nothing, for there are browsers that go back a page
+   * with it.
+   */
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    props.onKeyDown?.(event);
     const { target, key, altKey, ctrlKey, metaKey, defaultPrevented } = event;
     if (key !== "Backspace" || defaultPrevented || altKey || ctrlKey || metaKey) return;
     // Not where it takes a letter away, in something that was added to the chart.
     if ((target as Element).closest("input:not([type=range]), textarea, [contenteditable]")) return;
-    if (!view.parent) return;
     event.preventDefault();
+    if (!view.parent) return;
+    if ((target as Element).closest(`[data-slot="${slot}-action"], [data-slot="${slot}-retry"]`))
+      toPlot();
     up();
   };
 
@@ -558,10 +499,7 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
         size="sm"
         className="pointer-events-auto"
         onClick={() => {
-          // The button goes. The box behind it hands the focus to the bars once they are there.
-          figureRef.current
-            ?.querySelector<HTMLElement>(`[data-slot="${slot}-empty"]`)
-            ?.focus({ preventScroll: true });
+          toPlot();
           load();
         }}
       >
@@ -571,6 +509,7 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
   ) : null;
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: it hears the keys of the slider and the buttons in it
     <div
       data-slot={`${slot}-root`}
       className={cn(
@@ -581,11 +520,14 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
         className,
       )}
       style={{ "--glowyx-drill-bar-chart-height": `${height}rem`, ...style } as CSSProperties}
+      onKeyDown={onKeyDown}
     >
-      <Trail
+      <HierarchyTrail
+        slot={slot}
         path={path}
         label={fillTemplate(text.path, { label: props.label })}
         topLabel={text.top}
+        moreLabel={text.wholePath}
         onOpen={open}
       />
       <div data-slot={`${slot}-body`} className="relative flex min-h-0 flex-1 flex-col">
@@ -634,7 +576,6 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
           loadingLabel={loadingLabel}
           emptyLabel={failed ? failedText : emptyLabel}
           text={ownText}
-          onKeyDown={onKeyDown}
           className={cn(
             "h-auto min-h-0 flex-1",
             // Few rows stay close together, with the free room below them.
@@ -663,10 +604,7 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
         openLabel={openLabel}
         reachRef={reachRef}
         onOpen={(id) => {
-          // The button goes with this level. The slider stays, and knows where to stand on the next.
-          figureRef.current
-            ?.querySelector<HTMLElement>(`[data-slot="${slot}-cursor"]`)
-            ?.focus({ preventScroll: true });
+          toPlot();
           openBar(id);
         }}
       />
