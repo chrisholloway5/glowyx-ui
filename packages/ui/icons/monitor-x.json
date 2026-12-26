@@ -1,0 +1,14 @@
+{
+  "id": "monitor-x",
+  "title": "Monitor with cross",
+  "category": "devices",
+  "tags": [
+    "delete screen",
+    "cancel screen",
+    "screen failed",
+    "close screen",
+    "delete desktop",
+    "cancel desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-cross", "inside": true, "move": [-6.75, -9] }]
+}

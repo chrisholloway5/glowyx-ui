@@ -1,0 +1,14 @@
+{
+  "id": "monitor-user",
+  "title": "Monitor with person",
+  "category": "devices",
+  "tags": [
+    "my screen",
+    "assigned screen",
+    "screen owner",
+    "personal screen",
+    "my desktop",
+    "assigned desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-user", "inside": true, "move": [-6.75, -9] }]
+}

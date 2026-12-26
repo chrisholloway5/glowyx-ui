@@ -1,0 +1,14 @@
+{
+  "id": "monitor-chart",
+  "title": "Monitor with bars",
+  "category": "devices",
+  "tags": [
+    "screen statistics",
+    "screen report",
+    "screen analytics",
+    "screen numbers",
+    "desktop statistics",
+    "desktop report"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-chart", "inside": true, "move": [-6.75, -9] }]
+}

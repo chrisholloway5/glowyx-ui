@@ -1,0 +1,14 @@
+{
+  "id": "monitor-cog",
+  "title": "Monitor settings",
+  "category": "devices",
+  "tags": [
+    "screen settings",
+    "configure screen",
+    "manage screen",
+    "screen options",
+    "desktop settings",
+    "configure desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -9] }]
+}
