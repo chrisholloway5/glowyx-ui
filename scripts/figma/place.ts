@@ -23,7 +23,7 @@ import { layersOf, type Patch } from "./backgrounds.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
 import { union } from "./draft.ts";
 import { type Mask, maskLayer } from "./masks.ts";
-import { Order } from "./order.ts";
+import { Order, wrapped } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
 import { cast, dent } from "./shadows.ts";
@@ -445,8 +445,36 @@ export class Placer {
     return this.hugs(item, axis) && !this.#stretches(item, axis) ? "HUG" : "FIXED";
   }
 
+  /**
+   * Takes a wrapper apart of which some things lie under a neighbour and others over it, as those do that
+   * pass before and behind something in the middle: as one layer they would all be on one side.
+   */
+  #opened(draft: BoxDraft): BoxDraft {
+    const kids = draft.kids.map((kid) => (kid.is === "box" ? this.#opened(kid) : kid));
+    const opens = (kid: Draft): kid is BoxDraft =>
+      kid.is === "box" &&
+      kid.loose === true &&
+      kid.stack?.closed !== true &&
+      !kid.cuts &&
+      kid.look.of("overflow-x") === "visible" &&
+      !this.#drafter.paints(kid.look, kid.box) &&
+      kids.some((other) => other !== kid && this.#order.encloses(kid, other));
+    return {
+      ...draft,
+      kids: kids.flatMap((kid): Draft[] =>
+        opens(kid)
+          ? kid.kids.map((one) => {
+              const stack = kid.stack ? wrapped(kid.stack, one.stack) : one.stack;
+              return { ...one, loose: true, ...(stack && { stack }) };
+            })
+          : [kid],
+      ),
+    };
+  }
+
   /** The outermost frame of a component. */
-  root(draft: BoxDraft): KitFrame {
+  root(whole: BoxDraft): KitFrame {
+    const draft = this.#opened(whole);
     const sizing = ([0, 1] as const).map((axis) => this.#alone(draft, axis));
     const box = this.#box(draft, sizing as [Sizing, Sizing], draft.box);
     if (box.kind === "frame") return box;

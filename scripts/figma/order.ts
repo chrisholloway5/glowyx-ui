@@ -134,6 +134,15 @@ export class Order {
     return high > low ? "first" : "second";
   }
 
+  /** Whether a part of a thing lies under another thing and a part over it: a ring round something. */
+  encloses(one: Draft, other: Draft): boolean {
+    const [a, b] = [this.#about(one), this.#about(other)];
+    const levels = b.parts.flatMap(({ box, level }) =>
+      a.parts.filter((part) => touch(part.box, box)).map((part) => part.level - level),
+    );
+    return levels.some((level) => level > 0) && levels.some((level) => level < 0);
+  }
+
   /** From the lowest to the topmost. What doesn't touch stays in the order of the page. */
   sorted<T extends Draft>(drafts: readonly T[]): T[] {
     const list: T[] = [];

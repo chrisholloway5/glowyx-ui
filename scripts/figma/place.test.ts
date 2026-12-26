@@ -669,6 +669,20 @@ describe("a drawing", () => {
   });
 });
 
+it("things that pass before and behind something are layers beside it", async () => {
+  const from = page();
+  const at = (level: string, box: Rect) =>
+    from.box(box, { look: { ...fill, position: "absolute", "z-index": level } });
+  const [behind, before] = [at("-1", [20, 0, 20, 20]), at("1", [20, 40, 20, 20])];
+  const ring = from.box([0, 0, 60, 60], { look: { position: "absolute" } }, [behind, before]);
+  const middle = from.box([15, 15, 30, 30], { look: { ...fill, position: "relative" } });
+  const { kit } = await layersOf(from, from.box([0, 0, 60, 60], { look: fill }, [ring, middle]));
+  expect(kit.children.map(({ y }) => y)).toEqual([0, 15, 40]);
+  // Without anything in the middle they stay together.
+  const alone = await layersOf(from, from.box([0, 0, 60, 60], { look: fill }, [ring]));
+  expect(alone.kit.children).toHaveLength(1);
+});
+
 describe("a box that is turned", () => {
   const side = Math.SQRT1_2;
   const turned = { matrix: [side, side, -side, side], size: [10, 10] } as const;
