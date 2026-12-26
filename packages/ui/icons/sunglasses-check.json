@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-check",
+  "title": "Sunglasses with check",
+  "category": "fashion",
+  "tags": [
+    "glasses done",
+    "approved glasses",
+    "confirmed glasses",
+    "glasses complete",
+    "shades done",
+    "approved shades"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-check", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

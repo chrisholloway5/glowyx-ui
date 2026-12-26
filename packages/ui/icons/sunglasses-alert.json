@@ -1,0 +1,17 @@
+{
+  "id": "sunglasses-alert",
+  "title": "Sunglasses with alert",
+  "category": "fashion",
+  "tags": [
+    "glasses warning",
+    "glasses problem",
+    "glasses error",
+    "check glasses",
+    "shades warning",
+    "shades problem"
+  ],
+  "shapes": [
+    { "part": "sunglasses-beside" },
+    { "part": "badge-alert", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}
