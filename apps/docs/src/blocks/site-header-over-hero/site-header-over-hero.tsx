@@ -67,7 +67,7 @@ const letters: readonly [RegExp, number][] = [
   [/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/, 1.02],
   [/\p{Lu}/u, 0.7],
   [/[\u0370-\u04ff]/, 0.6],
-  [/./su, 0.57],
+  [/[\s\S]/u, 0.57],
 ];
 
 /** About how wide a word is in the bar, in rem, so that a server writes the same bar as the browser. */
