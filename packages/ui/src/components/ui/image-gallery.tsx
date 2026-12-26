@@ -504,25 +504,23 @@ export const ImageGalleryStage = forwardRef<HTMLElement, ImageGalleryStageProps>
             ) : zoom === "lightbox" ? (
               <Lightbox items={large} index={index} onIndexChange={move} label={label}>
                 {carousel}
-                {items.some(({ picture }) => picture) && (
-                  <LightboxContent
-                    renderItem={(_, { index: at }) => {
-                      const own = items[at]?.picture;
-                      // As large as the window has room for, in the proportions of the stage.
-                      return (
-                        own && (
-                          <OwnPicture
-                            ratio={ratio}
-                            fit="contain"
-                            width={`min(90vw, 60rem, ${70 * ratio}dvh)`}
-                          >
-                            {own}
-                          </OwnPicture>
-                        )
-                      );
-                    }}
-                  />
-                )}
+                <LightboxContent
+                  renderItem={(_, { index: at }) => {
+                    const own = items[at]?.picture;
+                    // As large as the window has room for, in the proportions of the stage.
+                    return (
+                      own && (
+                        <OwnPicture
+                          ratio={ratio}
+                          fit="contain"
+                          width={`min(90vw, 60rem, ${70 * ratio}dvh)`}
+                        >
+                          {own}
+                        </OwnPicture>
+                      )
+                    );
+                  }}
+                />
               </Lightbox>
             ) : (
               carousel
