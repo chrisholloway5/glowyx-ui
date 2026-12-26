@@ -20,8 +20,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 334 finished, 4 being made, 85 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 334 finished, 4 being made, 84 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,084 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 778 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
@@ -609,7 +609,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 334 finished, 4 being made, 85 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 819 React components.
+**By name:** 334 finished, 4 being made, 84 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 818 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -618,7 +618,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
 | Sections and pages for websites | 65 | 0 | 21 |
-| Sections and pages for apps | 8 | 0 | 37 |
+| Sections and pages for apps | 8 | 0 | 36 |
 | Sections and pages for shops and bookings | 6 | 0 | 13 |
 | Whole templates | 5 | 0 | 5 |
 | For developers | 5 | 2 | 2 |
@@ -649,13 +649,13 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for apps: 37</summary>
+<summary>Sections and pages for apps: 36</summary>
 
 - **Dashboards:** Dashboard: start page, Panel: needs you now, Panel: trend with breakdown
 - **Sign-in and first steps:** Accept an Invitation, Invite People, Two-step Challenge
 - **Settings:** Account Settings, Appearance Settings, Assistant Settings, Billing Settings, Change Plan, Devices and Sessions, Members, Notification Settings, Password Settings, Payment Failed, Profile Settings, Security Settings, Settings on One Page, Settings Shell, Two-step Setup, Usage and Limits
 - **Work screens:** Bulk Change, Create Form, Export Dialog, Quick Create Drawer, Record Page, Report Page, Table Screen, Table with Detail Panel
-- **AI:** AI: ask your documents, AI: chat, AI: chat with a canvas, AI: project space, AI: start
+- **AI:** AI: ask your documents, AI: chat, AI: project space, AI: start
 - **E-mails:** Confirm Address Email, Digest Email
 
 </details>
@@ -817,7 +817,7 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 1,083 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
+**By name:** 1 being made, 1,084 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,830 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -826,7 +826,7 @@ Each of them goes through the same steps:
 | Effects | 0 | 0 | 53 |
 | Animated icons | 0 | 0 | 19 |
 | Sections and pages for websites | 0 | 0 | 216 |
-| Sections and pages for apps | 0 | 0 | 144 |
+| Sections and pages for apps | 0 | 0 | 145 |
 | Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
 | For developers | 0 | 0 | 50 |
@@ -891,13 +891,13 @@ Allergen Icons, Animated Clinic Icons, Animated Data Icons, Animated Home Device
 </details>
 
 <details>
-<summary>Sections and pages for apps: 144</summary>
+<summary>Sections and pages for apps: 145</summary>
 
 - **Dashboards:** Dashboard: campaigns, Dashboard: company money, Dashboard: filter bar, Dashboard: first run, Dashboard: help desk, Dashboard: my courses, Dashboard: pages under one filter, Dashboard: people, Dashboard: project portfolio, Dashboard: sales pipeline, Dashboard: service health, Dashboard: shop today, Dashboard: subscriptions, Dashboard: the whole company, Dashboard: website visitors, Expiry Watch, Figures: tabs over a chart, Panel: busy hours, Panel: latest records, Panel: parts of a whole, Panel: ranked lists, Panel: scorecard, Panel: targets and pace, Panel: tell me when, Staff Portal Home
 - **Sign-in and first steps:** Access Request, Account Administration, Elevated Access, First Steps, Getting Started List, Link Landing, Organisation Sign-in, Passwordless Sign-in, Sign-in in Steps, Split Sign-in
 - **Settings:** Access Review Rounds, API Keys, Approval Rules, Assistant Rules, Audit Log, Backups and Restore, Confirm Identity, Custom Fields, Deputy Setup, Directory Sync, Domains, Duty Rules, Field Rights, Group Mapping, Key Rotation, Leave or Delete, Licence Status, Machine Accounts, Notice Planner, Number Series, Roles and Rights, Seat Use, Security Policy, Setting by Unit, Settings Transfer, Sign-in Log, Sign-in Rules, Single Sign-on and Directory, State Editor, Workspace Settings
 - **Work screens:** Access Review, Alert Inbox, Approval Queue, Attendance List, Benefits Choice, Calendar Screen, Card List, Corrective Action, Customer Tenants, Deals Board, Dispatch Board, Edit Form, Failed Messages, File Browser, Focus Shell, Forecast by Team, Import Report, Import Wizard, Incident Room, Interface Monitor, Joiner and Leaver Plan, Legal Hold, List and Detail Screen, Log Search, Maintenance Window, Managed Devices, Merge Duplicates, On-Call Rota, Organisation Editor, Pay Review, Payroll Run, People Directory, Position Plan, Project List, Project Overview, Project Plan, Rail Shell, Request Catalogue, Rule Editor, Saved Views Screen, Search Results, Stacked List, Step Wizard, Task Board, Task List Screen, Task Page, Timetable Builder, Top Bar Shell, Training Matrix, Update Rollout, Workload
-- **AI:** AI: agent console
+- **AI:** AI: agent console, AI: chat with a canvas
 - **Messages and media:** Call: meeting room, Chat: groups, Chat: messages, Chat: team channels, Comments: under an article, Feed: home, Feed: one post, Mail: three panes, Music: library and player, Notifications: page, Profile: social, Support: help pages, Support: help window, Support: my requests, Support: ticket desk, Video: course, Video: watch
 - **Phone screens:** Phone: detail, Phone: home, Phone: messenger, Phone: search
 - **E-mails:** Event Email, Mail: Approval, Password Reset Email, Receipt Email, Shipping Email, Welcome Email
