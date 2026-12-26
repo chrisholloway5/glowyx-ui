@@ -66,7 +66,7 @@ export function parseEnv(source: string): ParsedPairs {
   let at = 0;
   while (at < text.length) {
     const name = match(start, text, at);
-    let next = at;
+    let next: number;
     if (name) {
       const from = at + name[0].length;
       const inQuotes = match(quoted, text, from);
