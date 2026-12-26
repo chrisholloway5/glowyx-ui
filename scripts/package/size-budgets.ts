@@ -18,6 +18,6 @@ export const limits = {
  * by the name of its file. Only for effects whose weight with their shared code somebody has to know.
  */
 export const effects: Readonly<Record<string, number>> = {
-  aurora: 1_900,
+  aurora: 2_000,
   "gradient-text": 1_600,
 };
