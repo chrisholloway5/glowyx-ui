@@ -2,7 +2,7 @@
  * The first half of the way from a page to layers: what the reader saw becomes a tree of things to draw,
  * in the page's own coordinates, with what the sheet says of their sizes. place.ts then lays it out.
  */
-import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
+import type { KitPaint, KitPath, KitRun, KitStroke, KitVector } from "../../apps/figma/src/kit.ts";
 import { rect, type Subpath } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import { filterOf, type Tint } from "./filters.ts";
@@ -868,7 +868,7 @@ export class Drafter {
   }
 
   /** The words that stand in an SVG. */
-  #label(raw: RawLabel): TextDraft | undefined {
+  #label(raw: RawLabel): TextDraft {
     if (raw.turned) this.#odd("turned words in a drawing");
     const look = this.look(raw.key);
     const run = this.#run(raw.key, raw.text);
@@ -903,36 +903,37 @@ export class Drafter {
         else if (kid.is === "box") all.push(...this.draft(kid, false, raw.slot));
         continue;
       }
-      const part = kid.is === "shape" ? this.#vector(kid, left, top) : this.#label(kid);
-      if (!part) continue;
-      const veil = this.#partVeil(kid, "kind" in part ? inkOf(part, left, top) : part.box, raw);
-      const around = [...(veil ? [veil] : []), ...this.#groups(kid.within, raw.box)];
-      const same = around.findIndex(({ by }, at) => open[at]?.by !== by);
-      open.length = same < 0 ? around.length : same;
-      for (const { by, cuts, mask, ...more } of around.slice(open.length)) {
-        const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
-        const art: ArtDraft = { ...plain, is: "art", parts: [] };
-        const into = open.at(-1)?.parts ?? all;
-        if (cuts || mask)
-          into.push({
-            ...plain,
-            name: "place",
-            is: "box",
-            kids: [art],
-            ...more,
-            ...(cuts && { cuts }),
-            ...(mask && { mask }),
-          });
-        else into.push(Object.assign(art, more));
-        open.push({ by, parts: art.parts });
+      const drawn = kid.is === "shape" ? this.#vectors(kid, left, top) : [this.#label(kid)];
+      for (const part of drawn) {
+        const veil = this.#partVeil(kid, "kind" in part ? inkOf(part, left, top) : part.box, raw);
+        const around = [...(veil ? [veil] : []), ...this.#groups(kid.within, raw.box)];
+        const same = around.findIndex(({ by }, at) => open[at]?.by !== by);
+        open.length = same < 0 ? around.length : same;
+        for (const { by, cuts, mask, ...more } of around.slice(open.length)) {
+          const plain = { ...this.#common(this.look(raw.key), raw.box, "drawing"), opacity: 1 };
+          const art: ArtDraft = { ...plain, is: "art", parts: [] };
+          const into = open.at(-1)?.parts ?? all;
+          if (cuts || mask)
+            into.push({
+              ...plain,
+              name: "place",
+              is: "box",
+              kids: [art],
+              ...more,
+              ...(cuts && { cuts }),
+              ...(mask && { mask }),
+            });
+          else into.push(Object.assign(art, more));
+          open.push({ by, parts: art.parts });
+        }
+        const parts = open.at(-1)?.parts ?? all;
+        const before = parts.at(-1);
+        // Lines that are drawn alike are one layer: an icon is then one thing to colour.
+        const joined =
+          before && "kind" in before && "kind" in part ? together(before, part) : undefined;
+        if (joined) parts[parts.length - 1] = joined;
+        else parts.push(part);
       }
-      const parts = open.at(-1)?.parts ?? all;
-      const before = parts.at(-1);
-      // Lines that are drawn alike are one layer: an icon is then one thing to colour.
-      const joined =
-        before && "kind" in before && "kind" in part ? together(before, part) : undefined;
-      if (joined) parts[parts.length - 1] = joined;
-      else parts.push(part);
     }
     if (all.length === 0) return [];
     const icon = /\blucide-([a-z\d-]+)/.exec(raw.classes ?? "")?.[1];
@@ -948,11 +949,12 @@ export class Drafter {
     });
   }
 
-  #vector(shape: RawShape, left: number, top: number): KitVector | undefined {
+  /** A shape of a drawing. Its fill and its line are two where only the line is open or in parts. */
+  #vectors(shape: RawShape, left: number, top: number): KitVector[] {
     const look = this.look(shape.key);
     const [a, b, c, d, e, f] = shape.matrix;
     const subpaths = moved(shape.data, [a, b, c, d, e - left, f - top]);
-    if (subpaths.length === 0) return undefined;
+    if (subpaths.length === 0) return [];
     const { left: x, top: y, right, bottom } = boundsOf(subpaths);
     const [width, height] = [right - x, bottom - y];
     const box: Rect = [x + left, y + top, width, height];
@@ -974,13 +976,12 @@ export class Drafter {
       return solid && opacity > 0.001 ? look.thin(solid, opacity) : undefined;
     };
     // A straight line has no inside, though the browser gives it the black that every shape begins with.
-    const flat = width < 0.01 || height < 0.01;
-    const fill = flat ? undefined : painted("fill");
+    const fill = subpaths.every(isStraight) ? undefined : painted("fill");
     const line = painted("stroke");
     const stretch = look.of("vector-effect") === "non-scaling-stroke" ? 1 : scale;
     const pen = look.px("stroke-width") * stretch;
     const drawn = line !== undefined && pen > 0;
-    if (!fill && !drawn) return undefined;
+    if (!fill && !drawn) return [];
     const opacity = shape.within.reduce(
       (all, key) => all * this.look(key).opacity(),
       look.opacity(),
@@ -990,53 +991,41 @@ export class Drafter {
       offset: shape.dashes.offset * stretch,
     };
     const cut = drawn && dashes ? dashed(subpaths, dashes) : undefined;
-    if (cut && fill) this.#odd("a line in parts around a fill");
-    if (cut?.length === 0) return undefined;
-    const lines = cut ?? subpaths;
-    const at = boundsOf(lines);
-    const cap = look.of("stroke-linecap");
-    const join = look.of("stroke-linejoin");
-    const rule = shape.rule ?? (look.of("fill-rule") === "evenodd" ? "EVENODD" : "NONZERO");
-    // Only a line may stay open. A fill closes it, and then the line would close too.
-    const open = subpaths.some(({ closed }) => !closed);
-    if (fill && drawn && open) this.#odd("an open line with a fill");
-    const paths: KitPath[] = [
-      {
-        data: pathData(fill && open ? closeAll(lines) : lines, -at.left, -at.top),
-        rule: fill ? rule : "NONE",
-      },
-    ];
-    return {
-      kind: "vector",
-      name: "shape",
-      ...{ x: at.left, y: at.top, width: at.right - at.left, height: at.bottom - at.top },
-      across: "FIXED",
-      down: "FIXED",
-      paths,
-      ...(opacity < 0.999 && { opacity }),
-      ...look.filtered(this.#odd),
-      ...(fill && { fills: [fill] }),
-      ...(drawn && {
-        stroke: {
-          paint: line,
-          weight: pen,
-          align: "CENTER" as const,
-          cap:
-            cap === "round"
-              ? ("ROUND" as const)
-              : cap === "square"
-                ? ("SQUARE" as const)
-                : ("NONE" as const),
-          join:
-            join === "round"
-              ? ("ROUND" as const)
-              : join === "bevel"
-                ? ("BEVEL" as const)
-                : ("MITER" as const),
-          ...(dashes && !cut && { dash: dashes.pattern }),
-        },
-      }),
+    const vector = (
+      lines: readonly Subpath[],
+      rule: KitPath["rule"],
+      more: Pick<KitVector, "fills" | "stroke">,
+    ): KitVector => {
+      const at = boundsOf(lines);
+      return {
+        ...{ kind: "vector", name: "shape", across: "FIXED", down: "FIXED" },
+        ...{ x: at.left, y: at.top, width: at.right - at.left, height: at.bottom - at.top },
+        paths: [{ data: pathData(lines, -at.left, -at.top), rule }],
+        ...(opacity < 0.999 && { opacity }),
+        ...look.filtered(this.#odd),
+        ...more,
+      };
     };
+    const [cap, join] = [look.of("stroke-linecap"), look.of("stroke-linejoin")];
+    const stroke: KitStroke | undefined = drawn
+      ? {
+          ...{ paint: line, weight: pen, align: "CENTER" },
+          cap: cap === "round" ? "ROUND" : cap === "square" ? "SQUARE" : "NONE",
+          join: join === "round" ? "ROUND" : join === "bevel" ? "BEVEL" : "MITER",
+          ...(dashes && !cut && { dash: dashes.pattern }),
+        }
+      : undefined;
+    const rule = shape.rule ?? (look.of("fill-rule") === "evenodd" ? "EVENODD" : "NONZERO");
+    // In Figma only what is closed has a fill, and a line that goes with it would close too.
+    const isOpen = subpaths.some(({ closed }) => !closed);
+    if (fill && stroke && !isOpen && !cut)
+      return [vector(subpaths, rule, { fills: [fill], stroke })];
+    if (fill && stroke && opacity < 0.999) this.#odd("a fill that shines through its line");
+    const lines = cut ?? subpaths;
+    return [
+      ...(fill ? [vector(isOpen ? closeAll(subpaths) : subpaths, rule, { fills: [fill] })] : []),
+      ...(stroke && lines.length > 0 ? [vector(lines, "NONE", { stroke })] : []),
+    ];
   }
 
   /** What hides some of a part of a drawing that lies in the box `ink` of the page. */
@@ -1112,6 +1101,15 @@ const inner = ([a, b, c, d]: Four, [top, right, bottom, left]: Four): Four => [
   Math.max(0, c - Math.max(bottom, right)),
   Math.max(0, d - Math.max(bottom, left)),
 ];
+
+/** Whether a line of a shape has nothing inside, whatever fills the shape. */
+function isStraight(line: Subpath): boolean {
+  const { left, top, right, bottom } = boundsOf([line]);
+  const [first, ...rest] = line.segments;
+  return (
+    (rest.length === 0 && first?.kind === "line") || right - left < 0.01 || bottom - top < 0.01
+  );
+}
 
 /** Where a path of a turned box lies in the plain box around it. */
 function turnedShape(data: string, { matrix, size: [wide, high] }: Turned, box: Rect): Subpath[] {

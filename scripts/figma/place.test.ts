@@ -567,6 +567,27 @@ describe("a drawing", () => {
     expect(drawing.clips).toBeUndefined();
   });
 
+  it("has a fill and a line of its own where only the line stays open", async () => {
+    const blue = { fill: "rgb(0, 0, 255)" };
+    const shown = async (path: string) => {
+      const { drawing } = await drawn((from) => [from.shape(path, [0, 0], { ...ink, ...blue })]);
+      return drawing.children.map((one) =>
+        one.kind === "vector"
+          ? [one.paths[0]?.data, one.fills !== undefined, one.stroke !== undefined]
+          : one.kind,
+      );
+    };
+    expect(await shown("M0 0H20V20Z")).toEqual([["M 0 0 L 20 0 L 20 20 Z", true, true]]);
+    expect(await shown("M0 0H20V20")).toEqual([
+      ["M 0 0 L 20 0 L 20 20 Z", true, false],
+      ["M 0 0 L 20 0 L 20 20", false, true],
+    ]);
+    // Dots are lines without a length, and have no inside.
+    expect(await shown("M2 2h.01M9 9h.01")).toEqual([
+      ["M 0 0 L 0.01 0 M 7 7 L 7.01 7", false, true],
+    ]);
+  });
+
   it("is cut off at its edge like on the page", async () => {
     const wide = (from: SmallPage) => [from.shape("M-9 5L40 5", [10, 10], ink)];
     expect((await drawn(wide)).drawing.clips).toBe(true);
