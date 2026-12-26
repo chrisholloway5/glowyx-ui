@@ -1,0 +1,17 @@
+{
+  "id": "medal",
+  "title": "Medal",
+  "category": "sports",
+  "names": ["medal", "award"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 2.25, 0.75], [15.75, 2.25, 0.75], [11.25, 11.25], [6.75, 11.25]],
+      "close": true
+    },
+    { "role": "cut", "points": [[5.25, 2.25], [9, 6.75], [12.75, 2.25]] },
+    { "role": "body", "circle": [9, 16.5, 5.25], "clear": 1.5 },
+    { "role": "dot", "star": [9, 16.75, 2.75, 1.25, 5], "r": 0.25 }
+  ],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "heart", "flame"]
+}
