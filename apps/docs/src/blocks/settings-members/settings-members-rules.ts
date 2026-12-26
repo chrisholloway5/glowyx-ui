@@ -15,7 +15,8 @@ export type Reason = "no-right" | "kept" | "above" | "last-owner" | "own";
 
 interface Look {
   me: Member | undefined;
-  members: readonly Member[];
+  /** How many own the workspace: active people with the highest role. */
+  owners: number;
   roles: readonly MemberRole[];
 }
 
@@ -23,16 +24,15 @@ interface Look {
 const rankOf = (id: string | undefined, roles: readonly MemberRole[]) =>
   roles.find((role) => role.id === id)?.rank ?? 0;
 
-export const manages = ({ me, roles }: Omit<Look, "members">) =>
+export const manages = ({ me, roles }: Omit<Look, "owners">) =>
   me?.status === "active" && rankOf(me.role, roles) >= managingRank;
 
-/** There is always one active owner. A suspended one doesn't count. */
-function isLastOwner({ id, role, status }: Member, { members, roles }: Look): boolean {
-  const highest = Math.max(...roles.map(({ rank }) => rank));
-  const owns = (one: Pick<Member, "role" | "status">) =>
-    one.status === "active" && rankOf(one.role, roles) === highest;
-  return owns({ role, status }) && !members.some((one) => one.id !== id && owns(one));
-}
+/** A suspended owner can do nothing, so they don't count as one. */
+export const owns = ({ role, status }: Member, roles: readonly MemberRole[]) =>
+  status === "active" && rankOf(role, roles) === Math.max(...roles.map(({ rank }) => rank));
+
+/** There is always one owner. */
+const isLastOwner = (person: Member, { owners, roles }: Look) => owners <= 1 && owns(person, roles);
 
 /** Why who looks can't give this person another role, or `null`. */
 export function whyNoRole(person: Member, look: Look): Reason | null {
@@ -52,7 +52,7 @@ export function whyNoRemoval(person: Member, look: Look): Reason | null {
 }
 
 /** The roles that who looks may give to others: none above their own. */
-export const rolesFor = ({ me, roles }: Omit<Look, "members">): readonly MemberRole[] =>
+export const rolesFor = ({ me, roles }: Omit<Look, "owners">): readonly MemberRole[] =>
   manages({ me, roles }) ? roles.filter(({ rank }) => rank <= rankOf(me?.role, roles)) : [];
 
 /** Whether a new role lets somebody change others who couldn't before, or makes them an owner. */

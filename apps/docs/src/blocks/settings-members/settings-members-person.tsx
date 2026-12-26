@@ -29,7 +29,7 @@ import {
   useMediaQuery,
 } from "glowyx-ui";
 import { CheckIcon, EllipsisIcon } from "lucide-react";
-import { createContext, type ReactNode, useContext } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 import type { Member, MemberRole, labels as ourLabels } from "./settings-members-data";
 import { type Reason, rolesFor, whyNoRemoval, whyNoRole } from "./settings-members-rules";
 
@@ -37,6 +37,8 @@ import { type Reason, rolesFor, whyNoRemoval, whyNoRole } from "./settings-membe
 export interface People {
   me: Member | undefined;
   members: readonly Member[];
+  /** How many own the workspace. */
+  owners: number;
   roles: readonly MemberRole[];
   labels: typeof ourLabels;
   locale: string;
@@ -66,8 +68,12 @@ export function usePeople(): People {
 const breaks = "wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal";
 const small = "wrap-anywhere h-auto max-w-full whitespace-normal";
 
-/** Why they can't be removed or suspended, in words, or `undefined`. */
-function reasonFor(reason: Reason | null, { keptBy }: Member, labels: People["labels"]) {
+/** Why it can't be done with them, in words, or `undefined`. */
+export function reasonFor(
+  reason: Reason | null,
+  { keptBy }: Pick<Member, "keptBy">,
+  labels: People["labels"],
+) {
   if (reason === "kept") return labels.whyKeptBy(keptBy ?? "");
   if (reason === "last-owner") return labels.whyOnlyOwner;
   if (reason === "above") return labels.whyAbove;
@@ -115,7 +121,7 @@ export function Email({ children }: { children: string }) {
 
 /** The first cell. On a phone the role stands here too. */
 export function PersonCell({ person }: { person: Member }) {
-  const { roles } = usePeople();
+  const { roles, problems } = usePeople();
   return (
     <span className="wrap-anywhere flex min-w-0 items-center gap-3 py-1 font-normal">
       <Picture {...person} />
@@ -129,6 +135,11 @@ export function PersonCell({ person }: { person: Member }) {
         <span className="text-muted-foreground @2xl/members:hidden">
           {roles.find(({ id }) => id === person.role)?.name}
         </span>
+        {problems[person.id] && (
+          <span className="text-destructive text-xs @2xl/members:hidden">
+            {problems[person.id]}
+          </span>
+        )}
       </span>
     </span>
   );
@@ -136,8 +147,8 @@ export function PersonCell({ person }: { person: Member }) {
 
 /** Their role, as something to choose where that is allowed. What went wrong stands right there. */
 export function RoleCell({ person, className }: { person: Member; className?: string }) {
-  const { me, members, roles, labels, waiting, problems, savedId, setRole } = usePeople();
-  const reason = whyNoRole(person, { me, members, roles });
+  const { me, owners, roles, labels, waiting, problems, savedId, setRole } = usePeople();
+  const reason = whyNoRole(person, { me, owners, roles });
   const name = roles.find(({ id }) => id === person.role)?.name;
   const isWaiting = person.id in waiting;
   const problem = problems[person.id];
@@ -193,7 +204,11 @@ export function RoleCell({ person, className }: { person: Member; className?: st
         </div>
       )}
       {problem && (
-        <p role="alert" className="wrap-anywhere text-destructive text-xs">
+        // Of several at once it is said above them, and not twenty times.
+        <p
+          role={Object.keys(problems).length === 1 ? "alert" : undefined}
+          className="wrap-anywhere text-destructive text-xs"
+        >
           {problem}
         </p>
       )}
@@ -215,7 +230,7 @@ export function LastActive({ at, isWhole }: { at: string | undefined; isWhole?: 
   if (!at) return labels.never;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone });
   return (
-    <time dateTime={at}>
+    <time dateTime={at} suppressHydrationWarning>
       {isWhole ? day.format(new Date(at)) : formatRelativeTime(at, { now, locale, timeZone })}
     </time>
   );
@@ -247,7 +262,9 @@ function Entry({ reason, isRed, onClick, children }: EntryProps) {
 export function PersonMenu({ person }: { person: Member }) {
   const people = usePeople();
   const { me, labels } = people;
-  const reason = reasonFor(whyNoRemoval(person, people), person, labels);
+  const reason =
+    reasonFor(whyNoRemoval(person, people), person, labels) ??
+    (person.id in people.waiting ? labels.whyWaiting : undefined);
   const isSuspended = person.status === "suspended";
   const isMe = person.id === me?.id;
   return (
@@ -289,8 +306,13 @@ interface PersonSheetProps {
 }
 
 /** Everything about one person, and all that the row offers: from below on a phone, else at the side. */
-export function PersonSheet({ person, isOpen, onClose, returnFocus, children }: PersonSheetProps) {
+export function PersonSheet(props: PersonSheetProps) {
+  const { isOpen, onClose, returnFocus, children } = props;
   const people = usePeople();
+  // Whoever has just been removed stays in sight until the sheet is shut.
+  const [last, setLast] = useState(props.person);
+  if (props.person && props.person !== last) setLast(props.person);
+  const person = props.person ?? last;
   const { me, labels, roles } = people;
   const isWide = useMediaQuery("(min-width: 48rem)");
   if (!person) return null;
@@ -360,6 +382,7 @@ export function PersonSheet({ person, isOpen, onClose, returnFocus, children }: 
             <Button
               variant="outline"
               size="sm"
+              loading={person.id in people.waiting}
               onClick={() => (isMe ? people.leave() : people.remove([person.id]))}
               className={cn(breaks, "text-destructive")}
             >

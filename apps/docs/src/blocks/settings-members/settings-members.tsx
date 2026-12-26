@@ -45,11 +45,26 @@ import {
   team as ourTeam,
   timeZone as ourTimeZone,
 } from "./settings-members-data";
+import { type MembersPaging, useKept, useMembers } from "./settings-members-pages";
 import { PeopleTable } from "./settings-members-people";
-import { type People, PeopleContext, PersonSheet } from "./settings-members-person";
-import { isRaised, manages } from "./settings-members-rules";
+import { type People, PeopleContext, PersonSheet, reasonFor } from "./settings-members-person";
+import {
+  isRaised,
+  manages,
+  owns,
+  type Reason,
+  rolesFor,
+  whyNoRemoval,
+  whyNoRole,
+} from "./settings-members-rules";
 import { pretend } from "./settings-members-sample";
-import { InvitedRow, type RequestAnswer, RequestRow, Rows } from "./settings-members-waiting";
+import {
+  InvitedRow,
+  type RequestAnswer,
+  RequestRow,
+  Rows,
+  whyNot,
+} from "./settings-members-waiting";
 
 interface Options {
   /** Aborted once nobody waits for the answer. */
@@ -81,10 +96,12 @@ export interface MemberActions {
 export interface SettingsMembersProps extends Omit<SettingsPanelProps, "children" | "title"> {
   title?: ReactNode;
   team?: MembersTeam;
-  /** The id of whoever is looking. */
-  me?: string;
-  /** Everybody. Which one is the last owner can't be told from the first page of a long list. */
+  /** Whoever is looking: their id, or with `paging` all about them, as they may be on another page. */
+  me?: string | Member;
+  /** Everybody, or with `paging` the first page. */
   members?: readonly Member[];
+  /** For thousands of people, whom your server searches, sorts and sends page by page. */
+  paging?: MembersPaging | null;
   invitations?: readonly Invitation[];
   requests?: readonly JoinRequest[];
   roles?: readonly MemberRole[];
@@ -116,21 +133,15 @@ export interface SettingsMembersProps extends Omit<SettingsPanelProps, "children
   timeZone?: string;
 }
 
-/** What has worked here counts until the page hands in something newer. */
-function useKept<List>(given: List) {
-  const [last, setLast] = useState({ of: given, is: given });
-  const latest = useRef(given);
-  useEffect(() => {
-    latest.current = given;
-  });
-  const change = (update: (list: List) => List) => {
-    const of = latest.current;
-    setLast((last) => ({ of, is: update(last.of === of ? last.is : of) }));
-  };
-  return [last.of === given ? last.is : given, change] as const;
-}
-
 type Tab = "members" | "invited" | "requests";
+
+interface Said {
+  in: Tab;
+  text: string;
+  isProblem?: boolean;
+  /** Why some stayed as they were. */
+  reasons?: readonly string[];
+}
 
 /** What is asked before it is done. */
 type Question =
@@ -140,9 +151,12 @@ type Question =
 
 interface Change {
   ids: readonly string[];
+  /** Why it can't be done with somebody, by the rules. The page may have changed since they were chosen. */
+  whyNot: (person: Member) => Reason | null;
   /** The role they are to get. It shows at once, and goes back if it doesn't work. */
   role?: string;
-  send: (options: Options) => Answer<Refused>;
+  /** Gets those of them it can be done with. */
+  send: (ids: readonly string[], options: Options) => Answer<Refused>;
   apply: (person: Member) => Member | null;
   done: (who: string) => string;
 }
@@ -155,8 +169,9 @@ const without = <Value,>(all: Readonly<Record<string, Value>>, ids: readonly str
 export function SettingsMembers({
   title,
   team = ourTeam,
-  me: myId = ourMe,
+  me: whoLooks = ourMe,
   members: givenMembers,
+  paging = null,
   invitations: givenInvitations,
   requests: givenRequests,
   roles = ourRoles,
@@ -170,7 +185,7 @@ export function SettingsMembers({
   loading = false,
   error,
   onRetry,
-  now = givenMembers ? undefined : ourNow,
+  now = givenMembers || paging ? undefined : ourNow,
   headingLevel = 2,
   labels: ownLabels,
   tableLabels = ourTableLabels,
@@ -181,8 +196,9 @@ export function SettingsMembers({
   className,
   ...props
 }: SettingsMembersProps) {
-  const isOurs = givenMembers === undefined;
-  const [members, changeMembers] = useKept(givenMembers ?? ourMembers);
+  const isOurs = givenMembers === undefined && !paging;
+  const first = givenMembers ?? (isOurs ? ourMembers : none);
+  const { members, total, owners, change, ...pages } = useMembers(first, paging, roles);
   const [invitations, changeInvitations] = useKept(
     givenInvitations ?? (isOurs ? ourInvitations : none),
   );
@@ -198,7 +214,7 @@ export function SettingsMembers({
   const [waiting, setWaiting] = useState<People["waiting"]>({});
   const [problems, setProblems] = useState<People["problems"]>({});
   const [savedId, setSavedId] = useState<string>();
-  const [said, setSaid] = useState<{ in: Tab; text: string }>();
+  const [said, setSaid] = useState<Said>();
   const [question, setQuestion] = useState<Question>();
   const [isAsking, setIsAsking] = useState(false);
   const [openId, setOpenId] = useState<string>();
@@ -215,16 +231,20 @@ export function SettingsMembers({
     return () => controller.abort();
   }, []);
 
-  const me = members.find((one) => one.id === myId);
-  const look = { me, members, roles };
+  const myId = typeof whoLooks === "string" ? whoLooks : whoLooks.id;
+  const me =
+    members.find((one) => one.id === myId) ?? (typeof whoLooks === "string" ? undefined : whoLooks);
+  const look = { me, owners, roles };
   const canManage = manages(look);
   /** Nobody counts what hasn't come yet. */
   const isThere = !loading && !error;
-  const highest = Math.max(...roles.map(({ rank }) => rank));
-  const owner = members.find(
-    ({ role, status }) =>
-      status === "active" && roles.find((one) => one.id === role)?.rank === highest,
-  );
+  const owner = members.find((one) => owns(one, roles));
+  // A tab that has been there stays, or it would go from under the person who answered the last one.
+  const [hasAsked, setHasAsked] = useState(requests.length > 0);
+  if (!hasAsked && requests.length > 0) setHasAsked(true);
+  // The sheet closes when somebody else has removed the person in it.
+  const open = members.find((one) => one.id === openId);
+  if (isOpen && !open) setIsOpen(false);
   const who = (ids: readonly string[]) =>
     ids.length === 1
       ? (members.find((one) => one.id === ids[0])?.name ?? "")
@@ -232,67 +252,126 @@ export function SettingsMembers({
 
   const say = (tab: Tab, text: string) =>
     setSaid({ in: tab, text: isSample ? labels.sample : text });
+  // The button that was pressed goes with the whole table.
+  useEffect(() => {
+    const title = heading.current;
+    if (!hasLeft || !title) return;
+    const { activeElement, body } = title.ownerDocument;
+    if (!activeElement || activeElement === body) title.focus();
+  }, [hasLeft]);
   const saidIn = (tab: Tab) => (said?.in === tab ? said.text : "");
 
-  /** Does it, and returns why it didn't work for anybody, if so. */
-  async function run({ ids, role, send, apply, done }: Change): Promise<string | undefined> {
+  /** Those for whom an answer is on its way. In a ref, since two presses can come before React renders. */
+  const busy = useRef(new Set<string>());
+
+  /** Those it can't be done with, each with the reason in words. */
+  function heldBack({ ids, whyNot }: Change): Record<string, string> {
+    const held: Record<string, string> = {};
+    for (const id of ids) {
+      const person = members.find((one) => one.id === id);
+      const why = !person
+        ? labels.whyGone
+        : busy.current.has(id)
+          ? labels.whyWaiting
+          : reasonFor(whyNot(person), person, labels);
+      if (why) held[id] = why;
+    }
+    return held;
+  }
+
+  /**
+   * Does it, and returns why it didn't work for anybody, if so. `null` when the person has stopped it
+   * themselves.
+   */
+  async function run(wanted: Change): Promise<string | null | undefined> {
+    const { role, send, apply, done } = wanted;
+    const held = heldBack(wanted);
+    const ids = wanted.ids.filter((one) => !(one in held));
+    const isOne = wanted.ids.length === 1;
     setSaid(undefined);
     setSavedId(undefined);
-    setProblems((last) => without(last, ids));
-    setWaiting((last) => ({
-      ...last,
-      ...Object.fromEntries(ids.map((one) => [one, role ?? null])),
-    }));
-    const signal = gone.current?.signal ?? new AbortController().signal;
-    let answer: FormResult<Refused>;
-    try {
-      answer = (await send({ signal })) ?? { ok: true };
-    } catch {
-      answer = { ok: false };
-    }
-    if (signal.aborted) return;
-    setWaiting((last) => without(last, ids));
-    if (!answer.ok) return answer.canceled ? undefined : (answer.message ?? labels.offline);
+    setProblems((last) => without(last, wanted.ids));
+    if (ids.length === 0 && isOne) return Object.values(held)[0];
 
-    const refused = answer.data?.refused ?? {};
+    let answer: FormResult<Refused> = { ok: true };
+    if (ids.length > 0) {
+      for (const one of ids) busy.current.add(one);
+      setWaiting((last) => ({
+        ...last,
+        ...Object.fromEntries(ids.map((one) => [one, role ?? null])),
+      }));
+      const signal = gone.current?.signal ?? new AbortController().signal;
+      try {
+        answer = (await send(ids, { signal })) ?? answer;
+      } catch (error) {
+        console.error(error);
+        answer = { ok: false };
+      }
+      for (const one of ids) busy.current.delete(one);
+      if (signal.aborted) return;
+      setWaiting((last) => without(last, ids));
+    }
+    if (!answer.ok) return answer.canceled ? null : whyNot(answer, labels);
+
+    const refused = { ...held, ...answer.data?.refused };
     const went = ids.filter((one) => refused[one] === undefined);
-    const stayed = ids.length - went.length;
-    changeMembers((all) =>
-      all.flatMap((person) => (went.includes(person.id) ? (apply(person) ?? []) : person)),
-    );
+    change(went, apply);
     setProblems((last) => ({ ...last, ...refused }));
-    if (went.length === 0) return;
+    // In the row of one person it stands already.
+    if (went.length === 0 && isOne) return;
     if (role && !isSample && went.length === 1) setSavedId(went[0]);
-    const text = [done(who(went)), stayed > 0 && labels.someStayed(stayed)];
-    say("members", text.filter(Boolean).join(" "));
+    const stayed = wanted.ids.length - went.length;
+    const text = [
+      went.length > 0 && (isSample ? labels.sample : done(who(went))),
+      stayed > 0 && labels.someStayed(stayed),
+    ];
+    setSaid({
+      in: "members",
+      text: text.filter(Boolean).join(" "),
+      reasons: isOne ? [] : reasonsFor(refused),
+    });
   }
+
+  /** Each reason once, with the names of those it holds for. */
+  const reasonsFor = (refused: Readonly<Record<string, string>>) => {
+    const names = new Map<string, string[]>();
+    for (const [id, reason] of Object.entries(refused)) {
+      names.set(reason, [...(names.get(reason) ?? []), who([id])]);
+    }
+    const list = new Intl.ListFormat(locale, { type: "conjunction" });
+    return [...names].map(([reason, all]) => labels.stayedWhy(list.format(all), reason));
+  };
 
   const roleChange = (ids: readonly string[], role: string): Change => ({
     ids,
     role,
-    send: (options) => setRole({ ids, role }, options),
+    whyNot: (person) =>
+      whyNoRole(person, look) ??
+      (rolesFor(look).some((one) => one.id === role) ? null : "no-right"),
+    send: (ids, options) => setRole({ ids, role }, options),
     apply: (person) => ({ ...person, role }),
     done: (who) => labels.isNow(who, roles.find((one) => one.id === role)?.name ?? role),
   });
 
-  /** Does what needs no question. Why it didn't work stands in the rows. */
+  /** Does what needs no question. Why it didn't work stands in the row, and for several above them. */
   const runAtOnce = async (change: Change) => {
     const problem = await run(change);
-    if (problem) {
-      setProblems((last) => ({
-        ...last,
-        ...Object.fromEntries(change.ids.map((one) => [one, problem])),
-      }));
-    }
+    const [id] = change.ids;
+    if (!problem || id === undefined) return;
+    if (change.ids.length > 1) setSaid({ in: "members", text: problem, isProblem: true });
+    else setProblems((last) => ({ ...last, [id]: problem }));
   };
 
-  const ask = (next: Question) => {
-    setQuestion(next);
+  const ask = (asked: Question) => {
+    // Nobody has been removed yet, so the focus goes back to where the question came from.
+    next.current = undefined;
+    setQuestion(asked);
     setIsAsking(true);
   };
 
   const people: People = {
     ...look,
+    members,
     labels,
     locale,
     timeZone,
@@ -308,13 +387,15 @@ export function SettingsMembers({
     suspend: (ids, isSuspended) =>
       runAtOnce({
         ids,
-        send: (options) => suspend({ ids, isSuspended }, options),
+        whyNot: (person) => whyNoRemoval(person, look),
+        send: (ids, options) => suspend({ ids, isSuspended }, options),
         apply: (person) => ({ ...person, status: isSuspended ? "suspended" : "active" }),
         done: isSuspended ? labels.isSuspended : labels.isBack,
       }),
     remove: (ids) => ask({ kind: "remove", ids }),
     leave: () => ask({ kind: "leave" }),
     open: (id) => {
+      next.current = undefined;
       setOpenId(id);
       setIsOpen(true);
     },
@@ -330,12 +411,14 @@ export function SettingsMembers({
 
   async function agree() {
     if (!question) return;
-    let problem: string | undefined;
-    next.current = undefined;
+    let problem: string | null | undefined;
     if (question.kind === "leave") {
       const signal = gone.current?.signal ?? new AbortController().signal;
       const answer = await leave({ signal });
-      if (answer && !answer.ok) throw new Error(answer.message ?? labels.offline);
+      if (answer && !answer.ok) {
+        if (answer.canceled) return;
+        throw new Error(whyNot(answer, labels));
+      }
       if (isSample) say("members", labels.sample);
       else setHasLeft(true);
       setIsOpen(false);
@@ -352,11 +435,12 @@ export function SettingsMembers({
       next.current = order.slice(from).find(isLeft) ?? order.filter(isLeft).at(-1);
       problem = await run({
         ids,
-        send: (options) => remove(ids, options),
+        whyNot: (person) => whyNoRemoval(person, look),
+        send: remove,
         apply: () => null,
         done: labels.isRemoved,
       });
-      if (!problem) setIsOpen(false);
+      if (problem === undefined) setIsOpen(false);
     }
     if (problem) throw new Error(problem);
   }
@@ -364,8 +448,12 @@ export function SettingsMembers({
   const asked = question && question.kind !== "leave" ? question.ids : [];
   const role =
     question?.kind === "role" ? roles.find((one) => one.id === question.role) : undefined;
+  /** `undefined` as soon as they aren't known of one: a sum without them would say too little. */
   const plansOf = (ids: readonly string[]) =>
-    members.reduce((sum, one) => sum + (ids.includes(one.id) ? (one.plans ?? 0) : 0), 0);
+    ids.reduce<number | undefined>((sum, id) => {
+      const plans = members.find((one) => one.id === id)?.plans;
+      return sum === undefined || plans === undefined ? undefined : sum + plans;
+    }, 0);
   const words =
     question?.kind === "role"
       ? {
@@ -382,7 +470,7 @@ export function SettingsMembers({
           }
         : {
             title: labels.askLeave(team.name),
-            description: labels.leaveText(me?.plans ?? 0),
+            description: labels.leaveText(me?.plans),
             action: labels.doLeave,
             variant: "destructive" as const,
           };
@@ -429,7 +517,7 @@ export function SettingsMembers({
           </SettingsPanelTitle>
           {!hasLeft && isThere && (
             <SettingsPanelDescription>
-              {labels.count(members.length, team.seats)}{" "}
+              {labels.count(total, team.seats)}{" "}
               {seatsHref && canManage && (
                 <a
                   href={seatsHref}
@@ -455,13 +543,13 @@ export function SettingsMembers({
               <TabsList variant="line" aria-label={labels.tabs}>
                 <TabsTrigger value="members">
                   {labels.members}
-                  {isThere && <TabsCount value={members.length} max={9999} locale={locale} />}
+                  {isThere && <TabsCount value={total} max={9999} locale={locale} />}
                 </TabsTrigger>
                 <TabsTrigger value="invited">
                   {labels.invited}
                   {isThere && <TabsCount value={invitations.length} max={9999} locale={locale} />}
                 </TabsTrigger>
-                {(givenRequests ?? (isOurs ? ourRequests : none)).length > 0 && (
+                {hasAsked && (
                   <TabsTrigger value="requests">
                     {labels.requests}
                     {isThere && <TabsCount value={requests.length} max={9999} locale={locale} />}
@@ -470,13 +558,35 @@ export function SettingsMembers({
                 <TabsIndicator />
               </TabsList>
               <TabsContent value="members" className="flex min-w-0 flex-col gap-6 pt-4">
-                <PeopleTable words={tableLabels} {...{ pageSize, loading, error, onRetry }}>
+                <PeopleTable
+                  words={tableLabels}
+                  first={first.map(({ id }) => id)}
+                  {...{ paging, pages, total, pageSize, loading, error, onRetry }}
+                >
                   {/* It has its room from the start, so that the rows stay where they are. */}
-                  <InlineMessage size="md" tone={tone} live="polite" className="min-h-6">
-                    {saidIn("members")}
-                  </InlineMessage>
+                  <div aria-live="polite" className="flex min-h-6 min-w-0 flex-col gap-1">
+                    {said?.in === "members" && (
+                      <>
+                        <InlineMessage
+                          size="md"
+                          tone={said.isProblem ? "error" : tone}
+                          toneLabel={said.isProblem ? labels.error : undefined}
+                          live={false}
+                        >
+                          {said.text}
+                        </InlineMessage>
+                        {said.reasons && said.reasons.length > 0 && (
+                          <ul className="wrap-anywhere flex flex-col gap-0.5 text-muted-foreground text-sm">
+                            {said.reasons.map((reason) => (
+                              <li key={reason}>{reason}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </PeopleTable>
-                {members.length === 1 && invitations.length === 0 && !loading && (
+                {total === 1 && invitations.length === 0 && !loading && (
                   <EmptyState>
                     <EmptyStateTitle render={<Below />}>{labels.alone}</EmptyStateTitle>
                     <EmptyStateDescription>{labels.aloneText}</EmptyStateDescription>
@@ -550,7 +660,7 @@ export function SettingsMembers({
               </TabsContent>
             </Tabs>
             <PersonSheet
-              person={members.find((one) => one.id === openId)}
+              person={open}
               isOpen={isOpen}
               onClose={() => setIsOpen(false)}
               returnFocus={() => focusOf(next.current ?? openId)}

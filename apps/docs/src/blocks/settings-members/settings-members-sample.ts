@@ -1,4 +1,5 @@
 import type { MemberActions } from "./settings-members";
+import { now } from "./settings-members-data";
 
 // Stands in for your server. Delete this file once `actions` are yours.
 
@@ -29,7 +30,7 @@ export const pretend: MemberActions = {
   },
   sendAgain: async () => {
     await answer();
-    return { ok: true, data: { expiresAt: new Date(Date.now() + WEEK).toISOString() } };
+    return { ok: true, data: { expiresAt: new Date(Date.parse(now) + WEEK).toISOString() } };
   },
   withdraw: async () => {
     await answer();

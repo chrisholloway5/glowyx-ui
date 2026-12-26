@@ -44,7 +44,11 @@ export default {
       code: 'return { ok: true, data: { answeredBy: "Priyanka Venkataraghavan", isLetIn: true } };',
     },
     {
-      text: "It takes all members at once, and shows 25 on a page: a few thousand are fine. For more, hand `useDataTable` a server's rows in `settings-members-people.tsx`.",
+      text: "Give it all members, and it searches and sorts them itself: a few thousand are fine. For more, pass the first page and `paging`. Your server then gets each search, filter, order and page. Pass yourself whole as `me`, since you may stand on another page.",
+      code: '<SettingsMembers\n  me={account}\n  members={firstPage}\n  paging={{\n    total: 5001,\n    owners: 2,\n    load: async (query, { signal }) => {\n      const answer = await fetch("/api/members", {\n        method: "POST",\n        body: JSON.stringify(query),\n        signal,\n      });\n      if (!answer.ok) throw new Error("No people");\n      return answer.json();\n    },\n  }}\n/>',
+    },
+    {
+      text: "`owners` says how many active people have the highest role, as nobody can tell the last owner from one page. The section counts on from there after each change.",
     },
   ],
   keyboard: [

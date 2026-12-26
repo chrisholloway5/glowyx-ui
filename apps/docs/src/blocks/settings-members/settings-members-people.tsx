@@ -14,8 +14,9 @@ import {
   useDataTable,
 } from "glowyx-ui";
 import { BanIcon, ChevronRightIcon, UserMinusIcon, UserPenIcon } from "lucide-react";
-import { type ReactNode, useMemo } from "react";
+import { type ReactNode, useEffect, useMemo } from "react";
 import type { Member, tableLabels } from "./settings-members-data";
+import { type MembersPaging, queryOf, type useMembers, usePage } from "./settings-members-pages";
 import {
   LastActive,
   PersonCell,
@@ -45,6 +46,11 @@ const feature: TableFeature<Member> = {
 
 interface PeopleTableProps {
   words: typeof tableLabels;
+  paging: MembersPaging | null;
+  pages: Pick<ReturnType<typeof useMembers>, "version" | "learn" | "clock">;
+  /** The ids of those the page brought along. */
+  first: readonly string[];
+  total: number;
   pageSize: number;
   loading: boolean;
   error: ReactNode;
@@ -55,6 +61,10 @@ interface PeopleTableProps {
 
 export function PeopleTable({
   words,
+  paging,
+  pages,
+  first,
+  total,
   pageSize,
   loading,
   error,
@@ -62,8 +72,8 @@ export function PeopleTable({
   children,
 }: PeopleTableProps) {
   const people = usePeople();
-  const { me, members, roles, labels, locale } = people;
-  const look = { me, members, roles };
+  const { me, members, owners, roles, labels, locale } = people;
+  const look = { me, owners, roles };
   const canManage = manages(look);
 
   const columns = useMemo<DataColumn<Member>[]>(
@@ -129,8 +139,17 @@ export function PeopleTable({
     [labels, roles],
   );
 
+  const isPaged = paging !== null;
+  const page = usePage({ paging, pageSize, first, total, ...pages });
+  const byId = useMemo(() => new Map(members.map((one) => [one.id, one])), [members]);
+  const rows = useMemo(
+    () => (isPaged ? page.ids.flatMap((id) => byId.get(id) ?? []) : members),
+    [isPaged, page.ids, byId, members],
+  );
+
   const table = useDataTable({
-    rows: members,
+    ...(isPaged && { mode: "server", rowCount: page.matching }),
+    rows,
     columns,
     getRowId: ({ id }) => id,
     selectionMode: canManage ? "multiple" : "none",
@@ -140,6 +159,17 @@ export function PeopleTable({
     defaultState: { pageSize, hidden: ["email", "status"] },
     locale,
   });
+
+  const { state, toggleRow } = table;
+  const { show } = page;
+  useEffect(() => {
+    if (isPaged) show(queryOf(state));
+  }, [isPaged, show, state]);
+  // On another page the table can't know that somebody has gone, and would still count them as selected.
+  useEffect(() => {
+    const gone = state.selected.filter((id) => !byId.has(id));
+    if (gone.length > 0) toggleRow(gone, false);
+  }, [state.selected, byId, toggleRow]);
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
@@ -166,9 +196,9 @@ export function PeopleTable({
         labels={words.table}
         locale={locale}
         noMatches={labels.noMatches}
-        loading={loading}
-        error={error}
-        onRetry={onRetry}
+        loading={loading || page.isLoading}
+        error={error || (page.hasFailed && labels.notLoaded)}
+        onRetry={page.hasFailed ? page.retry : onRetry}
         rowTone={({ id }) => (people.problems[id] ? "error" : "default")}
         onRowAction={({ id }) => people.open(id)}
         rowActions={(person) => (
@@ -194,6 +224,8 @@ export function PeopleTable({
           labels={words.bulk}
           locale={locale}
           clearAfter
+          // The ids of those on other pages aren't here, and it goes by ids.
+          showSelectAll={!isPaged}
         >
           {({ ids }) => (
             <>
@@ -220,7 +252,7 @@ export function PeopleTable({
           )}
         </DataTableBulkBar>
       )}
-      {members.length > pageSize && (
+      {total > pageSize && (
         <DataTablePagination
           table={table}
           label={words.pages.name}

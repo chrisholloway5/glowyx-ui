@@ -176,7 +176,8 @@ export const now = "2026-06-18T10:30:00Z";
 export const locale = "en-US";
 export const timeZone = "Europe/London";
 
-const people = (count: number) => (count === 1 ? "1 person" : `${count} people`);
+const written = (count: number) => new Intl.NumberFormat(locale).format(count);
+const people = (count: number) => (count === 1 ? "1 person" : `${written(count)} people`);
 
 export const labels = {
   title: "People",
@@ -185,10 +186,10 @@ export const labels = {
     seats === null
       ? `${people(used)} in the workspace.`
       : used < seats
-        ? `${used} of ${seats} seats are taken.`
+        ? `${written(used)} of ${written(seats)} seats are taken.`
         : used === seats
-          ? `All ${seats} seats are taken.`
-          : `${people(used)} on ${seats} seats.`,
+          ? `All ${written(seats)} seats are taken.`
+          : `${people(used)} on ${written(seats)} seats.`,
   moreSeats: "Change the seats",
   invite: "Invite people",
   tabs: "People of the workspace",
@@ -229,11 +230,13 @@ export const labels = {
   letBackIn: "Let back in",
   remove: "Remove",
   leave: "Leave the workspace",
-  /** Why they can't be removed, and what to do about it. */
+  /** Why something can't be done with them, and what to do about it. */
   whyOnlyOwner: "Make somebody else an owner first.",
   whyAbove: "Their role is above yours.",
   whyKeptBy: (directory: string) => `${directory} keeps them. Change it there.`,
   whyNoRight: "Only owners and admins can do this.",
+  whyWaiting: "Another change is on its way for them. Wait for its answer.",
+  whyGone: "They aren’t here any more.",
 
   plans: "Plans of their own",
   close: "Close",
@@ -244,13 +247,16 @@ export const labels = {
   raiseText: (text: string) => `${text} You can take it back at any time.`,
   doRaise: (role: string) => `Make ${role}`,
   askRemove: (who: string) => `Remove ${who}?`,
-  removeText: (plans: number) =>
-    plans === 0
-      ? "They lose access at once. They have no plans of their own."
-      : `They lose access at once. ${plans === 1 ? "Their plan stays" : `Their ${plans} plans stay`} here and ${plans === 1 ? "goes" : "go"} to you.`,
+  /** `plans` is `undefined` when nobody has counted them. */
+  removeText: (plans: number | undefined) =>
+    plans === undefined
+      ? "They lose access at once. Plans of their own stay here and go to you."
+      : plans === 0
+        ? "They lose access at once. They have no plans of their own."
+        : `They lose access at once. ${plans === 1 ? "Their plan stays" : `Their ${plans} plans stay`} here and ${plans === 1 ? "goes" : "go"} to you.`,
   askLeave: (team: string) => `Leave ${team}?`,
-  leaveText: (plans: number) =>
-    `You lose access at once, and only an invitation brings you back. ${plans === 0 ? "" : plans === 1 ? "Your plan stays here and goes to the owner." : `Your ${plans} plans stay here and go to the owner.`}`.trim(),
+  leaveText: (plans: number | undefined) =>
+    `You lose access at once, and only an invitation brings you back. ${plans === undefined ? "Plans of your own stay here and go to the owner." : plans === 0 ? "" : plans === 1 ? "Your plan stays here and goes to the owner." : `Your ${plans} plans stay here and go to the owner.`}`.trim(),
   doLeave: "Leave",
   left: (team: string) => `You have left ${team}.`,
   cancel: "Cancel",
@@ -262,6 +268,8 @@ export const labels = {
   /** After it, when some came back from the server. */
   someStayed: (count: number) =>
     `${count === 1 ? "1 person stays" : `${count} people stay`} as before, with the reason.`,
+  /** Each reason once, with those it holds for. */
+  stayedWhy: (names: string, reason: string) => `${names}: ${reason}`,
   makeAll: (role: string) => `Make ${role}`,
 
   invitations: "Open invitations",
@@ -300,6 +308,9 @@ export const labels = {
   aloneText: "Whoever you invite sees the plans you share with them.",
   error: "Error:",
   offline: "No answer came, so it may not have changed. Try again.",
+  wait: "That was too often. Wait a while, and try again.",
+  /** A page of a long list didn't come. */
+  notLoaded: "These people couldn’t be loaded.",
   /** Stands there until `actions` are yours. */
   sample: "This is a sample: nobody was changed.",
 };

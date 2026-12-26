@@ -12,11 +12,12 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  secondsToWait,
   useFormSubmit,
 } from "glowyx-ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { MemberActions } from "./settings-members";
-import type { Invitation, JoinRequest } from "./settings-members-data";
+import type { Invitation, JoinRequest, labels as ourLabels } from "./settings-members-data";
 import { Picture, usePeople } from "./settings-members-person";
 import { manages, rolesFor } from "./settings-members-rules";
 
@@ -39,6 +40,9 @@ export function Rows<One extends { id: string }>(props: RowsProps<One>) {
   const [next, setNext] = useState<{ id: string | undefined }>();
   useEffect(() => {
     if (!next) return;
+    const { activeElement, body } = document;
+    // Somebody may be at another button by the time the answer is there, and press Enter just then.
+    if (activeElement && activeElement !== body) return;
     const all = [...(box.current?.querySelectorAll<HTMLElement>("[data-row]") ?? [])];
     const row = all.find(({ dataset }) => dataset.row === next.id);
     (row?.querySelector<HTMLElement>("button") ?? box.current)?.focus();
@@ -67,7 +71,7 @@ export function Rows<One extends { id: string }>(props: RowsProps<One>) {
           ))}
         </ul>
       )}
-      <InlineMessage size="md" tone={tone} live="polite" className="empty:hidden">
+      <InlineMessage size="md" tone={tone} live="polite">
         {said}
       </InlineMessage>
     </div>
@@ -118,7 +122,7 @@ export function InvitedRow({ invitation, actions, onSent, onWithdrawn }: Invited
               {labels.expired(day.format(new Date(expiresAt)))}
             </Badge>
           ) : (
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground" suppressHydrationWarning>
               {Date.parse(expiresAt) <= now
                 ? labels.sentNow
                 : labels.expires(formatRelativeTime(expiresAt, { now, locale, timeZone }))}
@@ -174,6 +178,15 @@ interface RequestRowProps {
   onAnswered: (role: string | null, data: RequestAnswer | undefined) => void;
 }
 
+/** Why it didn't work, in words. Only what came with none at all counts as no answer. */
+export const whyNot = (
+  { message, errors, retryAfter }: Extract<FormResult, { ok: false }>,
+  labels: Pick<typeof ourLabels, "offline" | "wait">,
+) =>
+  message ||
+  Object.values(errors ?? {})[0] ||
+  (secondsToWait(retryAfter) === undefined ? labels.offline : labels.wait);
+
 /** What the server says to an answer. */
 export interface RequestAnswer {
   /** Another admin was faster: their name, and whether they have let them in. */
@@ -186,7 +199,11 @@ export function RequestRow({ request, firstRole, answer, onAnswered }: RequestRo
   const { labels, locale, timeZone, now } = people;
   const { id, name, email, askedAt, note } = request;
   const options = rolesFor(people);
-  const [role, setRole] = useState(firstRole);
+  const [chosen, setRole] = useState(firstRole);
+  // Nobody gives a role above their own, and the first one may be one of those: then the least.
+  const role = options.some(({ id }) => id === chosen)
+    ? chosen
+    : ([...options].sort((one, other) => one.rank - other.rank)[0]?.id ?? chosen);
   const { submit, pending, values, message } = useAction<{ role: string | null }, RequestAnswer>(
     ({ role }, options) => answer({ id, role }, options),
     (data, { role }) => onAnswered(role, data),
@@ -198,7 +215,7 @@ export function RequestRow({ request, firstRole, answer, onAnswered }: RequestRo
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <p className="font-medium">{name}</p>
           <p className="text-muted-foreground">{email}</p>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground" suppressHydrationWarning>
             {labels.asked(formatRelativeTime(askedAt, { now, locale, timeZone }))}
           </p>
           {note && <p className="mt-1 text-pretty">{note}</p>}
@@ -259,7 +276,14 @@ function useAction<Values, Data>(
 ) {
   const { labels } = usePeople();
   const [values, setValues] = useState<Values>();
-  const form = useFormSubmit<Values, Data>(send, { offlineMessage: labels.offline, onDone });
+  const form = useFormSubmit<Values, Data>(
+    async (values, options) => {
+      const answer = await send(values, options);
+      if (!answer || answer.ok || answer.canceled) return answer;
+      return { ok: false, message: whyNot(answer, labels) };
+    },
+    { offlineMessage: labels.offline, onDone },
+  );
   return {
     ...form,
     values,
@@ -274,13 +298,7 @@ function useAction<Values, Data>(
 function Problem({ children }: { children: ReactNode }) {
   const { labels } = usePeople();
   return (
-    <InlineMessage
-      size="md"
-      tone="error"
-      toneLabel={labels.error}
-      live="assertive"
-      className="empty:hidden"
-    >
+    <InlineMessage size="md" tone="error" toneLabel={labels.error} live="assertive">
       {children}
     </InlineMessage>
   );

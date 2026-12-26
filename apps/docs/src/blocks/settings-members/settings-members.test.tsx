@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { type MemberActions, SettingsMembers, type SettingsMembersProps } from "./settings-members";
 import * as data from "./settings-members-data";
 import { labels, type Member, members } from "./settings-members-data";
-import { isRaised, rolesFor, whyNoRemoval, whyNoRole } from "./settings-members-rules";
+import { isRaised, owns, rolesFor, whyNoRemoval, whyNoRole } from "./settings-members-rules";
 
 afterEach(cleanup);
 
@@ -52,7 +52,7 @@ const actionsWith = (own: Partial<MemberActions> = {}): MemberActions => ({
 
 function show(props: SettingsMembersProps = {}) {
   const actions = props.actions ?? actionsWith();
-  render(
+  const drawn = (more: SettingsMembersProps = {}) => (
     <SettingsMembers
       invitations={data.invitations}
       requests={data.requests}
@@ -60,9 +60,25 @@ function show(props: SettingsMembersProps = {}) {
       now={data.now}
       {...props}
       actions={actions}
-    />,
+      {...more}
+    />
   );
-  return { user: userEvent.setup(), actions };
+  const { rerender } = render(drawn());
+  return {
+    user: userEvent.setup(),
+    actions,
+    /** As when the page has loaded something newer. */
+    hand: (more: SettingsMembersProps) => rerender(drawn(more)),
+  };
+}
+
+/** An answer that comes when the test says so. */
+function later<Value = void>() {
+  let resolve: (value: Value) => void = () => {};
+  const promise = new Promise<Value>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
 }
 
 const row = (name: string) => {
@@ -85,7 +101,7 @@ async function openMenu(user: User, name: string) {
 describe("the rules", () => {
   const look = (id: string, all: readonly Member[] = members) => ({
     me: all.find((one) => one.id === id),
-    members: all,
+    owners: all.filter((one) => owns(one, roles)).length,
     roles,
   });
 
@@ -159,9 +175,11 @@ describe("a role", () => {
     const setRole: MemberActions["setRole"] = async () => {
       throw new Error("offline");
     };
+    vi.spyOn(console, "error").mockImplementation(() => {});
     const { user } = show({ actions: actionsWith({ setRole }) });
     await pick(user, tendai.name, "Guest");
-    expect(await screen.findByText(labels.offline)).toBeInTheDocument();
+    expect(await within(row(tendai.name)).findByRole("alert")).toHaveTextContent(labels.offline);
+    vi.restoreAllMocks();
   });
 });
 
@@ -310,6 +328,151 @@ describe("those who aren't there yet", () => {
     await user.click(screen.getByRole("button", { name: labels.declineOf(name) }));
     expect(await screen.findByText(labels.wasLetIn(name, priyanka.name))).toBeInTheDocument();
   });
+});
+
+describe("a page that hands in something newer", () => {
+  const suspended = members.map((one) =>
+    one === tendai ? { ...one, status: "suspended" as const } : one,
+  );
+
+  it("keeps what was changed here while it says the same as before", async () => {
+    const { user, hand } = show();
+    await pick(user, tendai.name, "Guest");
+    await waitFor(() => expect(roleOf(tendai.name)).toHaveTextContent("Guest"));
+    hand({ members: members.map((one) => ({ ...one })) });
+    expect(roleOf(tendai.name)).toHaveTextContent("Guest");
+    hand({ members: suspended });
+    expect(roleOf(tendai.name)).toHaveTextContent("Editor");
+    // And doesn't bring the older change back with an older list.
+    hand({ members });
+    expect(roleOf(tendai.name)).toHaveTextContent("Editor");
+  });
+
+  it("closes the sheet of somebody who has gone, and can still ask questions", async () => {
+    const { user, hand } = show();
+    await user.click(within(row(tendai.name)).getByRole("button", { name: /^Tendai Muroyi/ }));
+    await screen.findByRole("dialog", { name: tendai.name });
+    hand({ members: members.filter((one) => one !== tendai) });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    const menu = await openMenu(user, "Layla Haddadin");
+    await user.click(within(menu).getByRole("menuitem", { name: labels.remove }));
+    expect(await screen.findByRole("alertdialog")).toBeVisible();
+  });
+
+  it("does nothing to somebody who has become an owner since the question was asked", async () => {
+    const { user, actions, hand } = show({ me: priyanka.id });
+    const menu = await openMenu(user, tendai.name);
+    await user.click(within(menu).getByRole("menuitem", { name: labels.remove }));
+    const dialog = await screen.findByRole("alertdialog");
+    hand({ members: members.map((one) => (one === tendai ? { ...one, role: "owner" } : one)) });
+    await user.click(within(dialog).getByRole("button", { name: labels.remove }));
+    expect(await within(dialog).findByText(labels.whyAbove)).toBeVisible();
+    expect(actions.remove).not.toHaveBeenCalled();
+  });
+});
+
+describe("two things at once", () => {
+  it("wait for each other when they are for the same person", async () => {
+    const answer = later();
+    const setRole = vi.fn(() => answer.promise);
+    const { user, actions } = show({ actions: actionsWith({ setRole }) });
+    await pick(user, tendai.name, "Guest");
+    const menu = await openMenu(user, tendai.name);
+    const suspend = within(menu).getByRole("menuitem", { name: new RegExp(labels.suspend) });
+    expect(suspend).toHaveTextContent(labels.whyWaiting);
+    await user.click(suspend);
+    expect(actions.suspend).not.toHaveBeenCalled();
+    await act(async () => answer.resolve());
+    expect(roleOf(tendai.name)).toHaveTextContent("Guest");
+  });
+});
+
+describe("a refusal", () => {
+  it.each([
+    [{ ok: false as const, retryAfter: 60 }, labels.wait],
+    [{ ok: false as const, errors: { role: "Two admins at most." } }, "Two admins at most."],
+  ])("of %j is told in words", async (answer, words) => {
+    const { user } = show({ actions: actionsWith({ setRole: async () => answer }) });
+    await pick(user, tendai.name, "Guest");
+    expect(await within(row(tendai.name)).findByRole("alert")).toHaveTextContent(words);
+  });
+
+  it("of several is told once, above them", async () => {
+    const suspend: MemberActions["suspend"] = async () => ({ ok: false, message: "Not today." });
+    const { user } = show({ actions: actionsWith({ suspend }) });
+    await user.click(screen.getByRole("checkbox", { name: /^Select Tendai/ }));
+    await user.click(screen.getByRole("checkbox", { name: /^Select Layla/ }));
+    await user.click(await screen.findByRole("button", { name: labels.suspend }));
+    expect(await screen.findAllByText("Not today.")).toHaveLength(1);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("of some says each reason once, with the names", async () => {
+    const reason = "They approve a plan right now.";
+    const suspend: MemberActions["suspend"] = async ({ ids }) => ({
+      ok: true,
+      data: { refused: Object.fromEntries(ids.map((id) => [id, reason])) },
+    });
+    const { user } = show({ actions: actionsWith({ suspend }) });
+    await user.click(screen.getByRole("checkbox", { name: /^Select Tendai/ }));
+    await user.click(screen.getByRole("checkbox", { name: /^Select Layla/ }));
+    await user.click(await screen.findByRole("button", { name: labels.suspend }));
+    const words = labels.stayedWhy("Tendai Muroyi and Layla Haddadin", reason);
+    expect(await screen.findByText(words)).toBeVisible();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("to leave says why, and a window that was closed says nothing", async () => {
+    const leave = vi
+      .fn<MemberActions["leave"]>()
+      .mockResolvedValueOnce({ ok: false, errors: { plans: "Hand over your plans first." } })
+      .mockResolvedValueOnce({ ok: false, canceled: true });
+    const { user } = show({ me: priyanka.id, actions: actionsWith({ leave }) });
+    const menu = await openMenu(user, priyanka.name);
+    await user.click(within(menu).getByRole("menuitem", { name: labels.leave }));
+    const dialog = await screen.findByRole("alertdialog");
+    await user.click(within(dialog).getByRole("button", { name: labels.doLeave }));
+    expect(await within(dialog).findByText("Hand over your plans first.")).toBeVisible();
+    await user.click(within(dialog).getByRole("button", { name: labels.doLeave }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(screen.queryByText(labels.left("Harbour Studio"))).toBeNull();
+  });
+});
+
+it("claims nothing about plans that nobody has counted", async () => {
+  const { plans: _, ...unknown } = tendai;
+  const { user } = show({ members: members.map((one) => (one === tendai ? unknown : one)) });
+  const menu = await openMenu(user, tendai.name);
+  await user.click(within(menu).getByRole("menuitem", { name: labels.remove }));
+  const dialog = await screen.findByRole("alertdialog");
+  expect(dialog).not.toHaveTextContent("no plans");
+  expect(dialog).toHaveTextContent(labels.removeText(undefined));
+});
+
+it("lets nobody in with a role above that of whoever answers", async () => {
+  const { user, actions } = show({
+    defaultTab: "requests",
+    me: priyanka.id,
+    firstRole: "owner",
+  });
+  const { id, name } = data.requests[0] as data.JoinRequest;
+  await user.click(screen.getByRole("button", { name: labels.letInOf(name) }));
+  expect(actions.answer).toHaveBeenCalledWith({ id, role: "guest" }, expect.anything());
+});
+
+it("leaves the focus where somebody has gone while an invitation is withdrawn", async () => {
+  const answer = later();
+  const { user } = show({
+    defaultTab: "invited",
+    actions: actionsWith({ withdraw: () => answer.promise }),
+  });
+  const [first] = data.invitations.map(({ email }) => email) as [string];
+  await user.click(screen.getByRole("button", { name: labels.withdrawOf(first) }));
+  const tab = screen.getByRole("tab", { name: /^Invited/ });
+  tab.focus();
+  await act(async () => answer.resolve());
+  expect(screen.getByText(labels.isWithdrawn(first))).toBeVisible();
+  expect(tab).toHaveFocus();
 });
 
 it("shows four hundred people in pages, and finds one of them", async () => {
