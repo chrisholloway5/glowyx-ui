@@ -1,0 +1,14 @@
+{
+  "id": "kettle-heart",
+  "title": "Kettle with heart",
+  "category": "appliances",
+  "tags": [
+    "loved kettle",
+    "liked kettle",
+    "kettle wishlist",
+    "health kettle",
+    "loved boiling water",
+    "liked boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-heart" }]
+}

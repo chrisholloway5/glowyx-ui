@@ -1,0 +1,14 @@
+{
+  "id": "kettle-drop",
+  "title": "Kettle with drop",
+  "category": "appliances",
+  "tags": [
+    "kettle water",
+    "wet kettle",
+    "kettle moisture",
+    "kettle liquid",
+    "boiling water water",
+    "wet boiling water"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-drop" }]
+}

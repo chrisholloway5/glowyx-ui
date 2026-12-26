@@ -1,0 +1,14 @@
+{
+  "id": "kettle-flame",
+  "title": "Kettle with flame",
+  "category": "appliances",
+  "tags": [
+    "hot kettle",
+    "kettle heat",
+    "popular kettle",
+    "trending kettle",
+    "hot boiling water",
+    "boiling water heat"
+  ],
+  "shapes": [{ "part": "kettle-beside" }, { "part": "badge-flame" }]
+}
