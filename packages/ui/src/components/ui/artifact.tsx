@@ -441,7 +441,11 @@ export const ArtifactTitle = forwardRef<HTMLElement, ArtifactTitleProps>(functio
             {title}
           </Heading>
           {kind && (
-            <span data-slot="artifact-kind" className="shrink-0 text-muted-foreground">
+            // In a narrow panel the title needs the room.
+            <span
+              data-slot="artifact-kind"
+              className="shrink-0 text-muted-foreground @max-sm:hidden"
+            >
               {kind}
             </span>
           )}
