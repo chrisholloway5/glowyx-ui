@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { PulseLoader } from "./pulse-loader.js";
 
 const root = () => document.querySelector("[data-slot=pulse-loader]") as HTMLElement;
@@ -12,7 +13,7 @@ const content = () => document.querySelector<HTMLElement>("[data-slot=pulse-load
 describe("PulseLoader", () => {
   it("is a status region with two rings, half a round apart", () => {
     render(<PulseLoader label="Looking for devices" />);
-    expect(screen.getByRole("status")).toHaveTextContent(/^Looking for devices$/);
+    expect(wordsOf(screen.getByRole("status"))).toBe("Looking for devices");
     expect(root()).toHaveAttribute("data-size", "lg");
     expect(root()).toHaveClass("h-10", "aspect-square");
     expect(rings().map((ring) => ring.style.animationDelay)).toEqual(["-1s", "-2s"]);

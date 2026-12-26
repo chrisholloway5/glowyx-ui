@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import { triggerIntersection } from "../../../test/observers.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { MotionScopeContext } from "../../hooks/use-motion-scope.js";
 import { cobalt, coral, deepen } from "../../lib/glow.js";
 import { WaveText, type WaveTextProps } from "./wave-text.js";
@@ -198,6 +199,6 @@ describe("Wave Text", () => {
   it("draws nothing without a text", () => {
     render(<WaveText />);
     expect(pieces()).toHaveLength(0);
-    expect(root()).toHaveTextContent("");
+    expect(wordsOf(root())).toBe("");
   });
 });

@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { BarsLoader } from "./bars-loader.js";
 
 const root = () => document.querySelector("[data-slot=bars-loader]") as HTMLElement;
@@ -11,7 +12,7 @@ const fills = () => [...document.querySelectorAll<HTMLElement>("[data-slot=bars-
 describe("BarsLoader", () => {
   it("is a status region with four bars, one after another", () => {
     render(<BarsLoader />);
-    expect(screen.getByRole("status")).toHaveTextContent(/^Loading$/);
+    expect(wordsOf(screen.getByRole("status"))).toBe("Loading");
     expect(fills().map((bar) => bar.style.animationDelay)).toEqual([
       "-0.48s",
       "-0.36s",

@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { DotsLoader } from "./dots-loader.js";
 
 const root = () => document.querySelector("[data-slot=dots-loader]") as HTMLElement;
@@ -11,7 +12,7 @@ const dots = () => [...document.querySelectorAll<HTMLElement>("[data-slot=dots-l
 describe("DotsLoader", () => {
   it("is a status region with three dots, one after another", () => {
     render(<DotsLoader />);
-    expect(screen.getByRole("status")).toHaveTextContent(/^Loading$/);
+    expect(wordsOf(screen.getByRole("status"))).toBe("Loading");
     expect(root()).toHaveAttribute("data-variant", "fade");
     expect(dots().map((dot) => dot.style.animationDelay)).toEqual(["-0.6s", "-0.4s", "-0.2s"]);
   });

@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { GridLoader, type GridLoaderProps } from "./grid-loader.js";
 
 const root = () => document.querySelector("[data-slot=grid-loader]") as HTMLElement;
@@ -19,7 +20,7 @@ const px = (rem: string) => Number.parseFloat(rem) * 16;
 describe("GridLoader", () => {
   it("is a status region with nine squares that run over the corner", () => {
     render(<GridLoader />);
-    expect(screen.getByRole("status")).toHaveTextContent(/^Loading$/);
+    expect(wordsOf(screen.getByRole("status"))).toBe("Loading");
     expect(order()).toEqual([0, 1, 2, 1, 2, 3, 2, 3, 4]);
   });
 

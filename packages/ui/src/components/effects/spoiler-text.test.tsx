@@ -3,6 +3,7 @@ import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { SpoilerText, type SpoilerTextProps } from "./spoiler-text.js";
 
 testEffectContract({
@@ -46,7 +47,7 @@ describe("Spoiler Text", () => {
     expect(root()).toHaveAttribute("tabindex", "-1");
     expect(words()).not.toHaveAttribute("aria-hidden");
     expect(words()).not.toHaveAttribute("inert");
-    expect(root()).toHaveTextContent(/^the keeper did it$/);
+    expect(wordsOf(root())).toBe("the keeper did it");
   });
 
   it("stays covered while the Enter that covered it is held down", () => {

@@ -4,6 +4,7 @@ import { createRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { wordsOf } from "../../../test/words-of.js";
 import { ThinkingIndicator, type ThinkingIndicatorProps } from "./thinking-indicator.js";
 
 const START = Date.parse("2026-12-24T09:00:00Z");
@@ -12,7 +13,7 @@ const slot = (name: string) =>
   document.querySelector<HTMLElement>(`[data-slot=thinking-indicator${name && `-${name}`}]`);
 const part = (name: string) => slot(name) as HTMLElement;
 const isShown = () => !part("room").classList.contains("invisible");
-const words = () => part("words").textContent;
+const words = () => wordsOf(part("words"));
 const said = () => screen.getByRole("status").textContent;
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
