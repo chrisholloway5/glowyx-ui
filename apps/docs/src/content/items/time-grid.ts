@@ -273,12 +273,12 @@ export default {
     {
       id: "height",
       title: "Give it a height",
-      text: "The hours scroll inside the grid, below the heads. It is at most 40rem or 85% of the window high; a class such as `h-120` changes that, and `max-h-none` lets the page scroll in place of the grid.",
+      text: "The hours scroll inside the grid, below the heads. It is at most 40rem or 85% of the window high; a class such as `h-120` changes that, and `max-h-none` lets the page scroll in place of the grid. A server can't scroll: its HTML shows the first hour, and the grid goes to `scrollTo` when the page is hydrated. Where the night doesn't matter, a `startHour` of 8 or later avoids that.",
     },
     {
       id: "narrow",
       title: "On a phone",
-      text: "All columns stay in the page. When there is room for one or three, the others are a swipe or an arrow key away, and it begins with today. `onVisibleColumnsChange` tells how many are in sight, for buttons that go on by as many. The hours take 3.5rem at the side, which `--glowyx-time-grid-gutter` changes.",
+      text: "All columns stay in the page. When there is room for one or three, the others are a swipe or an arrow key away, and it begins with today. The first one in sight stays the first when the phone is turned. `onVisibleColumnsChange` tells how many are in sight, for buttons that go on by as many. The hours take 3.5rem at the side, which `--glowyx-time-grid-gutter` changes.",
     },
     {
       id: "clocks",

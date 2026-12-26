@@ -82,6 +82,51 @@ test("scrolls to its start once, and not after new data", async ({ page }) => {
   expect(Math.abs((await top(page)) - 400)).toBeLessThanOrEqual(27);
 });
 
+test("starts at its time also in something that was closed, or is drawn smaller as it opens", async ({
+  page,
+}) => {
+  await open(page);
+  const nine = await top(page);
+  expect(nine).toBeGreaterThan(90);
+  await page.getByRole("button", { name: "New one, small" }).click();
+  await expect.poll(() => top(page)).toBe(nine);
+  await page.getByRole("button", { name: "New one, closed" }).click();
+  await page.getByTestId("round").evaluate((element) => {
+    element.style.display = "block";
+  });
+  await expect.poll(() => top(page)).toBe(nine);
+});
+
+test("the same day stays the first one when a phone is turned", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const count = page.locator("output");
+  const first = () =>
+    scroller(page).evaluate((element) => {
+      const start = element.getBoundingClientRect().left + 56;
+      const lefts = [...element.querySelectorAll("[data-slot=time-grid-column]")].map(
+        (each) => Math.abs(each.getBoundingClientRect().left - start) < 3,
+      );
+      return lefts.indexOf(true);
+    });
+  await page.getByRole("button", { name: "340 wide" }).click();
+  await expect(count).toContainText("1 in sight");
+  await scroller(page).evaluate((element) => {
+    const [monday, , , thursday] = element.querySelectorAll("[data-slot=time-grid-column]");
+    if (!monday || !thursday) throw new Error("No columns");
+    const left = thursday.getBoundingClientRect().left - monday.getBoundingClientRect().left;
+    element.scrollTo({ left, behavior: "instant" });
+  });
+  await expect.poll(first).toBe(3);
+  await page.getByRole("button", { name: "500 wide" }).click();
+  await expect(count).toContainText("3 in sight");
+  await expect.poll(first).toBe(3);
+  await page.getByRole("button", { name: "340 wide" }).click();
+  await expect(count).toContainText("1 in sight");
+  await expect.poll(first).toBe(3);
+});
+
 test("a strip for what is earlier lies above the first hour", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "New data" }).click();

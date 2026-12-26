@@ -16,6 +16,7 @@ import {
   type ReactNode,
   type RefAttributes,
   type RefObject,
+  type UIEvent,
   useContext,
   useEffect,
   useMemo,
@@ -520,24 +521,9 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
   const root = useRef<HTMLDivElement>(null);
   const rootRef = useMergedRefs(root, ref);
   const scroller = useRef<HTMLDivElement>(null);
-  const inSight = useRef(0);
-  // The CSS decides how many there is room for, so that it is right before any script runs.
-  const countInSight = useStableCallback(() => {
-    const [first] = columnsIn(scroller.current);
-    const gutter = scroller.current?.querySelector("[data-slot=time-grid-hours]");
-    const each = first?.getBoundingClientRect().width ?? 0;
-    if (each === 0) return;
-    const room =
-      (scroller.current?.clientWidth ?? 0) - (gutter?.getBoundingClientRect().width ?? 0);
-    const next = Math.max(1, Math.min(columns.length, Math.round(room / each)));
-    if (inSight.current === next) return;
-    inSight.current = next;
-    onVisibleColumnsChange?.(next);
-  });
-  useResizeObserver(scroller as RefObject<Element | null>, countInSight, { box: "content-box" });
-  // Other columns may leave the box as wide as it was, and no observer tells.
-  useEffect(countInSight);
-
+  /** What was seen last: the first column in sight, how many are, and how wide they are. */
+  const seen = useRef({ hasStarted: false, first: 0, count: 0, width: 0 });
+  // All in the measures of the layout: a dialog that opens may still be drawn smaller.
   const goToStart = useStableCallback(() => {
     const box = scroller.current;
     const all = columnsIn(box);
@@ -545,25 +531,50 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
     const today = columns.findIndex(({ date }) => date !== undefined && time.startsWith(date));
     const isNow = scrollTo === "now";
     const minutes = isNow ? timeToMinutes(time.slice(11)) : timeToMinutes(scrollTo);
-    setActive({ row: rowAt(minutes), column: Math.max(0, today) });
-    const body = all[0]?.querySelector("[data-slot=time-grid-slots]");
-    if (!box || !body) return;
-    const { height, top } = body.getBoundingClientRect();
-    const place = ((Math.min(Math.max(minutes, start), end) - start) / (end - start)) * height;
+    const first = Math.max(0, today);
+    setActive({ row: rowAt(minutes), column: first });
+    const body = all[0]?.querySelector<HTMLElement>("[data-slot=time-grid-slots]");
+    if (!box || !body?.offsetHeight) return;
+    seen.current = { ...seen.current, hasStarted: true, first };
+    const part = (Math.min(Math.max(minutes, start), end) - start) / (end - start);
     // A strip for what is earlier lies above the first hour.
-    const above = top - (body.parentElement?.getBoundingClientRect().top ?? top);
-    box.scrollTop = place > 0 ? above + place - (isNow ? box.clientHeight / 3 : 0) : 0;
-    const [first, target] = [all[0], all[today]];
-    if (first && target) {
-      box.scrollLeft = target.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    }
+    const place = part > 0 ? body.offsetTop + part * body.offsetHeight : 0;
+    box.scrollTop = place > 0 && isNow ? place - box.clientHeight / 3 : place;
+    box.scrollLeft = leftOf(all, first);
   });
-  const hasStarted = useRef(false);
   useIsomorphicLayoutEffect(() => {
-    if (hasStarted.current) return;
-    hasStarted.current = true;
-    goToStart();
+    if (!seen.current.hasStarted) goToStart();
   }, [goToStart]);
+
+  // The CSS decides how many there is room for, so that it is right before any script runs.
+  const fit = useStableCallback(() => {
+    const box = scroller.current;
+    const all = columnsIn(box);
+    const width = all[0]?.offsetWidth ?? 0;
+    if (!box || width === 0) return;
+    // Until now it was in something closed, where nothing scrolls.
+    if (!seen.current.hasStarted) goToStart();
+    const last = seen.current;
+    // The same column stays the first one, such as when a phone is turned.
+    if (last.width !== width) box.scrollLeft = leftOf(all, last.first);
+    last.width = width;
+    const gutter = box.querySelector<HTMLElement>("[data-slot=time-grid-hours]")?.offsetWidth ?? 0;
+    const count = Math.round((box.clientWidth - gutter) / width);
+    const next = Math.max(1, Math.min(columns.length, count));
+    if (last.count === next) return;
+    last.count = next;
+    onVisibleColumnsChange?.(next);
+  });
+  function onScroll({ currentTarget: box }: UIEvent<HTMLElement>) {
+    const { width } = seen.current;
+    const column = box.querySelector<HTMLElement>("[data-slot=time-grid-column]");
+    // In a wider box the browser has moved it already, and `fit` puts it right.
+    if (width === 0 || column?.offsetWidth !== width) return;
+    seen.current.first = Math.round(Math.abs(box.scrollLeft) / width);
+  }
+  useResizeObserver(scroller as RefObject<Element | null>, fit, { box: "content-box" });
+  // Other columns may leave the box as wide as it was, and no observer tells.
+  useEffect(fit);
 
   const isMarking = range !== null && (isDragging || !isOneSlot(range));
   const count = Math.max(1, columns.length);
@@ -619,6 +630,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
       >
         <div
           ref={scroller}
+          onScroll={onScroll}
           data-slot="time-grid-scroll"
           className={cn(
             "min-h-0 flex-1 snap-x snap-proximity overflow-auto overscroll-contain scroll-ps-[var(--glowyx-time-grid-gutter,3.5rem)]",
@@ -681,6 +693,12 @@ const bands = "pt-[var(--glowyx-time-grid-early,0px)] pb-[var(--glowyx-time-grid
 const columnsIn = (element: HTMLElement | null) => [
   ...(element?.querySelectorAll<HTMLElement>("[data-slot=time-grid-column]") ?? []),
 ];
+
+/** How far to scroll until a column is the first one. Below 0 where reading starts at the right. */
+function leftOf(columns: readonly HTMLElement[], index: number): number {
+  const [first, column] = [columns[0], columns[index]];
+  return first && column ? column.offsetLeft - first.offsetLeft : 0;
+}
 
 export interface TimeGridHeaderOwnProps {
   /** Draws the head of a column. Default: its label, or the weekday over the day of the month. */

@@ -38,6 +38,8 @@ function Demo() {
     "2020-12-22": [{ id: "long", top: 600, height: 240 }],
   });
   const [picked, setPicked] = useState("nothing");
+  // Another `key` makes a new grid, which starts in something closed or in something drawn smaller.
+  const [start, setStart] = useState<"open" | "closed" | "small">("open");
   return (
     <>
       {[900, 500, 340].map((each) => (
@@ -51,10 +53,24 @@ function Demo() {
       >
         New data
       </button>
+      <button type="button" onClick={() => setStart("closed")}>
+        New one, closed
+      </button>
+      <button type="button" onClick={() => setStart("small")}>
+        New one, small
+      </button>
       <output>
         {count} in sight, {picked}
       </output>
-      <div style={{ width }}>
+      <div
+        key={start}
+        data-testid="round"
+        style={{
+          width,
+          display: start === "closed" ? "none" : "block",
+          transform: start === "small" ? "scale(0.5)" : undefined,
+        }}
+      >
         <TimeGrid
           aria-label="Week"
           locale="en-GB"
