@@ -3,31 +3,5 @@
   "title": "Charging station",
   "category": "transport",
   "tags": ["electric car", "ev", "charger", "e-mobility"],
-  "shapes": [
-    {
-      "role": "body",
-      "points": [[3.75, 20.25], [3.75, 3.75, 3], [14.25, 3.75, 3], [14.25, 20.25]],
-      "close": true
-    },
-    {
-      "role": "line",
-      "line": [2.25, 20.25, 15.75, 20.25]
-    },
-    {
-      "role": "line",
-      "points": [[14.25, 17.25], [20.25, 17.25, 2.25], [20.25, 8.25, 1.5], [17.25, 5.25]]
-    },
-    {
-      "role": "dot",
-      "points": [
-        [10, 7, 0.25],
-        [6.25, 12.25, 0.5],
-        [8.75, 12.25],
-        [8, 16.5, 0.25],
-        [11.75, 11, 0.5],
-        [9.25, 11]
-      ],
-      "close": true
-    }
-  ]
+  "shapes": [{ "part": "charging-station" }]
 }

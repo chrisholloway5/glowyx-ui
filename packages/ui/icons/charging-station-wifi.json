@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-wifi",
+  "title": "Charging station with wireless signal",
+  "category": "roads",
+  "tags": [
+    "wireless ev charger",
+    "connected ev charger",
+    "smart ev charger",
+    "ev charger online",
+    "wireless charging point",
+    "connected charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-wifi" }]
+}

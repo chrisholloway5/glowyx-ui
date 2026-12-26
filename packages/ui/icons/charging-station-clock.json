@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-clock",
+  "title": "Charging station with clock",
+  "category": "roads",
+  "tags": [
+    "ev charger history",
+    "recent ev charger",
+    "scheduled ev charger",
+    "ev charger time",
+    "charging point history",
+    "recent charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-clock" }]
+}

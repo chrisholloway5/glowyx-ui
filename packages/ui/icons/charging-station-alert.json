@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-alert",
+  "title": "Charging station with alert",
+  "category": "roads",
+  "tags": [
+    "ev charger warning",
+    "ev charger problem",
+    "ev charger error",
+    "check ev charger",
+    "charging point warning",
+    "charging point problem"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-alert" }]
+}

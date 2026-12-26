@@ -1,0 +1,14 @@
+{
+  "id": "charging-station-zap",
+  "title": "Charging station with bolt",
+  "category": "roads",
+  "tags": [
+    "fast ev charger",
+    "instant ev charger",
+    "ev charger power",
+    "ev charger automation",
+    "fast charging point",
+    "instant charging point"
+  ],
+  "shapes": [{ "part": "charging-station" }, { "part": "badge-bolt" }]
+}
