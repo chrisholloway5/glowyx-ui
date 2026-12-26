@@ -83,7 +83,8 @@ export default {
     {
       id: "ready",
       title: "Ready before the click",
-      text: "If the router has `prefetch`, it is called when a mouse rests on a link or the focus comes to it, and at once when a finger touches it. Whoever only passes by fetches nothing. Where people have told their browser to save data, it waits for the press. Next.js fetches in advance only in a built app, not while you develop.",
+      text: "If the router has `prefetch`, it is called when a mouse rests on a link or the focus comes to it, and at once when a finger touches it. Whoever only passes by fetches nothing. Where people have told their browser to save data, it waits for the press. Next.js fetches in advance only in a built app, not while you develop. Next.js 16.5 leaves the page empty if that breaks off just after the click, as it does on a weak connection. Hand over its `push` alone, and nothing is fetched ahead.",
+      code: "// Next.js 16.5\nconst { push } = useRouter();\nuseRouterLinks({ push });",
     },
     {
       id: "leave-guard",
