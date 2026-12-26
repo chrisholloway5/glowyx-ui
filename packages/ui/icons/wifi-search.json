@@ -1,0 +1,14 @@
+{
+  "id": "wifi-search",
+  "title": "Wi-Fi search",
+  "category": "connectivity",
+  "tags": [
+    "find wireless",
+    "look for wireless",
+    "browse wireless",
+    "wireless lookup",
+    "find network",
+    "look for network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-search" }]
+}

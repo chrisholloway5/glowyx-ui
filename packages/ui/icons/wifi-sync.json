@@ -1,0 +1,14 @@
+{
+  "id": "wifi-sync",
+  "title": "Wi-Fi with round arrow",
+  "category": "connectivity",
+  "tags": [
+    "refresh wireless",
+    "sync wireless",
+    "update wireless",
+    "renew wireless",
+    "refresh network",
+    "sync network"
+  ],
+  "shapes": [{ "part": "wifi" }, { "part": "badge-sync" }]
+}
