@@ -15,6 +15,7 @@ import {
 } from "../../lib/calendar-links.js";
 import { downloadFile } from "../../lib/download-file.js";
 import { icsBlob, toIcs } from "../../lib/ics.js";
+import { mergeClassName } from "../../lib/merge-class-name.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuSeparator, MenuTrigger } from "./menu.js";
@@ -111,6 +112,12 @@ function read(event: CalendarLinkEvent, links: readonly (CalendarLinkName | Cale
 }
 
 const iconClasses = "shrink-0 text-muted-foreground";
+/** At least as high as a Button. Words that are too long for one line go on in the next. */
+const heights = {
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) py-1",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) py-2",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) py-2",
+};
 
 /**
  * A button that puts an event into the reader's own calendar: as a file, which every calendar app
@@ -130,8 +137,10 @@ export const AddToCalendar = forwardRef<HTMLElement, AddToCalendarProps>(functio
     onAdd,
     labels,
     variant = "outline",
+    size = "md",
     disabled,
     onClick,
+    className,
     ...props
   },
   ref,
@@ -166,7 +175,7 @@ export const AddToCalendar = forwardRef<HTMLElement, AddToCalendarProps>(functio
       <CalendarPlusIcon aria-hidden="true" data-slot="add-to-calendar-icon" />
       {/* The words that don't show lie under those that do, unseen: a server doesn't know what is over,
           and the button must not grow when the browser says so. */}
-      <span data-slot="add-to-calendar-label" className="grid min-w-0">
+      <span data-slot="add-to-calendar-label" className="grid min-w-0 wrap-anywhere">
         <span data-slot="add-to-calendar-word" className="[grid-area:1/1]">
           {word}
         </span>
@@ -183,7 +192,9 @@ export const AddToCalendar = forwardRef<HTMLElement, AddToCalendarProps>(functio
   const button = {
     ...props,
     variant,
+    size,
     disabled: isOff,
+    className: mergeClassName(["h-auto max-w-full whitespace-normal", heights[size]], className),
     "data-slot": "add-to-calendar",
     "data-over": isOver ? "" : undefined,
   };

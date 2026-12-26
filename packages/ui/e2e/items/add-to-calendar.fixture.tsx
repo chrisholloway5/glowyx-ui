@@ -37,6 +37,16 @@ export const WithMenu = () => (
   </div>
 );
 
+export const LongWords = () => (
+  <div style={{ padding: 16 }}>
+    <AddToCalendar
+      event={evening}
+      links={["google"]}
+      labels={{ add: `Put this evening into the calendar that you have at home ${"W".repeat(30)}` }}
+    />
+  </div>
+);
+
 /** It is over, which a server can't know that isn't told the time. */
 export const Over = () => (
   <div style={{ padding: 16, display: "flex", flexWrap: "wrap", gap: 8 }}>

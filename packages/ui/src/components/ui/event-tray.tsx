@@ -207,6 +207,7 @@ function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
         </p>
         <Button
           size="sm"
+          className="h-auto min-h-8 max-w-full whitespace-normal py-1"
           disabled={answer !== true}
           focusableWhenDisabled
           onClick={(press) => change && onPlan(change, press.nativeEvent)}

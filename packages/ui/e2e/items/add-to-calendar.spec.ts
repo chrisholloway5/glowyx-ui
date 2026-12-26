@@ -84,6 +84,21 @@ test("nothing moves when the browser finds that it is over", async ({ page }) =>
   }
 });
 
+test("long words go on in a second line, on a narrow page", engines, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "LongWords");
+  const word = page.locator("[data-slot=add-to-calendar-word]");
+  const box = await page.locator("[data-slot=add-to-calendar]").boundingBox();
+  const inside = await word.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThan(50);
+  expect(inside?.y ?? 0).toBeGreaterThan(box?.y ?? 999);
+  expect((inside?.y ?? 0) + (inside?.height ?? 999)).toBeLessThan(
+    (box?.y ?? 0) + (box?.height ?? 0),
+  );
+  expect(await word.evaluate((each) => each.scrollWidth - each.clientWidth)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 for (const dir of ["ltr", "rtl"] as const) {
   test(`the menu stays on a page of 320 pixels, ${dir}`, engines, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });

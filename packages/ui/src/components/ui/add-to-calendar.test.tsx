@@ -237,6 +237,11 @@ describe("the rest", () => {
     expect(button()).toHaveAttribute("data-variant", "outline");
   });
 
+  it("takes a class that goes by its state", () => {
+    show({ className: ({ disabled }) => (disabled ? "off" : "on") });
+    expect(button()).toHaveClass("on", "max-w-full");
+  });
+
   it("is the same on the server as in the browser, and only then sees that it is over", () => {
     const heard = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.setSystemTime(after);
