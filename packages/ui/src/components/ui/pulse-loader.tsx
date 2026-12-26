@@ -44,7 +44,7 @@ export const PulseLoader = forwardRef<HTMLElement, PulseLoaderProps>(function Pu
   { variant = "ripple", rings = 2, size = "lg", children, ...props },
   ref,
 ) {
-  const many = (Math.min(3, Math.max(1, Math.round(rings) || 2)) || 2) as 1 | 2 | 3;
+  const many = Math.min(3, Math.max(1, Math.round(rings) || 2)) as 1 | 2 | 3;
   const filled = children !== undefined && children !== null && children !== false;
   const from = filled ? 0.5 : 0.25;
   const marked = { "data-variant": variant, ...props, size };
