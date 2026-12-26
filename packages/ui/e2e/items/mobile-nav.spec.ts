@@ -41,6 +41,14 @@ for (const name of ["Side", "Full", "Top", "Drill", "TopDrill", "Back"]) {
   });
 }
 
+test("leaves the focus in a new page that has taken it", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "App");
+  await menu(page).click();
+  await page.getByRole("link", { name: "Orders" }).click();
+  await expect(content(page)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Your orders" })).toBeFocused();
+});
+
 test("drill gives the focus back to the entry it came from", async ({ page }) => {
   await open(page, "Drill");
   await menu(page).click();

@@ -39,8 +39,11 @@ export interface FontFiles extends Pinned {
 
 export const FONT_FILES = join(repo, "scripts", "docs", "font-files.json");
 
+/** The text of font-files.json, or nothing before it is first written. */
+const keptText = () => (existsSync(FONT_FILES) ? readFileSync(FONT_FILES, "utf8") : "");
+
 export const readFontFiles = (): Readonly<Record<string, FontFiles>> =>
-  existsSync(FONT_FILES) ? JSON.parse(readFileSync(FONT_FILES, "utf8")) : {};
+  JSON.parse(keptText() || "{}");
 
 const isFont = (item: Item): item is FontItem => item.kind === "font";
 
@@ -262,7 +265,7 @@ export async function makeFonts(
 
 function keep(rows: Readonly<Record<string, FontFiles>>) {
   const text = `${JSON.stringify(rows, null, 2)}\n`;
-  if (existsSync(FONT_FILES) && readFileSync(FONT_FILES, "utf8") === text) return;
+  if (keptText() === text) return;
   writeFileSync(FONT_FILES, text);
   console.log("scripts/docs/font-files.json has changed: commit it");
 }

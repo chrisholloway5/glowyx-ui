@@ -14,7 +14,7 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 
 ## Records
 
-The library was designed and planned in these documents on 22 and 23 December 2026. The plans are finished. The documents stay as they were written, because they give the reasons for many decisions, so numbers, names and addresses in them can be out of date. The wiki says how things are today: [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap), [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) and [Design principles](https://github.com/chrisholloway5/glowyx-ui/wiki/Design-Principles).
+The library was designed and planned in these documents on 22 and 23 December 2026. The plans are finished. The documents stay as they were written, because they give the reasons for many decisions, so numbers, names and addresses in them can be out of date. For how things are today, see the [Roadmap](../ROADMAP.md), and in the wiki [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture) and [Design principles](https://github.com/chrisholloway5/glowyx-ui/wiki/Design-Principles).
 
 | Part | Design | Plan |
 |---|---|---|

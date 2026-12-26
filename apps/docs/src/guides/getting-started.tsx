@@ -160,6 +160,12 @@ export const guide: Guide = {
   "build": "glowyx-ui sources app/glowyx-ui.css && next build"
 }`}
           />
+          <P>
+            The file goes next to your main stylesheet. If your app is in{" "}
+            <InlineCode>src/app</InlineCode>, write <InlineCode>src/app/glowyx-ui.css</InlineCode>{" "}
+            in both scripts: with a second <InlineCode>app</InlineCode> folder beside{" "}
+            <InlineCode>src</InlineCode>, Next.js no longer finds your pages.
+          </P>
           <P>Then import the file that it writes, below the theme:</P>
           <CodeBlock
             lang="css"

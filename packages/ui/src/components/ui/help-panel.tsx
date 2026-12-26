@@ -476,16 +476,21 @@ export const HelpLink = forwardRef<HTMLElement, HelpLinkProps>(function HelpLink
   );
 });
 
-/** Text as it comes, with or without Tailwind's reset. What stands in `:where()` loses to any class of the caller's. */
+/**
+ * Text as it comes, with or without Tailwind's reset. What stands in `:where()` loses to any class of the
+ * caller's. A gap weighs as much as a tag, or `:not(br)` for all of them: a reset for every element weighs
+ * nothing, and would take it away in a page without Tailwind.
+ */
 const prose = [
   "text-foreground text-sm leading-6 wrap-break-word",
   "[&>:first-child]:mt-0 [&>:last-child]:mb-0",
-  "[:where(&>*+*)]:mt-3 [:where(&>*+:is(h3,h4))]:mt-5 [:where(&>*+:is(h3,h4)+*)]:mt-1",
-  "[:where(&>:is(h3,h4))]:font-semibold",
-  "[:where(&>:is(ul,ol))]:ps-5 [:where(&>ul)]:list-disc [:where(&>ol)]:list-decimal [:where(&>:is(ul,ol)>li+li)]:mt-1",
-  "[:where(&_:is(img,video))]:h-auto [:where(&_:is(img,video))]:max-w-full [:where(&_:is(img,video))]:rounded-md",
+  "[:where(&)>:not(br):where(:not(:first-child))]:mt-3",
+  "[:where(&)>:is(h3,h4):not(br):where(:not(:first-child))]:mt-5 [:where(&)>:is(h3,h4)+:is(p,ul,ol,dl,pre,table,figure)]:mt-1",
+  "[:where(&)>:where(h3,h4)]:font-semibold",
+  "[:where(&)>:is(ul,ol)]:ps-5 [:where(&)>:where(ul)]:list-disc [:where(&)>:where(ol)]:list-decimal [:where(&)>:where(ul,ol)>li:where(:not(:first-child))]:mt-1",
+  "[:where(&)_:where(img,video)]:h-auto [:where(&)_:where(img,video)]:max-w-full [:where(&)_:where(img,video)]:rounded-md",
   // A panel is narrow, and a box that scrolls sideways can't be read with the keyboard everywhere.
-  "[:where(&_pre)]:whitespace-pre-wrap",
+  "[:where(&)_:where(pre)]:whitespace-pre-wrap",
 ].join(" ");
 
 const PlainBody = forwardRef<HTMLElement, PartProps<"div">>(function PlainBody(props, given) {

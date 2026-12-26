@@ -32,6 +32,14 @@ test("the effect shows on a page with a colour, and lies under the links", async
   await page.getByRole("button", { name: "Pause motion" }).click({ timeout: 2000 });
 });
 
+test("the words keep their distance from its edges", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await open(page, "InBlock");
+  const [backdrop, words] = [await box(page, "#backdrop"), await box(page, "#words")];
+  expect(words.y - backdrop.y).toBe(64);
+  expect(backdrop.height - words.height).toBe(128);
+});
+
 for (const scene of ["StickyInside", "StickyInFixed"]) {
   test(`what is sticky inside sticks to the window: ${scene}`, async ({ page }) => {
     await open(page, scene);

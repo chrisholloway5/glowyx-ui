@@ -22,7 +22,7 @@ const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1);
 const minutesOf = (text: string) => Number(/timeout-minutes: (\d+)/.exec(text)?.[1]);
 
 // Without one a job that hangs stops a merge, a deploy or a release for six hours.
-it.each(["ci.yml", "docs.yml", "github-packages.yml", "guides.yml"])(
+it.each(["ci.yml", "docs.yml", "fuzz.yml", "github-packages.yml", "guides.yml"])(
   "%s gives every job a time to be done by",
   (name) => {
     const jobs = jobsOf(name);
@@ -30,6 +30,12 @@ it.each(["ci.yml", "docs.yml", "github-packages.yml", "guides.yml"])(
     for (const [id, job] of jobs) expect(job, id).toMatch(/^ {4}timeout-minutes: \d\d$/m);
   },
 );
+
+// What npm install finds may be another version tomorrow, which nobody has looked at.
+it.each(readdirSync(folder))("%s takes packages only as the lock file has them", (name) => {
+  const commands = workflow(name).replace(/^ *#.*$/gm, "");
+  expect(commands).not.toMatch(/\bnpm (?:install|i|add|update)\b/);
+});
 
 // A cache is found only under the very paths that it was kept with.
 it("every cache is found again: one key, one list of folders", () => {
@@ -151,14 +157,15 @@ describe("ci.yml", () => {
     }
   });
 
-  // vitest.config.ts leaves the pieces' own tests out, by ONLY_PIECES. The site's and the scripts' always run.
+  // vitest.config.ts leaves the pieces' own tests out, by ONLY_PIECES. The site's, the scripts' and the
+  // fuzz tests always run.
   it("runs all unit tests that there are, whatever a pull request touches", async () => {
     expect(jobs.get("test")).toContain(
       `- run: npm test -- --shard=${expression("matrix.part")}/${expression("needs.detect.outputs.test_shards")}\n`,
     );
     const { default: config } = await import("../../vitest.config.ts");
     const projects = config.test?.projects as { test: { name: string } }[];
-    expect(projects.map(({ test }) => test.name)).toEqual(["ui", "scripts", "docs"]);
+    expect(projects.map(({ test }) => test.name)).toEqual(["ui", "scripts", "docs", "fuzz"]);
     expect(jobs.get("react18")).toContain("- run: npx vitest run --project ui\n");
     const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
     expect(scripts.test).toBe("vitest run");
@@ -177,6 +184,15 @@ describe("ci.yml", () => {
   it("lets no template through that has a type error", () => {
     const build = readFileSync(join(repo, "scripts/templates/build.ts"), "utf8");
     expect(build).not.toContain("ignoreBuildErrors");
+  });
+
+  it("runs the ui tests on the React 18 that the lock file holds, with its types", () => {
+    const { devDependencies } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
+    const moved = [...(jobs.get("react18") ?? "").matchAll(/^ +mv (\S+) (\S+)$/gm)];
+    const places = moved.map(([, , to]) => to);
+    expect(places).toEqual(["react", "react-dom", "@types/react", "@types/react-dom"]);
+    for (const [, from = "", to] of moved)
+      expect(devDependencies[from].replace(/@\^?18\.[\d.]+$/, "")).toBe(`npm:${to}`);
   });
 
   it("splits each kind of test into the parts that the first job counted", () => {
@@ -316,6 +332,22 @@ describe("guides.yml", () => {
     expect(lists).toHaveLength(2);
     for (const list of lists)
       expect([...made].filter((file) => !list.some((path) => file.startsWith(path)))).toEqual([]);
+  });
+});
+
+describe("fuzz.yml", () => {
+  const job = jobsOf("fuzz.yml").get("fuzz") ?? "";
+
+  // With the seed of the unit tests it would try what they have tried.
+  it("tries other inputs each week, and says with which seed", () => {
+    expect(workflow("fuzz.yml")).toMatch(/^ {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \d"$/m);
+    expect(job).toContain(`FUZZ_SEED: ${expression("inputs.seed || github.run_id")}\n`);
+    expect(job).toMatch(/^ +- run: echo ".*\$FUZZ_SEED\b.*" >> "\$GITHUB_STEP_SUMMARY"$/m);
+  });
+
+  it("runs the fuzz tests, and for longer than the unit tests do", () => {
+    expect(job).toContain("- run: npx vitest run --project fuzz\n");
+    expect(job).toContain(`FUZZ_SECONDS: ${expression("inputs.seconds || 30")}\n`);
   });
 });
 

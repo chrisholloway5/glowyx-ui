@@ -201,9 +201,11 @@ function markOf(line: string, column: number | undefined): [number, number] {
   const at = Math.min(Math.max(column - 1, 0), line.length);
   const word = /^(?:[\p{L}\p{N}_$.-]+|\S)/u.exec(line.slice(at))?.[0];
   if (word) return [at, at + word.length];
-  // Something is missing at the end: the last thing before it.
+  // Something is missing at the end: the last thing before it. Only the beginning of a word is tried:
+  // a line can be one text of many thousand letters.
   const last = line.slice(0, at).trimEnd();
-  return [last.length - (/[\p{L}\p{N}_$.-]+$|\S$/u.exec(last)?.[0].length ?? 0), last.length];
+  const [mark = ""] = /(?<![\p{L}\p{N}_$.-])[\p{L}\p{N}_$.-]+$|\S$/u.exec(last) ?? [];
+  return [last.length - mark.length, last.length];
 }
 
 interface LineProps {

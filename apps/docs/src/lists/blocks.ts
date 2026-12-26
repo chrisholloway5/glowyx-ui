@@ -8,6 +8,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "changelog-page": () =>
+    import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
+      default: file.ChangelogPage,
+    })),
   "contact-split": () =>
     import("../blocks/contact-split/contact-split.tsx").then((file) => ({
       default: file.ContactSplit,

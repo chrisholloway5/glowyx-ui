@@ -29,6 +29,8 @@ export interface SectionContract<Props> {
    * once, so the two copies here may share them. An id that the section writes by itself is no such one.
    */
   addresses?: readonly string[] | undefined;
+  /** Texts of its data that only another state shows. A test of the section's own has to look for them. */
+  later?: readonly string[] | undefined;
 }
 
 function stringsIn(data: unknown): string[] {
@@ -209,6 +211,7 @@ export function testSectionContract<Props extends object>(
     optional = {},
     data,
     addresses,
+    later = [],
   }: SectionContract<Props> = {},
 ): void {
   const draw = (props: object = {}) => createElement(Section, props as Props);
@@ -271,7 +274,9 @@ export function testSectionContract<Props extends object>(
         if (data && look === all[0]) {
           const words = wordsOf(container);
           const texts = textsIn({ ...data, labels: undefined });
-          expect(texts.filter((text) => !words.includes(oneLine(text)))).toEqual([]);
+          expect(
+            texts.filter((text) => !words.includes(oneLine(text)) && !later.includes(text)),
+          ).toEqual([]);
         }
         const onRecoverableError = vi.fn();
         const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));

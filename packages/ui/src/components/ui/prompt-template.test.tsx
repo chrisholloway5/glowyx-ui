@@ -122,6 +122,15 @@ describe("PromptTemplate", () => {
     expect(onUse.mock.calls[0]?.[0]).toBe("Two lines: Dear all\nBye\nYou");
   });
 
+  it("makes one line at once of a text with a long row of spaces", () => {
+    setup({ template: "{title}" });
+    const spaces = " ".repeat(100_000);
+    const began = performance.now();
+    fireEvent.change(box("title"), { target: { value: `Two${spaces}lines\nhere` } });
+    expect(performance.now() - began).toBeLessThan(1000);
+    expect(box("title")).toHaveValue(`Two${spaces}lines here`);
+  });
+
   it("leaves an Enter that confirms a word alone", () => {
     const { onUse } = setup({ template: "{name}", defaultValues: { name: "Ada" } });
     fireEvent.keyDown(box("name"), { key: "Enter", isComposing: true });

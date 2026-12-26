@@ -90,7 +90,7 @@ Every example, every template and every table of variants goes through the same 
 - it renders on a server and hydrates without a warning, with React 18 and 19
 - its item installs with the shadcn CLI, and its own code stays under the size limit of its kind
 
-**Your own tests prove the rest:** what it does in each state, every key, where the focus goes, what a screen reader hears, controlled and uncontrolled use, forms, and what happens with no value, one or very many. The shared checks look at an example as it opens. What is behind a button needs a test of yours, or an example that starts open.
+**Your own tests prove the rest:** what it does in each state, every key, where the focus goes, what a screen reader hears, controlled and uncontrolled use, forms, and what happens with no value, one or very many. The shared checks look at an example as it opens. What is behind a button needs a test of yours, or an example that starts open. Code that reads what people type, paste or send gets [fuzz tests](../CONTRIBUTING.md#fuzz-tests) too.
 
 If a piece can't pass a check for a good reason, its entry says so under `exceptions`, or under `size` for its weight. Both need a `why` that a stranger accepts.
 

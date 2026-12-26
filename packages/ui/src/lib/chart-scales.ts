@@ -97,6 +97,10 @@ const isNumber = (value: unknown): value is number =>
 const same = (a: number, b: number) =>
   Math.abs(a - b) <= Math.max(Math.abs(a), Math.abs(b), 1e-293) * 1e-12;
 
+/** Room beside a value: a part of it, or 1 where it has none, at 0 and at what is too small to be divided. */
+const roomBeside = (value: number, part: number) =>
+  Math.abs(value) < 1e-300 ? 1 : Math.abs(value) / part;
+
 const countOf = (ticks: number | undefined, fallback: number) =>
   Math.min(20, Math.max(1, Math.round(ticks || fallback)));
 
@@ -309,13 +313,15 @@ export function valueScale(
   }
 
   /** What stands in for a distance where there is none. */
-  const air = (value: number) => Math.abs(value) / 10 || 1;
+  const air = (value: number) => roomBeside(value, 10);
   if (low > high) {
     low = log ? 1 : 0;
     high = log ? 10 : 1;
   } else if (baseline === "zero" && !log) {
     low = Math.min(0, low);
-    high = Math.max(0, high) || (low === 0 ? 1 : 0);
+    high = Math.max(0, high);
+    // What is too small to be told from 0 counts as 0, or the axis would reach to its other side.
+    if (same(low, high)) [low, high] = low < 0 ? [-1, 0] : [0, 1];
   } else {
     const equal = same(low, high);
     const pad = equal ? air(high) : kind === "linear" ? (high - low) / 20 : 0;
@@ -338,7 +344,9 @@ export function valueScale(
 
   const open = [min === undefined, max === undefined] as const;
   const byPower = kind === "linear" ? null : powerTicks(low, high, kind, count, ...open);
-  const ticks = byPower?.ticks ?? roundTicks(low, high, count, ...open);
+  let ticks = byPower?.ticks ?? roundTicks(low, high, count, ...open);
+  // One stretch alone can begin at 0, which a log scale has no place for.
+  if (log && (ticks[0] as number) <= 0) ticks = roundTicks(low, high, Math.max(2, count), ...open);
   if (open[0]) low = byPower?.low ?? ticks[0] ?? low;
   if (open[1]) high = byPower?.high ?? ticks[ticks.length - 1] ?? high;
   return { domain: [low, high], ticks, ...places(values, kind, low, high) };
@@ -396,7 +404,7 @@ export function indexScale<K extends IndexScaleKind = "label">(
     : known.slice(1).map((value, i) => value - (known[i] as number));
   for (const gap of gaps) if (gap > 0 && gap < room) room = gap;
   if (room === Number.POSITIVE_INFINITY) {
-    room = kind === "label" ? 1 : kind === "time" ? 86_400_000 : Math.abs(from) / 5 || 1;
+    room = kind === "label" ? 1 : kind === "time" ? 86_400_000 : roomBeside(from, 5);
   }
   const half = (mode === "band" && !extents) || from === to ? room / 2 : 0;
   const low = from - half;

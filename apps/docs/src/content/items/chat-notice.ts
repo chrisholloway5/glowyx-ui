@@ -173,7 +173,7 @@ export default {
     {
       id: "in-a-message",
       title: "In a Message",
-      text: 'A Message with the status `"error"` or `"stopped"` writes Failed or Stopped below itself. With a notice in it leave the status at `"done"`, or both are there. A Conversation then says nothing about that answer, since the notice is read out itself.',
+      text: 'A Message with the status `"error"` or `"stopped"` writes Failed or Stopped below itself. With a notice in it that says why, only screen readers get that word, before the answer. A Conversation then says nothing about the answer, since the notice is read out itself.',
     },
     {
       id: "a-button-that-waits",

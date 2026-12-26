@@ -175,3 +175,13 @@ test("what is sticky in a section sticks to the window", async ({ page }) => {
   await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
   expect((await box(page, "#sticky")).y).toBe(0);
 });
+
+test("a header has room below it, unless it is all that the section holds", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "Split");
+  const [first, last] = await page
+    .locator("[data-slot=section-header]")
+    .evaluateAll((all) => all.map((el) => getComputedStyle(el).marginBottom));
+  expect(Number.parseFloat(first ?? "")).toBeGreaterThan(40);
+  expect(last).toBe("0px");
+});

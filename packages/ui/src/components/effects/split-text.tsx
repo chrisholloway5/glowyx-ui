@@ -7,7 +7,14 @@ import { type CSSProperties, forwardRef, useEffect, useMemo, useRef } from "reac
 import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
-import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
+import {
+  orderOf,
+  type PieceOrder,
+  placeOfSpace,
+  type TextChildren,
+  textOf,
+  textPieces,
+} from "../../lib/text-pieces.js";
 
 const defaultColors = [coral, deepen(cobalt, 90)];
 
@@ -50,6 +57,8 @@ export interface SplitTextOwnProps {
   children?: TextChildren | undefined;
   /** What lights up one after another. Default `"letter"`. */
   by?: "letter" | "word" | undefined;
+  /** Which of them come first: those at the start, in the middle, at the end or at both ends, or in a scattered order. Default `"start"`. */
+  order?: PieceOrder | undefined;
   /** The light at the leading edge, then the light it cools through on its way to the text colour. Default: the theme's coral glow, then its cobalt one, slightly deepened. */
   colors?: readonly string[] | undefined;
   /** Seconds each letter or word takes to cool to the text colour. Default `0.8`. */
@@ -76,6 +85,7 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
   {
     children,
     by = "letter",
+    order = "start",
     colors,
     duration = 0.8,
     stagger,
@@ -94,26 +104,27 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
   // A text that arrives late plays. One that changes after that is simply there.
   const [state, settle] = useReveal(ref, { replay, subject: text ? 1 : 0 });
 
-  // A text that got shorter can end on a letter that has arrived already: no event comes from it.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: text and by say when to look again
-  useEffect(() => {
-    const letters = ref.current?.querySelectorAll("[data-split-text-letter]");
-    if (letters?.[letters.length - 1]?.getAnimations?.().length === 0) settle();
-  }, [text, by, settle]);
-
   const [edge, body] = pickColors(colors, defaultColors);
 
   let count = 0;
   const words = parts.map((part) => {
-    // A space comes with the word after it. It shows only where it is underlined, as in a link.
+    // A space shows only where it is underlined, as in a link.
     if (typeof part === "string") return { first: count, gap: part };
     const letters = by === "letter" ? part.letters : [part.text];
     const first = count;
     count += letters.length;
     return { first, letters };
   });
-  const last = count - 1;
+  const places = useMemo(() => orderOf(count, order), [count, order]);
+  const last = Math.max(0, ...places);
   const step = stagger ?? Math.min(defaultStagger[by], maxSpread / Math.max(last, 1));
+
+  // A text that got shorter can end on a letter that has arrived already: no event comes from it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: text and by say when to look again
+  useEffect(() => {
+    const letters = ref.current?.querySelectorAll("[data-split-text-letter]");
+    if (letters?.[places.indexOf(last)]?.getAnimations?.().length === 0) settle();
+  }, [text, by, places, last, settle]);
 
   const own: Record<string, unknown> = {
     "data-glowyx-split-text": "",
@@ -144,7 +155,8 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
                 // biome-ignore lint/suspicious/noArrayIndexKey: a letter on its way stays the same element when the text around it changes
                 key={w}
                 data-split-text-word=""
-                style={place(first)}
+                // It rises with the first of its letters.
+                style={place(Math.min(...places.slice(first, first + letters.length)))}
                 className={cn(
                   "glowyx [text-decoration:inherit]",
                   !inline && "inline-block max-w-full indent-0",
@@ -155,8 +167,8 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
                     // biome-ignore lint/suspicious/noArrayIndexKey: as above
                     key={l}
                     data-split-text-letter=""
-                    style={place(first + l)}
-                    onAnimationEnd={first + l === last ? settle : undefined}
+                    style={place(places[first + l] ?? 0)}
+                    onAnimationEnd={places[first + l] === last ? settle : undefined}
                   >
                     {letter}
                   </span>
@@ -164,7 +176,7 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
               </span>
             ) : (
               // biome-ignore lint/suspicious/noArrayIndexKey: as above
-              <span key={w} data-split-text-gap="" style={place(first)}>
+              <span key={w} data-split-text-gap="" style={place(placeOfSpace(places, first))}>
                 {gap}
               </span>
             ),

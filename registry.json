@@ -16,6 +16,18 @@
       ]
     },
     {
+      "name": "async-combobox",
+      "type": "registry:ui",
+      "title": "Async Combobox",
+      "description": "Finds one or several options on a server, page by page, with all states shown.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/async-combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -917,6 +929,18 @@
       ]
     },
     {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Switches between light, dark and the system's theme.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
@@ -960,6 +984,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/unit-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "appointment-picker",
+      "type": "registry:ui",
+      "title": "Appointment Picker",
+      "description": "Pick a day, then a free time, in one's own time zone: booking in one piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/appointment-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1140,6 +1176,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-agenda",
+      "type": "registry:ui",
+      "title": "Event Calendar Agenda",
+      "description": "Events as a list under the day they are on: the view that works on every phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-agenda.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1446,6 +1494,18 @@
       ]
     },
     {
+      "name": "barcode",
+      "type": "registry:ui",
+      "title": "Barcode",
+      "description": "Draws a barcode for a product, a parcel or a ticket, with its check digit.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/barcode.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1597,6 +1657,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-illustrations",
+      "type": "registry:ui",
+      "title": "Empty Illustrations",
+      "description": "Pictures for lists, searches, inboxes and carts with nothing in them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/empty-illustrations.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "error-illustrations",
+      "type": "registry:ui",
+      "title": "Error Illustrations",
+      "description": "Pictures for pages not found, broken, offline, closed or forbidden.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/error-illustrations.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2673,6 +2757,43 @@
       "registryDependencies": ["menu", "scroll-fade", "tooltip", "tooltip-extras"]
     },
     {
+      "name": "user-menu",
+      "type": "registry:ui",
+      "title": "User Menu",
+      "description": "The signed-in person's picture and name, with account, theme and sign out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/user-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wizard",
+      "type": "registry:ui",
+      "title": "Wizard",
+      "description": "Leads through a long form one step at a time and checks each before the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/wizard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workspace-switcher",
+      "type": "registry:ui",
+      "title": "Workspace Switcher",
+      "description": "Shows the team or project one is in and switches to another, with a search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/workspace-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["combobox", "searchable-select", "avatar"]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -2897,6 +3018,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/theme-scope.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-sheet",
+      "type": "registry:ui",
+      "title": "Action Sheet",
+      "description": "A menu on wide screens that is a sheet of large buttons on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/action-sheet.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4537,6 +4670,18 @@
       ]
     },
     {
+      "name": "outline-text",
+      "type": "registry:ui",
+      "title": "Outline Text",
+      "description": "Outlined letters that fill with ink on view, hover or scroll, or near the pointer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/outline-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rotating-text",
       "type": "registry:ui",
       "title": "Rotating Text",
@@ -4652,6 +4797,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/grid-pattern.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "media-backdrop",
+      "type": "registry:ui",
+      "title": "Media Backdrop",
+      "description": "A picture or a silent film that fills a section, with words readable on top.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/media-backdrop.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5000,6 +5157,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sticky-cards",
+      "type": "registry:ui",
+      "title": "Sticky Cards",
+      "description": "Cards that are held at the top and pile up while people scroll.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/sticky-cards.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5461,6 +5630,18 @@
       ]
     },
     {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file in a prompt or a message, with its picture, its upload and a way out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chat-notice",
       "type": "registry:ui",
       "title": "Chat Notice",
@@ -5516,6 +5697,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/generated-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "generated-label",
+      "type": "registry:ui",
+      "title": "Generated Label",
+      "description": "Marks what a machine wrote, explains how it came about, and can put it back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/generated-label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5737,6 +5930,18 @@
       ]
     },
     {
+      "name": "thinking-indicator",
+      "type": "registry:ui",
+      "title": "Thinking Indicator",
+      "description": "Says what the assistant is doing right now, and for how long, until the answer comes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/thinking-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tool-approval",
       "type": "registry:ui",
       "title": "Tool Approval",
@@ -5905,6 +6110,18 @@
       ]
     },
     {
+      "name": "cart",
+      "type": "registry:ui",
+      "title": "Cart",
+      "description": "The shopping cart: its lines, what was removed, its total and the way to pay.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/cart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart-button",
       "type": "registry:ui",
       "title": "Cart Button",
@@ -5953,6 +6170,18 @@
       ]
     },
     {
+      "name": "delivery-estimate",
+      "type": "registry:ui",
+      "title": "Delivery Estimate",
+      "description": "Says on the product page when it would arrive, and until when to order for that.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/delivery-estimate.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "delivery-tracker",
       "type": "registry:ui",
       "title": "Delivery Tracker",
@@ -5984,6 +6213,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/gift-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nutrition-table",
+      "type": "registry:ui",
+      "title": "Nutrition Table",
+      "description": "What is in a food by 100 g and by portion, with its ingredients and allergens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/nutrition-table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6133,6 +6374,30 @@
       ]
     },
     {
+      "name": "product-filters",
+      "type": "registry:ui",
+      "title": "Product Filters",
+      "description": "Filters a list by brand, size, colour and more, with counts and what is applied.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-filters.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:ui",
+      "title": "Product Grid",
+      "description": "A list of products in columns that fit, with loading, none found and load more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "quantity-stepper",
       "type": "registry:ui",
       "title": "Quantity Stepper",
@@ -6181,6 +6446,18 @@
       ]
     },
     {
+      "name": "review-form",
+      "type": "registry:ui",
+      "title": "Review Form",
+      "description": "Lets a customer give stars, words and pictures, and saves what was begun.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/review-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "seat-picker",
       "type": "registry:ui",
       "title": "Seat Picker",
@@ -6205,6 +6482,18 @@
       ]
     },
     {
+      "name": "size-guide",
+      "type": "registry:ui",
+      "title": "Size Guide",
+      "description": "A table of sizes in centimetres and inches that finds the size for your measures.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/size-guide.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sticky-buy-bar",
       "type": "registry:ui",
       "title": "Sticky Buy Bar",
@@ -6224,6 +6513,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/stock-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "store-credit",
+      "type": "registry:ui",
+      "title": "Store Credit",
+      "description": "Pays a part with a gift card, credit or points, and says what is left to pay.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/store-credit.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6328,6 +6629,26 @@
         },
         {
           "path": "apps/docs/src/blocks/cta-centered/cta-centered-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog-page",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "What changed and when: releases by date, with a search and kinds to filter.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/changelog-page/changelog-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/changelog-page/changelog-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/changelog-page/changelog-page-list.tsx",
           "type": "registry:component"
         }
       ]
@@ -10734,6 +11055,18 @@
       ]
     },
     {
+      "name": "agenda-rows",
+      "type": "registry:lib",
+      "title": "Agenda Rows",
+      "description": "Which events stand under which day of a list, and what of them is over.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/agenda-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "agent-plan-tasks",
       "type": "registry:lib",
       "title": "Agent Plan Tasks",
@@ -10766,6 +11099,18 @@
         {
           "path": "packages/ui/src/components/ui/app-screen.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "appointment-days",
+      "type": "registry:lib",
+      "title": "Appointment Days",
+      "description": "On which days free times fall, and which moments a month of them asks for.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/appointment-days.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -10962,6 +11307,30 @@
       ]
     },
     {
+      "name": "barcode-check",
+      "type": "registry:component",
+      "title": "Barcode Check",
+      "description": "Says in development when a barcode is wider than its box.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/barcode-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "barcode-encode",
+      "type": "registry:lib",
+      "title": "Barcode Encode",
+      "description": "Turns a number or a text into the bars of six kinds of barcode.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/barcode-encode.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "beam-connector-path",
       "type": "registry:lib",
       "title": "Beam Connector Path",
@@ -11089,6 +11458,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cart-lines",
+      "type": "registry:lib",
+      "title": "Cart Lines",
+      "description": "What a cart shows and adds up, with what was taken out and what isn't saved yet.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cart-lines.ts",
           "type": "registry:lib"
         }
       ]
@@ -12042,6 +12423,18 @@
       ]
     },
     {
+      "name": "delivery-estimate-time",
+      "type": "registry:lib",
+      "title": "Delivery Estimate Time",
+      "description": "What is true of a delivery at a moment, and how long until that changes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/delivery-estimate-time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "demo-chat",
       "type": "registry:lib",
       "title": "Demo Chat",
@@ -12465,7 +12858,7 @@
       "name": "focus-after-menu",
       "type": "registry:lib",
       "title": "Focus After Menu",
-      "description": "Whether the focus has gone on from a menu that closes, such as into a dialog.",
+      "description": "Whether the focus has gone on from a menu or another popup that closes, such as into a dialog.",
       "files": [
         {
           "path": "packages/ui/src/lib/focus-after-menu.ts",
@@ -12642,6 +13035,18 @@
       ]
     },
     {
+      "name": "hand-focus-on",
+      "type": "registry:lib",
+      "title": "Hand Focus On",
+      "description": "Gives the focus to what follows when the box that holds it goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/hand-focus-on.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "heatmap-values",
       "type": "registry:lib",
       "title": "Heatmap Values",
@@ -12745,6 +13150,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/icon-parts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ics",
+      "type": "registry:lib",
+      "title": "ICS",
+      "description": "Writes calendar files that every calendar app opens.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/ics.ts",
           "type": "registry:lib"
         }
       ]
@@ -13261,6 +13678,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/number-scrub-target.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "nutrition-table-values",
+      "type": "registry:lib",
+      "title": "Nutrition Table Values",
+      "description": "Reads the values of a food, reckons a portion and rounds it as labels do.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/nutrition-table-values.ts",
           "type": "registry:lib"
         }
       ]
@@ -14274,6 +14703,18 @@
       ]
     },
     {
+      "name": "size-guide-measures",
+      "type": "registry:lib",
+      "title": "Size Guide Measures",
+      "description": "Writes centimetres in inches as a tape has them, and finds a size by its measures.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/size-guide-measures.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "skip-link-target",
       "type": "registry:lib",
       "title": "Skip Link Target",
@@ -14425,6 +14866,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/status-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sticky-cards-layout",
+      "type": "registry:lib",
+      "title": "Sticky Cards Layout",
+      "description": "Where the cards of a pile are held, what covers them, and what is cut off them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sticky-cards-layout.ts",
           "type": "registry:lib"
         }
       ]
@@ -14977,6 +15430,30 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-sortable-tree-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-appointment-slots",
+      "type": "registry:hook",
+      "title": "useAppointmentSlots",
+      "description": "Loads the free times of an appointment by the month, and keeps those it has.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-appointment-slots.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-appointment-view",
+      "type": "registry:hook",
+      "title": "useAppointmentView",
+      "description": "Which day of an appointment picker is open, and the way to the first free one.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-appointment-view.ts",
           "type": "registry:hook"
         }
       ]

@@ -39,6 +39,36 @@ export function Status() {
   );
 }
 
+/** A button with room round its label, and links that stand one below the other. */
+export function Near() {
+  return (
+    <>
+      <button type="button" style={{ padding: "20px 80px", fontSize: 24 }}>
+        <ScrambleText trigger="hover">Contact us</ScrambleText>
+      </button>
+      <nav style={{ marginTop: 40, fontSize: 24 }}>
+        <a href="#work" style={{ display: "block" }}>
+          <ScrambleText trigger="both">Work</ScrambleText>
+        </a>
+        <a href="#notes" style={{ display: "block" }}>
+          <ScrambleText trigger="hover">Notes</ScrambleText>
+        </a>
+      </nav>
+    </>
+  );
+}
+
+/** Waits for ten seconds, so a test can take hold of each letter before it starts. */
+export function Held() {
+  return (
+    <button type="button" style={{ padding: 20, fontSize: 24 }}>
+      <ScrambleText trigger="hover" delay={10}>
+        Contact us
+      </ScrambleText>
+    </button>
+  );
+}
+
 export function Below() {
   return (
     <div style={{ paddingTop: "150vh", paddingBottom: "150vh" }}>

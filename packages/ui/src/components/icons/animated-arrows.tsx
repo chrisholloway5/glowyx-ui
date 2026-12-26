@@ -103,7 +103,7 @@ export const AnimatedArrowUpRightIcon = /* @__PURE__ */ arrow(
 /** An arrow that leaves its box, for a link that opens in a new tab. The box stands still. */
 export const AnimatedExternalLinkIcon = /* @__PURE__ */ arrow(
   "AnimatedExternalLinkIcon",
-  /* @__PURE__ */ [
+  [
     { shape: "path", attrs: { d: "M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4" } },
     /* @__PURE__ */ lean("M14 4h6v6M20 4l-9 9", 2, -2),
   ],
@@ -113,7 +113,7 @@ export const AnimatedExternalLinkIcon = /* @__PURE__ */ arrow(
 /** The sign of the enter key. Its line draws itself, and then its head. */
 export const AnimatedCornerDownLeftIcon = /* @__PURE__ */ arrow(
   "AnimatedCornerDownLeftIcon",
-  /* @__PURE__ */ [
+  [
     {
       shape: "path",
       attrs: { d: "M20 4v6a4 4 0 0 1-4 4H4", pathLength: 100 },
@@ -131,29 +131,25 @@ export const AnimatedCornerDownLeftIcon = /* @__PURE__ */ arrow(
 /** Points on along the text, without a shaft. */
 export const AnimatedChevronRightIcon = /* @__PURE__ */ arrow(
   "AnimatedChevronRightIcon",
-  /* @__PURE__ */ [/* @__PURE__ */ lean("m9 6 6 6-6 6", 2, 0)],
+  [/* @__PURE__ */ lean("m9 6 6 6-6 6", 2, 0)],
   true,
 );
 
 /** Points down, without a shaft. */
-export const AnimatedChevronDownIcon = /* @__PURE__ */ arrow(
-  "AnimatedChevronDownIcon",
-  /* @__PURE__ */ [/* @__PURE__ */ lean("m6 9 6 6 6-6", 0, 2)],
-);
+export const AnimatedChevronDownIcon = /* @__PURE__ */ arrow("AnimatedChevronDownIcon", [
+  /* @__PURE__ */ lean("m6 9 6 6 6-6", 0, 2),
+]);
 
 /** Two chevrons that part and close, for a list to choose from. */
-export const AnimatedChevronsUpDownIcon = /* @__PURE__ */ arrow(
-  "AnimatedChevronsUpDownIcon",
-  /* @__PURE__ */ [
-    /* @__PURE__ */ lean("m7 9 5-5 5 5", 0, -1.5),
-    /* @__PURE__ */ lean("m7 15 5 5 5-5", 0, 1.5),
-  ],
-);
+export const AnimatedChevronsUpDownIcon = /* @__PURE__ */ arrow("AnimatedChevronsUpDownIcon", [
+  /* @__PURE__ */ lean("m7 9 5-5 5 5", 0, -1.5),
+  /* @__PURE__ */ lean("m7 15 5 5 5-5", 0, 1.5),
+]);
 
 /** Two arrows that slide past each other, for things that change places. */
 export const AnimatedArrowLeftRightIcon = /* @__PURE__ */ arrow(
   "AnimatedArrowLeftRightIcon",
-  /* @__PURE__ */ [
+  [
     /* @__PURE__ */ lean("M4 8h16m-4-4 4 4-4 4", 2, 0),
     /* @__PURE__ */ lean("M20 16H4m4-4-4 4 4 4", -2, 0),
   ],
@@ -161,10 +157,7 @@ export const AnimatedArrowLeftRightIcon = /* @__PURE__ */ arrow(
 );
 
 /** The same upright, for an order that turns round. */
-export const AnimatedArrowUpDownIcon = /* @__PURE__ */ arrow(
-  "AnimatedArrowUpDownIcon",
-  /* @__PURE__ */ [
-    /* @__PURE__ */ lean("M8 20V4M4 8l4-4 4 4", 0, -2),
-    /* @__PURE__ */ lean("M16 4v16m-4-4 4 4 4-4", 0, 2),
-  ],
-);
+export const AnimatedArrowUpDownIcon = /* @__PURE__ */ arrow("AnimatedArrowUpDownIcon", [
+  /* @__PURE__ */ lean("M8 20V4M4 8l4-4 4 4", 0, -2),
+  /* @__PURE__ */ lean("M16 4v16m-4-4 4 4 4-4", 0, 2),
+]);

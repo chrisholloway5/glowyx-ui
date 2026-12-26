@@ -225,6 +225,7 @@ describe("tidyText", () => {
     `See https://example.com/a--b, "report.pdf" and \`it's\`; "'nested' here"....`,
     `"" ' " '' -- ... "`,
     `<p>L'"été" -- **"Note" :** ¿"Qué"? <br>--Hola --dijo-- 'nen</p>`,
+    `Pages 10-12--or 13--15-17, a -- -- and '--b -- '--c`,
   ];
 
   it("changes nothing more the second time, in any language", () => {
@@ -266,6 +267,12 @@ describe("tidyText", () => {
     tidyText(text, { locale: "en", keepLast: true });
     expect(performance.now() - began).toBeLessThan(1500);
   });
+
+  it.each(["'", `"'`, `x'"`, " "])("is quick with a long row of %j", (part) => {
+    const began = performance.now();
+    tidyText(`${part.repeat(120_000 / part.length)}(<b>`, { locale: "es" });
+    expect(performance.now() - began).toBeLessThan(1500);
+  });
 });
 
 describe("noOrphan", () => {
@@ -290,5 +297,11 @@ describe("noOrphan", () => {
     expect(noOrphan("Thank you")).toBe("Thank you");
     const long = "Read the Donaudampfschifffahrt Gesellschaftsordnung";
     expect(noOrphan(long)).toBe(long);
+  });
+
+  it("is done at once with a long row of spaces", () => {
+    const began = performance.now();
+    expect(seen(noOrphan(`Come and${" ".repeat(100_000)}see`))).toBe("Come and~see");
+    expect(performance.now() - began).toBeLessThan(1000);
   });
 });

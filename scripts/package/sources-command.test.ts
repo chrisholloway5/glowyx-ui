@@ -1,5 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
@@ -74,6 +82,8 @@ describe("usesOf", () => {
     ['import { importMap, exportCsv } from "glowyx-ui"', ["importMap", "exportCsv"]],
     ['import{Button}from"glowyx-ui"', ["Button"]],
     ['import {\n  // Card,\n  Button, /* the main one */\n} from /* us */ "glowyx-ui"', ["Button"]],
+    ['const at = "https://a.b"; import { Button } from // us\n  "glowyx-ui"', ["Button"]],
+    ['// import { Card } from "glowyx-ui"', ["Card"]],
     [
       'import { useState } from "react";\nimport { Button } from "glowyx-ui";\nimport { Card } from "glowyx-ui";',
       ["Button", "Card"],
@@ -87,6 +97,11 @@ describe("usesOf", () => {
     ['const Chart = lazy(() => import("glowyx-ui/line-chart"));', ["line-chart"]],
     ['import(/* webpackChunkName: "chart" */ "glowyx-ui/line-chart")', ["line-chart"]],
     ["const { HeartIcon } = require('glowyx-ui/icons/heart')", ["icons/heart"]],
+    ['import(\n  // @ts-expect-error\n  "glowyx-ui/button")', ["button"]],
+    [
+      'const at = "https://a.b"; import( // see https://a.b\r\n  /* here */ // too\r\n  "glowyx-ui/button")',
+      ["button"],
+    ],
     ['import "glowyx-ui/theme.css"', ["theme.css"]],
   ])("finds the paths in %j", (code, paths) => {
     expect(uses(code)).toEqual({ ...none, paths });
@@ -97,16 +112,32 @@ describe("usesOf", () => {
     'export * from "glowyx-ui"',
     'const { Button } = await import("glowyx-ui")',
     'const all = require("glowyx-ui")',
+    'const all = await import(\n  // a late import\n  "glowyx-ui")',
+    'import { Button } from // the import\n  "glowyx-ui"',
     'Take the button from "glowyx-ui"',
     'import {\n  // import { Card }\n  Button } from "glowyx-ui"',
+    'import {\n  Button,\n  // import types from the package too\n  Card,\n} from "glowyx-ui"',
+    'import {\n  Button, /* import types too */\n  Card } from "glowyx-ui"',
+    'import {\n  Button,\n  // import type {\n  Card,\n} from "glowyx-ui"',
+    'import {\n  Button,\n  // import {\n  Card,\n} from "glowyx-ui"',
     'import { "a name" as Button } from "glowyx-ui"',
   ])("takes %j for the whole package", (code) => {
     expect(uses(code)).toEqual({ ...none, whole: true });
   });
 
+  it("stays quick in a long line full of addresses", () => {
+    const code = `[${'"https://a.b", "glowyx-ui", '.repeat(2000)}]`;
+    const start = performance.now();
+    expect(uses(code)).toEqual(none);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it.each([
     'import type { ButtonProps } from "glowyx-ui"',
     'export type { ButtonProps } from "glowyx-ui"',
+    'import type {\n  // The button\n  ButtonProps,\n} from "glowyx-ui"',
+    'import type{ButtonProps}from"glowyx-ui"',
+    'fetch("https://a.b", "glowyx-ui")',
     'import "glowyx-ui"',
     'export default { transpilePackages: ["glowyx-ui"] }',
     'import { Button } from "glowyx-ui-extras"',
@@ -162,6 +193,26 @@ describe("the command", () => {
     expect(when()).toBe(before);
   });
 
+  it("reads .md files, which some sites take for MDX", () => {
+    put("docs/intro.md", '# Hello\n\nimport { Glow } from "glowyx-ui";\n\n<Glow />\n');
+    expect(run("sources", "used.css").stdout).toContain(" 1 files");
+  });
+
+  it("leaves out what a build writes in the app's folder, and reads such names deeper down", () => {
+    for (const name of ["dist", "build", "out", "public", "coverage"]) {
+      put(`${name}/a.js`, 'import { ActionMenu } from "glowyx-ui";');
+    }
+    expect(run("sources", "used.css").stdout).toContain(" 0 files");
+    // Deeper down it can be an address of the site, or a folder of the code.
+    for (const file of ["app/coverage/page.tsx", "src/pages/public/index.tsx", "app/build/x.ts"]) {
+      put(file, 'import { Glow } from "glowyx-ui";');
+      expect(run("sources", "used.css").stdout, file).toContain(" 1 files");
+      rmSync(join(app, file));
+    }
+    put("shared/public/card.tsx", 'import { Glow } from "glowyx-ui";');
+    expect(run("sources", "used.css", "--from", "shared").stdout).toContain(" 1 files");
+  });
+
   it("reads other folders instead, and finds the package above the app", () => {
     put("shared/ui.ts", 'export { Button } from "glowyx-ui";');
     put("apps/web/page.tsx", 'import { Glow } from "glowyx-ui";');
@@ -171,6 +222,28 @@ describe("the command", () => {
       "glowyx-ui sources: 4 files, in glowyx-ui.css",
     );
     expect(read("glowyx-ui.css")).toContain('@source not "../../node_modules/glowyx-ui";\n');
+  });
+
+  it("follows a link to a folder, once round a circle, and passes one that leads nowhere", () => {
+    put("real/ui/deep/card.tsx", 'import { Glow } from "glowyx-ui";');
+    put("web/src/page.tsx", "");
+    // The circle leads to the app too, and what a build wrote there stays out.
+    put("web/dist/page.js", 'require("glowyx-ui")');
+    const root = app;
+    app = join(root, "web");
+    const link = (from: string, to: string) =>
+      symlinkSync(join(root, to), join(root, from), "junction");
+    link("web/node_modules", "node_modules");
+    link("web/src/shared", "real/ui");
+    link("web/src/gone", "nowhere");
+    link("web/src/self", "web/src/self");
+    link("real/ui/deep/up", "real/ui");
+    link("real/ui/back", "web");
+    expect(run("sources", "used.css")).toEqual({
+      status: 0,
+      stdout: "glowyx-ui sources: 1 files, in used.css",
+      stderr: "",
+    });
   });
 
   it("names every folder with --all, and when a file imports all there is", () => {
@@ -229,6 +302,8 @@ describe("the command", () => {
     for (const args of [[], ["--help"], ["sources", "-h"]]) {
       expect(run(...args)).toMatchObject({ status: 0, stderr: "" });
       expect(run(...args).stdout).toContain("glowyx-ui sources <file.css>");
+      // An app/ beside src/ would hide src/app from Next.js.
+      expect(run(...args).stdout).toContain("src/app/glowyx-ui.css if your app is in src");
     }
     const manifest = readFileSync(join(dirname(command), "..", "package.json"), "utf8");
     expect(run("--version").stdout).toBe(JSON.parse(manifest).version);

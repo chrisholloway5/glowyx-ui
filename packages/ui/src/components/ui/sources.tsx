@@ -206,16 +206,13 @@ export const SourcesTrigger = forwardRef<HTMLButtonElement, SourcesTriggerProps>
         {children ?? (
           <>
             {icons.length > 0 && (
-              <span
-                data-slot="sources-icons"
-                className="-space-x-1 flex shrink-0 rtl:space-x-reverse"
-              >
+              <span data-slot="sources-icons" className="flex shrink-0">
                 {icons.map((source, i) => (
                   <SourceIcon
                     // biome-ignore lint/suspicious/noArrayIndexKey: they are drawings without a state
                     key={i}
                     source={source}
-                    className="ring-2 ring-background"
+                    className="not-first:-ms-1 ring-2 ring-background"
                   />
                 ))}
               </span>

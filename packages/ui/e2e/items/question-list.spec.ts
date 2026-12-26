@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { itemPage, type OpenOptions } from "./page.js";
+import { gapsIn, itemPage, type OpenOptions } from "./page.js";
 
 const { open } = itemPage("question-list");
 
@@ -150,4 +150,17 @@ test.describe("without a script", () => {
     await expect(page.getByText("Two working days.")).toBeVisible();
     await expect(page.getByText("Within a week, to the same card.")).toBeVisible();
   });
+});
+
+test("an answer has its gaps, whatever reset the page has", async ({ page }) => {
+  for (const host of ["none", "reset"] as const) {
+    await open(page, "Text", { host });
+    expect(await gapsIn(page.locator("[data-slot=question-answer]")), host).toEqual([
+      "p 0px 0px",
+      "p 12px 0px",
+      "ul 12px 20px",
+      "li 0px 0px",
+      "li 4px 0px",
+    ]);
+  }
 });
