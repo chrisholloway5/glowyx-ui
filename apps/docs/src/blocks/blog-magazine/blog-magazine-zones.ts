@@ -7,12 +7,15 @@ export interface ZoneChoice {
   opinions: readonly string[];
   topics: readonly Topic[];
   briefs: readonly Brief[];
+  /** Whether another page has all briefs. Then a busy day doesn't make the column longer than its neighbours. */
+  hasMoreBriefs?: boolean;
   timeZone?: string | undefined;
 }
 
 /** A band has a large piece and three titles, and a subject with one piece left has no band. */
 const MOST = 4;
 const LEAST = 2;
+const MOST_BRIEFS = 8;
 
 /** The time on the paper's clock, "14:20". "" for a date that has no time. */
 export function clockOf(moment: string, timeZone = "UTC"): string {
@@ -64,9 +67,9 @@ export function zonesOf(pieces: readonly MagazinePiece[], choice: ZoneChoice) {
 
   const shown = new Set([lead, ...beside, ...opinions].map((piece) => piece?.id));
   const once = new Map(choice.briefs.map((brief) => [brief.id, brief]));
-  const briefs = newestFirst([...once.values()], ({ published }) => published, timeZone).filter(
-    ({ id }) => !shown.has(id),
-  );
+  const briefs = newestFirst([...once.values()], ({ published }) => published, timeZone)
+    .filter(({ id }) => !shown.has(id))
+    .slice(0, choice.hasMoreBriefs ? MOST_BRIEFS : undefined);
   for (const { id } of briefs) free.delete(id);
 
   const bands = choice.topics.flatMap((topic) => {

@@ -91,6 +91,7 @@ export function BlogMagazine({
     opinions: opinionIds,
     topics,
     briefs: allBriefs,
+    hasMoreBriefs: briefsHref !== null,
     timeZone,
   });
 

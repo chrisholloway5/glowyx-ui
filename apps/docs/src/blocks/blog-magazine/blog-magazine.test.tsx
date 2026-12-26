@@ -145,6 +145,21 @@ describe("BlogMagazine", () => {
     noise.mockRestore();
   });
 
+  it("shows eight briefs of a busy day, and all of them where no page has the rest", () => {
+    const busy = Array.from({ length: 30 }, (_, at) => ({
+      id: `b${at}`,
+      href: `#brief-${at}`,
+      title: `Brief ${at}`,
+      published: `2026-06-09T10:${10 + at}`,
+    }));
+    const count = () => hrefs().filter((href) => href?.startsWith("#brief-")).length;
+    const { rerender } = render(<BlogMagazine briefs={busy} />);
+    expect(count()).toBe(8);
+    expect(screen.getByRole("link", { name: "Brief 29" })).toBeTruthy();
+    rerender(<BlogMagazine briefs={busy} briefsHref={null} />);
+    expect(count()).toBe(30);
+  });
+
   it("has no picture on a quiet day", () => {
     const { container, rerender } = render(
       <BlogMagazine pieces={[titled("quiet", { media: null })]} topics={[]} />,

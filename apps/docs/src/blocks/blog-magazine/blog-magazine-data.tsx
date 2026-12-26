@@ -223,7 +223,7 @@ export const briefs: readonly Brief[] = [
   },
 ];
 
-/** The page with all of them, or `null`. A phone shows the first three, and this link. */
+/** The page with all of them, or `null`. The newest eight stand here then, and three on a phone. */
 export const briefsHref: string | null = "#briefs";
 
 /** How many pieces have come out since `now`, if your server knows it already. The page asks again by itself. */
