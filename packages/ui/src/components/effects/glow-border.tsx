@@ -5,7 +5,6 @@ import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useMemo, useRef } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
-import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { type PointerFrame, usePointerFollow } from "../../hooks/use-pointer-follow.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
@@ -121,8 +120,7 @@ export const GlowBorder = forwardRef<HTMLElement, GlowBorderProps>(function Glow
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const scope = useMotionScope();
-  const { rate, stopped } = useSpeed(speed, paused || scope?.paused);
+  const { rate, stopped } = useSpeed(speed, paused);
   const running = useRunning(ref, stopped);
   const spill = within(halo, 0, 1, 0.35);
 

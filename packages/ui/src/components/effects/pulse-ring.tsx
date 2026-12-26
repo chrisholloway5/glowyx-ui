@@ -14,7 +14,6 @@ import {
 } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
-import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 
@@ -112,8 +111,7 @@ export const PulseRing = forwardRef<HTMLElement, PulseRingProps>(function PulseR
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const scope = useMotionScope();
-  const { rate, stopped } = useSpeed(speed, paused || scope?.paused === true);
+  const { rate, stopped } = useSpeed(speed, paused);
   const running = useRunning(ref, stopped);
   const count = Math.round(within(rings, 1, 4, 2));
   const pulses = repeat < Number.POSITIVE_INFINITY ? Math.max(1, Math.round(repeat)) : "infinite";

@@ -18,7 +18,6 @@ import {
 import { useAttach } from "../../hooks/use-attach.js";
 import { useFrame } from "../../hooks/use-frame.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
-import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
@@ -125,8 +124,7 @@ export const Orbit = forwardRef<HTMLElement, OrbitProps>(function Orbit(
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const scope = useMotionScope();
-  const { rate, stopped } = useSpeed(speed, paused || scope?.paused === true);
+  const { rate, stopped } = useSpeed(speed, paused);
   const running = useRunning(ref, stopped);
   const reduced = useReducedMotion();
   useSteadyPlace(ref, 1 / rate);

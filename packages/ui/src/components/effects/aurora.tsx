@@ -3,9 +3,8 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useRef, useState } from "react";
-import { useInView } from "../../hooks/use-in-view.js";
-import { usePageVisible } from "../../hooks/use-page-visible.js";
+import { type CSSProperties, forwardRef, useRef } from "react";
+import { useRunning, useSpeed } from "../../hooks/use-running.js";
 
 const defaultColors: readonly [string, string, string] = [
   "var(--glow-1, oklch(0.58 0.22 265))",
@@ -64,17 +63,13 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref);
-  const pageVisible = usePageVisible();
-  const moves = speed > 0;
-  // A still light keeps the pace it had: with another duration it would jump to another place.
-  const [rate, setRate] = useState(moves ? speed : 1);
-  if (moves && speed !== rate) setRate(speed);
+  const { rate, stopped } = useSpeed(speed, paused);
+  const running = useRunning(ref, stopped);
 
   const own: Record<string, unknown> = {
     "aria-hidden": "true",
     "data-glowyx-aurora": "",
-    "data-paused": moves && !paused && inView && pageVisible ? undefined : "",
+    "data-paused": running ? undefined : "",
     // glowyx isn't a utility: it marks the element as ours, as data-slot marks a part.
     // Chromium lets the light past a rounded parent's corners unless the root has them too.
     className: cn(

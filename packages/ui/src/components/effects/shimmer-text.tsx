@@ -4,7 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
-import { pausedValue, useRunning } from "../../hooks/use-running.js";
+import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
 
@@ -41,7 +41,8 @@ export const ShimmerText = forwardRef<HTMLElement, ShimmerTextProps>(function Sh
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const stopped = paused || safeSeconds(duration) === 0;
+  const still = useStopped(paused);
+  const stopped = still || safeSeconds(duration) === 0;
   const running = useRunning(ref, stopped);
   // Between the two the blend is lighter than either. With coral at 70% it would fall below 4.5:1.
   const [body, edge] = pickColors(colors, [deepen(cobalt, 90), deepen(coral, 68)]);

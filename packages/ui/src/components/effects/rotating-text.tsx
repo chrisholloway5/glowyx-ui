@@ -4,7 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type AnimationEvent, type CSSProperties, forwardRef, useRef, useState } from "react";
-import { pausedValue, useRunning } from "../../hooks/use-running.js";
+import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
 
@@ -117,7 +117,8 @@ export const RotatingText = forwardRef<HTMLElement, RotatingTextProps>(function 
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const running = useRunning(ref, paused);
+  const stopped = useStopped(paused);
+  const running = useRunning(ref, stopped);
 
   const subject = words.join("\n");
   const [now, setNow] = useState({ subject, step: 0, ended: false });
@@ -138,7 +139,7 @@ export const RotatingText = forwardRef<HTMLElement, RotatingTextProps>(function 
   const [front, light] = pickColors(colors, defaultColors);
   const own: Record<string, unknown> = {
     "data-glowyx-rotating-text": "",
-    "data-paused": pausedValue(paused, running),
+    "data-paused": pausedValue(stopped, running),
     className: cn(
       "glowyx relative inline-grid max-w-full [text-decoration:inherit] rtl:[--glowyx-rotating-text-way:-1]",
       // In a centred headline, a short word would stand in the middle of the longest one's room, away
