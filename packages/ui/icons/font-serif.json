@@ -1,0 +1,12 @@
+{
+  "id": "font-serif",
+  "title": "Font serif",
+  "category": "text",
+  "tags": ["typeface", "classic", "book", "typography"],
+  "shapes": [
+    { "role": "line", "points": [[5.25, 20.25], [12, 3.75], [18.75, 20.25]], "r": 0.5 },
+    { "role": "line", "line": [7.75, 14.25, 16.25, 14.25] },
+    { "role": "line", "line": [2.25, 20.25, 8.25, 20.25] },
+    { "role": "line", "line": [15.75, 20.25, 21.75, 20.25] }
+  ]
+}

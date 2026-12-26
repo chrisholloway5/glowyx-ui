@@ -1,0 +1,7 @@
+{
+  "id": "special-characters",
+  "title": "Special characters",
+  "category": "text",
+  "tags": ["omega", "symbols", "insert sign", "typography"],
+  "shapes": [{ "role": "line", "path": "M3.75 20.25h4.5v-2.25a8.25 8.25 0 1 1 7.5 0v2.25h4.5" }]
+}

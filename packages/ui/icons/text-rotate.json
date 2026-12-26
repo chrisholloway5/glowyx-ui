@@ -1,0 +1,12 @@
+{
+  "id": "text-rotate",
+  "title": "Text rotate",
+  "category": "text",
+  "tags": ["angle", "slanted header", "cell", "typography"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 20.25], [7.5, 8.25], [12.75, 20.25]], "r": 0.75 },
+    { "role": "line", "line": [4.25, 15.75, 10.75, 15.75] },
+    { "role": "line", "path": "M10.5 3.75A8.25 8.25 0 0 1 18.75 12v3.75" },
+    { "role": "line", "points": [[15.75, 12.75], [18.75, 15.75], [21.75, 12.75]] }
+  ]
+}

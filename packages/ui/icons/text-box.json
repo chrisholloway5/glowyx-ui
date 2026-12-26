@@ -1,0 +1,15 @@
+{
+  "id": "text-box",
+  "title": "Text box",
+  "category": "text",
+  "tags": ["frame", "insert text", "design tool", "type"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 0] },
+    { "role": "dot", "rect": [1.5, 1.5, 4.5, 4.5, 1] },
+    { "role": "dot", "rect": [18, 1.5, 4.5, 4.5, 1] },
+    { "role": "dot", "rect": [1.5, 18, 4.5, 4.5, 1] },
+    { "role": "dot", "rect": [18, 18, 4.5, 4.5, 1] },
+    { "role": "cut", "line": [8.25, 8.25, 15.75, 8.25] },
+    { "role": "cut", "line": [12, 8.25, 12, 15.75] }
+  ]
+}
