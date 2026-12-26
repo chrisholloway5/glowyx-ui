@@ -60,9 +60,14 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
   ref,
 ) {
   const inner = [
-    "mx-auto grid w-full max-w-6xl grow grid-cols-[minmax(0,1fr)] content-center items-center gap-x-12 gap-y-10",
-    "[--glowyx-hero-gutter:1rem] px-(--glowyx-hero-gutter) pb-(--glowyx-hero-below) @2xl:[--glowyx-hero-gutter:2rem]",
+    "mx-auto grid w-full grow grid-cols-[minmax(0,1fr)] content-center items-center gap-x-12 gap-y-10",
+    // Container's width and margins, by the window as there, so that the words begin below the site's logo.
+    "max-w-[calc(var(--glowyx-width-page,72rem)+2*var(--glowyx-hero-gutter))] px-(--glowyx-hero-gutter) pb-(--glowyx-hero-below)",
+    "[--glowyx-hero-gutter:var(--glowyx-pad-page,1rem)] sm:[--glowyx-hero-gutter:var(--glowyx-pad-page,1.5rem)] lg:[--glowyx-hero-gutter:var(--glowyx-pad-page,2rem)]",
     spaces[size],
+    // A Section on the same ground brings the space between the two.
+    tone === "default" &&
+      "group-has-[+[data-slot=section][data-tone=default]:not([data-separate])]/hero:[--glowyx-hero-below:0px] @2xl:group-has-[+[data-slot=section][data-tone=default]:not([data-separate])]/hero:[--glowyx-hero-below:0px] @5xl:group-has-[+[data-slot=section][data-tone=default]:not([data-separate])]/hero:[--glowyx-hero-below:0px]",
     // In a hero as high as the window the rows share the height, so that the picture reaches the edge.
     "has-[>[data-slot=hero-media][data-bleed=bottom]]:content-stretch",
     // Sizes for the whole width would break words of ten letters in half of it. Up to this one 13 fit.
@@ -233,8 +238,8 @@ export type HeroMediaProps = PartProps<"div"> & HeroMediaOwnProps;
 
 const bleeds: Readonly<Record<NonNullable<HeroMediaOwnProps["bleed"]>, string>> = {
   none: "",
-  // The space at the side, and what a wide Hero has beyond its content's 72rem.
-  end: "me-[calc(max(0px,(100cqi-72rem)/2)*-1-var(--glowyx-hero-gutter,0px))]",
+  // The space at the side, or what a wide Hero has beyond its content where that is more.
+  end: "me-[calc(-1*max(var(--glowyx-hero-gutter,0px),(100cqi-var(--glowyx-width-page,72rem))/2))]",
   bottom: "-mb-(--glowyx-hero-below,0px) self-end",
 };
 
