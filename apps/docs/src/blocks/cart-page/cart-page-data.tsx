@@ -61,10 +61,10 @@ const line = (
         max: variant.stock || undefined,
         href: `/goods/${product.slug}`,
         options: Object.fromEntries(
-          product.options.map(({ name, values }) => [
-            name,
-            values.find(({ value }) => value === variant.options[name])?.label ?? "",
-          ]),
+          product.options.map(({ name, values }) => {
+            const chosen = variant.options[name] ?? "";
+            return [name, values.find(({ value }) => value === chosen)?.label ?? chosen];
+          }),
         ),
         // Yours is the address of a photograph.
         image: photo && <ShopPicture picture={photo} alt="" />,
