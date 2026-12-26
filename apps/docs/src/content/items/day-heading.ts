@@ -90,7 +90,7 @@ export default {
       text: 'Put each heading and its items in a `section`, and the next heading pushes the last one away. What takes the focus beside the heading stops below it and not under it. On a card, pass `className="bg-card"`. A pill lets presses through to what is under it, but for links and buttons in it.',
     },
     {
-      id: "more",
+      id: "older-items",
       title: "Older items loaded above",
       text: "In a chat the first day may be only half loaded. Use the day as the `key` of its group. The messages that come later join it, and the heading isn't drawn twice.",
     },
