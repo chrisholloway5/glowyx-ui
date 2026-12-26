@@ -71,6 +71,24 @@ describe("phoneHref", () => {
     },
   );
 
+  it.each([
+    ["spaces", `1${" ".repeat(100_000)}a`],
+    ["brackets", `${"(".repeat(100_000)}a`],
+  ])("throws at once on a long row of %s", (_, phone) => {
+    const began = performance.now();
+    expect(() => phoneHref(phone)).toThrow(RangeError);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
+  it.each([
+    ["slashes", `0301234567${"/".repeat(100_000)}`, "tel:0301234567"],
+    ["spaces", `+${" ".repeat(100_000)}49 30 1234567`, "tel:+49301234567"],
+  ])("makes a link at once from a number with a long row of %s", (_, phone, href) => {
+    const began = performance.now();
+    expect(phoneHref(phone)).toBe(href);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
   it("invents no link without a number", () => {
     expect(phoneHref(electrician.phone)).toBeUndefined();
   });

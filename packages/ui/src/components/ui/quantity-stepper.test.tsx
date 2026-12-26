@@ -106,6 +106,15 @@ describe("typing", () => {
     expect(values()).toEqual([1.5]);
     expect(plain(input().value)).toBe("1,5 kg");
   });
+
+  it("looks for the unit once in a long text, and takes no number from it", () => {
+    const { onValueChange } = draw({ unit: "kilogram", defaultValue: 1 });
+    const began = performance.now();
+    fireEvent.change(input(), { target: { value: `2 ${"kg ".repeat(40_000)}!` } });
+    fireEvent.blur(input());
+    expect(performance.now() - began).toBeLessThan(1000);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
 });
 
 describe("the buttons", () => {

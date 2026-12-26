@@ -1,7 +1,7 @@
 /**
  * `npm run release:version` runs this once Changesets has set the version. It records what the version
- * holds: its numbers become plain text in wiki/Roadmap.md, where they stay as they are when the library
- * grows, and released.json gets its pieces, for the next version to count from.
+ * holds: in ROADMAP.md its section moves to the versions that are out, with its numbers as plain text, and
+ * released.json gets its pieces, for the next version to count from. Sync then counts the rest anew.
  */
 import { loadLibrary } from "../items/library.ts";
 import { writeFiles } from "../sync/files.ts";

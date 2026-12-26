@@ -41,7 +41,8 @@ export function filesInTar(tar: Buffer): Map<string, Buffer> {
   const text = (from: number, length: number) =>
     tar.toString("utf8", from, from + length).replace(/\0[\s\S]*$/, "");
   for (let at = 0; at + 512 <= tar.length && tar[at] !== 0; ) {
-    const size = Number.parseInt(text(at + 124, 12).trim(), 8);
+    // Never below 0, or a broken file would be read for ever.
+    const size = Math.max(0, Number.parseInt(text(at + 124, 12).trim(), 8));
     const type = text(at + 156, 1);
     const folder = text(at + 345, 155);
     const name = `${folder ? `${folder}/` : ""}${text(at, 100)}`;

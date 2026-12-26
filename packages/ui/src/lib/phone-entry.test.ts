@@ -36,6 +36,13 @@ describe("phone entry", () => {
     expect(cleanPhone("030 ", false)).toBe("030 ");
   });
 
+  it("finds the number at once in a pasted text with a long row of spaces", () => {
+    const spaces = " ".repeat(100_000);
+    const began = performance.now();
+    expect(cleanPhone(`Call${spaces}me${spaces}(${spaces}030) 12`, true)).toBe(`(${spaces}030) 12`);
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
   it("keeps the country that was chosen until the digits decide", () => {
     const after = (text: string, country: CountryCode) => readPhone(text, country).country;
     expect(after("+", "CA")).toBe("CA");

@@ -199,13 +199,14 @@ const dayOrders: readonly DayOrder[] = ["dmy", "mdy", "ymd"];
 const decimalSigns: readonly DecimalSign[] = [".", ","];
 
 const time =
-  /(?<=\d)[T,\s]+\d{1,2}[:.]\d{2}(?:[:.]\d{2}(?:[.,]\d+)?)?\s*(?:[ap]\.?m\.?)?\s*(?:Z|[+-]\d\d:?\d\d)?$/i;
+  /(?<=\d)[T,\s]+\d{1,2}[:.]\d{2}(?:[:.]\d{2}(?:[.,]\d+)?)?(?:\s*[ap]\.?m\.?)?\s*(?:Z|[+-]\d\d:?\d\d)?$/i;
 
 /** A day that can be read in one way only, or what it is in each order. `null`: no day at all. */
 function readDate(text: string, locale: Intl.LocalesArgument, today: PlainDate) {
   const plain = asciiDigits(text)
     .replace(time, "")
-    .replace(/\s*([./-])\s*/g, "$1")
+    // No spaces round the signs. A row of them is looked at from its first only, as it may be long.
+    .replace(/(?<!\s)\s+(?=[./-])|(?<=[./-])\s+/g, "")
     .replace(/\.$/, "");
 
   if (/\p{L}/u.test(plain)) {
@@ -403,9 +404,11 @@ interface Candidate {
 
 /** Whether the words stand one after another in `inside`, however they are cut up: "e mail", "email". */
 function holds(inside: readonly string[], name: string): boolean {
-  return inside.some((_, from) =>
-    inside.some((_, to) => to >= from && inside.slice(from, to + 1).join("") === name),
-  );
+  return inside.some((_, from) => {
+    let words = "";
+    for (let at = from; at < inside.length && words.length < name.length; at++) words += inside[at];
+    return words === name;
+  });
 }
 
 /**
