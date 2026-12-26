@@ -67,8 +67,8 @@ export function TestimonialSplit({
         className={cn(
           "grid grid-cols-1 gap-x-8 border-foreground border-t pt-8 @5xl:grid-rows-[auto_1fr_auto_auto]",
           isTurned
-            ? "@2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @5xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
-            : "@2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @5xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
+            ? "@2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @5xl:grid-cols-[minmax(0,1fr)_minmax(0,calc(41.667%-1.167rem))]"
+            : "@2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @5xl:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)]",
         )}
       >
         {logo && (
@@ -170,9 +170,10 @@ function Results({
             {label}
           </dt>
           <dd className="@container/value col-start-1 row-start-1 min-w-0 @max-[20rem]:mb-2 @[20rem]:row-end-3 @2xl:row-end-2">
-            <bdi className="block whitespace-nowrap font-semibold text-[length:min(2.75rem,100cqi/var(--widest))] leading-none tabular-nums tracking-[-0.03em]">
-              {value}
-            </bdi>
+            {/* The line is the page's and the figure has a direction of its own, or it would leave its words. */}
+            <div className="whitespace-nowrap font-semibold text-[length:min(2.75rem,100cqi/var(--widest))] leading-none tabular-nums tracking-[-0.03em]">
+              <bdi>{value}</bdi>
+            </div>
           </dd>
           {basis && (
             <dd className="mt-1 min-w-0 text-pretty text-muted-foreground text-sm/6 @[20rem]:col-start-2 @2xl:col-start-1">
