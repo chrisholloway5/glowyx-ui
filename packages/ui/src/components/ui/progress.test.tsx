@@ -148,11 +148,11 @@ describe("Progress", () => {
     const track = () => document.querySelector("[data-slot=progress-track]");
     const indicator = () => document.querySelector("[data-slot=progress-indicator]");
     expect(track()).toHaveClass("h-(--glowyx-progress-size,--spacing(2))", "bg-muted");
-    expect(indicator()).toHaveClass("bg-primary");
+    expect(indicator()).toHaveClass("bg-(--glowyx-progress-fill,--theme(--color-primary))");
     rerender(<Progress value={30} size="lg" tone="success" />);
     expect(track()).toHaveClass("h-4");
     expect(track()).not.toHaveClass("h-(--glowyx-progress-size,--spacing(2))");
-    expect(indicator()).not.toHaveClass("bg-primary");
+    expect(indicator()).not.toHaveClass("bg-(--glowyx-progress-fill,--theme(--color-primary))");
     expect(screen.getByRole("progressbar")).toHaveAttribute("data-tone", "success");
   });
 

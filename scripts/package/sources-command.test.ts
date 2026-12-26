@@ -72,6 +72,11 @@ describe("usesOf", () => {
   };
   const none = { names: [], paths: [], whole: false };
 
+  it("takes a sentence in a readme for no import", () => {
+    expect(uses("Put `<DirectionProvider>` from `glowyx-ui` around the page.")).toEqual(none);
+    expect(uses("const ui = await import(`glowyx-ui`);").whole).toBe(true);
+  });
+
   it.each([
     ['import { Button, Card as Box } from "glowyx-ui";', ["Button", "Card"]],
     ["import {\n  Button,\n  Card,\n} from 'glowyx-ui'", ["Button", "Card"]],
