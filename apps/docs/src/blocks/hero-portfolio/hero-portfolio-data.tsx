@@ -1,7 +1,7 @@
 import { SamplePicture, SamplePortrait } from "glowyx-ui";
 import type { ReactNode } from "react";
 
-/** Noor, the town and the work are made up. */
+/** Noor and the work are made up. */
 export const text = {
   name: "Noor Haddad",
   title: "I draw letters for shops that mean to stay.",
@@ -20,7 +20,7 @@ export const availability: { text: string; isFree: boolean } | null = {
 
 /** Where you are, with the time there, or `null`. The zone is one of the IANA names. */
 export const place: { name: string; timeZone: string } | null = {
-  name: "Pellingrove",
+  name: "Lisbon",
   timeZone: "Europe/Lisbon",
 };
 

@@ -73,7 +73,7 @@ export function HeroPortfolio({
           <span className="min-w-0">{name}</span>
         </p>
         {place && (
-          <p className="flex flex-wrap gap-x-2 text-muted-foreground">
+          <p className="wrap-anywhere flex min-w-0 flex-wrap gap-x-2 text-muted-foreground">
             {place.name}
             <LocalTime
               live
@@ -143,7 +143,7 @@ export function HeroPortfolio({
                 <span className="block aspect-(--ratio) overflow-hidden rounded-lg bg-muted *:size-full *:object-cover">
                   {picture}
                 </span>
-                <span className="mt-3 flex min-w-0 flex-wrap justify-between gap-x-3 text-sm leading-6">
+                <span className="wrap-anywhere mt-3 flex min-w-0 flex-wrap justify-between gap-x-3 text-sm leading-6">
                   <span className="font-medium underline-offset-4 group-hover/piece:underline">
                     {work}
                   </span>
