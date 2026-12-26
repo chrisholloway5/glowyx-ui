@@ -1,0 +1,14 @@
+{
+  "id": "metro-check",
+  "title": "Metro with check",
+  "category": "rail",
+  "tags": [
+    "subway done",
+    "approved subway",
+    "confirmed subway",
+    "subway complete",
+    "underground done",
+    "approved underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-check" }]
+}

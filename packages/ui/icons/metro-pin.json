@@ -1,0 +1,14 @@
+{
+  "id": "metro-pin",
+  "title": "Metro with map pin",
+  "category": "rail",
+  "tags": [
+    "subway location",
+    "subway place",
+    "nearby subway",
+    "track subway",
+    "underground location",
+    "underground place"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-pin" }]
+}

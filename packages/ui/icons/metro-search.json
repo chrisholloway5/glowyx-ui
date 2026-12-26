@@ -1,0 +1,14 @@
+{
+  "id": "metro-search",
+  "title": "Metro search",
+  "category": "rail",
+  "tags": [
+    "find subway",
+    "look for subway",
+    "browse subway",
+    "subway lookup",
+    "find underground",
+    "look for underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-search" }]
+}

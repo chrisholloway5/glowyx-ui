@@ -1,0 +1,14 @@
+{
+  "id": "metro-plus",
+  "title": "Metro with plus",
+  "category": "rail",
+  "tags": [
+    "add subway",
+    "new subway",
+    "create subway",
+    "extra subway",
+    "add underground",
+    "new underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-plus" }]
+}

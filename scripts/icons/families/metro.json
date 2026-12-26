@@ -1,0 +1,37 @@
+{
+  "id": "metro",
+  "title": "Metro",
+  "category": "transport",
+  "names": ["subway", "underground"],
+  "shapes": [{ "part": "metro" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "search",
+    "wifi",
+    "clock",
+    "moon",
+    "lock",
+    "dollar"
+  ],
+  "own": {
+    "plus": { "category": "rail" },
+    "check": { "category": "rail" },
+    "x": { "category": "rail" },
+    "alert": { "category": "rail" },
+    "pin": { "category": "rail" },
+    "star": { "category": "rail" },
+    "user": { "category": "rail" },
+    "search": { "category": "rail" },
+    "wifi": { "category": "rail" },
+    "clock": { "category": "rail" },
+    "moon": { "category": "rail" },
+    "lock": { "category": "rail" },
+    "dollar": { "category": "rail" }
+  }
+}

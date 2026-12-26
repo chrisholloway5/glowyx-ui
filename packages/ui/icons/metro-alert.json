@@ -1,0 +1,14 @@
+{
+  "id": "metro-alert",
+  "title": "Metro with alert",
+  "category": "rail",
+  "tags": [
+    "subway warning",
+    "subway problem",
+    "subway error",
+    "check subway",
+    "underground warning",
+    "underground problem"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-alert" }]
+}

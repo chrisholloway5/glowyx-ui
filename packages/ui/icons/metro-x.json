@@ -1,0 +1,14 @@
+{
+  "id": "metro-x",
+  "title": "Metro with cross",
+  "category": "rail",
+  "tags": [
+    "delete subway",
+    "cancel subway",
+    "subway failed",
+    "close subway",
+    "delete underground",
+    "cancel underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-cross" }]
+}

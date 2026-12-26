@@ -1,0 +1,14 @@
+{
+  "id": "metro-star",
+  "title": "Metro with star",
+  "category": "rail",
+  "tags": [
+    "favorite subway",
+    "featured subway",
+    "best subway",
+    "rate subway",
+    "favorite underground",
+    "featured underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-star" }]
+}

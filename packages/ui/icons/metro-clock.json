@@ -1,0 +1,14 @@
+{
+  "id": "metro-clock",
+  "title": "Metro with clock",
+  "category": "rail",
+  "tags": [
+    "subway history",
+    "recent subway",
+    "scheduled subway",
+    "subway time",
+    "underground history",
+    "recent underground"
+  ],
+  "shapes": [{ "part": "metro" }, { "part": "badge-clock" }]
+}
