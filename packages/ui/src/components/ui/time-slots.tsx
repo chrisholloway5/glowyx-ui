@@ -324,7 +324,7 @@ const sizes: Record<FieldSize, { height: string; slot: string; note: string }> =
 
 const layouts: Record<TimeSlotsLayout, string> = {
   // As wide as the longest time, so that times stand under each other in every row.
-  grid: "grid grid-cols-[repeat(auto-fill,minmax(min(100%,var(--time-slot-width,6rem)),1fr))] gap-2",
+  grid: "grid grid-cols-[repeat(auto-fill,minmax(min(100%,var(--glowyx-time-slots-width,6rem)),1fr))] gap-2",
   list: "flex flex-col gap-2",
   row: "flex gap-2",
 };
@@ -800,7 +800,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
       className={cn("relative flex w-full min-w-0 flex-col gap-3", className)}
       style={
         {
-          "--time-slot-width": widest > 0 ? `calc(${widest}ch + 2rem)` : undefined,
+          "--glowyx-time-slots-width": widest > 0 ? `calc(${widest}ch + 2rem)` : undefined,
           ...props.style,
         } as CSSProperties
       }
