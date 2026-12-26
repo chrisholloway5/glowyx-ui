@@ -1,0 +1,14 @@
+{
+  "id": "tree-x",
+  "title": "Tree with cross",
+  "category": "plants",
+  "tags": [
+    "delete tree",
+    "cancel tree",
+    "tree failed",
+    "close tree",
+    "delete forest",
+    "cancel forest"
+  ],
+  "shapes": [{ "part": "tree" }, { "part": "badge-cross" }]
+}
