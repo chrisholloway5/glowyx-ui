@@ -45,7 +45,8 @@ test("the footers of a row line up, and a broken picture keeps its place", async
   expect(title.height).toBe(40);
   await expect(card(page, "Gone").locator("[data-slot=image-placeholder]")).toBeVisible();
   const pictures = await Promise.all(names.map((name) => boxOf(part(card(page, name), "media"))));
-  expect(new Set(pictures.map(({ height }) => height)).size).toBe(1);
+  // To the tenth of a pixel: a third of the row's width isn't the same fraction for each card.
+  expect(new Set(pictures.map(({ height }) => height.toFixed(1))).size).toBe(1);
 });
 
 test("a skeleton is as high as its card in each size", async ({ page }) => {

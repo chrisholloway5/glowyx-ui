@@ -100,7 +100,7 @@ test("a word of 59 letters stays inside 320 px", async ({ page }) => {
     expect(over, own).toBeLessThanOrEqual(0);
     expect((await box(page, own)).right, own).toBeLessThanOrEqual(304.5);
   }
-  expect((await box(page, "#short")).height).toBe(44);
+  expect((await box(page, "#short")).height).toBeCloseTo(44, 2);
   expect((await box(page, "#long")).height).toBeGreaterThan(60);
 });
 

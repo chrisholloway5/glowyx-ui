@@ -62,16 +62,14 @@ test("both drawings lie inside the icon's box, bold too", async ({ page }) => {
     for (const id of shapes) {
       const outside = await page.getByTestId(id).evaluate((svg) => {
         const box = svg.getBoundingClientRect();
-        const line = (box.width / 24) * 1.25;
-        return Array.from(svg.querySelectorAll("path, rect"), (part) =>
-          part.getBoundingClientRect(),
-        ).filter(
-          (part) =>
-            part.left - line < box.left ||
-            part.top - line < box.top ||
-            part.right + line > box.right ||
-            part.bottom + line > box.bottom,
-        ).length;
+        // The shapes without their lines, whose width Firefox counts into the box of an element and the others don't.
+        return Array.from(svg.querySelectorAll<SVGGraphicsElement>("path, rect"), (part) => {
+          const { x, y, width, height } = part.getBBox();
+          const toPage = part.getScreenCTM() as DOMMatrix;
+          const from = new DOMPoint(x - 1.25, y - 1.25).matrixTransform(toPage);
+          const to = new DOMPoint(x + width + 1.25, y + height + 1.25).matrixTransform(toPage);
+          return [from.x - box.left, from.y - box.top, box.right - to.x, box.bottom - to.y];
+        }).filter((rooms) => Math.min(...rooms) < -0.01).length;
       });
       expect(outside, `${id} ${state}`).toBe(0);
     }
