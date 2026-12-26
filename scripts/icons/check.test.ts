@@ -279,5 +279,7 @@ it("compares only pictures with as much ink, and still finds every pair", async 
   const quick = [...alike(prints, 0.3)].flatMap(([id, others]) => others.map((o) => `${id} ${o}`));
   expect(slow.length).toBeGreaterThan(20);
   expect(quick.sort()).toEqual(slow.sort());
-  expect((await doubles(all)).size).toBe(0);
+  // Two cards of clubs and spades may be alike, and say so in their files.
+  const twins = [...(await doubles(all)).keys()].filter((id) => !all.get(id)?.allow.double);
+  expect(twins).toEqual([]);
 });
