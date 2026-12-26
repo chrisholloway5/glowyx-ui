@@ -1,0 +1,17 @@
+{
+  "id": "benzene",
+  "title": "Benzene",
+  "category": "science",
+  "tags": ["ring", "organic chemistry", "hexagon", "aromatic"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.25], [20.25, 7], [20.25, 17], [12, 21.75], [3.75, 17], [3.75, 7]],
+      "close": true,
+      "r": 1
+    },
+    { "role": "cut", "line": [17.25, 9, 17.25, 15] },
+    { "role": "cut", "line": [11.75, 5.75, 7, 8.5] },
+    { "role": "cut", "line": [11.75, 18.25, 7, 15.5] }
+  ]
+}
