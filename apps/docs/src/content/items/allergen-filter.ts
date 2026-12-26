@@ -178,7 +178,7 @@ export default {
   ],
   imports: ["AllergenFilter", "AllergenMarks", "allergenFit"],
   usage:
-    '<AllergenFilter value={choice} onValueChange={setChoice} />\n<AllergenMarks contains={["milk"]} traces={["nuts"]} avoid={choice} />',
+    '<>\n  <AllergenFilter value={choice} onValueChange={setChoice} />\n  <AllergenMarks contains={["milk"]} traces={["nuts"]} avoid={choice} />\n</>',
   examples: [
     "allergen-filter-basic",
     "allergen-filter-hide",
