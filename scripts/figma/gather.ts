@@ -40,15 +40,34 @@ function* namesIn(what: unknown): Generator<string> {
   }
 }
 
+/** How many times the most a set may have in which each value is only once. A larger one loses variants. */
+const BEYOND = 4;
+
 /** What there is room for of a set, and what its description says then. */
 function thin({ about, alone, variants }: ReadSet, most: number) {
   const layers = new Map(variants.map(({ values, node }) => [values, layersOf(node)]));
   const weigh = (values: ReadSet["variants"][number]["values"]) => layers.get(values) ?? 0;
   const { kept, alone: more } = thinned([...layers.keys()], variants[0]?.values ?? {}, most, weigh);
-  const single = [...new Set([...alone, ...more])].join(" and ");
   const [purpose = "", ...rest] = about;
-  const said = `Each value of ${single} is here once, and not with all the others.`;
-  return { kept, description: [purpose, ...(single ? [said] : []), ...rest].join("\n\n") };
+  const said = (words?: string) => [purpose, ...(words ? [words] : []), ...rest].join("\n\n");
+  let sum = 0;
+  const light = variants.flatMap(({ values }, at) => {
+    if (!kept.has(values)) return [];
+    sum += weigh(values);
+    return at === 0 || sum <= most * BEYOND ? [values] : [];
+  });
+  if (light.length < kept.size)
+    return {
+      kept: new Set(light),
+      description: said("Only some of its variants are here, for they have very many layers."),
+    };
+  const single = [...new Set([...alone, ...more])].join(" and ");
+  return {
+    kept,
+    description: said(
+      single ? `Each value of ${single} is here once, and not with all the others.` : undefined,
+    ),
+  };
 }
 
 /** A variant without what nobody sees of it. */

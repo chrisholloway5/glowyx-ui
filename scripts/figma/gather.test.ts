@@ -133,6 +133,13 @@ describe("the kit", () => {
       expect(setOf(18)?.brief).toBeUndefined();
     });
 
+    it("has only its first variants when each value once is far too much, and says so", () => {
+      const set = setOf(2);
+      expect(set?.variants.map(({ values }) => values.tone)).toEqual(["plain", "plain"]);
+      expect(set?.description).toMatch(/Only some of its variants are here/);
+      expect(setOf(0.5)?.variants).toHaveLength(1);
+    });
+
     it("names what was thinned before together with it", () => {
       expect(setOf(17, { alone: ["size"] })?.description).toMatch(/value of size and tone is/);
       expect(setOf(17, { alone: ["tone"] })?.description).toMatch(/value of tone is/);
