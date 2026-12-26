@@ -1,0 +1,11 @@
+{
+  "id": "card-diamonds-ace",
+  "title": "Ace of diamonds",
+  "category": "games",
+  "tags": ["a of diamonds", "playing card", "ace card", "diamonds", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["A", 8.25, 5.25] },
+    { "role": "dot", "path": "M14.75 12l2.75 3.75-2.75 3.75-2.75-3.75z" }
+  ]
+}

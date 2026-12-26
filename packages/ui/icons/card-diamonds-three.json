@@ -1,0 +1,11 @@
+{
+  "id": "card-diamonds-three",
+  "title": "Three of diamonds",
+  "category": "games",
+  "tags": ["3 of diamonds", "playing card", "three card", "diamonds", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["3", 8.25, 5.25] },
+    { "role": "dot", "path": "M14.75 12l2.75 3.75-2.75 3.75-2.75-3.75z" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "card-spades-ten",
+  "title": "Ten of spades",
+  "category": "games",
+  "tags": ["10 of spades", "playing card", "ten card", "spades", "poker"],
+  "allow": { "double": "a club has three leaves, and a spade one point" },
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["10", 9.75, 5.25] },
+    {
+      "role": "dot",
+      "path": "M14.5 13.75a.75.75 0 0 1 1 0c1.5 1.25 2.5 2 2.5 3.5a1.75 1.75 0 0 1-2.25 1.5l.5 1h-2.5l.5-1a1.75 1.75 0 0 1-2.25-1.5c0-1.5 1-2.25 2.5-3.5z"
+    }
+  ]
+}

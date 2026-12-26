@@ -1,0 +1,15 @@
+{
+  "id": "card-clubs-ten",
+  "title": "Ten of clubs",
+  "category": "games",
+  "tags": ["10 of clubs", "playing card", "ten card", "clubs", "poker"],
+  "allow": { "double": "a club has three leaves, and a spade one point" },
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["10", 9.75, 5.25] },
+    {
+      "role": "dot",
+      "path": "M13.75 19.75l.5-1.25a1.5 1.5 0 1 1-.5-2.75 1.5 1.5 0 1 1 2.5 0 1.5 1.5 0 1 1-.5 2.75l.5 1.25z"
+    }
+  ]
+}
