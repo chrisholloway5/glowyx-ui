@@ -5,6 +5,7 @@ import { type CSSProperties, type ReactNode, useEffect, useId, useState } from "
 import { type ChartFrameView, useChartFrame } from "../../hooks/chart-context.js";
 import { centredInside } from "../../lib/chart-axis-math.js";
 import { spreadLabels } from "../../lib/chart-layout.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { linearTrend, percentile } from "../../lib/chart-stats.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { round } from "../../lib/chart-utils.js";
@@ -458,12 +459,10 @@ function Events({ placed }: { placed: readonly PlacedAnnotation[] }) {
   const upright = orientation === "vertical";
   useEffect(() => {
     const plot = plotRef.current;
-    if (!plot || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => {
-      setLength((upright ? plot.clientWidth : plot.clientHeight) || 600);
-    });
-    observer.observe(plot);
-    return () => observer.disconnect();
+    if (!plot) return;
+    return watchSizes([plot], () =>
+      setLength((upright ? plot.clientWidth : plot.clientHeight) || 600),
+    );
   }, [plotRef, upright]);
 
   const events = placed

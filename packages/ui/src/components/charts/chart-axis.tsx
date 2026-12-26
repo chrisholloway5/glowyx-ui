@@ -10,9 +10,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { flushSync } from "react-dom";
 import { type ChartAxisSide, useChartActive, useChartFrame } from "../../hooks/chart-context.js";
 import { centredInside, firstLabels, fitLabels, labelRoom } from "../../lib/chart-axis-math.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { round } from "../../lib/chart-utils.js";
 
 // Physical sides: left-0 left-full right-full pr-2 pl-2 text-right text-left -ml-1 mr-1. A plot runs from left to right on every page, with the start axis on the left.
@@ -61,7 +61,7 @@ function useFitting(
   // Before the browser paints, or new rows would show a frame with the server's choice first.
   useBrowserLayoutEffect(() => {
     const axis = ref.current;
-    if (!axis || typeof ResizeObserver === "undefined") return;
+    if (!axis) return;
     const items = Array.from(axis.querySelectorAll<HTMLElement>("[data-label]"));
     const measure = () => {
       // For a moment in one line and as wide as they like. Nothing is painted in between.
@@ -89,15 +89,8 @@ function useFitting(
           : { key, shown, widths },
       );
     };
-    const observer = new ResizeObserver((entries) => {
-      // A label alone waits for the next frame: in this one its size may change again, which browsers report as an error.
-      if (entries.some(({ target }) => target === axis)) flushSync(measure);
-      else measure();
-    });
-    observer.observe(axis);
     // Their text can get wider without the axis, by a font that comes late or a visitor's own letter spacing.
-    for (const item of items) observer.observe(item);
-    return () => observer.disconnect();
+    return watchSizes([axis, ...items], measure, axis);
   }, [key, angle, wrap]);
 
   return fitting?.key === key ? fitting : null;

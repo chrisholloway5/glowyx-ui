@@ -13,6 +13,7 @@ import {
 import type { ChartPointer } from "../../hooks/use-chart-cursor.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { noValueFill } from "../../lib/chart-color-scale.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { round } from "../../lib/chart-utils.js";
 
 /** The name of a row or a column. */
@@ -333,7 +334,7 @@ function useNameFit(
   // Before the browser paints, or the server's guess would show for a moment first.
   useIsomorphicLayoutEffect(() => {
     const head = ref.current;
-    if (!head || typeof ResizeObserver === "undefined") return;
+    if (!head) return;
     let last = 0;
     const measure = () => {
       const width = head.clientWidth;
@@ -366,10 +367,8 @@ function useNameFit(
           : { key, ...next },
       );
     };
-    const observer = new ResizeObserver(measure);
-    observer.observe(head);
     measure();
-    return () => observer.disconnect();
+    return watchSizes([head], measure);
   }, [key, choice, count, gap]);
 
   const guess: NameFit =
@@ -384,15 +383,12 @@ function useScrolls(ref: RefObject<HTMLElement | null>, size: string): boolean {
   const [scrolls, setScrolls] = useState(false);
   useIsomorphicLayoutEffect(() => {
     const box = ref.current;
-    if (!box || typeof ResizeObserver === "undefined") return;
+    if (!box) return;
     const measure = () =>
       setScrolls(box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    // What is in it grows and shrinks without it.
-    if (box.firstElementChild) observer.observe(box.firstElementChild);
     measure();
-    return () => observer.disconnect();
+    // What is in it grows and shrinks without it.
+    return watchSizes([box, ...[...box.children].slice(0, 1)], measure);
   }, [ref, size]);
   return scrolls;
 }

@@ -25,6 +25,7 @@ import type { PartProps } from "../../hooks/use-part.js";
 import { linesOf, placesOf } from "../../lib/bump-chart-ranks.js";
 import { longestText } from "../../lib/chart-axis-math.js";
 import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
+import { watchSizes } from "../../lib/chart-sizes.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import {
   colorOf,
@@ -397,17 +398,15 @@ function useHeights(ref: { readonly current: HTMLElement | null }, key: string) 
   // biome-ignore lint/correctness/useExhaustiveDependencies: other labels are other heights
   useEffect(() => {
     const box = ref.current;
-    if (!box || typeof ResizeObserver === "undefined") return;
+    if (!box) return;
     const labels = Array.from(box.children) as HTMLElement[];
-    const observer = new ResizeObserver(() => {
+    return watchSizes([box, ...labels], () => {
       const next = {
         height: box.clientHeight,
         heights: labels.map((label) => label.offsetHeight),
       };
       setMeasured((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next));
     });
-    for (const element of [box, ...labels]) observer.observe(element);
-    return () => observer.disconnect();
   }, [ref, key]);
   return measured;
 }
