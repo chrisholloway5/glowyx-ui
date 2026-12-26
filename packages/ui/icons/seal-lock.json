@@ -1,0 +1,17 @@
+{
+  "id": "seal-lock",
+  "title": "Quality seal with lock",
+  "category": "shapes",
+  "tags": [
+    "private quality seal",
+    "locked quality seal",
+    "protected quality seal",
+    "secure quality seal",
+    "private award badge",
+    "locked award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

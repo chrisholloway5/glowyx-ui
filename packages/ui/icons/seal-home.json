@@ -1,0 +1,17 @@
+{
+  "id": "seal-home",
+  "title": "Quality seal with house",
+  "category": "shapes",
+  "tags": [
+    "home quality seal",
+    "quality seal at home",
+    "household quality seal",
+    "house quality seal",
+    "home award badge",
+    "award badge at home"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

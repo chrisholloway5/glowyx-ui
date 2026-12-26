@@ -1,0 +1,17 @@
+{
+  "id": "seal-flame",
+  "title": "Quality seal with flame",
+  "category": "shapes",
+  "tags": [
+    "hot quality seal",
+    "quality seal heat",
+    "popular quality seal",
+    "trending quality seal",
+    "hot award badge",
+    "award badge heat"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

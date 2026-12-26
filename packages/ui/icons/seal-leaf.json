@@ -1,0 +1,17 @@
+{
+  "id": "seal-leaf",
+  "title": "Quality seal with leaf",
+  "category": "shapes",
+  "tags": [
+    "green quality seal",
+    "eco quality seal",
+    "sustainable quality seal",
+    "natural quality seal",
+    "green award badge",
+    "eco award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-leaf", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "seal-zap",
+  "title": "Quality seal with bolt",
+  "category": "shapes",
+  "tags": [
+    "fast quality seal",
+    "instant quality seal",
+    "quality seal power",
+    "quality seal automation",
+    "fast award badge",
+    "instant award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "seal-trend",
+  "title": "Quality seal with line going up",
+  "category": "shapes",
+  "tags": [
+    "quality seal growth",
+    "rising quality seal",
+    "quality seal trend",
+    "quality seal performance",
+    "award badge growth",
+    "rising award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-trend", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

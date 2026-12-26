@@ -1,0 +1,17 @@
+{
+  "id": "seal-question",
+  "title": "Quality seal with question mark",
+  "category": "shapes",
+  "tags": [
+    "quality seal help",
+    "unknown quality seal",
+    "quality seal missing",
+    "which quality seal",
+    "award badge help",
+    "unknown award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-question", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

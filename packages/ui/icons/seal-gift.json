@@ -1,0 +1,17 @@
+{
+  "id": "seal-gift",
+  "title": "Quality seal with present",
+  "category": "shapes",
+  "tags": [
+    "quality seal gift",
+    "free quality seal",
+    "quality seal reward",
+    "bonus quality seal",
+    "award badge gift",
+    "free award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-gift", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
