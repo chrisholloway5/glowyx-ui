@@ -112,6 +112,8 @@ describe("usesOf", () => {
     'export * from "glowyx-ui"',
     'const { Button } = await import("glowyx-ui")',
     'const all = require("glowyx-ui")',
+    'const all = await import(\n  // a late import\n  "glowyx-ui")',
+    'import { Button } from // the import\n  "glowyx-ui"',
     'Take the button from "glowyx-ui"',
     'import {\n  // import { Card }\n  Button } from "glowyx-ui"',
     'import {\n  Button,\n  // import types from the package too\n  Card,\n} from "glowyx-ui"',

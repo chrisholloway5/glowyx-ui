@@ -53,11 +53,17 @@ export function usesOf(code) {
     if (!how) continue;
     if (path) uses.paths.add(path.slice(1));
     else if (how === "from") addNames(uses, before);
-    // What a call gives can go anywhere from there.
-    else if (how !== "import") uses.whole = true;
+    // What a call gives can go anywhere from there. In a comment, the word before may be another one.
+    else if (how !== "import" || inComment(before)) uses.whole = true;
   }
   return uses;
 }
+
+/**
+ * Whether `code` ends in a `//` comment. The `//` of an address doesn't begin one.
+ * @param {string} code
+ */
+const inComment = (code) => /(?<!:)\/\//.test(code.slice(code.lastIndexOf("\n") + 1));
 
 /**
  * The word at the end of `code` that makes an import of what follows, and the code before it. Comments may
@@ -88,8 +94,8 @@ function lastWord(code) {
 function addNames(uses, code) {
   const word = [...code.matchAll(/\b(?:import|export)\b/g)].pop();
   const after = code.slice(word ? word.index + word[0].length : 0);
-  // A comment between the names can hold the word too. The `//` of an address doesn't begin one.
-  if (!word || (after.includes("\n") && /(?<!:)\/\/.*$/.test(code.slice(0, word.index)))) {
+  // A comment between the names can hold the word too.
+  if (!word || (after.includes("\n") && inComment(code.slice(0, word.index)))) {
     uses.whole = true;
     return;
   }
