@@ -5,9 +5,9 @@ import {
   type PaymentKind,
   type PickupPlace,
   productPhotos,
+  SampleGood,
   SHOP_NOW,
   type ShippingOptionOwnProps,
-  ShopPicture,
   sampleProducts,
   sampleShop,
 } from "glowyx-ui";
@@ -76,7 +76,9 @@ const line = (productId: string, variantId: string): CartItem[] =>
           }),
         ),
         // Yours is the address of a photograph.
-        image: photo && <ShopPicture picture={photo} alt="" />,
+        image: photo?.good && (
+          <SampleGood good={photo.good} view={photo.view} color={photo.color} label="" />
+        ),
       };
     });
 

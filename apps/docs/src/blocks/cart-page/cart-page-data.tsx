@@ -4,7 +4,7 @@ import {
   type GiftWrap,
   type PaymentKind,
   productPhotos,
-  ShopPicture,
+  SampleGood,
   sampleProducts,
 } from "glowyx-ui";
 
@@ -67,7 +67,9 @@ const line = (
           }),
         ),
         // Yours is the address of a photograph.
-        image: photo && <ShopPicture picture={photo} alt="" />,
+        image: photo?.good && (
+          <SampleGood good={photo.good} view={photo.view} color={photo.color} label="" />
+        ),
         taxRate: product.taxRate,
         ...own,
       };
