@@ -337,6 +337,8 @@ describe("the files", () => {
     expect(screen.queryByRole("checkbox")).toBeNull();
     fireEvent.click(within(files()).getByRole("button", { name: "Try again" }));
     expect(retryFile).toHaveBeenCalledWith("scan");
+    // The button goes with the next word about the file.
+    expect(document.activeElement).toBe(within(files()).getByRole("listitem"));
   });
 });
 

@@ -191,8 +191,9 @@ function Row({
 
   return (
     <li
+      tabIndex={-1}
       data-open={isOpen || undefined}
-      className="flex min-w-0 items-start gap-3 rounded-md px-2 py-2.5 data-open:bg-secondary"
+      className="flex min-w-0 items-start gap-3 rounded-md px-2 py-2.5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring data-open:bg-secondary"
     >
       {isReady ? (
         <Checkbox
@@ -241,7 +242,16 @@ function Row({
               {labels.failed} {error}
             </span>
             {onRetry && (
-              <Button size="sm" variant="secondary" onClick={onRetry} className="mt-1.5">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={({ currentTarget }) => {
+                  // The button goes as soon as the file is being read.
+                  currentTarget.closest("li")?.focus();
+                  onRetry();
+                }}
+                className="mt-1.5"
+              >
                 <RotateCcwIcon aria-hidden="true" />
                 {labels.again}
               </Button>
