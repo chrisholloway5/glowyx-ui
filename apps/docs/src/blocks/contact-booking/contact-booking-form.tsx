@@ -328,7 +328,11 @@ export function ContactBookingForm({
           <AddToCalendar
             variant="outline"
             fileName="talk"
-            event={{ title: labels.event(host), start: time.start, end: time.end }}
+            event={{
+              title: isSample ? `Sample, not booked: ${labels.event(host)}` : labels.event(host),
+              start: time.start,
+              end: time.end,
+            }}
             labels={{ add: labels.addToCalendar }}
           />
           {href && (
@@ -476,7 +480,7 @@ export function ContactBookingForm({
               <StatusButton type="submit" size="lg" status={isPending ? "pending" : "idle"}>
                 {labels.book}
               </StatusButton>
-              <p className="wrap-break-word min-w-0 flex-1 basis-56 text-pretty text-muted-foreground text-sm">
+              <p className="wrap-break-word min-w-0 flex-1 basis-56 text-pretty text-muted-foreground text-sm max-sm:basis-auto">
                 {labels.notYet}
               </p>
             </FormActions>
