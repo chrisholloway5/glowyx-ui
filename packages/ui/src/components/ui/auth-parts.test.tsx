@@ -6,6 +6,7 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
   AuthDescription,
   AuthDivider,
+  AuthErrand,
   AuthHeader,
   AuthIdentity,
   AuthLegal,
@@ -53,6 +54,22 @@ describe("AuthPage", () => {
     expect(screen.queryByRole("separator")).toBeNull();
     expect(screen.getByText("or").closest("[aria-hidden=true]")).toBeNull();
     await expectNoA11yViolations(container);
+  });
+
+  it("says on the first line what the way is for, and has its words at the start if asked", () => {
+    const { container } = render(
+      <AuthPage words="start">
+        <AuthPanel>
+          <AuthErrand>To join Harbour Studio</AuthErrand>
+          <AuthHeader>
+            <AuthTitle>Create your account</AuthTitle>
+          </AuthHeader>
+        </AuthPanel>
+      </AuthPage>,
+    );
+    expect(screen.getByText("To join Harbour Studio")).toHaveAttribute("data-slot", "auth-errand");
+    expect(container.firstChild).toHaveAttribute("data-align", "center");
+    expect(container.firstChild).toHaveAttribute("data-words", "start");
   });
 
   it("takes another level and another element, and an action of your own", () => {

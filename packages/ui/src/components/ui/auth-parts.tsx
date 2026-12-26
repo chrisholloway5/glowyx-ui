@@ -25,8 +25,13 @@ const linkClasses =
   "rounded-xs font-medium text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-current focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 export interface AuthPageOwnProps {
-  /** Where the panel and its words stand. Default `"center"`. */
+  /** Where the panel stands. Default `"center"`. */
   align?: "center" | "start" | undefined;
+  /**
+   * Where the title and the lines around the form stand in it. At the start they line up with the labels
+   * of the fields. Default as `align`.
+   */
+  words?: "center" | "start" | undefined;
   /** What lies behind everything, such as an effect or a picture. Decoration only: it is hidden from screen readers. */
   background?: ReactNode | undefined;
 }
@@ -39,7 +44,7 @@ export type AuthPageProps = AuthPageOwnProps & PartProps<"main">;
  * view. In a page that has its `main` already, pass `render={<div />}`.
  */
 export const AuthPage = forwardRef<HTMLElement, AuthPageProps>(function AuthPage(
-  { align = "center", background, children, ...props },
+  { align = "center", words = align, background, children, ...props },
   ref,
 ) {
   const hasBackground = background != null && background !== false;
@@ -78,7 +83,11 @@ export const AuthPage = forwardRef<HTMLElement, AuthPageProps>(function AuthPage
       ),
     },
     ref,
-    { "data-align": align, "data-background": hasBackground ? "" : undefined },
+    {
+      "data-align": align,
+      "data-words": words,
+      "data-background": hasBackground ? "" : undefined,
+    },
   );
 });
 
@@ -125,16 +134,34 @@ export const AuthPanel = forwardRef<HTMLElement, AuthPanelProps>(function AuthPa
   );
 });
 
+export type AuthErrandProps = PartProps<"div">;
+
+/**
+ * What the way is for, on the first line of an AuthPanel: the invitation somebody follows, or the page
+ * they wanted to open. It stays there on every step, so that nobody loses sight of it. An icon in it is
+ * as high as its line. Without anything in it, leave it out.
+ */
+export const AuthErrand = forwardRef<HTMLElement, AuthErrandProps>(function AuthErrand(props, ref) {
+  return usePart(
+    "div",
+    "auth-errand",
+    // The line is cut like the edge of a ticket: what stands above it comes from an earlier page.
+    "wrap-anywhere flex min-w-0 items-start gap-2 border-border border-b border-dashed pb-4 font-medium text-muted-foreground text-sm leading-5 [&>svg]:size-4 [&>svg]:h-5 [&>svg]:shrink-0",
+    props,
+    ref,
+  );
+});
+
 export type AuthHeaderProps = PartProps<"div">;
 
-/** Holds a logo, the title and a line about it. In the middle in a centred AuthPage, else at the start. */
+/** Holds a logo, the title and a line about it. They stand where the page's `words` do. */
 export const AuthHeader = forwardRef<HTMLElement, AuthHeaderProps>(function AuthHeader(props, ref) {
   return usePart(
     "div",
     "auth-header",
     cn(
       "flex min-w-0 flex-col items-start gap-1.5 text-start",
-      "group-data-[align=center]/auth-page:items-center group-data-[align=center]/auth-page:text-center",
+      "group-data-[words=center]/auth-page:items-center group-data-[words=center]/auth-page:text-center",
       // The logo, or a picture, stands off the words.
       "[&>:not([data-slot=auth-title],[data-slot=auth-description])]:mb-3",
     ),
@@ -364,7 +391,7 @@ export const AuthSwitch = forwardRef<HTMLElement, AuthSwitchProps>(function Auth
   return usePart(
     "p",
     "auth-switch",
-    "wrap-anywhere max-w-full text-start text-muted-foreground text-sm leading-6 group-data-[align=center]/auth-page:text-center",
+    "wrap-anywhere max-w-full text-start text-muted-foreground text-sm leading-6 group-data-[words=center]/auth-page:text-center",
     {
       ...props,
       children: (
@@ -392,7 +419,7 @@ export const AuthLegal = forwardRef<HTMLElement, AuthLegalProps>(function AuthLe
     "p",
     "auth-legal",
     cn(
-      "wrap-anywhere max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[align=center]/auth-page:text-balance group-data-[align=center]/auth-page:text-center",
+      "wrap-anywhere max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[words=center]/auth-page:text-balance group-data-[words=center]/auth-page:text-center",
       "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
     ),
     props,
