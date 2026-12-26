@@ -157,7 +157,9 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
       data-status={look.status}
       className={cn(
         "flex min-w-0 flex-col items-start bg-background text-start text-foreground",
-        size === "sm" ? "gap-1.5 p-4" : "gap-2 p-5",
+        size === "sm"
+          ? "gap-1.5 p-(--glowyx-font-pairing-picker-pad,--spacing(4))"
+          : "gap-2 p-(--glowyx-font-pairing-picker-pad,--spacing(5))",
         className,
       )}
       style={{ ...look.body, ...style }}
@@ -259,7 +261,10 @@ export const FontPairingPreview = forwardRef<HTMLDivElement, FontPairingPreviewP
         sample={sample}
         size={size}
         {...languageOf(sample, lang)}
-        className={cn("rounded-lg border border-border", className)}
+        className={cn(
+          "rounded-(--glowyx-font-pairing-picker-radius,--theme(--radius-lg)) border border-border",
+          className,
+        )}
         {...props}
       />
     );

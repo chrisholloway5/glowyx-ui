@@ -134,4 +134,19 @@ export default {
   accessibility:
     "A radio group, which needs a name. Each choice is named by its title and described by its fonts. The small page is only a picture for screen readers, and nothing in it takes the focus. The chosen card has its radio button filled as well as another border.",
   motion: "Nothing moves. The fonts of a card change once, without moving its lines.",
+  variables: [
+    {
+      name: "--glowyx-font-pairing-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a preview that stands alone.",
+      part: "font-pairing-preview",
+    },
+    {
+      name: "--glowyx-font-pairing-picker-pad",
+      default: "1.25rem",
+      description: "The space inside a preview.",
+      part: "font-pairing-preview",
+    },
+  ],
 } as const satisfies Item;

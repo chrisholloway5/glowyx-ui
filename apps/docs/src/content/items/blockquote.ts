@@ -106,4 +106,29 @@ export default {
   },
   accessibility:
     "With a source it is a figure that its caption names, around a blockquote. Without one it is the blockquote, and InlineQuote is a q. The large mark, the line and the dash are for the eye only. In forced colours the line and the mark stay, and a card keeps its border.",
+  variables: [
+    {
+      name: "--glowyx-blockquote-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a `card`.",
+    },
+    {
+      name: "--glowyx-blockquote-pad",
+      default: "1.5rem",
+      description: "The space inside a `card`.",
+    },
+    {
+      name: "--glowyx-blockquote-line",
+      default: "3px",
+      description: "How thick the line beside the words is, or the one above them.",
+    },
+    {
+      name: "--glowyx-blockquote-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line, and the mark of `marks`. Both let some of the page through.",
+      part: ["blockquote", "blockquote-mark"],
+    },
+  ],
 } as const satisfies Item;

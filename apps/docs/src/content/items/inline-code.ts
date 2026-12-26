@@ -86,4 +86,17 @@ export default {
   },
   accessibility:
     'A code element. Most screen readers read its text and don\'t say that it is code, so let the words around it say what it is: "the command npm run build". It is left to right on every page, and translate="no" keeps a page translator from changing it. A tone is only a colour: say in words what it means. In forced colours the line around it stays.',
+  variables: [
+    {
+      name: "--glowyx-inline-code-radius",
+      type: "radius",
+      default: "min(calc(var(--radius) / 2), 0.35em)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-inline-code-pad",
+      default: "0.35em",
+      description: "The space at the sides.",
+    },
+  ],
 } as const satisfies Item;

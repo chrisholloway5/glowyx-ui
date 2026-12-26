@@ -453,7 +453,7 @@ function LargeLetter({
       <div
         aria-hidden="true"
         data-slot="font-glyphs-drawing"
-        className="relative aspect-square w-full max-w-60 overflow-hidden rounded-lg border border-border bg-background"
+        className="relative aspect-square w-full max-w-60 overflow-hidden rounded-(--glowyx-font-specimen-radius,--theme(--radius-lg)) border border-border bg-background"
       >
         {guides.map(([name, y]) => (
           <div
@@ -664,8 +664,8 @@ export const FontGlyphs = forwardRef<HTMLDivElement, FontGlyphsProps>(function F
           className={cn(
             "grid min-w-0 content-start self-start ps-px pt-px",
             specimen.size === "lg"
-              ? "grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] text-3xl"
-              : "grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] text-xl",
+              ? "grid-cols-[repeat(auto-fill,minmax(var(--glowyx-font-specimen-cell-size,3.5rem),1fr))] text-3xl"
+              : "grid-cols-[repeat(auto-fill,minmax(var(--glowyx-font-specimen-cell-size,2.75rem),1fr))] text-xl",
           )}
           style={isLong ? { paddingTop: rows.before, paddingBottom: rows.after } : undefined}
         >
@@ -975,7 +975,7 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
       <Failure specimen={specimen} />
       <div
         data-slot="font-tester-field"
-        className="grid min-w-0 rounded-lg border border-input bg-background px-4 py-3 transition-shadow duration-150 has-[:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:ring-ring motion-reduce:transition-none forced-colors:has-[:focus-visible]:outline-2"
+        className="grid min-w-0 rounded-(--glowyx-font-specimen-radius,--theme(--radius-lg)) border border-input bg-background px-4 py-3 transition-shadow duration-150 has-[:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:ring-ring motion-reduce:transition-none forced-colors:has-[:focus-visible]:outline-2"
       >
         {multiline ? (
           <>
@@ -1134,7 +1134,13 @@ export const FontSpecimen = forwardRef<HTMLElement, FontSpecimenProps>(function 
         ref={ref}
         data-slot="font-specimen"
         data-size={size}
-        className={cn("@container grid min-w-0", size === "lg" ? "gap-14" : "gap-10", className)}
+        className={cn(
+          "@container grid min-w-0",
+          size === "lg"
+            ? "gap-(--glowyx-font-specimen-gap,--spacing(14))"
+            : "gap-(--glowyx-font-specimen-gap,--spacing(10))",
+          className,
+        )}
         {...props}
       >
         <SharedFailure />

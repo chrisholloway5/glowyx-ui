@@ -50,15 +50,21 @@ function warnOfNoWords() {
 }
 
 const iconSizes = {
-  text: "[&_:is(svg,img)]:size-[1.1em]",
-  large: "[&_:is(svg,img)]:size-[1.5em]",
+  text: "[&_:is(svg,img)]:size-(--glowyx-icon-text-icon-size,1.1em)",
+  large: "[&_:is(svg,img)]:size-(--glowyx-icon-text-icon-size,1.5em)",
   own: "",
 } as const;
 
 /** At the drawing and not around the joiner, which is drawn with the words, on whichever side they are. */
 const inlineGaps = {
-  start: { tight: "*:me-[0.2em]", normal: "*:me-[0.35em]" },
-  end: { tight: "*:ms-[0.2em]", normal: "*:ms-[0.35em]" },
+  start: {
+    tight: "*:me-(--glowyx-icon-text-gap,0.2em)",
+    normal: "*:me-(--glowyx-icon-text-gap,0.35em)",
+  },
+  end: {
+    tight: "*:ms-(--glowyx-icon-text-gap,0.2em)",
+    normal: "*:ms-(--glowyx-icon-text-gap,0.35em)",
+  },
 } as const;
 
 /** Words with an icon beside them. Size, weight and colour are those of the text around it. */
@@ -120,7 +126,12 @@ export const IconText = forwardRef<HTMLElement, IconTextProps>(function IconText
         ? // Apart from the order of the words around it: an English name on an Arabic page would otherwise
           // take the icon to its other side, and leave the gap where it was.
           "wrap-break-word [unicode-bidi:isolate]"
-        : ["flex min-w-0 items-start", gap === "tight" ? "gap-[0.25em]" : "gap-[0.45em]"],
+        : [
+            "flex min-w-0 items-start",
+            gap === "tight"
+              ? "gap-(--glowyx-icon-text-gap,0.25em)"
+              : "gap-(--glowyx-icon-text-gap,0.45em)",
+          ],
     ),
     {
       ...props,

@@ -320,7 +320,7 @@ function Preview({ id, shared, note, link, open, onOpenChange, onClose, onJump }
         }}
         className={cn(
           textClasses({ size: "body-sm" }),
-          "max-w-[min(20rem,var(--available-width))] gap-2 px-3.5 py-3",
+          "max-w-[min(var(--glowyx-footnotes-width,20rem),var(--available-width))] gap-2 px-3.5 py-3",
         )}
       >
         <div data-slot="footnote-preview-text">{note.content}</div>
@@ -524,7 +524,10 @@ export const FootnoteList = forwardRef<HTMLElement, FootnoteListProps>(function 
             // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without its signs for none
             role="list"
             data-slot="footnote-list-items"
-            className={cn(textClasses({ size: "body-sm" }), "m-0 grid list-none gap-1 p-0")}
+            className={cn(
+              textClasses({ size: "body-sm" }),
+              "m-0 grid list-none gap-(--glowyx-footnotes-gap,--spacing(1)) p-0",
+            )}
           >
             {notes.map(({ id, content, mark, name, uses }) => (
               <li

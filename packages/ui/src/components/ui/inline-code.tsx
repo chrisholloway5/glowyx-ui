@@ -90,7 +90,7 @@ export const Code = forwardRef<HTMLElement, CodeProps>(function Code(
       // Not with box-decoration-break: clone. Chromium forgets the room at the end of a line that breaks,
       // so the box would stick out of the text, and a phone's page would scroll sideways.
       variant !== "plain" &&
-        "rounded-[min(calc(var(--radius)/2),0.35em)] border px-[0.35em] py-[0.04em]",
+        "rounded-(--glowyx-inline-code-radius,min(calc(var(--radius)/2),0.35em)) border px-(--glowyx-inline-code-pad,0.35em) py-[0.04em]",
       tone === "default"
         ? "[--glowyx-tone:currentColor]"
         : [

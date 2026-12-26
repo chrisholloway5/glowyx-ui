@@ -224,4 +224,24 @@ export default {
   accessibility:
     "The letters are a grid with one Tab stop, and each is named by itself and its code, with a word when the font lacks it. A sample is read once and not in every size or weight. Samples have the language of their script. The controls say their values in words, such as Semibold 600. While a font loads, its text is there for screen readers.",
   motion: "Nothing moves.",
+  variables: [
+    {
+      name: "--glowyx-font-specimen-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the field to try the font in, and of the large letter.",
+      part: ["font-tester-field", "font-glyphs-drawing"],
+    },
+    {
+      name: "--glowyx-font-specimen-gap",
+      default: "2.5rem",
+      description: "The space between two parts.",
+    },
+    {
+      name: "--glowyx-font-specimen-cell-size",
+      default: "2.75rem",
+      description: "The least size of the box round each letter.",
+      part: "font-glyphs-cell",
+    },
+  ],
 } as const satisfies Item;

@@ -101,4 +101,24 @@ export default {
   },
   accessibility:
     "The letter is large by CSS alone and no element is put around it, so a screen reader reads whole words, and searching and copying find the text as it was written. The words in small capitals are written normally underneath. Sizes follow the text, at 200% too. Every tone has a contrast of at least 4.5:1 on the page.",
+  variables: [
+    {
+      name: "--glowyx-drop-cap-lines",
+      type: "number",
+      default: "3",
+      description: "How many lines the letter is high. The `lines` prop has no say then.",
+    },
+    {
+      name: "--glowyx-drop-cap-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a `box`.",
+    },
+    {
+      name: "--glowyx-drop-cap-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The ground of a `box`, and the letter itself with the tone `primary`.",
+    },
+  ],
 } as const satisfies Item;

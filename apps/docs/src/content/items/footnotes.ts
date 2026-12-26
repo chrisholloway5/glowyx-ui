@@ -154,4 +154,18 @@ export default {
     limit: 3_600,
     why: "It numbers the notes by their places, shows them where they are asked for and lists them with a way back to each place: three parts of one thing.",
   },
+  variables: [
+    {
+      name: "--glowyx-footnotes-width",
+      default: "20rem",
+      description: "The most width of a note that opens over the text.",
+      part: "popover-content",
+    },
+    {
+      name: "--glowyx-footnotes-gap",
+      default: "0.25rem",
+      description: "The space between two notes of the list.",
+      part: "footnote-list-items",
+    },
+  ],
 } as const satisfies Item;

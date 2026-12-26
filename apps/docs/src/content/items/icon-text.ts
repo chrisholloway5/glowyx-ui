@@ -113,4 +113,18 @@ export default {
   },
   accessibility:
     "A span with the icon hidden from screen readers. iconLabel is read before the words, on whichever side the icon stands. The label isn't seen, so it mustn't say something that everybody needs. In forced colours the icon has the colour of the text.",
+  variables: [
+    {
+      name: "--glowyx-icon-text-gap",
+      default: "0.45em",
+      description: "The space between the icon and the words.",
+      part: ["icon-text", "icon-text-icon>svg"],
+    },
+    {
+      name: "--glowyx-icon-text-icon-size",
+      default: "1.1em",
+      description: "How large the icon is, unless it keeps its `own` size.",
+      part: "icon-text-icon>svg",
+    },
+  ],
 } as const satisfies Item;

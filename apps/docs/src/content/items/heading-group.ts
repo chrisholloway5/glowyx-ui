@@ -134,4 +134,25 @@ export default {
   },
   accessibility:
     "An hgroup with one heading and paragraphs, read in the order in which they stand. The line, the edge and the icon are decoration.",
+  variables: [
+    {
+      name: "--glowyx-heading-group-gap",
+      default: "0.75rem",
+      description: "The space between the heading and the introduction below it.",
+      part: "heading-lead",
+    },
+    {
+      name: "--glowyx-heading-group-eyebrow-gap",
+      default: "0.5rem",
+      description: "The space between the small line and the heading below it.",
+      part: "heading",
+    },
+    {
+      name: "--glowyx-heading-group-eyebrow-radius",
+      type: "radius",
+      default: "1rem",
+      description: "The corner of a small line that is a `pill`.",
+      part: "heading-eyebrow",
+    },
+  ],
 } as const satisfies Item;

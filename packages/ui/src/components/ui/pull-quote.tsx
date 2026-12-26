@@ -52,7 +52,7 @@ const LONG = 140;
 // container under 40rem the bracket is a large positive number, and the box is as wide as the column. From
 // 40rem on it is negative, and the box takes the least width, beside at least 28 characters of text.
 const besides =
-  "my-[clamp(0.375rem,calc((40rem-100%)*999),2rem)] w-[clamp(44%,calc((40rem-100%)*999),100%)]";
+  "my-[clamp(0.375rem,calc((40rem-100%)*999),2rem)] w-[clamp(var(--glowyx-pull-quote-width,44%),calc((40rem-100%)*999),100%)]";
 
 const sideClasses = {
   none: "my-8",
@@ -65,8 +65,8 @@ const sideClasses = {
 const variantClasses = {
   plain: "",
   lines:
-    "border-border border-y py-6 before:absolute before:start-0 before:-top-px before:w-12 before:border-primary before:border-t-2 after:absolute after:start-0 after:-bottom-px after:w-12 after:border-primary after:border-b-2",
-  bar: "border-primary border-s-4 ps-6",
+    "border-border border-y py-6 before:absolute before:start-0 before:-top-px before:w-12 before:border-(color:--glowyx-pull-quote-fill,--theme(--color-primary)) before:border-t-(length:--glowyx-pull-quote-line,2px) after:absolute after:start-0 after:-bottom-px after:w-12 after:border-(color:--glowyx-pull-quote-fill,--theme(--color-primary)) after:border-b-(length:--glowyx-pull-quote-line,2px)",
+  bar: "border-(color:--glowyx-pull-quote-fill,--theme(--color-primary)) border-s-(length:--glowyx-pull-quote-line,4px) ps-6",
   mark: "pt-3",
 } as const;
 
@@ -108,7 +108,7 @@ export const PullQuote = forwardRef<HTMLElement, PullQuoteProps>(function PullQu
           data-slot="pull-quote-mark"
           aria-hidden="true"
           viewBox="0 0 40 32"
-          className="absolute start-0 top-0 -z-1 h-16 w-20 fill-current text-primary/15 forced-colors:hidden rtl:-scale-x-100"
+          className="absolute start-0 top-0 -z-1 h-16 w-20 fill-current text-(color:--glowyx-pull-quote-fill,--theme(--color-primary))/15 forced-colors:hidden rtl:-scale-x-100"
         >
           <path d="M16 0C6 3 0 11 0 21c0 7 4 11 9 11s8-4 8-8-3-8-8-8c-1 0-2 0-2 .4C7.6 11 11 6 17 3.5zM38 0C28 3 22 11 22 21c0 7 4 11 9 11s8-4 8-8-3-8-8-8c-1 0-2 0-2 .4C29.6 11 33 6 39 3.5z" />
         </svg>

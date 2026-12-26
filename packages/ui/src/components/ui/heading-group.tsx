@@ -26,9 +26,9 @@ const leads = { sm: "body", md: "body-lg", lg: "lead" } as const;
  * the part's own wins. The `:not(br)` weighs just more than the margin of 0 that the stylesheet gives each part.
  */
 const spaces = {
-  sm: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-2 [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-1",
-  md: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-3 [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-2",
-  lg: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-4 [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-3",
+  sm: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-(--glowyx-heading-group-gap,--spacing(2)) [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-(--glowyx-heading-group-eyebrow-gap,--spacing(1))",
+  md: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-(--glowyx-heading-group-gap,--spacing(3)) [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-(--glowyx-heading-group-eyebrow-gap,--spacing(2))",
+  lg: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-(--glowyx-heading-group-gap,--spacing(4)) [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-(--glowyx-heading-group-eyebrow-gap,--spacing(3))",
 };
 
 /** The opening of a section: a small line, the heading, and an introduction. */
@@ -81,7 +81,7 @@ const eyebrows = {
     "[[data-slot=heading-group][data-align=center]>&]:after:w-6 [[data-slot=heading-group][data-align=center]>&]:after:shrink-0 [[data-slot=heading-group][data-align=center]>&]:after:border-current [[data-slot=heading-group][data-align=center]>&]:after:border-t [[data-slot=heading-group][data-align=center]>&]:after:content-['']",
   ].join(" "),
   // Its corners are those of one line, also when the words need two.
-  pill: "rounded-2xl border border-border px-3 py-1 normal-case tracking-normal shadow-[0_0_1rem_-0.375rem_color-mix(in_oklab,--theme(--color-primary)_calc(100%_*_var(--glow-dark,0)),transparent)]",
+  pill: "rounded-(--glowyx-heading-group-eyebrow-radius,--theme(--radius-2xl)) border border-border px-3 py-1 normal-case tracking-normal shadow-[0_0_1rem_-0.375rem_color-mix(in_oklab,--theme(--color-primary)_calc(100%_*_var(--glow-dark,0)),transparent)]",
 };
 
 /** The small line above a heading: what the section is about. A paragraph, and no heading itself. */

@@ -299,7 +299,7 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
         side={side}
         dir={dir}
         className={cn(
-          "max-w-[min(24rem,var(--available-width))] wrap-anywhere",
+          "max-w-[min(var(--glowyx-truncate-width,24rem),var(--available-width))] wrap-anywhere",
           at === "start" && "font-mono",
         )}
       >

@@ -56,10 +56,10 @@ export const LinkArea = forwardRef<HTMLElement, LinkAreaProps>(function LinkArea
       ],
       lift && [
         "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
-        "[--glowyx-link-overlay-glow:0_0.5rem_2rem_-0.5rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_calc(30%_+_25%_*_var(--glow-dark,0)),transparent)]",
+        "[--link-overlay-glow:var(--glowyx-link-overlay-shadow,0_0.5rem_2rem_-0.5rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_calc(30%_+_25%_*_var(--glow-dark,0)),transparent))]",
         // Tailwind's hover, which leaves out touch: a card would stay lit after a tap on a button in it.
-        "has-[[data-slot=link-overlay]:not([aria-disabled])]:hover:border-primary/50 has-[[data-slot=link-overlay]:not([aria-disabled])]:hover:shadow-(--glowyx-link-overlay-glow)",
-        "has-[[data-slot=link-overlay]:focus-visible]:border-primary/50 has-[[data-slot=link-overlay]:focus-visible]:shadow-(--glowyx-link-overlay-glow)",
+        "has-[[data-slot=link-overlay]:not([aria-disabled])]:hover:border-(color:--glowyx-link-overlay-fill,--theme(--color-primary))/50 has-[[data-slot=link-overlay]:not([aria-disabled])]:hover:shadow-(--link-overlay-glow)",
+        "has-[[data-slot=link-overlay]:focus-visible]:border-(color:--glowyx-link-overlay-fill,--theme(--color-primary))/50 has-[[data-slot=link-overlay]:focus-visible]:shadow-(--link-overlay-glow)",
       ],
     ),
     props,

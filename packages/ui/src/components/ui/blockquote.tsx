@@ -43,9 +43,9 @@ const epigraphSizes = {
 const looks = {
   line: {
     start:
-      "ps-5 before:absolute before:inset-y-0.5 before:start-0 before:rounded-full before:border-primary/60 before:border-s-[3px]",
+      "ps-5 before:absolute before:inset-y-0.5 before:start-0 before:rounded-full before:border-(color:--glowyx-blockquote-fill,--theme(--color-primary))/60 before:border-s-(length:--glowyx-blockquote-line,3px)",
     center:
-      "pt-6 before:absolute before:inset-x-0 before:top-0 before:mx-auto before:w-12 before:rounded-full before:border-primary/60 before:border-t-[3px]",
+      "pt-6 before:absolute before:inset-x-0 before:top-0 before:mx-auto before:w-12 before:rounded-full before:border-(color:--glowyx-blockquote-fill,--theme(--color-primary))/60 before:border-t-(length:--glowyx-blockquote-line,3px)",
   },
   // Beside the words from 28rem on, and above them where there is less: a percentage is one of the width
   // around it, so the brackets are a large number on one side of 28rem and a negative one on the other.
@@ -56,9 +56,9 @@ const looks = {
   },
   card: {
     start:
-      "rounded-xl border border-border bg-card p-6 text-card-foreground shadow-foreground/6 shadow-xs",
+      "rounded-(--glowyx-blockquote-radius,--theme(--radius-xl)) border border-border bg-card p-(--glowyx-blockquote-pad,--spacing(6)) text-card-foreground shadow-foreground/6 shadow-xs",
     center:
-      "rounded-xl border border-border bg-card p-6 text-card-foreground shadow-foreground/6 shadow-xs",
+      "rounded-(--glowyx-blockquote-radius,--theme(--radius-xl)) border border-border bg-card p-(--glowyx-blockquote-pad,--spacing(6)) text-card-foreground shadow-foreground/6 shadow-xs",
   },
   epigraph: {
     start: "ms-auto w-fit max-w-[min(100%,24rem)]",
@@ -127,7 +127,7 @@ export const Blockquote = forwardRef<HTMLElement, BlockquoteProps>(function Bloc
               aria-hidden="true"
               viewBox="0 0 40 30"
               className={cn(
-                "pointer-events-none absolute top-0.5 h-7.5 w-10 fill-current text-[color-mix(in_oklab,var(--glow-1,var(--primary))_30%,transparent)] rtl:-scale-x-100 forced-colors:text-[CanvasText]",
+                "pointer-events-none absolute top-0.5 h-7.5 w-10 fill-current text-[color-mix(in_oklab,var(--glowyx-blockquote-fill,var(--glow-1,var(--primary)))_30%,transparent)] rtl:-scale-x-100 forced-colors:text-[CanvasText]",
                 align === "center" ? "inset-x-0 mx-auto" : "start-0",
               )}
             >
