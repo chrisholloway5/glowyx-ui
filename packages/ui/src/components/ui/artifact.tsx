@@ -6,6 +6,7 @@ import {
   createContext,
   forwardRef,
   type ReactNode,
+  type Ref,
   type RefObject,
   useContext,
   useEffect,
@@ -567,6 +568,40 @@ export type ArtifactContentProps = ArtifactContentOwnProps &
   Pick<TabsContentProps, "keepMounted"> &
   Omit<PartProps<"div">, keyof ArtifactContentOwnProps | "render">;
 
+interface BodyProps {
+  isView: boolean;
+  bodyRef: Ref<HTMLDivElement>;
+  children?: ReactNode;
+}
+
+/** What scrolls. When its view goes by itself, as the source does once it is written, the next one gets its focus. */
+function Body({ isView, bodyRef, children }: BodyProps) {
+  const { heading } = useArtifact("ArtifactContent");
+  const own = useRef<HTMLDivElement>(null);
+  const ref = useMergedRefs<HTMLDivElement>(own, bodyRef);
+  useIsomorphicLayoutEffect(() => {
+    if (!isView) return undefined;
+    const panel = own.current?.closest("[data-slot=artifact-content]");
+    const root = panel?.closest("[data-slot=artifact]");
+    return () => {
+      const { activeElement } = document;
+      if (!panel?.contains(activeElement)) return;
+      queueMicrotask(() => {
+        const now = document.activeElement;
+        // Somebody else may have moved it by now.
+        if (now !== document.body && now !== activeElement) return;
+        const next = root?.querySelector<HTMLElement>("[data-slot=artifact-content]:not([hidden])");
+        (next ?? heading.current)?.focus({ preventScroll: true });
+      });
+    };
+  }, [isView, heading]);
+  return (
+    <div ref={ref} data-slot="artifact-body" className="min-h-full">
+      {children}
+    </div>
+  );
+}
+
 /** One view, which scrolls by itself and is found where it was left. */
 export const ArtifactContent = forwardRef<HTMLDivElement, ArtifactContentProps>(
   function ArtifactContent(
@@ -604,7 +639,7 @@ export const ArtifactContent = forwardRef<HTMLDivElement, ArtifactContentProps>(
         if (isOnScreen && target === currentTarget) places.set(place, currentTarget.scrollTop);
       },
       children: (
-        <div ref={contentRef} data-slot="artifact-body" className="min-h-full">
+        <Body isView={value === undefined || value === view} bodyRef={contentRef}>
           {isWaiting ? (
             <p data-slot="artifact-waiting" className="m-0 text-muted-foreground text-sm">
               {words.waiting}
@@ -614,7 +649,7 @@ export const ArtifactContent = forwardRef<HTMLDivElement, ArtifactContentProps>(
           ) : (
             children
           )}
-        </div>
+        </Body>
       ),
     };
     const own = { "data-slot": "artifact-content" };

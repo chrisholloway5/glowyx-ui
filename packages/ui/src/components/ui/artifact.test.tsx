@@ -274,6 +274,19 @@ describe("Artifact", () => {
     expect(warned).not.toHaveBeenCalled();
   });
 
+  it("hands the focus from the source to the preview when that takes its place", async () => {
+    const { rerender } = render(<Panel status="running" />);
+    act(() => screen.getByRole("tabpanel").focus());
+    rerender(<Panel status="done" />);
+    await pass(50);
+    expect(screen.getByRole("tabpanel", { name: "Preview" })).toHaveFocus();
+    // Nobody is taken away from elsewhere.
+    act(() => button("Copy").focus());
+    rerender(<Panel status="running" />);
+    await pass(50);
+    expect(button("Copy")).toHaveFocus();
+  });
+
   it("finds each view where it was left", async () => {
     render(<Panel />);
     const panel = () => screen.getByRole("tabpanel");
