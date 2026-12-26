@@ -1,6 +1,7 @@
 /**
  * Makes the Figma kit: reads the library's components in a browser and builds the plugin with what it
- * read into apps/figma/dist, where Figma takes it from. Needs the built package (npm run build).
+ * read into apps/figma/dist, where Figma takes it from. Needs the built package (npm run build). With all
+ * of them it also draws cover.png, the picture for the kit's page in Figma's Community.
  *   node scripts/figma/run.ts                     all of it. Only what has changed is read again
  *   node scripts/figma/run.ts button dialog       a kit of only these, to try something
  *     --icons 20        only so many icons
@@ -24,6 +25,7 @@ import { drawingIds } from "../icons/drawing.ts";
 import { type Library, loadLibrary, SOURCES } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { componentGroups } from "../theme/tokens.ts";
+import { makeCover } from "./cover.ts";
 import { FEW, type Gathered, gather, LAYERS, layersOf } from "./gather.ts";
 import { type IconCategory, readIcons } from "./icons.ts";
 import { buildPlugin, OUT, PACKED } from "./plugin.ts";
@@ -184,6 +186,8 @@ async function main(): Promise<number> {
     (line) => console.log(line),
   );
   const { bytes, zipped } = await buildPlugin(kit);
+  // The picture for Figma's Community has the numbers of the whole kit.
+  if (ids.length === 0) await makeCover(kit, OUT);
   const sets = Object.values(kit.parts).flatMap(({ component }) => component.sets);
   const nodes = sets.flatMap(({ variants }) => variants.map(({ node }) => node));
   const drawn = nodes.reduce((sum, node) => sum + layersOf(node), 0);
