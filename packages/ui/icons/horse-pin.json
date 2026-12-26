@@ -1,0 +1,14 @@
+{
+  "id": "horse-pin",
+  "title": "Horse with map pin",
+  "category": "animals",
+  "tags": [
+    "horse location",
+    "horse place",
+    "nearby horse",
+    "track horse",
+    "riding location",
+    "riding place"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-pin" }]
+}

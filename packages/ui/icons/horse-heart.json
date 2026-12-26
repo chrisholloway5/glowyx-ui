@@ -1,0 +1,14 @@
+{
+  "id": "horse-heart",
+  "title": "Horse with heart",
+  "category": "animals",
+  "tags": [
+    "loved horse",
+    "liked horse",
+    "horse wishlist",
+    "health horse",
+    "loved riding",
+    "liked riding"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-heart" }]
+}

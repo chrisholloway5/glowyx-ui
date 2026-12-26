@@ -1,0 +1,14 @@
+{
+  "id": "horse-check",
+  "title": "Horse with check",
+  "category": "animals",
+  "tags": [
+    "horse done",
+    "approved horse",
+    "confirmed horse",
+    "horse complete",
+    "riding done",
+    "approved riding"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-check" }]
+}

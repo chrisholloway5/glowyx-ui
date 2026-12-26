@@ -1,0 +1,14 @@
+{
+  "id": "horse-info",
+  "title": "Horse with info",
+  "category": "animals",
+  "tags": [
+    "about horse",
+    "horse details",
+    "horse information",
+    "more about horse",
+    "about riding",
+    "riding details"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-info" }]
+}

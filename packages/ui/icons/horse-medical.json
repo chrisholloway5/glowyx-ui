@@ -1,0 +1,14 @@
+{
+  "id": "horse-medical",
+  "title": "Horse with medical cross",
+  "category": "animals",
+  "tags": [
+    "medical horse",
+    "health horse",
+    "horse for patients",
+    "emergency horse",
+    "medical riding",
+    "health riding"
+  ],
+  "shapes": [{ "part": "horse" }, { "part": "badge-medical" }]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "horse",
+  "title": "Horse",
+  "category": "animals",
+  "names": ["horse", "riding"],
+  "shapes": [{ "part": "horse" }],
+  "badges": ["plus", "check", "x", "alert", "medical", "star", "pin", "heart", "info"]
+}

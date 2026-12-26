@@ -1,0 +1,7 @@
+{
+  "id": "horse-plus",
+  "title": "Horse with plus",
+  "category": "animals",
+  "tags": ["add horse", "new horse", "create horse", "extra horse", "add riding", "new riding"],
+  "shapes": [{ "part": "horse" }, { "part": "badge-plus" }]
+}
