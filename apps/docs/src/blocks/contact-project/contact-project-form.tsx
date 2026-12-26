@@ -112,6 +112,8 @@ export function ContactProjectForm(props: ContactProjectFormProps) {
   );
 }
 
+// Physical sides: text-right. An email address reads from the left on every page, but stands at the page's start.
+
 /** Everything in the phone's sticky line's way stops below it, also when the keys go backwards. */
 const belowTheLine =
   "@max-2xl/section:[&_:is(input,textarea,button,a,[role=radio],[role=checkbox],[data-slot=field])]:scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+5rem)]";
@@ -487,7 +489,6 @@ function Enquiry({
                 required
                 type="email"
                 autoComplete="email"
-                // An address reads from the left on every page, and stands at the page's start.
                 dir="ltr"
                 className="rtl:text-right"
                 value={values.email}
