@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 764,
+    "components": 768,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -401,7 +401,10 @@
       "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
     },
     "sections-dashboards": {
-      "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
+      "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line.",
+      "panel-attention": "Needs You Now | What has to be dealt with today, worst first, each with its next step and an Undo.",
+      "dashboard-start": "Start Page | The first page after signing in: who waits, what is next, and where one left off.",
+      "panel-trend": "Trend with a Breakdown | One figure over time, with its total and change, split by whatever explains it."
     },
     "sections-accounts": {
       "invite-accept": "Accept an Invitation | Says who invites whom into what, with a way for the wrong account and a dead link.",
@@ -419,6 +422,7 @@
       "settings-password": "Password Settings | Changes the password, or adds a first one for people who came in through a provider.",
       "settings-profile": "Profile Settings | Picture, name, short name and a few lines about yourself, beside the card that others see.",
       "settings-security": "Security Settings | What protects the account at a glance, the next thing to do, and what happened lately.",
+      "settings-page": "Settings on One Page | Every setting of a small product on one page, with jump links and one Save bar.",
       "settings-shell": "Settings Shell | The frame of a settings area: grouped pages, a search, and a list of its own on phones.",
       "two-step-setup": "Two-step Setup | Switches on the second step: an app, a passkey or messages, one try, and codes to save."
     },

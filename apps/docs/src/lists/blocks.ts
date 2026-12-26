@@ -90,6 +90,10 @@ export const blocks = {
     import("../blocks/cta-light/cta-light.tsx").then((file) => ({ default: file.CtaLight })),
   "cv-page": () =>
     import("../blocks/cv-page/cv-page.tsx").then((file) => ({ default: file.CvPage })),
+  "dashboard-start": () =>
+    import("../blocks/dashboard-start/dashboard-start.tsx").then((file) => ({
+      default: file.DashboardStart,
+    })),
   "delivery-returns": () =>
     import("../blocks/delivery-returns/delivery-returns.tsx").then((file) => ({
       default: file.DeliveryReturns,
@@ -190,6 +194,12 @@ export const blocks = {
     import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({
       default: file.PageIntroPlain,
     })),
+  "panel-attention": () =>
+    import("../blocks/panel-attention/panel-attention.tsx").then((file) => ({
+      default: file.PanelAttention,
+    })),
+  "panel-trend": () =>
+    import("../blocks/panel-trend/panel-trend.tsx").then((file) => ({ default: file.PanelTrend })),
   "pricing-cards": () =>
     import("../blocks/pricing-cards/pricing-cards.tsx").then((file) => ({
       default: file.PricingCards,
@@ -233,6 +243,10 @@ export const blocks = {
   "settings-account": () =>
     import("../blocks/settings-account/settings-account.tsx").then((file) => ({
       default: file.SettingsAccount,
+    })),
+  "settings-page": () =>
+    import("../blocks/settings-page/settings-page.tsx").then((file) => ({
+      default: file.SettingsPage,
     })),
   "settings-password": () =>
     import("../blocks/settings-password/settings-password.tsx").then((file) => ({

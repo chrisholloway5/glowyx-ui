@@ -202,7 +202,7 @@ export function SettingsPage({
               onFocus={clearTheRow}
               tabIndex={-1}
               // Whatever is jumped to or gets the focus stops below the row of links and above the bar.
-              className="min-w-0 pt-6 outline-hidden [--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4rem)] **:scroll-mt-(--settings-page-top) **:scroll-mb-32 @5xl/settings:col-start-1 @5xl/settings:row-start-1 @5xl/settings:[--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]"
+              className="min-w-0 pt-6 focus-visible:outline-hidden [--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4rem)] **:scroll-mt-(--settings-page-top) **:scroll-mb-32 @5xl/settings:col-start-1 @5xl/settings:row-start-1 @5xl/settings:[--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]"
             >
               {locked && (
                 <InlineMessage tone="info" className="mb-6">

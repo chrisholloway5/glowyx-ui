@@ -840,6 +840,10 @@
       "types": "./dist/components/effects/curtain-reveal.d.ts",
       "default": "./dist/components/effects/curtain-reveal.js"
     },
+    "./dashboard-parts": {
+      "types": "./dist/components/ui/dashboard-parts.d.ts",
+      "default": "./dist/components/ui/dashboard-parts.js"
+    },
     "./data-table": {
       "types": "./dist/components/ui/data-table.d.ts",
       "default": "./dist/components/ui/data-table.js"

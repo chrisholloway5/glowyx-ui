@@ -9270,6 +9270,30 @@
       ]
     },
     {
+      "name": "panel-attention",
+      "type": "registry:block",
+      "title": "Needs You Now",
+      "description": "What has to be dealt with today, worst first, each with its next step and an Undo.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/panel-attention/panel-attention.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-attention/panel-attention-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-attention/panel-attention-queue.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-attention/panel-attention-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "new-password",
       "type": "registry:block",
       "title": "New Password",
@@ -9374,6 +9398,42 @@
       ]
     },
     {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "Settings on One Page",
+      "description": "Every setting of a small product on one page, with jump links and one Save bar.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page-danger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page-draft.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/settings-page/settings-page-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-shell",
       "type": "registry:block",
       "title": "Settings Shell",
@@ -9461,6 +9521,58 @@
         },
         {
           "path": "apps/docs/src/blocks/sign-up-card/sign-up-card-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-start",
+      "type": "registry:block",
+      "title": "Start Page",
+      "description": "The first page after signing in: who waits, what is next, and where one left off.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/dashboard-start/dashboard-start.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-start/dashboard-start-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-start/dashboard-start-lists.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-start/dashboard-start-places.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-start/dashboard-start-rows.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/dashboard-start/dashboard-start-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "panel-trend",
+      "type": "registry:block",
+      "title": "Trend with a Breakdown",
+      "description": "One figure over time, with its total and change, split by whatever explains it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/panel-trend/panel-trend.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-trend/panel-trend-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/panel-trend/panel-trend-rows.ts",
           "type": "registry:component"
         }
       ]

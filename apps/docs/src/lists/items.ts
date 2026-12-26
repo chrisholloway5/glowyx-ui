@@ -303,6 +303,7 @@ import curtainRevealItem from "../content/items/curtain-reveal.ts";
 import cvPageItem from "../content/items/cv-page.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
+import dashboardStartItem from "../content/items/dashboard-start.ts";
 import dataTableItem from "../content/items/data-table.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
 import dataTableColumnsItem from "../content/items/data-table-columns.ts";
@@ -1317,7 +1318,9 @@ import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panZoomItem from "../content/items/pan-zoom.ts";
+import panelAttentionItem from "../content/items/panel-attention.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
+import panelTrendItem from "../content/items/panel-trend.ts";
 import parcelStateIconItem from "../content/items/parcel-state-icon.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
 import partContextItem from "../content/items/part-context.ts";
@@ -1542,6 +1545,7 @@ import sessionTimeoutItem from "../content/items/session-timeout.ts";
 import settingsAccountItem from "../content/items/settings-account.ts";
 import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
+import settingsPageItem from "../content/items/settings-page.ts";
 import settingsPartsItem from "../content/items/settings-parts.ts";
 import settingsPasswordItem from "../content/items/settings-password.ts";
 import settingsProfileItem from "../content/items/settings-profile.ts";
@@ -2695,14 +2699,18 @@ export const items = listOf(
   settingsSessionsItem,
   figuresRowItem,
   forgotPasswordItem,
+  panelAttentionItem,
   newPasswordItem,
   settingsPasswordItem,
   settingsProfileItem,
   settingsSecurityItem,
+  settingsPageItem,
   settingsShellItem,
   shellSidebarItem,
   signInCardItem,
   signUpCardItem,
+  dashboardStartItem,
+  panelTrendItem,
   twoStepChallengeItem,
   twoStepSetupItem,
   verifyCodeItem,
