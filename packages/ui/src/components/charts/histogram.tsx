@@ -114,17 +114,30 @@ type ErasedProps = HistogramBaseProps &
     ranges?: readonly HistogramRange[] | undefined;
   };
 
+/** About how many steps the value axis has, as every chart's. */
+const steps = { sm: 3, md: 4, lg: 6 } as const;
 const markerNames = { median: "Median", mean: "Mean" } as const;
 const sum = (values: readonly number[]) => values.reduce((all, value) => all + value, 0);
 const markerAt = ({ values }: ValueGroup, marker: HistogramMarker) =>
   marker === "mean" ? sum(values) / values.length : percentile(values, 50);
 
-/** Ranges as a database hands them over: in order, and without those that aren't any. */
-const usable = (ranges: readonly HistogramRange[]): Bin[] =>
-  ranges
+/** A limit, or none where it is no number. */
+const limit = (at: number | undefined) => (Number.isFinite(at) ? at : undefined);
+
+/** Ranges as a database hands them over: in order, and without those that aren't any. None where nothing was counted. */
+function usable(ranges: readonly HistogramRange[]): Bin[] {
+  const known = ranges
     .filter(({ from, to }) => Number.isFinite(from) && Number.isFinite(to) && to > from)
     .map(({ from, to, count }) => ({ from, to, count: Math.max(0, count || 0) }))
     .sort((a, b) => a.from - b.from);
+  return known.some(({ count }) => count > 0) ? known : [];
+}
+
+/** How many steps an axis of counts takes, where about `steps` would be half a value or two and a half apart. */
+function wholeSteps(highest: number, steps: number) {
+  const step = highest / steps;
+  return step < 1 ? Math.ceil(highest) : step > 2 && step <= 2.5 ? Math.ceil(highest / 2) : steps;
+}
 
 interface Curve {
   /** The key of its series, or none for one through all of them. */
@@ -142,20 +155,24 @@ function Over({ curves, marks }: { curves: readonly Curve[]; marks: readonly Mar
   const frame = useChartFrame("Histogram");
   const { indexScale, y } = frame;
   const shown = shownSeries(frame, undefined, "Histogram").map(({ key }) => key);
+  const isWhole = shown.length === frame.series.length;
   const items = marks
     .filter(({ key }) => shown.includes(key))
     .map(({ at, label }) => ({ type: "line", axis: "index", at, label }) as const);
   return (
     <>
-      {curves.map(({ key = "", points }) => (
-        <ChartPath
-          key={key}
-          series={key || undefined}
-          // In front of bars of its own colour a line needs another one.
-          color={shown.length > 1 && key ? undefined : "var(--foreground)"}
-          points={points.map((point) => ({ x: indexScale.at(point.x), y: y(point.y) }))}
-        />
-      ))}
+      {curves.map(({ key, points }) =>
+        // One through all groups is wrong for a part of them.
+        key === undefined && !isWhole ? null : (
+          <ChartPath
+            key={key ?? ""}
+            series={key || undefined}
+            // In front of bars of its own colour a line needs another one.
+            color={shown.length > 1 && key ? undefined : "var(--foreground)"}
+            points={points.map((point) => ({ x: indexScale.at(point.x), y: y(point.y) }))}
+          />
+        ),
+      )}
       {items.length > 0 ? <ChartAnnotations items={items} /> : null}
     </>
   );
@@ -170,9 +187,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Histogram(
     ranges,
     bins = "auto",
     binWidth,
-    edges,
-    min,
-    max,
+    edges: givenEdges,
+    min: givenMin,
+    max: givenMax,
     measure: wished = "count",
     layout = "overlaid",
     curve = false,
@@ -192,11 +209,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Histogram(
     text,
     indexAxis,
     valueAxis,
+    size = "md",
     children,
     ...props
   },
   ref: ForwardedRef<HTMLElement>,
 ) {
+  const [min, max] = [limit(givenMin), limit(givenMax)];
+  const edges = givenEdges?.filter(Number.isFinite);
   const locale = useFormatLocale(givenLocale);
   const names = groupKey === undefined ? undefined : given?.map(({ key }) => key);
   const groupsWithin = (low?: number, high?: number) =>
@@ -274,12 +294,21 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Histogram(
     });
   }
 
+  const reach = curves.flatMap(({ points }) => points.map(({ y }) => y));
+  // Bars on one another reach as high as all of them together.
+  const tops = stacked ? whole.map((_, row) => sum(heights.map((list) => list[row] ?? 0))) : [];
+  const highest = [...heights.flat(), ...tops, ...reach].reduce((a, b) => Math.max(a, b), 0);
+
   const known = ranges ? whole.flatMap(({ from, to }) => [from, to]) : all;
   // An edge such as 2.5 between whole numbers is written out, and so is a median.
   const write = measuredFormat(known, locale, format);
   // Whole numbers with a bar each: the bar is around its number, which is then its name.
   const isSingle =
-    width === 1 && !isUneven && whole.every(({ from }) => Math.abs(from % 1) === 0.5);
+    !ranges &&
+    width === 1 &&
+    !isUneven &&
+    whole.every(({ from }) => Math.abs(from % 1) === 0.5) &&
+    all.every(Number.isInteger);
   const nameOf = (row: number) => {
     const { from, to } = whole[row] as Bin;
     if (isSingle) return write.format(from + 0.5);
@@ -313,7 +342,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Histogram(
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   const shareText = (group: number, row: number) =>
     percent.format((counted[group]?.[row]?.count ?? 0) / (sizes[group] || 1));
-  const highest = whole.reduce(
+  const fullest = whole.reduce(
     (best, bin, row) => (bin.count > (whole[best]?.count ?? 0) ? row : best),
     0,
   );
@@ -341,14 +370,19 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Histogram(
       spans={
         stacked ? (shown) => stackValues(shown.map((group) => heights[group] ?? [])) : undefined
       }
-      reach={curves.flatMap(({ points }) => points.map(({ y }) => y))}
+      reach={reach}
       levelFormat={measure === "percent" ? { style: "percent" } : undefined}
       axisFormat={measure === "percent" ? { style: "percent" } : undefined}
       locale={givenLocale}
       text={text}
       indexAxis={{ ...(valueLabel ? { title: valueLabel } : {}), ...indexAxis }}
       // How closely values lie is a number that says nothing to people. Its shape does.
-      valueAxis={{ hidden: measure === "density", ...valueAxis }}
+      valueAxis={{
+        hidden: measure === "density",
+        ...(measure === "count" ? { ticks: wholeSteps(highest, steps[size]) } : {}),
+        ...valueAxis,
+      }}
+      size={size}
       rowText={nameOf}
       details={(row, shown) =>
         shown.map((group) => {
@@ -368,7 +402,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function Histogram(
         [
           ranges
             ? whole.length > 0 &&
-              fillTemplate(rangesText, { count: number.format(total), range: nameOf(highest) })
+              fillTemplate(rangesText, { count: number.format(total), range: nameOf(fullest) })
             : tellGroups(
                 shown.map((group) =>
                   groupFacts(

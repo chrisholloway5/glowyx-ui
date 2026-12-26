@@ -106,6 +106,31 @@ describe("Histogram", () => {
     expect(said()).toEqual(["7: Values 3 100%"]);
   });
 
+  it("names a range of decimals by its edges, also around a whole number", () => {
+    render(chart({ data: rows([0.7, 1.2, 2.4]), binWidth: undefined, edges: [0.5, 1.5, 2.5] }));
+    expect(said()).toEqual(["0.5 to under 1.5: Values 2 66.7%", "1.5 to 2.5: Values 1 33.3%"]);
+    expect(ticks()).toEqual(["0.5", "1.5", "2.5"]);
+  });
+
+  it("takes no notice of a limit or an edge that is no number", () => {
+    const { rerender } = render(chart({ min: Number.NaN, max: Number.NaN }));
+    expect(slots("bar")).toHaveLength(4);
+    rerender(chart({ edges: [0, Number.NaN, 20, 40] }));
+    expect(said()).toEqual(["0 to under 20: Values 20 50%", "20 to 40: Values 20 50%"]);
+  });
+
+  it("has no half values on its axis", () => {
+    const steps = () => slots("tick").map((tick) => tick.textContent);
+    const { rerender } = render(chart({ data: rows([5]) }));
+    expect(steps()).toEqual(["0", "1"]);
+    rerender(chart({ data: rows([5, 6, 15]) }));
+    expect(steps()).toEqual(["0", "1", "2"]);
+    rerender(chart({ data: halves(10) }));
+    expect(steps()).toEqual(["0", "2", "4", "6", "8", "10"]);
+    rerender(chart({ data: halves(10), valueAxis: { ticks: 1 } }));
+    expect(steps()).toEqual(["0", "10"]);
+  });
+
   it("goes by about as many bars as asked for, and by the width first", () => {
     const { rerender } = render(chart({ binWidth: undefined, bins: 8 }));
     expect(slots("bar")).toHaveLength(8);
@@ -152,10 +177,18 @@ describe("Histogram", () => {
       expect(figure()).toHaveAccessibleDescription("50 values, most of them in 20 to under 60.");
     });
 
-    it("says so when there are none", () => {
-      render(<Histogram ranges={[]} label="Times" />);
+    it.each([
+      ["without a range", []],
+      ["with nothing in any", [{ from: 0, to: 20, count: 0 }]],
+    ])("says so when there are no values, %s", (_, none) => {
+      render(<Histogram ranges={none} label="Times" />);
       expect(screen.queryByRole("slider")).toBeNull();
       expect(screen.getAllByText("No data").length).toBeGreaterThan(0);
+    });
+
+    it("writes their edges, for nobody knows whether they hold whole numbers", () => {
+      render(<Histogram ranges={[{ from: 0.5, to: 1.5, count: 3 }]} label="Times" />);
+      expect(said()).toEqual(["0.5 to 1.5: Values 3 100%"]);
     });
   });
 
@@ -217,6 +250,18 @@ describe("Histogram", () => {
       expect(within(slots("plot")[0] ?? figure()).queryByText("Old: Median")).toBeNull();
       expect(figure()).toHaveTextContent("New: Median");
     });
+  });
+
+  it("draws the one curve of a stack only while all of it shows", () => {
+    const props = {
+      data: [...halves(40, "a"), ...halves(20, "b")],
+      groupKey: "group",
+      curve: true,
+    };
+    const { rerender } = render(chart({ ...props, layout: "stacked" }));
+    expect(slots("path")).toHaveLength(1);
+    rerender(chart({ ...props, layout: "stacked", hiddenSeries: ["b"] }));
+    expect(slots("path")).toHaveLength(0);
   });
 
   it("draws a curve with the area of its bars", () => {

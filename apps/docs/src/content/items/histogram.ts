@@ -25,7 +25,7 @@ const histogramProps = {
   ranges: {
     type: "readonly HistogramRange[]",
     description:
-      "Ranges that are counted already, each with from, to and count, instead of data and valueKey.",
+      "Ranges that are counted already, each with from, to and count, instead of data and valueKey. A range ends where the next one begins, so ages from 18 to 29 go from 18 to 30.",
   },
   bins: {
     type: 'number | "auto"',
@@ -179,7 +179,7 @@ export default {
     {
       id: "widths",
       title: "Ranges of different widths",
-      text: "A range twice as wide collects about twice as much, and a bar twice as high would say that there is more of it. So with different widths the area of a bar stands for its count, not its height, and the value axis is hidden. Tooltip and table keep the counts.",
+      text: "A range twice as wide collects about twice as much, and a bar twice as high would say that there is more of it. So with different widths the area of a bar stands for its count, not its height, and the value axis is hidden. Tooltip and table keep the counts. This also happens when `max` cuts the last range short, as 12 does with a `binWidth` of 5.",
     },
     {
       id: "groups",
