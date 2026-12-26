@@ -208,6 +208,8 @@ describe("fromOpenApi", () => {
               ],
             },
             tags: { type: "array", items: { type: "string", enum: ["x", "y"] }, maxItems: 3 },
+            born: { type: "string", format: "date" },
+            marks: { type: "object", additionalProperties: { type: "string" } },
           },
         },
       ],
@@ -234,6 +236,7 @@ describe("fromOpenApi", () => {
           responses: {
             200: { description: "Changed.", ...json({ type: "array", items: schema }) },
             204: { description: "Nothing." },
+            default: { description: "Else." },
           },
         },
       },
@@ -253,7 +256,11 @@ describe("fromOpenApi", () => {
       right: "pets.write",
       deprecated: true,
       inPath: [{ name: "id", type: "string", isRequired: true, example: "a1" }],
-      answers: [{ status: 200 }, { status: 204, text: "Nothing." }],
+      answers: [
+        { status: 200 },
+        { status: 204, text: "Nothing." },
+        { status: "default", text: "Else." },
+      ],
     });
     expect(call?.body).toEqual([
       { name: "id", type: "string", isRequired: true, example: "a1" },
@@ -278,6 +285,8 @@ describe("fromOpenApi", () => {
         ],
       },
       { name: "tags", type: "array of strings", rule: "At most 3 entries", values: ["x", "y"] },
+      { name: "born", type: "string (date)" },
+      { name: "marks", type: "object of strings, each under a name of your own" },
     ]);
     render(<ApiReferencePage resources={found} />);
     expect(screen.getByRole("region", { name: "Change a pet" })).toBeDefined();

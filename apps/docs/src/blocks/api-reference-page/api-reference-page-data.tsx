@@ -25,7 +25,8 @@ export interface ApiField {
 }
 
 export interface ApiAnswer {
-  status: number;
+  /** Such as 200, or a word for all others. */
+  status: number | string;
   text: string;
   fields?: readonly ApiField[];
   /** What the code shows. Left out, it is written from the examples of `fields`. */
@@ -549,7 +550,7 @@ export const labels = {
   choice: (name: string, count: number) =>
     `${name}: ${count === 1 ? "1 field" : `${count} fields`}`,
   choices: "One of these",
-  answerName: (status: number) => `answer ${status}`,
+  answerName: (status: number | string) => `answer ${status}`,
   request: "Request",
   answer: "Answer",
   languages: "Language",

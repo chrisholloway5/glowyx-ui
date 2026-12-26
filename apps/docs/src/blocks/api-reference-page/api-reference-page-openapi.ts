@@ -17,6 +17,7 @@ const ourWords = {
   characters: (rule: string) => `${rule} characters`,
   entries: (rule: string) => `${rule} entries`,
   pattern: (pattern: string) => `Matches \`${pattern}\``,
+  mapOf: (type: string) => `object of ${type}s, each under a name of your own`,
   or: " or ",
   listOf: (type: string) =>
     `array of ${type.replace(/\b(string|integer|number|boolean|object)\b/g, "$1s")}`,
@@ -45,7 +46,7 @@ const idOf = (words: string) =>
 /**
  * Turns the common part of an OpenAPI 3.1 file into what the page draws. Run it in your build or on your
  * server. Where the file has something that it doesn't read, it stops and names the place, so the page never
- * leaves out a rule in silence.
+ * leaves out a rule in silence. Webhooks and callbacks are no calls that somebody makes, and are passed over.
  */
 export function fromOpenApi(
   file: object,
@@ -74,7 +75,7 @@ export function fromOpenApi(
         decodeURIComponent(step).replaceAll("~1", "/").replaceAll("~0", "~")
       ];
     if (!found) return stop(place, `"${ref}" leads nowhere`);
-    const { $ref: _, ...beside } = part;
+    const beside = Object.fromEntries(Object.entries(part).filter(([name]) => name !== "$ref"));
     const next = follow(found, place, [...way, ref]);
     return { part: { title: ref.split("/").pop(), ...next.part, ...beside }, way: next.way };
   };
@@ -159,6 +160,10 @@ export function fromOpenApi(
     if (types[0] === undefined) stop(place, "a field without a type");
     const items = types.includes("array") ? schemaAt(part.items, `${place}[]`, way) : undefined;
     const inner = items?.part ?? part;
+    const free =
+      typeof part.additionalProperties === "object"
+        ? schemaAt(part.additionalProperties, `${place}.*`, way).part
+        : undefined;
     const inside = fieldsOf(inner, items ? `${place}[]` : place, items?.way ?? way);
     const values = (inner.enum ?? ("const" in inner ? [inner.const] : undefined)) as
       | unknown[]
@@ -177,7 +182,11 @@ export function fromOpenApi(
     return {
       name,
       type: types
-        .map((type) => (type === "array" ? words.listOf(String(inner.type ?? "object")) : type))
+        .map((type) => {
+          if (type === "array") return words.listOf(String(inner.type ?? "object"));
+          if (type === "object" && free) return words.mapOf(String(free.type ?? "object"));
+          return type === "string" && part.format ? `string (${part.format})` : type;
+        })
         .join(words.or),
       ...(isRequired && { isRequired }),
       ...(typeof part.description === "string" && { text: part.description }),
@@ -261,13 +270,17 @@ export function fromOpenApi(
       ...(given.has("header") && { inHeaders: given.get("header") as ApiField[] }),
       ...(body?.fields && { body: body.fields }),
       ...(call.deprecated === true && { deprecated: true as const }),
-      answers: Object.entries((call.responses as Json) ?? {})
-        .filter(([status]) => /^\d+$/.test(status))
-        .map(([status, raw]): ApiAnswer => {
-          const { part } = follow(raw, `${place}.responses.${status}`);
-          const { isWhole: _, ...content } = contentOf(part, `${place}.responses.${status}`);
-          return { status: Number(status), text: String(part.description ?? ""), ...content };
-        }),
+      answers: Object.entries((call.responses as Json) ?? {}).map(([status, raw]): ApiAnswer => {
+        const { part } = follow(raw, `${place}.responses.${status}`);
+        const { fields, example } = contentOf(part, `${place}.responses.${status}`);
+        return {
+          // "default" and "4XX" stay as they are.
+          status: /^\d+$/.test(status) ? Number(status) : status,
+          text: String(part.description ?? ""),
+          ...(fields && { fields }),
+          ...(example !== undefined && { example }),
+        };
+      }),
     };
   };
 
