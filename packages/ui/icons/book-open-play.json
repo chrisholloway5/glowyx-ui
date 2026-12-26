@@ -1,0 +1,14 @@
+{
+  "id": "book-open-play",
+  "title": "Open book with play",
+  "category": "education",
+  "tags": [
+    "start reading",
+    "run reading",
+    "play reading",
+    "resume reading",
+    "start story",
+    "run story"
+  ],
+  "shapes": [{ "part": "book-open" }, { "part": "badge-play" }]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "book-open",
+  "title": "Open book",
+  "category": "education",
+  "names": ["reading", "story"],
+  "shapes": [{ "part": "book-open" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "play",
+    "search",
+    "pause",
+    "clock",
+    "sparkle",
+    "user",
+    "music",
+    "star",
+    "bookmark",
+    "lock",
+    "question",
+    "share",
+    "info",
+    "down"
+  ]
+}
