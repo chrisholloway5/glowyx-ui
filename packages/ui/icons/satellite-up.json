@@ -1,0 +1,14 @@
+{
+  "id": "satellite-up",
+  "title": "Satellite with arrow up",
+  "category": "space",
+  "tags": [
+    "upload satellite",
+    "satellite up",
+    "send satellite",
+    "raise satellite",
+    "upload orbit",
+    "orbit up"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-arrow-up" }]
+}

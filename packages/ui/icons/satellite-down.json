@@ -1,0 +1,14 @@
+{
+  "id": "satellite-down",
+  "title": "Satellite with arrow down",
+  "category": "space",
+  "tags": [
+    "download satellite",
+    "satellite down",
+    "save satellite",
+    "lower satellite",
+    "download orbit",
+    "orbit down"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-arrow-down" }]
+}

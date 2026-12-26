@@ -1,0 +1,14 @@
+{
+  "id": "satellite-plus",
+  "title": "Satellite with plus",
+  "category": "space",
+  "tags": [
+    "add satellite",
+    "new satellite",
+    "create satellite",
+    "extra satellite",
+    "add orbit",
+    "new orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-plus" }]
+}

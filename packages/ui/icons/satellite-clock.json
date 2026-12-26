@@ -1,0 +1,14 @@
+{
+  "id": "satellite-clock",
+  "title": "Satellite with clock",
+  "category": "space",
+  "tags": [
+    "satellite history",
+    "recent satellite",
+    "scheduled satellite",
+    "satellite time",
+    "orbit history",
+    "recent orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-clock" }]
+}

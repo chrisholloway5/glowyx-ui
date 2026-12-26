@@ -1,0 +1,14 @@
+{
+  "id": "satellite-lock",
+  "title": "Satellite with lock",
+  "category": "space",
+  "tags": [
+    "private satellite",
+    "locked satellite",
+    "protected satellite",
+    "secure satellite",
+    "private orbit",
+    "locked orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-lock" }]
+}

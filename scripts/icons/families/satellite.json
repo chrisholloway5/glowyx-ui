@@ -1,0 +1,25 @@
+{
+  "id": "satellite",
+  "title": "Satellite",
+  "category": "space",
+  "names": ["satellite", "orbit"],
+  "shapes": [{ "part": "satellite-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "zap",
+    "search",
+    "wifi",
+    "clock",
+    "pin",
+    "lock",
+    "down",
+    "cog",
+    "up",
+    "off",
+    "sync",
+    "camera"
+  ]
+}

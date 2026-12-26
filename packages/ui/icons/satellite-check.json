@@ -1,0 +1,14 @@
+{
+  "id": "satellite-check",
+  "title": "Satellite with check",
+  "category": "space",
+  "tags": [
+    "satellite done",
+    "approved satellite",
+    "confirmed satellite",
+    "satellite complete",
+    "orbit done",
+    "approved orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-check" }]
+}
