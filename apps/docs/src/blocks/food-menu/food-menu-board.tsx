@@ -519,7 +519,7 @@ export function FoodMenuBoard({
                 key={course.id}
                 id={course.id}
                 aria-labelledby={`${id}-${course.id}`}
-                className="min-w-0 scroll-mt-[calc(var(--glowyx-inset-top,0px)+4rem)] @5xl/section:scroll-mt-[calc(var(--glowyx-inset-top,0px)+1.5rem)]"
+                className="min-w-0 scroll-mt-[calc(max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))+4rem)] @5xl/section:scroll-mt-[calc(max(0px,var(--glowyx-inset-top,0px)-var(--glowyx-kept-top,0px))+1.5rem)]"
               >
                 <div className="grid gap-1 border-border border-b pb-3">
                   <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4">

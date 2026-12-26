@@ -113,7 +113,7 @@ function Place(props: JobPageFormProps) {
   return (
     <div
       id="apply"
-      className="mt-12 grid min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] grid-cols-1 gap-x-8 gap-y-8 border-foreground border-t pt-8 @5xl/section:mt-20 @5xl/section:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)] print:hidden"
+      className="mt-12 grid min-w-0 scroll-mt-[max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))] grid-cols-1 gap-x-8 gap-y-8 border-foreground border-t pt-8 @5xl/section:mt-20 @5xl/section:grid-cols-[minmax(0,calc(41.667%-1.167rem))_minmax(0,1fr)] print:hidden"
     >
       <div className="min-w-0">
         <Heading className="text-balance font-semibold text-3xl/tight tracking-tight @5xl/section:text-4xl/tight">

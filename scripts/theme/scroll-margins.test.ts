@@ -33,7 +33,9 @@ describe("a scroll margin for the bars at the top", () => {
         }
       }
     }
-    expect(wrong).toEqual([]);
+    const right =
+      "max(0px,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))-var(--glowyx-kept-top,0px))";
+    expect(wrong, `write ${right} for the height of the bars`).toEqual([]);
     expect(seen).toBeGreaterThan(20);
   });
 });
