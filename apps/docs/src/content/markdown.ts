@@ -294,11 +294,18 @@ const block = (item: BlockItem): Parts => {
 
 const template = (item: TemplateItem): Parts => [
   "## Start with it",
-  "A Next.js app with TypeScript and Tailwind CSS. One command puts it into a folder of its own, here `my-site`, and installs what it needs:",
-  fence("bash", startCommand(item)),
-  `Or download it: ${SITE_URL}${zipHref(item)}`,
-  ...(isOut(item) ? [] : [notOutYet(item)]),
-  "Then start it with `npm run dev` in that folder. It needs no key, no account and no server.",
+  ...(isOut(item)
+    ? [
+        "It is a Next.js app with TypeScript and Tailwind CSS. This puts it into a folder of its own, here `my-site`, and installs what it needs:",
+        fence("bash", startCommand(item)),
+        `Or download it as a ZIP file, unpack it, and run \`npm install\` in its folder: ${SITE_URL}${zipHref(item)}`,
+        "Then `npm run dev` starts it. It needs no key, no account and no server.",
+      ]
+    : [
+        `${notOutYet(item)} From then on, one command makes a project of your own from it. Until then, copy the sections that it is made of into an app:`,
+        fence("bash", add([...new Set(item.pages.flatMap(({ sections }) => [...sections]))])),
+        COPY_NEEDS,
+      ]),
   "## Its pages",
   `Each of them live: ${SITE_URL}${liveHref(item)}`,
   list(
@@ -308,9 +315,11 @@ const template = (item: TemplateItem): Parts => [
     ),
   ),
   "## Its look",
-  `The fonts of ${links([item.look.pairing])[0]}, and these settings of the theme, which stand in \`app/layout.tsx\`:`,
+  `The fonts of ${links([item.look.pairing])[0]}, and these settings of the theme, which stand in \`content/look.ts\`:`,
   fence("json", JSON.stringify(item.look.settings, null, 2)),
   ...changes(item.makeItYours),
+  "## Licence",
+  `MIT, like all of Glowyx UI: ${sourceUrl("LICENSE")}. Its fonts have licences of their own, which their pages name.`,
   ...accessibility(item.accessibility),
   ...motion(item.motion),
 ];
@@ -600,7 +609,7 @@ export function llmsText(
   ];
   return textOf([
     "# Glowyx UI",
-    "> Free, MIT-licensed React components, charts, animated effects and page templates, built on Base UI and Tailwind CSS v4.",
+    "> Free, MIT-licensed React components, charts, animated effects, page sections and whole templates, built on Base UI and Tailwind CSS v4.",
     `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
     "Every page of the docs has a Markdown copy at `index.md`, with all that is needed to install and use the piece: its code, its props, its keys.",

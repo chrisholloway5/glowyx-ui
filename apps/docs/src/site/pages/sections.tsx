@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { DrawnItem, HookItem, Key, Note, StylesItem } from "../../content/item.ts";
+import type { BlockItem, DrawnItem, HookItem, Key, Note, StylesItem } from "../../content/item.ts";
 import { usageSnippet } from "../../content/snippets.ts";
 import { CodeBlock } from "../code-block";
 import type { DocsSection } from "../docs-page";
@@ -77,6 +77,20 @@ export const noteSections = (notes: readonly Note[] = []): DocsSection[] =>
       </>
     ),
   }));
+
+/** What to change in a copy, and where. */
+export const makeItYoursSection = (changes: BlockItem["makeItYours"]): DocsSection => ({
+  id: "make-it-yours",
+  title: "Make it yours",
+  content: changes.map(({ text, code, lang }) => (
+    <div key={text} className="flex flex-col gap-3">
+      <P>
+        <TextWithCode>{text}</TextWithCode>
+      </P>
+      {code ? <CodeBlock lang={lang ?? "tsx"} code={code} /> : null}
+    </div>
+  )),
+});
 
 export function accessibilitySection(
   text: string | undefined,
