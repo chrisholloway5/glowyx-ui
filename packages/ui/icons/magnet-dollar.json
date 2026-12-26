@@ -1,0 +1,17 @@
+{
+  "id": "magnet-dollar",
+  "title": "Magnet with dollar sign",
+  "category": "design",
+  "tags": [
+    "lead magnet",
+    "snapping price",
+    "snapping cost",
+    "paid snapping",
+    "snapping payment",
+    "attraction price",
+    "attract customers",
+    "offer",
+    "download"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-dollar" }]
+}

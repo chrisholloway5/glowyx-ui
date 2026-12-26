@@ -1,0 +1,14 @@
+{
+  "id": "magnet-x",
+  "title": "Magnet with cross",
+  "category": "design",
+  "tags": [
+    "delete snapping",
+    "cancel snapping",
+    "snapping failed",
+    "close snapping",
+    "delete attraction",
+    "cancel attraction"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-cross" }]
+}

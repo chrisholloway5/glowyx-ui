@@ -1,0 +1,14 @@
+{
+  "id": "magnet-plus",
+  "title": "Magnet with plus",
+  "category": "design",
+  "tags": [
+    "add snapping",
+    "new snapping",
+    "create snapping",
+    "extra snapping",
+    "add attraction",
+    "new attraction"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-plus" }]
+}
