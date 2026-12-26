@@ -60,23 +60,48 @@ test("the letters stand still while the light crosses them", { tag: "@engines" }
   page,
 }) => {
   const root = await open(page, "Headline");
-  const furthest = await root.evaluate(async (el) => {
-    const seen = new Map<Element, DOMRect>();
-    let furthest = 0;
-    // As many frames of a wipe as two of them have, however long a busy machine takes for them.
-    for (let frames = 0; frames < 60; ) {
-      await new Promise(requestAnimationFrame);
-      if (el.querySelector("[data-rotating-text-beam]")?.getAnimations().length) frames++;
-      for (const ink of el.querySelectorAll("[data-rotating-text-ink]")) {
-        const box = ink.getBoundingClientRect();
-        const first = seen.get(ink) ?? box;
-        seen.set(ink, first);
-        furthest = Math.max(furthest, Math.abs(box.x - first.x), Math.abs(box.y - first.y));
+  const changes = await root.evaluate(async (el) => {
+    const frame = () => new Promise(requestAnimationFrame);
+    /** What slides a window over the letters, or slides the letters back. */
+    const wipes = () =>
+      (el.getAnimations({ subtree: true }) as CSSAnimation[]).filter(({ animationName }) =>
+        /-(open|close)(-hold)?$/.test(animationName),
+      );
+    const seen = [];
+    for (let change = 0; change < 2; change++) {
+      while (wipes().length < 4) await frame();
+      const moving = wipes();
+      await Promise.all(moving.map((one) => one.ready));
+      const starts = moving.map((one) => Number(one.startTime));
+      const now = moving[0]?.currentTime ?? 0;
+      // Held at one moment after the other. While they run, WebKit works out each of them anew when it
+      // is asked for a place, at the time of asking, and between two of them a busy machine takes a while.
+      for (const one of moving) one.pause();
+      const places = new Map<Element, DOMRect>();
+      let furthest = 0;
+      for (let at = 0; at < 560; at += 10) {
+        for (const one of moving) one.currentTime = at;
+        for (const ink of el.querySelectorAll("[data-rotating-text-ink]")) {
+          const box = ink.getBoundingClientRect();
+          const first = places.get(ink) ?? box;
+          places.set(ink, first);
+          furthest = Math.max(furthest, Math.abs(box.x - first.x), Math.abs(box.y - first.y));
+        }
       }
+      for (const one of moving) one.currentTime = now;
+      for (const one of moving) one.play();
+      seen.push({ words: places.size, furthest, apart: Math.max(...starts) - Math.min(...starts) });
+      while (wipes().some((one) => moving.includes(one))) await frame();
     }
-    return furthest;
+    return seen;
   });
-  expect(furthest).toBeLessThan(0.5);
+  expect(changes).toHaveLength(2);
+  for (const { words, furthest, apart } of changes) {
+    expect(words).toBe(2);
+    expect(furthest).toBeLessThan(0.5);
+    // They run together, or the letters would shake all the same.
+    expect(apart).toBe(0);
+  }
 });
 
 test("paused at any moment, it ends on a whole word and stands still", { tag: "@engines" }, async ({
