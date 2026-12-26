@@ -559,7 +559,7 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(function 
             {(note || privacyHref) && (
               <FieldDescription
                 data-slot="signup-form-note"
-                className="group-has-[[data-slot=field-error],[data-slot=signup-form-message]:not(:empty)]/signup:invisible"
+                className="group-has-[[data-slot=field-error],[data-slot=signup-form-message][data-said]]/signup:invisible"
                 render={
                   <SignupFormNote privacyHref={privacyHref} privacyLabel={words.privacy}>
                     {note}
@@ -570,6 +570,8 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(function 
             <p
               role="alert"
               data-slot="signup-form-message"
+              // For the note above. With :empty in its class, Chrome would style the page anew at each letter.
+              data-said={error && !errors.email ? "" : undefined}
               className="wrap-break-word text-destructive text-sm group-has-data-[slot=field-error]/signup:invisible forced-colors:font-semibold"
             >
               {errors.email ? null : error}

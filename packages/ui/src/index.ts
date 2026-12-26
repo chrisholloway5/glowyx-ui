@@ -2041,6 +2041,19 @@ export {
   type ConnectionNoticeStatus,
 } from "./components/ui/connection-notice.js";
 export {
+  ContactDetail,
+  type ContactDetailOwnProps,
+  type ContactDetailProps,
+  ContactDetails,
+  type ContactDetailsLabels,
+  type ContactDetailsOwnProps,
+  type ContactDetailsProps,
+  type ContactFact,
+  type PlaceAddress,
+  type PlaceFacts,
+  type PlaceKind,
+} from "./components/ui/contact-details.js";
+export {
   Container,
   ContainerBleed,
   type ContainerBleedOwnProps,
@@ -2911,6 +2924,13 @@ export {
   type ImageCompareProps,
 } from "./components/ui/image-compare.js";
 export {
+  ImageCover,
+  ImageCoverContent,
+  type ImageCoverContentProps,
+  type ImageCoverOwnProps,
+  type ImageCoverProps,
+} from "./components/ui/image-cover.js";
+export {
   type ImageCrop,
   ImageCropper,
   type ImageCropperActions,
@@ -3474,6 +3494,34 @@ export {
   type ModelMarkProps,
   modelInitials,
 } from "./components/ui/model-mark.js";
+export {
+  ModelPicker,
+  ModelPickerContent,
+  type ModelPickerContentProps,
+  ModelPickerEffort,
+  type ModelPickerEffortOwnProps,
+  type ModelPickerEffortProps,
+  ModelPickerGroup,
+  type ModelPickerGroupOwnProps,
+  type ModelPickerGroupProps,
+  ModelPickerItem,
+  type ModelPickerItemOwnProps,
+  type ModelPickerItemProps,
+  type ModelPickerLabels,
+  type ModelPickerLevel,
+  ModelPickerList,
+  type ModelPickerListOwnProps,
+  type ModelPickerListProps,
+  type ModelPickerModel,
+  type ModelPickerModelGroup,
+  type ModelPickerOwnProps,
+  type ModelPickerProps,
+  ModelPickerSearch,
+  type ModelPickerSearchProps,
+  ModelPickerTrigger,
+  type ModelPickerTriggerOwnProps,
+  type ModelPickerTriggerProps,
+} from "./components/ui/model-picker.js";
 export {
   type ModelChoiceSetting,
   type ModelNumberSetting,
@@ -4485,6 +4533,18 @@ export {
   type ReactionsProps,
 } from "./components/ui/reactions.js";
 export {
+  Reasoning,
+  ReasoningContent,
+  type ReasoningContentOwnProps,
+  type ReasoningContentProps,
+  type ReasoningLabels,
+  type ReasoningOwnProps,
+  type ReasoningProps,
+  ReasoningTrigger,
+  type ReasoningTriggerOwnProps,
+  type ReasoningTriggerProps,
+} from "./components/ui/reasoning.js";
+export {
   RelativeTime,
   type RelativeTimeOwnProps,
   type RelativeTimeProps,
@@ -4934,6 +4994,21 @@ export {
   type SetupChecklistProps,
 } from "./components/ui/setup-checklist.js";
 export {
+  ShareAction,
+  type ShareActionName,
+  type ShareActionOwnProps,
+  type ShareActionProps,
+  ShareActions,
+  type ShareActionsLabels,
+  type ShareActionsOwnProps,
+  type ShareActionsProps,
+  type ShareContent,
+  type ShareOutcome,
+  type ShareService,
+  type UseShareReturn,
+  useShare,
+} from "./components/ui/share-actions.js";
+export {
   type ShippingDay,
   ShippingOption,
   type ShippingOptionOwnProps,
@@ -5132,6 +5207,20 @@ export {
   type SortableTreeProps,
   type SortableTreeState,
 } from "./components/ui/sortable-tree.js";
+export {
+  SourceItem,
+  type SourceItemOwnProps,
+  type SourceItemProps,
+  Sources,
+  type SourcesLabels,
+  SourcesList,
+  type SourcesListProps,
+  type SourcesOwnProps,
+  type SourcesProps,
+  SourcesTrigger,
+  type SourcesTriggerOwnProps,
+  type SourcesTriggerProps,
+} from "./components/ui/sources.js";
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
 export {
   FloatingButton,
@@ -5259,6 +5348,15 @@ export {
   type StockStatusProps,
   type StockStatusValue,
 } from "./components/ui/stock-status.js";
+export {
+  StreamingText,
+  type StreamingTextBlock,
+  StreamingTextCaret,
+  type StreamingTextCaretOwnProps,
+  type StreamingTextCaretProps,
+  type StreamingTextOwnProps,
+  type StreamingTextProps,
+} from "./components/ui/streaming-text.js";
 export {
   type SubscriptionInterval,
   type SubscriptionOnce,
@@ -5602,6 +5700,26 @@ export {
   ToolApprovalTitle,
   type ToolApprovalTitleProps,
 } from "./components/ui/tool-approval.js";
+export {
+  ToolCall,
+  ToolCallContent,
+  type ToolCallContentProps,
+  ToolCallError,
+  type ToolCallErrorOwnProps,
+  type ToolCallErrorProps,
+  ToolCallInput,
+  type ToolCallInputOwnProps,
+  type ToolCallInputProps,
+  type ToolCallLabels,
+  ToolCallOutput,
+  type ToolCallOutputOwnProps,
+  type ToolCallOutputProps,
+  type ToolCallOwnProps,
+  type ToolCallProps,
+  ToolCallTrigger,
+  type ToolCallTriggerOwnProps,
+  type ToolCallTriggerProps,
+} from "./components/ui/tool-call.js";
 export {
   ToolPicker,
   type ToolPickerChangeDetails,

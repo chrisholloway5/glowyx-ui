@@ -93,6 +93,16 @@ export const picks: Readonly<Record<string, readonly string[]>> = {
     "candlestick-chart",
     "funnel-chart",
   ],
+  "text-effects": [
+    "typewriter",
+    "gradient-text",
+    "shimmer-text",
+    "count-up",
+    "blur-text",
+    "split-text",
+    "scramble-text",
+    "rotating-text",
+  ],
   "interactive-effects": [
     "spotlight-card",
     "tilt-card",
@@ -132,6 +142,16 @@ export const picks: Readonly<Record<string, readonly string[]>> = {
     "delivery-tracker",
     "seat-picker",
     "review-card",
+  ],
+  "website-templates": [
+    "hero-screen-below",
+    "site-header-menus",
+    "features-tabs",
+    "pricing-cards",
+    "testimonials-grid",
+    "questions-accordion",
+    "cta-centered",
+    "site-footer-columns",
   ],
   themes: [
     "theme",

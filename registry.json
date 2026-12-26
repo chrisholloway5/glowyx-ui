@@ -785,6 +785,18 @@
       ]
     },
     {
+      "name": "share-actions",
+      "type": "registry:ui",
+      "title": "Share Actions",
+      "description": "Passes a page on: a copy of its address, the device's own share sheet, email or print.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/share-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:ui",
       "title": "Signature Pad",
@@ -1482,6 +1494,18 @@
       ]
     },
     {
+      "name": "contact-details",
+      "type": "registry:ui",
+      "title": "Contact Details",
+      "description": "Phone, email, address and hours as facts people can press, copy and read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/contact-details.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table-bulk-bar",
       "type": "registry:ui",
       "title": "Data Table Bulk Bar",
@@ -2053,6 +2077,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image-compare.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cover",
+      "type": "registry:ui",
+      "title": "Image Cover",
+      "description": "Puts words on a picture so that they can be read whatever the picture shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-cover.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5545,6 +5581,18 @@
       ]
     },
     {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model Picker",
+      "description": "Chooses the model that answers, with what each is good at and how hard it should think.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/model-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "model-settings",
       "type": "registry:ui",
       "title": "Model Settings",
@@ -5617,6 +5665,18 @@
       ]
     },
     {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "The assistant's thinking, folded away under one line that says how long it took.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "response-comparison",
       "type": "registry:ui",
       "title": "Response Comparison",
@@ -5629,6 +5689,30 @@
       ]
     },
     {
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "The pages and documents an answer stands on, as a short list that opens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sources.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "description": "Shows an answer while it arrives, with the Markdown engine of your choice or none.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/streaming-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tool-approval",
       "type": "registry:ui",
       "title": "Tool Approval",
@@ -5636,6 +5720,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tool-approval.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool Call",
+      "description": "Shows a tool the assistant used: its state, what went in and what came out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tool-call.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6201,6 +6297,22 @@
       ]
     },
     {
+      "name": "features-split",
+      "type": "registry:block",
+      "title": "Feature Beside a Picture",
+      "description": "One benefit told in full: the words and a checklist beside a large picture.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-split/features-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-split/features-split-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-rows",
       "type": "registry:block",
       "title": "Features in Rows",
@@ -6260,6 +6372,22 @@
         },
         {
           "path": "apps/docs/src/blocks/logos-row/logos-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-intro-plain",
+      "type": "registry:block",
+      "title": "Page Opening",
+      "description": "The top of an inside page: where people are, its title and one sentence.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/page-intro-plain/page-intro-plain.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/page-intro-plain/page-intro-plain-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -11842,6 +11970,18 @@
       ]
     },
     {
+      "name": "demo-chat",
+      "type": "registry:lib",
+      "title": "Demo Chat",
+      "description": "Keeps the chats of useDemoChat, and writes their answers from a script.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/demo-chat.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "density-chart-groups",
       "type": "registry:lib",
       "title": "Density Chart Groups",
@@ -14602,6 +14742,18 @@
       ]
     },
     {
+      "name": "tool-call-text",
+      "type": "registry:lib",
+      "title": "Tool Call Text",
+      "description": "Writes any value as text to read, and names what JSON doesn't know.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tool-call-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "trace-chart-rows",
       "type": "registry:lib",
       "title": "Trace Chart Rows",
@@ -14849,6 +15001,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-current-link.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-demo-chat",
+      "type": "registry:hook",
+      "title": "useDemoChat",
+      "description": "Answers in the AI templates without a server, and shows where yours goes in.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-demo-chat.ts",
           "type": "registry:hook"
         }
       ]

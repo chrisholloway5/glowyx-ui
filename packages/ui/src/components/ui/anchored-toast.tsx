@@ -13,6 +13,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 
 // So that this compiles without the types of Node. Bundlers put the value in its place.
 declare const process: { env: { NODE_ENV?: string } };
@@ -301,7 +302,7 @@ function AnchoredToastList({ container }: AnchoredToasterProps) {
         {region}
         {alert}
       </span>
-      <BaseToast.Portal container={container}>
+      <BaseToast.Portal container={container} className={useThemeScope()}>
         {toasts.map((item) => (
           <AnchoredToastItem key={item.id} item={item} />
         ))}

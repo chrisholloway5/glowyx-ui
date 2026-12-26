@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldDescription, FieldLabel, MentionsInput } from "glowyx-ui";
 
 const variables = [

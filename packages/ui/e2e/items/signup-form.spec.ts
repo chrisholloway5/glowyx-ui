@@ -81,8 +81,14 @@ test("nothing below it moves, whatever it has to say", everywhere, async ({ page
   expect(await below()).toBe(calm);
   // Hidden while something is wrong, and there again after it.
   await expect(page.getByText("One letter a month.")).toBeHidden();
-  await input(page).fill("ines@example.com");
+  await input(page).fill("off@example.com");
   await expect(page.getByText("One letter a month.")).toBeVisible();
+  // So it is when no answer came, which isn't said of the address.
+  await button(page).click();
+  await expect(page.getByText("That didn't work.")).toBeVisible();
+  await expect(page.getByText("One letter a month.")).toBeHidden();
+  expect(await below()).toBe(calm);
+  await input(page).fill("ines@example.com");
   await button(page).click();
   await expect(page.getByText("We've sent a link to")).toBeFocused();
   expect(await below()).toBe(calm);

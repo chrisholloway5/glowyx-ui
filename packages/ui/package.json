@@ -600,6 +600,10 @@
       "types": "./dist/lib/consent-record.d.ts",
       "default": "./dist/lib/consent-record.js"
     },
+    "./contact-details": {
+      "types": "./dist/components/ui/contact-details.d.ts",
+      "default": "./dist/components/ui/contact-details.js"
+    },
     "./container": {
       "types": "./dist/components/ui/container.d.ts",
       "default": "./dist/components/ui/container.js"
@@ -1180,6 +1184,10 @@
       "types": "./dist/components/ui/image-compare.d.ts",
       "default": "./dist/components/ui/image-compare.js"
     },
+    "./image-cover": {
+      "types": "./dist/components/ui/image-cover.d.ts",
+      "default": "./dist/components/ui/image-cover.js"
+    },
     "./image-cropper": {
       "types": "./dist/components/ui/image-cropper.d.ts",
       "default": "./dist/components/ui/image-cropper.js"
@@ -1463,6 +1471,10 @@
     "./model-mark": {
       "types": "./dist/components/ui/model-mark.d.ts",
       "default": "./dist/components/ui/model-mark.js"
+    },
+    "./model-picker": {
+      "types": "./dist/components/ui/model-picker.d.ts",
+      "default": "./dist/components/ui/model-picker.js"
     },
     "./model-settings": {
       "types": "./dist/components/ui/model-settings.d.ts",
@@ -1904,6 +1916,10 @@
       "types": "./dist/lib/read-spam-trap.d.ts",
       "default": "./dist/lib/read-spam-trap.js"
     },
+    "./reasoning": {
+      "types": "./dist/components/ui/reasoning.d.ts",
+      "default": "./dist/components/ui/reasoning.js"
+    },
     "./recurrence": {
       "types": "./dist/lib/recurrence.d.ts",
       "default": "./dist/lib/recurrence.js"
@@ -2132,6 +2148,10 @@
       "types": "./dist/components/ui/setup-checklist.d.ts",
       "default": "./dist/components/ui/setup-checklist.js"
     },
+    "./share-actions": {
+      "types": "./dist/components/ui/share-actions.d.ts",
+      "default": "./dist/components/ui/share-actions.js"
+    },
     "./share-bar": {
       "types": "./dist/components/charts/share-bar.d.ts",
       "default": "./dist/components/charts/share-bar.js"
@@ -2220,6 +2240,10 @@
       "types": "./dist/components/ui/sortable-tree.d.ts",
       "default": "./dist/components/ui/sortable-tree.js"
     },
+    "./sources": {
+      "types": "./dist/components/ui/sources.d.ts",
+      "default": "./dist/components/ui/sources.js"
+    },
     "./spam-trap": {
       "types": "./dist/components/ui/spam-trap.d.ts",
       "default": "./dist/components/ui/spam-trap.js"
@@ -2299,6 +2323,10 @@
     "./stock-status": {
       "types": "./dist/components/ui/stock-status.d.ts",
       "default": "./dist/components/ui/stock-status.js"
+    },
+    "./streaming-text": {
+      "types": "./dist/components/ui/streaming-text.d.ts",
+      "default": "./dist/components/ui/streaming-text.js"
     },
     "./submit-key": {
       "types": "./dist/lib/submit-key.d.ts",
@@ -2519,6 +2547,10 @@
     "./tool-approval": {
       "types": "./dist/components/ui/tool-approval.d.ts",
       "default": "./dist/components/ui/tool-approval.js"
+    },
+    "./tool-call": {
+      "types": "./dist/components/ui/tool-call.d.ts",
+      "default": "./dist/components/ui/tool-call.js"
     },
     "./tool-picker": {
       "types": "./dist/components/ui/tool-picker.d.ts",

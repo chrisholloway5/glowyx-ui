@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->529 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->537 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,10 +10,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (79) ·
+[Forms and inputs](#forms-and-inputs) (80) ·
 [Dates and times](#dates-and-times) (35) ·
-[Data display](#data-display) (44) ·
-[Media](#media) (27) ·
+[Data display](#data-display) (45) ·
+[Media](#media) (28) ·
 [Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
@@ -23,9 +23,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (33) ·
-[Chat and AI](#chat-and-ai) (29) ·
+[Chat and AI](#chat-and-ai) (34) ·
 [Commerce](#commerce) (39) ·
-[Website templates](#website-templates) (12) ·
+[Website templates](#website-templates) (14) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
@@ -105,6 +105,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Segmented Control](https://glowyx-ui.com/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
 | [Select](https://glowyx-ui.com/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://glowyx-ui.com/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
+| [Share Actions](https://glowyx-ui.com/docs/components/share-actions/) | Passes a page on: a copy of its address, the device's own share sheet, email or print. |
 | [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/) | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture. |
 | [Signup Form](https://glowyx-ui.com/docs/components/signup-form/) | One email field and one button for newsletters, with an answer that helps. |
 | [Slider](https://glowyx-ui.com/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
@@ -173,6 +174,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
+| [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
 | [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) | A menu to download or copy a table's rows, or to print them all. |
 | [Data Table Filters](https://glowyx-ui.com/docs/components/data-table-filters/) | Filters for a table's columns: buttons with tick lists, ranges and what is active. |
@@ -226,6 +228,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [File Preview](https://glowyx-ui.com/docs/components/file-preview/) | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it. |
 | [Image](https://glowyx-ui.com/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
 | [Image Compare](https://glowyx-ui.com/docs/components/image-compare/) | Two pictures of the same thing with a line to drag between before and after. |
+| [Image Cover](https://glowyx-ui.com/docs/components/image-cover/) | Puts words on a picture so that they can be read whatever the picture shows. |
 | [Image Cropper](https://glowyx-ui.com/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
 | [Image Magnifier](https://glowyx-ui.com/docs/components/image-magnifier/) | Shows the detail under the pointer larger, in a lens or in a panel beside it. |
 | [Image Markup](https://glowyx-ui.com/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |
@@ -566,14 +569,19 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Message Editor](https://glowyx-ui.com/docs/components/message-editor/) | Edits a sent prompt in its place, and says what sending it again will do. |
 | [Microphone Picker](https://glowyx-ui.com/docs/components/microphone-picker/) | Lets people choose a microphone or a speaker by name, and test it. |
 | [Model Mark](https://glowyx-ui.com/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
+| [Model Picker](https://glowyx-ui.com/docs/components/model-picker/) | Chooses the model that answers, with what each is good at and how hard it should think. |
 | [Model Settings](https://glowyx-ui.com/docs/components/model-settings/) | Sets how a model answers, such as its randomness and length, and shows what is untouched. |
 | [Prompt Commands](https://glowyx-ui.com/docs/components/prompt-commands/) | A list that opens as you type / or @ in a prompt, for commands, people and files. |
 | [Prompt Input](https://glowyx-ui.com/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
 | [Prompt Queue](https://glowyx-ui.com/docs/components/prompt-queue/) | Prompts written while the assistant is busy, to reorder, edit or send now. |
 | [Prompt Suggestions](https://glowyx-ui.com/docs/components/prompt-suggestions/) | Questions people can ask with one press, before the first message or after an answer. |
 | [Prompt Template](https://glowyx-ui.com/docs/components/prompt-template/) | A ready-made prompt with gaps to fill in, so people needn't start from an empty box. |
+| [Reasoning](https://glowyx-ui.com/docs/components/reasoning/) | The assistant's thinking, folded away under one line that says how long it took. |
 | [Response Comparison](https://glowyx-ui.com/docs/components/response-comparison/) | Two or more answers to one prompt side by side, to read together and choose the better. |
+| [Sources](https://glowyx-ui.com/docs/components/sources/) | The pages and documents an answer stands on, as a short list that opens. |
+| [Streaming Text](https://glowyx-ui.com/docs/components/streaming-text/) | Shows an answer while it arrives, with the Markdown engine of your choice or none. |
 | [Tool Approval](https://glowyx-ui.com/docs/components/tool-approval/) | Asks a person before the assistant does something, and shows exactly what it will do. |
+| [Tool Call](https://glowyx-ui.com/docs/components/tool-call/) | Shows a tool the assistant used: its state, what went in and what came out. |
 | [Tool Picker](https://glowyx-ui.com/docs/components/tool-picker/) | Switches on what the assistant may use in this chat: search, files, connected apps. |
 | [Voice Input](https://glowyx-ui.com/docs/components/voice-input/) | A microphone button for a prompt: speak, see that you are heard, and get text or sound. |
 | [Voice Orb](https://glowyx-ui.com/docs/components/voice-orb/) | Shows whether a voice assistant listens, thinks or speaks, and moves with the sound. |
@@ -630,10 +638,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
+| [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
+| [Page Opening](https://glowyx-ui.com/docs/blocks/page-intro-plain/) | The top of an inside page: where people are, its title and one sentence. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
 | [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
 | [Questions in One Column](https://glowyx-ui.com/docs/blocks/questions-accordion/) | Six to ten common questions in a centred column, each opening to its answer. |

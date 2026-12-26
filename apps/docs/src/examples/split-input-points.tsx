@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldDescription, FieldLabel, SplitInput } from "glowyx-ui";
 
 const wishes = [
