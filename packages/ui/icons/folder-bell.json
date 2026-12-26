@@ -1,0 +1,14 @@
+{
+  "id": "folder-bell",
+  "title": "Folder with bell",
+  "category": "files",
+  "tags": [
+    "directory reminder",
+    "directory notification",
+    "directory alarm",
+    "notify about directory",
+    "files reminder",
+    "files notification"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-bell" }]
+}

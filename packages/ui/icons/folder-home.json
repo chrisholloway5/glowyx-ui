@@ -1,0 +1,14 @@
+{
+  "id": "folder-home",
+  "title": "Folder with house",
+  "category": "files",
+  "tags": [
+    "home directory",
+    "directory at home",
+    "household directory",
+    "house directory",
+    "home files",
+    "files at home"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-home" }]
+}

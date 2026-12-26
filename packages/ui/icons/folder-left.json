@@ -1,0 +1,15 @@
+{
+  "id": "folder-left",
+  "title": "Folder with arrow left",
+  "category": "files",
+  "tags": [
+    "previous directory",
+    "directory back",
+    "incoming directory",
+    "receive directory",
+    "previous files",
+    "files back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "folder" }, { "part": "badge-arrow-left" }]
+}

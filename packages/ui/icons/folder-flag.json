@@ -1,0 +1,14 @@
+{
+  "id": "folder-flag",
+  "title": "Folder with flag",
+  "category": "files",
+  "tags": [
+    "report directory",
+    "mark directory",
+    "flagged directory",
+    "important directory",
+    "report files",
+    "mark files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-flag" }]
+}

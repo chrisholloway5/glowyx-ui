@@ -1,0 +1,14 @@
+{
+  "id": "folder-shield",
+  "title": "Folder with shield",
+  "category": "files",
+  "tags": [
+    "directory protection",
+    "safe directory",
+    "directory security",
+    "insured directory",
+    "files protection",
+    "safe files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-shield" }]
+}

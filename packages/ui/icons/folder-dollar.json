@@ -1,0 +1,14 @@
+{
+  "id": "folder-dollar",
+  "title": "Folder with dollar sign",
+  "category": "files",
+  "tags": [
+    "directory price",
+    "directory cost",
+    "paid directory",
+    "directory payment",
+    "files price",
+    "files cost"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-dollar" }]
+}

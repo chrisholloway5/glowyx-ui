@@ -1,0 +1,14 @@
+{
+  "id": "folder-info",
+  "title": "Folder with info",
+  "category": "files",
+  "tags": [
+    "about directory",
+    "directory details",
+    "directory information",
+    "more about directory",
+    "about files",
+    "files details"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-info" }]
+}

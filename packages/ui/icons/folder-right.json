@@ -1,0 +1,15 @@
+{
+  "id": "folder-right",
+  "title": "Folder with arrow right",
+  "category": "files",
+  "tags": [
+    "next directory",
+    "forward directory",
+    "outgoing directory",
+    "move directory",
+    "next files",
+    "forward files"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "folder" }, { "part": "badge-arrow-right" }]
+}

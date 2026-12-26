@@ -1,0 +1,14 @@
+{
+  "id": "folder-question",
+  "title": "Folder with question mark",
+  "category": "files",
+  "tags": [
+    "directory help",
+    "unknown directory",
+    "directory missing",
+    "which directory",
+    "files help",
+    "unknown files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-question" }]
+}

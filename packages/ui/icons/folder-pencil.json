@@ -1,0 +1,14 @@
+{
+  "id": "folder-pencil",
+  "title": "Folder edit",
+  "category": "files",
+  "tags": [
+    "edit directory",
+    "change directory",
+    "rename directory",
+    "write directory",
+    "edit files",
+    "change files"
+  ],
+  "shapes": [{ "part": "folder" }, { "part": "badge-pencil" }]
+}
