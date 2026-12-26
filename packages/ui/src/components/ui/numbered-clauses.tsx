@@ -345,8 +345,8 @@ export const Clauses = forwardRef<HTMLElement, ClausesProps>(function Clauses(
       gapOf(size, 1),
       textClasses({ size: size === "md" ? "body" : "body-sm" }),
       size === "md"
-        ? "[--glowyx-clauses-column:var(--glowyx-numbered-clauses-column,2.5rem)] sm:[--glowyx-clauses-column:var(--glowyx-numbered-clauses-column,3.25rem)]"
-        : "[--glowyx-clauses-column:var(--glowyx-numbered-clauses-column,2.25rem)] sm:[--glowyx-clauses-column:var(--glowyx-numbered-clauses-column,2.75rem)]",
+        ? "[--glowyx-clauses-column:calc(var(--glowyx-numbered-clauses-column,3.25rem)*0.77)] sm:[--glowyx-clauses-column:var(--glowyx-numbered-clauses-column,3.25rem)]"
+        : "[--glowyx-clauses-column:calc(var(--glowyx-numbered-clauses-column,3.25rem)*0.7)] sm:[--glowyx-clauses-column:calc(var(--glowyx-numbered-clauses-column,3.25rem)*0.85)]",
     ),
     { ...props, children },
     ref,

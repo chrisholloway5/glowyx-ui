@@ -138,7 +138,7 @@ export default {
       name: "--glowyx-numbered-clauses-column",
       default: "3.25rem",
       description:
-        "The width of the column with the numbers of the first two levels. By default 2.5rem on a phone, and a little less with the size sm.",
+        "The width of the column with the numbers of the first two levels. A phone and the size sm take a part of it: 77 % and 85 %, and both together 70 %.",
     },
     {
       name: "--glowyx-numbered-clauses-inner",
@@ -146,6 +146,10 @@ export default {
       description: "The same for the levels below.",
     },
   ],
+  size: {
+    limit: 3300,
+    why: "It works out each number twice, from the children for the server and from the page once there is one, so that a reference to a later clause is right in the first HTML.",
+  },
   variants: { axes: { scheme: ["legal", "decimal", "articles"], size: ["sm", "md"] } },
   accessibility:
     "The clauses are lists in lists, and their titles are headings, from `headingLevel` down. The browser's own numbers are off, so each number is read once, before its clause. The number of a clause with an `id` is a link, and a stop for the Tab key: in a long text give ids to the clauses that people quote, or set `anchors` to `false`. Write what a `ClauseRef` is about into the sentence around it, or into the link.",
