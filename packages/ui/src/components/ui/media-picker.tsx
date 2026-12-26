@@ -883,7 +883,8 @@ const Tile = memo(function Tile({
         data-slot="media-picker-name"
         className={cn("min-w-0 truncate", isGrid ? "px-0.5 text-center" : "flex-1")}
       >
-        {asset.name}
+        {/* By itself: among Arabic the parts of "3-harbour.jpg" would change their places. */}
+        <bdi>{asset.name}</bdi>
       </span>
       {!isGrid && facts && (
         <span
@@ -891,7 +892,7 @@ const Tile = memo(function Tile({
           data-slot="media-picker-facts"
           className="shrink-0 text-muted-foreground text-xs tabular-nums @max-lg:hidden"
         >
-          {facts}
+          <bdi>{facts}</bdi>
         </span>
       )}
       {(multiple || isChosen || !isGrid) && (
@@ -1183,7 +1184,7 @@ function Details({
           >
             <div>
               <div data-slot="media-picker-details-name" className="wrap-anywhere font-medium">
-                {asset.name}
+                <bdi>{asset.name}</bdi>
               </div>
               <div data-slot="media-picker-details-kind" className="text-muted-foreground text-xs">
                 {words.oneOf(kind)}
@@ -1198,7 +1199,7 @@ function Details({
                         {name}
                       </dt>
                       <dd data-slot="media-picker-details-fact" className="wrap-anywhere">
-                        {fact}
+                        <bdi>{fact}</bdi>
                       </dd>
                     </div>
                   ),
@@ -1318,6 +1319,7 @@ interface ViewProps {
 function View({ library, search, onUse }: ViewProps) {
   const { words, size, folders, kinds, uploading, shown, isServer } = library;
   const input = useRef<HTMLInputElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const detailsId = useId();
   const [active, setActive] = useState<string | null>(null);
   const [isOpen, setOpen] = useState(false);
@@ -1326,6 +1328,12 @@ function View({ library, search, onUse }: ViewProps) {
   const isWaiting = library.loading && shown.length === 0;
   const isCut = !library.only && shown.length > library.limit;
   const choose = () => input.current?.click();
+  // It opens where the chosen file is, and not always at the top.
+  useIsomorphicLayoutEffect(() => {
+    const box = scroller.current;
+    const tile = box?.querySelector<HTMLElement>("[data-slot=media-picker-tile][data-selected]");
+    if (box && tile) box.scrollTop = tile.offsetTop - (box.clientHeight - tile.offsetHeight) / 2;
+  }, []);
   const folderItems = folders && [
     { value: "", label: words.allFolders, count: undefined },
     ...folders.map(({ id, name, count }) => ({ value: id, label: name, count })),
@@ -1497,6 +1505,7 @@ function View({ library, search, onUse }: ViewProps) {
             </span>
           )}
           <div
+            ref={scroller}
             data-slot="media-picker-scroller"
             className={cn(
               "relative min-h-0 flex-1 overscroll-contain",
