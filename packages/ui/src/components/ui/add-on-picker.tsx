@@ -1081,7 +1081,8 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
         )}
         {...props}
       >
-        {choice}
+        {/* All of a group stand in one Field, and each control would take its id. */}
+        {choice && <BaseField.Item render={contentsOnly}>{choice}</BaseField.Item>}
         {layout === "cards" && image != null && image !== false && (
           <CardPicture image={image} faded={disabled} />
         )}

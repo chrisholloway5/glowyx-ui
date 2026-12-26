@@ -321,6 +321,17 @@ describe("in a form", () => {
   });
 });
 
+it("gives every control an id of its own", () => {
+  const { container } = render(
+    <AddOnPicker currency="EUR">
+      <Extras />
+      <Drink />
+    </AddOnPicker>,
+  );
+  const ids = Array.from(container.querySelectorAll("[id]"), ({ id }) => id);
+  expect(ids.filter((id, at) => ids.indexOf(id) !== at)).toEqual([]);
+});
+
 it("finds options in components of their own", async () => {
   const onValueChange = vi.fn();
   render(
