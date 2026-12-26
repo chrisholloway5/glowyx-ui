@@ -174,16 +174,21 @@ const meant: Readonly<Record<string, RegExp>> = {
   duration: /duration$/,
 };
 
+const press = (page: Page) => page.locator("[aria-haspopup]").first().click();
 /** What is there only after a press or a word: the example, and how it opens. */
 const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
 > = {
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
+  lightbox: ["lightbox-mixed", (page) => page.getByRole("button").first().click()],
   "mentions-input": [
     "mentions-input-basic",
     (page) => page.getByRole("textbox").pressSequentially(" @"),
   ],
+  "model-picker": ["model-picker-basic", press],
+  "tool-picker": ["tool-picker-basic", press],
   "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
+  "voice-picker": ["voice-picker-basic", press],
 };
 
 const only = onlyPieces();
