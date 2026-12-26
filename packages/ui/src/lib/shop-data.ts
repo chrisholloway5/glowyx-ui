@@ -31,12 +31,12 @@ export type ShopMoment = string;
  * A photograph, a scene of Sample Pictures or a view of a Sample Good, for ShopPicture. `shows` says
  * which options are seen in it, such as `{ Colour: "moss" }`; without it, it goes with all of them.
  */
-export type Picture = ShopPictureProps["picture"] & {
+export type ShopPhoto = ShopPictureProps["picture"] & {
   shows?: Readonly<Record<string, string>> | undefined;
 };
 
 /** One thing in the stock. Its options are those of Variant Options. */
-export interface StockedVariant extends ProductVariant {
+export interface ShopVariant extends ProductVariant {
   price: string;
   /** What it cost before: the lowest price of the last 30 days, as the law of many countries has it. */
   was?: string | undefined;
@@ -49,7 +49,7 @@ export interface StockedVariant extends ProductVariant {
  * of your shop system into this, and hand its result to any shop template:
  *
  * @example
- * const toProduct = (item: ApiItem): Product => ({
+ * const toProduct = (item: ApiItem): ShopProduct => ({
  *   id: item.id,
  *   slug: item.handle,
  *   …
@@ -63,7 +63,7 @@ export interface StockedVariant extends ProductVariant {
  *   pictures: item.images.map(({ url, alt, width, height }) => ({ src: url, alt, width, height })),
  * });
  */
-export interface Product {
+export interface ShopProduct {
   id: string;
   /** Its part of the address: "/goods/rain-coat". */
   slug: string;
@@ -76,9 +76,9 @@ export interface Product {
   /** What people choose. Empty when there is one kind. */
   options: readonly ProductOption[];
   /** At least one. The first is what a list shows. */
-  variants: readonly StockedVariant[];
+  variants: readonly ShopVariant[];
   /** The first one is what a list shows. */
-  pictures: readonly Picture[];
+  pictures: readonly ShopPhoto[];
   facts: readonly { label: string; value: string }[];
   /** How to look after it, one line for each sign. */
   care: readonly string[];
@@ -95,7 +95,7 @@ export interface Product {
 }
 
 /** The states that Order States puts into words. */
-export type OrderStatus =
+export type ShopOrderStatus =
   | "placed"
   | "awaiting-payment"
   | "preparing"
@@ -110,8 +110,8 @@ export type OrderStatus =
   | "returned"
   | "refunded";
 
-export type ShipmentStatus = Extract<
-  OrderStatus,
+export type ShopShipmentStatus = Extract<
+  ShopOrderStatus,
   | "preparing"
   | "shipped"
   | "out-for-delivery"
@@ -120,16 +120,16 @@ export type ShipmentStatus = Extract<
   | "ready-for-pickup"
 >;
 
-export type ReturnStatus =
+export type ShopReturnStatus =
   "requested" | "label-ready" | "sent" | "received" | "checked" | "refunded" | "refused";
 
 /** Some of a line: two of three bowls. */
-export interface LinePart {
+export interface ShopLinePart {
   lineId: string;
   quantity: number;
 }
 
-export interface OrderLine {
+export interface ShopOrderLine {
   id: string;
   productId: string;
   variantId: string;
@@ -137,7 +137,7 @@ export interface OrderLine {
   name: string;
   /** In words: `{ Colour: "Moss", Size: "M" }`. */
   options: Readonly<Record<string, string>>;
-  picture: Picture;
+  picture: ShopPhoto;
   quantity: number;
   /** For one, as it was when it was bought. */
   price: string;
@@ -150,27 +150,27 @@ export interface OrderLine {
   notReturnable?: string | undefined;
 }
 
-export interface ShipmentEvent {
+export interface ShopShipmentEvent {
   at: ShopMoment;
   label: string;
   place?: string | undefined;
 }
 
-export interface Shipment {
+export interface ShopShipment {
   id: string;
-  lines: readonly LinePart[];
-  status: ShipmentStatus;
+  lines: readonly ShopLinePart[];
+  status: ShopShipmentStatus;
   carrier: string;
   trackingNumber: string;
   /** The newest first. */
-  events: readonly ShipmentEvent[];
+  events: readonly ShopShipmentEvent[];
   /** The day it is expected, or on which it came. */
   arrives?: PlainDate | undefined;
   /** Between these times, where the carrier says so. */
   window?: readonly [from: PlainTime, to: PlainTime] | undefined;
 }
 
-export interface OrderAmounts {
+export interface ShopAmounts {
   /** All lines together. */
   goods: string;
   discount?: { label: string; amount: string } | undefined;
@@ -181,29 +181,29 @@ export interface OrderAmounts {
   taxes: readonly { rate: number; gross: string; tax: string }[];
 }
 
-export interface OrderReturn {
+export interface ShopReturn {
   id: string;
-  lines: readonly LinePart[];
-  status: ReturnStatus;
+  lines: readonly ShopLinePart[];
+  status: ShopReturnStatus;
   reason: string;
   requestedAt: ShopMoment;
   /** What was paid back. */
   refund?: string | undefined;
 }
 
-export interface Order {
+export interface ShopOrder {
   number: string;
   shop: string;
   placedAt: ShopMoment;
-  status: OrderStatus;
+  status: ShopOrderStatus;
   customer: { name: string; email: string; guest?: boolean | undefined };
-  lines: readonly OrderLine[];
+  lines: readonly ShopOrderLine[];
   /** Empty until something is sent, and for what is cancelled. */
-  shipments: readonly Shipment[];
-  returns?: readonly OrderReturn[] | undefined;
+  shipments: readonly ShopShipment[];
+  returns?: readonly ShopReturn[] | undefined;
   /** An ISO 4217 code such as "EUR". */
   currency: string;
-  amounts: OrderAmounts;
+  amounts: ShopAmounts;
   payment: {
     /** A kind of Payment Mark. */
     kind: "card" | "bank" | "wallet" | "invoice" | "gift-card";
@@ -220,7 +220,7 @@ export interface Order {
   returnBy?: PlainDate | undefined;
 }
 
-export interface Review {
+export interface ShopReview {
   id: string;
   productId: string;
   rating: 1 | 2 | 3 | 4 | 5;
@@ -232,7 +232,7 @@ export interface Review {
   date: PlainDate;
   /** What helps to judge it: which size, how tall. */
   facts: readonly { label: string; value: string }[];
-  photos: readonly Picture[];
+  photos: readonly ShopPhoto[];
   /** How many found it helpful. */
   helpful: number;
   /** Written by somebody who bought it there. */
@@ -240,7 +240,7 @@ export interface Review {
   reply?: { author: string; date: PlainDate; text: string } | undefined;
 }
 
-export interface SavedAddress {
+export interface ShopSavedAddress {
   id: string;
   /** What its owner calls it: "Home". */
   label: string;
@@ -252,7 +252,7 @@ export interface SavedAddress {
 export interface ShopDepartment {
   id: string;
   name: string;
-  picture: Picture;
+  picture: ShopPhoto;
 }
 
 export interface ShopSettings {
@@ -284,10 +284,10 @@ export interface ShopSettings {
  * The pictures that go with what is chosen: those that show it, and those that go with everything. All
  * of them when no picture fits, since a page without a picture helps nobody.
  */
-export function picturesOf(
-  product: Pick<Product, "pictures">,
+export function productPhotos(
+  product: Pick<ShopProduct, "pictures">,
   chosen: ChosenOptions,
-): readonly Picture[] {
+): readonly ShopPhoto[] {
   const fitting = product.pictures.filter(({ shows = {} }) =>
     Object.entries(shows).every(([name, value]) => !chosen[name] || chosen[name] === value),
   );
@@ -351,12 +351,12 @@ interface Row {
   views?: readonly SampleGoodView[] | undefined;
   addedAt: PlainDate;
   taxRate?: number | undefined;
-  unit?: Product["unit"] | undefined;
+  unit?: ShopProduct["unit"] | undefined;
 }
 
 const slugOf = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-function product(row: Row): Product {
+function product(row: Row): ShopProduct {
   const { id, name, good, other, price, was, stars } = row;
   const manyColors = row.colors.length > 1;
   const sizes = other?.[1].map((size) => (typeof size === "string" ? [size, price] : size)) ?? [
@@ -385,7 +385,7 @@ function product(row: Row): Product {
       : []),
   ];
   const variants = row.colors.flatMap((color) =>
-    sizes.flatMap(([size = "", cost = price]): StockedVariant[] => {
+    sizes.flatMap(([size = "", cost = price]): ShopVariant[] => {
       const among = (list: readonly string[] = []) =>
         list.some((some) => some.split("/").every((part) => part === color || part === size));
       if (among(row.never)) return [];
@@ -407,7 +407,7 @@ function product(row: Row): Product {
   );
   const pictures = row.colors.flatMap((color) =>
     (row.views ?? ["front", "back", "in-use"]).map(
-      (view): Picture => ({
+      (view): ShopPhoto => ({
         good,
         view,
         color: colors[color][1],
@@ -1225,7 +1225,7 @@ const rows = (): readonly Row[] => [
 ];
 
 /** Forty-eight goods of seven departments. */
-export const sampleProducts: readonly Product[] = /* @__PURE__ */ rows().map(product);
+export const sampleProducts: readonly ShopProduct[] = /* @__PURE__ */ rows().map(product);
 
 const home: Address = {
   name: "Ida",
@@ -1253,14 +1253,14 @@ const parents: Address = {
 };
 
 /** Ida's three. Her parents' has no postcode, as many in Ireland are still written. */
-export const sampleAddresses: readonly SavedAddress[] = [
+export const sampleAddresses: readonly ShopSavedAddress[] = [
   { id: "home", label: "Home", address: home, usual: true },
   { id: "office", label: "Work", address: office },
   { id: "parents", label: "My parents", address: parents },
 ];
 
 /** The invented shop whose pages the samples are. */
-export const sampleSettings: ShopSettings = {
+export const sampleShop: ShopSettings = {
   name: "Pellwick",
   email: "hello@example.com",
   phone: "+44 1632 960 014",
@@ -1295,11 +1295,11 @@ export const sampleSettings: ShopSettings = {
 type Choice = readonly [
   variantId: string,
   quantity?: number,
-  own?: Pick<Partial<OrderLine>, "price" | "was" | "notReturnable">,
+  own?: Pick<Partial<ShopOrderLine>, "price" | "was" | "notReturnable">,
 ];
 
 /** A line for a variant, by its id. An unknown one stops the tests, not a page. */
-function lineOf([variantId, quantity = 1, own]: Choice, at: number): OrderLine {
+function lineOf([variantId, quantity = 1, own]: Choice, at: number): ShopOrderLine {
   const product = sampleProducts.find(({ variants }) =>
     variants.some(({ id }) => id === variantId),
   );
@@ -1316,7 +1316,7 @@ function lineOf([variantId, quantity = 1, own]: Choice, at: number): OrderLine {
     variantId,
     name: product.name,
     options: Object.fromEntries(labels),
-    picture: picturesOf(product, variant.options)[0] as Picture,
+    picture: productPhotos(product, variant.options)[0] as ShopPhoto,
     quantity,
     price,
     ...(variant.was ? { was: variant.was } : undefined),
@@ -1328,10 +1328,10 @@ function lineOf([variantId, quantity = 1, own]: Choice, at: number): OrderLine {
 
 /** Takes the discount off each rate by its share, puts the delivery to the higher one, and adds up. */
 function amountsOf(
-  lines: readonly OrderLine[],
+  lines: readonly ShopOrderLine[],
   shipping: string,
-  discount?: OrderAmounts["discount"],
-): OrderAmounts {
+  discount?: ShopAmounts["discount"],
+): ShopAmounts {
   const currency = "EUR";
   const rates = [...new Set(lines.map(({ taxRate }) => taxRate))].sort((a, b) => b - a);
   const goods = rates.map((rate) =>
@@ -1371,23 +1371,25 @@ interface OrderRow {
   number: string;
   shop?: string | undefined;
   placedAt: ShopMoment;
-  status?: OrderStatus | undefined;
+  status?: ShopOrderStatus | undefined;
   choices: readonly Choice[];
   shipping?: string | undefined;
-  discount?: OrderAmounts["discount"] | undefined;
-  payment?: Order["payment"] | undefined;
-  customer?: Order["customer"] | undefined;
+  discount?: ShopAmounts["discount"] | undefined;
+  payment?: ShopOrder["payment"] | undefined;
+  customer?: ShopOrder["customer"] | undefined;
   to?: Address | undefined;
   /** The day it came, for an order in one parcel that has nothing else to tell. */
   cameOn?: PlainDate | undefined;
   /** What parts it is sent in, by the places of the lines. */
-  shipments?: readonly (Omit<Shipment, "id" | "lines"> & { of: readonly number[] })[] | undefined;
-  returns?: Order["returns"] | undefined;
-  pickup?: Order["pickup"] | undefined;
+  shipments?:
+    | readonly (Omit<ShopShipment, "id" | "lines"> & { of: readonly number[] })[]
+    | undefined;
+  returns?: ShopOrder["returns"] | undefined;
+  pickup?: ShopOrder["pickup"] | undefined;
   arrives?: PlainDate | undefined;
 }
 
-function orderOf(row: OrderRow): Order {
+function orderOf(row: OrderRow): ShopOrder {
   const { number, placedAt, cameOn, to = home, customer = ida } = row;
   const lines = row.choices.map(lineOf);
   const shipments =
@@ -1427,7 +1429,7 @@ function orderOf(row: OrderRow): Order {
       ...shipment,
       id: `${number}-${at + 1}`,
       lines: of.map((place) => {
-        const { id, quantity } = lines[place] as OrderLine;
+        const { id, quantity } = lines[place] as ShopOrderLine;
         return { lineId: id, quantity };
       }),
     })),
@@ -1438,7 +1440,7 @@ function orderOf(row: OrderRow): Order {
     addresses: { delivery: to, billing: customer === ida ? home : to },
     ...(row.pickup ? { pickup: row.pickup } : undefined),
     ...(row.arrives ? { arrives: row.arrives } : undefined),
-    ...(delivered && last ? { returnBy: addDays(last, sampleSettings.returnDays) } : undefined),
+    ...(delivered && last ? { returnBy: addDays(last, sampleShop.returnDays) } : undefined),
   };
 }
 
@@ -1619,7 +1621,7 @@ const orderRows: readonly OrderRow[] = [
 ];
 
 /** Fifteen orders of two years, the newest first: fourteen of Ida's, and 5307 by a guest. */
-export const sampleOrders: readonly Order[] = /* @__PURE__ */ orderRows.map(orderOf);
+export const sampleOrders: readonly ShopOrder[] = /* @__PURE__ */ orderRows.map(orderOf);
 
 /** A picture that somebody took of their own. */
 const photo = (
@@ -1627,10 +1629,10 @@ const photo = (
   view: SampleGoodView,
   color: ColorName,
   alt: string,
-): Picture => ({ good, view, color: colors[color][1], alt });
+): ShopPhoto => ({ good, view, color: colors[color][1], alt });
 
 /** Some of the reviews that the goods count, the newest first for each of them. */
-export const sampleReviews: readonly Review[] = /* @__PURE__ */ (() => [
+export const sampleReviews: readonly ShopReview[] = /* @__PURE__ */ (() => [
   {
     id: "review-1",
     productId: "rain-coat",

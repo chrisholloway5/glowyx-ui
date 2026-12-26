@@ -5,22 +5,22 @@ import { addressFormat, addressLines } from "./address-formats.js";
 import { addDays, isPlainDate } from "./date-utils.js";
 import { multiplyMoney, sumMoney, toMinor } from "./money.js";
 import {
-  type Order,
-  type Picture,
-  type Product,
-  picturesOf,
+  productPhotos,
   SHOP_NOW,
+  type ShopOrder,
+  type ShopPhoto,
+  type ShopProduct,
   sampleAddresses,
   sampleOrders,
   sampleProducts,
   sampleReviews,
-  sampleSettings,
+  sampleShop,
 } from "./shop-data.js";
 import { findVariant, optionStates } from "./variant-options.js";
 
 const productById = new Map(sampleProducts.map((product) => [product.id, product]));
-const product = (id: string) => productById.get(id) as Product;
-const order = (number: string) => sampleOrders.find((one) => one.number === number) as Order;
+const product = (id: string) => productById.get(id) as ShopProduct;
+const order = (number: string) => sampleOrders.find((one) => one.number === number) as ShopOrder;
 const cents = (amount: string) => toMinor(amount, "EUR");
 
 /** Every text in the data, with the way to it. */
@@ -34,7 +34,7 @@ const everything = {
   sampleOrders,
   sampleReviews,
   sampleAddresses,
-  sampleSettings,
+  sampleShop,
 };
 
 describe("SHOP_NOW", () => {
@@ -42,7 +42,7 @@ describe("SHOP_NOW", () => {
     const text = new Intl.DateTimeFormat("en-GB", {
       dateStyle: "full",
       timeStyle: "short",
-      timeZone: sampleSettings.timeZone,
+      timeZone: sampleShop.timeZone,
     }).format(new Date(SHOP_NOW));
     expect(text).toMatch(/^Monday,? 12 January 2026.* 14:05$/);
   });
@@ -54,7 +54,7 @@ describe("sampleProducts", () => {
     expect(productById.size).toBe(48);
     expect(new Set(sampleProducts.map(({ slug }) => slug)).size).toBe(48);
     expect(new Set(sampleProducts.map(({ name }) => name)).size).toBe(48);
-    const departments = sampleSettings.departments.map(({ id }) => id);
+    const departments = sampleShop.departments.map(({ id }) => id);
     expect(departments).toHaveLength(7);
     expect(new Set(sampleProducts.map(({ category }) => category))).toEqual(new Set(departments));
     const drawn = sampleProducts.flatMap(({ pictures }) => pictures.map(({ good }) => good));
@@ -62,7 +62,7 @@ describe("sampleProducts", () => {
   });
 
   it("has what breaks a page: sold out, one variant, a long name, no reviews, one picture", () => {
-    const having = (test: (one: Product) => boolean) => sampleProducts.filter(test).length;
+    const having = (test: (one: ShopProduct) => boolean) => sampleProducts.filter(test).length;
     expect(having(({ variants }) => variants.every(({ available }) => available === false))).toBe(
       1,
     );
@@ -135,7 +135,7 @@ describe("sampleProducts", () => {
 describe("picturesOf", () => {
   it("gives the views of the chosen colour, and all when none is chosen", () => {
     const coat = product("rain-coat");
-    const views = picturesOf(coat, { Colour: "harbour", Size: "M" }).flatMap((picture) =>
+    const views = productPhotos(coat, { Colour: "harbour", Size: "M" }).flatMap((picture) =>
       picture.good ? [picture] : [],
     );
     expect(views.map(({ view }) => view)).toEqual([
@@ -147,18 +147,18 @@ describe("picturesOf", () => {
     ]);
     expect(new Set(views.map(({ color }) => color)).size).toBe(1);
     expect(views[0]?.alt).toContain("harbour");
-    expect(picturesOf(coat, {})).toHaveLength(coat.pictures.length);
+    expect(productPhotos(coat, {})).toHaveLength(coat.pictures.length);
   });
 
   it("keeps a picture that shows no option, and never gives none", () => {
-    const [any, moss]: Picture[] = [
+    const [any, moss]: ShopPhoto[] = [
       { src: "/a.jpg", alt: "In its box", width: 4, height: 5 },
       { good: "bowl", alt: "In moss", shows: { Colour: "moss" } },
     ];
-    const pictures = [any as Picture, moss as Picture];
-    expect(picturesOf({ pictures }, { Colour: "moss" })).toEqual(pictures);
-    expect(picturesOf({ pictures }, { Colour: "clay" })).toEqual([any]);
-    expect(picturesOf({ pictures: [moss as Picture] }, { Colour: "clay" })).toEqual([moss]);
+    const pictures = [any as ShopPhoto, moss as ShopPhoto];
+    expect(productPhotos({ pictures }, { Colour: "moss" })).toEqual(pictures);
+    expect(productPhotos({ pictures }, { Colour: "clay" })).toEqual([any]);
+    expect(productPhotos({ pictures: [moss as ShopPhoto] }, { Colour: "clay" })).toEqual([moss]);
   });
 });
 
@@ -324,7 +324,7 @@ describe("the data as a whole", () => {
       import { build } from "vite";
       const id = "one-export";
       const sizes = [];
-      for (const name of ["SHOP_NOW", "sampleSettings", "sampleReviews"]) {
+      for (const name of ["SHOP_NOW", "sampleShop", "sampleReviews"]) {
         const [{ output }] = await build({
           configFile: false,
           logLevel: "silent",
