@@ -63,7 +63,7 @@ describe("shapePath", () => {
     expect(shapePath(shape("line", { x1: "1", y1: "2", x2: "3", y2: "4" }))).toBe("M1 2L3 4");
     expect(shapePath(shape("polygon", { points: "0,0 4,0 4,4" }))).toBe("M0,0 4,0 4,4Z");
     expect(shapePath(shape("circle", { cx: "5", cy: "5", r: "2" }))).toBe(
-      "M3 5A2 2 0 1 1 7 5A2 2 0 1 1 3 5Z",
+      "M7 5A2 2 0 1 1 3 5A2 2 0 1 1 7 5Z",
     );
     expect(shapePath(shape("rect", { width: "4", height: "2" }))).toBe("M0 0L4 0L4 2L0 2L0 0Z");
     expect(shapePath(shape("circle", { r: "0" }))).toBe("");

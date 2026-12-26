@@ -141,7 +141,8 @@ export function shapePath(shape: Element, style?: CSSStyleDeclaration): string {
         get(round ? "r" : "ry"),
       ];
       if (!(rx > 0 && ry > 0)) return "";
-      return `M${cx - rx} ${cy}A${rx} ${ry} 0 1 1 ${cx + rx} ${cy}A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}Z`;
+      // From 3 o'clock on, clockwise, where a browser begins to count the dashes.
+      return `M${cx + rx} ${cy}A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}A${rx} ${ry} 0 1 1 ${cx + rx} ${cy}Z`;
     }
     case "rect": {
       // A class can give the radius too, and `auto` is the other one's.
