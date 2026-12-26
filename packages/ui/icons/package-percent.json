@@ -1,0 +1,14 @@
+{
+  "id": "package-percent",
+  "title": "Package with percent sign",
+  "category": "logistics",
+  "tags": [
+    "parcel discount",
+    "parcel rate",
+    "parcel offer",
+    "parcel sale",
+    "box discount",
+    "box rate"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-percent" }]
+}

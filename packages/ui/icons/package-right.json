@@ -1,0 +1,15 @@
+{
+  "id": "package-right",
+  "title": "Package with arrow right",
+  "category": "logistics",
+  "tags": [
+    "next parcel",
+    "forward parcel",
+    "outgoing parcel",
+    "move parcel",
+    "next box",
+    "forward box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "package" }, { "part": "badge-arrow-right" }]
+}
