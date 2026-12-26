@@ -14,7 +14,7 @@
 
 <!-- sync:badges -->
 
-[![584 components](https://img.shields.io/badge/components-584-7c3aed)](https://glowyx-ui.com/docs/components/)
+[![586 components](https://img.shields.io/badge/components-586-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![68 charts](https://img.shields.io/badge/charts-68-7c3aed)](https://glowyx-ui.com/docs/categories/charts/)
 [![50 effects](https://img.shields.io/badge/effects-50-7c3aed)](https://glowyx-ui.com/docs/components/)
 [![1,245 icons](https://img.shields.io/badge/icons-1%2C245-7c3aed)](https://glowyx-ui.com/docs/icons/)
@@ -24,7 +24,7 @@
 
 <!-- /sync:badges -->
 
-Glowyx UI gives React <!-- sync:components -->584 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->.
+Glowyx UI gives React <!-- sync:components -->586 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->.
 
 Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
 
@@ -207,7 +207,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Background effects** (8)](https://glowyx-ui.com/docs/categories/background-effects/): Aurora, Beams, Grid Pattern, Media Backdrop, Particles, Pause Motion, Seeded Art, Waves
 - [**Interactive effects** (28)](https://glowyx-ui.com/docs/categories/interactive-effects/): Spotlight Card, Tilt Card, Border Beam, Marquee, Dock, Magnetic, Flip Card, Scroll Scene
 - [**Animated icons** (33)](https://glowyx-ui.com/docs/categories/icons/): Menu Close Icon, Copy Check Icon, Theme Icon, Play Pause Icon, Favourite Icons, Chevron Toggle Icon, Task Status Icon, Animated Weather Icons
-- [**Chat and AI** (37)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
+- [**Chat and AI** (39)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
 - [**Commerce** (50)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
 - **Templates** (1): Software Product
 - [**Website sections** (19)](https://glowyx-ui.com/docs/blocks/): Hero with a Screen Below, Site Header with Menus, Features in Tabs, Pricing Cards, Testimonials in a Grid, Questions in One Column, Centred Call to Action, Site Footer with Columns
@@ -219,7 +219,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->27,543 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->27,577 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
 
 To find a piece, press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility.
 

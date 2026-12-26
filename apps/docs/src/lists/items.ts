@@ -54,6 +54,7 @@ import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
+import askSelectionItem from "../content/items/ask-selection.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import asyncComboboxItem from "../content/items/async-combobox.ts";
 import attachmentItem from "../content/items/attachment.ts";
@@ -134,6 +135,7 @@ import cartLineItem from "../content/items/cart-line.ts";
 import cartLinesItem from "../content/items/cart-lines.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
+import changeReviewItem from "../content/items/change-review.ts";
 import changelogPageItem from "../content/items/changelog-page.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
@@ -303,6 +305,7 @@ import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
 import dialogLayoutItem from "../content/items/dialog-layout.ts";
 import diffLinesItem from "../content/items/diff-lines.ts";
+import diffProseItem from "../content/items/diff-prose.ts";
 import diffViewerItem from "../content/items/diff-viewer.ts";
 import diffViewerRowsItem from "../content/items/diff-viewer-rows.ts";
 import differenceChartItem from "../content/items/difference-chart.ts";
@@ -669,6 +672,7 @@ import marimekkoNamesItem from "../content/items/marimekko-names.ts";
 import marimekkoTilesItem from "../content/items/marimekko-tiles.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
+import markedTextItem from "../content/items/marked-text.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import maskPainterItem from "../content/items/mask-painter.ts";
 import maskPainterDrawingItem from "../content/items/mask-painter-drawing.ts";
@@ -1790,7 +1794,9 @@ export const items = listOf(
   agentQuestionItem,
   agentRunListItem,
   agentScreenItem,
+  askSelectionItem,
   attachmentItem,
+  changeReviewItem,
   chatNoticeItem,
   conversationItem,
   conversationListItem,
@@ -2318,6 +2324,7 @@ export const items = listOf(
   useDialogBodyItem,
   dialogFrameItem,
   diffLinesItem,
+  diffProseItem,
   diffViewerRowsItem,
   directionProviderItem,
   dockLensItem,
@@ -2403,6 +2410,7 @@ export const items = listOf(
   marimekkoTilesItem,
   markActionItem,
   markStepsItem,
+  markedTextItem,
   maskPainterDrawingItem,
   matchScoreItem,
   matrixCellsItem,

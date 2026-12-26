@@ -508,7 +508,7 @@ export interface PromptQuoteOwnProps {
   /** The words that are quoted. */
   text: string;
   /** Whose they are, or where they stand: `"Assistant"`. */
-  from?: ReactNode;
+  from?: ReactNode | undefined;
   /** Goes to where the words stand. It makes the quote a button. */
   onJump?: (() => void) | undefined;
   /** Adds a cross that takes the quote away. It works for as long as a returned promise does. */

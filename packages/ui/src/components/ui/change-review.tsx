@@ -737,7 +737,7 @@ export interface ChangeReviewBarOwnProps {
   /** The views that people can choose from, such as `["inline", "side", "result"]`. Default: no choice. */
   views?: readonly ChangeReviewView[] | undefined;
   /** More tools, such as a ToolbarButton that asks for another version. They stand before the last ones. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 export type ChangeReviewBarProps = ChangeReviewBarOwnProps &
   Omit<ToolbarProps, keyof ChangeReviewBarOwnProps | "label">;

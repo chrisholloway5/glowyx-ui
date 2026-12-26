@@ -251,7 +251,8 @@ test("stands by its words on a page from right to left @engines", async ({ page 
   await mark(page, ["answer", 3], ["answer", 17]);
   await expect(bar(page)).toBeVisible();
   const words = await page.evaluate(() => {
-    const { left, right } = getSelection()?.getRangeAt(0).getBoundingClientRect() as DOMRect;
+    const range = getSelection()?.getRangeAt(0) as Range;
+    const { left, right } = range.getBoundingClientRect();
     return (left + right) / 2;
   });
   const { x, width } = await boxOf(bar(page));
@@ -279,7 +280,6 @@ test("takes all the room there is, and none while its words are out of sight @en
   await expect(bar(page)).toBeHidden();
   expect(await widthOfText()).toBe(0);
   await scroll(0);
-  await expect(bar(page)).toBeVisible();
   await expect(bar(page)).toBeVisible();
   const narrow = await boxOf(bar(page));
   // As after a phone was turned.
