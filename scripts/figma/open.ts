@@ -221,7 +221,10 @@ const changed = (styles: Styles, changes: Changes): Styles =>
 export async function readPage(page: Page, selector: string, dyes: Dyes): Promise<Reading> {
   const tools = await page.context().newCDPSession(page);
   try {
-    await page.evaluate(() => window.figmaRead.forget());
+    await page.evaluate(() => {
+      window.figmaRead.unfold();
+      window.figmaRead.forget();
+    });
     const [roots, gradients, wanted] = await page.evaluate(
       (selector) =>
         [

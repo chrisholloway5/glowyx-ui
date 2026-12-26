@@ -18,6 +18,8 @@ export interface RawBox {
   box: Rect;
   /** Set when it is turned, flipped or stretched. */
   turned?: true;
+  /** An element in a line of text that takes several lines: its part on each. */
+  pieces?: Rect[];
   /** The words of a text field, which are in no text node. */
   field?: {
     text: string;
@@ -25,6 +27,8 @@ export interface RawBox {
     width: number;
     /** How high a line is that nobody sets: a field of one line has no other. */
     height: number;
+    /** How many lines the words take in a field of several. */
+    lines?: number;
   };
   /** The address of an image. */
   image?: string;
@@ -42,6 +46,11 @@ export interface RawText {
   lines: Rect[];
   /** What stands on each line, when there are several. */
   broken?: string[];
+  /** How wide a space is that the page shows before the words, and after them. */
+  lead?: number;
+  tail?: number;
+  /** The element whose line under or through the words it is, when that is another. */
+  lined?: string;
 }
 
 /** A shape of an SVG, in the units of the page. */
@@ -49,6 +58,8 @@ export interface RawShape {
   is: "shape";
   key: string;
   data: string;
+  /** The dashes of its line and where they begin, in its own units. */
+  dashes?: { pattern: number[]; offset: number };
   matrix: readonly [number, number, number, number, number, number];
   /** Every element around it up to the svg, whose opacity counts too. */
   within: string[];
@@ -66,7 +77,13 @@ export interface RawLabel {
   within: string[];
 }
 
-export type RawKid = RawBox | RawText | RawShape | RawLabel;
+/** What stands in an SVG and is no shape, no text and no group: a picture, for one. */
+export interface RawOther {
+  is: "other";
+  tag: string;
+}
+
+export type RawKid = RawBox | RawText | RawShape | RawLabel | RawOther;
 
 /** For each key what `PROPS` and `MAPPED` come to, in their order. */
 export type Styles = Record<string, string[]>;
@@ -167,6 +184,23 @@ function clipOf(element: Element): Rect | undefined {
   return [from.x, from.y, width.baseVal.value * matrix.a, height.baseVal.value * matrix.d];
 }
 
+/** The dashes of a line. A page may say how long it takes the line to be, and count them in that. */
+function dashesOf(shape: SVGGeometryElement, style: CSSStyleDeclaration): RawShape["dashes"] {
+  if (style.strokeDasharray === "none" || style.strokeDasharray === "") return undefined;
+  const said = shape.pathLength.baseVal;
+  const scale = said > 0 ? shape.getTotalLength() / said : 1;
+  const pattern = style.strokeDasharray.split(/[\s,]+/).map((dash) => number(dash) * scale);
+  if (pattern.every((dash) => dash === 0)) return undefined;
+  return {
+    pattern: pattern.length % 2 === 1 ? [...pattern, ...pattern] : pattern,
+    offset: number(style.strokeDashoffset) * scale,
+  };
+}
+
+/** What draws nothing by itself. */
+const silent =
+  /^(defs|symbol|title|desc|style|metadata|linearGradient|radialGradient|clipPath|mask|pattern|marker|filter|animate|animateTransform|animateMotion|set|view)$/;
+
 function drawings(
   parent: Element,
   within: string[],
@@ -197,10 +231,12 @@ function drawings(
       const data = pathOf(element);
       if (!matrix || !data || style.visibility === "hidden") continue;
       const { a, b, c, d, e, f } = matrix;
+      const dashes = dashesOf(element, style);
       found.push({
         is: "shape",
         key,
         data,
+        ...(dashes && { dashes }),
         matrix: [a, b, c, d, e, f],
         within,
         ...(cut && { clip: cut }),
@@ -212,7 +248,7 @@ function drawings(
       }
     } else if (element.tagName === "g" || element.tagName === "svg" || element.tagName === "a") {
       drawings(element, [...within, key], cut, found);
-    }
+    } else if (!silent.test(element.tagName)) found.push({ is: "other", tag: element.tagName });
   }
 }
 
@@ -242,7 +278,26 @@ function fieldOf(element: Element, style: CSSStyleDeclaration): RawBox["field"] 
   } else if (element instanceof HTMLSelectElement) {
     text = element.selectedOptions[0]?.label ?? "";
   } else return undefined;
-  return text === "" ? undefined : { text, placeholder, ...sizeOf(text, style) };
+  if (text === "") return undefined;
+  const lines = element instanceof HTMLTextAreaElement && linesOf(text, element, style);
+  return { text, placeholder, ...sizeOf(text, style), ...(lines && { lines }) };
+}
+
+/** How many lines some words take in a field of several. */
+function linesOf(text: string, field: HTMLTextAreaElement, style: CSSStyleDeclaration): number {
+  const probe = document.createElement("div");
+  // A line that is still empty has its height too.
+  probe.textContent = text.replace(/\n$/, "\n ");
+  Object.assign(probe.style, { position: "absolute", visibility: "hidden" });
+  for (const name of ["font", "letterSpacing", "textTransform", "wordBreak"] as const)
+    probe.style[name] = style[name];
+  Object.assign(probe.style, { whiteSpace: "pre-wrap", overflowWrap: "break-word" });
+  probe.style.width = `${field.clientWidth - number(style.paddingLeft) - number(style.paddingRight)}px`;
+  probe.style.lineHeight = "20px";
+  document.body.append(probe);
+  const lines = Math.max(1, Math.round(probe.getBoundingClientRect().height / 20));
+  probe.remove();
+  return lines;
 }
 
 /** Controls whose parts are the browser's own, unless a sheet takes them away. */
@@ -275,20 +330,47 @@ function brokenText(node: Text, range: Range): string[] {
   return lines.map((line) => line.replace(/\s+/g, " ").trim());
 }
 
+/** How wide the spaces are that the page shows at one end of a text. */
+function spaceOf(node: Text, range: Range, from: number, to: number): number {
+  if (from >= to) return 0;
+  range.setStart(node, from);
+  range.setEnd(node, to);
+  return Array.from(range.getClientRects()).reduce((sum, { width }) => sum + width, 0);
+}
+
+/** The element whose line is drawn under or through a text. It goes on into what is in it. */
+function linedBy(parent: Element): Element | undefined {
+  for (let at: Element | null = parent; at; at = at.parentElement) {
+    const style = getComputedStyle(at);
+    if (style.textDecorationLine !== "none") return at;
+    const isApart = /^inline-/.test(style.display) || /absolute|fixed/.test(style.position);
+    if (isApart || style.float !== "none") return undefined;
+  }
+  return undefined;
+}
+
 /** Text as the page shows it, where several spaces are one. */
 function textOf(node: Text, style: CSSStyleDeclaration): RawText | undefined {
   const range = document.createRange();
   range.selectNodeContents(node);
   const lines = Array.from(range.getClientRects(), rectOf).filter(([, , width]) => width > 0);
   if (lines.length === 0) return undefined;
-  const text = style.whiteSpace.startsWith("pre") ? node.data : node.data.replace(/\s+/g, " ");
+  const isPlain = !style.whiteSpace.startsWith("pre");
+  const text = isPlain ? node.data.replace(/\s+/g, " ") : node.data;
   const parent = node.parentElement as Element;
+  const broken = lines.length > 1 && brokenText(node, range);
+  const lead = isPlain && spaceOf(node, range, 0, node.data.search(/\S|$/));
+  const tail = isPlain && spaceOf(node, range, node.data.trimEnd().length, node.length);
+  const lined = linedBy(parent);
   return {
     is: "text",
     key: keyOf(parent),
     text,
     lines,
-    ...(lines.length > 1 && { broken: brokenText(node, range) }),
+    ...(broken && { broken }),
+    ...(lead && { lead }),
+    ...(tail && { tail }),
+    ...(lined && lined !== parent && { lined: keyOf(lined) }),
   };
 }
 
@@ -314,6 +396,10 @@ function readBox(element: Element): RawBox | undefined {
   const slot = element.getAttribute("data-slot");
   const role = element.getAttribute("role");
   const classes = element instanceof SVGElement ? element.getAttribute("class") : null;
+  const pieces =
+    style.display === "inline"
+      ? Array.from(element.getClientRects(), rectOf).filter(([, , width]) => width > 0)
+      : [];
   return {
     is: "box",
     key: keyOf(element),
@@ -322,12 +408,48 @@ function readBox(element: Element): RawBox | undefined {
     ...(role && { role }),
     ...(classes && { classes }),
     box: rectOf(element.getBoundingClientRect()),
+    ...(pieces.length > 1 && { pieces }),
     ...(!isPlainMatrix(style.transform) && !(element instanceof SVGElement) && { turned: true }),
     ...(field && { field }),
     ...(isNative(element, style) && { native: true }),
     ...(element instanceof HTMLImageElement && { image: element.currentSrc || element.src }),
     kids,
   };
+}
+
+/**
+ * Puts what each `<use>` shows in its place. A copy has the style that it takes from where it stands, and
+ * the browser keeps its own out of reach.
+ */
+export function unfold(): void {
+  for (const use of document.querySelectorAll<SVGUseElement>("svg use")) {
+    const shown = document.getElementById(use.href.baseVal.replace(/^#/, ""));
+    if (!shown || shown.contains(use)) continue;
+    const isSymbol = shown instanceof SVGSymbolElement;
+    const copy = shown.cloneNode(true) as Element;
+    const inside = isSymbol ? document.createElementNS(shown.namespaceURI, "svg") : copy;
+    inside.removeAttribute("id");
+    const [x, y, width, height] = (["x", "y", "width", "height"] as const).map(
+      (name) => use[name].baseVal.value,
+    );
+    if (isSymbol) {
+      for (const name of ["viewBox", "preserveAspectRatio"]) {
+        const value = shown.getAttribute(name);
+        if (value !== null) inside.setAttribute(name, value);
+      }
+      inside.setAttribute("overflow", "visible");
+      if (width) inside.setAttribute("width", String(width));
+      if (height) inside.setAttribute("height", String(height));
+      inside.append(...copy.childNodes);
+    }
+    const group = document.createElementNS(use.namespaceURI, "g");
+    for (const { name, value } of use.attributes)
+      if (!/^(xlink:)?href$|^(x|y|width|height)$/.test(name)) group.setAttribute(name, value);
+    const own = use.getAttribute("transform") ?? "";
+    group.setAttribute("transform", `${own} translate(${x} ${y})`.trim());
+    group.append(inside);
+    use.replaceWith(group);
+  }
 }
 
 /** Forgets the elements of an earlier page. */

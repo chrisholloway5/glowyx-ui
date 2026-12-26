@@ -1,11 +1,14 @@
 /** Paths as Figma reads them: M, L, C and Z in absolute numbers, with one space between all parts. */
 import {
+  lengthOf,
   type Matrix,
   type Point,
   parsePath,
   pointAt,
   type Segment,
   type Subpath,
+  slice,
+  subpathLength,
   transform,
 } from "../icons/geometry.ts";
 
@@ -114,6 +117,56 @@ export const moved = (data: string, matrix: Matrix): Subpath[] =>
     parsePath(data).map(({ segments, closed }) => ({ segments: segments.flatMap(curves), closed })),
     matrix,
   );
+
+/** The part of an open or closed line between two lengths along it. */
+function part({ segments }: Subpath, from: number, to: number): Subpath {
+  let gone = 0;
+  const found: Segment[] = [];
+  for (const segment of segments) {
+    const long = lengthOf(segment);
+    const [start, end] = [Math.max(0, from - gone), Math.min(long, to - gone)];
+    if (long > 0 && end - start > 1e-6) found.push(slice(segment, start / long, end / long));
+    gone += long;
+  }
+  return { segments: found, closed: false };
+}
+
+/** More dashes than this are a pattern along a line, and no arc of a ring or a stretch of a way. */
+const FEW = 6;
+
+/**
+ * The dashes of a line as lines of their own. Figma has a pattern too, but it always begins where the
+ * line does, so a ring that is filled to a part would begin elsewhere. Undefined where the pattern will do.
+ */
+export function dashed(
+  subpaths: readonly Subpath[],
+  { pattern, offset }: { pattern: readonly number[]; offset: number },
+): Subpath[] | undefined {
+  const period = pattern.reduce((sum, dash) => sum + dash, 0);
+  if (period <= 0) return undefined;
+  const begins = ((offset % period) + period) % period;
+  const count = Math.max(...subpaths.map((one) => subpathLength(one) / period));
+  const isPattern = begins < 0.01 || period - begins < 0.01 || count > 50;
+  if (count * (pattern.length / 2) > FEW && isPattern) return undefined;
+  return subpaths.flatMap((subpath) => {
+    const long = subpathLength(subpath);
+    const found: [number, number][] = [];
+    for (let at = -begins; at < long; ) {
+      for (const [index, dash] of pattern.entries()) {
+        const [from, to] = [Math.max(0, at), Math.min(long, at + dash)];
+        const last = found.at(-1);
+        if (index % 2 === 0 && to - from > 1e-3) {
+          if (last && from - last[1] < 1e-3) last[1] = to;
+          else found.push([from, to]);
+        }
+        at += dash;
+      }
+    }
+    const [only] = found;
+    if (found.length === 1 && only && only[0] < 1e-3 && long - only[1] < 1e-3) return [subpath];
+    return found.map(([from, to]) => part(subpath, from, to));
+  });
+}
 
 /** A browser fills an open line as if it were closed. Figma doesn't. */
 export const closeAll = (subpaths: readonly Subpath[]): Subpath[] =>

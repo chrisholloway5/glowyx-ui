@@ -17,6 +17,8 @@ const UNFIT = [
   "a background that is no plain gradient",
   "a shadow without a surface",
   "dots at the left end of a line",
+  "a drawing with",
+  "a box on several lines",
 ];
 
 /** The reasons to leave a look out, from what was odd about it. */

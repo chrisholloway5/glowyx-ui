@@ -9,7 +9,7 @@ import { type Stack, stackOf, wrapped } from "./order.ts";
 import { said } from "./page/props.ts";
 import type { RawBox, RawKid, RawLabel, RawShape, RawText, Rect } from "./page/read.ts";
 import { Look, type Palette, svgGradient } from "./paints.ts";
-import { boundsOf, closeAll, moved, pathData } from "./shapes.ts";
+import { boundsOf, closeAll, dashed, moved, pathData } from "./shapes.ts";
 
 export type Axis = 0 | 1;
 /** What a sheet says of a width or a height: nothing, all there is, or a length. */
@@ -79,6 +79,17 @@ const union = (boxes: readonly Rect[]): Rect => {
 
 export { union };
 
+/** To which side the words of a text lie in a wider box, if they lie at one or in the middle. */
+function sideOf({ box, ink, lines, align }: TextDraft, [x, , width]: Rect) {
+  const [left, right] = [ink[0] - x, x + width - ink[0] - ink[2]];
+  // Several lines fill their box, or lie in it as they did before.
+  if (lines > 1 && Math.abs(box[0] - x) + Math.abs(box[2] - width) < 1) return align ?? "LEFT";
+  if (Math.abs(left) + Math.abs(right) < 1.2) return align ?? "LEFT";
+  if (Math.abs(left) < 0.6 && (align === undefined || lines === 1)) return "LEFT";
+  if (Math.abs(right) < 0.6) return "RIGHT";
+  return Math.abs(left - right) < 1.2 ? "CENTER" : undefined;
+}
+
 const familyOf = (css: string): KitRun["family"] => {
   const first = css.split(",")[0]?.trim().toLowerCase() ?? "";
   if (/mono|consolas|menlo|courier/.test(first)) return "mono";
@@ -135,12 +146,30 @@ export class Drafter {
     };
   }
 
-  #run(key: string, text: string): KitRun {
+  /** The line under or through some words. One that is drawn by an element around them goes on into them. */
+  #lined(look: Look): Pick<KitRun, "underline" | "strike" | "underlined"> {
+    const line = look.of("text-decoration-line");
+    if (line.includes("line-through")) return { strike: true };
+    if (!line.includes("underline")) return {};
+    const [offset, weight] = [
+      Number.parseFloat(look.of("text-underline-offset")),
+      Number.parseFloat(look.of("text-decoration-thickness")),
+    ];
+    const colour = look.colour("text-decoration-color");
+    const isOwn = JSON.stringify(colour) !== JSON.stringify(look.colour("color"));
+    const how = {
+      ...(Number.isFinite(offset) && { offset }),
+      ...(Number.isFinite(weight) && { weight }),
+      ...(colour && isOwn && { paint: colour }),
+    };
+    return { underline: true, ...(Object.keys(how).length > 0 && { underlined: how }) };
+  }
+
+  #run(key: string, text: string, lined = key): KitRun {
     const look = this.look(key);
     const size = look.px("font-size");
     const line = look.of("line-height");
     const spacing = look.px("letter-spacing");
-    const decoration = look.of("text-decoration-line");
     const [sizeVariable, weightVariable] = [look.length("font-size"), look.weight()];
     return {
       text,
@@ -151,8 +180,7 @@ export class Drafter {
       ...(look.of("font-style") !== "normal" && { italic: true as const }),
       ...(Math.abs(spacing) > 0.001 && { spacing }),
       ...(line !== "normal" && line !== "" && { line: Number.parseFloat(line) }),
-      ...(decoration.includes("underline") && { underline: true as const }),
-      ...(decoration.includes("line-through") && { strike: true as const }),
+      ...this.#lined(this.look(lined)),
       ...(look.of("text-transform") === "uppercase" && { upper: true as const }),
       ...(sizeVariable && { sizeVariable }),
       ...(weightVariable && { weightVariable }),
@@ -186,8 +214,8 @@ export class Drafter {
     room?: Rect,
     lineHeight = of.of("line-height"),
   ): TextDraft | undefined {
-    const runs: { key: string; text: string }[] = [];
-    for (const { key, text } of texts) {
+    const runs: { key: string; text: string; lined?: string | undefined }[] = [];
+    for (const { key, text, lined } of texts) {
       const before = runs.at(-1);
       const clean =
         /\s$/.test(before?.text ?? " ") && !of.of("white-space").startsWith("pre")
@@ -195,13 +223,24 @@ export class Drafter {
           : text;
       if (clean === "") continue;
       if (before && text === "\n") before.text = before.text.replace(/ +$/, "");
-      if (before?.key === key) before.text += clean;
-      else runs.push({ key, text: clean });
+      if (before?.key === key && before.lined === lined) before.text += clean;
+      else runs.push({ key, text: clean, lined });
     }
     const last = runs.at(-1);
     if (last) last.text = last.text.replace(/\s+$/, "");
     const real = runs.filter(({ text }) => text !== "");
-    const rects = texts.flatMap(({ lines }) => lines);
+    // A space at either end is no part of the words, and the page keeps room for it.
+    const said = texts.filter(({ text, lines }) => lines.length > 0 && text.trim() !== "");
+    const rects = said.flatMap(({ lines, lead = 0, tail = 0 }, at) =>
+      lines.map(([x, y, width, height], line): Rect => {
+        const [first, last] = [
+          at + line === 0,
+          at === said.length - 1 && line === lines.length - 1,
+        ];
+        const [before, after] = [first ? lead : 0, last ? tail : 0];
+        return [x + before, y, width - before - after, height];
+      }),
+    );
     if (real.length === 0 || rects.length === 0) return undefined;
 
     const middles: number[] = [];
@@ -210,7 +249,7 @@ export class Drafter {
       if (!middles.some((other) => Math.abs(other - middle) < h * 0.6)) middles.push(middle);
     }
     middles.sort((a, b) => a - b);
-    const drawn = real.map(({ key, text }) => this.#run(key, text));
+    const drawn = real.map(({ key, text, lined }) => this.#run(key, text, lined));
     const letters = union(rects);
     const given = Number.parseFloat(lineHeight);
     const line = Number.isNaN(given) ? undefined : given;
@@ -383,9 +422,19 @@ export class Drafter {
     if (!visible && kids.length === 1 && kid && bare && !kid.loose) {
       const same = (at: 1 | 3) => Math.abs(kid.box[at] - raw.box[at]) < 0.6;
       // A wrapper around one thing says how that thing is laid out, and is no layer of its own.
-      if (kid.is === "text" && same(1) && same(3)) {
+      const side = kid.is === "text" && same(1) && same(3) ? sideOf(kid, raw.box) : undefined;
+      if (kid.is === "text" && side) {
         const { name: _, ...rest } = common;
-        return [{ ...kid, ...rest, box: [raw.box[0], kid.box[1], width, kid.box[3]] }];
+        const { align: __, ...words } = kid;
+        return [
+          {
+            ...words,
+            ...rest,
+            ...(side !== "LEFT" && { align: side }),
+            opacity: kid.opacity * common.opacity,
+            box: [raw.box[0], kid.box[1], width, kid.box[3]],
+          },
+        ];
       }
       const exact = [0, 2].every((at) => Math.abs((kid.box[at] ?? 0) - (raw.box[at] ?? 0)) < 0.6);
       if (kid.is !== "text" && exact && same(1) && same(3) && !clips) {
@@ -439,12 +488,38 @@ export class Drafter {
       if (this.#isPlain(kid)) run.push(kid);
       else {
         flush();
-        kids.push(...this.draft(kid as RawBox, false, this.#slots.get(raw.key)));
+        for (const piece of this.#pieces(kid as RawBox))
+          kids.push(...this.draft(piece, false, this.#slots.get(raw.key)));
       }
     }
     flush();
     kids.push(...this.#pseudo(after));
     return kids;
+  }
+
+  /** An element that a line of text breaks in: a box on each line, with the words that stand there. */
+  #pieces(raw: RawBox): RawBox[] {
+    const { pieces, ...whole } = raw;
+    if (!pieces || this.look(raw.key).of("display") !== "inline") return [raw];
+    if (!raw.kids.every((kid) => this.#isPlain(kid))) {
+      this.#odd("a box on several lines");
+      return [raw];
+    }
+    const words = (raw.kids as (RawText | RawBox)[]).flatMap((kid) => this.#texts(kid));
+    return pieces.map((box) => ({
+      ...whole,
+      box,
+      kids: words.flatMap(({ lines, broken, ...text }): RawText[] =>
+        lines.flatMap((line, at) => {
+          const middle = line[1] + line[3] / 2;
+          const [x, wide] = [line[0] + line[2] / 2, box[0] + box[2]];
+          const isHere = middle > box[1] && middle < box[1] + box[3] && x > box[0] && x < wide;
+          return isHere
+            ? [{ is: "text", key: text.key, text: broken?.[at] ?? text.text, lines: [line] }]
+            : [];
+        }),
+      ),
+    }));
   }
 
   /** The words in a text field. */
@@ -458,7 +533,7 @@ export class Drafter {
     // Whatever the sheet says of the line, an <input> lays its words out in the font's own.
     const own = raw.tag === "input" ? "normal" : look.of("line-height");
     const line = own === "normal" ? height : Number.parseFloat(own) || size * 1.21;
-    const lines = area ? Math.max(1, Math.ceil(width / Math.max(1, wide))) : 1;
+    const lines = raw.field?.lines ?? 1;
     const top = area ? y : y + (high - line) / 2;
     const long = Math.min(width, wide);
     const align = look.of("text-align");
@@ -518,6 +593,8 @@ export class Drafter {
         const joined = vector && before && "kind" in before ? together(before, vector) : undefined;
         if (joined) parts[parts.length - 1] = joined;
         else if (vector) parts.push(vector);
+      } else if (kid.is === "other") {
+        this.#odd(`a drawing with <${kid.tag}>`);
       } else if (kid.is === "label") {
         const label = this.#label(kid);
         if (label) parts.push(label);
@@ -575,7 +652,15 @@ export class Drafter {
       (all, key) => all * Number(this.look(key).of("opacity") || 1),
       Number(look.of("opacity") || 1),
     );
-    const dashes = look.of("stroke-dasharray");
+    const dashes = shape.dashes && {
+      pattern: shape.dashes.pattern.map((dash) => dash * stretch),
+      offset: shape.dashes.offset * stretch,
+    };
+    const cut = drawn && dashes ? dashed(subpaths, dashes) : undefined;
+    if (cut && fill) this.#odd("a line in parts around a fill");
+    if (cut?.length === 0) return undefined;
+    const lines = cut ?? subpaths;
+    const at = boundsOf(lines);
     const cap = look.of("stroke-linecap");
     const join = look.of("stroke-linejoin");
     const rule = look.of("fill-rule") === "evenodd" ? "EVENODD" : "NONZERO";
@@ -584,7 +669,7 @@ export class Drafter {
     if (fill && drawn && open) this.#odd("an open line with a fill");
     const paths: KitPath[] = [
       {
-        data: pathData(fill && open ? closeAll(subpaths) : subpaths, -x, -y),
+        data: pathData(fill && open ? closeAll(lines) : lines, -at.left, -at.top),
         rule: fill ? rule : "NONE",
       },
     ];
@@ -592,7 +677,7 @@ export class Drafter {
     return {
       kind: "vector",
       name: "shape",
-      ...{ x, y, width, height },
+      ...{ x: at.left, y: at.top, width: at.right - at.left, height: at.bottom - at.top },
       across: "FIXED",
       down: "FIXED",
       paths,
@@ -615,10 +700,7 @@ export class Drafter {
               : join === "bevel"
                 ? ("BEVEL" as const)
                 : ("MITER" as const),
-          ...(dashes !== "none" &&
-            dashes !== "" && {
-              dash: dashes.split(/[\s,]+/).map((dash) => Number.parseFloat(dash) * stretch),
-            }),
+          ...(dashes && !cut && { dash: dashes.pattern }),
         },
       }),
     };

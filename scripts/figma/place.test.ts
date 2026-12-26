@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
 import { Drafter } from "./draft.ts";
-import type { RawBox, Rect } from "./page/read.ts";
+import type { RawBox, RawKid, RawText, Rect } from "./page/read.ts";
 import { Placer } from "./place.ts";
 import { type Drawn, SmallPage, smallPalette } from "./small-page.ts";
 import { makeBench, Ruler, settle } from "./try.ts";
@@ -357,6 +357,61 @@ describe("words", () => {
       ["Pay ", 400],
       ["now", 700],
     ]);
+  });
+
+  it("are underlined as the element says that draws the line", async () => {
+    const from = page();
+    const lined = {
+      "text-decoration-line": "underline",
+      "text-underline-offset": "4px",
+      "text-decoration-thickness": "auto",
+    };
+    const bold = from.box([0, 1, 30, 17], { look: { display: "inline", "font-weight": "700" } }, [
+      from.text("Read", [0, 1, 30]),
+    ]);
+    const link = from.box([0, 1, 60, 17], { look: { display: "inline", ...lined } }, [
+      from.text(" more", [30, 1, 30]),
+    ]);
+    const under = (kid: RawKid) => ({ ...(kid as RawText), lined: link.key });
+    const kids = [{ ...bold, kids: bold.kids.map(under) }, ...link.kids.map(under)];
+    const { kit } = await layersOf(from, from.box([0, 0, 90, 20], {}, [{ ...link, kids }]));
+    const [text] = kit.children;
+    const runs = text?.kind === "text" ? text.runs : [];
+    expect(runs.map(({ underline, underlined }) => [underline, underlined])).toEqual([
+      [true, { offset: 4 }],
+      [true, { offset: 4 }],
+    ]);
+  });
+
+  it("keep their side and how see-through they are when what is around them is no layer", async () => {
+    const from = page();
+    const shy = from.box([0, 0, 100, 20], { look: { opacity: "0.5", "text-align": "right" } }, [
+      from.text("Later", [68, 1, 32]),
+    ]);
+    const below = from.box([0, 24, 100, 20], { look: fill });
+    const { kit } = await layersOf(from, from.box([0, 0, 100, 44], {}, [shy, below]));
+    expect(kit.children[0]).toMatchObject({ kind: "text", align: "RIGHT", opacity: 0.5 });
+  });
+
+  it("lie on a box of their own on each line that a mark runs over", async () => {
+    const from = page();
+    const words = {
+      ...from.text("one two", [60, 1, 30]),
+      lines: [[60, 1, 30, 17] as Rect, [0, 21, 30, 17] as Rect],
+      broken: ["one ", "two"],
+    };
+    const mark = {
+      ...from.box([0, 0, 90, 40], { look: { display: "inline", ...fill } }, [words]),
+      pieces: [[60, 0, 30, 18] as Rect, [0, 20, 30, 18] as Rect],
+    };
+    const { kit } = await layersOf(from, from.box([0, 0, 90, 40], {}, [mark]));
+    const texts = (node: KitNode): string[] =>
+      node.kind === "text"
+        ? [node.runs.map(({ text }) => text).join("")]
+        : node.kind === "frame"
+          ? node.children.flatMap(texts)
+          : [];
+    expect(texts(kit).sort()).toEqual(["one", "two"]);
   });
 });
 
