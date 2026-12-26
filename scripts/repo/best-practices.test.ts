@@ -118,6 +118,32 @@ describe("the answers for the OpenSSF Best Practices badge", () => {
     expect(linked.filter((address) => !known.has(address.slice(site.length)))).toEqual([]);
   });
 
+  it("say what the settings of the tools do", () => {
+    const { overrides } = JSON.parse(readFileSync(join(repo, "biome.json"), "utf8")) as {
+      overrides: {
+        includes: string[];
+        linter?: { rules: Record<string, Record<string, string>> };
+      }[];
+    };
+    const withoutRule = overrides.filter(({ linter }) => linter);
+    const rules = withoutRule.flatMap(({ linter }) => Object.values(linter?.rules ?? {}));
+    expect(rules.flatMap((group) => Object.entries(group))).toEqual([
+      ["useHeadingContent", "off"],
+      ["noLabelWithoutControl", "off"],
+      ["noHeadElement", "off"],
+    ]);
+    const places = withoutRule.flatMap(({ includes }) => includes);
+    const testsOrDocs = /^(?:\*\*\/\*\.test\.tsx$|apps\/docs\/|scripts\/registry\/fixture\/)/;
+    expect(places.filter((place) => !testsOrDocs.test(place))).toEqual([]);
+    expect(reason("warnings_strict")).toContain(
+      "leaves out three rules, each only in tests or in the code of the docs site",
+    );
+
+    const review = readFileSync(join(repo, ".github/workflows/dependency-review.yml"), "utf8");
+    const severity = /fail-on-severity: (\w+)/.exec(review)?.[1];
+    expect(reason("dependency_monitoring")).toContain(`of ${severity} severity or worse fails`);
+  });
+
   it("fit what the site reads: at most 100 kB, and no text longer than 8,192 characters", () => {
     expect(Buffer.byteLength(text)).toBeLessThan(100_000);
     expect(Object.values(answers).filter((answer) => answer.length > 8192)).toEqual([]);
