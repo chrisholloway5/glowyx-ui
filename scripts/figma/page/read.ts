@@ -99,7 +99,7 @@ export interface RawGradient {
   kind: "linear" | "radial";
   units: string;
   /** x1 y1 x2 y2, or cx cy r. */
-  at: number[];
+  at: readonly number[];
   matrix: readonly [number, number, number, number, number, number];
   stops: { at: number; key: string }[];
 }
