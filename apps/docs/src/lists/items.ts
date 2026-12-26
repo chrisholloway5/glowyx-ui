@@ -333,6 +333,7 @@ import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
+import docsSiteItem from "../content/items/docs-site.ts";
 import documentStateIconItem from "../content/items/document-state-icon.ts";
 import documentViewerItem from "../content/items/document-viewer.ts";
 import documentViewerLayoutItem from "../content/items/document-viewer-layout.ts";
@@ -2461,6 +2462,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  docsSiteItem,
   portfolioItem,
   softwareSiteItem,
   articleEndItem,

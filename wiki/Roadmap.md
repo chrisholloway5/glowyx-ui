@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 257 finished, 6 being made, 148 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 258 finished, 6 being made, 147 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 315 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 510 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -34,7 +34,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
 | **React components**, with sections and pages to copy | 417 | +249 | +5 | **671** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
-| **Whole templates**: a finished website or app to start from | 0 | +2 | 0 | **2** | 10 or more | 0.3.0 | 20 % `■■□□□□□□□□` |
+| **Whole templates**: a finished website or app to start from | 0 | +3 | 0 | **3** | 10 or more | 0.3.0 | 30 % `■■■□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
 | **CSS variables**: settings for colours, sizes and corners | 636 | +315 | 0 | **951** | 2,000 or more | 0.6.0 | 47 % `■■■■□□□□□□` |
@@ -55,7 +55,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**693 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**694 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 170</summary>
@@ -113,9 +113,9 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Whole templates: 2</summary>
+<summary>Whole templates: 3</summary>
 
-Portfolio, Software Product
+Documentation, Portfolio, Software Product
 
 </details>
 
@@ -363,7 +363,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 257 finished, 6 being made, 148 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 808 React components.
+**By name:** 258 finished, 6 being made, 147 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 808 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -374,7 +374,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Sections and pages for websites | 30 | 0 | 53 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
-| Whole templates | 2 | 0 | 8 |
+| Whole templates | 3 | 0 | 7 |
 | For developers | 4 | 2 | 2 |
 | Fonts | 436 | 0 | 0 |
 
@@ -427,9 +427,9 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Whole templates: 8</summary>
+<summary>Whole templates: 7</summary>
 
-Accounts and Billing, Admin Panel, Agency, AI Chat, Documentation, Magazine, Online Shop, Restaurant
+Accounts and Billing, Admin Panel, Agency, AI Chat, Magazine, Online Shop, Restaurant
 
 </details>
 
@@ -512,7 +512,7 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 249 more React components, 2 more whole templates, 5,840 more icons, 402 more fonts, 315 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 249 more React components, 3 more whole templates, 5,840 more icons, 402 more fonts, 315 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
