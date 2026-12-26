@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { limits } from "./check.ts";
 import { drawing } from "./drawing.ts";
 import { flatten, type Subpath } from "./geometry.ts";
 import { letterSigns, letters } from "./letters.ts";
+import { difference, type Print, printOf } from "./pictures.ts";
+import { art } from "./styles.ts";
 
 const about = { id: "x", title: "X", category: "files", tags: ["one", "two", "three", "four"] };
 const make = (...shapes: unknown[]) => drawing({ ...about, shapes }, "x");
@@ -60,6 +63,28 @@ describe("small letters", () => {
         .filter(({ kind, from, to }) => kind === "line" && from[1] === to[1]);
       for (const { from } of levels)
         expect((from[1] - 0.75) / 1.5, char).toSatisfy(Number.isInteger);
+    }
+  });
+
+  it("look different from each other, which check.ts trusts", async () => {
+    const chars = [...letterSigns].filter((char) => /[A-Z0-9]/.test(char));
+    for (const height of [6, 7.5]) {
+      const prints = await Promise.all(
+        chars.map((char) => {
+          const { shapes } = make({ role: "line", letters: [char, 12, 8.25, height] });
+          return printOf(art({ shapes }, "outline"));
+        }),
+      );
+      const alike = chars.flatMap((char, one) =>
+        chars
+          .slice(0, one)
+          .filter(
+            (_, two) => difference(prints[one] as Print, prints[two] as Print) < limits.double,
+          )
+          .map((other) => other + char),
+      );
+      // A word says by itself which of the two it is. Alone, the letter is round.
+      expect(alike).toEqual(height === 6 ? ["0O"] : []);
     }
   });
 

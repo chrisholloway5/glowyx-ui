@@ -97,6 +97,8 @@ function enlarge(char: string, { width, strokes }: Sign): Sign {
 
 const large: Record<string, Sign> = {
   ...Object.fromEntries(Object.entries(signs).map(([char, one]) => [char, enlarge(char, one)])),
+  // Alone, an upright line is no letter yet.
+  I: sign(3, open([0, 0], [3, 0]), open([1.5, 0], [1.5, 7.5]), open([0, 7.5], [3, 7.5])),
   M: sign(7.5, open([0, 7.5], [0, 0], [3.75, 4.75], [7.5, 0], [7.5, 7.5])),
   W: sign(7.5, open([0, 0], [1.75, 7.5], [3.75, 2.5], [5.75, 7.5], [7.5, 0])),
   // Round, as the letters are, so that they aren't taken for a zero.
