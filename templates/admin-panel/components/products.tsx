@@ -155,7 +155,7 @@ function ProductsAt({
               .join(", ")}
           </span>
         ) : null;
-      default:
+      case "price":
         return <Money cents={product.price} />;
     }
   };

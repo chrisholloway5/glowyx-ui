@@ -188,7 +188,7 @@ function OrdersAt({
         );
       case "pieces":
         return <span className="font-mono text-[0.94em]">{numberText(order.pieces)}</span>;
-      default:
+      case "total":
         return <Money cents={order.total} />;
     }
   };

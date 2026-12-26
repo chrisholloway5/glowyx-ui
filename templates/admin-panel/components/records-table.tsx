@@ -2,7 +2,9 @@
 
 import {
   Checkbox,
+  type DataColumn,
   type DataTableModel,
+  LocalTime,
   Skeleton,
   Table,
   TableBody,
@@ -24,7 +26,7 @@ export interface RecordsTableProps<Row> {
   label: string;
   /** What each row is called: "Order 58213". */
   nameOf: (row: Row) => string;
-  /** Draws a cell. The first one holds the link that opens the row. */
+  /** Draws a cell. The first one holds the link that opens the row. `undefined` writes the column's own value. */
   cell: (row: Row, column: string) => ReactNode;
   /** Classes for a column, such as those that take it away on a phone. */
   classes?: Readonly<Record<string, string>>;
@@ -43,6 +45,12 @@ const edges = "first:ps-4 last:pe-4 lg:first:ps-6 lg:last:pe-6";
 /** The link that opens a row, wherever its cell puts it. */
 export const OPENS = "data-opens-row";
 const OPENING = `a[${OPENS}]`;
+
+/** What stands in a column that nobody has drawn yet: what it is sorted by, or the field of its name. */
+function plain<Row>(row: Row, { id, value }: DataColumn<Row>): ReactNode {
+  const found: unknown = value ? value(row) : (row as Record<string, unknown>)[id];
+  return found instanceof Date ? <LocalTime value={found} /> : found == null ? null : String(found);
+}
 
 /**
  * A table from edge to edge, whose head stays. J and K go through its rows, X ticks one, and a press
@@ -170,13 +178,15 @@ export function RecordsTable<Row>({
                     )}
                     {visibleColumns.map((column) => {
                       const look = `${edges} ${classes[column.id] ?? ""}`;
+                      const drawn = cell(row, column.id);
+                      const shown = drawn === undefined ? plain(row, column) : drawn;
                       return column.rowHeader ? (
                         <TableHead
                           key={column.id}
                           scope="row"
                           className={`font-normal text-foreground ${look}`}
                         >
-                          {cell(row, column.id)}
+                          {shown}
                         </TableHead>
                       ) : (
                         <TableCell
@@ -184,7 +194,7 @@ export function RecordsTable<Row>({
                           numeric={column.align === "end"}
                           className={look}
                         >
-                          {cell(row, column.id)}
+                          {shown}
                         </TableCell>
                       );
                     })}
