@@ -96,7 +96,9 @@ describe("DialogContent's layout", () => {
         </AlertDialogContent>
       </AlertDialog>,
     );
-    expect(slot("alert-dialog-content")).toHaveClass("max-w-md");
+    expect(slot("alert-dialog-content")).toHaveClass(
+      "max-w-(--glowyx-alert-dialog-width,--theme(--container-md))",
+    );
     rerender(
       <AlertDialog defaultOpen>
         <AlertDialogContent size="sm">
@@ -104,7 +106,7 @@ describe("DialogContent's layout", () => {
         </AlertDialogContent>
       </AlertDialog>,
     );
-    expect(slot("alert-dialog-content")).toHaveClass("max-w-[22rem]");
+    expect(slot("alert-dialog-content")).toHaveClass("max-w-(--glowyx-alert-dialog-width,22rem)");
   });
 });
 
