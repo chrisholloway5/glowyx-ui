@@ -4,10 +4,13 @@
   "category": "diagrams",
   "tags": ["flowchart", "logical or", "branch", "choice"],
   "shapes": [
-    { "role": "line", "line": [12, 2.25, 12, 5.25] },
-    { "role": "body", "circle": [12, 12, 6.75] },
-    { "role": "line", "line": [12, 18.75, 12, 21.75] },
-    { "role": "cut", "line": [5.25, 12, 18.75, 12] },
-    { "role": "cut", "line": [12, 5.25, 12, 18.75] }
+    { "role": "line", "line": [2.25, 12.75, 5.25, 12.75] },
+    { "role": "line", "line": [18.75, 12.75, 21.75, 12.75] },
+    { "role": "body", "circle": [12, 12.75, 6.75] },
+    { "role": "line", "line": [12, 3, 12, 6] },
+    { "role": "cut", "line": [5.25, 12.75, 18.75, 12.75], "only": "lines" },
+    { "role": "cut", "line": [12, 6, 12, 19.5], "only": "lines" },
+    { "role": "cut", "line": [7.5, 12.75, 16.5, 12.75], "only": "solid" },
+    { "role": "cut", "line": [12, 8.25, 12, 17.25], "only": "solid" }
   ]
 }

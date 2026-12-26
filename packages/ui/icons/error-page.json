@@ -3,10 +3,5 @@
   "title": "Error page",
   "category": "interface",
   "tags": ["404", "not found", "missing", "broken link"],
-  "shapes": [
-    { "part": "window" },
-    { "role": "dot", "circle": [8.75, 12.25, 1] },
-    { "role": "dot", "circle": [15.25, 12.25, 1] },
-    { "role": "cut", "arc": [12, 18.75, 3.75, 215, 325] }
-  ]
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["404", 12, 14.25] }]
 }
