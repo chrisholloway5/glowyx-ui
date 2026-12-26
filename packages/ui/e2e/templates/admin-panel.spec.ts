@@ -560,7 +560,7 @@ test.describe("a new product", () => {
     await expect(page.locator("main tbody")).toContainText("Bell, brass");
     await expect(page.locator("main tbody")).toContainText("€12.90");
     await page.keyboard.press("z");
-    await expect(page.getByText("No product is like that")).toBeVisible();
+    await expect(page.getByText("No product is like that").first()).toBeVisible();
   });
 
   test("asks before it is left half filled, and keeps it until somebody comes back", async ({
