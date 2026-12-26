@@ -489,8 +489,9 @@ function SortSelect({
 }) {
   const [now] = table.state.sort;
   const options = leafColumns(table.columns)
+    // The order of now is named also when people can't choose it.
     .filter(
-      ({ id, sortable }) => sortable && (!table.state.hidden.includes(id) || id === now?.column),
+      ({ id, sortable }) => id === now?.column || (sortable && !table.state.hidden.includes(id)),
     )
     .flatMap((column) =>
       (["ascending", "descending"] as const).map((direction) => ({

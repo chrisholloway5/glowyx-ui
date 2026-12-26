@@ -148,6 +148,15 @@ describe("DataTableCards", () => {
     expect(screen.getAllByRole("article")[0]).toHaveAccessibleName("Miller Bikes");
   });
 
+  it("names an order that people can't choose themselves", () => {
+    render(
+      <Orders options={{ defaultState: { sort: [{ column: "id", direction: "descending" }] } }} />,
+    );
+    expect(screen.getByRole("combobox", { name: "Sort by" })).toHaveDisplayValue(
+      "Number: Descending",
+    );
+  });
+
   it("has no list to sort where no column sorts, or where you say so", () => {
     const { rerender } = render(<Orders showSort={false} />);
     expect(screen.queryByRole("combobox")).toBeNull();
