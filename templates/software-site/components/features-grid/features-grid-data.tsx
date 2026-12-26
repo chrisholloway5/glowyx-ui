@@ -19,6 +19,10 @@ export interface GridFeature {
   link?: { label: string; href: string };
 }
 
+/**
+ * No page shows these: that of a feature has its own, in content/feature-pages.tsx. They stand
+ * where you put a `FeaturesGrid` without words.
+ */
 export const text = {
   title: "The small jobs take care of themselves",
   description: `${site.name} does the parts of an evening that nobody thanks you for.`,
@@ -31,38 +35,32 @@ export const features: readonly GridFeature[] = [
     title: "Shifts that swap themselves",
     description:
       "Somebody falls ill. Those who can step in are asked, and you hear who comes instead.",
-    link: { label: "More about shifts", href: "#shifts" },
   },
   {
     icon: <ArmchairIcon />,
     title: "One stock for all rooms",
     description:
       "Chairs, cables, the good projector: see where each thing is, and who has it next.",
-    link: { label: "More about stock", href: "#stock" },
   },
   {
     icon: <CoinsIcon />,
     title: "Costs beside the plan",
     description:
       "Hours and hires carry their price. You know the sum before you say yes, not after.",
-    link: { label: "More about costs", href: "#costs" },
   },
   {
     icon: <PrinterIcon />,
     title: "A page for the door",
     description: "One click prints the day on a sheet that can be read from two steps away.",
-    link: { label: "More about printing", href: "#printing" },
   },
   {
     icon: <UsersIcon />,
     title: "Guests counted as they come",
     description: "Two phones at two doors count together. When the room is full, both say so.",
-    link: { label: "More about counting", href: "#counting" },
   },
   {
     icon: <WifiOffIcon />,
     title: "Works in the cellar",
     description: "No signal under the stage? The day is on every phone, and catches up later.",
-    link: { label: "More about working offline", href: "#offline" },
   },
 ];

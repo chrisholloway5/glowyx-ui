@@ -1,12 +1,12 @@
 import { type BreadcrumbsEntry, SamplePicture } from "glowyx-ui";
 import type { ReactNode } from "react";
-import { site } from "@/content/site";
+import { pages, places, site } from "@/content/site";
 
+/** The page of a feature has a title and a sentence of its own, in content/features.ts. */
 export const text = {
-  title: `${site.name} for museums`,
-  description:
-    "Forty rooms, one long night, and every guide in the right place. This is how houses with a collection plan theirs.",
-  action: { label: "See a finished plan", href: "#example" },
+  title: site.name,
+  description: site.description,
+  action: { label: "Start a plan", href: places.start },
 };
 
 export const labels = {
@@ -25,9 +25,8 @@ export const locale = "en-US";
 
 /** From the first page to this one. The last entry is the page itself and needs no address. */
 export const trail: readonly BreadcrumbsEntry[] = [
-  { label: "Home", href: "#home" },
-  { label: "Who it's for", href: "#who" },
-  { label: "Museums" },
+  { label: "Home", href: pages.home.href },
+  { label: site.name },
 ];
 
 /** For `look="picture"`: an `img` with an empty `alt`, or any element that fills its box. */
