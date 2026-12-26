@@ -2,8 +2,8 @@
 
 import { Button, useInterval } from "glowyx-ui";
 import { type ReactNode, useState } from "react";
-import { labels as ourLabels } from "./blog-magazine-data";
 import { countSince } from "./blog-magazine-sample";
+import { labels as ourLabels } from "./blog-magazine-words";
 
 /** Every two minutes, and not while the tab is hidden. */
 const EVERY = 120_000;

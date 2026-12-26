@@ -3,10 +3,12 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { BlogMagazine } from "./blog-magazine";
-import * as data from "./blog-magazine-data";
+import * as sample from "./blog-magazine-data";
 import { BlogMagazineFresh } from "./blog-magazine-fresh";
+import * as words from "./blog-magazine-words";
 import { clockOf, newestFirst, zonesOf } from "./blog-magazine-zones";
 
+const data = { ...words, ...sample };
 const { labels, pieces, briefs, topics } = data;
 const left = "One day at the fish market, from three in the morning";
 
@@ -35,7 +37,7 @@ afterEach(() => {
 const headings = (level: number) =>
   screen.getAllByRole("heading", { level }).map((heading) => heading.textContent);
 const hrefs = () => screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-const titled = (id: string, more: Partial<data.MagazinePiece> = {}): data.MagazinePiece => ({
+const titled = (id: string, more: Partial<sample.MagazinePiece> = {}): sample.MagazinePiece => ({
   id,
   href: `#${id}`,
   title: `The piece ${id}`,
@@ -67,8 +69,6 @@ describe("BlogMagazine", () => {
       "Boats",
       "Workshop",
       "Kitchen",
-      "Garden",
-      "People",
     ]);
     expect(headings(4).slice(0, 3)).toEqual([
       "You wrote: the right way to coil a rope",

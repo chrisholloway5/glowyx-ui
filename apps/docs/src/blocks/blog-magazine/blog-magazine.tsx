@@ -27,9 +27,7 @@ import {
   briefs as ourBriefs,
   briefsHref as ourBriefsHref,
   fresh as ourFresh,
-  labels as ourLabels,
   lead as ourLead,
-  locale as ourLocale,
   now as ourNow,
   opinions as ourOpinions,
   pieces as ourPieces,
@@ -38,6 +36,7 @@ import {
   text,
 } from "./blog-magazine-data";
 import { BlogMagazineFresh } from "./blog-magazine-fresh";
+import { labels as ourLabels, locale as ourLocale } from "./blog-magazine-words";
 import { clockOf, newestFirst, zonesOf } from "./blog-magazine-zones";
 
 export interface BlogMagazineProps extends Omit<SectionProps, "title" | "children"> {

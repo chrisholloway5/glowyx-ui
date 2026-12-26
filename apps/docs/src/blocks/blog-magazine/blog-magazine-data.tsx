@@ -4,29 +4,6 @@ import type { ReactNode } from "react";
 /** The magazine, its town and everybody in it are made up. */
 export const text = { title: "Today in Varrowby" };
 
-export const labels = {
-  /** At the head: how old the page is. Below a header that has the date, write the time alone. */
-  asOf: (time: string, day: string) => `As of ${time} on ${day}`,
-  /** In its place, once more has come out. */
-  fresh: (count: number, time: string) =>
-    count === 1 ? `1 new piece since ${time}` : `${count} new pieces since ${time}`,
-  show: "Show them",
-  /** Beside the time of a change. */
-  updated: "Updated",
-  /** The names of the two lists with the lead, for a screen reader and for the eye. */
-  updates: "What has changed",
-  beside: "More on this",
-  briefs: "In brief",
-  allBriefs: "All briefs",
-  opinions: "In our opinion, and yours",
-  minutes: (minutes: number) => `${minutes} min read`,
-  /** As long as nothing has come out. */
-  none: "Nothing has come out yet.",
-};
-
-/** The language of the dates. */
-export const locale = "en-GB";
-
 /** When this page was put together. Yours is `new Date().toISOString()`, on the server that does it. */
 export const now = "2026-06-09T14:45";
 
@@ -50,18 +27,15 @@ const topic = (id: string, name: string): Topic => ({ id, name, href: `#topic-${
 const boats = topic("boats", "Boats");
 const workshop = topic("workshop", "Workshop");
 const kitchen = topic("kitchen", "Kitchen");
-const garden = topic("garden", "Garden");
 const harbour = topic("harbour", "Harbour");
-const people = topic("people", "People");
 
 /** The subjects that get a band, in the order of your header. One with fewer than two pieces left has none. */
-export const topics: readonly Topic[] = [boats, workshop, kitchen, garden, harbour, people];
+export const topics: readonly Topic[] = [boats, workshop, kitchen, harbour];
 
 const by = (id: string, name: string): Author => ({ id, name, href: `#author-${id}` });
 const ruth = by("ruth", "Ruth Ansbury");
 const ines = by("ines", "Ines Haddad");
 const marta = by("marta", "Marta Ellingrud");
-const tomas = by("tomas", "Tomas Wray");
 const noor = by("noor", "Noor Castell");
 const dov = by("dov", "Dov Merrick");
 const eluned = by("eluned", "Eluned Frayne");
@@ -121,17 +95,6 @@ export const pieces: readonly MagazinePiece[] = [
         "Fourteen of you say clockwise, nine say it depends on the rope, and three sent us the rope.",
     },
   ),
-  piece("2026-05-27", people, "A repair shop that sends work away", [dov], {
-    summary:
-      "They mend what they can. For everything else they know somebody, and they write down the number.",
-    words: 1680,
-    media: <SamplePicture scene="machine" label="" />,
-  }),
-  piece("2026-05-24", garden, "What to plant where the wind never stops", [tomas], {
-    summary: "Twelve plants that lie down in a gale and get up again, and four that only look it.",
-    words: 1240,
-    media: <SamplePicture scene="hills" label="" />,
-  }),
   piece("2026-05-19", harbour, "The crane comes down in August", [dov]),
   piece("2026-05-14", workshop, "Three kinds of oil, and which one stays sticky", [ines], {
     summary: "Eleven boards, eleven weeks on a windowsill, and one that still takes fingerprints.",
@@ -149,18 +112,14 @@ export const pieces: readonly MagazinePiece[] = [
     },
   ),
   piece("2026-05-03", kitchen, "Smoke, salt, and the mackerel in between", [noor]),
-  piece("2026-04-23", people, "The last chandler on Weir Street", [dov]),
   piece("2026-04-09", boats, "Two new planks", [ines, marta]),
-  piece("2026-03-22", garden, "An allotment behind the gasworks", [tomas]),
   piece("2026-03-15", boats, "Drying a hull slowly enough that nothing splits", [ines]),
   piece("2026-03-08", boats, "What forty coats of paint were hiding", [ines]),
   piece("2026-01-18", workshop, "Sharpening a chisel without a guide", [ines]),
   piece("2025-12-14", kitchen, "A pudding that is older than the house", [noor]),
   piece("2025-11-23", workshop, "The sound of a plane that is set right", [ines]),
   piece("2025-11-23", workshop, "A handle for an old spade", [ines]),
-  piece("2025-11-06", people, "She tunes the bells, and can't stand music at dinner", [dov]),
   piece("2025-10-19", harbour, "Who owns the mud?", [dov]),
-  piece("2025-09-21", garden, "Leave the seed heads, and see who comes", [tomas]),
   piece("2025-07-27", kitchen, "Cold soup for a crew of nine", [noor]),
   piece("2025-07-06", harbour, "One day at the fish market, from three in the morning", [dov]),
 ];
