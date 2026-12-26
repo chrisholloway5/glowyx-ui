@@ -48,7 +48,10 @@ const BillingContext = createContext<Billing | null>(null);
 export interface BillingPeriodProviderOwnProps {
   /** The period, when you hold it yourself. */
   value?: BillingPeriod | undefined;
-  /** The period to begin with. The server draws its prices. Default `"month"`. */
+  /**
+   * The period to begin with. The server draws its prices. Default: that of a provider around this one,
+   * or else `"month"`.
+   */
   defaultValue?: BillingPeriod | undefined;
   onValueChange?: ((period: BillingPeriod) => void) | undefined;
   /**
