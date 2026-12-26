@@ -3,8 +3,5 @@
   "title": "Settings",
   "category": "interface",
   "tags": ["gear", "cog", "preferences", "options", "configure"],
-  "shapes": [
-    { "role": "body", "cog": [12, 12, 9.75, 7.5, 8], "r": 0.75 },
-    { "role": "hole", "circle": [12, 12, 3] }
-  ]
+  "shapes": [{ "part": "settings" }]
 }

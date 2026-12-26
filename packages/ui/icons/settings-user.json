@@ -1,0 +1,14 @@
+{
+  "id": "settings-user",
+  "title": "Settings with person",
+  "category": "interface",
+  "tags": [
+    "my preferences",
+    "assigned preferences",
+    "preferences owner",
+    "personal preferences",
+    "my options",
+    "assigned options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-user" }]
+}

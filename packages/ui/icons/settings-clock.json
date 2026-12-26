@@ -1,0 +1,14 @@
+{
+  "id": "settings-clock",
+  "title": "Settings with clock",
+  "category": "interface",
+  "tags": [
+    "preferences history",
+    "recent preferences",
+    "scheduled preferences",
+    "preferences time",
+    "options history",
+    "recent options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-clock" }]
+}

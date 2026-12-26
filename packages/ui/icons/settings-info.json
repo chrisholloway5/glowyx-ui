@@ -1,0 +1,14 @@
+{
+  "id": "settings-info",
+  "title": "Settings with info",
+  "category": "interface",
+  "tags": [
+    "about preferences",
+    "preferences details",
+    "preferences information",
+    "more about preferences",
+    "about options",
+    "options details"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-info" }]
+}

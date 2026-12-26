@@ -1,0 +1,14 @@
+{
+  "id": "settings-heart",
+  "title": "Settings with heart",
+  "category": "interface",
+  "tags": [
+    "loved preferences",
+    "liked preferences",
+    "preferences wishlist",
+    "health preferences",
+    "loved options",
+    "liked options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-heart" }]
+}

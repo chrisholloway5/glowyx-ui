@@ -1,0 +1,14 @@
+{
+  "id": "settings-off",
+  "title": "Settings off",
+  "category": "interface",
+  "tags": [
+    "no preferences",
+    "preferences disabled",
+    "turn off preferences",
+    "without preferences",
+    "no options",
+    "options disabled"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "slash" }]
+}

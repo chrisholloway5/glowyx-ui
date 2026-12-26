@@ -1,0 +1,14 @@
+{
+  "id": "settings-key",
+  "title": "Settings with key",
+  "category": "interface",
+  "tags": [
+    "preferences access",
+    "preferences permission",
+    "unlock preferences",
+    "preferences credentials",
+    "options access",
+    "options permission"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-key" }]
+}

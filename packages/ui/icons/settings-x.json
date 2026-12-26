@@ -1,0 +1,15 @@
+{
+  "id": "settings-x",
+  "title": "Settings with cross",
+  "category": "interface",
+  "tags": [
+    "delete preferences",
+    "cancel preferences",
+    "preferences failed",
+    "close preferences",
+    "delete options",
+    "cancel options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-cross" }],
+  "allow": { "opening": "in bold the ring in the middle is open towards the cross" }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "settings-question",
+  "title": "Settings with question mark",
+  "category": "interface",
+  "tags": [
+    "preferences help",
+    "unknown preferences",
+    "preferences missing",
+    "which preferences",
+    "options help",
+    "unknown options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-question" }]
+}
