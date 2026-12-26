@@ -44,6 +44,8 @@ test("the whole row opens its link, and a row's own place is in the address", { 
 test("the arrow points and moves the way people read", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const dir of [undefined, "rtl"] as const) {
+    // Away from the row, where it still lies from the page before.
+    await page.mouse.move(0, 0);
     await open(page, dir);
     const arrow = page.locator("#rooms svg");
     const before = (await arrow.boundingBox())?.x ?? 0;

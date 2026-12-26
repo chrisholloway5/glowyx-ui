@@ -52,7 +52,9 @@ test("the bars are to scale, and begin where people begin to read", { tag }, asy
           const whole = bar.getBoundingClientRect();
           const part = bar.firstElementChild?.getBoundingClientRect() ?? whole;
           const from = isTurned ? whole.right - part.right : part.left - whole.left;
-          return [from, part.width].map((one) => Math.round((one / whole.width) * 180) / 10);
+          return [from, part.width].map((one) =>
+            Math.abs(Math.round((one / whole.width) * 180) / 10),
+          );
         }),
       dir === "rtl",
     );
@@ -78,5 +80,8 @@ test("the time stays in sight beside a step that is higher than the window", { t
     window.scrollTo({ top: one.getBoundingClientRect().top + scrollY + 200, behavior: "instant" });
   });
   await expect(title).not.toBeInViewport();
-  expect(Math.round((await time.boundingBox())?.y ?? 0)).toBe(32);
+  // The words lie a little lower in their line in one engine than in another.
+  const top = (await time.boundingBox())?.y ?? 0;
+  expect(top).toBeGreaterThan(30);
+  expect(top).toBeLessThan(40);
 });
