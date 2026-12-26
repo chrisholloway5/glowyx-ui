@@ -1,0 +1,14 @@
+{
+  "id": "notebook-pencil",
+  "title": "Notebook edit",
+  "category": "work",
+  "tags": [
+    "edit journal",
+    "change journal",
+    "rename journal",
+    "write journal",
+    "edit notes",
+    "change notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-pencil" }]
+}

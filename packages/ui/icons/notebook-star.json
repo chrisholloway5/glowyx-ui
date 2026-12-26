@@ -1,0 +1,14 @@
+{
+  "id": "notebook-star",
+  "title": "Notebook with star",
+  "category": "work",
+  "tags": [
+    "favorite journal",
+    "featured journal",
+    "best journal",
+    "rate journal",
+    "favorite notes",
+    "featured notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-star" }]
+}

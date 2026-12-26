@@ -1,0 +1,14 @@
+{
+  "id": "notebook-code",
+  "title": "Notebook with angle brackets",
+  "category": "work",
+  "tags": [
+    "journal code",
+    "journal source",
+    "embed journal",
+    "developer journal",
+    "notes code",
+    "notes source"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-code" }]
+}

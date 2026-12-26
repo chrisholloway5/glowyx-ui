@@ -1,0 +1,14 @@
+{
+  "id": "notebook-search",
+  "title": "Notebook search",
+  "category": "work",
+  "tags": [
+    "find journal",
+    "look for journal",
+    "browse journal",
+    "journal lookup",
+    "find notes",
+    "look for notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-search" }]
+}

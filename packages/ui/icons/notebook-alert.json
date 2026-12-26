@@ -1,0 +1,14 @@
+{
+  "id": "notebook-alert",
+  "title": "Notebook with alert",
+  "category": "work",
+  "tags": [
+    "journal warning",
+    "journal problem",
+    "journal error",
+    "check journal",
+    "notes warning",
+    "notes problem"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-alert" }]
+}

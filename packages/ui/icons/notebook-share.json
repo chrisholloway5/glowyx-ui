@@ -1,0 +1,14 @@
+{
+  "id": "notebook-share",
+  "title": "Notebook with arrow out",
+  "category": "work",
+  "tags": [
+    "share journal",
+    "open journal",
+    "export journal",
+    "external journal",
+    "share notes",
+    "open notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-arrow-out" }]
+}

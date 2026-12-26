@@ -1,0 +1,14 @@
+{
+  "id": "notebook-bookmark",
+  "title": "Notebook with ribbon",
+  "category": "work",
+  "tags": [
+    "saved journal",
+    "bookmark journal",
+    "keep journal",
+    "journal for later",
+    "saved notes",
+    "bookmark notes"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-bookmark" }]
+}
