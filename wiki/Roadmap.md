@@ -80,14 +80,14 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 532
+## 0.3.0: from 416 components to 535
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 532 | 116 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 25,780 | 5,596 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 535 | 119 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 25,836 | 5,652 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/), [useRouterLinks](https://glowyx-ui.com/docs/hooks/use-router-links/) |
 | [Templates](https://glowyx-ui.com/docs/blocks/) | 14 | 13 | Sections and whole pages to copy |
@@ -97,14 +97,14 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 | [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 643 | 7 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
-The 532 by group:
+The 535 by group:
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 79 | 13 | [Message Form](https://glowyx-ui.com/docs/components/message-form/), [Repeater](https://glowyx-ui.com/docs/components/repeater/), [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Signup Form](https://glowyx-ui.com/docs/components/signup-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/) |
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 80 | 14 | [Message Form](https://glowyx-ui.com/docs/components/message-form/), [Repeater](https://glowyx-ui.com/docs/components/repeater/), [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Signup Form](https://glowyx-ui.com/docs/components/signup-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/) |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 35 | 14 | [Countdown](https://glowyx-ui.com/docs/components/countdown/), [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/), [Date Text Input](https://glowyx-ui.com/docs/components/date-text-input/), [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/), [Event Calendar Week](https://glowyx-ui.com/docs/components/event-calendar-week/), [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 44 | 11 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/), [Person Parts](https://glowyx-ui.com/docs/components/person-parts/), [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Question List](https://glowyx-ui.com/docs/components/question-list/) |
-| [Media](https://glowyx-ui.com/docs/categories/media/) | 27 | 3 | [Logo](https://glowyx-ui.com/docs/components/logo/), [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 45 | 12 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/), [Person Parts](https://glowyx-ui.com/docs/components/person-parts/), [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Activity Feed](https://glowyx-ui.com/docs/components/activity-feed/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Question List](https://glowyx-ui.com/docs/components/question-list/) |
+| [Media](https://glowyx-ui.com/docs/categories/media/) | 28 | 4 | [Logo](https://glowyx-ui.com/docs/components/logo/), [Image Cover](https://glowyx-ui.com/docs/components/image-cover/), [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 34 | 6 | [Navigation Menu](https://glowyx-ui.com/docs/components/navigation-menu/), [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/), [Command Palette](https://glowyx-ui.com/docs/components/command-palette/), [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/), [Synced Tabs](https://glowyx-ui.com/docs/components/tabs-sync/), [Route Announcer](https://glowyx-ui.com/docs/components/route-announcer/) |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 19 | 2 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/), [Section Parts](https://glowyx-ui.com/docs/components/section-parts/) |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 22 | 3 | [Help Panel](https://glowyx-ui.com/docs/components/help-panel/), [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/), [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) |

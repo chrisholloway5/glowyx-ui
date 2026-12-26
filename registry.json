@@ -785,6 +785,18 @@
       ]
     },
     {
+      "name": "share-actions",
+      "type": "registry:ui",
+      "title": "Share Actions",
+      "description": "Passes a page on: a copy of its address, the device's own share sheet, email or print.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/share-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:ui",
       "title": "Signature Pad",
@@ -1482,6 +1494,18 @@
       ]
     },
     {
+      "name": "contact-details",
+      "type": "registry:ui",
+      "title": "Contact Details",
+      "description": "Phone, email, address and hours as facts people can press, copy and read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/contact-details.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table-bulk-bar",
       "type": "registry:ui",
       "title": "Data Table Bulk Bar",
@@ -2053,6 +2077,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image-compare.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cover",
+      "type": "registry:ui",
+      "title": "Image Cover",
+      "description": "Puts words on a picture so that they can be read whatever the picture shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-cover.tsx",
           "type": "registry:ui"
         }
       ]

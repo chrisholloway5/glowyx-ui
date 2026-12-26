@@ -23,7 +23,7 @@ export interface ImageCoverOwnProps {
   /** How wide the cover is on which page, so that the browser can choose among them. */
   sizes?: string | undefined;
   /** What stays in sight when the picture is cut, as fractions from the upper left. Default the middle. */
-  focalPoint?: ImageOwnProps["focalPoint"];
+  focalPoint?: ImageOwnProps["focalPoint"] | undefined;
   /** Loads the picture at once: for the one at the head of a page. Default `false`. */
   priority?: boolean | undefined;
   /** A picture of your own in place of `src`: a `<picture>`, a framework's image, a drawing. */
@@ -44,7 +44,7 @@ export interface ImageCoverOwnProps {
    * Width divided by height, or a name for it. More words make the cover higher. Default 4 / 3, and none
    * with `minHeight` or `height="screen"`.
    */
-  ratio?: ImageOwnProps["ratio"];
+  ratio?: ImageOwnProps["ratio"] | undefined;
   /** The least height, such as `"28rem"`: for a wide cover, which a ratio would make too high or too low. */
   minHeight?: CSSProperties["minHeight"] | undefined;
   /** As high as its ratio and its words ask for, or at least the window. Default `"content"`. */

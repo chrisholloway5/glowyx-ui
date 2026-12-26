@@ -1,6 +1,6 @@
 import type { ImageCoverOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { partsNote } from "../shared/parts.ts";
+import { classNameRow, partsNote, renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const cover: PropDocs<ImageCoverOwnProps> = {
@@ -156,7 +156,18 @@ export default {
   ],
   props: [
     { component: "ImageCover", rows: cover, inherits: partsNote },
-    { component: "ImageCoverContent", rows: {}, inherits: partsNote },
+    {
+      component: "ImageCoverContent",
+      rows: {
+        children: {
+          type: "ReactNode",
+          description: "The words, and the buttons that belong to them, below each other.",
+        },
+        render: renderRow,
+        className: classNameRow,
+      },
+      inherits: renderNote("div"),
+    },
   ],
   variants: {
     axes: {

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->532 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->535 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,10 +10,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (79) ·
+[Forms and inputs](#forms-and-inputs) (80) ·
 [Dates and times](#dates-and-times) (35) ·
-[Data display](#data-display) (44) ·
-[Media](#media) (27) ·
+[Data display](#data-display) (45) ·
+[Media](#media) (28) ·
 [Navigation](#navigation) (34) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (22) ·
@@ -105,6 +105,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Segmented Control](https://glowyx-ui.com/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
 | [Select](https://glowyx-ui.com/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://glowyx-ui.com/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
+| [Share Actions](https://glowyx-ui.com/docs/components/share-actions/) | Passes a page on: a copy of its address, the device's own share sheet, email or print. |
 | [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/) | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture. |
 | [Signup Form](https://glowyx-ui.com/docs/components/signup-form/) | One email field and one button for newsletters, with an answer that helps. |
 | [Slider](https://glowyx-ui.com/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
@@ -173,6 +174,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Code Block](https://glowyx-ui.com/docs/components/code-block/) | Shows code with colours, line numbers, marked lines and a copy button. |
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
+| [Contact Details](https://glowyx-ui.com/docs/components/contact-details/) | Phone, email, address and hours as facts people can press, copy and read. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
 | [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) | A menu to download or copy a table's rows, or to print them all. |
 | [Data Table Filters](https://glowyx-ui.com/docs/components/data-table-filters/) | Filters for a table's columns: buttons with tick lists, ranges and what is active. |
@@ -226,6 +228,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [File Preview](https://glowyx-ui.com/docs/components/file-preview/) | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it. |
 | [Image](https://glowyx-ui.com/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
 | [Image Compare](https://glowyx-ui.com/docs/components/image-compare/) | Two pictures of the same thing with a line to drag between before and after. |
+| [Image Cover](https://glowyx-ui.com/docs/components/image-cover/) | Puts words on a picture so that they can be read whatever the picture shows. |
 | [Image Cropper](https://glowyx-ui.com/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
 | [Image Magnifier](https://glowyx-ui.com/docs/components/image-magnifier/) | Shows the detail under the pointer larger, in a lens or in a panel beside it. |
 | [Image Markup](https://glowyx-ui.com/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |

@@ -597,6 +597,10 @@
       "types": "./dist/lib/consent-record.d.ts",
       "default": "./dist/lib/consent-record.js"
     },
+    "./contact-details": {
+      "types": "./dist/components/ui/contact-details.d.ts",
+      "default": "./dist/components/ui/contact-details.js"
+    },
     "./container": {
       "types": "./dist/components/ui/container.d.ts",
       "default": "./dist/components/ui/container.js"
@@ -1176,6 +1180,10 @@
     "./image-compare": {
       "types": "./dist/components/ui/image-compare.d.ts",
       "default": "./dist/components/ui/image-compare.js"
+    },
+    "./image-cover": {
+      "types": "./dist/components/ui/image-cover.d.ts",
+      "default": "./dist/components/ui/image-cover.js"
     },
     "./image-cropper": {
       "types": "./dist/components/ui/image-cropper.d.ts",
@@ -2132,6 +2140,10 @@
     "./setup-checklist": {
       "types": "./dist/components/ui/setup-checklist.d.ts",
       "default": "./dist/components/ui/setup-checklist.js"
+    },
+    "./share-actions": {
+      "types": "./dist/components/ui/share-actions.d.ts",
+      "default": "./dist/components/ui/share-actions.js"
     },
     "./share-bar": {
       "types": "./dist/components/charts/share-bar.d.ts",

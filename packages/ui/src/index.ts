@@ -2041,6 +2041,19 @@ export {
   type ConnectionNoticeStatus,
 } from "./components/ui/connection-notice.js";
 export {
+  ContactDetail,
+  type ContactDetailOwnProps,
+  type ContactDetailProps,
+  ContactDetails,
+  type ContactDetailsLabels,
+  type ContactDetailsOwnProps,
+  type ContactDetailsProps,
+  type ContactFact,
+  type PlaceAddress,
+  type PlaceFacts,
+  type PlaceKind,
+} from "./components/ui/contact-details.js";
+export {
   Container,
   ContainerBleed,
   type ContainerBleedOwnProps,
@@ -2910,6 +2923,13 @@ export {
   type ImageCompareOwnProps,
   type ImageCompareProps,
 } from "./components/ui/image-compare.js";
+export {
+  ImageCover,
+  ImageCoverContent,
+  type ImageCoverContentProps,
+  type ImageCoverOwnProps,
+  type ImageCoverProps,
+} from "./components/ui/image-cover.js";
 export {
   type ImageCrop,
   ImageCropper,
@@ -4961,6 +4981,21 @@ export {
   type SetupChecklistOwnProps,
   type SetupChecklistProps,
 } from "./components/ui/setup-checklist.js";
+export {
+  ShareAction,
+  type ShareActionName,
+  type ShareActionOwnProps,
+  type ShareActionProps,
+  ShareActions,
+  type ShareActionsLabels,
+  type ShareActionsOwnProps,
+  type ShareActionsProps,
+  type ShareContent,
+  type ShareOutcome,
+  type ShareService,
+  type UseShareReturn,
+  useShare,
+} from "./components/ui/share-actions.js";
 export {
   type ShippingDay,
   ShippingOption,

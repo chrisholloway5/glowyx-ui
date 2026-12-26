@@ -205,6 +205,7 @@ import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
+import contactDetailsItem from "../content/items/contact-details.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
@@ -558,6 +559,7 @@ import illustrationItem from "../content/items/illustration.ts";
 import imageItem from "../content/items/image.ts";
 import imageColorsItem from "../content/items/image-colors.ts";
 import imageCompareItem from "../content/items/image-compare.ts";
+import imageCoverItem from "../content/items/image-cover.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imageMagnifierItem from "../content/items/image-magnifier.ts";
@@ -888,6 +890,7 @@ import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import settingsPartsItem from "../content/items/settings-parts.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
+import shareActionsItem from "../content/items/share-actions.ts";
 import shareBarItem from "../content/items/share-bar.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
@@ -1291,6 +1294,7 @@ export const items = listOf(
   segmentedControlItem,
   selectItem,
   settingsListItem,
+  shareActionsItem,
   signaturePadItem,
   signupFormItem,
   sliderItem,
@@ -1349,6 +1353,7 @@ export const items = listOf(
   codeBlockItem,
   commandSnippetItem,
   commentItem,
+  contactDetailsItem,
   dataTableBulkBarItem,
   dataTableExportItem,
   dataTableFiltersItem,
@@ -1397,6 +1402,7 @@ export const items = listOf(
   filePreviewItem,
   imageItem,
   imageCompareItem,
+  imageCoverItem,
   imageCropperItem,
   imageMagnifierItem,
   imageMarkupItem,
