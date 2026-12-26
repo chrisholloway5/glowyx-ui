@@ -328,6 +328,16 @@ describe("MediaPickerBrowser", () => {
     expect(names()).toHaveLength(5);
   });
 
+  it("shows a chosen file that it knows nothing of by its id, to be taken away", async () => {
+    const change = vi.fn();
+    render(<Page multiple mode="server" defaultValue={["a", "x-17"]} onValueChange={change} />);
+    expect(screen.getByText("2 chosen")).toBeInTheDocument();
+    await press("Show chosen");
+    expect(names()).toEqual(["harbour.jpg", "x-17"]);
+    await userEvent.click(option(/^x-17/));
+    expect(change).toHaveBeenCalledExactlyOnceWith(["a"], [assets[0]]);
+  });
+
   it("says what is chosen and no longer there, and takes it away", async () => {
     const change = vi.fn();
     render(<Page multiple defaultValue={["a", "gone"]} onValueChange={change} />);
@@ -464,6 +474,16 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(tasks).toHaveLength(2);
     await act(async () => tasks[1]?.done(sea));
     expect(chosen()).toEqual(["s"]);
+  });
+
+  it("shows one that arrives among the chosen ones, too", async () => {
+    const { tasks, onUpload } = byHand();
+    render(<Page multiple defaultValue={["a"]} onUpload={onUpload} />);
+    choose(file("sea.jpg"));
+    await press("Show chosen");
+    await act(async () => tasks[0]?.done(sea));
+    expect(screen.getByText("2 chosen")).toBeInTheDocument();
+    expect(names()).toEqual(["harbour.jpg", "sea.jpg"]);
   });
 
   it("stops one that is cancelled, and all when the picker goes", () => {

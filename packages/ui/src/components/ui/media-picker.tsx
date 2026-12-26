@@ -657,7 +657,12 @@ function useLibrary(
           holds(asset, parts)),
     );
   }, [every, added, isServer, wanted, kind, folder]);
-  const shown = only ? only.flatMap((id) => find(id) ?? []) : matching;
+  const shown = only
+    ? // Also what has been uploaded since, and by its id what nobody has told us about.
+      [...only, ...chosen.filter((id) => !only.includes(id))].map(
+        (id): MediaAsset => find(id) ?? { id, name: id, src: "" },
+      )
+    : matching;
 
   const place = JSON.stringify([query, kind, folder, only !== null]);
   const [drawn, setDrawn] = useState({ place, limit: STEP });
@@ -1231,7 +1236,7 @@ function Preview({ asset, kind }: { asset: MediaAsset; kind: MediaKind }) {
       <video
         controls
         preload="none"
-        src={asset.src}
+        src={asset.src || undefined}
         poster={asset.preview}
         aria-label={asset.name}
         data-slot="media-picker-player"
@@ -1252,7 +1257,7 @@ function Preview({ asset, kind }: { asset: MediaAsset; kind: MediaKind }) {
         <audio
           controls
           preload="none"
-          src={asset.src}
+          src={asset.src || undefined}
           aria-label={asset.name}
           data-slot="media-picker-player"
           className="h-9 w-full shrink-0"
