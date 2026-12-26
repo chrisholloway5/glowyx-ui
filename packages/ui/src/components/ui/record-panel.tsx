@@ -193,6 +193,8 @@ export const RecordPanelNav = forwardRef<HTMLElement, RecordPanelNavProps>(
             {place !== undefined && (
               <span
                 data-slot="record-panel-position"
+                // Words in another direction than the page's would come out as "of 25 3".
+                dir="auto"
                 className="whitespace-nowrap pe-1 text-muted-foreground text-sm tabular-nums"
               >
                 {place}
@@ -280,9 +282,11 @@ export interface RecordPanelOwnProps<Row> {
   header?: ReactNode | undefined;
   /**
    * `"beside"` takes room next to the table, `"over"` is a drawer. `"auto"` is beside while the element
-   * around it is 60rem wide or more. Default `"auto"`.
+   * around it is as wide as `besideFrom`. Default `"auto"`.
    */
   mode?: "auto" | "beside" | "over" | undefined;
+  /** In rem, how wide the element around it has to be for the two to stand side by side. Default `60`. */
+  besideFrom?: number | undefined;
   /** The side it stands on, in the reading direction. Default `"end"`. */
   side?: "start" | "end" | undefined;
   /** 20, 26 or 34rem wide. As a drawer it takes all of a phone. Default `"md"`. */
@@ -310,12 +314,15 @@ export interface RecordPanelOwnProps<Row> {
 export type RecordPanelProps<Row = unknown> = RecordPanelOwnProps<Row> &
   Omit<PartProps<"section">, keyof RecordPanelOwnProps<Row> | "render">;
 
-/** In rem, so that large text gives the table its room back. */
-const WIDE = 60;
+/** In rem, what is always left to the table while people drag. */
 const LEFT = 20;
 const rem = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 
-const widths = { sm: "w-80", md: "w-104", lg: "w-136" };
+const widths = {
+  sm: "w-(--glowyx-record-panel-width,--spacing(80))",
+  md: "w-(--glowyx-record-panel-width,--spacing(104))",
+  lg: "w-(--glowyx-record-panel-width,--spacing(136))",
+};
 const overClasses = {
   sm: "sm:data-[swipe-direction=left]:w-80 sm:data-[swipe-direction=right]:w-80",
   md: "sm:data-[swipe-direction=left]:w-104 sm:data-[swipe-direction=right]:w-104",
@@ -532,6 +539,7 @@ const Root = forwardRef<HTMLElement, RecordPanelProps>(function RecordPanel(
     children,
     header = <RecordPanelHeader />,
     mode = "auto",
+    besideFrom = 60,
     side = "end",
     size = "md",
     resizable = false,
@@ -565,7 +573,7 @@ const Root = forwardRef<HTMLElement, RecordPanelProps>(function RecordPanel(
   const box = useRef<Element | null>(null);
   const room = useElementSize(box)?.width;
   const isMeasured = room !== undefined;
-  const isNarrow = isMeasured && room < WIDE * rem();
+  const isNarrow = isMeasured && room < besideFrom * rem();
   const form = mode === "auto" ? (isNarrow ? "over" : "beside") : mode;
   // An open one keeps its form, or what stands in its fields would be lost.
   const [held, setHeld] = useState({ isOpen, form, mode, isSure: false });
