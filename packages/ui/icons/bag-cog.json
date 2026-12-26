@@ -1,0 +1,14 @@
+{
+  "id": "bag-cog",
+  "title": "Shopping bag settings",
+  "category": "commerce",
+  "tags": [
+    "purchase settings",
+    "configure purchase",
+    "manage purchase",
+    "purchase options",
+    "order settings",
+    "configure order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-gear" }]
+}

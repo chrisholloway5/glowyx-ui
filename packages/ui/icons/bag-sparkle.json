@@ -1,0 +1,14 @@
+{
+  "id": "bag-sparkle",
+  "title": "Shopping bag with spark",
+  "category": "commerce",
+  "tags": [
+    "purchase with ai",
+    "generate purchase",
+    "smart purchase",
+    "magic purchase",
+    "order with ai",
+    "generate order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-sparkle" }]
+}
