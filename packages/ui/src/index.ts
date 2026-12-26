@@ -2094,6 +2094,35 @@ export {
   type ErrorSummaryTitleProps,
 } from "./components/ui/error-summary.js";
 export {
+  EventCalendar,
+  EventCalendarContent,
+  type EventCalendarContentOwnProps,
+  type EventCalendarContentProps,
+  EventCalendarEvent,
+  type EventCalendarEventOwnProps,
+  type EventCalendarEventProps,
+  EventCalendarHeader,
+  type EventCalendarHeaderProps,
+  type EventCalendarLabels,
+  EventCalendarLegend,
+  type EventCalendarLegendProps,
+  EventCalendarNav,
+  type EventCalendarNavProps,
+  type EventCalendarOwnProps,
+  type EventCalendarProps,
+  type EventCalendarRenderDetails,
+  type EventCalendarSource,
+  type EventCalendarSpan,
+  EventCalendarTitle,
+  type EventCalendarTitleProps,
+  type EventCalendarTone,
+  type EventCalendarViewOption,
+  EventCalendarViews,
+  type EventCalendarViewsProps,
+  type UseEventCalendarReturn,
+  useEventCalendar,
+} from "./components/ui/event-calendar.js";
+export {
   ExpandingButton,
   type ExpandingButtonOwnProps,
   type ExpandingButtonProps,
@@ -5074,6 +5103,20 @@ export {
   type UseEnterExitReturn,
   useEnterExit,
 } from "./hooks/use-enter-exit.js";
+export {
+  type EventChange,
+  type EventCommitDetails,
+  type EventDragEventProps,
+  type EventDragItem,
+  type EventDragLabels,
+  type EventDragPreview,
+  type EventDragReason,
+  type EventDropDetails,
+  type EventSlot,
+  type UseEventDragOptions,
+  type UseEventDragReturn,
+  useEventDrag,
+} from "./hooks/use-event-drag.js";
 export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";
 export { type UseFaviconOptions, useFavicon } from "./hooks/use-favicon.js";
 export {

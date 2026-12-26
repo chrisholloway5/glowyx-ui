@@ -30,9 +30,20 @@ const errand: EventDragItem = { id: "errand", title: "Post the parcel", duration
 let drag: UseEventDragReturn;
 const onPress = vi.fn();
 
-type GridProps = Partial<UseEventDragOptions> & { still?: boolean; start?: CalendarEvent[] };
+type GridProps = Partial<UseEventDragOptions> & {
+  still?: boolean;
+  /** The grid isn't there yet. */
+  late?: boolean;
+  start?: CalendarEvent[];
+};
 
-function Grid({ onCommit, still = false, start = [lunch, fixed], ...options }: GridProps) {
+function Grid({
+  onCommit,
+  still = false,
+  late = false,
+  start = [lunch, fixed],
+  ...options
+}: GridProps) {
   const [events, setEvents] = useState(start);
   const gridRef = useRef<HTMLDivElement>(null);
   drag = useEventDrag({
@@ -51,12 +62,13 @@ function Grid({ onCommit, still = false, start = [lunch, fixed], ...options }: G
         },
     ...options,
   });
+  if (late) return drag.region;
   return (
     <>
       <button type="button" {...drag.getSourceProps(errand)}>
         Post the parcel
       </button>
-      <div ref={gridRef} data-box="100 0 200 1440">
+      <div ref={gridRef} data-testid="grid" data-box="100 0 200 1440">
         {dates.map((date, i) => (
           <div
             key={date}
@@ -174,6 +186,19 @@ describe("with a mouse", () => {
     expect(onCommit.mock.calls[0]?.[2]).toMatchObject({ reason: "resize" });
   });
 
+  it("eats no later click when the button is let go outside the window after Escape", () => {
+    render(<Grid onCommit={vi.fn()} />);
+    press(element(), 110, 730);
+    move(210, 798);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(drag.status).toBe("idle");
+    // Nobody hears the button come up. The next press is one of its own.
+    press(element(), 110, 730);
+    letGo();
+    fireEvent.click(element());
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+
   it("puts an event back on Escape, pointercancel, and where it began", () => {
     const onCommit = vi.fn();
     render(<Grid onCommit={onCommit} />);
@@ -282,6 +307,19 @@ describe("with a finger", () => {
     move(110, 760, finger);
     letGo(finger);
     expect(onCommit.mock.calls[0]?.[1]).toMatchObject({ start: "2026-12-24T12:30" });
+  });
+
+  it("keeps the page still while it drags, also in a grid that has come later", () => {
+    const { rerender } = render(<Grid late />);
+    rerender(<Grid />);
+    /** Whether the browser is kept from scrolling. */
+    const isHeld = () => !fireEvent.touchMove(screen.getByTestId("grid"));
+    press(element(), 110, 730, finger);
+    expect(isHeld()).toBe(false);
+    act(() => vi.advanceTimersByTime(250));
+    expect(isHeld()).toBe(true);
+    letGo(finger);
+    expect(isHeld()).toBe(false);
   });
 });
 

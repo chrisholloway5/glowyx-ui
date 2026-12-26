@@ -130,6 +130,7 @@ export const drawings = {
   "empty-state": () => import("../variants/empty-state.tsx"),
   "error-boundary": () => import("../variants/error-boundary.tsx"),
   "error-summary": () => import("../variants/error-summary.tsx"),
+  "event-calendar": () => import("../variants/event-calendar.tsx"),
   "expanding-button": () => import("../variants/expanding-button.tsx"),
   "expanding-card": () => import("../variants/expanding-card.tsx"),
   "expanding-panels": () => import("../variants/expanding-panels.tsx"),

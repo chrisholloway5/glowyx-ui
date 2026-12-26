@@ -1001,6 +1001,18 @@
       ]
     },
     {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "The frame of a full calendar: its events, its views, its heading and its days.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "local-time",
       "type": "registry:ui",
       "title": "Local Time",
@@ -8361,6 +8373,18 @@
       ]
     },
     {
+      "name": "use-event-drag",
+      "type": "registry:hook",
+      "title": "useEventDrag",
+      "description": "Moves, stretches and draws events by pointer, touch and keyboard, with a preview.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-event-listener",
       "type": "registry:hook",
       "title": "useEventListener",
@@ -10689,6 +10713,18 @@
       ]
     },
     {
+      "name": "event-drag-math",
+      "type": "registry:lib",
+      "title": "Event Drag Math",
+      "description": "The sums behind useEventDrag: when an event is, once it was moved or stretched.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-drag-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "event-layout",
       "type": "registry:lib",
       "title": "Event Layout",
@@ -10696,6 +10732,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/event-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-time-text",
+      "type": "registry:lib",
+      "title": "Event Time Text",
+      "description": "Writes when a calendar's event is, with its day, as people say it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-time-text.ts",
           "type": "registry:lib"
         }
       ]

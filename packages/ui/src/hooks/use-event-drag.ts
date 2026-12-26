@@ -34,6 +34,7 @@ import { eventTimeText } from "../lib/event-time-text.js";
 import { isApple } from "../lib/hotkey.js";
 import { toWallTime } from "../lib/time-zone.js";
 import { useAnnounce } from "./use-announce.js";
+import { useAttach } from "./use-attach.js";
 import { type DateSettings, useDateSettings } from "./use-date-settings.js";
 import { useIsomorphicLayoutEffect } from "./use-isomorphic-layout-effect.js";
 import { useStableCallback } from "./use-stable-callback.js";
@@ -319,15 +320,28 @@ function roll(
   return moved;
 }
 
-/** Eats the click that follows a drag, which would open the event. */
-function swallowClick(view: Window): void {
+/** Eats the click that follows a drag, which would open the event. After Escape the button is still down. */
+function swallowClick(view: Window, isUp: boolean): void {
+  let timer: number | undefined;
   const swallow = (event: Event) => {
     event.preventDefault();
     event.stopPropagation();
   };
+  const stop = () => {
+    view.clearTimeout(timer);
+    view.removeEventListener("click", swallow, true);
+    view.removeEventListener("pointerup", wait, true);
+    view.removeEventListener("pointerdown", stop, true);
+  };
+  // The click comes right after, but not in the same breath in every browser.
+  const wait = () => {
+    timer = view.setTimeout(stop, 50);
+  };
   view.addEventListener("click", swallow, true);
-  // It comes right after, but not in the same breath in every browser.
-  setTimeout(() => view.removeEventListener("click", swallow, true), 50);
+  // Another press: the button came up where nobody heard it.
+  view.addEventListener("pointerdown", stop, true);
+  if (isUp) wait();
+  else view.addEventListener("pointerup", wait, true);
 }
 
 const isPromise = (value: unknown): value is PromiseLike<unknown> =>
@@ -612,13 +626,13 @@ export function useEventDrag<Data = unknown>(
         stop();
         return;
       }
-      swallowClick(view);
+      swallowClick(view, true);
       dropNow(event);
     };
     const lose = (event: PointerEvent) => {
       if (event.pointerId !== pointerId) return;
       if (isRunning) {
-        swallowClick(view);
+        swallowClick(view, true);
         cancelNow();
       } else stop();
     };
@@ -627,8 +641,7 @@ export function useEventDrag<Data = unknown>(
       event.preventDefault();
       // It ends the drag, not the dialog around it.
       event.stopPropagation();
-      // The button is still down, and its click still to come.
-      view.addEventListener("pointerup", () => swallowClick(view), { capture: true, once: true });
+      swallowClick(view, false);
       cancelNow();
     };
     const hold = (event: Event) => {
@@ -657,14 +670,15 @@ export function useEventDrag<Data = unknown>(
 
   // The browser asks before a finger moves whether anybody may want to stop it, so the grid has to say
   // so before a drag begins.
-  useEffect(() => {
-    const grid = gridRef.current;
+  const [holdTouch] = useState(() => (grid: HTMLElement) => {
     const hold = (event: Event) => {
       if (run.current && !run.current.byKeys && event.cancelable) event.preventDefault();
     };
-    grid?.addEventListener("touchmove", hold, { passive: false });
-    return () => grid?.removeEventListener("touchmove", hold);
-  }, [gridRef]);
+    grid.addEventListener("touchmove", hold, { passive: false });
+    return () => grid.removeEventListener("touchmove", hold);
+  });
+  // Also on a grid that comes later, once there is something to draw.
+  useAttach(gridRef, holdTouch);
   useEffect(
     () => () => {
       pressed.current?.();

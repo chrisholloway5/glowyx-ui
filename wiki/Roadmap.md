@@ -85,16 +85,16 @@ Two more are being finished:
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 448
+## 0.3.0: from 416 components to 449
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.0.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 448 | 32 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 22,415 | 2,231 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 449 | 33 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 22,457 | 2,273 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
-| [Hooks](https://glowyx-ui.com/docs/hooks/) | 102 | 0 | Such as [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useInView](https://glowyx-ui.com/docs/hooks/use-in-view/) |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 103 | 1 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/) |
 | [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 0 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
 | [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 0 | Each a class that goes over any theme: [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 150 | 0 | 130 typefaces, and 20 pairings of them |
@@ -106,6 +106,7 @@ The groups with something new:
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 75 | 9 | [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/), [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/), [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/), [Floating Label](https://glowyx-ui.com/docs/components/floating-label/) |
+| [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 22 | 1 | [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/) |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 26 | 2 | [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 31 | 3 | [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/), [Command Palette](https://glowyx-ui.com/docs/components/command-palette/), [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 65 | 9 | [Share Bar](https://glowyx-ui.com/docs/components/share-bar/), [Radar Chart](https://glowyx-ui.com/docs/components/radar-chart/), [Venn Diagram](https://glowyx-ui.com/docs/components/venn-diagram/), [Marimekko Chart](https://glowyx-ui.com/docs/components/marimekko-chart/), [Pyramid Diagram](https://glowyx-ui.com/docs/components/pyramid-diagram/), [Adjacency Matrix](https://glowyx-ui.com/docs/components/adjacency-matrix/) |

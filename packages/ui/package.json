@@ -753,6 +753,10 @@
       "types": "./dist/components/ui/error-summary.d.ts",
       "default": "./dist/components/ui/error-summary.js"
     },
+    "./event-calendar": {
+      "types": "./dist/components/ui/event-calendar.d.ts",
+      "default": "./dist/components/ui/event-calendar.js"
+    },
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"
@@ -2320,6 +2324,10 @@
     "./use-enter-exit": {
       "types": "./dist/hooks/use-enter-exit.d.ts",
       "default": "./dist/hooks/use-enter-exit.js"
+    },
+    "./use-event-drag": {
+      "types": "./dist/hooks/use-event-drag.d.ts",
+      "default": "./dist/hooks/use-event-drag.js"
     },
     "./use-event-listener": {
       "types": "./dist/hooks/use-event-listener.d.ts",

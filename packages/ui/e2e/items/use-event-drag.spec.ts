@@ -30,8 +30,7 @@ test("moves an event to another day and hour, and opens nothing", everywhere, as
   await page.mouse.up();
   await expect(told(page)).toContainText("lunch 2026-12-22T04:00 2026-12-22T05:00");
   await expect(page.getByText("Pressed: nothing")).toBeVisible();
-  // The next press is a press again.
-  await page.waitForTimeout(80);
+  // The next press is a press again, however soon it comes.
   await event(page, "Lunch").click();
   await expect(page.getByText("Pressed: Lunch")).toBeVisible();
 });

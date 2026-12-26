@@ -48,7 +48,7 @@ export interface EventDragItem<Data = unknown> {
   /** Minutes, or whole days: `{ days: 2 }`. Default 60. */
   duration?: number | { days: number } | undefined;
   resourceId?: string | undefined;
-  tone?: CalendarEvent["tone"];
+  tone?: CalendarEvent["tone"] | undefined;
   data?: Data | undefined;
 }
 

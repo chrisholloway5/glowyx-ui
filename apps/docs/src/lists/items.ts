@@ -267,7 +267,10 @@ import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
+import eventCalendarItem from "../content/items/event-calendar.ts";
+import eventDragMathItem from "../content/items/event-drag-math.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
+import eventTimeTextItem from "../content/items/event-time-text.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
@@ -943,6 +946,7 @@ import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
 import useElementSizeItem from "../content/items/use-element-size.ts";
 import useEnterExitItem from "../content/items/use-enter-exit.ts";
+import useEventDragItem from "../content/items/use-event-drag.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFaviconItem from "../content/items/use-favicon.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
@@ -1164,6 +1168,7 @@ export const items = listOf(
   dateRangeFieldItem,
   dateRangePickerItem,
   dateStripItem,
+  eventCalendarItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
@@ -1725,6 +1730,7 @@ export const items = listOf(
   useElapsedItem,
   useElementSizeItem,
   useEnterExitItem,
+  useEventDragItem,
   useEventListenerItem,
   useFaviconItem,
   useFieldGroupItem,
@@ -1920,7 +1926,9 @@ export const items = listOf(
   emailFieldSuggestItem,
   emojiEnItem,
   emptyStateAnnouncerItem,
+  eventDragMathItem,
   eventLayoutItem,
+  eventTimeTextItem,
   expandingCardFlightItem,
   feedXmlItem,
   fieldStylesItem,

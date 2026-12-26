@@ -202,16 +202,16 @@ interface EventCalendarSharedProps<Data> {
   /** Yours to keep: the calendar changes none of them. */
   events: readonly CalendarEvent<Data>[];
   /** Asked with the event as it would be. `false`, or the reason in words, refuses the place. */
-  canDrop?: DragOptions<Data>["canDrop"];
+  canDrop?: DragOptions<Data>["canDrop"] | undefined;
   /**
    * An event was moved or stretched: change your data here. A promise that fails puts it back. Without
    * this the calendar is only to read.
    */
-  onEventChange?: DragOptions<Data>["onCommit"];
+  onEventChange?: DragOptions<Data>["onCommit"] | undefined;
   /** Somebody drew a new event in an empty place. */
-  onEventCreate?: DragOptions<Data>["onCreate"];
+  onEventCreate?: DragOptions<Data>["onCreate"] | undefined;
   /** Something without a time was put into the calendar. */
-  onEventPlace?: DragOptions<Data>["onPlace"];
+  onEventPlace?: DragOptions<Data>["onPlace"] | undefined;
   /** The calendars that events come from, by their `calendarId`. */
   calendars?: readonly EventCalendarSource[] | undefined;
   /** Draws the inside of an event in every view. */
