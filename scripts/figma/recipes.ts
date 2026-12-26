@@ -25,7 +25,8 @@ export interface Take {
 }
 
 export type Values = Readonly<Record<string, string>>;
-export type Opening = "press" | "hover" | "right";
+/** What is done to the first trigger. A page whose last button opens it says "last". */
+export type Opening = "press" | "last" | "hover" | "right";
 
 /** What isn't there for somebody who asks for less motion. */
 export const moving: ReadonlySet<string> = new Set(["pause-motion"]);
@@ -48,6 +49,8 @@ const opened: Readonly<Record<string, readonly [Opening, slot: string]>> = {
   toast: ["press", "toast"],
   "toast-extras": ["press", "toast"],
   tooltip: ["hover", "tooltip-content"],
+  // Its other buttons are what the tour shows.
+  tour: ["last", "tour-content"],
   "undo-toast": ["press", "toast"],
 };
 
@@ -72,6 +75,10 @@ const MOST_OPENED = 24;
 
 /** Parts that only show when something is opened, beside the component itself. */
 const parts: Readonly<Record<string, { id: string; name: string; show: string; slot: string }>> = {
+  "ask-selection": {
+    ...{ id: "bar", name: "Ask selection bar", show: "ask-selection-ask" },
+    slot: "ask-selection-bar",
+  },
   "async-combobox": {
     ...{ id: "list", name: "Async combobox list", show: "async-combobox-basic" },
     slot: "combobox-content",
@@ -117,9 +124,17 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     ...{ id: "conflict", name: "Edit notice conflict", show: "edit-notice-conflict" },
     slot: "dialog-content",
   },
+  "filter-bar": {
+    ...{ id: "choices", name: "Filter bar choices", show: "filter-bar-basic" },
+    slot: "popover-content",
+  },
   "generated-label": {
     ...{ id: "details", name: "Generated label details", show: "generated-label-details" },
     slot: "generated-label-content",
+  },
+  "language-switcher": {
+    ...{ id: "menu", name: "Language switcher menu", show: "language-switcher-menu" },
+    slot: "menu-content",
   },
   menubar: { id: "menu", name: "Menubar menu", show: "menubar-basic", slot: "menu-content" },
   "model-picker": {
@@ -166,6 +181,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
   "tool-picker": {
     ...{ id: "list", name: "Tool picker list", show: "tool-picker-basic" },
     slot: "tool-picker-content",
+  },
+  "tree-select": {
+    ...{ id: "tree", name: "Tree select tree", show: "tree-select-basic" },
+    slot: "popover-content",
   },
   "user-menu": {
     ...{ id: "menu", name: "User menu list", show: "user-menu-basic" },

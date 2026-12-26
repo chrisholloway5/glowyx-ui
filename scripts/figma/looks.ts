@@ -23,10 +23,11 @@ export async function openUp(
   { how, select, within }: { how: Opening; select: string; within?: number | undefined },
 ): Promise<void> {
   const place = within === undefined ? page.locator("main") : page.locator(VARIANTS).nth(within);
-  const trigger = place.locator('[data-slot$="trigger"], button').first();
+  const triggers = place.locator('[data-slot$="trigger"], button');
+  const trigger = how === "last" ? triggers.last() : triggers.first();
   // Some examples open by a key alone, and show nothing before.
   if ((await trigger.count()) === 0) return;
-  if (how === "press") {
+  if (how === "press" || how === "last") {
     await trigger.click();
     // What opens may come under the pointer, and would look pointed at.
     await page.mouse.move(0, 0);
