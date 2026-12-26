@@ -1,0 +1,14 @@
+{
+  "id": "signpost-alert",
+  "title": "Signpost with alert",
+  "category": "maps",
+  "tags": [
+    "signpost warning",
+    "signpost problem",
+    "signpost error",
+    "check signpost",
+    "directions warning",
+    "directions problem"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-alert" }]
+}

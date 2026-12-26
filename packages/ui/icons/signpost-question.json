@@ -1,0 +1,14 @@
+{
+  "id": "signpost-question",
+  "title": "Signpost with question mark",
+  "category": "maps",
+  "tags": [
+    "signpost help",
+    "unknown signpost",
+    "signpost missing",
+    "which signpost",
+    "directions help",
+    "unknown directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-question" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "signpost-flag",
+  "title": "Signpost with flag",
+  "category": "maps",
+  "tags": [
+    "report signpost",
+    "mark signpost",
+    "flagged signpost",
+    "important signpost",
+    "report directions",
+    "mark directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-flag" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "signpost-info",
+  "title": "Signpost with info",
+  "category": "maps",
+  "tags": [
+    "about signpost",
+    "signpost details",
+    "signpost information",
+    "more about signpost",
+    "about directions",
+    "directions details"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-info" }]
+}

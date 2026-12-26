@@ -1,0 +1,14 @@
+{
+  "id": "signpost-plus",
+  "title": "Signpost with plus",
+  "category": "maps",
+  "tags": [
+    "add signpost",
+    "new signpost",
+    "create signpost",
+    "extra signpost",
+    "add directions",
+    "new directions"
+  ],
+  "shapes": [{ "part": "signpost" }, { "part": "badge-plus" }]
+}
