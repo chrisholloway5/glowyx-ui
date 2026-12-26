@@ -306,6 +306,19 @@ describe("an address that runs a script", () => {
     });
   });
 
+  it.each(["NavListLink", "MenuLinkItem", "Link"])(
+    "takes the press away from %s too",
+    async (part) => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      const onClick = vi.fn();
+      const draw = parts[part] as (link: Given & { onClick: () => void }) => ReactElement;
+      render(draw({ href: script, onClick }));
+      await userEvent.click(screen.getByText(name));
+      expect(onClick).not.toHaveBeenCalled();
+    },
+  );
+
   it("is left out by the menu of actions that have no room", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     render(

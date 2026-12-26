@@ -40,12 +40,16 @@ export function withoutScript<Props extends object>(
   props: Props,
   role: string = nowhere.role,
 ): Props {
-  const { href, render, onClick: _, ...rest } = props as LinkLike & { onClick?: unknown };
+  const { href, render, ...rest } = props as LinkLike;
   // Most parts are no link.
   if (href === undefined && render === undefined) return props;
   const element = unwrapElement(render);
   const own = isValidElement<LinkLike>(element) ? element.props : {};
   if (![href, own.href, own.to].some(runsScript)) return props;
   const words = own.children === undefined ? {} : { children: own.children };
-  return { ...rest, render: createElement("a", { ...nowhere, role, ...words }) } as Props;
+  return {
+    ...rest,
+    onClick: undefined,
+    render: createElement("a", { ...nowhere, role, ...words }),
+  } as Props;
 }
