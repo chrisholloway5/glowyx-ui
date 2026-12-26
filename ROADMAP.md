@@ -635,7 +635,7 @@ Each of them goes through the same steps:
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
 - [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a file tree, a street map and a rich text editor.
 - [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
-- [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
+- [ ] **About 30 effects,** among them sparkles, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
 <!-- sync:plan-0.4.0 -->
