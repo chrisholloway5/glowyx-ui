@@ -5,7 +5,10 @@ const open = fixture("../items/icon-tile.fixture");
 
 for (const dark of [false, true]) {
   test(`every icon has 3:1 to its tile in ${dark ? "dark" : "light"} mode`, async ({ page }) => {
-    await open(page, { dark, host: "[data-testid=tones] svg { visibility: hidden }" });
+    // On the page's own colour, as in an app: without one Firefox takes a picture on white in the dark too.
+    const host =
+      "body { background: var(--background) } [data-testid=tones] svg { visibility: hidden }";
+    await open(page, { dark, host });
     const box = page.getByTestId("tones");
     const picture = (await box.screenshot()).toString("base64");
     const contrasts = await box.evaluate(async (box, picture) => {
