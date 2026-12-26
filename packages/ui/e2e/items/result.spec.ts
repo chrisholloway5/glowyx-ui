@@ -28,6 +28,17 @@ test("the title takes the focus and the page stays where it is", { tag: "@engine
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
 });
 
+test("a result of which nothing would be in sight is brought into the window", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "SentFromFarBelow");
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await movedBy(page, "Send");
+  const title = page.getByRole("heading", { name: "Success: Sent" });
+  await expect(title).toBeFocused();
+  await expect(title).toBeInViewport({ ratio: 1 });
+});
+
 test("the mark draws itself once", async ({ page }) => {
   await open(page, "Sent");
   expect(await movedBy(page, "Send")).toBeGreaterThan(0);
