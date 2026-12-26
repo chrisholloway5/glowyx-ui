@@ -117,6 +117,7 @@ export default {
   imports: ["EventCalendar", "EventCalendarContent", "EventCalendarWeek", "EventTray"],
   usage:
     '<EventCalendar aria-label="Planner" events={[]} views={["week"]} onEventPlace={() => {}}>\n  <EventTray items={[{ id: "gate", title: "Paint the gate", duration: 90 }]}>\n    <EventCalendarContent>\n      <EventCalendarWeek />\n    </EventCalendarContent>\n  </EventTray>\n</EventCalendar>',
+  clientUsage: true,
   examples: ["event-tray-tasks", "event-tray-back", "event-tray-strip", "event-tray-own-item"],
   exampleTitles: {
     "event-tray-tasks": "Tasks beside a week",
