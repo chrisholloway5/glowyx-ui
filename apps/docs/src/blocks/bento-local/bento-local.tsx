@@ -58,6 +58,8 @@ const hasOffer = (offers: NonNullable<typeof ourOffers>, hours: PlaceFacts["hour
 
 /** On a phone the whole row, or half of it. */
 const row = { base: "full", sm: 1 } as const;
+/** Two cells side by side have no room for a word where the letters are large and the window is small. */
+const half = "@max-3xs/section:col-span-full";
 
 /** One place and what somebody in the street wants to know of it, in small cells in the order of need. */
 export function BentoLocal({
@@ -97,7 +99,8 @@ export function BentoLocal({
       >
         {hours && (
           <BentoTile
-            columnSpan={row}
+            // Between a phone and a desk a third of the width is too narrow for a day and its hours.
+            columnSpan={{ base: "full", sm: 2, lg: 1 }}
             rowSpan={{ base: 1, sm: 2 }}
             className="p-6 @max-3xs/section:p-3"
           >
@@ -105,7 +108,12 @@ export function BentoLocal({
           </BentoTile>
         )}
         {phone && (
-          <BentoTile variant="primary" href={callHref(phone)} columnSpan={wayHref ? 1 : row}>
+          <BentoTile
+            variant="primary"
+            href={callHref(phone)}
+            columnSpan={wayHref ? 1 : row}
+            className={half}
+          >
             <BentoTileText
               icon={<PhoneIcon />}
               title={
@@ -127,7 +135,11 @@ export function BentoLocal({
           </BentoTile>
         )}
         {wayHref && (
-          <BentoTile href={wayHref} columnSpan={{ base: phone ? 1 : "full", sm: 2 }}>
+          <BentoTile
+            href={wayHref}
+            columnSpan={{ base: phone ? 1 : "full", sm: hours ? 1 : 2, lg: 2 }}
+            className={half}
+          >
             <BentoTileText
               icon={<NavigationIcon />}
               title={
@@ -144,7 +156,11 @@ export function BentoLocal({
               }
             />
             {plan && (
-              <BentoTileMedia placement="side" className="@max-[40rem]/section:hidden">
+              // Below its words there is no room for the streets around the pin.
+              <BentoTileMedia
+                placement="side"
+                className={hours ? "@max-[64rem]/section:hidden" : "@max-[40rem]/section:hidden"}
+              >
                 <BentoLocalPlan plan={plan} name={place.name} />
               </BentoTileMedia>
             )}

@@ -67,6 +67,40 @@ test("fills its rows at every width, and is no wider than the window", { tag }, 
   }
 });
 
+/** How far the hours of the week stand out of their cell, which cuts them off. */
+const hoursOver = (page: Page) =>
+  page.evaluate(() => {
+    const table = document.querySelector("table");
+    let cell = table?.parentElement;
+    while (cell && getComputedStyle(cell).overflowX === "visible") cell = cell.parentElement;
+    if (!table || !cell) throw new Error("no hours");
+    return table.getBoundingClientRect().right - cell.getBoundingClientRect().right;
+  });
+
+test("cuts no hours off, neither beside other cells nor in large letters", { tag }, async ({
+  page,
+}) => {
+  await open(page, 1280);
+  for (const width of [320, 390, 640, 680, 740, 768, 820, 1000, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await hoursOver(page), `${width}`).toBeLessThanOrEqual(-8);
+  }
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  for (const width of [390, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await hoursOver(page), `${width} at 200 %`).toBeLessThanOrEqual(-8);
+  }
+});
+
+test("breaks no word of a link where a phone has large letters", { tag }, async ({ page }) => {
+  await open(page, 390);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const lines = await ring(page)
+    .getByText("Ring us", { exact: true })
+    .evaluate((element) => element.getClientRects().length);
+  expect(lines).toBe(1);
+});
+
 test("whether it is open, the phone and the way are on the first screen of a phone", {
   tag,
 }, async ({ page }) => {
