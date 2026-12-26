@@ -42,7 +42,8 @@ export async function answerProblems(
   pages: readonly { path: string }[],
 ): Promise<string[]> {
   const expected = [
-    ...pages.map(({ path }) => ({ path, status: 200, holds: "<h1" })),
+    // The page for a wrong address says that it is one.
+    ...pages.map(({ path }) => ({ path, status: path === "/404" ? 404 : 200, holds: "<h1" })),
     { path: "/sitemap.xml", status: 200, holds: "<loc>" },
     { path: "/robots.txt", status: 200, holds: "Sitemap:" },
     { path: "/no-such-page", status: 404, holds: "<h1" },

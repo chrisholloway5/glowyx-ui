@@ -25,8 +25,11 @@ const COMMON = [
 
 /** Beside the pages of a live site: what it was made of. It stays on this machine. */
 const NOTE = ".made";
-/** The pages for a wrong address. A host has one for the whole site, and it is ours. */
-const MISSING = ["404", "404.html", "_not-found"];
+/**
+ * What Next answers a wrong address with. A host has one such page for the whole site, and it is ours. The
+ * template's own stays to look at, as /404/.
+ */
+const MISSING = ["404.html", "_not-found"];
 
 /** Builds those that aren't built yet, or have changed since. Gives the ids of the ones it built. */
 export async function buildLive(

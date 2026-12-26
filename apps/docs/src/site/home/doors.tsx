@@ -49,7 +49,7 @@ const rowsOfScreens: readonly (readonly Screen[])[] = [
 
 export function TemplatesDoor() {
   const count = sections.length;
-  const sites = isThere("/docs/templates/") ? counts.kinds.template : 0;
+  const sites: number = isThere("/docs/templates/") ? counts.kinds.template : 0;
   const shown = pick(
     [
       "landing-restaurant",

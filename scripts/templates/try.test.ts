@@ -25,7 +25,7 @@ afterAll(() => {
 });
 
 it("finds nothing wrong with a site whose pages are all there", async () => {
-  expect(await answerProblems(base, [{ path: "/" }])).toEqual([]);
+  expect(await answerProblems(base, [{ path: "/" }, { path: "/404" }])).toEqual([]);
 });
 
 it("names each page that doesn't answer, or answers with nothing on it", async () => {
