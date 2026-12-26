@@ -490,6 +490,32 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
     const isRest = total !== undefined && count < total;
     /** While it has the focus the button stays, out of use, or its own press would lose the focus. */
     const [isFocused, setIsFocused] = useState(false);
+    const selectAll = useRef<HTMLButtonElement>(null);
+    /** Somebody presses something. */
+    const isPress = useRef(false);
+    // A press on an action takes the focus from the button. If the button went at once, the action would
+    // move from under the pointer and miss its click, so the button stays until the press is over.
+    useEffect(() => {
+      if (!isFocused) return;
+      const begin = () => {
+        isPress.current = true;
+      };
+      const end = () =>
+        setTimeout(() => {
+          isPress.current = false;
+          const button = selectAll.current;
+          if (button && !button.matches(":focus")) setIsFocused(false);
+        });
+      window.addEventListener("pointerdown", begin, true);
+      window.addEventListener("pointerup", end, true);
+      window.addEventListener("pointercancel", end, true);
+      return () => {
+        isPress.current = false;
+        window.removeEventListener("pointerdown", begin, true);
+        window.removeEventListener("pointerup", end, true);
+        window.removeEventListener("pointercancel", end, true);
+      };
+    }, [isFocused]);
     return (
       <>
         {/* On the narrowest phones one over the other, or a long number would push out the cross. */}
@@ -511,6 +537,7 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
           </span>
           {onSelectAll && total !== undefined && (isRest || isFocused) && (
             <Toolbar.Button
+              ref={selectAll}
               data-slot="selection-bar-select-all"
               className={cn(
                 buttonVariants({ variant: "link", size: "sm" }),
@@ -519,7 +546,9 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
               )}
               disabled={!isRest}
               onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
+              onBlur={() => {
+                if (!isPress.current) setIsFocused(false);
+              }}
               onClick={onSelectAll}
             >
               {words.selectAll(total, format)}
