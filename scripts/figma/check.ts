@@ -157,6 +157,9 @@ async function checkPiece(
         if (open) {
           await openUp(page, open, within);
           await page.addStyleTag({ content: ALONE });
+          // On a finer screen what opens finds its place to a finer step.
+          const now = await page.locator(select).first().boundingBox();
+          if (now) for (const spot of spots) spot.box = [now.x, now.y, spot.box[2], spot.box[3]];
         } else await page.addStyleTag({ content: CLOSED });
         for (const state of [undefined, ...states]) {
           const own = spots.filter(({ held }) => held === state);
