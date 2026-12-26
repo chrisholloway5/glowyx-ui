@@ -7,6 +7,15 @@ import { Picture } from "./picture.ts";
 
 const INTER = { family: "Inter", style: "Regular" };
 const RED = { type: "SOLID", color: { r: 1, g: 0, b: 0 } } as const;
+const SHADOW: Effect = {
+  type: "DROP_SHADOW",
+  color: { r: 0, g: 0, b: 0, a: 0.5 },
+  offset: { x: 0, y: 0 },
+  radius: 4,
+  spread: 2,
+  visible: true,
+  blendMode: "NORMAL",
+};
 
 /** A row that is as large as what is in it. */
 function row() {
@@ -152,22 +161,41 @@ describe("the stand-in refuses what Figma refuses", () => {
     const { figma } = makeStandIn();
     const frame = figma.createFrame();
     frame.fills = [];
-    const shadow: Effect = {
-      type: "DROP_SHADOW",
-      color: { r: 0, g: 0, b: 0, a: 0.5 },
-      offset: { x: 0, y: 0 },
-      radius: 4,
-      spread: 2,
-      visible: true,
-      blendMode: "NORMAL",
-    };
     expect(() => {
-      frame.effects = [shadow];
+      frame.effects = [SHADOW];
     }).toThrow(/spread/);
     frame.fills = [RED];
     frame.clipsContent = true;
-    frame.effects = [shadow];
+    frame.effects = [SHADOW];
     expect(frame.effects).toHaveLength(1);
+  });
+
+  it("a paint or shadow that is tied again to the variable it has: it would keep the colour it was given", async () => {
+    const { figma } = makeStandIn();
+    const collection = figma.variables.createVariableCollection("Colours");
+    const variable = figma.variables.createVariable("core/primary", collection, "COLOR");
+    const red = figma.variables.setBoundVariableForPaint(RED, "color", variable);
+    const frame = figma.createFrame();
+    frame.fills = [red];
+    expect(() => {
+      frame.fills = [red];
+    }).toThrow(/is tied to "core\/primary" already/);
+    frame.fills = [];
+    frame.fills = [red];
+
+    const shadow = figma.variables.setBoundVariableForEffect(SHADOW, "color", variable) as Effect;
+    frame.effects = [shadow];
+    expect(() => {
+      frame.effects = [shadow];
+    }).toThrow(/already/);
+
+    await figma.loadFontAsync(INTER);
+    const text = figma.createText();
+    text.characters = "Save";
+    text.setRangeFills(0, 4, [red]);
+    expect(() => text.setRangeFills(0, 2, [red])).toThrow(/already/);
+    text.fills = [];
+    text.setRangeFills(0, 2, [red]);
   });
 
   it("whatever is done to a layer that was removed", () => {
@@ -185,6 +213,27 @@ describe("the stand-in refuses what Figma refuses", () => {
     expect(() => figma.createFrame().setSharedPluginData("some_kit", "print", long)).toThrow(
       /100 kB/,
     );
+  });
+});
+
+describe("the stand-in changes what Figma changes unasked", () => {
+  it("takes the spread from a shadow that is tied to a variable", () => {
+    const { figma } = makeStandIn();
+    const collection = figma.variables.createVariableCollection("Colours");
+    const variable = figma.variables.createVariable("core/shadow", collection, "COLOR");
+    const shadow = figma.variables.setBoundVariableForEffect(SHADOW, "color", variable);
+    expect(shadow).toMatchObject({ radius: 4, spread: 0 });
+  });
+
+  it("unties the weights of a line that is taken away", () => {
+    const { figma } = makeStandIn();
+    const collection = figma.variables.createVariableCollection("Sizes");
+    const variable = figma.variables.createVariable("line", collection, "FLOAT");
+    const frame = figma.createFrame();
+    frame.strokes = [RED];
+    frame.setBoundVariable("strokeTopWeight", variable);
+    frame.strokes = [];
+    expect(frame.boundVariables).toEqual({});
   });
 });
 

@@ -289,10 +289,10 @@ export class Picture {
       const shadows = box.effects.filter(
         (one): one is ShadowEffect => one.type !== "BACKGROUND_BLUR",
       );
+      // The last one is on top.
       const of = (type: Effect["type"]) =>
         shadows
           .filter((one) => one.type === type)
-          .reverse()
           .map((one) => this.#shadow(one, width, height, corners))
           .join("");
       const fills = box.fills.map((fill) => {

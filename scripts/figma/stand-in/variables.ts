@@ -220,7 +220,7 @@ export class StandInEffectStyle extends Marked {
   set effects(effects: readonly Effect[]) {
     this.alive("set_effects");
     checkEffects("set_effects", effects);
-    this.document.checkBound("set_effects", effects);
+    this.document.checkBound("set_effects", effects, this.#effects);
     this.#effects = structuredClone(effects);
   }
   override remove(): void {

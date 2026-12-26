@@ -27,7 +27,7 @@ import type {
   KitUnderline,
   KitVector,
 } from "./kit.ts";
-import { effectOf, type Light, paintOf, type Supply } from "./paint.ts";
+import { effectsOf, type Light, paintOf, type Supply } from "./paint.ts";
 import type { EffectStyles } from "./styles.ts";
 
 const kinds = { frame: "FRAME", rect: "RECTANGLE", text: "TEXT", vector: "VECTOR" } as const;
@@ -43,6 +43,8 @@ const layoutFields: readonly NodeField[] = [
 ];
 
 const fits = (size: number) => Math.max(0.01, size);
+
+type FilledNode = FrameNode | RectangleNode | TextNode | VectorNode;
 
 export class Pen {
   readonly #supply: Supply;
@@ -61,6 +63,7 @@ export class Pen {
 
   /** Draws a component, or the whole of any other frame that stands by itself. */
   async draw(frame: FrameNode | ComponentNode, kit: KitFrame): Promise<void> {
+    this.#clear(frame);
     frame.opacity = kit.opacity ?? 1;
     await this.#frame(frame, kit);
     this.#hug(frame, kit);
@@ -73,7 +76,8 @@ export class Pen {
     const same =
       old?.type === kinds[kit.kind] && (await this.#canChange(old, kit)) ? old : undefined;
     const node = (same ?? this.#make(kit)) as DrawnNode;
-    if (!same) parent.insertChild(at, node as SceneNode);
+    if (same) this.#clear(same as FilledNode);
+    else parent.insertChild(at, node as SceneNode);
     const layout = parent.layoutMode !== "NONE";
     node.name = kit.name || kit.kind;
     node.opacity = kit.opacity ?? 1;
@@ -116,6 +120,16 @@ export class Pen {
         : (old as TextNode).getRangeAllFontNames(0, characters.length);
     const there = await Promise.all(fonts.map((font) => this.#fonts.has(font)));
     return there.every(Boolean);
+  }
+
+  /**
+   * Takes its colours from what an earlier run drew. Figma keeps the colour of then when a paint is tied
+   * to the same variable once more, and a shadow of then may need the fill that goes now.
+   */
+  #clear(node: FilledNode): void {
+    if (node.effects.length > 0) node.effects = [];
+    node.fills = [];
+    node.strokes = [];
   }
 
   #make(kit: KitNode): SceneNode {
@@ -186,7 +200,7 @@ export class Pen {
     }
     if (node.effects.length === 0 && shadows.length === 0 && kit.backdrop === undefined) return;
     node.effects = [
-      ...shadows.map((shadow) => effectOf(this.#supply, shadow, this.#light)),
+      ...effectsOf(this.#supply, shadows, this.#light),
       ...(kit.backdrop === undefined
         ? []
         : [
@@ -207,8 +221,6 @@ export class Pen {
   }
 
   async #frame(node: FrameNode, kit: KitFrame): Promise<void> {
-    // An earlier shadow may need the fill and the cut edges that go now.
-    if (node.effects.length > 0) node.effects = [];
     this.#box(node, kit);
     node.clipsContent = kit.clips ?? false;
     const { layout } = kit;
@@ -273,12 +285,10 @@ export class Pen {
       value === undefined ? { unit: "AUTO" as const } : { value, unit: "PIXELS" as const };
     node.setRangeTextDecorationOffset(start, end, length(how.offset));
     node.setRangeTextDecorationThickness(start, end, length(how.weight));
+    // As with all colours, what an earlier run tied has to go first.
+    node.setRangeTextDecorationColor(start, end, { value: "AUTO" });
     const paint = how.paint && paintOf(this.#supply, how.paint, this.#light);
-    node.setRangeTextDecorationColor(
-      start,
-      end,
-      paint?.type === "SOLID" ? { value: paint } : { value: "AUTO" },
-    );
+    if (paint?.type === "SOLID") node.setRangeTextDecorationColor(start, end, { value: paint });
   }
 
   async #text(node: TextNode, kit: KitText): Promise<void> {

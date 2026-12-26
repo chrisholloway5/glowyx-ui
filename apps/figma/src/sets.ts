@@ -149,6 +149,8 @@ export async function makeSet({
     const [width, height] = arrange(nodes, columnsOf(kit.variants));
     set.resizeWithoutConstraints(width, height);
     const ground = { kind: "solid", color: dark ? NIGHT : DAY, variable: "background" } as const;
+    // One of an earlier run would keep the colour of then.
+    set.fills = [];
     set.fills = [paintOf(supply, ground, light)];
     set.strokes = [];
     set.clipsContent = false;

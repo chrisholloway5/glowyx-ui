@@ -167,8 +167,9 @@ export function makeStandIn({
       createVariableAlias: ({ id }: StandInVariable) => ({ type: "VARIABLE_ALIAS" as const, id }),
       setBoundVariableForPaint: (paint: SolidPaint, _field: "color", variable: StandInVariable) =>
         bind("setBoundVariableForPaint", paint, variable),
+      /** What comes back has no spread, whatever went in. */
       setBoundVariableForEffect: (effect: Effect, _field: "color", variable: StandInVariable) =>
-        bind("setBoundVariableForEffect", effect, variable),
+        bind("setBoundVariableForEffect", { ...effect, spread: 0 }, variable),
     },
   };
   return { figma: figma as unknown as Figma, document };

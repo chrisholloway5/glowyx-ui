@@ -421,7 +421,7 @@ export class StandInPainted extends StandInNode {
   set fills(paints: readonly Paint[]) {
     this.alive("set_fills");
     checkPaints("set_fills", paints);
-    this.document.checkBound("set_fills", paints);
+    this.document.checkBound("set_fills", paints, this.#fills);
     this.#fills = structuredClone(paints);
   }
   get strokes(): readonly Paint[] {
@@ -430,8 +430,10 @@ export class StandInPainted extends StandInNode {
   set strokes(paints: readonly Paint[]) {
     this.alive("set_strokes");
     checkPaints("set_strokes", paints);
-    this.document.checkBound("set_strokes", paints);
+    this.document.checkBound("set_strokes", paints, this.#strokes);
     this.#strokes = structuredClone(paints);
+    // Without a line its weights are no longer tied.
+    if (paints.length === 0) for (const field of strokeFields) this.bound.delete(field);
     this.touch();
   }
   get dashPattern(): readonly number[] {
@@ -447,7 +449,7 @@ export class StandInPainted extends StandInNode {
   set effects(effects: readonly Effect[]) {
     this.alive("set_effects");
     checkEffects("set_effects", effects);
-    this.document.checkBound("set_effects", effects);
+    this.document.checkBound("set_effects", effects, this.#effects);
     this.checkSpread("set_effects", effects);
     this.#effects = structuredClone(effects);
     this.effectStyleId = "";
@@ -928,8 +930,13 @@ export class StandInText extends StandInPainted {
   }
   override set fills(paints: readonly Paint[]) {
     checkPaints("set_fills", paints);
-    this.document.checkBound("set_fills", paints);
+    this.document.checkBound("set_fills", paints, this.#painted(0, this.letters.length));
     this.#all({ fills: structuredClone(paints) });
+  }
+  /** What these letters are filled with now. */
+  #painted(start: number, end: number): Paint[] {
+    const looks = new Set(this.letters.length > 0 ? this.letters.slice(start, end) : [this.#first]);
+    return [...looks].flatMap(({ fills }) => fills);
   }
   /** Letters that looked alike go on being one and the same look, for there are thousands of them. */
   #changed(change: Partial<Letter>): (letter: Letter) => Letter {
@@ -1004,11 +1011,12 @@ export class StandInText extends StandInPainted {
   }
   setRangeFills(start: number, end: number, fills: Paint[]): void {
     checkPaints("setRangeFills", fills);
-    this.document.checkBound("setRangeFills", fills);
+    this.document.checkBound("setRangeFills", fills, this.#painted(start, end));
     this.#range("setRangeFills", start, end, { fills: structuredClone(fills) }, false);
   }
+  /** How a line was drawn stays when there is one again. */
   setRangeTextDecoration(start: number, end: number, decoration: Letter["decoration"]): void {
-    this.#range("setRangeTextDecoration", start, end, { decoration, underline: AUTO });
+    this.#range("setRangeTextDecoration", start, end, { decoration });
   }
   #underline(where: string, start: number, end: number, how: Partial<Letter["underline"]>): void {
     const now = this.letters[start]?.underline ?? AUTO;
@@ -1033,8 +1041,13 @@ export class StandInText extends StandInPainted {
   ): void {
     const where = "setRangeTextDecorationColor";
     if (value !== "AUTO") {
+      const now = this.letters.slice(start, end).map(({ underline }) => underline.color);
       checkPaints(where, [value]);
-      this.document.checkBound(where, [value]);
+      this.document.checkBound(
+        where,
+        [value],
+        [...new Set(now)].filter((color) => color !== "AUTO"),
+      );
     }
     this.#underline(where, start, end, { color: value });
   }

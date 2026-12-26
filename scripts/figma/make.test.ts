@@ -130,6 +130,16 @@ describe("where a plan has modes and pages enough", () => {
     expect(node?.effectStyleId).toBe(document.effectStyles[0]?.id);
   });
 
+  it("puts the upper of two shadows last, as Figma stacks them, and each keeps its spread", async () => {
+    const shadow = (spread: number) => ({
+      ...{ inner: false, x: 0, y: 2, blur: 4, spread, color: [0, 0, 0, 1] as const },
+      variable: "border",
+    });
+    const node = button([], { shadows: [shadow(1), shadow(3)], clips: true });
+    const { document } = await made({}, only(node));
+    expect(marked(document, "set:card").effects).toMatchObject([{ spread: 3 }, { spread: 1 }]);
+  });
+
   it("lets a text that is as wide as its frame grow with its words", async () => {
     const text = words("Hello there", { width: 60, height: 41, across: "FIXED", lines: 2 });
     const { document } = await made({}, only(button([text])));
@@ -270,6 +280,22 @@ describe("a second run", () => {
     expect(after?.id).toBe(before?.id);
     expect(after?.children[0]?.id).toBe(text?.id);
     expect(after?.bottomRightRadius).toBe(4);
+  });
+
+  it("ties the colours of a changed variant anew, the line under a word too", async () => {
+    const link = (width: number) => {
+      const text = words("Read more");
+      const [run] = text.runs as [(typeof text.runs)[number]];
+      const paint = { kind: "solid", color: [0.9, 0.9, 0.9, 1], variable: "border" } as const;
+      const line = { paint, weight: 1, align: "INSIDE" as const };
+      const runs = [{ ...run, underline: true as const, underlined: { paint } }];
+      const shadows = [{ ...{ inner: true, x: 0, y: 1, blur: 0, spread: 0 }, ...paint }];
+      return button([{ ...text, runs }], { width, stroke: line, shadows, across: "FIXED" });
+    };
+    const standIn = await made({}, only(link(80)));
+    const report = await run(standIn, only(link(90)));
+    expect(report).toMatchObject({ drawn: 1, notes: [] });
+    expect(marked(standIn.document, "set:card").width).toBe(90);
   });
 
   it("adds a variant and takes away one that is gone, and leaves a designer's own alone", async () => {

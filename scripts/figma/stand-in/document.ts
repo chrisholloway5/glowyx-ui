@@ -1,5 +1,11 @@
 /** A file of the stand-in: its pages, variables, styles, fonts and pictures, and what its plan allows. */
-import type { Effect, FontName, Paint, VectorPath } from "../../../apps/figma/src/api.ts";
+import type {
+  Effect,
+  FontName,
+  Paint,
+  VariableAlias,
+  VectorPath,
+} from "../../../apps/figma/src/api.ts";
 import { parsePath } from "../../icons/geometry.ts";
 import { boundsOf } from "../shapes.ts";
 import type { StandInPage, StandInText } from "./nodes.ts";
@@ -57,6 +63,16 @@ export const standInFonts: FontName[] = Object.entries({
 
 const nameOf = ({ family, style }: FontName) => `${family} ${style}`;
 
+type Tied = Paint | Effect;
+/** The ids of the variables that paints and effects take their colours from. */
+const tiesOf = (list: readonly Tied[]): string[] =>
+  list
+    .flatMap((each): readonly object[] => ("gradientStops" in each ? each.gradientStops : [each]))
+    .flatMap((each: { boundVariables?: { color?: VariableAlias } }) => {
+      const id = each.boundVariables?.color?.id;
+      return id === undefined ? [] : [id];
+    });
+
 export class Document {
   readonly plan: Plan;
   readonly fonts: readonly FontName[];
@@ -107,18 +123,19 @@ export class Document {
       .sort((a, b) => a.off - b.off);
     return best?.each ?? font;
   }
-  /** Whether the variables that paints and effects are bound to are there, and are colours. */
-  checkBound(where: string, list: readonly (Paint | Effect)[]): void {
-    for (const each of list) {
-      const holders = "gradientStops" in each ? each.gradientStops : [each];
-      for (const holder of holders) {
-        const id = "boundVariables" in holder ? holder.boundVariables?.color?.id : undefined;
-        if (id === undefined) continue;
-        const variable = this.variable(id);
-        if (!variable) throw new Refused(where, `no variable has the id "${id}"`);
-        if (variable.resolvedType !== "COLOR")
-          throw new Refused(where, `"${variable.name}" is no colour`);
-      }
+  /**
+   * Whether the variables that paints and effects are tied to are there, and are colours. Figma takes one
+   * that was tied to the same variable before, but shows the colour that came with it from then on.
+   */
+  checkBound(where: string, list: readonly Tied[], before: readonly Tied[] = []): void {
+    const had = new Set(tiesOf(before));
+    for (const id of tiesOf(list)) {
+      const variable = this.variable(id);
+      if (!variable) throw new Refused(where, `no variable has the id "${id}"`);
+      if (variable.resolvedType !== "COLOR")
+        throw new Refused(where, `"${variable.name}" is no colour`);
+      if (had.has(id))
+        throw new Refused(where, `it is tied to "${variable.name}" already, and has to be cleared`);
     }
   }
   /** How wide and high some paths are, from their left upper corner. */

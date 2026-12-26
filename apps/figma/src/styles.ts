@@ -3,7 +3,7 @@ import type { EffectStyle, Figma } from "./api.ts";
 import type { Fonts } from "./fonts.ts";
 import type { KitEffectStyle, KitTextStyle } from "./kit.ts";
 import { byMark, mark } from "./marks.ts";
-import { effectOf, type Light, type Supply } from "./paint.ts";
+import { effectsOf, type Light, type Supply } from "./paint.ts";
 
 export async function makeTextStyles(
   figma: Figma,
@@ -47,7 +47,9 @@ export async function makeEffectStyles(
       const style = made.get(key) ?? figma.createEffectStyle();
       style.name = light === "dark" ? `${path}, dark` : path;
       style.description = description;
-      style.effects = shadows.map((shadow) => effectOf(supply, shadow, light));
+      // One of an earlier run would keep the colours of then.
+      style.effects = [];
+      style.effects = effectsOf(supply, shadows, light);
       mark(style, key);
       found.set(`${name}${suffix}`, style);
     }

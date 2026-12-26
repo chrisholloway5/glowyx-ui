@@ -50,19 +50,25 @@ export function paintOf(supply: Supply, paint: KitPaint, light: Light): Paint {
   };
 }
 
-export function effectOf(supply: Supply, shadow: KitShadow, light: Light): Effect {
+function effectOf(supply: Supply, shadow: KitShadow, light: Light): Effect {
   const { inner, x, y, blur, spread, color, variable: name } = shadow;
+  const more = spread !== 0 && { spread };
   const effect: Effect = {
     type: inner ? "INNER_SHADOW" : "DROP_SHADOW",
     color: rgb1(colourIn(supply, color, name, light)),
     offset: { x, y },
     radius: blur,
-    ...(spread !== 0 && { spread }),
+    ...more,
     visible: true,
     blendMode: "NORMAL",
   };
   const variable = name ? supply.variable(name, light) : undefined;
-  return variable
-    ? (supply.figma.variables.setBoundVariableForEffect(effect, "color", variable) as Effect)
-    : effect;
+  if (!variable) return effect;
+  // Figma gives it back without its spread.
+  const tied = supply.figma.variables.setBoundVariableForEffect(effect, "color", variable);
+  return { ...(tied as Effect), ...more };
 }
+
+/** Shadows as effects. In CSS the first of them is on top, and in Figma the last. */
+export const effectsOf = (supply: Supply, shadows: readonly KitShadow[], light: Light): Effect[] =>
+  shadows.map((shadow) => effectOf(supply, shadow, light)).reverse();
