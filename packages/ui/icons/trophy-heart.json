@@ -1,0 +1,14 @@
+{
+  "id": "trophy-heart",
+  "title": "Trophy with heart",
+  "category": "sports",
+  "tags": [
+    "loved trophy",
+    "liked trophy",
+    "trophy wishlist",
+    "health trophy",
+    "loved winner",
+    "liked winner"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-heart" }]
+}

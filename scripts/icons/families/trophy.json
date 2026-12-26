@@ -1,0 +1,8 @@
+{
+  "id": "trophy",
+  "title": "Trophy",
+  "category": "sports",
+  "names": ["trophy", "winner"],
+  "shapes": [{ "part": "trophy" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "dollar", "heart", "percent"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "trophy-alert",
+  "title": "Trophy with alert",
+  "category": "sports",
+  "tags": [
+    "trophy warning",
+    "trophy problem",
+    "trophy error",
+    "check trophy",
+    "winner warning",
+    "winner problem"
+  ],
+  "shapes": [{ "part": "trophy" }, { "part": "badge-alert" }]
+}
