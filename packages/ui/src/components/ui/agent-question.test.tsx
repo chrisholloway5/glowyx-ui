@@ -166,7 +166,11 @@ describe("AgentQuestion", () => {
 
   it("takes several answers, with own words among them", async () => {
     const onAnswer = vi.fn();
-    render(<One onAnswer={onAnswer} item={{ multiple: true }} />);
+    render(<One onAnswer={onAnswer} item={{ multiple: true, required: true }} />);
+    // A group has no such state: ARIA knows it for a radio group only.
+    expect(screen.getByRole("group", { name: "Where should it run?" })).not.toHaveAttribute(
+      "aria-required",
+    );
     await userEvent.click(screen.getByRole("checkbox", { name: "Dublin" }));
     await userEvent.type(other(), "Porto");
     await userEvent.click(screen.getByRole("checkbox", { name: /Frankfurt/ }));
@@ -355,5 +359,7 @@ describe("AgentQuestionReceipt", () => {
       "Friday",
       "No answer",
     ]);
+    // Without Tailwind's reset a browser would push each answer in.
+    for (const one of screen.getAllByRole("definition")) expect(one).toHaveClass("m-0");
   });
 });

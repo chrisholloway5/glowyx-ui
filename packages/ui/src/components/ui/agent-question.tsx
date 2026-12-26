@@ -535,7 +535,6 @@ export const AgentQuestionItem = forwardRef<HTMLElement, AgentQuestionItemProps>
       "aria-labelledby": titleId,
       "aria-describedby": cn(hasDescription && `${id}hint`, errorId) || undefined,
       "aria-invalid": problem ? true : undefined,
-      "aria-required": required || undefined,
       className: "gap-2",
     };
 
@@ -603,6 +602,8 @@ export const AgentQuestionItem = forwardRef<HTMLElement, AgentQuestionItemProps>
                 ) : (
                   <RadioGroup<string | null>
                     {...group}
+                    // Not on the group of checkboxes: its role has no such state.
+                    aria-required={required || undefined}
                     value={chosen[0] ?? null}
                     readOnly={status === "sending"}
                     onValueChange={(value) => choose(value === null ? [] : [value])}
@@ -901,7 +902,7 @@ export const AgentQuestionReceipt = forwardRef<HTMLElement, AgentQuestionReceipt
                   </dd>
                 ))
               ) : (
-                <dd data-slot="agent-question-reply" className={noReply}>
+                <dd data-slot="agent-question-reply" className={cn("m-0", noReply)}>
                   {noAnswerLabel}
                 </dd>
               )}
