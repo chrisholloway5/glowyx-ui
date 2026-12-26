@@ -1,0 +1,14 @@
+{
+  "id": "burger-user",
+  "title": "Burger with person",
+  "category": "food",
+  "tags": [
+    "my hamburger",
+    "assigned hamburger",
+    "hamburger owner",
+    "personal hamburger",
+    "my fast food",
+    "assigned fast food"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-user" }]
+}

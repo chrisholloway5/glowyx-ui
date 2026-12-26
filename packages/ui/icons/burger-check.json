@@ -1,0 +1,14 @@
+{
+  "id": "burger-check",
+  "title": "Burger with check",
+  "category": "food",
+  "tags": [
+    "hamburger done",
+    "approved hamburger",
+    "confirmed hamburger",
+    "hamburger complete",
+    "fast food done",
+    "approved fast food"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-check" }]
+}
