@@ -15,3 +15,11 @@ export const noBold = {
   code: ":root {\n  font-synthesis-weight: none;\n}",
   lang: "css",
 } as const;
+
+/** For a font that draws blocks in place of letters. */
+export const stillThere = {
+  id: "still-there",
+  title: "The words are still there",
+  text: "This font changes only how a text looks. The words stay in the page, where anyone can copy them, search for them or have them read out. Take out what a reader must not know before it reaches the browser. Where the blocks only fill a space, hide them from screen readers with `aria-hidden`.",
+  code: '<h2 aria-hidden="true">Words of about the right length</h2>',
+} as const;

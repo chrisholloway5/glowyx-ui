@@ -1,14 +1,14 @@
 import type { Item } from "../item.ts";
-import { oneWeight } from "../shared/fonts.ts";
+import { oneWeight, stillThere } from "../shared/fonts.ts";
 
 export default {
   kind: "font",
   id: "font-redacted",
   title: "Redacted",
-  description: "Every word becomes a black block, as in a censored file.",
+  description: "Every word becomes a black block, for the look of a censored file.",
   category: "typography",
   keywords: ["placeholder", "wireframe", "censored", "blocks", "one weight"],
-  notes: [oneWeight],
+  notes: [stillThere, oneWeight],
   font: {
     family: "Redacted",
     import: "Redacted",
@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 3,
-    suits: "wireframes, censored files and spoilers",
+    suits: "wireframes, posters and props for games",
     goesWith: [
       {
         font: "font-courier-prime",

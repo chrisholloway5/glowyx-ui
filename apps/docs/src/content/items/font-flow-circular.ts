@@ -1,5 +1,5 @@
 import type { Item } from "../item.ts";
-import { oneWeight } from "../shared/fonts.ts";
+import { oneWeight, stillThere } from "../shared/fonts.ts";
 
 export default {
   kind: "font",
@@ -8,7 +8,7 @@ export default {
   description: "Every word becomes a rounded bar, for sketches of a page without its text.",
   category: "typography",
   keywords: ["placeholder", "wireframe", "skeleton", "mockup", "one weight"],
-  notes: [oneWeight],
+  notes: [stillThere, oneWeight],
   font: {
     family: "Flow Circular",
     import: "Flow_Circular",
@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin", "Cyrillic", "Vietnamese"],
     latinKb: 3,
-    suits: "wireframes, loading states and hidden text",
+    suits: "wireframes, sketches and loading states",
     goesWith: [
       {
         font: "font-inter",
