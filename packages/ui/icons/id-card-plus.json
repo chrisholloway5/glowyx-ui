@@ -1,0 +1,14 @@
+{
+  "id": "id-card-plus",
+  "title": "ID card with plus",
+  "category": "people",
+  "tags": [
+    "add id card",
+    "new id card",
+    "create id card",
+    "extra id card",
+    "add identification",
+    "new identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-plus" }]
+}

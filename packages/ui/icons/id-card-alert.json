@@ -1,0 +1,14 @@
+{
+  "id": "id-card-alert",
+  "title": "ID card with alert",
+  "category": "people",
+  "tags": [
+    "id card warning",
+    "id card problem",
+    "id card error",
+    "check id card",
+    "identification warning",
+    "identification problem"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "id-card-question",
+  "title": "ID card with question mark",
+  "category": "people",
+  "tags": [
+    "id card help",
+    "unknown id card",
+    "id card missing",
+    "which id card",
+    "identification help",
+    "unknown identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-question" }]
+}
