@@ -1,0 +1,29 @@
+{
+  "id": "smartwatch-wifi",
+  "title": "Smartwatch with wireless signal",
+  "category": "devices",
+  "tags": [
+    "wireless watch",
+    "connected watch",
+    "smart watch",
+    "watch online",
+    "wireless wearable",
+    "connected wearable"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[8.25, 6.75], [9, 2.25, 1.5], [15, 2.25, 1.5], [15.75, 6.75]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[8.25, 17.25], [9, 21.75, 1.5], [15, 21.75, 1.5], [15.75, 17.25]],
+      "close": true
+    },
+    { "role": "body", "rect": [6.75, 6.75, 10.5, 10.5, 3], "only": "lines" },
+    { "role": "body", "rect": [6.75, 6.75, 10.5, 10.5, 3], "only": "solid", "clear": 1.5 },
+    { "role": "cut", "points": [[12, 9.75], [12, 12], [13.75, 12]] },
+    { "part": "badge-wifi" }
+  ]
+}
