@@ -87,14 +87,14 @@ export function runTool(
   app: string,
   name: string,
   args: readonly string[],
-  env?: Record<string, string>,
+  options: { env?: Record<string, string>; silent?: boolean } = {},
 ): Promise<Result> {
   const folder = join(app, "node_modules", name);
   const { bin } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8")) as {
     bin: string | Record<string, string>;
   };
   const file = typeof bin === "string" ? bin : Object.values(bin)[0];
-  return run(process.execPath, [join(folder, file ?? ""), ...args], app, env && { env });
+  return run(process.execPath, [join(folder, file ?? ""), ...args], app, options);
 }
 
 /** The last lines of what a command said, for a problem that has no better words. */
@@ -112,15 +112,26 @@ export async function install(app: string): Promise<void> {
   if (code !== 0) throw new Problems([`npm install: ${ending(output)}`]);
 }
 
-/** Adds items by their addresses. The CLI stops with exit 0 at a question, which nobody answers. */
+/** Adds items by their addresses or short names. The CLI stops with exit 0 at a question, which nobody answers. */
 export async function add(
   app: string,
   urls: readonly string[],
-  { flags = [], env }: { flags?: readonly string[]; env?: Record<string, string> } = {},
+  { flags = [], env = {} }: { flags?: readonly string[]; env?: Record<string, string> } = {},
 ): Promise<void> {
-  const { code, output } = await runTool(app, "shadcn", ["add", ...urls, ...flags], env);
+  const { code, output } = await runTool(app, "shadcn", ["add", ...urls, ...flags], { env });
   if (code !== 0) throw new Problems([`shadcn add: ${ending(output)}`]);
   if (/would you like/i.test(output)) throw new Problems(["shadcn add: asked a question"]);
+}
+
+/** What `shadcn search --json` or `shadcn view` answers. */
+export async function ask(app: string, args: readonly string[]): Promise<unknown> {
+  const { code, output, stdout } = await runTool(app, "shadcn", args, { silent: true });
+  if (code !== 0) throw new Problems([`shadcn ${args[0]}: ${ending(output)}`]);
+  try {
+    return JSON.parse(stdout);
+  } catch {
+    throw new Problems([`shadcn ${args[0]}: answered no JSON: ${ending(output)}`]);
+  }
 }
 
 /** Type-checks the app. */
