@@ -64,7 +64,7 @@ function withPart(): Kit {
   const kit = smallKit();
   const part: KitVariable = {
     ...{ name: "mixed-primary-10", path: "mixed/primary-10", collection: "Colours" },
-    ...{ type: "COLOR", description: "10% of --primary.", scopes: ["ALL_SCOPES"], made: true },
+    ...{ type: "COLOR", description: "10% of --primary.", scopes: [], made: true },
     ...{ light: [0.2, 0.2, 0.2, 0.1], dark: [0.8, 0.8, 0.8, 0.1] },
     thin: { of: "primary", percent: 10 },
   };

@@ -193,7 +193,8 @@ export class Palette {
         light: day,
         dark: night,
         description: `${what} The library works it out where it is used and has no variable for it.`,
-        scopes: ["ALL_SCOPES"],
+        // Nobody picks one by hand, and there are more of them than of those with a name.
+        scopes: [],
         made: true,
         ...(thinned && isSolid && { thin: { of: thinned.name, percent } }),
       });

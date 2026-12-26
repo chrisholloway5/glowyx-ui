@@ -76,6 +76,8 @@ describe("a fill", () => {
       light: [0, 0, 1, 0.1],
       dark: [0.6, 0.6, 1, 0.1],
       made: true,
+      // Hundreds of them beside the named ones would bury those where a designer picks a colour.
+      scopes: [],
       thin: { of: "primary", percent: 10 },
     });
   });

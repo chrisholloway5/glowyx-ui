@@ -20,7 +20,7 @@ const grey: KitVariable = {
   light: [0.5, 0.5, 0.5, 1],
   dark: [0.5, 0.5, 0.5, 1],
   description: "A mix of others.",
-  scopes: ["ALL_SCOPES"],
+  scopes: [],
   made: true,
 };
 const { variables, textStyles, effectStyles } = smallKit();
