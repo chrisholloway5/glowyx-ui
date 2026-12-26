@@ -60,7 +60,7 @@ export function EventPreview(props: EventPreviewProps) {
               })
             : labels.noDay}
           {values.begins && (
-            <span className="block">
+            <span className="block" suppressHydrationWarning>
               {values.ends
                 ? labels.between(time(values.begins), time(values.ends))
                 : time(values.begins)}
@@ -77,7 +77,9 @@ export function EventPreview(props: EventPreviewProps) {
               // biome-ignore lint/suspicious/noArrayIndexKey: two rows may have the same name for a while
               <div key={at} className="flex min-w-0 justify-between gap-4">
                 <dt className="wrap-anywhere min-w-0">{name}</dt>
-                <dd className="shrink-0 tabular-nums">{cost(price)}</dd>
+                <dd className="shrink-0 tabular-nums" suppressHydrationWarning>
+                  {cost(price)}
+                </dd>
               </div>
             ))}
           </dl>
@@ -96,7 +98,10 @@ function Line({ icon, children }: { icon: ReactNode; children: ReactNode }) {
       >
         {icon}
       </span>
-      <div className="wrap-anywhere min-w-0">{children}</div>
+      {/* The server and the browser may write a day differently. */}
+      <div className="wrap-anywhere min-w-0" suppressHydrationWarning>
+        {children}
+      </div>
     </div>
   );
 }

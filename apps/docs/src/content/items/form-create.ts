@@ -13,7 +13,7 @@ export default {
       text: "The words, the halls and what the form begins with are in the data file. Leave `values` empty there for a form that begins empty. The fields themselves are in `form-create-fields.tsx`: change them there, and what the preview shows of them beside it.",
     },
     {
-      text: "`onCreate` gets the values and the pictures. Answer with the address of the new page. Reject with an Error to say why it didn't work, or name the fields that your server refuses. Nothing that was filled in is lost.",
+      text: "`onCreate` gets the values and the pictures. Answer with the address of the new page. Reject with an Error to say why it didn't work, or name the fields that your server refuses. An answer of `{ ok: false, message, errors }` does the same. Nothing that was filled in is lost.",
       code: `async function create(values, pictures) {
   const answer = await fetch("/api/events", {
     method: "POST",
@@ -29,7 +29,7 @@ export default {
       code: '<FormCreate draftKey="event-new" onCreate={create} />',
     },
     {
-      text: "With `mayCreate={false}` people can only save a draft, and a line says who creates the event. `onSaveDraft={null}` takes that button away.",
+      text: "With `mayCreate={false}` people can only save a draft, and a line says who creates the event. Without `onSaveDraft` there is no button for that. Without `onUpload` the pictures aren't sent before the event is: `onCreate` gets them as files.",
     },
     {
       text: "If a header sticks at the top of your app, say how high it is, so that the preview stops below it.",

@@ -5,10 +5,12 @@ import { testSectionContract } from "../../../../../packages/ui/test/section-con
 import { FormCreate } from "./form-create";
 import * as data from "./form-create-data";
 import { onSaleIn } from "./form-create-fields";
+import { sampleNote } from "./form-create-sample";
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.restoreAllMocks();
 });
 
 testSectionContract(FormCreate, {
@@ -42,6 +44,10 @@ const empty: data.EventValues = {
 };
 
 describe("FormCreate", () => {
+  const address = () => {
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:x");
+    vi.spyOn(URL, "revokeObjectURL").mockReturnValue();
+  };
   const box = (name: string) => screen.getByRole("textbox", { name }) as HTMLInputElement;
   const type = (name: string, value: string) =>
     act(async () => void fireEvent.change(box(name), { target: { value } }));
@@ -131,6 +137,120 @@ describe("FormCreate", () => {
     expect(screen.getAllByText(/There is one of this name\./).length).toBeGreaterThan(0);
   });
 
+  it("takes a no that is returned for one, at the field or in the bar", async () => {
+    const onCreate = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, message: "The calendar is closed." })
+      .mockResolvedValueOnce({ ok: false, errors: { title: "There is one of this name." } })
+      .mockResolvedValueOnce({ ok: false, canceled: true });
+    render(<FormCreate values={fits} onCreate={onCreate} />);
+    await press("Create event");
+    expect(screen.getByText("The calendar is closed.")).toBeTruthy();
+    await press("Create event");
+    expect(box("Title").getAttribute("aria-invalid")).toBe("true");
+    await press("Create event");
+    expect(onCreate).toHaveBeenCalledTimes(3);
+    expect(box("Title").value).toBe(fits.title);
+    expect(screen.queryByText(data.labels.notSaved)).toBeNull();
+  });
+
+  it("isn't held back by what the server said of the last try", async () => {
+    const onCreate = vi
+      .fn()
+      .mockRejectedValueOnce({ fields: { hall: "The hall is taken on this day." } })
+      .mockResolvedValueOnce({});
+    render(<FormCreate values={fits} onCreate={onCreate} />);
+    await press("Create event");
+    expect(screen.getAllByText(/The hall is taken on this day\./).length).toBeGreaterThan(0);
+    // Another day helps as well as another hall. The words stay until it is tried.
+    await type("Title", "On another day");
+    expect(screen.getAllByText(/The hall is taken on this day\./).length).toBeGreaterThan(0);
+    await press("Create event");
+    expect(onCreate).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("button", { name: "Create another" })).toBeTruthy();
+  });
+
+  it("shows no words of the browser's, and doesn't claim that nothing was created", async () => {
+    const onCreate = () => Promise.reject(new TypeError("Failed to fetch"));
+    render(<FormCreate values={fits} onCreate={onCreate} />);
+    await press("Create event");
+    expect(screen.queryByText("Failed to fetch")).toBeNull();
+    expect(screen.getByText(data.labels.notSaved)).toBeTruthy();
+    expect(data.labels.notSaved).not.toContain("Nothing was created");
+  });
+
+  it("takes nothing in while it creates, as it would be lost", async () => {
+    render(<FormCreate values={fits} onCreate={() => new Promise(() => {})} />);
+    await press("Create event");
+    await type("Title", "Too late");
+    expect(box("Title").value).toBe(fits.title);
+  });
+
+  it("saves a draft only where somebody keeps it, and the sample says that nobody does", async () => {
+    const first = render(<FormCreate values={fits} onCreate={async () => {}} />);
+    expect(screen.queryByRole("button", { name: "Save as draft" })).toBeNull();
+    first.unmount();
+    vi.useFakeTimers();
+    try {
+      render(<FormCreate values={fits} />);
+      await press("Save as draft");
+      await act(async () => void (await vi.advanceTimersByTimeAsync(1000)));
+      expect(screen.queryByText(data.labels.draftSaved)).toBeNull();
+      expect(screen.getByText(sampleNote)).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps on the device what was typed while the draft was saved", async () => {
+    vi.useFakeTimers();
+    try {
+      let saved = () => {};
+      const onSaveDraft = () => new Promise<void>((done) => (saved = done));
+      render(<FormCreate values={fits} draftKey="event-new" onSaveDraft={onSaveDraft} />);
+      await press("Save as draft");
+      await type("Title", "Typed on");
+      await act(async () => void (await vi.advanceTimersByTimeAsync(2000)));
+      await act(async () => saved());
+      expect(JSON.stringify({ ...localStorage })).toContain("Typed on");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("asks before leaving with another picture than the saved one", async () => {
+    address();
+    render(<FormCreate values={fits} onSaveDraft={async () => {}} onCreate={async () => {}} />);
+    const choose = (name: string) =>
+      act(async () => {
+        const input = document.querySelector("input[type=file]") as HTMLInputElement;
+        const files = [new File(["x"], name, { type: "image/png" })];
+        fireEvent.change(input, { target: { files } });
+      });
+    const asks = () => !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+    await choose("one.png");
+    expect(asks()).toBe(true);
+    await press("Save as draft");
+    expect(asks()).toBe(false);
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: /one\.png/ })));
+    await choose("two.png");
+    expect(asks()).toBe(true);
+  });
+
+  it("hands the pictures over without pretending to send them", async () => {
+    address();
+    const onCreate = vi.fn(async () => {});
+    render(<FormCreate values={fits} onCreate={onCreate} />);
+    const file = new File(["x"], "stage.png", { type: "image/png" });
+    await act(async () => {
+      const input = document.querySelector("input[type=file]") as HTMLInputElement;
+      fireEvent.change(input, { target: { files: [file] } });
+    });
+    await press("Create event");
+    const [, pictures] = onCreate.mock.calls[0] as unknown as [unknown, { file: File }[]];
+    expect(pictures.map((picture) => picture.file === file)).toEqual([true]);
+  });
+
   it("offers a draft that it finds, and fills nothing in unasked", async () => {
     vi.useFakeTimers();
     try {
@@ -174,6 +294,7 @@ describe("FormCreate", () => {
     await press("Create event");
     await press("Create another");
     expect(box("Title").value).toBe("");
+    expect(document.activeElement).toBe(box("Title"));
     expect(screen.queryByText(data.labels.needsTitle)).toBeNull();
   });
 });

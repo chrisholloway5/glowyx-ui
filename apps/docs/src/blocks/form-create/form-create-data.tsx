@@ -111,8 +111,10 @@ export const labels = {
   ticketName: "Name",
   price: "Price",
   places: "Places",
-  onSale: (onSale: string, places: string | null) =>
-    places === null ? `${onSale} places on sale` : `${onSale} of ${places} places on sale`,
+  onSale: (count: number, onSale: string, places: string | null) =>
+    places === null
+      ? `${onSale} ${count === 1 ? "place" : "places"} on sale`
+      : `${onSale} of ${places} places on sale`,
   pictures: "Pictures",
   audience: "Who can see the event?",
   optional: "(optional)",
@@ -175,7 +177,8 @@ export const labels = {
   preview: "Preview",
   close: "Close",
   noPublish: "You can write drafts. Somebody who may publish creates the event.",
-  notSaved: "Nothing was created. Everything you filled in is still here.",
+  /** Where nobody has said why. Without an answer nobody knows what your server has done. */
+  notSaved: "That didn't work. Everything you filled in is still here.",
   draftSaved: "The draft is saved.",
   // The preview
   untitled: "No title yet",
@@ -192,12 +195,16 @@ export const labels = {
   // On leaving
   leave: "Leave before the event is created?",
   leaveText: "What you filled in will be lost.",
-  leaveDraft: "What you filled in stays on this device, and is offered when you come back.",
+  leaveDraft: (hasPictures: boolean) =>
+    `What you filled in stays on this device, and is offered when you come back.${
+      hasPictures ? " The pictures don't: choose them again then." : ""
+    }`,
   leaveAction: "Leave",
   stay: "Go on filling in",
   // Afterwards
-  created: (title: string) => `“${title}” is in the calendar`,
-  createdText: "People can get their tickets from now on.",
+  /** Not that it is in the calendar: who sees it was one of the questions. */
+  created: (title: string) => `“${title}” is created`,
+  createdText: "People who can see it can get their tickets from now on.",
   open: "See its page",
   another: "Create another",
 };

@@ -55,7 +55,8 @@ export interface EventFieldsProps {
   set: (change: Partial<EventValues>) => void;
   pictures: UploadFile[];
   setPictures: (pictures: UploadFile[]) => void;
-  upload: (task: FileUploadTask) => Promise<unknown>;
+  /** Without it the pictures go with the form. */
+  upload: ((task: FileUploadTask) => Promise<unknown>) | undefined;
   kinds: readonly Choice[];
   halls: readonly Hall[];
   audiences: readonly Choice[];
@@ -231,8 +232,14 @@ export function EventFields(props: EventFieldsProps) {
                   "text-muted-foreground text-sm tabular-nums",
                   isTooMany && "font-medium text-destructive",
                 )}
+                // The server and the browser may write a number differently.
+                suppressHydrationWarning
               >
-                {labels.onSale(number.format(onSale), hall ? number.format(hall.places) : null)}
+                {labels.onSale(
+                  onSale,
+                  number.format(onSale),
+                  hall ? number.format(hall.places) : null,
+                )}
               </p>
             </div>
           }

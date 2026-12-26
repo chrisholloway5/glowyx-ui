@@ -31,7 +31,16 @@ import {
   useLeaveGuard,
 } from "glowyx-ui";
 import { ArrowLeftIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ReactNode, useId, useRef, useState } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { flushSync } from "react-dom";
+import { heard, type Refused } from "./form-create-answer";
 import {
   type EventValues,
   audiences as ourAudiences,
@@ -70,13 +79,23 @@ export interface FormCreateProps
   sections?: typeof ourSections;
   /**
    * Creates the event. Reject it with an Error to say why that didn't work, or with
-   * `{ fields: { title: "…" } }` to say it at the fields. Whatever happens, nothing in the form is lost.
+   * `{ fields: { title: "…" } }` to say it at the fields. `{ ok: false, message, errors }` as an answer does
+   * the same. Whatever happens, nothing in the form is lost.
    */
-  // biome-ignore lint/suspicious/noConfusingVoidType: a function that answers nothing is right as well
-  onCreate?: (values: EventValues, pictures: UploadFile[]) => Promise<Created | void>;
-  /** Keeps what is there on your server, finished or not. `null` takes the button away. */
+  onCreate?: (
+    values: EventValues,
+    pictures: UploadFile[],
+    // biome-ignore lint/suspicious/noConfusingVoidType: a function that answers nothing is right as well
+  ) => Promise<Created | Refused | void>;
+  /**
+   * Keeps what is there on your server, finished or not, and says no as `onCreate` does. Without it there is
+   * no button for that.
+   */
   onSaveDraft?: ((values: EventValues, pictures: UploadFile[]) => Promise<unknown>) | null;
-  /** Sends one picture, and gives the text that stands for it from then on. */
+  /**
+   * Sends one picture at once, and gives the text that stands for it from then on. Without it `onCreate` gets
+   * the files themselves.
+   */
   onUpload?: (task: FileUploadTask) => Promise<unknown>;
   /** Names the draft on this device, such as "event-new". Without it nothing is kept there. */
   draftKey?: string;
@@ -104,15 +123,10 @@ const none: EventValues = {
 };
 const noErrors: Record<string, string> = {};
 
-/** What a server says about single fields. */
-function fieldsOf(reason: unknown): Record<string, string> | null {
-  const fields = (reason as { fields?: Record<string, string> } | null)?.fields;
-  return fields && Object.keys(fields).length > 0 ? fields : null;
-}
-const reasonOf = (reason: unknown) => (reason instanceof Error && reason.message) || null;
+const idsOf = (pictures: readonly UploadFile[]) => pictures.map(({ id }) => id).join(" ");
 
 type Doing = "creating" | "saving" | null;
-type Outcome = { tone: "error" | "success"; text: string } | null;
+type Outcome = { tone: "error" | "success" | "info"; text: string } | null;
 
 /** A page to add one thing with many fields: sections with explanations, a preview, and one Create. */
 export function FormCreate({
@@ -142,7 +156,7 @@ export function FormCreate({
   const [values, setValues] = useState(start);
   const [pictures, setPictures] = useState<UploadFile[]>([]);
   /** What leaving wouldn't lose: the form at the start, or as it was last saved. */
-  const [kept, setKept] = useState({ values: start, pictures: 0 });
+  const [kept, setKept] = useState({ values: start, pictures: "" });
   const [errors, setErrors] = useState(noErrors);
   const [doing, setDoing] = useState<Doing>(null);
   const [outcome, setOutcome] = useState<Outcome>(null);
@@ -153,12 +167,25 @@ export function FormCreate({
 
   const draft = useDraft({ key: created ? undefined : draftKey, values });
   const isChanged =
-    JSON.stringify(values) !== JSON.stringify(kept.values) || pictures.length !== kept.pictures;
+    JSON.stringify(values) !== JSON.stringify(kept.values) || idsOf(pictures) !== kept.pictures;
+  /** While something is sent somebody may type on. */
+  const latest = useRef(values);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    latest.current = values;
+  });
+  // The button that asked for another one has gone with the page it was on.
+  useEffect(() => {
+    if (round > 0) form.current?.querySelector("input")?.focus();
+  }, [round]);
   const { blocked, proceed, stay } = useLeaveGuard(isChanged && !created, { router });
 
   const Title = `h${headingLevel}` as "h1";
   const Heading = `h${headingLevel + 1}` as "h2";
   const isSample = !onCreate;
+  // What nobody keeps isn't offered, and what nobody sends isn't said to be on its way.
+  const keepDraft = onSaveDraft ?? (isSample && onSaveDraft !== null ? pretend : null);
+  const upload = onUpload ?? (isSample ? pretendUpload : undefined);
   const preview = (
     <EventPreview
       {...{ values, kinds, halls, labels, locale, currency }}
@@ -167,6 +194,8 @@ export function FormCreate({
   );
 
   function set(change: Partial<EventValues>) {
+    // It would be gone with the form once the event is there.
+    if (doing === "creating") return;
     setValues((last) => ({ ...last, ...change }));
     setOutcome(null);
     // The hall is too small for the tickets, or the tickets are too many for the hall.
@@ -176,23 +205,25 @@ export function FormCreate({
   }
 
   /** One thing at a time, and never the same twice. */
-  async function run(what: Doing, work: () => Promise<void>) {
+  async function run<Answer>(
+    what: Doing,
+    work: () => Promise<Answer | Refused>,
+    then: (answer: Answer) => void,
+  ) {
     if (isBusy.current) return;
     isBusy.current = true;
     setDoing(what);
     setOutcome(null);
-    try {
-      await work();
-    } catch (reason) {
-      const fields = fieldsOf(reason);
-      if (fields) setErrors(fields);
-      else setOutcome({ tone: "error", text: reasonOf(reason) ?? labels.notSaved });
-    }
+    const result = await heard(work, labels.notSaved);
     isBusy.current = false;
     setDoing(null);
+    if (result.ok) then(result.answer);
+    else if (result.fields) setErrors(result.fields);
+    else if (result.note) setOutcome({ tone: "error", text: result.note });
   }
 
   function create() {
+    if (!mayCreate) return;
     const hall = halls.find(({ value }) => value === values.hall);
     const onSale = onSaleIn(values.tickets);
     if (hall && onSale > hall.places) {
@@ -202,26 +233,37 @@ export function FormCreate({
       return;
     }
     setErrors(noErrors);
-    void run("creating", async () => {
-      const answer = await (onCreate ?? pretend)(values, pictures);
-      draft.clear();
-      setCreated({ title: values.title.trim(), href: answer?.href });
-    });
+    void run<Created | undefined>(
+      "creating",
+      async () => (await (onCreate ?? pretend)(values, pictures)) ?? undefined,
+      (answer) => {
+        draft.clear();
+        setCreated({ title: values.title.trim(), href: answer?.href });
+      },
+    );
   }
 
-  function saveDraft() {
-    void run("saving", async () => {
-      await (onSaveDraft ?? pretend)(values, pictures);
-      draft.clear();
-      setKept({ values, pictures: pictures.length });
-      setOutcome({ tone: "success", text: labels.draftSaved });
-    });
+  function saveDraft(keep: NonNullable<typeof keepDraft>) {
+    void run<unknown>(
+      "saving",
+      () => keep(values, pictures),
+      () => {
+        // What was typed meanwhile is on this device alone.
+        if (JSON.stringify(latest.current) === JSON.stringify(values)) draft.clear();
+        setKept({ values, pictures: idsOf(pictures) });
+        setOutcome(
+          keep === pretend
+            ? { tone: "info", text: sampleNote }
+            : { tone: "success", text: labels.draftSaved },
+        );
+      },
+    );
   }
 
   function beginAnew() {
     setValues(none);
     setPictures([]);
-    setKept({ values: none, pictures: 0 });
+    setKept({ values: none, pictures: "" });
     setErrors(noErrors);
     setCreated(null);
     // A new form, which knows nothing of what was wrong in the last one.
@@ -250,7 +292,6 @@ export function FormCreate({
     );
   }
 
-  const canSave = onSaveDraft !== null;
   return (
     <div {...props} className={cn("@container/create w-full min-w-0 text-foreground", className)}>
       <div className="mx-auto max-w-6xl p-4 pb-0 @2xl/create:p-6 @2xl/create:pb-0">
@@ -292,10 +333,14 @@ export function FormCreate({
 
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 @6xl/create:grid-cols-[minmax(0,1fr)_19rem]">
           <Form
+            ref={form}
             key={round}
             aria-labelledby={titleId}
             validationMode="onBlur"
             errors={errors}
+            // What was said of the last try stays until this one, and mustn't hold it back: another day helps
+            // as well where a hall was taken. At once, or the form would be looked through with it.
+            onSubmitCapture={() => errors !== noErrors && flushSync(() => setErrors(noErrors))}
             onFormSubmit={create}
             className="min-w-0"
           >
@@ -318,7 +363,7 @@ export function FormCreate({
             <EventFields
               {...{ values, set, pictures, setPictures, kinds, halls, audiences, sections }}
               {...{ labels, locale, currency }}
-              upload={onUpload ?? pretendUpload}
+              upload={upload}
               heading={Heading}
             />
             <FormActions sticky align="end">
@@ -338,11 +383,11 @@ export function FormCreate({
                   {labels.cancel}
                 </a>
               )}
-              {canSave && (
+              {keepDraft && (
                 <Button
                   variant={mayCreate ? "outline" : "default"}
                   loading={doing === "saving"}
-                  onClick={saveDraft}
+                  onClick={() => saveDraft(keepDraft)}
                 >
                   {labels.saveDraft}
                 </Button>
@@ -369,7 +414,9 @@ export function FormCreate({
         open={blocked !== null}
         onOpenChange={(open) => !open && stay()}
         title={labels.leave}
-        description={draft.savedAt === null ? labels.leaveText : labels.leaveDraft}
+        description={
+          draft.savedAt === null ? labels.leaveText : labels.leaveDraft(pictures.length > 0)
+        }
         action={labels.leaveAction}
         cancel={labels.stay}
         onConfirm={proceed}
