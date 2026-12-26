@@ -14,6 +14,7 @@ import type {
 } from "./api.ts";
 import type { KitHead } from "./kit.ts";
 import { mark, markOf } from "./marks.ts";
+import { tiled } from "./tile.ts";
 
 export type Place = PageNode | SectionNode;
 export type Made = ComponentNode | ComponentSetNode;
@@ -21,6 +22,8 @@ export type Made = ComponentNode | ComponentSetNode;
 const GAP = 80;
 /** Room in a section around what is in it. Figma writes the section's name above it. */
 const PAD = 64;
+/** How far things go to the right and down before they begin elsewhere. */
+const REACH = 60_000;
 
 const isSection = (node: SceneNode): node is SectionNode => node.type === "SECTION";
 
@@ -144,13 +147,8 @@ export class Ground {
 
   /** Lays all sections out, from the inside out: those of a category first, then the categories. */
   tidy(): void {
-    const homes = [...new Set(this.#homes.values())];
-    const inner = homes.filter((home) => home.type === "SECTION");
-    for (const home of inner) spread(home, 3);
-    // Categories that share a page stand side by side.
-    const shared = inner.length > 0;
-    for (const page of this.#pages.values())
-      spread(page, shared && !homes.includes(page) ? Number.POSITIVE_INFINITY : 4);
+    for (const home of new Set(this.#homes.values())) if (home.type === "SECTION") spread(home);
+    for (const page of this.#pages.values()) spread(page);
   }
 }
 
@@ -167,26 +165,20 @@ export function stack(section: SectionNode, nodes: readonly SceneNode[], gap = G
   section.resizeWithoutConstraints(width + 2 * PAD, Math.max(1, y - gap) + PAD);
 }
 
-/** Lays our sections in a place out in columns, none much longer than the others. */
-function spread(place: Place, columns: number): void {
-  const inside = place.type === "SECTION" ? PAD : 0;
+/**
+ * Lays our sections in a place out. Figma's canvas ends about 65,000 pixels from its middle, and a page
+ * with everything on it is larger than that: it begins as much further left and above.
+ */
+function spread(place: Place): void {
   const sections = place.children.filter(isSection).filter((section) => markOf(section) !== "");
   if (sections.length === 0) return;
-  const total = sections.reduce((sum, { height }) => sum + height + GAP, 0);
-  let [x, y, wide, far, deep] = [inside, inside, 0, 0, 0];
-  for (const section of sections) {
-    if (y > inside && y - inside + section.height / 2 > total / columns) {
-      x += wide + GAP;
-      y = inside;
-      wide = 0;
-    }
-    section.x = x;
-    section.y = y;
-    y += section.height + GAP;
-    wide = Math.max(wide, section.width);
-    far = Math.max(far, x + section.width);
-    deep = Math.max(deep, y - GAP);
+  const { spots, width, height } = tiled(sections, GAP);
+  const isPage = place.type === "PAGE";
+  const from = (length: number) => (isPage ? Math.min(0, REACH - length) : PAD);
+  for (const [at, section] of sections.entries()) {
+    const [x, y] = spots[at] ?? [0, 0];
+    section.x = from(width) + x;
+    section.y = from(height) + y;
   }
-  if (place.type === "SECTION")
-    (place as SectionNode).resizeWithoutConstraints(far + PAD, deep + PAD);
+  if (!isPage) (place as SectionNode).resizeWithoutConstraints(width + 2 * PAD, height + 2 * PAD);
 }

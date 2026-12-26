@@ -180,6 +180,36 @@ describe("on the free plan", () => {
     expect(report.notes.join(" ")).toMatch(/too few pages/);
   });
 
+  it("keeps a page with everything on it inside Figma's canvas", async () => {
+    const wide = (id: string) => ({
+      component: {
+        ...{ id, title: id, category: "" },
+        sets: [
+          buttonSet({
+            ...{ id, texts: {} },
+            variants: [variant({}, button([], { width: 9000, height: 3000, across: "FIXED" }))],
+          }),
+        ],
+      },
+      pictures: {},
+    });
+    const categories = Array.from({ length: 15 }, (_, at) => ({
+      ...{ id: `c${at}`, title: `Category ${at}` },
+      components: Array.from({ length: 4 + (at % 5) }, (_, own) => `c${at}-${own}`),
+    }));
+    const parts = Object.fromEntries(
+      categories.flatMap(({ components }) => components.map((id) => [id, wide(id)])),
+    );
+    const { document } = await made(starter, smallKit({ categories, parts }));
+    const [, , page] = document.pages;
+    expect(page?.children).toHaveLength(15);
+    for (const { x, y, width, height, name } of page?.children ?? []) {
+      // It goes 65,000 pixels from its middle to each side.
+      for (const side of [x, y, x + width, y + height])
+        expect(Math.abs(side), name).toBeLessThan(65_000);
+    }
+  });
+
   it("stays with what it began with when the plan gets better", async () => {
     const standIn = await made(starter);
     const better = Object.assign(standIn.document, { plan: plans.professional });
