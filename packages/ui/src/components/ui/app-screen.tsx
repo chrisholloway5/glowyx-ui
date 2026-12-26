@@ -5,6 +5,7 @@ import {
   type CSSProperties,
   createContext,
   forwardRef,
+  isValidElement,
   type ReactNode,
   type RefObject,
   useCallback,
@@ -21,6 +22,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { observeSize } from "../../lib/observe-size.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Heading, type HeadingProps } from "./heading.js";
 import { Screen, type ScreenFrameProps, useScreen } from "./screen-parts.js";
 import { ScrollBox } from "./scroll-box.js";
@@ -395,10 +397,18 @@ export interface AppScreenPaneOwnProps {
 }
 export type AppScreenPaneProps = AppScreenPaneOwnProps & Omit<PartProps<"div">, "aria-label">;
 
+const landmarks: Record<string, string> = { nav: "navigation", aside: "complementary" };
+
+/** A name needs a role beside it, and a role of ours would hide the one that the element has. */
+function roleOf(render: unknown): string {
+  const element = unwrapElement(render);
+  return (isValidElement(element) && landmarks[String(element.type)]) || "region";
+}
+
 /**
  * One of several parts side by side, in an AppScreenBody with `scroll={false}`: a region with a name, which
  * scrolls by itself and can have an AppScreenHeader and an AppScreenFooter of its own. One that is hidden, as
- * in a narrow frame, is found where it was left. `render` makes it another landmark, such as a `<nav>`.
+ * in a narrow frame, is found where it was left. `render={<nav />}` or `<aside />` makes it that landmark.
  */
 export const AppScreenPane = forwardRef<HTMLElement, AppScreenPaneProps>(function AppScreenPane(
   { label, width, scroll = true, restoreKey, className, style, ...props },
@@ -410,7 +420,7 @@ export const AppScreenPane = forwardRef<HTMLElement, AppScreenPaneProps>(functio
     <Region
       ref={ref}
       id={id}
-      role="region"
+      role={roleOf(props.render)}
       render={<section />}
       data-slot="app-screen-pane"
       scroll={scroll}

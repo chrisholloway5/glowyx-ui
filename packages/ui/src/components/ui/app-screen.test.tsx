@@ -182,17 +182,19 @@ describe("AppScreen", () => {
 });
 
 describe("AppScreenPane", () => {
-  it("is a region with a name, and another landmark if you like", () => {
+  it("is a region with a name, or the landmark of the element that it is drawn as", () => {
     render(<Chat />);
     const names = screen.getAllByRole("region").map((pane) => pane.getAttribute("aria-label"));
-    expect(names).toEqual(["Folders", "Chats", "Conversation"]);
-    expect(screen.getByRole("region", { name: "Folders" })).toHaveProperty("localName", "nav");
+    expect(names).toEqual(["Chats", "Conversation"]);
+    expect(screen.getByRole("navigation", { name: "Folders" })).toHaveProperty("localName", "nav");
   });
 
   it("is as wide as it is told, or takes what is left", () => {
     render(<Chat />);
     const width = (name: string) =>
-      screen.getByRole("region", { name }).style.getPropertyValue("--glowyx-app-screen-pane-width");
+      screen
+        .getByLabelText(name, { selector: "[data-slot=app-screen-pane]" })
+        .style.getPropertyValue("--glowyx-app-screen-pane-width");
     expect(width("Folders")).toContain("* 50");
     expect(width("Chats")).toBe("20rem");
     expect(width("Conversation")).toBe("");
@@ -268,7 +270,7 @@ describe("on a server", () => {
     const host = document.body.appendChild(document.createElement("div"));
     host.innerHTML = renderToString(<Chat />);
     expect(within(host).getByRole("main")).toBeInTheDocument();
-    expect(within(host).getAllByRole("region")).toHaveLength(3);
+    expect(within(host).getAllByRole("region")).toHaveLength(2);
     const complain = vi.spyOn(console, "error").mockImplementation(() => {});
     const root = hydrateRoot(host, <Chat />);
     await waitFor(() => expect(linkNames()).toHaveLength(3));
