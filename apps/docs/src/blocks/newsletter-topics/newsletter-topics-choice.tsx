@@ -32,7 +32,7 @@ const subscribe: SignupFormSubscribe = async () => {
 };
 
 /** The same for somebody whose letters are known. An empty list stops all of them. */
-const save = async (_letters: readonly string[]) => {
+const save: (letters: readonly string[]) => Promise<void> = async () => {
   await new Promise((done) => setTimeout(done, 700));
 };
 
