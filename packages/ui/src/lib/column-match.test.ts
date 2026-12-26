@@ -117,6 +117,15 @@ describe("matchColumns", () => {
 });
 
 describe("dates", () => {
+  it.each(["1", "24.12.2026 10:30"])(
+    "are read at once with a long row of spaces behind %s",
+    (day) => {
+      const began = performance.now();
+      expect(values(born, [`${day}${" ".repeat(100_000)}a`])).toEqual([null]);
+      expect(performance.now() - began).toBeLessThan(1000);
+    },
+  );
+
   it("reads a whole column day first because of one 25/04", () => {
     expect(values(born, ["03/04/2026", "25/04/2026", "1/2/2026"])).toEqual([
       "2026-04-03",
