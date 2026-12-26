@@ -1,8 +1,8 @@
 {
-  "id": "flip-flop",
-  "title": "Flip flop",
-  "category": "fashion",
-  "tags": ["beach", "summer", "pool", "shoe"],
+  "id": "logic-flip-flop",
+  "title": "D flip-flop",
+  "category": "electronics",
+  "tags": ["latch", "register", "one bit of memory", "clock input", "digital circuit"],
   "shapes": [
     { "role": "line", "line": [2.25, 6.75, 5.25, 6.75] },
     { "role": "line", "line": [2.25, 15.75, 5.25, 15.75] },
