@@ -810,9 +810,20 @@ export const MessageFormSent = forwardRef<HTMLElement, MessageFormSentProps>(
   ) {
     const words = useWords(labels);
     const Heading = `h${headingLevel}` as "h2";
+    const answer = useRef<HTMLElement>(null);
+    // The button was at the foot of the form, and the answer is where the form began.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: only once, as it appears
+    useEffect(() => {
+      if (!focusOnMount) return;
+      const frame = requestAnimationFrame(() =>
+        answer.current?.scrollIntoView?.({ block: "nearest" }),
+      );
+      return () => cancelAnimationFrame(frame);
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
+    }, []);
     return (
       <Result
-        ref={ref}
+        ref={useMergedRefs(answer, ref)}
         data-slot="message-form-sent"
         size="md"
         // The title says it already.

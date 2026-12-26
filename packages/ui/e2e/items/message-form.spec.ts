@@ -83,6 +83,20 @@ test("nothing below it moves when the answer comes", everywhere, async ({ page }
   expect(await below()).toBe(calm);
 });
 
+test(
+  "the answer to a form that is higher than the window is in sight",
+  everywhere,
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 420 });
+    await open(page, "Tall");
+    await fill(page);
+    await button(page).click();
+    const title = page.getByRole("heading", { name: "We have your message" });
+    await expect(title).toBeFocused();
+    await expect(title).toBeInViewport({ ratio: 1 });
+  },
+);
+
 test("an answer that is higher than the form has the room it needs", async ({ page }) => {
   await open(page, "Draft");
   await field(page, "Email address").fill("ines@example.com");

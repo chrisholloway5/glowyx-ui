@@ -34,6 +34,10 @@ function Boxed({ width = 520, ...props }: MessageFormProps & { width?: number })
 }
 
 export const Basic = () => <Boxed />;
+/** Higher than the window, whose foot is where the button is. */
+export const Tall = () => (
+  <Boxed layout="stacked" size="lg" fields={["name", "email", "phone", "company", "message"]} />
+);
 export const Stacked = () => <Boxed layout="stacked" />;
 
 export const Topics = () => {
