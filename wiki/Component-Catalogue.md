@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->484 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->485 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (75) ·
 [Dates and times](#dates-and-times) (32) ·
-[Data display](#data-display) (36) ·
+[Data display](#data-display) (37) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (19) ·
@@ -164,6 +164,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Command Snippet](https://glowyx-ui.com/docs/components/command-snippet/) | One command to copy, with tabs for the ways to run it. |
 | [Comment](https://glowyx-ui.com/docs/components/comment/) | One comment or a thread of them, with replies, editing and a box to answer. |
 | [Data Table Bulk Bar](https://glowyx-ui.com/docs/components/data-table-bulk-bar/) | Appears when table rows are ticked, says how many, and offers what to do with them. |
+| [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) | A menu to download or copy a table's rows, or to print them all. |
 | [Data Table Filters](https://glowyx-ui.com/docs/components/data-table-filters/) | Filters for a table's columns: buttons with tick lists, ranges and what is active. |
 | [Data Table Pagination](https://glowyx-ui.com/docs/components/data-table-pagination/) | The line below a table: rows selected, rows shown, rows per page and the page buttons. |
 | [Data Table Toolbar](https://glowyx-ui.com/docs/components/data-table-toolbar/) | The bar above a table: search, filters, view options and actions, folding on phones. |

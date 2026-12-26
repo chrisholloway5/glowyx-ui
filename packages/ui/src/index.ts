@@ -1979,6 +1979,13 @@ export {
   type DataTableBulkSelection,
 } from "./components/ui/data-table-bulk-bar.js";
 export {
+  DataTableExport,
+  type DataTableExportLabels,
+  type DataTableExportOwnProps,
+  type DataTableExportProps,
+  type TableExportFormat,
+} from "./components/ui/data-table-export.js";
+export {
   ActiveFilters,
   type ActiveFiltersLabels,
   type ActiveFiltersOwnProps,
@@ -6117,6 +6124,11 @@ export {
   parseCron,
 } from "./lib/cron.js";
 export {
+  type ExportTableOptions,
+  exportTable,
+  type TableExportScope,
+} from "./lib/data-table-export-rows.js";
+export {
   type DateFilterCell,
   type DateFilterContext,
   type DateFilterMoments,
@@ -6632,6 +6644,21 @@ export {
   type TableSnapshot,
   type TableTextOptions,
 } from "./lib/table-model.js";
+export {
+  type AggregateName,
+  type AggregateResult,
+  aggregates,
+  type PivotCell,
+  type PivotColumn,
+  type PivotField,
+  type PivotHeading,
+  type PivotKey,
+  type PivotOptions,
+  type PivotResult,
+  type PivotRow,
+  type PivotValue,
+  pivotRows,
+} from "./lib/table-totals.js";
 export type { TabsListLabels } from "./lib/tabs-row.js";
 export { textCopies } from "./lib/text-copies.js";
 export { type Hue, hueClasses, hueFor } from "./lib/text-hue.js";

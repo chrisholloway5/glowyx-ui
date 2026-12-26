@@ -1385,6 +1385,18 @@
       ]
     },
     {
+      "name": "data-table-export",
+      "type": "registry:ui",
+      "title": "Data Table Export",
+      "description": "A menu to download or copy a table's rows, or to print them all.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table-export.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table-filters",
       "type": "registry:ui",
       "title": "Data Table Filters",
@@ -10821,6 +10833,18 @@
       ]
     },
     {
+      "name": "data-table-export-rows",
+      "type": "registry:lib",
+      "title": "Data Table Export Rows",
+      "description": "Which rows and columns of a data table go into a file, and the text of it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/data-table-export-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "data-table-filter-values",
       "type": "registry:lib",
       "title": "Data Table Filter Values",
@@ -13312,6 +13336,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/table-model.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-totals",
+      "type": "registry:lib",
+      "title": "Table Totals",
+      "description": "Sums, averages and counts over rows, by group and across two directions.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/table-totals.ts",
           "type": "registry:lib"
         }
       ]

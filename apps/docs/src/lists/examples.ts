@@ -544,6 +544,10 @@ export const examples = {
   "data-table-bulk-bar-some-failed": () =>
     import("../examples/data-table-bulk-bar-some-failed.tsx"),
   "data-table-bulk-bar-toolbar": () => import("../examples/data-table-bulk-bar-toolbar.tsx"),
+  "data-table-export-basic": () => import("../examples/data-table-export-basic.tsx"),
+  "data-table-export-from-a-server": () =>
+    import("../examples/data-table-export-from-a-server.tsx"),
+  "data-table-export-own-format": () => import("../examples/data-table-export-own-format.tsx"),
   "data-table-filters-buttons": () => import("../examples/data-table-filters-buttons.tsx"),
   "data-table-filters-in-the-header": () =>
     import("../examples/data-table-filters-in-the-header.tsx"),

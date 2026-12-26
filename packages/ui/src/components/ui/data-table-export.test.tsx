@@ -128,7 +128,8 @@ describe("DataTableExport", () => {
     await choose(user, "Copy");
     expect(await screen.findByRole("alert")).toHaveTextContent("The browser didn't allow copying.");
     await user.click(button());
-    expect(screen.queryByRole("alert")).toBeNull();
+    // The menu opens a frame after the press.
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
   });
 
   it("offers a server's page as a page, and all once they can be loaded", async () => {

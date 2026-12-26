@@ -110,6 +110,7 @@ export const drawings = {
   "coupon-field": () => import("../variants/coupon-field.tsx"),
   "currency-input": () => import("../variants/currency-input.tsx"),
   "data-table-bulk-bar": () => import("../variants/data-table-bulk-bar.tsx"),
+  "data-table-export": () => import("../variants/data-table-export.tsx"),
   "data-table-filters": () => import("../variants/data-table-filters.tsx"),
   "data-table-pagination": () => import("../variants/data-table-pagination.tsx"),
   "data-table-toolbar": () => import("../variants/data-table-toolbar.tsx"),

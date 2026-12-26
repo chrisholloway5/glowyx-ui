@@ -215,6 +215,8 @@ import currencyInputItem from "../content/items/currency-input.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
+import dataTableExportItem from "../content/items/data-table-export.ts";
+import dataTableExportRowsItem from "../content/items/data-table-export-rows.ts";
 import dataTableFilterValuesItem from "../content/items/data-table-filter-values.ts";
 import dataTableFiltersItem from "../content/items/data-table-filters.ts";
 import dataTablePaginationItem from "../content/items/data-table-pagination.ts";
@@ -888,6 +890,7 @@ import tableAddressItem from "../content/items/table-address.ts";
 import tableFileItem from "../content/items/table-file.ts";
 import tableModelItem from "../content/items/table-model.ts";
 import tableOfContentsItem from "../content/items/table-of-contents.ts";
+import tableTotalsItem from "../content/items/table-totals.ts";
 import tabsItem from "../content/items/tabs.ts";
 import tabsRowItem from "../content/items/tabs-row.ts";
 import tabsVariantsItem from "../content/items/tabs-variants.ts";
@@ -1257,6 +1260,7 @@ export const items = listOf(
   commandSnippetItem,
   commentItem,
   dataTableBulkBarItem,
+  dataTableExportItem,
   dataTableFiltersItem,
   dataTablePaginationItem,
   dataTableToolbarItem,
@@ -1991,6 +1995,7 @@ export const items = listOf(
   cropGeometryItem,
   dashboardMathItem,
   dashboardPartsItem,
+  dataTableExportRowsItem,
   dataTableFilterValuesItem,
   dataTablePartsItem,
   dateConditionsItem,
@@ -2200,6 +2205,7 @@ export const items = listOf(
   tableAddressItem,
   tableFileItem,
   tableModelItem,
+  tableTotalsItem,
   tabsRowItem,
   tabsVariantsItem,
   taskPartsItem,

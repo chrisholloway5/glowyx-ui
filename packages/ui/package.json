@@ -633,6 +633,14 @@
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
       "default": "./dist/components/ui/data-table-bulk-bar.js"
     },
+    "./data-table-export": {
+      "types": "./dist/components/ui/data-table-export.d.ts",
+      "default": "./dist/components/ui/data-table-export.js"
+    },
+    "./data-table-export-rows": {
+      "types": "./dist/lib/data-table-export-rows.d.ts",
+      "default": "./dist/lib/data-table-export-rows.js"
+    },
     "./data-table-filters": {
       "types": "./dist/components/ui/data-table-filters.d.ts",
       "default": "./dist/components/ui/data-table-filters.js"
@@ -2156,6 +2164,10 @@
     "./table-of-contents": {
       "types": "./dist/components/ui/table-of-contents.d.ts",
       "default": "./dist/components/ui/table-of-contents.js"
+    },
+    "./table-totals": {
+      "types": "./dist/lib/table-totals.d.ts",
+      "default": "./dist/lib/table-totals.js"
     },
     "./tabs": {
       "types": "./dist/components/ui/tabs.d.ts",
