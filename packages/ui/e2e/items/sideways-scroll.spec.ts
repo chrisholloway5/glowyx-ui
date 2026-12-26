@@ -284,3 +284,15 @@ test("the light goes with a swiped row, and tells its items", { tag: "@engines" 
   await expect.poll(async () => Math.round((await light()).right)).toBe(366);
   expect(await page.evaluate(() => window.told.at(-1))).toBe(5);
 });
+
+test("without a heading the row fits in a window of its own height", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Bare");
+  await jump(page, 300);
+  await expect(moved(page)).toHaveCount(1);
+  // 574 for the items, 24 and 2 for the line.
+  const { top, height } = await boxOf(page, stage);
+  expect([top, height].map(Math.round)).toEqual([0, 600]);
+  expect((await boxOf(page, "[data-testid=section]")).top).toBeCloseTo(0, 0);
+});

@@ -229,7 +229,7 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
           ref={stage}
           data-sideways-scroll-stage=""
           className={cn(
-            "glowyx scroll-mt-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))]",
+            "glowyx flow-root scroll-mt-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))]",
             way && "sticky print:static",
           )}
           style={{ top: way?.top }}

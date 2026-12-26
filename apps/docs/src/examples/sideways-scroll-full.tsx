@@ -21,11 +21,10 @@ export default function SidewaysScrollFull() {
         label="Rooms"
         minWidth={560}
         gap={0}
-        progress={false}
         className="[--glowyx-sideways-scroll-bleed:0px]"
       >
         {rooms.map(({ scene, name, text }) => (
-          <SidewaysScrollItem key={name} fill className="relative h-[33.75rem]">
+          <SidewaysScrollItem key={name} fill className="relative h-[32rem]">
             <SamplePicture scene={scene} label="" className="absolute inset-0 size-full" />
             <div className="absolute inset-x-6 bottom-6 max-w-xs rounded-xl bg-card p-6 text-card-foreground shadow-lg">
               <h3 className="font-semibold text-xl tracking-tight">{name}</h3>

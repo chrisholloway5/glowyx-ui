@@ -74,6 +74,8 @@ export const Fits = () => <Page count={2} />;
 export const Tall = () => <Page height={700} />;
 export const Fill = () => <Page fill count={3} />;
 export const Quick = () => <Page pace={2} />;
+/** No heading, and exactly as high as the window. */
+export const Bare = () => <Page header={undefined} height={574} />;
 /** Nothing comes after it. */
 export const AtTheEnd = () => <Page after={0} />;
 export const Cut = () => (
