@@ -74,7 +74,7 @@ export function TheCard() {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "location" : undefined}
-                  className="block whitespace-nowrap border-transparent border-b-2 px-1 py-2.5 font-serif text-muted-foreground text-xl outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring aria-[current]:border-primary aria-[current]:text-foreground"
+                  className="block whitespace-nowrap border-transparent border-b-2 px-1 py-2.5 font-serif text-muted-foreground text-xl outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring aria-[current]:border-primary aria-[current]:text-foreground"
                 >
                   {name}
                 </a>
@@ -85,7 +85,7 @@ export function TheCard() {
       </StickyBar>
 
       <div ref={sheet}>
-        <p className="hidden text-center font-serif text-4xl print:block">{site.name}</p>
+        <div className="hidden text-center font-serif text-4xl print:block">{site.name}</div>
         <SupperCard className="sm:px-10 md:px-14">
           <div className="print:mt-6 print:columns-2 print:gap-10">
             {card.map(({ id, name, about, dishes: own }, at) => (

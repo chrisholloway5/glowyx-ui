@@ -19,6 +19,7 @@ import {
   useAddressState,
   useNow,
 } from "glowyx-ui";
+import dynamic from "next/dynamic";
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { hours, money, tables } from "@/content/house";
 import { pages, place } from "@/content/site";
@@ -27,9 +28,18 @@ import { clockOf, dayOf, sayDay } from "@/lib/moments";
 import { type Booking, bookTable, findTables, isPretend } from "@/lib/server";
 import type { FreeTime } from "@/lib/tables";
 import { useNewView } from "@/lib/use-new-view";
-import { BookingKept } from "./booking-kept";
+import { useWhenIdle } from "@/lib/use-when-idle";
 import { GuestFields } from "./guest-fields";
 import { PageHead } from "./page-head";
+
+/** Seen after a table was taken, so it comes after the page. */
+const kept = () => import("./booking-kept");
+const loadKept = () => {
+  kept().catch(() => undefined);
+};
+const BookingKept = dynamic(() => kept().then((part) => part.BookingKept), {
+  loading: () => <div className="min-h-dvh" />,
+});
 
 const fields = {
   /** From an evening or a letter: "/book?day=2026-12-31". */
@@ -45,7 +55,8 @@ export function BookingDesk() {
   const [moving, setMoving] = useState<Booking | null>(null);
   const [wasMoved, setWasMoved] = useState(false);
   const isKept = code !== "" && moving === null;
-  const title = useNewView(isKept ? "kept" : moving ? "move" : "form");
+  const { titleRef, focusTitle } = useNewView(isKept ? "kept" : moving ? "move" : "form");
+  useWhenIdle(loadKept);
 
   if (isKept) {
     return (
@@ -53,7 +64,8 @@ export function BookingDesk() {
         key={code}
         code={code}
         wasMoved={wasMoved}
-        titleRef={title}
+        titleRef={titleRef}
+        onGiven={focusTitle}
         onMove={setMoving}
         onAgain={() => setPlace({ booking: "", day: null })}
       />
@@ -61,7 +73,11 @@ export function BookingDesk() {
   }
   return (
     <>
-      <PageHead title={moving ? words.move : pages.book.title} text={words.text} titleRef={title} />
+      <PageHead
+        title={moving ? words.move : pages.book.title}
+        text={words.text}
+        titleRef={titleRef}
+      />
       <BookingForm
         key={moving?.code ?? "new"}
         day={moving ? dayOf(moving.start) : day}
@@ -250,7 +266,10 @@ function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
 
       <Question id={`${id}-who`} title={words.who}>
         <Form onFormSubmit={send} className="mx-auto max-w-md">
-          <GuestFields value={moving ?? undefined} emailWhy={words.emailWhy} />
+          <GuestFields
+            value={moving ?? undefined}
+            emailWhy={isPretend ? undefined : words.emailWhy}
+          />
           <Field name="note">
             <FieldLabel>{words.note}</FieldLabel>
             <ResizableTextarea rows={3} defaultValue={moving?.note} />

@@ -13,6 +13,7 @@ import {
   useAddressState,
 } from "glowyx-ui";
 import { ShoppingBasket } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { card, type Dish } from "@/content/house";
 import { pages } from "@/content/site";
@@ -22,12 +23,27 @@ import { chosenOf, dishOf, type Line, priceOfLine, sumsOf } from "@/lib/orders";
 import { sumOf } from "@/lib/prices";
 import { isPretend } from "@/lib/server";
 import { useNewView } from "@/lib/use-new-view";
+import { useWhenIdle } from "@/lib/use-when-idle";
 import { AllergenLine } from "./allergen-line";
 import { DishLine } from "./dish-line";
-import { OrderCheckout } from "./order-checkout";
-import { OrderDish } from "./order-dish";
-import { OrderKept } from "./order-kept";
 import { PageHead } from "./page-head";
+
+/** What only a press brings to light comes after the page, so that the dishes are there sooner on a slow phone. */
+const parts = {
+  dish: () => import("./order-dish"),
+  checkout: () => import("./order-checkout"),
+  kept: () => import("./order-kept"),
+};
+const loadParts = () => {
+  // Without a network nothing comes. The press asks for it again.
+  for (const load of Object.values(parts)) load().catch(() => undefined);
+};
+const loading = () => <div className="min-h-dvh" />;
+const OrderDish = dynamic(() => parts.dish().then((part) => part.OrderDish));
+const OrderCheckout = dynamic(() => parts.checkout().then((part) => part.OrderCheckout), {
+  loading,
+});
+const OrderKept = dynamic(() => parts.kept().then((part) => part.OrderKept), { loading });
 
 const fields = {
   step: addressField.choice(["dishes", "checkout"], "dishes"),
@@ -63,20 +79,22 @@ function itemOf(line: Line): CartItem {
 export function OrderDesk() {
   const [{ step, order }, setPlace] = useAddressState(fields, { history: "push" });
   const { lines, known, add, setQuantity, empty } = useBasket();
-  const [open, setOpen] = useState<Dish | null>(null);
+  /** The dish that somebody is asked about. `undefined` until the first one. */
+  const [open, setOpen] = useState<Dish | null>();
   const [said, setSaid] = useState("");
   const [isBasketOpen, setBasketOpen] = useState(false);
   /** What was taken out, for the cart's Undo. */
   const taken = useRef(new Map<string, Line>());
   const view = order ? "order" : step === "checkout" && lines.length > 0 ? "checkout" : "dishes";
-  const title = useNewView(view);
+  const { titleRef } = useNewView(view);
+  useWhenIdle(loadParts);
 
   if (view === "order") {
     return (
       <OrderKept
         key={order}
         code={order}
-        titleRef={title}
+        titleRef={titleRef}
         onAgain={() => setPlace({ order: "" })}
       />
     );
@@ -85,7 +103,7 @@ export function OrderDesk() {
     return (
       <OrderCheckout
         lines={lines}
-        titleRef={title}
+        titleRef={titleRef}
         onBack={() => setPlace({ step: "dishes" })}
         onDone={(code) => {
           setPlace({ step: "dishes", order: code });
@@ -134,7 +152,7 @@ export function OrderDesk() {
 
   return (
     <>
-      <PageHead title={pages.order.title} text={words.text} titleRef={title} />
+      <PageHead title={pages.order.title} text={words.text} titleRef={titleRef} />
       <div className="mx-auto grid max-w-6xl gap-x-16 px-4 pb-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:px-6">
         <div>
           {courses.map(({ id, name, dishes }) => (
@@ -184,7 +202,7 @@ export function OrderDesk() {
         {said}
       </div>
 
-      <OrderDish dish={open} onClose={() => setOpen(null)} onAdd={put} />
+      {open !== undefined && <OrderDish dish={open} onClose={() => setOpen(null)} onAdd={put} />}
 
       {count > 0 && (
         <StickyBar edge="bottom" variant="surface" className="px-4 py-3 lg:hidden">

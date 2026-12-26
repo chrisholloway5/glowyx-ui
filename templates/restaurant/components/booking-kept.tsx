@@ -17,7 +17,7 @@ import {
   toIcs,
 } from "glowyx-ui";
 import { CalendarPlus } from "lucide-react";
-import { type RefObject, useEffect, useState } from "react";
+import { type Ref, useEffect, useState } from "react";
 import { hours, tables } from "@/content/house";
 import { bookingAt, site } from "@/content/site";
 import { book } from "@/content/words";
@@ -34,8 +34,10 @@ export interface BookingKeptProps {
   code: string;
   /** It was just moved, and the title says so. */
   wasMoved: boolean;
-  titleRef: RefObject<HTMLHeadingElement | null>;
+  titleRef: Ref<HTMLHeadingElement>;
   onMove: (booking: Booking) => void;
+  /** The table was given back. The button that asked is gone, and the focus with it. */
+  onGiven: () => void;
   onAgain: () => void;
 }
 
@@ -61,7 +63,14 @@ function putIntoCalendar(booking: Booking) {
 }
 
 /** A booking as its link shows it: when, for how many, and how to move it or give it back. */
-export function BookingKept({ code, wasMoved, titleRef, onMove, onAgain }: BookingKeptProps) {
+export function BookingKept({
+  code,
+  wasMoved,
+  titleRef,
+  onMove,
+  onGiven,
+  onAgain,
+}: BookingKeptProps) {
   const [booking, setBooking] = useState<Booking | null>();
   const [failed, setFailed] = useState(false);
 
@@ -135,8 +144,7 @@ export function BookingKept({ code, wasMoved, titleRef, onMove, onAgain }: Booki
                   try {
                     await cancelBooking(code);
                     setBooking({ ...booking, cancelled: true });
-                    // The button that opened the question is gone, and the focus with it.
-                    titleRef.current?.focus();
+                    onGiven();
                   } catch {
                     setFailed(true);
                   }

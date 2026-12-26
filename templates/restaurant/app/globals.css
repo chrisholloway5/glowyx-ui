@@ -34,12 +34,17 @@ html:not(.dark) {
   --background: oklch(0.962 0.012 78);
 }
 
-/* The light of the lamp on what hangs below it. By day it is out. */
-.dark .lamplight {
+/* The light of the lamp on what hangs below it, behind the words. By day it is out. */
+.dark .lamplight::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 40rem;
   background: radial-gradient(
     34rem 24rem at 50% 13rem,
     oklch(0.62 0.12 65 / 0.32),
     oklch(0.45 0.09 60 / 0.15) 45%,
     transparent 75%
   );
+  content: "";
 }
