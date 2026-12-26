@@ -276,8 +276,11 @@ test.describe("working through a list", () => {
     const list = await numbers(page);
     await open(page, `/orders/order/?id=first&${pack}&pretend=slow`);
     await expect(h1(page)).toHaveText(`Order ${list[0]}To pack`, { timeout: 15_000 });
-    for (const key of ["e", "j", "j"]) await page.keyboard.press(key);
-    await expect(h1(page)).toContainText(list[2] ?? "");
+    await page.keyboard.press("e");
+    for (const each of list.slice(1, 3)) {
+      await page.keyboard.press("j");
+      await expect(h1(page)).toContainText(each);
+    }
     const bar = page.getByRole("navigation", { name: "Work through the list" });
     await expect(bar).toContainText("1 done", { timeout: 10_000 });
     await expect(h1(page)).toContainText(list[2] ?? "");
@@ -322,7 +325,8 @@ test("counts the pieces in the report's table on a phone when the picture shows 
 }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await open(page, "/reports/");
-  const heads = () => page.locator("main thead th:visible").allTextContents();
+  const heads = () =>
+    page.getByRole("table", { name: "Figures" }).locator("thead th:visible").allTextContents();
   await expect.poll(heads).toEqual(["Month", "Orders", "Sales"]);
   await page.getByRole("button", { name: "Pieces" }).click();
   await expect.poll(heads).toEqual(["Month", "Pieces", "Sales"]);
