@@ -487,7 +487,7 @@ export default {
       action: "Chooses all files from the last one pressed up to this one, with multiple.",
     },
     { keys: "Enter", action: "Uses the file and closes the window. With multiple, as Space." },
-    { keys: "Escape", action: "Closes the window without a change." },
+    { keys: "Escape", action: "Empties the search, or closes the window without a change." },
   ],
   accessibility:
     "The files are a listbox, and each is read with its name, its kind and what the picture shows. The search says how many it has found once people stop typing. When no more may be chosen, the others are out of use but can still be reached, and a press says why. An upload is said once it has arrived. After the window closes, the focus is back on the button, and the label of a Field names it together with its own words.",
