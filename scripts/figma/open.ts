@@ -299,17 +299,25 @@ export async function readPage(page: Page, selector: string, dyes: Dyes): Promis
         ),
       );
     const byDay: Styles[] = [];
-    const sizes: (readonly [Styles, Styles])[] = [];
-    for (const coat of dyes.coats) {
-      byDay.push(await look(coat.colours));
-      sizes.push([await look(coat.sizes[0]), await look(coat.sizes[1])]);
-    }
+    for (const coat of dyes.coats) byDay.push(await look(coat.colours));
     await setMode(page, "dark");
     const dark = await look(null);
     const byNight: Styles[] = [];
     for (const coat of dyes.coats) byNight.push(await look(coat.colours));
     await setMode(page, "light");
-    await page.evaluate(() => window.figmaRead.dye(null));
+    // Other sizes come last, and each to a page that has settled: a bar hides the buttons that no longer
+    // fit, and shows them again a moment later.
+    const sized = async (values: Readonly<Record<string, string>>) => {
+      const styles = await look(values);
+      await page.evaluate(async () => {
+        window.figmaRead.dye(null);
+        await window.probes.frames(2);
+      });
+      return styles;
+    };
+    const sizes: (readonly [Styles, Styles])[] = [];
+    for (const coat of dyes.coats)
+      sizes.push([await sized(coat.sizes[0]), await sized(coat.sizes[1])]);
     const coats = sizes.map((sizes, at) => ({
       colours: { light: byDay[at] as Styles, dark: byNight[at] as Styles },
       sizes,
