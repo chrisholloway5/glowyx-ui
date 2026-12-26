@@ -51,7 +51,7 @@ export interface BentoLocalProps extends Omit<SectionProps, "title" | "children"
 }
 
 /** On a phone the whole row, or half of it. */
-const row = { base: "full", "2xl": 1 } as const;
+const row = { base: "full", sm: 1 } as const;
 
 /** One place and what somebody in the street wants to know of it, in small cells in the order of need. */
 export function BentoLocal({
@@ -84,13 +84,17 @@ export function BentoLocal({
         {description && <SectionDescription>{description}</SectionDescription>}
       </SectionHeader>
       <BentoGrid
-        columns={{ base: 2, "2xl": 3, "5xl": 4 }}
-        rowHeight={{ base: "auto", "2xl": 48 }}
-        gap={{ base: 3, "2xl": 4 }}
+        columns={{ base: 2, sm: 3, lg: 4 }}
+        rowHeight={{ base: "auto", sm: 48 }}
+        gap={{ base: 3, sm: 4 }}
         respondTo="container"
       >
         {hours && (
-          <BentoTile columnSpan={row} rowSpan={{ base: 1, "2xl": 2 }} className="p-6">
+          <BentoTile
+            columnSpan={row}
+            rowSpan={{ base: 1, sm: 2 }}
+            className="p-6 @max-3xs/section:p-3"
+          >
             <BentoLocalHours hours={hours} {...clock} />
           </BentoTile>
         )}
@@ -105,7 +109,11 @@ export function BentoLocal({
                 </>
               }
               description={
-                <bdi dir="ltr" aria-hidden="true" className="@2xl/section:whitespace-nowrap">
+                <bdi
+                  dir="ltr"
+                  aria-hidden="true"
+                  className="@min-[40rem]/section:whitespace-nowrap"
+                >
                   {phone}
                 </bdi>
               }
@@ -113,7 +121,7 @@ export function BentoLocal({
           </BentoTile>
         )}
         {wayHref && (
-          <BentoTile href={wayHref} columnSpan={{ base: phone ? 1 : "full", "2xl": 2 }}>
+          <BentoTile href={wayHref} columnSpan={{ base: phone ? 1 : "full", sm: 2 }}>
             <BentoTileText
               icon={<NavigationIcon />}
               title={
@@ -130,7 +138,7 @@ export function BentoLocal({
               }
             />
             {plan && (
-              <BentoTileMedia placement="side" className="@max-2xl/section:hidden">
+              <BentoTileMedia placement="side" className="@max-[40rem]/section:hidden">
                 <BentoLocalPlan plan={plan} name={place.name} />
               </BentoTileMedia>
             )}
@@ -138,11 +146,11 @@ export function BentoLocal({
         )}
         {offers && zone && (
           <BentoTile variant="muted" columnSpan={row}>
-            <BentoLocalOffer {...{ offers, zone, currency }} {...clock} />
+            <BentoLocalOffer {...{ offers, hours, zone, currency }} {...clock} />
           </BentoTile>
         )}
         {large && (
-          <BentoTile columnSpan={{ base: "full", "2xl": 2 }} rowSpan={{ base: 1, "2xl": 2 }}>
+          <BentoTile columnSpan={{ base: "full", sm: 2 }} rowSpan={{ base: 1, sm: 2 }}>
             <BentoTileMedia>{large}</BentoTileMedia>
           </BentoTile>
         )}

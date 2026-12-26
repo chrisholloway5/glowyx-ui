@@ -77,4 +77,7 @@ it("says on a holiday that it is closed, and which one it is", () => {
   render(<BentoLocal at="2027-03-26T10:00:00Z" />);
   expect(screen.getByText(/^Closed, opens tomorrow at 09:00/)).toBeTruthy();
   expect(screen.getByText("Good Friday")).toBeTruthy();
+  // Nobody cooks then, so the soup of the next open day stands there.
+  expect(screen.getByText("On Saturday")).toBeTruthy();
+  expect(screen.getByText("Whatever the market had")).toBeTruthy();
 });

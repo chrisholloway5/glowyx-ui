@@ -50,16 +50,20 @@ export function BentoLocalHours({
       className="flex h-full max-w-none flex-col justify-between gap-5"
     >
       <p className="m-0 font-semibold text-lg/6">
-        <OpeningHoursStatus />
+        <OpeningHoursStatus className="text-base/6" />
       </p>
-      <OpeningHoursTable aria-label={labels.hours} className="text-sm/5" />
+      <OpeningHoursTable
+        aria-label={labels.hours}
+        className="text-sm/5 @max-3xs/section:text-xs/5 @max-3xs/section:[&_th]:pe-2"
+      />
     </OpeningHours>
   );
 }
 
-/** What there is today where the place is, or on the next day that has something. */
+/** What there is today where the place is, or on the next day that it is open and has something. */
 export function BentoLocalOffer({
   offers,
+  hours,
   zone,
   at,
   now,
@@ -68,6 +72,7 @@ export function BentoLocalOffer({
   labels: ownLabels,
 }: Clock & {
   offers: NonNullable<typeof ourOffers>;
+  hours: PlaceFacts["hours"];
   zone: string;
   locale: string;
   currency: string;
@@ -81,11 +86,16 @@ export function BentoLocalOffer({
     today === null
       ? undefined
       : [0, 1, 2, 3, 4, 5, 6]
-          .map((later) => ({
-            later,
-            day: new Date(`${addDays(today, later)}T00:00Z`).getUTCDay() as Weekday,
-          }))
-          .find(({ day }) => offers[day]);
+          .map((later) => {
+            const date = addDays(today, later);
+            return { later, date, day: new Date(`${date}T00:00Z`).getUTCDay() as Weekday };
+          })
+          .find(({ date, day }) => {
+            // On a holiday nobody cooks.
+            const special = hours?.overrides?.find((other) => other.date === date);
+            const spans = special?.spans ?? hours?.week[day] ?? [];
+            return offers[day] && (!hours || spans.length > 0);
+          });
   const offer = next && offers[next.day];
   const when = !next
     ? labels.everyDay
