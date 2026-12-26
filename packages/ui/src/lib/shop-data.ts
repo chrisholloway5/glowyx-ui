@@ -35,6 +35,12 @@ export type ShopPhoto = ShopPictureProps["picture"] & {
   shows?: Readonly<Record<string, string>> | undefined;
 };
 
+/** In centimetres. */
+export interface ShopSize {
+  width: number;
+  height: number;
+}
+
 /** One thing in the stock. Its options are those of Variant Options. */
 export interface ShopVariant extends ProductVariant {
   price: string;
@@ -92,6 +98,8 @@ export interface ShopProduct {
   taxRate: number;
   /** What a kilogram or a litre costs, for goods that are sold by it: `size` is how much of it is inside. */
   unit?: { price: string; unit: "kilogram" | "liter"; size: number } | undefined;
+  /** How wide and how high it stands there, in centimetres: Goods Shelf shows things beside each other by it. */
+  size?: ShopSize | undefined;
 }
 
 /** The states that Order States puts into words. */
@@ -352,14 +360,36 @@ interface Row {
   addedAt: PlainDate;
   taxRate?: number | undefined;
   unit?: ShopProduct["unit"] | undefined;
+  /** In centimetres, where it isn't as large as others of its kind. A width of 0 is that of the drawing. */
+  size?: readonly [width: number, height: number] | undefined;
 }
+
+/** How high each good is in life, in centimetres, and how wide for its height as it is drawn. */
+const sizes: Readonly<Record<SampleGoodName, readonly [height: number, ratio: number]>> = {
+  coat: [105, 0.79],
+  shirt: [74, 0.95],
+  shoe: [15, 1.76],
+  bag: [42, 0.84],
+  bowl: [9, 1.43],
+  mug: [10, 0.98],
+  lamp: [48, 0.88],
+  chair: [82, 0.7],
+  blanket: [24, 1.54],
+  bottle: [25, 0.39],
+  book: [24, 0.63],
+  plant: [52, 0.81],
+  bicycle: [104, 1.44],
+  bread: [13, 1.66],
+  fruit: [14, 1.15],
+  dish: [9, 1.88],
+};
 
 const slugOf = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 function product(row: Row): ShopProduct {
   const { id, name, good, other, price, was, stars } = row;
   const manyColors = row.colors.length > 1;
-  const sizes = other?.[1].map((size) => (typeof size === "string" ? [size, price] : size)) ?? [
+  const kinds = other?.[1].map((size) => (typeof size === "string" ? [size, price] : size)) ?? [
     ["", price],
   ];
   const options: ProductOption[] = [
@@ -385,7 +415,7 @@ function product(row: Row): ShopProduct {
       : []),
   ];
   const variants = row.colors.flatMap((color) =>
-    sizes.flatMap(([size = "", cost = price]): ShopVariant[] => {
+    kinds.flatMap(([size = "", cost = price]): ShopVariant[] => {
       const among = (list: readonly string[] = []) =>
         list.some((some) => some.split("/").every((part) => part === color || part === size));
       if (among(row.never)) return [];
@@ -417,6 +447,8 @@ function product(row: Row): ShopProduct {
     ),
   );
   const [five, four, three, two, one] = stars;
+  const [usual, ratio] = sizes[good];
+  const [width, height] = row.size ?? [0, usual];
   const reviews = five + four + three + two + one;
   const sum = five * 5 + four * 4 + three * 3 + two * 2 + one;
   return {
@@ -436,6 +468,7 @@ function product(row: Row): ShopProduct {
     distribution: { 5: five, 4: four, 3: three, 2: two, 1: one },
     addedAt: row.addedAt,
     taxRate: row.taxRate ?? 20,
+    size: { width: width || Math.round(height * ratio), height },
     ...(row.unit ? { unit: row.unit } : undefined),
   };
 }
@@ -495,6 +528,7 @@ const rows = (): readonly Row[] => [
     id: "wool-coat",
     name: "Long wool coat",
     good: "coat",
+    size: [0, 112],
     colors: ["charcoal", "oat"],
     other: ["Size", letters],
     price: "240.00",
@@ -515,6 +549,7 @@ const rows = (): readonly Row[] => [
     id: "field-jacket",
     name: "Field jacket",
     good: "coat",
+    size: [0, 82],
     colors: ["moss", "clay"],
     other: ["Size", ["S", "M", "L", "XL"]],
     price: "98.00",
@@ -534,6 +569,7 @@ const rows = (): readonly Row[] => [
     id: "quilted-jacket",
     name: "Quilted jacket",
     good: "coat",
+    size: [0, 78],
     colors: ["navy"],
     other: ["Size", ["S", "M", "L"]],
     price: "115.00",
@@ -670,6 +706,7 @@ const rows = (): readonly Row[] => [
     id: "travel-bag",
     name: "Hand-stitched canvas travel bag with leather corners and zipped pocket",
     good: "bag",
+    size: [0, 48],
     colors: ["navy", "moss"],
     price: "165.00",
     description: "Three days of clothes, flat under a seat.",
@@ -686,6 +723,7 @@ const rows = (): readonly Row[] => [
     id: "shoulder-bag",
     name: "Small shoulder bag",
     good: "bag",
+    size: [0, 22],
     colors: ["ochre", "plum"],
     price: "85.00",
     description: "For a phone, a book and an apple.",
@@ -712,6 +750,7 @@ const rows = (): readonly Row[] => [
     name: "Everyday bowl",
     category: "bowls",
     good: "bowl",
+    size: [16, 9],
     colors: ["frost", "pine", "plum", "ochre", "white", "charcoal"],
     price: "24.00",
     description:
@@ -733,6 +772,7 @@ const rows = (): readonly Row[] => [
     name: "Small bowl",
     category: "bowls",
     good: "bowl",
+    size: [11, 6],
     colors: ["sand", "moss", "sky"],
     price: "18.50",
     description: "For nuts, for salt, for the keys in the hall.",
@@ -750,6 +790,7 @@ const rows = (): readonly Row[] => [
     name: "Harvest bowl",
     category: "bowls",
     good: "bowl",
+    size: [32, 11],
     colors: ["clay", "ochre"],
     price: "64.00",
     description: "Large enough for all the apples of one small tree. The next ones come in spring.",
@@ -764,6 +805,7 @@ const rows = (): readonly Row[] => [
     name: "Mixing bowl",
     category: "bowls",
     good: "bowl",
+    size: [28, 14],
     colors: ["white"],
     other: [
       "Size",
@@ -798,6 +840,7 @@ const rows = (): readonly Row[] => [
     name: "Espresso cup",
     category: "bowls",
     good: "mug",
+    size: [0, 6],
     colors: ["oat", "charcoal"],
     price: "9.90",
     description: "Small, thick and warm for longer than the coffee lasts.",
@@ -811,6 +854,7 @@ const rows = (): readonly Row[] => [
     name: "Tall mug",
     category: "bowls",
     good: "mug",
+    size: [0, 13],
     colors: ["berry"],
     price: "18.00",
     description: "For a pot's worth of tea in one go.",
@@ -825,6 +869,7 @@ const rows = (): readonly Row[] => [
     name: "Serving bowl",
     category: "bowls",
     good: "bowl",
+    size: [28, 12],
     colors: ["navy", "sand"],
     price: "46.00",
     description: "For a salad that six people share.",
@@ -859,6 +904,7 @@ const rows = (): readonly Row[] => [
     name: "Lamp with a clamp",
     category: "lamps",
     good: "lamp",
+    size: [0, 40],
     colors: ["charcoal", "ochre"],
     price: "64.00",
     description: "Holds on to a shelf or a table top up to five centimetres thick.",
@@ -871,6 +917,7 @@ const rows = (): readonly Row[] => [
     name: "Floor lamp",
     category: "lamps",
     good: "lamp",
+    size: [0, 130],
     colors: ["pine"],
     price: "148.00",
     description: "It leans over the armchair and leaves the rest of the room alone.",
@@ -883,6 +930,7 @@ const rows = (): readonly Row[] => [
     name: "Bedside lamp",
     category: "lamps",
     good: "lamp",
+    size: [0, 32],
     colors: ["plum", "sky", "oat"],
     price: "52.00",
     description: "Dims to the light of one candle.",
@@ -896,6 +944,7 @@ const rows = (): readonly Row[] => [
     name: "Workbench lamp",
     category: "lamps",
     good: "lamp",
+    size: [0, 60],
     colors: ["harbour"],
     price: "95.00",
     description: "White light for threading needles and reading small print.",
@@ -925,6 +974,7 @@ const rows = (): readonly Row[] => [
     name: "Cotton blanket",
     category: "linen",
     good: "blanket",
+    size: [0, 18],
     colors: ["sky", "ochre"],
     price: "42.00",
     description: "For the nights in June.",
@@ -951,6 +1001,7 @@ const rows = (): readonly Row[] => [
     name: "Three linen towels",
     category: "linen",
     good: "blanket",
+    size: [0, 10],
     colors: ["oat", "frost"],
     price: "27.00",
     description: "They dry glasses without leaving anything behind.",
@@ -964,6 +1015,7 @@ const rows = (): readonly Row[] => [
     name: "Linen tablecloth",
     category: "linen",
     good: "blanket",
+    size: [0, 8],
     colors: ["white", "clay"],
     other: [
       "Size",
@@ -1014,6 +1066,7 @@ const rows = (): readonly Row[] => [
     name: "Armchair",
     category: "chairs",
     good: "chair",
+    size: [0, 92],
     colors: ["ochre", "navy"],
     price: "640.00",
     description: "Built for one person and a cat. It is made to order in six weeks.",
@@ -1032,6 +1085,7 @@ const rows = (): readonly Row[] => [
     name: "Child's chair",
     category: "chairs",
     good: "chair",
+    size: [0, 56],
     colors: ["fern", "berry"],
     price: "78.00",
     description: "From three years on, and strong enough for a grown-up who has to join in.",
@@ -1166,6 +1220,7 @@ const rows = (): readonly Row[] => [
     name: "Pot for herbs",
     category: "garden",
     good: "plant",
+    size: [14, 30],
     colors: ["harbour", "ochre", "pine"],
     price: "12.00",
     description: "With a hole at the bottom and a saucer below it.",
@@ -1178,6 +1233,7 @@ const rows = (): readonly Row[] => [
     name: "Pot for the balcony",
     category: "garden",
     good: "plant",
+    size: [30, 44],
     colors: ["charcoal"],
     price: "34.00",
     description: "Stays outside in the frost and doesn't crack.",

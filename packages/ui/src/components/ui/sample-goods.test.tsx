@@ -124,6 +124,19 @@ describe("SampleGood", () => {
     expect(crop()).toBe("xMidYMid meet");
   });
 
+  it("stands alone at the foot of its box, from the front or the back", () => {
+    const { container, rerender } = render(<SampleGood good="lamp" fit="stand" />);
+    const drawing = () => container.querySelector("[data-slot=sample-good-alone]");
+    expect(drawing()).toHaveAttribute("viewBox", "190 216 522 590");
+    expect(drawing()).toHaveAttribute("preserveAspectRatio", "xMidYMax meet");
+    expect(container.querySelector("[data-slot=sample-good-ground]")).toHaveClass("hidden");
+    // A room can't stand on a board.
+    rerender(<SampleGood good="lamp" fit="stand" view="in-use" />);
+    expect(container.firstElementChild).toHaveAttribute("data-view", "front");
+    rerender(<SampleGood good="lamp" fit="stand" view="back" />);
+    expect(container.firstElementChild).toHaveAttribute("data-view", "back");
+  });
+
   it("puts className last, keeps the caller's style and hands on the ref", () => {
     const ref = createRef<SVGSVGElement>();
     render(

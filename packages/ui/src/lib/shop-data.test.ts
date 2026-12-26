@@ -49,6 +49,16 @@ describe("SHOP_NOW", () => {
 });
 
 describe("sampleProducts", () => {
+  it("says how large each of them is, and a small bowl is smaller than a mixing bowl", () => {
+    for (const { id, size } of sampleProducts) {
+      expect(size?.height, id).toBeGreaterThan(0);
+      expect(size?.width, id).toBeGreaterThan(0);
+    }
+    const height = (id: string) => product(id).size?.height ?? 0;
+    expect(height("small-bowl")).toBeLessThan(height("mixing-bowl"));
+    expect(height("child-chair")).toBeLessThan(height("dining-chair"));
+  });
+
   it("is 48 goods in seven departments, each with an id and an address of its own", () => {
     expect(sampleProducts).toHaveLength(48);
     expect(productById.size).toBe(48);

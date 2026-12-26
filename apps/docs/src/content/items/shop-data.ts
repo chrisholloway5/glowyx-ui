@@ -20,6 +20,7 @@ export default {
     "ShopSettings",
     "ShopShipment",
     "ShopShipmentEvent",
+    "ShopSize",
     "ShopVariant",
     "productPhotos",
     "sampleAddresses",
