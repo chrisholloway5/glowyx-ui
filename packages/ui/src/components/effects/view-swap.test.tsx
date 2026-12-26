@@ -68,7 +68,8 @@ afterEach(() => {
 
 describe("View Swap", () => {
   it("shows the view of its value alone, on a server too", () => {
-    const html = renderToString(<Steps value="pay" />);
+    // React 18 leaves the CSS that comes along where it was drawn, and that names more than this view.
+    const html = renderToString(<Steps value="pay" />).replace(/<style.*?<\/style>/gs, "");
     const views = html.match(/<div data-view-swap-panel.*/)?.[0];
     expect(views).toContain("Pay");
     expect(views).not.toMatch(/Done|Name|data-starting-style/);
