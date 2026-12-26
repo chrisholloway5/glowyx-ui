@@ -1,0 +1,14 @@
+{
+  "id": "heart-ban",
+  "title": "Heart with stop sign",
+  "category": "favorites",
+  "tags": [
+    "blocked like",
+    "no like",
+    "forbidden like",
+    "not allowed like",
+    "blocked love",
+    "no love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-ban" }]
+}

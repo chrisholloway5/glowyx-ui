@@ -1,0 +1,14 @@
+{
+  "id": "heart-sparkle",
+  "title": "Heart with spark",
+  "category": "favorites",
+  "tags": [
+    "like with ai",
+    "generate like",
+    "smart like",
+    "magic like",
+    "love with ai",
+    "generate love"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-sparkle" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "heart-alert",
+  "title": "Heart with alert",
+  "category": "favorites",
+  "tags": [
+    "like warning",
+    "like problem",
+    "like error",
+    "check like",
+    "love warning",
+    "love problem"
+  ],
+  "shapes": [{ "part": "heart" }, { "part": "badge-alert" }]
+}
