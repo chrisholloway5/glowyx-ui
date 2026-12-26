@@ -1,0 +1,14 @@
+{
+  "id": "kanban-star",
+  "title": "Kanban board with star",
+  "category": "work",
+  "tags": [
+    "favorite board",
+    "featured board",
+    "best board",
+    "rate board",
+    "favorite sprint",
+    "featured sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-star" }]
+}

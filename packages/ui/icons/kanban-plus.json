@@ -1,0 +1,7 @@
+{
+  "id": "kanban-plus",
+  "title": "Kanban board with plus",
+  "category": "work",
+  "tags": ["add board", "new board", "create board", "extra board", "add sprint", "new sprint"],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-plus" }]
+}

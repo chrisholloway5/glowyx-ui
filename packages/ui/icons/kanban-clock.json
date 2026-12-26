@@ -1,0 +1,14 @@
+{
+  "id": "kanban-clock",
+  "title": "Kanban board with clock",
+  "category": "work",
+  "tags": [
+    "board history",
+    "recent board",
+    "scheduled board",
+    "board time",
+    "sprint history",
+    "recent sprint"
+  ],
+  "shapes": [{ "part": "kanban" }, { "part": "badge-clock" }]
+}
