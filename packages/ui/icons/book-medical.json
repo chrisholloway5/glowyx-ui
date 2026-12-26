@@ -1,0 +1,14 @@
+{
+  "id": "book-medical",
+  "title": "Book with medical cross",
+  "category": "education",
+  "tags": [
+    "medical book",
+    "health book",
+    "book for patients",
+    "emergency book",
+    "medical manual",
+    "health manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-medical" }]
+}

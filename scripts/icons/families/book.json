@@ -1,0 +1,43 @@
+{
+  "id": "book",
+  "title": "Book",
+  "category": "education",
+  "names": ["book", "manual"],
+  "shapes": [{ "part": "book" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "music",
+    "minus",
+    "leaf",
+    "pencil",
+    "medical",
+    "search",
+    "home",
+    "clock",
+    "flame",
+    "lock",
+    "moon",
+    "play",
+    "down",
+    "pause",
+    "up"
+  ],
+  "own": {
+    "moon": {
+      "tags": [
+        "bedtime story",
+        "book at night",
+        "night book",
+        "sleeping book",
+        "book do not disturb",
+        "manual at night",
+        "read aloud",
+        "child",
+        "night"
+      ]
+    }
+  }
+}

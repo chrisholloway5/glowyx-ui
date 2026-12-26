@@ -1,0 +1,14 @@
+{
+  "id": "book-clock",
+  "title": "Book with clock",
+  "category": "education",
+  "tags": [
+    "book history",
+    "recent book",
+    "scheduled book",
+    "book time",
+    "manual history",
+    "recent manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-clock" }]
+}

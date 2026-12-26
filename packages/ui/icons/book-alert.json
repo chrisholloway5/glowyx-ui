@@ -1,0 +1,14 @@
+{
+  "id": "book-alert",
+  "title": "Book with alert",
+  "category": "education",
+  "tags": [
+    "book warning",
+    "book problem",
+    "book error",
+    "check book",
+    "manual warning",
+    "manual problem"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-alert" }]
+}

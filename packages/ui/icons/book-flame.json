@@ -1,0 +1,7 @@
+{
+  "id": "book-flame",
+  "title": "Book with flame",
+  "category": "education",
+  "tags": ["hot book", "book heat", "popular book", "trending book", "hot manual", "manual heat"],
+  "shapes": [{ "part": "book" }, { "part": "badge-flame" }]
+}

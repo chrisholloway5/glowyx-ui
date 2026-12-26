@@ -1,0 +1,14 @@
+{
+  "id": "book-minus",
+  "title": "Book with minus",
+  "category": "education",
+  "tags": [
+    "remove book",
+    "take away book",
+    "fewer book",
+    "less book",
+    "remove manual",
+    "take away manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-minus" }]
+}

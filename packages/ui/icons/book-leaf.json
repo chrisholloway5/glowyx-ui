@@ -1,0 +1,14 @@
+{
+  "id": "book-leaf",
+  "title": "Book with leaf",
+  "category": "education",
+  "tags": [
+    "green book",
+    "eco book",
+    "sustainable book",
+    "natural book",
+    "green manual",
+    "eco manual"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-leaf" }]
+}

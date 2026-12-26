@@ -1,0 +1,14 @@
+{
+  "id": "book-pause",
+  "title": "Book with pause",
+  "category": "education",
+  "tags": [
+    "pause book",
+    "book on hold",
+    "hold book",
+    "suspended book",
+    "pause manual",
+    "manual on hold"
+  ],
+  "shapes": [{ "part": "book" }, { "part": "badge-pause" }]
+}
