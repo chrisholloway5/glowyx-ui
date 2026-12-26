@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-x",
+  "title": "Gift card with cross",
+  "category": "offers",
+  "tags": [
+    "delete gift card",
+    "cancel gift card",
+    "gift card failed",
+    "close gift card",
+    "delete voucher",
+    "cancel voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-cross", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

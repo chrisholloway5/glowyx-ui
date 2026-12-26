@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-check",
+  "title": "Gift card with check",
+  "category": "offers",
+  "tags": [
+    "gift card done",
+    "approved gift card",
+    "confirmed gift card",
+    "gift card complete",
+    "voucher done",
+    "approved voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-check", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

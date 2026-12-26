@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-star",
+  "title": "Gift card with star",
+  "category": "offers",
+  "tags": [
+    "favorite gift card",
+    "featured gift card",
+    "best gift card",
+    "rate gift card",
+    "favorite voucher",
+    "featured voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-star", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "gift-card-pencil",
+  "title": "Gift card edit",
+  "category": "offers",
+  "tags": [
+    "edit gift card",
+    "change gift card",
+    "rename gift card",
+    "write gift card",
+    "edit voucher",
+    "change voucher"
+  ],
+  "shapes": [
+    { "part": "gift-card-blank" },
+    { "part": "badge-pencil", "inside": true, "move": [-3.75, -4.5] }
+  ]
+}
