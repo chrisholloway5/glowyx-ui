@@ -860,7 +860,7 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
   const board = usePart(
     "div",
     "kanban",
-    "group/kanban @container/kanban relative flex max-h-[80svh] w-full min-w-0 flex-col text-foreground print:max-h-none",
+    "group/kanban @container/kanban relative flex max-h-[80svh] w-full min-w-0 flex-col text-foreground print:h-auto! print:max-h-none!",
     {
       ...props,
       style: { "--glowyx-kanban-column": columnWidth, ...style } as CSSProperties,
