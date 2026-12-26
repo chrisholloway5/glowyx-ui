@@ -1,0 +1,85 @@
+// @vitest-environment jsdom
+import * as library from "glowyx-ui";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import { classesOf } from "../../../../scripts/docs/looks.ts";
+import { codeFile } from "./code/code-file";
+import { CodeFiles } from "./code/code-files";
+import { CopyButton } from "./copy-button";
+import { InstallCommand } from "./install-command";
+import type * as LooksFile from "./looks";
+import { Tabs } from "./tabs";
+
+/** Set, the frame is drawn with all the classes that the library gives it, and says each look's name. */
+let isBare = false;
+vi.mock("./looks", async (actual) => {
+  const file = await actual<typeof LooksFile>();
+  const wear = (name: LooksFile.LookName) => {
+    const { part: _, ...props } = file.looks[name];
+    return isBare ? { ...props, "data-look": name } : file.wear(name);
+  };
+  return { ...file, wear };
+});
+const { looks, wear } = await vi.importActual<typeof LooksFile>("./looks");
+
+afterEach(() => {
+  isBare = false;
+});
+
+const file = codeFile("lib/one.ts", "ours");
+
+/** Every part of the frame that wears a look, as the site draws it. */
+function Frame() {
+  return (
+    <>
+      <Tabs
+        label="Ways"
+        items={[
+          {
+            title: "One",
+            content: <InstallCommand command="npm i one" what="the npm command" choice />,
+          },
+          { title: "Two", content: "Second" },
+        ]}
+      />
+      <CodeFiles files={[{ file, title: "lib/one.ts", source: "https://example.com", lines: 2 }]} />
+      <CopyButton code="one" label="Copy one" />
+    </>
+  );
+}
+
+const draw = () => {
+  document.body.innerHTML = renderToStaticMarkup(<Frame />);
+};
+
+it("each part that wears a look would have the classes that the look is made of", () => {
+  isBare = true;
+  draw();
+  const seen = new Set<string>();
+  for (const part of document.querySelectorAll<HTMLElement>("[data-look]")) {
+    const name = part.dataset.look as LooksFile.LookName;
+    seen.add(name);
+    expect(part.className.split(" "), name).toEqual(classesOf(library, looks[name]));
+  }
+  // One that nothing wears any more is to go.
+  expect([...seen].sort()).toEqual(Object.keys(looks).sort());
+});
+
+it("a part has the look's name in place of them, and all else as before", () => {
+  draw();
+  const tab = document.querySelectorAll<HTMLElement>("[role=tab]")[1] as HTMLElement;
+  expect(tab.className).toBe("look-tab");
+  expect(tab).toHaveProperty("type", "button");
+  expect(tab.dataset.slot).toBe("tabs-trigger");
+  expect(document.querySelector("[role=tabpanel]")?.className).toBe("look-tab-panel");
+});
+
+it("keeps the classes that others look for, and all of them while it loads or is out of use", () => {
+  const className = "glowyx peer bg-muted size-8";
+  const drawn = (given: object) =>
+    (wear("look-copy").render({ className, ...given }).props as { className: string }).className;
+  expect(drawn({})).toBe("look-copy peer bg-muted");
+  expect(drawn({ "aria-disabled": "false" })).toBe("look-copy peer bg-muted");
+  for (const given of [{ disabled: true }, { "aria-disabled": "true" }, { "aria-busy": true }])
+    expect(drawn(given)).toBe(className);
+});

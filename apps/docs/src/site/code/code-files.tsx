@@ -70,7 +70,7 @@ export function CodeFiles({ files, open }: { files: readonly ListedFile[]; open?
             </details>
             <CopyButton
               label={`Copy ${name}`}
-              className="bg-transparent hover:bg-muted"
+              look="look-copy-file"
               code={async () => `${textOf(await loadCode(file))}\n`}
             />
           </li>

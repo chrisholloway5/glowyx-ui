@@ -1,0 +1,108 @@
+/**
+ * What the site's own frame draws many times on a page. A tab, a Toggle or a Button of the library has
+ * 2 kB of class names, so that a caller can change every part of it. The frame draws the same ones on
+ * every page, and forty of them were a quarter of a piece's. So each stands here once with what it is
+ * given, and the page carries its name.
+ *
+ * scripts/docs/write-looks.ts draws each with the library's own component and writes the classes that it
+ * gets there under that name into generated/looks.css. A look so follows the library, and the theme that a
+ * visitor wears. To change one, change it here. Plain Node reads this file.
+ */
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from "react";
+import { chipClass } from "./chosen.ts";
+
+/** What each part is drawn on. */
+const tags = {
+  Button: "button",
+  CollapsibleTrigger: "button",
+  Kbd: "kbd",
+  Switch: "span",
+  TabsContent: "div",
+  TabsList: "div",
+  TabsTrigger: "button",
+  Toggle: "button",
+} as const;
+
+/** The library's component, and what gives it its look. */
+export interface Look {
+  readonly part: keyof typeof tags;
+  readonly variant?: string;
+  readonly size?: string;
+  readonly className?: string;
+}
+
+export const looks = {
+  "look-tabs": { part: "TabsList" },
+  "look-tab": { part: "TabsTrigger" },
+  "look-tab-panel": { part: "TabsContent", className: "rounded-lg" },
+  /** Copies the code of the box that it stands in the corner of. */
+  "look-copy": {
+    part: "Button",
+    variant: "ghost",
+    size: "icon",
+    className:
+      "absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground",
+  },
+  /** The same at the end of a line that has a grey of its own under the pointer. */
+  "look-copy-file": {
+    part: "Button",
+    variant: "ghost",
+    size: "icon",
+    className:
+      "absolute end-1.5 top-1.5 size-8 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
+  },
+  /** Copies a command, beside it. As wide with either of its words. */
+  "look-copy-command": {
+    part: "Button",
+    variant: "outline",
+    size: "sm",
+    className: "w-20 shrink-0 px-0",
+  },
+  /** One of the package managers over a command. */
+  "look-manager": {
+    part: "Toggle",
+    size: "sm",
+    className: `${chipClass} h-7 rounded-md border border-transparent px-2.5 font-mono font-normal text-code data-pressed:bg-background data-pressed:hover:bg-background`,
+  },
+} as const satisfies Readonly<Record<string, Look>>;
+
+export type LookName = keyof typeof looks;
+type Given = HTMLAttributes<HTMLElement> & { disabled?: boolean; ref?: Ref<HTMLElement> };
+
+/**
+ * Classes that others look for by name: parts of the library beside or inside this one, and the mode with
+ * more contrast, which draws an edge round what is grey.
+ */
+const SOUGHT = /^(?:(?:group|peer)(?:\/.+)?|bg-(?:muted|secondary|accent))$/;
+
+/**
+ * While it loads it has classes that aren't in its look. The mode with more contrast finds what is out
+ * of use by a class that would win over others of the look, so then it keeps them all.
+ */
+const isAtRest = (given: Given) =>
+  !given.disabled && !given["aria-busy"] && String(given["aria-disabled"] ?? false) === "false";
+
+function drawnAs(name: LookName) {
+  const tag = tags[looks[name].part];
+  return (given: Given): ReactElement => {
+    const kept = given.className?.split(" ").filter((each) => SOUGHT.test(each)) ?? [];
+    return createElement(tag, {
+      ...(tag === "button" && { type: "button" }),
+      ...given,
+      className: isAtRest(given) ? [name, ...kept].join(" ") : given.className,
+    });
+  };
+}
+
+type Worn = {
+  [Name in LookName]: Omit<(typeof looks)[Name], "part"> & { render: ReturnType<typeof drawnAs> };
+};
+const worn = Object.fromEntries(
+  Object.entries(looks).map(([name, { part: _, ...props }]) => [
+    name,
+    { ...props, render: drawnAs(name as LookName) },
+  ]),
+) as unknown as Worn;
+
+/** For the library's component: `<TabsTrigger {...wear("look-tab")}>`. */
+export const wear = <Name extends LookName>(name: Name): Worn[Name] => worn[name];

@@ -14,6 +14,8 @@ import type { PageWriter } from "./pages/types.ts";
 import { clearFiles, putFiles, together } from "./write-files.ts";
 
 const GENERATED = "generated";
+/** Comes from scripts/docs/write-looks.ts, which needs the built package. */
+export const LOOKS = "generated/looks.css";
 /** A route group that holds nothing but written files. */
 const GROUP = "(pieces)";
 
@@ -52,7 +54,7 @@ export function writePages(all: readonly Item[], src = join(repo, "apps", "docs"
   let removed = 0;
   for (const root of groupsIn(src)) removed += clearFiles(files, src, root);
   // A .d.ts there is in Git: it stands in for a list until this has run once.
-  removed += clearFiles(files, src, GENERATED, (path) => path.endsWith(".d.ts"));
+  removed += clearFiles(files, src, GENERATED, (path) => path.endsWith(".d.ts") || path === LOOKS);
   return { written, removed, pages: files.size };
 }
 

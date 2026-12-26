@@ -2,6 +2,7 @@
 
 import { TabsContent, TabsList, Tabs as TabsRoot, TabsTrigger } from "glowyx-ui";
 import { createContext, type ReactNode, useContext, useState } from "react";
+import { wear } from "./looks";
 
 export interface TabItem {
   title: string;
@@ -30,9 +31,9 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
         setOpened((before) => (before.includes(value) ? before : [...before, value]))
       }
     >
-      <TabsList aria-label={label}>
+      <TabsList {...wear("look-tabs")} aria-label={label}>
         {items.map((item, index) => (
-          <TabsTrigger key={item.title} value={index}>
+          <TabsTrigger key={item.title} {...wear("look-tab")} value={index}>
             {item.title}
           </TabsTrigger>
         ))}
@@ -47,7 +48,7 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           data-tab={item.title}
           keepMounted
           inert={false}
-          className="rounded-lg"
+          {...wear("look-tab-panel")}
         >
           <Opened value={opened.includes(index)}>{item.content}</Opened>
         </TabsContent>

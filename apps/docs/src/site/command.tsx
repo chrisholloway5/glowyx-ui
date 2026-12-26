@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { type ComponentPropsWithoutRef, Fragment, useEffect, useRef, useState } from "react";
+import { wear } from "./looks";
 import { useOpened } from "./tabs";
 
 const messages = {
@@ -17,7 +18,6 @@ export function CopyCommand({
   command,
   what,
   onCopy,
-  className,
   ...props
 }: {
   command: string;
@@ -25,7 +25,10 @@ export function CopyCommand({
   what: string;
   /** After each press, whether it worked or not. */
   onCopy?: () => void;
-} & Omit<ComponentPropsWithoutRef<typeof Button>, "onCopy" | "onClick" | "children">) {
+} & Omit<
+  ComponentPropsWithoutRef<typeof Button>,
+  "onCopy" | "onClick" | "children" | "className"
+>) {
   const [status, setStatus] = useState<keyof typeof messages>("idle");
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(reset.current), []);
@@ -47,13 +50,11 @@ export function CopyCommand({
   return (
     <>
       <Button
-        variant="outline"
-        size="sm"
+        {...wear("look-copy-command")}
         data-needs-script=""
         aria-label={`${words[status]} ${what}`}
         {...props}
         onClick={copy}
-        className={cn("w-20 shrink-0 px-0", className)}
       >
         {words[status]}
       </Button>

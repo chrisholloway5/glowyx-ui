@@ -1,8 +1,8 @@
 "use client";
 
 import { Toggle, ToggleGroup } from "glowyx-ui";
-import { chipClass } from "./chosen";
 import { Command } from "./command";
+import { wear } from "./looks";
 import { inManager, managers, setManager, useManager } from "./package-manager";
 import { InlineCode } from "./prose";
 import { useOpened } from "./tabs";
@@ -24,11 +24,7 @@ function ManagerChoice() {
       className="flex-wrap gap-1 border-border border-b p-1.5"
     >
       {managers.map((each) => (
-        <Toggle
-          key={each}
-          value={each}
-          className={`${chipClass} h-7 rounded-md border border-transparent px-2.5 font-mono font-normal text-code data-pressed:bg-background data-pressed:hover:bg-background`}
-        >
+        <Toggle key={each} {...wear("look-manager")} value={each}>
           {each}
         </Toggle>
       ))}
