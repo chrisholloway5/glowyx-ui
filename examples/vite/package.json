@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "glowyx-ui": "^0.2.1",
+    "glowyx-ui": "^0.2.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
