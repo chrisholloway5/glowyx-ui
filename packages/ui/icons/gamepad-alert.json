@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-alert",
+  "title": "Game controller with alert",
+  "category": "games",
+  "tags": [
+    "game controller warning",
+    "game controller problem",
+    "game controller error",
+    "check game controller",
+    "games warning",
+    "games problem"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-alert" }]
+}

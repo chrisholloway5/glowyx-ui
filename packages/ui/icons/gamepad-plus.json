@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-plus",
+  "title": "Game controller with plus",
+  "category": "games",
+  "tags": [
+    "add game controller",
+    "new game controller",
+    "create game controller",
+    "extra game controller",
+    "add games",
+    "new games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-plus" }]
+}

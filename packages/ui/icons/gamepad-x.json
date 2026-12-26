@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-x",
+  "title": "Game controller with cross",
+  "category": "games",
+  "tags": [
+    "delete game controller",
+    "cancel game controller",
+    "game controller failed",
+    "close game controller",
+    "delete games",
+    "cancel games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-cross" }]
+}

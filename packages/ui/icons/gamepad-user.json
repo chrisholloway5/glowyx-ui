@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-user",
+  "title": "Game controller with person",
+  "category": "games",
+  "tags": [
+    "my game controller",
+    "assigned game controller",
+    "game controller owner",
+    "personal game controller",
+    "my games",
+    "assigned games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-user" }]
+}

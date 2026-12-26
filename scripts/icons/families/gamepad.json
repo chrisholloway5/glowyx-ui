@@ -1,0 +1,28 @@
+{
+  "id": "gamepad",
+  "title": "Game controller",
+  "category": "games",
+  "names": ["game controller", "games"],
+  "shapes": [{ "part": "gamepad" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "star",
+    "zap",
+    "heart",
+    "user",
+    "search",
+    "sync",
+    "clock",
+    "play",
+    "lock",
+    "pause",
+    "cog",
+    "down",
+    "off",
+    "dollar"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-play",
+  "title": "Game controller with play",
+  "category": "games",
+  "tags": [
+    "start game controller",
+    "run game controller",
+    "play game controller",
+    "resume game controller",
+    "start games",
+    "run games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-play" }]
+}

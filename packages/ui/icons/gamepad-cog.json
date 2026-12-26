@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-cog",
+  "title": "Game controller settings",
+  "category": "games",
+  "tags": [
+    "game controller settings",
+    "configure game controller",
+    "manage game controller",
+    "game controller options",
+    "games settings",
+    "configure games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-gear" }]
+}

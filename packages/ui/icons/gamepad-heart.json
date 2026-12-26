@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-heart",
+  "title": "Game controller with heart",
+  "category": "games",
+  "tags": [
+    "loved game controller",
+    "liked game controller",
+    "game controller wishlist",
+    "health game controller",
+    "loved games",
+    "liked games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-heart" }]
+}

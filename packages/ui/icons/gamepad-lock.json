@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-lock",
+  "title": "Game controller with lock",
+  "category": "games",
+  "tags": [
+    "private game controller",
+    "locked game controller",
+    "protected game controller",
+    "secure game controller",
+    "private games",
+    "locked games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-lock" }]
+}
