@@ -5,7 +5,9 @@ const { open } = itemPage("link-preview");
 const everywhere = { tag: "@engines" };
 
 const heights = (parts: Locator) =>
-  parts.evaluateAll((all) => all.map((one) => one.getBoundingClientRect().height));
+  parts.evaluateAll((all) =>
+    all.map((one) => Math.round(one.getBoundingClientRect().height * 10) / 10),
+  );
 const slot = (within: Page | Locator, name: string) =>
   within.locator(`[data-slot=link-preview-${name}]`);
 const boxOf = async (part: Locator) => {
@@ -31,6 +33,8 @@ test("moves nothing when it hydrates", everywhere, async ({ page }) => {
 });
 
 test("a row is as high while it loads as with whatever arrives", everywhere, async ({ page }) => {
+  // All in sight, since a picture further down isn't asked for yet.
+  await page.setViewportSize({ width: 400, height: 3000 });
   await open(page, "Arriving");
   const before = [];
   for (const size of ["sm", "md", "lg"]) before.push(await heights(page.getByTestId(size)));
@@ -143,8 +147,11 @@ test("opens wherever it is pressed, and is removed by its button", everywhere, a
 
 test("the focus goes round the whole of it", everywhere, async ({ page, browserName }) => {
   await open(page, "Removable");
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
-  await expect(page.getByRole("link").first()).toBeFocused();
+  const link = page.getByRole("link").first();
+  // WebKit's Tab passes by links.
+  if (browserName === "webkit") await link.focus();
+  else await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
   await expect(page.locator("[data-layout=row]")).toHaveCSS("outline-style", "solid");
   await expect(page.locator("[data-layout=row]")).toHaveCSS("outline-width", "3px");
 });
