@@ -1,0 +1,18 @@
+{
+  "id": "smartphone-left",
+  "title": "Smartphone with arrow left",
+  "category": "devices",
+  "tags": [
+    "previous mobile phone",
+    "mobile phone back",
+    "incoming mobile phone",
+    "receive mobile phone",
+    "previous cell phone",
+    "cell phone back"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-arrow-left", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

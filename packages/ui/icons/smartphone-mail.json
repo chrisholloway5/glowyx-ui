@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-mail",
+  "title": "Smartphone with envelope",
+  "category": "devices",
+  "tags": [
+    "mobile phone by mail",
+    "email mobile phone",
+    "mobile phone newsletter",
+    "send mobile phone by post",
+    "cell phone by mail",
+    "email cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-mail", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

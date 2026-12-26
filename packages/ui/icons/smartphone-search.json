@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-search",
+  "title": "Smartphone search",
+  "category": "devices",
+  "tags": [
+    "find mobile phone",
+    "look for mobile phone",
+    "browse mobile phone",
+    "mobile phone lookup",
+    "find cell phone",
+    "look for cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

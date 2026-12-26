@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-lock",
+  "title": "Smartphone with lock",
+  "category": "devices",
+  "tags": [
+    "private mobile phone",
+    "locked mobile phone",
+    "protected mobile phone",
+    "secure mobile phone",
+    "private cell phone",
+    "locked cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-wifi",
+  "title": "Smartphone with wireless signal",
+  "category": "devices",
+  "tags": [
+    "wireless mobile phone",
+    "connected mobile phone",
+    "smart mobile phone",
+    "mobile phone online",
+    "wireless cell phone",
+    "connected cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-wifi", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

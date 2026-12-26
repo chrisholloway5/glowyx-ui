@@ -1,0 +1,29 @@
+{
+  "id": "smartphone",
+  "title": "Smartphone",
+  "category": "devices",
+  "names": ["mobile phone", "cell phone"],
+  "shapes": [{ "part": "smartphone" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "eye",
+    "minus",
+    "music",
+    "search",
+    "camera",
+    "lock",
+    "home",
+    "cog",
+    "medical",
+    "wifi",
+    "mail",
+    "user",
+    "left",
+    "shield",
+    "right"
+  ],
+  "inside": [12, 12.75, 1.25]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-shield",
+  "title": "Smartphone with shield",
+  "category": "devices",
+  "tags": [
+    "mobile phone protection",
+    "safe mobile phone",
+    "mobile phone security",
+    "insured mobile phone",
+    "cell phone protection",
+    "safe cell phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}
