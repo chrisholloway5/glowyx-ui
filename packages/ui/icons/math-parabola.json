@@ -1,0 +1,11 @@
+{
+  "id": "math-parabola",
+  "title": "Math parabola",
+  "category": "math",
+  "tags": ["curve", "function", "square", "graph"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 18.75, 21.75, 18.75] },
+    { "role": "line", "line": [12, 2.25, 12, 21.75] },
+    { "role": "line", "path": "M4.5 3.75c1.75 20 13.25 20 15 0" }
+  ]
+}

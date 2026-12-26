@@ -1,0 +1,12 @@
+{
+  "id": "math-proportional",
+  "title": "Proportional to",
+  "category": "math",
+  "tags": ["ratio", "varies with", "relation", "alpha"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M20.25 6.75c-5 0-7 10.5-12 10.5a5.25 5.25 0 0 1 0-10.5c5 0 7 10.5 12 10.5"
+    }
+  ]
+}

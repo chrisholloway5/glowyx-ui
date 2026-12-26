@@ -1,0 +1,12 @@
+{
+  "id": "math-floor",
+  "title": "Round down",
+  "category": "math",
+  "tags": ["floor function", "whole number", "integer", "rounding"],
+  "shapes": [
+    { "role": "line", "points": [[3.75, 3.75], [3.75, 20.25], [7.5, 20.25]] },
+    { "role": "line", "points": [[20.25, 3.75], [20.25, 20.25], [16.5, 20.25]] },
+    { "role": "line", "line": [8.25, 6.75, 15.75, 14.25] },
+    { "role": "line", "line": [15.75, 6.75, 8.25, 14.25] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "math-tangent-line",
+  "title": "Tangent of a circle",
+  "category": "math",
+  "tags": ["touching line", "geometry", "point of contact", "curve"],
+  "shapes": [
+    { "role": "body", "circle": [9.75, 14.25, 7.5] },
+    { "role": "line", "line": [8.25, 2.25, 21.75, 15.75] }
+  ]
+}

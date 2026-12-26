@@ -1,0 +1,12 @@
+{
+  "id": "math-diameter",
+  "title": "Math diameter",
+  "category": "math",
+  "tags": ["circle", "geometry", "across", "line"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "line": [5.25, 12, 18.75, 12] },
+    { "role": "cut", "points": [[8.25, 9], [5.25, 12], [8.25, 15]] },
+    { "role": "cut", "points": [[15.75, 9], [18.75, 12], [15.75, 15]] }
+  ]
+}

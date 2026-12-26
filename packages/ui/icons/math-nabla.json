@@ -1,0 +1,9 @@
+{
+  "id": "math-nabla",
+  "title": "Nabla",
+  "category": "math",
+  "tags": ["gradient", "del", "vector calculus", "triangle down"],
+  "shapes": [
+    { "role": "body", "points": [[2.25, 3.75], [21.75, 3.75], [12, 20.25]], "close": true, "r": 1 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-proof",
+  "title": "Solution found",
+  "category": "math",
+  "tags": ["solve", "result", "answer", "correct"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 9.75, 9.75, 9.75] },
+    { "role": "line", "line": [2.25, 15.75, 9.75, 15.75] },
+    { "role": "line", "points": [[13.5, 13.25], [16.5, 16.25], [21.75, 8.5]] }
+  ]
+}

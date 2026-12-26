@@ -1,0 +1,10 @@
+{
+  "id": "math-empty-set",
+  "title": "Math empty set",
+  "category": "math",
+  "tags": ["nothing", "set theory", "sign", "zero"],
+  "shapes": [
+    { "role": "line", "circle": [12, 12, 8.25] },
+    { "role": "line", "line": [3.75, 20.25, 20.25, 3.75] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "math-degree",
+  "title": "Degree sign",
+  "category": "math",
+  "tags": ["angle", "temperature", "small circle", "unit"],
+  "shapes": [
+    { "role": "line", "letters": ["90", 8.25, 8.25, 7.5] },
+    { "role": "line", "circle": [19.5, 8.25, 2.25] }
+  ]
+}
