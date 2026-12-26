@@ -47,7 +47,7 @@ export interface ArticleHeaderProps extends Omit<SectionProps, "title" | "childr
 
 /**
  * The more there is to read, the smaller, worked out from the words, so that a server writes the same. A
- * letter of Chinese, Japanese or Korean is as wide as two. Beside a picture there is half the room.
+ * letter of Chinese, Japanese or Korean is as wide as two. Beside a picture there is half the room, and on one it should stay in sight.
  */
 function sizeOf(title: string, isNarrow: boolean): string {
   const length = title.replace(/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/g, "xx").length;
@@ -69,12 +69,20 @@ const filled = "*:size-full *:object-cover";
 
 /**
  * White words need a ground of their own, whatever the picture is. It begins above them, and is dark enough
- * from their first line on: 62% of black over a white picture leaves them 5.7:1.
+ * from their first line on: 62% of black over a white picture leaves them 5.7:1. On a wide page they end
+ * before its last quarter, and there the picture comes through.
  */
-const scrim =
-  "bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/0.05)_1.5rem,rgb(0_0_0/0.2)_3.75rem,rgb(0_0_0/0.43)_6.25rem,rgb(0_0_0/0.62)_9rem,rgb(0_0_0/0.72))] pt-36 text-white [--foreground:#fff] [--muted-foreground:#fff] [--primary:#fff] [--ring:#fff] forced-colors:bg-[Canvas] forced-colors:bg-none";
-const wideScrim =
-  "@2xl:bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/0.05)_1.5rem,rgb(0_0_0/0.2)_3.75rem,rgb(0_0_0/0.43)_6.25rem,rgb(0_0_0/0.62)_9rem,rgb(0_0_0/0.72))] @2xl:pt-36 @2xl:text-white @2xl:[--foreground:#fff] @2xl:[--muted-foreground:#fff] @2xl:[--primary:#fff] @2xl:[--ring:#fff] forced-colors:bg-[Canvas] forced-colors:bg-none";
+const scrim = cn(
+  "pt-36 text-white [--foreground:#fff] [--muted-foreground:#fff] [--primary:#fff] [--ring:#fff] forced-colors:bg-[Canvas]",
+  "before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/0.05)_1.5rem,rgb(0_0_0/0.2)_3.75rem,rgb(0_0_0/0.43)_6.25rem,rgb(0_0_0/0.62)_9rem,rgb(0_0_0/0.72))] forced-colors:before:hidden",
+  "@5xl:before:mask-[linear-gradient(to_right,#000_72%,rgb(0_0_0/0.2))] @5xl:rtl:before:mask-[linear-gradient(to_left,#000_72%,rgb(0_0_0/0.2))]",
+);
+/** The same for a long title, which stands on the picture only where there is room. */
+const wideScrim = cn(
+  "@2xl:pt-36 @2xl:text-white @2xl:[--foreground:#fff] @2xl:[--muted-foreground:#fff] @2xl:[--primary:#fff] @2xl:[--ring:#fff] forced-colors:bg-[Canvas]",
+  "@2xl:before:absolute @2xl:before:inset-0 @2xl:before:-z-1 @2xl:before:bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/0.05)_1.5rem,rgb(0_0_0/0.2)_3.75rem,rgb(0_0_0/0.43)_6.25rem,rgb(0_0_0/0.62)_9rem,rgb(0_0_0/0.72))] forced-colors:before:hidden",
+  "@5xl:before:mask-[linear-gradient(to_right,#000_72%,rgb(0_0_0/0.2))] @5xl:rtl:before:mask-[linear-gradient(to_left,#000_72%,rgb(0_0_0/0.2))]",
+);
 
 /** The top of an article: its topic, its title, what it is about, who wrote it and when, and its picture. */
 export function ArticleHeader({
@@ -107,13 +115,13 @@ export function ArticleHeader({
         isCentered && "@2xl:mx-auto @2xl:max-w-176 @2xl:items-center @2xl:text-center",
         isCover && (isLong ? wideScrim : scrim),
         isCover && [
-          "relative @2xl:rounded-b-xl @2xl:px-10 @2xl:pb-10 @5xl:px-14 @5xl:pb-12",
+          "relative isolate @2xl:rounded-b-xl @2xl:px-10 @2xl:pb-10 @5xl:px-14 @5xl:pb-12",
           isLong ? "@max-2xl:pt-6" : "px-[max(1rem,var(--glowyx-container-reach,0px))] pb-6",
         ],
       )}
     >
       <ArticleTopics topics={topics} label={labels.topics} className="mb-3" />
-      <SectionTitle className={cn("tracking-tight", sizeOf(title, shown === "split"))}>
+      <SectionTitle className={cn("tracking-tight", sizeOf(title, shown === "split" || isCover))}>
         {title}
       </SectionTitle>
       {summary && (
