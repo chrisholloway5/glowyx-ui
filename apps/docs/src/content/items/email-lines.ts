@@ -37,7 +37,7 @@ const lines: PropDocs<EmailLinesOwnProps> = {
   },
   labels: {
     type: "Partial<EmailLinesLabels>",
-    description: "The words: item, quantity, total, count and more, for another language.",
+    description: "The words: item, total, count and more, for another language.",
   },
 };
 

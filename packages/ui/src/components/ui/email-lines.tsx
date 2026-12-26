@@ -59,9 +59,8 @@ export interface EmailLine {
 }
 
 export interface EmailLinesLabels {
-  /** The headings of the columns, for whoever has the mail read out. Default "Item", "Quantity", "Total". */
+  /** The headings of the columns, for whoever has the mail read out. Default "Item" and "Total". */
   item: string;
-  quantity: string;
   total: string;
   /** How many. Default "× 2". */
   count: (quantity: number) => string;
@@ -71,7 +70,6 @@ export interface EmailLinesLabels {
 
 const english: EmailLinesLabels = {
   item: "Item",
-  quantity: "Quantity",
   total: "Total",
   count: (quantity) => `× ${quantity}`,
   more: (count) => `and ${count} more`,
@@ -92,7 +90,7 @@ export interface EmailLinesOwnProps extends Money {
 export type EmailLinesProps = EmailLinesOwnProps & Omit<TableProps, keyof EmailLinesOwnProps>;
 
 /** How large a picture is, in px, and the space behind it. */
-const PICTURE = 56;
+const PICTURE = 48;
 const BESIDE = 12;
 
 /** For readers only. A mail program that hides it from the eye with `display: none` hides it from them, too. */
@@ -123,17 +121,14 @@ export function EmailLines({
   const shown = items.length === limit + 1 ? items : items.slice(0, limit);
   const rest = items.length - shown.length;
   const hasPictures = shown.some(({ image }) => image);
-  const columns = hasPictures ? 4 : 3;
+  const columns = hasPictures ? 3 : 2;
   const more = words.more(rest);
   return (
     <Rows {...props} data-slot="email-lines">
       <thead data-slot="email-lines-head" data-email-text="">
         <tr>
-          <th scope="col" colSpan={columns - 2} style={{ ...unseen, textAlign: "start" }}>
+          <th scope="col" colSpan={columns - 1} style={{ ...unseen, textAlign: "start" }}>
             {words.item}
-          </th>
-          <th scope="col" style={unseen}>
-            {words.quantity}
           </th>
           <th scope="col" style={{ ...unseen, textAlign: "end" }}>
             {words.total}
@@ -159,7 +154,7 @@ export function EmailLines({
                   width={PICTURE + BESIDE}
                   // Its name stands beside it.
                   data-email-text=""
-                  style={{ ...cell, width: `${PICTURE + BESIDE}px` }}
+                  style={{ ...cell, width: `${PICTURE}px`, paddingInlineEnd: `${BESIDE}px` }}
                 >
                   {image ? (
                     <img
@@ -189,6 +184,12 @@ export function EmailLines({
                   ) : (
                     name
                   )}
+                </span>{" "}
+                <span
+                  data-slot="email-lines-count"
+                  style={{ color: emailColors.muted, whiteSpace: "nowrap" }}
+                >
+                  {words.count(quantity).replace(/ /g, "\u00a0")}
                 </span>
                 {detail ? (
                   <>
@@ -199,10 +200,7 @@ export function EmailLines({
                   </>
                 ) : null}
               </td>
-              <td style={{ ...cell, ...end, color: emailColors.muted, paddingInlineStart: "12px" }}>
-                {words.count(quantity).replace(/ /g, "\u00a0")}
-              </td>
-              <td style={{ ...cell, ...end, paddingInlineStart: "16px" }}>
+              <td style={{ ...cell, ...end, paddingInlineStart: "12px" }}>
                 {formatMoney(total, { currency, locale }).replace(/ /g, "\u00a0")}
               </td>
             </tr>
@@ -351,7 +349,6 @@ export function EmailFacts({
   }
   const cell: CSSProperties = {
     ...emailText(14, emailColors.text, 1.43),
-    ...breaks,
     padding: "4px 0",
     textAlign: "start",
     verticalAlign: "top",
@@ -372,7 +369,7 @@ export function EmailFacts({
               >
                 {label}
               </th>
-              <td style={{ ...cell, paddingInlineStart: "16px" }}>{value}</td>
+              <td style={{ ...cell, ...breaks, paddingInlineStart: "16px" }}>{value}</td>
             </tr>
           ))}
           {space ? below(space, 2) : null}

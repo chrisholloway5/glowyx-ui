@@ -128,4 +128,20 @@ describe("EmailColumn", () => {
     expect(cell?.style.backgroundColor).toBe("var(--glowyx-email-background)");
     expect(cell?.closest("table")).toHaveAttribute("id", "facts");
   });
+
+  it("keeps its ground apart from what falls below it on a phone", () => {
+    const { container, rerender } = render(<EmailColumn tone="muted">One</EmailColumn>);
+    const space = () =>
+      container.querySelector<HTMLElement>('[data-slot="email-column-space"] > * > * > td')?.style
+        .padding;
+    expect(space()).toMatch(/^0(px)? 0(px)? 16px$/);
+    rerender(
+      <EmailColumn tone="muted" space={0}>
+        One
+      </EmailColumn>,
+    );
+    expect(space()).toBeUndefined();
+    rerender(<EmailColumn>One</EmailColumn>);
+    expect(space()).toBeUndefined();
+  });
 });

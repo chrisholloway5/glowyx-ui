@@ -50,6 +50,11 @@ const column: PropDocs<EmailColumnOwnProps> = {
     default: '"start"',
     description: "Where its text and pictures stand.",
   },
+  space: {
+    type: "number",
+    default: "16 or 0",
+    description: "The space below it, in px, also on a phone. 16 if it is muted, else 0.",
+  },
   children: {
     type: "ReactNode",
     description: "The parts of a mail that stand in it, below each other.",

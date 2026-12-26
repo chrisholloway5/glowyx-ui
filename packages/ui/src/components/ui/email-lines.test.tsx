@@ -33,7 +33,7 @@ describe("EmailLines", () => {
     render(<EmailLines items={items} {...euro} />);
     const table = screen.getByRole("table");
     const headings = within(table).getAllByRole("columnheader");
-    expect(headings.map((heading) => heading.textContent)).toEqual(["Item", "Quantity", "Total"]);
+    expect(headings.map((heading) => heading.textContent)).toEqual(["Item", "Total"]);
     for (const heading of headings) {
       expect(heading).toBeVisible();
       expect(heading).toHaveStyle({ fontSize: "1px", height: "1px" });
@@ -59,8 +59,7 @@ describe("EmailLines", () => {
     rerender(<EmailLines items={items.slice(1)} {...euro} />);
     expect(container.querySelector("img")).toBeNull();
     expect(screen.getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
-      "Wool socks",
-      "×\u00a01",
+      "Wool socks ×\u00a01",
       "€1,200.00",
     ]);
   });
@@ -104,9 +103,9 @@ describe("EmailLines", () => {
     expect(problems).toEqual([]);
     expect(text).toBe(
       [
-        "Linen shirt",
-        "Size M, moss  × 2  €88.00",
-        "Wool socks (https://alder.example/socks)  × 1  €1,200.00",
+        "Linen shirt × 2",
+        "Size M, moss  €88.00",
+        "Wool socks (https://alder.example/socks) × 1  €1,200.00",
         "Goods  €1,288.00",
         "Delivery  Free",
         "Total  €1,288.00",

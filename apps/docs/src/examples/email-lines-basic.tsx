@@ -43,7 +43,7 @@ export default function EmailLinesBasic() {
               image: shirt,
               href: "https://alder.example/linen-shirt",
             },
-            { name: "Stoneware mug", detail: "Rust", total: "18.50", image: mug },
+            { name: "Clay mug", detail: "Rust", total: "18.50", image: mug },
           ]}
         />
         <EmailTotals

@@ -6,7 +6,13 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { EmailTable, emailColors, emailRadius, emailText } from "../../lib/email-parts.js";
+import {
+  EMAIL_SPACE,
+  EmailTable,
+  emailColors,
+  emailRadius,
+  emailText,
+} from "../../lib/email-parts.js";
 
 const shares = {
   halves: [1 / 2, 1 / 2],
@@ -114,6 +120,8 @@ export interface EmailColumnOwnProps {
   tone?: "default" | "muted" | undefined;
   /** Where its text and pictures stand. Default `"start"`. */
   align?: "start" | "center" | undefined;
+  /** The space below it, in px, also when the next one falls beneath. Default `16` if it is `muted`, else `0`. */
+  space?: number | undefined;
   /** The parts of a mail that stand in it, below each other. */
   children?: ReactNode | undefined;
 }
@@ -125,10 +133,11 @@ export type EmailColumnProps = EmailColumnOwnProps &
 export function EmailColumn({
   tone = "default",
   align = "start",
+  space = tone === "muted" ? EMAIL_SPACE : 0,
   children,
   ...props
 }: EmailColumnProps): ReactElement {
-  return (
+  const column = (
     <EmailTable
       {...props}
       data-slot="email-column"
@@ -145,6 +154,12 @@ export function EmailColumn({
       }}
     >
       {children}
+    </EmailTable>
+  );
+  if (!space) return column;
+  return (
+    <EmailTable data-slot="email-column-space" cell={{ padding: `0 0 ${space}px` }}>
+      {column}
     </EmailTable>
   );
 }
