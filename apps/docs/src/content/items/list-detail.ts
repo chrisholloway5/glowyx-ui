@@ -211,16 +211,19 @@ export default {
       type: "radius",
       default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
       description: "The corner of a card.",
+      part: ["list-detail-list-pane", "list-detail-content-pane", "list-detail-aside"],
     },
     {
       name: "--glowyx-list-detail-gap",
       default: "0.5rem",
       description: "The space between two cards.",
+      part: ["list-detail-track", "list-detail-aside"],
     },
     {
       name: "--glowyx-list-detail-aside-width",
       default: "18rem",
       description: "How wide the third column is.",
+      part: "list-detail-aside",
     },
   ],
 } as const satisfies Item;

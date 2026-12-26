@@ -168,6 +168,7 @@ export default {
       default: "2.5rem",
       description:
         "How large a button at the side is. Under a finger it is as large as a finger needs.",
+      part: ["scroll-row-previous", "scroll-row-next"],
     },
   ],
 } as const satisfies Item;

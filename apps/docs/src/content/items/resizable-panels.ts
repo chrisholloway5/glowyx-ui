@@ -207,11 +207,13 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The handle that is under the pointer or that is moved.",
+      part: "resizable-handle",
     },
     {
       name: "--glowyx-resizable-panels-gap",
       default: "0.5rem",
       description: "The space between two panels whose handle stands in a gap.",
+      part: "resizable-handle",
     },
   ],
 } as const satisfies Item;

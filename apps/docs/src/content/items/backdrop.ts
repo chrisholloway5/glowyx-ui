@@ -164,6 +164,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 1.25)",
       description: "The corner of the panel of glass.",
+      part: "backdrop-content",
     },
   ],
 } as const satisfies Item;
