@@ -1,0 +1,7 @@
+{
+  "id": "flame-up",
+  "title": "Flame with arrow up",
+  "category": "energy",
+  "tags": ["upload fire", "fire up", "send fire", "raise fire", "upload gas", "gas up"],
+  "shapes": [{ "part": "flame" }, { "part": "badge-arrow-up" }]
+}

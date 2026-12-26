@@ -1,0 +1,14 @@
+{
+  "id": "flame-cog",
+  "title": "Flame settings",
+  "category": "energy",
+  "tags": [
+    "fire settings",
+    "configure fire",
+    "manage fire",
+    "fire options",
+    "gas settings",
+    "configure gas"
+  ],
+  "shapes": [{ "part": "flame" }, { "part": "badge-gear" }]
+}

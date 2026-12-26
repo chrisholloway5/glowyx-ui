@@ -1,0 +1,14 @@
+{
+  "id": "flame-clock",
+  "title": "Flame with clock",
+  "category": "energy",
+  "tags": [
+    "fire history",
+    "recent fire",
+    "scheduled fire",
+    "fire time",
+    "gas history",
+    "recent gas"
+  ],
+  "shapes": [{ "part": "flame" }, { "part": "badge-clock" }]
+}

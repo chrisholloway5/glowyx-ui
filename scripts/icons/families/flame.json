@@ -1,0 +1,8 @@
+{
+  "id": "flame",
+  "title": "Flame",
+  "category": "energy",
+  "names": ["fire", "gas"],
+  "shapes": [{ "part": "flame" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "search", "down", "clock", "up", "cog", "zap"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "flame-plus",
+  "title": "Flame with plus",
+  "category": "energy",
+  "tags": ["add fire", "new fire", "create fire", "extra fire", "add gas", "new gas"],
+  "shapes": [{ "part": "flame" }, { "part": "badge-plus" }]
+}
