@@ -91,3 +91,20 @@ test("keeps one row whatever the words are", async ({ page }) => {
     }
   }
 });
+
+test("shows the whole of a wide logo while the bar has room for it", async ({ page }) => {
+  await openPiece(page, show, { props: { logoWidth: 22, current: 2 } });
+  const logo = page.locator("header a").first();
+  await logo.evaluate((one) => {
+    const picture = document.createElement("img");
+    picture.alt = "Harthollow";
+    picture.style.width = "22rem";
+    picture.style.height = "2rem";
+    one.replaceChildren(picture);
+  });
+  for (const width of [704, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 600 });
+    expect((await logo.locator("img").boundingBox())?.width, `${width}`).toBe(352);
+    expect((await page.locator("header").boundingBox())?.height, `${width}`).toBeLessThan(70);
+  }
+});

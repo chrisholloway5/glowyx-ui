@@ -119,7 +119,8 @@ export function SiteHeaderFocus({
     >
       <div className="flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         {brand && (
-          <div className="min-w-0 grow basis-auto @[44rem]/bar:flex-[1_1_0]">
+          // A wide logo moves the middle over before it is made smaller.
+          <div className="min-w-0 grow basis-auto @[44rem]/bar:min-w-fit @[44rem]/bar:flex-[1_1_0]">
             <a href={home} onClick={onLeave} className={cn("block w-fit max-w-full", focus)}>
               {brand}
               <span className="sr-only">, {labels.home}</span>
