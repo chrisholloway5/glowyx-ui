@@ -131,7 +131,7 @@ export default {
     {
       id: "phones",
       title: "On a phone",
-      text: "Below 36rem of its own width one column stands beside the names, and with three or more a list over the table takes another one there. The states are written out then, and the sum of `share` stands below the name. Give `defaultColumn` when you know what your visitor uses.",
+      text: "Below 28rem of its own width one column stands beside the names, and with three or more a list over the table takes another one there. The states are written out then, and the sum of `share` stands below the name. Give `defaultColumn` when you know what your visitor uses.",
     },
     {
       id: "wide",

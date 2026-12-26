@@ -203,10 +203,10 @@ function Sign({ state }: { state: SupportState }) {
 }
 
 /** Below this width of its own, in rem, one column stands beside the names. As in the classes below. */
-const NARROW = 36;
+const NARROW = 28;
 /** So many columns always have room. */
 const FEW = 2;
-const hiddenNarrow = "@max-xl/support-table:hidden";
+const hiddenNarrow = "@max-md/support-table:hidden";
 
 /**
  * Which features work where, since when, and with what limits. With little room one column shows at a time,
@@ -337,7 +337,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
   const count = columns.length + (hasShare ? 2 : 1);
   const pinOf = ({ pinned }: SupportTableColumn) => (pinned && !isNarrow ? "start" : undefined);
   const headCell = "h-auto py-2 text-foreground whitespace-normal wrap-anywhere";
-  const center = cn("text-center", canNarrow && "@max-xl/support-table:text-start");
+  const center = cn("text-center", canNarrow && "@max-md/support-table:text-start");
 
   const head = (column: SupportTableColumn, isUnder: boolean) => (
     <TableHead
@@ -351,7 +351,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
         data-slot="support-table-column"
         className={cn(
           "inline-flex max-w-full flex-col items-center gap-1 [&>svg]:size-5",
-          canNarrow && "@max-xl/support-table:items-start",
+          canNarrow && "@max-md/support-table:items-start",
         )}
       >
         {column.icon}
@@ -378,7 +378,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
           className={cn(
             // As much room before the sign as behind it, where the number of a note stands.
             "relative grid grid-cols-[1fr_auto_1fr] items-center before:content-['']",
-            canNarrow && "@max-xl/support-table:flex @max-xl/support-table:before:hidden",
+            canNarrow && "@max-md/support-table:flex @max-md/support-table:before:hidden",
           )}
         >
           <Sign state={state} />
@@ -388,7 +388,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
               className={cn(
                 "sr-only",
                 canNarrow &&
-                  "@max-xl/support-table:not-sr-only @max-xl/support-table:ms-2! @max-xl/support-table:wrap-anywhere",
+                  "@max-md/support-table:not-sr-only @max-md/support-table:ms-2! @max-md/support-table:wrap-anywhere",
               )}
             >
               {words[state]}
@@ -403,7 +403,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
               data-slot="support-table-since"
               className={cn(
                 "mt-0.5 block text-muted-foreground text-xs tabular-nums wrap-anywhere",
-                canNarrow && "@max-xl/support-table:ms-8",
+                canNarrow && "@max-md/support-table:ms-8",
               )}
             >
               <bdi>{words.since(since)}</bdi>
@@ -440,7 +440,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
       data-slot="support-table-share"
       className={cn(
         "block font-normal text-muted-foreground text-xs tabular-nums",
-        !isNarrow && "@xl/support-table:hidden",
+        !isNarrow && "@md/support-table:hidden",
       )}
     >
       {words.share} <bdi>{yes}</bdi> {partly && <bdi>{words.partlyShare(partly)}</bdi>}
@@ -459,8 +459,8 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
       className={cn(
         "table-fixed min-w-[calc(var(--glowyx-support-table-name,10rem)+var(--glowyx-support-table-count)*var(--glowyx-support-table-column,5.5rem))]",
         canNarrow
-          ? "@max-xl/support-table:min-w-0"
-          : "@max-xl/support-table:min-w-[calc(var(--glowyx-support-table-name,7rem)+var(--glowyx-support-table-count)*var(--glowyx-support-table-column,4.5rem))]",
+          ? "@max-md/support-table:min-w-0"
+          : "@max-md/support-table:min-w-[calc(var(--glowyx-support-table-name,7rem)+var(--glowyx-support-table-count)*var(--glowyx-support-table-column,4.5rem))]",
       )}
       style={{ "--glowyx-support-table-count": count - 1 } as CSSProperties}
     >
@@ -473,7 +473,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
             className={cn(
               headCell,
               all.length > 5 ? "w-(--glowyx-support-table-name,10rem)" : "w-1/3",
-              canNarrow && "@max-xl/support-table:w-1/2",
+              canNarrow && "@max-md/support-table:w-1/2",
             )}
           >
             {words.feature}
@@ -626,7 +626,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
                   data-slot="support-table-choice"
                   className={cn(
                     "flex min-w-0 basis-full items-center gap-2",
-                    !isNarrow && "@xl/support-table:hidden",
+                    !isNarrow && "@md/support-table:hidden",
                   )}
                 >
                   <Label htmlFor={listId}>{words.column}</Label>

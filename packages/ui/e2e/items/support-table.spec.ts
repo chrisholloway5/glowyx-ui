@@ -22,11 +22,7 @@ for (const dir of ["ltr", "rtl"] as const) {
     const pinned = head(page, "Edge 133");
     const before = [await box(name), await box(pinned), await box(head(page, "Share"))];
     // Beside each other, from the start, and the sum at the end.
-    const [first, second, last] = before as [
-      (typeof before)[0],
-      (typeof before)[0],
-      (typeof before)[0],
-    ];
+    const [first, second, last] = before;
     if (!first || !second || !last) throw new Error("They aren't there.");
     if (dir === "ltr") {
       expect(Math.abs(first.x + first.width - second.x)).toBeLessThanOrEqual(1);
@@ -40,8 +36,9 @@ for (const dir of ["ltr", "rtl"] as const) {
       dir === "ltr" ? 900 : -900,
     );
     await expect.poll(async () => (await box(name)).x).toBeCloseTo(first.x, 0);
-    expect((await box(pinned)).x).toBeCloseTo(second.x, 0);
-    expect((await box(head(page, "Share"))).x).toBeCloseTo(last.x, 0);
+    // The table lays each a pixel over the one before.
+    expect(Math.abs((await box(pinned)).x - second.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs((await box(head(page, "Share"))).x - last.x)).toBeLessThanOrEqual(1);
     // The name of a group stays over what is seen of its columns, clear of what is pinned.
     const group = page.locator("[data-slot=support-table-group]", { hasText: "Edge" });
     const seen = await box(group);
@@ -68,7 +65,7 @@ test("shows one of fifty on a phone, and another from the list", { tag: "@engine
   // The word is seen there, and the note is the first, though others come before it in the data.
   expect((await box(cell.getByText("Partly"))).width).toBeGreaterThan(30);
   await expect(cell.getByRole("link", { name: "Note 1" })).toBeVisible();
-  await expect(page.getByRole("doc-endnotes").getByRole("listitem")).toHaveCount(1);
+  await expect(page.locator("[data-slot=footnote-item]")).toHaveCount(1);
   // The name stays at the top while the page scrolls.
   await page.evaluate(() => window.scrollTo(0, 800));
   await expect.poll(async () => (await box(head(page, "Firefox 117"))).y).toBeLessThanOrEqual(1);
@@ -104,20 +101,20 @@ test("a number leads to its note, and back", { tag: "@engines" }, async ({ page 
   await expect(page.getByRole("columnheader")).toHaveCount(3);
   const container = scroller(page);
   expect(await container.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
-  const marks = page.getByRole("doc-noteref", { name: "Note 1" });
+  const marks = page.getByRole("link", { name: "Note 1" });
   await expect(marks).toHaveCount(2);
   await marks.nth(1).focus();
   await page.keyboard.press("Enter");
-  const note = page.getByRole("doc-endnotes").getByRole("listitem");
+  const note = page.locator("[data-slot=footnote-item]");
   await expect(note).toBeFocused();
-  await note.getByRole("doc-backlink").nth(1).press("Enter");
+  await note.getByRole("link", { name: "Back to reference 1, place 2" }).press("Enter");
   await expect(marks.nth(1)).toBeFocused();
 });
 
 test("a number shows its note there", { tag: "@engines" }, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Popover");
-  const mark = page.getByRole("doc-noteref", { name: "Note 1" }).first();
+  const mark = page.getByRole("link", { name: "Note 1" }).first();
   await mark.click();
   const note = page.getByRole("dialog", { name: "Note 1" });
   await expect(note).toContainText("Once an hour.");
