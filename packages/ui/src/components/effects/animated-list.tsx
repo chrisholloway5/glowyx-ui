@@ -103,13 +103,19 @@ function finish(items: HTMLElement[]): void {
 
 const isEntering = (animation: Animation) => (animation as CSSAnimation).animationName === ENTER;
 
-/** Where the visible part begins: under the top of everything scrolled that is the list or holds it. */
-function visibleTop(list: HTMLElement): number {
-  let top = 0;
+/** Everything scrolled that is the list or holds it. */
+function scrolledAround(list: HTMLElement): Element[] {
+  const scrolled: Element[] = [];
   for (let el: Element | null = list; el; el = el.parentElement) {
-    if (el.scrollTop) top = Math.max(top, el.getBoundingClientRect().top + el.clientTop);
+    if (el.scrollTop) scrolled.push(el);
   }
-  return top;
+  return scrolled;
+}
+
+/** Tells of a place in the window whether it can be seen: under the top of everything that is scrolled. */
+function viewIn(scrolled: Element[]): (place: Pick<Place, "top" | "height">) => boolean {
+  const edge = Math.max(0, ...scrolled.map((el) => el.getBoundingClientRect().top + el.clientTop));
+  return ({ top, height }) => top < window.innerHeight && top + height > edge;
 }
 
 function placesOf(list: HTMLElement): Map<HTMLElement, Place> {
@@ -123,9 +129,38 @@ function placesOf(list: HTMLElement): Map<HTMLElement, Place> {
   );
 }
 
+/** Items that have been laid out at the end of their way. */
+const still = new WeakSet<HTMLElement>();
+
+/**
+ * Lays out the items in view that are on their way. When a row above the window comes or goes, the
+ * browser scrolls by as much, and people go on reading in the same place. But it doesn't if the first
+ * thing in view has moved since its last layout: it takes that for a move of the page's own.
+ */
+function settle(list: HTMLElement): void {
+  const scrolled = scrolledAround(list);
+  // Where nothing is scrolled, the browser has nothing to hold.
+  if (scrolled.length === 0) return;
+  const seen = viewIn(scrolled);
+  const moving = itemsOf(list).filter((el) => !still.has(el) && seen(el.getBoundingClientRect()));
+  const own = moving.map((el) => el.style.columnFill);
+  // Any change asks for a layout. This one means nothing to an item without columns, and no child
+  // inherits it.
+  for (const el of moving) el.style.columnFill = "auto";
+  list.getBoundingClientRect();
+  for (const el of moving) {
+    const { transform, translate } = getComputedStyle(el);
+    if (transform === "none" && translate === "none") still.add(el);
+  }
+  moving.forEach((el, i) => {
+    el.style.columnFill = own[i] as string;
+  });
+}
+
 interface BeforeProps {
   list: { readonly current: HTMLElement | null };
   places: { current: Map<HTMLElement, Place> | null };
+  known: { readonly current: Map<HTMLElement, string> | null };
   /** Never drawn. They are new whenever the items are, so React Compiler can't keep an old element. */
   children: ReactNode;
 }
@@ -139,10 +174,16 @@ class Before extends Component<BeforeProps> {
     const { list, places } = this.props;
     // Without a box, as in a closed tab panel, there is nowhere to slide from.
     places.current = list.current?.getClientRects().length ? placesOf(list.current) : null;
+    if (places.current && list.current) settle(list.current);
     return null;
   }
-  // React asks for this beside the other.
-  override componentDidUpdate(): void {}
+  // Gives the items their orders back: React has written new ones, which move those that are arriving.
+  // The items' own effects come next, and one that measures something has the browser lay out the page.
+  override componentDidUpdate(): void {
+    this.props.known.current?.forEach((order, el) => {
+      el.style.setProperty(ORDER, order);
+    });
+  }
   override render(): null {
     return null;
   }
@@ -152,8 +193,7 @@ class Before extends Component<BeforeProps> {
 function makeRoom(list: HTMLElement, old: Map<HTMLElement, Place>): void {
   // Every size is read before the first animation starts: a start makes the next one measure anew.
   const now = placesOf(list);
-  const edge = visibleTop(list);
-  const seen = ({ top, height }: Place) => top < window.innerHeight && top + height > edge;
+  const seen = viewIn(scrolledAround(list));
   for (const [el, to] of now) {
     const from = old.get(el);
     if (!from || !(seen(from) || seen(to))) continue;
@@ -161,6 +201,7 @@ function makeRoom(list: HTMLElement, old: Map<HTMLElement, Place>): void {
     const y = from.top - to.top;
     // Offsets are whole pixels, so up to one may be rounding.
     if (Math.abs(x) <= 1 && Math.abs(y) <= 1) continue;
+    still.delete(el);
     // "add", so that a second insertion carries on from wherever the first one has got to.
     el.animate?.([{ translate: `${x}px ${y}px` }, { translate: "0px 0px" }], {
       duration: 450,
@@ -234,6 +275,7 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
   useBrowserLayoutEffect(() => {
     if (!ref.current) return;
     const items = itemsOf(ref.current);
+    for (const el of items) still.delete(el);
     if (state === "done") finish(items);
     // Held is a new beginning.
     if (state === "armed") {
@@ -310,10 +352,10 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
         {/* First, so that last: on an item finds the last one. */}
         {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
         <style {...{ href: "glowyx-animated-list", precedence: "default" }}>{styles}</style>
-        {markItems(children, { index: 0 })}
-        <Before list={ref} places={places}>
+        <Before list={ref} places={places} known={known}>
           {children}
         </Before>
+        {markItems(children, { index: 0 })}
       </>
     ),
     onAnimationEnd: (event: AnimationEvent<HTMLElement>) => {

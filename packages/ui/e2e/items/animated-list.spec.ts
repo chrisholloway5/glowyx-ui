@@ -295,6 +295,56 @@ for (const [scene, scroller, top] of [
   });
 }
 
+/**
+ * Lets the page be drawn with every item held on its way. Then the items go on by a thousandth of a
+ * second, as they do between two frames, and `button` is pressed at once. Gives by how much `item` has
+ * moved.
+ */
+const pressOnTheWay = (item: Locator, button: string) =>
+  item.evaluate(async (el, button) => {
+    const list = el.parentElement as HTMLElement;
+    // Without the way that is left to it.
+    const place = () => list.getBoundingClientRect().top + (el as HTMLElement).offsetTop;
+    const all = document.getAnimations();
+    for (const animation of all) animation.pause();
+    await Promise.all(all.map((animation) => animation.ready));
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const before = place();
+    const { length } = list.children;
+    for (const animation of all) animation.currentTime = Number(animation.currentTime) + 1;
+    [...document.querySelectorAll("button")].find((b) => b.textContent === button)?.click();
+    while (list.children.length === length) await new Promise((resolve) => setTimeout(resolve));
+    return { moving: all.length, moved: place() - before };
+  }, button);
+
+for (const [button, what] of [
+  ["Add", "one is added above"],
+  ["Dismiss 3", "the top one in view goes"],
+] as const) {
+  test(`rows that are still arriving stay put when ${what}`, { tag: "@engines" }, async ({
+    page,
+  }) => {
+    await open(page, "LongArriving");
+    await page.evaluate(() => scrollTo(0, 450));
+    const { moving, moved } = await pressOnTheWay(page.getByTestId("row-6"), button);
+    expect(moving).toBe(40);
+    expect(Math.abs(moved)).toBeLessThanOrEqual(1);
+  });
+}
+
+test("rows that are making room stay put when one is added above", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "LongInPage");
+  await atRest(page);
+  await press(page);
+  await page.evaluate(() => scrollTo(0, 450));
+  const { moving, moved } = await pressOnTheWay(page.getByTestId("row-6"), "Add");
+  expect(moving).toBeGreaterThan(1);
+  expect(Math.abs(moved)).toBeLessThanOrEqual(1);
+});
+
 test("a list that is shown with a new item in it has nothing to slide from", {
   tag: "@engines",
 }, async ({ page }) => {

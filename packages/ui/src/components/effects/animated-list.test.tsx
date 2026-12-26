@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Fragment, StrictMode } from "react";
+import { type ComponentProps, Fragment, StrictMode, useLayoutEffect, useRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import {
@@ -97,6 +97,15 @@ const moves = (made: ReturnType<typeof recordAnimate>) =>
 /** Draws an item and drops the props it was given. */
 function Dropping({ name }: { name: string }) {
   return <li>{name}</li>;
+}
+
+/** Notes the order it has in every commit, before the list's own effects. */
+function Measuring({ seen, ...props }: ComponentProps<"li"> & { seen: string[] }) {
+  const ref = useRef<HTMLLIElement>(null);
+  useLayoutEffect(() => {
+    seen.push(ref.current?.style.getPropertyValue("--glowyx-animated-list-order") ?? "");
+  });
+  return <li {...props} ref={ref} />;
 }
 
 describe("AnimatedList", () => {
@@ -374,6 +383,54 @@ describe("AnimatedList", () => {
     rerender(list("abdef"));
     // The one before it comes into view from above. The others stay.
     expect(moves(made)).toEqual([["b", "0px -50px"]]);
+  });
+
+  it("lays out what is on its way in view, for the browser to hold it, and leaves the rest alone", () => {
+    const top = anchored(-100, 6);
+    layOut(top);
+    vi.spyOn(document.documentElement, "scrollTop", "get").mockReturnValue(100);
+    /** The items that are to be laid out, each time that the list is measured. */
+    const asked = new Set<string>();
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      if (this !== root()) return new DOMRect(0, top() + items().indexOf(this) * 50, 300, 50);
+      const some = items().filter((el) => el.style.columnFill === "auto");
+      if (some.length) asked.add(some.map((el) => el.textContent).join(""));
+      return new DOMRect(0, top(), 300, 500);
+    });
+    const { rerender } = render(list("abcdef"));
+    const d = items()[3] as HTMLElement;
+    d.style.columnFill = "balance";
+    vi.spyOn(window, "getComputedStyle").mockImplementation(
+      (el) =>
+        ({ transform: "none", translate: el === d ? "0px 20px" : "none" }) as CSSStyleDeclaration,
+    );
+    rerender(list("zabcdef"));
+    // The first two are above the window.
+    expect([...asked]).toEqual(["cdef"]);
+    asked.clear();
+    rerender(list("yzabcdef"));
+    expect([...asked]).toEqual(["d"]);
+    expect(
+      items()
+        .map((el) => el.style.columnFill)
+        .join(""),
+    ).toBe("balance");
+  });
+
+  it("gives an item its order back before an effect of its own runs", () => {
+    const seen: string[] = [];
+    const draw = (names: string) => (
+      <AnimatedList>
+        {[...names].map((name) =>
+          name === "b" ? <Measuring key={name} seen={seen} /> : <li key={name}>{name}</li>,
+        )}
+      </AnimatedList>
+    );
+    const { rerender } = render(draw("ab"));
+    rerender(draw("zab"));
+    expect(seen).toEqual(["1", "1"]);
   });
 
   it("slides what the browser has moved on screen, and by no more than that", () => {
