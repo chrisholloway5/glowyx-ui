@@ -237,7 +237,7 @@ function drawn(
       ((typeof own === "object" && own !== null) || !(column.id in Object(row)));
     if (!column.cell || !isDrawn) return null;
   }
-  if (!column.cell) return <bdi>{write(value)}</bdi>;
+  if (!column.cell) return <bdi suppressHydrationWarning>{write(value)}</bdi>;
   const context: TableCellContext<unknown> = { id, column, value, table };
   const content = column.cell(row, context);
   return content === undefined || content === false || content === "" ? null : content;
@@ -312,6 +312,7 @@ function OneCard({
           value={id}
           disabled={isLocked}
           className={tickReach}
+          suppressHydrationWarning
         />
       ) : (
         <Checkbox
@@ -320,6 +321,7 @@ function OneCard({
           disabled={isLocked}
           onCheckedChange={(checked, { event }) => view.tick(id, checked, event)}
           className={tickReach}
+          suppressHydrationWarning
         />
       )}
     </span>
