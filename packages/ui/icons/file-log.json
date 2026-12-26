@@ -1,0 +1,7 @@
+{
+  "id": "file-log",
+  "title": "Log file",
+  "category": "files",
+  "tags": ["events", "server", "debug", "trace"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["LOG", 12, 14.25] }]
+}

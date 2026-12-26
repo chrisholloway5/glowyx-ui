@@ -1,0 +1,7 @@
+{
+  "id": "file-iso",
+  "title": "ISO file",
+  "category": "files",
+  "tags": ["disc image", "burn", "installer", "virtual drive"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["ISO", 12, 14.25] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-3d",
+  "title": "3D file",
+  "category": "files",
+  "tags": ["model", "print", "object", "mesh"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["3D", 12, 14.25] }]
+}

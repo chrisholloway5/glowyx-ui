@@ -1,0 +1,7 @@
+{
+  "id": "file-ini",
+  "title": "INI file",
+  "category": "files",
+  "tags": ["configuration", "settings", "preferences", "options"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["INI", 12, 14.25] }]
+}

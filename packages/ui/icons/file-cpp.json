@@ -1,0 +1,7 @@
+{
+  "id": "file-cpp",
+  "title": "C++ file",
+  "category": "files",
+  "tags": ["c plus plus", "source code", "compiler", "program"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["C++", 12, 14.25] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "file-tar",
+  "title": "TAR file",
+  "category": "files",
+  "tags": ["archive", "tarball", "backup", "unpack"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["TAR", 12, 14.25] }]
+}

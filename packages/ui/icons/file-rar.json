@@ -1,0 +1,7 @@
+{
+  "id": "file-rar",
+  "title": "RAR file",
+  "category": "files",
+  "tags": ["archive", "compressed", "pack", "unpack"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["RAR", 12, 14.25] }]
+}
