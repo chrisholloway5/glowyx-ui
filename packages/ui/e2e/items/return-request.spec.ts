@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { openPiece } from "./page.js";
+import { brokenWords, openPiece } from "./page.js";
 
 const open = (page: Page, props: Record<string, unknown> = {}, more: object = {}) =>
   openPiece(page, { id: "return-request", show: "block" }, { props, ...more });
@@ -85,4 +85,19 @@ test("nothing runs out at 320 px with text of twice the size", async ({ page }) 
   expect(await wide()).toBeLessThanOrEqual(0);
   await next(page);
   expect(await wide()).toBeLessThanOrEqual(0);
+});
+
+test("the title is whole and Continue stays in its column at 280 px with large text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 280, height: 700 });
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(await brokenWords(page.getByRole("heading", { level: 1 }))).toEqual([]);
+  const button = await page.getByRole("button", { name: "Continue" }).boundingBox();
+  const column = await page.locator("[data-slot=returns-picker]").boundingBox();
+  if (!button || !column) throw new Error("Both are on the page.");
+  expect(button.x + button.width).toBeLessThanOrEqual(column.x + column.width + 0.5);
 });

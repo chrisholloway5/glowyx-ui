@@ -36,7 +36,9 @@ export function ReturnRequest({
     <Section headingLevel={headingLevel} spacing="sm" {...props}>
       <div className="mx-auto max-w-[44rem]">
         <SectionHeader className="mb-2">
-          <SectionTitle size="sm">{title}</SectionTitle>
+          <SectionTitle size="sm" className="@max-[14rem]/section:text-xl">
+            {title}
+          </SectionTitle>
         </SectionHeader>
         <ReturnRequestView
           {...{ order, onFind, onSend, reasons, reasonRequired, outcomes, ways, problem }}

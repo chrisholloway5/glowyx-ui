@@ -117,7 +117,8 @@ interface Props extends ReturnRequestStepsProps {
 
 const stepNames = ["goods", "want", "way", "check"] as const;
 type StepName = (typeof stepNames)[number];
-const wraps = "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5";
+const wraps =
+  "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 text-center";
 /** In the list of what can be had instead: none of it. */
 const none = "money";
 

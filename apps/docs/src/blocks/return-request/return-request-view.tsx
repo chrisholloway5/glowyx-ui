@@ -109,7 +109,7 @@ export function ReturnRequestView({
               href={back}
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "mt-5 h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5",
+                "mt-5 h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 text-center",
               )}
             >
               <span className="min-w-0">{labels.toOrder}</span>
