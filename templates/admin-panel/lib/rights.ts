@@ -23,8 +23,8 @@ export const may = (role: Role, right: Right) => (rights[role] as readonly Right
 
 /** What the server answers to somebody who may not. */
 export class NotAllowed extends Error {
-  right: Right;
-  constructor(right: Right) {
+  right: Right | undefined;
+  constructor(right?: Right) {
     super("You may not see or change this.");
     this.name = "NotAllowed";
     this.right = right;
