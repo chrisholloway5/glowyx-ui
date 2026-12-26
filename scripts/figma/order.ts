@@ -14,7 +14,7 @@ export interface Stack {
   closed: boolean;
 }
 
-const PLAIN = -0.5;
+export const PLAIN = -0.5;
 const is = (value: string, none: string) => value === "" || value === none;
 
 export function stackOf(look: Look): Stack {

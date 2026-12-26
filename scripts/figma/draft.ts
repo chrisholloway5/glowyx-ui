@@ -9,7 +9,7 @@ import { filterOf, type Tint } from "./filters.ts";
 import { turnedWay } from "./gradients.ts";
 import { type Mask, maskOf, plateOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
-import { type Stack, stackOf, wrapped } from "./order.ts";
+import { PLAIN, type Stack, stackOf, wrapped } from "./order.ts";
 import { get, said } from "./page/props.ts";
 import type {
   RawBox,
@@ -296,6 +296,15 @@ export class Drafter {
     if (this.#pseudos(kid.key).length > 0 || look.opacity() < 1) return false;
     if (has(look.filtered(() => {}))) return false;
     return kid.kids.every((inner) => this.#isPlain(inner));
+  }
+
+  /** Where words come in the painting, for which an element that is only text may be positioned. */
+  #levelOf(kid: RawText | RawBox): number {
+    if (kid.is === "text") return kid.text.trim() === "" ? Number.POSITIVE_INFINITY : PLAIN;
+    const inner = Math.min(...(kid.kids as (RawText | RawBox)[]).map((one) => this.#levelOf(one)));
+    return Number.isFinite(inner)
+      ? wrapped(stackOf(this.look(kid.key)), { level: inner, closed: false }).level
+      : inner;
   }
 
   #texts(kid: RawText | RawBox): RawText[] {
@@ -741,6 +750,7 @@ export class Drafter {
             ...words,
             ...rest,
             ...(side !== "LEFT" && { align: side }),
+            ...(common.stack && { stack: wrapped(common.stack, kid.stack) }),
             opacity: kid.opacity * common.opacity,
             box: [raw.box[0], kid.box[1], width, kid.box[3]],
           },
@@ -778,10 +788,13 @@ export class Drafter {
     const flows = !/flex|grid/.test(look.of("display"));
     const flush = () => {
       const texts = run.flatMap((kid) => this.#texts(kid));
+      const level = Math.min(...run.map((kid) => this.#levelOf(kid)));
+      const isApart = Number.isFinite(level) && level !== PLAIN;
+      const stack = isApart && { stack: { level, closed: false } };
       run = [];
       if (whole || texts.every(({ lines }) => lines.length <= 1)) {
         const text = this.#paragraph(texts, look, whole && flows ? room : undefined);
-        if (text) kids.push(text);
+        if (text) kids.push({ ...text, ...stack });
         return;
       }
       // Text beside pictures and boxes, in several lines: a layer for each line.
@@ -789,7 +802,7 @@ export class Drafter {
         for (const [at, line] of lines.entries()) {
           const text = broken[at];
           const part = text && this.#paragraph([{ is: "text", key, text, lines: [line] }], look);
-          if (part) kids.push(part);
+          if (part) kids.push({ ...part, ...stack });
         }
       }
     };

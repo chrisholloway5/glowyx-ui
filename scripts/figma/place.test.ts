@@ -727,6 +727,20 @@ it("things that pass before and behind something are layers beside it", async ()
   expect(alone.kit.children).toHaveLength(1);
 });
 
+it("words that are positioned lie over a bar that comes before them", async () => {
+  const kinds = async (look: Drawn["look"]) => {
+    const from = page();
+    const bar = from.box([0, 2, 30, 16], { look: { ...fill, position: "absolute" } });
+    const words = from.box([10, 1, 24, 17], { look: { display: "inline", ...look } }, [
+      from.text("1,200", [10, 1, 24]),
+    ]);
+    const { kit } = await layersOf(from, from.box([0, 0, 40, 20], { look: fill }, [bar, words]));
+    return kit.children.map(({ kind }) => kind);
+  };
+  expect(await kinds({ position: "relative" })).toEqual(["rect", "text"]);
+  expect(await kinds({})).toEqual(["text", "rect"]);
+});
+
 describe("a box that is turned", () => {
   const side = Math.SQRT1_2;
   const turned = { matrix: [side, side, -side, side], size: [10, 10] } as const;
