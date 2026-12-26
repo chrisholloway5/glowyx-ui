@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { MoneyProvider } from "../../hooks/use-money.js";
 import {
   CheckoutAddress,
   CheckoutAside,
@@ -57,25 +58,27 @@ function Shop({
   ...props
 }: Partial<CheckoutFrameProps> & Pick<CheckoutPlaceOrderProps, "onPlaceOrder">) {
   return (
-    <CheckoutFrame total="63.90" summary={<OrderSummaryTotal currency="EUR" />} {...props}>
-      <CheckoutHeader shop="Pellwick" href="/cart">
-        <a href="/help">Help</a>
-      </CheckoutHeader>
-      <CheckoutSummaryBar />
-      <CheckoutMain>
-        <Form aria-label="Checkout">
-          <ErrorSummary />
-          <CheckoutContact />
-          <CheckoutAddress />
-          <CheckoutDelivery options={deliveries} currency="EUR" />
-          <CheckoutPayment>
-            <input name="payment.holder" aria-label="Card holder" />
-          </CheckoutPayment>
-          <CheckoutPlaceOrder currency="EUR" locale="en-IE" onPlaceOrder={onPlaceOrder} />
-        </Form>
-      </CheckoutMain>
-      <CheckoutAside />
-    </CheckoutFrame>
+    <MoneyProvider currency="EUR" locale="en-IE">
+      <CheckoutFrame total="63.90" summary={<OrderSummaryTotal />} {...props}>
+        <CheckoutHeader shop="Pellwick" href="/cart">
+          <a href="/help">Help</a>
+        </CheckoutHeader>
+        <CheckoutSummaryBar />
+        <CheckoutMain>
+          <Form aria-label="Checkout">
+            <ErrorSummary />
+            <CheckoutContact />
+            <CheckoutAddress />
+            <CheckoutDelivery options={deliveries} currency="EUR" />
+            <CheckoutPayment>
+              <input name="payment.holder" aria-label="Card holder" />
+            </CheckoutPayment>
+            <CheckoutPlaceOrder onPlaceOrder={onPlaceOrder} />
+          </Form>
+        </CheckoutMain>
+        <CheckoutAside />
+      </CheckoutFrame>
+    </MoneyProvider>
   );
 }
 
@@ -86,14 +89,15 @@ const slot = (name: string) => document.querySelector(`[data-slot=${name}]`) as 
 beforeEach(() => sessionStorage.clear());
 
 it("has a region with a heading for each group, and the shop's name as a link", async () => {
-  const { container } = render(<Shop />);
+  render(<Shop />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Checkout");
   expect(screen.getByRole("link", { name: "Pellwick" })).toHaveAttribute("href", "/cart");
   for (const name of ["Contact", "Delivery address", "Delivery", "Payment"]) {
     const region = screen.getByRole("region", { name });
     expect(within(region).getByRole("heading", { level: 2 })).toHaveTextContent(name);
   }
-  await expectNoA11yViolations(container);
+  // Without the bar and the aside: jsdom knows no container's width, and shows both.
+  await expectNoA11yViolations(slot("checkout-main"));
 });
 
 it("tells the browser what it may fill in, and says why it asks", () => {
@@ -260,7 +264,7 @@ describe("CheckoutPlaceOrder", () => {
     const onPlaceOrder = vi.fn(async (_: CheckoutAttempt) => {});
     render(<Shop defaultValues={filled} onPlaceOrder={onPlaceOrder} />);
     await userEvent.click(order());
-    const { amount, data, id } = onPlaceOrder.mock.calls[0]?.[0] as CheckoutAttempt;
+    const [[{ amount, data, id }]] = onPlaceOrder.mock.calls as [[CheckoutAttempt]];
     expect(amount).toBe("63.90");
     expect(id).toMatch(/.{8,}/);
     expect(data.get("email")).toBe("ida@example.com");
@@ -281,7 +285,7 @@ describe("CheckoutPlaceOrder", () => {
       return answers[ids.length - 1]?.();
     };
     const button = createRef<HTMLElement>();
-    const Pay = ({ status }: Pick<CheckoutPlaceOrderProps, "status">) => (
+    const pay = (status?: CheckoutPlaceOrderProps["status"]) => (
       <CheckoutPlaceOrder
         ref={button}
         type="button"
@@ -291,10 +295,10 @@ describe("CheckoutPlaceOrder", () => {
         onPlaceOrder={onPlaceOrder}
       />
     );
-    const { rerender } = render(<Pay />);
+    const { rerender } = render(pay());
     await act(async () => button.current?.click());
     // Somebody has looked it up: the order isn't there, and may be sent again.
-    rerender(<Pay status="idle" />);
+    rerender(pay("idle"));
     await act(async () => button.current?.click());
     await act(async () => button.current?.click());
     expect(ids).toHaveLength(3);
