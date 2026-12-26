@@ -4,12 +4,12 @@
   "category": "science",
   "tags": ["momentum", "balls", "physics", "desk toy"],
   "shapes": [
-    { "role": "line", "line": [3.75, 3.75, 20.25, 3.75] },
-    { "role": "line", "line": [8.25, 3.75, 4.75, 11.5] },
-    { "role": "dot", "circle": [4, 13.25, 2.25] },
+    { "role": "line", "line": [2.25, 3.75, 21.75, 3.75] },
+    { "role": "line", "line": [6.75, 3.75, 5, 11.25] },
+    { "role": "dot", "circle": [4.25, 13.5, 2.75] },
     { "role": "line", "line": [12.75, 3.75, 12.75, 14.25] },
-    { "role": "dot", "circle": [12.75, 16.5, 2.25] },
+    { "role": "dot", "circle": [12.75, 17.25, 3] },
     { "role": "line", "line": [18.75, 3.75, 18.75, 14.25] },
-    { "role": "dot", "circle": [18.75, 16.5, 2.25] }
+    { "role": "dot", "circle": [18.75, 17.25, 3] }
   ]
 }
