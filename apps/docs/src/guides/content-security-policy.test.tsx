@@ -60,7 +60,8 @@ describe("What the guide names", () => {
     const base = dirname(createRequire(import.meta.url).resolve("@base-ui/react/package.json"));
     const users = readdirSync(base, { recursive: true, encoding: "utf8" })
       .map((path) => path.replaceAll("\\", "/"))
-      .filter((path) => path.endsWith(".js") && !/^esm\/|internals\//.test(path))
+      .filter((path) => path.endsWith(".js"))
+      .filter((path) => !path.startsWith("esm/") && !path.includes("internals/"))
       .filter((path) => readFileSync(join(base, path), "utf8").includes("PrehydrationScript"));
     expect(users.sort()).toEqual([
       "slider/thumb/SliderThumb.js",
@@ -74,7 +75,7 @@ describe("What the guide names", () => {
 
   it("has every script element, and every frame", () => {
     // Slider's comes from Base UI, above. The others hold data: Breadcrumbs Menu's and StructuredData's.
-    const scripts = code.flatMap((text) => text.match(/<script\b[^>]*/g) ?? []);
+    const scripts = code.flatMap((text) => text.match(/<script\b[^>]*/gi) ?? []);
     expect(scripts.filter((script) => !script.includes("application/ld+json"))).toEqual([
       expect.stringContaining("nonce={nonce}"),
     ]);
