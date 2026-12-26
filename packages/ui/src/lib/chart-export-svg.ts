@@ -495,11 +495,31 @@ class Drawing {
       .reverse();
 
     let edges = "";
-    const same = sides.every(
-      (side) =>
-        side.seen && side.width === top.width && side.color === top.color && side.line === top.line,
+    const shown = sides.filter((side) => side.seen);
+    const [one] = shown;
+    const alike = shown.every(
+      (side) => side.width === one?.width && side.color === one.color && side.line === one.line,
     );
-    if (same) {
+    if (one && alike && round && shown.length < 4) {
+      // An arc is the round corners of a box that is open on a side.
+      const half = (side: typeof top) => (side.seen ? side.width / 2 : 0);
+      const path = boxPath(
+        {
+          x: own.x + half(left),
+          y: own.y + half(top),
+          width: own.width - half(left) - half(right),
+          height: own.height - half(top) - half(bottom),
+        },
+        corners.map(([a, b]) => [Math.max(0, a - half(one)), Math.max(0, b - half(one))] as const),
+        sides.map((side) => side.seen),
+      );
+      edges = this.add(
+        path &&
+          `<path d="${path}" fill="none"${inkAttributes("stroke", one.color)} stroke-width="${short(one.width)}"${dashes(one.line, one.width)}/>`,
+        own,
+        place,
+      );
+    } else if (alike && shown.length === 4) {
       edges = shape(
         top.width / 2,
         ` fill="none"${inkAttributes("stroke", top.color)} stroke-width="${short(top.width)}"${dashes(top.line, top.width)}`,
@@ -593,7 +613,9 @@ class Drawing {
   /** A text in the lines the browser has broken it into, each as wide as it is on the page, whatever font opens it. */
   private words(node: Text, style: CSSStyleDeclaration, place: Place): string {
     const { data } = node;
-    if (!data.trim()) return "";
+    const { clip } = place;
+    // A number without room has a box of no height around it.
+    if (!data.trim() || (clip && Math.min(clip.width, clip.height) < 0.5)) return "";
     const range = this.page.createRange();
     const rectOf = (from: number, to: number) => {
       range.setStart(node, from);
@@ -638,7 +660,6 @@ class Drawing {
     const struck = /line-through/.test(style.textDecorationLine ?? "")
       ? ' text-decoration="line-through"'
       : "";
-    const { clip } = place;
     const out: { text: string; box: Rect; whole: boolean }[] = [];
     let dropped = false;
     for (const [from, to] of lines) {
@@ -657,6 +678,8 @@ class Drawing {
         let end = to;
         const room = clip.width - size * 0.9;
         while (end > from && rectOf(from, end).width > room) end--;
+        // Not the first half of an emoji without its second.
+        if (/[\ud800-\udbff]/.test(data[end - 1] as string)) end--;
         // Dots that say nothing are worse than nothing.
         if (end === from) continue;
         text = `${data.slice(from, end).trimEnd()}…`;
@@ -1157,8 +1180,8 @@ export function chartToSvg(
   }: ChartToSvgOptions = {},
 ): string {
   const page = chart.ownerDocument;
-  const { width: seen } = chart.getBoundingClientRect();
-  if (!chart.isConnected || !(seen > 0)) {
+  const own = chart.getBoundingClientRect();
+  if (!chart.isConnected || !(own.width > 0)) {
     throw new Error("Glowyx UI: the chart can't be exported, because it isn't shown on the page.");
   }
   const { fontFamily } = getComputedStyle(chart);
@@ -1184,24 +1207,24 @@ export function chartToSvg(
   if (!drawn) {
     throw new Error("Glowyx UI: the chart can't be exported, because nothing of it is drawn yet.");
   }
-  const [left, top] = [Math.floor(pen.left), Math.floor(pen.top)];
-  const width = Math.ceil(pen.right) - left;
+  let [left, right] = [Math.floor(pen.left), Math.ceil(pen.right)];
+  const top = Math.floor(pen.top);
   const height = Math.ceil(pen.bottom) - top;
 
   // The browser breaks these lines too, so any language comes out right. They are gone again before anything is painted.
   const beside = chart.parentElement ?? page.body;
-  const write = (text: string, css: string) => {
+  const write = (text: string, css: string, width = `${right - left}px`) => {
     const element = page.createElement("div");
     element.textContent = text;
-    element.style.cssText = `all:initial;position:fixed;left:0;top:0;box-sizing:border-box;width:${width}px;overflow-wrap:anywhere;direction:${getComputedStyle(chart).direction || "ltr"};${css}`;
+    element.style.cssText = `all:initial;position:fixed;left:0;top:0;box-sizing:border-box;width:${width};overflow-wrap:anywhere;direction:${getComputedStyle(chart).direction || "ltr"};${css}`;
     element.style.fontFamily = fontFamily;
     beside.append(element);
     try {
-      const own = new Drawing(element, fontFamily, true, prefix);
-      const markup = own.draw(element);
+      const markup = new Drawing(element, fontFamily, true, prefix).draw(element);
       const box = element.getBoundingClientRect();
       return {
         markup,
+        width: box.width,
         height: Math.ceil(box.height),
         x: -box.left,
         y: -box.top,
@@ -1211,16 +1234,25 @@ export function chartToSvg(
       element.remove();
     }
   };
-  const heading =
-    include.includes("title") && !captioned && (title || chart.tagName === "FIGURE")
-      ? write(
-          name,
-          "font-size:16px;line-height:24px;font-weight:600;color:var(--foreground,CanvasText)",
-        )
-      : null;
-  const foot = source
-    ? write(source, "font-size:12px;line-height:16px;color:var(--muted-foreground,CanvasText)")
-    : null;
+  const headed =
+    include.includes("title") && !captioned && (title || chart.tagName === "FIGURE") ? name : "";
+  const [large, small] = [
+    "font-size:16px;line-height:24px;font-weight:600;color:var(--foreground,CanvasText)",
+    "font-size:12px;line-height:16px;color:var(--muted-foreground,CanvasText)",
+  ];
+  // A small drawing in a wide chart is no measure for the words: those that need more get all of the chart's width.
+  const room = right - left;
+  if (
+    [write(headed, large, "max-content"), write(source ?? "", small, "max-content")].some(
+      (words) => words.width > room,
+    )
+  ) {
+    left = Math.min(left, Math.floor(own.left));
+    right = Math.max(right, Math.ceil(own.right));
+  }
+  const width = right - left;
+  const heading = headed ? write(headed, large) : null;
+  const foot = source ? write(source, small) : null;
   const ground =
     background === "card" ? write("", "background-color:var(--card,Canvas)").background : null;
 
@@ -1232,7 +1264,7 @@ export function chartToSvg(
   const moved = (markup: string, x: number, y: number) =>
     `<g transform="translate(${short(x)} ${short(y)})">${markup}</g>`;
   return [
-    `<svg xmlns="${SVG}" width="${short(whole.width * scale)}" height="${short(whole.height * scale)}" viewBox="0 0 ${whole.width} ${whole.height}" role="img" aria-labelledby="${prefix}-title${description ? ` ${prefix}-desc` : ""}" font-family="${xml(fontFamily)}">`,
+    `<svg xmlns="${SVG}" width="${short(whole.width * scale)}" height="${short(whole.height * scale)}" viewBox="0 0 ${whole.width} ${whole.height}" direction="ltr" role="img" aria-labelledby="${prefix}-title${description ? ` ${prefix}-desc` : ""}" font-family="${xml(fontFamily)}">`,
     `<title id="${prefix}-title">${xml(name)}</title>`,
     description ? `<desc id="${prefix}-desc">${xml(description)}</desc>` : "",
     `<defs>${pen.definitions}</defs>`,

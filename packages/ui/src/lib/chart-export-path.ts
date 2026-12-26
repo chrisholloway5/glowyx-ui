@@ -170,8 +170,15 @@ export interface Rect {
 /** From the upper left corner on, clockwise: across and down. */
 export type Corners = readonly (readonly [number, number])[];
 
-/** A box with its corners, which shrink together where two don't fit beside each other, as in CSS. */
-export function boxPath({ x, y, width, height }: Rect, corners: Corners = []): string {
+/**
+ * A box with its corners, which shrink together where two don't fit beside each other, as in CSS. With `sides`, from the
+ * upper one on clockwise, only the lines along those, and the corners at their ends.
+ */
+export function boxPath(
+  { x, y, width, height }: Rect,
+  corners: Corners = [],
+  sides?: readonly boolean[],
+): string {
   if (!(width > 0 && height > 0)) return "";
   const at = (i: number, way: 0 | 1) => Math.max(0, corners[i]?.[way] ?? 0);
   const fit = Math.min(
@@ -188,13 +195,28 @@ export function boxPath({ x, y, width, height }: Rect, corners: Corners = []): s
   const round = (i: number) =>
     r(i, 0) && r(i, 1) ? ([r(i, 0), r(i, 1)] as const) : ([0, 0] as const);
   const [tl, tr, br, bl] = [round(0), round(1), round(2), round(3)];
-  return [
-    `M${short(left + tl[0])} ${short(top)}`,
-    `L${short(right - tr[0])} ${short(top)}${arc(1, right, top + tr[1])}`,
-    `L${short(right)} ${short(bottom - br[1])}${arc(2, right - br[0], bottom)}`,
-    `L${short(left + bl[0])} ${short(bottom)}${arc(3, left, bottom - bl[1])}`,
-    `L${short(left)} ${short(top + tl[1])}${arc(0, left + tl[0], top)}Z`,
-  ].join("");
+  // Where the straight part of each side begins and ends.
+  const lines = [
+    [left + tl[0], top, right - tr[0], top],
+    [right, top + tr[1], right, bottom - br[1]],
+    [right - br[0], bottom, left + bl[0], bottom],
+    [left, bottom - bl[1], left, top + tl[1]],
+  ] as const;
+  const line = (i: number) => lines[i % 4] as (typeof lines)[number];
+  const place = (by: "M" | "L", toX: number, toY: number) => `${by}${short(toX)} ${short(toY)}`;
+  const has = (i: number) => !sides || sides[i % 4] === true;
+  const open = [0, 1, 2, 3].findIndex((i) => has(i) && !has(i + 3));
+  let out = open < 0 ? place("M", line(0)[0], line(0)[1]) : "";
+  for (let i = Math.max(0, open), n = 0; n < 4; i++, n++) {
+    if (!has(i)) continue;
+    const [fromX, fromY, toX, toY] = line(i);
+    if (!has(i + 3)) {
+      const [, , beforeX, beforeY] = line(i + 3);
+      out += place("M", beforeX, beforeY) + arc(i % 4, fromX, fromY);
+    }
+    out += place("L", toX, toY) + arc((i + 1) % 4, line(i + 1)[0], line(i + 1)[1]);
+  }
+  return open < 0 ? `${out}Z` : out;
 }
 
 /** Parts a CSS value at the commas, or at the spaces, that aren't inside brackets. */

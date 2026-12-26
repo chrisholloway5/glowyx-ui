@@ -239,3 +239,91 @@ test("fades, turned texts and the title of a whole group are drawn", { tag: "@en
   expect(svg).toMatch(/<g transform="matrix\(0 -1 1 0 [^"]+"><text [^>]*>Turned<\/text>/);
   expect(svg).toContain(">Both</text>");
 });
+
+test("a name longer than the drawing gets the chart's width, and a cut one keeps its emoji whole", async ({
+  page,
+}) => {
+  await open(page);
+  const { narrow, wide, lone } = await page.evaluate(() => {
+    const own = document.body.appendChild(document.createElement("div"));
+    own.style.cssText = "width:400px;font:16px sans-serif";
+    own.innerHTML =
+      '<div style="width:40px;height:40px;margin:0 auto;background:rgb(1,2,3)"></div><p style="margin:0;width:0"></p>';
+    const size = (title: string) => {
+      const svg = window.chartToSvg(own, { title });
+      return [/ width="(\d+)"/.exec(svg)?.[1], /<g transform="[^"]*"><text/g.exec(svg) !== null];
+    };
+    const [narrow, wide] = [size("Ab"), size("Heating in the old school")];
+    own.innerHTML = "";
+    let lone = 0;
+    for (let width = 60; width < 90; width++) {
+      own.innerHTML = `<div style="width:${width}px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${"\u{1f389}".repeat(9)}</div>`;
+      if (/[\ud800-\udbff](?![\udc00-\udfff])/.test(window.chartToSvg(own, { include: [] })))
+        lone++;
+    }
+    return { narrow, wide, lone };
+  });
+  expect(narrow).toEqual(["88", true]);
+  expect(wide).toEqual(["448", true]);
+  expect(lone).toBe(0);
+});
+
+test("dots, the arc of an open side and what is cut to nothing look as on the page", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const { svg, seen } = await page.evaluate(async () => {
+    const own = document.body.appendChild(document.createElement("div"));
+    own.style.width = "40px";
+    own.innerHTML = `
+      <div style="width:20px;height:20px;background:radial-gradient(circle,rgb(255,0,0) 3px,transparent 3px) 0 0/10px 10px"></div>
+      <div style="box-sizing:border-box;width:40px;height:40px;border:4px solid rgb(0,0,255);border-left:0;border-radius:0 40px 40px 0/0 20px 20px 0"></div>
+      <div style="height:0;overflow:hidden">Cut</div>`;
+    const svg = window.chartToSvg(own, { background: "transparent", include: [] });
+    const image = new Image();
+    image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    await image.decode();
+    const pen = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+    pen.drawImage(image, 0, 0);
+    // The drawing begins 24 px from the edges.
+    const at = (x: number, y: number) => [...pen.getImageData(24 + x, 24 + y, 1, 1).data].join(" ");
+    return {
+      svg,
+      seen: {
+        dots: [at(5, 5), at(15, 15)],
+        between: at(10, 10),
+        corner: at(38, 22),
+        arc: at(38, 40),
+        open: at(1, 40),
+      },
+    };
+  });
+  const [red, blue, nothing] = ["255 0 0 255", "0 0 255 255", "0 0 0 0"];
+  expect(seen).toEqual({
+    dots: [red, red],
+    between: nothing,
+    corner: nothing,
+    arc: blue,
+    open: nothing,
+  });
+  expect(svg).not.toContain("Cut");
+});
+
+test("a picture in a right-to-left page keeps its words in their places", async ({ page }) => {
+  await open(page);
+  const inset = await page.evaluate(() => {
+    const own = document.body.appendChild(document.createElement("div"));
+    own.style.width = "200px";
+    own.innerHTML = '<p style="margin:0">Words</p>';
+    const there = document.body.appendChild(document.createElement("div"));
+    there.dir = "rtl";
+    there.innerHTML = window.chartToSvg(own, { include: [] });
+    const [picture, words] = ["svg", "text"].map((name) =>
+      there.querySelector(name)?.getBoundingClientRect(),
+    );
+    return (words?.left ?? 0) - (picture?.left ?? 0);
+  });
+  // The room around the drawing, and not the width of the word to the left of it.
+  expect(inset).toBeGreaterThan(20);
+  expect(inset).toBeLessThan(28);
+});
