@@ -3,15 +3,15 @@
 @import "./glowyx-ui.css";
 @import "./look.css";
 
-/* The narrow serif is for large titles. Small ones are in the letters of the text. */
+/*
+ * The narrow serif is for the title of a page and of a section. Every smaller one is in the letters of the
+ * text, on whichever level it stands.
+ */
 h1,
-h2 {
+[data-slot="section-title"] {
   letter-spacing: -0.01em;
 }
 
-h3,
-h4,
-h5,
-h6 {
+:is(h2, h3, h4, h5, h6):not([data-slot="section-title"]) {
   font-family: var(--font-sans);
 }
