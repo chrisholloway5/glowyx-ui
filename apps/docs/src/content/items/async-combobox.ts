@@ -20,7 +20,7 @@ const rows: PropDocs<AsyncComboboxOwnProps> = {
   knownItems: {
     type: "readonly Item[]",
     description:
-      "Options that the page has already, such as the chosen one. Their names are there at once.",
+      "Options that the page has already, such as the chosen one. Their names are there at once. Later ones may be added.",
   },
   multiple: {
     type: "boolean",
@@ -181,6 +181,11 @@ export default {
       id: "several",
       title: "Several values",
       text: "With `multiple` the value is a list, and TypeScript wants to hear of it: `<AsyncCombobox<Person, true> multiple …>`. What was chosen when the list opened stands first in it, also when it is on none of the pages that have come so far.",
+    },
+    {
+      id: "depends",
+      title: "When the question itself changes",
+      text: "Answers are kept by what was typed. If `load` also depends on something else, such as a country chosen in another field, give the field that as its `key`: it then starts anew, without the options and the choice of the country before.",
     },
     {
       id: "own",

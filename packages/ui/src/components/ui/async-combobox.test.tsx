@@ -472,6 +472,28 @@ describe("AsyncCombobox", () => {
     expect(input()).toHaveValue("Ida Moe");
   });
 
+  it("takes known items that come later, with the value or after it", () => {
+    const view = (value: string | null, knownItems: Person[]) => (
+      <AsyncCombobox<Person>
+        {...byId}
+        aria-label="Person"
+        load={async () => ({ items: [] })}
+        value={value}
+        knownItems={knownItems}
+      />
+    );
+    const { rerender } = render(view(null, []));
+    rerender(view("p1", [ada]));
+    expect(input()).toHaveValue("Ada Berg");
+    rerender(view("p2", [ada]));
+    expect(input()).toHaveValue("p2");
+    rerender(view("p2", [ada, adil]));
+    expect(input()).toHaveValue("Adil Kaya");
+    // Taken away again, the name stays.
+    rerender(view("p2", []));
+    expect(input()).toHaveValue("Adil Kaya");
+  });
+
   it("takes several, and shows those that are chosen first when it opens again", async () => {
     const onValueChange = vi.fn();
     render(

@@ -350,6 +350,9 @@ const Root = forwardRef<HTMLInputElement, LooseProps>(function AsyncCombobox(
   );
   const learn = (entries: readonly (readonly [string, unknown])[]) =>
     setKnown((before) => new Map([...before, ...entries]));
+  // A form that loads what it edits hands them on later, together with the value.
+  const late = knownItems.filter((item) => known.get(keyOf(item)) === undefined);
+  if (late.length > 0) learn(late.map((item) => [keyOf(item), item]));
   const report = (error: unknown) => (onError ?? console.error)(error);
 
   const missing = loadItem ? chosen.filter((id) => !known.has(id)) : none;
