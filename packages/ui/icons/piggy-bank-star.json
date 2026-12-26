@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-star",
+  "title": "Piggy bank with star",
+  "category": "payments",
+  "tags": [
+    "favorite savings",
+    "featured savings",
+    "best savings",
+    "rate savings",
+    "favorite money box",
+    "featured money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-star" }]
+}

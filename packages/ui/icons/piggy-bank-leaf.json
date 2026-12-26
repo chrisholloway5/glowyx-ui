@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-leaf",
+  "title": "Piggy bank with leaf",
+  "category": "payments",
+  "tags": [
+    "green savings",
+    "eco savings",
+    "sustainable savings",
+    "natural savings",
+    "green money box",
+    "eco money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-leaf" }]
+}

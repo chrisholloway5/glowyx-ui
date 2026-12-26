@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-home",
+  "title": "Piggy bank with house",
+  "category": "payments",
+  "tags": [
+    "home savings",
+    "savings at home",
+    "household savings",
+    "house savings",
+    "home money box",
+    "money box at home"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-home" }]
+}

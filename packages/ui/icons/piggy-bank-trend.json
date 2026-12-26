@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-trend",
+  "title": "Piggy bank with line going up",
+  "category": "payments",
+  "tags": [
+    "savings growth",
+    "rising savings",
+    "savings trend",
+    "savings performance",
+    "money box growth",
+    "rising money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-trend" }]
+}

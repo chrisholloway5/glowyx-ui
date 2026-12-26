@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-medical",
+  "title": "Piggy bank with medical cross",
+  "category": "payments",
+  "tags": [
+    "medical savings",
+    "health savings",
+    "savings for patients",
+    "emergency savings",
+    "medical money box",
+    "health money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-medical" }]
+}

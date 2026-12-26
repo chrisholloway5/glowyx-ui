@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-lock",
+  "title": "Piggy bank with lock",
+  "category": "payments",
+  "tags": [
+    "private savings",
+    "locked savings",
+    "protected savings",
+    "secure savings",
+    "private money box",
+    "locked money box"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-lock" }]
+}

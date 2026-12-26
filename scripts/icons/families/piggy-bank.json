@@ -1,0 +1,30 @@
+{
+  "id": "piggy-bank",
+  "title": "Piggy bank",
+  "category": "payments",
+  "names": ["savings", "money box"],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "trend",
+    "minus",
+    "chart",
+    "search",
+    "zap",
+    "clock",
+    "home",
+    "star",
+    "leaf",
+    "heart",
+    "medical",
+    "user",
+    "lock",
+    "dollar",
+    "percent",
+    "share"
+  ]
+}

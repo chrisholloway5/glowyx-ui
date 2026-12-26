@@ -1,0 +1,15 @@
+{
+  "id": "piggy-bank-percent",
+  "title": "Piggy bank with percent sign",
+  "category": "payments",
+  "tags": [
+    "savings discount",
+    "savings rate",
+    "savings offer",
+    "savings sale",
+    "money box discount",
+    "money box rate"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "piggy-bank", "flip": "x" }, { "part": "badge-percent" }]
+}
