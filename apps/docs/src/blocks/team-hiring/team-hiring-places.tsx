@@ -110,25 +110,29 @@ export function TeamHiringPlaces({
         } as CSSProperties
       }
     >
-      <SectionItemTitle className="sr-only">{labels.people}</SectionItemTitle>
-      <ul
-        // biome-ignore lint/a11y/noRedundantRoles: without a box, some browsers take a list for none
-        role="list"
-        className="contents"
-      >
-        {people.map((person, at) => (
-          <li
-            key={person.id}
-            className="min-w-0 @2xl:order-(--order)"
-            style={{ "--order": at * 2 } as CSSProperties}
+      {people.length > 0 && (
+        <>
+          <SectionItemTitle className="sr-only">{labels.people}</SectionItemTitle>
+          <ul
+            // biome-ignore lint/a11y/noRedundantRoles: without a box, some browsers take a list for none
+            role="list"
+            className="contents"
           >
-            <PersonMedia person={person} ratio="1/1" className="w-full" />
-            <p className="wrap-anywhere mt-2 font-medium text-sm" translate="no">
-              {person.name}
-            </p>
-          </li>
-        ))}
-      </ul>
+            {people.map((person, at) => (
+              <li
+                key={person.id}
+                className="min-w-0 @2xl:order-(--order)"
+                style={{ "--order": at * 2 } as CSSProperties}
+              >
+                <PersonMedia person={person} ratio="1/1" className="w-full" />
+                <p className="wrap-anywhere mt-2 font-medium text-sm" translate="no">
+                  {person.name}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {places.length > 0 && (
         <>
           <SectionItemTitle className="col-span-full mt-4 @2xl:sr-only">

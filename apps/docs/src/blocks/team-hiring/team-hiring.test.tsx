@@ -48,6 +48,12 @@ it("has the people and the free places in two lists with a name each", () => {
   expect(screen.getByText("2 free places")).toBeDefined();
 });
 
+it("names no empty list", () => {
+  render(<TeamHiring people={[]} />);
+  expect(screen.queryByRole("heading", { name: "Who is here" })).toBeNull();
+  expect(screen.getAllByRole("list")).toHaveLength(1);
+});
+
 it("puts a chair behind the colleague it names, and last without one", () => {
   const { container } = render(
     <TeamHiring
