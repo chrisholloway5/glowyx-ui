@@ -1,0 +1,14 @@
+{
+  "id": "burger-x",
+  "title": "Burger with cross",
+  "category": "food",
+  "tags": [
+    "delete hamburger",
+    "cancel hamburger",
+    "hamburger failed",
+    "close hamburger",
+    "delete fast food",
+    "cancel fast food"
+  ],
+  "shapes": [{ "part": "burger-beside" }, { "part": "badge-cross" }]
+}
