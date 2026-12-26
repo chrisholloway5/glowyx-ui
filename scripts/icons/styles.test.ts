@@ -37,6 +37,18 @@ describe("the line styles", () => {
     }
   });
 
+  it("keep that gap too where a shape says what stays free, as badges do", () => {
+    const one = make(
+      { role: "line", line: [2.25, 12, 21.75, 12] },
+      { role: "line", line: [18, 9, 18, 15], clear: { rect: [15.75, 6.75, 4.5, 10.5, 0] } },
+    );
+    for (const width of [pens.outline, pens.bold, pens.heavy]) {
+      const [behind] = visibleShapes(one.shapes, width);
+      const end = behind?.subpaths[0]?.segments.at(-1)?.to[0] as number;
+      expect(18 - width / 2 - (end + width / 2)).toBeCloseTo(1.5, 2);
+    }
+  });
+
   it("keep no gap among the shapes of one part", () => {
     const { shapes } = make({ part: "user", clear: 1.5 });
     expect(visibleShapes(shapes, 1.5)).toEqual(shapes);

@@ -55,9 +55,11 @@ function blocker(front: Shape, width: number): ((point: Point) => boolean) | und
   if (front.clear === undefined) return;
   if (Array.isArray(front.clear)) {
     const outlines = front.clear.map((subpath) => flatten(subpath));
+    // The place is made for the pen of the outline style: a line in it that gets thicker needs more.
+    const reach = width / 2 + (front.role === "dot" ? 0 : (width - pens.outline) / 2);
     return (point) =>
       isInside(point, outlines) ||
-      outlines.some((points) => distanceToPoints(point, points) < width / 2);
+      outlines.some((points) => distanceToPoints(point, points) < reach);
   }
   const outlines = front.subpaths.map((subpath) => flatten(subpath));
   // A dot has no pen around it.
