@@ -29,22 +29,49 @@ test("two stand side by side at 320 px, and a long name stays in its column", as
   for (const one of over) expect(one).toBeLessThanOrEqual(1);
 });
 
-test("no row but the last is short, and nobody stands alone where three can share", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  const expected: Record<number, number[]> = {
+const expected: Record<number, Record<number, number[]>> = {
+  768: {
     3: [3],
     4: [4],
     5: [3, 2],
     6: [3, 3],
     7: [4, 3],
-    8: [4, 4],
+    8: [3, 3, 2],
     9: [3, 3, 3],
-  };
-  for (const [count, found] of Object.entries(expected)) {
-    await openPiece(page, show, { props: { people: many(Number(count)) } });
-    expect(await page.locator("ul > li").evaluateAll(rows)).toEqual(found);
+    10: [4, 4, 2],
+  },
+  1280: { 3: [3], 4: [4], 5: [3, 2], 6: [3, 3], 7: [4, 3], 8: [4, 4], 9: [3, 3, 3], 10: [4, 4, 2] },
+};
+for (const [width, counts] of Object.entries(expected)) {
+  test(`no row but the last is short, and nobody stands alone, at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: Number(width), height: 900 });
+    for (const [count, found] of Object.entries(counts)) {
+      await openPiece(page, show, { props: { people: many(Number(count)) } });
+      expect(await page.locator("ul > li").evaluateAll(rows), count).toEqual(found);
+    }
+  });
+}
+
+test("below a round portrait's title in the middle, a short row stands in the middle too", async ({
+  page,
+}) => {
+  for (const [width, count] of [
+    [390, 3],
+    [768, 5],
+    [1280, 7],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await openPiece(page, show, { props: { people: many(count), look: "round" } });
+    const edges = await page.locator("ul").evaluate((list) => {
+      const all = Array.from(list.children, (one) => one.getBoundingClientRect());
+      const last = all.filter(({ top }) => top === all.at(-1)?.top);
+      const own = list.getBoundingClientRect();
+      return [(last[0]?.left ?? 0) - own.left, own.right - (last.at(-1)?.right ?? 0)];
+    });
+    expect(edges[0]).toBeGreaterThan(20);
+    expect(Math.abs((edges[0] ?? 0) - (edges[1] ?? 0))).toBeLessThan(2);
   }
 });
 

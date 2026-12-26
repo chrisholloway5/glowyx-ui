@@ -21,9 +21,19 @@ export interface TeamGridProps extends Omit<SectionProps, "title" | "children"> 
   grey?: boolean;
 }
 
-/** Three in a row where four would leave one alone. */
-const inThrees = (count: number) =>
-  count < 4 || (count % 4 === 1 && count % 3 !== 1) || count === 6;
+/** Three or four stand side by side from a tablet on: whichever leaves nobody alone in the last row. */
+function columnsOf(count: number) {
+  const leavesOne = (columns: number) => count > columns && count % columns === 1;
+  const isThree = count < 4 || count === 6 || (leavesOne(4) && !leavesOne(3));
+  return cn(
+    leavesOne(3) && !leavesOne(4) ? "@2xl:[--team-columns:4]" : "@2xl:[--team-columns:3]",
+    isThree ? "@5xl:[--team-columns:3]" : "@5xl:[--team-columns:4]",
+  );
+}
+
+/** Two in a row on a phone, or one where two have less than 8rem each. With one, twelve people are twelve screens. */
+const width =
+  "w-[min(100%,max((100%-1rem)/2,(8rem-(100%-1rem)/2)*999))] @2xl:w-[calc((100%-(var(--team-columns)-1)*var(--team-gap))/var(--team-columns))]";
 
 /** Everybody with a portrait, a name and what they do. */
 export function TeamGrid({
@@ -43,13 +53,14 @@ export function TeamGrid({
         <SectionTitle>{title}</SectionTitle>
         {description && <SectionDescription>{description}</SectionDescription>}
       </SectionHeader>
-      {/* Two in a row on a phone: with one, twelve people are twelve screens. */}
+      {/* No grid: a short last row stands in the middle where the title does. */}
       <ul
         // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without marks for none
         role="list"
         className={cn(
-          "grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(8rem,(100%-1rem)/2)),1fr))] gap-x-4 gap-y-8 @2xl:grid-cols-3 @2xl:gap-x-6 @5xl:gap-x-8",
-          !inThrees(people.length) && "@5xl:grid-cols-4",
+          "flex flex-wrap gap-x-4 gap-y-8 @2xl:gap-x-(--team-gap) @2xl:[--team-gap:1.5rem] @5xl:[--team-gap:2rem]",
+          columnsOf(people.length),
+          look === "round" && "justify-center",
           look === "over" ? "@2xl:gap-y-6 @5xl:gap-y-8" : "@2xl:gap-y-12",
         )}
       >
@@ -64,6 +75,7 @@ export function TeamGrid({
             // From 13 on the headings would fill a list of the page's headings with names.
             headingLevel={people.length > 12 ? null : undefined}
             className={cn(
+              width,
               // At 320 px a long surname is wider than its column, and is broken as its language has it.
               "hyphens-auto",
               grey && greys,
