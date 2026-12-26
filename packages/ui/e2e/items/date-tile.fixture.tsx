@@ -21,6 +21,8 @@ export function Kinds() {
             <DateTile key={variant} value="2026-12-24" locale="en-GB" {...{ size, variant }} />
           ))}
           <DateTile value={null} size={size} locale="en-GB" />
+          {/* Its sign for the day comes from another font. */}
+          <DateTile value="2026-12-24" size={size} locale="ja" />
         </div>
       ))}
     </>

@@ -157,7 +157,7 @@ export const DateTile = forwardRef<HTMLElement, DateTileProps>(function DateTile
       <>
         {isRange ? `${from?.[1]}${dash}${to?.[1]}` : from?.[1]}
         {from?.[2] && (
-          <span data-slot="date-tile-sign" className="text-[0.5em]">
+          <span data-slot="date-tile-sign" className="text-[0.5em]/none">
             {to?.[2]}
           </span>
         )}
