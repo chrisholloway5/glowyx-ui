@@ -205,6 +205,8 @@ describe("valueScale", () => {
     expect(valueScale([-5], { max: -100 }).domain[1]).toBe(-100);
     expect(valueScale([5], { min: 20, max: 20 }).domain).toEqual([18, 22]);
     expect(valueScale([5], { kind: "log", max: 1 }).domain[1]).toBe(1);
+    // Too small to be divided, so there is room beside it as beside 0.
+    expect(valueScale([-5e-324], { min: -3e-323 }).ticks).toEqual([0, 0.25, 0.5, 0.75, 1]);
   });
 
   it("gives equal values and empty lists a finite domain", () => {
@@ -491,7 +493,7 @@ describe("indexScale by number", () => {
   });
 
   it("holds for one number of any size", () => {
-    for (const value of [0, 7, -1e-9, 1e20, 1e300]) {
+    for (const value of [0, 7, -1e-9, 1e20, 1e300, 5e-324, -1.5e-323]) {
       for (const mode of ["point", "band"] as const) {
         const scale = indexScale([value], { kind: "number", mode });
         expect(scale.at(value)).toBeCloseTo(50, 9);
