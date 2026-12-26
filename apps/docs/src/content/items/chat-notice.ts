@@ -129,7 +129,6 @@ export default {
     "try again",
     "retry",
     "offline",
-    "stopped",
     "refusal",
     "continue",
     "quota",
@@ -143,6 +142,7 @@ export default {
     "Message",
     "MessageContent",
   ],
+  clientUsage: true,
   usage:
     'export function BrokenAnswer({ text, answerAgain }: { text: string; answerAgain: () => void }) {\n  return (\n    <Message from="assistant">\n      <MessageContent>{text}</MessageContent>\n      <ChatNotice kind="error">\n        <ChatNoticeTitle />\n        <ChatNoticeDescription>What had arrived is kept.</ChatNoticeDescription>\n        <ChatNoticeActions>\n          <Button variant="ghost" size="sm" onClick={answerAgain}>\n            Try again\n          </Button>\n        </ChatNoticeActions>\n      </ChatNotice>\n    </Message>\n  );\n}',
   examples: [

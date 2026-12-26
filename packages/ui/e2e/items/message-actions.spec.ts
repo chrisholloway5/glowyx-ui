@@ -133,7 +133,7 @@ test("an action can open a menu of the app's own @engines", async ({ page }) => 
 const sizes = (page: Page, name: string) =>
   bar(page, name).evaluate((el) => {
     const boxes = [...el.querySelectorAll("button")].map((each) => each.getBoundingClientRect());
-    const [first, second] = boxes.toSorted((a, b) => a.left - b.left);
+    const [first, second] = boxes.sort((a, b) => a.left - b.left);
     return {
       sizes: [...new Set(boxes.map(({ width, height }) => `${width}x${height}`))],
       gap: (second?.left ?? 0) - (first?.right ?? 0),

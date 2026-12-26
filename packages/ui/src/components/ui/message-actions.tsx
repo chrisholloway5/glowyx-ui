@@ -70,8 +70,9 @@ export const MessageActions = forwardRef<HTMLDivElement, MessageActionsProps>(
               "gap-1 *:data-[slot=toolbar-row]:gap-1",
               // The button of the menu that holds what has no room.
               "[&_[data-slot=toolbar-more]]:text-muted-foreground pointer-coarse:[&_[data-slot=toolbar-more]]:h-9 pointer-coarse:[&_[data-slot=toolbar-more]]:min-w-9",
-              size === "md" &&
-                "[&_[data-slot=toolbar-more]]:h-8 [&_[data-slot=toolbar-more]]:min-w-8 [&_[data-slot=toolbar-more]]:px-2",
+              size === "md"
+                ? "[&_[data-slot=toolbar-more]]:h-8 [&_[data-slot=toolbar-more]]:min-w-8 [&_[data-slot=toolbar-more]]:px-2"
+                : "",
             ],
             className,
           )}
@@ -106,7 +107,10 @@ export interface MessageActionOwnProps {
 }
 
 export type MessageActionProps = MessageActionOwnProps &
-  Omit<ToolbarButtonProps, keyof MessageActionOwnProps | "tooltip" | "children" | "aria-label">;
+  Omit<
+    ToolbarButtonProps,
+    keyof MessageActionOwnProps | "tooltip" | "children" | "value" | "aria-label"
+  >;
 
 const actionClasses = [
   "text-muted-foreground [&_svg]:[stroke-width:1.75]",
@@ -154,21 +158,23 @@ function useAction(
     ),
   };
 }
-type ActionProps = Omit<MessageActionProps, "pressed" | "defaultPressed" | "onPressedChange">;
+type ActionProps = Omit<
+  MessageActionProps,
+  "pressed" | "defaultPressed" | "onPressedChange" | "ref"
+>;
 
 /** One button of the row. With `render={<MenuTrigger />}` it opens a menu. */
-export const MessageAction = forwardRef<HTMLElement, MessageActionProps>(function MessageAction(
-  { pressed, defaultPressed, onPressedChange, ...props },
-  ref,
-) {
-  const action = useAction("MessageAction", props);
-  const isToggle = [pressed, defaultPressed, onPressedChange].some((each) => each !== undefined);
-  return isToggle ? (
-    <ToolbarToggle ref={ref} {...action} {...{ pressed, defaultPressed, onPressedChange }} />
-  ) : (
-    <ToolbarButton ref={ref} {...action} />
-  );
-});
+export const MessageAction = forwardRef<HTMLButtonElement, MessageActionProps>(
+  function MessageAction({ pressed, defaultPressed, onPressedChange, ...props }, ref) {
+    const action = useAction("MessageAction", props);
+    const isToggle = [pressed, defaultPressed, onPressedChange].some((each) => each !== undefined);
+    return isToggle ? (
+      <ToolbarToggle ref={ref} {...action} {...{ pressed, defaultPressed, onPressedChange }} />
+    ) : (
+      <ToolbarButton ref={ref} {...action} />
+    );
+  },
+);
 
 export interface MessageActionCopyOwnProps {
   /**
@@ -210,7 +216,7 @@ export type MessageActionCopyProps = MessageActionCopyOwnProps &
  * Copies the answer. The tick shows for two seconds, and only if the text is on the clipboard. If the
  * browser refuses, there is a cross.
  */
-export const MessageActionCopy = forwardRef<HTMLElement, MessageActionCopyProps>(
+export const MessageActionCopy = forwardRef<HTMLButtonElement, MessageActionCopyProps>(
   function MessageActionCopy(
     {
       text,
@@ -320,7 +326,7 @@ export type MessageActionRetryProps = MessageActionRetryOwnProps &
   >;
 
 /** Asks for another answer, the same way or, from its menu, another. */
-export const MessageActionRetry = forwardRef<HTMLElement, MessageActionRetryProps>(
+export const MessageActionRetry = forwardRef<HTMLButtonElement, MessageActionRetryProps>(
   function MessageActionRetry(
     {
       onRetry,

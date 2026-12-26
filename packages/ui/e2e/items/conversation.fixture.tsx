@@ -15,7 +15,7 @@ import { renderToString } from "react-dom/server";
 declare global {
   interface Window {
     /** Which scene is drawn. */
-    scene?: string;
+    scene: string;
     /** Set to draw it as a server does. `wake` then lets React take over. */
     isLate?: boolean;
     wake?: () => void;

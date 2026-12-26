@@ -194,7 +194,6 @@ export default {
   ],
   variants: {
     axes: {
-      follow: ["end", "turn", false],
       width: ["narrow", "wide", "full"],
     },
   },

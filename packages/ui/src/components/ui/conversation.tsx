@@ -495,7 +495,7 @@ export const ConversationJump = forwardRef<HTMLElement, ConversationJumpProps>(
               popupClasses.shadow,
               isPill ? "h-9 ps-3 pe-4" : "size-9 px-0",
               "transition-[opacity,translate,visibility] duration-150 ease-out motion-reduce:transition-none",
-              atEnd && "invisible translate-y-1 opacity-0",
+              atEnd ? "invisible translate-y-1 opacity-0" : "",
             ],
             className,
           )}

@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentProps, createRef } from "react";
+import { type ComponentProps, createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -27,9 +27,12 @@ interface ChatProps extends ConversationProps {
   answerStatus?: MessageProps["status"];
 }
 
-function Chat({ answer = "At noon.", answerStatus, children, ...props }: ChatProps) {
+const Chat = forwardRef<HTMLElement, ChatProps>(function Chat(
+  { answer = "At noon.", answerStatus, children, ...props },
+  ref,
+) {
   return (
-    <Conversation {...props}>
+    <Conversation ref={ref} {...props}>
       <ConversationContent data-testid="column">
         <Message from="user" messageId="q1">
           <MessageContent>When does the boat leave?</MessageContent>
@@ -42,7 +45,7 @@ function Chat({ answer = "At noon.", answerStatus, children, ...props }: ChatPro
       <Api />
     </Conversation>
   );
-}
+});
 
 const said = () => document.querySelector("[data-slot=announcer]")?.textContent;
 /** All that is written into the live region, one after the other. */

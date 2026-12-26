@@ -343,7 +343,7 @@ export const ChatNotice = forwardRef<HTMLDivElement, ChatNoticeProps>(function C
         <Box
           ref={ref}
           {...props}
-          content={content}
+          contentRef={content}
           details={isBack ? undefined : details}
           onClose={showCloseButton && !isBack ? close : undefined}
         />
@@ -359,13 +359,13 @@ export const ChatNotice = forwardRef<HTMLDivElement, ChatNoticeProps>(function C
 
 type BoxProps = Pick<ChatNoticeOwnProps, "icon" | "details"> &
   PartProps<"div"> & {
-    content: RefObject<HTMLDivElement | null>;
+    contentRef: RefObject<HTMLDivElement | null>;
     onClose: ((event: MouseEvent) => void) | undefined;
   };
 
 /** What is seen of a notice. It goes as a whole, which only a part of its own hears before it is gone. */
 const Box = forwardRef<HTMLDivElement, BoxProps>(function ChatNoticeBox(
-  { icon, details, content, onClose, children, ...props },
+  { icon, details, contentRef, onClose, children, ...props },
   forwardedRef,
 ) {
   const { kind, variant, isBack, labels } = useNotice("ChatNotice");
@@ -404,7 +404,7 @@ const Box = forwardRef<HTMLDivElement, BoxProps>(function ChatNoticeBox(
           )}
           <Collapsible data-slot="chat-notice-body" className="min-w-0 flex-1">
             <div
-              ref={content}
+              ref={contentRef}
               data-slot="chat-notice-content"
               className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1"
             >
@@ -585,7 +585,7 @@ export const ChatNoticeCountdown = forwardRef<HTMLSpanElement, ChatNoticeCountdo
       hasWaited.current ||= waits;
     }, [waits]);
 
-    let text = children ?? labels.ready;
+    let text: ReactNode = children ?? labels.ready;
     if (remaining) {
       const step = stepOf(remaining);
       text = labels.retryIn((Math.ceil(remaining / step) * step) / 1000);

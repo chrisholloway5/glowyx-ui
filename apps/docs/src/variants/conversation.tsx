@@ -1,7 +1,5 @@
-"use client";
-
 import { Conversation, ConversationContent, Message, MessageContent } from "glowyx-ui";
-import { type CSSProperties, useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import type { CombinationOf } from "../content/item.ts";
 import type conversation from "../content/items/conversation.ts";
 
@@ -17,18 +15,11 @@ const messages = [
 // Much less than the real width, so that the three show in a small picture.
 const small = { "--glowyx-conversation-width": "11rem" } as CSSProperties;
 
-export default function ConversationVariant({ follow, width }: CombinationOf<typeof conversation>) {
-  // The last question is asked once the others are there, or nothing would move to the top.
-  const [count, setCount] = useState(messages.length - 2);
-  useEffect(() => setCount(messages.length), []);
+export default function ConversationVariant({ width }: CombinationOf<typeof conversation>) {
   return (
-    <Conversation
-      follow={follow}
-      className="h-56 w-72 max-w-full rounded-lg border border-border"
-      style={small}
-    >
+    <Conversation className="h-56 w-72 max-w-full rounded-lg border border-border" style={small}>
       <ConversationContent width={width}>
-        {messages.slice(0, count).map(({ from, text }) => (
+        {messages.map(({ from, text }) => (
           <Message key={text} from={from} size="sm">
             <MessageContent>{text}</MessageContent>
           </Message>
