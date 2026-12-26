@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 import { pagesWith } from "../../test/pdf.js";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture(
   "../items/data-table-export.fixture",
@@ -13,7 +14,11 @@ const choose = async (page: Page, name: string) => {
   await page.getByRole("menuitem", { name }).click();
 };
 
-test("every sheet of paper has the header, and none the rest of the page", async ({ page }) => {
+test("every sheet of paper has the header, and none the rest of the page", async ({
+  page,
+  browserName,
+}) => {
+  needs("sheets of paper", browserName);
   await open(page);
   await choose(page, "Print");
   await expect(page.locator("[data-slot=data-table-export-sheet]")).toBeAttached();

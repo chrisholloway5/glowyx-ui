@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { pagesWith } from "../../test/pdf.js";
+import { needs } from "./engines.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("print-area");
@@ -73,7 +74,11 @@ test("a link is its words, also where the app writes addresses on paper", async 
   expect(after).toBe("none");
 });
 
-test("a long table has its head on each sheet, and its sum on the last", async ({ page }) => {
+test("a long table has its head on each sheet, and its sum on the last", async ({
+  page,
+  browserName,
+}) => {
+  needs("sheets of paper", browserName);
   await openStill(page, "LongInvoice");
   await page.addStyleTag({
     content: "thead th { color: #1010a0 !important } tfoot td { color: #10a010 !important }",
@@ -87,7 +92,8 @@ test("a long table has its head on each sheet, and its sum on the last", async (
   expect(pagesWith(pdf, "#10a010")).toEqual(heads.slice(-1));
 });
 
-test("each area has its own paper", async ({ page }) => {
+test("each area has its own paper", async ({ page, browserName }) => {
+  needs("sheets of paper", browserName);
   await openStill(page, "ReturnLabel");
   await button(page, "Print the return label").click();
   await expect(dialogs(page)).toHaveAttribute("data-dialogs", "1");
@@ -106,7 +112,8 @@ test("each area has its own paper", async ({ page }) => {
   expect(await sheetsOf(page)).toEqual([[612, 792]]);
 });
 
-test("a receipt is one sheet, as long as what is on it", async ({ page }) => {
+test("a receipt is one sheet, as long as what is on it", async ({ page, browserName }) => {
+  needs("sheets of paper", browserName);
   await openStill(page, "Receipt");
   await button(page, "Print the receipt").click();
   await expect(dialogs(page)).toHaveCount(1);
