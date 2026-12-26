@@ -154,7 +154,8 @@ export const guide: Guide = {
           </li>
           <li>
             Some combinations of variants. Where a component has very many, the file has every value
-            of every property, but not each with all others. The set's description says so.
+            of every property, but not each with all others. Of a few that are very large, such as
+            the calendar of a year, it has only the first variants. The set's description says so.
           </li>
           <li>
             Fonts of your own. The components are in Inter, code is in JetBrains Mono and serif text
