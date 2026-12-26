@@ -1,0 +1,7 @@
+{
+  "id": "language-th",
+  "title": "Thai",
+  "category": "letters",
+  "tags": ["th", "language", "thailand", "bangkok", "thai script"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["TH", 12, 7.5] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "language-en",
+  "title": "English",
+  "category": "letters",
+  "tags": ["en", "language", "uk", "united states", "australia"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["EN", 12, 7.5] }]
+}

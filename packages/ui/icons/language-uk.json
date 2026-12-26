@@ -1,0 +1,7 @@
+{
+  "id": "language-uk",
+  "title": "Ukrainian",
+  "category": "letters",
+  "tags": ["uk", "language", "ukraine", "cyrillic", "kyiv"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["UK", 12, 7.5] }]
+}

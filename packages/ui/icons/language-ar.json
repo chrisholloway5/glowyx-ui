@@ -1,0 +1,7 @@
+{
+  "id": "language-ar",
+  "title": "Arabic",
+  "category": "letters",
+  "tags": ["ar", "language", "egypt", "right to left", "middle east"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["AR", 12, 7.5] }]
+}

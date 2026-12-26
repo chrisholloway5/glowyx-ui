@@ -1,0 +1,7 @@
+{
+  "id": "language-pt",
+  "title": "Portuguese",
+  "category": "letters",
+  "tags": ["pt", "language", "portugal", "brazil", "portugues"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["PT", 12, 7.5] }]
+}

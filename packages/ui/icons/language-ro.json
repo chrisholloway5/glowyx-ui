@@ -1,0 +1,7 @@
+{
+  "id": "language-ro",
+  "title": "Romanian",
+  "category": "letters",
+  "tags": ["ro", "language", "romania", "romana", "moldova"],
+  "shapes": [{ "part": "bubble-word" }, { "role": "cut", "letters": ["RO", 12, 7.5] }]
+}
