@@ -1,8 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { compile, optimize } from "@tailwindcss/node";
-import { Scanner } from "@tailwindcss/oxide";
 import { describe, expect, it } from "vitest";
+import { compileStyles, writersOf } from "./compile-styles.ts";
 import { type Shape, shapes, slowSelectors } from "./restyle.ts";
 import { scopeStyles } from "./scope-css.ts";
 
@@ -111,21 +110,14 @@ const left: Partial<Record<string, Shape>> = {
 
 describe("the stylesheet", () => {
   it("has no selector that makes a browser slow", async () => {
-    const base = join(source, "styles");
-    const input = readFileSync(join(base, "build.css"), "utf8");
-    const compiler = await compile(input, { base, onDependency: () => {} });
-    const css = compiler.build(new Scanner({ sources: compiler.sources }).scan());
-    const { code } = optimize(css, { minify: true });
-    const texts = files.map((file) => [file, readFileSync(join(source, file), "utf8")] as const);
+    const css = await compileStyles();
+    const writers = writersOf();
     // An app with Tailwind has the first, and one that loads styles.css the second.
-    const found = [...slowSelectors(code), ...slowSelectors(scopeStyles(code))].flatMap(
-      ({ selector, utility, shape }) => {
-        const from = texts.filter(([, text]) => utility && text.includes(utility));
-        const names = from.length > 0 ? from.map(([file]) => file) : ["styles/build.css"];
-        return names
+    const found = [...slowSelectors(css), ...slowSelectors(scopeStyles(css))].flatMap(
+      ({ selector, utility, shape }) =>
+        writers(utility)
           .filter((file) => left[file] !== shape)
-          .map((file) => `${file}: ${utility ?? selector} has ${shapes[shape]}`);
-      },
+          .map((file) => `${file}: ${utility ?? selector} has ${shapes[shape]}`),
     );
     expect([...new Set(found)]).toEqual([]);
   }, 60_000);

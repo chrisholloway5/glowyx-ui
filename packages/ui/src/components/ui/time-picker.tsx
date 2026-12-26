@@ -869,7 +869,11 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
             list?.querySelector<HTMLElement>("[role=option]")
           )?.focus();
         }}
-        className={cn("flex divide-x divide-border forced-colors:divide-[CanvasText]", className)}
+        className={cn(
+          // Not divide-x, which weighs nothing and loses against the reset in styles.css.
+          "flex [:where(&)>:not(br):where(:not(:last-child))]:border-e divide-border forced-colors:divide-[CanvasText]",
+          className,
+        )}
         {...props}
       >
         {order.map((part) => {
