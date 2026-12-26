@@ -277,7 +277,7 @@ const own: Record<string, ReactElement> = {
       href={script}
       links={[]}
       allowPast
-      labels={{ file: name }}
+      labels={{ add: name }}
     />
   ),
   AvatarGroup: <Ui.AvatarGroup label="Team" people={[{ name, href: script }]} />,
@@ -341,7 +341,7 @@ const own: Record<string, ReactElement> = {
   "LanguageSwitcher, by its hrefFor": (
     <Ui.LanguageSwitcher
       variant="inline"
-      languages={[{ code: "de", name }]}
+      languages={["en", { code: "de", name }]}
       hrefFor={() => script}
       defaultValue="en"
     />
