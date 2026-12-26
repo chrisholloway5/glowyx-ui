@@ -13,7 +13,7 @@
 
 /* Raleway's own figures hang below the line, which suits a sentence and no price. */
 body {
-  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum";
 }
 
 /* Fine letters at a large size, a little heavier where they are small. */
@@ -29,12 +29,17 @@ h1 {
   font-weight: 400;
 }
 
+/* By day the page is the plaster of the wall, and what lies on it is white. */
+html:not(.dark) {
+  --background: oklch(0.962 0.012 78);
+}
+
 /* The light of the lamp on what hangs below it. By day it is out. */
 .dark .lamplight {
   background: radial-gradient(
-    ellipse min(34rem, 90%) 22rem at 50% 9rem,
-    oklch(0.62 0.12 65 / 0.3),
-    oklch(0.45 0.09 60 / 0.14) 45%,
+    34rem 24rem at 50% 13rem,
+    oklch(0.62 0.12 65 / 0.32),
+    oklch(0.45 0.09 60 / 0.15) 45%,
     transparent 75%
   );
 }

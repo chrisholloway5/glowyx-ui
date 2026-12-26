@@ -4,13 +4,13 @@ import { PageHead } from "@/components/page-head";
 import { RoomPicture } from "@/components/room-picture";
 import { pages, place, site } from "@/content/site";
 import { way } from "@/content/words";
+import { address } from "@/lib/calendar";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.way);
 
 export default function Way() {
-  const { lines, city, postcode } = place.address;
-  const map = `https://www.openstreetmap.org/search?query=${encodeURIComponent([...lines, city, postcode].join(", "))}`;
+  const map = `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
   return (
     <>
       <PageHead title={pages.way.title} text={way.text}>
@@ -32,7 +32,7 @@ export default function Way() {
               ))}
             </dl>
           </div>
-          <div className="grid content-start gap-14">
+          <div data-details="" className="grid content-start gap-14">
             <div>
               <h2 className="text-4xl">{way.hours}</h2>
               <HoursTable className="mt-6" />

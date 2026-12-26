@@ -7,7 +7,7 @@ import {
   toMinor,
 } from "glowyx-ui";
 import { type Allergen, type Dish, dishes, hours, kitchen, money } from "@/content/house";
-import { dayOf } from "./tables";
+import { dayOf } from "./moments";
 
 /** A dish with what was chosen for it, and how many of it. */
 export interface Line {
