@@ -1,0 +1,14 @@
+{
+  "id": "file-dollar",
+  "title": "File with dollar sign",
+  "category": "files",
+  "tags": [
+    "document price",
+    "document cost",
+    "paid document",
+    "document payment",
+    "page price",
+    "page cost"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-dollar" }]
+}

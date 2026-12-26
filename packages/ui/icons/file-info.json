@@ -1,0 +1,14 @@
+{
+  "id": "file-info",
+  "title": "File with info",
+  "category": "files",
+  "tags": [
+    "about document",
+    "document details",
+    "document information",
+    "more about document",
+    "about page",
+    "page details"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-info" }]
+}
