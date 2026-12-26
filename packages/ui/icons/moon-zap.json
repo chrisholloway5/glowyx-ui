@@ -1,0 +1,17 @@
+{
+  "id": "moon-zap",
+  "title": "Moon with bolt",
+  "category": "weather",
+  "tags": [
+    "fast night",
+    "instant night",
+    "night power",
+    "night automation",
+    "fast dark mode",
+    "instant dark mode"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-bolt", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

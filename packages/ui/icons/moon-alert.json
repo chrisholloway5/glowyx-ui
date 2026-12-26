@@ -1,0 +1,17 @@
+{
+  "id": "moon-alert",
+  "title": "Moon with alert",
+  "category": "weather",
+  "tags": [
+    "night warning",
+    "night problem",
+    "night error",
+    "check night",
+    "dark mode warning",
+    "dark mode problem"
+  ],
+  "shapes": [
+    { "part": "moon" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
