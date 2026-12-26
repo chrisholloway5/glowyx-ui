@@ -496,7 +496,8 @@ export function ProductListBrowse({
                     <DrawerTitle>{labels.filter}</DrawerTitle>
                     <DrawerDescription>{labels.filterNote}</DrawerDescription>
                   </DrawerHeader>
-                  <DrawerBody>{groupsFor(draft)}</DrawerBody>
+                  {/* Under large text on a phone the head and the foot take nearly all: then the whole window scrolls. */}
+                  <DrawerBody className="min-h-32">{groupsFor(draft)}</DrawerBody>
                   <DrawerFooter>
                     <ProductFilterClear variant="outline" size="md" className={wraps} />
                     <DrawerClose render={<ProductFilterApply className={wraps} />} />
