@@ -216,11 +216,18 @@ export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
     useIsomorphicLayoutEffect(() => {
       if (newCount > 0 || !isAsked.current) return;
       isAsked.current = false;
+      // They may have taken a while, and somebody has gone on to another place.
+      const { activeElement, body } = root.current?.ownerDocument ?? {};
+      if (activeElement && activeElement !== body) return;
       const first = root.current?.querySelector<HTMLElement>(ITEM);
       if (first) focusOn(targetIn(first));
     }, [newCount]);
 
     const isEmpty = Children.toArray(children).length === 0;
+    // Groups may be there without a row in them. Only the page knows, so CSS decides.
+    const instead =
+      !isEmpty &&
+      "hidden [[data-slot=notification-list]:not(:has([data-slot=notification-item]))>&]:block";
     return usePart(
       "div",
       "notification-list",
@@ -261,8 +268,8 @@ export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
                   {children}
                 </ul>
               )}
-              {isEmpty && loading && (
-                <div data-slot="notification-list-waiting">
+              {loading ? (
+                <div data-slot="notification-list-waiting" className={cn(instead)}>
                   <span data-slot="notification-list-loading" className="sr-only">
                     {words.loading}
                   </span>
@@ -291,13 +298,13 @@ export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
                     </div>
                   ))}
                 </div>
-              )}
-              {isEmpty && !loading && (
+              ) : (
                 <div
                   data-slot="notification-list-empty"
                   className={cn(
                     "outline-none",
                     empty === undefined && "px-4 py-10 text-center text-muted-foreground",
+                    instead,
                   )}
                 >
                   {empty === undefined ? words.empty : empty}
@@ -429,19 +436,25 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
 
     const [isLeaving, setLeaving] = useState(false);
     const isGoing = useRef(false);
-    const { mounted, motionProps } = useEnterExit(!isLeaving, row, {
-      onExited: () => {
-        const result = onArchive?.();
-        // Nothing to wait for: what is still there a moment later is on its way out of the data.
-        if (typeof (result as PromiseLike<unknown> | undefined)?.then !== "function") return;
-        Promise.resolve(result).catch((error: unknown) => {
-          isGoing.current = false;
-          setLeaving(false);
-          // As without us: whoever watches for errors that nobody caught hears of it.
-          throw error;
-        });
-      },
+    /** Whether the page has heard of it. */
+    const isTold = useRef(false);
+    const tell = useStableCallback(() => {
+      if (!isGoing.current || isTold.current) return;
+      isTold.current = true;
+      const result = onArchive?.();
+      // Nothing to wait for: what is still there a moment later is on its way out of the data.
+      if (typeof (result as PromiseLike<unknown> | undefined)?.then !== "function") return;
+      Promise.resolve(result).catch((error: unknown) => {
+        isGoing.current = false;
+        isTold.current = false;
+        setLeaving(false);
+        // As without us: whoever watches for errors that nobody caught hears of it.
+        throw error;
+      });
     });
+    const { mounted, motionProps } = useEnterExit(!isLeaving, row, { onExited: tell });
+    // A list that is closed while the row folds takes the row along, and it is to be archived all the same.
+    useIsomorphicLayoutEffect(() => tell, [tell]);
     useIsomorphicLayoutEffect(() => {
       const element = row.current;
       return () => {

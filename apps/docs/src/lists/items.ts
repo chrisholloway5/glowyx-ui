@@ -614,6 +614,8 @@ import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
+import keyValueEditorItem from "../content/items/key-value-editor.ts";
+import keyValueEditorPairsItem from "../content/items/key-value-editor-pairs.ts";
 import labelItem from "../content/items/label.ts";
 import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
@@ -710,6 +712,7 @@ import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
+import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
 import numberScrubItem from "../content/items/number-scrub.ts";
@@ -1327,6 +1330,7 @@ export const items = listOf(
   inlineEditItem,
   inputItem,
   inputGroupItem,
+  keyValueEditorItem,
   labelItem,
   likeButtonItem,
   listboxItem,
@@ -1591,6 +1595,7 @@ export const items = listOf(
   loadStateItem,
   loadingOverlayItem,
   lockedContentItem,
+  notificationListItem,
   passwordStrengthItem,
   permissionPromptItem,
   presenceItem,
@@ -2353,6 +2358,7 @@ export const items = listOf(
   inputGroupContextItem,
   journeyMapMoodItem,
   keepOpenOnToastPressItem,
+  keyValueEditorPairsItem,
   labelClassesItem,
   landDotsItem,
   languageStylesItem,

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->575 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->577 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,14 +10,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (82) ·
+[Forms and inputs](#forms-and-inputs) (83) ·
 [Dates and times](#dates-and-times) (37) ·
 [Data display](#data-display) (48) ·
 [Media](#media) (30) ·
 [Navigation](#navigation) (38) ·
 [Layout](#layout) (20) ·
 [Overlays](#overlays) (23) ·
-[Feedback](#feedback) (42) ·
+[Feedback](#feedback) (43) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (14) ·
 [Background effects](#background-effects) (8) ·
@@ -74,6 +74,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Inline Edit](https://glowyx-ui.com/docs/components/inline-edit/) | Text that turns into a field where it stands, and saves or takes back the change. |
 | [Input](https://glowyx-ui.com/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://glowyx-ui.com/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
+| [Key Value Editor](https://glowyx-ui.com/docs/components/key-value-editor/) | Pairs of a name and a value, for variables, headers and labels, pasted as a whole. |
 | [Label](https://glowyx-ui.com/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Like Button](https://glowyx-ui.com/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
 | [Listbox](https://glowyx-ui.com/docs/components/listbox/) | A list that is always open, to choose one or many with mouse or keys. |
@@ -373,6 +374,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) | Shows that something is there but needs a sign-in, a plan or a right to be used. |
+| [Notification List](https://glowyx-ui.com/docs/components/notification-list/) | Rows of what happened: who, what, when, read or not, and what to do about it. |
 | [Password Strength](https://glowyx-ui.com/docs/components/password-strength/) | Shows how good a new password is and what would make it better. |
 | [Permission Prompt](https://glowyx-ui.com/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |

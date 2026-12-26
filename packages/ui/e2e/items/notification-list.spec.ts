@@ -100,6 +100,36 @@ test("an archived row folds, and the next one has the focus", everywhere, async 
   await expect(page.getByText("Nothing new")).toBeFocused();
 });
 
+test(
+  "a row is archived although its list is closed while it folds",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Closes");
+    await more(page, "Ana").click();
+    await page.getByRole("menuitem", { name: "Archive" }).evaluate((item: HTMLElement) => {
+      item.click();
+      const close = [...document.querySelectorAll("button")].find((b) => b.textContent === "Close");
+      setTimeout(() => close?.click(), 50);
+    });
+    await expect(rows(page)).toHaveCount(0);
+    await expect(page.getByText("archived")).toBeVisible();
+  },
+);
+
+test("groups without a row leave no empty box", everywhere, async ({ page }) => {
+  await open(page, "Groups");
+  const nothing = page.getByText("Nothing new");
+  await expect(page.getByText("Today")).toBeVisible();
+  await expect(page.getByText("Before", { exact: true }).last()).toBeHidden();
+  await expect(nothing).toBeHidden();
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(page.getByText("Today")).toBeHidden();
+  await expect(nothing).toBeVisible();
+  await page.getByRole("button", { name: "Load" }).click();
+  await expect(nothing).toBeHidden();
+  await expect(page.locator("[data-slot=notification-list-skeleton]").first()).toBeVisible();
+});
+
 test("without motion the row goes at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Comfortable");

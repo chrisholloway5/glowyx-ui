@@ -1340,6 +1340,10 @@
       "types": "./dist/components/ui/kbd.d.ts",
       "default": "./dist/components/ui/kbd.js"
     },
+    "./key-value-editor": {
+      "types": "./dist/components/ui/key-value-editor.d.ts",
+      "default": "./dist/components/ui/key-value-editor.js"
+    },
     "./label": {
       "types": "./dist/components/ui/label.d.ts",
       "default": "./dist/components/ui/label.js"
@@ -1607,6 +1611,10 @@
     "./near-control": {
       "types": "./dist/lib/near-control.d.ts",
       "default": "./dist/lib/near-control.js"
+    },
+    "./notification-list": {
+      "types": "./dist/components/ui/notification-list.d.ts",
+      "default": "./dist/components/ui/notification-list.js"
     },
     "./number-field": {
       "types": "./dist/components/ui/number-field.d.ts",

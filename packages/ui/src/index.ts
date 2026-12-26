@@ -3342,6 +3342,15 @@ export {
   type ItemTitleProps,
 } from "./components/ui/item-list.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
+export {
+  KeyValueEditor,
+  type KeyValueEditorChange,
+  type KeyValueEditorCounts,
+  type KeyValueEditorLabels,
+  type KeyValueEditorOwnProps,
+  type KeyValueEditorProps,
+  type KeyValuePair,
+} from "./components/ui/key-value-editor.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
@@ -3978,6 +3987,30 @@ export {
   NavigationMenuTrigger,
   type NavigationMenuTriggerProps,
 } from "./components/ui/navigation-menu.js";
+export {
+  NotificationActions,
+  type NotificationActionsOwnProps,
+  type NotificationActionsProps,
+  NotificationContent,
+  type NotificationContentOwnProps,
+  type NotificationContentProps,
+  NotificationGroup,
+  type NotificationGroupOwnProps,
+  type NotificationGroupProps,
+  NotificationItem,
+  type NotificationItemOwnProps,
+  type NotificationItemProps,
+  NotificationList,
+  type NotificationListLabels,
+  type NotificationListOwnProps,
+  type NotificationListProps,
+  NotificationMedia,
+  type NotificationMediaOwnProps,
+  type NotificationMediaProps,
+  NotificationTime,
+  type NotificationTimeProps,
+  type NotificationUnreadChange,
+} from "./components/ui/notification-list.js";
 export {
   NumberField,
   type NumberFieldOwnProps,

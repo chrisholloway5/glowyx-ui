@@ -358,6 +358,24 @@ describe("NotificationList", () => {
     expect(link("Ben")).toHaveFocus();
   });
 
+  it("leaves the focus where somebody has gone while the new ones were on their way", async () => {
+    const list = (names: string[], newCount: number) => (
+      <>
+        <input aria-label="Search" />
+        <NotificationList newCount={newCount}>
+          {names.map((name) => (
+            <Row key={name} name={name} href="/a" />
+          ))}
+        </NotificationList>
+      </>
+    );
+    const { rerender } = render(list(["Ana"], 1));
+    await userEvent.click(screen.getByRole("button", { name: "Show 1 new" }));
+    await userEvent.click(screen.getByRole("textbox", { name: "Search" }));
+    rerender(list(["Ben", "Ana"], 0));
+    expect(screen.getByRole("textbox", { name: "Search" })).toHaveFocus();
+  });
+
   it("shows grey rows while the first are on their way, and says when there is nothing", () => {
     const { rerender } = render(<NotificationList loading />);
     expect(screen.getByText("Loading")).toBeInTheDocument();
@@ -374,7 +392,7 @@ describe("NotificationList", () => {
         <Row name="Ana" />
       </NotificationList>,
     );
-    expect(screen.queryByText("Loading")).toBeNull();
+    expect(screen.getByText("Loading").parentElement).toHaveClass("hidden");
   });
 
   it("follows no address that would run in the page, and draws links as the page does", () => {

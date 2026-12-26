@@ -6,6 +6,7 @@ import {
   MenuItem,
   NotificationActions,
   NotificationContent,
+  NotificationGroup,
   NotificationItem,
   type NotificationItemProps,
   NotificationList,
@@ -94,6 +95,49 @@ function Inbox(props: NotificationListProps) {
 
 export function Comfortable() {
   return <Inbox />;
+}
+
+/** A list in a panel that closes, and groups that may have no row. */
+export function Closes() {
+  const [isOpen, setOpen] = useState(true);
+  const [said, setSaid] = useState("");
+  return (
+    <Page said={said}>
+      <button type="button" onClick={() => setOpen(false)}>
+        Close
+      </button>
+      {isOpen && (
+        <NotificationList>
+          <Row name="Ana" href="#a" onArchive={() => setSaid("archived")}>
+            <NotificationActions />
+          </Row>
+        </NotificationList>
+      )}
+    </Page>
+  );
+}
+
+export function Groups() {
+  const [names, setNames] = useState(["Ana"]);
+  const [isLoading, setLoading] = useState(false);
+  return (
+    <Page said="">
+      <button type="button" onClick={() => setNames([])}>
+        Clear
+      </button>
+      <button type="button" onClick={() => setLoading(true)}>
+        Load
+      </button>
+      <NotificationList loading={isLoading}>
+        <NotificationGroup heading="Today">
+          {names.map((name) => (
+            <Row key={name} name={name} href="#a" />
+          ))}
+        </NotificationGroup>
+        <NotificationGroup heading="Before">{[]}</NotificationGroup>
+      </NotificationList>
+    </Page>
+  );
 }
 
 export function Compact() {

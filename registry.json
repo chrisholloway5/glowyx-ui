@@ -412,6 +412,18 @@
       ]
     },
     {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "Key Value Editor",
+      "description": "Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/key-value-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -3583,6 +3595,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-list",
+      "type": "registry:ui",
+      "title": "Notification List",
+      "description": "Rows of what happened: who, what, when, read or not, and what to do about it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -13414,6 +13438,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/keep-open-on-toast-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor-pairs",
+      "type": "registry:lib",
+      "title": "Key Value Editor Pairs",
+      "description": "Reads a pasted .env file or a block of headers, puts the pairs among others and finds names that are wrong.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/key-value-editor-pairs.ts",
           "type": "registry:lib"
         }
       ]
