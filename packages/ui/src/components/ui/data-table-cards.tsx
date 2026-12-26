@@ -488,7 +488,7 @@ function SortSelect({
     // biome-ignore lint/a11y/noLabelWithoutControl: the select is in it.
     <label
       data-slot="data-table-cards-sort"
-      className="ms-auto flex min-w-0 items-center gap-2 text-sm"
+      className="flex min-w-0 items-center gap-2 text-sm only:ms-auto"
     >
       <span data-slot="data-table-cards-sort-name" className="shrink-0 text-muted-foreground">
         {words.sortBy}
@@ -887,7 +887,10 @@ export const DataTableLayout = forwardRef<HTMLElement, DataTableLayoutProps>(
                 className="mb-3 flex flex-wrap items-center gap-3"
               >
                 {children && (
-                  <div data-slot="data-table-layout-tools" className="min-w-0 flex-1">
+                  <div
+                    data-slot="data-table-layout-tools"
+                    className="min-w-[min(100%,12rem)] flex-1"
+                  >
                     {children}
                   </div>
                 )}
@@ -895,7 +898,7 @@ export const DataTableLayout = forwardRef<HTMLElement, DataTableLayoutProps>(
                   <SegmentedControl
                     aria-label={words.view}
                     size="sm"
-                    className="ms-auto"
+                    className="only:ms-auto"
                     value={shown}
                     onValueChange={(next: Shape, details) => {
                       onViewChange?.(next, details);

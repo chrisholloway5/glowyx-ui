@@ -287,7 +287,11 @@ export default {
       rows: number,
       inherits: also("Number Text", "number-text"),
     },
-    { component: "DateCell", rows: date, inherits: renderNote("time") },
+    {
+      component: "DateCell",
+      rows: date,
+      inherits: { ...renderNote("span"), text: "Also takes any time attribute. More on render in" },
+    },
     { component: "PersonCell", rows: person, inherits: also("Avatar Name", "avatar-extras") },
     { component: "StatusCell", rows: status, inherits: also("Status", "status") },
     { component: "TagsCell", rows: tags, inherits: renderNote("span") },

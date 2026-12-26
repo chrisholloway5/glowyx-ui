@@ -45,7 +45,7 @@ const orders: Order[] = [
 const tones: Record<Order["state"], StatusProps["tone"]> = {
   Paid: "success",
   Open: "warning",
-  Refunded: "neutral",
+  Refunded: "default",
 };
 
 const columns: DataColumn<Order>[] = [

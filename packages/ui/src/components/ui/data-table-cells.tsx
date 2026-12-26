@@ -542,7 +542,7 @@ function Bar({ share }: { share: number }) {
     <span
       aria-hidden="true"
       data-slot="cell-bar"
-      className="block h-1.5 min-w-8 flex-1 overflow-hidden rounded-full bg-muted forced-colors:border"
+      className="block h-1.5 w-full min-w-8 overflow-hidden rounded-full bg-muted forced-colors:border"
     >
       <span
         data-slot="cell-bar-fill"
