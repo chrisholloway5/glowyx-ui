@@ -316,6 +316,18 @@
       ]
     },
     {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "Conditions as chips above a list: add one, change its value, take it away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "floating-label",
       "type": "registry:ui",
       "title": "Floating Label",
@@ -984,6 +996,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "Tree Select",
+      "description": "Chooses one or several entries of a tree in a dropdown, with search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1806,6 +1830,18 @@
       ]
     },
     {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "A board of columns with cards that move from one to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -2041,6 +2077,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/virtual-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vote",
+      "type": "registry:ui",
+      "title": "Vote",
+      "description": "Votes up, or up and down, with their sum, for ideas, answers and comments.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/vote.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2317,6 +2365,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/media-player-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pan-zoom",
+      "type": "registry:ui",
+      "title": "Pan Zoom",
+      "description": "A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pan-zoom.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20416,6 +20476,18 @@
       ]
     },
     {
+      "name": "filter-bar-conditions",
+      "type": "registry:lib",
+      "title": "Filter Bar Conditions",
+      "description": "Begins a condition of Filter Bar, gives it another operator or value, and says it in words.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/filter-bar-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "find-text",
       "type": "registry:lib",
       "title": "Find Text",
@@ -20831,6 +20903,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/journey-map-mood.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "kanban-moves",
+      "type": "registry:lib",
+      "title": "Kanban Moves",
+      "description": "Puts a card of a Kanban in its new place, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/kanban-moves.ts",
           "type": "registry:lib"
         }
       ]
@@ -22955,6 +23039,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tree-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-select-options",
+      "type": "registry:lib",
+      "title": "Tree Select options",
+      "description": "What Tree Select works out about its options: ticks, ways, loaded branches, search.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-select-options.ts",
           "type": "registry:lib"
         }
       ]

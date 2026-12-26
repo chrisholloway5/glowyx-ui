@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 606,
+    "components": 611,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -15,6 +15,7 @@
       "angle-slider": "Angle Slider | Turns a dial to choose an angle, or a value on a knob.",
       "async-combobox": "Async Combobox | Finds one or several options on a server, page by page, with all states shown.",
       "checkbox-tree": "Checkbox Tree | Nested checkboxes on the page, for rights and scopes, where parents tick children.",
+      "filter-bar": "Filter Bar | Conditions as chips above a list: add one, change its value, take it away.",
       "floating-label": "Floating Label | A field with its label inside the frame, that moves up and stays readable.",
       "key-value-editor": "Key Value Editor | Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
       "mentions-input": "Mentions Input | A text area that suggests people, topics or commands after @, # or /.",
@@ -28,6 +29,7 @@
       "split-input": "Split Input | Shares 100 percent, or any total, between several lines, and says what is left.",
       "theme-toggle": "Theme Toggle | Switches between light, dark and the system's theme.",
       "transfer-list": "Transfer List | Moves entries between two lists: what is there and what is chosen.",
+      "tree-select": "Tree Select | Chooses one or several entries of a tree in a dropdown, with search.",
       "unit-input": "Unit Input | A number with its unit: weight, length, storage or time, converted when asked."
     },
     "dates": {
@@ -61,11 +63,13 @@
       "empty-illustrations": "Empty Illustrations | Pictures for lists, searches, inboxes and carts with nothing in them.",
       "error-illustrations": "Error Illustrations | Pictures for pages not found, broken, offline, closed or forbidden.",
       "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
+      "kanban": "Kanban | A board of columns with cards that move from one to the next.",
       "person-parts": "Person Parts | A colleague's picture, name, role and links, for team pages of every shape.",
       "question-list": "Question List | Questions that open to their answers, with an address for each one.",
       "quote-parts": "Quote Parts | A customer's words with who said them, where and when, and a mark on sample text.",
       "sortable-tree": "Sortable Tree | A nested list people arrange by dragging, from a menu or with the keyboard.",
-      "swipe-actions": "Swipe Actions | Actions behind a row that a swipe brings out, and the same ones in a menu."
+      "swipe-actions": "Swipe Actions | Actions behind a row that a swipe brings out, and the same ones in a menu.",
+      "vote": "Vote | Votes up, or up and down, with their sum, for ideas, answers and comments."
     },
     "media": {
       "audio-recorder": "Audio Recorder | Records a voice note, plays it back and hands over the file.",
@@ -73,6 +77,7 @@
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
       "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
+      "pan-zoom": "Pan Zoom | A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
       "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
     },
     "navigation": {

@@ -576,16 +576,20 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
   const land = () => {
     for (const animation of gliding.current.splice(0)) animation.cancel();
   };
-  const glide = (from: Map<string, Box>) => {
+  /** Lets items glide from where they were, and brings one of them into view if a key or a menu has moved it. */
+  const glide = (from: Map<string, Box>, follow?: string) => {
     land();
-    if (reduced) return;
     const ways: [HTMLElement, number, number][] = [];
-    for (const [item, box] of from) {
+    for (const [item, box] of reduced ? [] : from) {
       const element = items.current.get(item);
       if (!element?.isConnected) continue;
       const now = boxOf(element);
       const [x, y] = [box.left - now.left, box.top - now.top];
       if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) ways.push([element, x, y]);
+    }
+    // Before it glides: until then it is where it will be, and after that where it was, which may be all that shows.
+    if (follow !== undefined) {
+      items.current.get(follow)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     }
     for (const [element, x, y] of ways) {
       const way = [{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }];
@@ -605,7 +609,7 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
           options.onMove(move);
         });
       } finally {
-        glide(from);
+        glide(from, keepFocus ? move.item : undefined);
       }
       if (!keepFocus) return;
       const focus = () => {
@@ -619,7 +623,6 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
       focus();
       // A menu gives the focus back only when it has closed, to a button that may be gone by then.
       requestAnimationFrame(() => requestAnimationFrame(focus));
-      items.current.get(move.item)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     },
   );
   const moveTo = useStableCallback((item: string, to: DragOrderPlace) => {
@@ -684,6 +687,8 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
     if (!now) return undefined;
     const wardrobe = createWardrobe();
     const { dress } = wardrobe;
+    /** What stands aside for it. */
+    let aside: HTMLElement[] = [];
     drag.current = now;
     const { element, home } = now;
     const putDown =
@@ -730,7 +735,11 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
       const over = target.takes ? { group: target.id, index } : now.from;
       if (same(over, now.over)) return;
       now.over = over;
-      for (const [other, { x, y }] of slides(now, orientation)) {
+      const ways = slides(now, orientation);
+      // The items of a group that it has left again go back.
+      for (const other of aside) if (!ways.has(other)) ways.set(other, { x: 0, y: 0 });
+      aside = [...ways].flatMap(([other, { x, y }]) => (x || y ? [other] : []));
+      for (const [other, { x, y }] of ways) {
         dress(other, {
           transition: reduced ? "none" : `transform ${GLIDE.duration}ms ${GLIDE.easing}`,
           transform: x || y ? `translate(${x}px, ${y}px)` : "",

@@ -1084,6 +1084,10 @@
       "types": "./dist/components/ui/file-upload.d.ts",
       "default": "./dist/components/ui/file-upload.js"
     },
+    "./filter-bar": {
+      "types": "./dist/components/ui/filter-bar.d.ts",
+      "default": "./dist/components/ui/filter-bar.js"
+    },
     "./find-text": {
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
@@ -1359,6 +1363,14 @@
     "./journey-map": {
       "types": "./dist/components/charts/journey-map.d.ts",
       "default": "./dist/components/charts/journey-map.js"
+    },
+    "./kanban": {
+      "types": "./dist/components/ui/kanban.d.ts",
+      "default": "./dist/components/ui/kanban.js"
+    },
+    "./kanban-moves": {
+      "types": "./dist/lib/kanban-moves.d.ts",
+      "default": "./dist/lib/kanban-moves.js"
     },
     "./kbd": {
       "types": "./dist/components/ui/kbd.d.ts",
@@ -1731,6 +1743,10 @@
     "./pagination-range": {
       "types": "./dist/lib/pagination-range.d.ts",
       "default": "./dist/lib/pagination-range.js"
+    },
+    "./pan-zoom": {
+      "types": "./dist/components/ui/pan-zoom.d.ts",
+      "default": "./dist/components/ui/pan-zoom.js"
     },
     "./parcel-state-icon": {
       "types": "./dist/components/icons/parcel-state-icon.d.ts",
@@ -2800,6 +2816,10 @@
       "types": "./dist/lib/tree-data.d.ts",
       "default": "./dist/lib/tree-data.js"
     },
+    "./tree-select": {
+      "types": "./dist/components/ui/tree-select.d.ts",
+      "default": "./dist/components/ui/tree-select.js"
+    },
     "./truncate": {
       "types": "./dist/components/ui/truncate.d.ts",
       "default": "./dist/components/ui/truncate.js"
@@ -3323,6 +3343,10 @@
     "./volume-icon": {
       "types": "./dist/components/icons/volume-icon.d.ts",
       "default": "./dist/components/icons/volume-icon.js"
+    },
+    "./vote": {
+      "types": "./dist/components/ui/vote.d.ts",
+      "default": "./dist/components/ui/vote.js"
     },
     "./voucher": {
       "types": "./dist/components/ui/voucher.d.ts",
