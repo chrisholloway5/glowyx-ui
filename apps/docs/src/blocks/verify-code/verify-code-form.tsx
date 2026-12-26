@@ -17,6 +17,7 @@ import {
   Link,
   OTPField,
   safeUrl,
+  secondsToWait,
   useFormSubmit,
   useGoneOn,
   useReturnPath,
@@ -135,7 +136,8 @@ export function VerifyCodeForm({
     async (code, options): Promise<FormResult<{ href?: string | undefined }>> => {
       const answer = await (onVerify ?? pretendToVerify)(code, options);
       if (answer.ok) return answer;
-      const { triesLeft, expired, message, retryAfter } = answer;
+      const { triesLeft, expired, message } = answer;
+      const retryAfter = secondsToWait(answer.retryAfter);
       if (message || retryAfter) return { ok: false, message, retryAfter };
       setIsDead(expired === true || triesLeft === 0);
       const wrong = triesLeft ? `${labels.wrong} ${labels.left(triesLeft)}` : labels.wrong;
@@ -175,10 +177,9 @@ export function VerifyCodeForm({
       }
       return { ok: true as const, retryAfter: answer.retryAfter };
     }
-    return {
-      ...answer,
-      message: answer.message ?? (answer.retryAfter ? labels.resend.tooMany : undefined),
-    };
+    const retryAfter = secondsToWait(answer.retryAfter);
+    const message = answer.message ?? (retryAfter && labels.resend.tooMany);
+    return { ok: false as const, message: message || undefined, retryAfter };
   };
 
   const problem = [message, waiting && labels.wait(time)].filter(Boolean).join(" ");

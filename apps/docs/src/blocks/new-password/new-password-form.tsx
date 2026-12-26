@@ -23,11 +23,12 @@ import {
   passwordRule,
   Spinner,
   safeUrl,
+  secondsToWait,
   useFormSubmit,
   useGoneOn,
   useReturnPath,
-  useStepFocus,
   useReturns,
+  useStepFocus,
   useWaitUntil,
 } from "glowyx-ui";
 import { UnlinkIcon } from "lucide-react";
@@ -210,7 +211,7 @@ export function NewPasswordForm({
       const { dead, errors, message, retryAfter } = answer;
       if (dead && !options.signal.aborted) setLink({ ok: false, dead });
       setRefused(Boolean(errors?.password));
-      return { ok: false, errors, message, retryAfter };
+      return { ok: false, errors, message, retryAfter: secondsToWait(retryAfter) };
     },
     {
       onDone: (data) => {
@@ -229,10 +230,10 @@ export function NewPasswordForm({
   const { waiting, time } = useWaitUntil(retryAt, locale);
   useGoneOn(pending && !done, reset);
 
-  // A field that somebody passes by is no mistake. It is one after a press on the button.
   // Back with the back button, the browser shows this page as it was left. A new field is empty.
   const visit = useReturns();
 
+  // A field that somebody passes by is no mistake. It is one after a press on the button.
   const pressed = useRef(false);
   const isGoodEnough = (value: unknown) =>
     value
@@ -276,10 +277,9 @@ export function NewPasswordForm({
             offlineMessage={labels.checkingFailed}
             send={async (signal) => {
               const answer = await onNewLink(token.current, { signal });
-              return {
-                ...answer,
-                message: answer.message ?? (answer.retryAfter ? labels.resend.tooMany : undefined),
-              } as FormResult;
+              const retryAfter = answer.ok ? answer.retryAfter : secondsToWait(answer.retryAfter);
+              const message = answer.message ?? (retryAfter && labels.resend.tooMany);
+              return { ...answer, retryAfter, message: message || undefined } as FormResult;
             }}
             labels={{ ...labels.resend, again: labels.newLink }}
           />

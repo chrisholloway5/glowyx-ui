@@ -263,6 +263,20 @@ it("takes the password out of a page that comes back from the browser's memory",
   expect(username()).toHaveValue("ada@example.com");
 });
 
+describe("a server without a time to wait", () => {
+  // As `Number(reply.headers.get("retry-after"))` gives it, without that header or with a date in it.
+  it.each([0, Number.NaN])(
+    "says that it was too often and not that the pair is wrong (%s)",
+    async (retryAfter) => {
+      render(<SignInCard onSignIn={answering({ ok: false, retryAfter })} />);
+      await signIn();
+      await waitFor(() => expect(said("alert")).toMatch(/one try too many\. It goes on at/));
+      expect(screen.queryByText(labels.wrong)).toBeNull();
+      expect(submit()).toHaveAttribute("aria-disabled", "true");
+    },
+  );
+});
+
 it("tries again with another address and the same password", async () => {
   const onSignIn = answering({ ok: false });
   render(<SignInCard onSignIn={onSignIn} />);

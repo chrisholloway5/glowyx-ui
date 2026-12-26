@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -210,4 +210,27 @@ it("says that it is a sample", async () => {
   render(<VerifyCode />);
   await enter("123456");
   expect(await screen.findByText(/This is a sample: no code was sent/)).toBeInTheDocument();
+});
+
+// As `Number(reply.headers.get("retry-after"))` gives it, without that header or with a date in it.
+it.each([0, Number.NaN])(
+  "doesn't call a code wrong that nobody has looked at (%s)",
+  async (retryAfter) => {
+    render(<VerifyCode onVerify={answering({ ok: false, retryAfter })} />);
+    await enter("123456");
+    expect(await screen.findByText(/one try too many\. It goes on at/)).toBeInTheDocument();
+    expect(first()).not.toHaveAttribute("aria-invalid", "true");
+  },
+);
+
+it("takes the whole code that a phone puts into the first box, and one with a dash", async () => {
+  for (const text of ["482913", "482 913", "482-913"]) {
+    const onVerify = answering({ ok: true });
+    render(<VerifyCode onVerify={onVerify} onDone={() => {}} />);
+    // Without a key and without a paste.
+    fireEvent.input(first(), { target: { value: text } });
+    await waitFor(() => expect(onVerify.mock.calls[0]?.[0]).toBe("482913"));
+    expect(onVerify).toHaveBeenCalledTimes(1);
+    cleanup();
+  }
 });

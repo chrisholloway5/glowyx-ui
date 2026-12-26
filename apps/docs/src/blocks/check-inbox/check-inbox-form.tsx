@@ -18,6 +18,7 @@ import {
   FieldError,
   FieldLabel,
   Form,
+  secondsToWait,
   useFormSubmit,
   useInterval,
   useReturnPath,
@@ -172,7 +173,9 @@ export function CheckInboxForm({
   >(
     async ({ email }, options) => {
       const answer = await change(email, options);
-      return answer.ok ? { ok: true, data: { id: answer.resendId } } : answer;
+      return answer.ok
+        ? { ok: true, data: { id: answer.resendId } }
+        : { ...answer, retryAfter: secondsToWait(answer.retryAfter) };
     },
     {
       onDone: (data, { email }) => {
@@ -247,10 +250,9 @@ export function CheckInboxForm({
                 if (!onResend) setIsSample(true);
                 return { ok: true, retryAfter: answer.retryAfter };
               }
-              return {
-                ...answer,
-                message: answer.message ?? (answer.retryAfter ? labels.resend.tooMany : undefined),
-              };
+              const retryAfter = secondsToWait(answer.retryAfter);
+              const message = answer.message ?? (retryAfter && labels.resend.tooMany);
+              return { ok: false, message: message || undefined, retryAfter };
             }}
             labels={labels.resend}
             className="w-full"

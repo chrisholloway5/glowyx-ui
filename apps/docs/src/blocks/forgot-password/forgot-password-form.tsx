@@ -18,8 +18,8 @@ import {
   FieldError,
   FieldLabel,
   Form,
-  type FormResult,
   Link,
+  secondsToWait,
   useFormSubmit,
   useGoneOn,
   useReturnPath,
@@ -106,11 +106,19 @@ export function ForgotPasswordForm({
   const stop = useStepFocus<HTMLHeadingElement & HTMLInputElement>(isSent ? "sent" : "ask");
   const Heading = `h${headingLevel}` as "h1";
 
-  const ask = onRequest ?? pretendToSend;
-  const { submit, pending, errors, message, retryAt, reset } = useFormSubmit<{ email: string }>(
-    async (values, options): Promise<FormResult> => {
-      const answer = await ask(values, options);
-      return answer.ok || !(answer.message || answer.retryAfter) ? { ok: true } : answer;
+  const ask: ForgotPasswordAction = async (values, options) => {
+    const answer = await (onRequest ?? pretendToSend)(values, options);
+    if (answer.ok) return answer;
+    const { message, retryAfter } = answer;
+    // Without a reason it may be that nobody has this address, which is nobody's business.
+    return message || retryAfter !== undefined
+      ? { ok: false, message, retryAfter: secondsToWait(retryAfter) }
+      : { ok: true };
+  };
+  const { submit, pending, errors, message, retryAt, reset } = useFormSubmit(ask, {
+    onDone: (_, values) => {
+      setEmail(values.email);
+      setIsSent(true);
     },
     {
       onDone: (_, values) => {

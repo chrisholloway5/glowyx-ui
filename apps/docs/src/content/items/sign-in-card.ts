@@ -19,11 +19,11 @@ export default {
   ],
   makeItYours: [
     {
-      text: "The card sends nothing by itself. Pass your request as `onSignIn`, from a file that begins with “use client”, and delete `sign-in-card-sample.ts`. `{ ok: false }` alone is a pair that doesn't match; what `onSignIn` throws counts as no answer:",
+      text: "The card sends nothing by itself. Pass your request as `onSignIn`, from a file that begins with “use client”, and delete `sign-in-card-sample.ts`. `{ ok: false }` alone is a pair that doesn't match, one with `retryAfter` is a try too many, and what `onSignIn` throws counts as no answer:",
       code: '<SignInCard\n  onSignIn={async (values, { signal }) => {\n    const reply = await fetch("/api/sign-in", {\n      method: "POST",\n      headers: { "content-type": "application/json" },\n      body: JSON.stringify(values),\n      signal,\n    });\n    if (reply.status === 401) return { ok: false };\n    if (reply.status === 429) {\n      return { ok: false, retryAfter: Number(reply.headers.get("retry-after")) };\n    }\n    if (!reply.ok) throw new Error("Signing in failed");\n    return { ok: true };\n  }}\n/>',
     },
     {
-      text: "Your server has the locks. Compare a slow hash (Argon2id, scrypt or bcrypt), and hash as well when the address is unknown, so that both take the same time. Give the same answer for both. Count the tries for each address and each network, also those for addresses without an account, and answer with the seconds to wait. The card makes none of this safe by itself.",
+      text: "Your server has the locks. Compare a slow hash (Argon2id, scrypt or bcrypt), and hash as well when the address is unknown, so that both take the same time. Give the same answer for both. Count the tries for each address and each network, also those for addresses without an account, and answer with the seconds to wait; without a number in `retryAfter` the card waits a minute. The card makes none of this safe by itself.",
     },
     {
       text: "Until you pass a function, the card pretends. As the password, `wrong` is refused, `wait` is one try too many, and `offline` gets no answer.",

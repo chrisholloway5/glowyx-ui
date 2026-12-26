@@ -22,11 +22,12 @@ import {
   PasswordStrength,
   passwordRule,
   safeUrl,
+  secondsToWait,
   useFormSubmit,
   useGoneOn,
   useReturnPath,
-  useWaitUntil,
   useReturns,
+  useWaitUntil,
 } from "glowyx-ui";
 import { type ReactNode, useRef, useState } from "react";
 import { labels as ourLabels, strength as ourStrength } from "./sign-up-card-data";
@@ -152,7 +153,7 @@ export function SignUpCardForm({
         ok: false,
         errors: { ...errors, ...(taken && { email: labels.taken }) },
         message,
-        retryAfter,
+        retryAfter: secondsToWait(retryAfter),
       };
     },
     {

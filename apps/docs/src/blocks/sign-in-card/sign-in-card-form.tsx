@@ -18,13 +18,14 @@ import {
   Link,
   PasswordField,
   safeUrl,
+  secondsToWait,
   type UsePasskeyOptions,
   useFormSubmit,
   useGoneOn,
   usePasskey,
   useReturnPath,
-  useWaitUntil,
   useReturns,
+  useWaitUntil,
 } from "glowyx-ui";
 import { KeyRoundIcon } from "lucide-react";
 import { useRef, useState } from "react";
@@ -54,7 +55,10 @@ export type SignInAnswer =
       ok: false;
       /** Words of your own, for what isn't about the pair: signing in is closed for an hour. */
       message?: string | undefined;
-      /** After how many seconds it may be tried again. Count the tries of unknown addresses as well. */
+      /**
+       * After how many seconds it may be tried again, such as after the fifth try or for a locked account.
+       * Without a number in it, a minute. Count the tries of unknown addresses as well.
+       */
       retryAfter?: number | undefined;
     };
 
@@ -128,7 +132,8 @@ export function SignInCardForm({
     async (values, options): Promise<FormResult<{ href?: string | undefined }>> => {
       const answer = await ask(values, options);
       if (answer.ok) return answer;
-      const { message, retryAfter } = answer;
+      const { message } = answer;
+      const retryAfter = secondsToWait(answer.retryAfter);
       return message || retryAfter
         ? { ok: false, message, retryAfter }
         : { ok: false, errors: { password: labels.wrong } };
@@ -146,15 +151,15 @@ export function SignInCardForm({
   const keys = usePasskey({
     getSignInOptions: passkey?.getSignInOptions,
     onCredential: async (credential, what) => {
+      // One from the suggestions of the address field comes without a press on the button.
+      reset();
+      setWay("passkey");
       const answer = await passkey?.onCredential(credential, what);
       if (!answer || answer.ok) goOn();
       return answer;
     },
     // Among the suggestions of the address field, too.
     suggest: Boolean(passkey),
-      // One from the suggestions of the address field comes without a press on the button.
-      reset();
-      setWay("passkey");
     labels: labels.passkeyFailures,
   });
 
