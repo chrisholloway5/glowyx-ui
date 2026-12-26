@@ -318,9 +318,6 @@ const pressOnTheWay = (item: Locator, button: string) =>
     return { moving: all.length, moved: place() - before };
   }, button);
 
-/** A row is 60px high. On a busy machine Firefox can be off by two or three pixels while the rows move. */
-const LITTLE = 5;
-
 for (const [button, what] of [
   ["Add", "one is added above"],
   ["Dismiss 3", "the top one in view goes"],
@@ -332,7 +329,7 @@ for (const [button, what] of [
     await page.evaluate(() => scrollTo(0, 450));
     const { moving, moved } = await pressOnTheWay(page.getByTestId("row-6"), button);
     expect(moving).toBe(40);
-    expect(Math.abs(moved)).toBeLessThan(LITTLE);
+    expect(Math.abs(moved)).toBeLessThan(1);
   });
 }
 
@@ -342,10 +339,15 @@ test("rows that are making room stay put when one is added above", { tag: "@engi
   await open(page, "LongInPage");
   await atRest(page);
   await press(page);
-  await page.evaluate(() => scrollTo(0, 450));
+  // Firefox keeps a row where the eye has it, with the way it has gone since its last layout. On a busy
+  // machine that is many pixels by now, so they go back to where they set out.
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) animation.currentTime = 0;
+    scrollTo(0, 450);
+  });
   const { moving, moved } = await pressOnTheWay(page.getByTestId("row-6"), "Add");
   expect(moving).toBeGreaterThan(1);
-  expect(Math.abs(moved)).toBeLessThan(LITTLE);
+  expect(Math.abs(moved)).toBeLessThan(1);
 });
 
 test("a list that is shown with a new item in it has nothing to slide from", {
