@@ -123,9 +123,9 @@ function useBranch(part: string): Branch {
 }
 
 const listVars = {
-  sm: "[--nav-list-pad:var(--glowyx-nav-list-pad,0.625rem)] [--nav-list-row:var(--glowyx-nav-list-height,2rem)]",
-  md: "[--nav-list-pad:var(--glowyx-nav-list-pad,0.75rem)] [--nav-list-row:var(--glowyx-nav-list-height,2.25rem)]",
-  lg: "[--nav-list-pad:var(--glowyx-nav-list-pad,0.875rem)] [--nav-list-row:var(--glowyx-nav-list-height,2.5rem)]",
+  sm: "[--nav-list-pad:var(--glowyx-nav-list-pad,--spacing(2.5))] [--nav-list-row:var(--glowyx-nav-list-height,--spacing(8))]",
+  md: "[--nav-list-pad:var(--glowyx-nav-list-pad,--spacing(3))] [--nav-list-row:var(--glowyx-nav-list-height,--spacing(9))]",
+  lg: "[--nav-list-pad:var(--glowyx-nav-list-pad,--spacing(3.5))] [--nav-list-row:var(--glowyx-nav-list-height,--spacing(10))]",
 };
 
 const stackClasses = (variant: List["variant"]) =>
@@ -235,7 +235,7 @@ export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList(
     "nav",
     "nav-list",
     cn(
-      "[--glowyx-nav-list-control:1.75rem] pointer-coarse:[--glowyx-nav-list-control:2.25rem] pointer-coarse:[--nav-list-row:max(2.75rem,var(--glowyx-nav-list-height,2.75rem))]",
+      "[--glowyx-nav-list-control:1.75rem] pointer-coarse:[--glowyx-nav-list-control:2.25rem] pointer-coarse:[--nav-list-row:max(--spacing(11),var(--glowyx-nav-list-height,0px))]",
       listVars[size],
       collapsed ? "w-fit" : "w-full min-w-0",
     ),
@@ -687,12 +687,14 @@ function useRowClasses() {
   const collapsed = useContext(PlaceContext).as === "icons";
   return cn(
     navItemClasses({ size, variant, collapsed }),
+    // The space above and below follows the height, so that one line stays in the middle.
+    "min-h-(--nav-list-row) py-[calc((var(--nav-list-row)-1lh)/2)] pointer-coarse:min-h-(--nav-list-row) pointer-coarse:py-[calc((var(--nav-list-row)-1lh)/2)]",
     collapsed
       ? // What isn't ours, such as a translated name, is a name too: in an element, or as bare text
         // from a component, which only its size can hide.
-        "[&>:not([data-slot])]:sr-only [&]:text-[0px]"
+        "w-(--nav-list-row) pointer-coarse:w-(--nav-list-row) [&>:not([data-slot])]:sr-only [&]:text-[0px]"
       : // Icon, count and arrow stay on the first line of a long name, beside the button of the row.
-        "peer/nav-row items-start pe-(--glowyx-nav-list-end)",
+        "peer/nav-row items-start px-(--nav-list-pad) pe-(--glowyx-nav-list-end)",
     variant === "line" && "border-s-0",
     "data-late:[&>[data-slot=nav-list-icon]]:hidden data-late:[&>[data-slot=nav-list-letter]]:hidden",
   );

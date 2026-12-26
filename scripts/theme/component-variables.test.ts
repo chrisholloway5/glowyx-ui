@@ -117,7 +117,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-menu-item-radius": ["var(--glowyx-radius-item, @item)"],
   "glowyx-menubar-height": ["2.25rem"],
   "glowyx-model-settings-gap": ["1rem"],
-  "glowyx-nav-list-height": ["2rem", "2.5rem", "2.75rem"],
+  "glowyx-nav-list-height": ["2rem", "2.5rem", "0px"],
   "glowyx-nav-list-pad": ["0.625rem", "0.875rem"],
   "glowyx-number-pad-gap": ["0.5rem"],
   "glowyx-number-pad-height": ["3rem", "4.5rem"],

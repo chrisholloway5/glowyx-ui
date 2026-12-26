@@ -287,7 +287,7 @@ export default {
     {
       name: "--glowyx-nav-list-height",
       default: "2.25rem",
-      description: "The least height of a link. Under a finger it's 44px at least.",
+      description: "The height of a link of one line. Under a finger it's 44px at least.",
     },
   ],
 } as const satisfies Item;
