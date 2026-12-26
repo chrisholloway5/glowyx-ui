@@ -157,7 +157,7 @@ export default {
     {
       id: "server",
       title: "On a server",
-      text: "A server can't know when the page will be read, so it draws dashes in tiles of the full size, and nothing moves when the numbers come. If each request is rendered anew, pass its time as `now` and the numbers are in the HTML.",
+      text: "A server can't know when the page will be read, so it draws dashes in tiles of the full size, and as a rule nothing moves when the numbers come. Days with three digits make their tile wider then, a sentence may need another place, and units that `showLeadingZeros={false}` leaves out go away. If each request is rendered anew, pass its time as `now` and the numbers are in the HTML.",
       code: '<Countdown to={sale.endsAt} now={requestTime} variant="tiles" />',
     },
     {
