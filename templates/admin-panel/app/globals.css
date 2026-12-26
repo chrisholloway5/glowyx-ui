@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "glowyx-ui/theme-only.css";
+@import "./glowyx-ui.css";
+@import "./look.css";
+
+/* `dark:` follows the class that ThemeScript sets, and not the device. */
+@custom-variant dark (&:where(.dark, .dark *));
