@@ -11,6 +11,7 @@ import {
   Printer,
   Shapes,
   Sheet,
+  TriangleAlert,
 } from "lucide-react";
 import {
   type ForwardedRef,
@@ -90,6 +91,7 @@ const fileNameOf = (name: string) =>
 
 /** Whether this browser takes a picture. Only pages on https have a clipboard that does. */
 const takesImages = () =>
+  typeof navigator === "object" &&
   typeof navigator.clipboard?.write === "function" &&
   typeof ClipboardItem === "function" &&
   ClipboardItem.supports?.("image/png") !== false;
@@ -232,10 +234,14 @@ export type ChartExportProps = ChartExportOwnProps &
 
 const usual: readonly ChartExportFormat[] = ["png", "svg", "csv"];
 
+/** Of the figures of this library three aren't charts. */
+const charts =
+  'figure[data-slot]:not([data-slot="figure"],[data-slot="code-block"],[data-slot="blockquote"])';
+
 /** The first chart in the smallest part of the page that has one. */
 function nearestChart(from: Element | null): Element | null {
   for (let around = from?.parentElement; around; around = around.parentElement) {
-    const chart = around.querySelector("figure[data-slot]");
+    const chart = around.querySelector(charts);
     if (chart) return chart;
   }
   return null;
@@ -301,6 +307,8 @@ export const ChartExport = forwardRef<HTMLButtonElement, ChartExportProps>(funct
   }, [state]);
 
   const run = async (format: ChartExportFormat) => {
+    // The second press of two makes no second file.
+    if (work.pending) return;
     setState(null);
     try {
       if (format === "print") {
@@ -331,7 +339,9 @@ export const ChartExport = forwardRef<HTMLButtonElement, ChartExportProps>(funct
     setPlace(container && "current" in container ? container.current : (container ?? null));
   }, [container]);
 
-  const Icon = spins ? LoaderCircle : state === "done" ? Check : Download;
+  // The open menu says it in words.
+  const failed = state === "failed" && !open;
+  const Icon = spins ? LoaderCircle : failed ? TriangleAlert : state === "done" ? Check : Download;
   const whole = (
     <>
       <Menu
@@ -340,7 +350,8 @@ export const ChartExport = forwardRef<HTMLButtonElement, ChartExportProps>(funct
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
-          if (next) setState(null);
+          // Not when it opens: what failed while it was closed is still to be read.
+          if (!next) setState(null);
         }}
       >
         <MenuTrigger
@@ -368,6 +379,7 @@ export const ChartExport = forwardRef<HTMLButtonElement, ChartExportProps>(funct
                 className={cn(
                   spins && "animate-spin motion-reduce:animate-none",
                   state === "done" && !spins && "text-success forced-colors:text-inherit",
+                  failed && !spins && "text-destructive forced-colors:text-inherit",
                 )}
               />
               {trigger === "text" ? <span>{text.text}</span> : null}

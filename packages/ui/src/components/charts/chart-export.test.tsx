@@ -1,6 +1,7 @@
 import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type ReactNode, type RefObject } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AreaChart } from "./area-chart.js";
 import {
@@ -218,6 +219,65 @@ describe("ChartExport", () => {
     show({ formats: ["print"] });
     await pick("Print");
     await waitFor(() => expect(print).toHaveBeenCalled());
+  });
+
+  it("passes by a figure that is no chart, such as a code block above it", async () => {
+    show(
+      {},
+      <>
+        <figure data-slot="code-block" aria-label="Code" />
+        <figure data-slot="figure" aria-label="Around">
+          {figure("Sales")}
+        </figure>
+      </>,
+    );
+    await pick(/vector/);
+    await waitFor(() => expect(saved()?.[1]).toBe("sales.svg"));
+  });
+
+  it("saves one file for a double press", async () => {
+    let finish = (_: Blob) => {};
+    mocks.svgToPng.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    show();
+    await userEvent.click(trigger());
+    await userEvent.dblClick(await screen.findByRole("menuitem", { name: /Download image/ }));
+    await act(async () => finish(new Blob()));
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    expect(mocks.svgToPng).toHaveBeenCalledTimes(1);
+    expect(mocks.downloadFile).toHaveBeenCalledTimes(1);
+  });
+
+  it("says that it failed when the menu is opened again, if it was closed meanwhile", async () => {
+    let fail = (_: Error) => {};
+    mocks.svgToPng.mockReturnValueOnce(
+      new Promise((_, reject) => {
+        fail = reject;
+      }),
+    );
+    show();
+    await pick(/Download image/);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await act(async () => fail(new Error("too large")));
+    await waitFor(() =>
+      expect(trigger().querySelector("svg")?.getAttribute("class")).toContain("triangle-alert"),
+    );
+    await userEvent.click(trigger());
+    expect(await screen.findByRole("menu")).toHaveTextContent(/couldn't be exported/);
+    // Read once, it is gone.
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await userEvent.click(trigger());
+    expect(await screen.findByRole("menu")).not.toHaveTextContent(/couldn't be exported/);
+  });
+
+  it("renders on a server that knows no navigator", () => {
+    vi.stubGlobal("navigator", undefined);
+    expect(renderToString(<ChartExport formats={["copy-image"]} />)).toContain("chart-export");
   });
 
   it("stands where `container` says", () => {
