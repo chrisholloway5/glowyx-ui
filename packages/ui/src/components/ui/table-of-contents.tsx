@@ -763,7 +763,7 @@ export const TableOfContentsLink = forwardRef<HTMLElement, TableOfContentsLinkPr
               data-slot="table-of-contents-dot"
               className={cn(
                 wide.shows,
-                "ms-auto h-0.5 rounded-full bg-muted-foreground/60 transition-colors duration-150 group-hover/toc-link:bg-foreground group-aria-[current=location]/toc-link:w-7 group-aria-[current=location]/toc-link:bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-aria-[current=location]/toc-link:bg-[HighlightText]",
+                "ms-auto h-0.5 rounded-full bg-muted-foreground/60 transition-colors duration-150 group-hover/toc-link:bg-foreground group-aria-[current=location]/toc-link:w-7 group-aria-[current=location]/toc-link:bg-(--glowyx-table-of-contents-fill,--theme(--color-primary)) motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-hover/toc-link:bg-[CanvasText] forced-colors:group-aria-[current=location]/toc-link:bg-[HighlightText]",
                 depth === 0 ? "w-5" : "w-3",
               )}
             />

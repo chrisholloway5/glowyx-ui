@@ -269,6 +269,7 @@ export const SliderMark = forwardRef<HTMLSpanElement, SliderMarkProps>(function 
           "absolute rounded-full bg-input group-data-filled/mark:bg-primary",
           "group-data-[tone=neutral]/slider:group-data-filled/mark:bg-foreground",
           "forced-colors:bg-[CanvasText] forced-colors:group-data-filled/mark:bg-[Highlight]",
+          "forced-colors:group-data-[tone=neutral]/slider:group-data-filled/mark:bg-[Highlight]",
           vertical
             ? "start-0 h-0.5 w-1.5 translate-y-1/2"
             : "top-0 h-1.5 w-0.5 -translate-x-1/2 rtl:translate-x-1/2",
