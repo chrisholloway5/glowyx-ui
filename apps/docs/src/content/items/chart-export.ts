@@ -196,12 +196,12 @@ export default {
     {
       id: "in-a-chart",
       title: "In a chart",
-      text: "In the header of a card it finds the chart by itself: the first one in the smallest part of the page that has one. Give a `target` where that isn't the one you mean. As a child of a chart on a Chart Frame, such as Area Chart, it stands above the plot, or in the `container` you name, and the data has the rows and the series that show.",
+      text: "In the header of a card it finds the chart by itself: the first one in the smallest part of the page that has one. Give a `target` where that isn't the one you mean, and for a Sparkline, which it passes by. As a child of a chart on a Chart Frame, such as Area Chart, it stands above the plot, or in the `container` you name, and the data has the rows and the series that show.",
     },
     {
       id: "picture",
       title: "What is in the picture",
-      text: "The chart as it stands on the page, in its colours and its mode, with its name on top. All of it is there, also what one has to scroll to. Tooltips, guides and buttons stay out, and so does what you hide on paper with `print:hidden`.",
+      text: "The chart as it stands on the page, in its colours and its mode, with its name on top. All of it is there, also what one has to scroll to. Tooltips, guides and buttons stay out, and so does what you hide on paper with `print:hidden`. What stands beside the chart isn't there either, such as the path above a Drill-Down Bar Chart: name the open branch in `title`.",
     },
     {
       id: "svg",

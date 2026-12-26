@@ -10,6 +10,7 @@ import {
   type UseChartExportOptions,
   useChartExport,
 } from "./chart-export.js";
+import { LinearGauge } from "./linear-gauge.js";
 
 const mocks = vi.hoisted(() => ({
   downloadFile: vi.fn((_file: Blob, _name: string) => {}),
@@ -233,6 +234,12 @@ describe("ChartExport", () => {
     );
     await pick(/vector/);
     await waitFor(() => expect(saved()?.[1]).toBe("sales.svg"));
+  });
+
+  it("finds a gauge, which is no figure", async () => {
+    show({}, <LinearGauge value={70} label="Disk space" />);
+    await pick(/vector/);
+    await waitFor(() => expect(saved()?.[1]).toBe("disk-space.svg"));
   });
 
   it("saves one file for a double press", async () => {

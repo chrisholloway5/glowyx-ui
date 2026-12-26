@@ -234,9 +234,9 @@ export type ChartExportProps = ChartExportOwnProps &
 
 const usual: readonly ChartExportFormat[] = ["png", "svg", "csv"];
 
-/** Of the figures of this library three aren't charts. */
+/** Of the figures of this library three aren't charts, and two charts are no figures. */
 const charts =
-  'figure[data-slot]:not([data-slot="figure"],[data-slot="code-block"],[data-slot="blockquote"])';
+  'figure[data-slot]:not([data-slot="figure"],[data-slot="code-block"],[data-slot="blockquote"]),[data-slot="linear-gauge"],[data-slot="liquid-gauge"]';
 
 /** The first chart in the smallest part of the page that has one. */
 function nearestChart(from: Element | null): Element | null {
