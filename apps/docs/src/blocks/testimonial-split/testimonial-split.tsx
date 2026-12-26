@@ -150,19 +150,21 @@ function Results({
   results: readonly MeasuredResult[];
   className?: string | undefined;
 }) {
+  const widest = Math.max(1, ...results.map(({ value }) => widthOf(value)));
   return (
     <dl
       className={cn(
         "mt-10 grid min-w-0 grid-cols-1 gap-x-8 @2xl:grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))]",
         className,
       )}
+      // All in one size: that of the widest.
+      style={{ "--widest": widest.toFixed(2) } as CSSProperties}
     >
       {results.map(({ value, label, basis }) => (
         <div
           key={`${label} ${value}`}
           // On a phone the figures stand below one another, each with its words beside it.
           className="grid min-w-0 grid-cols-1 content-start gap-x-4 border-border border-t py-4 @[20rem]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @2xl:grid-cols-1 @2xl:pb-0"
-          style={{ "--widest": widthOf(value).toFixed(2) } as CSSProperties}
         >
           <dt className="min-w-0 text-pretty font-medium @[20rem]:col-start-2 @2xl:col-start-1 @2xl:row-start-2 @2xl:mt-3">
             {label}

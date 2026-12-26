@@ -33,6 +33,10 @@ test("a long figure stays on its line and in its place", { tag }, async ({ page 
         }),
       );
       expect(wrong, `at ${width} px`).toEqual([]);
+      const sizes = await page
+        .locator("dd > bdi")
+        .evaluateAll((figures) => figures.map((figure) => getComputedStyle(figure).fontSize));
+      expect(new Set(sizes).size, `sizes at ${width} px: ${sizes}`).toBe(1);
     }
   }
 });
