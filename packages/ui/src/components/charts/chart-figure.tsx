@@ -7,6 +7,7 @@ import {
   type FocusEvent,
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
   type ReactNode,
   type RefObject,
   useContext,
@@ -20,6 +21,7 @@ import type { ChartCursor } from "../../hooks/use-chart-cursor.js";
 import type { ChartAnimate } from "../../hooks/use-chart-motion.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
+import { goesBack } from "../../lib/goes-back.js";
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
 const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
@@ -194,6 +196,7 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
     children,
     onFocus,
     onBlur,
+    onKeyDown,
     ...props
   },
   ref: ForwardedRef<HTMLElement>,
@@ -242,6 +245,11 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
       onBlur: (event: FocusEvent<HTMLElement>) => {
         onBlur?.(event);
         on.current = null;
+      },
+      // Last, so that a chart that goes up a level with the key does so first.
+      onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        onKeyDown?.(event);
+        if (goesBack(event)) event.preventDefault();
       },
       children: (
         <DescriptionContext.Provider value={words ? wordsId : undefined}>

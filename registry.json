@@ -23833,6 +23833,18 @@
       ]
     },
     {
+      "name": "goes-back",
+      "type": "registry:lib",
+      "title": "Goes back",
+      "description": "Knows the key with which Safari goes back a page from a chart's slider.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/goes-back.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "gradient-css",
       "type": "registry:lib",
       "title": "Gradient CSS",
