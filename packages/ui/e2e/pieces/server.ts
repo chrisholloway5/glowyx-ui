@@ -1,7 +1,10 @@
 /**
  * Renders every example, block and table of variants on a server and lets React take the HTML over, on
  * React 18 and on 19: neither may say a word. The browser is in another time zone than the server,
- * speaks another language and comes a day later, as visitors of a static site do.
+ * speaks another language and comes a day later, as visitors of a static site do. It is of another year,
+ * too, and writes dates, numbers and lists in other words (other-words.ts): what holds such a text has
+ * `suppressHydrationWarning`. React then says nothing of another day either, so each page is also drawn
+ * once more in that zone and a day later, and has to be the same to the letter.
  *
  *   node packages/ui/e2e/pieces/server.ts [<id>…]
  *
@@ -20,6 +23,8 @@ import type { Job, Page } from "./server-run.ts";
 
 const here = import.meta.dirname;
 const versions = [18, 19] as const;
+/** From noon on it is tomorrow there for a server, whose clock is UTC. */
+const elsewhere = "Pacific/Auckland";
 const react18: { version: string } = createRequire(import.meta.url)("react-18");
 // An update of the packages behind these names would leave React 18 untested, and nothing else would say so.
 if (!react18.version.startsWith("18.")) {
@@ -70,7 +75,7 @@ function needsReact19(library: Library, { id, show, kind }: Shown): boolean {
     .some(({ from, names }) => from === "react" && names.some((name) => !(name in react18)));
 }
 
-/** Runs one half in a process with a time zone of its own, and gives the pages back with what it found. */
+/** Runs one part in a process with a time zone of its own, and gives the pages back with what it found. */
 function run(job: Job, folder: string, zone: string): Promise<Page[]> {
   const file = join(folder, `${job.phase}.json`);
   writeFileSync(file, JSON.stringify(job));
@@ -109,18 +114,18 @@ export async function serverProblems(shown: readonly Shown[]): Promise<string[]>
           folder,
           "UTC",
         );
-        const taken = await run(
-          {
-            phase: "hydrate",
-            module: module("hydrate"),
-            pages: sent.map((page) => ({ ...page, problems: [] })),
-          },
-          folder,
-          "Asia/Kolkata",
-        );
+        const pages = sent.map((page) => ({ ...page, problems: [] }));
+        const [taken, compared] = await Promise.all([
+          run({ phase: "hydrate", module: module("hydrate"), pages }, folder, elsewhere),
+          // One React is enough: which day it is doesn't depend on it.
+          react === 19
+            ? run({ phase: "compare", module: module("render"), pages }, folder, elsewhere)
+            : [],
+        ]);
         return [
           ...sent.flatMap((page) => page.problems.map(line(page, "on the server"))),
           ...taken.flatMap((page) => page.problems.map(line(page, "hydrating"))),
+          ...compared.flatMap((page) => page.problems.map(line(page, "elsewhere, a day later"))),
         ];
       } finally {
         rmSync(folder, { recursive: true, force: true });

@@ -73,7 +73,9 @@ export function LegalPage({
   const id = useId();
   const labels = { ...ourLabels, ...ownLabels };
   const day = (date: string) => (
-    <time dateTime={date}>{formatDate(date, { locale, dateStyle: "long" })}</time>
+    <time dateTime={date} suppressHydrationWarning>
+      {formatDate(date, { locale, dateStyle: "long" })}
+    </time>
   );
   const numberOf = (part: string) => parts.findIndex((one) => one.id === part) + 1;
   const told = new Set(summary.map(({ part }) => part));
@@ -194,7 +196,10 @@ export function LegalPage({
                         </>
                       )}
                       {changed && (
-                        <p className={cn("text-muted-foreground", note && "mt-2")}>
+                        <p
+                          className={cn("text-muted-foreground", note && "mt-2")}
+                          suppressHydrationWarning
+                        >
                           {labels.changed(formatDate(changed, { locale, dateStyle: "medium" }))}
                         </p>
                       )}
