@@ -2,7 +2,7 @@
 
 Glowyx UI is a free set of ready-made parts for websites and apps that are built with React: buttons, calendars, charts, whole pages and more. This page says what is finished, what is begun and which steps it lacks, and what comes in each version, piece by piece.
 
-**Out now:** version <!-- sync:version -->0.2.1<!-- /sync:version -->. It is what `npm install glowyx-ui` gives you.
+**Out now:** version <!-- sync:version -->0.2.2<!-- /sync:version -->. It is what `npm install glowyx-ui` gives you.
 
 **On this page:**
 
@@ -20,12 +20,12 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.2.2: fixes](#022-fixes) | finished, not released yet |  |
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 184 finished, 22 being made, 169 to come, 436 fonts and pairings being made |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 12 being made, 332 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
-| [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
+| [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
+| [0.2.1: fixes](#021-fixes) | out |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
 | [0.1.0: the first release](#010-the-first-release) | out |  |
 
@@ -402,38 +402,6 @@ The tests run on a computer, in Firefox and in the engines of Chrome and Safari.
 
 Nothing in this part is released yet. A tick means that it is finished and waits for its version. The rest is still to do.
 
-### 0.2.2: fixes
-
-**Goal:** repairs only.
-
-No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
-
-- [x] **Heatmap:** its cells are always drawn when the names of its columns stand upright, and no letter of the names is cut off.
-- [x] **Time Zone Select:** it also opens in a browser that is older than one of the time zones.
-- [x] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has. One with a log scale no longer stays empty.
-- [x] **Trace Chart:** the time that a step waited no longer counts as its own work.
-- [x] **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
-- [x] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
-- [x] **Events that repeat:** one that comes each month isn't left out in the night when the clock goes back.
-- [x] **Speed:** opening a menu beside a long table, adding a row and typing in a field inside it stay quick, and so does typing on a page in App Shell.
-- [x] **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
-- [x] **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
-- [x] **The keyboard's place:** Mobile Nav, Phone Input, Lightbox and Expanding Card leave it where it went while they closed, such as in the heading of a new page.
-- [x] **Country Select:** short names, such as Hong Kong, choose their country, also when a browser fills them in.
-- [x] **Form:** a server's error doesn't turn up at another field when its own has gone.
-- [x] **Narrow places:** a Link, Load More and the buttons at the foot of Mobile Nav break a long word.
-- [x] **From right to left:** the number of what has no room stays "+3" in Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph.
-- [x] **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Navbar, Nav Rail and Page Dots follow the focus ring of the page, Escape ends a drag over a grid of cells, the letters that match in Prompt Commands stay readable with forced colours, a window with a very long list opens sooner, and the animated weather and health icons need no script of their own.
-
-#### Before it can go out
-
-- [x] The points above have their ticks.
-- [x] The release adds the files that prove where they come from.
-- [ ] The random tests have run once without a fault.
-- [ ] Every check on GitHub is green.
-- [ ] The changelog says what each repair means for somebody who updates.
-- [ ] It is approved, and published on npm.
-
 ### 0.3.0: whole templates, sections, fonts and a Figma kit
 
 **Goal:** 750 or more React components, 10 whole templates, 500 or more fonts, 6,000 or more icons, 1,450 or more CSS variables and a Figma kit.
@@ -615,7 +583,7 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 178 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 178 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
 
@@ -1056,6 +1024,28 @@ Is there something that isn't on this page? [Open a component request](https://g
 ## What is out
 
 The [changelog](packages/ui/CHANGELOG.md) has every detail, and the [Component Catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) names every component.
+
+### 0.2.2: fixes
+
+No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change, but for two rare cases that the changelog names first.
+
+- **Safer links:** whatever leads somewhere drops an address that begins with `javascript:`. With React 18 such an address from a stranger could run in the page.
+- **Heatmap:** its cells are always drawn when the names of its columns stand upright, and no letter of the names is cut off.
+- **Time Zone Select:** it also opens in a browser that is older than one of the time zones.
+- **Charts:** they cope with numbers that are extremely small, and with years that no calendar has. One with a log scale no longer stays empty.
+- **Trace Chart:** the time that a step waited no longer counts as its own work.
+- **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
+- **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
+- **Events that repeat:** one that comes each month isn't left out in the night when the clock goes back.
+- **Speed:** opening a menu beside a long table, adding a row and typing in a field inside it stay quick, and so does typing on a page in App Shell.
+- **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
+- **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
+- **The keyboard's place:** Mobile Nav, Phone Input, Lightbox and Expanding Card leave it where it went while they closed, such as in the heading of a new page.
+- **Country Select:** short names, such as Hong Kong, choose their country, also when a browser fills them in.
+- **Form:** a server's error doesn't turn up at another field when its own has gone.
+- **Narrow places:** a Link, Load More and the buttons at the foot of Mobile Nav break a long word.
+- **From right to left:** the number of what has no room stays "+3" in Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph.
+- **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Navbar, Nav Rail and Page Dots follow the focus ring of the page, Escape ends a drag over a grid of cells, the letters that match in Prompt Commands stay readable with forced colours, a window with a very long list opens sooner, and the animated weather and health icons need no script of their own.
 
 ### 0.2.1: fixes
 
