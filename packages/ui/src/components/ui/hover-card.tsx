@@ -605,9 +605,15 @@ export const HoverCardHeader = forwardRef<HTMLElement, HoverCardHeaderProps>(
     return usePart(
       "div",
       "hover-card-header",
-      // With large text on a small screen, what stands beside the words goes above and below them.
-      // Below a cover the picture reaches half into it, with a ring in the colour of the card.
-      "flex flex-wrap items-start gap-3 [[data-slot=hover-card-media]+&>:where([data-size])[data-slot=avatar]]:-mt-9 [[data-slot=hover-card-media]+&>:where([data-size])[data-slot=avatar]]:ring-4 [[data-slot=hover-card-media]+&>:where([data-size])[data-slot=avatar]]:ring-popover",
+      cn(
+        // With large text on a small screen, what stands beside the words goes above and below them.
+        "flex flex-wrap items-start gap-3",
+        // Below a cover the picture reaches half into it, with a ring in the colour of the card. The header
+        // says so in variables: a rule that goes from the cover to the picture would have a browser style
+        // the pictures and buttons of a whole page again, as a menu opens beside them.
+        "[[data-slot=hover-card-media]+&]:[--glowyx-hover-card-lift:--spacing(-9)] [[data-slot=hover-card-media]+&]:[--glowyx-hover-card-ring:4px] [[data-slot=hover-card-media]+&]:[--glowyx-hover-card-ring-color:var(--popover)]",
+        "[:where(&)>:not(br):where([data-slot=avatar])]:mt-(--glowyx-hover-card-lift,0px) [:where(&)>:not(br):where([data-slot=avatar])]:ring-(length:--glowyx-hover-card-ring,0px) [:where(&)>:not(br):where([data-slot=avatar])]:ring-(color:--glowyx-hover-card-ring-color,currentcolor)",
+      ),
       {
         ...props,
         children: (

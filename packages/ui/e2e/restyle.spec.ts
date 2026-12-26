@@ -86,6 +86,20 @@ test.describe("on a page of an app with a long table", () => {
     expect(looked).toBeLessThan(60);
   });
 
+  // The page's own menu stands in a bar of its own. This one puts something beside what holds the table.
+  test("a menu right before the table leaves the buttons in its rows as they are", async ({
+    page,
+  }) => {
+    await open(page);
+    const columns = page.getByRole("button", { name: "Columns" });
+    await columns.hover();
+    const looked = await lookedAt(page, async () => {
+      await columns.click();
+      await page.getByRole("menuitem", { name: "Status" }).waitFor();
+    });
+    expect(looked).toBeLessThan(60);
+  });
+
   // As a dialog does, which holds the page still while it is open.
   test("a style of the whole page leaves what is in it as it is", async ({ page }) => {
     await open(page);
