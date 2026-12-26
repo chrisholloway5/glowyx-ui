@@ -54,6 +54,27 @@ describe("the line styles", () => {
     }
   });
 
+  it("keep the same dots with every pen, so that a cat has both its eyes in bold", () => {
+    const eyes = (x: number) =>
+      make(
+        { role: "dot", circle: [x, 12, 1] },
+        { role: "line", line: [18, 6, 18, 18], clear: 1.5 },
+      );
+    for (const [x, count] of [
+      [13.5, 1],
+      [14.5, 0],
+    ] as const) {
+      for (const width of [pens.outline, pens.bold]) {
+        const dots = visibleShapes(eyes(x).shapes, width).filter(({ role }) => role === "dot");
+        expect(dots, `${x} with ${width}`).toHaveLength(count);
+      }
+    }
+    const [hotel, bold] = (["outline", "bold"] as const).map((style) =>
+      art(readDrawing("hotel-check"), style),
+    );
+    expect(bold?.fill).toBe(hotel?.fill);
+  });
+
   it("keep no gap among the shapes of one part", () => {
     const { shapes } = make({ part: "user", clear: 1.5 });
     expect(visibleShapes(shapes, 1.5)).toEqual(shapes);
