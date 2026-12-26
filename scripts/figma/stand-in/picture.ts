@@ -16,6 +16,7 @@ import {
   type StandInNode,
   StandInText,
   StandInVector,
+  stretchesOf,
 } from "./nodes.ts";
 
 export type Mode = "Light" | "Dark";
@@ -187,14 +188,7 @@ export class Picture {
   }
 
   #text(node: StandInText): string {
-    const runs: { look: StandInText["letters"][number]; text: string }[] = [];
-    for (const [at, look] of node.letters.entries()) {
-      const last = runs.at(-1);
-      const letter = node.characters[at] ?? "";
-      if (last && last.look === look) last.text += letter;
-      else runs.push({ look, text: letter });
-    }
-    const spans = runs.map(({ look, text }) => {
+    const spans = stretchesOf(node).map(({ look, text }) => {
       const { weight, italic } = weightOf(look.font.style);
       const [fill] = look.fills;
       const spacing =

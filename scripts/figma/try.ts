@@ -10,53 +10,78 @@ import { Fonts } from "../../apps/figma/src/fonts.ts";
 import type { KitFrame, KitNode, KitText } from "../../apps/figma/src/kit.ts";
 import type { Supply } from "../../apps/figma/src/paint.ts";
 import { kitFonts } from "./fonts.ts";
-import type { Measure } from "./stand-in/document.ts";
+import { type Measure, weightOf } from "./stand-in/document.ts";
 import { makeStandIn } from "./stand-in/figma.ts";
-import type { StandInFrame, StandInNode, StandInText } from "./stand-in/nodes.ts";
+import {
+  type StandInFrame,
+  type StandInNode,
+  type StandInText,
+  stretchesOf,
+} from "./stand-in/nodes.ts";
 
 /** How far a layer may be from where the browser had it, in pixels. */
 export const NEAR = 0.75;
 
-const letterKey = (characters: string, size: number, style: string) =>
-  `${size.toFixed(2)}/${style}/${characters}`;
+/** What makes some words as wide and as high as they are. */
+interface Stretch {
+  text: string;
+  family: string;
+  weight: number;
+  size: number;
+  spacing: number;
+  line: number | undefined;
+  upper: boolean;
+}
+const keyOf = (stretches: readonly Stretch[]) =>
+  JSON.stringify(
+    stretches.map(({ text, family, weight, size, spacing, line, upper }) => [
+      ...[text, family, Math.round(weight / 100), upper],
+      // Figma keeps what it is given, and the browser a little less of it.
+      ...[size, spacing, line ?? -1].map((each) => Math.round(each * 100)),
+    ]),
+  );
+const ofKit = ({ runs }: KitText): Stretch[] =>
+  runs.map(({ text, family, weight, size, spacing = 0, line, upper = false }) => ({
+    ...{ text, family: kitFonts[family], weight, size, spacing, line, upper },
+  }));
+
+const ofLayer = (layer: StandInText): Stretch[] =>
+  stretchesOf(layer).map(({ look, text }) => ({
+    text,
+    family: look.font.family,
+    weight: weightOf(look.font.style).weight,
+    size: look.size,
+    spacing: look.spacing.unit === "PIXELS" ? look.spacing.value : 0,
+    line: "value" in look.line ? look.line.value : undefined,
+    upper: look.case === "UPPER",
+  }));
 
 /** Knows how large texts are because the browser measured them. */
 export class Ruler {
-  readonly #known = new Map<string, { width: number; height: number; lines: number }[]>();
+  readonly #known = new Map<string, { width: number; height: number }[]>();
 
   note(node: KitNode): void {
     if (node.kind === "frame") for (const child of node.children) this.note(child);
     if (node.kind !== "text") return;
-    const list = this.#list(node);
-    const { width, height, lines } = node;
+    const key = keyOf(ofKit(node));
+    const { width, height } = node;
     // A text that fills more than it needs says nothing about its letters.
-    list.push({ width: node.across === "HUG" ? width : -width, height, lines });
-  }
-  #list({ runs }: KitText) {
-    const [first] = runs;
-    const words = runs.map(({ text }) => text).join("");
-    const key = letterKey(words, first?.size ?? 0, `${first?.family}`);
-    const list = this.#known.get(key) ?? [];
-    this.#known.set(key, list);
-    return list;
+    const size = { width: node.across === "HUG" ? width : -width, height };
+    this.#known.set(key, [...(this.#known.get(key) ?? []), size]);
   }
 
   readonly measure: Measure = (text: StandInText, wide) => {
+    const list = this.#known.get(keyOf(ofLayer(text))) ?? [];
     const [first] = text.letters;
-    const family = Object.entries(kitFonts).find(([, name]) => name === first?.font.family)?.[0];
-    const list = this.#known.get(letterKey(text.characters, first?.size ?? 0, `${family}`)) ?? [];
     const size = first?.size ?? 12;
-    const line = first && "value" in first.line ? first.line.value : undefined;
-    const guess = text.letters.reduce((sum, letter) => sum + letter.size * 0.55, 0);
-    if (wide === null) {
-      const known = list.find(({ width }) => width >= 0);
-      return known ? [known.width, known.height] : [guess, line ?? size * 1.21];
-    }
+    const line = (first && "value" in first.line ? first.line.value : undefined) ?? size * 1.21;
+    const own = list.find(({ width }) => width >= 0);
+    const natural = own?.width ?? text.letters.reduce((sum, letter) => sum + letter.size * 0.55, 0);
+    if (wide === null) return [natural, own?.height ?? line];
     const known = list.find(({ width }) => Math.abs(Math.abs(width) - wide) < 1.5);
     if (known) return [wide, known.height];
-    const natural = list.find(({ width }) => width >= 0)?.width ?? guess;
     const lines = Math.min(text.maxLines ?? 99, Math.max(1, Math.ceil(natural / wide - 0.01)));
-    return [wide, lines * (line ?? size * 1.21)];
+    return [wide, lines * line];
   };
 }
 

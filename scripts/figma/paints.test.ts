@@ -72,6 +72,23 @@ describe("a fill", () => {
     expect(odd).toEqual([]);
   });
 
+  it("has its stops where CSS puts them, also in pixels", () => {
+    // The box is 100 wide: see above.
+    const [, , width] = box;
+    const { look, odd, hear } = lookOf({
+      look: {
+        "background-image":
+          "linear-gradient(to right, rgb(255, 0, 0) calc(0% + 10px), rgb(0, 255, 0) calc(100% - 10px))",
+      },
+    });
+    const [fill] = look.fills(box, hear);
+    expect(fill && "stops" in fill && fill.stops.map(({ at }) => at * width)).toEqual([
+      10,
+      width - 10,
+    ]);
+    expect(odd).toEqual([]);
+  });
+
   it("that Figma can't show is said to be odd", () => {
     const { look, odd, hear } = lookOf({
       look: { "background-image": "conic-gradient(red, blue)" },

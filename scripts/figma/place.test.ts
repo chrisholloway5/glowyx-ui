@@ -136,6 +136,75 @@ describe("a child that lies elsewhere than its neighbours", () => {
   });
 });
 
+describe("a row", () => {
+  const cell = (from: SmallPage, box: Rect, look: Drawn["look"] = {}) =>
+    from.box(box, { look: { ...fill, ...look } });
+  const sized = { "said-width": "200px", "said-height": "40px" };
+
+  it("takes what is pulled into its padding out of the padding", async () => {
+    // A field with a button whose negative margin brings it nearer to the edge.
+    const from = page();
+    const field = cell(from, [12, 10, 150, 20], { "flex-grow": "1" });
+    const button = cell(from, [170, 10, 26, 20], { "said-width": "26px" });
+    const look = { ...flex, ...pads(10, 12), ...sized, "column-gap": "8px" };
+    const { kit, gave } = await layersOf(
+      from,
+      from.box([0, 0, 200, 40], { look }, [field, button]),
+    );
+    expect(gave).toEqual([]);
+    expect(kit.layout?.padding).toEqual([10, 4, 10, 12]);
+    expect(kit.children.map(({ across }) => across)).toEqual(["FILL", "FIXED"]);
+  });
+
+  it("with room left over has nothing in it that fills the room", async () => {
+    const from = page();
+    const only = cell(from, [0, 0, 90, 40], { "said-width": "100%" });
+    const { kit, gave } = await layersOf(
+      from,
+      from.box([0, 0, 200, 40], { look: { ...sized, display: "grid" } }, [only]),
+    );
+    expect(gave).toEqual([]);
+    expect(kit.children[0]?.across).toBe("FIXED");
+  });
+
+  it("puts a word that could grow and didn't at the end", async () => {
+    const from = page();
+    const label = from.box([0, 0, 50, 20], {}, [from.text("Volume", [0, 1, 50])]);
+    const value = from.box([180, 0, 20, 20], { look: { "flex-grow": "1" } }, [
+      from.text("40", [180, 1, 20]),
+    ]);
+    const { kit, gave } = await layersOf(
+      from,
+      from.box([0, 0, 200, 20], { look: { ...flex, "said-width": "200px" } }, [label, value]),
+    );
+    expect(gave).toEqual([]);
+    expect(kit.layout?.main).toBe("SPACE_BETWEEN");
+  });
+
+  it("keeps the room before what fills the rest of it", async () => {
+    const from = page();
+    const rest = cell(from, [40, 0, 160, 40], { "flex-grow": "1" });
+    const { kit, gave } = await layersOf(
+      from,
+      from.box([0, 0, 200, 40], { look: { ...flex, ...sized } }, [rest]),
+    );
+    expect(gave).toEqual([]);
+    expect(kit.layout).toMatchObject({ main: "MIN", padding: [0, 0, 0, 40] });
+    expect(kit.children[0]?.across).toBe("FILL");
+  });
+
+  it("doesn't stretch what is a hair smaller than it on both sides", async () => {
+    const from = page();
+    const inner = cell(from, [0, 0.5, 64, 39]);
+    const { kit, gave } = await layersOf(
+      from,
+      from.box([0, 0, 200, 40], { look: { ...flex, ...sized } }, [inner]),
+    );
+    expect(gave).toEqual([]);
+    expect(kit.children[0]).toMatchObject({ down: "FIXED", height: 39 });
+  });
+});
+
 describe("what lies over the others", () => {
   it("takes no room beside them and holds on to the edge it is near", async () => {
     const from = page();

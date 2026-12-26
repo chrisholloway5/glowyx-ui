@@ -265,19 +265,17 @@ export class Look {
     const angle = hasWay ? angleOf(way, width, height) : 180;
     if (angle === undefined) return undefined;
     const from = hasWay ? 1 : 0;
-    const stop = (text: string) => {
-      const [, colour = "", at] = /^(.*?)(?:\s+(-?[\d.]+)%)?$/s.exec(text.trim()) ?? [];
-      return { colour, at: at === undefined ? undefined : Number(at) / 100 };
-    };
+    const turn = (angle * Math.PI) / 180;
+    const long = Math.abs(width * Math.sin(turn)) + Math.abs(height * Math.cos(turn));
     const stops = light.slice(from).map((text, index) => {
-      const { colour, at } = stop(text);
-      if (/%|px/.test(colour.replace(/\([^)]*\)/g, ""))) return undefined;
-      const same = (list: readonly string[]) => stop(list[from + index] ?? text).colour;
+      const [colour, place] = stopOf(text);
+      const at = place === "" ? index / Math.max(1, light.length - from - 1) : along(place, long);
+      if (at === undefined || at < 0 || at > 1.0001) return undefined;
+      const same = (list: readonly string[]) => stopOf(list[from + index] ?? text)[0];
       const pairs = dyed.map(([day, night]) => [same(day), same(night)] as const);
       const paint = this.#palette.paint(colour, same(dark), pairs);
-      const last = light.length - from - 1;
       return {
-        at: at ?? index / Math.max(1, last),
+        at: round4(Math.min(1, at)),
         color: paint?.color ?? rgbaOf(colour),
         ...(paint?.variable && { variable: paint.variable }),
       };
@@ -395,6 +393,33 @@ export class Look {
       ...(style && { style }),
     };
   }
+}
+
+/** A stop of a gradient as its colour and its place: "rgb(0, 0, 0)" and "50%". */
+function stopOf(text: string): [colour: string, place: string] {
+  let depth = 0;
+  for (const [at, letter] of [...text.trim()].entries()) {
+    if (letter === "(") depth++;
+    if (letter === ")") depth--;
+    if (letter === " " && depth === 0)
+      return [
+        text.trim().slice(0, at),
+        text
+          .trim()
+          .slice(at + 1)
+          .trim(),
+      ];
+  }
+  return [text.trim(), ""];
+}
+
+/** A place on a line of so many pixels, as a share of it: "50%", "12px" or "calc(50% + 12px)". */
+function along(place: string, long: number): number | undefined {
+  const parts = /^(?:calc\()?(-?[\d.]+%)?(?:\s*([+-])\s*)?(-?[\d.]+px)?\)?$/.exec(place);
+  if (!parts || !(parts[1] || parts[3])) return undefined;
+  const [, share = "0", sign, length = "0"] = parts;
+  const pixels = Number.parseFloat(length) * (sign === "-" ? -1 : 1);
+  return Number.parseFloat(share) / 100 + pixels / (long || 1);
 }
 
 function angleOf(way: string, width: number, height: number): number | undefined {

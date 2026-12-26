@@ -12,6 +12,24 @@ import { readVariables } from "./variables.ts";
 
 /** A heavy page needs a core of its own, and others work on this computer too. */
 const AT_ONCE = 2;
+/** The longest that one piece may take, in minutes. The largest takes two. */
+const LONGEST = 6;
+
+/** Gives up what takes too long, so that one page that never answers doesn't stop all others. */
+async function within<T>(work: Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, fail) => {
+    timer = setTimeout(
+      () => fail(new Error(`it took longer than ${LONGEST} minutes`)),
+      LONGEST * 60_000,
+    );
+  });
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export interface Reading {
   /** Every item, for the variables that components have of their own. */
@@ -52,7 +70,8 @@ export async function readAll({ items, wanted, variables, hash, say }: Reading) 
       wanted,
       async (item) => {
         const palette = new Palette(all, effectStyles, dyes);
-        const piece = await readPiece({ browser, dyes, palette, site: SITE_URL }, item);
+        const tools = { browser, dyes, palette, site: SITE_URL };
+        const piece = await within(readPiece(tools, item));
         const odd = Object.fromEntries(piece.odd);
         const kept: Kept = {
           hash: item.hash,

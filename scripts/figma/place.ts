@@ -55,9 +55,11 @@ interface Row {
   gap: number;
   gapVariable?: string;
   main: KitLayout["main"];
-  /** Room before the first and after the last, beyond the padding. */
+  /** Room before the first and after the last, beyond the padding. Below 0 for what is pulled into the padding. */
   before: number;
   after: number;
+  /** Whether room is left over, so that nothing in it can be there to fill the room. */
+  open: boolean;
   items: Item[];
 }
 
@@ -163,29 +165,37 @@ function rowOf(items: readonly Item[], hints: Hints, room: Rect): Row | undefine
   const [first, last] = [list[0], list.at(-1)];
   const before = first ? start(first.box, axis) - start(room, axis) : 0;
   const after = last ? end(room, axis) - end(last.box, axis) : 0;
+  /** A word that would take more room than its letters if it might. */
+  const isIdle = (item: Item) =>
+    item.is === "text" && item.grows && axis === 0 && near(item.ink[2], item.box[2]);
   const stretched =
     list.length > 1 &&
     near(before, 0) &&
     near(after, 0) &&
     gap > hints.gap + NEAR &&
     (hints.between ||
+      list.some(isIdle) ||
       list.some(({ pushed }, at) =>
         axis === 0
           ? (at > 0 && pushed[3]) || (at < list.length - 1 && pushed[1])
           : (at > 0 && pushed[0]) || (at < list.length - 1 && pushed[2]),
       ));
   const row = { axis, items: list };
-  if (stretched) return { ...row, gap: hints.gap, main: "SPACE_BETWEEN", before: 0, after: 0 };
+  if (stretched)
+    return { ...row, gap: hints.gap, main: "SPACE_BETWEEN", before: 0, after: 0, open: true };
   const asked = near(gap, hints.gap) && list.length > 1;
   const spacing = {
     gap: asked ? hints.gap : gap,
     ...(asked && hints.gapVariable && { gapVariable: hints.gapVariable }),
   };
   if (before > NEAR && near(before, after, 1))
-    return { ...row, ...spacing, main: "CENTER", before: 0, after: 0 };
-  if (before > NEAR && near(after, 0))
-    return { ...row, ...spacing, main: "MAX", before: 0, after: 0 };
-  return { ...row, ...spacing, main: "MIN", before: near(before, 0) ? 0 : before, after };
+    return { ...row, ...spacing, main: "CENTER", before: 0, after: 0, open: true };
+  const fills = list.some(({ grows, said }) => grows || said[axis] === "full");
+  if (before > NEAR && near(after, 0) && !fills)
+    return { ...row, ...spacing, main: "MAX", before: 0, after: 0, open: true };
+  const exact = (off: number) => (near(off, 0) ? 0 : off);
+  const ends = { before: exact(before), after: exact(after), open: after > NEAR };
+  return { ...row, ...spacing, main: "MIN", ...ends };
 }
 
 /** Whether something of a layer shows outside the frame it is in: itself, what it holds, a line around it or its shadow. */
@@ -285,8 +295,14 @@ export class Placer {
       const items = this.#flow(box);
       const room = this.#drafter.room(box.look, box.box);
       const row = items.length > 0 ? rowOf(items, hintsOf(box.look), room) : undefined;
+      const has = (name: "top" | "right" | "bottom" | "left") => box.look.px(`padding-${name}`);
+      const [first, last] =
+        row?.axis === 1 ? [has("top"), has("bottom")] : [has("left"), has("right")];
       // One that is scrolled begins before its frame does, and no layout of Figma's does that.
-      this.#rows.set(box, row && row.before > -NEAR ? row : undefined);
+      const fits = row && row.before + first > -NEAR;
+      // What goes on beyond the end needs no padding there.
+      if (row && row.after + last < -NEAR) row.after = 0;
+      this.#rows.set(box, fits ? row : undefined);
     }
     return this.#rows.get(box);
   }
@@ -316,7 +332,8 @@ export class Placer {
           if (axis === row.axis) {
             if (row.main === "SPACE_BETWEEN" || own.includes(null)) return null;
             const sum = (own as number[]).reduce((all, each) => all + each, 0);
-            return edge + row.before + sum + row.gap * (row.items.length - 1);
+            const ends = row.before + Math.min(0, row.after);
+            return edge + ends + sum + row.gap * (row.items.length - 1);
           }
           const known = own.filter((each) => each !== null);
           return known.length === 0 ? null : edge + Math.max(...known);
@@ -448,17 +465,20 @@ export class Placer {
   }
 
   /** How a child gets its length along one side of its parent. */
-  #sizing(item: Item, axis: Axis, main: boolean, parent: Sizing, room: Rect): Sizing {
+  #sizing(item: Item, axis: Axis, row: Row, parent: Sizing, room: Rect): Sizing {
     if (item.is === "text" && axis === 1) return "HUG";
     if (item.said[axis] === "set") return "FIXED";
+    const main = axis === row.axis;
     const spans =
-      near(start(item.box, axis), start(room, axis)) && near(end(item.box, axis), end(room, axis));
+      near(start(item.box, axis), start(room, axis)) &&
+      near(end(item.box, axis), end(room, axis)) &&
+      near(size(item.box, axis), size(room, axis));
     const hugs =
       item.is === "text"
         ? item.lines === 1 && !item.cut && (!main || near(item.ink[2], item.box[2]))
         : this.#alone(item, axis) === "HUG";
     if (main) {
-      const wants = item.grows || item.said[axis] === "full";
+      const wants = !row.open && (item.grows || item.said[axis] === "full");
       if (wants && parent !== "HUG") return "FILL";
       return hugs ? "HUG" : "FIXED";
     }
@@ -473,7 +493,7 @@ export class Placer {
     const parent = (which: Axis) => sizing[which];
     const chosen = items.map((item) => {
       const both = ([0, 1] as const).map((which) =>
-        this.#sizing(item, which, which === axis, parent(which), room),
+        this.#sizing(item, which, row, parent(which), room),
       ) as [Sizing, Sizing];
       return { item, both };
     });
@@ -674,6 +694,10 @@ export class Placer {
       if (row.before) {
         padding[row.axis === 0 ? 3 : 0] += row.before;
         delete bound[row.axis === 0 ? "paddingLeft" : "paddingTop"];
+      }
+      if (row.after < 0) {
+        padding[row.axis === 0 ? 1 : 2] += row.after;
+        delete bound[row.axis === 0 ? "paddingRight" : "paddingBottom"];
       }
       bind("itemSpacing", row.gapVariable);
       layout = {

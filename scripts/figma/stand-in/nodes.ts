@@ -921,8 +921,17 @@ export class StandInText extends StandInPainted {
     this.document.checkBound("set_fills", paints);
     this.#all({ fills: structuredClone(paints) });
   }
+  /** Letters that looked alike go on being one and the same look, for there are thousands of them. */
+  #changed(change: Partial<Letter>): (letter: Letter) => Letter {
+    const known = new Map<Letter, Letter>();
+    return (letter) => {
+      const next = known.get(letter) ?? { ...letter, ...change };
+      known.set(letter, next);
+      return next;
+    };
+  }
   #all(change: Partial<Letter>): void {
-    this.letters = this.letters.map((letter) => ({ ...letter, ...change }));
+    this.letters = this.letters.map(this.#changed(change));
     this.#first = { ...this.#first, ...change };
     this.touch();
   }
@@ -933,8 +942,9 @@ export class StandInText extends StandInPainted {
         where,
         `the range ${start} to ${end} isn't in ${this.#characters.length} letters`,
       );
+    const changed = this.#changed(change);
     this.letters = this.letters.map((letter, at) =>
-      at >= start && at < end ? { ...letter, ...change } : letter,
+      at >= start && at < end ? changed(letter) : letter,
     );
     this.touch();
   }
@@ -1158,4 +1168,20 @@ export class StandInSection extends StandInNode {
     this.sizes[0] = width;
     this.sizes[1] = height;
   }
+}
+
+/** A text in stretches of letters that look alike. */
+export function stretchesOf({
+  letters,
+  characters,
+}: StandInText): { look: Letter; text: string }[] {
+  const found: { look: Letter; key: string; text: string }[] = [];
+  letters.forEach((look, at) => {
+    const last = found.at(-1);
+    const letter = characters[at] ?? "";
+    const key = last?.look === look ? last.key : JSON.stringify(look);
+    if (last?.key === key) last.text += letter;
+    else found.push({ look, key, text: letter });
+  });
+  return found;
 }
