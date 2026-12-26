@@ -1,0 +1,14 @@
+{
+  "id": "globe-heart",
+  "title": "Globe with heart",
+  "category": "connectivity",
+  "tags": [
+    "loved website",
+    "liked website",
+    "website wishlist",
+    "health website",
+    "loved internet",
+    "liked internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-heart" }]
+}

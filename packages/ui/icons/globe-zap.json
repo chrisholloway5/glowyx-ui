@@ -1,0 +1,14 @@
+{
+  "id": "globe-zap",
+  "title": "Globe with bolt",
+  "category": "connectivity",
+  "tags": [
+    "fast website",
+    "instant website",
+    "website power",
+    "website automation",
+    "fast internet",
+    "instant internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-bolt" }]
+}

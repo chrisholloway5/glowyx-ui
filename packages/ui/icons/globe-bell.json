@@ -1,0 +1,14 @@
+{
+  "id": "globe-bell",
+  "title": "Globe with bell",
+  "category": "connectivity",
+  "tags": [
+    "website reminder",
+    "website notification",
+    "website alarm",
+    "notify about website",
+    "internet reminder",
+    "internet notification"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-bell" }]
+}

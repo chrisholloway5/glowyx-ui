@@ -1,0 +1,14 @@
+{
+  "id": "globe-eye",
+  "title": "Globe with eye",
+  "category": "connectivity",
+  "tags": [
+    "view website",
+    "preview website",
+    "watch website",
+    "visible website",
+    "view internet",
+    "preview internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-eye" }]
+}

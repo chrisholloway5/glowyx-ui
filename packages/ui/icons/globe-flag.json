@@ -1,0 +1,14 @@
+{
+  "id": "globe-flag",
+  "title": "Globe with flag",
+  "category": "connectivity",
+  "tags": [
+    "report website",
+    "mark website",
+    "flagged website",
+    "important website",
+    "report internet",
+    "mark internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-flag" }]
+}

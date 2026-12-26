@@ -1,0 +1,14 @@
+{
+  "id": "globe-leaf",
+  "title": "Globe with leaf",
+  "category": "connectivity",
+  "tags": [
+    "green website",
+    "eco website",
+    "sustainable website",
+    "natural website",
+    "green internet",
+    "eco internet"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-leaf" }]
+}

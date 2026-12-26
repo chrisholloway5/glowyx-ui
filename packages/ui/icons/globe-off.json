@@ -1,0 +1,14 @@
+{
+  "id": "globe-off",
+  "title": "Globe off",
+  "category": "connectivity",
+  "tags": [
+    "no website",
+    "website disabled",
+    "turn off website",
+    "without website",
+    "no internet",
+    "internet disabled"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "slash" }]
+}

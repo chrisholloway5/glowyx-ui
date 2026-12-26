@@ -1,0 +1,74 @@
+{
+  "id": "globe",
+  "title": "Globe",
+  "category": "connectivity",
+  "names": ["website", "internet"],
+  "shapes": [{ "part": "globe" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "question",
+    "zap",
+    "clock",
+    "sparkle",
+    "user",
+    "code",
+    "star",
+    "key",
+    "lock",
+    "share",
+    "flag",
+    "down",
+    "percent",
+    "heart",
+    "chart",
+    "cog",
+    "trend",
+    "sync",
+    "swap",
+    "up",
+    "wifi",
+    "eye",
+    "leaf",
+    "dollar",
+    "mail",
+    "bell",
+    "home",
+    "off"
+  ],
+  "own": {
+    "pencil": {
+      "tags": [
+        "travel blog",
+        "edit website",
+        "change website",
+        "rename website",
+        "write website",
+        "edit internet",
+        "journal",
+        "write",
+        "globe"
+      ]
+    },
+    "clock": {
+      "tags": [
+        "time zone",
+        "website history",
+        "recent website",
+        "scheduled website",
+        "website time",
+        "internet history",
+        "world clock",
+        "hours",
+        "travel"
+      ],
+      "allow": { "weight": "a globe is full of lines, and this badge is full too" }
+    },
+    "alert": { "allow": { "weight": "a globe is full of lines, and this badge is full too" } },
+    "lock": { "allow": { "weight": "a globe is full of lines, and this badge is full too" } }
+  }
+}

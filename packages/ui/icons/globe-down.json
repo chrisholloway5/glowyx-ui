@@ -1,0 +1,14 @@
+{
+  "id": "globe-down",
+  "title": "Globe with arrow down",
+  "category": "connectivity",
+  "tags": [
+    "download website",
+    "website down",
+    "save website",
+    "lower website",
+    "download internet",
+    "internet down"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-arrow-down" }]
+}

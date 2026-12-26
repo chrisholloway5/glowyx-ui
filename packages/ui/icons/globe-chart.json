@@ -1,0 +1,14 @@
+{
+  "id": "globe-chart",
+  "title": "Globe with bars",
+  "category": "connectivity",
+  "tags": [
+    "website statistics",
+    "website report",
+    "website analytics",
+    "website numbers",
+    "internet statistics",
+    "internet report"
+  ],
+  "shapes": [{ "part": "globe" }, { "part": "badge-chart" }]
+}
