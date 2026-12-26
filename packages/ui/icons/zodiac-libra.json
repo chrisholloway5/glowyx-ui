@@ -1,0 +1,13 @@
+{
+  "id": "zodiac-libra",
+  "title": "Libra",
+  "category": "fantasy",
+  "tags": ["scales", "october", "star sign", "horoscope"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 20.25, 20.25, 20.25] },
+    {
+      "role": "line",
+      "path": "M3.75 15.75h5c-1.5-1-2.75-2.75-2.75-5.25a6 6 0 0 1 12 0c0 2.5-1.25 4.25-2.75 5.25h5"
+    }
+  ]
+}
