@@ -1,17 +1,9 @@
 "use client";
 
-import {
-  type ChatStatus,
-  Conversation,
-  ConversationContent,
-  ConversationJump,
-  Message,
-  MessageContent,
-  type RunStatus,
-  StreamingText,
-} from "glowyx-ui";
+import type { ChatStatus, RunStatus } from "glowyx-ui";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Labels } from "./ai-start-data";
+import { later } from "./ai-start-later";
 
 /** The conversation of the sample. It shows where yours goes, and can be deleted with it. */
 interface Turn {
@@ -82,49 +74,29 @@ export function useSampleDays(dates: readonly (string | number)[]): number {
   return newest === 0 ? 0 : Math.max(0, Math.floor((arrival - newest) / DAY)) * DAY;
 }
 
-interface SampleTalkProps extends Pick<Talk, "turns" | "status"> {
+export interface SampleTalkProps extends Pick<Talk, "turns" | "status"> {
   /** The level of the heading over each question and answer. */
   level: 2 | 3;
   labels: Labels;
 }
 
-export function SampleTalk({ turns, status, level, labels }: SampleTalkProps) {
+/** What was asked and answered so far, until the conversation itself is there. */
+function Waiting({ turns }: SampleTalkProps) {
   return (
-    <Conversation
-      status={status}
-      follow="turn"
-      label={labels.conversation}
-      labels={labels.news}
-      className="min-h-0 flex-1"
-    >
-      <ConversationContent className="[--glowyx-conversation-width:46rem]">
-        {turns.flatMap(({ id, question, answer, status: state }) => [
-          <Message
-            key={`question-${id}`}
-            from="user"
-            author={labels.you}
-            headingLevel={level}
-            headingLabel={labels.said}
-          >
-            <MessageContent>{question}</MessageContent>
-          </Message>,
-          <Message
-            key={`answer-${id}`}
-            from="assistant"
-            author={labels.assistant}
-            status={state}
-            statusLabels={labels.status}
-            headingLevel={level}
-            headingLabel={labels.said}
-          >
-            <MessageContent>
-              <StreamingText text={answer} streaming={state === "running"} />
-            </MessageContent>
-            <p className="m-0 text-muted-foreground text-xs">{labels.written}</p>
-          </Message>,
-        ])}
-      </ConversationContent>
-      <ConversationJump labels={{ jump: labels.jump }} />
-    </Conversation>
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto w-full max-w-[46rem] px-4 py-6">
+        {turns.map(({ id, question, answer }) => (
+          <div key={id} className="wrap-anywhere whitespace-pre-wrap">
+            <p className="m-0 text-end">{question}</p>
+            <p className="mt-6 mb-0">{answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
+
+export const SampleTalk = later(
+  () => import("./ai-start-conversation").then((file) => file.SampleConversation),
+  Waiting,
+);

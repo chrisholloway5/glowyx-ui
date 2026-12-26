@@ -119,7 +119,10 @@ describe("asking", () => {
     expect(box()).toBe(before);
     expect(document.activeElement).toBe(before);
     expect(screen.queryByRole("heading", { name: data.text.title })).toBeNull();
-    const talk = screen.getByRole("log");
+    // The question stands there at once, also before the conversation itself has come.
+    expect(screen.getByText("Is it?")).toBeTruthy();
+    const talk = await screen.findByRole("log");
+    expect(document.activeElement).toBe(before);
     expect(within(talk).getByText("Is it?")).toBeTruthy();
     expect(within(talk).getByText("Written by a model")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "Stop the answer" }));
