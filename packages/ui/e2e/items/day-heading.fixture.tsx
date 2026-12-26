@@ -42,3 +42,15 @@ export function Chat() {
     </div>
   );
 }
+
+export function Narrow() {
+  return (
+    <div id="list" style={{ width: 280 }}>
+      {(["plain", "line", "pill"] as const).map((variant) => (
+        <DayHeading key={variant} variant={variant} date="2024-02-29" dateStyle="full" locale="de">
+          3 Nachrichten von sehr vielen Leuten
+        </DayHeading>
+      ))}
+    </div>
+  );
+}

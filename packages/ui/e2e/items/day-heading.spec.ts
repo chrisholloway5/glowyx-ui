@@ -53,3 +53,24 @@ test("lets presses beside the small label through", engines, async ({ page }) =>
   await page.mouse.click(30, box.y + box.height / 2);
   await expect(page.locator("output")).toHaveText(/\d+/);
 });
+
+test(
+  "breaks between words beside a long text at the end, and never in one",
+  engines,
+  async ({ page }) => {
+    await open(page, "Narrow");
+    const seen = await page.locator("[data-slot=day-heading-text]").evaluateAll((headings) =>
+      headings.map((heading) => {
+        const words =
+          heading.querySelector("[data-slot=day-heading-day]")?.firstChild ?? heading.firstChild;
+        const range = document.createRange();
+        range.setStart(words as Text, 0);
+        range.setEnd(words as Text, "Donnerstag,".length);
+        return range.getClientRects().length;
+      }),
+    );
+    expect(seen).toEqual([1, 1, 1]);
+    const over = await page.locator("#list").evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(over).toBe(0);
+  },
+);

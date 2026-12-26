@@ -106,7 +106,7 @@ export const DayHeading = forwardRef<HTMLElement, DayHeadingProps>(function DayH
         data-slot="day-heading-text"
         // In an Arabic page an English "15 December" would turn into "December 15".
         dir={date ? directionOf(locale) : undefined}
-        className={cn("wrap-anywhere relative m-0 min-w-0", size === "sm" ? "text-xs" : "text-sm")}
+        className={cn("wrap-break-word relative m-0", size === "sm" ? "text-xs" : "text-sm")}
       >
         {text === full ? (
           text
@@ -127,9 +127,10 @@ export const DayHeading = forwardRef<HTMLElement, DayHeadingProps>(function DayH
         <span
           data-slot="day-heading-end"
           className={cn(
-            "shrink-0 font-normal tabular-nums",
+            // Where both don't fit side by side, both break, and between words only.
+            "wrap-break-word font-normal tabular-nums",
             size === "sm" ? "text-xs" : "text-sm",
-            variant === "plain" && "ms-auto",
+            variant === "plain" && "ms-auto text-end",
           )}
         >
           {children}
