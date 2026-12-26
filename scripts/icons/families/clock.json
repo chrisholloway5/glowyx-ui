@@ -1,0 +1,23 @@
+{
+  "id": "clock",
+  "title": "Clock face",
+  "category": "time",
+  "names": ["time", "clock"],
+  "shapes": [{ "part": "dial" }],
+  "badges": ["x", "minus", "pencil", "zap", "dollar"],
+  "own": {
+    "dollar": {
+      "tags": [
+        "time is money",
+        "time price",
+        "time cost",
+        "paid time",
+        "time payment",
+        "clock price",
+        "hourly rate",
+        "cost",
+        "value"
+      ]
+    }
+  }
+}
