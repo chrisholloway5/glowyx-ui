@@ -31,19 +31,22 @@ test("keeps every address in the window, and none smaller than 20 px", { tag }, 
   }
 });
 
-withClipboard(
-  "copies the address as it is, by the button and by hand",
-  async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.setViewportSize({ width: 320, height: 900 });
-    const email = "good.morning@haddad-lettering-workshop.example";
-    await open(page, { email });
-    await page.getByRole("button", { name: "Copy the address" }).click();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(email);
-    const selected = await page.getByRole("link", { name: email }).evaluate((link) => {
-      getSelection()?.selectAllChildren(link);
-      return String(getSelection());
-    });
-    expect(selected).toBe(email);
-  },
-);
+withClipboard("copies the address as it is, by the button and by hand", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  const email = "good.morning@haddad-lettering-workshop.example";
+  await open(page, { email });
+  await page.getByRole("button", { name: "Copy the address" }).click();
+  await expect(page.locator("[data-slot=copy-button]")).toHaveAttribute("data-copied");
+  // What somebody gets who pastes it: no script may read the clipboard in Firefox and Safari.
+  await page.evaluate(() => {
+    const field = document.body.appendChild(document.createElement("textarea"));
+    field.focus();
+  });
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(page.locator("body > textarea")).toHaveValue(email);
+  const selected = await page.getByRole("link", { name: email }).evaluate((link) => {
+    getSelection()?.selectAllChildren(link);
+    return String(getSelection());
+  });
+  expect(selected).toBe(email);
+});

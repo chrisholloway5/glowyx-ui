@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { listen } from "./heard.js";
 import { openPiece } from "./page.js";
+import { pasteText } from "./paste.js";
 import { withoutScripts } from "./without-scripts.js";
 
 const show = { id: "verify-code", show: "block" };
@@ -36,19 +37,7 @@ test("takes a pasted message, and keeps the focus while the code is checked", {
 }, async ({ page }) => {
   await openPiece(page, show);
   await boxes(page).first().focus();
-  await boxes(page)
-    .first()
-    .evaluate((box) => {
-      const clipboardData = new DataTransfer();
-      clipboardData.setData(
-        "text/plain",
-        "Your code for Tolmere is 482 913. It works for a while.",
-      );
-      const paste = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
-      // Firefox takes no data from whoever makes the event.
-      Object.defineProperty(paste, "clipboardData", { value: clipboardData });
-      box.dispatchEvent(paste);
-    });
+  await pasteText(boxes(page).first(), "Your code for Tolmere is 482 913. It works for a while.");
   await expect(button(page)).toHaveAttribute("aria-busy", "true");
   expect(await typed(page)).toBe("482913");
   expect(await page.evaluate(() => document.activeElement?.getAttribute("data-slot"))).toBe(
