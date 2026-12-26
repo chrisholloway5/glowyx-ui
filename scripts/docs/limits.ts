@@ -195,6 +195,27 @@ export const exceptions: Readonly<
     script: 345 * kB,
     why: "A whole cart: quantities, goods saved for later, a gift, a discount code and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
   },
+  "/blocks/order-confirmation/": {
+    script: 390 * kB,
+    why: "All that somebody wants to know after paying: whether it is paid, how it comes, a way into their calendar, the address, the sums and an account to keep. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/blocks/order-tracking/": {
+    script: 328 * kB,
+    why: "The way of each parcel with its news, an address, and the form that finds an order. The address brings the card that can be chosen along, 12 kB.",
+  },
+  "/blocks/order-list/": {
+    html: 202 * kB,
+    why: "A page of orders, each with its state, its buttons and up to four things in it. Those are drawn here, and a photo has a line where a drawing has fifty.",
+  },
+  "/blocks/return-request/": {
+    script: 415 * kB,
+    why: "A whole return in steps: things and pieces to choose, a reason with pictures of it for each, what people want instead, the way back and the sum. Its goods are drawn, 23 kB of script that photos don't need.",
+  },
+  "/docs/blocks/return-request/": {
+    html: 143 * kB,
+    gz: 23 * kB,
+    why: "It is made of seven files and the pieces of three steps, each with its link or its button to copy.",
+  },
   "/blocks/two-step-setup/": {
     script: 380 * kB,
     why: "Three second steps in one: a QR code made in the page, a passkey, and a phone number with all countries to search in, then the recovery codes to copy, save and print.",
