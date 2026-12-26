@@ -9,6 +9,7 @@ import type { Piece } from "./types";
 export function streamOf(pieces: AsyncGenerator<Piece>, stop?: AbortController) {
   const encoder = new TextEncoder();
   const line = (piece: Piece) => encoder.encode(`${JSON.stringify(piece)}\n`);
+  let isRead = true;
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
@@ -16,8 +17,11 @@ export function streamOf(pieces: AsyncGenerator<Piece>, stop?: AbortController) 
         if (done) controller.close();
         else controller.enqueue(line(value));
       } catch (error) {
-        // Nobody reads on.
-        if (stop?.signal.aborted) return;
+        if (stop?.signal.aborted) {
+          // Whoever stopped it may still wait for its end.
+          if (isRead) controller.close();
+          return;
+        }
         // What went wrong is for the log of the server, and no business of whoever asked.
         console.error(error);
         controller.enqueue(line({ kind: "error", why: "failed" }));
@@ -25,6 +29,7 @@ export function streamOf(pieces: AsyncGenerator<Piece>, stop?: AbortController) 
       }
     },
     async cancel() {
+      isRead = false;
       stop?.abort();
       await pieces.return(undefined);
     },
