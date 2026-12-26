@@ -33,14 +33,17 @@ export interface DeliveryReturnsWaysProps {
   placeLevel?: 4 | 5 | 6 | undefined;
 }
 
-type WaysProps = Pick<DeliveryPlace, "ways" | "note"> & {
-  currency: string;
+interface WaysProps {
+  place: DeliveryPlace;
+  /** Of a place without its own. */
+  usual: string;
   locale: string;
   labels: typeof ourLabels;
-};
+}
 
 /** What each way costs and how long it takes. */
-function Ways({ ways, note, currency, locale, labels }: WaysProps) {
+function Ways({ place, usual, locale, labels }: WaysProps) {
+  const { ways, note, currency = usual } = place;
   const number = new Intl.NumberFormat(locale);
   return (
     <>
@@ -87,28 +90,24 @@ export function DeliveryReturnsWays({
   const [chosen, setChosen] = useState(defaultPlace);
   const id = useId();
   const place = places.find((one) => one.id === chosen) ?? places[0];
-  const settings = { currency, locale, labels };
+  const settings = { usual: currency, locale, labels };
   const Heading = `h${placeLevel}` as "h4";
   if (!place) return null;
 
-  if (look === "all" || places.length === 1) {
-    return (
-      <div className="grid grid-cols-1 gap-8">
-        {places.map((one) => (
-          <div key={one.id} className="min-w-0">
-            <Heading className="m-0 mb-3 font-semibold text-base wrap-anywhere">
-              {one.label}
-            </Heading>
-            <Ways ways={one.ways} note={one.note} {...settings} />
-          </div>
-        ))}
+  const list = (some: readonly DeliveryPlace[]) =>
+    some.map((one) => (
+      <div key={one.id} className="min-w-0">
+        <Heading className="m-0 mb-3 font-semibold text-base wrap-anywhere">{one.label}</Heading>
+        <Ways place={one} {...settings} />
       </div>
-    );
+    ));
+  if (look === "all" || places.length === 1) {
+    return <div className="grid grid-cols-1 gap-8">{list(places)}</div>;
   }
 
   return (
     <div>
-      <div className="mb-5 flex flex-col gap-2">
+      <div className="mb-5 flex flex-col gap-2 noscript:hidden">
         <span id={id} className="font-medium text-sm">
           {labels.place}
         </span>
@@ -133,9 +132,13 @@ export function DeliveryReturnsWays({
           </SelectContent>
         </Select>
       </div>
-      <div aria-live="polite">
-        <Ways ways={place.ways} note={place.note} {...settings} />
+      <div aria-live="polite" className="noscript:hidden">
+        <Ways place={place} {...settings} />
       </div>
+      {/* Nobody can choose without scripts, so there all of them stand below each other. */}
+      <noscript>
+        <div className="grid grid-cols-1 gap-8">{list(places)}</div>
+      </noscript>
     </div>
   );
 }

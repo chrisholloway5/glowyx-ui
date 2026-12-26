@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { DeliveryReturns } from "./delivery-returns";
@@ -38,6 +39,21 @@ it("shows the first country, and another one once it is chosen", async () => {
   expect(prices()).toContain("€14.90");
   expect(screen.getByText(/Swiss tax and duty/)).toBeTruthy();
   expect(change).toHaveBeenCalledExactlyOnceWith("CH");
+});
+
+it("has the prices of a country in its own money", () => {
+  const abroad = { ...first, id: "SE", label: "Sweden", currency: "SEK" };
+  render(<DeliveryReturns places={[first, abroad]} look="all" locale="en-IE" />);
+  const [here, there] = document.querySelectorAll("dl");
+  expect(here?.textContent).toContain("€5.90");
+  expect(there?.textContent).toContain("SEK");
+  expect(there?.textContent).not.toContain("€");
+});
+
+it("has every country in the page of somebody without scripts", () => {
+  const html = renderToString(<DeliveryReturns />);
+  const inside = /<noscript>(.*)<\/noscript>/s.exec(html)?.[1] ?? "";
+  for (const { label } of data.places) expect(inside).toContain(label);
 });
 
 it("begins with the country it is told, and with the first where that isn't known", () => {

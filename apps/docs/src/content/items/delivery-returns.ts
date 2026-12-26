@@ -18,11 +18,11 @@ export default {
   ],
   makeItYours: [
     {
-      text: "`places` are the countries you send to, each with its ways, prices and working days. Several countries with the same prices are one place. Take the numbers from where your checkout has them, so that both say the same.",
+      text: "`places` are the countries you send to, each with its ways, prices and working days. Several countries with the same prices are one place, and one that pays in its own money has a `currency`. Take the numbers from where your checkout has them, so that both say the same.",
       code: '<DeliveryReturns\n  places={[\n    {\n      id: "AT",\n      label: "Austria",\n      ways: [{ label: "Standard", price: "5.90", freeFrom: "60.00", days: [1, 3] }],\n    },\n  ]}\n/>',
     },
     {
-      text: '`look="all"` shows every country below each other, for a shop with few of them, and for visitors without a script.',
+      text: '`look="all"` shows every country below each other, for a shop with few of them. Visitors without scripts see them like this always.',
       code: '<DeliveryReturns look="all" />',
     },
     {

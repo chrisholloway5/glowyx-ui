@@ -16,6 +16,8 @@ export interface DeliveryPlace {
   id: string;
   label: string;
   ways: readonly DeliveryWayRow[];
+  /** For a country that pays in its own money. Default: that of the section. */
+  currency?: string | undefined;
   /** What else has to be known there, such as duties. */
   note?: string | undefined;
 }
