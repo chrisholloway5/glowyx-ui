@@ -1,0 +1,14 @@
+{
+  "id": "hospital-home",
+  "title": "Hospital with house",
+  "category": "medicine",
+  "tags": [
+    "home hospital",
+    "hospital at home",
+    "household hospital",
+    "house hospital",
+    "home clinic",
+    "clinic at home"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-home" }]
+}

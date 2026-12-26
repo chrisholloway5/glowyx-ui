@@ -1,0 +1,14 @@
+{
+  "id": "hospital-pin",
+  "title": "Hospital with map pin",
+  "category": "medicine",
+  "tags": [
+    "hospital location",
+    "hospital place",
+    "nearby hospital",
+    "track hospital",
+    "clinic location",
+    "clinic place"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-pin" }]
+}

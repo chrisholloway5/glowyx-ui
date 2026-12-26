@@ -1,0 +1,14 @@
+{
+  "id": "hospital-down",
+  "title": "Hospital with arrow down",
+  "category": "medicine",
+  "tags": [
+    "download hospital",
+    "hospital down",
+    "save hospital",
+    "lower hospital",
+    "download clinic",
+    "clinic down"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-arrow-down" }]
+}

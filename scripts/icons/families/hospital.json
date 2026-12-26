@@ -1,0 +1,20 @@
+{
+  "id": "hospital",
+  "title": "Hospital",
+  "category": "medicine",
+  "names": ["hospital", "clinic"],
+  "shapes": [{ "part": "hospital-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "message",
+    "pin",
+    "down",
+    "search",
+    "up",
+    "clock",
+    "home"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hospital-clock",
+  "title": "Hospital with clock",
+  "category": "medicine",
+  "tags": [
+    "hospital history",
+    "recent hospital",
+    "scheduled hospital",
+    "hospital time",
+    "clinic history",
+    "recent clinic"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-clock" }]
+}

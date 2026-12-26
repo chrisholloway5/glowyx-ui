@@ -1,0 +1,14 @@
+{
+  "id": "hospital-alert",
+  "title": "Hospital with alert",
+  "category": "medicine",
+  "tags": [
+    "hospital warning",
+    "hospital problem",
+    "hospital error",
+    "check hospital",
+    "clinic warning",
+    "clinic problem"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-alert" }]
+}

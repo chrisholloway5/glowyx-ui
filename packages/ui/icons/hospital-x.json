@@ -1,0 +1,14 @@
+{
+  "id": "hospital-x",
+  "title": "Hospital with cross",
+  "category": "medicine",
+  "tags": [
+    "delete hospital",
+    "cancel hospital",
+    "hospital failed",
+    "close hospital",
+    "delete clinic",
+    "cancel clinic"
+  ],
+  "shapes": [{ "part": "hospital-beside" }, { "part": "badge-cross" }]
+}
