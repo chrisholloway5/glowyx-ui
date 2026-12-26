@@ -1,6 +1,6 @@
 import { GuideLink, Recipe } from "../site/guide-parts";
 import { CommandWords } from "../site/install-command";
-import { InlineCode, P } from "../site/prose";
+import { InlineCode, P, TextLink } from "../site/prose";
 import type { Guide } from "./types";
 
 export const guide: Guide = {
@@ -11,6 +11,13 @@ export const guide: Guide = {
       title: "Install the package",
       content: (
         <>
+          <P>
+            To look at such an app first, open{" "}
+            <TextLink href="https://stackblitz.com/github/chrisholloway5/glowyx-ui/tree/main/examples/vite?file=src/App.tsx">
+              ours in StackBlitz
+            </TextLink>
+            . It runs in your browser, and you install nothing.
+          </P>
           <Recipe name="vite-package" />
         </>
       ),

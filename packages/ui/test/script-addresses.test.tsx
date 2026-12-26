@@ -430,7 +430,7 @@ describe("an address that runs a script", () => {
       </Ui.DataTableActions>,
     );
     await userEvent.click(screen.getByRole("button", { name: "More actions" }));
-    expect(screen.getByRole("menuitem", { name })).toHaveAttribute("aria-disabled", "true");
+    expect(await screen.findByRole("menuitem", { name })).toHaveAttribute("aria-disabled", "true");
     expect(scripts()).toEqual([]);
   });
 
