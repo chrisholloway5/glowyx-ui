@@ -1,0 +1,17 @@
+{
+  "id": "glasses-alert",
+  "title": "Glasses with alert",
+  "category": "medicine",
+  "tags": [
+    "spectacles warning",
+    "spectacles problem",
+    "spectacles error",
+    "check spectacles",
+    "reading glasses warning",
+    "reading glasses problem"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-alert", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}
