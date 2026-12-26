@@ -228,7 +228,7 @@ export default {
     {
       id: "print",
       title: "On paper",
-      text: "The whole content is printed, as wide as the paper, whatever part of it shows on the screen, and without the buttons.",
+      text: "The whole content is printed, whatever part of it shows on the screen, and without the buttons: as wide as the paper, or three quarters as high.",
     },
   ],
   keyboard: [

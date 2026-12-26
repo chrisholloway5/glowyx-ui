@@ -328,7 +328,7 @@ export const PanZoom = forwardRef<HTMLElement, PanZoomProps>(function PanZoom(
     "pan-zoom",
     cn(
       "@container/pan-zoom relative isolate min-h-0 w-full min-w-0 overflow-clip rounded-(--glowyx-radius-media,--theme(--radius-xl)) bg-muted text-foreground [&:fullscreen]:rounded-none",
-      // On paper it has the content's shape and the paper's width, and all of it shows.
+      // On paper it has the content's shape as far as the paper goes, and all of it shows.
       "print:aspect-auto! print:h-auto! print:break-inside-avoid print:bg-transparent",
     ),
     {
@@ -441,7 +441,7 @@ export const PanZoomContent = forwardRef<HTMLElement, PanZoomContentProps>(funct
       <span
         data-slot="pan-zoom-shape"
         aria-hidden="true"
-        className="block max-h-[75svh] min-h-64 w-full"
+        className="block max-h-[75svh] min-h-64 w-full print:min-h-0"
         style={{ aspectRatio: `${width} / ${height}` }}
       />
       {/* biome-ignore lint/a11y/useSemanticElements: it holds no fields of a form */}
@@ -500,7 +500,7 @@ const corners: Record<Corner, string> = {
 };
 
 const pill =
-  "pointer-events-auto flex rounded-lg border-(length:--glowyx-line,1px) border-border bg-card p-0.5 text-card-foreground shadow-xs";
+  "pointer-events-auto flex flex-wrap justify-center rounded-lg border-(length:--glowyx-line,1px) border-border bg-card p-0.5 text-card-foreground shadow-xs";
 
 interface PillsProps
   extends Pick<Shared, "words" | "level" | "atMin" | "atMax" | "isWhole" | "isOff">,
@@ -602,7 +602,7 @@ const Pills = memo(function Pills({
       data-slot="pan-zoom-buttons"
       className={cn(
         pill,
-        "flex-col [@container_pan-zoom-controls_((height<10rem)_or_(width<28rem))]:flex-row [@container_pan-zoom-controls_((height<10rem)_or_(width<28rem))]:items-center",
+        "flex-col flex-nowrap [@container_pan-zoom-controls_((height<10rem)_or_(width<28rem))]:flex-row [@container_pan-zoom-controls_((height<10rem)_or_(width<28rem))]:flex-wrap [@container_pan-zoom-controls_((height<10rem)_or_(width<28rem))]:items-center",
       )}
     >
       {parts.map((part) => (part === "move" ? null : drawn[part]))}
