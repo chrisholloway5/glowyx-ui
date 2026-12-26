@@ -1,0 +1,21 @@
+{
+  "id": "value-chain",
+  "title": "Value chain",
+  "category": "diagrams",
+  "tags": ["margin", "thinking", "planning", "chart", "method"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 5.25, 1.5],
+        [16.5, 5.25, 0.75],
+        [21.75, 12, 0.75],
+        [16.5, 18.75, 0.75],
+        [2.25, 18.75, 1.5]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [6.75, 5.25, 6.75, 18.75] },
+    { "role": "cut", "line": [11.25, 5.25, 11.25, 18.75] }
+  ]
+}

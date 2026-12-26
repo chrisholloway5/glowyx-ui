@@ -1,0 +1,11 @@
+{
+  "id": "uml-interface",
+  "title": "Interface",
+  "category": "diagrams",
+  "tags": ["lollipop", "uml", "software design", "model", "architecture diagram"],
+  "shapes": [
+    { "role": "body", "rect": [12.75, 5.25, 9, 13.5, 1.5] },
+    { "role": "line", "line": [12.75, 12, 8.25, 12] },
+    { "role": "body", "circle": [5.25, 12, 3] }
+  ]
+}
