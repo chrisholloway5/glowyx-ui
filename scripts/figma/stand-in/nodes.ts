@@ -917,6 +917,7 @@ export class StandInText extends StandInPainted {
   #most: number | null = null;
   #wraps: "AUTO" | "BALANCE" | "PRETTY" = "AUTO";
   #references: PropertyReferences | null = null;
+  strokeWeight = 1;
 
   constructor(document: Document) {
     super(document, "TEXT", "Text", BLACK);

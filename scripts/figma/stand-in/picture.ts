@@ -286,6 +286,8 @@ export class Picture {
       return `<span style='${style.join(";")}'>${escaped(text)}</span>`;
     });
     const [first] = node.letters;
+    const [stroke] = node.strokes;
+    const edge = stroke && this.#paint(stroke, node.width, node.height).value;
     const line = first && "value" in first.line ? `${n(first.line.value)}px` : "normal";
     const hugs = node.textAutoResize === "WIDTH_AND_HEIGHT";
     const cut = node.textTruncation === "ENDING" && node.maxLines;
@@ -296,6 +298,11 @@ export class Picture {
       `text-align:${node.textAlignHorizontal.toLowerCase()}`,
       `white-space:${hugs ? "pre" : "pre-wrap"}`,
       `text-wrap-style:${node.textWrapStyle.toLowerCase()}`,
+      ...(edge && node.strokeAlign === "OUTSIDE"
+        ? [`-webkit-text-stroke:${n(node.strokeWeight * 2)}px ${edge};paint-order:stroke`]
+        : edge
+          ? [`-webkit-text-stroke:${n(node.strokeWeight)}px ${edge}`]
+          : []),
       ...(cut === 1 ? ["white-space:pre;overflow:hidden;text-overflow:ellipsis"] : []),
       ...(cut && cut > 1
         ? [
@@ -312,21 +319,23 @@ export class Picture {
    */
   #vector(node: StandInVector, [x, y]: readonly [number, number]): string {
     const { width, height } = node;
-    const [fill] = node.fills;
     const [stroke] = node.strokes;
-    const inside = fill && this.#paint(fill, width, height);
+    const fills = node.fills.map((fill) => this.#paint(fill, width, height));
     const line = stroke && this.#paint(stroke, width, height);
     const cap = { ROUND: "round", SQUARE: "square" }[node.strokeCap] ?? "butt";
     const join = { ROUND: "round", BEVEL: "bevel" }[node.strokeJoin] ?? "miter";
     const pen = line
       ? ` stroke="${line.value}" stroke-width="${n(node.strokeWeight)}" stroke-linecap="${cap}" stroke-linejoin="${join}"${node.dashPattern.length > 0 ? ` stroke-dasharray="${node.dashPattern.map(n).join(" ")}"` : ""}`
       : "";
-    const paths = node.vectorPaths.map(({ data, windingRule }) => {
-      const filled = inside && windingRule !== "NONE" ? inside.value : "none";
-      return `<path d="${data}" fill="${filled}" fill-rule="${windingRule === "EVENODD" ? "evenodd" : "nonzero"}"${pen}/>`;
+    const paths = node.vectorPaths.flatMap(({ data, windingRule }) => {
+      const rule = windingRule === "EVENODD" ? "evenodd" : "nonzero";
+      const shape = (fill: string, more: string) =>
+        `<path d="${data}" fill="${fill}" fill-rule="${rule}"${more}/>`;
+      const filled = windingRule === "NONE" ? [] : fills.map(({ value }) => shape(value, ""));
+      return pen ? [...filled, shape("none", pen)] : filled;
     });
     return this.#svg(
-      `${inside?.defs ?? ""}${line?.defs ?? ""}<g transform="translate(${n(x)} ${n(y)})">${paths.join("")}</g>`,
+      `${fills.map(({ defs }) => defs ?? "").join("")}${line?.defs ?? ""}<g transform="translate(${n(x)} ${n(y)})">${paths.join("")}</g>`,
     );
   }
 

@@ -8,7 +8,7 @@ import type {
 } from "../../../apps/figma/src/api.ts";
 import { plans } from "./document.ts";
 import { makeStandIn } from "./figma.ts";
-import type { StandInFrame } from "./nodes.ts";
+import type { StandInFrame, StandInVector } from "./nodes.ts";
 import { Picture } from "./picture.ts";
 
 const INTER = { family: "Inter", style: "Regular" };
@@ -365,6 +365,19 @@ describe("the stand-in lays out as Figma does", () => {
     expect(deep(new Picture(document, "Light").draw(around as StandInFrame)) - deep(open)).toBe(2);
     mask.maskType = "LUMINANCE";
     expect(parts()[0]).toBe("mask-mode:luminance");
+  });
+
+  it("draws every fill of a vector, the first at the bottom, and its line over them", () => {
+    const { figma, document } = makeStandIn();
+    const vector = figma.createVector();
+    vector.vectorPaths = [{ data: "M 0 0 L 10 0 L 10 10 Z", windingRule: "NONZERO" }];
+    vector.fills = [RED, { ...RED, color: { r: 0, g: 0, b: 1 } }];
+    vector.strokes = [RED];
+    const drawn = new Picture(document, "Light").draw(vector as StandInVector);
+    const paths = [...drawn.matchAll(/<path [^>]*>/g)].map(([path]) => path);
+    expect(paths).toHaveLength(3);
+    expect(paths.map((path) => path.includes("stroke="))).toEqual([false, false, true]);
+    expect(paths[0]).not.toBe(paths[1]);
   });
 
   it("asks how large a text is, and breaks it at the width it is given", async () => {
