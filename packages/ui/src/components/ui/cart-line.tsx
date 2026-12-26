@@ -52,6 +52,10 @@ export interface CartLineLabels {
   each: (price: string) => string;
   /** Below the price of what can't be bought any more. Default "Not counted". */
   notCounted: string;
+  /** What a screen reader reads before a note that warns, as it can't see the icon. Default "Warning:". */
+  warning: string;
+  /** The same before an error. Default "Error:". */
+  error: string;
 }
 
 const defaultLabels: CartLineLabels = {
@@ -64,6 +68,8 @@ const defaultLabels: CartLineLabels = {
   quantity: (quantity) => `Qty ${quantity}`,
   each: (price) => `${price} each`,
   notCounted: "Not counted",
+  warning: "Warning:",
+  error: "Error:",
 };
 
 interface CartLineContextValue {
@@ -449,7 +455,7 @@ export const CartLineNote = forwardRef<HTMLSpanElement, CartLineNoteProps>(funct
   { tone = "info", id: givenId, className, ...props },
   ref,
 ) {
-  const { addNote, density } = useContext(CartLineContext);
+  const { addNote, density, words } = useContext(CartLineContext);
   const ownId = useId();
   const id = givenId ?? ownId;
   useEffect(() => addNote(id), [addNote, id]);
@@ -458,6 +464,7 @@ export const CartLineNote = forwardRef<HTMLSpanElement, CartLineNoteProps>(funct
       ref={ref}
       id={id}
       tone={tone}
+      toneLabel={tone === "info" ? undefined : words[tone]}
       data-slot="cart-line-note"
       className={cn(textPlace[density], "mt-1 text-foreground", className)}
       {...props}

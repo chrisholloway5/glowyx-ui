@@ -473,6 +473,12 @@ describe("removing", () => {
     expect(screen.queryByRole("button", { name: /Undo/ })).toBeNull();
   });
 
+  it("puts the heading of an empty cart one below its title", () => {
+    render(<Page start={[]} headingLevel={1} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Cart");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Your cart is empty");
+  });
+
   it("shows the empty state only when no line with Undo is left", () => {
     const { unmount } = render(<Page start={[mug]} actions={<Button>Check out</Button>} />);
     fireEvent.click(button("Remove Mug"));

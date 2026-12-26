@@ -659,7 +659,7 @@ export interface CartOwnProps<Item extends CartItem = CartItem>
   layout?: Layout | undefined;
   /** Pictures of 88 or 56px, and the room around them. Default `"comfortable"`. */
   density?: Density | undefined;
-  /** Which heading the title is. Those of groups are one below. Default `2`. */
+  /** Which heading the title is. Those of groups and of an empty cart are one below. Default `2`. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | undefined;
   /** Waits so many milliseconds for further presses, and saves only the last. Default `0`. */
   saveDelay?: number | undefined;
@@ -1319,14 +1319,15 @@ export const CartEmpty = forwardRef<HTMLElement, CartEmptyProps>(function CartEm
   { children, ...props },
   ref,
 ) {
-  const { isEmpty, words, density } = useCart("CartEmpty");
+  const { isEmpty, words, density, headingLevel } = useCart("CartEmpty");
   if (!isEmpty) return null;
+  const Heading = `h${headingLevel + 1}` as "h3";
   return (
     <EmptyState ref={ref} size={density === "compact" ? "sm" : "md"} {...props}>
       <EmptyStateMedia>
         <ShoppingBagIcon />
       </EmptyStateMedia>
-      <EmptyStateTitle>{words.empty}</EmptyStateTitle>
+      <EmptyStateTitle render={<Heading />}>{words.empty}</EmptyStateTitle>
       <EmptyStateDescription>{words.emptyHint}</EmptyStateDescription>
       {isThere(children) && <EmptyStateActions>{children}</EmptyStateActions>}
     </EmptyState>
@@ -1365,7 +1366,13 @@ export const CartStatus = forwardRef<HTMLElement, CartStatusProps>(function Cart
       ...props,
       children: (
         <>
-          <InlineMessage live="polite" tone={isFailed ? "error" : tone}>
+          <InlineMessage
+            live="polite"
+            tone={isFailed ? "error" : tone}
+            toneLabel={
+              isFailed ? words.line.error : tone === "warning" ? words.line.warning : undefined
+            }
+          >
             {isFailed ? words.failed : isShown && children}
           </InlineMessage>
           {isFailed && onRetry && (
