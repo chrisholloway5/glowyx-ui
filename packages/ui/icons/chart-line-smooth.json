@@ -1,0 +1,15 @@
+{
+  "id": "chart-line-smooth",
+  "title": "Chart line smooth",
+  "category": "charts",
+  "tags": ["curve", "series", "trend", "graph"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 3.75], [3.75, 20.25], [20.25, 20.25]],
+      "r": 3,
+      "soft": true
+    },
+    { "role": "line", "path": "M7.5 15.75c4 0 3-8.25 6.75-8.25s2.5 5.25 6-1.5" }
+  ]
+}
