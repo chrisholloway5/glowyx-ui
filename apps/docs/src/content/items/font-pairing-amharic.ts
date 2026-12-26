@@ -14,6 +14,13 @@ export default {
       title: "Its fonts",
       text: "Gentium Plus is for headings and text, Abyssinica SIL for Ethiopic, Fira Mono for code. It suits books, dictionaries and scripture in Amharic.",
     },
+    {
+      id: "one-weight",
+      title: "One weight",
+      text: "Abyssinica SIL has no bold. Where a heading or a strong word asks for it, the browser thickens the letters itself, which looks smudged. This keeps them as they were drawn.",
+      code: ":lang(am),\n:lang(ti) {\n  font-synthesis-weight: none;\n}",
+      lang: "css",
+    },
   ],
   font: {
     family: "Gentium Plus",
