@@ -1,12 +1,5 @@
-import {
-  EmptyState,
-  EmptyStateDescription,
-  EmptyStateTitle,
-  LinkArea,
-  LinkOverlay,
-} from "glowyx-ui";
+import { LinkArea, LinkOverlay } from "glowyx-ui";
 import { pageOfNote } from "@/content/site";
-import { words } from "@/content/words";
 import { dayOf, newest } from "@/lib/notes";
 
 export interface NoteListProps {
@@ -18,14 +11,6 @@ export interface NoteListProps {
 /** The notes with their days, the newest first. */
 export function NoteList({ most = newest.length, headingLevel = 2 }: NoteListProps) {
   const Title = `h${headingLevel}` as "h2";
-  if (newest.length === 0) {
-    return (
-      <EmptyState>
-        <EmptyStateTitle>{words.noNotes.title}</EmptyStateTitle>
-        <EmptyStateDescription>{words.noNotes.text}</EmptyStateDescription>
-      </EmptyState>
-    );
-  }
   return (
     <ul className="border-border border-t">
       {newest.slice(0, most).map((note) => (

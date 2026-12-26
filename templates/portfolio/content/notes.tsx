@@ -15,7 +15,7 @@ export interface Note {
 /** The large sentence above them. */
 export const sentence = "What I find out on the way.";
 
-/** All notes, in any order: the site puts the newest first. With an empty list the page says that there is none yet. */
+/** All notes, in any order: the site puts the newest first. With an empty list the site goes without them. */
 export const notes: readonly Note[] = [
   {
     id: "four-seconds",
