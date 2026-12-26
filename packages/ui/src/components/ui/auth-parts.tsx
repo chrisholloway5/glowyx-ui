@@ -219,6 +219,11 @@ export const AuthDivider = forwardRef<HTMLDivElement, AuthDividerProps>(function
 export interface AuthNoticeOwnProps {
   /** An error is read at once, the others when it is quiet. Default `"error"`. */
   tone?: "error" | "info" | "success" | undefined;
+  /**
+   * The word that a screen reader reads first, since it can't see the colour. Default `"Error:"` for an
+   * error and none for the others. Null reads none.
+   */
+  toneLabel?: string | null | undefined;
   /** What to say. Nothing, `null` or `""` while there is nothing: it then takes no room. */
   children?: ReactNode | undefined;
 }
@@ -230,12 +235,12 @@ export type AuthNoticeProps = AuthNoticeOwnProps & Omit<PartProps<"div">, "child
  * doesn't read a message that comes together with the element around it. It never takes the focus.
  */
 export const AuthNotice = forwardRef<HTMLElement, AuthNoticeProps>(function AuthNotice(
-  { tone = "error", children, ...props },
+  { tone = "error", toneLabel, children, ...props },
   ref,
 ) {
   const isEmpty = Children.toArray(children).every((child) => child === "");
   const callout = !isEmpty && (
-    <Callout tone={tone} size="sm">
+    <Callout tone={tone} toneLabel={toneLabel} size="sm">
       {children}
     </Callout>
   );

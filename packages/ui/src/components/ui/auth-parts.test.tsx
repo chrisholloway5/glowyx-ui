@@ -99,6 +99,8 @@ describe("AuthNotice", () => {
     expect(alert).toHaveTextContent("Error: The two don’t match.");
     expect(status).toBeEmptyDOMElement();
     expect(container.firstChild).not.toHaveClass("absolute");
+    rerender(<AuthNotice toneLabel="Fehler:">Das passt nicht.</AuthNotice>);
+    expect(alert).toHaveTextContent("Fehler: Das passt nicht.");
     rerender(<AuthNotice tone="info">You were signed out.</AuthNotice>);
     expect(alert).toBeEmptyDOMElement();
     expect(status).toHaveTextContent("You were signed out.");
