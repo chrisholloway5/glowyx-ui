@@ -95,7 +95,7 @@ export default {
       text: "Who may see and do what stands in `lib/rights.ts`. It only hides what would be refused: your server has to refuse it too.",
     },
     {
-      text: "The name, the web address, the currency and every page stand in `content/site.ts`, the shortcuts in `content/keys.ts`. The sign is in `components/brand.tsx`, that of the browser's tab in `app/icon.svg`.",
+      text: "The name, the web address, the currency, who gives the rights and every page stand in `content/site.ts`, the shortcuts in `content/keys.ts`. The sign is in `components/brand.tsx`, that of the browser's tab in `app/icon.svg`.",
     },
     {
       text: "The look stands in `content/look.ts` and `app/look.css`. `colour` in `content/site.ts` and `app/icon.svg` don't follow a new colour by themselves.",
@@ -105,8 +105,9 @@ export default {
     },
   ],
   size: {
-    limit: 450_000,
-    why: "The list of orders has its search, filters, views, export and pages at hand from the first moment, in a frame with a menu, an account and what takes a step back. What only a press brings to light, such as the drawer to edit, the bar for picked orders and every question, comes after the page.",
+    limit: 440_000,
+    styles: 90_000,
+    why: "The form for a new product is the heaviest page: it has fields for sums and numbers, prices by quantity and a draft, in a frame with a menu, an account and what takes a step back. The lists load their filters and their export after the page. Its nine pages use 118 pieces, from charts and a calendar to a search over everything, whose styles are one file.",
   },
   accessibility:
     "Every list works with the keyboard alone, and single letters can be switched off in the settings. Each page has one h1, which a new order takes the focus to.",
