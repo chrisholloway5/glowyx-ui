@@ -1,0 +1,14 @@
+{
+  "id": "paw-check",
+  "title": "Paw with check",
+  "category": "animals",
+  "tags": [
+    "pet done",
+    "approved pet",
+    "confirmed pet",
+    "pet complete",
+    "animal done",
+    "approved animal"
+  ],
+  "shapes": [{ "part": "paw" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paw-home",
+  "title": "Paw with house",
+  "category": "animals",
+  "tags": [
+    "home pet",
+    "pet at home",
+    "household pet",
+    "house pet",
+    "home animal",
+    "animal at home"
+  ],
+  "shapes": [{ "part": "paw" }, { "part": "badge-home" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "paw-plus",
+  "title": "Paw with plus",
+  "category": "animals",
+  "tags": ["add pet", "new pet", "create pet", "extra pet", "add animal", "new animal"],
+  "shapes": [{ "part": "paw" }, { "part": "badge-plus" }]
+}

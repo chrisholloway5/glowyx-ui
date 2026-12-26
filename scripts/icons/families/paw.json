@@ -1,0 +1,8 @@
+{
+  "id": "paw",
+  "title": "Paw",
+  "category": "animals",
+  "names": ["pet", "animal"],
+  "shapes": [{ "part": "paw" }],
+  "badges": ["plus", "check", "x", "alert", "medical", "star", "heart", "home"]
+}
