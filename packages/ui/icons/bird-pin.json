@@ -1,0 +1,15 @@
+{
+  "id": "bird-pin",
+  "title": "Bird with map pin",
+  "category": "animals",
+  "tags": [
+    "bird location",
+    "bird place",
+    "nearby bird",
+    "track bird",
+    "wildlife location",
+    "wildlife place"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bird-beside" }, { "part": "badge-pin" }]
+}

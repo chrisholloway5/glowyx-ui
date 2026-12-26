@@ -4,38 +4,5 @@
   "category": "nature",
   "tags": ["animal", "sing", "wildlife", "sparrow"],
   "mirror": true,
-  "shapes": [
-    {
-      "role": "body",
-      "path": "M9.75 8.25a4.5 4.5 0 0 1 9 0v3a7.5 7.5 0 0 1-7.5 7.5h-9c4.5-2 7.5-5 7.5-10.5z"
-    },
-    {
-      "role": "dot",
-      "circle": [14.25, 8.25, 1.25]
-    },
-    {
-      "role": "cut",
-      "path": "M7.75 14.75c3.5.5 6-.5 7.5-3"
-    },
-    {
-      "role": "dot",
-      "points": [[19, 6], [22.5, 8.25, 0.75], [19, 10.5]],
-      "close": true,
-      "only": "lines"
-    },
-    {
-      "role": "line",
-      "points": [[18.75, 7], [21.25, 8.25], [18.75, 9.5]],
-      "r": 0.5,
-      "only": "solid"
-    },
-    {
-      "role": "line",
-      "line": [9.75, 18.75, 9.75, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [14.25, 18.25, 14.25, 21.75]
-    }
-  ]
+  "shapes": [{ "part": "bird" }]
 }
