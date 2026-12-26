@@ -110,7 +110,7 @@ export function PageIntroFacts({
                 key={term}
                 className="col-span-full grid grid-cols-subgrid items-baseline border-border border-b py-3 @2xl:@max-5xl:col-span-1 @2xl:@max-5xl:flex @2xl:@max-5xl:flex-col @2xl:@max-5xl:gap-0.5 @2xl:@max-5xl:border-t @2xl:@max-5xl:border-b-0"
               >
-                <dt className="text-muted-foreground text-sm/6">{term}</dt>
+                <dt className="wrap-anywhere min-w-0 text-muted-foreground text-sm/6">{term}</dt>
                 {lines.map((line, index) => (
                   <dd
                     // biome-ignore lint/suspicious/noArrayIndexKey: the lines of a value have no other name.
