@@ -42,10 +42,10 @@ const SectionsContext = createContext<SectionsValue>({
 type Size = "xs" | "sm" | "md" | "lg";
 /** As Progress has them, so that both look alike in a theme. */
 const sizeClasses: Record<Size, string> = {
-  xs: "h-1",
-  sm: "h-1.5",
-  md: "h-(--glowyx-progress-size,--spacing(2))",
-  lg: "h-4",
+  xs: "h-(--glowyx-progress-sections-height,--spacing(1))",
+  sm: "h-(--glowyx-progress-sections-height,--spacing(1.5))",
+  md: "h-(--glowyx-progress-sections-height,var(--glowyx-progress-size,--spacing(2)))",
+  lg: "h-(--glowyx-progress-sections-height,--spacing(4))",
 };
 
 /** Without a tone, the colours of a chart in turn. By their place, so that both places agree. */

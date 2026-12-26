@@ -135,4 +135,12 @@ export default {
   accessibility:
     "It is a link that says what it does, at least 44px high, and stands over everything, open dialogs too. A screen reader hears of the shortcut with the link, and after each press how many are left. Three dots in place of the arrow show the same. A modal dialog that keeps the focus in itself doesn't hide it from a screen reader, and the shortcut works there as anywhere.",
   motion: "None. Everything about it happens at once.",
+  variables: [
+    {
+      name: "--glowyx-quick-exit-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

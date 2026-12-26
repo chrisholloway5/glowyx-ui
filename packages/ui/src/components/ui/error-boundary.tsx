@@ -620,7 +620,7 @@ const SectionFallback = forwardRef<
   return usePart(
     "div",
     "error-fallback",
-    "flex w-full min-w-0 items-start gap-3 rounded-lg border border-input border-dashed bg-card p-4 text-card-foreground text-sm",
+    "flex w-full min-w-0 items-start gap-3 rounded-(--glowyx-error-boundary-radius,--theme(--radius-lg)) border border-input border-dashed bg-card p-(--glowyx-error-boundary-pad,--spacing(4)) text-card-foreground text-sm",
     { ...props, children: body },
     ref,
     { "data-scope": "section", "data-state": state },

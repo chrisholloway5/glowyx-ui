@@ -313,4 +313,11 @@ export default {
     'The scale is a radio group named by the question, and each step has a word: "Yes" and "No", "Very bad" to "Very good", "0 Not likely" to "10 Very likely". The second question is said politely when it comes and takes no focus. The thanks are said too, or get the focus when the button that had it is gone. A failure is said at once. A finger has 40px for each thumb and face where there is room, and for a score on a phone the numbers stand in two rows. A floating one is a region and not a dialog, and is described on the page of Floating Card.',
   motion:
     "The chosen thumb or face grows a little and settles in 300 ms, and what comes fades in. With reduced motion both are there at once.",
+  variables: [
+    {
+      name: "--glowyx-feedback-prompt-pad",
+      default: "1.25rem",
+      description: "The space inside the card.",
+    },
+  ],
 } as const satisfies Item;

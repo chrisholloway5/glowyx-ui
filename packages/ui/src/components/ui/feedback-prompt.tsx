@@ -501,7 +501,12 @@ export const FeedbackPrompt = forwardRef<HTMLDivElement, FeedbackPromptProps>(
         // Holds the hidden words, which would otherwise escape a box that scrolls.
         "relative min-w-0",
         layout === "card"
-          ? [cardClasses, size === "sm" ? "gap-3 p-4" : "gap-4 p-5"]
+          ? [
+              cardClasses,
+              size === "sm"
+                ? "gap-3 p-(--glowyx-feedback-prompt-pad,--spacing(4))"
+                : "gap-4 p-(--glowyx-feedback-prompt-pad,--spacing(5))",
+            ]
           : // A score has a line of its own, however much room there is.
             scale === "score"
             ? "flex flex-col gap-3"

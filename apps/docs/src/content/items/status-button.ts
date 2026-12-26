@@ -167,4 +167,11 @@ export default {
     "The button is named by the label it shows. While it works it keeps the focus and is marked as busy and disabled. A screen reader hears once that it is done, when it is quiet, and at once that it has failed. Where a label is missing, the tick or the cross has a name of its own. With progress, the percentage is the button's description: it is read when somebody comes to the button, and not at each step.",
   motion:
     "A label leaves upwards by 8 px as the next one follows, in 200 ms, and the tick draws itself. Work of less than 200 ms shows no spinner, and a spinner stays for at least 400 ms, so nothing flickers. A press after an error shows it at once. With reduced motion the labels change in place and the spinner stands still.",
+  variables: [
+    {
+      name: "--glowyx-status-button-height",
+      default: "2.5rem",
+      description: "The least height.",
+    },
+  ],
 } as const satisfies Item;

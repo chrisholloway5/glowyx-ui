@@ -142,4 +142,11 @@ export default {
     "Several values are no single progress, so the bar is an image with a name, and the legend a list with the figures. Without a legend the name of the bar holds every section with its figure. Colour is never the only sign: the legend stands in the order of the bar, and in forced colours each section has a hatching of its own, in the bar and in the legend.",
   motion:
     "The sections and markers move to new values over 150 ms, and are there at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-progress-sections-height",
+      default: "var(--glowyx-progress-size, 0.5rem)",
+      description: "How thick the bar is.",
+    },
+  ],
 } as const satisfies Item;

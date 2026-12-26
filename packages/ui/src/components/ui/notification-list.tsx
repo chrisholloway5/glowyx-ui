@@ -517,7 +517,8 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
                 rowPadding[density],
                 density === "compact" && "min-h-10",
                 "has-data-[slot=notification-more]:pe-10 @sm/notifications:has-data-[slot=notification-more]:pe-12",
-                unread && "bg-primary/5",
+                unread &&
+                  "bg-[color-mix(in_oklab,var(--glowyx-notification-list-fill,--theme(--color-primary))_5%,transparent)]",
                 state.isPressed && [
                   // The row shows the focus, inside itself. The line under the sentence says whose it is.
                   "-outline-offset-3 outline-ring has-[[data-slot=notification-link]:focus-visible]:outline-(length:--glowyx-ring-width,3px)",
@@ -526,7 +527,7 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
                 ],
                 // The bar says it without the colour too.
                 selected &&
-                  "bg-primary/12 before:absolute before:inset-y-0 before:start-0 before:w-[3px] before:bg-primary forced-colors:before:bg-[Highlight]",
+                  "bg-primary/12 before:absolute before:inset-y-0 before:start-0 before:w-[3px] before:bg-(--glowyx-notification-list-fill,--theme(--color-primary)) forced-colors:before:bg-[Highlight]",
               )}
             >
               <RowProvider value={state}>{children}</RowProvider>
@@ -535,7 +536,7 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
                 data-slot="notification-dot"
                 aria-hidden="true"
                 className={cn(
-                  "col-start-4 row-start-1 ms-2 size-2 rounded-full bg-primary @sm/notifications:ms-3 [print-color-adjust:exact] forced-colors:border-4",
+                  "col-start-4 row-start-1 ms-2 size-2 rounded-full bg-(--glowyx-notification-list-fill,--theme(--color-primary)) @sm/notifications:ms-3 [print-color-adjust:exact] forced-colors:border-4",
                   density === "compact" ? "mt-2" : "mt-1.5",
                   !unread && "invisible",
                 )}

@@ -186,7 +186,7 @@ const isUrgent = (status: EditNoticeStatus | null) => status === "locked" || sta
 const noticeClasses = {
   base: "wrap-break-word relative flex min-w-0 flex-wrap items-center focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   variant: {
-    inline: "w-fit max-w-full rounded-lg",
+    inline: "w-fit max-w-full rounded-(--glowyx-edit-notice-radius,--theme(--radius-lg))",
     bar: "w-full border-x-0 focus-visible:ring-inset",
   },
   size: {

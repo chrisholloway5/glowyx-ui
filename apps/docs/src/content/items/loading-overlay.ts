@@ -139,4 +139,12 @@ export default {
     "The content is inert and has aria-busy, so neither a pointer nor Tab nor a screen reader reaches it. What had the focus is remembered: the wrapper has it for the time, and then it goes back, unless people have moved on. If the element is gone, the wrapper keeps it. The label, slowLabel and doneLabel are each said once, politely. Of something quicker than the delay only doneLabel is said. A button in the indicator can be used, and is the next stop of Tab.",
   motion:
     "The veil fades in over 150 ms. With reduced motion it is there at once, the spinner stands still and the bar has stripes.",
+  variables: [
+    {
+      name: "--glowyx-loading-overlay-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.75)",
+      description: "The corner of the card with the words.",
+    },
+  ],
 } as const satisfies Item;

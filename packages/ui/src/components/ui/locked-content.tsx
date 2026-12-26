@@ -244,14 +244,14 @@ const messageClasses = {
   // In a content that is higher than the window it stays in view for as long as the content does.
   sticky: "sticky top-3 bottom-3",
   box: {
-    sm: "max-w-72 gap-2.5 rounded-(--glowyx-radius-popup,--theme(--radius-lg)) p-4",
-    md: "max-w-96 gap-3 rounded-(--glowyx-radius-popup,--theme(--radius-xl)) p-6",
+    sm: "max-w-(--glowyx-locked-content-width,--spacing(72)) gap-2.5 rounded-(--glowyx-locked-content-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) p-4",
+    md: "max-w-(--glowyx-locked-content-width,--spacing(96)) gap-3 rounded-(--glowyx-locked-content-radius,var(--glowyx-radius-popup,--theme(--radius-xl))) p-6",
   },
   // Without its icon and with less around it, where the content is hardly higher than a message.
   tight:
     "[@container_locked-content_(9.5rem<=height<14.5rem)]:gap-1.5 [@container_locked-content_(9.5rem<=height<14.5rem)]:p-4",
   // Over low content it is one line, or as few as it takes in a narrow place.
-  low: "[@container_locked-content_(height<9.5rem)]:w-auto [@container_locked-content_(height<9.5rem)]:max-w-full [@container_locked-content_(height<9.5rem)]:flex-row [@container_locked-content_(height<9.5rem)]:flex-wrap [@container_locked-content_(height<9.5rem)]:items-center [@container_locked-content_(height<9.5rem)]:gap-x-2.5 [@container_locked-content_(height<9.5rem)]:gap-y-1 [@container_locked-content_(height<9.5rem)]:rounded-(--glowyx-radius-popup,--theme(--radius-lg)) [@container_locked-content_(height<9.5rem)]:px-3 [@container_locked-content_(height<9.5rem)]:py-1.5 [@container_locked-content_(height<9.5rem)]:text-start",
+  low: "[@container_locked-content_(height<9.5rem)]:w-auto [@container_locked-content_(height<9.5rem)]:max-w-full [@container_locked-content_(height<9.5rem)]:flex-row [@container_locked-content_(height<9.5rem)]:flex-wrap [@container_locked-content_(height<9.5rem)]:items-center [@container_locked-content_(height<9.5rem)]:gap-x-2.5 [@container_locked-content_(height<9.5rem)]:gap-y-1 [@container_locked-content_(height<9.5rem)]:rounded-(--glowyx-locked-content-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) [@container_locked-content_(height<9.5rem)]:px-3 [@container_locked-content_(height<9.5rem)]:py-1.5 [@container_locked-content_(height<9.5rem)]:text-start",
   chip: {
     base: "flex shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary forced-colors:border",
     sm: "size-8 [&>svg:not([class*='size-'])]:size-4",
