@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-user",
+  "title": "Bookmark with person",
+  "category": "favorites",
+  "tags": [
+    "my saved item",
+    "assigned saved item",
+    "saved item owner",
+    "personal saved item",
+    "my reading list",
+    "assigned reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-user", "inside": true, "move": [-6.75, -9] }]
+}

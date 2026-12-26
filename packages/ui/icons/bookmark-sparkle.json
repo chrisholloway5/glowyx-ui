@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-sparkle",
+  "title": "Bookmark with spark",
+  "category": "favorites",
+  "tags": [
+    "saved item with ai",
+    "generate saved item",
+    "smart saved item",
+    "magic saved item",
+    "reading list with ai",
+    "generate reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-sparkle", "inside": true, "move": [-6.75, -9] }
+  ]
+}

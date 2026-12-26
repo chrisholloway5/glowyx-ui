@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-minus",
+  "title": "Bookmark with minus",
+  "category": "favorites",
+  "tags": [
+    "remove saved item",
+    "take away saved item",
+    "fewer saved item",
+    "less saved item",
+    "remove reading list",
+    "take away reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -9] }]
+}

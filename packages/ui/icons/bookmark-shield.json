@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-shield",
+  "title": "Bookmark with shield",
+  "category": "favorites",
+  "tags": [
+    "saved item protection",
+    "safe saved item",
+    "saved item security",
+    "insured saved item",
+    "reading list protection",
+    "safe reading list"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-shield", "inside": true, "move": [-6.75, -9] }
+  ]
+}

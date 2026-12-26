@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-cog",
+  "title": "Bookmark settings",
+  "category": "favorites",
+  "tags": [
+    "saved item settings",
+    "configure saved item",
+    "manage saved item",
+    "saved item options",
+    "reading list settings",
+    "configure reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -9] }]
+}

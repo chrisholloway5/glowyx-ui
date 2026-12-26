@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-zap",
+  "title": "Bookmark with bolt",
+  "category": "favorites",
+  "tags": [
+    "fast saved item",
+    "instant saved item",
+    "saved item power",
+    "saved item automation",
+    "fast reading list",
+    "instant reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-bolt", "inside": true, "move": [-6.75, -9] }]
+}

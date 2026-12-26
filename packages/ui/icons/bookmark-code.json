@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-code",
+  "title": "Bookmark with angle brackets",
+  "category": "favorites",
+  "tags": [
+    "saved item code",
+    "saved item source",
+    "embed saved item",
+    "developer saved item",
+    "reading list code",
+    "reading list source"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-code", "inside": true, "move": [-6.75, -9] }]
+}

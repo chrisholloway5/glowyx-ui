@@ -1,0 +1,14 @@
+{
+  "id": "bookmark-eye",
+  "title": "Bookmark with eye",
+  "category": "favorites",
+  "tags": [
+    "view saved item",
+    "preview saved item",
+    "watch saved item",
+    "visible saved item",
+    "view reading list",
+    "preview reading list"
+  ],
+  "shapes": [{ "part": "bookmark" }, { "part": "badge-eye", "inside": true, "move": [-6.75, -9] }]
+}

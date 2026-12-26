@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-up",
+  "title": "Bookmark with arrow up",
+  "category": "favorites",
+  "tags": [
+    "upload saved item",
+    "saved item up",
+    "send saved item",
+    "raise saved item",
+    "upload reading list",
+    "reading list up"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bookmark-down",
+  "title": "Bookmark with arrow down",
+  "category": "favorites",
+  "tags": [
+    "download saved item",
+    "saved item down",
+    "save saved item",
+    "lower saved item",
+    "download reading list",
+    "reading list down"
+  ],
+  "shapes": [
+    { "part": "bookmark" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -9] }
+  ]
+}
