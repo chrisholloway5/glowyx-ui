@@ -1,0 +1,14 @@
+{
+  "id": "scissors-heart",
+  "title": "Scissors with heart",
+  "category": "design",
+  "tags": [
+    "loved cut",
+    "liked cut",
+    "cut wishlist",
+    "health cut",
+    "loved haircut",
+    "liked haircut"
+  ],
+  "shapes": [{ "part": "scissors-beside" }, { "part": "badge-heart" }]
+}
