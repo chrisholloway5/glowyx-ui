@@ -113,6 +113,19 @@ test("takes the yearly price along to the form", async ({ page }) => {
   await expect(page.locator("#start")).toContainText(`Town, ${priceText(prices.town, "year")}.`);
 });
 
+test("shares the choice of monthly or yearly between the cards and the table", async ({ page }) => {
+  await open(page, "/pricing/");
+  const yearly = page.getByRole("radio", { name: "Yearly" });
+  await expect(yearly).toHaveCount(2);
+  await page.getByText("Yearly", { exact: true }).first().click();
+  await expect(yearly.first()).toBeChecked();
+  await expect(yearly.last()).toBeChecked();
+  // The button of the table, which stands below the choice that was made at the cards.
+  await page.locator('table a[href*="plan=house"]').first().click();
+  await expect(page).toHaveURL(/\?plan=house&period=year#start$/);
+  await expect(page.locator("#start")).toContainText(`House, ${priceText(prices.house, "year")}.`);
+});
+
 test("begins with the free plan, also for a plan that nobody has heard of", async ({ page }) => {
   await open(page, "/?plan=castle#start");
   await expect(page.locator("#start")).toContainText("Room, free.");
