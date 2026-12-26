@@ -10,7 +10,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | Version | Where it stands |
 |:---|:---|
-| [0.2.2: fixes](#022-fixes) | 2 of 7 points finished |
+| [0.2.2: fixes](#022-fixes) | 5 of 8 points finished |
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned |
@@ -42,13 +42,16 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 ### 0.2.2: fixes
 
-**Goal:** repairs only. No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
+**Goal:** repairs only.
+
+No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 - [x] **Heatmap:** its cells are always drawn when the names of its columns stand upright, and no letter of the names is cut off.
 - [x] **Time Zone Select:** it also opens in a browser that is older than one of the time zones.
+- [x] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
+- [x] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has.
+- [x] **Trace Chart:** the time that a step waited no longer counts as its own work.
 - [ ] **Speed:** typing, opening a menu and adding a row stay quick on a page with a long table.
-- [ ] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
-- [ ] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has.
 - [ ] **Description List:** it has its lines and its spacing without Tailwind CSS too.
 - [ ] **Shimmer Text:** several words stay on one line in Firefox.
 
@@ -63,7 +66,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
-- [ ] **More components,** among them a rich text editor, a carousel, an image gallery and a notification center.
+- [ ] **More components,** among them a carousel, an image gallery and a notification center.
 - [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
 - [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
 - [x] **Forms:** long ones step by step, rows of fields to add and to sort, a signature, names after an @, units that convert, and how safe a new password is.
@@ -79,7 +82,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 
 - [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 100 components** for tables, boards, maps and files, among them a data grid, a kanban, a tree view, a file tree, a street map and a tour.
+- [ ] **About 100 components** for tables, boards, maps, files and texts, among them a data grid, a kanban, a tree view, a file tree, a street map, a tour and a rich text editor.
 - [ ] **More charts,** among them a scatter chart, a gauge, a treemap, a histogram and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
