@@ -190,7 +190,7 @@ export default {
     {
       name: "--glowyx-agent-plan-list-height",
       default: "18rem",
-      description: "The most height of the steps before they scroll.",
+      description: "The most height of the steps in a `bar` before they scroll.",
     },
   ],
 } as const satisfies Item;
