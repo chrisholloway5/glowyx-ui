@@ -1,0 +1,8 @@
+{
+  "id": "bomb",
+  "title": "Bomb",
+  "category": "games",
+  "names": ["bomb", "explosion"],
+  "shapes": [{ "part": "bomb" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "zap", "search", "flame"]
+}
