@@ -1,0 +1,11 @@
+{
+  "id": "numero",
+  "title": "Numero sign",
+  "category": "text",
+  "tags": ["number", "punctuation", "typing", "writing", "character"],
+  "shapes": [
+    { "role": "line", "points": [[2.25, 20.25], [2.25, 3.75], [11.25, 20.25], [11.25, 3.75]] },
+    { "role": "line", "circle": [18.75, 9, 3] },
+    { "role": "line", "line": [15.75, 15.75, 21.75, 15.75] }
+  ]
+}
