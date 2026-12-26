@@ -1,0 +1,43 @@
+{
+  "id": "truck-up",
+  "title": "Truck with arrow up",
+  "category": "logistics",
+  "tags": [
+    "upload delivery",
+    "delivery up",
+    "send delivery",
+    "raise delivery",
+    "upload shipping",
+    "shipping up"
+  ],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [15.75, 8.25, 0],
+        [18.75, 8.25, 1.5],
+        [21.75, 12, 1.5],
+        [21.75, 17.25, 2.25],
+        [15.75, 17.25, 0]
+      ],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 2.25, 2.25], [15.75, 2.25, 1.5], [15.75, 17.25, 0], [2.25, 17.25, 2.25]],
+      "close": true,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 2.25, 2.25], [14.25, 2.25, 1.5], [14.25, 17.25, 0], [2.25, 17.25, 2.25]],
+      "close": true,
+      "clear": 1.5,
+      "only": "solid"
+    },
+    { "role": "body", "circle": [6.75, 17.25, 2.25], "clear": 1.5 },
+    { "role": "body", "circle": [17.25, 17.25, 2.25], "clear": 1.5 },
+    { "part": "badge-arrow-up", "inside": true, "move": [-10.5, -10.5] }
+  ]
+}
