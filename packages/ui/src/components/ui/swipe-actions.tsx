@@ -192,15 +192,18 @@ export const SwipeActions = forwardRef<HTMLElement, SwipeActionsProps>(function 
   });
 
   const close = useStableCallback(() => {
-    const { activeElement } = root.current?.ownerDocument ?? {};
-    // What closes can't keep the focus.
-    if (activeElement && side && sides[side].current?.contains(activeElement)) {
-      button.current?.focus({ preventScroll: true });
-    }
     setArmed(null);
     setSide(null);
     setReleases((count) => count + 1);
   });
+
+  // An action that has gone back behind the row can't keep the focus. Only now, as the button can't take
+  // it while the row is out at the start.
+  useIsomorphicLayoutEffect(() => {
+    const focused = root.current?.ownerDocument.activeElement;
+    if (side || !focused?.closest("[data-slot=swipe-actions-side]")) return;
+    if (root.current?.contains(focused)) button.current?.focus({ preventScroll: true });
+  }, [side]);
 
   // ---- The drag.
 
@@ -511,6 +514,8 @@ export const SwipeActions = forwardRef<HTMLElement, SwipeActionsProps>(function 
                     // Where there are only fingers a long press opens it. The button is still there for
                     // screen readers and keyboards.
                     menu === true && "not-any-pointer-fine:not-focus-visible:sr-only",
+                    // Then it is past the other end, where nobody would see the focus on it.
+                    side === "start" && "invisible transition-[visibility] duration-200",
                   )}
                 />
               }

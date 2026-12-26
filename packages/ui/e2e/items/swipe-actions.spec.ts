@@ -172,6 +172,24 @@ test("with the keyboard an action is chosen in the menu, and the focus goes to t
   expect(await done(page)).toBe("delete Ben;");
 });
 
+test("while the row is out at the start, nobody comes to the button past the other end", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Mail");
+  const more = page.getByRole("button", { name: "Actions for Ben" });
+  await drag(page, "Ben", 70);
+  await expect.poll(() => shift(page, "Ben")).toBe(72);
+  await expect(more).toBeHidden();
+  const read = item(page, "Ben").getByRole("button", { name: "Read" });
+  await read.focus();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => shift(page, "Ben")).toBe(0);
+  expect(await done(page)).toBe("read Ben;");
+  // Back in the window, it takes the focus of the action that has gone.
+  await expect(more).toBeFocused();
+  await expect(more).toBeInViewport({ ratio: 1 });
+});
+
 test("with reduced motion it is there at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Mail");
