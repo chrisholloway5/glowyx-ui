@@ -55,7 +55,8 @@ export interface OrderTrackingViewProps extends Pick<OrderTrackingFindProps, "on
 }
 
 const wraps = "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5";
-const card = "min-w-0 rounded-xl border border-border bg-card p-5 text-card-foreground";
+const card =
+  "min-w-0 rounded-xl border border-border bg-card p-5 text-card-foreground @max-[14rem]/section:px-3";
 const ring =
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 

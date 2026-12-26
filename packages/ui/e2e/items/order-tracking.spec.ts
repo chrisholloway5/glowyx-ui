@@ -48,7 +48,7 @@ test("the HTML that is sent for a link has no name, no street and no goods in it
 }) => {
   await open(page);
   const html = await page.content();
-  expect(html).not.toMatch(/Lindengasse|Tomas|Reading lamp|ida@example\.com/);
+  expect(html).not.toMatch(/Quittengasse|Tomas|Reading lamp|ida@example\.com/);
   await expect(page.getByRole("button", { name: "Is it yours? Show all of it" })).toBeVisible();
 });
 

@@ -65,11 +65,11 @@ it("shows no name, no street and no goods to somebody who has only the link", ()
   const words = show();
   expect(words).toContain("Wien");
   expect(words).toContain(labels.hidden);
-  expect(words).not.toMatch(/Ida|Berg|Lindengasse|Tomas|number 14|Reading lamp/);
+  expect(words).not.toMatch(/Ida|Berg|Quittengasse|Tomas|number 14|Reading lamp/);
   cleanup();
   // Not even when a server sends more than it should.
   const more = show({ order: { ...wholeOrder, isKnown: false }, parcel: "1" });
-  expect(more).not.toMatch(/Ida|Berg|Lindengasse|Tomas|number 14|Everyday bowl/);
+  expect(more).not.toMatch(/Ida|Berg|Quittengasse|Tomas|number 14|Everyday bowl/);
 });
 
 it("says that it is late, with the new day, before anybody works it out", () => {
@@ -205,6 +205,7 @@ it("shows all of it to somebody with the link who knows the email", async () => 
   expect(screen.queryByRole("textbox", { name: labels.number })).toBeNull();
   await user.type(email, "ida@example.com{Enter}");
   expect(await screen.findByText("Reading lamp")).toBeTruthy();
+  expect(wordsOf(document.body)).toContain("Quittengasse 14/6");
   expect(onFind).toHaveBeenCalledWith({ number: "5306", email: "ida@example.com" });
   expect(screen.queryByRole("button", { name: labels.isYours })).toBeNull();
 });
