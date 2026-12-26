@@ -272,6 +272,12 @@ export {
   type DotMapProps,
 } from "./components/charts/dot-map.js";
 export {
+  DrillBarChart,
+  type DrillBarChartOwnProps,
+  type DrillBarChartProps,
+  type DrillBarChartText,
+} from "./components/charts/drill-bar-chart.js";
+export {
   DumbbellChart,
   type DumbbellChartOwnProps,
   type DumbbellChartProps,
@@ -422,6 +428,13 @@ export {
   type ShareBarOwnProps,
   type ShareBarProps,
 } from "./components/charts/share-bar.js";
+export {
+  SlopeChart,
+  type SlopeChartColumn,
+  type SlopeChartOwnProps,
+  type SlopeChartProps,
+  type SlopeChartText,
+} from "./components/charts/slope-chart.js";
 export {
   SmallMultiples,
   type SmallMultiplesOwnProps,

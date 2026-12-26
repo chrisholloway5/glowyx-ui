@@ -713,6 +713,10 @@
       "types": "./dist/components/ui/drawer-layout.d.ts",
       "default": "./dist/components/ui/drawer-layout.js"
     },
+    "./drill-bar-chart": {
+      "types": "./dist/components/charts/drill-bar-chart.d.ts",
+      "default": "./dist/components/charts/drill-bar-chart.js"
+    },
     "./drop-cap": {
       "types": "./dist/components/ui/drop-cap.d.ts",
       "default": "./dist/components/ui/drop-cap.js"
@@ -1848,6 +1852,10 @@
     "./slider-scale": {
       "types": "./dist/components/ui/slider-scale.d.ts",
       "default": "./dist/components/ui/slider-scale.js"
+    },
+    "./slope-chart": {
+      "types": "./dist/components/charts/slope-chart.d.ts",
+      "default": "./dist/components/charts/slope-chart.js"
     },
     "./slugify": {
       "types": "./dist/lib/slugify.d.ts",

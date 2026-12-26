@@ -408,7 +408,7 @@ function useHeights(ref: { readonly current: HTMLElement | null }, key: string) 
     });
     for (const element of [box, ...labels]) observer.observe(element);
     return () => observer.disconnect();
-  }, [key]);
+  }, [ref, key]);
   return measured;
 }
 

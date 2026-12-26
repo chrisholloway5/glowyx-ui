@@ -249,6 +249,8 @@ import dotMapMathItem from "../content/items/dot-map-math.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
+import drillBarChartItem from "../content/items/drill-bar-chart.ts";
+import drillBarChartTreeItem from "../content/items/drill-bar-chart-tree.ts";
 import dropCapItem from "../content/items/drop-cap.ts";
 import dumbbellChartItem from "../content/items/dumbbell-chart.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
@@ -800,6 +802,8 @@ import slashToggleIconsItem from "../content/items/slash-toggle-icons.ts";
 import sliderItem from "../content/items/slider.ts";
 import sliderMathItem from "../content/items/slider-math.ts";
 import sliderScaleItem from "../content/items/slider-scale.ts";
+import slopeChartItem from "../content/items/slope-chart.ts";
+import slopeChartLinesItem from "../content/items/slope-chart-lines.ts";
 import slugifyItem from "../content/items/slugify.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
@@ -1368,6 +1372,7 @@ export const items = listOf(
   differenceChartItem,
   donutChartItem,
   dotMapItem,
+  drillBarChartItem,
   dumbbellChartItem,
   editableChartItem,
   funnelChartItem,
@@ -1392,6 +1397,7 @@ export const items = listOf(
   ridgelineChartItem,
   sequenceDiagramItem,
   shareBarItem,
+  slopeChartItem,
   smallMultiplesItem,
   sparklineItem,
   stackedBarChartItem,
@@ -1920,6 +1926,7 @@ export const items = listOf(
   dotMapDrawingItem,
   dotMapMathItem,
   downloadFileItem,
+  drillBarChartTreeItem,
   durationFormatItem,
   edgeInsetItem,
   editableChartValuesItem,
@@ -2076,6 +2083,7 @@ export const items = listOf(
   sitePageItem,
   skipLinkTargetItem,
   sliderMathItem,
+  slopeChartLinesItem,
   slugifyItem,
   smallMultiplesDataItem,
   sphereItem,

@@ -3396,6 +3396,18 @@
       ]
     },
     {
+      "name": "drill-bar-chart",
+      "type": "registry:ui",
+      "title": "Drill-Down Bar Chart",
+      "description": "Bars that open into the parts they are made of, with a way back to the top.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/drill-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dumbbell-chart",
       "type": "registry:ui",
       "title": "Dumbbell Chart",
@@ -3679,6 +3691,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/share-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slope-chart",
+      "type": "registry:ui",
+      "title": "Slope Chart",
+      "description": "Compares before and after for many things at once with one straight line each.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/slope-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10629,6 +10653,18 @@
       ]
     },
     {
+      "name": "drill-bar-chart-tree",
+      "type": "registry:lib",
+      "title": "Drill-Down Bar Chart Tree",
+      "description": "The levels of a drill-down bar chart: summed, sorted, folded and loaded.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/drill-bar-chart-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "duration-format",
       "type": "registry:lib",
       "title": "Duration Format",
@@ -12496,6 +12532,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/slider-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "slope-chart-lines",
+      "type": "registry:lib",
+      "title": "Slope Chart Lines",
+      "description": "The ways of a slope chart's lines, which one is nearest, and which labels have room.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/slope-chart-lines.ts",
           "type": "registry:lib"
         }
       ]

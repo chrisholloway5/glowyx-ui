@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->449 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->451 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (19) ·
 [Feedback](#feedback) (29) ·
-[Charts](#charts) (65) ·
+[Charts](#charts) (67) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
 [Interactive effects](#interactive-effects) (23) ·
@@ -361,6 +361,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Difference Chart](https://glowyx-ui.com/docs/components/difference-chart/) | Two lines with the space between them coloured by which one is ahead. |
 | [Donut Chart](https://glowyx-ui.com/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
 | [Dot Map](https://glowyx-ui.com/docs/components/dot-map/) | A light world of dots with places marked on it, and no map service behind it. |
+| [Drill-Down Bar Chart](https://glowyx-ui.com/docs/components/drill-bar-chart/) | Bars that open into the parts they are made of, with a way back to the top. |
 | [Dumbbell Chart](https://glowyx-ui.com/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
 | [Editable Chart](https://glowyx-ui.com/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://glowyx-ui.com/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
@@ -385,6 +386,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Ridgeline Chart](https://glowyx-ui.com/docs/components/ridgeline-chart/) | Many overlapping curves on one axis, one row for each group or month. |
 | [Sequence Diagram](https://glowyx-ui.com/docs/components/sequence-diagram/) | Who sends what to whom, in order: a sign-in, a payment, an API call. |
 | [Share Bar](https://glowyx-ui.com/docs/components/share-bar/) | Parts of a whole on one line: storage used, a budget, a vote. |
+| [Slope Chart](https://glowyx-ui.com/docs/components/slope-chart/) | Compares before and after for many things at once with one straight line each. |
 | [Small Multiples](https://glowyx-ui.com/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
 | [Sparkline](https://glowyx-ui.com/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://glowyx-ui.com/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
