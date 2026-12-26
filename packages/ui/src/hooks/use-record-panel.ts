@@ -297,7 +297,7 @@ function useLoadedRecord<Row>(
 /** The open row. Marked as important, or the table's own fill under a pointer would win. */
 const openRow =
   "bg-(--glowyx-table-fill)! [--glowyx-table-fill:--theme(--color-primary/12%)]! forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]";
-/** What names a row in a DataTable, and opens it. */
+/** What names a row in a DataTable, or a card in DataTableCards, and opens it. */
 const nameOfRow = "[data-slot=data-table-row-button],[data-slot=link-overlay]";
 
 /**
@@ -450,7 +450,11 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
           ...attributes,
           onClick: (event: MouseEvent<HTMLTableRowElement>) => {
             const link = (event.target as Element).closest(nameOfRow);
-            if (event.defaultPrevented || link?.closest("tr") !== event.currentTarget) return;
+            if (
+              event.defaultPrevented ||
+              link?.closest("[data-record-panel]") !== event.currentTarget
+            )
+              return;
             // With one of these keys it opens a tab, where the address shows the record.
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -469,7 +473,7 @@ export function useRecordPanel<Row>(options: UseRecordPanelOptions<Row>): Record
   );
 
   const findRow = useStableCallback(() => {
-    const drawn = [...document.querySelectorAll<HTMLElement>("tr[data-record-panel]")].filter(
+    const drawn = [...document.querySelectorAll<HTMLElement>("[data-record-panel]")].filter(
       (each) => each.dataset.recordPanel?.startsWith(mark),
     );
     const last = known.read();
