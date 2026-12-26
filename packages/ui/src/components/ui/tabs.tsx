@@ -167,8 +167,8 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
           holdHiddenInputs,
           "min-w-0 flex-1 wrap-break-word rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           // The panel that enclosed tabs open into. No specificity, so that the caller's p-0 wins.
-          "[:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:border [:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:border-border",
-          "[:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:bg-card [:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:p-4 [:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:text-card-foreground",
+          "[:where([data-slot=tabs]>&:is([data-slot^=tabs-list][data-variant=enclosed]~:where(&),:has(~[data-slot^=tabs-list][data-variant=enclosed])))]:border [:where([data-slot=tabs]>&:is([data-slot^=tabs-list][data-variant=enclosed]~:where(&),:has(~[data-slot^=tabs-list][data-variant=enclosed])))]:border-border",
+          "[:where([data-slot=tabs]>&:is([data-slot^=tabs-list][data-variant=enclosed]~:where(&),:has(~[data-slot^=tabs-list][data-variant=enclosed])))]:bg-card [:where([data-slot=tabs]>&:is([data-slot^=tabs-list][data-variant=enclosed]~:where(&),:has(~[data-slot^=tabs-list][data-variant=enclosed])))]:p-4 [:where([data-slot=tabs]>&:is([data-slot^=tabs-list][data-variant=enclosed]~:where(&),:has(~[data-slot^=tabs-list][data-variant=enclosed])))]:text-card-foreground",
         ],
         className,
       )}

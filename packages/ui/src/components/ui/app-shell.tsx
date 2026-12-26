@@ -69,7 +69,7 @@ const rootClasses = [
   // An address with a hash is jumped to before any script runs. Later the scroll padding sees to it.
   "[&:not([data-cleared])_:target]:scroll-mt-[calc(var(--glowyx-app-shell-header)+0.5rem)]",
   // The sidebars go up and down with a header that leaves. With any other they are in place at once.
-  "[&:has(>[data-slot=app-shell-header][data-leaves])_[data-slot=sidebar-panel]:not([data-drawer-open])]:transition-[width,margin,top,max-height,translate,visibility]",
+  "[&>[data-leaves][data-leaves]~*_[data-slot=sidebar-panel]:not([data-drawer-open])]:transition-[width,margin,top,max-height,translate,visibility]",
   "has-[>[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset]]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]",
 ].join(" ");
 
@@ -189,9 +189,17 @@ export const AppShell = forwardRef<HTMLElement, AppShellProps>(function AppShell
   );
 });
 
-/** Beside an inset sidebar the header and the footer lie on its ground, as the page's sheet does. */
-const groundClasses =
-  "[[data-shell]:has(>[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset])>&]:border-transparent [[data-shell]:has(>[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]";
+/**
+ * Beside an inset sidebar the header and the footer lie on its ground, as the page's sheet does. The
+ * header looks at what comes after it, and not at what the shell holds: a `:has()` on the shell makes a
+ * browser look at the whole page again whenever anything in it comes or goes. A footer can't look back.
+ */
+const groundClasses = {
+  header:
+    "[[data-shell]>&:has(~[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset])]:border-transparent [[data-shell]>&:has(~[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset])]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]",
+  footer:
+    "[[data-shell]:has(>[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset])>&]:border-transparent [[data-shell]:has(>[data-slot=app-shell-body]>[data-slot=sidebar][data-variant=inset])>&]:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]",
+};
 
 /** Follows the real height of the header, and says when it is too much of a low window to stay. */
 function useBar(root: RefObject<HTMLElement | null>) {
@@ -261,7 +269,7 @@ export const AppShellHeader = forwardRef<HTMLElement, AppShellHeaderProps>(funct
       "[@media(prefers-reduced-transparency:reduce)]:bg-background forced-colors:bg-[Canvas]",
       // Its icon, and not the edge of the button that nobody sees, stands where the page's text begins, or ends.
       "[&>[data-slot=sidebar-trigger]:first-child]:-ms-2.5 [&>[data-slot=sidebar-trigger]:last-child:not(:first-child)]:-me-2.5",
-      groundClasses,
+      groundClasses.header,
       layout === "sidebar-first" && "col-start-3 row-start-1",
       scroll === "page"
         ? [
@@ -340,8 +348,8 @@ export interface AppShellMainOwnProps {
 export type AppShellMainProps = AppShellMainOwnProps & PartProps<"main">;
 
 const sheetClasses = [
-  "[[data-slot=app-shell-body]:has(>[data-slot=sidebar][data-variant=inset])>&]:bg-background",
-  "md:[[data-slot=app-shell-body]:has(>[data-slot=sidebar][data-variant=inset])>&]:m-2 md:[[data-slot=app-shell-body]:has(>[data-slot=sidebar][data-variant=inset])>&]:rounded-xl md:[[data-slot=app-shell-body]:has(>[data-slot=sidebar][data-variant=inset])>&]:border md:[[data-slot=app-shell-body]:has(>[data-slot=sidebar][data-variant=inset])>&]:border-border md:[[data-slot=app-shell-body]:has(>[data-slot=sidebar][data-variant=inset])>&]:shadow-sm",
+  "[[data-slot=app-shell-body]>&:is([data-slot=sidebar][data-variant=inset]~:where(&),:has(~[data-slot=sidebar][data-variant=inset]))]:bg-background",
+  "md:[[data-slot=app-shell-body]>&:is([data-slot=sidebar][data-variant=inset]~:where(&),:has(~[data-slot=sidebar][data-variant=inset]))]:m-2 md:[[data-slot=app-shell-body]>&:is([data-slot=sidebar][data-variant=inset]~:where(&),:has(~[data-slot=sidebar][data-variant=inset]))]:rounded-xl md:[[data-slot=app-shell-body]>&:is([data-slot=sidebar][data-variant=inset]~:where(&),:has(~[data-slot=sidebar][data-variant=inset]))]:border md:[[data-slot=app-shell-body]>&:is([data-slot=sidebar][data-variant=inset]~:where(&),:has(~[data-slot=sidebar][data-variant=inset]))]:border-border md:[[data-slot=app-shell-body]>&:is([data-slot=sidebar][data-variant=inset]~:where(&),:has(~[data-slot=sidebar][data-variant=inset]))]:shadow-sm",
 ].join(" ");
 
 /** The page itself. */
@@ -422,7 +430,7 @@ export const AppShellFooter = forwardRef<HTMLElement, AppShellFooterProps>(funct
     "app-shell-footer",
     cn(
       "box-border min-w-0 shrink-0 border-border border-t bg-background px-4 py-3 md:px-6 print:hidden",
-      groundClasses,
+      groundClasses.footer,
       layout === "sidebar-first" && "col-start-3 row-start-3",
       holds &&
         "sticky bottom-[var(--glowyx-inset-before,0px)] z-40 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]",
