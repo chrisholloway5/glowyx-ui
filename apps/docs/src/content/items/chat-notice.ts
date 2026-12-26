@@ -224,6 +224,13 @@ export default {
     limit: 3800,
     why: "Seven kinds with their words, the countdown, the connection, and handing on the focus.",
   },
+  exceptions: [
+    {
+      check: "reduced-motion",
+      example: "chat-notice-details",
+      why: "Its twelve seconds end while the check looks on: the button that waited is ready, no longer pale and with its own words. It keeps its size, and nothing beside it moves.",
+    },
+  ],
   keyboard: [
     { keys: "Tab", action: "Moves to the buttons, which come right after the text." },
     { keys: "Enter or Space", action: "Presses the button, or unfolds and folds the details." },
