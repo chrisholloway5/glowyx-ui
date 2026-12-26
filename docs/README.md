@@ -11,7 +11,7 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 | [Releasing](releasing.md) | How a version gets from `main` to npm |
 | [Getting Glowyx UI seen](visibility-plan.md) | Where the library is listed, and where it could be |
 
-[`.bestpractices.json`](../.bestpractices.json) has our answers to the questions of the [OpenSSF Best Practices badge](https://www.bestpractices.dev/en/criteria). The badge's site takes them over the first time that the maintainer opens its form. After that, an answer that is no longer true has to be put right in both places.
+[`.bestpractices.json`](../.bestpractices.json) has our answers to the questions of the [OpenSSF Best Practices badge](https://www.bestpractices.dev/en/criteria). The badge's site, where we are [project 18728](https://www.bestpractices.dev/en/projects/18728), reads the file when the maintainer opens a level there for the first time, and with "Save (and continue)". It fills in only what is still empty, so an answer that changes has to be put right in both places.
 
 ## Records
 
