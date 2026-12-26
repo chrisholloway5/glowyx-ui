@@ -1,10 +1,17 @@
 "use client";
 
-import { CountrySelect, Field, FieldLabel, TaxIdField, taxIdFormat } from "glowyx-ui";
+import {
+  type CountryCode,
+  CountrySelect,
+  Field,
+  FieldLabel,
+  TaxIdField,
+  taxIdFormat,
+} from "glowyx-ui";
 import { useState } from "react";
 
 export default function TaxIdFieldCountry() {
-  const [country, setCountry] = useState<string | null>("DE");
+  const [country, setCountry] = useState<CountryCode | null>("DE");
   const format = country ? taxIdFormat(country) : null;
   return (
     <div className="flex w-full max-w-xs flex-col gap-6">

@@ -215,7 +215,17 @@ describe("ProductCompare", () => {
 
   it("passes on what a div takes", () => {
     const ref = createRef<HTMLElement>();
-    render(<Lamps ref={ref} id="lamps" className="gap-8" density="compact" />);
+    render(
+      <ProductCompare
+        ref={ref}
+        label="Three lamps"
+        items={items}
+        groups={groups}
+        id="lamps"
+        className="gap-8"
+        density="compact"
+      />,
+    );
     expect(ref.current).toHaveAttribute("id", "lamps");
     expect(ref.current).toHaveAttribute("data-density", "compact");
     expect(ref.current).toHaveClass("gap-8");
