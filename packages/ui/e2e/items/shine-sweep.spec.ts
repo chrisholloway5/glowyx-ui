@@ -79,10 +79,11 @@ test(
 
 test("passes again and again, but not while it is scrolled away", everywhere, async ({ page }) => {
   const root = await open(page, "Again");
-  await expect.poll(() => passes(root), { timeout: 4000 }).toBe(1);
+  // Often: once a second would fall between two passes each time.
+  await expect.poll(() => passes(root), { intervals: [70] }).toBe(1);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(root).toHaveAttribute("data-paused", "");
-  await expect.poll(() => passes(root), { timeout: 4000 }).toBe(0);
+  await expect.poll(() => passes(root), { intervals: [70] }).toBe(0);
   await page.waitForTimeout(1300);
   expect(await passes(root)).toBe(0);
 });
