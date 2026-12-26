@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->482 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->483 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (75) ·
 [Dates and times](#dates-and-times) (32) ·
-[Data display](#data-display) (35) ·
+[Data display](#data-display) (36) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (19) ·
@@ -156,6 +156,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [Article Parts](https://glowyx-ui.com/docs/components/article-parts/) | The card, the byline and the topics that every blog list and article shares. |
 | [Avatar](https://glowyx-ui.com/docs/components/avatar/) | A person's picture, with their initials when there is no picture, alone or in a group. |
 | [Badge](https://glowyx-ui.com/docs/components/badge/) | A short label for a status, a count or a category. It stays on one line. |
 | [Card](https://glowyx-ui.com/docs/components/card/) | A surface for grouping related content, with header, title, description, action, content and footer parts. |

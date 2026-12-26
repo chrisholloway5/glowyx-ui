@@ -246,6 +246,11 @@ export function Latest() {
       size: ["sm", "md", "lg"],
     },
   },
+  panel: {
+    stage: "wide",
+    // A part within a prop of another: the code of the panel can write only one of the two.
+    controls: { ArticleMedia: { ratio: false, priority: false }, ArticleCard: { timeZone: false } },
+  },
   accessibility:
     "A card is an `article` whose heading comes first, and the picture after it, though the eye sees the picture first. The one link to the article is in the heading and covers the card, so a middle click, a drag and the keyboard work as with any link, and a screen reader reads a title, not the whole card. Links to a topic or an author lie above it. The price is that text under the cover can't be selected with a mouse: `cover={false}` gives that back. The picture is decoration unless the article has a `pictureAlt`. The dots between facts are drawn and aren't read.",
   size: {

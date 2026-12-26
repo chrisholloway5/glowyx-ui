@@ -1289,6 +1289,18 @@
       ]
     },
     {
+      "name": "article-parts",
+      "type": "registry:ui",
+      "title": "Article Parts",
+      "description": "The card, the byline and the topics that every blog list and article shares.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/article-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",

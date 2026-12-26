@@ -24,6 +24,7 @@ export const drawings = {
   "app-store-button": () => import("../variants/app-store-button.tsx"),
   "arc-diagram": () => import("../variants/arc-diagram.tsx"),
   "area-chart": () => import("../variants/area-chart.tsx"),
+  "article-parts": () => import("../variants/article-parts.tsx"),
   "aspect-ratio": () => import("../variants/aspect-ratio.tsx"),
   "audio-player": () => import("../variants/audio-player.tsx"),
   "audio-recorder": () => import("../variants/audio-recorder.tsx"),

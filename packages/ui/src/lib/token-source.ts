@@ -548,6 +548,7 @@ export const tokenNames = [
   "--glowyx-toggle-pad-md",
   "--glowyx-toggle-pad-lg",
   "--glowyx-toggle-group-gap",
+  "--glowyx-article-parts-radius",
   "--glowyx-avatar-size-sm",
   "--glowyx-avatar-size-md",
   "--glowyx-avatar-size-lg",

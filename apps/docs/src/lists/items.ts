@@ -37,6 +37,7 @@ import arcDiagramTextItem from "../content/items/arc-diagram-text.ts";
 import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
+import articlePartsItem from "../content/items/article-parts.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import audioPlayerItem from "../content/items/audio-player.ts";
@@ -1247,6 +1248,7 @@ export const items = listOf(
   weekdayPickerItem,
   wheelPickerItem,
   yearCalendarItem,
+  articlePartsItem,
   avatarItem,
   badgeItem,
   cardItem,

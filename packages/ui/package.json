@@ -117,6 +117,14 @@
       "types": "./dist/components/charts/area-chart.d.ts",
       "default": "./dist/components/charts/area-chart.js"
     },
+    "./article-data": {
+      "types": "./dist/lib/article-data.d.ts",
+      "default": "./dist/lib/article-data.js"
+    },
+    "./article-parts": {
+      "types": "./dist/components/ui/article-parts.d.ts",
+      "default": "./dist/components/ui/article-parts.js"
+    },
     "./aspect-ratio": {
       "types": "./dist/components/ui/aspect-ratio.d.ts",
       "default": "./dist/components/ui/aspect-ratio.js"
