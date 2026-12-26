@@ -31,7 +31,7 @@ import {
   text,
 } from "./docs-home-page-data";
 import { allPages, foldPages, placesIn } from "./docs-home-page-places";
-import { DocsHomeStepSign, DocsHomeWayOn } from "./docs-home-page-read";
+import { DocsHomeLast, DocsHomeStepSign } from "./docs-home-page-read";
 
 export interface DocsHomePageProps
   extends Omit<ContainerProps, "title" | "children" | "size" | "results"> {
@@ -99,7 +99,7 @@ export function DocsHomePage({
   const third = Math.min(headingLevel + 2, 6) as 3;
 
   return (
-    <Container {...props} className={cn("[container:home/inline-size]", className)}>
+    <Container size="xl" {...props} className={cn("[container:home/inline-size]", className)}>
       <Main id={inMain ? undefined : "main"} className="block py-12 @3xl/home:py-16">
         <Heading level={headingLevel} size="title-xl" className="@3xl/home:text-5xl/[1.1]">
           {title}
@@ -115,7 +115,7 @@ export function DocsHomePage({
             <form
               action={results}
               method="get"
-              className="mt-8 flex gap-2 @max-[24rem]/home:flex-col print:hidden"
+              className="mt-8 flex max-w-4xl gap-2 @max-[20rem]/home:flex-col print:hidden"
             >
               <SearchField
                 name="q"
@@ -124,7 +124,7 @@ export function DocsHomePage({
                 aria-label={labels.search}
                 placeholder={labels.searchHint}
                 clearLabel={labels.clear}
-                className="min-w-0 grow bg-background shadow-[0_0_4rem_-1rem_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*70%+18%),transparent)]"
+                className="min-w-0 grow bg-background shadow-[0_0_4rem_-0.5rem_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*50%+35%),transparent)]"
               />
               <Button type="submit" size="lg" className="shrink-0">
                 {labels.send}
@@ -145,16 +145,12 @@ export function DocsHomePage({
             </ul>
           </nav>
         )}
-        <DocsHomeWayOn
-          pages={pages}
-          first={steps[0] ?? pages[0]}
-          labels={{ begin: labels.begin, goOn: labels.goOn }}
-        />
+        <DocsHomeLast pages={pages} label={labels.last} />
 
         {(steps.length > 0 || known.length > 0) && (
           <div
             className={cn(
-              "mt-12 grid grid-cols-1 gap-x-16 gap-y-12 border-border border-t pt-10 @3xl/home:mt-16",
+              "mt-8 grid grid-cols-1 gap-x-16 gap-y-12 border-border border-t pt-10 @3xl/home:mt-10",
               steps.length > 0 &&
                 known.length > 0 &&
                 "@3xl/home:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
@@ -172,14 +168,15 @@ export function DocsHomePage({
                   {steps.map((step, at) => (
                     <li
                       key={step.href}
-                      className="flex gap-x-3 border-border border-t py-4 first:border-t-0 first:pt-0"
+                      className="flex flex-wrap gap-x-3 border-border border-t py-4 first:border-t-0 first:pt-0"
                     >
                       <DocsHomeStepSign
                         number={count(at + 1)}
                         href={step.href}
                         opened={labels.opened}
                       />
-                      <div className="min-w-0 grow">
+                      {/* Where the text is very large, it goes below its number. */}
+                      <div className="min-w-0 grow basis-40">
                         <a href={step.href} className={cn(quiet, "font-medium wrap-anywhere")}>
                           {step.title}
                         </a>
@@ -234,7 +231,10 @@ export function DocsHomePage({
               {choices.length > 0 && (
                 <div className="flex min-w-0 flex-wrap items-center gap-x-5 text-sm">
                   <span className="text-muted-foreground">{labels.choices}</span>
-                  <ul aria-label={labels.choices} className="m-0 contents list-none p-0">
+                  <ul
+                    aria-label={labels.choices}
+                    className="m-0 flex min-w-0 list-none flex-wrap gap-x-5 p-0"
+                  >
                     {choices.map(({ label, href }) => (
                       <li key={label} className="min-w-0">
                         <a href={href} className={cn(row, "font-medium")}>
@@ -280,10 +280,10 @@ export function DocsHomePage({
                   {changes.map(({ href, title: name, date, text: words, isNew }) => (
                     <li
                       key={`${date} ${href}`}
-                      className="grid grid-cols-1 gap-x-6 border-border border-t py-4 @xl/home:grid-cols-[6rem_minmax(0,1fr)]"
+                      className="grid grid-cols-1 gap-x-6 border-border border-t py-4 @xl/home:grid-cols-[7rem_minmax(0,1fr)]"
                     >
                       <time dateTime={date} className="text-muted-foreground text-sm/6">
-                        {formatDate(date, { locale, day: "numeric", month: "short" })}
+                        {formatDate(date, { locale, dateStyle: "medium" })}
                       </time>
                       <div className="min-w-0">
                         <a href={href} className={cn(quiet, "font-medium wrap-anywhere")}>
@@ -349,29 +349,34 @@ function Subject({ subject: { title, lead, pages }, level, more: moreOf }: Subje
     </ul>
   );
   return (
-    <div className="min-w-0 border-border border-t pt-5 pb-8">
-      <Heading level={level} size="title-sm">
-        {title}
-      </Heading>
-      {lead && <p className="mt-1 text-pretty text-muted-foreground text-sm/6">{lead}</p>}
-      <div className="mt-2">{list(shown)}</div>
-      {more.length > 0 && (
-        <details className="group/more">
-          <summary
-            className={cn(
-              row,
-              "w-fit cursor-(--glowyx-cursor-action,pointer) list-none gap-1 text-muted-foreground text-sm [&::-webkit-details-marker]:hidden",
-            )}
-          >
-            {moreOf(more.length)}
-            <ChevronDownIcon
-              aria-hidden="true"
-              className="size-4 transition-[rotate] duration-150 group-open/more:rotate-180 motion-reduce:transition-none"
-            />
-          </summary>
-          {list(more)}
-        </details>
-      )}
+    // Two rows of the grid round it, so the lists of a row begin at one height, however long the lines are.
+    <div className="row-span-2 grid min-w-0 grid-rows-subgrid gap-y-0 border-border border-t pt-5 pb-8">
+      <div className="min-w-0">
+        <Heading level={level} size="title-sm">
+          {title}
+        </Heading>
+        {lead && <p className="mt-1 text-pretty text-muted-foreground text-sm/6">{lead}</p>}
+      </div>
+      <div className="mt-2 min-w-0">
+        {list(shown)}
+        {more.length > 0 && (
+          <details className="group/more">
+            <summary
+              className={cn(
+                row,
+                "w-fit cursor-(--glowyx-cursor-action,pointer) list-none gap-1 text-muted-foreground text-sm [&::-webkit-details-marker]:hidden",
+              )}
+            >
+              {moreOf(more.length)}
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="size-4 transition-[rotate] duration-150 group-open/more:rotate-180 motion-reduce:transition-none"
+              />
+            </summary>
+            {list(more)}
+          </details>
+        )}
+      </div>
     </div>
   );
 }

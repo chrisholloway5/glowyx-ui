@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "cn";
 import { Link, useRemembered } from "glowyx-ui";
 import { CheckIcon } from "lucide-react";
 
@@ -21,36 +20,29 @@ const asRead = (raw: unknown): Read | undefined => {
 
 const useRead = () => useRemembered("docs-read", { defaultValue: nothing, parse: asRead });
 
-export interface DocsHomeWayOnProps {
+export interface DocsHomeLastProps {
   /** Each page of this version, by its address. */
   pages: readonly { title: string; href: string }[];
-  /** Where somebody begins who has read nothing. */
-  first: { title: string; href: string } | undefined;
-  labels: { begin: string; goOn: string };
+  /** Before the title of the page. */
+  label: string;
 }
 
-/** One line: the page that was read last, or the first one. It offers, and opens nothing by itself. */
-export function DocsHomeWayOn({ pages, first, labels }: DocsHomeWayOnProps) {
-  const {
-    value: { last },
-    known,
-  } = useRead();
-  const own = pages.find(({ href }) => href === last);
-  const page = own ?? first;
-  if (!page) return null;
+/** One line for people who come back: the page they read last. It offers it, and opens nothing by itself. */
+export function DocsHomeLast({ pages, label }: DocsHomeLastProps) {
+  const { last } = useRead().value;
+  const page = pages.find(({ href }) => href === last);
   return (
-    // Two lines are kept on a phone, so the page that comes in moves nothing.
-    <p
-      className={cn(
-        "mt-6 min-h-12 text-muted-foreground @xl/home:min-h-6",
-        !known && "invisible noscript:visible",
+    // Its room is there from the start, two lines of it on a narrow phone, so nothing moves when it comes.
+    <div className="mt-4 min-h-6 text-muted-foreground @max-[22rem]/home:min-h-12 noscript:hidden">
+      {page && (
+        <p className="wrap-anywhere">
+          {label}{" "}
+          <Link href={page.href} className="font-medium">
+            {page.title}
+          </Link>
+        </p>
       )}
-    >
-      {own ? labels.goOn : labels.begin}{" "}
-      <Link href={page.href} className="font-medium">
-        {page.title}
-      </Link>
-    </p>
+    </div>
   );
 }
 

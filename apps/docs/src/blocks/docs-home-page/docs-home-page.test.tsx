@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { installObserverMocks } from "../../../../../packages/ui/test/observers";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -45,7 +44,7 @@ testSectionContract(DocsHomePage, {
   },
   data,
   addresses: ["main"],
-  later: [labels.goOn, labels.opened],
+  later: [labels.last, labels.opened],
 });
 
 describe("the places", () => {
@@ -91,17 +90,20 @@ describe("the way on", () => {
   const read = (last: string, seen: string[]) =>
     localStorage.setItem("docs-read", JSON.stringify({ value: { last, seen }, at: Date.now() }));
 
-  it("begins with the first step, which the server says too", () => {
-    expect(renderToString(<DocsHomePage />)).toContain(labels.begin);
-    render(<DocsHomePage />);
-    const line = screen.getByText(labels.begin, { exact: false });
-    expect(within(line).getByRole("link").getAttribute("href")).toBe("/docs/start");
+  it("says nothing to somebody who has read nothing, or a page that this version lacks", () => {
+    const { unmount } = render(<DocsHomePage />);
+    expect(screen.queryByText(labels.last, { exact: false })).toBeNull();
+    unmount();
+    read("/docs/write-together", ["/docs/write-together"]);
+    render(<DocsHomePage tree={older} />);
+    expect(screen.queryByText(labels.last, { exact: false })).toBeNull();
+    expect(screen.queryByText(labels.opened)).toBeNull();
   });
 
   it("offers the page that was read last, and ticks the steps that were opened", () => {
     read("/docs/comments", ["/docs/start", "/docs/comments"]);
     render(<DocsHomePage />);
-    const line = screen.getByText(labels.goOn, { exact: false });
+    const line = screen.getByText(labels.last, { exact: false });
     expect(within(line).getByRole("link", { name: "Comments and suggestions" })).toBeDefined();
     expect(screen.getAllByText(labels.opened)).toHaveLength(1);
   });

@@ -106,8 +106,12 @@ export const questions: HomeQuestion[] = [
 
 export const steps: HomeStep[] = [
   { page: "start", text: "What it does for you, and what it leaves to you.", minutes: 3 },
-  { page: "install", text: "One package and one style sheet.", minutes: 2 },
-  { page: "first-document", text: "An editor that keeps what you write.", minutes: 8 },
+  { page: "install", text: "One package for the page, and one for your server.", minutes: 2 },
+  {
+    page: "first-document",
+    text: "An editor that keeps what you write, in eleven lines.",
+    minutes: 8,
+  },
   { page: "write-together", text: "Two people in one document.", minutes: 7 },
 ];
 
@@ -153,14 +157,13 @@ export const help: HomeHelp[] = [
 
 export const labels = {
   search: "Search the guide",
-  searchHint: "What do you want to know?",
+  searchHint: "A word or a question",
   send: "Search",
   clear: "Clear search",
   /** The name of the links below the search, for a screen reader. */
   questions: "Often asked",
-  /** Where nobody has read a page yet, and where somebody has. Each is followed by the title of a page. */
-  begin: "New here? Begin with",
-  goOn: "You last read",
+  /** Followed by the title of the page that somebody read last. */
+  last: "You last read",
   start: "New here",
   startLead: (minutes: string) => `In this order it takes about ${minutes} minutes.`,
   minutes: (count: string) => `${count} min`,
