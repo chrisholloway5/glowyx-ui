@@ -55,6 +55,9 @@ async function moveTo(typed: string) {
   await userEvent.type(country(), typed);
   await screen.findAllByRole("option");
   await userEvent.keyboard("{Enter}");
+  // While the list still fades out, the field gets the chosen name back when it has gone, also over what
+  // somebody has emptied or typed since (Base UI 1.10). Nobody is that quick by hand.
+  await waitFor(() => expect(document.querySelector("[data-slot=combobox-content]")).toBeNull());
 }
 
 afterEach(() => {
