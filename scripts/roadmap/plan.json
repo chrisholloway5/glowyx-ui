@@ -611,7 +611,9 @@
         "record-viewers": "Record Viewers | Who has this record open now, in which part they are, and who is changing something.",
         "changed-since-visit": "Changed Since Last Visit | Marks what is new on a page since you last saw it and leads from one change to the next.",
         "advert-slot": "Advert Slot | Keeps room for an advert, says that it is one, and closes calmly when none comes, so that nothing jumps.",
-        "corner-ribbon": "Corner Ribbon | A band across the corner of a card or a picture, such as New or Sold out, that is read out with it."
+        "corner-ribbon": "Corner Ribbon | A band across the corner of a card or a picture, such as New or Sold out, that is read out with it.",
+        "glance-tile": "Glance Tile | One thing of an app at a glance, in three sizes that fill one grid and show less or more of the same.",
+        "edit-list-mode": "List Edit Mode | Puts a list into a state in which rows can be marked, deleted by a round button and moved by a handle, then back."
       },
       "media": {
         "media-playlist": "Media Playlist | A list of songs, episodes or lessons that play one after the other.",
@@ -678,7 +680,9 @@
         "ribbon": "Ribbon | The tools of a large app in tabs and named groups, that shrink in order as room runs out.",
         "status-bar": "Status Bar | The thin line at the foot of an app: state, place, counts, language and zoom, each to press.",
         "title-bar": "Title Bar | The top of an app in its own window: name, menus, space to drag, and room for the system's buttons.",
-        "undo-history": "Undo History | The steps of one's work as a list, to jump back to any of them and forward again."
+        "undo-history": "Undo History | The steps of one's work as a list, to jump back to any of them and forward again.",
+        "large-title-bar": "Large Title Bar | The title of a screen stands large at its top and moves up into the bar as one scrolls, with a way back and two actions.",
+        "pull-down-search": "Pull-Down Search | A search field that waits above a list, comes when the list is pulled down, and goes again when one reads on."
       },
       "layout": {
         "area-select": "Area Select | Draws a frame with the pointer and chooses everything it touches.",
@@ -762,7 +766,9 @@
         "double-entry-warning": "Double Entry Warning | Shows entries that look like the one being typed, so that nobody makes the same twice.",
         "unusual-value": "Unusual Value | Asks once whether an odd entry is meant, such as ten times the last one, without blocking it.",
         "new-rows-notice": "New Rows Notice | Says how many entries have come in since a list was opened, and brings them in when it suits the reader.",
-        "access-gate": "Access Gate | Shows, greys out or replaces a part of a page by the rights of whoever is signed in, with a word on why."
+        "access-gate": "Access Gate | Shows, greys out or replaces a part of a page by the rights of whoever is signed in, with a word on why.",
+        "passcode-screen": "Passcode Screen | Opens an app by four or six digits on large round keys, asks for the face or finger first, and waits after wrong tries.",
+        "status-pill": "Status Pill | A small pill at the top that shows what runs now, such as a call, a timer or a delivery, and opens into more of it."
       },
       "charts": {
         "bullet-chart": "Bullet Chart | Figures against their targets and ranges, one compact row each.",
@@ -1222,7 +1228,8 @@
         "theme-slate": "Slate | Cool grey and steel blue for tools people keep open all day.",
         "theme-stone": "Stone | Undyed greys with a warm cast; quiet company for photographs.",
         "theme-teal": "Teal | Teal on frost: fresh, calm and a little technical.",
-        "theme-violet": "Violet | Violet on a breath of lilac, with rose as its second light."
+        "theme-violet": "Violet | Violet on a breath of lilac, with rose as its second light.",
+        "theme-pocket": "Pocket | Large titles, rounded groups and see-through bars: at home on a phone, light and dark."
       },
       "modes": {
         "mode-system": "System mode | Follows the light or dark setting of the device without a class or a script.",
@@ -1916,7 +1923,16 @@
         "eid-sign-in": "ID Card Sign-in | Signing in with a state identity card: which facts are read, which app or reader it takes, and each step."
       },
       "sections-phone": {
-        "put-away": "Put Away | Where a thing goes: the proposed place, a scan to be sure, and another one when it is full."
+        "put-away": "Put Away | Where a thing goes: the proposed place, a scan to be sure, and another one when it is full.",
+        "phone-first-start": "Phone: first start | The pages of an app on its first day: what it does, what it may use and why, and in without an account.",
+        "phone-settings": "Phone: settings | Settings in rounded groups, each with its value in sight, a search among them, and one's own account on top.",
+        "phone-calendar": "Phone: calendar | A month that folds to a week above the day's list, with a new entry made by holding on an hour.",
+        "phone-player": "Phone: player | What is playing, from a line at the foot to the full screen, with words, what comes next and a sleep timer.",
+        "phone-passes": "Phone: tickets and cards | Boarding passes, tickets and cards in a pile: pull one out, turn it over, and hold its code to a reader.",
+        "phone-notifications": "Phone: what is new | News by day and by sender, gathered in piles, to answer, put off or clear away.",
+        "phone-photos": "Phone: photos | Pictures from years down to days by pinching, with choosing many by one stroke, and albums.",
+        "phone-delivery": "Phone: on its way | An order on its way: the rider on the map, the minutes left, a word to them, and what to do if nobody is home.",
+        "phone-health": "Phone: health | The day's figures against one's aims, a week behind each, and what has changed in words."
       }
     },
     "0.6.0": {
