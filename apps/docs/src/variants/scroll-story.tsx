@@ -12,7 +12,7 @@ export default function ScrollStoryVariant(props: CombinationOf<typeof scrollSto
   return (
     <ScrollStory
       {...props}
-      className="[--glowyx-scroll-story-gap:2rem] [--glowyx-scroll-story-height:24rem]"
+      className="w-64 [--glowyx-scroll-story-gap:2rem] [--glowyx-scroll-story-height:24rem]"
     >
       <ScrollStoryStage>
         <SamplePicture scene="harbour" className="size-full" />
