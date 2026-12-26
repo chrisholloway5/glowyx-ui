@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { type Drag, filesDragged } from "./file-drag.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("file-upload");
@@ -18,16 +19,9 @@ async function choose(page: Page, files: ReturnType<typeof text>[]) {
   await (await dialog).setFiles(files);
 }
 
-/** Drags a file of this computer, as from its desktop. Only Chromium can be asked to. */
 async function dragger(page: Page, file: string) {
-  const client = await page.context().newCDPSession(page);
-  const data = { items: [], files: [file], dragOperationsMask: 1 };
-  return async (type: "dragEnter" | "dragOver" | "drop" | "dragCancel", target: string) => {
-    const box = await page.locator(target).boundingBox();
-    if (!box) throw new Error(`${target} isn't drawn`);
-    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-    await client.send("Input.dispatchDragEvent", { type, ...at, data });
-  };
+  const drag = await filesDragged(page, [file]);
+  return (type: Parameters<Drag>[0], target: string) => drag(type, page.locator(target));
 }
 
 function write(folder: string, name: string): string {
