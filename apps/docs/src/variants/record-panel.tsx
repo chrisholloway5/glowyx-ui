@@ -45,7 +45,11 @@ export default function RecordPanelVariant({
     load: state === "loading" ? wait : state === "error" ? fail : undefined,
   });
   return (
-    <div className="flex min-h-60 w-160 max-w-full overflow-hidden rounded-lg border border-border">
+    <div
+      // What fails starts by loading, so the server draws the two alike.
+      data-state={state}
+      className="flex min-h-60 w-160 max-w-full overflow-hidden rounded-lg border border-border"
+    >
       <div className="min-w-0 flex-1" />
       <RecordPanel panel={panel} mode="beside" side={side} size={size} title={({ name }) => name}>
         {({ seats }) => (

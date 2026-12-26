@@ -137,8 +137,8 @@ export default {
         why: "Without a change nothing is good or bad.",
       },
       {
-        when: { mark: ["none"], state: ["up", "down"] },
-        why: "Without a mark a change looks like any other value.",
+        when: { mark: ["none"], state: ["up", "down", "stale"] },
+        why: "Without a mark a change looks like any other value, and an old one as it does with an arrow.",
       },
     ],
   },

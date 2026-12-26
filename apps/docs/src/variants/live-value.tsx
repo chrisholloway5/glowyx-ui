@@ -24,6 +24,8 @@ export default function LiveValueVariant({ mark, good, size, state }: Look) {
   return (
     <LiveValue
       ref={ref}
+      // Good and bad differ only once the browser has seen a change, not in the server's HTML.
+      data-good={good}
       value={isSeen && isChanging ? 104.2 : first[state]}
       mark={mark}
       good={good}
