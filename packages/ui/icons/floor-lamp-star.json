@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-star",
+  "title": "Floor lamp with star",
+  "category": "furniture",
+  "tags": [
+    "favorite lamp",
+    "featured lamp",
+    "best lamp",
+    "rate lamp",
+    "favorite reading light",
+    "featured reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-star" }]
+}

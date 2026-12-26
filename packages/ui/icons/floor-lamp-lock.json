@@ -1,0 +1,14 @@
+{
+  "id": "floor-lamp-lock",
+  "title": "Floor lamp with lock",
+  "category": "furniture",
+  "tags": [
+    "private lamp",
+    "locked lamp",
+    "protected lamp",
+    "secure lamp",
+    "private reading light",
+    "locked reading light"
+  ],
+  "shapes": [{ "part": "floor-lamp" }, { "part": "badge-lock" }]
+}
