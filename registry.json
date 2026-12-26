@@ -23125,6 +23125,18 @@
       ]
     },
     {
+      "name": "halt-scroll",
+      "type": "registry:lib",
+      "title": "Halt Scroll",
+      "description": "Ends the glide of a page or an area where it is, also in Firefox.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/halt-scroll.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hand-focus-on",
       "type": "registry:lib",
       "title": "Hand Focus On",

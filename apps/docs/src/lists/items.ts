@@ -1080,6 +1080,7 @@ import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
 import gridLoaderItem from "../content/items/grid-loader.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
+import haltScrollItem from "../content/items/halt-scroll.ts";
 import handFocusOnItem from "../content/items/hand-focus-on.ts";
 import headingItem from "../content/items/heading.ts";
 import headingAnchorItem from "../content/items/heading-anchor.ts";
@@ -3612,6 +3613,7 @@ export const items = listOf(
   glowItem,
   gradientCssItem,
   graphDataItem,
+  haltScrollItem,
   handFocusOnItem,
   headingIdItem,
   heatmapValuesItem,
