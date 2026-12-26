@@ -691,10 +691,13 @@ export const EventCalendarNav = forwardRef<HTMLDivElement, EventCalendarNavProps
       <div
         ref={ref}
         data-slot="event-calendar-nav"
-        className={cn("flex shrink-0 items-center gap-1 print:hidden", className)}
+        className={cn(
+          "flex max-w-full shrink-0 flex-wrap items-center gap-1 @max-[14rem]/event-calendar:gap-0 print:hidden",
+          className,
+        )}
         {...props}
       >
-        <Button variant="ghost" size={icon} aria-label={previous.label} onClick={previous.go}>
+        <Button {...arrow} aria-label={previous.label} onClick={previous.go}>
           <ChevronLeftIcon
             aria-hidden="true"
             data-slot="event-calendar-arrow"
@@ -704,7 +707,7 @@ export const EventCalendarNav = forwardRef<HTMLDivElement, EventCalendarNavProps
         <Button variant="outline" size={size} onClick={goToToday}>
           {labels.today}
         </Button>
-        <Button variant="ghost" size={icon} aria-label={next.label} onClick={next.go}>
+        <Button {...arrow} aria-label={next.label} onClick={next.go}>
           <ChevronRightIcon
             aria-hidden="true"
             data-slot="event-calendar-arrow"
@@ -753,6 +756,9 @@ export const EventCalendarViews = forwardRef<HTMLDivElement, EventCalendarViewsP
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
+    // On a phone with large text the three would be wider than the page.
+    const slim = "@max-[14rem]/event-calendar:w-6";
+    const arrow = { variant: "ghost", size: icon, className: slim } as const;
             {views.map(({ value, label }) => (
               <SelectItem key={value} value={value}>
                 {label}

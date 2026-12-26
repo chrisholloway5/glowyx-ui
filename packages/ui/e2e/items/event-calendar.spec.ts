@@ -65,3 +65,24 @@ test("letters work inside, and only there", async ({ page }) => {
   await page.keyboard.press("d");
   await expect(title).toHaveText(/^Wednesday,? 23 December 2026$/);
 });
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`its buttons have room at 320 px with large text: ${dir}`, everywhere, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await open(page, { dir });
+    await page.addStyleTag({ content: "html{font-size:200%}" });
+    const nav = page.locator("[data-slot=event-calendar-nav]");
+    for (const name of [/^Previous/, "Today", /^Next/]) {
+      const button = nav.getByRole("button", { name });
+      await expect
+        .poll(async () => {
+          const box = await button.boundingBox();
+          return box && box.x >= 0 && box.x + box.width <= 320 && box.width >= 24;
+        })
+        .toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+  });
+}
