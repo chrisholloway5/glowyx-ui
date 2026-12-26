@@ -28,12 +28,17 @@ export const sentenceOf = ({ did, to }: Pick<Change, "did" | "to">) => {
   return did.endsWith(" of") ? `${label}: ${did.slice(0, -3)}` : `${label} ${did}`;
 };
 
+/** The server gets them one by one: an earlier change can be taken back only once the later one is. */
+let before: Promise<unknown> = Promise.resolve();
+
 async function takeBack(step: Step) {
   const at = steps.indexOf(step);
   // Gone at once, so that a second Z in a row takes the one before it.
   if (at >= 0) steps.splice(at, 1);
   try {
-    await undoChange(step.change.id);
+    const mine = before.then(() => undoChange(step.change.id));
+    before = mine.catch(() => {});
+    await mine;
   } catch (error) {
     if (at >= 0) steps.splice(at, 0, step);
     throw error;
