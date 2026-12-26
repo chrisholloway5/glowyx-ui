@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-alert",
+  "title": "Traffic light with alert",
+  "category": "roads",
+  "tags": [
+    "traffic light warning",
+    "traffic light problem",
+    "traffic light error",
+    "check traffic light",
+    "signal warning",
+    "signal problem"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-alert" }]
+}

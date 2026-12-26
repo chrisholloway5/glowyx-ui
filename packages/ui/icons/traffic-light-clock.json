@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-clock",
+  "title": "Traffic light with clock",
+  "category": "roads",
+  "tags": [
+    "traffic light history",
+    "recent traffic light",
+    "scheduled traffic light",
+    "traffic light time",
+    "signal history",
+    "recent signal"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-clock" }]
+}

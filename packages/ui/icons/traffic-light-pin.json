@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-pin",
+  "title": "Traffic light with map pin",
+  "category": "roads",
+  "tags": [
+    "traffic light location",
+    "traffic light place",
+    "nearby traffic light",
+    "track traffic light",
+    "signal location",
+    "signal place"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-pin" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "traffic-light-check",
+  "title": "Traffic light with check",
+  "category": "roads",
+  "tags": [
+    "traffic light done",
+    "approved traffic light",
+    "confirmed traffic light",
+    "traffic light complete",
+    "signal done",
+    "approved signal"
+  ],
+  "shapes": [{ "part": "traffic-light-beside" }, { "part": "badge-check" }]
+}
