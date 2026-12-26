@@ -320,6 +320,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
           "hover:not-aria-disabled:ring-1 hover:not-aria-disabled:ring-input",
         "aria-disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
       )}
+      suppressHydrationWarning
     >
       {chosen && chosen !== "selected" && (
         <span
@@ -345,6 +346,7 @@ function DayCell({ day, interactive, selectable }: DayCellProps) {
           day.unavailable && !day.beyond && "line-through",
           isFilled && chosenClasses,
         )}
+        suppressHydrationWarning
       >
         {text}
       </span>
@@ -430,7 +432,11 @@ const Month = memo(
               {title}
             </button>
           ) : (
-            <span data-slot="year-calendar-month-name" className="inline-block min-h-6 px-1">
+            <span
+              data-slot="year-calendar-month-name"
+              className="inline-block min-h-6 px-1"
+              suppressHydrationWarning
+            >
               {title}
             </span>
           )}
@@ -445,6 +451,7 @@ const Month = memo(
             "aria-multiselectable": selection === "range" || undefined,
           })}
           className="w-full table-fixed border-collapse"
+          suppressHydrationWarning
         >
           <thead data-slot="year-calendar-weekdays">
             <tr data-slot="year-calendar-weekdays-row">
@@ -456,6 +463,7 @@ const Month = memo(
                   aria-label={long}
                   data-slot="year-calendar-weekday"
                   className="h-6 p-0 text-center font-normal text-muted-foreground"
+                  suppressHydrationWarning
                 >
                   {short}
                 </th>
@@ -871,7 +879,11 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
           "sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-20 @min-[41rem]:static",
         )}
       >
-        <span data-slot="year-calendar-year" className="px-1 font-semibold text-base tabular-nums">
+        <span
+          data-slot="year-calendar-year"
+          className="px-1 font-semibold text-base tabular-nums"
+          suppressHydrationWarning
+        >
           {yearLabel}
         </span>
         <span data-slot="year-calendar-steps" className="flex shrink-0 print:hidden">

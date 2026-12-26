@@ -319,6 +319,7 @@ export const MessageTime = forwardRef<HTMLElement, MessageTimeProps>(function Me
     ref,
     {
       dateTime: moment === null ? undefined : new Date(moment).toISOString(),
+      suppressHydrationWarning: true,
       title: wall && formatDate(wall, { locale, hourCycle, dateStyle: "full", timeStyle: "short" }),
     },
   );

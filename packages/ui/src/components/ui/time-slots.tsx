@@ -385,6 +385,7 @@ export const TimeSlot = forwardRef<HTMLElement, TimeSlotProps>(function TimeSlot
           data-slot="time-slot-time"
           dir={directionOf(locale)}
           className={cn("tabular-nums", taken && "line-through")}
+          suppressHydrationWarning
         >
           {writeTime(at, end, shared)}
         </span>
@@ -781,7 +782,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
       data-slot="time-slots-message"
       className="flex flex-col items-center gap-3 rounded-lg border border-input border-dashed px-4 py-6 text-center text-muted-foreground text-sm"
     >
-      <div data-slot="time-slots-text" className="wrap-anywhere">
+      <div data-slot="time-slots-text" className="wrap-anywhere" suppressHydrationWarning>
         {text}
       </div>
       {run && (
@@ -856,6 +857,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
           const named = labelledBy ?? (label ? undefined : field["aria-labelledby"]);
           const list = {
             "aria-label": named ? undefined : (label ?? words.times(day)),
+            suppressHydrationWarning: true,
             "aria-labelledby": named,
             "aria-describedby":
               [field["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,

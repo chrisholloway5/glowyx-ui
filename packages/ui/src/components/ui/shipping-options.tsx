@@ -607,7 +607,7 @@ export const ShippingOption = forwardRef<HTMLElement, ShippingOptionProps>(funct
           {day && (
             <span data-slot="shipping-option-day">
               {/* On a page from right to left an English "6 Jan" would turn into "Jan 6". */}
-              <bdi>{day.seen}</bdi>
+              <bdi suppressHydrationWarning>{day.seen}</bdi>
             </span>
           )}
           <span
@@ -680,6 +680,7 @@ export const ShippingOption = forwardRef<HTMLElement, ShippingOptionProps>(funct
         className,
       )}
       style={style}
+      suppressHydrationWarning
     >
       {body}
       {hasPanel && (

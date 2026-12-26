@@ -675,6 +675,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
             style={{
               width: `max(${least}, calc(var(--glowyx-time-grid-gutter,3.5rem) + (100% - var(--glowyx-time-grid-gutter,3.5rem)) * ${count} / var(--glowyx-time-grid-in-sight)))`,
             }}
+            suppressHydrationWarning
           >
             {children}
             <div
@@ -689,7 +690,11 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
                   className="overflow-hidden pe-2 pt-1 text-end text-muted-foreground text-xs tabular-nums leading-4"
                   style={{ height: heightOf((hours[i + 1] ?? end) - minutes) }}
                 >
-                  {renderHour ? renderHour(minutes) : <bdi>{formatHour(minutes)}</bdi>}
+                  {renderHour ? (
+                    renderHour(minutes)
+                  ) : (
+                    <bdi suppressHydrationWarning>{formatHour(minutes)}</bdi>
+                  )}
                 </div>
               ))}
             </div>
@@ -826,6 +831,7 @@ function Day({
           "max-w-full truncate text-muted-foreground text-xs",
           isToday && "font-medium text-primary",
         )}
+        suppressHydrationWarning
       >
         {formatDate(date, { locale, parts: { weekday: "short" } })}
       </span>
@@ -837,6 +843,7 @@ function Day({
           isToday &&
             "bg-(--glowyx-time-grid-today-fill,--theme(--color-primary)) text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
         )}
+        suppressHydrationWarning
       >
         {formatDate(date, { locale, parts: { day: "numeric" } })}
       </span>
@@ -979,7 +986,7 @@ type SlotProps = GridCellsCellProps & {
 /** Names a slot with something in it: a label of its own would hide what that says. */
 function Name({ children }: { children: string }) {
   return (
-    <span data-slot="time-grid-name" className="sr-only">
+    <span data-slot="time-grid-name" className="sr-only" suppressHydrationWarning>
       {children}
     </span>
   );
@@ -1016,6 +1023,7 @@ const Slot = memo(function Slot({
           canPick && "hover:bg-accent/40 group-data-dragging/time-grid:hover:bg-transparent",
           slotFocus,
         )}
+        suppressHydrationWarning
         {...cell}
       >
         {children ? <Name>{label}</Name> : null}
@@ -1127,6 +1135,7 @@ export const TimeGridColumn = forwardRef(function TimeGridColumn<Item extends Ti
         className,
       )}
       style={{ gridColumn: index + 2, ...style }}
+      suppressHydrationWarning
       {...props}
     >
       <div data-slot="time-grid-slots" className="relative">

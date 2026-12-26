@@ -264,7 +264,9 @@ export const QuestionItem = forwardRef<HTMLElement, QuestionItemProps>(function 
       {children ?? paragraphsOf(question.answer)}
       {written && (
         <p data-slot="question-updated" className="mt-0! pt-3 text-xs">
-          <time dateTime={updated.slice(0, 10)}>{labels.updated(written)}</time>
+          <time dateTime={updated.slice(0, 10)} suppressHydrationWarning>
+            {labels.updated(written)}
+          </time>
         </p>
       )}
     </div>

@@ -304,8 +304,10 @@ function OneItem<Data>({
           data-slot="event-tray-length"
           className={cn("text-muted-foreground", isCompact ? "text-[0.6875rem]" : "text-xs")}
         >
-          <bdi aria-hidden="true">{short}</bdi>
-          <span data-slot="event-tray-note" className="sr-only">
+          <bdi aria-hidden="true" suppressHydrationWarning>
+            {short}
+          </bdi>
+          <span data-slot="event-tray-note" className="sr-only" suppressHydrationWarning>
             {`, ${lengthOf(item, "long")}`}
           </span>
         </span>

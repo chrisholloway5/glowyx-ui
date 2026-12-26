@@ -370,7 +370,12 @@ function CountdownText({ units }: { units: readonly DurationUnit[] }) {
   return (
     <>
       {words.map((unit, index) => (
-        <span key={unit} data-slot="countdown-amount" className="whitespace-nowrap">
+        <span
+          key={unit}
+          data-slot="countdown-amount"
+          className="whitespace-nowrap"
+          suppressHydrationWarning
+        >
           {`${index > 0 ? " " : ""}${amountOf(unit, time[FIELDS[unit]], locale)}`}
         </span>
       ))}
@@ -476,6 +481,7 @@ export const CountdownUnit = forwardRef<HTMLSpanElement, CountdownUnitProps>(fun
         "block w-full text-center text-muted-foreground leading-tight wrap-anywhere",
         names[size],
       )}
+      suppressHydrationWarning
     >
       {labels.unit(unit, count ?? 3)}
     </span>

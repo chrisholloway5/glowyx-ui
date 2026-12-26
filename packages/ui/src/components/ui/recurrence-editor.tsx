@@ -524,7 +524,7 @@ function RecurrenceRows({
             }}
           >
             {days.map((one) => (
-              <option key={keyOfDay(one)} value={keyOfDay(one)}>
+              <option key={keyOfDay(one)} value={keyOfDay(one)} suppressHydrationWarning>
                 {dayText(one, rule)}
               </option>
             ))}
@@ -659,7 +659,11 @@ function RecurrenceRows({
           className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0 text-muted-foreground"
         />
         <div data-slot="recurrence-editor-text" className="flex min-w-0 flex-col gap-1">
-          <span data-slot="recurrence-editor-sentence" className="wrap-break-word">
+          <span
+            data-slot="recurrence-editor-sentence"
+            className="wrap-break-word"
+            suppressHydrationWarning
+          >
             {rule ? describe(rule) : words.once}
           </span>
           {next.length > 0 && (
@@ -669,7 +673,7 @@ function RecurrenceRows({
             >
               <span data-slot="recurrence-editor-next-label">{words.next}</span>
               {next.map((date) => (
-                <time key={date} dateTime={date}>
+                <time key={date} dateTime={date} suppressHydrationWarning>
                   {formatDate(date, {
                     locale,
                     parts: { weekday: "short", day: "numeric", month: "short", year: "numeric" },
@@ -872,7 +876,10 @@ export const RecurrenceSelect = forwardRef<HTMLButtonElement, RecurrenceSelectPr
             size={size}
             className={cn("w-full", className)}
           >
-            <SelectValue className="data-placeholder:text-inherit forced-colors:data-placeholder:text-inherit" />
+            <SelectValue
+              className="data-placeholder:text-inherit forced-colors:data-placeholder:text-inherit"
+              suppressHydrationWarning
+            />
           </SelectTrigger>
           <SelectContent>
             {items.map(({ value, label }) => (

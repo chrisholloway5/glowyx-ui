@@ -341,7 +341,11 @@ export const TestimonialSource = forwardRef<HTMLElement, TestimonialSourceProps>
                 source.label
               ))}
             {source && written && figure.labels.separator}
-            {written && <time dateTime={date.slice(0, 10)}>{written}</time>}
+            {written && (
+              <time dateTime={date.slice(0, 10)} suppressHydrationWarning>
+                {written}
+              </time>
+            )}
           </>
         ),
       },

@@ -689,6 +689,7 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
                     aria-hidden="true"
                     data-slot="time-range-field-next-day"
                     className="-translate-y-1 rounded-sm bg-muted px-1 font-medium text-[0.6875rem]/4 text-muted-foreground tabular-nums forced-colors:border"
+                    suppressHydrationWarning
                   >
                     {new Intl.NumberFormat(locale, { signDisplay: "always" }).format(1)}
                   </span>
@@ -712,13 +713,19 @@ export const TimeRangeField = forwardRef<HTMLDivElement, TimeRangeFieldProps>(
               dir={start.dir}
               data-slot="time-range-field-length"
               className="shrink-0 whitespace-nowrap ps-1 text-[0.875em] text-muted-foreground tabular-nums"
+              suppressHydrationWarning
             >
               {lengthText(length.seconds, "short")}
             </span>
           )}
         </span>
         {described && (
-          <span id={lengthId} data-slot="time-range-field-description" className="sr-only">
+          <span
+            id={lengthId}
+            data-slot="time-range-field-description"
+            className="sr-only"
+            suppressHydrationWarning
+          >
             {described}
           </span>
         )}

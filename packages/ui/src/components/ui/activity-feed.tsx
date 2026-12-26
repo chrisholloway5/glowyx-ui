@@ -237,9 +237,13 @@ function When({ time }: { time: ActivityEntry["time"] | undefined }): ReactNode 
       </span>
       {relative && (isToday || !hasDay) ? (
         <>
-          <RelativeTime value={time} unitStyle="short" title={title} />
+          <RelativeTime value={time} unitStyle="short" title={title} suppressHydrationWarning />
           {clock && (
-            <span data-slot="activity-clock" className="sr-only select-none">
+            <span
+              data-slot="activity-clock"
+              className="sr-only select-none"
+              suppressHydrationWarning
+            >
               , {clock}
             </span>
           )}
@@ -250,6 +254,7 @@ function When({ time }: { time: ActivityEntry["time"] | undefined }): ReactNode 
           title={title}
           // On its own from the text around: in a right-to-left line the parts would change places.
           dir="auto"
+          suppressHydrationWarning
         >
           {hasDay ? clock : write("medium")}
         </time>

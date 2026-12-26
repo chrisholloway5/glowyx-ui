@@ -333,11 +333,11 @@ const Due = forwardRef<HTMLTimeElement, Omit<DueDateProps, "value"> & { due: Poi
             <Icon />
           </span>
         )}
-        <span data-slot="due-date-text" className="min-w-0">
+        <span data-slot="due-date-text" className="min-w-0" suppressHydrationWarning>
           {shown}
         </span>
         {isDate && !isQuiet && (
-          <span data-slot="due-date-state" className="sr-only">
+          <span data-slot="due-date-state" className="sr-only" suppressHydrationWarning>
             , {text}
           </span>
         )}

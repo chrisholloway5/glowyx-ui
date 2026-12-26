@@ -230,8 +230,10 @@ function Sentence({ slot, words, part, read = part, time, partClassName }: Sente
       part
     ) : (
       <>
-        <span aria-hidden="true">{part}</span>
-        <span data-slot="delivery-estimate-read" className="sr-only">
+        <span aria-hidden="true" suppressHydrationWarning>
+          {part}
+        </span>
+        <span data-slot="delivery-estimate-read" className="sr-only" suppressHydrationWarning>
           {read}
         </span>
       </>
@@ -245,11 +247,20 @@ function Sentence({ slot, words, part, read = part, time, partClassName }: Sente
         <>
           {text.slice(0, at)}
           {time === undefined ? (
-            <span data-slot="delivery-estimate-part" className={partClassName}>
+            <span
+              data-slot="delivery-estimate-part"
+              className={partClassName}
+              suppressHydrationWarning
+            >
               {said}
             </span>
           ) : (
-            <time data-slot="delivery-estimate-part" dateTime={time} className={partClassName}>
+            <time
+              data-slot="delivery-estimate-part"
+              dateTime={time}
+              className={partClassName}
+              suppressHydrationWarning
+            >
               {said}
             </time>
           )}
@@ -414,7 +425,7 @@ function Way({ way, index }: { way: DeliveryWay; index: number }) {
   );
   const isFree = price != null && Number(price) === 0;
   const cost = price != null && !isCard && (
-    <span data-slot="delivery-estimate-price">
+    <span data-slot="delivery-estimate-price" suppressHydrationWarning>
       {isFree ? words.free : words.price(money.format(price))}
     </span>
   );

@@ -611,7 +611,7 @@ export const DurationField = forwardRef<HTMLDivElement, DurationFieldProps>(func
             isMarked && "text-destructive",
           )}
         >
-          {description && <bdi>{description}</bdi>}
+          {description && <bdi suppressHydrationWarning>{description}</bdi>}
         </p>
       )}
       {isText && region}
@@ -636,7 +636,7 @@ export const DurationField = forwardRef<HTMLDivElement, DurationFieldProps>(func
             const seconds = lengthOf(value, unit) ?? 0;
             return (
               <Toggle key={value} value={String(seconds)}>
-                <bdi>{label ?? write(seconds, "short")}</bdi>
+                <bdi suppressHydrationWarning>{label ?? write(seconds, "short")}</bdi>
               </Toggle>
             );
           })}

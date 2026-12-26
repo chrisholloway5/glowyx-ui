@@ -517,7 +517,11 @@ export const StoreCredit = forwardRef<HTMLFieldSetElement, StoreCreditProps>(fun
               {left > 0 ? (
                 <>
                   <span data-slot="store-credit-left-label">{words.left}</span>{" "}
-                  <bdi data-slot="store-credit-left-amount" className="ms-auto tabular-nums">
+                  <bdi
+                    data-slot="store-credit-left-amount"
+                    className="ms-auto tabular-nums"
+                    suppressHydrationWarning
+                  >
                     {money.format(fromMinor(left, currency))}
                   </bdi>
                 </>
@@ -648,13 +652,13 @@ export const StoreCreditSource = forwardRef<HTMLElement, StoreCreditSourceProps>
             </ChoiceCardTitle>
             {used !== undefined && used > 0 && (
               <ChoiceCardMeta className="ms-auto whitespace-nowrap tabular-nums">
-                <bdi data-slot="store-credit-used">
+                <bdi data-slot="store-credit-used" suppressHydrationWarning>
                   {money.format(`-${fromMinor(used, currency)}`)}
                 </bdi>
               </ChoiceCardMeta>
             )}
           </div>
-          <ChoiceCardDescription className="block tabular-nums">
+          <ChoiceCardDescription className="block tabular-nums" suppressHydrationWarning>
             {says.filter(Boolean).join(" · ")}
           </ChoiceCardDescription>
           {isPartial && (
@@ -742,6 +746,7 @@ function PartField({
         id={`${fieldId}-most`}
         data-slot="store-credit-most"
         className="text-[0.8125rem]/5 text-muted-foreground tabular-nums"
+        suppressHydrationWarning
       >
         {words.most(most)}
       </span>

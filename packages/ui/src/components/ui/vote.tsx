@@ -353,15 +353,16 @@ export const Vote = forwardRef<HTMLElement, VoteProps>(function Vote(
             isPair && layout === "row" && "min-w-[2ch]",
             isPair && layout === "stacked" && "px-1",
           )}
+          suppressHydrationWarning
         >
           {isHidden ? "•" : shown}
         </span>
       )}
-      <span data-slot="vote-text" className="sr-only">
+      <span data-slot="vote-text" className="sr-only" suppressHydrationWarning>
         {text.filter(Boolean).join(", ")}
       </span>
       {isShort && (
-        <span id={wholeId} hidden>
+        <span id={wholeId} hidden suppressHydrationWarning>
           {whole}
         </span>
       )}

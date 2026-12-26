@@ -670,6 +670,7 @@ export const EventCalendarTitle = forwardRef<HTMLHeadingElement, EventCalendarTi
           size === "sm" ? "text-base leading-snug" : "text-xl leading-snug",
           className,
         )}
+        suppressHydrationWarning
         {...props}
       >
         {/* The room of a line while the day isn't known. */}
@@ -885,7 +886,11 @@ export const EventCalendarEvent = forwardRef<HTMLButtonElement, EventCalendarEve
           />
         )}
         {compact && showTime && time && (
-          <bdi data-slot="event-calendar-event-time" className="shrink-0 tabular-nums">
+          <bdi
+            data-slot="event-calendar-event-time"
+            className="shrink-0 tabular-nums"
+            suppressHydrationWarning
+          >
             {time}
           </bdi>
         )}
@@ -896,7 +901,11 @@ export const EventCalendarEvent = forwardRef<HTMLButtonElement, EventCalendarEve
           {event.title}
         </span>
         {!compact && showTime && time && (
-          <bdi data-slot="event-calendar-event-time" className="tabular-nums">
+          <bdi
+            data-slot="event-calendar-event-time"
+            className="tabular-nums"
+            suppressHydrationWarning
+          >
             {time}
           </bdi>
         )}
@@ -934,7 +943,7 @@ export const EventCalendarEvent = forwardRef<HTMLButtonElement, EventCalendarEve
     // page, and has more in it than one can see.
     const content = (
       <>
-        <span data-slot="event-calendar-event-name" className="sr-only">
+        <span data-slot="event-calendar-event-name" className="sr-only" suppressHydrationWarning>
           {label ?? calendar.nameOf(event)}
         </span>
         <span aria-hidden="true" data-slot="event-calendar-event-look" className="contents">

@@ -177,7 +177,7 @@ export const TransferDetailsRow = forwardRef<HTMLDivElement, TransferDetailsRowP
                 size === "sm" ? "text-[0.8125rem] leading-5" : "text-sm leading-6",
               )}
             >
-              {children ?? <bdi>{value}</bdi>}
+              {children ?? <bdi suppressHydrationWarning>{value}</bdi>}
               {hint && (
                 <span
                   data-slot="transfer-details-hint"
@@ -398,6 +398,7 @@ export const TransferDetails = forwardRef<HTMLDivElement, TransferDetailsProps>(
             <InlineMessage
               live="polite"
               size={size}
+              suppressHydrationWarning
               icon={
                 status === "waiting" ? (
                   <Clock3Icon data-slot="transfer-details-clock" className="size-4" />
@@ -435,6 +436,7 @@ export const TransferDetails = forwardRef<HTMLDivElement, TransferDetailsProps>(
                         "font-semibold tracking-tight",
                         size === "sm" ? "text-lg leading-6" : "text-xl leading-7",
                       )}
+                      suppressHydrationWarning
                     >
                       {shown}
                     </span>
@@ -501,6 +503,7 @@ export const TransferDetails = forwardRef<HTMLDivElement, TransferDetailsProps>(
                         data-slot="transfer-details-drawing"
                         // Dark on white in a dark theme too, or many apps can't read it.
                         className="block size-(--glowyx-transfer-details-code-size,--spacing(40)) rounded-md bg-white text-black ring-1 ring-border [print-color-adjust:exact] forced-color-adjust-none"
+                        suppressHydrationWarning
                       >
                         <path fill="currentColor" d={drawing.path} />
                       </svg>

@@ -465,6 +465,7 @@ const WeekMonth = forwardRef<HTMLDivElement, WeekMonthProps>(function WeekMonth(
           aria-readonly={readOnly || undefined}
           aria-disabled={disabled || undefined}
           className="relative"
+          suppressHydrationWarning
         >
           {/* A line between the numbers and the days. */}
           {showWeekNumbers && (
@@ -499,6 +500,7 @@ const WeekMonth = forwardRef<HTMLDivElement, WeekMonthProps>(function WeekMonth(
                 aria-label={names[day]}
                 data-slot="week-calendar-weekday"
                 className="text-center text-[length:min(0.75rem,6cqi)] text-muted-foreground"
+                suppressHydrationWarning
               >
                 {head}
               </span>
@@ -576,6 +578,7 @@ const WeekMonth = forwardRef<HTMLDivElement, WeekMonthProps>(function WeekMonth(
                         setPressed({ start, day });
                         onPress(start);
                       }}
+                      suppressHydrationWarning
                     >
                       {showWeekNumbers && numbers.format(week.week)}
                     </button>
@@ -617,6 +620,7 @@ const WeekMonth = forwardRef<HTMLDivElement, WeekMonthProps>(function WeekMonth(
                           isToday && "font-semibold",
                           isToday && !isChosen && "text-primary forced-colors:text-inherit",
                         )}
+                        suppressHydrationWarning
                       >
                         {numbers.format(number)}
                         {isToday && (
@@ -870,6 +874,7 @@ export const WeekPickerTrigger = forwardRef<HTMLButtonElement, WeekPickerTrigger
           id={id}
           data-slot="week-picker-value"
           className={cn("wrap-anywhere min-w-0 flex-1", !start && "text-muted-foreground")}
+          suppressHydrationWarning
         >
           {children ?? text ?? placeholder ?? words.chooseWeek}
         </span>

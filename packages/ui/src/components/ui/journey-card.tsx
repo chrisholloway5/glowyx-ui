@@ -308,6 +308,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
           value.late > 0 && "text-destructive",
           isStruck && "line-through",
         )}
+        suppressHydrationWarning
       >
         {clock(value.expected)}
       </bdi>
@@ -316,6 +317,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
         <bdi
           data-slot="journey-card-days"
           className="-ms-1 self-start font-medium text-xs tabular-nums"
+          suppressHydrationWarning
         >
           {plus(extra)}
         </bdi>
@@ -328,7 +330,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
           <span data-slot="journey-card-instead" className="sr-only">
             {`${words.insteadOf} `}
           </span>
-          <bdi>{clock(value.planned)}</bdi>
+          <bdi suppressHydrationWarning>{clock(value.planned)}</bdi>
         </s>
       )}
     </span>
@@ -341,7 +343,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
     >
       {showDate && (
         <span data-slot="journey-card-day" className="text-muted-foreground text-xs">
-          <bdi>{day(value.expected)}</bdi>
+          <bdi suppressHydrationWarning>{day(value.expected)}</bdi>
         </span>
       )}
       <span
@@ -377,7 +379,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
       data-state={state}
       className="my-1 ms-1.5 flex flex-col border-border border-s-2 border-dotted py-1 ps-3.5 text-muted-foreground"
     >
-      <span data-slot="journey-card-change-text">
+      <span data-slot="journey-card-change-text" suppressHydrationWarning>
         {words.change(from, to, length(Math.max(0, minutes), "long"))}
       </span>
       {state !== "fine" && (
@@ -441,7 +443,12 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
       ...props,
       children: facts && first && last && (
         <>
-          <Heading id={`${id}name`} data-slot="journey-card-heading" className="sr-only">
+          <Heading
+            id={`${id}name`}
+            data-slot="journey-card-heading"
+            className="sr-only"
+            suppressHydrationWarning
+          >
             {words.sentence({
               ...{ from: first.from, to: last.to, days: facts.days, isCancelled },
               day: showDate ? day(facts.leaves.expected, "long") : "",
@@ -488,7 +495,9 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
                 data-slot="journey-card-line"
                 className="order-last col-span-2 flex min-w-0 flex-col items-center gap-1 text-center text-muted-foreground text-xs leading-4 @min-[22rem]:order-none @min-[22rem]:col-span-1"
               >
-                <bdi data-slot="journey-card-length">{length(facts.minutes)}</bdi>
+                <bdi data-slot="journey-card-length" suppressHydrationWarning>
+                  {length(facts.minutes)}
+                </bdi>
                 <span
                   data-slot="journey-card-track"
                   className="flex h-2 w-full items-center justify-evenly bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-center bg-no-repeat [print-color-adjust:exact] forced-colors:border-t"
@@ -657,7 +666,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
                           data-slot="journey-card-leg-text"
                           className="ms-1.5 flex flex-col border-border border-s-2 py-1 ps-3.5 text-muted-foreground wrap-anywhere"
                         >
-                          <span data-slot="journey-card-leg-line">
+                          <span data-slot="journey-card-leg-line" suppressHydrationWarning>
                             {text.filter(Boolean).join(" \u00b7 ")}
                           </span>
                           {leg.cancelled && (

@@ -781,6 +781,7 @@ export const NotificationTime = forwardRef<HTMLTimeElement, NotificationTimeProp
             onClick?.(event);
             if (isPressed) pressLink(event);
           }}
+          suppressHydrationWarning
           {...props}
         />
       </span>

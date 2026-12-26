@@ -122,7 +122,7 @@ export function EventCalendarMore({
           size === "sm" ? "text-[0.6875rem] leading-4" : "text-xs leading-4",
         )}
       >
-        <span data-slot="event-calendar-more-name" className="sr-only">
+        <span data-slot="event-calendar-more-name" className="sr-only" suppressHydrationWarning>
           {label}
         </span>
         <span aria-hidden="true" data-slot="event-calendar-more-text" className="truncate">

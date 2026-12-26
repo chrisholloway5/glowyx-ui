@@ -379,7 +379,7 @@ const Chapters = memo(function Chapters({
           )}
           {/* With a box, the box says whether it is done. */}
           {state && !(markable && share === 1 && !isLocked) && (
-            <span data-slot="course-outline-state" className="sr-only">
+            <span data-slot="course-outline-state" className="sr-only" suppressHydrationWarning>
               {state}
             </span>
           )}
@@ -398,7 +398,7 @@ const Chapters = memo(function Chapters({
             {words.kinds[kind]}
           </span>
           {minutes !== undefined && minutes > 0 && (
-            <span data-slot="course-outline-minutes">
+            <span data-slot="course-outline-minutes" suppressHydrationWarning>
               {share > 0 && share < 1 ? words.left(time(minutes * (1 - share))) : time(minutes)}
             </span>
           )}
@@ -449,6 +449,7 @@ const Chapters = memo(function Chapters({
                 <span
                   data-slot="course-outline-sum"
                   className={cn("font-normal tabular-nums", quiet)}
+                  suppressHydrationWarning
                 >
                   {isDone
                     ? words.allDone

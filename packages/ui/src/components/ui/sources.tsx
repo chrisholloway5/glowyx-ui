@@ -433,7 +433,13 @@ export const SourceItem = forwardRef<HTMLElement, SourceItemProps>(
         className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs tabular-nums"
       >
         {date &&
-          (isPlainDate(date) ? <time dateTime={date}>{formatDate(date, { locale })}</time> : date)}
+          (isPlainDate(date) ? (
+            <time dateTime={date} suppressHydrationWarning>
+              {formatDate(date, { locale })}
+            </time>
+          ) : (
+            date
+          ))}
         {percent !== undefined && (
           <span data-slot="source-score" className="inline-flex items-center gap-1.5">
             <span

@@ -111,7 +111,7 @@ function Words({ value, now, elapsed, id, ...options }: WordsProps): ReactNode {
   const time = useNow({ every, now });
   const plain = (text: string) =>
     id ? (
-      <span id={id} data-slot="relative-time-value">
+      <span id={id} data-slot="relative-time-value" suppressHydrationWarning>
         {text}
       </span>
     ) : (
@@ -127,11 +127,16 @@ function Words({ value, now, elapsed, id, ...options }: WordsProps): ReactNode {
   if (read === seen) return plain(seen);
   return (
     <>
-      <span data-slot="relative-time-value" aria-hidden="true">
+      <span data-slot="relative-time-value" aria-hidden="true" suppressHydrationWarning>
         {seen}
       </span>
       {/* Not selected, or both would be copied. */}
-      <span id={id} data-slot="relative-time-label" className="sr-only select-none">
+      <span
+        id={id}
+        data-slot="relative-time-label"
+        className="sr-only select-none"
+        suppressHydrationWarning
+      >
         {read}
       </span>
     </>
@@ -217,6 +222,7 @@ const Time = forwardRef<HTMLTimeElement, RelativeTimeProps & { value: PlainDate 
         dateTime: typeof value === "string" ? value : new Date(value).toISOString(),
         // On its own from the text around: in a right-to-left line it would be "minutes ago 3".
         dir: "auto",
+        suppressHydrationWarning: true,
         // What takes the focus needs a name, and a time has none from its text. The tooltip is for the
         // eyes: a screen reader gets the same from the description.
         ...(tooltip && {

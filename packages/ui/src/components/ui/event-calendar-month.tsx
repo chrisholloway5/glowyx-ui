@@ -378,7 +378,7 @@ function Day({
 
   // Not as an aria-label: what else is in the day is part of its name, for those who speak to the page.
   const label = (
-    <span data-slot="event-calendar-month-name" className="sr-only">
+    <span data-slot="event-calendar-month-name" className="sr-only" suppressHydrationWarning>
       {`${isToday ? words.today(name) : name}, ${words.events(events.length)}`}
     </span>
   );
@@ -392,6 +392,7 @@ function Day({
         "grid h-6 min-w-6 place-items-center whitespace-nowrap rounded-full px-1.5 font-medium text-xs tabular-nums leading-none",
         isToday ? todayClasses : isOutside && "text-muted-foreground",
       )}
+      suppressHydrationWarning
     >
       {isFirst && !isCompact
         ? formatDate(date, { locale, parts: { day: "numeric", month: "short" } })
@@ -590,6 +591,7 @@ function DayList({
           id={id}
           data-slot="event-calendar-month-list-title"
           className="wrap-anywhere m-0 min-w-0 font-medium text-sm"
+          suppressHydrationWarning
         >
           {open ? (
             <button
@@ -600,6 +602,7 @@ function DayList({
                 "min-h-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm text-start underline-offset-4 hover:underline",
                 ring,
               )}
+              suppressHydrationWarning
             >
               {name}
             </button>
@@ -614,6 +617,7 @@ function DayList({
             aria-label={words.create(name)}
             onClick={(press) => drag.press({ date: active }, press.nativeEvent)}
             className="print:hidden"
+            suppressHydrationWarning
           >
             <PlusIcon aria-hidden="true" />
           </Button>
@@ -646,7 +650,9 @@ function DayList({
                   className="grid content-center justify-items-end text-muted-foreground text-xs tabular-nums leading-4"
                 >
                   {when.map((text) => (
-                    <bdi key={text}>{text}</bdi>
+                    <bdi key={text} suppressHydrationWarning>
+                      {text}
+                    </bdi>
                   ))}
                 </span>
                 <EventCalendarPiece
@@ -919,6 +925,7 @@ export const EventCalendarMonth = forwardRef<HTMLDivElement, EventCalendarMonthP
               "--glowyx-event-calendar-month-days": rows[0]?.length ?? 7,
             } as CSSProperties
           }
+          suppressHydrationWarning
         >
           <div
             role="row"
@@ -935,6 +942,7 @@ export const EventCalendarMonth = forwardRef<HTMLDivElement, EventCalendarMonthP
                   "min-w-0 self-center truncate text-center text-muted-foreground text-xs",
                   showWeekNumbers && "first:col-start-2",
                 )}
+                suppressHydrationWarning
               >
                 {isLong && isCompact !== false ? (
                   <>
@@ -984,6 +992,7 @@ export const EventCalendarMonth = forwardRef<HTMLDivElement, EventCalendarMonthP
                       aria-label={settings.labels.week(week)}
                       data-slot="event-calendar-month-week-number"
                       className="pt-2.5 text-center text-[0.6875rem] text-muted-foreground tabular-nums leading-none"
+                      suppressHydrationWarning
                     >
                       {new Intl.NumberFormat(locale).format(week)}
                     </div>

@@ -313,7 +313,7 @@ export default {
   motion:
     "The popup fades and scales in over 150 ms, and the tiles change colour in the same time. With reduced motion both happen at once.",
   size: {
-    limit: 6500,
+    limit: 6600,
     why: "It is a grid with ranges, fiscal years, limits and its own keyboard, and the field, the button and the popup around it.",
   },
   variables: [

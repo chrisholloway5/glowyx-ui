@@ -112,11 +112,15 @@ export const DayHeading = forwardRef<HTMLElement, DayHeadingProps>(function DayH
           text
         ) : (
           <>
-            <span aria-hidden="true" data-slot="day-heading-day">
+            <span aria-hidden="true" data-slot="day-heading-day" suppressHydrationWarning>
               {text}
             </span>
             {/* Not selected, or both would be copied. */}
-            <span data-slot="day-heading-label" className="sr-only select-none">
+            <span
+              data-slot="day-heading-label"
+              className="sr-only select-none"
+              suppressHydrationWarning
+            >
               {full}
             </span>
           </>

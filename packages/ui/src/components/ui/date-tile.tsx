@@ -193,11 +193,13 @@ export const DateTile = forwardRef<HTMLElement, DateTileProps>(function DateTile
   const words = start && end && (
     <>
       {!decorative && (
-        <span data-slot="date-tile-label" className="sr-only">
+        <span data-slot="date-tile-label" className="sr-only" suppressHydrationWarning>
           {isRange ? (
             formatDateRange({ start, end }, { locale, dateStyle: "full" })
           ) : (
-            <time dateTime={start}>{formatDate(start, { locale, dateStyle: "full" })}</time>
+            <time dateTime={start} suppressHydrationWarning>
+              {formatDate(start, { locale, dateStyle: "full" })}
+            </time>
           )}
         </span>
       )}
@@ -222,6 +224,7 @@ export const DateTile = forwardRef<HTMLElement, DateTileProps>(function DateTile
                 : "pt-[0.3125rem]",
               color,
             )}
+            suppressHydrationWarning
           >
             {head}
           </span>
@@ -242,17 +245,26 @@ export const DateTile = forwardRef<HTMLElement, DateTileProps>(function DateTile
                 daySizes[size][isRange ? 1 : 0],
                 look.day,
               )}
+              suppressHydrationWarning
             >
               {number()}
             </span>
           )}
           {month && weekday && (
-            <span data-slot="date-tile-weekday" className={cn(look.line, quiet)}>
+            <span
+              data-slot="date-tile-weekday"
+              className={cn(look.line, quiet)}
+              suppressHydrationWarning
+            >
               {weekday}
             </span>
           )}
           {has("year") && (
-            <span data-slot="date-tile-year" className={cn("tabular-nums", look.line, quiet)}>
+            <span
+              data-slot="date-tile-year"
+              className={cn("tabular-nums", look.line, quiet)}
+              suppressHydrationWarning
+            >
               {/* A line that is free is as high as one with a year. */}
               {year === "auto" && isThisYear ? "\u00a0" : write({ year: "numeric" })}
             </span>

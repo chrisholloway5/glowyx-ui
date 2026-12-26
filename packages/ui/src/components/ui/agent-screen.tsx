@@ -1350,6 +1350,7 @@ const ActionRow = memo(function ActionRow({
           title={formatDate(wall, { locale, hourCycle, dateStyle: "full", timeStyle: "medium" })}
           data-slot="agent-screen-time"
           className="shrink-0 text-muted-foreground tabular-nums"
+          suppressHydrationWarning
         >
           {formatTimeOfDay(wall, { locale, hourCycle, seconds: true })}
         </time>

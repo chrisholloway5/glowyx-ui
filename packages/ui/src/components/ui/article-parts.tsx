@@ -304,7 +304,7 @@ export const ArticleDate = forwardRef<HTMLElement, ArticleDateProps>(function Ar
     "",
     { ...props, children: day && formatArticleDate(date, options) },
     ref,
-    { dateTime: day },
+    { dateTime: day, suppressHydrationWarning: true },
   );
   if (!day) return null;
   if (!relative) return time;
@@ -358,7 +358,7 @@ function Names({
   const words = [...named.map(({ name }) => name), ...(rest ? [others(rest)] : [])];
   let at = -1;
   return (
-    <span data-slot="article-authors">
+    <span data-slot="article-authors" suppressHydrationWarning>
       {new Intl.ListFormat(locale as string, { type: "conjunction" })
         .formatToParts(words)
         .map(({ type, value }, i) => {

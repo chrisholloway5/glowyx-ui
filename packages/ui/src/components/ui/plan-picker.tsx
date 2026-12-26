@@ -544,7 +544,7 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
         )}
         {isMany && (
           <p data-slot="plan-picker-quantity" className="text-muted-foreground tabular-nums">
-            <bdi>
+            <bdi suppressHydrationWarning>
               {words.quantity({
                 quantity: number.format(quantity),
                 price: money.format(single, { currency: plan.currency, trimZeros: true }),
@@ -581,6 +581,7 @@ export const PlanPickerPlan = forwardRef<HTMLElement, PlanPickerPlanProps>(funct
               ? "*:data-[slot=plan-price-charge]:min-h-8 *:data-[slot=plan-price-charge]:text-xs *:data-[slot=plan-price-line]:min-h-7 *:data-[slot=plan-price-line]:text-[min(1.25rem,var(--glowyx-plan-price-fit))] *:data-[slot=plan-price-line]:leading-7"
               : "*:data-[slot=plan-price-line]:min-h-8 *:data-[slot=plan-price-line]:text-[min(1.5rem,var(--glowyx-plan-price-fit))] *:data-[slot=plan-price-line]:leading-8",
           )}
+          suppressHydrationWarning
         />
       </div>
     </div>

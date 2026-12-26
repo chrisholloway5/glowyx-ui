@@ -515,7 +515,7 @@ const Facts = ({ facts }: { facts: readonly InvoiceFact[] }) =>
         {label}
       </dt>
       <dd data-slot="invoice-fact-value" className="font-medium">
-        {typeof value === "string" ? <bdi>{value}</bdi> : value}
+        {typeof value === "string" ? <bdi suppressHydrationWarning>{value}</bdi> : value}
       </dd>
     </div>
   ));
@@ -540,7 +540,11 @@ export const InvoiceFacts = forwardRef<HTMLElement, InvoiceFactsProps>(function 
   ref,
 ) {
   const { words, day, locale, kind } = useBill("InvoiceFacts");
-  const time = (date: PlainDate) => <time dateTime={date}>{day(date)}</time>;
+  const time = (date: PlainDate) => (
+    <time dateTime={date} suppressHydrationWarning>
+      {day(date)}
+    </time>
+  );
   const all: InvoiceFact[] = [
     ...(issued ? [{ label: words.issued, value: time(issued) }] : []),
     ...(delivered
@@ -754,6 +758,7 @@ export const InvoiceLines = forwardRef<HTMLElement, InvoiceLinesProps>(function 
             <bdi
               data-slot="invoice-quantity"
               className={isShort ? "whitespace-nowrap" : "inline-block w-32 max-w-full"}
+              suppressHydrationWarning
             >
               {unit ? `${written}\u00a0${unit}` : written}
             </bdi>
@@ -832,7 +837,7 @@ export const InvoiceLines = forwardRef<HTMLElement, InvoiceLinesProps>(function 
 });
 
 const Amount = ({ children }: { children: ReactNode }) => (
-  <bdi data-slot="invoice-amount" className="whitespace-nowrap">
+  <bdi data-slot="invoice-amount" className="whitespace-nowrap" suppressHydrationWarning>
     {children}
   </bdi>
 );

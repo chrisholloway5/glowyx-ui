@@ -324,7 +324,11 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
                 // On a page that runs the other way "24 Dec 2026" would begin with its month.
                 <FieldTriggerValue>
                   {text ? (
-                    <bdi data-slot="date-popup-text" className="min-w-0 truncate">
+                    <bdi
+                      data-slot="date-popup-text"
+                      className="min-w-0 truncate"
+                      suppressHydrationWarning
+                    >
                       {text}
                     </bdi>
                   ) : null}

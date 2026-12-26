@@ -717,7 +717,7 @@ export const EventFormTime = forwardRef<HTMLElement, EventFormTimeProps>(
     return (
       <EventFormRow icon={<ClockIcon />} {...props} data-slot="event-form-time" ref={ref}>
         {isReadOnly ? (
-          <span data-slot="event-form-text">
+          <span data-slot="event-form-text" suppressHydrationWarning>
             {isElsewhere ? words.inZone(text(timeZone), zoneName(timeZone)) : text(timeZone)}
           </span>
         ) : (
@@ -758,7 +758,11 @@ export const EventFormTime = forwardRef<HTMLElement, EventFormTimeProps>(
           </>
         )}
         {isElsewhere && (
-          <span data-slot="event-form-elsewhere" className="text-muted-foreground">
+          <span
+            data-slot="event-form-elsewhere"
+            className="text-muted-foreground"
+            suppressHydrationWarning
+          >
             {words.inZone(text(place.timeZone), zoneName(place.timeZone))}
           </span>
         )}
@@ -787,7 +791,9 @@ export const EventFormRepeat = forwardRef<HTMLElement, EventFormRepeatProps>(
     return (
       <EventFormRow icon={<RepeatIcon />} {...props} data-slot="event-form-repeat" ref={ref}>
         {isReadOnly && rule ? (
-          say(rule)
+          <span data-slot="event-form-text" suppressHydrationWarning>
+            {say(rule)}
+          </span>
         ) : (
           <Field name="rule">
             <FieldLabel className="sr-only" nativeLabel={false} render={<div />}>
@@ -956,7 +962,9 @@ export const EventFormReminder = forwardRef<HTMLElement, EventFormReminderProps>
     return (
       <EventFormRow icon={<BellIcon />} {...props} data-slot="event-form-reminder" ref={ref}>
         {isReadOnly && reminder !== null ? (
-          say(reminder)
+          <span data-slot="event-form-text" suppressHydrationWarning>
+            {say(reminder)}
+          </span>
         ) : (
           <Field name="reminder">
             <FieldLabel className="sr-only">{words.reminder}</FieldLabel>
@@ -972,7 +980,7 @@ export const EventFormReminder = forwardRef<HTMLElement, EventFormReminderProps>
               {[...offered]
                 .sort((one, other) => one - other)
                 .map((minutes) => (
-                  <option key={minutes} value={String(minutes)}>
+                  <option key={minutes} value={String(minutes)} suppressHydrationWarning>
                     {say(minutes)}
                   </option>
                 ))}

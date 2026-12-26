@@ -226,6 +226,7 @@ function Time({ moment, day }: { moment: Moment; day: boolean }) {
       data-slot="delivery-tracker-time"
       dateTime={hasTime ? new Date(ms).toISOString() : wall}
       className="tabular-nums"
+      suppressHydrationWarning
     >
       {text}
       {zone && (
@@ -366,6 +367,7 @@ export const DeliveryTrackerHeader = forwardRef<HTMLDivElement, DeliveryTrackerH
                 "text-balance font-semibold tracking-tight",
                 size === "sm" ? "text-base/6" : "text-xl/7",
               )}
+              suppressHydrationWarning
             >
               {title}
             </Heading>
@@ -374,6 +376,7 @@ export const DeliveryTrackerHeader = forwardRef<HTMLDivElement, DeliveryTrackerH
             <p
               data-slot="delivery-tracker-arrival"
               className="mt-0.5 text-muted-foreground text-sm"
+              suppressHydrationWarning
             >
               {arrival}
             </p>
@@ -799,7 +802,12 @@ export const DeliveryTrackerEvents = forwardRef<HTMLDivElement, DeliveryTrackerE
             }
           >
             {day && !goesOn && (
-              <p id={headingId} data-slot="delivery-tracker-date" className="mb-2 font-medium">
+              <p
+                id={headingId}
+                data-slot="delivery-tracker-date"
+                className="mb-2 font-medium"
+                suppressHydrationWarning
+              >
                 {formatDate(day, { locale, parts: longDay })}
               </p>
             )}

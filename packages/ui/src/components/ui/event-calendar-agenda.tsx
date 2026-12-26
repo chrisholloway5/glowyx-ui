@@ -284,10 +284,18 @@ function RowDate({ agenda, date }: { agenda: Agenda; date: PlainDate | null }) {
     >
       {date && (
         <>
-          <span data-slot="event-calendar-agenda-weekday" className="text-muted-foreground">
+          <span
+            data-slot="event-calendar-agenda-weekday"
+            className="text-muted-foreground"
+            suppressHydrationWarning
+          >
             {formatDate(date, { locale, parts: { weekday: "short" } })}
           </span>{" "}
-          <span data-slot="event-calendar-agenda-day" className="tabular-nums">
+          <span
+            data-slot="event-calendar-agenda-day"
+            className="tabular-nums"
+            suppressHydrationWarning
+          >
             {new Intl.NumberFormat(locale).format(Number(date.slice(8)))}
           </span>
         </>
@@ -339,7 +347,7 @@ function Row({ agenda, row, date }: { agenda: Agenda; row: AgendaRow; date: Plai
           }),
       children: (
         <>
-          <span data-slot="event-calendar-agenda-name" className="sr-only">
+          <span data-slot="event-calendar-agenda-name" className="sr-only" suppressHydrationWarning>
             {name.join(", ")}
           </span>
           <span
@@ -376,7 +384,9 @@ function Row({ agenda, row, date }: { agenda: Agenda; row: AgendaRow; date: Plai
       {agenda.hasWeeks && <RowDate agenda={agenda} date={date} />}
       <span aria-hidden="true" data-slot="event-calendar-agenda-time" className={timeClasses}>
         {linesOf(row, agenda).map((line) => (
-          <bdi key={line}>{line} </bdi>
+          <bdi key={line} suppressHydrationWarning>
+            {line}{" "}
+          </bdi>
         ))}
       </span>
       <span
@@ -658,6 +668,7 @@ function List({
             day === today &&
               "-ms-1 me-1 justify-center rounded-full bg-(--glowyx-event-calendar-today-fill,--theme(--color-primary)) text-primary-foreground",
           )}
+          suppressHydrationWarning
         >
           {new Intl.NumberFormat(locale).format(Number(day.slice(8)))}
         </span>{" "}
@@ -668,13 +679,14 @@ function List({
             </span>{" "}
           </>
         )}
-        <span data-slot="event-calendar-agenda-full" className="sr-only">
+        <span data-slot="event-calendar-agenda-full" className="sr-only" suppressHydrationWarning>
           {formatDate(day, { locale, dateStyle: "full" })}
         </span>
         <span
           aria-hidden="true"
           data-slot="event-calendar-agenda-weekday"
           className={nearDay ? "text-muted-foreground" : "font-medium"}
+          suppressHydrationWarning
         >
           {formatDate(day, { locale, parts: { weekday: "long" } })}
         </span>
@@ -685,6 +697,7 @@ function List({
               aria-hidden="true"
               data-slot="event-calendar-agenda-month"
               className="text-muted-foreground"
+              suppressHydrationWarning
             >
               {formatDate(day, {
                 locale,
@@ -705,6 +718,7 @@ function List({
         <span
           data-slot="event-calendar-agenda-range"
           className={cn("min-w-0 font-medium", isCompact ? "text-lg" : "text-xl")}
+          suppressHydrationWarning
         >
           {formatDateRange(
             { start: first, end: last },
@@ -755,7 +769,11 @@ function List({
                     data-slot="event-calendar-agenda-nothing"
                     className="col-span-3 text-muted-foreground"
                   >
-                    <span data-slot="event-calendar-agenda-full" className="sr-only">
+                    <span
+                      data-slot="event-calendar-agenda-full"
+                      className="sr-only"
+                      suppressHydrationWarning
+                    >
                       {formatDate(day.date, { locale, dateStyle: "full" })}{" "}
                     </span>
                     {words.nothing}

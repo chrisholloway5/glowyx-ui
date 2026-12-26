@@ -478,7 +478,7 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
             isMarked && "text-destructive",
           )}
         >
-          {line && <bdi>{line}</bdi>}
+          {line && <bdi suppressHydrationWarning>{line}</bdi>}
         </p>
         {region}
         <FieldGroupInput {...group.inputProps} />

@@ -199,6 +199,7 @@ const Arrow = forwardRef<HTMLElement, ActionProps & { count: 1 | -1 }>(function 
         isJoined && !stepper.disabled && limitClasses,
         className,
       )}
+      suppressHydrationWarning
       {...props}
     >
       {children ?? (

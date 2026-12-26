@@ -545,6 +545,7 @@ function Options<Value extends string | number>({
             )}
             onFocus={() => setActive(value)}
             onClick={() => choose(choice)}
+            suppressHydrationWarning
           >
             {content ?? text}
           </div>
@@ -698,6 +699,7 @@ export const TimePickerList = forwardRef<HTMLDivElement, TimePickerListProps>(
                 <span
                   data-slot="time-picker-time"
                   className="flex items-center gap-2 group-data-disabled/option:line-through"
+                  suppressHydrationWarning
                 >
                   {text}
                   {time === next && (
@@ -720,6 +722,7 @@ export const TimePickerList = forwardRef<HTMLDivElement, TimePickerListProps>(
             ),
           };
         })}
+        suppressHydrationWarning
       />
     );
   },
@@ -873,6 +876,7 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
           )?.focus();
         }}
         className={cn("flex divide-x divide-border forced-colors:divide-[CanvasText]", className)}
+        suppressHydrationWarning
         {...props}
       >
         {order.map((part) => {
@@ -892,6 +896,7 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
                 fade={8}
                 className="max-h-[min(var(--glowyx-time-picker-list-height,14rem),var(--available-height,14rem))] w-14 flex-1 [scrollbar-width:none]"
                 optionClassName="justify-center"
+                suppressHydrationWarning
               />
             )
           );

@@ -659,7 +659,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
       return (
         <span data-slot="event-calendar-week-zones" className="grid grid-cols-2 gap-1">
           <span data-slot="event-calendar-week-there" className="relative whitespace-nowrap">
-            {isReal && <bdi>{hourText(there)}</bdi>}
+            {isReal && <bdi suppressHydrationWarning>{hourText(there)}</bdi>}
             {isReal && by !== 0 && (
               // Beside the hour, so that all hours stand below each other.
               <span
@@ -671,7 +671,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
             )}
           </span>
           <span data-slot="event-calendar-week-here" className="whitespace-nowrap text-foreground">
-            <bdi>{hourText(here)}</bdi>
+            <bdi suppressHydrationWarning>{hourText(here)}</bdi>
           </span>
         </span>
       );
@@ -749,7 +749,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
       const name = isToday ? words.today(dayName(day)) : dayName(day);
       const inside = (
         <>
-          <span data-slot="event-calendar-week-name" className="sr-only">
+          <span data-slot="event-calendar-week-name" className="sr-only" suppressHydrationWarning>
             {[name, ...names].join(", ")}
           </span>
           <span
@@ -759,6 +759,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
               "max-w-full truncate text-muted-foreground text-xs",
               isToday && "font-medium text-primary",
             )}
+            suppressHydrationWarning
           >
             {formatDate(day, { locale, parts: { weekday: "short" } })}
           </span>
@@ -770,6 +771,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
               isToday &&
                 "bg-(--glowyx-event-calendar-today-fill,--theme(--color-primary)) text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
             )}
+            suppressHydrationWarning
           >
             {new Intl.NumberFormat(locale).format(Number(day.slice(8)))}
           </span>
@@ -867,8 +869,12 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
                   data-slot="event-calendar-week-offsets"
                   className="grid w-full grid-cols-2 gap-1 text-end"
                 >
-                  <span>{zoneText(second, "offset")}</span>
-                  <span data-slot="event-calendar-week-offset" className="text-foreground">
+                  <span suppressHydrationWarning>{zoneText(second, "offset")}</span>
+                  <span
+                    data-slot="event-calendar-week-offset"
+                    className="text-foreground"
+                    suppressHydrationWarning
+                  >
                     {zoneText(zone, "offset")}
                   </span>
                 </span>

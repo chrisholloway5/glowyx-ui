@@ -758,6 +758,7 @@ export const AppointmentPickerSlots = forwardRef<HTMLDivElement, AppointmentPick
             tabIndex={-1}
             data-slot="appointment-picker-heading"
             className="wrap-break-word m-0 rounded-sm font-medium text-sm leading-5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+            suppressHydrationWarning
           >
             {picker.write(day)}
           </Heading>
@@ -863,7 +864,11 @@ export const AppointmentPickerZone = forwardRef<HTMLDivElement, AppointmentPicke
               </Apart>
             ) : (
               at !== null && (
-                <span data-slot="appointment-picker-zone-name" className="wrap-anywhere min-w-0">
+                <span
+                  data-slot="appointment-picker-zone-name"
+                  className="wrap-anywhere min-w-0"
+                  suppressHydrationWarning
+                >
                   {words.zone(nameOf(at))}
                 </span>
               )

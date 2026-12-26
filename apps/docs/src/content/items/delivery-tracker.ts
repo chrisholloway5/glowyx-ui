@@ -247,7 +247,7 @@ export default {
   motion:
     "The glow of the current step pulses twice and then rests, and colours change in 300 ms. With reduced motion there is no pulse and colours change at once.",
   size: {
-    limit: 5_400,
+    limit: 5_500,
     why: "It is a header, the steps in two forms and the list of events, and it reads the times of many zones.",
   },
   variables: [

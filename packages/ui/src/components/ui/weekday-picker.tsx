@@ -210,10 +210,10 @@ export const WeekdayPicker = forwardRef<HTMLDivElement, WeekdayPickerProps>(func
       names[i]
     ) : (
       <>
-        <span aria-hidden="true" data-slot="weekday-picker-text">
+        <span aria-hidden="true" data-slot="weekday-picker-text" suppressHydrationWarning>
           {shown[i]}
         </span>
-        <span data-slot="weekday-picker-name" className="sr-only">
+        <span data-slot="weekday-picker-name" className="sr-only" suppressHydrationWarning>
           {names[i]}
         </span>
       </>
@@ -296,6 +296,7 @@ export const WeekdayPicker = forwardRef<HTMLDivElement, WeekdayPickerProps>(func
                     data-readonly={readOnly ? "" : undefined}
                     data-slot="weekday-picker-day"
                     className={look}
+                    suppressHydrationWarning
                   >
                     {write(i)}
                   </BaseToggle>
@@ -368,6 +369,7 @@ export const WeekdayPicker = forwardRef<HTMLDivElement, WeekdayPickerProps>(func
                 disabled={isOff(day)}
                 data-slot="weekday-picker-day"
                 className={look}
+                suppressHydrationWarning
               >
                 {write(i)}
               </BaseRadio.Root>

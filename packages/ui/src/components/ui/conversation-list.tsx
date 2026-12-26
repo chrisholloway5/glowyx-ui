@@ -439,6 +439,7 @@ export const ConversationListGroup = forwardRef<HTMLElement, ConversationListGro
               id={id}
               data-slot="conversation-list-group-label"
               className="m-0 px-3 pb-1.5 font-medium text-muted-foreground text-xs wrap-anywhere"
+              suppressHydrationWarning
             >
               {label}
             </Heading>

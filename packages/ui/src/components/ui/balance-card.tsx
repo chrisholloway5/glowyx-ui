@@ -355,8 +355,9 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
                 data-slot="balance-card-figure"
                 style={{ "--glowyx-balance-signs": isCovered ? 6 : total.length } as CSSProperties}
                 className="whitespace-nowrap text-[length:clamp(0.75rem,100cqi_/_(var(--glowyx-balance-signs)_*_0.6),var(--glowyx-balance))] leading-none"
+                suppressHydrationWarning
               >
-                {isCovered ? cover : <bdi>{total}</bdi>}
+                {isCovered ? cover : <bdi suppressHydrationWarning>{total}</bdi>}
               </span>
             ) : (
               <span data-slot="balance-card-unknown" className={cn("font-normal text-base", quiet)}>
@@ -374,7 +375,7 @@ export const BalanceCard = forwardRef<HTMLElement, BalanceCardProps>(function Ba
               data-slot="balance-card-amount"
               className="relative font-medium tabular-nums wrap-anywhere"
             >
-              {isCovered ? cover : <bdi>{text || words.unknown}</bdi>}
+              {isCovered ? cover : <bdi suppressHydrationWarning>{text || words.unknown}</bdi>}
             </dd>
           </div>
         ))}

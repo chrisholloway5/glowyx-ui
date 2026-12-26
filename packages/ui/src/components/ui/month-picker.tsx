@@ -704,6 +704,7 @@ function MonthView({
           onPointerEnter={({ pointerType }) => {
             if (anchor && !unavailable && pointerType !== "touch") setHovered(tile);
           }}
+          suppressHydrationWarning
         >
           <span
             data-slot="month-grid-label"
@@ -712,6 +713,7 @@ function MonthView({
               // Ruled out by the app, unlike one beyond the limits.
               isOff(tile) && !isBeyond(tile) && "line-through",
             )}
+            suppressHydrationWarning
           >
             {text}
             {hasNotes && mark}
@@ -732,7 +734,12 @@ function MonthView({
             )}
           >
             {kind === "quarter" && (
-              <span aria-hidden="true" data-slot="month-grid-months" className="truncate">
+              <span
+                aria-hidden="true"
+                data-slot="month-grid-months"
+                className="truncate"
+                suppressHydrationWarning
+              >
                 {monthText(from, "short")}–{monthText(to, "short")}
               </span>
             )}
@@ -776,7 +783,7 @@ function MonthView({
       <div data-slot="month-grid-header" className="flex min-h-8 items-center justify-end gap-x-2">
         <div data-slot="month-grid-caption" className="me-auto min-w-0 flex-1 font-medium">
           {unit === "year" ? (
-            <span data-slot="month-grid-title" className="block ps-2">
+            <span data-slot="month-grid-title" className="block ps-2" suppressHydrationWarning>
               {heading}
             </span>
           ) : (
@@ -788,6 +795,7 @@ function MonthView({
               aria-label={`${heading}, ${words.chooseYear}`}
               className="max-w-full gap-1 px-2 text-[length:inherit] tabular-nums data-disabled:opacity-100"
               onClick={() => jump(!jumping)}
+              suppressHydrationWarning
             >
               {heading}
               <ChevronDownIcon
@@ -847,6 +855,7 @@ function MonthView({
             ? "min-h-[calc((var(--glowyx-month-tile)+1.5rem)*2)]"
             : "min-h-[calc((var(--glowyx-month-tile)+0.25rem)*4)]",
         )}
+        suppressHydrationWarning
       >
         {rows.map((row) => (
           // biome-ignore lint/a11y/useFocusableInteractive: a tile in it has the focus

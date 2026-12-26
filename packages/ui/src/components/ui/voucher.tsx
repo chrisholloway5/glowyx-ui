@@ -454,13 +454,14 @@ function Dates({
               strokeWidth={3}
             />
           )}
-          <span>{word}</span>
+          <span suppressHydrationWarning>{word}</span>
         </span>
       )}
       {!isOver && when && (
         <span
           data-slot="voucher-when"
           className={isSoon ? "font-medium text-foreground" : undefined}
+          suppressHydrationWarning
         >
           {when}
         </span>
@@ -531,6 +532,7 @@ export const VoucherValue = forwardRef<HTMLDivElement, VoucherValueProps>(functi
           isCard && size !== "sm" && "text-[clamp(1.25rem,20cqi,1.75rem)] leading-9",
           !isCard && (isOver ? "text-muted-foreground" : "text-primary"),
         )}
+        suppressHydrationWarning
       >
         {worth}
       </span>
@@ -540,6 +542,7 @@ export const VoucherValue = forwardRef<HTMLDivElement, VoucherValueProps>(functi
           <span
             data-slot="voucher-held"
             className={size === "sm" ? "text-xs leading-4" : "text-[0.8125rem] leading-5"}
+            suppressHydrationWarning
           >
             {held}
           </span>

@@ -866,7 +866,11 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
                   {facts.map(({ slot, text }, i) => (
                     <Fragment key={slot}>
                       {i > 0 && <span aria-hidden="true"> · </span>}
-                      <span id={`${id}-${slot}`} data-slot={`returns-picker-${slot}`}>
+                      <span
+                        id={`${id}-${slot}`}
+                        data-slot={`returns-picker-${slot}`}
+                        suppressHydrationWarning
+                      >
                         {text}
                       </span>
                     </Fragment>
@@ -878,6 +882,7 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
               <span
                 data-slot="returns-picker-price"
                 className={cn("max-w-full shrink-0 text-end tabular-nums", quiet)}
+                suppressHydrationWarning
               >
                 {item.quantity > 1 ? words.each(format(item.price)) : format(item.price)}
               </span>

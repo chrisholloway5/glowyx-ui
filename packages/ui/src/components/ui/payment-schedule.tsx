@@ -310,7 +310,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
     );
     const drawDay = (at: Row["at"]) =>
       at ? (
-        <time dateTime={at} dir="auto">
+        <time dateTime={at} dir="auto" suppressHydrationWarning>
           {formatDate(at, { locale })}
         </time>
       ) : (
@@ -347,7 +347,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                     !today && placeFor(words.upcoming)
                   )}
                 </TableCell>
-                <TableCell numeric className="whitespace-nowrap">
+                <TableCell numeric className="whitespace-nowrap" suppressHydrationWarning>
                   {format(row.amount)}
                 </TableCell>
               </TableRow>
@@ -368,7 +368,11 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                   </span>
                 )}
               </TableCell>
-              <TableCell numeric className="whitespace-nowrap font-semibold">
+              <TableCell
+                numeric
+                className="whitespace-nowrap font-semibold"
+                suppressHydrationWarning
+              >
                 {format(whole)}
               </TableCell>
             </TableRow>
@@ -445,7 +449,11 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                       at("sum"),
                     )}
                   >
-                    <span data-slot="payment-schedule-amount" className="font-medium tabular-nums">
+                    <span
+                      data-slot="payment-schedule-amount"
+                      className="font-medium tabular-nums"
+                      suppressHydrationWarning
+                    >
                       {format(row.amount)}
                     </span>{" "}
                     {status && (
@@ -514,6 +522,7 @@ export const PaymentSchedule = forwardRef<HTMLDivElement, PaymentScheduleProps>(
                 <span
                   data-slot="payment-schedule-total-amount"
                   className="ms-auto font-semibold tabular-nums"
+                  suppressHydrationWarning
                 >
                   {format(whole)}
                 </span>
@@ -658,7 +667,11 @@ export const PaymentScheduleTeaser = forwardRef<HTMLDivElement, PaymentScheduleT
         ...props,
         children: (
           <>
-            <span data-slot="payment-schedule-teaser-text" className="min-w-0 tabular-nums">
+            <span
+              data-slot="payment-schedule-teaser-text"
+              className="min-w-0 tabular-nums"
+              suppressHydrationWarning
+            >
               {words.payments(parts, group(larger), smaller.length > 0 ? group(smaller) : null)}
               {hasFees && `, ${words.whole(format(total), format(fees))}`}
             </span>{" "}

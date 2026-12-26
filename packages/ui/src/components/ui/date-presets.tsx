@@ -280,6 +280,7 @@ export const DatePresets = forwardRef<HTMLDivElement, DatePresetsProps>(function
             aria-description={description}
             data-slot="date-presets-item"
             className={itemClasses}
+            suppressHydrationWarning
           >
             {orientation === "vertical" && (
               <span

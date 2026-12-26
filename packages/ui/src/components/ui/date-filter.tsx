@@ -403,7 +403,7 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
                 className="w-auto min-w-[min(7rem,100%)] flex-1"
                 aria-label={words.unit ?? english.unit}
               >
-                <SelectValue />
+                <SelectValue suppressHydrationWarning />
               </SelectTrigger>
               <SelectContent alignItemWithTrigger={false} container={container}>
                 {unitOptions.map((option) => (
@@ -425,7 +425,7 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
           )}
         >
           {/* A range that begins with a digit would be torn apart on a page of the other direction. */}
-          <bdi>{sentence()}</bdi>
+          <bdi suppressHydrationWarning>{sentence()}</bdi>
         </p>
         <div data-slot="date-filter-actions" className="flex flex-wrap justify-end gap-2">
           <Button size="sm" variant="ghost" onClick={() => settle(null, draftOf(null, first))}>
@@ -558,7 +558,11 @@ export const DateFilter = forwardRef<HTMLButtonElement, DateFilterProps>(functio
         >
           <span data-slot="date-filter-text" className="truncate">
             {isSet ? label : `${label}:`}{" "}
-            <span data-slot="date-filter-condition" className={isSet ? "font-medium" : undefined}>
+            <span
+              data-slot="date-filter-condition"
+              className={isSet ? "font-medium" : undefined}
+              suppressHydrationWarning
+            >
               {isSet ? condition : (labels?.any ?? english.any)}
             </span>
           </span>

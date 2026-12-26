@@ -300,6 +300,7 @@ export const DateTimeFrame = forwardRef<HTMLDivElement, DateTimeFrameProps>(func
         aria-label={buttonLabel}
         disabled={disabled || group.disabled}
         className={cn(buttonClasses, openerSize[size])}
+        suppressHydrationWarning
       >
         <CalendarClockIcon aria-hidden="true" />
       </PopoverTrigger>

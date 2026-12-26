@@ -190,7 +190,11 @@ export const GeneratedLabel = forwardRef<HTMLElement, GeneratedLabelProps>(funct
   const face = isSentence ? (
     <>
       {spark}
-      <span data-slot="generated-label-words" className="min-w-0 wrap-break-word">
+      <span
+        data-slot="generated-label-words"
+        className="min-w-0 wrap-break-word"
+        suppressHydrationWarning
+      >
         {words}
       </span>
     </>
@@ -260,6 +264,7 @@ export const GeneratedLabel = forwardRef<HTMLElement, GeneratedLabelProps>(funct
                     ? "underline decoration-dotted underline-offset-4 hover:text-foreground hover:decoration-solid"
                     : "transition-shadow duration-150 hover:shadow-[0_0_0.5rem_color-mix(in_oklab,var(--glow-1,var(--primary))_40%,transparent)] data-popup-open:shadow-[0_0_0.5rem_color-mix(in_oklab,var(--glow-1,var(--primary))_40%,transparent)] motion-reduce:transition-none",
                 )}
+                suppressHydrationWarning
               >
                 {face}
               </PopoverTrigger>

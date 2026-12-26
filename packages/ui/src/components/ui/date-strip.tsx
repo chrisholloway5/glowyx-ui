@@ -591,6 +591,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
         <div
           data-slot="date-strip-month"
           className="wrap-break-word min-w-0 flex-1 text-balance font-medium text-sm leading-5"
+          suppressHydrationWarning
         >
           {showMonth && monthText}
         </div>
@@ -684,6 +685,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
             aria-busy={shown ? undefined : true}
             aria-readonly={readOnly || undefined}
             aria-disabled={disabled || undefined}
+            suppressHydrationWarning
           >
             {/* biome-ignore lint/a11y/useSemanticElements: see above */}
             {/* biome-ignore lint/a11y/useFocusableInteractive: the button in a cell has the focus */}
@@ -734,6 +736,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
                         <span
                           data-slot="date-strip-weekday"
                           className={cn(small, !selected && "text-muted-foreground")}
+                          suppressHydrationWarning
                         >
                           {weekdays[new Date(`${date}T00:00Z`).getUTCDay()]}
                         </span>
@@ -746,6 +749,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
                             state.today && "font-bold",
                             state.today && !selected && "text-primary",
                           )}
+                          suppressHydrationWarning
                         >
                           {numbers.format(state.day)}
                         </span>
@@ -809,6 +813,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
                           choose(date);
                         }}
                         className={dayClasses}
+                        suppressHydrationWarning
                       />
                     </div>
                   </div>

@@ -688,7 +688,7 @@ function CalendarMenus({ calendar }: { calendar: UseCalendarMonthsReturn }) {
             aria-label={label}
             className="w-auto gap-1 px-2 font-medium data-disabled:opacity-100"
           >
-            <SelectValue />
+            <SelectValue suppressHydrationWarning />
           </SelectTrigger>
           <SelectContent>
             {items.map((item) => (
@@ -728,6 +728,7 @@ export const CalendarHeader = forwardRef<HTMLDivElement, CalendarHeaderProps>(
           <div
             data-slot="calendar-caption"
             className="me-auto min-w-0 flex-1 basis-24 ps-2 font-medium"
+            suppressHydrationWarning
           >
             {caption === "menus" ? (
               <CalendarMenus calendar={calendar} />
@@ -815,6 +816,7 @@ export const CalendarMonthGrid = forwardRef<HTMLDivElement, CalendarMonthGridPro
               // Room for the buttons, also beside the last month when they stand in one row.
               caption === "label" && "pe-18",
             )}
+            suppressHydrationWarning
           >
             {month && calendar.monthLabel(month)}
           </div>
@@ -829,6 +831,7 @@ export const CalendarMonthGrid = forwardRef<HTMLDivElement, CalendarMonthGridPro
             aria-label={month && calendar.monthLabel(month)}
             aria-busy={month ? undefined : true}
             className="w-full table-fixed border-collapse"
+            suppressHydrationWarning
           >
             <thead data-slot="calendar-weekdays">
               <tr data-slot="calendar-weekdays-row">
@@ -841,6 +844,7 @@ export const CalendarMonthGrid = forwardRef<HTMLDivElement, CalendarMonthGridPro
                     aria-label={names[day]}
                     data-slot="calendar-weekday"
                     className="h-7 p-0 text-center font-normal text-[length:min(0.75rem,6cqi)] text-muted-foreground"
+                    suppressHydrationWarning
                   >
                     {head}
                   </th>
@@ -1004,6 +1008,7 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
           state.today && "font-semibold",
           state.today && !selected && "text-primary",
         )}
+        suppressHydrationWarning
       >
         <span
           data-slot="calendar-day-number"
@@ -1014,6 +1019,7 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
             state.unavailable && !state.beyond && "line-through",
             Boolean(below) && "mb-0.5",
           )}
+          suppressHydrationWarning
         >
           {number}
         </span>
@@ -1128,6 +1134,7 @@ export const CalendarLegend = forwardRef<HTMLUListElement, CalendarLegendProps>(
               <span
                 data-slot="calendar-legend-count"
                 className="font-medium text-foreground tabular-nums"
+                suppressHydrationWarning
               >
                 {new Intl.NumberFormat(locale).format(count)}
               </span>

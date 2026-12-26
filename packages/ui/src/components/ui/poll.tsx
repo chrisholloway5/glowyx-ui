@@ -698,7 +698,7 @@ export const PollOption = forwardRef<HTMLElement, PollOptionProps>(function Poll
         {children ?? option.label}
       </span>
       {said && (
-        <span id={shareId} data-slot="poll-said" className="sr-only">
+        <span id={shareId} data-slot="poll-said" className="sr-only" suppressHydrationWarning>
           {`, ${said}`}
         </span>
       )}
@@ -707,6 +707,7 @@ export const PollOption = forwardRef<HTMLElement, PollOptionProps>(function Poll
         aria-hidden="true"
         // Its place is kept while there is nothing to show, or a long answer would break anew.
         className={cn("min-w-[3em] shrink-0 text-end tabular-nums", leads && heavy)}
+        suppressHydrationWarning
       >
         {hasShare && written}
       </span>
@@ -804,7 +805,7 @@ export const PollFooter = forwardRef<HTMLDivElement, PollFooterProps>(function P
           <span data-slot="poll-facts" className="min-w-0">
             {facts.map((fact, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: two texts at most, always in this order.
-              <span key={index}>
+              <span key={index} suppressHydrationWarning>
                 {index > 0 && <span aria-hidden="true">{" \u00b7 "}</span>}
                 {fact}
               </span>

@@ -451,6 +451,7 @@ export function PeriodText({ isLive }: { isLive?: boolean }) {
         data-slot="period-stepper-text"
         aria-live={isLive ? "polite" : undefined}
         aria-atomic={isLive}
+        suppressHydrationWarning
       >
         {text || "\u00a0"}
       </bdi>
@@ -458,6 +459,7 @@ export function PeriodText({ isLive }: { isLive?: boolean }) {
         aria-hidden="true"
         data-slot="period-stepper-widest"
         className="invisible h-0 overflow-hidden whitespace-pre"
+        suppressHydrationWarning
       >
         {widest}
       </span>

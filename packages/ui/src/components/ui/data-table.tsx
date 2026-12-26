@@ -403,7 +403,7 @@ const DrawnRow = memo(
       if (!column.cell) {
         const text = view.write(context.value);
         // By itself: among Arabic the parts of "24 Dec 2026" would change their places.
-        content = text === null ? null : <bdi>{text}</bdi>;
+        content = text === null ? null : <bdi suppressHydrationWarning>{text}</bdi>;
       }
       if (column === naming && isLink) {
         content = (
@@ -504,6 +504,7 @@ const DrawnRow = memo(
                     disabled={isLocked}
                     onCheckedChange={(checked, { event }) => view.tick(id, checked, event)}
                     className={reach}
+                    suppressHydrationWarning
                   />
                 )}
               </TableCell>

@@ -770,7 +770,7 @@ function Panel({
         />
         {twice.length > 1 && wall && zone && (
           <div data-slot="date-time-picker-twice" className="flex flex-col gap-2 px-1">
-            <p data-slot="date-time-picker-note" className={noteClasses}>
+            <p data-slot="date-time-picker-note" className={noteClasses} suppressHydrationWarning>
               {words.twice(writeTime(wall))}
             </p>
             <SegmentedControl
@@ -781,6 +781,7 @@ function Panel({
               onValueChange={(next) => next && put({ value: next })}
               disabled={isOff}
               readOnly={control.readOnly}
+              suppressHydrationWarning
             >
               {twice.map((one) => (
                 <SegmentedControlItem
@@ -789,7 +790,9 @@ function Panel({
                   disabled={problemOf(one, rules) !== null}
                 >
                   {/* From right to left the brackets would come apart. */}
-                  <bdi>{words.timeInZone(writeTime(wall), timeZoneLabel(one, zone, locale))}</bdi>
+                  <bdi suppressHydrationWarning>
+                    {words.timeInZone(writeTime(wall), timeZoneLabel(one, zone, locale))}
+                  </bdi>
                 </SegmentedControlItem>
               ))}
             </SegmentedControl>

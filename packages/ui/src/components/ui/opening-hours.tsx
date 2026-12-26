@@ -260,6 +260,7 @@ export const OpeningHoursStatus = forwardRef<HTMLSpanElement, OpeningHoursStatus
               "[&_[data-slot=status-dot]]:ring-(length:--glowyx-ring-width,3px) [&_[data-slot=status-dot]]:ring-(--glowyx-tone)/25",
             className,
           )}
+          suppressHydrationWarning
         >
           {sentence || "\u00a0"}
         </Status>
@@ -352,6 +353,7 @@ export const OpeningHoursTable = forwardRef<HTMLTableElement, OpeningHoursTableP
           aria-current={isCurrent ? "date" : undefined}
           data-slot="opening-hours-day"
           className="py-1 pe-6 text-start [font-weight:inherit] first-letter:uppercase"
+          suppressHydrationWarning
         >
           {name}
           {label && (
@@ -374,7 +376,7 @@ export const OpeningHoursTable = forwardRef<HTMLTableElement, OpeningHoursTableP
                   className="block whitespace-nowrap"
                 >
                   {/* On a page that runs the other way, 09:00 to 18:00 would read 18:00 to 09:00. */}
-                  <bdi dir={dir}>
+                  <bdi dir={dir} suppressHydrationWarning>
                     {start === "00:00" && end === "00:00" ? (
                       words.allDay
                     ) : (

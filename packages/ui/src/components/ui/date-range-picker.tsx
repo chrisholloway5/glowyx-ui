@@ -344,6 +344,7 @@ export const DateRangePickerField = forwardRef<HTMLDivElement, DateRangePickerFi
             size={props.size}
             disabled={shared.disabled}
             aria-label={name}
+            suppressHydrationWarning
           />
         }
       />

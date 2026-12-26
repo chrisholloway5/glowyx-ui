@@ -715,6 +715,7 @@ export const DateSegmentLiteral = forwardRef<HTMLSpanElement, DateSegmentLiteral
       ref,
       "data-slot": "date-segment-literal",
       "aria-hidden": true,
+      suppressHydrationWarning: true,
       className: cn(dateSegmentClasses.literal, className),
       ...props,
     });

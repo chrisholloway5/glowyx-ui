@@ -407,6 +407,7 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                       data-slot="order-card-date"
                       dateTime={time.machine}
                       className="whitespace-nowrap"
+                      suppressHydrationWarning
                     >
                       {time.text}
                     </time>
@@ -553,7 +554,11 @@ export const OrderCardItems = forwardRef<HTMLElement, OrderCardItemsProps>(funct
       ...props,
       children:
         items.length === 0 ? null : isNames ? (
-          <p data-slot="order-card-names" className="m-0 text-sm leading-5 wrap-anywhere">
+          <p
+            data-slot="order-card-names"
+            className="m-0 text-sm leading-5 wrap-anywhere"
+            suppressHydrationWarning
+          >
             {new Intl.ListFormat(money.locale as string | undefined, {
               style: "long",
               type: "conjunction",
