@@ -1,0 +1,14 @@
+{
+  "id": "scales-pin",
+  "title": "Scales with map pin",
+  "category": "law",
+  "tags": [
+    "law location",
+    "law place",
+    "nearby law",
+    "track law",
+    "justice location",
+    "justice place"
+  ],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-pin" }]
+}

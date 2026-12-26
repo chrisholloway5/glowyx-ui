@@ -1,0 +1,7 @@
+{
+  "id": "scales-dollar",
+  "title": "Scales with dollar sign",
+  "category": "law",
+  "tags": ["law price", "law cost", "paid law", "law payment", "justice price", "justice cost"],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-dollar" }]
+}

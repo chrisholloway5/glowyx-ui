@@ -1,0 +1,7 @@
+{
+  "id": "scales-plus",
+  "title": "Scales with plus",
+  "category": "law",
+  "tags": ["add law", "new law", "create law", "extra law", "add justice", "new justice"],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-plus" }]
+}

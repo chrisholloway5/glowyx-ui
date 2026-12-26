@@ -1,0 +1,7 @@
+{
+  "id": "scales-up",
+  "title": "Scales with arrow up",
+  "category": "law",
+  "tags": ["upload law", "law up", "send law", "raise law", "upload justice", "justice up"],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "scales-sync",
+  "title": "Scales with round arrow",
+  "category": "law",
+  "tags": ["refresh law", "sync law", "update law", "renew law", "refresh justice", "sync justice"],
+  "shapes": [{ "part": "scales-beside" }, { "part": "badge-sync" }]
+}
