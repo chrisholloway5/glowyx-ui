@@ -50,6 +50,7 @@ import animatedUnderlineItem from "../content/items/animated-underline.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import answerFeedbackItem from "../content/items/answer-feedback.ts";
+import apiReferencePageItem from "../content/items/api-reference-page.ts";
 import appScreenItem from "../content/items/app-screen.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import appStoreButtonItem from "../content/items/app-store-button.ts";
@@ -360,6 +361,7 @@ import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
+import docsHomePageItem from "../content/items/docs-home-page.ts";
 import docsPageItem from "../content/items/docs-page.ts";
 import docsSiteItem from "../content/items/docs-site.ts";
 import documentStateIconItem from "../content/items/document-state-icon.ts";
@@ -2607,6 +2609,7 @@ export const items = listOf(
   portfolioItem,
   restaurantItem,
   softwareSiteItem,
+  apiReferencePageItem,
   articleHeaderItem,
   articleAuthorItem,
   articleEndItem,
@@ -2630,6 +2633,7 @@ export const items = listOf(
   siteFooterDirectoryItem,
   siteFooterDocsItem,
   siteHeaderDocsItem,
+  docsHomePageItem,
   docsPageItem,
   featuresSplitItem,
   featuresGridItem,

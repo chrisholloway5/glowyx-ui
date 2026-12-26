@@ -7654,6 +7654,50 @@
       ]
     },
     {
+      "name": "api-reference-page",
+      "type": "registry:block",
+      "title": "API Reference Page",
+      "description": "Every call of an interface: what goes in, what comes back, and the code beside it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-calls.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-code.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-method.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-openapi.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-opener.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/api-reference-page/api-reference-page-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "article-header",
       "type": "registry:block",
       "title": "Article Opening",
@@ -8114,6 +8158,30 @@
       ]
     },
     {
+      "name": "docs-home-page",
+      "type": "registry:block",
+      "title": "Documentation Home Page",
+      "description": "The front door of a documentation: a way in for people who are new, and one for all others.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/docs-home-page/docs-home-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-home-page/docs-home-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-home-page/docs-home-page-places.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-home-page/docs-home-page-read.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "docs-page",
       "type": "registry:block",
       "title": "Documentation Page",
@@ -8133,6 +8201,10 @@
         },
         {
           "path": "apps/docs/src/blocks/docs-page/docs-page-places.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page-read.tsx",
           "type": "registry:component"
         },
         {

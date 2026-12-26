@@ -8,6 +8,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "api-reference-page": () =>
+    import("../blocks/api-reference-page/api-reference-page.tsx").then((file) => ({
+      default: file.ApiReferencePage,
+    })),
   "article-author": () =>
     import("../blocks/article-author/article-author.tsx").then((file) => ({
       default: file.ArticleAuthor,
@@ -87,6 +91,10 @@ export const blocks = {
   "delivery-returns": () =>
     import("../blocks/delivery-returns/delivery-returns.tsx").then((file) => ({
       default: file.DeliveryReturns,
+    })),
+  "docs-home-page": () =>
+    import("../blocks/docs-home-page/docs-home-page.tsx").then((file) => ({
+      default: file.DocsHomePage,
     })),
   "docs-page": () =>
     import("../blocks/docs-page/docs-page.tsx").then((file) => ({ default: file.DocsPage })),

@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
-[Website sections](#website-sections) (69) ·
+[Website sections](#website-sections) (71) ·
 [App sections](#app-sections) (18) ·
 [Shop sections](#shop-sections) (11) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -764,6 +764,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 | Name | What it is |
 |---|---|
+| [API Reference Page](https://glowyx-ui.com/docs/blocks/api-reference-page/) | Every call of an interface: what goes in, what comes back, and the code beside it. |
 | [Article Opening](https://glowyx-ui.com/docs/blocks/article-header/) | Topic, title, summary, byline and picture: the top of an article in four layouts. |
 | [Article: About the Author](https://glowyx-ui.com/docs/blocks/article-author/) | Who wrote this: a face, a few lines, their website and what else they wrote. |
 | [Article: Ending](https://glowyx-ui.com/docs/blocks/article-end/) | Topics, sharing, a short "Was this useful?" and the way to the piece before and after. |
@@ -787,6 +788,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Directory Footer](https://glowyx-ui.com/docs/blocks/site-footer-directory/) | A site map for a large site: many groups set like an index, and a field to find a page. |
 | [Documentation Footer](https://glowyx-ui.com/docs/blocks/site-footer-docs/) | Where to read on, whether the page helped, who can mend it, and how old its text is. |
 | [Documentation Header](https://glowyx-ui.com/docs/blocks/site-header-docs/) | Search first, the version people read and its parts, and a way out of a version that is old. |
+| [Documentation Home Page](https://glowyx-ui.com/docs/blocks/docs-home-page/) | The front door of a documentation: a way in for people who are new, and one for all others. |
 | [Documentation Page](https://glowyx-ui.com/docs/blocks/docs-page/) | The list of all pages, your text, and what is on the page, down to a phone and to paper. |
 | [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
 | [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |

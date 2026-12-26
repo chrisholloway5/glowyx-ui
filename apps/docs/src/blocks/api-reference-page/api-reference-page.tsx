@@ -149,7 +149,9 @@ export function ApiReferencePage({
         )}
         {base && (
           <p className="mt-4 flex min-w-0 items-center gap-1">
-            <code className="min-w-0 font-mono text-sm wrap-anywhere">{base}</code>
+            <code dir="ltr" className="min-w-0 font-mono text-sm wrap-anywhere">
+              {base}
+            </code>
             <CopyButton
               value={base}
               size="sm"
@@ -253,6 +255,7 @@ function Call({ call, base, credential, languages, labels, level, partLevel }: C
         <p className="mt-3 flex min-w-0 items-baseline gap-2.5">
           <ApiMethodSign method={method} />
           <code
+            dir="ltr"
             className={cn(
               "min-w-0 font-mono text-sm wrap-anywhere",
               gone && "line-through decoration-muted-foreground",
@@ -292,7 +295,10 @@ function Call({ call, base, credential, languages, labels, level, partLevel }: C
         )}
         {right && (
           <p className="mt-2 text-muted-foreground text-sm wrap-anywhere">
-            {labels.right} <code className="font-mono text-foreground">{right}</code>
+            {labels.right}{" "}
+            <code dir="ltr" className="font-mono text-foreground">
+              {right}
+            </code>
           </p>
         )}
         {parts.map(

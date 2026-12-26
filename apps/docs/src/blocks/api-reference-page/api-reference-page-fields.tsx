@@ -52,6 +52,7 @@ export function ApiFields({ fields, at, labels }: ApiFieldsProps) {
             <p className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <a
                 href={`#${encodeURIComponent(id)}`}
+                dir="ltr"
                 className={cn(
                   "rounded-sm font-medium font-mono text-sm wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-2",
                   deprecated && "line-through decoration-muted-foreground",

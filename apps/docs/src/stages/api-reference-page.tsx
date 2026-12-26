@@ -40,7 +40,7 @@ export default function Page(props: ApiReferencePageProps) {
             question={false}
             edit={null}
             changed={null}
-            version="Version 2026-10"
+            version="2026-10"
             links={[
               { label: "Terms", href: "/terms" },
               { label: "Privacy", href: "/privacy" },

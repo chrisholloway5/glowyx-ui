@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 758,
+    "components": 760,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -360,6 +360,7 @@
       "questions-split": "Questions with a Person | Questions at one side, and at the other the title and somebody to ask, who stays in view."
     },
     "sections-writing": {
+      "api-reference-page": "API Reference Page | Every call of an interface: what goes in, what comes back, and the code beside it.",
       "article-header": "Article Opening | Topic, title, summary, byline and picture: the top of an article in four layouts.",
       "article-author": "Article: About the Author | Who wrote this: a face, a few lines, their website and what else they wrote.",
       "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
@@ -371,6 +372,7 @@
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
       "blog-topic": "Blog: Topic Page | Everything on one subject: what it is about, where to begin, its parts, then the rest.",
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter.",
+      "docs-home-page": "Documentation Home Page | The front door of a documentation: a way in for people who are new, and one for all others.",
       "docs-page": "Documentation Page | The list of all pages, your text, and what is on the page, down to a phone and to paper."
     },
     "sections-pages": {

@@ -125,6 +125,19 @@ for (const dir of [undefined, "rtl"] as const) {
   });
 }
 
+test("paths, names and values go from left to right in every language", async ({ page }) => {
+  await openPiece(page, show, { dir: "rtl" });
+  const payment = call(page, "Take a payment");
+  const code = page.locator("code").or(payment.getByRole("link", { name: "amount", exact: true }));
+  await expect(payment.getByText("/payments", { exact: true })).toBeVisible();
+  const turned = await code.evaluateAll((all) =>
+    all
+      .filter((one) => getComputedStyle(one).direction !== "ltr")
+      .map((one) => one.textContent?.slice(0, 40)),
+  );
+  expect(turned).toEqual([]);
+});
+
 test("on paper there is no list of calls, and every answer in black", async ({ page }) => {
   await openPiece(page, show);
   await page.emulateMedia({ media: "print" });
