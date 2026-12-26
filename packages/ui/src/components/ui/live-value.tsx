@@ -45,7 +45,7 @@ export interface LiveValueOwnProps {
   mark?: "flash" | "arrow" | "none" | undefined;
   /** Which way is good, and so green. With `"neither"` both look the same. Default `"up"`. */
   good?: "up" | "down" | "neither" | undefined;
-  /** Milliseconds the mark stays after the last change, 350 at the least. Default `800`. */
+  /** Milliseconds the mark stays after the last change, in tenths of a second, 350 at the least. Default `800`. */
   hold?: number | undefined;
   /** When the value was measured: an ISO text with its zone, milliseconds or a Date. */
   updatedAt?: InstantLike | null | undefined;
@@ -84,8 +84,42 @@ const defaultLabels: LiveValueLabels = {
 
 const sizeClasses = { sm: "text-sm", md: "text-base", lg: "text-[1.75rem] leading-tight" };
 
-/** A light that goes on and off more than three times a second can harm people. */
+/** A light that goes on and off, or from green to red, more than three times a second can harm people. */
 const SHORTEST = 350;
+
+type Direction = "up" | "down" | undefined;
+
+interface Mark {
+  direction: Direction;
+  /** When this direction was first shown. */
+  since: number;
+  /** One that came too soon after it, and when its turn is. */
+  next: { direction: Direction; at: number } | null;
+  /** When the mark goes. */
+  until: number;
+}
+
+/** The mark as it is at a time: one that was waiting may have had its turn since. */
+const settled = (mark: Mark, time: number): Mark =>
+  mark.next && time >= mark.next.at
+    ? { ...mark, direction: mark.next.direction, since: mark.next.at, next: null }
+    : mark;
+
+/** The mark after one more change. */
+function marked(before: Mark | null, direction: Direction, time: number, hold: number): Mark {
+  // In whole tenths of a second, so that of thirty changes in one most leave the mark as it is.
+  const until = Math.ceil((time + Math.max(SHORTEST, hold)) / 100) * 100;
+  if (!before || time >= before.until) return { direction, since: time, next: null, until };
+  const mark = settled(before, time);
+  if (direction === mark.direction) {
+    return mark === before && !mark.next && mark.until === until
+      ? before
+      : { ...mark, next: null, until };
+  }
+  const at = mark.since + SHORTEST;
+  if (time >= at) return { direction, since: time, next: null, until };
+  return { ...mark, next: { direction, at }, until: Math.max(until, at + SHORTEST) };
+}
 /** So many values are remembered for the room they took. */
 const KEPT = 8;
 
@@ -107,6 +141,10 @@ const isThere = (value: Value): value is number | string =>
 function byNumber(value: number | string, before: number | string): number {
   return isNumber(value) && isNumber(before) ? Number(value) - Number(before) : 0;
 }
+
+/** The value that is the longest when it is written. */
+const longer = (values: readonly Value[], written: (value: Value) => string): Value =>
+  values.reduce((one, other) => (written(other).length > written(one).length ? other : one));
 
 /**
  * A value that goes on changing: a price, the seats left, the people online. Marks for a moment that it
@@ -150,24 +188,27 @@ export const LiveValue = forwardRef<HTMLSpanElement, LiveValueProps>(function Li
   /** As NumberText writes it. */
   const written = (one: Value) => {
     if (!isThere(one)) return "";
-    return isNumber(one) ? formatter.format(Number(one)).replace("-", "\u2212") : String(one);
+    if (!isNumber(one)) return String(one);
+    // A long number in a string goes in as it is, for as a number it would lose digits.
+    return formatter
+      .format((typeof one === "string" ? one.trim() : one) as number)
+      .replace("-", "\u2212");
   };
 
-  const [changed, setChanged] = useState<{
-    direction: "up" | "down" | undefined;
-    /** When the mark goes. */
-    until: number;
-  } | null>(null);
-  const [recent, setRecent] = useState<readonly Value[]>([value]);
+  const [changed, setChanged] = useState<Mark | null>(null);
+  /** Of the last values, the one that takes the most room. */
+  const [widest, setWidest] = useState<Value>(value);
+  const recent = useRef<readonly Value[]>([value]);
 
   const oldAt =
     updatedAt == null || staleAfter === undefined ? null : epochOf(updatedAt) + staleAfter * 1000;
   const until = changed?.until ?? null;
+  const turn = changed?.next?.at ?? null;
   // Asked again only when the mark goes or the value gets old. All on the page share one timer.
   const every = useCallback(
     (time: number) =>
-      Math.min(...[until, oldAt].map((at) => (at !== null && at > time ? at - time : 1e9))),
-    [until, oldAt],
+      Math.min(...[until, turn, oldAt].map((at) => (at !== null && at > time ? at - time : 1e9))),
+    [until, turn, oldAt],
   );
   const time = useNow({ every, now });
   const isOld = time !== null && oldAt !== null && time >= oldAt && isThere(value);
@@ -186,32 +227,34 @@ export const LiveValue = forwardRef<HTMLSpanElement, LiveValueProps>(function Li
     before.current = value;
     // 1.001 and 1.002 are both 1.00, and nobody would see what is marked.
     if (written(last) === written(value)) return;
-    setRecent((all) => [...all, value].slice(-KEPT));
+    recent.current = [...recent.current, value].slice(-KEPT);
+    const longest = longer(recent.current, written);
+    // Another of the same length takes the same room.
+    if (written(longest).length !== written(widest).length) setWidest(longest);
     if (!isThere(value) || !isThere(last)) {
       setChanged(null);
       return;
     }
     const more = compare(value, last);
     if (compare !== byNumber && more === 0) return;
-    const direction = more > 0 ? "up" : more < 0 ? "down" : undefined;
+    const direction: Direction = more > 0 ? "up" : more < 0 ? "down" : undefined;
     if (announce !== "off") {
       const seen = [label, written(value)].filter(Boolean).join(" ");
       tell(direction ? `${seen}, ${words[direction]}` : seen);
     }
     // Where nobody sees it, the newest is simply there.
     const isSeen = isInView && isPageVisible;
-    setChanged(isSeen ? { direction, until: Date.now() + Math.max(SHORTEST, hold) } : null);
+    const now = Date.now();
+    setChanged((mark) => (isSeen ? marked(mark, direction, now, hold) : null));
   });
   // Before it is painted, or the new value would stand there for a frame without its mark.
   useIsomorphicLayoutEffect(notice, [value, notice]);
 
-  const direction = isLit ? changed.direction : undefined;
+  const direction = isLit ? settled(changed, time).direction : undefined;
   const verdict = direction && good !== "neither" ? (direction === good ? "good" : "bad") : "plain";
   const Arrow = direction === "up" ? ArrowUpIcon : ArrowDownIcon;
   // The longest of the last ones holds the room, since all digits are as wide as each other.
-  const longest = [...recent, value]
-    .map(written)
-    .reduce((one, other) => (other.length > one.length ? other : one));
+  const longest = written(longer([widest, value], written));
 
   return usePart(
     "span",

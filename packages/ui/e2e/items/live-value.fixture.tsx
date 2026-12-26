@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LiveValue } from "../../src/components/ui/live-value.js";
 
 const euros = { style: "currency", currency: "EUR" } as const;
@@ -43,6 +43,26 @@ export function Tight() {
       <button type="button" onClick={() => setValue(2)}>
         more
       </button>
+    </div>
+  );
+}
+
+/** A hundred prices that change thirty times a second, up and down by chance. */
+export function Storm() {
+  const [prices, setPrices] = useState(() => Array.from({ length: 100 }, () => 100));
+  useEffect(() => {
+    const timer = setInterval(
+      () => setPrices((all) => all.map((price) => price + (Math.random() < 0.5 ? -0.01 : 0.01))),
+      33,
+    );
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(10, 1fr)" }}>
+      {prices.map((price, at) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: a hundred places that stay.
+        <LiveValue key={at} value={price} format={euros} locale="en-IE" size="sm" />
+      ))}
     </div>
   );
 }

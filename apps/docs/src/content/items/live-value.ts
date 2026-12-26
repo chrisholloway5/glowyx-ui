@@ -28,7 +28,7 @@ const rows: PropDocs<LiveValueOwnProps> = {
     type: "number",
     default: "800",
     description:
-      "Milliseconds the mark stays after the last change. Less than 350 counts as 350, since a light that flashes more than three times a second can harm people.",
+      "Milliseconds the mark stays after the last change, in tenths of a second. Less than 350 counts as 350, since a light that flashes more than three times a second can harm people.",
   },
   updatedAt: {
     type: "string | number | Date | null",
@@ -109,7 +109,7 @@ export default {
     {
       id: "what-is-marked",
       title: "What is marked",
-      text: "Each `value` you pass is compared with the one before, as it is written: from 1.001 to 1.002 both are 1.00, and nothing is marked. The first value isn't marked either, nor one that comes after a dash. When values come faster than `hold`, the mark stays and goes after the last. What changes off the screen or in a hidden tab is simply there when somebody looks.",
+      text: "Each `value` you pass is compared with the one before, as it is written: from 1.001 to 1.002 both are 1.00, and nothing is marked. The first value isn't marked either, nor one that comes after a dash. When values come faster than `hold`, the mark stays and goes after the last, and it turns from green to red at most three times a second, however wildly they jump. It ends on the way the last one went. What changes off the screen or in a hidden tab is simply there when somebody looks.",
     },
     {
       id: "width",

@@ -105,8 +105,47 @@ describe("LiveValue", () => {
     next(2);
     pass(340);
     expect(live()).toHaveAttribute("data-state", "up");
-    pass(10);
+    // In whole tenths of a second.
+    pass(60);
     expect(live()).toHaveAttribute("data-state", "still");
+  });
+
+  it("doesn't flicker between green and red, and ends on the way it went last", () => {
+    const { next } = show({ value: 0 });
+    const seen: (string | undefined)[] = [];
+    const look = () => {
+      const state = live().dataset.state;
+      if (state !== seen.at(-1)) seen.push(state);
+    };
+    // Thirty times a second, up and down in turn, for three seconds.
+    for (let at = 0; at < 90; at += 1) {
+      next(at % 2 === 0 ? 1 : 0);
+      look();
+      pass(33);
+      look();
+    }
+    expect(seen.length).toBeGreaterThan(2);
+    expect(seen.length).toBeLessThanOrEqual(9);
+
+    next(1);
+    pass(2000);
+    next(2);
+    pass(100);
+    next(1);
+    expect(live()).toHaveAttribute("data-state", "up");
+    pass(250);
+    expect(live()).toHaveAttribute("data-state", "down");
+    pass(349);
+    expect(live()).toHaveAttribute("data-state", "down");
+    pass(1000);
+    expect(live()).toHaveAttribute("data-state", "still");
+  });
+
+  it("sees a change in the last digit of a number too long for JavaScript", () => {
+    const { next } = show({ value: "12345678901234567890" });
+    next("12345678901234567891");
+    expect(live()).toHaveAttribute("data-state", "changed");
+    expect(figure()).toHaveTextContent("12,345,678,901,234,567,891");
   });
 
   it("draws an arrow in a place that is always there, or no mark at all", () => {
@@ -142,6 +181,7 @@ describe("LiveValue", () => {
     expect(figure().className).toContain("--color-primary");
     // Digits in a string are a number.
     next("12");
+    pass(350);
     next("9");
     expect(live()).toHaveAttribute("data-state", "down");
   });
