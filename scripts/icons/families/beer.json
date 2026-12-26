@@ -1,0 +1,8 @@
+{
+  "id": "beer",
+  "title": "Beer mug",
+  "category": "drinks",
+  "names": ["beer", "pub"],
+  "shapes": [{ "part": "beer-beside" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "music", "heart", "pin"]
+}
