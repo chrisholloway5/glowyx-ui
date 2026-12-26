@@ -1,0 +1,14 @@
+{
+  "id": "basket-search",
+  "title": "Basket search",
+  "category": "commerce",
+  "tags": [
+    "find shopping basket",
+    "look for shopping basket",
+    "browse shopping basket",
+    "shopping basket lookup",
+    "find groceries",
+    "look for groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-search" }]
+}

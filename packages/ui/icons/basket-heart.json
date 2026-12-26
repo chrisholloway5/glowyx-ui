@@ -1,0 +1,14 @@
+{
+  "id": "basket-heart",
+  "title": "Basket with heart",
+  "category": "commerce",
+  "tags": [
+    "loved shopping basket",
+    "liked shopping basket",
+    "shopping basket wishlist",
+    "health shopping basket",
+    "loved groceries",
+    "liked groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-heart" }]
+}

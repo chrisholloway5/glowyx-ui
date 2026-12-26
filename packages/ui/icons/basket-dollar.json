@@ -1,0 +1,14 @@
+{
+  "id": "basket-dollar",
+  "title": "Basket with dollar sign",
+  "category": "commerce",
+  "tags": [
+    "shopping basket price",
+    "shopping basket cost",
+    "paid shopping basket",
+    "shopping basket payment",
+    "groceries price",
+    "groceries cost"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-dollar" }]
+}

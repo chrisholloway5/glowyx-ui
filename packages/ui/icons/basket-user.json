@@ -1,0 +1,14 @@
+{
+  "id": "basket-user",
+  "title": "Basket with person",
+  "category": "commerce",
+  "tags": [
+    "my shopping basket",
+    "assigned shopping basket",
+    "shopping basket owner",
+    "personal shopping basket",
+    "my groceries",
+    "assigned groceries"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-user" }]
+}
