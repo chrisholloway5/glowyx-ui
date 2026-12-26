@@ -74,11 +74,11 @@ export function SiteHeader({ home, news, outline }: SiteHeaderProps) {
         aria-keyshortcuts="Control+K Meta+K"
         onClick={openSearch}
         onPointerEnter={loadSearch}
-        className="flex min-h-11 min-w-12 max-md:ms-auto max-md:justify-center cursor-(--glowyx-cursor-action,pointer) items-center gap-3 border-s px-4 text-muted-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset md:grow"
+        className="flex min-h-11 min-w-12 overflow-hidden max-md:ms-auto max-md:justify-center cursor-(--glowyx-cursor-action,pointer) items-center gap-3 border-s px-4 text-muted-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset md:grow"
       >
         <SearchIcon aria-hidden="true" className="size-4.5 shrink-0" />
         <span className="truncate max-md:sr-only">{words.search}</span>
-        <Kbd aria-hidden="true" className="ms-auto max-md:hidden">
+        <Kbd aria-hidden="true" className="ms-auto shrink-0 max-md:hidden">
           Ctrl K
         </Kbd>
       </button>

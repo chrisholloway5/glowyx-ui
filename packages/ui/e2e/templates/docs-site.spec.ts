@@ -327,6 +327,8 @@ test("plots the drawing of the first page once, and has it from the start withou
   const missing = () =>
     line.evaluate((path) => Number.parseFloat(getComputedStyle(path).strokeDashoffset));
   expect(await missing()).toBeGreaterThan(0.2);
+  // With a line of a fixed width its dash would be measured in pixels, and the pen would draw in several places.
+  await expect(line).toHaveCSS("vector-effect", "none");
   await expect.poll(missing, { timeout: 8000 }).toBe(0);
   const lasting = await line.evaluate((path) =>
     path.getAnimations().map((each) => Number(each.effect?.getComputedTiming().endTime)),

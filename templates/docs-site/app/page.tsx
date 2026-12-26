@@ -43,7 +43,10 @@ export default function Home() {
               {pages.home.title}
             </h1>
             <p className="mt-6 max-w-md text-pretty text-lg/7 text-muted-foreground">{home.lead}</p>
-            <a href={startOf().href} className={`${buttonVariants({ size: "lg" })} mt-8`}>
+            <a
+              href={startOf().href}
+              className={`${buttonVariants({ size: "lg" })} mt-8 h-auto min-h-10 max-w-full whitespace-normal py-2`}
+            >
               {home.begin}
               <ArrowRightIcon aria-hidden="true" />
             </a>
