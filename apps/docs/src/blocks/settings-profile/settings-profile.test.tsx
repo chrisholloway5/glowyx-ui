@@ -184,6 +184,25 @@ describe("saving", () => {
     expect(field(labels.job)).toHaveValue(`${profile.job}!`);
   });
 
+  it("puts what the server says at the field that it is about", async () => {
+    const user = userEvent.setup();
+    const said = {
+      name: "Not that one.",
+      handle: "Somebody was faster.",
+      "links[0]": "It is gone.",
+    };
+    render(<SettingsProfile onSave={async () => ({ ok: false, errors: said })} />);
+    await user.type(field(labels.job), "!");
+    await user.click(save());
+    for (const text of Object.values(said)) {
+      expect(await screen.findByText(text)).toBeInTheDocument();
+    }
+    expect(field(labels.name)).toHaveFocus();
+    await user.clear(field(labels.name));
+    await user.click(save());
+    expect(await screen.findByText(labels.noName)).toBeInTheDocument();
+  });
+
   it("says that it is a sample as long as nobody saves", async () => {
     const user = userEvent.setup();
     render(<SettingsProfile />);

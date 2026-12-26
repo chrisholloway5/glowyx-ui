@@ -144,7 +144,7 @@ export function SettingsProfile({
   return (
     <SettingsForm
       {...props}
-      className={cn("mx-auto max-w-3xl", className)}
+      className={cn("wrap-break-word mx-auto max-w-3xl", className)}
       labels={{ ...labels, saved: onSave ? labels.saved : labels.sample }}
       values={{
         name: profile.name,
@@ -203,17 +203,16 @@ export function SettingsProfile({
               <FieldError />
               {managedHint("picture")}
             </Field>
-            <Field name="name">
+            <Field name="name" validate={(value) => (String(value).trim() ? null : labels.noName)}>
               <FieldLabel>{labels.name}</FieldLabel>
               <Input
                 autoComplete="name"
-                required
+                aria-required
                 readOnly={isLocked("name")}
                 value={draft.name}
                 onValueChange={(name) => write({ name })}
               />
-              <FieldError match="valueMissing">{labels.noName}</FieldError>
-              <FieldError match="customError" />
+              <FieldError />
               {managedHint("name")}
             </Field>
             <Field name="nickname">
@@ -253,7 +252,7 @@ export function SettingsProfile({
                   )}
                 </InputGroupAddon>
               </InputGroup>
-              <FieldError>{isTaken ? labels.taken(draft.handle) : undefined}</FieldError>
+              {isTaken ? <FieldError>{labels.taken(draft.handle)}</FieldError> : <FieldError />}
               {managedHint("handle") || (
                 <FieldDescription aria-live="polite">{!isTaken && handleHint}</FieldDescription>
               )}
