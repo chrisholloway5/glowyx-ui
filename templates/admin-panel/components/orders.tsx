@@ -22,7 +22,6 @@ import {
   MenuContent,
   MenuItem,
   MenuTrigger,
-  PageHeaderAction,
   SelectionBarAction,
   useDataTable,
   useHotkey,
@@ -57,10 +56,10 @@ import { OPENS, RecordsTable } from "./records-table";
 const none: Order[] = [];
 /** On a phone, a row has its number with the customer below, its state and its total. */
 const classes = {
-  customer: "max-sm:hidden",
-  due: "max-md:hidden",
-  placed: "max-lg:hidden",
-  pieces: "max-xl:hidden",
+  customer: "@max-lg/records:hidden",
+  due: "@max-2xl/records:hidden",
+  placed: "@max-4xl/records:hidden",
+  pieces: "@max-5xl/records:hidden",
 };
 
 export function Orders() {
@@ -172,7 +171,7 @@ function OrdersAt({
             >
               {order.id}
             </a>
-            <span className="block max-w-40 truncate text-muted-foreground text-xs sm:hidden">
+            <span className="block max-w-40 truncate text-muted-foreground text-xs @lg/records:hidden">
               {order.customer}
             </span>
           </>
@@ -208,9 +207,9 @@ function OrdersAt({
           </span>
         }
       >
-        <PageHeaderAction main icon={<Play />} disabled={!first} onClick={work}>
-          Work through
-        </PageHeaderAction>
+        <Button size="sm" disabled={!first} onClick={work}>
+          <Play /> Work through
+        </Button>
       </PageTop>
 
       <div className={`${gutter} border-border border-b`}>
@@ -240,7 +239,7 @@ function OrdersAt({
         <DataTableFilters
           table={table}
           counts={data?.counts ?? "none"}
-          className="@xl/data-table-toolbar:w-auto @xl/data-table-toolbar:flex-1"
+          className="w-auto flex-1 basis-40 @xl/data-table-toolbar:@max-4xl/data-table-toolbar:order-last @xl/data-table-toolbar:@max-4xl/data-table-toolbar:basis-full"
           loadOptions={{
             customer: async () =>
               (await findCustomers()).map(({ name }) => ({ value: name, label: name })),
@@ -351,7 +350,7 @@ function OrdersAt({
           pageSizes={[...pageSizes]}
           loading={answer.refetching}
           label="Pages of orders"
-          className={`${gutter} mt-auto border-border border-t bg-background py-2`}
+          className={`${gutter} mt-auto border-border border-t bg-background py-2 max-sm:[&_[data-slot=data-table-pagination-size]]:hidden`}
         />
       )}
     </>

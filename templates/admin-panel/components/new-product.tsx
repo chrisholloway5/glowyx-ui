@@ -16,6 +16,7 @@ import {
   Form,
   FormActions,
   FormGrid,
+  FormGridItem,
   FormSection,
   FormSectionContent,
   FormSectionDescription,
@@ -180,17 +181,19 @@ function ProductForm() {
       <ErrorSummary className="my-3" />
       <Section title="What it is" about="As it stands on orders and packing lists.">
         <FormGrid>
-          <Field name="name" className="col-span-full">
-            <FieldLabel>Name</FieldLabel>
-            <Input
-              required
-              maxLength={80}
-              value={values.name}
-              onValueChange={(name) => set({ name })}
-            />
-            <FieldDescription>With its size: “Inner tube, 26 in”.</FieldDescription>
-            <FieldError>Give it a name.</FieldError>
-          </Field>
+          <FormGridItem span="full">
+            <Field name="name">
+              <FieldLabel>Name</FieldLabel>
+              <Input
+                required
+                maxLength={80}
+                value={values.name}
+                onValueChange={(name) => set({ name })}
+              />
+              <FieldDescription>With its size: “Inner tube, 26 in”.</FieldDescription>
+              <FieldError>Give it a name.</FieldError>
+            </Field>
+          </FormGridItem>
           <Field name="group">
             <FieldLabel>Group</FieldLabel>
             <Select
@@ -217,7 +220,7 @@ function ProductForm() {
             validate={(text) =>
               NUMBER.test(String(text).trim().toUpperCase())
                 ? null
-                : "Two letters, a dash and three digits, such as BR-132."
+                : "Two letters, a dash and three digits."
             }
           >
             <FieldLabel>Number</FieldLabel>
@@ -229,9 +232,7 @@ function ProductForm() {
               onValueChange={(text) => set({ sku: text })}
             />
             <FieldDescription>
-              {asked === sku && free.data
-                ? `${sku} is free.`
-                : "Two letters, a dash, three digits."}
+              {asked === sku && free.data ? `${sku} is free.` : "Such as BR-132."}
             </FieldDescription>
             <FieldError />
           </Field>
@@ -297,7 +298,7 @@ function ProductForm() {
         title="On the shelf"
         about="So that whoever packs finds it, and it is ordered in time."
       >
-        <FormGrid columns={3}>
+        <FormGrid columns={3} minField="8rem">
           <Field name="shelf">
             <FieldLabel>Shelf</FieldLabel>
             <Input
@@ -364,7 +365,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <FormSection layout="aside" className="border-border border-b py-5">
+    <FormSection layout="aside">
       <FormSectionHeader>
         <FormSectionTitle render={<h2>{title}</h2>} />
         <FormSectionDescription>{about}</FormSectionDescription>

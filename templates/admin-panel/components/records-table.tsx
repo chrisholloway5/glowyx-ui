@@ -99,7 +99,8 @@ export function RecordsTable<Row>({
   if (answer.status === "success" && pageRows.length === 0) return <>{empty}</>;
 
   return (
-    <>
+    // Its columns go by the room that it has, which a sidebar and large letters take from it.
+    <div className="@container/records">
       <Table
         aria-label={label}
         aria-busy={answer.status === "pending" || answer.refetching}
@@ -190,6 +191,6 @@ export function RecordsTable<Row>({
         </TableBody>
       </Table>
       {region}
-    </>
+    </div>
   );
 }

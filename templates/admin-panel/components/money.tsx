@@ -6,7 +6,7 @@ export const moneyText = (cents: number, { round = false } = {}) =>
   formatMoney(cents / 100, {
     currency: site.currency,
     locale: site.locale,
-    ...(round && { maximumFractionDigits: 0 }),
+    ...(round && { digits: 0 }),
   });
 
 export const numberText = (value: number) => value.toLocaleString(site.locale);

@@ -14,7 +14,6 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
   InlineEdit,
-  PageHeaderAction,
   useDataTable,
   useSavedViews,
 } from "glowyx-ui";
@@ -44,11 +43,11 @@ import { RecordsTable } from "./records-table";
 const none: ProductRow[] = [];
 /** On a phone, a row has its name with the number below, its stock and its price. */
 const classes = {
-  sku: "max-sm:hidden",
-  group: "max-lg:hidden",
-  shelf: "max-md:hidden",
-  sold: "max-md:hidden",
-  quantity: "max-xl:hidden",
+  sku: "@max-lg/records:hidden",
+  group: "@max-4xl/records:hidden",
+  shelf: "@max-2xl/records:hidden",
+  sold: "@max-2xl/records:hidden",
+  quantity: "@max-5xl/records:hidden",
 };
 
 export function Products() {
@@ -105,7 +104,7 @@ function ProductsAt({
         return (
           <span className="whitespace-normal font-medium">
             {product.name}
-            <span className="block font-mono font-normal text-muted-foreground text-xs sm:hidden">
+            <span className="block font-mono font-normal text-muted-foreground text-xs @lg/records:hidden">
               {product.sku}
             </span>
           </span>
@@ -123,7 +122,7 @@ function ProductsAt({
           <span className="flex items-center justify-end gap-3">
             {stock !== "enough" && (
               <span
-                className={`text-xs max-sm:hidden ${stock === "out" ? "text-destructive" : "text-muted-foreground"}`}
+                className={`text-xs @max-lg/records:hidden ${stock === "out" ? "text-destructive" : "text-muted-foreground"}`}
               >
                 {stock === "out"
                   ? stocks.out.label
@@ -139,7 +138,8 @@ function ProductsAt({
                 /^\d{1,5}$/.test(text.trim()) ? null : "A whole number, such as 24"
               }
               onSave={(text) => count(product, text)}
-              className="w-20 text-end font-mono"
+              // Its pencil stands in the gap, so that the figures end under their heading.
+              className="w-17 text-end font-mono @2xl/records:-me-8 [&_[data-slot=inline-edit-preview]]:ms-auto"
             />
           </span>
         );
@@ -171,9 +171,9 @@ function ProductsAt({
         }
       >
         {mayChange && (
-          <PageHeaderAction main icon={<Plus />} render={<a href={pages.newProduct.href} />}>
-            New product
-          </PageHeaderAction>
+          <Button size="sm" render={<a href={pages.newProduct.href} />}>
+            <Plus /> New product
+          </Button>
         )}
       </PageTop>
       <div className={`${gutter} border-border border-b`}>
@@ -202,7 +202,7 @@ function ProductsAt({
         <DataTableFilters
           table={table}
           counts={data?.counts ?? "none"}
-          className="@xl/data-table-toolbar:w-auto @xl/data-table-toolbar:flex-1"
+          className="w-auto flex-1 basis-40"
         />
         <DataTableExport table={table} fileName="products" formats={["csv", "copy"]} />
       </DataTableToolbar>

@@ -157,7 +157,7 @@ export function WalkEnd({
               <a href={`${pages.orders.href}?${listOfView(more.view)}&view=${more.view.id}`} />
             }
           >
-            On to {more.view.name}: {numberText(more.count)}
+            On to “{more.view.name}”: {numberText(more.count)}
           </Button>
         )}
         {first && (

@@ -15,7 +15,8 @@ export function entryOf(
     id,
     actor: by ? { name: by } : null,
     action: ofOne && count > 1 ? `${did}, with ${count - 1} more` : did,
-    ...(!ofOne && { target: to }),
+    // Several orders in a row are "5 orders".
+    ...(!ofOne && { target: { ...to, ...(/^\d+$/.test(to.label) && { plural: "orders" }) } }),
     time: at,
     ...(fields.length > 0 && { changes: [...fields] }),
     ...(undone

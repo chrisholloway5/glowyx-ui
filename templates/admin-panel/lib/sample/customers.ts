@@ -46,6 +46,28 @@ const streets = [
   "Foundry Road",
 ];
 
+/** What a workshop is called after, where it isn't the town or the family. */
+const places = [
+  "the Boathouse",
+  "the Old Dairy",
+  "the Tannery",
+  "Platform Two",
+  "the Lock Gate",
+  "the Grain Store",
+  "the Ropewalk",
+  "Gate Four",
+  "the Coach House",
+  "the Weighbridge",
+  "the Smokehouse",
+  "the Bandstand",
+  "the Malt House",
+  "the Kiln",
+  "the Depot",
+  "the Viaduct",
+  "the Ferry Steps",
+  "the Long Shed",
+];
+
 const firstNames = [
   "Ilse",
   "Tomasz",
@@ -77,6 +99,19 @@ const lastNames = [
   "Okkerse",
   "Tamblynd",
   "Brisenholt",
+  "Aldermoss",
+  "Cawthrey",
+  "Demirkol",
+  "Eskerby",
+  "Falkenrath",
+  "Gwynnard",
+  "Harrowgill",
+  "Ivarsund",
+  "Jelinkova",
+  "Lorrimond",
+  "Mbatera",
+  "Pennerby",
+  "Quennell",
 ];
 
 const pick = <T>(list: readonly T[], share: number) => list[Math.floor(share * list.length)] as T;
@@ -86,16 +121,21 @@ export function sampleCustomers(): Customer[] {
   return towns.flatMap((town, t) =>
     kinds.map(([word, kind], k): Customer => {
       const at = t * kinds.length + k;
-      const contact = `${pick(firstNames, hash(at, 21))} ${pick(lastNames, hash(at, 22))}`;
+      // Each family once for each kind of place, since 25 and 7 have nothing in common.
+      const family = lastNames[(t * 7 + k * 3) % lastNames.length] ?? "";
+      const contact = `${pick(firstNames, hash(at, 21))} ${family}`;
+      const way = (t * 4 + k * 7) % 9;
+      const name =
+        way < 3 ? `${town} ${word}` : way < 7 ? `${family} ${word}` : `${word} at ${places[t]}`;
       const postcode = 1000 + t * 173 + k;
       return {
         id: `C${String(1001 + at)}`,
-        name: `${town} ${word}`,
+        name,
         kind,
         town,
         address: `${1 + Math.floor(hash(at, 23) * 88)} ${pick(streets, hash(at, 24))}, ${postcode} ${town}`,
         contact,
-        email: `${plain(contact.split(" ")[0] ?? "")}@${plain(`${town} ${word}`)}.example`,
+        email: `${plain(contact.split(" ")[0] ?? "")}@${plain(name)}.example`,
         // 555 is kept free for made-up numbers.
         phone: `555 01${String(10 + (at % 90))} ${String(100 + ((at * 37) % 900))}`,
         since: `${2016 + Math.floor(hash(at, 25) * 9)}-${String(1 + (at % 12)).padStart(2, "0")}-${String(1 + ((at * 7) % 28)).padStart(2, "0")}`,

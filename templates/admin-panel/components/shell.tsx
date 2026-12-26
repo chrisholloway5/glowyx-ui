@@ -96,7 +96,7 @@ export function Shell({ children }: { children: ReactNode }) {
           />
         ))}
       <AppShell headerHeight={12} regionKey="f6">
-        <AppShellHeader className="gap-2 border-border border-b px-2 sm:px-3">
+        <AppShellHeader className="gap-2 border-border border-b px-4">
           <SidebarTrigger size="sm" />
           <Button
             variant="ghost"
@@ -177,7 +177,7 @@ export function Shell({ children }: { children: ReactNode }) {
       )}
       {helping !== undefined && <KeysHelp open={helping} onOpenChange={setHelping} />}
       <RouteAnnouncer path={path} />
-      <Toaster position="bottom-right" />
+      <Toaster position="bottom-center" />
       <DialogHost />
     </DateSettingsProvider>
   );

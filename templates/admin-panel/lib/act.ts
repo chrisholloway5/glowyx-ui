@@ -10,14 +10,15 @@ import { refresh } from "./use-answer";
  * to take it back. What it refused stays as it was.
  */
 
-interface Last {
+interface Step {
   change: Change;
-  /** Takes it back as its message does, while that stands there. */
-  inMessage: (() => void) | null;
+  /** Its message, while that stands there: takes the step back, or goes. */
+  message: { undo: () => void; commit: () => void } | null;
   onUndone: (() => void) | undefined;
 }
 
-let last: Last | null = null;
+/** What was changed since the page was loaded, the last at the end. Z takes them back one after the other. */
+const steps: Step[] = [];
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -27,11 +28,18 @@ export const sentenceOf = ({ did, to }: Pick<Change, "did" | "to">) => {
   return did.endsWith(" of") ? `${label}: ${did.slice(0, -3)}` : `${label} ${did}`;
 };
 
-async function takeBack({ change, onUndone }: Last) {
-  await undoChange(change.id);
-  if (last?.change.id === change.id) last = null;
+async function takeBack(step: Step) {
+  const at = steps.indexOf(step);
+  // Gone at once, so that a second Z in a row takes the one before it.
+  if (at >= 0) steps.splice(at, 1);
+  try {
+    await undoChange(step.change.id);
+  } catch (error) {
+    if (at >= 0) steps.splice(at, 0, step);
+    throw error;
+  }
   refresh();
-  onUndone?.();
+  step.onUndone?.();
 }
 
 export interface ActOptions {
@@ -64,39 +72,43 @@ export async function act(
     return done;
   }
   refresh();
-  const mine: Last = { change, inMessage: null, onUndone: options.onUndone };
-  const { undo } = toastUndo({
+  // One message is enough. What stood there can still be taken back: with Z, or on the page of changes.
+  steps.at(-1)?.message?.commit();
+  const mine: Step = { change, message: null, onUndone: options.onUndone };
+  mine.message = toastUndo({
     title: sentenceOf(change),
     description,
     onUndo: () => takeBack(mine),
     onCommit: () => {
-      mine.inMessage = null;
+      mine.message = null;
     },
   });
-  mine.inMessage = undo;
-  last = mine;
+  steps.push(mine);
   return done;
 }
 
 /** Takes the last change back, also when its message has gone. */
 export async function undoLast() {
+  const last = steps.at(-1);
   if (!last) {
     toast.info("Nothing to take back");
     return;
   }
-  const { inMessage } = last;
-  if (inMessage) {
-    last.inMessage = null;
-    inMessage();
+  const { message } = last;
+  if (message) {
+    last.message = null;
+    message.undo();
     return;
   }
-  await undoOne(last.change, last.onUndone);
+  await undoOne(last.change);
 }
 
-/** Takes one change of the list back. */
-export async function undoOne(change: Change, onUndone?: () => void) {
+/** Takes one change back, also one that was made before the page was loaded. */
+export async function undoOne(change: Change) {
+  const step = steps.find((each) => each.change.id === change.id);
+  step?.message?.commit();
   try {
-    await takeBack({ change, inMessage: null, onUndone });
+    await takeBack(step ?? { change, message: null, onUndone: undefined });
     toast.success(`Taken back: ${sentenceOf(change)}`);
   } catch (error) {
     toast.error("That couldn't be taken back", { description: messageOf(error) });

@@ -96,7 +96,7 @@ function Piles() {
   }
   return (
     <Part id="waits" title="What waits" className="pb-0!">
-      <ul aria-busy={!data}>
+      <ul aria-busy={!data} className="@container/piles">
         {views.map((view) => {
           const pile = data?.find(({ id }) => id === view.id);
           const list = listOfView(view);
@@ -117,7 +117,7 @@ function Piles() {
                   {viewNotes[view.id] ?? "A view of your own"}
                 </p>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-x-4 sm:flex-row-reverse sm:items-center">
+              <div className="flex shrink-0 flex-col items-end gap-x-4 @xl/piles:flex-row-reverse @xl/piles:items-center">
                 <span className="min-w-12 text-end font-mono text-xl tabular-nums leading-7">
                   {pile ? (
                     <span className={pile.count === 0 ? "text-muted-foreground" : ""}>
@@ -140,7 +140,7 @@ function Piles() {
                 )}
               </div>
               {mayChange && (
-                <span className="relative w-28 shrink-0 text-end max-sm:hidden">
+                <span className="relative w-28 shrink-0 text-end @max-xl/piles:hidden">
                   {pile && pile.count > 0 && (
                     <Button
                       size="sm"
@@ -167,8 +167,8 @@ function Piles() {
 const periods = [7, 28, 91] as const;
 const weeks = (days: number) => (days === 7 ? "week" : `${days / 7} weeks`);
 const comparisons = [
-  { value: "before", label: "the time before" },
-  { value: "usual", label: "a usual time" },
+  { value: "before", label: "beside the time before" },
+  { value: "usual", label: "beside a usual time" },
 ] as const;
 
 function FiguresHere() {
@@ -258,7 +258,7 @@ function FiguresOf({
             value={compared}
             onValueChange={(value) => value && onCompared?.(value)}
           >
-            <SelectTrigger size="sm" aria-label="Compared with" className="w-44">
+            <SelectTrigger size="sm" aria-label="Compared with" className="w-50 max-sm:w-60">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -290,6 +290,7 @@ function FiguresOf({
             <Stat size="sm" loading={!data}>
               <StatLabel>Sales</StatLabel>
               <StatValue
+                className="font-medium font-mono"
                 locale={site.locale}
                 value={data ? data.now.sales / 100 : 0}
                 format={{ ...euros, maximumFractionDigits: 0 }}
@@ -298,12 +299,17 @@ function FiguresOf({
             </Stat>
             <Stat size="sm" loading={!data}>
               <StatLabel>Orders</StatLabel>
-              <StatValue locale={site.locale} value={data?.now.orders ?? 0} />
+              <StatValue
+                className="font-medium font-mono"
+                locale={site.locale}
+                value={data?.now.orders ?? 0}
+              />
               <StatChange locale={site.locale} value={change("orders")} />
             </Stat>
             <Stat size="sm" loading={!data}>
               <StatLabel>One order</StatLabel>
               <StatValue
+                className="font-medium font-mono"
                 locale={site.locale}
                 value={data ? data.now.average && data.now.average / 100 : 0}
                 format={euros}
@@ -313,6 +319,7 @@ function FiguresOf({
             <Stat size="sm" loading={!data}>
               <StatLabel>Left on time</StatLabel>
               <StatValue
+                className="font-medium font-mono"
                 locale={site.locale}
                 value={data ? data.now.onTime : 0}
                 format={{ style: "percent", maximumFractionDigits: 1 }}

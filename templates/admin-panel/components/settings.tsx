@@ -182,10 +182,10 @@ function OnThisDevice() {
   return (
     <SettingsGroup title="On this device" description="Counts at once, and nobody else sees it.">
       <SettingsRow>
-        <SettingsRowLabel>Light</SettingsRowLabel>
+        <SettingsRowLabel>Day or night</SettingsRowLabel>
         <SettingsRowControl>
           <ToggleGroup
-            aria-label="Light"
+            aria-label="Day or night"
             size="sm"
             variant="outline"
             value={mode ? [mode] : []}

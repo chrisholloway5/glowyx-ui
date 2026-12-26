@@ -362,87 +362,89 @@ function Sheet({
 }) {
   const me = useMe();
   return (
-    <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_21rem]">
-      <div className="min-w-0 lg:border-border lg:border-e">
-        <div ref={sheetRef}>
-          {/* On paper only: the page above isn't printed with it. */}
-          <div className="hidden px-6 pb-4 print:block">
-            <p className="font-mono font-semibold text-2xl">{order.id}</p>
-            <p>{order.customer}</p>
-            <p>{order.address}</p>
-            {order.note && <p className="mt-2">Note: {order.note}</p>}
+    <div className="@container/order flex flex-1 flex-col">
+      <div className="grid flex-1 content-start @5xl/order:grid-cols-[minmax(0,1fr)_21rem] @5xl/order:content-stretch">
+        <div className="min-w-0 border-border @5xl/order:border-e">
+          <div ref={sheetRef}>
+            {/* On paper only: the page above isn't printed with it. */}
+            <div className="hidden px-6 pb-4 print:block">
+              <p className="font-mono font-semibold text-2xl">{order.id}</p>
+              <p>{order.customer}</p>
+              <p>{order.address}</p>
+              {order.note && <p className="mt-2">Note: {order.note}</p>}
+            </div>
+            <Lines order={order} />
           </div>
-          <Lines order={order} />
-        </div>
-        <section aria-labelledby="history" className={`${gutter} border-border border-t py-4`}>
-          <h2 id="history" className={`${heading} mb-3`}>
-            What has happened
-          </h2>
-          <ActivityFeed
-            aria-labelledby="history"
-            size="sm"
-            sticky={false}
-            items={history.map((change) =>
-              entryOf(change, { mayUndo: me.may("orders:change"), ofOne: true }),
-            )}
-            labels={{ system: "The order" }}
-          />
-        </section>
-      </div>
-      <div className="max-lg:order-first max-lg:border-border max-lg:border-b">
-        <section aria-labelledby="where" className={`${gutter} py-4 lg:px-5`}>
-          <div className="mb-2 flex items-center justify-between">
-            <h2 id="where" className={heading}>
-              Where it goes
+          <section aria-labelledby="history" className={`${gutter} border-border border-t py-4`}>
+            <h2 id="history" className={`${heading} mb-3`}>
+              What has happened
             </h2>
-            {onEdit && (
-              <Button variant="ghost" size="sm" onClick={onEdit} className="-me-2">
-                Change
-              </Button>
-            )}
-          </div>
-          <DescriptionList
-            size="sm"
-            aria-labelledby="where"
-            items={[
-              {
-                term: "Customer",
-                value: customer ? (
-                  me.may("customers") ? (
-                    <a
-                      className="font-medium underline underline-offset-4"
-                      href={customerHref(customer.id)}
-                    >
-                      {customer.name}
-                    </a>
+            <ActivityFeed
+              aria-labelledby="history"
+              size="sm"
+              sticky={false}
+              items={history.map((change) =>
+                entryOf(change, { mayUndo: me.may("orders:change"), ofOne: true }),
+              )}
+              labels={{ system: "The order" }}
+            />
+          </section>
+        </div>
+        <div className="border-border @max-5xl/order:order-first @max-5xl/order:border-b">
+          <section aria-labelledby="where" className={`${gutter} py-4 lg:px-5`}>
+            <div className="mb-2 flex items-center justify-between">
+              <h2 id="where" className={heading}>
+                Where it goes
+              </h2>
+              {onEdit && (
+                <Button variant="ghost" size="sm" onClick={onEdit} className="-me-2">
+                  Change
+                </Button>
+              )}
+            </div>
+            <DescriptionList
+              size="sm"
+              aria-labelledby="where"
+              items={[
+                {
+                  term: "Customer",
+                  value: customer ? (
+                    me.may("customers") ? (
+                      <a
+                        className="font-medium underline underline-offset-4"
+                        href={customerHref(customer.id)}
+                      >
+                        {customer.name}
+                      </a>
+                    ) : (
+                      customer.name
+                    )
                   ) : (
-                    customer.name
-                  )
-                ) : (
-                  order.customer
-                ),
-              },
-              { term: "Address", value: order.address, copy: order.address },
-              {
-                term: "Contact",
-                value: customer && (
-                  <>
-                    {customer.contact}
-                    <a
-                      className="block underline underline-offset-4"
-                      href={`tel:${customer.phone.replaceAll(" ", "")}`}
-                    >
-                      {customer.phone}
-                    </a>
-                  </>
-                ),
-              },
-              { term: "Note", value: order.note, empty: "None" },
-            ].map(({ empty, ...item }) =>
-              item.value || !empty ? item : { ...item, value: empty },
-            )}
-          />
-        </section>
+                    order.customer
+                  ),
+                },
+                { term: "Address", value: <bdi>{order.address}</bdi>, copy: order.address },
+                {
+                  term: "Contact",
+                  value: customer && (
+                    <>
+                      {customer.contact}
+                      <a
+                        className="block underline underline-offset-4"
+                        href={`tel:${customer.phone.replaceAll(" ", "")}`}
+                      >
+                        <bdi dir="ltr">{customer.phone}</bdi>
+                      </a>
+                    </>
+                  ),
+                },
+                { term: "Note", value: order.note, empty: "None" },
+              ].map(({ empty, ...item }) =>
+                item.value || !empty ? item : { ...item, value: empty },
+              )}
+            />
+          </section>
+        </div>
       </div>
     </div>
   );
@@ -459,8 +461,8 @@ function Lines({ order }: { order: Order }) {
             Pieces
           </TableHead>
           <TableHead className={cell}>Product</TableHead>
-          <TableHead className={`${cell} max-sm:hidden print:table-cell`}>Number</TableHead>
-          <TableHead className={`${cell} max-sm:hidden`} numeric>
+          <TableHead className={`${cell} @max-lg/order:hidden print:table-cell`}>Number</TableHead>
+          <TableHead className={`${cell} @max-lg/order:hidden`} numeric>
             Each
           </TableHead>
           <TableHead className={cell} numeric>
@@ -479,16 +481,16 @@ function Lines({ order }: { order: Order }) {
               className={`${cell} whitespace-normal font-normal text-foreground`}
             >
               {name}
-              <span className="block font-mono text-muted-foreground text-xs sm:hidden print:hidden">
+              <span className="block font-mono text-muted-foreground text-xs @lg/order:hidden print:hidden">
                 {sku}
               </span>
             </TableHead>
             <TableCell
-              className={`${cell} font-mono text-[0.94em] text-muted-foreground max-sm:hidden print:table-cell`}
+              className={`${cell} font-mono text-[0.94em] text-muted-foreground @max-lg/order:hidden print:table-cell`}
             >
               {sku}
             </TableCell>
-            <TableCell numeric className={`${cell} max-sm:hidden`}>
+            <TableCell numeric className={`${cell} @max-lg/order:hidden`}>
               <Money cents={price} />
             </TableCell>
             <TableCell numeric className={cell}>
@@ -513,8 +515,8 @@ function Lines({ order }: { order: Order }) {
             >
               {name}
             </TableHead>
-            <TableCell className={`${cell} max-sm:hidden print:table-cell`} />
-            <TableCell className={`${cell} max-sm:hidden`} />
+            <TableCell className={`${cell} @max-lg/order:hidden print:table-cell`} />
+            <TableCell className={`${cell} @max-lg/order:hidden`} />
             <TableCell numeric className={cell}>
               <Money cents={cents} />
             </TableCell>

@@ -1,12 +1,14 @@
 "use client";
 
 import {
+  addDays,
+  addMonths,
+  Button,
   EmptyState,
   EmptyStateDescription,
   EmptyStateTitle,
   formatDate,
   formatDateRange,
-  PageHeaderAction,
   Select,
   SelectContent,
   SelectItem,
@@ -34,6 +36,7 @@ import { useMe } from "@/lib/use-me";
 import { useSearchText } from "@/lib/use-search-text";
 import { Failure, NotOpen } from "./failure";
 import { Money, moneyText, numberText } from "./money";
+import { dayText } from "./order-parts";
 import { gutter, PageTop } from "./page-top";
 import { type Measure, measures } from "./report-measures";
 
@@ -135,13 +138,14 @@ function ReportAt({
             : "\u00a0"
         }
       >
-        <PageHeaderAction
-          icon={<Printer />}
+        <Button
+          size="sm"
+          variant="outline"
           disabled={!data || data.rows.length === 0 || printing}
           onClick={() => void print()}
         >
-          Print
-        </PageHeaderAction>
+          <Printer /> Print
+        </Button>
       </PageTop>
       <div
         className={`${gutter} flex flex-wrap items-center gap-2 border-border border-b py-2 text-sm`}
@@ -163,14 +167,14 @@ function ReportAt({
           items={groupings}
           value={by}
           onChange={(value) => set("by", value, "month")}
-          className="w-46"
+          className="max-sm:min-w-36 max-sm:flex-1 sm:w-46"
         />
         <Choice
           label="Time"
           items={times}
           value={time?.value ?? "91"}
           onChange={(value) => set("days", value, "91")}
-          className="w-42"
+          className="max-sm:min-w-36 max-sm:flex-1 sm:w-42"
         />
       </div>
       {answer.status === "error" ? (
@@ -181,7 +185,7 @@ function ReportAt({
           <EmptyStateDescription>Choose a longer one, or come back tomorrow.</EmptyStateDescription>
         </EmptyState>
       ) : (
-        <div ref={sheet} aria-busy={!data || answer.refetching}>
+        <div ref={sheet} className="@container/records" aria-busy={!data || answer.refetching}>
           <div className={`${gutter} py-4`}>
             <h2 className="mb-1 font-medium text-sm">{title}</h2>
             {/* On paper the title of the page isn't there. */}
@@ -262,6 +266,13 @@ function Rows({
     whole === 0
       ? ""
       : `${((part / whole) * 100).toLocaleString(site.locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%`;
+  /** A month or a week that the time cuts through has fewer days than the others. */
+  const cutOf = ({ day }: ReportRow) => {
+    if (!day || !data?.start) return null;
+    const last = by === "month" ? addDays(addMonths(day, 1), -1) : addDays(day, 6);
+    if (day < data.start) return `from ${dayText(data.start, { weekday: false })}`;
+    return last > data.end ? `until ${dayText(data.end, { weekday: false })}` : null;
+  };
   const nameOf = (row: ReportRow): ReactNode =>
     by === "customer" && me.may("customers") ? (
       <a
@@ -271,14 +282,17 @@ function Rows({
         {row.label}
       </a>
     ) : (
-      rowName(row, by)
+      <>
+        {rowName(row, by)}
+        {cutOf(row) && <span className="text-muted-foreground">, {cutOf(row)}</span>}
+      </>
     );
   const cells = (row: Pick<ReportRow, "orders" | "pieces" | "sales">, isTotal = false) => (
     <>
       <TableCell numeric className={figure}>
         {numberText(row.orders)}
       </TableCell>
-      <TableCell numeric className={`${figure} max-sm:hidden print:table-cell`}>
+      <TableCell numeric className={`${figure} @max-lg/records:hidden print:table-cell`}>
         {numberText(row.pieces)}
       </TableCell>
       <TableCell numeric className={figure}>
@@ -286,7 +300,7 @@ function Rows({
       </TableCell>
       <TableCell
         numeric
-        className={`${figure} text-muted-foreground max-md:hidden print:table-cell`}
+        className={`${figure} text-muted-foreground @max-2xl/records:hidden print:table-cell`}
       >
         {by === "group"
           ? isTotal
@@ -296,7 +310,7 @@ function Rows({
       </TableCell>
       <TableCell
         numeric
-        className={`${figure} text-muted-foreground max-sm:hidden print:table-cell`}
+        className={`${figure} text-muted-foreground @max-lg/records:hidden print:table-cell`}
       >
         {isTotal ? "" : share(row[show])}
       </TableCell>
@@ -315,16 +329,16 @@ function Rows({
           <TableHead numeric className={edges}>
             Orders
           </TableHead>
-          <TableHead numeric className={`${edges} max-sm:hidden print:table-cell`}>
+          <TableHead numeric className={`${edges} @max-lg/records:hidden print:table-cell`}>
             Pieces
           </TableHead>
           <TableHead numeric className={edges}>
             Sales
           </TableHead>
-          <TableHead numeric className={`${edges} max-md:hidden print:table-cell`}>
+          <TableHead numeric className={`${edges} @max-2xl/records:hidden print:table-cell`}>
             One order
           </TableHead>
-          <TableHead numeric className={`${edges} max-sm:hidden print:table-cell`}>
+          <TableHead numeric className={`${edges} @max-lg/records:hidden print:table-cell`}>
             Share
           </TableHead>
         </TableRow>

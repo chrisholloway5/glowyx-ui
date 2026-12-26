@@ -33,9 +33,13 @@ export function Part({
 /** Two columns with one line between them, from the top of the page to its end. */
 export function Columns({ children, beside }: { children: ReactNode; beside: ReactNode }) {
   return (
-    <div className="grid flex-1 content-start xl:grid-cols-[minmax(0,1fr)_22rem] xl:content-stretch">
-      <div className="min-w-0 border-border max-xl:border-b xl:border-e">{children}</div>
-      <div className="min-w-0">{beside}</div>
+    <div className="@container/columns flex flex-1 flex-col">
+      <div className="grid flex-1 content-start @5xl/columns:grid-cols-[minmax(0,1fr)_22rem] @5xl/columns:content-stretch">
+        <div className="min-w-0 border-border @5xl/columns:border-e @max-5xl/columns:border-b">
+          {children}
+        </div>
+        <div className="min-w-0">{beside}</div>
+      </div>
     </div>
   );
 }

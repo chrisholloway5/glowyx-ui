@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   DescriptionList,
   EmptyState,
   EmptyStateDescription,
@@ -127,7 +126,7 @@ function CustomersAt({
   }, [id, after, before]);
 
   return (
-    <>
+    <div className="flex flex-1 flex-col md:h-[calc(100dvh-var(--glowyx-app-shell-bar))] md:flex-none">
       <PageTop
         title={pages.customers.title}
         about={
@@ -147,10 +146,11 @@ function CustomersAt({
           open={id !== null}
           onOpenChange={(open) => !open && set({ id: null })}
           listWidth="22rem"
-          className="min-h-96 flex-1 md:h-[calc(100dvh-var(--glowyx-app-shell-bar)-5rem)] md:flex-none"
+          // One ground for both sides: a line is enough between them.
+          className="min-h-96 flex-1 [&_[data-slot=list-detail-content-pane]]:bg-background!"
         >
           <ListDetailList label="Customers">
-            <div className="sticky top-0 z-10 flex gap-2 border-border border-b bg-background p-3 lg:ps-6">
+            <div className="sticky top-0 z-10 flex gap-2 border-border border-b bg-background px-4 py-3 lg:ps-6">
               <SearchField
                 aria-label="Search customers"
                 placeholder="Name, town, contact"
@@ -202,7 +202,7 @@ function CustomersAt({
                   : greyLines.map((line) => (
                       <li
                         key={line}
-                        className="flex h-13 flex-col justify-center gap-2 border-border border-b px-3 lg:ps-6"
+                        className="flex h-13 flex-col justify-center gap-2 border-border border-b px-4 lg:ps-6"
                       >
                         <Skeleton className="h-3 w-3/5" />
                         <Skeleton className="h-2.5 w-2/5" />
@@ -222,7 +222,7 @@ function CustomersAt({
           </ListDetailContent>
         </ListDetail>
       )}
-    </>
+    </div>
   );
 }
 
@@ -239,7 +239,7 @@ function Row({ row, by, open, href }: { row: CustomerRow; by: By; open: boolean;
       <a
         href={href}
         aria-current={open || undefined}
-        className="flex min-h-13 items-center gap-3 px-3 py-1.5 outline-hidden hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-current:bg-accent aria-current:text-accent-foreground lg:ps-6"
+        className="flex min-h-13 items-center gap-3 px-4 py-1.5 outline-hidden hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-current:bg-primary/12 lg:ps-6"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium text-sm">{row.name}</span>
@@ -334,7 +334,7 @@ function CustomerOpen({ id }: { id: string }) {
                   className="underline underline-offset-4"
                   href={`tel:${customer.phone.replaceAll(" ", "")}`}
                 >
-                  {customer.phone}
+                  <bdi dir="ltr">{customer.phone}</bdi>
                 </a>
               ),
             },
@@ -347,7 +347,7 @@ function CustomerOpen({ id }: { id: string }) {
               ),
               copy: customer.email,
             },
-            { term: "Address", value: customer.address, copy: customer.address },
+            { term: "Address", value: <bdi>{customer.address}</bdi>, copy: customer.address },
           ]}
         />
       </section>
@@ -398,11 +398,6 @@ function CustomerOpen({ id }: { id: string }) {
         </ul>
         {data.orders.length === 0 && <p className="text-sm">None yet.</p>}
       </section>
-      <div className={`${line} border-b-0`}>
-        <Button variant="outline" size="sm" render={<a href={`mailto:${customer.email}`} />}>
-          Write to {customer.contact.split(" ")[0]}
-        </Button>
-      </div>
     </article>
   );
 }

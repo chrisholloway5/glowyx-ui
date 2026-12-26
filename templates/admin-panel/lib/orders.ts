@@ -19,12 +19,20 @@ export const states: Readonly<
     tone: "warning",
     step: { label: "Release", to: "new", done: "released" },
   },
-  new: { label: "To pack", tone: "info", step: { label: "Packed", to: "packed", done: "packed" } },
-  packed: { label: "To send", tone: "info", step: { label: "Sent", to: "sent", done: "sent" } },
+  new: {
+    label: "To pack",
+    tone: "info",
+    step: { label: "Mark packed", to: "packed", done: "packed" },
+  },
+  packed: {
+    label: "To send",
+    tone: "info",
+    step: { label: "Mark sent", to: "sent", done: "sent" },
+  },
   sent: {
     label: "On its way",
     tone: "default",
-    step: { label: "Delivered", to: "delivered", done: "marked as delivered" },
+    step: { label: "Mark delivered", to: "delivered", done: "marked as delivered" },
   },
   delivered: { label: "Delivered", tone: "default" },
   returned: { label: "Sent back", tone: "default" },
