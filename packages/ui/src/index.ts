@@ -2516,6 +2516,15 @@ export {
   type CouponFieldProps,
 } from "./components/ui/coupon-field.js";
 export {
+  CourseOutline,
+  type CourseOutlineChapter,
+  type CourseOutlineLabels,
+  type CourseOutlineLesson,
+  type CourseOutlineLessonKind,
+  type CourseOutlineOwnProps,
+  type CourseOutlineProps,
+} from "./components/ui/course-outline.js";
+export {
   CurrencyInput,
   type CurrencyInputDetails,
   type CurrencyInputLabels,
@@ -3048,6 +3057,13 @@ export {
   type EventTrayProps,
   type EventTrayUnplaceDetails,
 } from "./components/ui/event-tray.js";
+export {
+  ExamNavigator,
+  type ExamNavigatorItem,
+  type ExamNavigatorLabels,
+  type ExamNavigatorOwnProps,
+  type ExamNavigatorProps,
+} from "./components/ui/exam-navigator.js";
 export {
   ExpandingButton,
   type ExpandingButtonOwnProps,

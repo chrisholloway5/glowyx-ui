@@ -156,7 +156,7 @@ export interface CourseOutlineOwnProps {
   /** How much room each lesson has. Under a finger there is always enough. Default `"comfortable"`. */
   density?: "comfortable" | "compact" | undefined;
   /** The level of the chapters' headings. Default `3`. */
-  headingLevel?: AccordionTriggerProps["headingLevel"];
+  headingLevel?: AccordionTriggerProps["headingLevel"] | undefined;
   /** The language of times. Default: the reader's own. */
   locale?: Intl.LocalesArgument | undefined;
   /** The time on the server, for live lessons in its HTML. */
@@ -540,11 +540,10 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
   });
   const here = chapters.find(({ lessons }) => lessons.some(({ id }) => id === current))?.id;
   /** The chapters are on their way, and nobody has said which ones to open. */
-  const isWaiting = useRef(
-    chapters.length === 0 && defaultOpen === undefined && openProp === undefined,
-  );
+  const isLate = chapters.length === 0 && defaultOpen === undefined && openProp === undefined;
+  const isWaiting = useRef(isLate);
   /** The lesson whose chapter has been opened for it. */
-  const arrived = useRef(isWaiting.current ? undefined : current);
+  const arrived = useRef(isLate ? undefined : current);
   useEffect(() => {
     let next = arrived.current === current ? undefined : here;
     if (isWaiting.current && chapters.length > 0) {

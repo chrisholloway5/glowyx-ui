@@ -2695,6 +2695,30 @@
       ]
     },
     {
+      "name": "course-outline",
+      "type": "registry:ui",
+      "title": "Course Outline",
+      "description": "The chapters and lessons of a course, how long they take and what is left.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/course-outline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "exam-navigator",
+      "type": "registry:ui",
+      "title": "Exam Navigator",
+      "description": "All questions of a test as numbers: answered, open, or marked to look at again.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/exam-navigator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "language-switcher",
       "type": "registry:ui",
       "title": "Language Switcher",
@@ -20400,6 +20424,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/count-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "course-outline-sums",
+      "type": "registry:lib",
+      "title": "Course Outline Sums",
+      "description": "What is done and what is left in the chapters of a Course Outline.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/course-outline-sums.ts",
           "type": "registry:lib"
         }
       ]

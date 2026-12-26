@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->626 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->628 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -14,7 +14,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Dates and times](#dates-and-times) (44) ·
 [Data display](#data-display) (52) ·
 [Media](#media) (32) ·
-[Navigation](#navigation) (42) ·
+[Navigation](#navigation) (44) ·
 [Layout](#layout) (21) ·
 [Overlays](#overlays) (25) ·
 [Feedback](#feedback) (44) ·
@@ -285,6 +285,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Collapsible](https://glowyx-ui.com/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://glowyx-ui.com/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
+| [Course Outline](https://glowyx-ui.com/docs/components/course-outline/) | The chapters and lessons of a course, how long they take and what is left. |
+| [Exam Navigator](https://glowyx-ui.com/docs/components/exam-navigator/) | All questions of a test as numbers: answered, open, or marked to look at again. |
 | [Language Switcher](https://glowyx-ui.com/docs/components/language-switcher/) | Lets people read the same page in another language, each named in itself. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
 | [Mega Menu](https://glowyx-ui.com/docs/components/mega-menu/) | Wide panels for a Navigation Menu: columns of links, a picture, a last row. |

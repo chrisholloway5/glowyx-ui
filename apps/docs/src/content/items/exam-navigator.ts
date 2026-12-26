@@ -100,6 +100,6 @@ export default {
     { keys: "Enter or Space", action: "Goes to the question, or to the next open or marked one." },
   ],
   accessibility:
-    "A navigation with a list for each part of the test. Every number is read with its state, as in “Question 7, answered, marked”, and the current one has aria-current. An answer is a fill with a line below the number, a mark a folded corner and the current question a thick border, so none is colour alone. The arrow keys stay with the question.",
+    "A navigation with a list for each part of the test. Every number is read with its state, as in “Question 7, answered, marked”, and the current one has aria-current. An answer is a fill with a line below the number, a mark a folded corner and the current question a thick border, so none is colour alone. The question that “open” or “marked” has led to is said, as the focus stays on them. The arrow keys stay with the question.",
   motion: "The row glides to the current question. With reduced motion it is there at once.",
 } as const satisfies Item;

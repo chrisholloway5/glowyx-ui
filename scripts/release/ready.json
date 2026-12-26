@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 657,
+    "components": 659,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
@@ -92,6 +92,8 @@
     "navigation": {
       "back-link": "Back Link | A link to the page above that brings back the list as people left it.",
       "command-palette": "Command Palette | Opens over an app at a key press to find a page or run a command.",
+      "course-outline": "Course Outline | The chapters and lessons of a course, how long they take and what is left.",
+      "exam-navigator": "Exam Navigator | All questions of a test as numbers: answered, open, or marked to look at again.",
       "language-switcher": "Language Switcher | Lets people read the same page in another language, each named in itself.",
       "mega-menu": "Mega Menu | Wide panels for a Navigation Menu: columns of links, a picture, a last row.",
       "navigation-menu": "Navigation Menu | A row of links for a website, some of which open a panel with more links.",

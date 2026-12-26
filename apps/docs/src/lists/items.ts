@@ -263,6 +263,8 @@ import countUpItem from "../content/items/count-up.ts";
 import countdownItem from "../content/items/countdown.ts";
 import countrySelectItem from "../content/items/country-select.ts";
 import couponFieldItem from "../content/items/coupon-field.ts";
+import courseOutlineItem from "../content/items/course-outline.ts";
+import courseOutlineSumsItem from "../content/items/course-outline-sums.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
@@ -378,6 +380,7 @@ import eventLayoutItem from "../content/items/event-layout.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
 import eventTrayItem from "../content/items/event-tray.ts";
 import eventTrayTimeItem from "../content/items/event-tray-time.ts";
+import examNavigatorItem from "../content/items/exam-navigator.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
@@ -2056,6 +2059,8 @@ export const items = listOf(
   collapsibleItem,
   commandItem,
   commandPaletteItem,
+  courseOutlineItem,
+  examNavigatorItem,
   languageSwitcherItem,
   loadMoreItem,
   megaMenuItem,
@@ -3302,6 +3307,7 @@ export const items = listOf(
   copyTextItem,
   correlationsItem,
   countTextItem,
+  courseOutlineSumsItem,
   createIconItem,
   partContextItem,
   cronItem,
