@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 586,
+    "components": 593,
     "templates": 0,
     "icons": 1245,
     "fonts": 130,
-    "variables": 652,
+    "variables": 658,
     "hooks": 104,
     "themes": 1,
     "kits": 0
@@ -66,15 +66,18 @@
     },
     "media": {
       "audio-recorder": "Audio Recorder | Records a voice note, plays it back and hands over the file.",
+      "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
-      "logo": "Logo | Shows your own logo: light or dark, whole or only its sign."
+      "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
+      "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
     },
     "navigation": {
       "command-palette": "Command Palette | Opens over an app at a key press to find a page or run a command.",
       "navigation-menu": "Navigation Menu | A row of links for a website, some of which open a panel with more links.",
       "pull-to-refresh": "Pull to Refresh | Pull a list down to fetch what is new, with a button that does the same.",
       "route-announcer": "Route Announcer | Tells screen readers that the page has changed, and moves the focus there.",
+      "scroll-progress": "Scroll Progress | A thin line or ring that shows how far one has read.",
       "shortcuts-help": "Shortcuts Help | A dialog that lists an app's keyboard shortcuts, opened with the question mark.",
       "tabs-sync": "Synced Tabs | Tabs that change together all over a site and remember the choice.",
       "user-menu": "User Menu | The signed-in person's picture and name, with account, theme and sign out.",
@@ -83,6 +86,7 @@
     },
     "layout": {
       "backdrop": "Backdrop | A part of a page with an effect or a picture behind its content.",
+      "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle.",
       "section-parts": "Section Parts | The width, space, ground and heading that every section of a website shares."
     },
     "overlays": {
@@ -192,9 +196,12 @@
     },
     "typography": {
       "blockquote": "Blockquote | A quotation with its source, from a short line to several paragraphs.",
+      "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
       "heading": "Heading | A heading whose level for the page's outline and whose size are chosen apart.",
+      "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
       "icon-text": "Icon Text | Puts an icon beside words so that it sits right at any size and on any lines.",
       "inline-code": "Inline Code | A name, value or command from code inside a sentence.",
+      "prose": "Prose | Styles a whole text from Markdown or a CMS, and leaves components inside it alone.",
       "text": "Text | A paragraph, line or word in one of the theme's text styles and tones."
     },
     "hooks": {

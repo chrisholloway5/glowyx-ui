@@ -167,8 +167,8 @@ For 0.2.2. What has a tick here is in [a pull request](https://github.com/chrish
 - [x] Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time stay on one line in Firefox.
 - [ ] A second look at the changed rules by somebody who didn't write them, so that nothing looks different by accident.
 - [ ] Holding all pages against how they looked before once more: on a narrow screen, on paper and with Tailwind CSS.
-- [ ] Three faults that the first long round of random tests found: colouring a shell command with one very long line, and searching 100,000 Korean letters in a row, take seconds; and an event that repeats each month loses a day where the clock goes back at night.
-- [ ] Some 15 repairs of components that are out, which so far stand only on the branch for 0.3.0. [0.2.2](#022-fixes) names them.
+- [ ] Three faults that the first long round of random tests found: colouring a shell command with one very long line, and searching 100,000 Korean letters in a row, take seconds; and an event that repeats each month loses a day where the clock goes back at night. They are mended on a branch, which has to be joined.
+- [ ] Some 15 repairs of components that are out, which were made for 0.3.0 first. They are being brought over, and [0.2.2](#022-fixes) names them.
 - [ ] Bringing all of it to `main`, with every check green.
 
 ### Components that are being made
@@ -327,19 +327,20 @@ For 0.2.2.
 
 - [x] Every version on npm since 0.1.0 is signed with where and how it was built.
 - [x] The package and its proof as files of the three [releases](https://github.com/chrisholloway5/glowyx-ui/releases) that were out by 26 December 2026.
-- [ ] The same files with each new release, by itself: [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/26) has it. Whether it works shows at the next release.
+- [x] A release adds the same files by itself, and [the security page](SECURITY.md#check-the-package-you-have) says how to check one.
+- [ ] The first release that does it.
 - [x] Once a week, a long round of tests with inputs that nobody thought of.
 - [ ] That round without a fault: the first one found the three above.
-- [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered, and most of the answers are written but not sent.
+- [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered. All answers but two are written, and none is sent.
 
 ### Easier to find and to try
 
 This needs no version.
 
 - [x] The entries for the shadcn registry directory and for lists of React libraries are written.
-- [ ] A repair of our registry's list, so that `npx shadcn search` can read it. Adding a component by its name works.
+- [ ] A repair of our registry's list, so that `npx shadcn search` can read it. It is written and has to be joined. Adding a component by its name works already.
 - [ ] Sending the entries, one after another.
-- [ ] A small starter app that opens in the browser, linked from the readme.
+- [ ] A small starter app that opens in the browser. It is written, and nobody has opened it there yet. Then the readme leads to it.
 - [ ] Small tasks for people who want to help, as issues, and a first word in the discussions.
 
 ### The rich text editor
@@ -441,7 +442,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 #### Before it can go out
 
 - [ ] The [repairs](#repairs-for-022) are on `main`, and the points above have their ticks.
-- [ ] The files that prove where they come from are added by the release itself.
+- [x] The release adds the files that prove where they come from.
 - [ ] The random tests have run once without a fault.
 - [ ] Every check on GitHub is green.
 - [ ] The changelog says what each repair means for somebody who updates.
@@ -902,7 +903,7 @@ Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, An
 - [ ] The components, charts, effects and moving icons. Nearly all of them stand on what is there by then.
 - [ ] The sections for websites.
 - [ ] The theme builder with its report on contrast, and the themes.
-- [ ] The rest of the icons, one category after the other. Ten have none yet, among them kitchen, garden, professions, emotions and landmarks.
+- [ ] The rest of the icons, one category after the other. Some have none yet, such as crafts, landmarks, places and professions.
 
 #### Before it can go out
 

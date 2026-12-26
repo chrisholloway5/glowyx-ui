@@ -4,9 +4,6 @@
     "forms": {
       "key-value-editor": "Key Value Editor | Pairs of a name and a value, for variables, headers and labels, pasted as a whole."
     },
-    "navigation": {
-      "scroll-progress": "Scroll Progress | A thin line or ring that shows how far one has read."
-    },
     "feedback": {
       "notification-list": "Notification List | Rows of what happened: who, what, when, read or not, and what to do about it."
     },
@@ -18,10 +15,7 @@
       "pie-progress-icon": "Pie Progress Icon | A disc that fills like a cake with what is done, at the size of text."
     },
     "typography": {
-      "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
-      "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
-      "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up.",
-      "prose": "Prose | Styles a whole text from Markdown or a CMS, and leaves components inside it alone."
+      "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up."
     },
     "sections-pages": {
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
@@ -87,7 +81,7 @@
       "font-roboto-flex": "Roboto Flex | Roboto with thirteen axes, down to the height of single parts of its letters.",
       "font-saira": "Saira | A squared sans that sets from half its normal width to a quarter more.",
       "font-schibsted-grotesk": "Schibsted Grotesk | A Norwegian media group's sans, drawn for news apps and their controls.",
-      "font-signika": "Signika | A soft sans made for wayfinding, still clear from far away.",
+      "font-signika": "Signika | A soft, rather narrow sans made for wayfinding and signs.",
       "font-sofia-sans": "Sofia Sans | The city of Sofia's sans, with squared curves and three alphabets.",
       "font-sora": "Sora | A wide sans with a high x-height, drawn for a Japanese technology project.",
       "font-special-gothic": "Special Gothic | A raw American gothic that runs from condensed to expanded.",
@@ -191,7 +185,7 @@
       "font-xanh-mono": "Xanh Mono | A fixed-width face with the contrast of a book serif and a flowing italic."
     },
     "fonts-display": {
-      "font-allerta-stencil": "Allerta Stencil | A clear sign sans with stencil cuts, still easy to read from afar.",
+      "font-allerta-stencil": "Allerta Stencil | A sign sans with stencil cuts, drawn to be read from a distance.",
       "font-audiowide": "Audiowide | Tube-like letters with soft corners, for audio gear and racing.",
       "font-bangers": "Bangers | Slanted capitals from the covers of superhero comics, for a shout.",
       "font-berkshire-swash": "Berkshire Swash | Bold letters with curled capitals, between a serif and a script.",
@@ -231,7 +225,7 @@
       "font-pirata-one": "Pirata One | A narrow gothic blackletter, simplified so that it stays clean on screens.",
       "font-poiret-one": "Poiret One | Hairline circles with a touch of Art Deco, for titles of 40 px and more.",
       "font-press-start-2p": "Press Start 2P | The 8-pixel letters of 1980s arcade cabinets; sharp at multiples of 8 px.",
-      "font-redacted": "Redacted | Every word becomes a black block, as in a censored file.",
+      "font-redacted": "Redacted | Every word becomes a black block, for the look of a censored file.",
       "font-righteous": "Righteous | Rounded Art Deco letters after a Hungarian poster, with a full lower case.",
       "font-rubik-glitch": "Rubik Glitch | Rubik torn sideways into strips, like a broken video signal.",
       "font-russo-one": "Russo One | A wide, blunt sans for Latin and Cyrillic headlines and logos.",
@@ -375,7 +369,7 @@
       "font-markazi-text": "Markazi Text | A compact Arabic text face for Persian and Arabic news in narrow columns.",
       "font-martel": "Martel | A Devanagari text serif with strong contrast, for books and long articles.",
       "font-menbere": "Menbere | A lively Ethiopic sans by an Ethiopian designer, with a matching Latin.",
-      "font-miriam-libre": "Miriam Libre | A one-line Hebrew sans after the Miriam type of 1908.",
+      "font-miriam-libre": "Miriam Libre | A Hebrew sans of even strokes, after the Miriam type of 1908.",
       "font-mitr": "Mitr | A broad, rounded Thai whose name means friend, dark even in regular.",
       "font-modak": "Modak | Devanagari as plump as the sweet it is named after, with thin gaps inside.",
       "font-mogra": "Mogra | Heavy marker letters for Gujarati, with a swinging stroke at the end.",
@@ -418,7 +412,7 @@
       "font-prompt": "Prompt | A wide, loopless Thai with a geometric Latin, for brands and headings.",
       "font-ramabhadra": "Ramabhadra | Round, heavy Telugu letters with small temple-shaped tips, for headlines.",
       "font-rasa": "Rasa | A Gujarati text serif for long articles, grown together with Yrsa's Latin.",
-      "font-readex-pro": "Readex Pro | Lexend carried over to Arabic, with wide spacing for easier reading.",
+      "font-readex-pro": "Readex Pro | Lexend carried over to Arabic, as wide and as widely spaced.",
       "font-reem-kufi": "Reem Kufi | A display kufi after the masters of early Quran manuscripts.",
       "font-rocknroll-one": "RocknRoll One | A dancing Japanese pop face with round dots and changing strokes.",
       "font-rozha-one": "Rozha One | Very thick and very thin strokes in Hindi and English, for big titles.",
