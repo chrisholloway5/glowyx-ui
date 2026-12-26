@@ -1,0 +1,17 @@
+{
+  "id": "seal-medical",
+  "title": "Quality seal with medical cross",
+  "category": "shapes",
+  "tags": [
+    "medical quality seal",
+    "health quality seal",
+    "quality seal for patients",
+    "emergency quality seal",
+    "medical award badge",
+    "health award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

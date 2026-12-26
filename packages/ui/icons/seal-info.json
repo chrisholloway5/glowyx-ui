@@ -1,0 +1,17 @@
+{
+  "id": "seal-info",
+  "title": "Quality seal with info",
+  "category": "shapes",
+  "tags": [
+    "about quality seal",
+    "quality seal details",
+    "quality seal information",
+    "more about quality seal",
+    "about award badge",
+    "award badge details"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-info", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

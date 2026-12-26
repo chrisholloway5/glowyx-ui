@@ -1,0 +1,17 @@
+{
+  "id": "seal-cog",
+  "title": "Quality seal settings",
+  "category": "shapes",
+  "tags": [
+    "quality seal settings",
+    "configure quality seal",
+    "manage quality seal",
+    "quality seal options",
+    "award badge settings",
+    "configure award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

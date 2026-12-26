@@ -1,0 +1,17 @@
+{
+  "id": "seal-shield",
+  "title": "Quality seal with shield",
+  "category": "shapes",
+  "tags": [
+    "quality seal protection",
+    "safe quality seal",
+    "quality seal security",
+    "insured quality seal",
+    "award badge protection",
+    "safe award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

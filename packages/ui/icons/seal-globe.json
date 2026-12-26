@@ -1,0 +1,17 @@
+{
+  "id": "seal-globe",
+  "title": "Quality seal with globe",
+  "category": "shapes",
+  "tags": [
+    "quality seal online",
+    "public quality seal",
+    "world quality seal",
+    "quality seal language",
+    "award badge online",
+    "public award badge"
+  ],
+  "shapes": [
+    { "part": "seal" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
