@@ -27,9 +27,9 @@ export const notHere: readonly NotHere[] = [
   },
   {
     names: ["file tree"],
-    note: "There’s no file tree yet. useTree holds the state and the keys for one of your own.",
-    href: "/docs/hooks/use-tree/",
-    title: "useTree",
+    note: "There’s no file tree yet. A Tree View shows folders and files too: treeFromPaths makes its nodes.",
+    href: "/docs/components/tree-view/",
+    title: "Tree View",
   },
   {
     names: [
