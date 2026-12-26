@@ -6480,6 +6480,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   logo: ["components/ui/logo", "hooks/use-image-status"],
   "logos-row": [
+    "components/ui/badge",
     "components/ui/container",
     "components/ui/link",
     "components/ui/sample-logo",
@@ -6488,6 +6489,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "lib/layout-props",
     "lib/seeded-random",
+    "lib/status-styles",
     "lib/type-classes",
     "lib/type-scale",
     "lib/unwrap-element",

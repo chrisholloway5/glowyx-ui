@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Link, SampleNotice, Section, type SectionProps } from "glowyx-ui";
+import { Badge, Link, Section, type SectionProps } from "glowyx-ui";
 import { ArrowRightIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
 import { type CustomerLogo, labels as ourLabels, logos as ourLogos, text } from "./logos-row-data";
@@ -47,7 +47,8 @@ export function LogosRow({
           <p id={titleId} className="min-w-0 text-balance text-muted-foreground">
             {title}
           </p>
-          {logos.some(({ sample }) => sample) && <SampleNotice>{labels.sample}</SampleNotice>}
+          {/* No SampleNotice: whoever copies this row would get all the files of the quotes with it. */}
+          {logos.some(({ sample }) => sample) && <Badge variant="outline">{labels.sample}</Badge>}
           {link && (
             <Link
               href={link.href}
