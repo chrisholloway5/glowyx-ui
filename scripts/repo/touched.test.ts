@@ -34,7 +34,13 @@ const docs = "apps/docs/src";
 describe("what a pull request touches", () => {
   const all = { pieces: true, site: true, only: "all" };
   const site = ["apps/docs/src/app/page.tsx", "scripts/docs/build.ts"];
-  const words = ["wiki/Home.md", "docs/releasing.md", "SECURITY.md", ".changeset/card.md"];
+  const words = [
+    "wiki/Home.md",
+    "docs/releasing.md",
+    "SECURITY.md",
+    ".bestpractices.json",
+    ".changeset/card.md",
+  ];
 
   it("is the site, or only words, when every file is", () => {
     const none = { pieces: false, only: [], because: [] };
