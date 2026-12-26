@@ -1,0 +1,158 @@
+/**
+ * Makes the Figma kit: reads the library's components in a browser and builds the plugin with what it
+ * read into apps/figma/dist, where Figma takes it from. Needs the built package (npm run build).
+ *   node scripts/figma/run.ts                     all of it. Only what has changed is read again
+ *   node scripts/figma/run.ts button dialog       a kit of only these, to try something
+ *     --icons 20        only so many icons
+ *     --again           reads them even if nothing has changed
+ *     --built           takes the page of the pieces as it was built last
+ * A component that Figma can't show truthfully is left out, and the last lines say why. What Figma's
+ * file limits mean for the kit, and what a person does with it: the guide "Figma kit".
+ */
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+import type { DrawnItem, Item } from "../../apps/docs/src/content/item.ts";
+import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
+import { hashes } from "../docs/pictures/shots.ts";
+import { drawingIds } from "../icons/drawing.ts";
+import { type Library, loadLibrary, SOURCES } from "../items/library.ts";
+import { repo } from "../items/load.ts";
+import { componentGroups } from "../theme/tokens.ts";
+import { type Gathered, gather } from "./gather.ts";
+import { readIcons } from "./icons.ts";
+import { buildPlugin, OUT } from "./plugin.ts";
+import { readAll } from "./read-all.ts";
+import { readKept, readKeptVariables } from "./store.ts";
+
+const HERE = "scripts/figma";
+/** What comes after a piece was read. A change to one of these reads nothing again. */
+const LATER = ["check", "compare", "gather", "icons", "plugin", "run", "small-kit", "small-page"];
+/** What reads a piece, with the pen that tries it out. A change to one of these reads every piece again. */
+const READERS = [
+  ...[HERE, `${HERE}/page`, `${HERE}/stand-in`].flatMap((folder) =>
+    readdirSync(join(repo, folder))
+      .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
+      .filter((name) => !LATER.includes(name.slice(0, -3)))
+      .map((name) => `${folder}/${name}`),
+  ),
+  "apps/figma/src/draw.ts",
+];
+
+const STYLES = [`${SOURCES}/styles/tokens.css`, `${SOURCES}/styles/theme-only.css`];
+
+const short = (parts: readonly string[]) =>
+  createHash("sha256").update(parts.join("\n")).digest("base64url").slice(0, 16);
+
+/** Names the state of everything a piece in the kit is made from. */
+export function kitHashes(library: Library): (item: DrawnItem) => string {
+  const own = hashes(library, [...STYLES, ...READERS]);
+  return (item) =>
+    short([
+      own(item),
+      JSON.stringify(item),
+      ...item.examples.map((name) => library.read(`apps/docs/src/examples/${name}.tsx`)),
+    ]);
+}
+
+/** The state of the variables: of the sheets, of what reads them, and of what components have of their own. */
+const variablesHash = (library: Library) =>
+  short([
+    ...[...STYLES, ...READERS].map((path) => library.read(path)),
+    JSON.stringify(componentGroups(library.items)),
+  ]);
+
+export interface Wanted {
+  ids: readonly string[];
+  icons: number;
+  again: boolean;
+  built: boolean;
+}
+
+const version = () =>
+  (
+    JSON.parse(readFileSync(join(repo, "packages", "ui", "package.json"), "utf8")) as {
+      version: string;
+    }
+  ).version;
+
+/** Reads what isn't read yet and puts the kit together. */
+export async function makeKitData(
+  { ids, icons, again, built }: Wanted,
+  say: (line: string) => void,
+): Promise<Gathered & { failed: string[] }> {
+  const library = await loadLibrary();
+  const drawn = library.items.filter((item): item is DrawnItem & Item => isDrawn(item));
+  const unknown = ids.filter((id) => !drawn.some((item) => item.id === id));
+  if (unknown.length > 0) throw new Error(`No component is called ${unknown.join(", ")}`);
+  const items = ids.length > 0 ? drawn.filter(({ id }) => ids.includes(id)) : drawn;
+  const hashOf = kitHashes(library);
+  const wanted = items
+    .map((item) => ({ ...item, hash: hashOf(item) }))
+    .filter(({ id, hash }) => again || readKept(id)?.hash !== hash);
+  const hash = variablesHash(library);
+  const known = readKeptVariables();
+  let variables = known?.hash === hash ? known : undefined;
+  let failed: string[] = [];
+  if (wanted.length > 0 || !variables) {
+    if (!built) {
+      const { buildApp } = await import("../../packages/ui/e2e/pieces/build.ts");
+      await buildApp();
+    }
+    say(`${wanted.length} of ${items.length} components to read`);
+    const read = await readAll({ items: library.items, wanted, variables, hash, say });
+    variables = read.variables;
+    failed = read.failed;
+  }
+  const drawings = drawingIds().slice(0, icons);
+  return {
+    failed,
+    ...gather({
+      items,
+      version: version(),
+      variables,
+      icons: readIcons(drawings),
+      // What was read before a change that can't be read now is no part of this kit.
+      kept: (id) => {
+        const kept = readKept(id);
+        const item = items.find((one) => one.id === id);
+        return item && kept?.hash === hashOf(item) ? kept : undefined;
+      },
+    }),
+  };
+}
+
+async function main(): Promise<number> {
+  const { positionals: ids, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      icons: { type: "string", default: "Infinity" },
+      again: { type: "boolean", default: false },
+      built: { type: "boolean", default: false },
+    },
+  });
+  const { again, built } = values;
+  const { kit, left, failed } = await makeKitData(
+    { ids, icons: Number(values.icons), again, built },
+    (line) => console.log(line),
+  );
+  const { bytes } = await buildPlugin(kit);
+  const sets = Object.values(kit.parts).flatMap(({ component }) => component.sets);
+  const variants = sets.reduce((sum, set) => sum + set.variants.length, 0);
+  const icons = kit.icons.reduce((sum, { count }) => sum + count, 0);
+  for (const [id, why] of Object.entries(left)) console.log(`Not in the kit: ${id}, ${why}`);
+  for (const line of failed) console.error(line);
+  console.log(
+    [
+      `${kit.variables.length} variables, ${kit.textStyles.length} text styles, ${kit.effectStyles.length} shadows,`,
+      `${icons} icons, ${Object.keys(kit.parts).length} components with ${variants} variants.`,
+      `The plugin is in ${OUT} (${(bytes / 1e6).toFixed(1)} MB).`,
+    ].join(" "),
+  );
+  return failed.length > 0 ? 1 : 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  process.exitCode = await main();
