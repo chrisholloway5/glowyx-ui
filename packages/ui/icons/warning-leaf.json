@@ -1,0 +1,10 @@
+{
+  "id": "warning-leaf",
+  "title": "Harmful to nature",
+  "category": "signs",
+  "tags": ["environment", "pollution", "toxic to fish", "chemical"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-leaf", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "warning-percent",
+  "title": "Steep hill",
+  "category": "signs",
+  "tags": ["gradient", "slope", "descent", "road sign"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-percent", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

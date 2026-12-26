@@ -1,0 +1,10 @@
+{
+  "id": "warning-snow",
+  "title": "Danger of ice",
+  "category": "signs",
+  "tags": ["slippery", "frost", "cold", "winter road"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-snow", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

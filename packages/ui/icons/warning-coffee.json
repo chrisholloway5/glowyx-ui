@@ -1,0 +1,10 @@
+{
+  "id": "warning-coffee",
+  "title": "Caution, hot",
+  "category": "signs",
+  "tags": ["hot drink", "burn", "scald", "cup"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-coffee", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

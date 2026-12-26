@@ -1,0 +1,10 @@
+{
+  "id": "warning-eye",
+  "title": "Bright light",
+  "category": "signs",
+  "tags": ["laser", "optical radiation", "glare", "protect your eyes"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-eye", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

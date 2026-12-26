@@ -1,0 +1,10 @@
+{
+  "id": "warning-wifi",
+  "title": "Radio waves",
+  "category": "signs",
+  "tags": ["radiation", "antenna", "transmitter", "radio field"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-wifi", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

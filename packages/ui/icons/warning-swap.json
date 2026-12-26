@@ -1,0 +1,10 @@
+{
+  "id": "warning-swap",
+  "title": "Two-way traffic",
+  "category": "signs",
+  "tags": ["oncoming traffic", "both directions", "road sign", "narrow road"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-swap", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

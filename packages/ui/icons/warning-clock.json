@@ -1,0 +1,10 @@
+{
+  "id": "warning-clock",
+  "title": "Time is running out",
+  "category": "signs",
+  "tags": ["deadline", "last minutes", "session ending", "hurry"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-clock", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "warning-utensils",
+  "title": "Allergy warning",
+  "category": "signs",
+  "tags": ["allergens", "food", "ingredients", "nuts"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-utensils", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

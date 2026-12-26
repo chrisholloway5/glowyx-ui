@@ -1,0 +1,10 @@
+{
+  "id": "warning-bus",
+  "title": "Buses crossing",
+  "category": "signs",
+  "tags": ["bus stop ahead", "school bus", "traffic", "road sign"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-bus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

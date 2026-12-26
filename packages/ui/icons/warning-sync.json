@@ -1,0 +1,10 @@
+{
+  "id": "warning-sync",
+  "title": "Roundabout ahead",
+  "category": "signs",
+  "tags": ["traffic circle", "road sign", "give way", "junction"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "part": "badge-sync", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
