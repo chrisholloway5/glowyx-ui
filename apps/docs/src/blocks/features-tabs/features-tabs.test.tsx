@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { afterEach, expect, it, onTestFinished } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { FeaturesTabs } from "./features-tabs";
 import * as data from "./features-tabs-data";
@@ -22,6 +23,20 @@ it("shows one feature in both of its forms, the one that was chosen in either", 
   expect(within(panel).getByRole("heading", { level: 3 }).textContent).toBe(
     "A week that knows about the evening",
   );
+});
+
+it("sends all words and only the picture that shows, and draws the others with the script", () => {
+  const root = document.body.appendChild(document.createElement("div"));
+  onTestFinished(() => root.remove());
+  root.innerHTML = renderToString(<FeaturesTabs />);
+  const pictures = () =>
+    [...root.querySelectorAll("[role=img]")].map((picture) => picture.getAttribute("aria-label"));
+  const first = "A table of places with their states";
+  expect(pictures()).toEqual([first, first]);
+  for (const { title, description, points = [] } of data.features)
+    for (const words of [title, description, ...points]) expect(root.textContent).toContain(words);
+  render(<FeaturesTabs />, { container: root, hydrate: true });
+  expect(pictures()).toHaveLength(2 * data.features.length);
 });
 
 it("has a button to stop only while it goes on by itself, and choosing a tab stops it", async () => {

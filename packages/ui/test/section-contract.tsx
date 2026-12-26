@@ -110,10 +110,15 @@ export function leftInEnglish(root: Element, known: readonly string[] = []): str
   );
 }
 
-/** The texts that stay as they are. A counter knows only in the browser how much is typed already. */
-function lastingTextsOf(root: Element): string[] {
+/**
+ * The texts that stay as they are. A counter knows only in the browser how much is typed already. What stands
+ * in a drawing is a picture and no text, and the picture of a closed panel may come with the script: some weigh
+ * more than all the words of their section.
+ */
+export function lastingTextsOf(root: Element): string[] {
   const copy = root.cloneNode(true) as Element;
-  for (const counter of copy.querySelectorAll("[data-slot=character-count]")) counter.remove();
+  for (const part of copy.querySelectorAll("[data-slot=character-count], [role=img]"))
+    part.remove();
   return textsOf(copy);
 }
 
