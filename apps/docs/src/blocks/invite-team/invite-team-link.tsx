@@ -14,6 +14,7 @@ import {
   type SettingsPanelProps,
   SettingsPanelTitle,
   useFormSubmit,
+  useNow,
 } from "glowyx-ui";
 import { useEffect, useRef, useState } from "react";
 import type { InviteActions } from "./invite-team";
@@ -75,12 +76,9 @@ export function LinkPanel({
   useEffect(() => {
     if (moved > 0) title.current?.focus();
   }, [moved]);
-  // The clock is asked only once the page is there, and never while it is drawn.
-  const [isOver, setIsOver] = useState(false);
-  const endsAt = link?.endsAt;
-  useEffect(() => {
-    setIsOver(endsAt !== undefined && Date.parse(endsAt) <= Date.now());
-  }, [endsAt]);
+  // `null` until the page is there: a server doesn't know the time of the person who looks.
+  const now = useNow();
+  const isOver = link !== null && now !== null && Date.parse(link.endsAt) <= now;
   const isFull = link !== null && link.used >= link.max;
   const press = (what: "make" | "end") => {
     setSaid("");
