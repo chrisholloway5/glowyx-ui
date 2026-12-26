@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 692,
+    "components": 705,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1064,
+    "variables": 1093,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -68,6 +68,7 @@
       "data-table-columns": "Data Table Columns | A panel where people choose which columns a table shows, their order and pins.",
       "data-table-export": "Data Table Export | A menu to download or copy a table's rows, or to print them all.",
       "diff-viewer": "Diff Viewer | Shows what changed between two texts, side by side or in one column.",
+      "email-code": "Email Code | A code in a mail that is easy to read, and is copied without spaces.",
       "empty-illustrations": "Empty Illustrations | Pictures for lists, searches, inboxes and carts with nothing in them.",
       "error-illustrations": "Error Illustrations | Pictures for pages not found, broken, offline, closed or forbidden.",
       "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
@@ -90,6 +91,7 @@
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
       "image-gallery": "Image Gallery | One large picture with thumbnails to switch it, as on a product page.",
+      "locator-map": "Locator Map | Shows where your offices or shops are, with a list, on a map that loads nothing.",
       "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
       "media-picker": "Media Picker | Chooses pictures and other files from a library, with search, folders and uploads.",
       "pan-zoom": "Pan Zoom | A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
@@ -117,6 +119,7 @@
     "layout": {
       "backdrop": "Backdrop | A part of a page with an effect or a picture behind its content.",
       "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle.",
+      "email-columns": "Email Columns | Two or three columns in a mail that stand below each other on a phone.",
       "email-frame": "Email Frame | The outer page of a mail, and the function that writes the HTML to send.",
       "masonry": "Masonry | Packs cards of different heights into columns without holes between them.",
       "section-parts": "Section Parts | The width, space, ground and heading that every section of a website shares."
@@ -244,8 +247,12 @@
       "allergen-filter": "Allergen Filter | Asks what somebody can't eat, and marks what is in each dish of a menu.",
       "balance-card": "Balance Card | An account with its balance and what can be spent, and a button that covers both.",
       "bundle-picker": "Bundle Picker | Offers things that go together, each to take or leave, with one price for all.",
+      "buy-box": "Buy Box | Price, options, stock, quantity and the buy button of one product, in one state.",
       "cart": "Cart | The shopping cart: its lines, what was removed, its total and the way to pay.",
+      "checkout-parts": "Checkout Parts | The page of a checkout: contact, address, delivery and payment, with the order beside them.",
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
+      "email-button": "Email Button | A button for a mail that can be pressed anywhere on its face, without a picture.",
+      "email-lines": "Email Lines | What was bought with picture, number and price, and the sums beneath, in a mail.",
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
       "journey-card": "Journey Card | One connection by train, bus or plane, with its times, its changes and its price.",
       "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
@@ -288,7 +295,8 @@
     },
     "sections-heroes": {
       "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold.",
-      "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row."
+      "hero-portfolio": "Portfolio Hero | Somebody's own page: who, what, free from when, and the newest work in a row.",
+      "hero-statement": "Statement Hero | One sentence as large as the page, with small pictures between its words."
     },
     "sections-frames": {
       "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
@@ -311,6 +319,8 @@
       "features-rows": "Features in Rows | Three or four features in turn, picture and text changing sides from row to row.",
       "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points.",
       "features-projects": "Features: Selected Work | Finished projects as large pictures with name, year and kind, to filter by kind.",
+      "features-services": "Features: Services List | What a business offers, one wide row each with a price from and a link.",
+      "steps-timeline": "How It Works: Down the Page | The steps of something long, one below the other, each with its share of the whole time.",
       "steps-row": "Steps in a Row | Three to five numbered steps on one line, each with the time that it takes."
     },
     "sections-pricing": {
@@ -320,12 +330,15 @@
     "sections-proof": {
       "testimonials-cases": "Customer Stories | Stories of customers as cards: who, what was done, one result, and the way to read it.",
       "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
+      "logos-marquee": "Logos: Moving Rows | Marks that glide past in one or two rows, with a button that stops them.",
       "numbers-row": "Numbers in a Row | Two to five large figures side by side, each with what it counts.",
+      "numbers-split": "Numbers: With a Story | A few figures with a sentence each, beside the words that say why these are counted.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
     },
     "sections-contact": {
       "cta-bar": "Call to Action in One Row | A slim band with a sentence at one end and the button at the other.",
+      "cta-light": "Call to Action: Over Light | A dark panel with moving light behind one large sentence, for the end of a showy page.",
       "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
