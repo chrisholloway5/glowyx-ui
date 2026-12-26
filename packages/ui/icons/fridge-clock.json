@@ -1,0 +1,17 @@
+{
+  "id": "fridge-clock",
+  "title": "Fridge with clock",
+  "category": "appliances",
+  "tags": [
+    "refrigerator history",
+    "recent refrigerator",
+    "scheduled refrigerator",
+    "refrigerator time",
+    "fridge history",
+    "recent fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-clock", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

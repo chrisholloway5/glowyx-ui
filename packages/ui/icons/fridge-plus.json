@@ -1,0 +1,17 @@
+{
+  "id": "fridge-plus",
+  "title": "Fridge with plus",
+  "category": "appliances",
+  "tags": [
+    "add refrigerator",
+    "new refrigerator",
+    "create refrigerator",
+    "extra refrigerator",
+    "add fridge",
+    "new fridge"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-plus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

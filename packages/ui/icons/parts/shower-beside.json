@@ -1,0 +1,10 @@
+{
+  "title": "Shower without its water, for a badge under it",
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 21.75], [3.75, 2.25, 3.75], [14.25, 2.25, 3.75], [14.25, 6]]
+    },
+    { "role": "body", "path": "M8.25 11.25a6 5.25 0 0 1 12 0z" }
+  ]
+}

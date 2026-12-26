@@ -1,0 +1,17 @@
+{
+  "id": "fridge-down",
+  "title": "Fridge with arrow down",
+  "category": "appliances",
+  "tags": [
+    "download refrigerator",
+    "refrigerator down",
+    "save refrigerator",
+    "lower refrigerator",
+    "download fridge",
+    "fridge down"
+  ],
+  "shapes": [
+    { "part": "fridge-blank" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

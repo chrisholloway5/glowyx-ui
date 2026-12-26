@@ -1,0 +1,9 @@
+{
+  "title": "Doorbell further left, for a badge",
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 10.5, 19.5, 3] },
+    { "role": "cut", "circle": [9, 8.25, 2.25] },
+    { "role": "dot", "circle": [9, 16.5, 1.75] },
+    { "role": "line", "arc": [9, 8.25, 9.75, -22, 22] }
+  ]
+}
