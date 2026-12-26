@@ -35,8 +35,11 @@ test("a long figure stays on its line and in its place", { tag }, async ({ page 
       expect(wrong, `at ${width} px`).toEqual([]);
       const sizes = await page
         .locator("dd > bdi")
-        .evaluateAll((figures) => figures.map((figure) => getComputedStyle(figure).fontSize));
-      expect(new Set(sizes).size, `sizes at ${width} px: ${sizes}`).toBe(1);
+        .evaluateAll((figures) =>
+          figures.map((figure) => Number.parseFloat(getComputedStyle(figure).fontSize)),
+        );
+      // Equal columns differ by a 64th of a pixel, and so do the sizes a little.
+      expect(Math.max(...sizes) - Math.min(...sizes), `sizes at ${width} px`).toBeLessThan(0.1);
     }
   }
 });
