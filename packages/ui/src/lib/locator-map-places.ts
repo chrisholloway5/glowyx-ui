@@ -51,11 +51,11 @@ export interface LocatorMapFrameOptions {
   view: "fit" | "all";
   /** Width by height. Without it a map of the reader's own keeps its shape. */
   ratio?: number | undefined;
+  /** Between the outermost places and the edge, as a part of the width. Default 0.1. */
+  room?: number | undefined;
 }
 
 const WIDTH = 1000;
-/** Room between a pin and the edge, as a part of the width. */
-const ROOM = 0.1;
 /** How far in people can go, and for how much of that the coast is drawn. */
 const MOST = 8;
 /** From side to side, in degrees: the closest that the world's coasts look well, and the closest they are good for. */
@@ -70,11 +70,11 @@ const isPlace = ({ latitude, longitude }: GeoPlace) =>
 
 function worldFrame(
   places: readonly GeoPlace[],
-  { view, ratio }: LocatorMapFrameOptions,
+  { view, ratio, room = 0.1 }: LocatorMapFrameOptions,
 ): LocatorMapFrame {
   const height = ratio && WIDTH / ratio;
   const shown = view === "fit" ? places.filter(isPlace) : [];
-  const size = { width: WIDTH, height: height ?? WIDTH / 1.6, padding: WIDTH * ROOM };
+  const size = { width: WIDTH, height: height ?? WIDTH / 1.6, padding: WIDTH * room };
   const close = (what: readonly GeoPlace[]) => {
     const map = projection("mercator").fit(what, size);
     const at = (x: number) => map.invert({ x, y: map.height / 2 }) ?? { longitude: 0, latitude: 0 };
@@ -84,7 +84,7 @@ function worldFrame(
   let near = shown.length > 0 ? close(shown) : undefined;
   if (near && near.degrees < CLOSE) {
     const { latitude, longitude } = near.middle;
-    const half = CLOSE * (0.5 - ROOM);
+    const half = CLOSE * (0.5 - room);
     near = close([
       ...shown,
       { latitude, longitude: longitude - half },
@@ -128,7 +128,7 @@ function between([west, south, east, top]: LocatorMapBounds, place: GeoPlace): P
 function ownFrame(
   map: LocatorMapDrawing | LocatorMapPicture,
   places: readonly GeoPlace[],
-  { view, ratio }: LocatorMapFrameOptions,
+  { view, ratio, room = 0.1 }: LocatorMapFrameOptions,
 ): LocatorMapFrame {
   const [left, top, width, height] =
     "path" in map ? map.viewBox : ([0, 0, map.width, map.height] as const);
@@ -162,8 +162,8 @@ function ownFrame(
     );
     // Never closer than a third of the map: people have to see where in the town they are.
     const needed = Math.max(
-      across.length / (1 - 2 * ROOM),
-      (down.length * shape) / (1 - 2 * ROOM * shape),
+      across.length / (1 - 2 * room),
+      (down.length * shape) / (1 - 2 * room * shape),
       Math.min(width, height * shape) / 3,
     );
     if (needed < w) {

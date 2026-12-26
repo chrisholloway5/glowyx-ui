@@ -220,6 +220,7 @@ function useFrame(
   places: string,
   view: "fit" | "all",
   ratio: number | undefined,
+  room: number,
 ) {
   return useMemo(() => {
     const read = JSON.parse(places) as [number | null, number | null][];
@@ -227,8 +228,8 @@ function useFrame(
       latitude: latitude ?? Number.NaN,
       longitude: longitude ?? Number.NaN,
     }));
-    return frameOf(map, known, { view, ratio });
-  }, [map, places, view, ratio]);
+    return frameOf(map, known, { view, ratio, room });
+  }, [map, places, view, ratio, room]);
 }
 
 /**
@@ -266,6 +267,8 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
     JSON.stringify(pins.map(({ props }) => [props.latitude, props.longitude])),
     view,
     ratio,
+    // The buttons stand in a corner of it.
+    interactive ? 0.16 : 0.1,
   );
   const { points, viewBox } = frame;
   const places = pins.map(({ props }, index): Place => {
@@ -383,7 +386,8 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
           viewBox={viewBox.map(round).join(" ")}
           className={cn(
             "pointer-events-none absolute inset-0 -z-1 block size-full",
-            map === "world" && view === "fit" && !interactive && fade,
+            // The frame may be higher than the map, whose land goes on there.
+            interactive ? "overflow-visible" : map === "world" && view === "fit" && fade,
           )}
         >
           <path
@@ -456,8 +460,7 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
                   seen.current = next;
                 }}
                 onViewCommitted={(next) => setZoom(next.zoom)}
-                // The frame has the map's own shape, or the land would end within it.
-                className="bg-transparent [--glowyx-pan-zoom-max-height:none] [&>[data-slot=pan-zoom-shape]]:min-h-0"
+                className="bg-transparent [--glowyx-pan-zoom-max-height:none]"
               >
                 <PanZoomContent width={viewBox[2]} height={viewBox[3]}>
                   {drawing}
@@ -668,10 +671,8 @@ const Rows = forwardRef<HTMLUListElement, RowsProps>(function Rows(
             data-slot="locator-map-row"
             data-current={isChosen ? "" : undefined}
             className={cn(
-              "flex min-w-0 gap-3 rounded-lg px-3 py-2.5 data-current:bg-muted not-data-current:has-[[data-slot=locator-map-row-button]:hover]:bg-muted/60",
-              // Inside its edge, or a list that scrolls would cut it off.
-              "has-[[data-slot=locator-map-row-button]:focus-visible]:inset-ring-(length:--glowyx-ring-width,3px) has-[[data-slot=locator-map-row-button]:focus-visible]:inset-ring-ring",
-              "forced-colors:data-current:outline-2 forced-colors:data-current:outline-[Highlight] forced-colors:data-current:-outline-offset-2 forced-colors:has-[[data-slot=locator-map-row-button]:focus-visible]:outline-3 forced-colors:has-[[data-slot=locator-map-row-button]:focus-visible]:outline-[Highlight]",
+              "relative flex min-w-0 gap-3 rounded-lg px-3 py-2.5 data-current:bg-muted not-data-current:has-[[data-slot=locator-map-row-button]:hover]:bg-muted/60",
+              "forced-colors:data-current:outline-1 forced-colors:data-current:outline-[Highlight] forced-colors:data-current:-outline-offset-1",
             )}
           >
             {place.variant === "number" ? (
@@ -695,7 +696,12 @@ const Rows = forwardRef<HTMLUListElement, RowsProps>(function Rows(
                 aria-current={isChosen || undefined}
                 data-slot="locator-map-row-button"
                 onClick={() => choose(place.value, true)}
-                className="block w-full cursor-pointer border-0 bg-transparent p-0 text-start text-sm/6 outline-hidden"
+                className={cn(
+                  "block w-full cursor-pointer border-0 bg-transparent p-0 text-start text-sm/6 outline-hidden",
+                  // Its ring goes round the row, inside the edge: a list that scrolls would cut it off.
+                  "after:pointer-events-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:after:inset-ring-ring",
+                  "forced-colors:focus-visible:after:outline-3 forced-colors:focus-visible:after:outline-[Highlight] forced-colors:focus-visible:after:-outline-offset-3",
+                )}
               >
                 <span data-slot="locator-map-row-title" className="block font-medium wrap-anywhere">
                   {place.title}
