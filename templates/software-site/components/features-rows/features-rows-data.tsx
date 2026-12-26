@@ -1,6 +1,6 @@
 import { SceneCalendar, SceneChart, SceneChecklist } from "glowyx-ui";
 import type { ReactNode } from "react";
-import { featurePages } from "@/content/site";
+import { featurePages, site } from "@/content/site";
 
 export interface FeatureRow {
   /** One word for the step or the part. */
@@ -18,15 +18,14 @@ export interface FeatureRow {
 
 export const text = {
   title: "From the first idea to the last chair",
-  description: "One event goes through many hands. Loomferry keeps it in one piece.",
+  description: `One event goes through many hands. ${site.name} keeps it in one piece.`,
 };
 
 export const rows: readonly FeatureRow[] = [
   {
     label: "Before",
     title: "Give every job its hour, and somebody to do it",
-    description:
-      "Write down what has to happen before the doors open. Loomferry spreads it over the week, around the shifts that people already have.",
+    description: `Write down what has to happen before the doors open. ${site.name} spreads it over the week, around the shifts that people already have.`,
     points: [
       "Starts from last year's plan, if there is one",
       "Finds the hour that suits everybody",

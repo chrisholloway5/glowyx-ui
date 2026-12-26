@@ -1,8 +1,9 @@
 import { type BreadcrumbsEntry, SamplePicture } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { site } from "@/content/site";
 
 export const text = {
-  title: "Loomferry for museums",
+  title: `${site.name} for museums`,
   description:
     "Forty rooms, one long night, and every guide in the right place. This is how houses with a collection plan theirs.",
   action: { label: "See a finished plan", href: "#example" },

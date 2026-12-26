@@ -1,4 +1,3 @@
-import { SampleLogo } from "glowyx-ui";
 import { CalendarDaysIcon, ListChecksIcon, SquareKanbanIcon, TableIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { type Feature, features } from "@/content/features";
@@ -38,8 +37,7 @@ export const labels = {
   close: "Close",
 };
 
-/** An `img` with the company's name as its `alt` does as well. */
-export const brand: ReactNode = <SampleLogo name="Loomferry" mark={12} />;
+export { brand } from "@/content/brand";
 
 const { board, calendar, checklists, places: ofPlaces } = features;
 

@@ -1,4 +1,3 @@
-import { SampleLogo } from "glowyx-ui";
 import { MailIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { features } from "@/content/features";
@@ -26,8 +25,8 @@ export interface FooterPlace {
 }
 
 export const text = {
-  description: "Loomferry helps small houses put on good evenings.",
-  rights: "© 2026 Loomferry",
+  description: `${site.name} helps small houses put on good evenings.`,
+  rights: `© 2026 ${site.name}`,
 };
 
 export const labels = {
@@ -37,8 +36,7 @@ export const labels = {
   newTab: "opens in a new tab",
 };
 
-/** An `img` with the company's name as its `alt` does as well. */
-export const brand: ReactNode = <SampleLogo name="Loomferry" mark={12} />;
+export { brand } from "@/content/brand";
 
 const { board, calendar, checklists, places: ofPlaces } = features;
 

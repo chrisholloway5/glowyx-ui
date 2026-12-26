@@ -3,12 +3,14 @@ import { type Feature, features } from "./features";
 /** Set when the site stands below a path, such as "/shop". */
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+/** The name, here and nowhere else. */
+const name = "Loomferry";
+
 export const site = {
-  name: "Loomferry",
+  name,
   /** Where it stands on the web: for the sitemap, and for links that people share. */
   url: "https://loomferry.example",
-  description:
-    "Loomferry turns the date of an event into jobs, and gives each one a name and an hour.",
+  description: `${name} turns the date of an event into jobs, and gives each one a name and an hour.`,
   email: "hello@loomferry.example",
   /** Of the pictures that stand beside a shared link, and of the bar around the page on a phone. */
   colour: "#6a3fd6",

@@ -7,6 +7,7 @@ import {
   WifiOffIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { site } from "@/content/site";
 
 export interface GridFeature {
   icon: ReactNode;
@@ -20,7 +21,7 @@ export interface GridFeature {
 
 export const text = {
   title: "The small jobs take care of themselves",
-  description: "Loomferry does the parts of an evening that nobody thanks you for.",
+  description: `${site.name} does the parts of an evening that nobody thanks you for.`,
 };
 
 /** Three to nine. */
