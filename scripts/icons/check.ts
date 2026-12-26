@@ -62,6 +62,7 @@ export const limits = {
 /** A name for a shape in a complaint, such as `shape 2 (cut, part "file")`. */
 const nameOf = ({ group, role, parts }: Shape) =>
   `shape ${group + 1} (${role}${parts.length > 0 ? `, part "${parts.at(-1)}"` : ""})`;
+const isBadge = ({ parts }: Shape) => parts.some((part) => part.startsWith("badge-"));
 const place = ([x, y]: Point) => `${x.toFixed(1)},${y.toFixed(1)}`;
 const percent = (share: number) => `${Math.round(share * 100)} %`;
 
@@ -108,8 +109,7 @@ function checkPlace(one: Drawing, shapes: readonly Shape[], report: Report): voi
   // With a badge, the thing itself stays where it is without one.
   const thing = inkBox(
     one.shapes.filter(
-      ({ only, parts }) =>
-        only !== "solid" && !parts.some((part) => part.startsWith("badge-") || part === "slash"),
+      (shape) => shape.only !== "solid" && !isBadge(shape) && !shape.parts.includes("slash"),
     ),
   );
   const x = (thing.left + thing.right) / 2 - 12;
@@ -299,11 +299,13 @@ export async function examine(one: Drawing): Promise<Complaint[]> {
   const complaints: Complaint[] = [];
   const report: Report = (name, level, text) => complaints.push({ name, level, text });
   const shapes = visibleShapes(one.shapes, pens.outline);
-  if (one.shapes.length > limits.shapes) {
+  // A badge has been looked at by itself: the thing it stands on is counted.
+  const count = one.shapes.filter((shape) => !isBadge(shape)).length;
+  if (count > limits.shapes) {
     report(
       "shapes",
       "mend",
-      `${one.shapes.length} shapes, at most ${limits.shapes}: leave out what isn't needed to know it`,
+      `${count} shapes, at most ${limits.shapes}: leave out what isn't needed to know it`,
     );
   }
   checkPlace(one, shapes, report);
@@ -373,7 +375,6 @@ export interface Checked {
 
 /** A drawing's badge and what it stands on. */
 function badgeOf({ shapes }: Drawing): Pick<Checked, "badge" | "thing"> {
-  const isBadge = ({ parts }: Shape) => parts.some((part) => part.startsWith("badge-"));
   const badge = shapes.find(isBadge)?.parts.find((part) => part.startsWith("badge-"));
   if (!badge) return {};
   const thing = shapes.filter((shape) => !isBadge(shape)).map(({ parts: _, ...own }) => own);
