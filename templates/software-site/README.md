@@ -22,7 +22,17 @@ Loomferry doesn't exist, and nor do its customers. In this order you never see h
 7. **Words of a section:** the file that ends in `-data.tsx`, beside the section in `components/`. Where a page gives a section words of its own, they stand with the page in `app/`.
 8. **Customers:** the names in `components/logos-row/logos-row-data.tsx` are invented, and the quotes in `components/testimonials-grid/testimonials-grid-data.tsx` are samples. The page says so with the word Sample until no `sample: true` is left in both files. Put in customers who agreed to stand there and what they have said, or take both sections out of `app/page.tsx`.
 
-The drawn screens are components of Glowyx UI. Put pictures of your product in their place: `<img src="/board.png" width="1600" height="1200" alt="…" />`.
+## Pictures of your product
+
+The eight screens of Loomferry lie in `public/product/`, and `content/pictures.ts` says what each shows, for people who don't see it. Put yours in their place, under the same names and in the same sizes, and write their sentences anew:
+
+| File | Size | Where it is seen |
+|---|---|---|
+| `board-light.avif`, `board-dark.avif` | 1344 by 1008 | On a wide page, by day and by night |
+| `board-detail-light.avif`, `board-detail-dark.avif` | 1080 by 810 | On a phone, and in the three rows of the first page. A part of the screen, 360 pixels wide, that can be read there |
+| `board-wide-light.avif`, `board-wide-dark.avif` | 1960 by 1120 | In the frame at the top of the first page |
+
+Other sizes and other endings stand in `components/product-picture.tsx`. With one picture for day and night, take `<img src="/board.png" width="1600" height="1200" alt="…" />` instead of `<ProductPicture name="board" />`: every place takes any element.
 
 ## Two forms wait for your server
 

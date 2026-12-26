@@ -67,6 +67,9 @@ export default {
       text: "Prices, currency and what is in each plan stand once, in `content/prices.ts`: the cards, the table, the form and the sentences about the free plan take them from there. The features stand in `content/features.ts`, and what their pages say in `content/feature-pages.tsx`.",
     },
     {
+      text: "The pictures of the product lie in `public/product/`, by day and by night, and with a part of each for phones. Put yours there under the same names, and say in `content/pictures.ts` what they show.",
+    },
+    {
       text: "The site runs without a server, and its two forms send nothing until one answers. Put your requests into `startPlan` in `lib/start.ts` and `send` in `components/contact-split/contact-split-form.tsx`.",
     },
     {

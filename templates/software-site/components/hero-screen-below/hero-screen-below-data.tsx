@@ -1,6 +1,6 @@
-import { SceneBoard } from "glowyx-ui";
 import { BellRingIcon, ListChecksIcon, UsersRoundIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { ProductPicture } from "@/components/product-picture";
 import { eventsAYear, freeEvents } from "@/content/prices";
 import { places, site } from "@/content/site";
 
@@ -23,13 +23,8 @@ export const text = {
   address: `${new URL(site.url).host}/open-house`,
 };
 
-/**
- * Any element of 16:10 or wider, such as an `img` with its `width` and `height` and an empty `alt`. This one
- * shows a quarter of itself on a phone, where the whole would be too small to read.
- */
-export const screen: ReactNode = (
-  <SceneBoard ratio="wide" crop="start" label="" className="@2xl:[--glowyx-sample-scenes-crop:0]" />
-);
+/** Any element of 16:10 or wider, such as an `img` with its `width` and `height` and an empty `alt`. */
+export const screen: ReactNode = <ProductPicture name="board" view="wide" alt="" />;
 
 /** Three things that can be seen on the screen, so that nothing is told by the picture alone. */
 export const captions: readonly ScreenCaption[] = [

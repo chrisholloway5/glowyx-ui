@@ -1,11 +1,13 @@
 /** What Software Product promises beyond what every template does. */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import sharp from "sharp";
 import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { features } from "../../../../templates/software-site/content/features.ts";
+import { pictures } from "../../../../templates/software-site/content/pictures.ts";
 import {
   contents,
   eventsAYear,
@@ -208,4 +210,54 @@ test("keeps to one address for mail, and says that the message of a sample goes 
   await message.getByLabel("Message").fill("Can we bring our own chairs?");
   await message.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator("main")).toContainText("This is a sample, and nothing was sent.");
+});
+
+test("has each picture of the product by day and by night, in its size and light", async () => {
+  const folder = join(repo, folderOf(id), "public/product");
+  const sizes = { "": [1344, 1008], "-detail": [1080, 810], "-wide": [1960, 1120] };
+  const wanted = Object.keys(pictures).flatMap((name) =>
+    (name === "board" ? ["", "-detail", "-wide"] : ["", "-detail"]).flatMap((view) =>
+      ["light", "dark"].map((mode) => ({ file: `${name}${view}-${mode}.avif`, view })),
+    ),
+  );
+  expect(readdirSync(folder).sort()).toEqual(wanted.map(({ file }) => file).sort());
+  for (const { file, view } of wanted) {
+    const { width, height } = await sharp(join(folder, file)).metadata();
+    expect([width, height], file).toEqual(sizes[view as keyof typeof sizes]);
+    expect(statSync(join(folder, file)).size, file).toBeLessThan(60_000);
+  }
+});
+
+for (const [mode, width, file] of [
+  ["light", 1280, "board-wide-light"],
+  ["dark", 1280, "board-wide-dark"],
+  ["light", 390, "board-detail-light"],
+  ["dark", 390, "board-detail-dark"],
+] as const) {
+  test(`loads one picture of the board, ${file}, and keeps its place before`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const loaded: string[] = [];
+    page.on("request", (request) => {
+      const [, name] = /\/product\/(board-.+)\.avif$/.exec(request.url()) ?? [];
+      if (name) loaded.push(name);
+    });
+    await openTemplate(page, { id, show: "/" }, mode === "dark" ? { mode } : {});
+    const picture = page.locator("[data-slot=browser-frame] img").filter({ visible: true });
+    await expect(picture).toHaveCount(1);
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => loaded).toEqual([file]);
+    // Without the tilt with which the frame begins.
+    const shape = await picture.evaluate((img: HTMLImageElement) => [
+      img.offsetWidth,
+      img.offsetHeight,
+    ]);
+    const [wide = 0, high = 0] = width > 672 ? [1960, 1120] : [1080, 810];
+    expect(Math.abs((shape[1] ?? 0) - ((shape[0] ?? 0) * high) / wide)).toBeLessThanOrEqual(1);
+  });
+}
+
+test("says of each picture beside a feature what it shows, once", async ({ page }) => {
+  await open(page, "/features/calendar/");
+  await expect(page.getByRole("img", { name: pictures.calendar })).toHaveCount(1);
+  await expect(page.getByRole("img", { name: pictures.things })).toHaveCount(1);
 });
