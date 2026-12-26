@@ -5,6 +5,8 @@ export interface PlanChoice {
   plan: string;
   period: "month" | "year";
   seats: number;
+  /** For a plan that isn't sold any more, and so isn't among `plans`. */
+  name?: string;
 }
 
 /** A change that was made earlier and starts on `date`: "2026-07-15". */
@@ -18,7 +20,7 @@ export interface PlanQuote {
   startsAt: string;
   /** What the sum is made of, line by line. A credit is below nought. */
   lines: readonly { text: string; amount: string }[];
-  /** What is charged at once. */
+  /** What is charged at once, never below nought. What is left of a credit belongs into `next`. */
   dueNow: string;
   /** What is charged after that, and when. */
   next: { amount: string; date: string } | null;
@@ -153,6 +155,11 @@ export const labels = {
   /** The payment may have gone through all the same. */
   offline:
     "No answer came, so it may have been paid or not. Trying again is safe: the same change is never paid twice.",
+  /** Something else was chosen after that. */
+  unsure:
+    "No answer came to the change before this one, so it may have been paid or not. Load this page again before you change something else.",
+  slow: "This takes longer than usual. It is still under way: please keep this page open.",
+  wait: "That was too often. Wait a while, and try again.",
   error: "Error:",
   /** Stands there until `actions` are yours. */
   sample: "This is a sample: nothing was paid or changed.",

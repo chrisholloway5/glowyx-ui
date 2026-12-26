@@ -23,7 +23,6 @@ import {
   type SettingsPanelProps,
   SettingsPanelTitle,
   Skeleton,
-  useFormSubmit,
 } from "glowyx-ui";
 import { CheckIcon, MinusIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -40,6 +39,7 @@ import {
   type PlanChoice,
   type PlanQuote,
 } from "./settings-plans-data";
+import { isSame, usePlanChange } from "./settings-plans-order";
 import { pretend } from "./settings-plans-sample";
 
 interface Options {
@@ -87,16 +87,11 @@ export interface SettingsPlansProps extends Omit<SettingsPanelProps, "children" 
 }
 
 const breaks = "wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal";
-const isSame = (one: PlanChoice | null, other: PlanChoice | null) =>
-  one?.plan === other?.plan && one?.period === other?.period && one?.seats === other?.seats;
-
 /** A plan with one of its prices, or the picker would bring a second switch for them. */
 const pricedBy = (plan: PlanPickerOption, period: PlanChoice["period"]): PlanPickerOption =>
   plan.prices?.[period] === undefined
     ? plan
     : { ...plan, price: undefined, prices: { [period]: plan.prices[period] } };
-
-type Asked = { of: PlanChoice; quote?: PlanQuote; hasFailed?: boolean };
 
 /** Another plan, period or number of people, with the sum before anything happens. */
 export function SettingsPlans({
@@ -124,92 +119,54 @@ export function SettingsPlans({
   const Below = `h${headingLevel + 1}` as "h3";
   const isSample = actions === pretend;
   const heading = useRef<HTMLHeadingElement>(null);
+  const summary = useRef<HTMLHeadingElement>(null);
   const textId = useId();
 
-  // What was changed here counts until the page hands in something newer.
-  const given = { current: givenCurrent, coming: givenComing };
-  const [changed, setChanged] = useState({ of: given, is: given });
-  const isOurs = isSame(changed.of.current, givenCurrent) && isSame(changed.of.coming, givenComing);
-  const { current, coming } = isOurs ? changed.is : given;
-  /** What goes on by itself when nobody does anything. */
-  const standing = coming ?? current;
-  const [choice, setChoice] = useState<PlanChoice>(standing);
-  const [asked, setAsked] = useState<Asked>();
-  const [tries, setTries] = useState(0);
+  /** The title that takes the focus, as the button that had it goes. */
+  const [next, setNext] = useState<{ title: typeof heading }>();
+  useEffect(() => {
+    const title = next?.title.current;
+    if (!title) return;
+    const { activeElement, body } = title.ownerDocument;
+    // Somebody may have gone on to something else while the answer was on its way.
+    if (!activeElement || activeElement === body) title.focus();
+  }, [next]);
+
   const [said, setSaid] = useState("");
-  const isNothing = isSame(choice, standing);
-
-  const latest = useRef(actions);
+  const { current, coming, choice, isNothing, quote, failed, pending, isSlow, message, ...order } =
+    usePlanChange({
+      current: givenCurrent,
+      coming: givenComing,
+      people,
+      actions,
+      labels,
+      onDone: (now) => {
+        const done = now.coming
+          ? labels.doneOn(day(now.coming.date))
+          : labels.done(nameOf(now.current));
+        setSaid(isSample ? labels.sample : done);
+        setNext({ title: heading });
+      },
+    });
+  const write = (change: Partial<PlanChoice>) => {
+    setSaid("");
+    order.choose(change);
+  };
+  const hadFailed = useRef(false);
   useEffect(() => {
-    latest.current = actions;
-  });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `tries` asks once more for the same choice
-  useEffect(() => {
-    if (isNothing) return;
-    const request = new AbortController();
-    // Somebody who presses plus five times asks once.
-    const timer = setTimeout(async () => {
-      try {
-        const quote = await latest.current.quote(choice, { signal: request.signal });
-        if (!request.signal.aborted) setAsked({ of: choice, quote });
-      } catch {
-        if (!request.signal.aborted) setAsked({ of: choice, hasFailed: true });
-      }
-    }, 300);
-    return () => {
-      clearTimeout(timer);
-      request.abort();
-    };
-  }, [choice, isNothing, tries]);
-
-  const isReady = asked !== undefined && isSame(asked.of, choice);
-  const quote = isReady ? asked.quote : undefined;
-  const hasFailed = isReady && asked.hasFailed === true;
+    if (hadFailed.current && !failed) setNext({ title: summary });
+    hadFailed.current = failed !== null;
+  }, [failed]);
 
   const plan = plans.find((one) => one.id === choice.plan);
-  const nameOf = (id: string) => plans.find((one) => one.id === id)?.name ?? "";
+  const nameOf = (one: PlanChoice) =>
+    plans.find(({ id }) => id === one.plan)?.name ??
+    [givenCurrent, givenComing].find((has) => has?.plan === one.plan)?.name ??
+    one.plan;
   const currency = plan?.currency ?? "USD";
   const money = (amount: string) => formatMoney(amount, { currency, locale });
   const day = (date: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
-
-  /** The same for each try of one choice, until your server has said yes or no to it. */
-  const key = useRef<{ of: PlanChoice; is: string }>(undefined);
-  const { submit, pending, message, reset } = useFormSubmit<PlanQuote, never>(
-    async ({ dueNow }, options) => {
-      if (!key.current || !isSame(key.current.of, choice)) {
-        key.current = { of: choice, is: crypto.randomUUID() };
-      }
-      const answer = await actions.change({ ...choice, dueNow, key: key.current.is }, options);
-      if (answer && !answer.ok) {
-        // That try is over. The next one is a new one, and its sum may be another.
-        key.current = undefined;
-        setTries((count) => count + 1);
-      }
-      return answer;
-    },
-    {
-      offlineMessage: labels.offline,
-      onDone: (_, { startsAt }) => {
-        const next =
-          startsAt === "now"
-            ? { current: choice, coming: null }
-            : { current, coming: { ...choice, date: startsAt } };
-        setChanged({ of: given, is: next });
-        const done = next.coming
-          ? labels.doneOn(day(next.coming.date))
-          : labels.done(nameOf(choice.plan));
-        setSaid(isSample ? labels.sample : done);
-        heading.current?.focus();
-      },
-    },
-  );
-  const write = (change: Partial<PlanChoice>) => {
-    if (pending) return;
-    reset();
-    setSaid("");
-    setChoice((now) => ({ ...now, ...change }));
-  };
 
   const isDue = quote !== undefined && Number(quote.dueNow) > 0;
   const isLater = quote !== undefined && quote.startsAt !== "now";
@@ -226,9 +183,9 @@ export function SettingsPlans({
           {title ?? labels.title}
         </SettingsPanelTitle>
         <SettingsPanelDescription>
-          {labels.now(nameOf(current.plan), current.seats, current.period)}{" "}
+          {labels.now(nameOf(current), current.seats, current.period)}{" "}
           {coming
-            ? labels.coming(nameOf(coming.plan), coming.seats, coming.period, day(coming.date))
+            ? labels.coming(nameOf(coming), coming.seats, coming.period, day(coming.date))
             : !locked && labels.nothingYet}
         </SettingsPanelDescription>
       </SettingsPanelHeader>
@@ -236,12 +193,7 @@ export function SettingsPlans({
         <SettingsPanelLock {...locked} />
       ) : (
         <SettingsPanelBody>
-          <InlineMessage
-            size="md"
-            tone={isSample ? "info" : "success"}
-            live="polite"
-            className="empty:hidden"
-          >
+          <InlineMessage size="md" tone={isSample ? "info" : "success"} live="polite">
             {said}
           </InlineMessage>
           <MoneyProvider locale={locale}>
@@ -264,6 +216,7 @@ export function SettingsPlans({
             plans={plans.map((one) => pricedBy(one, choice.period))}
             value={choice.plan}
             onValueChange={(plan) => write({ plan })}
+            disabled={pending}
             period={choice.period}
             current={{ plan: current.plan, period: current.period }}
             quantity={choice.seats}
@@ -293,6 +246,7 @@ export function SettingsPlans({
             <QuantityStepper
               value={choice.seats}
               onValueChange={(seats) => write({ seats })}
+              disabled={pending}
               min={people}
               max={maxSeats}
               editable
@@ -319,22 +273,23 @@ export function SettingsPlans({
           </div>
 
           <div className="flex min-w-0 flex-col gap-3 rounded-lg bg-muted p-4 text-sm">
-            <Below className="font-medium">{labels.summary}</Below>
+            <Below ref={summary} tabIndex={-1} className="font-medium">
+              {labels.summary}
+            </Below>
             {isNothing ? (
               <p className="text-pretty">{coming ? labels.alreadyChosen : labels.unchanged}</p>
-            ) : hasFailed ? (
+            ) : failed ? (
               <div className="flex min-w-0 flex-col items-start gap-3">
                 <InlineMessage size="md" tone="error" toneLabel={labels.error} live="assertive">
-                  {labels.notWorkedOut}
+                  {/* It goes and comes back, or the second time wouldn't be read out. */}
+                  {failed.isAsking ? null : labels.notWorkedOut}
                 </InlineMessage>
                 <Button
                   variant="outline"
                   size="sm"
                   className={breaks}
-                  onClick={() => {
-                    setAsked(undefined);
-                    setTries((count) => count + 1);
-                  }}
+                  loading={failed.isAsking}
+                  onClick={order.askAgain}
                 >
                   {labels.retry}
                 </Button>
@@ -352,29 +307,24 @@ export function SettingsPlans({
               {quote && labels.said(money(quote.dueNow))}
             </p>
           </div>
+          {/* Not beside the button, which goes when there is no sum. The reason stays. */}
+          <InlineMessage size="md" tone="error" toneLabel={labels.error} live="assertive">
+            {message}
+          </InlineMessage>
+          <InlineMessage size="md" tone="info" live="polite">
+            {isSlow && labels.slow}
+          </InlineMessage>
         </SettingsPanelBody>
       )}
       {!locked && quote && !isNothing && !isOver && (
-        <SettingsPanelFooter
-          note={
-            <InlineMessage
-              size="md"
-              tone="error"
-              toneLabel={labels.error}
-              live="assertive"
-              className="empty:hidden"
-            >
-              {message}
-            </InlineMessage>
-          }
-        >
-          <Button size="sm" loading={pending} onClick={() => submit(quote)} className={breaks}>
+        <SettingsPanelFooter>
+          <Button size="sm" loading={pending} onClick={order.pay} className={breaks}>
             {isDue
               ? labels.pay(money(quote.dueNow))
               : isLater
                 ? labels.changeOn(day(quote.startsAt))
                 : coming && isSame(choice, current)
-                  ? labels.stay(nameOf(current.plan))
+                  ? labels.stay(nameOf(current))
                   : labels.change}
           </Button>
         </SettingsPanelFooter>

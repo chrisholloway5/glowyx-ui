@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { sumMoney } from "glowyx-ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -38,12 +38,20 @@ const now: data.PlanQuote = {
   dueNow: "10.80",
   next: { amount: "120.00", date: "2026-07-15" },
 };
-const later: data.PlanQuote = {
+const onItsDay: data.PlanQuote = {
   startsAt: "2026-07-15",
   lines: [],
   dueNow: "0.00",
   next: { amount: "45.00", date: "2026-07-15" },
 };
+/** An answer that comes when the test says so. */
+function later() {
+  let resolve = () => {};
+  const promise = new Promise<void>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
 const actionsWith = (own: Partial<PlanActions> = {}) => ({
   quote: vi.fn(async (): Promise<data.PlanQuote> => now),
   change: vi.fn(async () => {}),
@@ -86,9 +94,10 @@ describe("the sum", () => {
     const actions = actionsWith();
     render(<SettingsPlans actions={actions} />);
     await more();
-    await userEvent.click(await button("Pay $10.80 and change"));
+    const pay = await button("Pay $10.80 and change");
     expect(sumMoney(["108.00", "-97.20"], "USD")).toBe("10.80");
     expect(screen.getByText(labels.said("$10.80"))).toBeInTheDocument();
+    await userEvent.click(pay);
     expect(actions.change).toHaveBeenCalledWith(
       { ...current, seats: 10, dueNow: "10.80", key: expect.any(String) },
       expect.anything(),
@@ -152,7 +161,7 @@ describe("a smaller plan", () => {
   });
 
   it("starts on its day, says so, and can be taken back until then", async () => {
-    const quote = vi.fn(async () => later);
+    const quote = vi.fn(async () => onItsDay);
     const actions = actionsWith({ quote });
     render(<SettingsPlans actions={actions} people={4} />);
     await choose(/Starter/);
@@ -160,7 +169,7 @@ describe("a smaller plan", () => {
     expect(await screen.findByText(labels.doneOn("July 15, 2026"))).toBeInTheDocument();
     expect(screen.getByText(/From July 15, 2026 you have Starter for 9 people/)).toBeVisible();
     expect(screen.getByText(labels.alreadyChosen)).toBeInTheDocument();
-    quote.mockResolvedValue({ ...later, startsAt: "now" });
+    quote.mockResolvedValue({ ...onItsDay, startsAt: "now" });
     await choose(/Studio/);
     await userEvent.click(await button("Stay with Studio"));
     expect(await screen.findByText(labels.done("Studio"))).toBeInTheDocument();
@@ -204,6 +213,173 @@ describe("a payment", () => {
     expect(keys[0]).toBe(keys[1]);
     vi.restoreAllMocks();
   });
+});
+
+describe("a page that hands in something newer", () => {
+  const seats = () => screen.getByRole("textbox", { name: labels.seats });
+
+  it("offers nothing to pay as long as nothing was chosen here", async () => {
+    const actions = actionsWith();
+    const { rerender } = render(<SettingsPlans actions={actions} />);
+    // Somebody else took a tenth person meanwhile.
+    rerender(<SettingsPlans actions={actions} current={{ ...current, seats: 10 }} />);
+    expect(seats()).toHaveValue("10");
+    expect(screen.getByText(labels.unchanged)).toBeVisible();
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(actions.quote).not.toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: /Pay|Change/ })).toBeNull();
+  });
+
+  it("has the sum worked out anew, as it stood for a change from something else", async () => {
+    const quote = vi.fn(async (): Promise<data.PlanQuote> => now);
+    const actions = actionsWith({ quote });
+    const { rerender } = render(<SettingsPlans actions={actions} />);
+    await choose(/By the year/);
+    await button("Pay $10.80 and change");
+    quote.mockResolvedValue({ ...now, dueNow: "982.80" });
+    rerender(<SettingsPlans actions={actions} current={{ ...current, seats: 10 }} people={10} />);
+    expect(screen.queryByRole("button", { name: "Pay $10.80 and change" })).toBeNull();
+    await userEvent.click(await button("Pay $982.80 and change"));
+    // The year was chosen here, and the ten people are those that are there now.
+    expect(actions.change).toHaveBeenCalledWith(
+      { plan: "studio", period: "year", seats: 10, dueNow: "982.80", key: expect.any(String) },
+      expect.anything(),
+    );
+  });
+
+  it("isn't overruled by an older change, and the same change is a new one then", async () => {
+    const keys: string[] = [];
+    const change = vi.fn(async ({ key }: { key: string }) => void keys.push(key));
+    const actions = actionsWith({ change });
+    const { rerender } = render(<SettingsPlans actions={actions} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    expect(await screen.findByText(labels.done("Studio"))).toBeInTheDocument();
+    rerender(<SettingsPlans actions={actions} current={{ ...current, seats: 10 }} />);
+    // Somebody else went back to nine.
+    rerender(<SettingsPlans actions={actions} current={{ ...current }} />);
+    expect(seats()).toHaveValue("9");
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    await waitFor(() => expect(keys).toHaveLength(2));
+    expect(keys[0]).not.toBe(keys[1]);
+  });
+
+  it("while a payment is under way changes neither the button nor what was bought", async () => {
+    const answer = later();
+    const change = vi.fn(() => answer.promise);
+    const actions = actionsWith({ change });
+    const { rerender } = render(<SettingsPlans actions={actions} />);
+    await more();
+    const pay = await button("Pay $10.80 and change");
+    await userEvent.click(pay);
+    rerender(<SettingsPlans actions={actions} current={{ ...current, period: "year" }} />);
+    expect(pay).toBeVisible();
+    expect(screen.getByRole("radio", { name: /Starter/ })).toHaveAttribute("aria-disabled", "true");
+    answer.resolve();
+    expect(await screen.findByText(labels.done("Studio"))).toBeInTheDocument();
+    expect(screen.getByText(labels.now("Studio", 10, "month"), { exact: false })).toBeVisible();
+  });
+});
+
+describe("an answer without words", () => {
+  it.each([
+    [{ ok: false as const, retryAfter: 60 }, labels.wait],
+    [{ ok: false as const, errors: { seats: "Eleven at most." } }, "Eleven at most."],
+    [{ ok: false as const }, labels.offline],
+  ])("%j is still told", async (answer, words) => {
+    render(<SettingsPlans actions={actionsWith({ change: vi.fn(async () => answer) })} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    expect(await screen.findByText(words)).toBeInTheDocument();
+  });
+
+  it("keeps the reason when the sum can't be worked out after it", async () => {
+    const quote = vi
+      .fn<PlanActions["quote"]>()
+      .mockResolvedValueOnce(now)
+      .mockRejectedValue(new Error("no answer"));
+    const change = vi.fn(async () => ({ ok: false as const, message: "Your bank said no." }));
+    render(<SettingsPlans actions={actionsWith({ quote, change })} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    expect(await screen.findByText(labels.notWorkedOut)).toBeInTheDocument();
+    expect(screen.getByText("Your bank said no.")).toBeInTheDocument();
+  });
+
+  it("goes on warning when something else is chosen after no answer at all", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const change = vi.fn(async () => {
+      throw new Error("no answer");
+    });
+    const actions = actionsWith({ change });
+    const { rerender } = render(<SettingsPlans actions={actions} />);
+    await more();
+    await userEvent.click(await button("Pay $10.80 and change"));
+    expect(await screen.findByText(labels.offline)).toBeInTheDocument();
+    await more();
+    expect(screen.getByText(labels.unsure)).toBeVisible();
+    // It went through after all, and the page has heard of it.
+    rerender(<SettingsPlans actions={actions} current={{ ...current, seats: 10 }} />);
+    expect(screen.queryByText(labels.unsure)).toBeNull();
+    vi.restoreAllMocks();
+  });
+});
+
+describe("a long wait", () => {
+  it("for the payment is said, and nothing can be pressed twice", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const change = vi.fn(() => new Promise<never>(() => {}));
+    render(<SettingsPlans actions={actionsWith({ change })} />);
+    await user.click(screen.getByRole("button", { name: labels.moreSeats }));
+    const pay = await button("Pay $10.80 and change");
+    await user.click(pay);
+    expect(screen.queryByText(labels.slow)).toBeNull();
+    await act(async () => vi.advanceTimersByTime(10_000));
+    expect(screen.getByText(labels.slow)).toBeVisible();
+    await user.click(pay);
+    expect(change).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it("for the sum ends, and leaves the button to ask again", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const quote = vi
+      .fn<PlanActions["quote"]>()
+      .mockReturnValueOnce(new Promise(() => {}))
+      .mockResolvedValue(now);
+    render(<SettingsPlans actions={actionsWith({ quote })} />);
+    await user.click(screen.getByRole("button", { name: labels.moreSeats }));
+    await act(async () => vi.advanceTimersByTime(25_000));
+    expect(screen.getByText(labels.notWorkedOut)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: labels.retry }));
+    await button("Pay $10.80 and change");
+    // The button that was pressed has gone.
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: labels.summary })).toHaveFocus(),
+    );
+    vi.useRealTimers();
+  });
+});
+
+it("leaves the focus where somebody has gone meanwhile", async () => {
+  const answer = later();
+  const change = vi.fn(() => answer.promise);
+  render(<SettingsPlans actions={actionsWith({ change })} />);
+  await more();
+  await userEvent.click(await button("Pay $10.80 and change"));
+  const link = screen.getByRole("link", { name: labels.fewer });
+  link.focus();
+  answer.resolve();
+  expect(await screen.findByText(labels.done("Studio"))).toBeInTheDocument();
+  expect(link).toHaveFocus();
+});
+
+it("names a plan that isn't sold any more", () => {
+  render(<SettingsPlans current={{ ...current, plan: "early", name: "Early bird" }} />);
+  expect(screen.getByText(labels.now("Early bird", 9, "month"), { exact: false })).toBeVisible();
 });
 
 it("can't have fewer seats than people", () => {
