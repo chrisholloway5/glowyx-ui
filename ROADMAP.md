@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
+| [0.2.2: fixes](#022-fixes) | finished, not released yet |  |
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 184 finished, 22 being made, 169 to come, 436 fonts and pairings being made |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 12 being made, 332 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
@@ -150,7 +150,7 @@ Finished too, beside these pieces:
 
 | What | For | Steps done |
 |:---|:---|:---|
-| [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
+| [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 8 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
 | [Fonts: from 130 to more than 500](#fonts-from-130-to-more-than-500) | 0.3.0 | 2 of 5 |
@@ -166,16 +166,16 @@ A tick in this part means that the step is done. The whole is checked when it ha
 
 ### Repairs for 0.2.2
 
-For 0.2.2. What has a tick here is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/27), and waits for its second look.
+For 0.2.2. What has a tick here is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/27) and has had its second look.
 
 - [x] Long tables: with 1,000 rows, opening a menu beside one took the browser two seconds, and adding a row, or a letter in a field inside it, about one. With the repair each takes about a hundredth of a second or less.
 - [x] Nearly all of the 249 style rules behind it are rewritten, and tests refuse new ones of that kind.
 - [x] Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space without Tailwind CSS too.
 - [x] Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time stay on one line in Firefox.
-- [ ] A second look at the changed rules by somebody who didn't write them, so that nothing looks different by accident.
-- [ ] Holding all pages against how they looked before once more: on a narrow screen, on paper and with Tailwind CSS.
-- [ ] Three faults that the first long round of random tests found: colouring a shell command with one very long line, and searching 100,000 Korean letters in a row, take seconds; and an event that repeats each month loses a day where the clock goes back at night. They are mended on a branch, which has to be joined.
-- [ ] Some 15 repairs of components that are out, which were made for 0.3.0 first. They are being brought over, and [0.2.2](#022-fixes) names them.
+- [x] A second look at the changed rules by somebody who didn't write them, so that nothing looks different by accident. It found five faults, all mended.
+- [x] Holding the pages against how they looked before once more: all with Tailwind CSS, and a part of them on a narrow screen, on paper, from right to left, in Firefox and in the engine of Safari.
+- [x] Three faults that the first long round of random tests found: colouring a shell command with one very long line, and searching 100,000 Korean letters in a row, took seconds; and an event that repeats each month lost a day where the clock goes back at night.
+- [x] Some 15 repairs of components that are out, which were made for 0.3.0 first. They are brought over, and [0.2.2](#022-fixes) names them.
 - [ ] Bringing all of it to `main`, with every check green.
 
 ### Components that are being made
@@ -429,17 +429,17 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Charts:** they cope with numbers that are extremely small, and with years that no calendar has. One with a log scale no longer stays empty.
 - [x] **Trace Chart:** the time that a step waited no longer counts as its own work.
 - [x] **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
-- [ ] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page. This is so for most of them already. Colouring a very long shell command and searching a very long Korean text are still slow.
-- [ ] **Events that repeat:** one that comes each month isn't left out in the night when the clock goes back.
-- [ ] **Speed:** opening a menu beside a long table, adding a row and typing in a field inside it stay quick, and so does typing on a page in App Shell.
-- [ ] **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
-- [ ] **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
-- [ ] **The keyboard's place:** Mobile Nav, Phone Input, Lightbox and Expanding Card leave it where it went while they closed, such as in the heading of a new page.
-- [ ] **Country Select:** short names, such as Hong Kong, choose their country, also when a browser fills them in.
-- [ ] **Form:** a server's error doesn't turn up at another field when its own has gone.
-- [ ] **Narrow places:** a Link, Load More and the buttons at the foot of Mobile Nav break a long word.
-- [ ] **From right to left:** the number of what has no room stays "+3" in Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph.
-- [ ] **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Navbar, Nav Rail and Page Dots follow the focus ring of the page, Escape ends a drag over a grid of cells, the letters that match in Prompt Commands stay readable with forced colours, a window with a very long list opens sooner, and the animated weather and health icons need no script of their own.
+- [x] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page.
+- [x] **Events that repeat:** one that comes each month isn't left out in the night when the clock goes back.
+- [x] **Speed:** opening a menu beside a long table, adding a row and typing in a field inside it stay quick, and so does typing on a page in App Shell.
+- [x] **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
+- [x] **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
+- [x] **The keyboard's place:** Mobile Nav, Phone Input, Lightbox and Expanding Card leave it where it went while they closed, such as in the heading of a new page.
+- [x] **Country Select:** short names, such as Hong Kong, choose their country, also when a browser fills them in.
+- [x] **Form:** a server's error doesn't turn up at another field when its own has gone.
+- [x] **Narrow places:** a Link, Load More and the buttons at the foot of Mobile Nav break a long word.
+- [x] **From right to left:** the number of what has no room stays "+3" in Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph.
+- [x] **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Navbar, Nav Rail and Page Dots follow the focus ring of the page, Escape ends a drag over a grid of cells, the letters that match in Prompt Commands stay readable with forced colours, a window with a very long list opens sooner, and the animated weather and health icons need no script of their own.
 
 #### Before it can go out
 
