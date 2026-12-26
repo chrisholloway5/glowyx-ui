@@ -10,7 +10,7 @@ const title = (page: Page) => page.getByRole("heading", { level: 1 });
 const faults = (page: Page) =>
   title(page).evaluate((heading) => {
     const found: string[] = [];
-    for (const picture of heading.querySelectorAll<HTMLElement>("[aria-hidden]")) {
+    for (const picture of heading.querySelectorAll<HTMLElement>("span[aria-hidden]")) {
       const words = picture.parentElement?.firstChild as Text;
       const range = document.createRange();
       range.setStart(words, Math.max(0, words.length - 1));
@@ -29,7 +29,7 @@ const faults = (page: Page) =>
 test("no picture begins a line, at any width", { tag }, async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 800 });
   await open(page);
-  await expect(title(page).locator("[aria-hidden]")).toHaveCount(2);
+  await expect(title(page).locator("span[aria-hidden]")).toHaveCount(2);
   for (let width = 240; width <= 1410; width += 30) {
     await page.setViewportSize({ width, height: 800 });
     expect(await faults(page), `${width} px`).toEqual([]);

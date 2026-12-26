@@ -31,7 +31,9 @@ test("the whole row opens its link, and a row's own place is in the address", { 
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await open(page);
-  await page.getByText("From the first walk across the lawn").click();
+  // The link's surface lies over the words, so a press on them is one on the link.
+  const words = await page.getByText("From the first walk across the lawn").boundingBox();
+  await page.mouse.click((words?.x ?? 0) + 40, (words?.y ?? 0) + 10);
   await expect(page).toHaveURL(/#whole-gardens$/);
   await page.evaluate(() => {
     location.hash = "second-opinion";

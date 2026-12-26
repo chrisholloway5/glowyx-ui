@@ -159,8 +159,8 @@ function Figure({
           // As large as the page allows, and never wider than its own column.
           known &&
             (large
-              ? "text-[length:clamp(2rem,min(4rem+8cqi,(var(--room)-2rem)/var(--widest)),10rem)] leading-[0.9]"
-              : "text-[length:clamp(1.25rem,min(2.5rem+0.6cqi,(var(--room)/2-1.5rem)/var(--widest)),3.25rem)] leading-none"),
+              ? "text-[length:clamp(1rem,min(4rem+8cqi,(var(--room)-2rem)/var(--widest)),10rem)] leading-[0.9]"
+              : "text-[length:clamp(1rem,min(2.5rem+0.6cqi,(var(--room)/2-1.5rem)/var(--widest)),3.25rem)] leading-none"),
         )}
       >
         {known ? (
