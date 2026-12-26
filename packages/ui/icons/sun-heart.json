@@ -1,0 +1,14 @@
+{
+  "id": "sun-heart",
+  "title": "Sun with heart",
+  "category": "weather",
+  "tags": [
+    "loved sun",
+    "liked sun",
+    "sun wishlist",
+    "health sun",
+    "loved daylight",
+    "liked daylight"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-heart" }]
+}

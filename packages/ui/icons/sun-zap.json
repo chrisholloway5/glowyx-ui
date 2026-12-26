@@ -1,0 +1,14 @@
+{
+  "id": "sun-zap",
+  "title": "Sun with bolt",
+  "category": "weather",
+  "tags": [
+    "fast sun",
+    "instant sun",
+    "sun power",
+    "sun automation",
+    "fast daylight",
+    "instant daylight"
+  ],
+  "shapes": [{ "part": "sun" }, { "part": "badge-bolt" }]
+}
