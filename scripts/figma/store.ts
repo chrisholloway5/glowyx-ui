@@ -1,13 +1,18 @@
 /** Keeps what was read, a file for each piece, so that only what has changed is read again. */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import type { KitEffectStyle, KitTextStyle, KitVariable } from "../../apps/figma/src/kit.ts";
 import { repo } from "../items/load.ts";
 import type { IconCategory } from "./icons.ts";
 import type { ReadComponent, Spot } from "./piece.ts";
 
-/** In no commit: it can always be made again. */
-export const STORE = join(repo, "node_modules", ".cache", "glowyx", "figma");
+/**
+ * In no commit: it can always be made again. A run that shares its worktree with another names a folder
+ * of its own, as it does for the app of the pieces (PIECES_DIR).
+ */
+export const STORE = resolve(
+  process.env.FIGMA_DIR || join(repo, "node_modules", ".cache", "glowyx", "figma"),
+);
 
 /** A piece as it was read. */
 export interface Kept {
