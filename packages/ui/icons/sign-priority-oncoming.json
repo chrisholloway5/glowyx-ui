@@ -1,0 +1,25 @@
+{
+  "id": "sign-priority-oncoming",
+  "title": "Priority over oncoming",
+  "category": "roads",
+  "tags": ["narrow road", "road sign", "traffic sign", "driving", "direction"],
+  "allow": { "weight": "a sign is a whole plate" },
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 3] },
+    { "role": "cut", "line": [8.25, 6.75, 8.25, 17.25] },
+    { "role": "cut", "points": [[5.75, 14.75], [8.25, 17.25], [10.75, 14.75]] },
+    {
+      "role": "dot",
+      "points": [
+        [15.75, 5.25],
+        [19.25, 9.75],
+        [17.25, 9.75],
+        [17.25, 18],
+        [14.25, 18],
+        [14.25, 9.75],
+        [12.25, 9.75]
+      ],
+      "close": true
+    }
+  ]
+}

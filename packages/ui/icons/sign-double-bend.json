@@ -1,0 +1,10 @@
+{
+  "id": "sign-double-bend",
+  "title": "Double bend",
+  "category": "roads",
+  "tags": ["winding road", "road sign", "traffic sign", "warning", "caution"],
+  "shapes": [
+    { "part": "warning-sign" },
+    { "role": "cut", "points": [[10.5, 17.25], [10.5, 15.25], [13.5, 12.75], [13.5, 10.5]] }
+  ]
+}
