@@ -1,0 +1,17 @@
+{
+  "id": "chair-alert",
+  "title": "Chair with alert",
+  "category": "furniture",
+  "tags": [
+    "chair warning",
+    "chair problem",
+    "chair error",
+    "check chair",
+    "seat warning",
+    "seat problem"
+  ],
+  "shapes": [
+    { "part": "chair-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
