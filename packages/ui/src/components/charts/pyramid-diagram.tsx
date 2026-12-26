@@ -318,7 +318,7 @@ export const PyramidDiagram = forwardRef<HTMLElement, PyramidDiagramProps>(funct
                   className={cn(
                     "wrap-break-word min-w-0",
                     canPick &&
-                      "group/label pointer-events-auto min-h-6 min-w-6 cursor-pointer rounded-sm text-start [text-align:inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-current",
+                      "group/label pointer-events-auto min-h-6 min-w-6 cursor-pointer rounded-sm [text-align:inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-current",
                   )}
                 >
                   <span

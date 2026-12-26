@@ -42,6 +42,9 @@ test("a name on a layer stands inside it", async ({ page }) => {
     expect(name?.left).toBeGreaterThan(layer?.left ?? 0);
     expect(name?.right).toBeLessThan(layer?.right ?? 0);
   }
+  const names = diagram(page, "To press").getByRole("button");
+  await expect(names.nth(0)).toHaveCSS("text-align", "start");
+  await expect(names.nth(3)).toHaveCSS("text-align", "center");
   // A press beside the name, on the layer.
   await page.mouse.click((layers[3]?.left ?? 0) + 24, (layers[3]?.bottom ?? 0) - 6);
   const button = diagram(page, "To press").getByRole("button", { name: "Tasks" });
