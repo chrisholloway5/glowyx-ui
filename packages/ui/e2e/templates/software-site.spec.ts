@@ -1,0 +1,65 @@
+/** What Software Product promises beyond what every template does. */
+import { expect, type Page, test } from "@playwright/test";
+import { pathOf } from "../../../../scripts/templates/build.ts";
+import { prices, priceText } from "../../../../templates/software-site/content/prices.ts";
+import { openTemplate } from "./page.ts";
+
+const id = "software-site";
+const open = (page: Page, show: string) => openTemplate(page, { id, show });
+const form = (page: Page) => page.locator("#start form");
+
+test("writes a price in one place: cards, table and form say the same", async ({ page }) => {
+  await open(page, "/pricing/");
+  for (const plan of [prices.house, prices.town]) {
+    const month = `$${plan.prices.month}`;
+    await expect(page.locator("main").getByText(month, { exact: true }).first()).toBeVisible();
+    await expect(page.locator("table").getByText(month).first()).toBeVisible();
+  }
+});
+
+test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {
+  await open(page, "/pricing/");
+  await page.locator('main a[href*="plan=town"]').first().click();
+  await expect(page).toHaveURL(/\?plan=town&period=month#start$/);
+  await expect(page.locator("#start")).toContainText(`Town, ${priceText("town")}.`);
+  await expect(form(page)).toBeInViewport();
+});
+
+test("takes the yearly price along to the form", async ({ page }) => {
+  await open(page, "/pricing/");
+  await page.getByText("Yearly", { exact: true }).first().click();
+  await page.locator('main a[href*="plan=town"]').first().click();
+  await expect(page.locator("#start")).toContainText(`Town, ${priceText("town", "year")}.`);
+});
+
+test("begins with the free plan, also for a plan that nobody has heard of", async ({ page }) => {
+  await open(page, "/?plan=castle#start");
+  await expect(page.locator("#start")).toContainText("Room, free.");
+});
+
+test("the form checks an address, says what is wrong, and what happens next", async ({ page }) => {
+  await open(page, "/");
+  const field = form(page).getByLabel("Your email address");
+  const send = form(page).getByRole("button", { name: "Start a plan" });
+  await send.click();
+  await expect(form(page)).toContainText("Enter your email address.");
+  await field.fill("ines@");
+  await send.click();
+  await expect(form(page)).toContainText("Check the address.");
+  await field.fill("taken@example.com");
+  await send.click();
+  await expect(form(page)).toContainText("There is an account for this address already.");
+  await field.fill("ines@example.com");
+  await send.click();
+  // Nobody is behind the form as it comes, and it says so.
+  await expect(form(page)).toContainText(
+    "This is a sample, so nothing was sent to ines@example.com.",
+  );
+});
+
+test("marks the page that is open in the menu", async ({ page }) => {
+  await open(page, "/pricing/");
+  const current = page.locator("header [aria-current=page]");
+  await expect(current).toHaveText("Prices");
+  await expect(current).toHaveAttribute("href", `${pathOf(id)}/pricing`);
+});
