@@ -1,0 +1,14 @@
+{
+  "id": "gift-music",
+  "title": "Gift with note",
+  "category": "offers",
+  "tags": [
+    "present music",
+    "present song",
+    "present sound",
+    "present audio",
+    "gift music",
+    "gift song"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-music" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gift-check",
+  "title": "Gift with check",
+  "category": "offers",
+  "tags": [
+    "present done",
+    "approved present",
+    "confirmed present",
+    "present complete",
+    "gift done",
+    "approved gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-check" }]
+}

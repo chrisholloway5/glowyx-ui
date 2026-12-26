@@ -1,0 +1,7 @@
+{
+  "id": "gift-plus",
+  "title": "Gift with plus",
+  "category": "offers",
+  "tags": ["add present", "new present", "create present", "extra present", "add gift", "new gift"],
+  "shapes": [{ "part": "gift" }, { "part": "badge-plus" }]
+}

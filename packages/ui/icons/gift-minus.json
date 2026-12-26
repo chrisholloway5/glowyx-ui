@@ -1,0 +1,14 @@
+{
+  "id": "gift-minus",
+  "title": "Gift with minus",
+  "category": "offers",
+  "tags": [
+    "remove present",
+    "take away present",
+    "fewer present",
+    "less present",
+    "remove gift",
+    "take away gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-minus" }]
+}
