@@ -22,7 +22,7 @@ test("each part has its space, and one that is left out has none", everywhere, a
   expect(lead.y - heading.y - heading.height).toBeCloseTo(16, 0);
   const alone = page.getByTestId("heading");
   expect((await box(alone)).height).toBeCloseTo((await box(alone.getByRole("heading"))).height, 0);
-  // A margin in its style goes first.
+  // A margin class of its own goes first.
   const own = page.getByTestId("lead");
   const above = await box(own.getByRole("heading"));
   const below = await box(own.locator("[data-slot=heading-lead]"));

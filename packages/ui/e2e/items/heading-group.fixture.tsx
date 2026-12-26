@@ -16,9 +16,10 @@ export function Parts() {
         <Heading>Forty beds</Heading>
       </HeadingGroup>
       <hr />
+      <style>{".far{margin-top:40px}"}</style>
       <HeadingGroup size="lg" data-testid="lead">
         <Heading>Forty beds</Heading>
-        <HeadingLead style={{ marginTop: 40 }}>{words}</HeadingLead>
+        <HeadingLead className="far">{words}</HeadingLead>
       </HeadingGroup>
     </div>
   );

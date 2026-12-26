@@ -22,13 +22,13 @@ const headings = { sm: "title-lg", md: "title-xl", lg: "display-sm" } as const;
 const leads = { sm: "body", md: "body-lg", lg: "lead" } as const;
 
 /**
- * Only what has something above it has a space: close to the eyebrow, wider before the lead. No `:where`
- * around all of it, which would be as weak as the margin that the stylesheet takes off each part.
+ * Only what has something above it has a space: close to the eyebrow, wider before the lead. A class of
+ * the part's own wins. The `:not(br)` weighs just more than the margin of 0 that the stylesheet gives each part.
  */
 const spaces = {
-  sm: "[&>:where(:not([data-slot=heading],:first-child))]:mt-2 [&>:where([data-slot=heading]:not(:first-child))]:mt-1",
-  md: "[&>:where(:not([data-slot=heading],:first-child))]:mt-3 [&>:where([data-slot=heading]:not(:first-child))]:mt-2",
-  lg: "[&>:where(:not([data-slot=heading],:first-child))]:mt-4 [&>:where([data-slot=heading]:not(:first-child))]:mt-3",
+  sm: "[:where(&>:not([data-slot=heading],:first-child)):not(br)]:mt-2 [:where(&>[data-slot=heading]:not(:first-child)):not(br)]:mt-1",
+  md: "[:where(&>:not([data-slot=heading],:first-child)):not(br)]:mt-3 [:where(&>[data-slot=heading]:not(:first-child)):not(br)]:mt-2",
+  lg: "[:where(&>:not([data-slot=heading],:first-child)):not(br)]:mt-4 [:where(&>[data-slot=heading]:not(:first-child)):not(br)]:mt-3",
 };
 
 /** The opening of a section: a small line, the heading, and an introduction. */

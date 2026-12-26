@@ -88,7 +88,7 @@ export default {
     {
       id: "left-out",
       title: "Parts that are left out",
-      text: "Each part has its space only when something stands above it, so a group without an eyebrow or a lead has no gap. The space is the group's: a part takes another one with `style`, or with a class that is marked as important, such as `mt-6!`.",
+      text: "Each part has its space only when something stands above it, so a group without an eyebrow or a lead has no gap. A margin class on a part goes before that space.",
     },
     {
       id: "which",
