@@ -1,0 +1,17 @@
+{
+  "id": "gavel-cog",
+  "title": "Gavel settings",
+  "category": "law",
+  "tags": [
+    "auction settings",
+    "configure auction",
+    "manage auction",
+    "auction options",
+    "verdict settings",
+    "configure verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-gear", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

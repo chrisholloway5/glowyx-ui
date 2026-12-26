@@ -1,0 +1,17 @@
+{
+  "id": "gavel-heart",
+  "title": "Gavel with heart",
+  "category": "law",
+  "tags": [
+    "loved auction",
+    "liked auction",
+    "auction wishlist",
+    "health auction",
+    "loved verdict",
+    "liked verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

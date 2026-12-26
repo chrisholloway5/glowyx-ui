@@ -1,0 +1,17 @@
+{
+  "id": "gavel-user",
+  "title": "Gavel with person",
+  "category": "law",
+  "tags": [
+    "my auction",
+    "assigned auction",
+    "auction owner",
+    "personal auction",
+    "my verdict",
+    "assigned verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-user", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

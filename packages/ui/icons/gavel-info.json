@@ -1,0 +1,17 @@
+{
+  "id": "gavel-info",
+  "title": "Gavel with info",
+  "category": "law",
+  "tags": [
+    "about auction",
+    "auction details",
+    "auction information",
+    "more about auction",
+    "about verdict",
+    "verdict details"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-info", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

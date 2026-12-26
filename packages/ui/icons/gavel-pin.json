@@ -1,0 +1,17 @@
+{
+  "id": "gavel-pin",
+  "title": "Gavel with map pin",
+  "category": "law",
+  "tags": [
+    "auction location",
+    "auction place",
+    "nearby auction",
+    "track auction",
+    "verdict location",
+    "verdict place"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-pin", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

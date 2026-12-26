@@ -1,0 +1,17 @@
+{
+  "id": "gavel-check",
+  "title": "Gavel with check",
+  "category": "law",
+  "tags": [
+    "auction done",
+    "approved auction",
+    "confirmed auction",
+    "auction complete",
+    "verdict done",
+    "approved verdict"
+  ],
+  "shapes": [
+    { "part": "gavel" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
