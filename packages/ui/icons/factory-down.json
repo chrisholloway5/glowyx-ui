@@ -1,0 +1,14 @@
+{
+  "id": "factory-down",
+  "title": "Factory with arrow down",
+  "category": "manufacturing",
+  "tags": [
+    "download factory",
+    "factory down",
+    "save factory",
+    "lower factory",
+    "download plant",
+    "plant down"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-arrow-down" }]
+}

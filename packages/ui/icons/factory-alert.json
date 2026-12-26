@@ -1,0 +1,14 @@
+{
+  "id": "factory-alert",
+  "title": "Factory with alert",
+  "category": "manufacturing",
+  "tags": [
+    "factory warning",
+    "factory problem",
+    "factory error",
+    "check factory",
+    "plant warning",
+    "plant problem"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-alert" }]
+}

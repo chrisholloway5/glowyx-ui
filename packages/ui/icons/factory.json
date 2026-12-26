@@ -3,25 +3,5 @@
   "title": "Factory",
   "category": "buildings",
   "tags": ["industry", "manufacturing", "plant", "production"],
-  "shapes": [
-    {
-      "role": "body",
-      "points": [
-        [2.25, 21.75, 2.25],
-        [2.25, 9.75, 0.75],
-        [8.25, 14.25, 0],
-        [8.25, 9.75, 0.75],
-        [14.25, 14.25, 0],
-        [17.25, 14.25, 0],
-        [17.25, 2.25, 0.75],
-        [21.75, 2.25, 0.75],
-        [21.75, 21.75, 2.25]
-      ],
-      "close": true
-    },
-    {
-      "role": "cut",
-      "line": [6.75, 17.25, 17.25, 17.25]
-    }
-  ]
+  "shapes": [{ "part": "factory" }]
 }

@@ -1,0 +1,14 @@
+{
+  "id": "factory-pin",
+  "title": "Factory with map pin",
+  "category": "manufacturing",
+  "tags": [
+    "factory location",
+    "factory place",
+    "nearby factory",
+    "track factory",
+    "plant location",
+    "plant place"
+  ],
+  "shapes": [{ "part": "factory" }, { "part": "badge-pin" }]
+}
