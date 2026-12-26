@@ -19,7 +19,7 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Pass what is saved as `profile`, and `onSave`. It gets everything that is in the fields; `picture` is a file, `null` once it was removed, and not there while it stays. Without `onSave` the section says that it is a sample.",
+      text: "Pass what is saved as `profile`, and `onSave`. It gets everything that is in the fields; `picture` is a file, `null` once it was removed, and not there while it stays. `handle` comes in small letters. Without `onSave` the section says that it is a sample.",
       code: '"use client";\n\n<SettingsProfile\n  profile={profile}\n  changed={{ at: profile.changedAt }}\n  onSave={async ({ picture, ...values }) => {\n    if (picture !== undefined) await savePicture(picture);\n    return saveProfile(values);\n  }}\n/>',
     },
     {
@@ -30,12 +30,15 @@ export default {
       code: 'onCheckHandle={async (handle, { signal }) => {\n  const answer = await fetch("/api/handles/" + handle, { signal });\n  return answer.status === 404 ? "free" : "taken";\n}}',
     },
     {
-      text: "`handleRestsUntil` closes the short name until that moment, for apps in which it can be changed only now and then.",
-      code: '<SettingsProfile handleRestsUntil="2026-07-02T00:00:00Z" />',
+      text: "`handleRestsUntil` closes the short name until that moment, and opens it by itself then. It is for apps in which it can be changed only now and then.",
+      code: "<SettingsProfile handleRestsUntil={profile.handleRestsUntil} />",
     },
     {
       text: "Where a company keeps names and pictures in a directory of its own, `managed` closes those fields, and says who keeps them and whom to ask. The others stay open.",
       code: '<SettingsProfile\n  managed={{ by: "Harbour Studio", ask: "Priyanka Venkataraghavan", fields: ["name", "picture", "job"] }}\n/>',
+    },
+    {
+      text: "When `profile` changes while the page is open, such as from another device, each field follows that nobody has typed in, and the links as a whole. What was typed stays, and a line offers the new.",
     },
     {
       text: "Settings Shell looks for the ids `picture` and `handle`, which stand on those two fields: its search leads straight to them.",

@@ -20,7 +20,7 @@ testSectionContract(SettingsProfile, {
   looks: [
     { managed: { by: "Harbour Studio", ask: "Tendai Muroyi", fields: ["name", "links", "job"] } },
     { locked: { reason: "Only for reading today" } },
-    { handleRestsUntil: "2026-07-02T10:00:00Z", save: "bar" },
+    { handleRestsUntil: "2126-07-02T10:00:00Z", save: "bar" },
   ],
   optional: { description: "", changed: null },
   data,
@@ -122,6 +122,19 @@ describe("the short name", () => {
   });
 });
 
+describe("a short name that rests", () => {
+  it("can be changed from its moment on, without a new page", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime("2026-07-02T09:59:00Z");
+    render(<SettingsProfile handleRestsUntil="2026-07-02T10:00:00Z" />);
+    expect(field(labels.handle)).toHaveAttribute("readonly");
+    expect(screen.getByText(labels.handleRests("July 2, 2026"))).toBeInTheDocument();
+    await wait(61_000);
+    expect(field(labels.handle)).not.toHaveAttribute("readonly");
+    expect(screen.getByText(labels.handleHint)).toBeInTheDocument();
+  });
+});
+
 describe("the fields and the card beside them", () => {
   it("shows what is typed at once, and the initials once the picture is gone", async () => {
     const user = userEvent.setup();
@@ -183,6 +196,61 @@ describe("saving", () => {
     );
   });
 
+  it("sends a removed picture once, and not with every later save", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn(async () => ({ ok: true as const }));
+    render(<SettingsProfile profile={{ ...profile, picture: "/ada.webp" }} onSave={onSave} />);
+    await user.click(screen.getByRole("button", { name: labels.upload.remove }));
+    await user.click(save());
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText(labels.saved, { selector: "[data-slot] *" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: labels.upload.remove })).not.toBeInTheDocument();
+    await user.click(save());
+    expect(await screen.findByText(labels.nothing, { selector: "[data-slot] *" })).toBeVisible();
+    await user.type(field(labels.job), "!");
+    await user.click(save());
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(2));
+    expect(onSave.mock.lastCall?.at(0)).not.toHaveProperty("picture");
+  });
+
+  it("sends a short name in small letters, however it was typed", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn(async () => ({ ok: true as const }));
+    render(<SettingsProfile onSave={onSave} onCheckHandle={async () => "free"} />);
+    await user.clear(field(labels.handle));
+    await user.type(field(labels.handle), "Mara-Lind{Enter}");
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave).toHaveBeenLastCalledWith(
+      expect.objectContaining({ handle: "mara-lind" }),
+      expect.anything(),
+    );
+    await waitFor(() => expect(field(labels.handle)).toHaveValue("mara-lind"));
+    await user.click(save());
+    expect(await screen.findByText(labels.nothing, { selector: "[data-slot] *" })).toBeVisible();
+  });
+
+  it("goes on from what was saved when the page hands over the same in a new object", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn(async () => ({ ok: true as const }));
+    const { container, rerender } = render(
+      <SettingsProfile onSave={onSave} onCheckHandle={async () => "free"} />,
+    );
+    await user.type(field(labels.handle), "-b");
+    await user.click(save());
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    rerender(
+      <SettingsProfile
+        profile={{ ...profile }}
+        onSave={onSave}
+        onCheckHandle={async () => "free"}
+      />,
+    );
+    await user.type(field(labels.job), "!");
+    act(() => container.querySelector("form")?.reset());
+    await waitFor(() => expect(field(labels.job)).toHaveValue(profile.job));
+    expect(field(labels.handle)).toHaveValue("ada-b");
+  });
+
   it("keeps what was typed when it fails, and says so", async () => {
     const user = userEvent.setup();
     render(<SettingsProfile onSave={async () => ({ ok: false })} />);
@@ -218,6 +286,64 @@ describe("saving", () => {
     await user.click(save());
     expect((await screen.findAllByText(labels.sample, {}, { timeout: 3000 }))[0]).toBeVisible();
     expect(screen.queryByText(/by you/)).not.toBeInTheDocument();
+  });
+});
+
+describe("links that were changed elsewhere", () => {
+  const link = (number: number) =>
+    screen.queryByRole("textbox", { name: `${labels.link} ${number}` });
+  const theirs = { ...profile, links: [...profile.links, "mill.example"] };
+
+  it("follow as long as nobody has touched them here, so that no save undoes them", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn(async () => ({ ok: true as const }));
+    const { rerender } = render(<SettingsProfile onSave={onSave} />);
+    rerender(<SettingsProfile onSave={onSave} profile={theirs} />);
+    expect(link(3)).toHaveValue("mill.example");
+    await user.click(save());
+    expect(await screen.findByText(labels.nothing, { selector: "[data-slot] *" })).toBeVisible();
+    rerender(<SettingsProfile onSave={onSave} profile={{ ...profile, links: ["a.example"] }} />);
+    expect(link(1)).toHaveValue("a.example");
+    expect(link(2)).not.toBeInTheDocument();
+    await user.type(field(labels.job), "!");
+    await user.click(save());
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave).toHaveBeenLastCalledWith(
+      expect.objectContaining({ links: ["a.example"] }),
+      expect.anything(),
+    );
+  });
+
+  it("are offered to whoever has changed them here too", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<SettingsProfile onSave={async () => ({ ok: true })} />);
+    await user.type(link(1) as HTMLElement, "/me");
+    rerender(<SettingsProfile onSave={async () => ({ ok: true })} profile={theirs} />);
+    expect(link(1)).toHaveValue(`${profile.links[0]}/me`);
+    expect(link(3)).not.toBeInTheDocument();
+    expect(screen.getByText(labels.changedElsewhere)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: labels.takeOver }));
+    expect(link(1)).toHaveValue(profile.links[0]);
+    expect(link(1)).toHaveFocus();
+    expect(link(3)).toHaveValue("mill.example");
+    expect(screen.queryByRole("button", { name: labels.takeOver })).not.toBeInTheDocument();
+    await user.click(save());
+    expect(await screen.findByText(labels.nothing, { selector: "[data-slot] *" })).toBeVisible();
+  });
+
+  it("are one's own after a save, also when somebody types on", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<SettingsProfile onSave={async () => ({ ok: true })} />);
+    await user.type(link(1) as HTMLElement, "/me");
+    await user.click(save());
+    expect(await screen.findByText(labels.saved, { selector: "[data-slot] *" })).toBeVisible();
+    await user.type(link(1) as HTMLElement, "/too");
+    const links = [`${profile.links[0]}/me`, profile.links[1] as string];
+    rerender(
+      <SettingsProfile onSave={async () => ({ ok: true })} profile={{ ...profile, links }} />,
+    );
+    expect(link(1)).toHaveValue(`${profile.links[0]}/me/too`);
+    expect(screen.queryByText(labels.changedElsewhere)).not.toBeInTheDocument();
   });
 });
 

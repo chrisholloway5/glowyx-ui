@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import {
   AvatarUpload,
+  Button,
   CharacterCount,
   countText,
   Field,
@@ -30,9 +31,12 @@ import {
   Spinner,
   type SubmitAction,
   Textarea,
+  useDeadline,
+  useObjectUrl,
 } from "glowyx-ui";
 import { CheckIcon, LockIcon } from "lucide-react";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ProfileCard } from "./settings-profile-card";
 import {
   changed as ourChanged,
@@ -84,6 +88,9 @@ export interface SettingsProfileProps
   timeZone?: string;
 }
 
+const DAY = 86_400_000;
+const isSame = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
 /** The page that everybody opens first: their picture, their name and a few lines, with a look at the result. */
 export function SettingsProfile({
   title = text.title,
@@ -110,15 +117,48 @@ export function SettingsProfile({
   const Heading = `h${headingLevel}` as "h2";
 
   // What was saved here counts until the page hears of something newer.
-  const [last, setLast] = useState<{ of: Profile; is: Profile; picture?: File | null }>();
-  const known = last?.of === profile ? last : { of: profile, is: profile, picture: undefined };
+  const [last, setLast] = useState<{
+    of: Profile;
+    is: Profile;
+    picture: File | null | undefined;
+  }>();
+  const known =
+    last && isSame(last.of, profile) ? last : { of: profile, is: profile, picture: undefined };
   const [draft, setDraft] = useState<Profile>(profile);
+  /** What was chosen since the last save. */
   const [picture, setPicture] = useState<File | null>();
-  const sent = useRef({ draft, picture });
   const write = (next: Partial<Profile>) => setDraft((now) => ({ ...now, ...next }));
+  // A file that was saved is shown until the page has its address.
+  const savedPicture = useObjectUrl(known.picture === undefined ? known.is.picture : known.picture);
 
-  const rests = handleRestsUntil !== null;
-  const handleState = useHandleCheck(draft.handle, known.is.handle, onCheckHandle);
+  // The form lets each field follow what was changed elsewhere. Links come and go, so they follow as a
+  // whole, or the next save would undo what somebody did on another device.
+  const [links, setLinks] = useState(profile.links);
+  const isNews = !isSame(links, known.is.links);
+  const isOffered = isNews && !isSame(draft.links, links) && !isSame(draft.links, known.is.links);
+  if (isNews && !isOffered) {
+    setLinks(known.is.links);
+    write({ links: known.is.links });
+  }
+  /** Counts how often the list starts afresh, without the lines that would bring back a removed link. */
+  const [starts, setStarts] = useState(0);
+  const linkFields = useRef<HTMLFieldSetElement>(null);
+  const wasTaken = useRef(false);
+  // The button that took them over is gone, and the focus with it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the list has started afresh
+  useEffect(() => {
+    if (wasTaken.current) linkFields.current?.querySelector<HTMLElement>("input,button")?.focus();
+    wasTaken.current = false;
+  }, [starts]);
+
+  // It opens by itself, and a server leaves it closed. Nobody watches the days go by.
+  const { expired } = useDeadline(handleRestsUntil === null ? null : new Date(handleRestsUntil), {
+    tick: DAY,
+  });
+  const rests = handleRestsUntil !== null && !expired;
+  // The field keeps what was typed until somebody leaves it: put right at once, it would lose its place.
+  const handle = draft.handle.toLowerCase();
+  const handleState = useHandleCheck(handle, known.is.handle, onCheckHandle);
   const isTaken = handleState === "taken";
   const isManaged = (field: keyof Profile) => managed?.fields.includes(field) ?? false;
   const isLocked = (field: keyof Profile) =>
@@ -138,7 +178,7 @@ export function SettingsProfile({
   if (rests) {
     const day = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone });
     handleHint = labels.handleRests(day.format(new Date(handleRestsUntil)));
-  } else if (handleState === "free") handleHint = labels.free(draft.handle, known.is.handle);
+  } else if (handleState === "free") handleHint = labels.free(handle, known.is.handle);
   else if (handleState === "unknown") handleHint = labels.unchecked;
 
   return (
@@ -152,22 +192,39 @@ export function SettingsProfile({
         handle: profile.handle,
         job: profile.job,
         about: profile.about,
+        // One that is no longer there sends nothing.
+        ...Object.fromEntries(
+          Array.from({ length: Math.max(maxLinks, links.length) }, (_, at) => [
+            `links[${at}]`,
+            links[at] ?? [],
+          ]),
+        ),
       }}
       onReset={(event) => {
         onReset?.(event);
         setDraft(known.is);
-        setPicture(known.picture);
+        setLinks(known.is.links);
+        setStarts((count) => count + 1);
+        setPicture(undefined);
       }}
       action={async (_, options) => {
-        sent.current = { draft, picture };
-        const values: ProfileValues = { ...draft, picture };
+        const is = { ...draft, handle };
+        const values: ProfileValues = { ...is, picture };
         if (picture === undefined) delete values.picture;
         const answer = await (onSave ?? pretendToSave)(values, options);
-        if (!answer || answer.ok) {
-          const is = { ...sent.current.draft, ...answer?.data };
-          setLast({ of: profile, is, picture: sent.current.picture });
-        }
-        return answer;
+        if (answer && !answer.ok) return answer;
+        // At once: the form looks at its fields as soon as it has the answer.
+        flushSync(() => {
+          setLast({
+            of: profile,
+            is: { ...is, ...answer?.data },
+            picture: picture === undefined ? known.picture : picture,
+          });
+          setLinks(is.links);
+          // Or the same file would go out again with every later save.
+          setPicture((now) => (now === picture ? undefined : now));
+        });
+        return { ...answer, ok: true, data: { handle, ...answer?.data, picture: [] } };
       }}
     >
       <SettingsPanelHeader>
@@ -189,7 +246,7 @@ export function SettingsProfile({
                 // From the first paint on: the Field names it only once the script is there.
                 aria-label={labels.picture}
                 personName={draft.name}
-                src={known.is.picture}
+                src={savedPicture}
                 value={picture}
                 onValueChange={setPicture}
                 layout="beside"
@@ -230,10 +287,13 @@ export function SettingsProfile({
               name="handle"
               id="handle"
               invalid={isTaken || undefined}
-              validate={(value) => (isHandle(String(value)) ? null : labels.handleShape)}
+              validate={(value) =>
+                isHandle(String(value).toLowerCase()) ? null : labels.handleShape
+              }
             >
               <FieldLabel>{labels.handle}</FieldLabel>
-              <InputGroup>
+              {/* An address reads from left to right in every language. */}
+              <InputGroup dir="ltr">
                 <InputGroupAddon>{site}</InputGroupAddon>
                 <InputGroupInput
                   autoComplete="off"
@@ -241,7 +301,8 @@ export function SettingsProfile({
                   spellCheck={false}
                   readOnly={isLocked("handle")}
                   value={draft.handle}
-                  onValueChange={(handle) => write({ handle: handle.toLowerCase() })}
+                  onValueChange={(typed) => write({ handle: typed })}
+                  onBlur={() => write({ handle })}
                 />
                 <InputGroupAddon align="end">
                   {handleState === "checking" && <Spinner label={labels.checking} />}
@@ -250,7 +311,7 @@ export function SettingsProfile({
                   )}
                 </InputGroupAddon>
               </InputGroup>
-              {isTaken ? <FieldError>{labels.taken(draft.handle)}</FieldError> : <FieldError />}
+              {isTaken ? <FieldError>{labels.taken(handle)}</FieldError> : <FieldError />}
               {managedHint("handle") || (
                 <FieldDescription aria-live="polite">{!isTaken && handleHint}</FieldDescription>
               )}
@@ -292,9 +353,10 @@ export function SettingsProfile({
               <FieldError />
               {managedHint("about")}
             </Field>
-            <fieldset className="flex min-w-0 flex-col gap-2">
+            <fieldset ref={linkFields} className="flex min-w-0 flex-col gap-2">
               <legend className="wrap-anywhere mb-2 font-medium text-sm">{labels.links}</legend>
               <Repeater
+                key={starts}
                 name="links"
                 layout="row"
                 columns={[1]}
@@ -306,10 +368,10 @@ export function SettingsProfile({
                 }
                 empty={labels.noLinks}
                 createItem={() => ""}
-                defaultValue={known.is.links}
+                value={draft.links}
                 max={maxLinks}
                 disabled={isLocked("links")}
-                onValueChange={(links) => write({ links })}
+                onValueChange={(next) => write({ links: next })}
                 labels={labels.repeater}
               >
                 {(link, { name, update, index }) => (
@@ -337,14 +399,32 @@ export function SettingsProfile({
                   </RepeaterItem>
                 )}
               </Repeater>
+              <InlineMessage tone="info" live="polite">
+                {isOffered && labels.changedElsewhere}
+              </InlineMessage>
+              {isOffered && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-auto min-h-8 max-w-full self-start whitespace-normal"
+                  onClick={() => {
+                    setLinks(known.is.links);
+                    write({ links: known.is.links });
+                    wasTaken.current = true;
+                    setStarts((count) => count + 1);
+                  }}
+                >
+                  {labels.takeOver}
+                </Button>
+              )}
               {managedHint("links")}
             </fieldset>
           </div>
           <div className="min-w-0">
             <div className="sticky top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]">
               <ProfileCard
-                profile={draft}
-                picture={picture === undefined ? known.is.picture : picture}
+                profile={{ ...draft, handle }}
+                picture={picture === undefined ? (known.picture ?? savedPicture ?? null) : picture}
                 title={labels.preview}
                 noName={labels.previewNoName}
               />
