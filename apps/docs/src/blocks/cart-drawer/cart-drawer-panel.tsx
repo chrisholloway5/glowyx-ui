@@ -18,7 +18,7 @@ import {
   multiplyMoney,
   sumMoney,
 } from "glowyx-ui";
-import { type MouseEvent, type ReactNode, useRef } from "react";
+import { type MouseEvent, useRef } from "react";
 import { useBackCloses } from "./cart-drawer-back";
 import {
   checkout as ourCheckout,
@@ -58,8 +58,6 @@ export interface CartDrawerPanelProps {
   currency?: string | undefined;
   locale?: string | undefined;
   labels?: Partial<typeof ourLabels> | undefined;
-  /** The button that opens it: a `DrawerTrigger`. */
-  children?: ReactNode | undefined;
 }
 
 /** What the lines come to that can be ordered. */
@@ -78,7 +76,7 @@ const linkButton = (variant: "default" | "ghost") =>
     variant === "default" ? "min-h-11" : "min-h-10",
   );
 
-/** The cart in a drawer. Set it into the header of your pages, around the button that opens it. */
+/** The cart in a drawer. */
 export function CartDrawerPanel({
   cart,
   open,
@@ -90,7 +88,6 @@ export function CartDrawerPanel({
   currency = ourCurrency,
   locale = ourLocale,
   labels: ownLabels,
-  children,
 }: CartDrawerPanelProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const goods = goodsIn(cart.items ?? [], currency);
@@ -123,7 +120,6 @@ export function CartDrawerPanel({
 
   return (
     <Drawer open={open} onOpenChange={(next) => onOpenChange(next)}>
-      {children}
       <DrawerContent
         scroll="body"
         variant={look}

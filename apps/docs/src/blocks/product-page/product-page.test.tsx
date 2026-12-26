@@ -139,6 +139,21 @@ describe("what people choose", () => {
     document.body.innerHTML = "";
   });
 
+  it("says so when the guide can't be fetched, and fetches it with the next press", async () => {
+    vi.doMock("./product-page-sizes", () => {
+      throw new Error("offline");
+    });
+    const user = userEvent.setup();
+    render(<ProductPage />);
+    const guide = screen.getByRole("button", { name: labels.guide });
+    await user.click(guide);
+    expect(await screen.findByText(labels.guideLost)).toBeTruthy();
+    vi.doUnmock("./product-page-sizes");
+    await user.click(guide);
+    expect(await screen.findByRole("dialog", { name: "Sizes, Rain coat" })).toBeTruthy();
+    expect(screen.queryByText(labels.guideLost)).toBeNull();
+  });
+
   it("takes a size from the guide, which marks those that are sold out", async () => {
     const user = userEvent.setup();
     render(<ProductPage />);

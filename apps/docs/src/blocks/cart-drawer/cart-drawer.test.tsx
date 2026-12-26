@@ -45,6 +45,23 @@ it("opens for the first thing that is put in, with it on top, and not for the ne
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 
+it("says so when the drawer can't be fetched, with the way to the whole cart, and tries again", async () => {
+  vi.doMock("./cart-drawer-panel", () => {
+    throw new Error("offline");
+  });
+  const user = userEvent.setup();
+  render(<CartDrawer />);
+  await user.click(opener());
+  expect((await screen.findByText(data.labels.lost)).querySelector("a")?.textContent).toBe(
+    data.whole?.label,
+  );
+  expect(opener().getAttribute("aria-expanded")).toBe("false");
+  vi.doUnmock("./cart-drawer-panel");
+  await user.click(opener());
+  expect(await drawer()).toBeTruthy();
+  expect(screen.queryByText(data.labels.lost)).toBeNull();
+});
+
 it("opens each time or never, as it is told", async () => {
   const user = userEvent.setup();
   render(<CartDrawer openOnAdd="never" />);

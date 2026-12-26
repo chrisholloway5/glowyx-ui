@@ -9836,6 +9836,10 @@
           "type": "registry:component"
         },
         {
+          "path": "apps/docs/src/blocks/cart-drawer/cart-drawer-button.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "apps/docs/src/blocks/cart-drawer/cart-drawer-data.tsx",
           "type": "registry:component"
         },
@@ -9905,6 +9909,10 @@
         },
         {
           "path": "apps/docs/src/blocks/checkout-steps/checkout-steps-answers.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/checkout-steps/checkout-steps-choices.tsx",
           "type": "registry:component"
         },
         {
@@ -10029,6 +10037,10 @@
         },
         {
           "path": "apps/docs/src/blocks/product-page/product-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-page/product-page-sizes.tsx",
           "type": "registry:component"
         }
       ]
@@ -24236,6 +24248,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/language-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "late-parts",
+      "type": "registry:lib",
+      "title": "Late Parts",
+      "description": "Fetches what a button opens once the page stands, and hands the focus and the press over.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/late-parts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "late-popover",
+      "type": "registry:lib",
+      "title": "Late Popover",
+      "description": "A Popover that comes after the page, for a word of explanation that most people never open.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/late-popover.tsx",
           "type": "registry:lib"
         }
       ]

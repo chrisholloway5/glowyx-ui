@@ -81,6 +81,8 @@ export const labels = {
   /** On the button of an empty cart, which closes it. */
   goOn: "Go on looking",
   close: "Close the cart",
+  /** When the drawer couldn't be fetched. The link to the page with all of the cart follows it. */
+  lost: "The cart couldn't be opened here.",
   /** The button that opens it. */
   opener: {
     cart: "Cart",

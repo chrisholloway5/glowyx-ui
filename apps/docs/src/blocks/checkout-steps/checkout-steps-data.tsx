@@ -247,8 +247,15 @@ export const labels = {
     name: "Ways to get it",
     free: "Free",
     near: (day: string, date: string) => `${day}, ${date}`,
-    option: ({ day, title, price }: { day?: string; title: string; price?: string }) =>
-      [day, title, price].filter(Boolean).join(", "),
+    option: ({
+      day,
+      title,
+      price,
+    }: {
+      day?: string | undefined;
+      title: string;
+      price?: string | undefined;
+    }) => [day, title, price].filter(Boolean).join(", "),
     found: (count: number) => (count === 1 ? "1 way to get it" : `${count} ways to get it`),
     /** No way leads there. */
     none: "We can't deliver to this address.",
@@ -258,12 +265,24 @@ export const labels = {
   },
   places: {
     list: "Shops to collect from",
-    ready: ({ day, isRelative, time }: { day: string; isRelative: boolean; time?: string }) =>
-      `Ready ${isRelative ? "" : "on "}${day}${time ? ` from ${time}` : ""}`,
+    ready: ({
+      day,
+      isRelative,
+      time,
+    }: {
+      day: string;
+      isRelative: boolean;
+      time?: string | undefined;
+    }) => `Ready ${isRelative ? "" : "on "}${day}${time ? ` from ${time}` : ""}`,
     stock: { "in-stock": "In stock", low: "Only a few left" },
   },
   methods: { name: "How you pay" },
   methodMissing: "Choose how you pay.",
+  /** The shops and the ways to pay come after the page. This is for a network that is gone by then. */
+  choiceLost: "This part of the page couldn't be loaded. What you entered is still there.",
+  again: "Try again",
+  /** For somebody who goes on before they are there. */
+  notYet: "One moment, there is still something to choose here.",
   /** The grey fields that stand for those of your payment provider. */
   card: ["Card number", "Valid until", "Security code"],
   /** The last step says all of it again. */

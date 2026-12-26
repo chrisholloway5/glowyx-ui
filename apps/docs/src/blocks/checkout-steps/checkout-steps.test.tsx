@@ -15,7 +15,10 @@ import {
 } from "./checkout-steps-answers";
 import * as data from "./checkout-steps-data";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.doUnmock("./checkout-steps-choices");
+});
 let page = 0;
 beforeEach(() => {
   sessionStorage.clear();
@@ -43,6 +46,8 @@ testSectionContract(CheckoutSteps, {
     ...textsIn(ways.slice(1)),
     // The shops come with the choice to collect it.
     ...textsIn(ways.map(({ places }) => places)),
+    // The ways to pay belong to a later step, and are fetched once the page stands.
+    ...textsIn(data.methods),
     data.timeZone,
   ],
 });
@@ -221,14 +226,44 @@ describe("the steps", () => {
   it("ask for a way to pay before they go on", async () => {
     const user = show({ known: { ...ida, shipping: "noon" } });
     expect(isOpen(labels.payment)).toBe(true);
+    await screen.findByRole("radio", { name: /^Invoice/ });
     await user.click(goOn(labels.payment));
     expect(await screen.findByText(labels.methodMissing)).toBeDefined();
-    await user.click(screen.getByRole("radio", { name: /^Invoice/ }));
+    await user.click(await screen.findByRole("radio", { name: /^Invoice/ }));
     await user.click(goOn(labels.payment));
     await waitFor(() => expect(isOpen(labels.check)).toBe(true));
     // Once at its own step, and once more in short.
     const check = step(labels.check).textContent;
     for (const word of ["Lindengasse 3", "Invoice", "14 January"]) expect(check).toContain(word);
+  });
+
+  it("say so when the ways to pay can't be fetched, and fetch them again when asked to", async () => {
+    vi.doMock("./checkout-steps-choices", () => {
+      throw new Error("offline");
+    });
+    const user = show({ known: { ...ida, shipping: "noon" } });
+    expect(await screen.findByText(labels.choiceLost)).toBeDefined();
+    // Nobody gets past a choice that isn't there.
+    await user.click(goOn(labels.payment));
+    expect(await screen.findByText(labels.notYet)).toBeDefined();
+    expect(isOpen(labels.payment)).toBe(true);
+    vi.doUnmock("./checkout-steps-choices");
+    await user.click(screen.getByRole("button", { name: labels.again }));
+    await user.click(await screen.findByRole("radio", { name: /^Invoice/ }));
+    expect(screen.queryByText(labels.choiceLost)).toBeNull();
+    await user.click(goOn(labels.payment));
+    await waitFor(() => expect(isOpen(labels.check)).toBe(true));
+  });
+
+  it("have the shops to collect from", async () => {
+    const user = show({ known: ida });
+    const delivery = within(step(labels.delivery));
+    await user.click(delivery.getByRole("radio", { name: labels.ways.pickup }));
+    const [first] = at("AT").places ?? [];
+    await user.click(await delivery.findByRole("radio", { name: new RegExp(`^${first?.name}`) }));
+    await user.click(goOn(labels.delivery));
+    await waitFor(() => expect(isOpen(labels.payment)).toBe(true));
+    expect(step(labels.delivery).textContent).toContain(first?.name);
   });
 
   it("ask for the delivery again when the country is another, and say why", async () => {
@@ -297,7 +332,7 @@ describe("the steps", () => {
 describe("the order", () => {
   const ready = { ...ida, shipping: "noon" };
   const toTheEnd = async (user: ReturnType<typeof userEvent.setup>) => {
-    await user.click(screen.getByRole("radio", { name: /^Invoice/ }));
+    await user.click(await screen.findByRole("radio", { name: /^Invoice/ }));
     await user.click(goOn(labels.payment));
     await waitFor(() => expect(isOpen(labels.check)).toBe(true));
     return screen.getByRole("button", { name: /^Place order/ });
@@ -379,7 +414,7 @@ const total = () => document.querySelector("[data-slot=order-summary-total]")?.t
 
 /** To the last button, by invoice. */
 async function toTheButton(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole("radio", { name: /^Invoice/ }));
+  await user.click(await screen.findByRole("radio", { name: /^Invoice/ }));
   await user.click(goOn(labels.payment));
   await waitFor(() => expect(isOpen(labels.check)).toBe(true));
   return screen.getByRole("button", { name: /^Place order/ });

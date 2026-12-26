@@ -62,3 +62,15 @@ it("takes a number that is out of its range", () => {
     unmount();
   }
 });
+
+it("shows a telephone for a number alone, and not for a page or a mail", () => {
+  const help = { label: "Help", detail: "Get help" };
+  const signs = ["tel:+12125550142", "/help", "mailto:help@example.com"].map((href) => {
+    const { unmount } = render(<SiteHeaderFocus help={{ ...help, href }} />);
+    const sign = screen.getByRole("link", { name: /Get help/ }).querySelector("svg");
+    const isPhone = sign?.classList.contains("lucide-phone");
+    unmount();
+    return isPhone;
+  });
+  expect(signs).toEqual([true, false, false]);
+});

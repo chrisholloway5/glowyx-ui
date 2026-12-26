@@ -2,9 +2,7 @@
 
 import {
   AddToCartButton,
-  CartButton,
   type CartItem,
-  DrawerTrigger,
   Image,
   MoneyProvider,
   Price,
@@ -16,6 +14,7 @@ import {
   type SectionProps,
 } from "glowyx-ui";
 import { type ReactNode, useState } from "react";
+import { CartDrawerButton } from "./cart-drawer-button";
 import {
   currency as ourCurrency,
   goods as ourGoods,
@@ -23,11 +22,7 @@ import {
   labels as ourLabels,
   locale as ourLocale,
 } from "./cart-drawer-data";
-import {
-  type CartDrawerCart,
-  CartDrawerPanel,
-  type CartDrawerPanelProps,
-} from "./cart-drawer-panel";
+import type { CartDrawerCart, CartDrawerPanelProps } from "./cart-drawer-panel";
 
 export interface CartDrawerGoodsProps
   extends Pick<
@@ -75,12 +70,6 @@ function useSampleCart(start: readonly CartItem[]) {
   };
 }
 
-/** Pieces, not lines. What is weighed counts as one. */
-const piecesIn = (items: readonly CartItem[]) =>
-  items
-    .filter(({ unavailable }) => !unavailable)
-    .reduce((sum, { quantity, unit }) => sum + (unit === undefined ? quantity : 1), 0);
-
 /** The goods, the button with the number, and the drawer that both open. */
 export function CartDrawerGoods({
   goods = ourGoods,
@@ -109,7 +98,7 @@ export function CartDrawerGoods({
     <MoneyProvider currency={currency} locale={locale}>
       <div className="mb-8 flex flex-wrap items-start justify-between gap-6">
         <div className="min-w-0 grow basis-40">{children}</div>
-        <CartDrawerPanel
+        <CartDrawerButton
           cart={cart}
           open={open}
           onOpenChange={openChange}
@@ -117,18 +106,7 @@ export function CartDrawerGoods({
           locale={locale}
           labels={ownLabels}
           {...panel}
-        >
-          <DrawerTrigger
-            render={
-              <CartButton
-                variant="outline"
-                size="lg"
-                count={cart.items ? piecesIn(cart.items) : undefined}
-                labels={labels.opener}
-              />
-            }
-          />
-        </CartDrawerPanel>
+        />
       </div>
       {goods.length > 0 && (
         <ul className="m-0 grid list-none grid-cols-1 gap-x-4 gap-y-8 p-0 @3xs:grid-cols-2 @3xl:grid-cols-4">

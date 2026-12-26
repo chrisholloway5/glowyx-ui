@@ -32,8 +32,6 @@ import {
   type CountryCode,
   clearDraft,
   DescriptionList,
-  Field,
-  FieldError,
   Form,
   InlineMessage,
   type InstantLike,
@@ -47,18 +45,13 @@ import {
   OrderSummaryRows,
   OrderSummaryTotal,
   type PayAnswer,
-  PaymentFieldFrame,
-  PaymentMark,
-  PaymentMethod,
-  PaymentMethodPanel,
-  PaymentMethodPicker,
-  PickupPicker,
+  Skeleton,
   taxIn,
   useAddressState,
   useCheckoutDraft,
   useStableCallback,
 } from "glowyx-ui";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useId, useState } from "react";
 import {
   addressIn,
   answerOf,
@@ -332,11 +325,16 @@ export function CheckoutSteps({
       return say(labels.failed);
     }
     const answer = answerOf(step, facts);
+    // The form asks for each choice, once that is fetched.
+    if (answer === undefined) return say(labels.notYet);
     setSettled((last) => ({ ...last, [step]: answer }));
     if (step === "delivery") setSettledFor(address.country);
     if (step === refused) setRefused(undefined);
     return true;
   };
+
+  const { choices, isLost, retry } = useChoices();
+  const coming = <Coming {...{ isLost, labels }} onRetry={retry} />;
 
   const order = useOpenOrder(key);
   /** What was ordered. It stays on the page, also when the cart is emptied by it. */
@@ -537,8 +535,9 @@ export function CheckoutSteps({
                       options={way.options}
                       pickup={
                         way.places &&
-                        way.places.length > 0 && (
-                          <PickupPicker
+                        way.places.length > 0 &&
+                        (choices ? (
+                          <choices.CheckoutPlaces
                             name="pickup"
                             required
                             places={way.places}
@@ -546,7 +545,9 @@ export function CheckoutSteps({
                             onValueChange={(id) => draft.keep({ pickup: id ?? undefined })}
                             {...{ now, timeZone, locale, labels: labels.places }}
                           />
-                        )
+                        ) : (
+                          coming
+                        ))
                       }
                       {...{ now, timeZone, locale, currency }}
                       labels={labels.ways}
@@ -564,29 +565,15 @@ export function CheckoutSteps({
                 <CheckoutSectionContent>
                   <Form aria-label={labels.payment}>
                     <CheckoutPayment title={null}>
-                      <Field name="method">
-                        <PaymentMethodPicker
-                          required
+                      {choices ? (
+                        <choices.CheckoutMethods
                           value={method}
                           onValueChange={setPicked}
-                          {...{ currency, locale, labels: labels.methods }}
-                        >
-                          {methods.map(({ kind, hasFields, ...one }) => (
-                            <PaymentMethod
-                              key={one.value}
-                              {...one}
-                              mark={<PaymentMark kind={kind} />}
-                            >
-                              {hasFields && (
-                                <PaymentMethodPanel>
-                                  {payment ?? <GreyFields names={labels.card} />}
-                                </PaymentMethodPanel>
-                              )}
-                            </PaymentMethod>
-                          ))}
-                        </PaymentMethodPicker>
-                        <FieldError>{labels.methodMissing}</FieldError>
-                      </Field>
+                          {...{ methods, payment, currency, locale, labels }}
+                        />
+                      ) : (
+                        coming
+                      )}
                     </CheckoutPayment>
                     {next("payment")}
                   </Form>
@@ -631,20 +618,47 @@ export function CheckoutSteps({
   );
 }
 
-/** Where the fields of your payment provider go. They are grey, since none of the page's own may be there. */
-function GreyFields({ names }: { names: readonly string[] }) {
+type Choices = typeof import("./checkout-steps-choices");
+
+/** The choices of the later steps, which come once the page stands, so that the first step is there sooner. */
+function useChoices() {
+  const [choices, setChoices] = useState<Choices>();
+  const [isLost, setLost] = useState(false);
+  const load = useCallback(() => {
+    // Without a network, say. What was typed stays, and people can try again.
+    import("./checkout-steps-choices").then(setChoices, () => setLost(true));
+  }, []);
+  useEffect(load, [load]);
+  const retry = () => {
+    setLost(false);
+    load();
+  };
+  return { choices, isLost, retry };
+}
+
+interface ComingProps {
+  isLost: boolean;
+  onRetry: () => void;
+  labels: Labels;
+}
+
+/** Stands where a choice will be until it is fetched. */
+function Coming({ isLost, onRetry, labels }: ComingProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
-      {names.map((name, i) => (
-        <PaymentFieldFrame
-          key={name}
-          label={name}
-          loading
-          className={i === 0 ? "@sm:col-span-2" : ""}
-        >
-          {null}
-        </PaymentFieldFrame>
-      ))}
+    <div className="flex flex-col items-start gap-3">
+      <InlineMessage tone="error" live="assertive">
+        {isLost ? labels.choiceLost : null}
+      </InlineMessage>
+      {isLost ? (
+        <Button variant="outline" className={mayWrap} onClick={onRetry}>
+          {labels.again}
+        </Button>
+      ) : (
+        <>
+          <Skeleton className="h-14 w-full rounded-lg" />
+          <Skeleton className="h-14 w-full rounded-lg" />
+        </>
+      )}
     </div>
   );
 }

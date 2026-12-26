@@ -98,6 +98,7 @@ export const labels = {
   /** Opens the table of sizes. */
   guide: "Size guide",
   guideTitle: (name: string) => `Sizes, ${name}`,
+  guideLost: "The table couldn't be loaded. Please press again.",
   close: "Close",
   /** In place of the choices, when it isn't sold any more. */
   gone: "We don't make this any more.",

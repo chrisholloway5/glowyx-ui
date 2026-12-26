@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { buttonVariants, Navbar, type NavbarProps } from "glowyx-ui";
-import { CheckIcon, PhoneIcon, XIcon } from "lucide-react";
+import { CheckIcon, LifeBuoyIcon, PhoneIcon, XIcon } from "lucide-react";
 import type { MouseEventHandler, ReactNode } from "react";
 import {
   type FocusStep,
@@ -199,7 +199,12 @@ export function SiteHeaderFocus({
           <div className="ms-auto flex grow justify-end *:last:-me-2.5 @[44rem]/bar:flex-[1_1_0] @[44rem]/bar:gap-1">
             {help && (
               <a href={help.href} className={cn(buttonVariants({ variant: "ghost" }), tool)}>
-                <PhoneIcon aria-hidden="true" />
+                {/* A page or a mail isn't a telephone, and on a phone the sign is all that is seen. */}
+                {help.href.startsWith("tel:") ? (
+                  <PhoneIcon aria-hidden="true" />
+                ) : (
+                  <LifeBuoyIcon aria-hidden="true" />
+                )}
                 <span className="sr-only">{help.label}: </span>
                 {/* A number reads from left to right in every language. */}
                 <bdi className={words}>{help.detail}</bdi>
