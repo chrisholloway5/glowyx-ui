@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { itemPage, picture, states, testEffectPage, worstContrast } from "./page.js";
+import { expectFitted, itemPage, picture, states, testEffectPage, worstContrast } from "./page.js";
 
 const { open } = itemPage("shimmer-text");
 testEffectPage("shimmer-text", open, { scene: "Status", continuous: true });
@@ -103,21 +103,7 @@ test("stays on one line in a box that is as wide as its words", { tag: "@engines
   page,
 }) => {
   await open(page, "Fitted");
-  for (const box of ["float", "inline-block", "fit-content", "flex item"]) {
-    const lines = await page.locator(`[data-box="${box}"] > span`).evaluateAll((spans) =>
-      spans.map((span) => {
-        const words = document.createRange();
-        words.selectNodeContents(span);
-        return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
-      }),
-    );
-    expect(lines, box).toEqual([1, 1, 1]);
-  }
-  // The room for slanted letters pushes nothing aside.
-  const [after, plain] = await page
-    .locator("[data-after]")
-    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().x));
-  expect(after).toBeCloseTo(plain ?? Number.NaN, 0);
+  await expectFitted(page);
 });
 
 test("holds its place off screen, goes out when paused, and starts from the beginning", {

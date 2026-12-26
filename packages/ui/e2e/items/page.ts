@@ -257,6 +257,28 @@ export async function picture(
   };
 }
 
+/** On a page of `FittedWords`: no words go onto a second line, and what follows them stands where it would. */
+export async function expectFitted(page: Page): Promise<void> {
+  const lines = await page.locator("[data-fitted]").evaluateAll((boxes) =>
+    boxes.map((box) => {
+      const tops = new Set<number>();
+      const texts = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      const words = document.createRange();
+      while (texts.nextNode()) {
+        words.selectNodeContents(texts.currentNode);
+        for (const { top } of words.getClientRects()) tops.add(Math.round(top));
+      }
+      return `${box.getAttribute("data-fitted")}: ${tops.size}`;
+    }),
+  );
+  expect(lines.length).toBeGreaterThan(0);
+  expect(lines.filter((line) => !line.endsWith(": 1"))).toEqual([]);
+  const [after, plain] = await page
+    .locator("[data-after]")
+    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().x));
+  expect(after).toBeCloseTo(plain ?? Number.NaN, 0);
+}
+
 /** Sets `paused`, waits, and expects no running animation under the root; then resizes the page and looks again. */
 export async function expectPausedStill(
   page: Page,
