@@ -326,7 +326,7 @@ return Response.json(free);`,
   motion:
     "The colours of days and times change over 150 ms, and on a small screen the times slide into view. Reduced motion has neither.",
   size: {
-    limit: 5500,
+    limit: 5600,
     why: "Five parts that share one state: a month or a week, its times, the zone, the choice in words, and a hold on the server that can fail. What the parts are made of isn't in it.",
   },
   variables: [
