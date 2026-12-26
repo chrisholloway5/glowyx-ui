@@ -246,7 +246,16 @@ const opens: Readonly<
     },
   ],
   "alert-dialog": ["alert-dialog-basic", press],
-  "anchored-toast": ["anchored-toast-basic", (page) => page.getByRole("button").first().click()],
+  "anchored-toast": [
+    "anchored-toast-basic",
+    async (page) => {
+      // It goes by itself after a moment, and a slow machine takes longer to look at it.
+      await page.clock.install();
+      await page.getByRole("button").first().click();
+      await expect(page.locator("[data-slot=anchored-toast]")).toBeVisible();
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 10));
+    },
+  ],
   "avatar-group": ["avatar-group-basic", press],
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
   "bottom-sheet": ["bottom-sheet-basic", press],
