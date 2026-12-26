@@ -1,0 +1,14 @@
+{
+  "id": "notebook-music",
+  "title": "Notebook with note",
+  "category": "work",
+  "tags": [
+    "journal music",
+    "journal song",
+    "journal sound",
+    "journal audio",
+    "notes music",
+    "notes song"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-music" }]
+}

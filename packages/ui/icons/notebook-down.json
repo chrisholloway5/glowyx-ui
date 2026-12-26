@@ -1,0 +1,14 @@
+{
+  "id": "notebook-down",
+  "title": "Notebook with arrow down",
+  "category": "work",
+  "tags": [
+    "download journal",
+    "journal down",
+    "save journal",
+    "lower journal",
+    "download notes",
+    "notes down"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-arrow-down" }]
+}

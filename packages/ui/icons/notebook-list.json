@@ -1,0 +1,14 @@
+{
+  "id": "notebook-list",
+  "title": "Notebook with list",
+  "category": "work",
+  "tags": [
+    "journal list",
+    "journal contents",
+    "all journal",
+    "journal index",
+    "notes list",
+    "notes contents"
+  ],
+  "shapes": [{ "part": "notebook" }, { "part": "badge-list" }]
+}
