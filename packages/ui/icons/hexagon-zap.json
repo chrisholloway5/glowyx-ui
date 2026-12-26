@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-zap",
+  "title": "Hexagon with bolt",
+  "category": "shapes",
+  "tags": [
+    "fast hexagon",
+    "instant hexagon",
+    "hexagon power",
+    "hexagon automation",
+    "fast block",
+    "instant block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

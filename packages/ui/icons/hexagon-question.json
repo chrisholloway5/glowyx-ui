@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-question",
+  "title": "Hexagon with question mark",
+  "category": "shapes",
+  "tags": [
+    "hexagon help",
+    "unknown hexagon",
+    "hexagon missing",
+    "which hexagon",
+    "block help",
+    "unknown block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-question", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

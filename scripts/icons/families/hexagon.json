@@ -1,0 +1,30 @@
+{
+  "id": "hexagon",
+  "title": "Hexagon",
+  "category": "shapes",
+  "names": ["hexagon", "block"],
+  "shapes": [{ "part": "hexagon" }],
+  "badges": [
+    "plus",
+    "x",
+    "check",
+    "alert",
+    "question",
+    "minus",
+    "code",
+    "cog",
+    "zap",
+    "star",
+    "user",
+    "lock",
+    "heart",
+    "info",
+    "globe",
+    "leaf",
+    "sparkle",
+    "down",
+    "up",
+    "play"
+  ],
+  "inside": [12, 12, 1.25]
+}

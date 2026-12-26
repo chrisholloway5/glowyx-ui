@@ -3,12 +3,5 @@
   "title": "Hexagon",
   "category": "design",
   "tags": ["shape", "geometry", "six sides", "honeycomb"],
-  "shapes": [
-    {
-      "role": "body",
-      "points": [[12, 2], [20.25, 7], [20.25, 17], [12, 22], [3.75, 17], [3.75, 7]],
-      "r": 2.25,
-      "close": true
-    }
-  ]
+  "shapes": [{ "part": "hexagon" }]
 }

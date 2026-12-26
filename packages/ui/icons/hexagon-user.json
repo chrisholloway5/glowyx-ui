@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-user",
+  "title": "Hexagon with person",
+  "category": "shapes",
+  "tags": [
+    "my hexagon",
+    "assigned hexagon",
+    "hexagon owner",
+    "personal hexagon",
+    "my block",
+    "assigned block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

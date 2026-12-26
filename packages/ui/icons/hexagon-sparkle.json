@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-sparkle",
+  "title": "Hexagon with spark",
+  "category": "shapes",
+  "tags": [
+    "hexagon with ai",
+    "generate hexagon",
+    "smart hexagon",
+    "magic hexagon",
+    "block with ai",
+    "generate block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-sparkle", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

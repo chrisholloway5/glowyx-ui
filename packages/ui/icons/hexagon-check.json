@@ -1,0 +1,17 @@
+{
+  "id": "hexagon-check",
+  "title": "Hexagon with check",
+  "category": "shapes",
+  "tags": [
+    "hexagon done",
+    "approved hexagon",
+    "confirmed hexagon",
+    "hexagon complete",
+    "block done",
+    "approved block"
+  ],
+  "shapes": [
+    { "part": "hexagon" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
