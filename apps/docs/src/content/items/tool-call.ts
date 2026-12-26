@@ -208,7 +208,7 @@ export default {
     {
       id: "waiting",
       title: "When somebody has to agree",
-      text: "Give a call that asks first the status `waiting`, and put a [Tool Approval](/docs/components/tool-approval/) into its content. It opens by itself, without taking the focus, and stays open until somebody closes it. With `defaultOpen={false}` one that waits from the start stays closed.",
+      text: "Give a call that asks first the status `waiting`, and put a Tool Approval into its content. It opens by itself, without taking the focus, and stays open until somebody closes it. With `defaultOpen={false}` one that waits from the start stays closed.",
     },
     {
       id: "in-text",
