@@ -1,0 +1,8 @@
+{
+  "id": "toolbox",
+  "title": "Toolbox",
+  "category": "tools",
+  "names": ["toolbox", "tools"],
+  "shapes": [{ "part": "toolbox" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "user", "heart", "home"]
+}

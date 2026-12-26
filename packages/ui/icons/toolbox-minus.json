@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-minus",
+  "title": "Toolbox with minus",
+  "category": "tools",
+  "tags": [
+    "remove toolbox",
+    "take away toolbox",
+    "fewer toolbox",
+    "less toolbox",
+    "remove tools",
+    "take away tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-minus" }]
+}

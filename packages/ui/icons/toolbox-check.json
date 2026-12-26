@@ -1,0 +1,14 @@
+{
+  "id": "toolbox-check",
+  "title": "Toolbox with check",
+  "category": "tools",
+  "tags": [
+    "toolbox done",
+    "approved toolbox",
+    "confirmed toolbox",
+    "toolbox complete",
+    "tools done",
+    "approved tools"
+  ],
+  "shapes": [{ "part": "toolbox" }, { "part": "badge-check" }]
+}
