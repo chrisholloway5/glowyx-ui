@@ -173,6 +173,12 @@ const submit: PropDocs<ReviewFormSubmitOwnProps> = {
   },
 };
 
+const divNote = {
+  text: "Also takes every attribute of",
+  label: "a div",
+  href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div",
+};
+
 export default {
   kind: "component",
   id: "review-form",
@@ -225,12 +231,12 @@ export default {
     {
       component: "ReviewFormRating",
       rows: rating,
-      inherits: { text: "every attribute of a div." },
+      inherits: divNote,
     },
     {
       component: "ReviewFormAspect",
       rows: aspect,
-      inherits: { text: "every attribute of a div." },
+      inherits: divNote,
     },
     {
       component: "ReviewFormText",
@@ -240,7 +246,7 @@ export default {
     {
       component: "ReviewFormPhotos",
       rows: photos,
-      inherits: { text: "every attribute of a div." },
+      inherits: divNote,
     },
     {
       component: "ReviewFormSubmit",
