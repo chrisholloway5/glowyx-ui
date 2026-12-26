@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { type FontMetrics, fontFallbackCss, fontFallbacks } from "../../src/lib/font-fallbacks.js";
+import { needs } from "./engines.js";
 
 // Geist, from the files that Next.js brings for its own messages: no font package is installed here.
 const next = dirname(createRequire(import.meta.url).resolve("next/package.json"));
@@ -27,14 +28,22 @@ const open = (page: Page, rules: string, paragraphs: Record<string, string>, mor
       .join("")}`,
   );
 
-const heightOf = (page: Page, id: string) =>
+const heightOf = async (page: Page, id: string) => (await sizeOf(page, id)).height;
+const sizeOf = (page: Page, id: string) =>
   page.locator(`#${id}`).evaluate(async (element) => {
     await document.fonts.ready;
-    return element.getBoundingClientRect().height;
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size;
+    return { height: element.getBoundingClientRect().height, lines };
   });
 
-test("text has as many lines in the stand-in, and they are as high", async ({ page }) => {
-  for (const weight of [400, 700]) {
+for (const weight of [400, 700]) {
+  test(`text has as many lines in the stand-in, and they are as high: ${weight}`, async ({
+    page,
+    browserName,
+  }) => {
+    if (weight === 700) needs("a device's font by its full name", browserName);
     await open(
       page,
       `${webFont} ${css}`,
@@ -42,13 +51,17 @@ test("text has as many lines in the stand-in, and they are as high", async ({ pa
       `font-weight: ${weight}`,
     );
     expect(await page.evaluate(() => document.fonts.check('18px "Geist"'))).toBe(true);
-    const web = await heightOf(page, "web");
-    expect(web).toBeGreaterThan(5 * 18);
-    expect(Math.abs(web - (await heightOf(page, "standIn")))).toBeLessThan(1);
+    const web = await sizeOf(page, "web");
+    const standIn = await sizeOf(page, "standIn");
+    expect(web.height).toBeGreaterThan(5 * 18);
+    expect(standIn.lines).toBe(web.lines);
+    // Firefox rounds the height of a font's line to whole pixels, but not of one that was told its height.
+    const rounded = browserName === "firefox" ? 0.55 * web.lines : 0;
+    expect(Math.abs(web.height - standIn.height)).toBeLessThan(1 + rounded);
     // Without it the text would jump.
-    expect(Math.abs(web - (await heightOf(page, "plain")))).toBeGreaterThan(10);
-  }
-});
+    expect(Math.abs(web.height - (await heightOf(page, "plain")))).toBeGreaterThan(10);
+  });
+}
 
 test("a local font that the device doesn't have is passed over for the next", {
   tag: "@engines",

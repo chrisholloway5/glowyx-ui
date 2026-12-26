@@ -74,6 +74,7 @@ test("from a picture in a review the focus comes back to the reviews, not to the
 test("on a phone the number stands above the two choices, which share a line", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openPiece(page, show);
+  await page.addStyleTag({ content: "body{font-family:Arial!important}" });
   const box = async (at: ReturnType<Page["locator"]>) =>
     (await at.boundingBox()) as { y: number; height: number };
   const said = await box(count(page));
