@@ -1,0 +1,11 @@
+{
+  "id": "forward-5",
+  "title": "Forward 5 seconds",
+  "category": "media",
+  "tags": ["5", "seek ahead", "skip", "jump on"],
+  "shapes": [
+    { "role": "line", "arc": [12, 13.5, 8.25, 270, 570], "flip": "x", "soft": true },
+    { "role": "line", "points": [[14.25, 3], [12, 5.25], [14.25, 7.5]], "flip": "x" },
+    { "role": "line", "letters": ["5", 12, 10.5] }
+  ]
+}
