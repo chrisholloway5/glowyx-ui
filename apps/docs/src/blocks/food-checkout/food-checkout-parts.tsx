@@ -35,7 +35,7 @@ import {
   toWallTime,
 } from "glowyx-ui";
 import { ChevronRightIcon, type LucideIcon } from "lucide-react";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import type { FoodMethod, collection as ourCollection } from "./food-checkout-data";
 import type { FoodCheckoutLabels } from "./food-checkout-desk";
 import {
@@ -74,6 +74,7 @@ export function FoodPart({
   children: ReactNode;
 }) {
   const id = useId();
+  const row = useRef<HTMLButtonElement>(null);
   const Heading = `h${level}` as "h2";
   const form = (id: string, onDone: () => void) => (
     // A press on Enter in a field orders nothing. It only looks whether the field is right.
@@ -93,6 +94,7 @@ export function FoodPart({
           <span className="min-w-0 wrap-anywhere">{title}</span>
         </span>
         <button
+          ref={row}
           type="button"
           data-row=""
           aria-haspopup="dialog"
@@ -118,7 +120,8 @@ export function FoodPart({
       </Heading>
       <div className="mt-4 hidden min-w-0 @2xl/section:block">{form(`${id}-card`, () => {})}</div>
       <BottomSheet open={isOpen} onOpenChange={onOpenChange}>
-        <BottomSheetContent handleLabels={{ close: labels.close }}>
+        {/* A press doesn't focus a button in Safari, so it wouldn't be found again by itself. */}
+        <BottomSheetContent finalFocus={row} handleLabels={{ close: labels.close }}>
           <BottomSheetHeader>
             <BottomSheetTitle>{title}</BottomSheetTitle>
           </BottomSheetHeader>
