@@ -1,0 +1,12 @@
+{
+  "id": "dry-in-shade",
+  "title": "Dry in the shade",
+  "category": "cleaning",
+  "tags": ["no sun", "colours", "out of the light", "care symbol", "laundry label"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 19.5, 2.25] },
+    { "role": "cut", "line": [6, 9.75, 9.75, 6] },
+    { "role": "cut", "line": [6, 15, 15, 6] }
+  ],
+  "allow": { "weight": "the square of a care label, as large as the dryer's" }
+}

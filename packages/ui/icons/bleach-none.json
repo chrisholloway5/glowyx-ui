@@ -1,0 +1,15 @@
+{
+  "id": "bleach-none",
+  "title": "Bleach none",
+  "category": "cleaning",
+  "tags": ["do not bleach", "laundry", "label", "care"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 3], [21.75, 20.25], [2.25, 20.25]],
+      "r": 2.25,
+      "close": true
+    },
+    { "part": "slash" }
+  ]
+}
