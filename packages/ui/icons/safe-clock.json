@@ -1,0 +1,14 @@
+{
+  "id": "safe-clock",
+  "title": "Safe with clock",
+  "category": "security",
+  "tags": [
+    "strongbox history",
+    "recent strongbox",
+    "scheduled strongbox",
+    "strongbox time",
+    "vault history",
+    "recent vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-clock" }]
+}

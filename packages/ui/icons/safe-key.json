@@ -1,0 +1,14 @@
+{
+  "id": "safe-key",
+  "title": "Safe with key",
+  "category": "security",
+  "tags": [
+    "strongbox access",
+    "strongbox permission",
+    "unlock strongbox",
+    "strongbox credentials",
+    "vault access",
+    "vault permission"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-key" }]
+}

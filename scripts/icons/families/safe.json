@@ -1,0 +1,23 @@
+{
+  "id": "safe",
+  "title": "Safe",
+  "category": "security",
+  "names": ["strongbox", "vault"],
+  "shapes": [{ "part": "safe" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "key",
+    "search",
+    "dollar",
+    "clock",
+    "user",
+    "lock",
+    "shield",
+    "cog",
+    "home",
+    "down"
+  ]
+}

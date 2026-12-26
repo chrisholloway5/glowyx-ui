@@ -1,0 +1,14 @@
+{
+  "id": "safe-search",
+  "title": "Safe search",
+  "category": "security",
+  "tags": [
+    "find strongbox",
+    "look for strongbox",
+    "browse strongbox",
+    "strongbox lookup",
+    "find vault",
+    "look for vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-search" }]
+}

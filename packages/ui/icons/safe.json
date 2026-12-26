@@ -1,0 +1,7 @@
+{
+  "id": "safe",
+  "title": "Safe",
+  "category": "security",
+  "tags": ["strongbox", "vault", "money", "combination"],
+  "shapes": [{ "part": "safe" }]
+}

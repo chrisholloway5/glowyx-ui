@@ -1,0 +1,14 @@
+{
+  "id": "safe-plus",
+  "title": "Safe with plus",
+  "category": "security",
+  "tags": [
+    "add strongbox",
+    "new strongbox",
+    "create strongbox",
+    "extra strongbox",
+    "add vault",
+    "new vault"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-plus" }]
+}
