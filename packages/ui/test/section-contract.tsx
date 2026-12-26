@@ -78,15 +78,19 @@ const hidden = (root: Element) =>
 export const wordsOf = (root: Element) =>
   oneLine([root.textContent ?? "", ...hidden(root)].join(" "));
 
-/** Each text of the element that has an English word in it, but for what is in a `known` one. */
-export function leftInEnglish(root: Element, known: readonly string[] = []): string[] {
+/** Every text of its own in the element, in the order of the alphabet: a panel may lie elsewhere later. */
+export function textsOf(root: Element): string[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const found = hidden(root);
   while (walker.nextNode()) found.push(oneLine(walker.currentNode.textContent ?? ""));
-  return [...new Set(found)].filter(
+  return found.filter(Boolean).sort();
+}
+
+/** Each text of the element that has an English word in it, but for what is in a `known` one. */
+export const leftInEnglish = (root: Element, known: readonly string[] = []) =>
+  [...new Set(textsOf(root))].filter(
     (text) => /[a-z]{2}/i.test(text) && !known.some((one) => one.includes(text)),
   );
-}
 
 const speaks = "img, svg, picture, video, canvas, iframe, input, select, textarea, hr, br";
 
@@ -224,14 +228,16 @@ export function testSectionContract<Props extends object>(
         const container = document.createElement("div");
         container.innerHTML = renderToString(app);
         document.body.append(container);
-        const sent = wordsOf(container);
+        const sent = textsOf(container);
         if (data && look === all[0]) {
+          const words = wordsOf(container);
           const texts = textsIn({ ...data, labels: undefined });
-          expect(texts.filter((text) => !sent.includes(oneLine(text)))).toEqual([]);
+          expect(texts.filter((text) => !words.includes(oneLine(text)))).toEqual([]);
         }
         const onRecoverableError = vi.fn();
         const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));
-        expect(wordsOf(container)).toBe(sent);
+        // In the whole page, as a closed panel may have gone to its end.
+        expect(textsOf(document.body)).toEqual(sent);
         // jsdom has a document, so React 18 warns of each layout effect on this server. A real one has none.
         const calls = said
           .flatMap((spy) => spy.mock.calls)
@@ -249,7 +255,8 @@ export function testSectionContract<Props extends object>(
       const same = stringsIn(data).filter((text) => !isText(text));
       for (const look of all) {
         const other = { ...propsFrom(abroad(data) as object), ...look };
-        expect(leftInEnglish(show(other), [...same, ...stringsIn(look)])).toEqual([]);
+        show(other);
+        expect(leftInEnglish(document.body, [...same, ...stringsIn(look)])).toEqual([]);
       }
       // Such as an attribute that no element has: the file has something that is no prop.
       expect(said.mock.calls).toEqual([]);
