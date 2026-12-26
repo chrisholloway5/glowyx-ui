@@ -27,7 +27,7 @@ import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds } from "../../lib/effect-numbers.js";
 import { isFocusable, tabbableIn } from "../../lib/tabbable.js";
-import { unwrapElement } from "../../lib/unwrap-element.js";
+import { typeOf, unwrapElement } from "../../lib/unwrap-element.js";
 
 /** More items than this change at once: that many moving things show nobody what went where. */
 const MOST = 200;
@@ -68,7 +68,9 @@ function entriesIn(children: ReactNode, found: Map<string, Entry> = new Map()): 
       entriesIn(child.props.children, found);
       return;
     }
-    const own = String(child.props.value ?? child.key ?? found.size);
+    // A component round an item may have a value that is something else, such as a price.
+    const value = typeOf(child) === SmoothListItem ? child.props.value : undefined;
+    const own = String(value ?? child.key ?? found.size);
     let name = own;
     for (let i = 2; found.has(name); i++) name = `${own} ${i}`;
     if (name !== own) warnAboutTwins(own);

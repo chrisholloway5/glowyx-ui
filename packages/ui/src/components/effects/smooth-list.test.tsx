@@ -28,6 +28,13 @@ const Names = ({ names, ...props }: { names: string[] } & SmoothListProps) => (
   </SmoothList>
 );
 
+/** Its value is a price, and says nothing about which share it is. */
+const Share = ({ value }: { value: number }) => (
+  <SmoothListItem>
+    <span>{value}</span>
+  </SmoothListItem>
+);
+
 const items = () => [...screen.getByTestId("list").querySelectorAll<HTMLElement>("li")];
 const nameOf = (item: Element) => item.querySelector("span")?.textContent;
 const staying = () => items().filter((el) => !el.hasAttribute("data-leaving"));
@@ -129,6 +136,23 @@ describe("SmoothList", () => {
     const [oak, elm] = items();
     rerender(byPlace(["Elm", "Oak"]));
     expect(items()).toEqual([elm, oak]);
+  });
+
+  it("knows a component round an item by its key, whatever its own value means", () => {
+    const at = (price: number) => (
+      <SmoothList data-testid="list">
+        <Share key="oak" value={price} />
+        <Share key="elm" value={7} />
+      </SmoothList>
+    );
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = render(at(5));
+    const before = items();
+    rerender(at(6));
+    rerender(at(7));
+    expect(items()).toEqual(before);
+    expect(items().map(nameOf)).toEqual(["7", "7"]);
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it("holds an item that leaves at its old place, inert, until it has faded", () => {
