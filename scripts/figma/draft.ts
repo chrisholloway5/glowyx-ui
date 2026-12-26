@@ -6,6 +6,7 @@ import type { KitPaint, KitPath, KitRun, KitVector } from "../../apps/figma/src/
 import { rect } from "../icons/geometry.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import { rgbaOf, shadowsOf } from "./colours.ts";
+import { type Mask, maskOf, shapeMask } from "./masks.ts";
 import type { Reading } from "./open.ts";
 import { type Stack, stackOf, wrapped } from "./order.ts";
 import { said } from "./page/props.ts";
@@ -56,8 +57,10 @@ export interface BoxDraft extends Common {
   look: Look;
   kids: Draft[];
   image?: string;
-  /** Only shows what of its content lies inside it, and nothing of its own. */
+  /** Shows nothing of its own, and hides of its content what lies outside it. */
   cuts?: true;
+  /** Shows nothing of its own, and of its content only what the mask lets through. */
+  mask?: Mask;
 }
 
 export type Draft = TextDraft | ArtDraft | BoxDraft;
@@ -459,11 +462,59 @@ export class Drafter {
     if (raw.tag === "video" || raw.tag === "iframe") this.#odd(`a ${raw.tag}`);
     if (raw.turned && raw.kids.length > 0) this.#odd("a turned box");
     this.#filtered(look);
-    if (look.of("mask-image") !== "none") this.#odd("a mask");
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
     if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
     if (look.of("writing-mode") !== "horizontal-tb") this.#odd("upright text");
     for (const what of raw.odd ?? []) this.#odd(what);
+  }
+
+  /** What a clip path leaves of an element. */
+  #cutOf(look: Look, box: Rect): Cut {
+    const clip = look.of("clip-path");
+    return clip.startsWith("url") ? "whole" : cutOf(clip, box);
+  }
+
+  /** Whether an element is nothing but a fill, which then has the shape that it is cut to. */
+  #isFill = (raw: RawBox, look: Look) =>
+    raw.kids.length === 0 && raw.tag !== "svg" && !raw.image && !this.#hasEdge(look, raw.box);
+
+  #mask(look: Look, box: Rect): Mask {
+    const image = look.of("mask-image");
+    if (image === "none" || image === "") return "all";
+    const [x, y, width, height] = box;
+    const side = (name: "top" | "right" | "bottom" | "left") =>
+      look.of(`border-${name}-style`) === "none" ? 0 : look.px(`border-${name}-width`);
+    const [top, right, bottom, left] = [side("top"), side("right"), side("bottom"), side("left")];
+    const [roomX, roomY, wide, high] = this.room(look, box);
+    const mask = maskOf(
+      {
+        ...{ image, size: look.of("mask-size"), place: look.of("mask-position") },
+        ...{ repeat: look.of("mask-repeat"), composite: look.of("mask-composite") },
+        ...{ origin: look.of("mask-origin"), clip: look.of("mask-clip") },
+      },
+      {
+        "border-box": [0, 0, width, height],
+        "padding-box": [left, top, width - left - right, height - top - bottom],
+        "content-box": [roomX - x, roomY - y, wide, high],
+      },
+    );
+    if (!mask) this.#odd("a mask");
+    return mask ?? "all";
+  }
+
+  /** What hides a part of an element: a frame that cuts, where a rectangle is left of it, or a mask. */
+  #veil(raw: RawBox, look: Look): { box: Rect; cuts?: true; mask?: Mask } | undefined {
+    const mask = this.#mask(look, raw.box);
+    const cut = this.#cutOf(look, raw.box);
+    if (cut === "strange") this.#odd("a clip path");
+    if (typeof cut === "string" || this.#isFill(raw, look))
+      return mask === "all" ? undefined : { box: raw.box, mask };
+    const [x, y, width, height] = raw.box;
+    const pane = rectangleOf(cut);
+    if (pane && mask === "all")
+      return { box: [pane[0] + x, pane[1] + y, pane[2], pane[3]], cuts: true };
+    const shape = shapeMask(cut.data, cut.rule, [0, 0, width, height]);
+    return { box: raw.box, mask: mask === "all" ? shape : { is: "both", of: [shape, mask] } };
   }
 
   /** What an element is as something to draw: often one thing, several when it is only a wrapper. */
@@ -476,16 +527,24 @@ export class Drafter {
     }
     this.#strange(raw, look);
     const common = this.#common(look, raw.box, raw.slot ?? raw.tag);
+    const veil = this.#veil(raw, look);
+    if (!veil) return this.#drawn(raw, look, common, root);
+    // What hides it lies around all of it, and has its place in the page.
+    const { stack: _, ...rest } = common;
+    const inside =
+      veil.mask === "none"
+        ? []
+        : this.#drawn(raw, look, { ...rest, opacity: 1, loose: true }, false);
+    return inside.length > 0 || root ? [{ ...common, is: "box", look, kids: inside, ...veil }] : [];
+  }
+
+  #drawn(raw: RawBox, look: Look, common: Common, root: boolean): Draft[] {
     if (look.of("visibility") === "hidden" && raw.kids.length === 0) return [];
     if (raw.tag === "svg") return this.#art(raw, common);
     if (raw.turned && raw.kids.length === 0) return this.#turned(raw.turned, raw.box, look, common);
-    const clip = look.of("clip-path");
-    const cut = clip.startsWith("url") ? "whole" : cutOf(clip, raw.box);
-    const isPlain = raw.kids.length === 0 && !this.#hasEdge(look, raw.box);
-    if (typeof cut === "object" && isPlain) return this.#cut(cut, raw, look, common);
-    // Around more than a fill only a plain rectangle can cut: a frame that hides what lies outside it.
-    const pane = typeof cut === "object" ? rectangleOf(cut) : undefined;
-    if (cut !== "whole" && !pane) this.#odd("a clip path");
+    const cut = this.#cutOf(look, raw.box);
+    if (typeof cut === "object" && this.#isFill(raw, look))
+      return this.#cut(cut, raw, look, common);
     if (raw.image) {
       const known = [...this.pictures].find(([, { source }]) => source === raw.image)?.[0];
       const name = known ?? `${this.#names}-${this.pictures.size}`;
@@ -501,15 +560,6 @@ export class Drafter {
     }
     const room = this.room(look, raw.box);
     const kids = raw.field ? this.#field(raw, look, room) : this.#kids(raw, look, room);
-    if (pane) {
-      const [x, y] = raw.box;
-      const box: Rect = [pane[0] + x, pane[1] + y, pane[2], pane[3]];
-      const { stack: _, ...whole }: BoxDraft = { ...common, is: "box", look, kids, loose: true };
-      const inside = this.paints(look, raw.box) ? [{ ...whole, opacity: 1 }] : kids;
-      return inside.length > 0
-        ? [{ ...common, is: "box", look, kids: inside, box, cuts: true }]
-        : [];
-    }
     if (root) return [{ ...common, is: "box", look, kids }];
 
     const visible = look.of("visibility") !== "hidden" && this.paints(look, raw.box);

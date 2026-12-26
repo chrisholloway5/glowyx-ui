@@ -630,6 +630,60 @@ describe("a box that is made smaller", () => {
   });
 });
 
+describe("an element that is hidden in part", () => {
+  const fade = {
+    "mask-image": "linear-gradient(to right, rgb(0, 0, 0) 60%, rgba(0, 0, 0, 0))",
+  };
+  const hidden = async (look: Drawn["look"], inner: Drawn["look"] = {}) => {
+    const from = page();
+    const kid = from.box([0, 0, 60, 20], { look: { ...fill, ...inner } });
+    const own = from.box([0, 0, 40, 20], { look: { ...fill, opacity: "0.5", ...look } }, [kid]);
+    const { kit, odd } = await layersOf(from, from.box([0, 0, 90, 20], { look: flex }, [own]));
+    return { pane: frame(kit.children[0]), odd };
+  };
+
+  it("lies over its mask, in a frame that has its place in the row", async () => {
+    const { pane, odd } = await hidden(fade);
+    expect(odd).toEqual([]);
+    expect(pane).toMatchObject({
+      ...{ width: 40, height: 20, opacity: 0.5 },
+      children: [
+        { kind: "rect", name: "mask", masks: "ALPHA", width: 40, hold: ["STRETCH", "STRETCH"] },
+        { kind: "frame", fills: [{ kind: "solid" }], hold: ["STRETCH", "STRETCH"] },
+      ],
+    });
+    expect(pane).not.toHaveProperty("fills");
+    expect(pane.children[1]).not.toHaveProperty("opacity");
+  });
+
+  it("is in a frame of its own when it cuts something off, for no mask hides one that does", async () => {
+    const { pane } = await hidden({ ...fade, "overflow-x": "hidden" });
+    expect(pane.children[1]).toMatchObject({
+      kind: "frame",
+      children: [{ kind: "frame", name: "content", clips: true }],
+    });
+    expect(pane.children[1]).not.toHaveProperty("clips");
+  });
+
+  it("is cut by a frame where a rectangle is left of it, and by a mask where another shape is", async () => {
+    const half = await hidden({ "clip-path": "inset(0px 50% 0px 0px)" });
+    expect(half.pane).toMatchObject({ clips: true, width: 20 });
+    const { pane, odd } = await hidden({ "clip-path": "polygon(50% 0%, 100% 100%, 0% 100%)" });
+    expect(odd).toEqual([]);
+    expect(pane.children[0]).toMatchObject({
+      ...{ kind: "vector", masks: "ALPHA", width: 40 },
+      paths: [{ data: "M 20 0 L 40 20 L 0 20 Z" }],
+    });
+  });
+
+  it("isn't there at all when nothing of it is let through", async () => {
+    const from = page();
+    const none = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))";
+    const gone = from.box([0, 0, 40, 20], { look: { ...fill, "mask-image": none } });
+    expect((await layersOf(from, from.box([0, 0, 90, 20], {}, [gone]))).kit.children).toEqual([]);
+  });
+});
+
 describe("what Figma has nothing for", () => {
   it("isn't a glow that only shows in the dark", async () => {
     const from = page();

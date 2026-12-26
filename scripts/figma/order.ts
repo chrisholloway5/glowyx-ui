@@ -25,9 +25,9 @@ export function stackOf(look: Look): Stack {
     Number(look.of("opacity") || 1) < 1 ||
     look.of("isolation") === "isolate" ||
     /fixed|sticky/.test(position) ||
-    (["transform", "translate", "filter", "backdrop-filter"] as const).some(
-      (name) => !is(look.of(name), "none"),
-    );
+    (
+      ["transform", "translate", "filter", "backdrop-filter", "mask-image", "clip-path"] as const
+    ).some((name) => !is(look.of(name), "none"));
   return { level: apart || !is(position, "static") ? 0 : PLAIN, closed: apart };
 }
 
@@ -89,7 +89,8 @@ export class Order {
       ? [{ level, box: [x - far, y - far, width + 2 * far, height + 2 * far] }]
       : [];
     if (draft.is === "art") return own;
-    const clips = draft.cuts || (draft.look.of("overflow-x") || "visible") !== "visible";
+    const clips =
+      draft.cuts || draft.mask || (draft.look.of("overflow-x") || "visible") !== "visible";
     const inner = draft.kids.flatMap((kid) => this.#about(kid).parts);
     return [
       ...own,

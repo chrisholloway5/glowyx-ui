@@ -22,6 +22,7 @@ import type {
 import { layersOf, type Patch } from "./backgrounds.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
 import { union } from "./draft.ts";
+import { maskLayer } from "./masks.ts";
 import { Order } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
@@ -222,6 +223,18 @@ function pokesOut(node: KitNode, width: number, height: number, dx = 0, dy = 0):
   );
 }
 
+/** The same in a frame that cuts nothing off, where it does: in Figma no mask hides a frame that does. */
+function uncut(node: KitNode): KitNode {
+  if (node.kind !== "frame" || !node.clips) return node;
+  const { name, x, y, width, height, loose, hold } = node;
+  return {
+    ...{ kind: "frame", name, x, y, width, height, across: "FIXED", down: "FIXED" },
+    ...(loose && { loose }),
+    ...(hold && { hold }),
+    children: [{ ...node, name: "content", x: 0, y: 0, hold: ["STRETCH", "STRETCH"] }],
+  };
+}
+
 const NO_CORNERS = [0, 0, 0, 0] as const;
 
 /** Whether a round corner of a frame cuts something off that is painted in it: a picture, a bar along its edge. */
@@ -325,7 +338,7 @@ export class Placer {
   }
 
   #row(box: BoxDraft): Row | undefined {
-    if (box.cuts) return undefined;
+    if (box.cuts || box.mask) return undefined;
     if (!this.#rows.has(box)) {
       for (const [at, kid] of box.kids.entries()) this.#turns.set(kid, at);
       const items = this.#flow(box);
@@ -633,7 +646,7 @@ export class Placer {
 
   #box(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame | KitRect {
     const { look, box } = item;
-    if (item.cuts) return this.#pane(item, sizing, from);
+    if (item.cuts || item.mask) return this.#pane(item, sizing, from);
     const [, , width, height] = box;
     const { fills, patches } = look.ground(box, this.#odd);
     const paint = (one: KitPaint) => {
@@ -859,13 +872,15 @@ export class Placer {
     };
   }
 
-  /** A frame that only hides what of its content lies outside it. */
+  /** A frame that only hides a part of its content: what lies outside it, or what a mask doesn't let through. */
   #pane(item: BoxDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
+    const { cuts, mask, box } = item;
+    const kids = item.kids.flatMap((kid) => this.#loose(kid, box));
     return {
       kind: "frame",
       ...this.#base(item, sizing, from),
-      clips: true,
-      children: item.kids.flatMap((kid) => this.#loose(kid, item.box)),
+      ...(cuts && { clips: true }),
+      children: mask ? [maskLayer(mask, [round(box[2]), round(box[3])]), ...kids.map(uncut)] : kids,
     };
   }
 
