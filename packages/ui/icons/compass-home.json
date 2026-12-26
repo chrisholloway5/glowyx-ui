@@ -1,0 +1,14 @@
+{
+  "id": "compass-home",
+  "title": "Compass with house",
+  "category": "maps",
+  "tags": [
+    "home compass",
+    "compass at home",
+    "household compass",
+    "house compass",
+    "home direction",
+    "direction at home"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-home" }]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "compass",
+  "title": "Compass",
+  "category": "maps",
+  "names": ["compass", "direction"],
+  "shapes": [{ "part": "compass-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "heart",
+    "flag",
+    "search",
+    "home",
+    "clock",
+    "sync"
+  ]
+}

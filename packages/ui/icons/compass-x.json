@@ -1,0 +1,14 @@
+{
+  "id": "compass-x",
+  "title": "Compass with cross",
+  "category": "maps",
+  "tags": [
+    "delete compass",
+    "cancel compass",
+    "compass failed",
+    "close compass",
+    "delete direction",
+    "cancel direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "compass-heart",
+  "title": "Compass with heart",
+  "category": "maps",
+  "tags": [
+    "loved compass",
+    "liked compass",
+    "compass wishlist",
+    "health compass",
+    "loved direction",
+    "liked direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-heart" }]
+}

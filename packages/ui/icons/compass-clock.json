@@ -1,0 +1,14 @@
+{
+  "id": "compass-clock",
+  "title": "Compass with clock",
+  "category": "maps",
+  "tags": [
+    "compass history",
+    "recent compass",
+    "scheduled compass",
+    "compass time",
+    "direction history",
+    "recent direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-clock" }]
+}

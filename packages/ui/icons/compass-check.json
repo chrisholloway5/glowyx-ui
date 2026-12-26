@@ -1,0 +1,14 @@
+{
+  "id": "compass-check",
+  "title": "Compass with check",
+  "category": "maps",
+  "tags": [
+    "compass done",
+    "approved compass",
+    "confirmed compass",
+    "compass complete",
+    "direction done",
+    "approved direction"
+  ],
+  "shapes": [{ "part": "compass-beside" }, { "part": "badge-check" }]
+}
