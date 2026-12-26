@@ -1,0 +1,138 @@
+import type { OtherAddress } from "@/components/settings-account/settings-account-data";
+import type { Profile } from "@/components/settings-profile/settings-profile-data";
+import type { SecurityEvent } from "@/components/settings-security/settings-security-data";
+import type { Session } from "@/components/settings-sessions/settings-sessions-data";
+import type { Key } from "@/lib/acts";
+import type { Mail } from "@/mails/letters";
+import { sampleDatabase } from "./sample";
+
+export interface Person {
+  id: string;
+  profile: Profile;
+  email: string;
+  waiting: string | null;
+  others: OtherAddress[];
+  phone: string | null;
+  /** What secrets.ts keeps of the password. */
+  mark: string;
+  passwordChangedAt: number | null;
+  /** The number of the key in their app, or `null` without a second step. */
+  app: number | null;
+  /** Another number with each new set of recovery codes, and which of the ten are used. */
+  codes: { batch: number; used: number[] } | null;
+  events: SecurityEvent[];
+}
+
+export interface Visit extends Omit<Session, "lastActiveAt" | "isCurrent"> {
+  person: string;
+  lastActiveAt: number;
+  endsAt: number;
+  /** When they last showed who they are. */
+  provenAt: number;
+  remembers: boolean;
+  /** Ended from elsewhere. It stays for a day, so that whoever comes back is asked for no more than a password. */
+  isEnded?: boolean;
+  /** The password was right, and the code is still missing. */
+  isHalfway?: boolean;
+}
+
+/** One thing under way that a mail or a second step still has to finish. */
+export interface Errand {
+  id: string;
+  kind: "sign-in" | "sign-up" | "password" | "confirm" | "invite";
+  person: string | null;
+  email: string;
+  until: number;
+  /** Wrong codes so far. After five it is over. */
+  tries: number;
+  isUsed?: boolean;
+  isReplaced?: boolean;
+  /** Of a sign-in. */
+  by?: "app" | "mail";
+  remember?: boolean;
+  next?: string;
+  /** Goes up with each new code, and the ones before are worth nothing then. */
+  round?: number;
+  /** Of a new account, which is one only after its address was confirmed. */
+  name?: string;
+  mark?: string;
+}
+
+export interface Belonging {
+  person: string;
+  role: string;
+  status: "active" | "suspended";
+  lastActiveAt: number | null;
+}
+
+export interface Invited {
+  id: string;
+  email: string;
+  role: string;
+  by: string;
+  until: number;
+  isWithdrawn?: boolean;
+}
+
+export interface Place {
+  id: string;
+  name: string;
+  members: Belonging[];
+  invited: Invited[];
+  /** `for`: the guest who may see it. */
+  keys: (Key & { for?: string })[];
+}
+
+export interface Database {
+  /** Of the sample. An older one in somebody's browser is thrown away. */
+  version: number;
+  made: number;
+  count: number;
+  people: Person[];
+  visits: Visit[];
+  errands: Errand[];
+  places: Place[];
+  /** Wrong tries by what they were for: how many, and until when it waits. */
+  tries: Record<string, { count: number; until: number }>;
+  /** The newest first, each without its secret. */
+  post: Mail[];
+}
+
+export const VERSION = 1;
+const SHELF = "sample-database";
+const DAY = 86_400_000;
+
+let memory: Database | undefined;
+
+/**
+ * On a server it is kept in memory, and so it is gone with the next start. In a page it lies in the browser, for a
+ * day, so that a reload and a second tab find the same. There is no password, code or link in it.
+ */
+export async function open(): Promise<Database> {
+  if (typeof window === "undefined") {
+    memory ??= await sampleDatabase();
+    return memory;
+  }
+  try {
+    const kept: Database = JSON.parse(localStorage.getItem(SHELF) ?? "");
+    if (kept.version === VERSION && Date.now() - kept.made < DAY) return kept;
+  } catch {
+    // Nothing there, or a browser that keeps nothing.
+  }
+  memory ??= await sampleDatabase();
+  return memory;
+}
+
+export function keep(data: Database): void {
+  memory = data;
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(SHELF, JSON.stringify(data));
+  } catch {
+    // It then lasts until the page is loaded anew.
+  }
+}
+
+export async function startAnew(): Promise<void> {
+  keep(await sampleDatabase());
+}

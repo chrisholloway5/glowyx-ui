@@ -1,0 +1,88 @@
+import type { Act } from "@/lib/acts";
+import type { Caller, CookieName } from "@/server/caller";
+import { connected } from "@/server/connect";
+
+/** A request with more than this is none of ours. A picture that somebody has chosen was made small before. */
+const MOST = 250_000;
+
+const answer = (status: number, body: unknown, cookies: readonly string[] = []) => {
+  // Nothing of this may be kept on the way, or found with the Back button by the next person.
+  const headers = new Headers({ "cache-control": "no-store", "content-type": "application/json" });
+  for (const cookie of cookies) headers.append("set-cookie", cookie);
+  return new Response(JSON.stringify(body), { status, headers });
+};
+
+/**
+ * Takes everything that the pages ask for, one act for each request, and hands it to the services in
+ * server/connect.ts. It lets in what comes from our own pages alone: another site can neither send this type of
+ * request nor read the answer, and the cookies stay away from its requests besides.
+ */
+export async function POST(request: Request, { params }: { params: Promise<{ act: string }> }) {
+  const { act } = await params;
+  if (!Object.hasOwn(connected, act)) return answer(404, { ok: false });
+
+  const { headers } = request;
+  const origin = headers.get("origin");
+  const host = headers.get("x-forwarded-host") ?? headers.get("host");
+  const isOurs = origin !== null && URL.canParse(origin) && new URL(origin).host === host;
+  if (!isOurs || !headers.get("content-type")?.startsWith("application/json")) {
+    return answer(403, { ok: false });
+  }
+
+  const text = await request.text();
+  if (text.length > MOST) return answer(413, { ok: false, message: "That is too much at once." });
+  let input: unknown;
+  try {
+    input = JSON.parse(text);
+  } catch {
+    return answer(400, { ok: false });
+  }
+  if (input !== null && (typeof input !== "object" || Array.isArray(input))) {
+    return answer(400, { ok: false });
+  }
+
+  const isSafe = new URL(origin).protocol === "https:";
+  const path = process.env.NEXT_PUBLIC_BASE_PATH || "/";
+  const brought = new Map(
+    (headers.get("cookie") ?? "").split(/;\s*/).map((pair) => {
+      const at = pair.indexOf("=");
+      return [pair.slice(0, at), pair.slice(at + 1)] as const;
+    }),
+  );
+  // The beginning says to a browser that no other host of the same name may have written it.
+  const nameOf = (name: CookieName) => `${isSafe ? "__Secure-" : ""}${name}`;
+  const set = new Map<CookieName, string>();
+  const caller: Caller = {
+    cookie: (name) => brought.get(nameOf(name)) || undefined,
+    setCookie: (name, value, days) => {
+      brought.set(nameOf(name), value ?? "");
+      const age = value === null ? 0 : days === undefined ? undefined : days * 86_400;
+      set.set(
+        name,
+        [
+          `${nameOf(name)}=${value ?? ""}`,
+          `Path=${path}`,
+          "HttpOnly",
+          "SameSite=Lax",
+          isSafe && "Secure",
+          age !== undefined && `Max-Age=${age}`,
+        ]
+          .filter(Boolean)
+          .join("; "),
+      );
+    },
+    browser: (headers.get("user-agent") ?? "").slice(0, 300),
+    // The last one was written by the machine in front of this one. Those before it can be made up.
+    address: headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "127.0.0.1",
+    as: headers.get("x-as"),
+  };
+
+  try {
+    const run = connected[act as Act] as (input: unknown, caller: Caller) => Promise<unknown>;
+    return answer(200, await run(input, caller), [...set.values()]);
+  } catch (error) {
+    // For you, without what was sent: a password may be in it.
+    console.error(`${act} failed:`, error instanceof Error ? error.message : "no reason given");
+    return answer(500, { ok: false });
+  }
+}
