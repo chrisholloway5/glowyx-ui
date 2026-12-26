@@ -1265,12 +1265,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Tajawal](https://glowyx-ui.com/docs/fonts/font-tajawal/) | A low-contrast Arabic sans with open counters, matched to a plain Latin. |
 | [Tamil Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-tamil/) | Noto Serif with its Tamil, which has a slanted style where Latin has an italic. |
 | [Tangerine](https://glowyx-ui.com/docs/fonts/font-tangerine/) | A tiny chancery italic with tall stems; set it at 40 px and above. |
-| [Tavern Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-tavern/) | A blackletter that stays readable, over a book face from an older print shop. |
+| [Tavern Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-tavern/) | A blackletter with open, roman-like letters, over an old-style book face. |
 | [Taviraj](https://glowyx-ui.com/docs/fonts/font-taviraj/) | A wide, formal Thai serif with loops, thick and thin like its Latin. |
 | [Technical Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-technical/) | Geist with its own code font, for developer tools and documentation. |
 | [Teko](https://glowyx-ui.com/docs/fonts/font-teko/) | A low, square headline face for Hindi and English, tight on the line. |
 | [Tektur](https://glowyx-ui.com/docs/fonts/font-tektur/) | An eight-cornered face with rectangular counters, in three alphabets. |
-| [Telugu Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-telugu/) | Nunito with Mandali, a news face whose Latin letters came from Nunito. |
+| [Telugu Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-telugu/) | Open Sans with Hind Guntur, two open and even faces, both with a true bold. |
 | [Tenor Sans](https://glowyx-ui.com/docs/fonts/font-tenor-sans/) | A thin humanist sans with slightly flared strokes, for quiet elegant titles. |
 | [Terminal Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-terminal/) | Letters of a 1980s terminal over Plex, which remembers the typewriter. |
 | [Thai Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-thai/) | IBM Plex with its own Thai, whose loops help the eye in small text. |

@@ -4,15 +4,15 @@ export default {
   kind: "font",
   id: "font-pairing-tavern",
   title: "Tavern Pairing",
-  description: "A blackletter that stays readable, over a book face from an older print shop.",
+  description: "A blackletter with open, roman-like letters, over an old-style book face.",
   category: "typography",
   keywords: ["fantasy", "medieval", "blackletter", "role-playing"],
-  needs: ["font-crimson-pro", "font-cutive-mono"],
+  needs: ["font-crimson-pro", "font-courier-prime"],
   notes: [
     {
       id: "fonts",
       title: "Its fonts",
-      text: "Grenze Gotisch is for headings, Crimson Pro for text, Cutive Mono for code. It suits fantasy games, brewing and medieval fairs.",
+      text: "Grenze Gotisch is for headings, Crimson Pro for text, Courier Prime for code. It suits fantasy games, brewing and medieval fairs.",
     },
   ],
   font: {
@@ -29,6 +29,6 @@ export default {
   pairing: {
     heading: "font-grenze-gotisch",
     body: "font-crimson-pro",
-    mono: "font-cutive-mono",
+    mono: "font-courier-prime",
   },
 } as const satisfies Item;

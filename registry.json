@@ -10948,7 +10948,7 @@
       "title": "Invitation Pairing",
       "description": "A slanting roundhand over Garamond, as on a printed wedding card.",
       "files": [],
-      "registryDependencies": ["font-eb-garamond", "font-cutive-mono"],
+      "registryDependencies": ["font-eb-garamond", "font-courier-prime"],
       "font": {
         "family": "'Pinyon Script', cursive",
         "provider": "google",
@@ -15978,9 +15978,9 @@
       "name": "font-pairing-tavern",
       "type": "registry:font",
       "title": "Tavern Pairing",
-      "description": "A blackletter that stays readable, over a book face from an older print shop.",
+      "description": "A blackletter with open, roman-like letters, over an old-style book face.",
       "files": [],
-      "registryDependencies": ["font-crimson-pro", "font-cutive-mono"],
+      "registryDependencies": ["font-crimson-pro", "font-courier-prime"],
       "font": {
         "family": "'Grenze Gotisch Variable', ui-serif, Georgia, serif",
         "provider": "google",
@@ -16061,17 +16061,17 @@
       "name": "font-pairing-telugu",
       "type": "registry:font",
       "title": "Telugu Pairing",
-      "description": "Nunito with Mandali, a news face whose Latin letters came from Nunito.",
+      "description": "Open Sans with Hind Guntur, two open and even faces, both with a true bold.",
       "files": [],
-      "registryDependencies": ["font-nunito", "font-mandali", "font-fira-code"],
+      "registryDependencies": ["font-open-sans", "font-hind-guntur", "font-fira-code"],
       "font": {
-        "family": "'Nunito Variable', ui-sans-serif, system-ui, sans-serif",
+        "family": "'Open Sans Variable', ui-sans-serif, system-ui, sans-serif",
         "provider": "google",
-        "import": "Nunito",
+        "import": "Open_Sans",
         "variable": "--font-heading",
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
-        "dependency": "@fontsource-variable/nunito"
+        "dependency": "@fontsource-variable/open-sans"
       }
     },
     {

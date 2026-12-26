@@ -8,12 +8,12 @@ export default {
   description: "A slanting roundhand over Garamond, as on a printed wedding card.",
   category: "typography",
   keywords: ["wedding", "calligraphy", "menu", "script and serif"],
-  needs: ["font-eb-garamond", "font-cutive-mono"],
+  needs: ["font-eb-garamond", "font-courier-prime"],
   notes: [
     {
       id: "fonts",
       title: "Its fonts",
-      text: "Pinyon Script is for headings, EB Garamond for text, Cutive Mono for code. It suits weddings, anniversaries and menus.",
+      text: "Pinyon Script is for headings, EB Garamond for text, Courier Prime for code. It suits weddings, anniversaries and menus.",
     },
     oneWeight,
   ],
@@ -32,6 +32,6 @@ export default {
   pairing: {
     heading: "font-pinyon-script",
     body: "font-eb-garamond",
-    mono: "font-cutive-mono",
+    mono: "font-courier-prime",
   },
 } as const satisfies Item;
