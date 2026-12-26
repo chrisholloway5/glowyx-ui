@@ -385,13 +385,17 @@ const words = [
   "ab",
 ];
 reads("findText", words, (text) => {
-  let last = 0;
-  for (const { start, end } of findText(text, ["ab", text.slice(0, 5)])) {
-    expect(start).toBeGreaterThanOrEqual(last);
-    expect(end).toBeGreaterThan(start);
-    last = end;
+  // The sign in the middle of a long text is the one that goes on and on.
+  const query = ["ab", text.slice(0, 5), text.charAt(text.length >> 1)];
+  for (const wholeWords of [false, true]) {
+    let last = 0;
+    for (const { start, end } of findText(text, query, { wholeWords })) {
+      expect(start).toBeGreaterThanOrEqual(last);
+      expect(end).toBeGreaterThan(start);
+      last = end;
+    }
+    expect(last).toBeLessThanOrEqual(text.length);
   }
-  expect(last).toBeLessThanOrEqual(text.length);
 });
 holds(
   "findText finds what stands there, and cuts no sign in two",
@@ -422,6 +426,19 @@ holds(
     for (let at = lower.indexOf(query); at >= 0; at = lower.indexOf(query, at + query.length))
       wanted.push([at, at + query.length]);
     expect(findText(text, query).map(({ start, end }) => [start, end])).toEqual(wanted);
+  },
+);
+holds(
+  "findText finds in plain letters the whole words that a pattern finds",
+  [
+    fc.string({ unit: fc.constantFrom(..."aab bcA -"), maxLength: 30 }),
+    fc.string({ unit: fc.constantFrom(..."abc"), minLength: 1, maxLength: 2 }),
+  ],
+  (text, query) => {
+    const pattern = new RegExp(`\\b${query}\\b`, "gi");
+    const wanted = Array.from(text.matchAll(pattern), ({ index }) => [index, index + query.length]);
+    const found = findText(text, query, { wholeWords: true });
+    expect(found.map(({ start, end }) => [start, end])).toEqual(wanted);
   },
 );
 reads("matchScore", words, (text) => {
