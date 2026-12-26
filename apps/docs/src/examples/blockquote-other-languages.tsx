@@ -13,7 +13,7 @@ export default function BlockquoteOtherLanguages() {
       </Blockquote>
       <Blockquote>
         <BlockquoteText lang="fr" quoteMarks>
-          Rien ne sert de courir ; il faut partir à point.
+          Rien ne sert de courir&nbsp;; il faut partir à point.
         </BlockquoteText>
         <BlockquoteSource>
           Jean de La Fontaine, <cite lang="fr">Le Lièvre et la Tortue</cite>
