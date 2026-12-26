@@ -30,10 +30,15 @@ export function SiteHeader({ name, home, menu }: SiteHeaderProps) {
       width="xl"
       height="lg"
       path={addressOf(usePathname())}
-      className="after:hidden [&>[data-slot=navbar-row]]:py-3 max-md:[&>[data-slot=navbar-row]]:flex-wrap"
+      className="after:hidden [&>[data-slot=navbar-row]]:h-auto [&>[data-slot=navbar-row]]:min-h-16 [&>[data-slot=navbar-row]]:py-3 max-md:[&>[data-slot=navbar-row]]:flex-wrap max-md:[&_[data-slot=navbar-side]]:flex-[1_1_0]"
     >
-      <NavbarBrand href={home} className="title text-lg lg:w-52 [&>span]:md:max-w-none">
-        {name}
+      <NavbarBrand
+        href={home}
+        homeLabel={words.home}
+        className="title text-lg leading-tight lg:w-52"
+      >
+        {/* All of it, on two lines if it must: here a name is never cut off. */}
+        <span className="wrap-anywhere min-w-0">{name}</span>
       </NavbarBrand>
       <NavbarContent
         label={words.menu}
@@ -46,7 +51,11 @@ export function SiteHeader({ name, home, menu }: SiteHeaderProps) {
         ))}
       </NavbarContent>
       <NavbarActions>
-        <ThemeToggle onValueChange={(mode) => setMode(mode)} />
+        <ThemeToggle
+          label={words.dark}
+          onValueChange={(mode) => setMode(mode)}
+          className="noscript:hidden"
+        />
       </NavbarActions>
     </Navbar>
   );

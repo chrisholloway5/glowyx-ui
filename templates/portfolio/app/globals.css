@@ -22,6 +22,15 @@
   letter-spacing: -0.02em;
 }
 
+/* In German and the like, a very long word breaks with a hyphen, in browsers that leave all others alone. */
+@supports (hyphenate-limit-chars: 14) {
+  .display,
+  .title {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 6;
+  }
+}
+
 /* What stands in the margin: a number, a date, a fact. */
 .note {
   color: var(--muted-foreground);
