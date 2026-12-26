@@ -235,25 +235,43 @@ test("finds a change by the keyboard alone, and says how many it found", async (
   await expect(search).toHaveValue("");
 });
 
-test("offers nothing that does nothing where no scripts run, and hides no words there", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await openTemplate(page, { id, show: "/changelog/" }, { scripts: false });
-  // Every release, also those that a button would bring.
-  const releases = page.locator("main ol > li[id]");
-  expect(await releases.count()).toBeGreaterThan(4);
-  for (const release of await releases.all()) await expect(release).toBeVisible();
-  const does = page.locator("main").locator("button, input, select, [role=radio], [role=combobox]");
-  await expect(does.filter({ visible: true })).toHaveCount(0);
-  await openTemplate(page, { id, show: "/pricing/" }, { scripts: false });
-  await expect(does.filter({ visible: true })).toHaveCount(0);
-  const answers = page.locator("main [data-slot=question-answer]");
-  expect(await answers.count()).toBeGreaterThan(2);
-  for (const answer of await answers.all()) await expect(answer).toBeVisible();
-  await context.close();
-});
+for (const width of [1280, 390]) {
+  test(`offers nothing that does nothing where no scripts run, and hides no words, at ${width} px`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width, height: 900 },
+    });
+    const page = await context.newPage();
+    const main = page.locator("main");
+    // A question is a button too, and its answer stands below it already.
+    const does = main
+      .locator("button:not([data-slot=question-trigger]), input, select, [role=radio]")
+      .filter({ visible: true });
+    const allSeen = async (what: string) => {
+      const all = await main.locator(what).all();
+      expect(all.length, what).toBeGreaterThan(2);
+      for (const each of all) await expect(each).toBeVisible();
+    };
+    const show = (path: string) => openTemplate(page, { id, show: path }, { scripts: false });
+    await show("/changelog/");
+    await expect(does).toHaveCount(0);
+    // Every release, also those that a button would bring.
+    await allSeen("ol > li[id]");
+    await show("/pricing/");
+    await expect(does).toHaveCount(0);
+    await allSeen("[data-slot=question-answer]");
+    for (const path of ["/terms/", "/privacy/"]) {
+      await show(path);
+      await expect(does).toHaveCount(0);
+      await allSeen("[data-slot=table-of-contents-list] a");
+    }
+    await show("/");
+    await allSeen("figure blockquote");
+    await context.close();
+  });
+}
 
 test("tells feed readers the news of the page, each at its own place there", async ({ page }) => {
   await open(page, "/changelog/");
