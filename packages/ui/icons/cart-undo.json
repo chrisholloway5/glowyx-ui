@@ -1,0 +1,15 @@
+{
+  "id": "cart-undo",
+  "title": "Cart with arrow back",
+  "category": "commerce",
+  "tags": [
+    "restore basket",
+    "undo basket",
+    "return basket",
+    "revert basket",
+    "restore shopping",
+    "undo shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-undo" }]
+}

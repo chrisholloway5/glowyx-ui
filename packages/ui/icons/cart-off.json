@@ -1,0 +1,15 @@
+{
+  "id": "cart-off",
+  "title": "Cart off",
+  "category": "commerce",
+  "tags": [
+    "no basket",
+    "basket disabled",
+    "turn off basket",
+    "without basket",
+    "no shopping",
+    "shopping disabled"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "slash" }]
+}

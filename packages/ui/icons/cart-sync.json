@@ -1,0 +1,15 @@
+{
+  "id": "cart-sync",
+  "title": "Cart with round arrow",
+  "category": "commerce",
+  "tags": [
+    "refresh basket",
+    "sync basket",
+    "update basket",
+    "renew basket",
+    "refresh shopping",
+    "sync shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-sync" }]
+}

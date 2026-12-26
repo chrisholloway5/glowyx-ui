@@ -1,0 +1,15 @@
+{
+  "id": "cart-dollar",
+  "title": "Cart with dollar sign",
+  "category": "commerce",
+  "tags": [
+    "basket price",
+    "basket cost",
+    "paid basket",
+    "basket payment",
+    "shopping price",
+    "shopping cost"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-dollar" }]
+}

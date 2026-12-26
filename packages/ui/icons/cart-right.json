@@ -1,0 +1,15 @@
+{
+  "id": "cart-right",
+  "title": "Cart with arrow right",
+  "category": "commerce",
+  "tags": [
+    "next basket",
+    "forward basket",
+    "outgoing basket",
+    "move basket",
+    "next shopping",
+    "forward shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-arrow-right" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cart-heart",
+  "title": "Cart with heart",
+  "category": "commerce",
+  "tags": [
+    "loved basket",
+    "liked basket",
+    "basket wishlist",
+    "health basket",
+    "loved shopping",
+    "liked shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-heart" }]
+}
