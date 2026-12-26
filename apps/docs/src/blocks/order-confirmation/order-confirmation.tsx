@@ -92,7 +92,7 @@ const todayAt = (now: InstantLike | undefined, timeZone: TimeZoneId) =>
 const linkButton = (variant: "default" | "outline") =>
   cn(
     buttonVariants({ variant }),
-    "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 @max-md/section:w-full",
+    "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5 text-center @max-md/section:w-full",
   );
 
 /** With large text on a small phone the edges take less, so that words stay whole. */
@@ -335,7 +335,7 @@ export function OrderConfirmation({
                       // That the day is still to come is said here already.
                       allowPast
                       labels={labels.calendar}
-                      className="h-auto min-h-10 max-w-full whitespace-normal py-1.5 @max-md/section:w-full"
+                      className="h-auto min-h-10 max-w-full whitespace-normal py-1.5 @max-md/section:w-full @max-[14rem]/section:px-3 @max-[14rem]/section:[&_svg]:hidden"
                     />
                   )}
                 </div>

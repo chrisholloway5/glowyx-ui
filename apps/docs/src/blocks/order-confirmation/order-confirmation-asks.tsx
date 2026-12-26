@@ -120,12 +120,16 @@ export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailPr
             <FieldError />
           </Field>
           <div className="flex flex-wrap gap-2">
-            <Button type="submit" loading={isBusy} className="h-auto min-h-10 whitespace-normal">
+            <Button
+              type="submit"
+              loading={isBusy}
+              className="h-auto min-h-10 whitespace-normal py-1.5"
+            >
               {labels.save}
             </Button>
             <Button
               variant="ghost"
-              className="h-auto min-h-10 whitespace-normal"
+              className="h-auto min-h-10 whitespace-normal py-1.5"
               onClick={() => {
                 setError(undefined);
                 setOpen(false);
@@ -227,7 +231,7 @@ export function OrderConfirmationAccount(props: AccountProps) {
               type="submit"
               variant="outline"
               loading={isBusy}
-              className="h-auto min-h-10 whitespace-normal"
+              className="h-auto min-h-10 whitespace-normal py-1.5"
             >
               {labels.save}
             </Button>

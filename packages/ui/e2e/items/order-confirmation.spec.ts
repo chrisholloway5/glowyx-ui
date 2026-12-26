@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { openPiece } from "./page.js";
+import { brokenWords, openPiece } from "./page.js";
 
 const open = (page: Page, props: Record<string, unknown> = {}, more: object = {}) =>
   openPiece(page, { id: "order-confirmation", show: "block" }, { props, ...more });
@@ -86,4 +86,15 @@ test("the details of a transfer fit onto a small phone at large text", async ({ 
   });
   expect(await isWide(page)).toBe(false);
   await expect(page.getByText("AT61 1904 3002 3457 3201")).toBeVisible();
+});
+
+test("the way into the calendar is made of whole words at 280 px with large text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 280, height: 700 });
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(await brokenWords(page.locator("[data-slot=add-to-calendar-word]"))).toEqual([]);
 });
