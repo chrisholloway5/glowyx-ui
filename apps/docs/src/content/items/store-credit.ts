@@ -4,7 +4,7 @@ import type {
   StoreCreditSourceOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote, renderRow } from "../shared/parts.ts";
+import { everyPropOf, renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const root: PropDocs<StoreCreditOwnProps> = {
@@ -193,7 +193,7 @@ export default {
     {
       component: "StoreCredit",
       rows: root,
-      inherits: { text: "every attribute of a fieldset." },
+      inherits: everyPropOf("fieldset", "Base UI Fieldset"),
     },
     {
       component: "StoreCreditSource",
@@ -218,6 +218,12 @@ export default {
       size: ["sm", "md"],
       state: ["none used", "used in part", "covers all", "a code refused", "run out", "loading"],
     },
+    except: [
+      {
+        when: { variant: ["rows"], state: ["loading"] },
+        why: "While it loads there are no sources yet, so nothing shows how they will be framed.",
+      },
+    ],
   },
   keyboard: [
     { keys: "Space", action: "Ticks a source, or takes it back." },

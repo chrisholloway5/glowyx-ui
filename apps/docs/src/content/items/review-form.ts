@@ -7,7 +7,7 @@ import type {
   ReviewFormTextOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote, renderRow } from "../shared/parts.ts";
+import { everyPropOf, renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const root: PropDocs<ReviewFormOwnProps> = {
@@ -217,7 +217,10 @@ export default {
     {
       component: "ReviewForm",
       rows: root,
-      inherits: { text: "every attribute of a form but action." },
+      inherits: {
+        ...everyPropOf("form", "Base UI Form"),
+        text: "Also takes every prop but action, errors and onFormSubmit of",
+      },
     },
     {
       component: "ReviewFormRating",
