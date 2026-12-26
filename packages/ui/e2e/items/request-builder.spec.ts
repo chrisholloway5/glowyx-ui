@@ -149,7 +149,7 @@ test("copies without secrets, and with them when somebody asks", async ({
 
 test("shows no secret in the page", async ({ page }) => {
   await open(page, "Whole", { hydrate: "never" });
-  const text = await page.evaluate(() => document.body.innerText);
+  const text = await page.evaluate(() => document.body.textContent);
   expect(text).not.toContain("hush");
   // Nor in the address of the page, a store or a cookie.
   await open(page, "Whole");

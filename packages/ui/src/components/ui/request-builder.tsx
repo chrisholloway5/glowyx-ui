@@ -568,7 +568,7 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
     auth: {
       mark: auth.type !== "none" && <InUse>{words.inUse}</InUse>,
       content: (
-        <div data-slot="request-builder-auth" className="grid gap-4">
+        <div data-slot="request-builder-auth" className="grid grid-cols-1 gap-4">
           {kindSelect(
             words.kind,
             auth.type,
@@ -601,7 +601,7 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
     body: {
       mark: body && <InUse>{words.inUse}</InUse>,
       content: (
-        <div data-slot="request-builder-body" className="grid gap-4">
+        <div data-slot="request-builder-body" className="grid grid-cols-1 gap-4">
           {kindSelect(
             words.kind,
             body?.kind ?? "none",
@@ -653,7 +653,8 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
   return usePart(
     "form",
     "request-builder",
-    "@container/request-builder relative grid w-full min-w-0 gap-3",
+    // A container has no width of its own: the last class gives it one where its parent wraps what is in it.
+    "@container/request-builder relative grid w-full min-w-0 grid-cols-1 gap-3 [contain-intrinsic-inline-size:min(28rem,75vw)]",
     {
       // Before the page is awake a browser would load it again: this method does nothing outside a dialog.
       method: "dialog",
@@ -680,11 +681,15 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       children: (
         <>
           <div data-slot="request-builder-line" className="flex flex-wrap gap-2">
-            <div data-slot="request-builder-target" className="flex min-w-0 flex-1 basis-72">
+            {/* On a phone the address has a line of its own, below its method. */}
+            <div
+              data-slot="request-builder-target"
+              className="flex min-w-0 flex-1 basis-72 @max-[22rem]/request-builder:basis-full @max-[22rem]/request-builder:flex-col"
+            >
               <NativeSelect
                 aria-label={words.method}
                 size={size}
-                className="w-auto shrink-0 rounded-e-none font-medium font-mono focus-within:z-1"
+                className="shrink-0 font-medium font-mono focus-within:z-1 @max-[22rem]/request-builder:rounded-b-none @min-[22rem]/request-builder:w-auto @min-[22rem]/request-builder:rounded-e-none"
                 value={method}
                 onValueChange={(next) => change({ method: next })}
               >
@@ -707,7 +712,7 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
                 aria-invalid={isMissing || undefined}
                 aria-describedby={notesId}
                 placeholder={words.addressHint}
-                className="relative -ms-px min-w-0 flex-1 rounded-s-none font-mono focus-visible:z-1"
+                className="relative min-w-0 font-mono focus-visible:z-1 @max-[22rem]/request-builder:-mt-px @min-[22rem]/request-builder:-ms-px @min-[22rem]/request-builder:flex-1 @max-[22rem]/request-builder:rounded-t-none @min-[22rem]/request-builder:rounded-s-none"
                 value={shown}
                 onValueChange={typeAddress}
               />
