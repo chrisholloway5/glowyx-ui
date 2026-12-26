@@ -1,0 +1,37 @@
+{
+  "id": "parking",
+  "title": "Parking",
+  "category": "transport",
+  "names": ["parking lot", "car park"],
+  "shapes": [{ "part": "parking" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "dollar",
+    "search",
+    "user",
+    "clock",
+    "zap",
+    "lock",
+    "medical"
+  ],
+  "own": {
+    "plus": { "category": "roads" },
+    "check": { "category": "roads" },
+    "x": { "category": "roads" },
+    "alert": { "category": "roads" },
+    "pin": { "category": "roads" },
+    "star": { "category": "roads" },
+    "dollar": { "category": "roads" },
+    "search": { "category": "roads" },
+    "user": { "category": "roads" },
+    "clock": { "category": "roads" },
+    "zap": { "category": "roads" },
+    "lock": { "category": "roads" },
+    "medical": { "category": "roads" }
+  }
+}

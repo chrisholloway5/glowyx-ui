@@ -1,0 +1,14 @@
+{
+  "id": "parking-lock",
+  "title": "Parking with lock",
+  "category": "roads",
+  "tags": [
+    "private parking lot",
+    "locked parking lot",
+    "protected parking lot",
+    "secure parking lot",
+    "private car park",
+    "locked car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-lock" }]
+}

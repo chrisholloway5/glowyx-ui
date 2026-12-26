@@ -1,0 +1,14 @@
+{
+  "id": "parking-user",
+  "title": "Parking with person",
+  "category": "roads",
+  "tags": [
+    "my parking lot",
+    "assigned parking lot",
+    "parking lot owner",
+    "personal parking lot",
+    "my car park",
+    "assigned car park"
+  ],
+  "shapes": [{ "part": "parking" }, { "part": "badge-user" }]
+}
