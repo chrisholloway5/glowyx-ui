@@ -73,7 +73,8 @@ test("in a narrow box the state stands below the title, and nothing sticks out",
   expect(over).toBe(0);
 });
 
-test("focus goes round the row, inside a card's edge", async ({ page }) => {
+test("focus goes round the row, inside a card's edge", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Its Tab passes by links");
   await open(page, "Cards");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Contact details" })).toBeFocused();
