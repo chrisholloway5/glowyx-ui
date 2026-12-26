@@ -7,16 +7,26 @@
  * every drawing with all others. It lists the "look" remarks of those it has looked at; `--all` looks
  * at every drawing again and lists everything.
  */
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { type Drawing, drawingIds, iconsFolder, readDrawing, type Shape } from "./drawing.ts";
+import {
+  type Drawing,
+  drawing,
+  drawingIds,
+  iconsFolder,
+  readDrawing,
+  type Shape,
+} from "./drawing.ts";
 import { distanceToPoints, flatten, isInside, lengthOf, type Point, sample } from "./geometry.ts";
 import { hashesOf, hashOfScript, Kept, notesFile } from "./kept.ts";
 import { lucideTraces, lucideVersion, nearest, trace } from "./lucide.ts";
 import {
   alike,
   coverage,
+  difference,
   type Picture,
+  type Print,
   patches,
   pictureOf,
   printFrom,
@@ -356,6 +366,18 @@ export interface Checked {
   complaints: Complaint[];
   /** Its picture, unless the file is wrong. */
   ink?: Uint16Array;
+  /** Its badge, and a mark of all that isn't the badge: members of a family have the same one. */
+  badge?: string;
+  thing?: string;
+}
+
+/** A drawing's badge and what it stands on. */
+function badgeOf({ shapes }: Drawing): Pick<Checked, "badge" | "thing"> {
+  const isBadge = ({ parts }: Shape) => parts.some((part) => part.startsWith("badge-"));
+  const badge = shapes.find(isBadge)?.parts.find((part) => part.startsWith("badge-"));
+  if (!badge) return {};
+  const thing = shapes.filter((shape) => !isBadge(shape)).map(({ parts: _, ...own }) => own);
+  return { badge, thing: createHash("sha1").update(JSON.stringify(thing)).digest("hex") };
 }
 
 /** Works out everything about one drawing. pool.ts calls it by its name. */
@@ -367,13 +389,44 @@ export async function check(id: string, folder = iconsFolder): Promise<Checked> 
     allow: one.allow ?? {},
     complaints: await examine(one),
     ...(one.problems.length === 0 && { ink: (await printOf(art(one, "outline"))).ink }),
+    ...badgeOf(one),
   };
 }
 
-/** Drawings that can hardly be told apart, by id. */
-export function doubles(all: ReadonlyMap<string, Checked>): Map<string, string[]> {
+/**
+ * Drawings that can hardly be told apart, by id. Members of a family differ in a small badge on a
+ * thing that is the same, so there the badges are compared by themselves.
+ */
+export async function doubles(
+  all: ReadonlyMap<string, Checked>,
+  folder = iconsFolder,
+): Promise<Map<string, string[]>> {
   const prints = [...all].flatMap(([id, { ink }]) => (ink ? [[id, printFrom(ink)] as const] : []));
-  return alike(new Map(prints), limits.double);
+  const found = alike(new Map(prints), limits.double);
+  const badges = new Map<string, Promise<Print>>();
+  const printOfBadge = (part: string) => {
+    const shapes = () => drawing({ shapes: [{ part }] }, part, folder).shapes;
+    const print = badges.get(part) ?? printOf(art({ shapes: shapes() }, "outline"));
+    badges.set(part, print);
+    return print;
+  };
+  for (const [id, others] of found) {
+    const { badge, thing } = all.get(id) as Checked;
+    if (!badge) continue;
+    const twins: string[] = [];
+    for (const other of others) {
+      const its = all.get(other) as Checked;
+      const isMember = its.badge && its.badge !== badge && its.thing === thing;
+      const isTwin =
+        !isMember ||
+        difference(await printOfBadge(badge), await printOfBadge(its.badge as string)) <
+          limits.double;
+      if (isTwin) twins.push(other);
+    }
+    if (twins.length > 0) found.set(id, twins);
+    else found.delete(id);
+  }
+  return found;
 }
 
 /** Drawings with the same title, by id. */
@@ -429,7 +482,7 @@ export async function checkSet({
   });
   kept.save();
   const all = new Map(ids.map((id) => [id, known(id) as Checked]));
-  const twins = doubles(all);
+  const twins = await doubles(all, folder);
   const namesakes = sameTitles(all);
   const complaints = new Map(
     Array.from(all, ([id, one]) => {

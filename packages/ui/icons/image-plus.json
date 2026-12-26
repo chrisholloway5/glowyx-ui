@@ -3,15 +3,5 @@
   "title": "Image with plus",
   "category": "media",
   "tags": ["add photo", "upload image", "insert picture", "new picture"],
-  "shapes": [
-    {
-      "part": "image"
-    },
-    {
-      "part": "badge-plus"
-    }
-  ],
-  "allow": {
-    "double": "a plus and an arrow, the badges of every family, on the same picture"
-  }
+  "shapes": [{ "part": "image" }, { "part": "badge-plus" }]
 }
