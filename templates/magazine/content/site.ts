@@ -1,14 +1,12 @@
-/** Set when the site stands below a path, such as "/shop". */
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { articles } from "@/lib/articles";
+import { letters } from "@/lib/letters";
+import { addressOf, paper } from "./paper";
+import { topics } from "./topics";
+import { writers } from "./writers";
 
-export const site = {
-  // TODO: a name that belongs to nobody. Look it up first.
-  name: "Magazine",
-  /** Where it stands on the web: for the sitemap, and for links that people share. */
-  url: "https://magazine.example",
-  /** Of the pictures beside a shared link, and of the bar around the page on a phone. White words stand on it. */
-  colour: "#1f2937",
-};
+export { isSample } from "./paper";
+
+export const site = paper;
 
 export interface Page {
   title: string;
@@ -20,13 +18,69 @@ export interface Page {
 const page = (path: `/${string}`, title: string, description: string): Page => ({
   title,
   description,
-  href: `${base}${path}`,
+  href: addressOf(path),
 });
 
-/** Every page, once. The menus, the sitemap and all links take the address from here. */
+/** The pages that aren't made of a file. The menus, the sitemap and all links take the address from here. */
 export const pages = {
-  home: page("/", "Magazine", "TODO: say in one sentence what the site is for."),
+  home: page("/", `${paper.name}: ${paper.motto}`, paper.description),
+  briefs: page(
+    "/briefs",
+    "In brief",
+    "News of a line or three: the road, the slip, the fish, and what was found on the quay. The newest first.",
+  ),
+  archive: page(
+    "/archive",
+    "The archive",
+    `Everything since ${paper.since}, by year, with a search that looks inside the pieces and shows you the place.`,
+  ),
+  letters: page(
+    "/letters",
+    "Letters by mail",
+    "Five letters, one address. See what your month would be like, choose, and end each of them with one press.",
+  ),
+  confirm: page(
+    "/letters/confirm",
+    "One more press",
+    "Say yes to the letters that you have chosen. Until you do, nothing is sent and nothing is kept.",
+  ),
+  yours: page(
+    "/letters/yours",
+    "Your letters",
+    "Change which letters come to you, or end all of them. Nobody asks you why.",
+  ),
+  about: page(
+    "/about",
+    "Who makes it",
+    `The people behind ${paper.name}, how they work, what they got wrong, and how to tell them something.`,
+  ),
+  privacy: page(
+    "/privacy",
+    "Privacy",
+    `What ${paper.name} knows about its readers, what for, and when it is forgotten.`,
+  ),
 };
 
-/** For the sitemap and the pictures of shared links: with the pages that are made from a list. */
-export const allPages = (): Page[] => Object.values(pages);
+/** For the sitemap and the pictures of shared links: with the pages that are made from a file or a list. */
+export const allPages = (): Page[] => [
+  ...Object.values(pages),
+  ...topics.map(({ name, description, href }) => ({ title: name, description, href })),
+  ...writers.map(({ name, role, href }) => ({
+    title: name,
+    description: `${role} at ${paper.name}: who that is, and everything that ${name} has written here.`,
+    href,
+  })),
+  ...articles().map(({ title, summary, href }) => ({ title, description: summary, href })),
+  ...letters().map(({ number, subject, preview, href }) => ({
+    title: `${subject} (letter ${number})`,
+    description: preview,
+    href,
+  })),
+];
+
+/** The page with this address. */
+export function pageAt(href: string): Page {
+  const found = allPages().find((each) => each.href === href);
+  if (!found) throw new Error(`There is no page at ${href}`);
+  return found;
+}
