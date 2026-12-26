@@ -4,10 +4,9 @@
   "category": "manufacturing",
   "tags": ["measure flow", "process plant", "piping diagram", "machine", "flow"],
   "shapes": [
-    { "role": "body", "circle": [12, 12, 6.75] },
-    { "role": "line", "line": [2.25, 12, 5.25, 12] },
-    { "role": "line", "line": [18.75, 12, 21.75, 12] },
-    { "role": "cut", "line": [8.25, 12, 15.75, 12] },
-    { "role": "cut", "points": [[12.75, 9], [15.75, 12], [12.75, 15]] }
+    { "role": "body", "circle": [12, 9.75, 7.5] },
+    { "role": "cut", "letters": ["F", 12, 6.75, 6] },
+    { "role": "line", "line": [12, 17.25, 12, 20.25] },
+    { "role": "line", "line": [2.25, 20.25, 21.75, 20.25] }
   ]
 }
