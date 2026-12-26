@@ -289,7 +289,16 @@ test.describe("with a finger", () => {
     await expect.poll(() => list.evaluate((one) => one.scrollTop)).toBeGreaterThan(30);
     expect(await told(page)).toEqual([]);
 
-    await atRest(item(page, "t30"));
+    // The swipe has run out.
+    await expect
+      .poll(() =>
+        list.evaluate(async (one) => {
+          const before = one.scrollTop;
+          await new Promise((done) => setTimeout(done, 100));
+          return one.scrollTop === before;
+        }),
+      )
+      .toBe(true);
     const card = await boxOf(item(page, "cables"));
     const target = await boxOf(column(page, "done"));
     await finger("touchStart", card.x + 30, card.y + 40);
