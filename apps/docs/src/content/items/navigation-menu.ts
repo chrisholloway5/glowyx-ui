@@ -103,6 +103,12 @@ const contentProps: PropDocs<NavigationMenuContentOwnProps> = {
     description:
       "How many links stand beside each other: a panel of 20, 34 or 48rem. In a narrow window there are fewer.",
   },
+  width: {
+    type: '"content" | "bar" | "screen"',
+    default: '"content"',
+    description:
+      "content is as wide as its columns and stands under its trigger. bar is as wide as the header around the menu, and screen goes across the window: both stand under that header, with as many links beside each other as fit.",
+  },
 };
 
 const linkProps: PropDocs<NavigationMenuLinkOwnProps> = {
@@ -242,7 +248,7 @@ export default {
   motion:
     "A panel fades in, glides to the next trigger and changes its size in 200 ms while its links slide over. The line below the current word glides to the new one. With reduced motion all of it happens at once.",
   size: {
-    limit: 5_400,
+    limit: 5_700,
     why: "Seven parts, one panel that is shared or many, what has no room under More, the marks of the current page, and links to a place on the page.",
   },
 } as const satisfies Item;
