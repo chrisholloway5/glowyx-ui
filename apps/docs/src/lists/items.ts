@@ -1117,6 +1117,8 @@ import marqueeItem from "../content/items/marquee.ts";
 import maskPainterItem from "../content/items/mask-painter.ts";
 import maskPainterDrawingItem from "../content/items/mask-painter-drawing.ts";
 import maskedInputItem from "../content/items/masked-input.ts";
+import masonryItem from "../content/items/masonry.ts";
+import masonryPlanItem from "../content/items/masonry-plan.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import matrixCellsItem from "../content/items/matrix-cells.ts";
 import matrixPlotItem from "../content/items/matrix-plot.ts";
@@ -1370,6 +1372,8 @@ import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollRowItem from "../content/items/scroll-row.ts";
 import scrollSceneItem from "../content/items/scroll-scene.ts";
 import scrollStageItem from "../content/items/scroll-stage.ts";
+import scrollStoryItem from "../content/items/scroll-story.ts";
+import scrollStoryLineItem from "../content/items/scroll-story-line.ts";
 import scrollToItem from "../content/items/scroll-to.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchCloseIconItem from "../content/items/search-close-icon.ts";
@@ -1405,6 +1409,8 @@ import shortcutsHelpItem from "../content/items/shortcuts-help.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
 import sidenoteItem from "../content/items/sidenote.ts";
+import sidewaysScrollItem from "../content/items/sideways-scroll.ts";
+import sidewaysScrollWayItem from "../content/items/sideways-scroll-way.ts";
 import signatureInkItem from "../content/items/signature-ink.ts";
 import signaturePadItem from "../content/items/signature-pad.ts";
 import signaturePictureItem from "../content/items/signature-picture.ts";
@@ -2009,6 +2015,7 @@ export const items = listOf(
   labelledSeparatorItem,
   layoutItemItem,
   listDetailItem,
+  masonryItem,
   overflowListItem,
   resizablePanelsItem,
   scrollAreaItem,
@@ -2203,6 +2210,8 @@ export const items = listOf(
   pulseRingItem,
   scrollSceneItem,
   scrollStageItem,
+  scrollStoryItem,
+  sidewaysScrollItem,
   spotlightCardItem,
   stickyCardsItem,
   tiltCardItem,
@@ -3299,6 +3308,7 @@ export const items = listOf(
   markStepsItem,
   markedTextItem,
   maskPainterDrawingItem,
+  masonryPlanItem,
   matchScoreItem,
   matrixCellsItem,
   matrixPlotItem,
@@ -3386,6 +3396,7 @@ export const items = listOf(
   screenPartsItem,
   scrollBoxItem,
   scrollRangeItem,
+  scrollStoryLineItem,
   scrollToStartItem,
   scrollToItem,
   seatPlanItem,
@@ -3398,6 +3409,7 @@ export const items = listOf(
   sheetHeightsItem,
   shopDataItem,
   shopQueryItem,
+  sidewaysScrollWayItem,
   signatureInkItem,
   signaturePictureItem,
   sitePageItem,

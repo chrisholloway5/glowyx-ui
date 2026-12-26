@@ -21,9 +21,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 200 finished, 15 being made, 169 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 3 being made, 332 to come |
-| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 203 finished, 15 being made, 169 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 332 to come |
+| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 517 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -33,11 +33,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +194 | +16 | **627** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +197 | +13 | **627** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +24 | 0 | **660** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +27 | 0 | **663** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
@@ -55,17 +55,17 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**636 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**639 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 138</summary>
+<summary>Components: 139</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
 - **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Kanban, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions, Vote
 - **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Logo, Pan Zoom, Photo Grid
 - **Navigation:** Command Palette, Language Switcher, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, User Menu, Wizard, Workspace Switcher
-- **Layout:** Backdrop, Bento Grid, Section Parts
+- **Layout:** Backdrop, Bento Grid, Masonry, Section Parts
 - **Overlays:** Action Sheet, Help Panel, Responsive Popover, Session Timeout, Tour
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
 - **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Ask Selection, Attachment, Change Review, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
@@ -82,11 +82,11 @@ Adjacency Matrix, Arc Diagram, Chart Export, Correlation Matrix, Drill-Down Bar 
 </details>
 
 <details>
-<summary>Effects: 14</summary>
+<summary>Effects: 16</summary>
 
 - **Text effects:** Media Text, Outline Text, Scramble Text: on hover, Split Text: order, Spoiler Text, Text Ring, Wave Text
 - **Background effects:** Media Backdrop, Pause Motion
-- **Interactive effects:** Curtain Reveal, Floating Reactions, Preview List, Scroll Stage, Sticky Cards
+- **Interactive effects:** Curtain Reveal, Floating Reactions, Preview List, Scroll Stage, Scroll Story, Sideways Scroll, Sticky Cards
 
 </details>
 
@@ -202,19 +202,16 @@ Counted on 26 December 2026.
 </details>
 
 <details>
-<summary>Begun, and not finished: 14</summary>
+<summary>Begun, and not finished: 11</summary>
 
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
 - **JSON Viewer** (data display): Browses JSON as a tree that folds, searches and copies values or their paths.
 - **Live Value** (data display): Marks a value for a moment when it rises or falls, and shows when it is old.
-- **Masonry** (layout): Packs cards of different heights into columns without holes between them.
 - **Floating Window** (overlays): A window over the page that can be moved, resized and folded, while work goes on.
 - **Font Pairing Picker** (typography): Shows headings and text in matched fonts to choose from, as small page samples.
 - **Font Specimen** (typography): A page about one font: its weights, sizes, letters and a line to type in.
 - **Histogram** (charts): Shows how values are spread, by counting how many fall into each range.
 - **Sunburst Chart** (charts): A hierarchy as rings: the middle is the whole, each ring outwards a level deeper.
-- **Scroll Story** (interactive effects): Steps of text scroll past a picture that stays and follows along.
-- **Sideways Scroll** (interactive effects): A row of panels that goes sideways while the page scrolls down.
 - **useWebFont** (hooks): Loads a font when it is first needed and says when it is there.
 - **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
 - **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
@@ -428,13 +425,13 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 200 finished, 15 being made, 169 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 781 React components.
+**By name:** 203 finished, 15 being made, 169 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 784 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 138 | 5 | 30 |
+| Components | 139 | 5 | 30 |
 | Charts | 12 | 2 | 0 |
-| Effects | 14 | 0 | 0 |
+| Effects | 16 | 0 | 0 |
 | Animated icons | 13 | 5 | 0 |
 | Sections and pages for websites | 19 | 0 | 64 |
 | Sections and pages for apps | 0 | 0 | 45 |
@@ -581,19 +578,19 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 194 more React components, 1 more whole template, 402 more fonts, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 197 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 591 | 175 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,894 | 7,710 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 594 | 178 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,914 | 7,730 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 20 | 19 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 660 | 24 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 663 | 27 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 591 by group</summary>
+<summary>The 594 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -602,13 +599,13 @@ Each of them goes through the same steps:
 | [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 50 | 17 | Kanban, Quote Parts, Person Parts, Vote, Barcode, Diff Viewer |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 31 | 7 | Carousel, Photo Grid, Logo, Pan Zoom, Image Cover, File Preview |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 39 | 11 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
-| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 20 | 3 | Backdrop, Bento Grid, Section Parts |
+| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 21 | 4 | Backdrop, Bento Grid, Masonry, Section Parts |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 24 | 5 | Tour, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 43 | 14 | Notification List, Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
-| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 28 | 5 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards, Curtain Reveal |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 30 | 7 | Preview List, Scroll Stage, Sideways Scroll, Floating Reactions, Scroll Story, Sticky Cards |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 39 | 17 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 50 | 18 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
@@ -627,13 +624,13 @@ Each of them goes through the same steps:
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
-**By name:** 3 being made, 332 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,082 React components.
+**By name:** 1 being made, 332 to come. [The page on 0.4.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,083 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 2 | 80 |
+| Components | 0 | 1 | 80 |
 | Charts | 0 | 0 | 8 |
-| Effects | 0 | 1 | 28 |
+| Effects | 0 | 0 | 28 |
 | Sections and pages for websites | 0 | 0 | 87 |
 | Sections and pages for apps | 0 | 0 | 81 |
 | Sections and pages for shops and bookings | 0 | 0 | 14 |
@@ -783,13 +780,13 @@ Course, Event, Help Desk, Project Tool
 - [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
 - [ ] **About 30 themes,** and a builder that makes one from a few choices.
 
-**By name:** 1 being made, 517 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
+**By name:** 517 to come. [The page on 0.5.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 0 | 204 |
 | Charts | 0 | 0 | 24 |
-| Effects | 0 | 1 | 60 |
+| Effects | 0 | 0 | 60 |
 | Animated icons | 0 | 0 | 31 |
 | Sections and pages for websites | 0 | 0 | 152 |
 | For developers | 0 | 0 | 9 |

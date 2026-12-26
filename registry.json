@@ -3035,6 +3035,18 @@
       ]
     },
     {
+      "name": "masonry",
+      "type": "registry:ui",
+      "title": "Masonry",
+      "description": "Packs cards of different heights into columns without holes between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/masonry.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "overflow-list",
       "type": "registry:ui",
       "title": "Overflow List",
@@ -5361,6 +5373,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/scroll-stage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-story",
+      "type": "registry:ui",
+      "title": "Scroll Story",
+      "description": "Steps of text scroll past a picture that stays and follows along.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/scroll-story.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sideways-scroll",
+      "type": "registry:ui",
+      "title": "Sideways Scroll",
+      "description": "A row of panels that goes sideways while the page scrolls down.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/sideways-scroll.tsx",
           "type": "registry:ui"
         }
       ]
@@ -21184,6 +21220,18 @@
       ]
     },
     {
+      "name": "masonry-plan",
+      "type": "registry:lib",
+      "title": "Masonry plan",
+      "description": "Which column each card goes into, and the grid that has no holes then.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/masonry-plan.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "match-score",
       "type": "registry:lib",
       "title": "Match Score",
@@ -22228,6 +22276,18 @@
       ]
     },
     {
+      "name": "scroll-story-line",
+      "type": "registry:lib",
+      "title": "Scroll Story Line",
+      "description": "Where a step of Scroll Story becomes the one that is read.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scroll-story-line.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "scroll-to-start",
       "type": "registry:lib",
       "title": "Scroll to Start",
@@ -22367,6 +22427,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/shop-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sideways-scroll-way",
+      "type": "registry:lib",
+      "title": "Sideways Scroll Way",
+      "description": "Where the page begins to move the row of Sideways Scroll, and for how long.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sideways-scroll-way.ts",
           "type": "registry:lib"
         }
       ]
