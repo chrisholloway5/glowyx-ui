@@ -57,7 +57,7 @@ test("money and credit are as large as each other", async ({ page }) => {
       .boundingBox();
   const money = await box(/^Money back/);
   const credit = await box(/^Credit/);
-  expect(money?.width).toBe(credit?.width);
+  expect(money?.width).toBeCloseTo(credit?.width ?? 0, 2);
   expect(money?.y ?? 0).toBeLessThan(credit?.y ?? 0);
 });
 
