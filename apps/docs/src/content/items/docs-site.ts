@@ -85,7 +85,7 @@ export default {
       text: "Pictures lie in `public/pictures/`. The line drawings are worked out in `content/drawings.tsx`, and that of the first page in `content/figure.ts`, from the same numbers as the code beside it.",
     },
     {
-      text: "The look stands in `content/look.ts` and `app/look.css`. Two places don't follow a new colour by themselves: `colour` in `content/product.ts` and `app/icon.svg`.",
+      text: "The look stands in `content/look.ts` and `app/look.css`. Two places don't follow a new colour by themselves: `colour` in `content/product.ts` and `app/icon.svg`. Other typefaces also go into `app/fonts.ts`, which fetches them early.",
     },
     {
       text: "The site runs without a server. Only the question whether a sheet helped needs one: put your request into `lib/feedback.ts`.",

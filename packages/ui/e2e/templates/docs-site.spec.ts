@@ -512,3 +512,14 @@ test("stops the build at a mistake in a sheet, and says where it is", async () =
     expect(() => readMarkdown(head + text, "one.md"), text).toThrow(says);
   }
 });
+
+test("asks early for the typefaces of the text and of code, by the addresses that its styles have", () => {
+  // Without that, a sheet moves by up to 0.19 on a phone when they come: lines with code break anew.
+  const html = readFileSync(join(SITE, base, "docs/reference/commands/index.html"), "utf8");
+  const early = [...html.matchAll(/<link rel="preload" href="([^"]+\.woff2)" as="font"/g)];
+  const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)]
+    .map(([, file = ""]) => readFileSync(join(SITE, file), "utf8"))
+    .join("");
+  expect(early).toHaveLength(2);
+  for (const [, file = ""] of early) expect(styles).toContain(file.split("/").at(-1));
+});
