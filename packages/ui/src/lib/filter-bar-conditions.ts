@@ -183,7 +183,9 @@ export function filterText(
   const sentence = queryToText(condition, fields, options);
   const name = field?.label ?? condition.field;
   const own = field?.describe?.(condition, options);
-  if (own !== undefined) return { sentence, field: name, operator: "", value: own };
+  if (own !== undefined) {
+    return { sentence, field: name, operator: "", value: own || (words.missing ?? "(not set)") };
+  }
 
   let parts = { field: name, operator: "", value: "" };
   const plain = field && { ...field, describe: () => undefined };

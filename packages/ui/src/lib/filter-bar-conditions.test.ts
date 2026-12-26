@@ -194,5 +194,10 @@ describe("filterText", () => {
       operator: "",
       value: "is in the last 7 days",
     });
+    // Nothing to say yet, and still something to press.
+    const silent = { ...created, describe: () => "" };
+    expect(filterText({ ...condition, value: null }, [silent], { chosen }).value).toBe("(not set)");
+    const words = { missing: "leer" };
+    expect(filterText(condition, [silent], { chosen, words }).value).toBe("leer");
   });
 });

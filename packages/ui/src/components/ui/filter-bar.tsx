@@ -320,9 +320,12 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
 
   const sentence = (condition: QueryCondition) => filterText(condition, fields, text).sentence;
 
+  /** The one that was handed on last. */
+  const handedOn = useRef<QueryCondition>(undefined);
   /** Hands on a whole condition, and says how many there are then. */
   const commit = (condition: QueryCondition) => {
     let count = 0;
+    handedOn.current = condition;
     const isThere = conditions.some(({ id }) => id === condition.id);
     setConditions(
       (last) => {
@@ -363,6 +366,22 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
 
   // ---- The popup.
 
+  // An owner who keeps them as text, in an address, gives them other ids. The popup goes on with its own.
+  useIsomorphicLayoutEffect(() => {
+    const { condition, before } = latest.current;
+    if (!open || !condition || conditions.some(({ id }) => id === condition.id)) return;
+    const twin = conditions.filter(
+      (one) => one.field === condition.field && isSameCondition(one, handedOn.current),
+    );
+    const id = twin.at(-1)?.id;
+    if (id === undefined) return;
+    update({
+      ...latest.current,
+      condition: { ...condition, id },
+      before: before && { ...before, id },
+    });
+  }, [conditions]);
+
   /** The condition as it stands in the popup now. What is typed waits for a pause. */
   const put = (condition: QueryCondition, isTyped = false) => {
     update({ ...latest.current, condition, isTyped: isTyped || latest.current.isTyped });
@@ -394,7 +413,10 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
       if (!isSameCondition(before, after)) {
         announce(labels[before ? "changed" : "added"](sentence(after), count));
       }
-    } else if (before) {
+    } else if (!before) {
+      // Ticked, and all of it taken off again.
+      if (isEmptyValue(condition.value)) drop(condition);
+    } else {
       const at = chips().findIndex((chip) => chip.dataset.condition === before.id);
       leaving.current = at < 0 ? null : at;
       announce(labels.removed(sentence(before), drop(before)));

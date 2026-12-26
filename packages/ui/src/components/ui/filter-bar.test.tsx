@@ -3,7 +3,13 @@ import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import type { QueryCondition, QueryEditorProps, QueryField } from "../../lib/query-conditions.js";
+import {
+  conditionsToSearch,
+  type QueryCondition,
+  type QueryEditorProps,
+  type QueryField,
+  searchToConditions,
+} from "../../lib/query-conditions.js";
 import {
   FilterAdd,
   FilterBar,
@@ -75,6 +81,21 @@ const withCounted = [counted, ...fields.slice(2)];
 function CountedPage() {
   const [value, setValue] = useState<readonly QueryCondition[]>([ada, open]);
   return <FilterBar fields={withCounted} value={value} onValueChange={setValue} />;
+}
+
+/** Keeps them as an address does: reading them back numbers them anew. */
+function AddressPage() {
+  const [search, setSearch] = useState("gift:true customer:ada");
+  return (
+    <>
+      <FilterBar
+        fields={fields}
+        value={searchToConditions(search, fields).conditions}
+        onValueChange={(value) => setSearch(conditionsToSearch(value))}
+      />
+      <output data-testid="search">{search}</output>
+    </>
+  );
 }
 
 /** Opens the list of fields and takes one. */
@@ -363,6 +384,23 @@ describe("pinned fields", () => {
 });
 
 describe("other ways", () => {
+  test("an owner may keep them without their ids, as an address does", async () => {
+    const user = userEvent.setup();
+    render(<AddressPage />);
+    const said = () => screen.getByTestId("search").textContent;
+    await choose(user, "Status");
+    await user.click(screen.getByRole("option", { name: "Open" }));
+    await user.click(screen.getByRole("option", { name: "Paid" }));
+    expect(said()).toBe("gift:true customer:ada status:open,paid");
+    // Both ticks taken off again: the chip goes with the popup.
+    await user.click(screen.getByRole("option", { name: "Open" }));
+    await user.click(screen.getByRole("option", { name: "Paid" }));
+    await user.keyboard("{Escape}");
+    await gone();
+    expect(said()).toBe("gift:true customer:ada");
+    expect(button("Filter")).toHaveFocus();
+  });
+
   test("a field's own editor gets the value, and closes the popup", async () => {
     const own: QueryField = {
       id: "created",
