@@ -296,7 +296,8 @@ export default {
     {
       name: "--glowyx-review-card-gap",
       default: "1rem",
-      description: "The space between two reviews of a list, or on both sides of the line between them.",
+      description:
+        "The space between two reviews of a list, or on both sides of the line between them.",
     },
   ],
 } as const satisfies Item;

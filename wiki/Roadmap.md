@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 10,000 or more | 0.5.0 | 70 % `■■■■■■■□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +102 | 0 | **738** | 2,000 or more | 0.6.0 | 36 % `■■■□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +171 | 0 | **807** | 2,000 or more | 0.6.0 | 40 % `■■■■□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
@@ -565,7 +565,7 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 231 more React components, 1 more whole template, 5,840 more icons, 402 more fonts, 102 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 231 more React components, 1 more whole template, 5,840 more icons, 402 more fonts, 171 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -575,7 +575,7 @@ Each of them goes through the same steps:
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 738 | 102 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 807 | 171 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
 <summary>The 620 by group</summary>
