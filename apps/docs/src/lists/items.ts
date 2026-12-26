@@ -52,6 +52,7 @@ import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
+import asyncComboboxItem from "../content/items/async-combobox.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import audioPlayerItem from "../content/items/audio-player.ts";
 import audioRecorderItem from "../content/items/audio-recorder.ts";
@@ -1016,6 +1017,7 @@ import themeScopeItem from "../content/items/theme-scope.ts";
 import themeScopeContextItem from "../content/items/theme-scope-context.ts";
 import themeScriptItem from "../content/items/theme-script.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
+import themeToggleItem from "../content/items/theme-toggle.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
 import tileMapItem from "../content/items/tile-map.ts";
 import tileMapLayoutsItem from "../content/items/tile-map-layouts.ts";
@@ -1214,6 +1216,7 @@ import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWhyRenderItem from "../content/items/use-why-render.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
+import userMenuItem from "../content/items/user-menu.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import variantPickerItem from "../content/items/variant-picker.ts";
@@ -1258,6 +1261,7 @@ import zoomControlsItem from "../content/items/zoom-controls.ts";
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items = listOf(
   angleSliderItem,
+  asyncComboboxItem,
   autocompleteItem,
   buttonItem,
   buttonGroupItem,
@@ -1333,6 +1337,7 @@ export const items = listOf(
   switchItem,
   tagsInputItem,
   textareaItem,
+  themeToggleItem,
   toggleItem,
   toggleGroupItem,
   transferListItem,
@@ -1482,6 +1487,7 @@ export const items = listOf(
   tableOfContentsItem,
   tabsItem,
   toolbarItem,
+  userMenuItem,
   wizardItem,
   workspaceSwitcherItem,
   aspectRatioItem,

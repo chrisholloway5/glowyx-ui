@@ -106,7 +106,7 @@ export interface AsyncComboboxOwnProps<
   /** Options that the page has already, such as the chosen one: their names are there at once. */
   knownItems?: readonly Item[] | undefined;
   /** Whether several can be chosen. The field shows them as chips. Default `false`. */
-  multiple?: Multiple;
+  multiple?: Multiple | undefined;
   /** The value of what is chosen, `null` for nothing. A list with `multiple`. */
   value?: (Multiple extends true ? readonly string[] : string | null) | undefined;
   /** What is chosen to begin with, and after a reset of the form. */

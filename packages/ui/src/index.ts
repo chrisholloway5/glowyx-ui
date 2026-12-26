@@ -1392,6 +1392,13 @@ export {
   type AspectRatioProps,
 } from "./components/ui/aspect-ratio.js";
 export {
+  AsyncCombobox,
+  type AsyncComboboxDetails,
+  type AsyncComboboxLabels,
+  type AsyncComboboxOwnProps,
+  type AsyncComboboxProps,
+} from "./components/ui/async-combobox.js";
+export {
   AudioPlayer,
   type AudioPlayerLabels,
   type AudioPlayerOwnProps,
@@ -5737,6 +5744,16 @@ export {
   type ThemeScopeProps,
 } from "./components/ui/theme-scope.js";
 export {
+  type ThemeChangeDetails,
+  ThemeMenu,
+  type ThemeMenuLabels,
+  type ThemeMenuOwnProps,
+  type ThemeMenuProps,
+  ThemeToggle,
+  type ThemeToggleOwnProps,
+  type ThemeToggleProps,
+} from "./components/ui/theme-toggle.js";
+export {
   TimeField,
   type TimeFieldLabels,
   type TimeFieldOwnProps,
@@ -6057,6 +6074,24 @@ export {
   type UnitInputProps,
   type UnitInputValue,
 } from "./components/ui/unit-input.js";
+export {
+  UserMenu,
+  UserMenuContent,
+  type UserMenuContentProps,
+  UserMenuHeader,
+  type UserMenuHeaderProps,
+  type UserMenuOwnProps,
+  type UserMenuProps,
+  UserMenuSignOut,
+  type UserMenuSignOutOwnProps,
+  type UserMenuSignOutProps,
+  UserMenuTheme,
+  type UserMenuThemeOwnProps,
+  type UserMenuThemeProps,
+  UserMenuTrigger,
+  type UserMenuTriggerOwnProps,
+  type UserMenuTriggerProps,
+} from "./components/ui/user-menu.js";
 export {
   VariantMatrix,
   type VariantMatrixChange,

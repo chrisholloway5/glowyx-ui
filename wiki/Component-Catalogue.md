@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->552 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->555 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,11 +10,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (80) ·
+[Forms and inputs](#forms-and-inputs) (82) ·
 [Dates and times](#dates-and-times) (35) ·
 [Data display](#data-display) (48) ·
 [Media](#media) (28) ·
-[Navigation](#navigation) (36) ·
+[Navigation](#navigation) (37) ·
 [Layout](#layout) (19) ·
 [Overlays](#overlays) (23) ·
 [Feedback](#feedback) (42) ·
@@ -41,6 +41,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Angle Slider](https://glowyx-ui.com/docs/components/angle-slider/) | Turns a dial to choose an angle, or a value on a knob. |
+| [Async Combobox](https://glowyx-ui.com/docs/components/async-combobox/) | Finds one or several options on a server, page by page, with all states shown. |
 | [Autocomplete](https://glowyx-ui.com/docs/components/autocomplete/) | A text input that suggests as you type, but accepts anything you write. |
 | [Button](https://glowyx-ui.com/docs/components/button/) | A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name. |
 | [Button Group](https://glowyx-ui.com/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
@@ -116,6 +117,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Switch](https://glowyx-ui.com/docs/components/switch/) | An on/off control for settings that take effect at once. |
 | [Tags Input](https://glowyx-ui.com/docs/components/tags-input/) | Turns typed or pasted words into tags: labels, keywords, e-mail addresses. |
 | [Textarea](https://glowyx-ui.com/docs/components/textarea/) | A multi-line text field that can grow with its content. |
+| [Theme Toggle](https://glowyx-ui.com/docs/components/theme-toggle/) | Switches between light, dark and the system's theme. |
 | [Toggle](https://glowyx-ui.com/docs/components/toggle/) | A button that stays pressed until it is pressed again. |
 | [Toggle Group](https://glowyx-ui.com/docs/components/toggle-group/) | A row of toggles where one or several can be pressed. |
 | [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/) | Moves entries between two lists: what is there and what is chosen. |
@@ -285,6 +287,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Table of Contents](https://glowyx-ui.com/docs/components/table-of-contents/) | Lists a page's headings beside the text and marks the one being read. |
 | [Tabs](https://glowyx-ui.com/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
 | [Toolbar](https://glowyx-ui.com/docs/components/toolbar/) | A row of tools with one Tab stop, for editors, tables and canvases. |
+| [User Menu](https://glowyx-ui.com/docs/components/user-menu/) | The signed-in person's picture and name, with account, theme and sign out. |
 | [Wizard](https://glowyx-ui.com/docs/components/wizard/) | Leads through a long form one step at a time and checks each before the next. |
 | [Workspace Switcher](https://glowyx-ui.com/docs/components/workspace-switcher/) | Shows the team or project one is in and switches to another, with a search. |
 

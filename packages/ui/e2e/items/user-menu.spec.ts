@@ -237,3 +237,26 @@ test("what has no room is cut, and never the end of an address", async ({ page }
     true,
   );
 });
+
+test("a plan that has no room beside the name goes below it", everywhere, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, "Plans");
+  const lines = page.locator("[data-slot=user-menu-header] [data-slot=user-menu-lines]");
+  const badge = page.locator("[data-slot=user-menu-header] [data-slot=badge]");
+
+  await page.getByRole("button", { name: /^Pro/ }).click();
+  await drawn(page);
+  await expect(badge).toHaveText("Pro");
+  expect((await box(badge)).x).toBeGreaterThanOrEqual((await box(lines)).x + 104);
+  await page.keyboard.press("Escape");
+  await expect(menu(page)).toHaveCount(0);
+
+  await page.getByRole("button", { name: /^Enterprise/ }).click();
+  await drawn(page);
+  await expect(badge).toHaveText("Enterprise plan");
+  const above = await box(lines);
+  expect((await box(badge)).y).toBeGreaterThanOrEqual(above.y + above.height);
+  // The whole address has room then.
+  const address = page.locator("[data-slot=user-menu-header] [data-slot=user-menu-email]");
+  expect(await address.innerText()).toBe("theo@example.com");
+});

@@ -176,6 +176,10 @@
       "types": "./dist/components/ui/aspect-ratio.d.ts",
       "default": "./dist/components/ui/aspect-ratio.js"
     },
+    "./async-combobox": {
+      "types": "./dist/components/ui/async-combobox.d.ts",
+      "default": "./dist/components/ui/async-combobox.js"
+    },
     "./audio-peaks": {
       "types": "./dist/lib/audio-peaks.d.ts",
       "default": "./dist/lib/audio-peaks.js"
@@ -2516,6 +2520,10 @@
       "types": "./dist/lib/theme-settings.d.ts",
       "default": "./dist/lib/theme-settings.js"
     },
+    "./theme-toggle": {
+      "types": "./dist/components/ui/theme-toggle.d.ts",
+      "default": "./dist/components/ui/theme-toggle.js"
+    },
     "./tidy-text": {
       "types": "./dist/lib/tidy-text.d.ts",
       "default": "./dist/lib/tidy-text.js"
@@ -3123,6 +3131,10 @@
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",
       "default": "./dist/hooks/use-window-size.js"
+    },
+    "./user-menu": {
+      "types": "./dist/components/ui/user-menu.d.ts",
+      "default": "./dist/components/ui/user-menu.js"
     },
     "./variant-matrix": {
       "types": "./dist/components/ui/variant-matrix.d.ts",

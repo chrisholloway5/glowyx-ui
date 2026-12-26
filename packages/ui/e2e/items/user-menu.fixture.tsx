@@ -1,4 +1,5 @@
 import {
+  Badge,
   MenuItem,
   MenuLinkItem,
   MenuSeparator,
@@ -175,6 +176,24 @@ export function Long() {
         email="layla.almansouri@studio.example.com"
         trigger={{ variant: "row", size: "sm" }}
       />
+    </div>
+  );
+}
+
+/** A header that ends in the name of a plan: a short one, and one that has no room beside the lines. */
+export function Plans() {
+  return (
+    <div style={{ fontFamily: "Arial", display: "flex", gap: 8 }}>
+      {["Pro", "Enterprise plan"].map((plan) => (
+        <UserMenu key={plan} name="Theodora Lindqvist" email="theo@example.com" label={plan}>
+          <UserMenuTrigger />
+          <UserMenuContent>
+            <UserMenuHeader>
+              <Badge variant="outline">{plan}</Badge>
+            </UserMenuHeader>
+          </UserMenuContent>
+        </UserMenu>
+      ))}
     </div>
   );
 }

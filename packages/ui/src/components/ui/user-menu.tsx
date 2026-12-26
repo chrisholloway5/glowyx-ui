@@ -340,11 +340,20 @@ export const UserMenuHeader = forwardRef<HTMLDivElement, UserMenuHeaderProps>(
         {...props}
       >
         <Picture size="md" />
-        <span data-slot="user-menu-lines" className="flex min-w-0 flex-1 flex-col items-start">
-          <Lines wraps />
+        {/* What follows goes below the lines before it takes the room of a name from them. */}
+        <span
+          data-slot="user-menu-who"
+          className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1"
+        >
+          <span
+            data-slot="user-menu-lines"
+            className="flex min-w-0 flex-1 basis-26 flex-col items-start"
+          >
+            <Lines wraps />
+          </span>
+          {children != null && " "}
+          {children}
         </span>
-        {children != null && " "}
-        {children}
       </MenuGroupLabel>
     );
   },

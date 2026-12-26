@@ -16,6 +16,18 @@
       ]
     },
     {
+      "name": "async-combobox",
+      "type": "registry:ui",
+      "title": "Async Combobox",
+      "description": "Finds one or several options on a server, page by page, with all states shown.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/async-combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -912,6 +924,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Switches between light, dark and the system's theme.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/theme-toggle.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2707,6 +2731,18 @@
         }
       ],
       "registryDependencies": ["menu", "scroll-fade", "tooltip", "tooltip-extras"]
+    },
+    {
+      "name": "user-menu",
+      "type": "registry:ui",
+      "title": "User Menu",
+      "description": "The signed-in person's picture and name, with account, theme and sign out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/user-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "wizard",
