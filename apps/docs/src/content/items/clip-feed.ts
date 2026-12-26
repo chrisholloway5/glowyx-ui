@@ -122,7 +122,7 @@ export default {
     "infinite scroll",
     "9:16",
   ],
-  imports: ["ClipFeed", "ClipFeedItem", "ClipFeedActions"],
+  imports: ["ClipFeed", "ClipFeedActions", "ClipFeedItem", "LikeButton"],
   usage: `<ClipFeed label="Clips from the harbour">
   <ClipFeedItem value="fog" label="Fog comes in over the pier" src="/fog.mp4" poster="/fog.jpg">
     <p>Fog comes in over the pier</p>
@@ -190,7 +190,16 @@ export default {
         href: "/docs/components/media-player/",
       },
     },
-    { component: "ClipFeedActions", rows: {}, inherits: renderNote("div") },
+    {
+      component: "ClipFeedActions",
+      rows: {
+        children: {
+          type: "ReactNode",
+          description: "The buttons, one above the other: a LikeButton, or icon buttons.",
+        },
+      },
+      inherits: renderNote("div"),
+    },
   ],
   variants: {
     axes: { actions: ["over", "beside"], state: ["playing", "paused", "loading"] },
@@ -216,7 +225,7 @@ export default {
   motion:
     "The next clip glides in when a button or a key goes there. With reduced motion it is there at once, and no clip plays before a press.",
   size: {
-    limit: 5400,
+    limit: 6600,
     why: "It is a whole player for many films: which of them are held, what plays, the place while clips come and go, the keys, and the sound and captions of all.",
   },
   variables: [
