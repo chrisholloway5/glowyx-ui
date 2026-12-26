@@ -6,6 +6,7 @@ import { ProjectPicture } from "@/components/project-picture";
 import { life, sentence, spans, story } from "@/content/life";
 import { desk, projects } from "@/content/projects";
 import { pages, site } from "@/content/site";
+import { words } from "@/content/words";
 import { metadataOf } from "@/lib/metadata";
 
 export const metadata = metadataOf(pages.about);
@@ -24,7 +25,7 @@ export default function About() {
         <p className="display text-[clamp(2.125rem,1.1rem+4.4vw,5.25rem)]">{sentence}</p>
       </Hang>
 
-      <Section width="xl" className="py-0">
+      <Section width="xl" spacing="sm">
         <figure className={hang}>
           <ProjectPicture
             picture={desk}
@@ -53,7 +54,7 @@ export default function About() {
           </div>
 
           <div className={row}>
-            <h2 className="note pt-1">In short</h2>
+            <h2 className="note pt-1">{words.inShort}</h2>
             <div className="grid max-w-[42rem] gap-5 text-lg leading-relaxed print:gap-3 print:text-sm">
               {story.map((text) => (
                 <p key={text} className="text-pretty">
@@ -96,7 +97,9 @@ export default function About() {
             {/* On the screen they have pages of their own. */}
             <section className="hidden print:block">
               <div className={row}>
-                <h2 className="col-start-2 font-semibold text-lg tracking-tight">Chosen works</h2>
+                <h2 className="col-start-2 font-semibold text-lg tracking-tight">
+                  {words.chosenWorks}
+                </h2>
               </div>
               <ul className="mt-2 border-border border-t">
                 {projects.map(({ id, title, what, year, facts }) => (
@@ -107,7 +110,7 @@ export default function About() {
                     <p className="note pt-0.5">{year}</p>
                     <p className="text-sm">
                       <strong className="font-semibold">{title}</strong>, {what.toLowerCase()}
-                      {facts[0] && `, for ${facts[0].value}`}
+                      {facts[0] && `, ${words.worksFor} ${facts[0].value}`}
                     </p>
                   </li>
                 ))}
@@ -119,13 +122,13 @@ export default function About() {
         <div className={cn(hang, "mt-8")}>
           <div className="lg:col-start-2">
             <PrintButton area="life" title={`${site.name}, ${site.trade.toLowerCase()}`}>
-              Print or save as PDF
+              {words.print}
             </PrintButton>
           </div>
         </div>
       </Section>
 
-      <Hang margin={<h2 className="note lg:pt-3">How long it takes</h2>}>
+      <Hang margin={<h2 className="note lg:pt-3">{words.howLong}</h2>}>
         <DescriptionList
           layout="side"
           lines
@@ -144,7 +147,7 @@ export default function About() {
         />
         <p className="mt-8">
           <Link href={pages.contact.href} standalone>
-            Ask me for one
+            {words.ask}
           </Link>
         </p>
       </Hang>

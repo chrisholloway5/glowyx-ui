@@ -17,7 +17,7 @@ export const budgets: readonly string[] = [
 
 /** What people can add, and how much of it. */
 export const files = {
-  hint: "A sketch, a photo of the place, a text. Up to 5 files of 10 MB each.",
+  hint: "A sketch, a photo of the place, a text.",
   accept: "image/*,.pdf,.doc,.docx,.odt,.txt",
   most: 5,
   megabytes: 10,

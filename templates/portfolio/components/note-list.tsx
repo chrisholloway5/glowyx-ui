@@ -6,6 +6,7 @@ import {
   LinkOverlay,
 } from "glowyx-ui";
 import { pageOfNote } from "@/content/site";
+import { words } from "@/content/words";
 import { dayOf, newest } from "@/lib/notes";
 
 export interface NoteListProps {
@@ -20,8 +21,8 @@ export function NoteList({ most = newest.length, headingLevel = 2 }: NoteListPro
   if (newest.length === 0) {
     return (
       <EmptyState>
-        <EmptyStateTitle>No notes yet</EmptyStateTitle>
-        <EmptyStateDescription>The first one is being written.</EmptyStateDescription>
+        <EmptyStateTitle>{words.noNotes.title}</EmptyStateTitle>
+        <EmptyStateDescription>{words.noNotes.text}</EmptyStateDescription>
       </EmptyState>
     );
   }

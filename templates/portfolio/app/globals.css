@@ -6,8 +6,10 @@
 /* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* These two have a heading's letters or not, whatever stands in them: they come after look.css for that. */
+
 /* Large words are wide and close to each other. They grow with the window and with the reader's text size. */
-@utility display {
+.display {
   font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -16,7 +18,7 @@
 }
 
 /* What stands in the margin: a number, a date, a fact. */
-@utility note {
+.note {
   color: var(--muted-foreground);
   font-family: var(--font-mono);
   font-size: 0.8125rem;

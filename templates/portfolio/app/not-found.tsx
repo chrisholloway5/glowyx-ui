@@ -4,4 +4,6 @@ import { text } from "@/components/not-found-page/not-found-page-data";
 
 export const metadata: Metadata = { title: text.title };
 
-export default NotFound;
+export default function WrongAddress() {
+  return <NotFound width="xl" />;
+}

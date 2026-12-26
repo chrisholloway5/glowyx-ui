@@ -12,9 +12,10 @@ export function ProjectList() {
           key={project.id}
           href={pageOf(project).href}
           preview={<ProjectPicture picture={{ ...project.cover, alt: "" }} sizes="320px" />}
-          className="border-border border-b"
         >
-          <span className="font-heading font-semibold tracking-tight">{project.title}</span>
+          <span className="font-(family-name:--font-heading) font-semibold tracking-tight">
+            {project.title}
+          </span>
           <span className="note">
             {project.what}, {project.year}
           </span>
