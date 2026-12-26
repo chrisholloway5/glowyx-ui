@@ -1,8 +1,11 @@
 "use client";
 
+import { cn } from "cn";
 import {
   AddressDisplay,
   addressField,
+  Button,
+  buttonVariants,
   CartLine,
   CartLineImage,
   CartLineOption,
@@ -27,6 +30,7 @@ import {
   CheckoutSectionTitle,
   type CheckoutValues,
   type CountryCode,
+  clearDraft,
   DescriptionList,
   Field,
   FieldError,
@@ -52,27 +56,34 @@ import {
   taxIn,
   useAddressState,
   useCheckoutDraft,
+  useStableCallback,
 } from "glowyx-ui";
-import { type ReactNode, useId, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useId, useState } from "react";
 import {
   addressIn,
   answerOf,
+  basisOf,
+  type CheckoutAmounts,
   type CheckoutKnownAddress,
   type CheckoutSettled,
   type CheckoutStep,
-  type CheckoutSums,
   choiceIn,
+  counted,
   daysOf,
+  hasMoved,
   settledBy,
   steps,
   sumsOf,
+  valuesToSend,
   waysTo,
 } from "./checkout-steps-answers";
 import {
+  type CheckoutExtra,
   type CheckoutMethod,
   type CheckoutWaysTo,
   countries as ourCountries,
   currency as ourCurrency,
+  extras as ourExtras,
   first as ourFirst,
   help as ourHelp,
   items as ourItems,
@@ -88,23 +99,43 @@ import {
   ways as ourWays,
   text,
 } from "./checkout-steps-data";
+import { useOpenOrder } from "./checkout-steps-open";
 
 type Labels = typeof ourLabels;
 
 /** What is ordered. There is nothing of a card or an account in it. */
 export interface CheckoutStepsOrder {
-  /** A second try after a lost answer has the same, so that your server knows that it has the order. */
+  /**
+   * A second try after a lost answer has the same, also when the page was loaded again. If your server has an
+   * order with it, that is this one: answer with its number, and place no other.
+   */
   id: string;
-  /** The sum on the button, for you to compare with yours. */
+  /** The sum on the button. When yours is another, charge nothing and answer with an `error` and `amounts`. */
   amount: string;
-  /** What was entered, by the names of the fields: `email`, `"delivery.city"`, `shipping`, `pickup`. */
+  /**
+   * What was entered, by the names of the fields: `email`, `"delivery.city"`, `way`, `shipping` or `pickup`.
+   * The address is always in it, also a known one, and nothing that was left again for something else.
+   */
   values: CheckoutValues;
   /** The `value` of the way to pay. */
   method: string;
 }
 
-/** `number` is that of the order, and shown. An `error` leaves the page as it is, with the reason. */
-export type CheckoutStepsAnswer = PayAnswer | { number: string };
+/** Your server says no. Nothing is ordered, and the page stays as it is. */
+export interface CheckoutStepsRefusal {
+  /** The reason, in words for the buyer. */
+  error: string;
+  /** Set it only when you know it: the line then says so. */
+  notCharged?: boolean | undefined;
+  /** The step to look at again, such as `"delivery"`. Default `"payment"`. */
+  step?: CheckoutStep | undefined;
+  /** What it comes to now, when that is another sum than the one on the button. */
+  amounts?: CheckoutAmounts | undefined;
+}
+
+/** `number` is that of the order, and shown. `"confirm"` and `"unclear"` leave open how it ended. */
+export type CheckoutStepsAnswer =
+  Exclude<PayAnswer, { error: string }> | CheckoutStepsRefusal | { number: string };
 
 export interface CheckoutStepsProps
   extends Omit<
@@ -118,7 +149,10 @@ export interface CheckoutStepsProps
   help?: typeof ourHelp | undefined;
   /** What the buyer agrees to, above the last button. */
   terms?: ReactNode | undefined;
+  /** The lines of the cart. What is `unavailable` by now is shown and not counted. */
   items?: typeof ourItems | undefined;
+  /** What the cart takes off or adds: a discount with a minus, wrapping. */
+  extras?: readonly CheckoutExtra[] | undefined;
   /** In per cent, when one rate is in all prices. */
   taxRate?: number | null | undefined;
   countries?: readonly string[] | undefined;
@@ -132,17 +166,33 @@ export interface CheckoutStepsProps
   known?: CheckoutValues | undefined;
   /** Addresses that the buyer has used before. */
   saved?: readonly CheckoutKnownAddress[] | undefined;
-  /** The name under which the browser keeps what is typed. `null` keeps nothing. */
+  /**
+   * The name under which the browser keeps what is typed, until the tab is closed. Each `known.email` has its
+   * own. `null` keeps nothing, and then a page that is loaded again knows of no order without an answer.
+   */
   keepAs?: string | null | undefined;
-  /** Checks a step on your server. With an `error` it stays open and says why. */
+  /**
+   * Checks a step on your server. With an `error` it stays open and says why. `amounts` are what your server
+   * has worked out: the page shows them in place of its own until something else is chosen.
+   */
   onStep?:
     | ((
         step: CheckoutStep,
         values: CheckoutValues,
-      ) => Promise<{ error?: string | undefined } | undefined>)
+      ) => Promise<
+        { error?: string | undefined; amounts?: CheckoutAmounts | undefined } | undefined
+      >)
     | undefined;
-  /** Places the order. Leave it out, and the last button only shows what it would do. */
+  /**
+   * Places the order. Look at everything again there: prices, stock and the address come from the browser.
+   * Without it nothing is ordered, and the page says so at its end.
+   */
   onPlaceOrder?: ((order: CheckoutStepsOrder) => Promise<CheckoutStepsAnswer>) | undefined;
+  /**
+   * Asks how the order with this id ended, when its answer was lost or the bank has still to say yes. It is
+   * also asked when the page is loaded again before the answer came.
+   */
+  onCheckOrder?: ((id: string) => Promise<CheckoutStepsAnswer>) | undefined;
   now?: InstantLike | undefined;
   timeZone?: string | undefined;
   currency?: string | undefined;
@@ -151,11 +201,13 @@ export interface CheckoutStepsProps
 }
 
 /** What a sample order does: it takes a moment, as a request would. */
-const moment = () =>
-  new Promise<CheckoutStepsAnswer>((resolve) => setTimeout(() => resolve({ number: "1042" }), 900));
+const moment = () => new Promise<undefined>((resolve) => setTimeout(resolve, 900));
 
 const firstOpen = (settled: CheckoutSettled) =>
   steps.find((step) => settled[step] === undefined) ?? "check";
+
+/** For a button whose words may take a second line. */
+const mayWrap = "h-auto max-w-full shrink whitespace-normal py-1.5 text-center wrap-anywhere";
 
 const nobody: readonly CheckoutKnownAddress[] = [];
 const field = { step: addressField.choice(steps, null) };
@@ -174,6 +226,7 @@ export function CheckoutSteps({
   help = ourHelp,
   terms = text.terms,
   items = ourItems,
+  extras = ourExtras,
   taxRate = ourTaxRate,
   countries = ourCountries,
   first = ourFirst,
@@ -184,7 +237,8 @@ export function CheckoutSteps({
   saved = nobody,
   keepAs = ourKeepAs,
   onStep,
-  onPlaceOrder = moment,
+  onPlaceOrder,
+  onCheckOrder,
   now = ourNow,
   timeZone = ourTimeZone,
   currency = ourCurrency,
@@ -197,23 +251,26 @@ export function CheckoutSteps({
   const level = Math.min(headingLevel + 1, 6) as 2;
   const Heading = `h${level}` as const;
 
-  const draft = useCheckoutDraft(keepAs ?? undefined);
+  // Who is known has a draft of their own: the next buyer at this computer mustn't find an address.
+  const key = keepAs ? [keepAs, known.email].filter(Boolean).join("-") : undefined;
+  const draft = useCheckoutDraft(key);
   const values: CheckoutValues = { ...known, ...draft.values };
-  const [method, setMethod] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const method = methods.some(({ value }) => value === picked) ? picked : null;
   const address = addressIn(values, saved);
   const way = waysTo(ways, address.country);
   const choice = choiceIn(values, way);
   const facts = { values, address, choice, method };
 
   // What each step was answered with. Whether it still holds is seen from what stands there now.
-  const [settled, setSettled] = useState<CheckoutSettled>(() => settledBy(facts));
+  const [settled, setSettled] = useState<CheckoutSettled>(() => settledBy(facts, countries));
   const [settledFor, setSettledFor] = useState(address.country);
   /** Where the page begins, while its address names no step: at the first thing that is missing. */
-  const [start, setStart] = useState(() => firstOpen(settledBy(facts)));
+  const [start, setStart] = useState(() => firstOpen(settledBy(facts, countries)));
   const [turn, setTurn] = useState(draft.turn);
   if (turn !== draft.turn) {
     // The browser has put back what was typed before a reload, or it was emptied.
-    const known = settledBy(facts);
+    const known = settledBy(facts, countries);
     setTurn(draft.turn);
     setSettled(known);
     setStart(firstOpen(known));
@@ -230,7 +287,8 @@ export function CheckoutSteps({
     step === "check"
       ? missing === "check"
       : steps.slice(0, steps.indexOf(step)).every((before) => wasAnswered(before));
-  const step = [asked, start].find((one) => one && canOpen(one)) ?? missing;
+  const wanted = asked ?? start;
+  const step = canOpen(wanted) ? wanted : missing;
   const go = (next: string | null) => {
     if (!next || next === step) return;
     // So that Back finds this step, also when the page began without one in its address.
@@ -238,52 +296,105 @@ export function CheckoutSteps({
     setAddress({ step: next as CheckoutStep });
   };
 
+  // The sums of your server hold for what was chosen when it worked them out.
+  const [given, setGiven] = useState<{ basis: string; amounts: CheckoutAmounts }>();
+  const basis = basisOf(items, facts, currency);
+  const isStale = given !== undefined && given.basis !== basis;
+  const sums =
+    given && !isStale
+      ? given.amounts
+      : {
+          ...sumsOf(items, choice, currency, extras),
+          tax: undefined,
+        };
+  const take = (amounts: CheckoutAmounts | undefined) => amounts && setGiven({ basis, amounts });
+  const countryName = address.country
+    ? (new Intl.DisplayNames(locale, { type: "region" }).of(address.country) ?? "")
+    : "";
+
   const [problem, setProblem] = useState<{ step: CheckoutStep; text: string }>();
-  const [isRefused, setRefused] = useState(false);
+  const [refused, setRefused] = useState<CheckoutStep>();
   const goOn = (step: CheckoutStep) => async () => {
     setProblem(undefined);
+    const say = (text: string) => {
+      setProblem({ step, text });
+      return false;
+    };
+    if (step === "contact" && !countries.includes(address.country)) {
+      return say(labels.notThere(countryName));
+    }
     try {
-      const answer = await onStep?.(step, values);
-      if (answer?.error) {
-        setProblem({ step, text: answer.error });
-        return false;
-      }
+      const answer = await onStep?.(step, valuesToSend(values, saved, choice));
+      take(answer?.amounts);
+      if (answer?.error) return say(answer.error);
     } catch (error) {
       console.error(error);
-      setProblem({ step, text: labels.failed });
-      return false;
+      return say(labels.failed);
     }
     const answer = answerOf(step, facts);
     setSettled((last) => ({ ...last, [step]: answer }));
     if (step === "delivery") setSettledFor(address.country);
-    if (step === "payment") setRefused(false);
+    if (step === refused) setRefused(undefined);
     return true;
   };
 
-  const [placed, setPlaced] = useState<{ number?: string; email: string }>();
-  const sums = sumsOf(items, choice, currency);
-  const countryName = useMemo(
-    () => new Intl.DisplayNames(locale, { type: "region" }).of(address.country || "ZZ") ?? "",
-    [locale, address.country],
+  const order = useOpenOrder(key);
+  /** What was ordered. It stays on the page, also when the cart is emptied by it. */
+  const shown = { email: typeof values.email === "string" ? values.email : "", items, sums };
+  const [placed, setPlaced] = useState<typeof shown & { number?: string | undefined }>();
+  const conclude = useStableCallback(
+    (answer: CheckoutStepsAnswer, sent: typeof shown = shown): PayAnswer => {
+      if (answer && "status" in answer && answer.status !== "paid") return answer;
+      order.end();
+      if (answer && "error" in answer) {
+        setRefused(answer.step ?? "payment");
+        take(answer.amounts);
+        return answer;
+      }
+      setPlaced({ ...sent, number: answer && "number" in answer ? answer.number : undefined });
+      draft.clear();
+      // Also when the page was left before the answer came.
+      if (key) clearDraft(key);
+      return { status: "paid" };
+    },
   );
-  const place = async (id: string) => {
-    setRefused(false);
-    const { total: amount } = sums;
-    const answer = await onPlaceOrder({ id, amount, values, method: method ?? "" });
-    if (answer && "error" in answer) {
-      setRefused(true);
-      return answer;
-    }
-    if (answer && "status" in answer && answer.status !== "paid") return answer;
-    const email = typeof values.email === "string" ? values.email : "";
-    setPlaced({ email, ...(answer && "number" in answer && { number: answer.number }) });
-    draft.clear();
-    return { status: "paid" } as const;
+  const place = async (fresh: string) => {
+    setRefused(undefined);
+    if (!onPlaceOrder) return conclude(await moment(), shown);
+    const answer = await onPlaceOrder({
+      id: order.begin(fresh),
+      amount: sums.total,
+      values: valuesToSend(values, saved, choice),
+      method: method ?? "",
+    });
+    return conclude(answer, shown);
   };
+  /** What the button and the page make of the answer to the question how it ended. */
+  const check = async (id: string) => {
+    const answer = conclude(await onCheckOrder?.(id));
+    if (answer && "error" in answer) return "failed";
+    return answer?.status === "paid" ? "paid" : "unclear";
+  };
+
+  // The page was loaded again, or somebody comes back from the bank's: the server may know by now.
+  const [isAsking, setAsking] = useState(false);
+  const ask = useStableCallback(async () => {
+    if (!onCheckOrder || !order.found) return;
+    setAsking(true);
+    try {
+      await check(order.found);
+    } catch (error) {
+      console.error(error);
+    }
+    setAsking(false);
+  });
+  useEffect(() => {
+    if (order.found) void ask();
+  }, [order.found, ask]);
 
   const stateOf = (one: CheckoutStep) => {
     if (one === step) return undefined;
-    if (one === "payment" && isRefused) return "error" as const;
+    if (one === refused) return "error" as const;
     return wasAnswered(one) && !holds(one) ? ("error" as const) : undefined;
   };
   const next = (one: CheckoutStep) => (
@@ -294,7 +405,19 @@ export function CheckoutSteps({
       <CheckoutSectionContinue onContinue={goOn(one)}>{labels.next}</CheckoutSectionContinue>
     </>
   );
-  const summary = { items, sums, taxRate, currency, locale, labels };
+  const isEmpty = !placed && counted(items).length === 0;
+  const summary = {
+    items: placed?.items ?? items,
+    sums: placed?.sums ?? sums,
+    isStale: isStale && !placed,
+    ...{ taxRate, currency, labels },
+  };
+  const hasSummary = counted(summary.items).length > 0;
+  let news: string | null = null;
+  if (wasAnswered("delivery")) {
+    if (settledFor !== address.country) news = labels.reopened(countryName);
+    else if (hasMoved(settled, facts)) news = labels.moved;
+  }
   const paidBy = methods.find(({ value }) => value === method)?.title;
   const arrival = choice.option && daysOf(choice.option, locale);
 
@@ -315,23 +438,53 @@ export function CheckoutSteps({
         >
           {help && <Link href={help.href}>{help.label}</Link>}
         </CheckoutHeader>
-        <div className="min-w-0 border-border border-b bg-muted px-4 py-3 @2xl/checkout:px-8 @5xl/checkout:hidden">
-          <Summary {...summary} name={labels.bar} level={level} isFolded />
-        </div>
+        {hasSummary && (
+          <div className="min-w-0 border-border border-b bg-muted px-4 py-3 @2xl/checkout:px-8 @5xl/checkout:hidden">
+            <Summary {...summary} name={labels.bar} level={level} isFolded />
+          </div>
+        )}
         <CheckoutMain restoredLabel={labels.restored} clearLabel={labels.clear}>
+          {order.found && !placed && (
+            <div className="mb-6 flex flex-col items-start gap-2 rounded-lg bg-muted px-4 py-2.5">
+              <InlineMessage tone="warning" live="assertive" className="text-foreground">
+                {isAsking ? labels.asking : labels.open}
+              </InlineMessage>
+              {onCheckOrder && !isAsking && (
+                <Button variant="outline" size="sm" className={mayWrap} onClick={() => ask()}>
+                  {labels.place.check}
+                </Button>
+              )}
+            </div>
+          )}
           {placed ? (
             <div className="flex flex-col gap-2">
               <Heading
                 ref={takesFocus}
                 tabIndex={-1}
-                className="m-0 font-semibold text-2xl/8 outline-none"
+                className="m-0 font-semibold text-2xl/8 outline-none wrap-anywhere"
               >
-                {labels.placed}
+                {onPlaceOrder ? labels.placed : labels.sample}
               </Heading>
               <p className="m-0 text-muted-foreground wrap-anywhere">
-                {placed.number && `${labels.number(placed.number)} `}
-                {labels.receipt(placed.email)}
+                {onPlaceOrder ? (
+                  <>
+                    {placed.number && `${labels.number(placed.number)} `}
+                    {placed.email && labels.receipt(placed.email)}
+                  </>
+                ) : (
+                  labels.sampleNote
+                )}
               </p>
+            </div>
+          ) : isEmpty ? (
+            <div className="flex flex-col items-start gap-2">
+              <Heading className="m-0 font-semibold text-2xl/8 wrap-anywhere">
+                {labels.nothing}
+              </Heading>
+              <p className="m-0 text-muted-foreground wrap-anywhere">{labels.nothingNote}</p>
+              <a href={shop.href} className={cn(buttonVariants({ size: "lg" }), mayWrap, "mt-4")}>
+                <span className="min-w-0">{labels.toCart}</span>
+              </a>
             </div>
           ) : (
             <Checkout
@@ -382,9 +535,7 @@ export function CheckoutSteps({
                       size="md"
                       className="mb-4 empty:hidden"
                     >
-                      {wasAnswered("delivery") && settledFor !== address.country
-                        ? labels.reopened(countryName)
-                        : null}
+                      {news}
                     </InlineMessage>
                     <CheckoutDelivery
                       title={null}
@@ -422,7 +573,7 @@ export function CheckoutSteps({
                         <PaymentMethodPicker
                           required
                           value={method}
-                          onValueChange={setMethod}
+                          onValueChange={setPicked}
                           {...{ currency, locale, labels: labels.methods }}
                         >
                           {methods.map(({ kind, hasFields, ...one }) => (
@@ -469,6 +620,7 @@ export function CheckoutSteps({
                       terms={terms}
                       labels={labels.place}
                       onPlaceOrder={({ id }) => place(id)}
+                      onCheck={onCheckOrder && (() => check(order.now() ?? ""))}
                     />
                   </Form>
                 </CheckoutSectionContent>
@@ -477,7 +629,7 @@ export function CheckoutSteps({
           )}
         </CheckoutMain>
         <CheckoutAside className="@max-5xl/checkout:hidden">
-          <Summary {...summary} name={labels.summary.title} level={level} />
+          {hasSummary && <Summary {...summary} name={labels.summary.title} level={level} />}
         </CheckoutAside>
       </CheckoutFrame>
     </MoneyProvider>
@@ -504,10 +656,11 @@ function GreyFields({ names }: { names: readonly string[] }) {
 
 interface SummaryProps {
   items: typeof ourItems;
-  sums: CheckoutSums;
+  sums: CheckoutAmounts;
+  /** Something was changed that the last sums of the server don't know. */
+  isStale: boolean;
   taxRate: number | null;
   currency: string;
-  locale: string;
   labels: Labels;
   name: string;
   level: 2;
@@ -519,15 +672,25 @@ interface SummaryProps {
 function Summary({
   items,
   sums,
+  isStale,
   taxRate,
   currency,
-  locale,
   labels,
   name,
   level,
   isFolded,
 }: SummaryProps) {
-  const count = items.reduce((sum, { quantity }) => sum + quantity, 0);
+  // Pieces, not lines. What is weighed counts as one.
+  const count = counted(items).reduce(
+    (sum, { quantity, unit }) => sum + (unit === undefined ? quantity : 1),
+    0,
+  );
+  const tax =
+    sums.tax === undefined && taxRate !== null
+      ? taxIn(sums.total, taxRate, currency)
+      : (sums.tax ?? null);
+  const { total, estimatedTotal, totalSoFar } = labels.summary;
+  const totalLabel = sums.delivery === null ? estimatedTotal : isStale ? totalSoFar : total;
   return (
     <OrderSummary
       variant="plain"
@@ -539,18 +702,19 @@ function Summary({
     >
       <OrderSummaryHeader headingLevel={level} />
       <OrderSummaryLines>
-        {items.map(({ id, image, options = {}, ...item }) => (
+        {/* By name: a line of the cart holds more than an element of the page may have. */}
+        {items.map(({ id, name, image, quantity, unavailable, options = {}, ...item }) => (
           <CartLine
             key={id}
             density="compact"
             readOnly
-            {...{ currency, locale, labels: labels.line }}
-            {...item}
+            status={unavailable ? "unavailable" : "default"}
+            {...{ name, quantity, labels: labels.line }}
           >
             {typeof image === "string" ? (
-              <CartLineImage src={image} count={item.quantity} />
+              <CartLineImage src={image} count={quantity} />
             ) : (
-              image && <CartLineImage count={item.quantity}>{image}</CartLineImage>
+              image && <CartLineImage count={quantity}>{image}</CartLineImage>
             )}
             <CartLineTitle />
             <CartLineOptions>
@@ -558,14 +722,19 @@ function Summary({
                 <CartLineOption key={label} label={label} value={value} />
               ))}
             </CartLineOptions>
-            <CartLinePrice
-              value={item.total ?? multiplyMoney(item.price, item.quantity, currency)}
-            />
+            <CartLinePrice value={item.total ?? multiplyMoney(item.price, quantity, currency)} />
           </CartLine>
         ))}
       </OrderSummaryLines>
       <OrderSummaryRows>
         <OrderSummaryRow label={labels.pieces(count)} value={sums.goods} />
+        {sums.extras?.map(({ label, value }) => (
+          <OrderSummaryRow
+            key={label}
+            tone={value.startsWith("-") ? "discount" : "default"}
+            {...{ label, value }}
+          />
+        ))}
         <OrderSummaryRow
           label={labels.delivery}
           value={sums.delivery}
@@ -573,10 +742,7 @@ function Summary({
           free
         />
       </OrderSummaryRows>
-      <OrderSummaryTotal
-        label={sums.delivery === null ? labels.summary.estimatedTotal : labels.summary.total}
-        tax={taxRate === null ? null : taxIn(sums.total, taxRate, currency)}
-      />
+      <OrderSummaryTotal label={totalLabel} tax={tax} />
     </OrderSummary>
   );
 }

@@ -11,6 +11,7 @@ import {
   sampleProducts,
   sampleShop,
 } from "glowyx-ui";
+import type { ReactNode } from "react";
 
 /** One way to get it, with its price and the day, or the first and the last of several. */
 export interface CheckoutWayTo extends Pick<ShippingOptionOwnProps, "value" | "title" | "note"> {
@@ -24,6 +25,12 @@ export interface CheckoutWaysTo {
   options: readonly CheckoutWayTo[];
   /** Where people can collect it. With one of them they choose between the two. */
   places?: readonly PickupPlace[] | undefined;
+}
+
+/** What counts besides goods and delivery: a discount with a minus, wrapping, or a tax that comes on top. */
+export interface CheckoutExtra {
+  label: string;
+  value: string;
 }
 
 export interface CheckoutMethod {
@@ -78,6 +85,9 @@ export const items: readonly CartItem[] = [
   ...line("rain-coat", "rain-coat-moss-m"),
   ...line("everyday-shoe", "everyday-shoe-ochre-41"),
 ];
+
+/** What the cart has worked out besides, so that the sum stays the one of the cart: `{ label: "Discount, WINTER", value: "-4.00" }`. */
+export const extras: readonly CheckoutExtra[] = [];
 
 /** In per cent. The prices include it. `null` says nothing of a tax. */
 export const taxRate: number | null = 20;
@@ -148,7 +158,10 @@ export const methods: readonly CheckoutMethod[] = [
 /** What you know already, by the names of the fields. Who is known starts at the first thing missing. */
 export const known: CheckoutValues = { "delivery.country": sampleShop.country };
 
-/** What is typed stays under this name until the tab is closed. Nothing of the payment is in it. */
+/**
+ * What is typed stays under this name until the tab is closed. Nothing of the payment is in it. The address in
+ * `known.email` is added to the name, so that the next buyer at the same computer doesn't find it.
+ */
 export const keepAs = "checkout";
 
 /** The time on your server, which decides what is tomorrow. Leave it out for the visitor's. */
@@ -170,6 +183,10 @@ export const labels = {
   /** Above the ways to get it, when they are others than those that were chosen from. */
   reopened: (country: string) =>
     `You have changed where it goes. These are the ways to ${country}: please choose again.`,
+  /** The same when the way that was chosen costs something else by now, or comes on another day. */
+  moved: "The price or the day has changed since you chose. Please look at it again.",
+  /** For a known address in a country that isn't among yours. */
+  notThere: (country: string) => `We don't send to ${country}. Please choose another address.`,
   /** For a step that your server couldn't check. */
   failed: "That didn't work. Please try again.",
   /** What is typed before the page was left is there again. */
@@ -183,6 +200,13 @@ export const labels = {
     phoneHint: "Only so that the driver can reach you.",
     phoneMissing: "Enter a number the driver can call.",
     optional: "(optional)",
+    /** The question about an address such as ida@gmial.com. The address in it is a button. */
+    emailCheck: (email: ReactNode): ReactNode => <>Did you mean {email}?</>,
+    emailField: {
+      invalid: "Enter an address like name@example.com",
+      use: (email: string) => `Use ${email}`,
+      keep: (email: string) => `Keep ${email}`,
+    },
   },
   address: {
     name: "Where it goes",
@@ -205,8 +229,12 @@ export const labels = {
     optional: "(optional)",
     addLine: "Add flat, floor or building",
     chooseCountry: "Choose a country",
+    chooseRegion: "Choose one",
+    changed: (country: string) => `Fields changed for ${country}`,
     countries: { suggested: "Often chosen", empty: "We don't send there", open: "Show countries" },
     postalCodeHint: (example: string) => `Such as ${example}`,
+    postalCodeCheck: ({ example }: { example: string }) =>
+      `It usually looks like ${example}. Is this right?`,
     missing: (label: string) => `${label} is missing.`,
   },
   ways: {
@@ -221,6 +249,12 @@ export const labels = {
     near: (day: string, date: string) => `${day}, ${date}`,
     option: ({ day, title, price }: { day?: string; title: string; price?: string }) =>
       [day, title, price].filter(Boolean).join(", "),
+    found: (count: number) => (count === 1 ? "1 way to get it" : `${count} ways to get it`),
+    /** No way leads there. */
+    none: "We can't deliver to this address.",
+    gone: (before = "Your choice") => `${before} isn't there any more. Please choose again.`,
+    replaced: (now: string, before = "Your choice") =>
+      `${before} isn't there any more. It is ${now} now.`,
   },
   places: {
     list: "Shops to collect from",
@@ -241,20 +275,42 @@ export const labels = {
     order: (total: string | null) => `Place order${total ? `, ${total}` : ""}`,
     paid: () => "Order placed",
     pending: "One moment, we are placing your order.",
+    slow: "This takes longer than usual. Please keep this page open.",
+    confirm: "Please say yes in your bank's app.",
+    /** No answer came. Nobody knows whether the order is placed. */
+    unclear:
+      "We had no answer, so your order may be placed or not. Look for our email before you order again.",
+    /** The button then, with `onCheckOrder`. */
+    check: "See whether it is placed",
     failed: "The payment didn't go through.",
     notCharged: "Nothing has been charged.",
+    changed: (total: string) => `The total is now ${total}.`,
   },
+  /** Above the steps, when the page was loaded again before the answer came. */
+  open: "You have placed an order here, and we had no answer. Look for our email before you order again.",
+  /** The same while your server is asked how it ended. */
+  asking: "You have placed an order here. One moment, we are looking whether it has arrived.",
+  /** Until you hand in `onPlaceOrder`, so that nobody takes the sample for an order. */
+  sample: "This is where your order ends",
+  sampleNote:
+    "The page isn't connected to a shop yet: nothing was ordered, and there is nothing to pay.",
+  /** In place of the steps, when there is nothing in the cart that can be ordered. */
+  nothing: "There is nothing here to order",
+  nothingNote: "Your cart is empty, or what was in it is sold out by now.",
+  toCart: "Back to the cart",
   placed: "Thank you, your order is placed",
   number: (number: string) => `Its number is ${number}.`,
   receipt: (email: string) => `We have sent the receipt to ${email}.`,
   /** The name of the summary where the page is narrow. */
   bar: "What you order",
   pieces,
-  line: { quantity: (quantity: string) => `Quantity ${quantity}` },
+  line: { quantity: (quantity: string) => `Quantity ${quantity}`, notCounted: "Sold out" },
   summary: {
     title: "Your order",
     total: "Total",
     estimatedTotal: "Total without delivery",
+    /** While your server hasn't worked out a sum for what was changed. */
+    totalSoFar: "Total so far",
     barTotal: (total: string) => `, total ${total}`,
     barEstimatedTotal: (total: string) => `, total ${total} without delivery`,
     pending: "Comes with the delivery",

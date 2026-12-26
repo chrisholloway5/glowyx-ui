@@ -5,7 +5,14 @@ import type { CheckoutValues } from "glowyx-ui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { CheckoutSteps, type CheckoutStepsOrder, type CheckoutStepsProps } from "./checkout-steps";
-import { addressIn, choiceIn, settledBy, sumsOf, waysTo } from "./checkout-steps-answers";
+import {
+  addressIn,
+  choiceIn,
+  settledBy,
+  sumsOf,
+  valuesToSend,
+  waysTo,
+} from "./checkout-steps-answers";
 import * as data from "./checkout-steps-data";
 
 afterEach(cleanup);
@@ -54,7 +61,7 @@ describe("the answers", () => {
     const by = (values: CheckoutValues) => {
       const address = addressIn(values);
       const choice = choiceIn(values, at(address.country));
-      return Object.keys(settledBy({ values, address, choice, method: null }));
+      return Object.keys(settledBy({ values, address, choice, method: null }, data.countries));
     };
     expect(by({ "delivery.country": "AT" })).toEqual([]);
     expect(by(ida)).toEqual(["contact"]);
@@ -63,6 +70,56 @@ describe("the answers", () => {
     expect(by({ ...ida, shipping: "noon", "delivery.country": "DE" })).toEqual(["contact"]);
     expect(by({ ...ida, way: "pickup", pickup: "hafen" })).toEqual(["contact", "delivery"]);
     expect(by({ ...ida, way: "pickup" })).toEqual(["contact"]);
+    // Half of an address, as a draft may have it, is asked for again.
+    expect(by({ ...ida, email: "ida@" })).toEqual([]);
+    expect(by({ ...ida, "delivery.postalCode": "" })).toEqual([]);
+    expect(by({ ...ida, "billing.same": false, "billing.country": "AT" })).toEqual([]);
+    // Nobody sends there.
+    expect(by({ ...ida, "delivery.country": "US", "delivery.region": "NY" })).toEqual([]);
+    // The only way is known, but nobody has seen yet what it costs.
+    expect(by({ ...ida, "delivery.country": "NL" })).toEqual(["contact"]);
+  });
+
+  it("sends only what holds, with the address that counts", () => {
+    const saved = [
+      { id: "home", usual: true, address: { name: "Ida", line1: "Lindengasse 3", country: "AT" } },
+    ];
+    const typed = {
+      ...ida,
+      "delivery.line1": "Quay 2",
+      way: "pickup",
+      pickup: "hafen",
+      news: true,
+    };
+    const [standard] = at("DE").options;
+    expect(valuesToSend(typed, saved, { option: standard })).toEqual({
+      email: ida.email,
+      news: true,
+      "delivery.saved": "home",
+      "delivery.name": "Ida",
+      "delivery.line1": "Lindengasse 3",
+      "delivery.country": "AT",
+      "billing.same": true,
+      way: "ship",
+      shipping: "standard",
+    });
+    const place = at("AT").places?.[1];
+    const other = {
+      ...typed,
+      "billing.same": false,
+      "billing.name": "Tom",
+      "billing.country": "DE",
+    };
+    expect(valuesToSend({ ...other, shipping: "noon" }, [], { place })).toEqual({
+      ...ida,
+      news: true,
+      "delivery.line1": "Quay 2",
+      "billing.same": false,
+      "billing.name": "Tom",
+      "billing.country": "DE",
+      way: "pickup",
+      pickup: "hafen",
+    });
   });
 
   it("says every choice of the sample, also a size that has no other name than itself", () => {
@@ -75,11 +132,43 @@ describe("the answers", () => {
       { id: "a", name: "A", quantity: 3, price: "0.10" },
       { id: "b", name: "B", quantity: 1, price: "0.20" },
     ];
-    expect(sumsOf(things, {}, "EUR")).toEqual({ goods: "0.50", delivery: null, total: "0.50" });
+    expect(sumsOf(things, {}, "EUR")).toMatchObject({
+      goods: "0.50",
+      delivery: null,
+      total: "0.50",
+    });
     const [, noon] = at("AT").options;
     expect(sumsOf(things, { option: noon }, "EUR").total).toBe("13.00");
     const place = at("AT").places?.[0];
     expect(sumsOf(things, { place }, "EUR")).toMatchObject({ delivery: "0.00", total: "0.50" });
+    // What is sold out by now isn't paid for.
+    const gone = { id: "c", name: "C", quantity: 1, price: "48.00", unavailable: true };
+    expect(sumsOf([...things, gone], {}, "EUR").total).toBe("0.50");
+  });
+
+  it("adds up in currencies without cents and with three digits", () => {
+    const three = [{ id: "a", name: "A", quantity: 3, price: "1.255" }];
+    const way = { value: "a", title: "A", arrives: "2026-01-14", price: "1.500" };
+    expect(sumsOf(three, { option: way }, "KWD").total).toBe("5.265");
+    const yen = [{ id: "a", name: "A", quantity: 3, price: "1200" }];
+    expect(sumsOf(yen, { option: { ...way, price: "500" } }, "JPY").total).toBe("4100");
+    const many = Array.from({ length: 1000 }, (_, i) => ({
+      id: String(i),
+      name: "A",
+      quantity: 1,
+      price: "0.10",
+    }));
+    expect(sumsOf(many, {}, "EUR").total).toBe("100.00");
+  });
+
+  it("takes off no more than the goods cost, and still asks for the delivery", () => {
+    const things = [{ id: "a", name: "A", quantity: 1, price: "15.00" }];
+    const [, noon] = at("AT").options;
+    const by = (value: string) =>
+      sumsOf(things, { option: noon }, "EUR", [{ label: "Voucher", value }]).total;
+    expect(by("-4.00")).toBe("23.50");
+    expect(by("-20.00")).toBe("12.50");
+    expect(by("2.50")).toBe("30.00");
   });
 
   it("takes the address that is usual until another one is chosen", () => {
@@ -275,5 +364,295 @@ describe("the order", () => {
     show({ items: items.map((item) => ({ ...item, quantity: 2 })), taxRate: null });
     expect(screen.getAllByText("4 things").length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toContain("tax");
+  });
+});
+
+const wait = (ms: number) => act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+const known = { ...ida, shipping: "noon" };
+const opened = () =>
+  [labels.contact, labels.delivery, labels.payment, labels.check].find((name) => isOpen(name));
+const field = (name: string) =>
+  within(step(labels.contact)).getByRole("textbox", { name }) as HTMLInputElement;
+const change = (name: string) => within(step(name)).getByRole("button", { name: /^Change/ });
+const main = () => document.querySelector("[data-slot=checkout-main]")?.textContent;
+const total = () => document.querySelector("[data-slot=order-summary-total]")?.textContent;
+
+/** To the last button, by invoice. */
+async function toTheButton(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("radio", { name: /^Invoice/ }));
+  await user.click(goOn(labels.payment));
+  await waitFor(() => expect(isOpen(labels.check)).toBe(true));
+  return screen.getByRole("button", { name: /^Place order/ });
+}
+
+describe("what isn't there any more", () => {
+  it("lets people go on where there is one way only", async () => {
+    const user = show({
+      known: { ...ida, "delivery.country": "NL", "delivery.postalCode": "1011 AB" },
+    });
+    expect(opened()).toBe(labels.delivery);
+    expect(total()).toContain("€253.90");
+    await user.click(goOn(labels.delivery));
+    await waitFor(() => expect(opened()).toBe(labels.payment));
+  });
+
+  it("asks again after a reload for what was only half typed", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<CheckoutSteps />);
+    await user.type(field("Email"), "ida@");
+    await user.type(field("Full name"), "Ida");
+    await user.type(field("Street and number"), "Lindengasse 3");
+    await user.type(field("Town"), "Vienna");
+    unmount();
+    render(<CheckoutSteps />);
+    await waitFor(() => expect(field("Town").value).toBe("Vienna"));
+    expect(opened()).toBe(labels.contact);
+  });
+
+  it("doesn't show the next buyer at the same computer what the first one typed", async () => {
+    const user = userEvent.setup();
+    const at = { "delivery.country": "AT" };
+    const { unmount } = render(<CheckoutSteps known={{ ...at, email: "ida@example.com" }} />);
+    await user.type(field("Street and number"), "Lindengasse 3");
+    unmount();
+    const { unmount: leave } = render(
+      <CheckoutSteps known={{ ...at, email: "tom@example.com" }} />,
+    );
+    await wait(50);
+    expect(field("Street and number").value).toBe("");
+    leave();
+    // The first one still has it.
+    render(<CheckoutSteps known={{ ...at, email: "ida@example.com" }} />);
+    await waitFor(() => expect(field("Street and number").value).toBe("Lindengasse 3"));
+  });
+
+  it("asks for the delivery again when its price has changed, and says why", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<CheckoutSteps known={known} />);
+    await toTheButton(user);
+    const dearer = ways.map((one) => ({
+      ...one,
+      options: one.options.map((option) => ({ ...option, price: "19.00" })),
+    }));
+    rerender(<CheckoutSteps known={known} ways={dearer} />);
+    await waitFor(() => expect(opened()).toBe(labels.delivery));
+    expect(step(labels.delivery).textContent).toContain(labels.moved);
+    await user.click(goOn(labels.delivery));
+    await waitFor(() => expect(opened()).toBe(labels.check));
+    expect(screen.getByRole("button", { name: "Place order, €258.00" })).toBeDefined();
+  });
+
+  it("asks for a way to pay again when that isn't offered any more", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<CheckoutSteps known={known} />);
+    await toTheButton(user);
+    rerender(<CheckoutSteps known={known} methods={data.methods.slice(0, 2)} />);
+    await waitFor(() => expect(opened()).toBe(labels.payment));
+  });
+
+  it("takes no known address in a country where it doesn't send", async () => {
+    const there = { name: "Ida", line1: "1 Main St", city: "Troy", region: "NY" };
+    const address = { ...there, postalCode: "12180", country: "US" };
+    const user = show({
+      known: { email: "ida@example.com" },
+      saved: [{ id: "us", usual: true, address }],
+    });
+    expect(opened()).toBe(labels.contact);
+    await user.click(goOn(labels.contact));
+    expect(await screen.findByText(labels.notThere("United States"))).toBeDefined();
+    expect(opened()).toBe(labels.contact);
+  });
+
+  it("goes to what is missing when an address leads too far", async () => {
+    const user = show({ known });
+    await user.click(change(labels.contact));
+    await user.type(field("Email"), "x");
+    act(() => {
+      history.pushState(null, "", `/checkout-${page}?step=check`);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    await waitFor(() => expect(location.search).toBe("?step=check"));
+    expect(opened()).toBe(labels.contact);
+  });
+
+  it("counts nothing that is sold out by now, and shows it", () => {
+    const [coat, shoe] = items;
+    if (!coat || !shoe) throw new Error("There are no samples");
+    show({ items: [coat, { ...shoe, unavailable: true, note: "Sold out", taxRate: 20 } as never] });
+    expect(total()).toContain("€129.00");
+    expect(screen.getAllByText("1 thing").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(labels.line.notCounted).length).toBeGreaterThan(0);
+    // A line of the cart has more than an element of the page may have.
+    const line = document.querySelector("[data-slot=cart-line][data-status=unavailable]");
+    expect(line?.getAttributeNames().sort()).toEqual(
+      ["class", "data-density", "data-readonly", "data-slot", "data-status"].sort(),
+    );
+  });
+
+  it("has nothing to order in an empty cart, and a way back to it", () => {
+    show({ known, items: items.map((item) => ({ ...item, unavailable: true })) });
+    expect(screen.getByRole("heading", { name: labels.nothing })).toBeDefined();
+    expect(screen.getByText(labels.nothingNote)).toBeDefined();
+    expect(screen.getByRole("link", { name: labels.toCart }).getAttribute("href")).toBe("/cart");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("the sums of the server", () => {
+  const amounts = { goods: "239.00", delivery: "12.50", total: "274.65", tax: "0.00" };
+  const onTop = { ...amounts, extras: [{ label: "Sales tax", value: "23.15" }] };
+
+  it("takes off what the cart takes off", () => {
+    show({ known, extras: [{ label: "Discount, WINTER", value: "-23.90" }] });
+    expect(screen.getAllByText("Discount, WINTER").length).toBeGreaterThan(0);
+    expect(total()).toContain("€227.60");
+  });
+
+  it("stand in place of its own until something else is chosen", async () => {
+    const onStep = vi.fn(async () => ({ amounts: onTop }));
+    const user = show({ known, onStep });
+    const button = await toTheButton(user);
+    expect(button.textContent).toContain("€274.65");
+    expect(screen.getAllByText("Sales tax").length).toBeGreaterThan(0);
+    expect(total()).toContain(labels.summary.total);
+    // Nobody has worked it out for the other way yet.
+    await user.click(change(labels.delivery));
+    await user.click(within(step(labels.delivery)).getByRole("radio", { name: /Standard/ }));
+    expect(total()).toContain(labels.summary.totalSoFar);
+    expect(screen.queryByText("Sales tax")).toBeNull();
+    expect(onStep).toHaveBeenCalledWith("payment", expect.objectContaining({ way: "ship" }));
+  });
+
+  it("come with a refusal: the button says the new one, and a second press orders", async () => {
+    const error = "Tax was missing in the sum.";
+    const onPlaceOrder = vi.fn(async ({ amount }: CheckoutStepsOrder) =>
+      amount === onTop.total ? { number: "5" } : { error, step: "check" as const, amounts: onTop },
+    );
+    const user = show({ known, onPlaceOrder });
+    await user.click(await toTheButton(user));
+    expect(await screen.findByText(new RegExp(error))).toBeDefined();
+    // It isn't the payment that was refused.
+    expect(step(labels.payment).textContent).not.toContain(labels.steps.error);
+    // A press right after a new sum was meant for the old one.
+    await wait(600);
+    await user.click(screen.getByRole("button", { name: "Place order, €274.65" }));
+    expect(await screen.findByRole("heading", { name: labels.placed })).toBeDefined();
+    const [first, second] = onPlaceOrder.mock.calls.map(([{ id }]) => id);
+    expect(second).not.toBe(first);
+  });
+});
+
+describe("an order in doubt", () => {
+  const lost = () => Promise.reject(new Error("The line broke"));
+  const quiet = () => vi.spyOn(console, "error").mockImplementation(() => {});
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("keeps its id over a reload, says so, and forgets it once there is an answer", async () => {
+    quiet();
+    const ids: string[] = [];
+    let answer: () => Promise<{ number: string }> = lost;
+    const onPlaceOrder = ({ id }: CheckoutStepsOrder) => {
+      ids.push(id);
+      return answer();
+    };
+    const user = userEvent.setup();
+    const { unmount } = render(<CheckoutSteps {...{ known, onPlaceOrder }} />);
+    await user.click(await toTheButton(user));
+    expect(await screen.findByText(new RegExp(labels.place.unclear))).toBeDefined();
+    // Only its id is kept, and that before the answer.
+    expect(JSON.stringify({ ...sessionStorage })).toContain(ids[0]);
+    unmount();
+    history.replaceState(null, "", `/checkout-${page}`);
+
+    render(<CheckoutSteps {...{ known, onPlaceOrder }} />);
+    expect(await screen.findByText(labels.open)).toBeDefined();
+    answer = async () => ({ number: "77" });
+    await user.click(await toTheButton(user));
+    expect(await screen.findByText(/Its number is 77/)).toBeDefined();
+    expect(ids).toEqual([ids[0], ids[0]]);
+    expect(sessionStorage).toHaveLength(0);
+  });
+
+  it("asks by itself after a reload how it ended", async () => {
+    sessionStorage.setItem("checkout-ida@example.com-open-order", "the-id");
+    const onCheckOrder = vi.fn(async () => ({ number: "78" }));
+    // The server has emptied the cart by then.
+    show({ known, items: [], onPlaceOrder: lost, onCheckOrder });
+    expect(await screen.findByRole("heading", { name: labels.placed })).toBeDefined();
+    expect(screen.getByText(/Its number is 78/).textContent).toContain("ida@example.com");
+    expect(onCheckOrder).toHaveBeenCalledWith("the-id");
+    expect(sessionStorage).toHaveLength(0);
+  });
+
+  it("lets people ask again while nobody knows, and go on when it wasn't placed", async () => {
+    sessionStorage.setItem("checkout-ida@example.com-open-order", "the-id");
+    const answers = [{ status: "unclear" as const }, { error: "It never came." }];
+    const onCheckOrder = vi.fn(async () => answers.shift());
+    const user = show({ known, onPlaceOrder: lost, onCheckOrder });
+    await user.click(await screen.findByRole("button", { name: labels.place.check }));
+    await waitFor(() => expect(screen.queryByText(labels.open)).toBeNull());
+    expect(onCheckOrder).toHaveBeenCalledTimes(2);
+    expect(opened()).toBe(labels.payment);
+    expect(sessionStorage).toHaveLength(0);
+  });
+
+  it("asks at the button too, when the bank has still to say yes", async () => {
+    const onCheckOrder = vi.fn(async (_: string) => ({ number: "79" }));
+    const onPlaceOrder = vi.fn(async (_: CheckoutStepsOrder) => ({ status: "confirm" as const }));
+    const user = show({ known, onPlaceOrder, onCheckOrder });
+    await user.click(await toTheButton(user));
+    expect(await screen.findByText(labels.place.confirm)).toBeDefined();
+    await user.click(screen.getByRole("button", { name: labels.place.check }));
+    expect(await screen.findByText(/Its number is 79/)).toBeDefined();
+    expect(onCheckOrder.mock.calls[0]?.[0]).toBe(onPlaceOrder.mock.calls[0]?.[0].id);
+  });
+
+  it("is sent once, however often and wherever people press while it is on its way", async () => {
+    let answer: (value: { error: string }) => void = () => {};
+    const onPlaceOrder = vi.fn(
+      () =>
+        new Promise<{ error: string }>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const user = show({ known, onPlaceOrder });
+    await user.dblClick(await toTheButton(user));
+    await user.click(change(labels.payment));
+    await user.click(goOn(labels.payment));
+    await waitFor(() => expect(opened()).toBe(labels.check));
+    await user.click(screen.getByRole("button", { name: /^Place order/ }));
+    expect(onPlaceOrder).toHaveBeenCalledTimes(1);
+    await act(async () => answer({ error: "Your bank said no." }));
+    expect(screen.getAllByText(/Your bank said no/).length).toBeGreaterThan(0);
+  });
+
+  it("isn't pretended while the page has no server", async () => {
+    const user = show({ known });
+    await user.click(await toTheButton(user));
+    expect(await screen.findByRole("heading", { name: labels.sample }, { timeout: 3000 })).toBe(
+      document.activeElement,
+    );
+    expect(main()).toContain(labels.sampleNote);
+    expect(main()).not.toMatch(/Thank you|receipt/);
+  });
+
+  it("hands over where it goes when a known address was left as it is", async () => {
+    const onPlaceOrder = vi.fn(async (_: CheckoutStepsOrder) => ({ number: "80" }));
+    const address = { ...addressIn(ida) };
+    const user = show({
+      known: { email: "ida@example.com", shipping: "noon" },
+      saved: [{ id: "home", usual: true, address }],
+      onPlaceOrder,
+    });
+    await user.click(await toTheButton(user));
+    await screen.findByRole("heading", { name: labels.placed });
+    expect(onPlaceOrder.mock.calls[0]?.[0].values).toMatchObject({
+      "delivery.saved": "home",
+      "delivery.line1": "Lindengasse 3",
+      "delivery.country": "AT",
+      way: "ship",
+    });
   });
 });
