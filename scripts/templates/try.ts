@@ -12,10 +12,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
-import { packPackage, type } from "../docs/check-guides.ts";
+import { packPackage, type } from "../docs/local-package.ts";
 import { loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
-import { filesOf, templatesIn, zipOf } from "./live.ts";
+import { filesOf, zipOf } from "./archive.ts";
+import { templatesIn } from "./files.ts";
 
 /** The machine's own program for archives, not ours. Git for Windows brings a `tar` that opens none. */
 const OPEN =

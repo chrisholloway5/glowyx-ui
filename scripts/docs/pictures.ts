@@ -12,7 +12,7 @@
  * A piece opens with its first example. What opens over the page is opened first. Where that says too
  * little, the piece's entry has a word on it: `picture` in content/item.ts. A piece without a picture
  * is no mistake: the site shows an empty plate. A template is shown on each of its pages, as the site that
- * it is (scripts/templates/live.ts).
+ * it is (scripts/docs/live-templates.ts).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -24,7 +24,8 @@ import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { serveDir } from "../registry/serve.ts";
 import { pathOf, SITE } from "../templates/build.ts";
-import { buildLive, templatesIn } from "../templates/live.ts";
+import { templatesIn } from "../templates/files.ts";
+import { buildLive } from "./live-templates.ts";
 import { workThrough } from "./pictures/queue.ts";
 import {
   hashes,

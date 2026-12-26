@@ -4,7 +4,8 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "no
 import { join } from "node:path";
 import type { DrawnItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
-import { pagePicture, presetOf } from "../../../apps/docs/src/content/templates.ts";
+import { presetOf } from "../../../apps/docs/src/content/template-look.ts";
+import { pagePicture } from "../../../apps/docs/src/content/templates.ts";
 import type { Width } from "../../../apps/docs/src/site/picture-src.ts";
 import {
   blockFiles,

@@ -19,6 +19,7 @@ on:
       - "packages/ui/package.json"
       - "scripts/registry/**"
       - "scripts/docs/check-guides.ts"
+      - "scripts/docs/local-package.ts"
       - ".github/workflows/guides.yml"
   pull_request:
     paths:
@@ -32,6 +33,7 @@ on:
       - "packages/ui/package.json"
       - "scripts/registry/**"
       - "scripts/docs/check-guides.ts"
+      - "scripts/docs/local-package.ts"
       - ".github/workflows/guides.yml"
   workflow_dispatch:
 

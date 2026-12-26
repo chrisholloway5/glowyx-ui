@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { FontItem, TemplateItem } from "../../apps/docs/src/content/item.ts";
-import { presetOf } from "../../apps/docs/src/content/templates.ts";
+import { presetOf } from "../../apps/docs/src/content/template-look.ts";
 import { cssSnippet, fontUses } from "../../apps/docs/src/site/fonts/install.ts";
 import { fontFallbackCss } from "../../packages/ui/src/lib/font-fallbacks.ts";
 import { BLOCKS, blockFiles, byPath, type Library } from "../items/library.ts";
@@ -55,6 +55,9 @@ const ALWAYS_TO_BUILD = [
 
 /** Where the code is that a template may get as a file of its own. */
 const LIB = "packages/ui/src/lib";
+
+export const templatesIn = ({ items }: Pick<Library, "items">): TemplateItem[] =>
+  items.filter((item) => item.kind === "template");
 
 export const folderOf = (id: string) => `${TEMPLATES}/${id}`;
 

@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { unzip } from "../docs/unzip.ts";
 import { loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
-import { BASE, filesIn, folderOf } from "./files.ts";
-import { filesOf, templatesIn, zipOf } from "./live.ts";
+import { filesOf, zipOf } from "./archive.ts";
+import { BASE, filesIn, folderOf, templatesIn } from "./files.ts";
 
 const templates = templatesIn(await loadLibrary());
 

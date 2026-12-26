@@ -3,17 +3,15 @@
  * package that it needs, as an archive at /templates/<id>.zip. The site and its pictures share one build,
  * which stays until something changes that it is made of.
  */
-import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { isOut, templateTag, zipHref } from "../../apps/docs/src/content/templates.ts";
-import { hashes } from "../docs/pictures/shots.ts";
-import { pack, zip } from "../docs/zip.ts";
 import type { Library } from "../items/library.ts";
-import { repo } from "../items/load.ts";
-import { buildTemplate, pathOf, SITE } from "./build.ts";
-import { filesIn, folderOf } from "./files.ts";
+import { filesOf, zipOf } from "../templates/archive.ts";
+import { buildTemplate, pathOf, SITE } from "../templates/build.ts";
+import { templatesIn } from "../templates/files.ts";
+import { hashes } from "./pictures/shots.ts";
 
 /** What a live site is made with, besides the template's own files and the pieces in it. */
 const COMMON = [
@@ -29,9 +27,6 @@ const COMMON = [
 const NOTE = ".made";
 /** The pages for a wrong address. A host has one for the whole site, and it is ours. */
 const MISSING = ["404", "404.html", "_not-found"];
-
-export const templatesIn = ({ items }: Pick<Library, "items">): TemplateItem[] =>
-  items.filter((item) => item.kind === "template");
 
 /** Builds those that aren't built yet, or have changed since. Gives the ids of the ones it built. */
 export async function buildLive(
@@ -62,37 +57,6 @@ export function putLive(out: string, templates: readonly TemplateItem[]): void {
     });
   }
 }
-
-function git(...args: string[]): Buffer {
-  const { status, stdout, stderr } = spawnSync("git", args, {
-    cwd: repo,
-    maxBuffer: 256 * 1024 * 1024,
-  });
-  if (status !== 0) throw new Error(`git ${args.join(" ")}: ${stderr}`);
-  return stdout;
-}
-
-/** The files of a template, by their path in it: as this checkout has them, or as a commit does. */
-export function filesOf(id: string, commit?: string): Map<string, Buffer> {
-  const folder = `${folderOf(id)}/`;
-  const paths = commit
-    ? git("ls-tree", "-r", "-z", "--name-only", commit, folder)
-        .toString()
-        .split("\0")
-        .filter(Boolean)
-    : filesIn(repo, folderOf(id));
-  if (paths.length === 0) throw new Error(`${commit ?? "This checkout"} has no ${folder}`);
-  return new Map(
-    paths.map((path) => [
-      path.slice(folder.length),
-      commit ? git("show", `${commit}:${path}`) : readFileSync(join(repo, path)),
-    ]),
-  );
-}
-
-/** The archive of a template: one folder with its name, as the command makes one. */
-export const zipOf = (id: string, files: ReadonlyMap<string, Uint8Array>): Buffer =>
-  zip([...files].map(([path, content]) => pack(`${id}/${path}`, content)));
 
 /**
  * Puts the archives into an export: of the templates whose package npm has, as the release has them that

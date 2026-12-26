@@ -5,7 +5,6 @@
  * registry is this checkout's, on a local server. `--manager pnpm` runs them in another package manager,
  * in the words that the site gives for it. `--keep` leaves the apps.
  */
-import { spawn } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -22,6 +21,7 @@ import { type RecipeName, recipes, type Step } from "../../apps/docs/src/content
 import { REGISTRY_URL } from "../../apps/docs/src/content/site.ts";
 import { inManager, type Manager, managers } from "../../apps/docs/src/site/package-manager.ts";
 import { serveDir } from "../registry/serve.ts";
+import { packPackage, type } from "./local-package.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 
@@ -70,30 +70,6 @@ export function inserted(text: string, after: string, code: string): string {
 /** What a built app's CSS has to hold when Tailwind has seen our components and the theme is there. */
 export const missingStyles = (css: string): string[] =>
   [".bg-primary", "--glow-1:"].filter((text) => !css.includes(text));
-
-/** Runs a line as somebody types it. With no input, a command that asks something fails. */
-export function type(line: string, cwd: string): Promise<void> {
-  console.log(`$ ${line}`);
-  return new Promise((resolve, reject) => {
-    const child = spawn(line, { cwd, shell: true, stdio: ["ignore", "inherit", "inherit"] });
-    child.once("error", reject);
-    child.once("close", (code) =>
-      code === 0 ? resolve() : reject(new Error(`exit ${code}: ${line}`)),
-    );
-  });
-}
-
-/** Packs this checkout's package into a folder, as npm would get it, and gives the file. */
-export async function packPackage(work: string): Promise<string> {
-  await type(
-    `npm pack --silent --ignore-scripts --pack-destination "${work}"`,
-    join(repo, "packages", "ui"),
-  );
-  const tarball = readdirSync(work).find((file) => file.endsWith(".tgz"));
-  if (!tarball) throw new Error("npm pack left no file");
-  // Yarn takes no backslashes.
-  return join(work, tarball).replaceAll("\\", "/");
-}
 
 const cssIn = (folder: string) =>
   existsSync(folder)
