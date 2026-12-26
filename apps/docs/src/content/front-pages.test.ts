@@ -24,6 +24,7 @@ const pages = [
   "SECURITY.md",
   "SUPPORT.md",
   "docs/adding-a-piece.md",
+  "docs/adding-a-template.md",
   ...readdirSync(join(repo, "wiki"))
     .filter((file) => file.endsWith(".md"))
     .map((file) => `wiki/${file}`),
