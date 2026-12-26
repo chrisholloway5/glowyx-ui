@@ -96,6 +96,10 @@ describe("parseColor", () => {
       expect(parseColor(text), text).toBeNull();
     }
   });
+
+  it("gives null for a long text too, and doesn't throw", () => {
+    expect(parseColor("a".repeat(100_000))).toBeNull();
+  });
 });
 
 describe("formatColor", () => {

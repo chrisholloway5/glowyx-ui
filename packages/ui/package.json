@@ -156,6 +156,10 @@
       "types": "./dist/components/ui/app-store-button.d.ts",
       "default": "./dist/components/ui/app-store-button.js"
     },
+    "./appointment-picker": {
+      "types": "./dist/components/ui/appointment-picker.d.ts",
+      "default": "./dist/components/ui/appointment-picker.js"
+    },
     "./arc-diagram": {
       "types": "./dist/components/charts/arc-diagram.d.ts",
       "default": "./dist/components/charts/arc-diagram.js"
@@ -175,6 +179,14 @@
     "./aspect-ratio": {
       "types": "./dist/components/ui/aspect-ratio.d.ts",
       "default": "./dist/components/ui/aspect-ratio.js"
+    },
+    "./async-combobox": {
+      "types": "./dist/components/ui/async-combobox.d.ts",
+      "default": "./dist/components/ui/async-combobox.js"
+    },
+    "./attachment": {
+      "types": "./dist/components/ui/attachment.d.ts",
+      "default": "./dist/components/ui/attachment.js"
     },
     "./audio-peaks": {
       "types": "./dist/lib/audio-peaks.d.ts",
@@ -251,6 +263,14 @@
     "./bar-race-chart": {
       "types": "./dist/components/charts/bar-race-chart.d.ts",
       "default": "./dist/components/charts/bar-race-chart.js"
+    },
+    "./barcode": {
+      "types": "./dist/components/ui/barcode.d.ts",
+      "default": "./dist/components/ui/barcode.js"
+    },
+    "./barcode-encode": {
+      "types": "./dist/lib/barcode-encode.d.ts",
+      "default": "./dist/lib/barcode-encode.js"
     },
     "./bars-loader": {
       "types": "./dist/components/ui/bars-loader.d.ts",
@@ -916,6 +936,10 @@
       "types": "./dist/lib/email-field-suggest.d.ts",
       "default": "./dist/lib/email-field-suggest.js"
     },
+    "./empty-illustrations": {
+      "types": "./dist/components/ui/empty-illustrations.d.ts",
+      "default": "./dist/components/ui/empty-illustrations.js"
+    },
     "./empty-state": {
       "types": "./dist/components/ui/empty-state.d.ts",
       "default": "./dist/components/ui/empty-state.js"
@@ -924,6 +948,10 @@
       "types": "./dist/components/ui/error-boundary.d.ts",
       "default": "./dist/components/ui/error-boundary.js"
     },
+    "./error-illustrations": {
+      "types": "./dist/components/ui/error-illustrations.d.ts",
+      "default": "./dist/components/ui/error-illustrations.js"
+    },
     "./error-summary": {
       "types": "./dist/components/ui/error-summary.d.ts",
       "default": "./dist/components/ui/error-summary.js"
@@ -931,6 +959,10 @@
     "./event-calendar": {
       "types": "./dist/components/ui/event-calendar.d.ts",
       "default": "./dist/components/ui/event-calendar.js"
+    },
+    "./event-calendar-agenda": {
+      "types": "./dist/components/ui/event-calendar-agenda.d.ts",
+      "default": "./dist/components/ui/event-calendar-agenda.js"
     },
     "./event-calendar-month": {
       "types": "./dist/components/ui/event-calendar-month.d.ts",
@@ -1084,6 +1116,10 @@
       "types": "./dist/components/ui/generated-image.d.ts",
       "default": "./dist/components/ui/generated-image.js"
     },
+    "./generated-label": {
+      "types": "./dist/components/ui/generated-label.d.ts",
+      "default": "./dist/components/ui/generated-label.js"
+    },
     "./geo-projection": {
       "types": "./dist/lib/geo-projection.d.ts",
       "default": "./dist/lib/geo-projection.js"
@@ -1179,6 +1215,10 @@
     "./icon-tile": {
       "types": "./dist/components/ui/icon-tile.d.ts",
       "default": "./dist/components/ui/icon-tile.js"
+    },
+    "./ics": {
+      "types": "./dist/lib/ics.d.ts",
+      "default": "./dist/lib/ics.js"
     },
     "./illustration": {
       "types": "./dist/components/ui/illustration.d.ts",
@@ -1408,6 +1448,10 @@
       "types": "./dist/lib/match-score.d.ts",
       "default": "./dist/lib/match-score.js"
     },
+    "./media-backdrop": {
+      "types": "./dist/components/effects/media-backdrop.d.ts",
+      "default": "./dist/components/effects/media-backdrop.js"
+    },
     "./media-player": {
       "types": "./dist/components/ui/media-player.d.ts",
       "default": "./dist/components/ui/media-player.js"
@@ -1551,6 +1595,10 @@
     "./number-text": {
       "types": "./dist/components/ui/number-text.d.ts",
       "default": "./dist/components/ui/number-text.js"
+    },
+    "./nutrition-table": {
+      "types": "./dist/components/ui/nutrition-table.d.ts",
+      "default": "./dist/components/ui/nutrition-table.js"
     },
     "./observe-size": {
       "types": "./dist/lib/observe-size.d.ts",
@@ -1787,6 +1835,10 @@
     "./product-card": {
       "types": "./dist/components/ui/product-card.d.ts",
       "default": "./dist/components/ui/product-card.js"
+    },
+    "./product-filters": {
+      "types": "./dist/components/ui/product-filters.d.ts",
+      "default": "./dist/components/ui/product-filters.js"
     },
     "./product-grid": {
       "types": "./dist/components/ui/product-grid.d.ts",
@@ -2224,6 +2276,10 @@
       "types": "./dist/components/ui/site-footer.d.ts",
       "default": "./dist/components/ui/site-footer.js"
     },
+    "./size-guide": {
+      "types": "./dist/components/ui/size-guide.d.ts",
+      "default": "./dist/components/ui/size-guide.js"
+    },
     "./skeleton": {
       "types": "./dist/components/ui/skeleton.d.ts",
       "default": "./dist/components/ui/skeleton.js"
@@ -2351,6 +2407,10 @@
     "./sticky-buy-bar": {
       "types": "./dist/components/ui/sticky-buy-bar.d.ts",
       "default": "./dist/components/ui/sticky-buy-bar.js"
+    },
+    "./sticky-cards": {
+      "types": "./dist/components/effects/sticky-cards.d.ts",
+      "default": "./dist/components/effects/sticky-cards.js"
     },
     "./stock-status": {
       "types": "./dist/components/ui/stock-status.d.ts",
@@ -2499,6 +2559,14 @@
     "./theme-settings": {
       "types": "./dist/lib/theme-settings.d.ts",
       "default": "./dist/lib/theme-settings.js"
+    },
+    "./theme-toggle": {
+      "types": "./dist/components/ui/theme-toggle.d.ts",
+      "default": "./dist/components/ui/theme-toggle.js"
+    },
+    "./thinking-indicator": {
+      "types": "./dist/components/ui/thinking-indicator.d.ts",
+      "default": "./dist/components/ui/thinking-indicator.js"
     },
     "./tidy-text": {
       "types": "./dist/lib/tidy-text.d.ts",
@@ -3107,6 +3175,10 @@
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",
       "default": "./dist/hooks/use-window-size.js"
+    },
+    "./user-menu": {
+      "types": "./dist/components/ui/user-menu.d.ts",
+      "default": "./dist/components/ui/user-menu.js"
     },
     "./variant-matrix": {
       "types": "./dist/components/ui/variant-matrix.d.ts",

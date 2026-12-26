@@ -97,6 +97,9 @@ describe("Getting started", () => {
       '@import "glowyx-ui/theme-only.css";',
       '@import "./glowyx-ui.css";',
     ]);
+    // An app/ beside src/ would hide src/app from Next.js.
+    const section = guide.page.getElementById("only-what-you-use")?.closest("section");
+    expect(section?.textContent).toContain("src/app/glowyx-ui.css in both scripts");
   });
 
   it("says what the prebuilt stylesheet weighs, and nothing before there is one", () => {

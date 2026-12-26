@@ -676,6 +676,12 @@ export {
 } from "./components/effects/magnetic.js";
 export { Marquee, type MarqueeOwnProps, type MarqueeProps } from "./components/effects/marquee.js";
 export {
+  MediaBackdrop,
+  type MediaBackdropOwnProps,
+  type MediaBackdropProps,
+  type MediaBackdropSource,
+} from "./components/effects/media-backdrop.js";
+export {
   MediaText,
   type MediaTextOwnProps,
   type MediaTextProps,
@@ -767,6 +773,13 @@ export {
   type SpotlightCardOwnProps,
   type SpotlightCardProps,
 } from "./components/effects/spotlight-card.js";
+export {
+  StickyCard,
+  type StickyCardProps,
+  StickyCards,
+  type StickyCardsOwnProps,
+  type StickyCardsProps,
+} from "./components/effects/sticky-cards.js";
 export {
   TextHighlight,
   type TextHighlightOwnProps,
@@ -1361,6 +1374,27 @@ export {
   type AppStoreSystem,
 } from "./components/ui/app-store-button.js";
 export {
+  type Appointment,
+  AppointmentPicker,
+  type AppointmentPickerActions,
+  AppointmentPickerCalendar,
+  type AppointmentPickerCalendarOwnProps,
+  type AppointmentPickerCalendarProps,
+  type AppointmentPickerLabels,
+  type AppointmentPickerOwnProps,
+  type AppointmentPickerProps,
+  AppointmentPickerSlots,
+  type AppointmentPickerSlotsOwnProps,
+  type AppointmentPickerSlotsProps,
+  AppointmentPickerSummary,
+  type AppointmentPickerSummaryOwnProps,
+  type AppointmentPickerSummaryProps,
+  AppointmentPickerZone,
+  type AppointmentPickerZoneOwnProps,
+  type AppointmentPickerZoneProps,
+  type AppointmentRange,
+} from "./components/ui/appointment-picker.js";
+export {
   ArticleByline,
   type ArticleBylineOwnProps,
   type ArticleBylineProps,
@@ -1391,6 +1425,29 @@ export {
   type AspectRatioOwnProps,
   type AspectRatioProps,
 } from "./components/ui/aspect-ratio.js";
+export {
+  AsyncCombobox,
+  type AsyncComboboxDetails,
+  type AsyncComboboxLabels,
+  type AsyncComboboxOwnProps,
+  type AsyncComboboxProps,
+} from "./components/ui/async-combobox.js";
+export {
+  Attachment,
+  AttachmentInfo,
+  type AttachmentInfoProps,
+  type AttachmentLabels,
+  AttachmentList,
+  type AttachmentListOwnProps,
+  type AttachmentListProps,
+  AttachmentMedia,
+  type AttachmentMediaProps,
+  type AttachmentOwnProps,
+  type AttachmentProps,
+  AttachmentRemove,
+  type AttachmentRemoveOwnProps,
+  type AttachmentRemoveProps,
+} from "./components/ui/attachment.js";
 export {
   AudioPlayer,
   type AudioPlayerLabels,
@@ -1492,6 +1549,7 @@ export {
   type BannerOwnProps,
   type BannerProps,
 } from "./components/ui/banner.js";
+export { Barcode, type BarcodeOwnProps, type BarcodeProps } from "./components/ui/barcode.js";
 export {
   BarsLoader,
   type BarsLoaderOwnProps,
@@ -2617,6 +2675,22 @@ export {
   type EmailFieldProps,
 } from "./components/ui/email-field.js";
 export {
+  EmptyCartIllustration,
+  type EmptyIllustrationProps,
+  EmptyInboxIllustration,
+  EmptyListIllustration,
+  NoDataIllustration,
+  NoEventsIllustration,
+  NoFavoritesIllustration,
+  NoFilesIllustration,
+  NoImagesIllustration,
+  NoMembersIllustration,
+  NoMessagesIllustration,
+  NoNotificationsIllustration,
+  NoOrdersIllustration,
+  NoResultsIllustration,
+} from "./components/ui/empty-illustrations.js";
+export {
   EmptyState,
   EmptyStateActions,
   type EmptyStateActionsProps,
@@ -2644,6 +2718,19 @@ export {
   type UseErrorBoundaryReturn,
   useErrorBoundary,
 } from "./components/ui/error-boundary.js";
+export {
+  type ErrorIllustrationProps,
+  ExpiredIllustration,
+  ForbiddenIllustration,
+  MaintenanceIllustration,
+  NotFoundIllustration,
+  OfflineIllustration,
+  PaymentFailedIllustration,
+  ServerErrorIllustration,
+  TimeoutIllustration,
+  TooManyRequestsIllustration,
+  UnsupportedIllustration,
+} from "./components/ui/error-illustrations.js";
 export {
   ErrorSummary,
   type ErrorSummaryEntry,
@@ -2686,6 +2773,12 @@ export {
   type UseEventCalendarReturn,
   useEventCalendar,
 } from "./components/ui/event-calendar.js";
+export {
+  EventCalendarAgenda,
+  type EventCalendarAgendaLabels,
+  type EventCalendarAgendaOwnProps,
+  type EventCalendarAgendaProps,
+} from "./components/ui/event-calendar-agenda.js";
 export {
   type EventCalendarDayPressDetails,
   EventCalendarMonth,
@@ -2905,6 +2998,18 @@ export {
   type GeneratedImageOwnProps,
   type GeneratedImageProps,
 } from "./components/ui/generated-image.js";
+export {
+  GeneratedLabel,
+  GeneratedLabelContent,
+  type GeneratedLabelContentOwnProps,
+  type GeneratedLabelContentProps,
+  type GeneratedLabelLabels,
+  type GeneratedLabelOwnProps,
+  type GeneratedLabelProps,
+  GeneratedSurface,
+  type GeneratedSurfaceOwnProps,
+  type GeneratedSurfaceProps,
+} from "./components/ui/generated-label.js";
 export {
   GiftOptions,
   type GiftOptionsLabels,
@@ -3832,6 +3937,23 @@ export {
   type NumberTextProps,
 } from "./components/ui/number-text.js";
 export {
+  type Ingredient,
+  IngredientList,
+  type IngredientListLabels,
+  type IngredientListOwnProps,
+  type IngredientListProps,
+  type Nutrient,
+  type NutritionAmount,
+  type NutritionExtra,
+  type NutritionPortion,
+  type NutritionPrepared,
+  NutritionTable,
+  type NutritionTableLabels,
+  type NutritionTableOwnProps,
+  type NutritionTableProps,
+  type NutritionValues,
+} from "./components/ui/nutrition-table.js";
+export {
   OpeningHours,
   type OpeningHoursLabels,
   type OpeningHoursOwnProps,
@@ -4360,6 +4482,30 @@ export {
   type ProductCardTitleOwnProps,
   type ProductCardTitleProps,
 } from "./components/ui/product-card.js";
+export {
+  ProductFilterApplied,
+  type ProductFilterAppliedOwnProps,
+  type ProductFilterAppliedProps,
+  ProductFilterApply,
+  type ProductFilterApplyProps,
+  ProductFilterClear,
+  type ProductFilterClearOwnProps,
+  type ProductFilterClearProps,
+  ProductFilterGroup,
+  type ProductFilterGroupOwnProps,
+  type ProductFilterGroupProps,
+  ProductFilterOption,
+  type ProductFilterOptionOwnProps,
+  type ProductFilterOptionProps,
+  type ProductFilterRange,
+  type ProductFilterRangeControl,
+  ProductFilters,
+  type ProductFiltersChange,
+  type ProductFiltersLabels,
+  type ProductFiltersOwnProps,
+  type ProductFiltersProps,
+  type ProductFiltersValue,
+} from "./components/ui/product-filters.js";
 export {
   ProductGrid,
   ProductGridCount,
@@ -5303,6 +5449,29 @@ export {
   type SiteFooterSocialOwnProps,
   type SiteFooterSocialProps,
 } from "./components/ui/site-footer.js";
+export {
+  SizeGuide,
+  type SizeGuideAnswer,
+  SizeGuideFinder,
+  type SizeGuideFinderOwnProps,
+  type SizeGuideFinderProps,
+  type SizeGuideFit,
+  type SizeGuideLabels,
+  type SizeGuideMatch,
+  type SizeGuideMeasure,
+  type SizeGuideOwnProps,
+  type SizeGuideProps,
+  type SizeGuideRange,
+  type SizeGuideSize,
+  SizeGuideSystems,
+  type SizeGuideSystemsProps,
+  SizeGuideTable,
+  type SizeGuideTableOwnProps,
+  type SizeGuideTableProps,
+  type SizeGuideUnit,
+  SizeGuideUnits,
+  type SizeGuideUnitsProps,
+} from "./components/ui/size-guide.js";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.js";
 export {
   type SkeletonAnimation,
@@ -5707,6 +5876,21 @@ export {
   type ThemeScopeProps,
 } from "./components/ui/theme-scope.js";
 export {
+  type ThemeChangeDetails,
+  ThemeMenu,
+  type ThemeMenuLabels,
+  type ThemeMenuOwnProps,
+  type ThemeMenuProps,
+  ThemeToggle,
+  type ThemeToggleOwnProps,
+  type ThemeToggleProps,
+} from "./components/ui/theme-toggle.js";
+export {
+  ThinkingIndicator,
+  type ThinkingIndicatorOwnProps,
+  type ThinkingIndicatorProps,
+} from "./components/ui/thinking-indicator.js";
+export {
   TimeField,
   type TimeFieldLabels,
   type TimeFieldOwnProps,
@@ -6027,6 +6211,24 @@ export {
   type UnitInputProps,
   type UnitInputValue,
 } from "./components/ui/unit-input.js";
+export {
+  UserMenu,
+  UserMenuContent,
+  type UserMenuContentProps,
+  UserMenuHeader,
+  type UserMenuHeaderProps,
+  type UserMenuOwnProps,
+  type UserMenuProps,
+  UserMenuSignOut,
+  type UserMenuSignOutOwnProps,
+  type UserMenuSignOutProps,
+  UserMenuTheme,
+  type UserMenuThemeOwnProps,
+  type UserMenuThemeProps,
+  UserMenuTrigger,
+  type UserMenuTriggerOwnProps,
+  type UserMenuTriggerProps,
+} from "./components/ui/user-menu.js";
 export {
   VariantMatrix,
   type VariantMatrixChange,
@@ -6838,6 +7040,12 @@ export {
   type WeeklyHours,
 } from "./lib/availability-utils.js";
 export { initialsOf } from "./lib/avatar-initials.js";
+export {
+  type BarcodeFormat,
+  checkDigit,
+  type EncodedBarcode,
+  encodeBarcode,
+} from "./lib/barcode-encode.js";
 export { buttonVariants } from "./lib/button-variants.js";
 export {
   type CanvasPoint,
@@ -7224,6 +7432,7 @@ export {
   matchesHotkey,
   parseHotkey,
 } from "./lib/hotkey.js";
+export { type IcsEvent, type IcsOptions, type IcsPerson, icsBlob, toIcs } from "./lib/ics.js";
 export { type ImageColor, type ImageColors, imageColors } from "./lib/image-colors.js";
 export {
   adjustMatrix,

@@ -606,6 +606,8 @@ const Frame = forwardRef<HTMLElement, EventCalendarProps>(function EventCalendar
           data-size={size}
           aria-labelledby={props["aria-label"] ? undefined : titleId}
           className={cn(
+            // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
+            "[contain-intrinsic-inline-size:min(20rem,75vw)]",
             "@container/event-calendar relative flex min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
             size === "sm" ? "text-xs" : "text-sm",
             className,

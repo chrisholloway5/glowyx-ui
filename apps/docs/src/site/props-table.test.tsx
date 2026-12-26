@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { betweenTags } from "../../../../scripts/docs/html.ts";
 import { KeyboardTable, PropsTable } from "./props-table";
 
 /** The text of each kbd in the first cell of a one-row keyboard table. */
@@ -50,7 +51,7 @@ describe("PropsTable", () => {
     ].map(([, row = ""]) =>
       row
         .split(/<\/t[hd]>/)
-        .map((cell) => cell.replace(/<[^>]*>/g, ""))
+        .map(betweenTags)
         .slice(0, 4),
     );
 

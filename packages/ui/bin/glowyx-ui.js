@@ -13,6 +13,7 @@ classes of those components and no others. Import it below the theme:
   @import "glowyx-ui/theme-only.css";
   @import "./glowyx-ui.css";
 
+  <file.css>       Next to your main stylesheet: src/app/glowyx-ui.css if your app is in src.
   --all            Every component. For development: one that you add then has its classes at once.
   --from <folder>  Where your code is, if not all of it is below this folder. Once for each folder.`;
 

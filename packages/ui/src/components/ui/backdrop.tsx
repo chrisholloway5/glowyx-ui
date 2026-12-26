@@ -28,7 +28,8 @@ export interface BackdropOwnProps extends Omit<MotionScopeProps, "children"> {
 export type BackdropProps = BackdropOwnProps & PartProps<"div">;
 
 const heights = {
-  auto: "",
+  // Or the margins of the words fall out of it. Without weight, for what is a flex box already.
+  auto: "[:where(&)]:flow-root",
   hero: "flex min-h-[min(44rem,80svh)] flex-col justify-center",
   screen: "flex min-h-svh flex-col justify-center",
 } as const;

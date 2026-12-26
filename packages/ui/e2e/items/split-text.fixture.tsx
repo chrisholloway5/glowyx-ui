@@ -29,6 +29,17 @@ export function Slow() {
   );
 }
 
+/** One word whose light opens from the middle. */
+export function Middle() {
+  return (
+    <p style={{ fontSize: 40 }}>
+      <SplitText order="center" delay={10} stagger={0.1}>
+        Light
+      </SplitText>
+    </p>
+  );
+}
+
 export function Long() {
   return (
     <p>

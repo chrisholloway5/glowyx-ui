@@ -130,6 +130,9 @@ const unclear = /[—–\-…/*_]/;
 /** A quote before one of these ends. */
 const after = /[\s.,;:!?…)\]}”’»›—–\-\ue002]/;
 
+/** How many quotes can be open at once. */
+const DEEPEST = 12;
+
 /** Gives the quotes of one paragraph their direction. Speech that goes on in the next has no end in this one. */
 function curl(text: string, { marks, space, cut }: Rules): string {
   const cutWord = cut && new RegExp(`'(?:${cut})(?![\\p{L}\\p{N}])`, "iuy");
@@ -138,10 +141,15 @@ function curl(text: string, { marks, space, cut }: Rules): string {
     rule.lastIndex = at;
     return rule.test(text);
   };
+  /** The row of quotes that was looked at last: from its first to behind its last. */
+  let row = [0, 0] as [from: number, to: number];
   const isEnd = (at: number) => {
-    // In a row of quotes, what follows the last one decides.
+    // In a row of quotes, what follows the last one decides. What is known of the row isn't gone through again.
     let next = at + 1;
-    while (text[next] === '"' || text[next] === "'") next++;
+    while (text[next] === '"' || text[next] === "'") {
+      next = row[0] <= next && next < row[1] ? row[1] : next + 1;
+    }
+    row = [row[1] === next ? Math.min(at, row[0]) : at, next];
     return next >= text.length || after.test(text[next] ?? "");
   };
   const couldClose = (at: number) =>
@@ -191,6 +199,8 @@ function curl(text: string, { marks, space, cut }: Rules): string {
       const usual = single ? 1 : 0;
       const level = open.at(-1)?.level === usual ? ((1 - usual) as 0 | 1) : usual;
       open.push({ sign, level });
+      // Nobody puts more quotes into one another. Of a long text full of quotes without an end, all would stay.
+      if (open.length > DEEPEST) open.shift();
       opened = at;
       return mark(level, false);
     }
@@ -248,23 +258,23 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
   const said =
     dash === "es"
       ? prose.replace(
-          /(?<=^[ \t]*|\ue001)--(?!-)([ \t]*)(?=\S)/gm,
+          // The hyphens first: looking back from each space of a long row would take too long.
+          /--(?<=(?:^[ \t]*|\ue001)--)(?!-)([ \t]*)(?=\S)/gm,
           (all, space: string, at: number) =>
             space || !word.test(prose[at + 2] ?? "") || isPaired(prose, at + 2) ? "—" : all,
         )
       : prose;
   return said
     .replace(/(?<=\d)--(?=\d)/g, "–")
-    .replace(ranges, (all, from: string, to: string) => (isRange(from, to) ? `${from}–${to}` : all))
     .replace(
-      /(?<=[^\s\ue001-])([ \t\u00a0]*)--(?!-)([ \t\u00a0]*)/g,
+      /(?<=[^\s\ue001–—-])([ \t\u00a0]*)--(?!-)([ \t\u00a0]*)/g,
       (all, left: string, right: string, at: number, whole: string) => {
         const next = whole[at + all.length] ?? " ";
         const previous = whole[at - 1] ?? " ";
         const begins =
           left !== "" ||
           before.test(previous) ||
-          (/["']/.test(previous) && before.test(whole[at - 2] ?? " "));
+          (/["'’”]/.test(previous) && /[\s([{“‘„‚«‹¿¡—–\ue001]/.test(whole[at - 2] ?? " "));
         if (begins && !right && word.test(next)) {
           // An option of a command, --watch, or in Spanish the first dash of a pair: --dice--.
           if (dash !== "es" || !isPaired(whole, at + all.length)) return all;
@@ -280,6 +290,9 @@ function dashed(prose: string, { dash }: Rules, hold: boolean): string {
         inside = !inside && !ends;
         return inside ? " —" : `—${ends ? "" : " "}`;
       },
+    )
+    .replace(ranges, (all, from: string, to: string) =>
+      isRange(from, to) ? `${from}–${to}` : all,
     );
 }
 
@@ -308,7 +321,8 @@ const LONGEST = 24;
 
 /** Ties the last two words of a line. `held` is what its placeholders stand for. */
 function tieLast(line: string, held: readonly string[]): string {
-  const words = line.replace(/[\s\ue001\ue002]+$/, "");
+  // From the first of a row only: from each space of a long one it would take too long.
+  const words = line.replace(/(?<![\s\ue001\ue002])[\s\ue001\ue002]+$/, "");
   const at = Math.max(words.lastIndexOf(" "), words.lastIndexOf("\t"));
   const head = words.slice(0, Math.max(at, 0)).trimEnd();
   const last = words.slice(at + 1);

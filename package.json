@@ -52,6 +52,7 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
     "culori": "^4.0.2",
+    "fast-check": "^5.0.1",
     "jsdom": "^31.3.0",
     "lightningcss": "^1.33.0",
     "pathkit-wasm": "1.0.0",
@@ -61,6 +62,8 @@
     "react-dom": "^19.3.1",
     "react-dom-18": "npm:react-dom@18.3.1",
     "sharp": "^0.35.6",
+    "types-react-18": "npm:@types/react@^18.3.33",
+    "types-react-dom-18": "npm:@types/react-dom@^18.3.7",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
@@ -68,6 +71,9 @@
   "overrides": {
     "react-dom-18": {
       "react": "$react"
+    },
+    "types-react-dom-18": {
+      "@types/react": "$@types/react"
     }
   }
 }

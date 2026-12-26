@@ -65,11 +65,18 @@ function named({ id, own }: Group): readonly PageItem[] {
   return own.length > NAMED + 1 ? inOrder.slice(0, NAMED) : inOrder;
 }
 
+/** A small picture of a count, for the top of a README. It leads to the page that shows what was counted. */
+function badge({ words }: { words: string }, page: string): string {
+  const [value = "", ...what] = words.split(" ");
+  const told = [what.join(" "), value].map(encodeURIComponent).join("-");
+  return `[![${words}](https://img.shields.io/badge/${told}-7c3aed)](${site}/docs/${page}/)`;
+}
+
 /** Keeps a sentence inside its cell of a table, and what looks like a tag in sight. */
 const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("<", "&lt;");
 
 /** The address that GitHub gives a heading, on its own page. */
-const anchor = (title: string) =>
+export const anchor = (title: string) =>
   `#${title
     .toLowerCase()
     .replace(/[^\w\s-]/g, "")
@@ -94,6 +101,17 @@ export function pageParts({
     fonts: count(ofKind.font - pairings, "fonts"),
     pairings: count(pairings, "pairings"),
     hooks: count(ofKind.hook, "hooks"),
+  };
+  const badges = {
+    lines: [
+      badge(counts.components, "components"),
+      badge(counts.charts, "categories/charts"),
+      badge(counts.effects, "components"),
+      badge(counts.icons, "icons"),
+      badge(counts["animated-icons"], "categories/icons"),
+      badge(counts.fonts, "fonts"),
+      badge(counts.hooks, "hooks"),
+    ].join("\n"),
   };
   const all = groups(items);
   const table = all.map((group) => {
@@ -120,9 +138,10 @@ export function pageParts({
   return {
     "README.md": {
       ...counts,
+      badges,
       groups: { lines: ["| Group | For example |", "|:---|:---|", ...table].join("\n") },
     },
-    "packages/ui/README.md": { ...counts, groups: { lines: list.join("\n") } },
+    "packages/ui/README.md": { ...counts, badges, groups: { lines: list.join("\n") } },
     "wiki/Home.md": counts,
     "wiki/Component-Catalogue.md": {
       ...counts,

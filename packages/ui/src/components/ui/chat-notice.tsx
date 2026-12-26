@@ -36,9 +36,9 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { changeDetails } from "../../lib/change-details.js";
 import { formatDuration } from "../../lib/duration-format.js";
+import { handFocusOn } from "../../lib/hand-focus-on.js";
 import { runStatusIconClasses } from "../../lib/run-status.js";
 import { type Status, statusChip, statusClasses } from "../../lib/status-styles.js";
-import { tabbableIn } from "../../lib/tabbable.js";
 import { Button } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
 import { CopyButton } from "./copy-button.js";
@@ -254,30 +254,6 @@ function wordsIn(content: HTMLElement | null): string {
 }
 
 /**
- * Hands the focus on when the notice that holds it goes, as after a press on Try again. Left alone it
- * would fall to the page, and the next Tab would start at the top.
- */
-function handFocusOn(box: HTMLElement): void {
-  const page = box.ownerDocument;
-  const active = page.activeElement;
-  // Only a focus that shows, as the keyboard's does: after a tap it could open a phone's keyboard.
-  if (!active || !box.contains(active) || !active.matches(":focus-visible")) return;
-  const scope = box.closest("dialog,[role=dialog],[role=alertdialog]") ?? page.body;
-  const others = tabbableIn(scope).filter((element) => !box.contains(element));
-  const isAfter = (element: HTMLElement) =>
-    Boolean(box.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
-  const next = [
-    ...others.filter(isAfter),
-    ...others.filter((element) => !isAfter(element)).reverse(),
-  ];
-  // What else goes in the same moment is known only after it.
-  queueMicrotask(() => {
-    if (page.activeElement !== page.body) return;
-    next.find((element) => element.isConnected)?.focus();
-  });
-}
-
-/**
  * Says in a chat that an answer failed, stopped or hit a limit, and what to do next. It stands below
  * what had arrived of the answer, or over the prompt. Without children it shows the kind's title.
  */
@@ -367,6 +343,7 @@ const Box = forwardRef<HTMLDivElement, BoxProps>(function ChatNoticeBox(
   const ref = useMergedRefs(box, forwardedRef);
   useIsomorphicLayoutEffect(() => {
     const element = box.current;
+    // Such as after a press on Try again.
     if (element) return () => handFocusOn(element);
   }, []);
 

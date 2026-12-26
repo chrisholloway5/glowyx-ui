@@ -11,7 +11,7 @@ const heading = /^#{1,6}(?:[ \t]+|$)/;
 /** The address of a link or a footnote, which any other part of the text may need. */
 const definition = /^\[[^\]]+\]:/;
 /** Nothing but an address for a link: a star in it is a part of it. Not a footnote, which has words. */
-const target = /^\[(?!\^)[^\]]+\]:[ \t]*(?![*_~`])\S*(?:[ \t]+["'(].*)?[ \t]*$/;
+const target = /^\[(?!\^)[^\]]+\]:[ \t]*(?![ \t*_~`])\S*(?:[ \t]+["'(].*|[ \t]*)$/;
 /** A tag that opens a line. Not one that holds nothing or is mostly left open, such as `<br>` or `<p>`. */
 const tag =
   /^ {0,3}<(?!(?:br|col|hr|img|input|li|link|meta|p|source|td|th|tr|wbr)[\s/>])([a-z][\w-]*)(?=[\s/>]|$)/i;
@@ -111,7 +111,7 @@ function walk(text: string, from: number, visit: (line: Line) => void): Open | u
 
     const line: Line = { start, end, words, blank, cut, literal: true, apart, list };
     if (open?.kind === "fence") {
-      const mark = words.replace(/^[\s>]+|\s+$/g, "");
+      const mark = words.replace(/^[\s>]+/, "").trimEnd();
       if (mark.length >= open.size && mark === open.char.repeat(mark.length)) open = undefined;
     } else if (open) {
       if (words.includes(open.end)) open = undefined;
@@ -216,15 +216,21 @@ function endOfAddress(words: string, at: number): number | undefined {
     for (let depth = 0; i < words.length; i++) {
       const char = words.charAt(i);
       if (char === "\\") i++;
-      else if (char === "(") depth++;
-      else if (space.test(char) || (char === ")" && depth-- === 0)) break;
+      else if (char === "(") {
+        // What draws Markdown goes no deeper either, and a text full of them would take very long.
+        if (++depth > 32) return -1;
+      } else if (space.test(char) || (char === ")" && depth-- === 0)) break;
     }
   }
   i = next(i);
   const quote = words.charAt(i);
   if (quote === '"' || quote === "'" || quote === "(") {
     const last = quote === "(" ? ")" : quote;
-    for (i++; i < words.length && words[i] !== last; i++) if (words[i] === "\\") i++;
+    for (i++; i < words.length && words[i] !== last; i++) {
+      if (words[i] === "\\") i++;
+      // A title in round brackets has none in it.
+      else if (words[i] === "(" && last === ")") return -1;
+    }
     i = next(i + 1);
   }
   if (i >= words.length) return undefined;
@@ -382,7 +388,8 @@ function closeWords(words: string): string {
 
   let closers = "";
   if (ticks) {
-    const inEnd = /`*$/.exec(words.slice(0, trimmed))?.[0].length ?? 0;
+    let inEnd = 0;
+    while (words[trimmed - 1 - inEnd] === "`") inEnd++;
     // Behind another number of backticks, a space keeps the end apart. Fewer are half of the end.
     closers = inEnd > ticks ? ` ${"`".repeat(ticks)}` : "`".repeat(ticks - inEnd);
   }
@@ -449,10 +456,13 @@ export function completeMarkdown(text: string): string {
   }
   if (arriving && !literal) {
     // A single star may become a point or bold. Below words, a line or two would make a heading of them,
-    // and the mark of a quote alone would end what they have open.
+    // and the marks of a quote alone would end what they have open. All of these at once: a call for each
+    // is too much for a long row of them.
     const held =
       /^[ \t>]*(?=\*$)/.exec(words) ??
-      (apart || list ? null : /^[ \t>]*(?=(?:-{1,2}|={1,2}|>)[ \t]*$)/.exec(words));
+      (apart || list
+        ? null
+        : /^(?:[ \t]*(?=>[ \t>]*$)|[ \t>]*(?=(?:-{1,2}|={1,2})[ \t]*$))/.exec(words));
     if (held) return completeMarkdown(text.slice(0, start + held[0].length));
   }
   return text.slice(0, from) + closeWords(text.slice(from));
