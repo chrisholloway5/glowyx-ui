@@ -28,6 +28,9 @@ import {
   TabsList,
   TabsTrigger,
   TimePicker,
+  TimePickerColumns,
+  TimePickerContent,
+  TimePickerTrigger,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -59,7 +62,12 @@ function App() {
           <TabsContent value="one">Words</TabsContent>
         </Tabs>
       ))}
-      <TimePicker aria-label="Time" step={900} defaultOpen />
+      <TimePicker aria-label="Time" defaultOpen>
+        <TimePickerTrigger />
+        <TimePickerContent>
+          <TimePickerColumns />
+        </TimePickerContent>
+      </TimePicker>
       <SiteFooter>
         <SiteFooterBar>
           <Button>Language</Button>
