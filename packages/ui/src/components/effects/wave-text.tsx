@@ -16,7 +16,7 @@ const heights = { low: ".08em", high: ".22em" } as const;
 const longest = 60;
 
 /** Letters that are written from left to right, roughly: all but signs and digits. */
-const leftToRight = /[A-Za-z\u00c0-\u058f\u0900-\u1fff\u2c00-\ufaff]/;
+const leftToRight = /[A-Za-z\u00c0-\u058f\u0904-\u1fff\u2c00-\ufaff]/;
 
 /**
  * Two characters of Japanese or Chinese between which no line may break: after an opening mark, before a

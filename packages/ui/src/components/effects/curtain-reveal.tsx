@@ -6,7 +6,7 @@ import { cn } from "cn";
 import {
   createContext,
   forwardRef,
-  type RefObject,
+  type Ref,
   useCallback,
   useContext,
   useMemo,
@@ -67,8 +67,8 @@ interface Curtain {
   at: "bottom" | "top";
   edge: "rounded" | "shadow" | "straight";
   depth: boolean;
-  back: RefObject<HTMLElement | null>;
-  shade: RefObject<HTMLSpanElement | null>;
+  back: Ref<HTMLElement>;
+  shade: Ref<HTMLSpanElement>;
 }
 const CurtainContext = createContext<Curtain | null>(null);
 
