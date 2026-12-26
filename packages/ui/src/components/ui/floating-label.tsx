@@ -13,7 +13,7 @@ import {
 } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { fieldClasses } from "../../lib/field-styles.js";
-import { fieldVariants } from "../../lib/field-variants.js";
+import { type FieldLook, fieldVariants } from "../../lib/field-variants.js";
 import { Field, FieldDescription, FieldError, type FieldProps } from "./field.js";
 
 export interface FloatingLabelOwnProps {
@@ -23,7 +23,7 @@ export interface FloatingLabelOwnProps {
   variant?: "inside" | "border" | undefined;
   /** 56 or 64px high, with a label of 12 or 13px once it is up. Default `"md"`. */
   size?: "md" | "lg" | undefined;
-  /** A border, or a soft fill, which is for `"inside"` only. Default `"outline"`, or `"soft"` where a `FieldVariantProvider` around it says so. */
+  /** A border, or a soft fill, which is for `"inside"` only. Default `"outline"`, or what a `FieldVariantProvider` or a `fields-…` class of the page says. */
   fill?: "outline" | "soft" | undefined;
   /** Keeps the label small and up from the start, for a form that comes filled in. Default `false`. */
   labelAlways?: boolean | undefined;
@@ -33,6 +33,10 @@ export interface FloatingLabelOwnProps {
 
 export type FloatingLabelProps = FloatingLabelOwnProps &
   Omit<HTMLAttributes<HTMLDivElement>, keyof FloatingLabelOwnProps>;
+
+/** The corners of what lies inside the frame's line. */
+const cornerClasses =
+  "[--floating-corner:calc(var(--glowyx-fields-corner,var(--glowyx-radius-field,var(--radius)*0.875))-1px)]";
 
 // The label is a row of its own above the control, small, and is only moved and enlarged by a transform
 // while the control is empty. So the text has its place from the start, a label of two lines makes the
@@ -68,20 +72,20 @@ const frameClasses = {
   inside: [
     fieldClasses.box,
     fieldClasses.frameStates,
-    "in-data-invalid:border-destructive in-data-invalid:ring-[3px] in-data-invalid:ring-destructive/25 in-data-invalid:focus-within:ring-destructive",
+    "in-data-invalid:border-destructive in-data-invalid:ring-(length:--glowyx-ring-width,3px) in-data-invalid:ring-destructive/25 in-data-invalid:focus-within:ring-destructive",
     "has-[[readonly]]:[--field-bg:var(--muted)]",
     // The browser colours only the input when it fills it in. The frame takes a colour of its own then.
     "has-autofill:[--field-bg:color-mix(in_oklab,var(--primary)_12%,var(--background))]",
   ],
   border: [
-    "w-full min-w-0 rounded-md text-foreground",
+    "w-full min-w-0 rounded-(--glowyx-radius-field,--theme(--radius-md)) text-foreground",
     "[--field-bg:transparent] [--floating-line:var(--input)] focus-within:[--floating-line:var(--ring)]",
     "has-aria-invalid:[--floating-line:var(--destructive)]! in-data-invalid:[--floating-line:var(--destructive)]!",
     "has-[[readonly]]:[--field-bg:var(--muted)] has-autofill:[--field-bg:color-mix(in_oklab,var(--primary)_12%,transparent)]",
   ],
 };
 const disabledClasses =
-  "has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:cursor-not-allowed has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:opacity-50 forced-colors:has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:text-[GrayText] forced-colors:has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:opacity-100";
+  "has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:opacity-50 forced-colors:has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:text-[GrayText] forced-colors:has-[:is(input,select,textarea):disabled,[data-slot=select-trigger][data-disabled]]:opacity-100";
 
 // The frame draws the box and its states, so the control in it gives up its own.
 const controlClasses = [
@@ -89,11 +93,11 @@ const controlClasses = [
   "[&>[data-slot]]:pt-0! [&>[data-slot]:not(textarea)]:h-auto!",
   // The browser's own colour stays behind the letters only.
   "[&_input]:autofill:bg-clip-text [&_input]:autofill:[-webkit-text-fill-color:var(--foreground)]",
-  "[&_[data-slot=input-group-input]]:h-6! [&_[data-slot=input-group-addon]]:-my-1 [&_[data-slot=input-group-addon]]:min-h-6!",
+  "[&_[data-slot]>input[data-slot]]:h-6! [&_[data-slot=input-group-addon]]:-my-1 [&_[data-slot=input-group-addon]]:min-h-6!",
   // Light from below while it has the focus, on the row or on the control's own frame. Forced colours
   // have no such light and draw a line.
-  "after:pointer-events-none after:absolute after:inset-0 after:-z-1 after:rounded-b-[calc(var(--radius)*0.875-1px)] after:border-[Highlight] after:bg-linear-to-t after:to-transparent has-[>:is(input,textarea,button):focus]:after:from-primary/8 has-[>:is(input,textarea,button):focus]:after:content-[''] forced-colors:has-[>:is(input,textarea,button):focus]:after:border-b-2",
-  "[&>div]:after:pointer-events-none [&>div]:after:absolute [&>div]:after:inset-0 [&>div]:after:-z-1 [&>div]:after:rounded-b-[calc(var(--radius)*0.875-1px)] [&>div]:after:border-[Highlight] [&>div]:after:bg-linear-to-t [&>div]:after:to-transparent [&>div]:focus-within:after:from-primary/8 [&>div]:focus-within:after:content-[''] forced-colors:[&>div]:focus-within:after:border-b-2",
+  "after:pointer-events-none after:absolute after:inset-0 after:-z-1 after:rounded-b-(--floating-corner) after:border-[Highlight] after:bg-linear-to-t after:to-transparent has-[>:is(input,textarea,button):focus]:after:from-primary/8 has-[>:is(input,textarea,button):focus]:after:content-[''] forced-colors:has-[>:is(input,textarea,button):focus]:after:border-b-2",
+  "[&>div]:after:pointer-events-none [&>div]:after:absolute [&>div]:after:inset-0 [&>div]:after:-z-1 [&>div]:after:rounded-b-(--floating-corner) [&>div]:after:border-[Highlight] [&>div]:after:bg-linear-to-t [&>div]:after:to-transparent [&>div]:focus-within:after:from-primary/8 [&>div]:focus-within:after:content-[''] forced-colors:[&>div]:focus-within:after:border-b-2",
   // A placeholder shows only when the label has left its place.
   "[&_:is(input,textarea)]:placeholder:opacity-[calc(1-var(--floating-rest,0))] [&_:is([data-slot=select-value],[data-slot=native-select-control])]:opacity-[calc(1-var(--floating-rest,0))]",
   // An arrow or a button at the end stands in the middle of the frame, and not beside the lower line.
@@ -139,8 +143,11 @@ export const FloatingLabel = forwardRef<HTMLDivElement, FloatingLabelProps>(func
   ref,
 ) {
   const inherited = useContext(FieldVariantContext);
-  const fill = ownFill ?? (inherited === "soft" ? "soft" : "outline");
   const inside = variant === "inside";
+  // A label in the line needs one all around. In the frame it takes what the page has for its fields.
+  const look: FieldLook = inside
+    ? (ownFill ?? (inherited === "plain" ? "outline" : inherited))
+    : "outline";
   return (
     <div
       ref={ref}
@@ -150,7 +157,8 @@ export const FloatingLabel = forwardRef<HTMLDivElement, FloatingLabelProps>(func
       className={cn(
         "group/floating relative isolate flex flex-col",
         frameClasses[variant],
-        inside && fieldVariants[fill],
+        cornerClasses,
+        fieldVariants[look],
         disabledClasses,
         sizeClasses[variant][size],
         scaleClasses[size],
@@ -164,7 +172,7 @@ export const FloatingLabel = forwardRef<HTMLDivElement, FloatingLabelProps>(func
         <fieldset
           aria-hidden="true"
           data-slot="floating-label-line"
-          className="pointer-events-none absolute inset-0 -z-1 m-0 min-w-0 rounded-[inherit] border border-(--floating-line) bg-(--field-bg) px-[7px] py-0 transition-[border-color] duration-150 group-focus-within/floating:border-2 group-focus-within/floating:px-[6px] motion-reduce:transition-none forced-colors:group-focus-within/floating:border-[Highlight] forced-colors:group-has-aria-invalid/floating:border-dashed forced-colors:group-has-[input:disabled]/floating:border-[GrayText]"
+          className="pointer-events-none absolute inset-0 -z-1 m-0 min-w-0 rounded-[inherit] border border-(--floating-line) bg-(--field-bg) px-[calc(var(--glowyx-pad-field-md,--spacing(3))-5px)] py-0 transition-[border-color] duration-150 group-focus-within/floating:border-2 group-focus-within/floating:px-[calc(var(--glowyx-pad-field-md,--spacing(3))-6px)] motion-reduce:transition-none forced-colors:group-focus-within/floating:border-[Highlight] forced-colors:group-has-aria-invalid/floating:border-dashed forced-colors:group-has-[input:disabled]/floating:border-[GrayText]"
         >
           <legend
             data-slot="floating-label-gap"
@@ -194,7 +202,8 @@ export const FloatingLabel = forwardRef<HTMLDivElement, FloatingLabelProps>(func
           "text-[color-mix(in_oklab,var(--foreground)_70%,var(--muted-foreground))]",
           "group-focus-within/floating:text-primary data-invalid:text-destructive forced-colors:data-invalid:text-[CanvasText]",
           "forced-colors:data-disabled:text-[GrayText]",
-          "px-3",
+          // As the text below it.
+          "px-(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3)))",
           inside && { md: "pt-[7px]", lg: "pt-[9px]" }[size],
           labelSize[size],
         )}

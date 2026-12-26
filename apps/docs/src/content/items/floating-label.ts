@@ -19,7 +19,7 @@ const labelProps: PropDocs<FloatingLabelOwnProps> = {
     type: '"outline" | "soft"',
     default: '"outline"',
     description:
-      'A border or a soft fill, which is for "inside" only. A FieldVariantProvider sets it for every field inside.',
+      'A border or a soft fill, which is for "inside" only. A FieldVariantProvider sets it for every field inside, and so does a fields-… class of the page.',
   },
   labelAlways: {
     type: "boolean",

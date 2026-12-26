@@ -178,7 +178,7 @@ describe("FloatingLabel", () => {
 
   it("takes the soft fill from a provider around it, and its own before that", () => {
     const { rerender } = render(
-      <FloatingField label="Email">
+      <FloatingField label="Email" fill="outline">
         <Input />
       </FloatingField>,
     );
@@ -191,6 +191,15 @@ describe("FloatingLabel", () => {
       </FieldVariantProvider>,
     );
     expect(frame().className).not.toBe(outline);
+    // Without a frame nobody would see where the label belongs.
+    rerender(
+      <FieldVariantProvider variant="plain">
+        <FloatingField label="Email">
+          <Input />
+        </FloatingField>
+      </FieldVariantProvider>,
+    );
+    expect(frame().className).toBe(outline);
     rerender(
       <FieldVariantProvider variant="soft">
         <FloatingField label="Email" fill="outline">

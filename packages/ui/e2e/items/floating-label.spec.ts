@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const open = fixture("../items/floating-label.fixture");
+const { open } = itemPage("floating-label");
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
@@ -26,7 +26,7 @@ for (const variant of ["inside", "border"]) {
   test(`the label rests in the middle and is up with the focus or a value, ${variant}`, {
     tag: "@engines",
   }, async ({ page }) => {
-    await open(page);
+    await open(page, "Forms");
     const label = `Email ${variant}`;
     const input = page.getByRole("textbox", { name: label });
     const high = await boxOf(frame(page, label));
@@ -52,7 +52,7 @@ for (const variant of ["inside", "border"]) {
   test(`a long label ends in dots at rest and pushes the text down when it is up, ${variant}`, async ({
     page,
   }) => {
-    await open(page);
+    await open(page, "Forms");
     const label = `before you come ${variant}`;
     const before = await boxOf(frame(page, label));
     const input = frame(page, label).getByRole("textbox");
@@ -71,7 +71,7 @@ for (const variant of ["inside", "border"]) {
 }
 
 test("the gap in the line is as wide as the label", async ({ page }) => {
-  await open(page);
+  await open(page, "Forms");
   const label = "Filled border";
   const gap = await boxOf(frame(page, label).locator("legend"));
   const words = await boxOf(text(page, label));
@@ -81,7 +81,7 @@ test("the gap in the line is as wide as the label", async ({ page }) => {
 });
 
 test("a password, a list and a text area rest and rise too", async ({ page }) => {
-  await open(page);
+  await open(page, "Forms");
   expect(Math.abs(await offset(page, "Password"))).toBeLessThanOrEqual(1);
   await page.getByLabel("Password", { exact: true }).fill("secret");
   await expect.poll(() => offset(page, "Password")).toBeLessThan(-8);
@@ -98,4 +98,30 @@ test("a password, a list and a text area rest and rise too", async ({ page }) =>
   // In a text area it rests on the first line, where the text will be.
   const note = await boxOf(frame(page, "Note inside"));
   expect((await boxOf(text(page, "Note inside"))).middle).toBeLessThan(note.middle);
+});
+
+test("it follows the look that the page has for its fields, and the label stands over the text", async ({
+  page,
+}) => {
+  await open(page, "Underlined");
+  const [edges, corner] = await frame(page, "Email").evaluate((each) => {
+    const style = getComputedStyle(each);
+    return [[style.borderTopColor, style.borderBottomColor], style.borderBottomLeftRadius];
+  });
+  expect(edges).toEqual(["rgba(0, 0, 0, 0)", "rgb(0, 0, 0)"]);
+  expect(corner).toBe("0px");
+  for (const label of ["Email", "Roomy"]) {
+    const input = page.getByRole("textbox", { name: label });
+    const start = await input.evaluate((each) =>
+      Number.parseFloat(getComputedStyle(each).paddingLeft),
+    );
+    expect(start).toBe(label === "Email" ? 0 : 24);
+    expect((await boxOf(text(page, label))).x).toBeCloseTo((await boxOf(input)).x + start, 0);
+  }
+});
+
+test("a phone number is no higher than any other field", async ({ page }) => {
+  await open(page, "Forms");
+  const { height } = await boxOf(frame(page, "Phone"));
+  expect(height).toBe((await boxOf(frame(page, "Email inside"))).height);
 });
