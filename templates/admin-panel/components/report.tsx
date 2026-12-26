@@ -267,7 +267,7 @@ function Rows({
   /** The columns behind the sales are hidden there. */
   const atEdge = "@max-lg/records:pe-4";
   /** Each column has its share of the room, so that none moves when the figures come. */
-  const head = `${edges} @lg/records:w-[15%]`;
+  const head = `${edges} @max-lg/records:w-16 @lg/records:w-[15%]`;
   const total = data?.total;
   const whole = total?.[show] ?? 0;
   const share = (part: number) =>
@@ -340,7 +340,7 @@ function Rows({
           <TableHead numeric className={`${head} ${ofPieces}`}>
             Pieces
           </TableHead>
-          <TableHead numeric className={`${head} ${atEdge}`}>
+          <TableHead numeric className={`${head} ${atEdge} @max-lg/records:w-31`}>
             Sales
           </TableHead>
           <TableHead numeric className={`${head} @max-2xl/records:hidden print:table-cell`}>
@@ -377,7 +377,13 @@ function Rows({
           <TableHead scope="row" className={`${edges} font-semibold text-foreground`}>
             Together
           </TableHead>
-          {total ? cells(total, true) : <TableCell colSpan={5}>&nbsp;</TableCell>}
+          {total ? (
+            cells(total, true)
+          ) : (
+            <TableCell colSpan={5} className={figure}>
+              &nbsp;
+            </TableCell>
+          )}
         </TableRow>
       </TableFooter>
     </Table>

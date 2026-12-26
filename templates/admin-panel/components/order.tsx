@@ -76,7 +76,7 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
   const me = useMe();
   const { letters, goOn } = useSettings();
   const walk = useWalk(list);
-  const isEnd = id === END;
+  const isEnd = id === END && list !== null;
   const isNumber = id !== null && !isEnd && !(id === FIRST && list);
   const answer = useAnswer(isNumber ? keyOf(id) : null, (signal) => getOrder(id ?? "", signal));
   const [editing, setEditing] = useState<boolean>();
@@ -177,7 +177,7 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
     />
   );
 
-  if (isEnd && list) {
+  if (isEnd) {
     return (
       <>
         {bar}

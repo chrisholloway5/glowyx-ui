@@ -139,15 +139,19 @@ export function WalkEnd({
       <EmptyStateTitle
         render={
           <h1 ref={titleRef} tabIndex={-1} className="focus-visible:outline-hidden">
-            That was all of “{name}”
+            {walk?.ids.length === 0 ? `Nothing waits in “${name}”` : `That was all of “${name}”`}
           </h1>
         }
       />
       <EmptyStateDescription>
         {walk
-          ? open.length > 0
-            ? `${numberText(walk.done.size)} done, and ${numberText(open.length)} left as they were.`
-            : `All ${numberText(walk.ids.length)} are done.`
+          ? walk.ids.length === 0
+            ? "No order is like that now."
+            : open.length > 0
+              ? `${numberText(walk.done.size)} done, and ${numberText(open.length)} left as they were.`
+              : walk.ids.length === 1
+                ? "It is done."
+                : `All ${numberText(walk.ids.length)} are done.`
           : "\u00a0"}
       </EmptyStateDescription>
       <EmptyStateActions>
