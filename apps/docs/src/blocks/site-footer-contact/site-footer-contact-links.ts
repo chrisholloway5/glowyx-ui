@@ -1,7 +1,11 @@
 import { countryName, type PlaceFacts } from "glowyx-ui";
 
-/** A number as people write it, as a link: "+44 (0)1632 960 172" calls +441632960172. */
-export const callHref = (phone: string) => `tel:${phone.replace("(0)", "").replace(/[^+\d]/g, "")}`;
+/** A number as people write it, as a link: "+44 (0)1632 960 172 ext. 5" calls +441632960172, and then 5. */
+export function callHref(phone: string): string {
+  const [number = "", extension] = phone.split(/\s*(?:ext(?:ension)?\.?|x|#)\s*(?=\d+\s*$)/i);
+  const digits = number.replace("(0)", "").replace(/[^+\d]/g, "");
+  return `tel:${digits}${extension ? `;ext=${extension.trim()}` : ""}`;
+}
 
 /**
  * The way to a place: Google Maps in the browser, or its app. It is asked for nothing before somebody presses, and

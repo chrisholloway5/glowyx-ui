@@ -51,6 +51,12 @@ it("names the number and the street in its two links", () => {
   expect(screen.getAllByRole("link")).toHaveLength(2);
 });
 
+it("rings the number and not its extension, which is dialled after it", () => {
+  render(<BentoLocal place={{ ...place, phone: "+44 1632 960 144 x 12" }} />);
+  const ring = screen.getByRole("link", { name: /^Ring / });
+  expect(ring.getAttribute("href")).toBe("tel:+441632960144;ext=12");
+});
+
 it("has today's dish by the clock of the place, and on a day without one the next", () => {
   const { rerender } = render(<BentoLocal />);
   expect(screen.getByText("Split pea soup")).toBeTruthy();
