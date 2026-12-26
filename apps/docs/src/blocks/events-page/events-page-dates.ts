@@ -72,6 +72,7 @@ export interface EventDate {
   end: PlainDateTime | PlainDate | undefined;
   /** The day it stands under. What starts at half past midnight belongs to the evening before. */
   day: PlainDate;
+  /** The day whose evening it ends on. */
   lastDay: PlainDate;
   /** Moments, for what has begun and what is over. */
   from: number;
@@ -90,33 +91,58 @@ const dayPart = (value: string): PlainDate => value.slice(0, 10);
 export const eveningOf = (value: PlainDateTime | PlainDate): PlainDate =>
   hasTime(value) && value.slice(11, 16) < NIGHT_ENDS ? addDays(dayPart(value), -1) : dayPart(value);
 
-function onDate(event: EventEntry, start: string, zone: string): EventDate {
-  const change = event.dates?.[dayPart(start)];
-  const begins = change?.start ?? start;
-  let end = change?.end;
-  if (!end && event.end) {
-    // As many days later as the first time.
-    const later = daysBetween(dayPart(event.start), dayPart(event.end));
-    end = `${addDays(dayPart(begins), later)}${event.end.slice(10)}`;
+/** The day whose evening it ends on. At five sharp it is still the evening before. */
+const lastEveningOf = (value: PlainDateTime | PlainDate): PlainDate =>
+  hasTime(value) && value.slice(11, 16) <= NIGHT_ENDS
+    ? addDays(dayPart(value), -1)
+    : dayPart(value);
+
+/** What a clock on the wall shows, as a number to reckon with. */
+const wall = (value: PlainDateTime) => Date.parse(`${value}Z`);
+
+/** The end of an event that begins at `begins`: as long after it as the first time, also at another hour. */
+function endFrom({ start, end }: EventEntry, begins: string): string | undefined {
+  if (!end) return undefined;
+  if ([start, end, begins].every(hasTime)) {
+    return new Date(wall(begins) + wall(end) - wall(start)).toISOString().slice(0, 16);
   }
+  const later = daysBetween(dayPart(start), dayPart(end));
+  return `${addDays(dayPart(begins), later)}${end.slice(10)}`;
+}
+
+function onDate(given: EventEntry, start: string, zone: string): EventDate {
+  const change = given.dates?.[dayPart(start)];
+  const event = { ...given, ...change };
+  // The last place is gone, whether or not somebody has written that it is full.
+  if (event.left !== undefined && event.left <= 0) event.full = true;
+  const begins = change?.start ?? start;
+  const end = change?.end ?? endFrom(given, begins);
   const moment = (value: string) =>
     Date.parse(toInstant(hasTime(value) ? value : `${value}T00:00`, zone));
   const from = moment(begins);
   const day = eveningOf(begins);
-  const isWhole = !hasTime(begins);
+  let to = from + UNTOLD;
+  if (end && hasTime(end)) to = moment(end);
+  // A day alone is there to its last minute.
+  else if (end || !hasTime(begins)) to = moment(addDays(end ?? begins, 1));
+  // An end before the start is a slip, and nobody misses the event for it.
+  if (to <= from) to = from + UNTOLD;
   return {
     key: `${event.id} ${start}`,
-    event: change ? { ...event, ...change } : event,
+    event,
     start: begins,
     end,
     day,
-    lastDay: end && eveningOf(end) > day ? eveningOf(end) : day,
+    lastDay: end && lastEveningOf(end) > day ? lastEveningOf(end) : day,
     from,
-    to: isWhole ? moment(addDays(end ?? begins, 1)) : end ? moment(end) : from + UNTOLD,
+    to,
   };
 }
 
-/** Every date of every event between two days, in order of time. What began before and still goes on is there too. */
+/**
+ * Every date of every event between two days, in order of time. What began before and still goes on is there too, and so
+ * is the night that the first day begins with.
+ */
 export function datesOf(
   events: readonly EventEntry[],
   { first, last, zone }: { first: PlainDate; last: PlainDate; zone: string },
@@ -127,12 +153,16 @@ export function datesOf(
       const long = event.end ? daysBetween(dayPart(event.start), dayPart(event.end)) : 0;
       const { start, rule, except } = event;
       const series = { start, rule, ...(except && { except }) };
-      return Array.from(
-        listOccurrences(series, addDays(first, -long - 1), addDays(last, 1)),
-        (each) => onDate(event, each, zone),
+      const [from, until] = [addDays(first, -long - 1), addDays(last, 1)];
+      const moved = Object.entries(event.dates ?? {})
+        // One that is put off for a week belongs to the day on which it takes place.
+        .filter(([day, change]) => change.start && (day < from || day > until))
+        .flatMap(([day]) => [...listOccurrences(series, day, day)]);
+      return [...listOccurrences(series, from, until), ...moved].map((each) =>
+        onDate(event, each, zone),
       );
     })
-    .filter(({ day, lastDay }) => lastDay >= first && day <= last)
+    .filter(({ day, lastDay }) => lastDay >= addDays(first, -1) && day <= last)
     .sort((one, other) => one.from - other.from || one.to - other.to);
 }
 
@@ -146,11 +176,11 @@ export interface EventDay {
 
 /**
  * The days from `first` on that have something. What has begun goes to the end of its day, where somebody still finds
- * the way in, and what is over goes away.
+ * the way in, and what is over goes away. After midnight today begins with what is left of the night.
  */
 export function daysOf(
   dates: readonly EventDate[],
-  { first, last, now }: { first: PlainDate; last: PlainDate; now: number },
+  { first, last, today, now }: { first: PlainDate; last: PlainDate; today: PlainDate; now: number },
 ): EventDay[] {
   const days = new Map<PlainDate, EventDay>();
   const on = (day: PlainDate) => {
@@ -161,7 +191,7 @@ export function daysOf(
   for (const date of dates) {
     if (date.to <= now) continue;
     const shown = date.day < first ? first : date.day;
-    if (shown > last || date.lastDay < first) continue;
+    if (shown > last || (date.lastDay < first && first !== today)) continue;
     on(shown).events.push(date);
     // One that is cancelled doesn't go on.
     if (date.event.cancelled) continue;

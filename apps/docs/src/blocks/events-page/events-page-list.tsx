@@ -50,7 +50,9 @@ export function sayTime(date: EventDate, { labels, locale, zone, now }: EventWor
   const isWhole = !start.includes("T");
   const isLong = lastDay > day;
   const clock = (value: string) => formatTimeOfDay(value.slice(11, 16), { locale });
-  const ends = isLong ? sayDay(lastDay, locale) : end && !isWhole ? clock(end) : null;
+  let ends: string | null = null;
+  if (isLong) ends = sayDay(lastDay, locale);
+  else if (end?.includes("T")) ends = clock(end);
   const isRunning = from <= now && now < to && !event.cancelled;
   let text: string;
   if (isRunning) text = labels.running(ends);

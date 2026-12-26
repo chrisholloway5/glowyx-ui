@@ -185,7 +185,7 @@ export function EventsPageFinder({
       : when === "weekend"
         ? weekendFrom(today, weekendOf(locale))
         : { first: day && day > today && day <= last ? day : today, last };
-  const everyDay = past ? pastDays(found, now) : daysOf(found, { ...span, now });
+  const everyDay = past ? pastDays(found, now) : daysOf(found, { ...span, today, now });
   const isByEvent = by === "event" && !past;
   const pieces = isByEvent
     ? byEvent(everyDay.flatMap(({ events }) => events)).sort(
@@ -215,7 +215,7 @@ export function EventsPageFinder({
   const clear = () => change({ when: null, day: null, free: false, kind: [], place: "", need: [] });
 
   const perDay = new Map(
-    daysOf(found, { first: today, last, now }).map(({ day, events, still }) => [
+    daysOf(found, { first: today, last, today, now }).map(({ day, events, still }) => [
       day,
       events.filter(({ event }) => !event.cancelled).length + still.length,
     ]),

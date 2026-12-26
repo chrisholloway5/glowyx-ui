@@ -6,7 +6,14 @@ import { expectNoA11yViolations } from "../../../../../packages/ui/test/a11y";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { EventsPage } from "./events-page";
 import * as data from "./events-page-data";
-import { datesOf, daysOf, type EventEntry, eveningOf, weekendFrom } from "./events-page-dates";
+import {
+  datesOf,
+  daysOf,
+  type EventEntry,
+  eveningOf,
+  todayIn,
+  weekendFrom,
+} from "./events-page-dates";
 
 // A page of its own for each test: what one of them has chosen is still on its way into the address.
 let page = 0;
@@ -34,7 +41,18 @@ testSectionContract(EventsPage, {
 
 const base = { kind: "music", place: "Hall" } as const;
 const days = (list: readonly EventEntry[], first = "2027-03-12", last = "2027-03-31", at = now) =>
-  daysOf(datesOf(list, { first, last, zone }), { first, last, now: at });
+  daysOf(datesOf(list, { first, last, zone }), {
+    ...{ first, last, now: at },
+    today: todayIn(zone, at),
+  });
+const one = (more: Omit<EventEntry, "id" | "title" | "kind" | "place">): EventEntry => ({
+  ...{ ...base, id: "one", title: "One" },
+  ...more,
+});
+const ends = (list: readonly EventEntry[], first?: string) => {
+  const { to } = days(list, first)[0]?.events[0] ?? {};
+  return to && new Date(to).toISOString();
+};
 
 describe("the days of the events", () => {
   it("puts half past midnight under the evening before", () => {
@@ -42,6 +60,76 @@ describe("the days of the events", () => {
     expect(eveningOf("2027-03-13T05:00")).toBe("2027-03-13");
     const [night] = days([{ ...base, id: "a", title: "A", start: "2027-03-13T00:30" }]);
     expect(night?.day).toBe("2027-03-12");
+  });
+
+  it("keeps what is left of a night in the list after midnight, under today", () => {
+    const night = [
+      one({ start: "2027-03-12T22:00", end: "2027-03-13T03:00" }),
+      { ...one({ start: "2027-03-13T00:30", end: "2027-03-13T02:10" }), id: "late" },
+      { ...one({ start: "2027-03-12T19:30", end: "2027-03-12T21:45" }), id: "over" },
+    ];
+    const at = (moment: string, first = "2027-03-13") =>
+      days(night, first, "2027-03-31", Date.parse(moment)).map(({ day, events }) => [
+        day,
+        ...events.map(({ event }) => event.id),
+      ]);
+    expect(at("2027-03-13T00:10Z")).toEqual([["2027-03-13", "late", "one"]]);
+    expect(at("2027-03-13T02:30Z")).toEqual([["2027-03-13", "one"]]);
+    expect(at("2027-03-13T03:00Z")).toEqual([]);
+    // Who looks ahead to Saturday isn't told of Friday's night.
+    expect(at("2027-03-12T15:00Z")).toEqual([]);
+  });
+
+  it("counts a night until five to the evening before, and no minute more", () => {
+    const until = (end: string) =>
+      days([one({ start: "2027-03-12T22:00", end: `2027-03-13T${end}` })]).map(({ day }) => day);
+    expect(until("05:00")).toEqual(["2027-03-12"]);
+    expect(until("05:30")).toEqual(["2027-03-12", "2027-03-13"]);
+  });
+
+  it("finds a date that was put off for more than a week, on its new day", () => {
+    const talk = one({
+      ...{ start: "2027-01-06T19:00", end: "2027-01-06T21:00" },
+      rule: { frequency: "weekly", interval: 1, until: "2027-03-08" },
+      dates: { "2027-03-03": { start: "2027-03-18T20:30", moved: "Two weeks later" } },
+    });
+    const found = days([talk]);
+    expect(found.map(({ day }) => day)).toEqual(["2027-03-18"]);
+    // It begins later in the evening, and takes as long as ever.
+    expect(found[0]?.events[0]?.end).toBe("2027-03-18T22:30");
+    expect(ends([talk])).toBe("2027-03-18T22:30:00.000Z");
+  });
+
+  it("knows the end of what ends with a day, at an hour of its last day, or by mistake before it begins", () => {
+    expect(ends([one({ start: "2027-03-19T18:00", end: "2027-03-21" })])).toBe(
+      "2027-03-22T00:00:00.000Z",
+    );
+    expect(ends([one({ start: "2027-03-19", end: "2027-03-21T16:00" })])).toBe(
+      "2027-03-21T16:00:00.000Z",
+    );
+    expect(ends([one({ start: "2027-03-19T22:00", end: "2027-03-19T02:00" })])).toBe(
+      "2027-03-20T01:00:00.000Z",
+    );
+  });
+
+  it("lasts through the night in which the clocks change", () => {
+    const night = (start: string, end: string, first: string) => {
+      const [{ from = 0, to = 0 } = {}] =
+        days([one({ start, end })], first, "2027-12-31", 0)[0]?.events ?? [];
+      return (to - from) / 3_600_000;
+    };
+    // Eight hours on the wall. In March one of them is missing, and in October one comes twice.
+    expect(night("2027-03-27T20:00", "2027-03-28T04:00", "2027-03-20")).toBe(7);
+    expect(night("2027-10-30T20:00", "2027-10-31T04:00", "2027-10-20")).toBe(9);
+    // An hour that no clock shows: half past one becomes half past two.
+    expect(ends([one({ start: "2027-03-28T01:30" })], "2027-03-20")).toBe(
+      "2027-03-28T04:30:00.000Z",
+    );
+  });
+
+  it("is full with no place left", () => {
+    const [day] = days([one({ start: "2027-03-19T18:00", left: 0 })]);
+    expect(day?.events[0]?.event.full).toBe(true);
   });
 
   it("lists an event of three days once in full, and as a line on the next ones", () => {
@@ -106,6 +194,13 @@ it("opens on the place's today, and doesn't count what is cancelled", () => {
   expect(screen.getByText(/^\d+ events up to/).textContent).toBe(
     labels.count(rows - 1, "Thursday 18 March"),
   );
+});
+
+it("still says after midnight what goes on, with its end", () => {
+  render(<EventsPage at="2027-03-13T00:45:00Z" />);
+  expect(headings()[0]).toBe("2027-03-13");
+  const row = document.querySelector<HTMLElement>("li[data-event=lamp-room]") as HTMLElement;
+  expect(within(row).getByText(labels.running("02:10"))).toBeTruthy();
 });
 
 it("finds a choice in the address again, and writes it there", () => {
