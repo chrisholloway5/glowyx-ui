@@ -96,9 +96,15 @@ const localFaces: Record<LocalFont, LocalFace> = {
     width: 913 / 2048,
     boldWidth: 1062 / 2048,
   },
+  // Linux has Liberation Serif in its place, whose letters are as wide.
   "Times New Roman": {
-    names: ["Times New Roman", "TimesNewRomanPSMT"],
-    bold: ["Times New Roman Bold", "TimesNewRomanPS-BoldMT"],
+    names: ["Times New Roman", "TimesNewRomanPSMT", "Liberation Serif", "LiberationSerif"],
+    bold: [
+      "Times New Roman Bold",
+      "TimesNewRomanPS-BoldMT",
+      "Liberation Serif Bold",
+      "LiberationSerif-Bold",
+    ],
     width: 832 / 2048,
     boldWidth: 886 / 2048,
   },
