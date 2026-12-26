@@ -15,6 +15,7 @@ import { chipClass } from "./chosen.ts";
 const tags = {
   Button: "button",
   CollapsibleTrigger: "button",
+  Input: "input",
   Kbd: "kbd",
   Switch: "span",
   TabsContent: "div",
@@ -63,6 +64,25 @@ export const looks = {
     part: "Toggle",
     size: "sm",
     className: `${chipClass} h-7 rounded-md border border-transparent px-2.5 font-mono font-normal text-code data-pressed:bg-background data-pressed:hover:bg-background`,
+  },
+  /** The panel's controls: one value of a few, on or off, and a text. */
+  "look-chip": {
+    part: "Toggle",
+    size: "sm",
+    className: `${chipClass} h-7 rounded-md border px-2 font-mono font-normal text-code`,
+  },
+  "look-switch": { part: "Switch" },
+  "look-field": { part: "Input", size: "sm" },
+  /** Plays, pauses, tries again. */
+  "look-small": { part: "Button", variant: "outline", size: "sm" },
+  /** Unfolds the rest of the controls, and of the code. */
+  "look-more": { part: "Button", variant: "outline", size: "sm", className: "self-start" },
+  "look-all-lines": {
+    part: "Button",
+    variant: "ghost",
+    size: "sm",
+    className:
+      "h-auto min-h-8 whitespace-normal text-start text-muted-foreground hover:bg-background hover:text-foreground",
   },
 } as const satisfies Readonly<Record<string, Look>>;
 

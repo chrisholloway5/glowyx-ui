@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "glowyx-ui";
+import { wear } from "./looks";
 import { setMotionPaused } from "./motion";
 
 /**
@@ -17,8 +18,7 @@ export function MotionNote({
     <div className="hidden flex-wrap items-center gap-3 text-sm motion-reduce:hidden! [html[data-motion]_&]:flex">
       <p>You paused motion on this site.</p>
       <Button
-        variant="outline"
-        size="sm"
+        {...wear("look-small")}
         onClick={() => {
           setMotionPaused(false);
           document.getElementById(focusId)?.focus();

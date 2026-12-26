@@ -8,6 +8,8 @@ import { CodeFiles } from "./code/code-files";
 import { CopyButton } from "./copy-button";
 import { InstallCommand } from "./install-command";
 import type * as LooksFile from "./looks";
+import type { Control } from "./panel/control.ts";
+import { Panel } from "./panel/panel";
 import { Tabs } from "./tabs";
 
 /** Set, the frame is drawn with all the classes that the library gives it, and says each look's name. */
@@ -28,6 +30,13 @@ afterEach(() => {
 
 const file = codeFile("lib/one.ts", "ours");
 
+const controls: readonly Control[] = [
+  { part: "Button", prop: "children", kind: "text", start: "Save" },
+  { part: "Button", prop: "size", kind: "chips", options: ["sm", "md"], start: "md" },
+  { part: "Button", prop: "loading", kind: "switch", start: false },
+  { part: "Button", prop: "disabled", kind: "switch", start: false, folded: true },
+];
+
 /** Every part of the frame that wears a look, as the site draws it. */
 function Frame() {
   return (
@@ -44,6 +53,15 @@ function Frame() {
       />
       <CodeFiles files={[{ file, title: "lib/one.ts", source: "https://example.com", lines: 2 }]} />
       <CopyButton code="one" label="Copy one" />
+      <Panel
+        title="Button"
+        stage="center"
+        controls={controls}
+        moves={{ how: "always" }}
+        template={{ pieces: [["f", "one\n".repeat(20)]], head: 1 }}
+      >
+        Save
+      </Panel>
     </>
   );
 }
