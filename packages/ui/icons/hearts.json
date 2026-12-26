@@ -1,0 +1,17 @@
+{
+  "id": "hearts",
+  "title": "Hearts",
+  "category": "social",
+  "tags": ["love", "likes", "affection", "romance", "couple"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 4.5a3.75 3.75 0 0 1 5.25 5.25l-3.75 4.5a1.75 1.75 0 0 1-3 0l-3.75-4.5a3.75 3.75 0 0 1 5.25-5.25z"
+    },
+    {
+      "role": "body",
+      "path": "M15.75 10.5a3.75 3.75 0 0 1 5.25 5.25l-3.75 4.5a1.75 1.75 0 0 1-3 0l-3.75-4.5a3.75 3.75 0 0 1 5.25-5.25z",
+      "clear": 1.5
+    }
+  ]
+}

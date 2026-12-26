@@ -1,0 +1,15 @@
+{
+  "id": "loyalty-card",
+  "title": "Loyalty card",
+  "category": "marketing",
+  "tags": ["stamps", "coffee", "reward", "shop"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    { "role": "dot", "circle": [6.75, 9, 1.5] },
+    { "role": "dot", "circle": [12, 9, 1.5] },
+    { "role": "dot", "circle": [17.25, 9, 1.5] },
+    { "role": "dot", "circle": [6.75, 15, 1.5] },
+    { "role": "dot", "circle": [12, 15, 1.5] },
+    { "role": "cut", "circle": [17.25, 15, 1.5] }
+  ]
+}

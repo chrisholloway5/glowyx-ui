@@ -1,0 +1,24 @@
+{
+  "id": "ad-block",
+  "title": "Ad block",
+  "category": "marketing",
+  "tags": ["no advertising", "remove banner", "extension", "stop"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8, 2.25],
+        [16, 2.25],
+        [21.75, 8],
+        [21.75, 16],
+        [16, 21.75],
+        [8, 21.75],
+        [2.25, 16],
+        [2.25, 8]
+      ],
+      "r": 1.5,
+      "close": true
+    },
+    { "role": "cut", "letters": ["AD", 12, 9] }
+  ]
+}
