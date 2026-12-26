@@ -86,3 +86,24 @@ it("opens and folds a group on a phone, the first two being open", () => {
   fireEvent.click(heads[0] as HTMLElement);
   expect(open().slice(0, 4)).toEqual([false, true, true, false]);
 });
+
+it("keeps a group as somebody left it when another one goes or comes", () => {
+  const group = (heading: string) => ({
+    heading,
+    links: [{ label: `About ${heading}`, href: "/" }],
+  });
+  const all = ["Bins", "Tax", "Schools", "Streets"].map(group);
+  const open = () =>
+    screen
+      .getAllByRole("button", { expanded: true })
+      .map((button) => button.textContent)
+      .filter((name) => all.some(({ heading }) => heading === name));
+  const { rerender } = render(<SiteFooterDirectory groups={all} openOnPhone={2} />);
+  fireEvent.click(screen.getByRole("button", { name: "Tax" }));
+  fireEvent.click(screen.getByRole("button", { name: "Streets" }));
+  expect(open()).toEqual(["Bins", "Streets"]);
+  rerender(<SiteFooterDirectory groups={all.slice(1)} openOnPhone={1} />);
+  expect(open()).toEqual(["Streets"]);
+  rerender(<SiteFooterDirectory groups={all.slice(3)} openOnPhone={1} />);
+  expect(open()).toEqual(["Streets"]);
+});

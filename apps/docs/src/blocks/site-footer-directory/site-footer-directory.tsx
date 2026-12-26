@@ -83,7 +83,8 @@ export function SiteFooterDirectory({
   const labels = { ...ourLabels, ...ownLabels };
   const id = useId();
   const [query, setQuery] = useState("");
-  const [turned, setTurned] = useState<ReadonlySet<number>>(new Set());
+  // The groups that somebody opened or folded, by their headings, as one more group moves all numbers.
+  const [turned, setTurned] = useState<ReadonlyMap<string, boolean>>(new Map());
   // Fewer links would make the page shorter, and the field would slide away under the hands of whoever types.
   const list = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number>();
@@ -156,7 +157,7 @@ export function SiteFooterDirectory({
           >
             {shown.map(({ heading, links, all }, at) => {
               if (links.length === 0) return null;
-              const isOpen = isLooking || at < openOnPhone !== turned.has(at);
+              const isOpen = isLooking || (turned.get(heading) ?? at < openOnPhone);
               return (
                 <div
                   key={heading}
@@ -181,13 +182,7 @@ export function SiteFooterDirectory({
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={`${id}-${at}-links`}
-                        onClick={() =>
-                          setTurned((before) => {
-                            const next = new Set(before);
-                            if (!next.delete(at)) next.add(at);
-                            return next;
-                          })
-                        }
+                        onClick={() => setTurned((before) => new Map(before).set(heading, !isOpen))}
                         className={cn(
                           "flex min-h-12 w-full cursor-(--glowyx-cursor-action,pointer) items-center justify-between gap-3 py-2 text-start font-semibold noscript:hidden @[28rem]/foot:hidden",
                           focusRing,
