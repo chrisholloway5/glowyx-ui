@@ -1,6 +1,5 @@
 "use client";
 
-import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, TriangleAlertIcon } from "lucide-react";
 import {
@@ -132,6 +131,15 @@ function factsOf({ title, href, host, quote }: CitationSource) {
   };
 }
 
+/** The sources with what is known of them and their numbers, from `first` on. */
+function numbered(sources: readonly CitationSource[], first: number) {
+  let number = first - 1;
+  return sources.map((source) => {
+    number = source.index ?? number + 1;
+    return { ...factsOf(source), source, number };
+  });
+}
+
 /** The numbers in order, three or more in a row as "1–3". Of a long list only its beginning. */
 function inShort(numbers: readonly number[]): string {
   const sorted = [...new Set(numbers)].sort((a, b) => a - b);
@@ -191,6 +199,8 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
     render,
     labels,
     className,
+    onClick,
+    onPointerDown,
     ...props
   },
   ref,
@@ -201,11 +211,7 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
   const isFinger = useRef(false);
   const words = { ...english, ...labels };
 
-  let number = index - 1;
-  const all = sources.map((each) => {
-    number = each.index ?? number + 1;
-    return { ...factsOf(each), source: each, number };
-  });
+  const all = numbered(sources, index);
   const [first] = all;
   const isNone = support === "none";
   const isPending = !isNone && !all.some(({ isKnown }) => isKnown);
@@ -283,7 +289,7 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
         aria-label={words.pending(mark)}
         {...own}
         data-pending=""
-        {...(props as ComponentPropsWithoutRef<"span">)}
+        {...({ onClick, onPointerDown, ...props } as ComponentPropsWithoutRef<"span">)}
       >
         {children}
       </span>
@@ -403,7 +409,7 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
   );
 
   const way = !isNone && all.length === 1 && first ? wayTo(first) : undefined;
-  if (!way) {
+  if (!way || !first) {
     // Nothing that one press could open: a button, and its card takes the focus.
     return (
       <HoverCard openDelay={300} open={open} onOpenChange={setOpen}>
@@ -413,7 +419,7 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
           render={<span />}
           aria-label={name}
           {...own}
-          {...(props as ComponentPropsWithoutRef<"button">)}
+          {...({ onClick, onPointerDown, ...props } as ComponentPropsWithoutRef<"button">)}
         >
           {children}
         </HoverCardTrigger>
@@ -437,22 +443,22 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
         closeDelay={200}
         aria-label={way.target ? `${name} (${words.newTab})` : name}
         {...own}
-        {...(mergeProps<"a">(
-          // The last is asked first.
-          way as ComponentPropsWithoutRef<"a">,
-          {
-            onPointerDown: (event) => {
-              isFinger.current = event.pointerType === "touch";
-            },
-            onClick: (event) => {
-              // A screen reader's own press has no place, and goes straight to the source.
-              if (!isFinger.current || open || event.detail === 0) return;
-              event.preventDefault();
-              setOpen(true);
-            },
-          },
-          props,
-        ) as object)}
+        {...(way as ComponentPropsWithoutRef<"a">)}
+        {...props}
+        onPointerDown={(event) => {
+          onPointerDown?.(event);
+          isFinger.current = event.pointerType === "touch";
+        }}
+        onClick={(event) => {
+          onClick?.(event);
+          // A screen reader's own press has no place, and goes straight to the source.
+          const isTap = isFinger.current && !open && event.detail > 0;
+          if (!isTap) openSource(first.source, event);
+          else if (!event.defaultPrevented) {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
       >
         {children}
       </PreviewCardTrigger>

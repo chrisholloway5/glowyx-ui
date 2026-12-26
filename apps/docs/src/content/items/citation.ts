@@ -243,6 +243,10 @@ export default {
       size: ["sm", "md"],
     },
   },
+  size: {
+    limit: 3_800,
+    why: "One mark is a link, a button or still to come, with a card that goes through several sources.",
+  },
   keyboard: [
     { keys: "Tab", action: "Goes from mark to mark, and shows the card of each." },
     {
