@@ -1,0 +1,10 @@
+{
+  "id": "navigation-sharp-left",
+  "title": "Sharp left turn",
+  "category": "maps",
+  "tags": ["hairpin", "directions", "route", "bend back"],
+  "shapes": [
+    { "role": "line", "points": [[18.75, 20.25], [18.75, 2.25], [3.75, 17.25]], "r": 1 },
+    { "role": "line", "points": [[3.75, 11.25], [3.75, 17.25], [9.75, 17.25]] }
+  ]
+}

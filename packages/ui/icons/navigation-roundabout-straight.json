@@ -1,0 +1,12 @@
+{
+  "id": "navigation-roundabout-straight",
+  "title": "Straight over the roundabout",
+  "category": "maps",
+  "tags": ["circle", "directions", "route", "second exit"],
+  "shapes": [
+    { "role": "line", "circle": [12, 13.5, 4.5] },
+    { "role": "line", "line": [12, 18, 12, 21.75] },
+    { "role": "line", "line": [12, 9, 12, 2.25] },
+    { "role": "line", "points": [[8.25, 6], [12, 2.25], [15.75, 6]] }
+  ]
+}
