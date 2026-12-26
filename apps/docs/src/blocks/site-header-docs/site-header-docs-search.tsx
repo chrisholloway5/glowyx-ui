@@ -83,7 +83,7 @@ export function DocsSearch({ index, results, slash, labels: ownLabels }: DocsSea
         onFocus={() => void load()}
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "min-w-0 justify-start gap-2 px-3 font-normal text-muted-foreground max-md:min-h-11 max-md:w-11 max-md:shrink-0 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:px-0 max-md:shadow-none md:w-full noscript:hidden",
+          "min-w-0 justify-start gap-2 px-3 font-normal text-muted-foreground max-md:min-h-11 max-md:w-10 max-md:shrink-0 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:px-0 max-md:shadow-none md:w-full noscript:hidden",
         )}
       >
         <SearchIcon aria-hidden="true" />

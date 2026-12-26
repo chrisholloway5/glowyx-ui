@@ -89,7 +89,7 @@ export function SiteHeaderDocs({
           <Button
             variant="outline"
             size="sm"
-            className="min-w-0 max-w-32 shrink-0 gap-1.5 px-2.5 tabular-nums pointer-coarse:min-h-10 noscript:hidden"
+            className="ms-1 min-w-0 max-w-32 shrink-0 gap-1.5 px-2.5 md:ms-0 tabular-nums pointer-coarse:min-h-10 noscript:hidden"
           />
         }
         aria-label={[labels.version(version.id), version.note].filter(Boolean).join(", ")}
@@ -136,7 +136,7 @@ export function SiteHeaderDocs({
         className,
       )}
     >
-      <div className="flex min-h-(--glowyx-navbar-height) w-full min-w-0 flex-wrap items-center gap-x-2 py-1 md:justify-end md:gap-x-3">
+      <div className="flex min-h-(--glowyx-navbar-height) w-full min-w-0 flex-wrap items-center gap-x-1 py-1 md:justify-end md:gap-x-3">
         <NavbarBrand href={home} homeLabel={labels.home}>
           {brand}
         </NavbarBrand>
