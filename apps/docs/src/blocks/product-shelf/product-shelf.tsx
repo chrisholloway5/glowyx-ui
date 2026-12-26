@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   Badge,
   buttonVariants,
@@ -91,10 +92,10 @@ export function ProductShelf({
       {more && (
         <a
           href={more.href}
-          className={buttonVariants({
-            variant: "outline",
-            className: "h-auto min-h-10 min-w-0 max-w-full whitespace-normal wrap-anywhere py-1.5",
-          })}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-auto min-h-10 min-w-0 max-w-full shrink whitespace-normal wrap-anywhere py-1.5",
+          )}
         >
           <span className="min-w-0">{more.label}</span>
         </a>
