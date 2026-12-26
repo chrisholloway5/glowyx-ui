@@ -5,20 +5,19 @@ import { ChevronDownIcon } from "lucide-react";
 import { versions } from "@/content/product";
 import type { Outline } from "@/content/site";
 import { words } from "@/content/words";
-import { placeIn } from "@/lib/place";
+import type { Place } from "@/lib/place";
 
 /** Changes the version and stays on the sheet, or begins at the first one where a version lacks it. */
-export function VersionMenu({ outline, path }: { outline: Outline; path: string }) {
-  const here = placeIn(path);
+export function VersionMenu({ outline, here }: { outline: Outline; here: Place }) {
   const shown = versions.find(({ id }) => id === here.version) ?? versions[0];
   return (
     <Menu modal={false}>
       <MenuTrigger
         aria-label={`${words.version} ${shown.name}. ${words.chooseVersion}`}
-        className="flex h-full min-h-11 cursor-(--glowyx-cursor-action,pointer) items-center gap-2 px-4 text-start hover:bg-accent focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
+        className="flex h-full min-h-11 cursor-(--glowyx-cursor-action,pointer) items-center gap-2 px-4 text-start hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
       >
         <span>
-          <span className="block text-muted-foreground text-xs/none">{words.version}</span>
+          <span className="block text-muted-foreground text-xs/none">{words.version}</span>{" "}
           <span className="lettering block text-xl/none">{shown.name}</span>
         </span>
         <ChevronDownIcon aria-hidden="true" className="size-4 text-muted-foreground" />
@@ -34,7 +33,7 @@ export function VersionMenu({ outline, path }: { outline: Outline; path: string 
               key={id}
               href={`${folder}/${(same ?? first)?.path}`}
               aria-current={id === shown.id && same ? "page" : undefined}
-              className="items-start gap-3 aria-[current=page]:bg-accent"
+              className="items-start gap-3 aria-[current=page]:bg-muted"
             >
               <span className="lettering w-8 text-xl/none">{name}</span>
               <span className="text-muted-foreground text-sm">
