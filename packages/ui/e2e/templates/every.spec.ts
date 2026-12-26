@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 import { expect, type Page, test } from "@playwright/test";
 import { loadItems } from "../../../../scripts/items/load.ts";
 import { onlyPieces } from "../../../../scripts/items/only.ts";
-import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
+import { builtOf, pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { checks } from "../pieces/checks.ts";
 import type { Shown } from "../pieces/list.ts";
 import { openTemplate, pagesOfTemplate } from "./page.ts";
@@ -26,8 +26,11 @@ const shared = {
   "reduced-motion": others["reduced-motion"],
 };
 
-/** What a page may weigh on its way to a reader, in gzipped bytes. React and Next alone are half of the scripts. */
-const most = { html: 80_000, scripts: 280_000, styles: 60_000 };
+/**
+ * What a page may weigh on its way to a reader, in gzipped bytes. React and Next alone are 134,000 of the
+ * scripts, and a header with menus and a drawer 98,000. All pages of a site share its styles.
+ */
+const most = { html: 80_000, scripts: 360_000, styles: 70_000 };
 
 const attributes = (page: Page, selector: string, name: string) =>
   page
@@ -64,6 +67,15 @@ for (const { id, pages, size } of templates) {
           `${pathOf(id)}${path}`.replace(/\/$/, ""),
         );
       }
+    });
+
+    test("has every page in its site map, and no other", async () => {
+      // The demo goes without one, which belongs at the root of an address.
+      const map = await readFile(join(builtOf(id), "sitemap.xml.body"), "utf8");
+      const listed = Array.from(map.matchAll(/<loc>([^<]+)</g), ([, address = ""]) =>
+        new URL(address).pathname.replace(pathOf(id), "").replace(/\/?$/, "/"),
+      );
+      expect(listed.sort()).toEqual(paths);
     });
 
     test("has a page of its own for a wrong address, which leads back", async ({ page }) => {
