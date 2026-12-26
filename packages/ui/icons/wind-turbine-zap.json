@@ -1,0 +1,15 @@
+{
+  "id": "wind-turbine-zap",
+  "title": "Wind turbine with bolt",
+  "category": "energy",
+  "tags": [
+    "fast wind power",
+    "instant wind power",
+    "wind power power",
+    "wind power automation",
+    "fast wind energy",
+    "instant wind energy"
+  ],
+  "shapes": [{ "part": "wind-turbine-beside" }, { "part": "badge-bolt" }],
+  "allow": { "gap": "the blades and the tower meet at the hub" }
+}

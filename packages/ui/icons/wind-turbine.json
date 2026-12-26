@@ -3,26 +3,11 @@
   "title": "Wind turbine",
   "category": "home",
   "tags": ["renewable", "wind power", "green energy", "windmill"],
-  "allow": {
-    "gap": "the blades and the mast all end on the hub"
-  },
+  "allow": { "gap": "the blades and the mast all end on the hub" },
   "shapes": [
-    {
-      "role": "line",
-      "line": [12, 8.25, 12, 2.25],
-      "repeat": [3, 12, 10.5]
-    },
-    {
-      "role": "body",
-      "circle": [12, 10.5, 2.25]
-    },
-    {
-      "role": "line",
-      "line": [12, 12.75, 12, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [8.25, 21.75, 15.75, 21.75]
-    }
+    { "role": "line", "line": [12, 8.25, 12, 2.25], "repeat": [3, 12, 10.5] },
+    { "role": "body", "circle": [12, 10.5, 2.25] },
+    { "role": "line", "line": [12, 12.75, 12, 21.75] },
+    { "role": "line", "line": [8.25, 21.75, 15.75, 21.75] }
   ]
 }
