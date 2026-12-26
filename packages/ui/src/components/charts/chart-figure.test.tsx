@@ -70,6 +70,28 @@ describe("ChartFigure", () => {
     expect(screen.getByRole("cell", { name: "734 more parts" })).toBeInTheDocument();
   });
 
+  it("keeps Backspace on its slider from the browser, after the chart's own use for the key", () => {
+    const used: boolean[] = [];
+    render(
+      <ChartFigure
+        slot="pie-chart"
+        label="Traffic"
+        empty={false}
+        summaryText="Search leads."
+        table={table(3)}
+        onKeyDown={(event) => used.push(event.defaultPrevented)}
+      >
+        <input type="range" aria-label="Marks" />
+        <input aria-label="Note" />
+      </ChartFigure>,
+    );
+    expect(fireEvent.keyDown(screen.getByRole("slider"), { key: "Backspace" })).toBe(false);
+    expect(used).toEqual([false]);
+    // It takes a letter away here.
+    expect(fireEvent.keyDown(screen.getByRole("textbox"), { key: "Backspace" })).toBe(true);
+    expect(fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowUp" })).toBe(true);
+  });
+
   it("leaves its table out in a panel that shows one", () => {
     render(
       <ChartPanelContext.Provider value={{ hasTable: true }}>

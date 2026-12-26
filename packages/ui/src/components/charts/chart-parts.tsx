@@ -25,6 +25,7 @@ import {
   xPercent,
   yPercent,
 } from "../../lib/chart-utils.js";
+import { goesBack } from "../../lib/goes-back.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
@@ -318,6 +319,10 @@ function useChartCursor(
       onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
         // From here on the keyboard has the tooltip, so it goes when the focus does.
         setTouch(false);
+        if (goesBack(event)) {
+          event.preventDefault();
+          return;
+        }
         if (IGNORED_KEYS.includes(event.key)) return;
         escaped.current = false;
         if (event.key === "PageUp" || event.key === "PageDown") {

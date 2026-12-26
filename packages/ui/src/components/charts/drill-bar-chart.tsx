@@ -533,6 +533,11 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
       <div data-slot={`${slot}-body`} className="relative flex min-h-0 flex-1 flex-col">
         <ChartFrame
           {...props}
+          // In the figure as well: it keeps the key from the browser when all in it have heard it.
+          onKeyDown={(event) => {
+            props.onKeyDown?.(event);
+            onKeyDown(event);
+          }}
           ref={useMergedRefs(ref, figureRef)}
           slot={slot}
           data={names.map((name, row) => ({ name, id: parts[row]?.id ?? "" }))}

@@ -1084,6 +1084,7 @@ import giftOptionsItem from "../content/items/gift-options.ts";
 import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
 import glowBorderItem from "../content/items/glow-border.ts";
+import goesBackItem from "../content/items/goes-back.ts";
 import goodsShelfItem from "../content/items/goods-shelf.ts";
 import gradientCssItem from "../content/items/gradient-css.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
@@ -3667,6 +3668,7 @@ export const items = listOf(
   geoProjectionItem,
   globeLandItem,
   glowItem,
+  goesBackItem,
   gradientCssItem,
   graphDataItem,
   haltScrollItem,
