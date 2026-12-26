@@ -23,16 +23,16 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 417 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 566 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | 1,245 | 1,245 | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | 636 | 636 | 2,000 or more | 0.6.0 |
+| **CSS variables**: settings for colours, sizes and corners | 636 | 644 | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | one | 0.3.0 |
 | **Themes**: ready-made looks | 1 | 1 | 60 or more | 0.6.0 |
-| **Hooks**: small helpers for developers | 102 | 102 | 200 or more | no version yet |
+| **Hooks**: small helpers for developers | 102 | 104 | 200 or more | no version yet |
 
-- **Released** is what the version on npm holds.
+- **Released** is what the newest version has.
 - **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
@@ -75,6 +75,10 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Charts:** radar, radial bars, slopes, overlapping circles, a pyramid and more, and a button that saves a chart as a picture or as a table.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
+
+**Ready so far, and not released yet: 149 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+
+They wait on a branch of their own, `pieces`, and [the roadmap there](https://github.com/chrisholloway5/glowyx-ui/blob/pieces/ROADMAP.md) names many of them.
 
 ### 0.4.0: boards, data grids, effects and colour themes
 

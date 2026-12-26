@@ -25,16 +25,16 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for <!-- sync:next-version -->0.3.0<!-- /sync:next-version --> | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->417<!-- /sync:components-ready --> | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | <!-- sync:components-released -->417<!-- /sync:components-released --> | <!-- sync:components-ready -->566<!-- /sync:components-ready --> | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | <!-- sync:templates-released -->0<!-- /sync:templates-released --> | <!-- sync:templates-ready -->0<!-- /sync:templates-ready --> | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | <!-- sync:icons-released -->1,245<!-- /sync:icons-released --> | <!-- sync:icons-ready -->1,245<!-- /sync:icons-ready --> | 10,000 or more | 0.5.0 |
 | **Fonts** | <!-- sync:fonts-released -->130<!-- /sync:fonts-released --> | <!-- sync:fonts-ready -->130<!-- /sync:fonts-ready --> | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->636<!-- /sync:variables-ready --> | 2,000 or more | 0.6.0 |
+| **CSS variables**: settings for colours, sizes and corners | <!-- sync:variables-released -->636<!-- /sync:variables-released --> | <!-- sync:variables-ready -->644<!-- /sync:variables-ready --> | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | one | 0.3.0 |
 | **Themes**: ready-made looks | <!-- sync:themes-released -->1<!-- /sync:themes-released --> | <!-- sync:themes-ready -->1<!-- /sync:themes-ready --> | 60 or more | 0.6.0 |
-| **Hooks**: small helpers for developers | <!-- sync:hooks-released -->102<!-- /sync:hooks-released --> | <!-- sync:hooks-ready -->102<!-- /sync:hooks-ready --> | 200 or more | no version yet |
+| **Hooks**: small helpers for developers | <!-- sync:hooks-released -->102<!-- /sync:hooks-released --> | <!-- sync:hooks-ready -->104<!-- /sync:hooks-ready --> | 200 or more | no version yet |
 
-- **Released** is what the version on npm holds.
+- **Released** is what the newest version has.
 - **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
@@ -79,6 +79,11 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
 <!-- sync:next -->
+
+**Ready so far, and not released yet: 149 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+
+They wait on a branch of their own, `pieces`, and [the roadmap there](https://github.com/chrisholloway5/glowyx-ui/blob/pieces/ROADMAP.md) names many of them.
+
 <!-- /sync:next -->
 
 ### 0.4.0: boards, data grids, effects and colour themes
