@@ -25,6 +25,9 @@ export default {
       code: '<ProductShelf look="board" products={forTheTable} />',
     },
     {
+      text: "From a page on the server, pass `labels` that are texts, and change those that are functions, such as `from`, in the data file.",
+    },
+    {
       text: "Say in `description` why these stand there. Where somebody pays for a place, that has to be said too.",
     },
   ],
