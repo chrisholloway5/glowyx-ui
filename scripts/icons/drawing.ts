@@ -25,7 +25,7 @@ import {
   transform,
   turned,
 } from "./geometry.ts";
-import { letterSigns, letters } from "./letters.ts";
+import { letterHeights, letterSigns, letters } from "./letters.ts";
 
 export const roles = ["body", "hole", "cut", "line", "dot"] as const;
 export type Role = (typeof roles)[number];
@@ -137,8 +137,8 @@ interface Geometry {
   /** From one angle to another, clockwise in degrees; 0 is on the right, 270 on top. */
   arc?: [cx: number, cy: number, r: number, from: number, to: number];
   path?: string;
-  /** A word in small capitals and digits, 6 units high: the middle of the word, and its topmost line. */
-  letters?: [word: string, cx: number, y: number];
+  /** A word in capitals and digits, 6 units high or 7.5: the middle of the word, and its topmost line. */
+  letters?: [word: string, cx: number, y: number, height?: number];
 }
 interface Placing {
   move?: [dx: number, dy: number];
@@ -317,16 +317,20 @@ function build(source: Geometry, report: (problem: string) => void): Subpath[] {
     return [{ segments: [arc([cx, cy], r, start, sweep)], closed: false }];
   }
   if (source.letters) {
-    const [word, x, y] = source.letters;
+    const [word, x, y, height] = source.letters;
     if (typeof word !== "string" || !isNumber(x) || !isNumber(y)) {
       report('letters needs a word, x and y: ["PDF", 12, 14.25]');
       return [];
     }
     grid([x, y]);
+    if (height !== undefined && !letterHeights.includes(height)) {
+      report("letters are 6 high, or 7.5 for one or two in a frame");
+      return [];
+    }
     for (const char of new Set(word.toUpperCase())) {
       if (!letterSigns.includes(char)) report(`there is no small "${char}": see letters.ts`);
     }
-    return letters(word, x, y);
+    return letters(word, x, y, height);
   }
   const { r = 0 } = source;
   const even = source.polygon

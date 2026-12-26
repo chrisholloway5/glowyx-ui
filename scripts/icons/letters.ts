@@ -77,6 +77,48 @@ const signs: Record<string, Sign> = {
 
 /** The signs a word may have. */
 export const letterSigns = Object.keys(signs).join("");
+/** How high a word may be: 6 for two or three signs, 7.5 for one or two in a ring or a frame. */
+export const letterHeights = [6, 7.5];
+
+/** The signs whose middle line stands low in the larger size, for a round bowl above it. */
+const low = "AGPRY49";
+
+/** A sign half as wide again and a pixel higher, its middle line on a pixel too. */
+function enlarge(char: string, { width, strokes }: Sign): Sign {
+  const middle = low.includes(char) ? 4.5 : 3;
+  const level = (y: number) =>
+    y <= 3 ? (y * middle) / 3 : middle + ((y - 3) * (7.5 - middle)) / 3;
+  const corner = ([x, y, r]: Corner): Corner => [x * 1.5, level(y), r && (r < 1.5 ? 1.5 : 2.25)];
+  return sign(
+    width * 1.5,
+    ...strokes.map((stroke) => ({ ...stroke, points: stroke.points.map(corner) })),
+  );
+}
+
+const large: Record<string, Sign> = {
+  ...Object.fromEntries(Object.entries(signs).map(([char, one]) => [char, enlarge(char, one)])),
+  M: sign(7.5, open([0, 7.5], [0, 0], [3.75, 4.75], [7.5, 0], [7.5, 7.5])),
+  W: sign(7.5, open([0, 0], [1.75, 7.5], [3.75, 2.5], [5.75, 7.5], [7.5, 0])),
+  // Round, as the letters are, so that they aren't taken for a zero.
+  O: sign(7.5, closed([0, 0, 3.75], [7.5, 0, 3.75], [7.5, 7.5, 3.75], [0, 7.5, 3.75])),
+  Q: sign(
+    7.5,
+    closed([0, 0, 3.75], [7.5, 0, 3.75], [7.5, 7.5, 3.75], [0, 7.5, 3.75]),
+    open([4.75, 4.75], [7.5, 7.5]),
+  ),
+  "1": sign(1.5, open([0, 1.5], [1.5, 0], [1.5, 7.5])),
+  "2": sign(
+    4.5,
+    open([0, 1.75], [0, 0, 1.75], [4.5, 0, 1.75], [4.5, 3.25, 1], [0, 7.5], [4.5, 7.5]),
+  ),
+  "3": sign(
+    4.5,
+    open([0, 0], [4.5, 0, 1.5], [4.5, 3, 1.5], [1.5, 3]),
+    open([1.5, 3], [4.5, 3, 2.25], [4.5, 7.5, 2.25], [0, 7.5]),
+  ),
+  "+": sign(4.5, open([0, 4.5], [4.5, 4.5]), open([2.25, 2.25], [2.25, 6.75])),
+  "-": sign(3, open([0, 4.5], [3, 4.5])),
+};
 const BETWEEN = 3;
 /** A sixteenth of the grid: a pixel of the smallest size. The middle of the first one is at 0.75. */
 const PIXEL = 1.5;
@@ -85,10 +127,15 @@ const PIXEL = 1.5;
  * The lines of a word: its middle as near to `x` as whole pixels allow, the middle of its topmost
  * line at `y`. A sign that isn't there leaves a hole, and the caller says so.
  */
-export function letters(word: string, x: number, y: number): Subpath[] {
-  const drawn = [...word.toUpperCase()].flatMap((char) => signs[char] ?? []);
+export function letters(word: string, x: number, y: number, height = 6): Subpath[] {
+  const table = height === 6 ? signs : large;
+  const drawn = [...word.toUpperCase()].flatMap((char) => table[char] ?? []);
   const width = drawn.reduce((sum, one) => sum + one.width + BETWEEN, -BETWEEN);
-  let left = Math.round((x - width / 2 - PIXEL / 2) / PIXEL) * PIXEL + PIXEL / 2;
+  let left = x - width / 2;
+  // One large sign stands in the very middle, where its uprights are on the pixels by themselves.
+  if (height === 6 || drawn.length > 1) {
+    left = Math.round((left - PIXEL / 2) / PIXEL) * PIXEL + PIXEL / 2;
+  }
   return drawn.flatMap((one) => {
     const from = left;
     left += one.width + BETWEEN;
