@@ -22,7 +22,7 @@ describe("EmailCode", () => {
     const groups = code().querySelectorAll("[data-slot=email-code-group]");
     expect([...groups].map((group) => group.textContent)).toEqual(["481", "920"]);
     expect(groups[0]).toHaveStyle({ marginInlineEnd: "8px" });
-    expect(groups[1]).not.toHaveAttribute("style");
+    expect(groups[1]).not.toHaveStyle({ marginInlineEnd: "8px" });
     expect(code().parentElement).toHaveStyle({ letterSpacing: "4px" });
   });
 
@@ -55,6 +55,18 @@ describe("EmailCode", () => {
       ].join("\n"),
     );
     expect(html).not.toContain("@tern.example");
+  });
+
+  it("keeps signs that mean something in HTML, on the page and in the text", async () => {
+    const odd = `<b>&"'`;
+    const { text, html } = await send(<EmailCode code={odd} groups={3} site="tern.example" />);
+    expect(text).toContain(`\n${odd}\n`);
+    expect(text).toContain(`@tern.example #${odd}\n`);
+    expect(html).not.toContain("<b>");
+    const page = new DOMParser().parseFromString(html, "text/html");
+    const signs = page.querySelector("[role=group]");
+    expect(signs?.textContent).toBe(odd);
+    expect(signs?.getAttribute("aria-label")).toBe(Array.from(odd).join(" "));
   });
 
   it("isn't in the first words of the mail unless it is told to be", async () => {

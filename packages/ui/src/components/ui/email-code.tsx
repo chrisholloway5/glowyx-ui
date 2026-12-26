@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
+import { type ComponentPropsWithoutRef, Fragment, type ReactElement, type ReactNode } from "react";
 import {
   EMAIL_SPACE,
   EmailTable,
@@ -122,14 +122,21 @@ export function EmailCode({
           {/* biome-ignore lint/a11y/useSemanticElements: it is no group of fields */}
           <span data-slot="email-code-piece" role="group" aria-label={signs.join(" ")}>
             {pieces.map((piece, at) => (
-              <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: a mail is drawn once, and nothing in it moves.
-                key={at}
-                data-slot="email-code-group"
-                style={at < pieces.length - 1 ? { marginInlineEnd: `${apart * 2}px` } : undefined}
-              >
-                {piece}
-              </span>
+              // biome-ignore lint/suspicious/noArrayIndexKey: a mail is drawn once, and nothing in it moves.
+              <Fragment key={at}>
+                {/* Where a phone is too narrow the line ends here, and a copy has nothing of it. */}
+                {at ? <wbr /> : null}
+                <span
+                  data-slot="email-code-group"
+                  style={{
+                    ...(at < pieces.length - 1 && { marginInlineEnd: `${apart * 2}px` }),
+                    // Up to six signs fit into any phone.
+                    ...(pieces.length > 1 && groups <= 6 && { whiteSpace: "nowrap" }),
+                  }}
+                >
+                  {piece}
+                </span>
+              </Fragment>
             ))}
           </span>
         </p>
