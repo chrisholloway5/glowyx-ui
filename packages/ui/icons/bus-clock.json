@@ -1,0 +1,14 @@
+{
+  "id": "bus-clock",
+  "title": "Bus with clock",
+  "category": "transport",
+  "tags": [
+    "bus history",
+    "recent bus",
+    "scheduled bus",
+    "bus time",
+    "coach history",
+    "recent coach"
+  ],
+  "shapes": [{ "part": "bus" }, { "part": "badge-clock" }]
+}

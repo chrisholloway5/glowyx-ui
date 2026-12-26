@@ -3,42 +3,5 @@
   "title": "Bus",
   "category": "transport",
   "tags": ["public transport", "coach", "stop", "transit"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [5.25, 2.25, 13.5, 16.5, 3]
-    },
-    {
-      "role": "cut",
-      "line": [5.25, 12.75, 18.75, 12.75]
-    },
-    {
-      "role": "cut",
-      "line": [9.75, 5.25, 14.25, 5.25]
-    },
-    {
-      "role": "dot",
-      "circle": [8.75, 15.75, 1]
-    },
-    {
-      "role": "dot",
-      "circle": [15.25, 15.75, 1]
-    },
-    {
-      "role": "line",
-      "line": [2.25, 6.75, 2.25, 9.75]
-    },
-    {
-      "role": "line",
-      "line": [21.75, 6.75, 21.75, 9.75]
-    },
-    {
-      "role": "line",
-      "line": [8.25, 18.75, 8.25, 20.75]
-    },
-    {
-      "role": "line",
-      "line": [15.75, 18.75, 15.75, 20.75]
-    }
-  ]
+  "shapes": [{ "part": "bus" }]
 }

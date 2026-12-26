@@ -1,0 +1,14 @@
+{
+  "id": "bus-swap",
+  "title": "Bus with two arrows",
+  "category": "transport",
+  "tags": [
+    "transfer bus",
+    "exchange bus",
+    "swap bus",
+    "replace bus",
+    "transfer coach",
+    "exchange coach"
+  ],
+  "shapes": [{ "part": "bus" }, { "part": "badge-swap" }]
+}
