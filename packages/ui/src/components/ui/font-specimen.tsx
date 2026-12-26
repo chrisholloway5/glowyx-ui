@@ -812,6 +812,8 @@ function Dial({ label, words, ...props }: DialProps) {
 
 const textClasses =
   "col-start-1 row-start-1 w-full min-w-0 bg-transparent p-0 text-foreground focus-visible:outline-hidden placeholder:text-muted-foreground";
+/** Whoever writes sees it, in the stand-in for as long as the font isn't there. */
+const typingClasses = "data-loading:focus:bg-none data-loading:focus:text-foreground";
 
 /** A field to type in, in the font, with what can be set below it. */
 export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function FontTester(
@@ -841,7 +843,7 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
     { font: ownFont, source, fontFamily: ownFamily, size, labels: ownLabels },
     { weights: useMemo(() => [wantedWeight], [wantedWeight]) },
   );
-  const { font, labels, sample, fontFamily, isLoading } = specimen;
+  const { font, labels, sample } = specimen;
   const start = defaultValue ?? sample.text;
   // Until somebody writes, it is the sentence for whichever font is shown.
   const [written, setText] = useControllableState<string | undefined>({
@@ -870,10 +872,18 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
     onSettingsChange?.({ ...now, ...next });
   };
 
+  // Each weight may be a file of its own. While the next one is on its way, the last one stays.
+  const [last, setLast] = useState({ family: "", fontFamily: "", weight: 0 });
+  const hasCome = specimen.isReady && specimen.canRetry;
+  if (hasCome && (last.fontFamily !== specimen.fontFamily || last.weight !== now.weight))
+    setLast({ family: font.family, fontFamily: specimen.fontFamily, weight: now.weight });
+  const stays = specimen.isLoading && !specimen.isMissing && last.family === font.family;
+  const isLoading = specimen.isLoading && !stays;
+
   const style: CSSProperties = {
-    fontFamily,
+    fontFamily: stays ? last.fontFamily : specimen.fontFamily,
     fontSize: rem(now.size),
-    fontWeight: now.weight,
+    fontWeight: stays ? last.weight : now.weight,
     ...(width && { fontStretch: `${now.width}%` }),
     letterSpacing: `${now.spacing}em`,
     lineHeight: multiline ? now.line : lineOf(sample.lang),
@@ -986,6 +996,7 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
               className={cn(
                 textClasses,
                 loadingClasses,
+                typingClasses,
                 "resize-none overflow-hidden wrap-anywhere",
               )}
             />
@@ -998,7 +1009,7 @@ export const FontTester = forwardRef<HTMLDivElement, FontTesterProps>(function F
             style={{ ...style, height: `${lineOf(sample.lang)}em` }}
             onChange={(event) => setText(event.target.value)}
             data-slot="font-tester-text"
-            className={cn(textClasses, loadingClasses, "text-ellipsis")}
+            className={cn(textClasses, loadingClasses, typingClasses, "text-ellipsis")}
           />
         )}
       </div>

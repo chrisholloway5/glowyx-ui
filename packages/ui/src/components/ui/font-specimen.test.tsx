@@ -262,6 +262,37 @@ describe("FontTester", () => {
     expect(onSettingsChange).toHaveBeenLastCalledWith(expect.objectContaining({ weight: 700 }));
   });
 
+  it("leaves the text as it is while the file of another weight is on its way", async () => {
+    const waiting: (() => void)[] = [];
+    vi.stubGlobal(
+      "FontFace",
+      class {
+        weight = "400";
+        load = () => new Promise((resolve) => waiting.push(() => resolve(this)));
+      },
+    );
+    Object.defineProperty(document, "fonts", { configurable: true, value: new Set() });
+    const come = () => act(async () => waiting.shift()?.());
+    const font = { family: "By Weight", weights: [400, 700] };
+    const source = ({ weight }: { weight: number }) => `/by-${weight}.woff2`;
+    render(<FontTester font={font} source={source} />);
+    await act(async () => {});
+    const field = screen.getByRole("textbox");
+    expect(field).toHaveAttribute("data-loading");
+    await come();
+    expect(field).not.toHaveAttribute("data-loading");
+    const weight = await screen.findByRole("slider", { name: "Weight" });
+    fireEvent.change(weight, { target: { value: "1" } });
+    await act(async () => {});
+    expect(weight).toHaveAttribute("aria-valuetext", "Bold 700");
+    expect(field).not.toHaveAttribute("data-loading");
+    expect(field.style.fontFamily).toContain("By Weight");
+    expect(field.style.fontWeight).toBe("400");
+    await come();
+    expect(field.style.fontWeight).toBe("700");
+    Reflect.deleteProperty(document, "fonts");
+  });
+
   it("takes a value past the end of an axis back to the end", async () => {
     render(<FontTester font={varied} defaultSettings={{ weight: 950, width: 40, size: 900 }} />);
     const { style } = screen.getByRole("textbox");

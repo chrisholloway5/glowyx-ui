@@ -91,6 +91,17 @@ test(
   },
 );
 
+test("what is typed shows before the font is there", engines, async ({ page }) => {
+  await page.route("**/fonts/**", () => {});
+  await open(page, "Tester");
+  const field = page.getByRole("textbox", { name: "Try the font" });
+  const clear = "rgba(0, 0, 0, 0)";
+  await expect(field).toHaveCSS("color", clear);
+  await field.focus();
+  await expect(field).not.toHaveCSS("color", clear);
+  await expect(field).toHaveCSS("background-image", "none");
+});
+
 test("a block to type in grows with its text and never scrolls", engines, async ({ page }) => {
   await show(page, "Tester");
   const field = page.getByRole("textbox", { name: "Try the font" });
