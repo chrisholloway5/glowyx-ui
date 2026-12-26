@@ -103,10 +103,10 @@ function changed(
 
 /**
  * Everything drawn on the page, by its number, and whether hiding it changes the picture. With `only`
- * just these, each compared with a picture from a moment before: the buttons of a film that runs may go
- * in the meantime, and what changed then was not what was hidden. A dot that lies under another one, or a
- * line of an icon under a badge, shows by a few pixels at its edge: that is nothing to lose, so of these
- * it has to be more. What lies below the largest picture is in neither.
+ * just these, each compared with a picture from a moment before and one from a moment after: the buttons
+ * of a film that runs may go in the meantime, and then one of the two is no different. A dot that lies
+ * under another one, or a line of an icon under a badge, shows by a few pixels at its edge: that is nothing
+ * to lose, so of these it has to be more. What lies below the largest picture is in neither.
  */
 async function drawn(
   page: Page,
@@ -118,20 +118,23 @@ async function drawn(
     return window.probes.graphics();
   });
   let all = await pixels(page);
+  const back = async () => {
+    await page.evaluate(() => window.probes.hide([]));
+    return pixels(page);
+  };
   const found = new Map<number, { name: string; seen: boolean }>();
   for (const whole of groups) {
     const group = only ? whole.filter(({ at }) => only.has(at)) : whole;
     if (group.length === 0) continue;
-    if (only) {
-      await page.evaluate(() => window.probes.hide([]));
-      all = await pixels(page);
-    }
+    if (only) all = await back();
     const ats = group.map(({ at }) => at);
     await page.evaluate((ats) => window.probes.hide(ats), ats);
     const without = await pixels(page);
+    const others = only ? [all, await back()] : [all];
     for (const { at, name, box } of group) {
       if (box.y + box.height > all.height) continue;
-      const seen = changed(all, without, { box, least: only ? 16 : 1 }) !== undefined;
+      const least = only ? 16 : 1;
+      const seen = others.every((other) => changed(other, without, { box, least }) !== undefined);
       found.set(at, { name, seen });
     }
   }
