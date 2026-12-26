@@ -136,7 +136,8 @@ test("a double press places one order, also when Enter follows it", {
   await expect(page.getByTestId("orders")).toHaveText("1");
   await page.getByRole("button", { name: "The server answers" }).click();
   await expect(order(page)).toHaveAccessibleName(/Paid|Order placed/);
-  await order(page).dblclick();
+  // Out of use by now, which a hand on the mouse doesn't wait for.
+  await order(page).dblclick({ force: true });
   await field(page, "Email").press("Enter");
   await expect(page.getByTestId("orders")).toHaveText("1");
 });
