@@ -1,0 +1,14 @@
+{
+  "id": "search-sync",
+  "title": "Search with round arrow",
+  "category": "interface",
+  "tags": [
+    "refresh search",
+    "sync search",
+    "update search",
+    "renew search",
+    "refresh find",
+    "sync find"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-sync", "inside": true, "move": [-8.25, -8.25] }]
+}

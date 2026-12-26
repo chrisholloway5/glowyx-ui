@@ -1,0 +1,14 @@
+{
+  "id": "search-hash",
+  "title": "Search with number sign",
+  "category": "interface",
+  "tags": [
+    "search number",
+    "search channel",
+    "numbered search",
+    "search topic",
+    "find number",
+    "find channel"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-hash", "inside": true, "move": [-8.25, -8.25] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "search-check",
+  "title": "Search with check",
+  "category": "interface",
+  "tags": [
+    "search done",
+    "approved search",
+    "confirmed search",
+    "search complete",
+    "find done",
+    "approved find"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-check", "inside": true, "move": [-8.25, -8.25] }]
+}

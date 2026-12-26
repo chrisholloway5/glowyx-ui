@@ -1,0 +1,14 @@
+{
+  "id": "search-zap",
+  "title": "Search with bolt",
+  "category": "interface",
+  "tags": [
+    "fast search",
+    "instant search",
+    "search power",
+    "search automation",
+    "fast find",
+    "instant find"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-bolt", "inside": true, "move": [-8.25, -8.25] }]
+}

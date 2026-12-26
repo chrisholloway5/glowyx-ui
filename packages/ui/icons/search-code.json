@@ -1,0 +1,14 @@
+{
+  "id": "search-code",
+  "title": "Search with angle brackets",
+  "category": "interface",
+  "tags": [
+    "search code",
+    "search source",
+    "embed search",
+    "developer search",
+    "find code",
+    "find source"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-code", "inside": true, "move": [-8.25, -8.25] }]
+}

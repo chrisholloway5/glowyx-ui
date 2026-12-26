@@ -1,0 +1,47 @@
+{
+  "id": "search",
+  "title": "Search",
+  "category": "interface",
+  "names": ["search", "find"],
+  "shapes": [{ "part": "lens" }],
+  "badges": [
+    "check",
+    "alert",
+    "clock",
+    "cog",
+    "sync",
+    "eye",
+    "ban",
+    "dollar",
+    "code",
+    "zap",
+    "chart",
+    "percent",
+    "music",
+    "globe",
+    "link",
+    "trash",
+    "hash",
+    "at",
+    "building",
+    "briefcase",
+    "question"
+  ],
+  "inside": [10.5, 10.5],
+  "own": {
+    "question": {
+      "tags": [
+        "curiosity",
+        "search help",
+        "unknown search",
+        "search missing",
+        "which search",
+        "find help",
+        "explore",
+        "question",
+        "wonder"
+      ]
+    },
+    "music": { "allow": { "pixels": "the note stands in the middle of the lens" } }
+  }
+}

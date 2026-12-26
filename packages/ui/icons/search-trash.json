@@ -1,0 +1,14 @@
+{
+  "id": "search-trash",
+  "title": "Search with bin",
+  "category": "interface",
+  "tags": [
+    "delete search",
+    "throw away search",
+    "remove search",
+    "discard search",
+    "delete find",
+    "throw away find"
+  ],
+  "shapes": [{ "part": "lens" }, { "part": "badge-trash", "inside": true, "move": [-8.25, -8.25] }]
+}

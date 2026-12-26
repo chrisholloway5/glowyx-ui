@@ -1,0 +1,20 @@
+{
+  "id": "search-question",
+  "title": "Search with question mark",
+  "category": "interface",
+  "tags": [
+    "curiosity",
+    "search help",
+    "unknown search",
+    "search missing",
+    "which search",
+    "find help",
+    "explore",
+    "question",
+    "wonder"
+  ],
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-question", "inside": true, "move": [-8.25, -8.25] }
+  ]
+}
