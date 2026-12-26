@@ -1,0 +1,36 @@
+{
+  "id": "magnet",
+  "title": "Magnet",
+  "category": "design",
+  "names": ["snapping", "attraction"],
+  "shapes": [{ "part": "magnet-beside" }],
+  "badges": ["plus", "check", "x", "alert", "user", "search", "dollar", "clock", "zap"],
+  "own": {
+    "user": {
+      "tags": [
+        "lead",
+        "my snapping",
+        "assigned snapping",
+        "snapping owner",
+        "personal snapping",
+        "my attraction",
+        "prospect",
+        "potential customer",
+        "contact"
+      ]
+    },
+    "dollar": {
+      "tags": [
+        "lead magnet",
+        "snapping price",
+        "snapping cost",
+        "paid snapping",
+        "snapping payment",
+        "attraction price",
+        "attract customers",
+        "offer",
+        "download"
+      ]
+    }
+  }
+}

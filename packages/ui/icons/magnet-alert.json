@@ -1,0 +1,14 @@
+{
+  "id": "magnet-alert",
+  "title": "Magnet with alert",
+  "category": "design",
+  "tags": [
+    "snapping warning",
+    "snapping problem",
+    "snapping error",
+    "check snapping",
+    "attraction warning",
+    "attraction problem"
+  ],
+  "shapes": [{ "part": "magnet-beside" }, { "part": "badge-alert" }]
+}
