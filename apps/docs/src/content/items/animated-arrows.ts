@@ -1,53 +1,14 @@
-import type { AnimatedArrowIconProps } from "glowyx-ui";
+import type { AnimatedIconOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { stateIconRows, svgNote } from "../shared/state-icon.ts";
+import { animatedIconRows } from "../shared/animated-icon-family.ts";
+import { svgNote } from "../shared/state-icon.ts";
 import type { PropDocs } from "../types.ts";
 
-/** The props an arrow has beside those of every svg. */
-type Own = Pick<
-  AnimatedArrowIconProps,
-  | "size"
-  | "weight"
-  | "trigger"
-  | "repeat"
-  | "rest"
-  | "speed"
-  | "playKey"
-  | "actionsRef"
-  | "label"
-  | "mirror"
->;
+// No arrow has a closed shape to tint.
+const { look, ...shared } = animatedIconRows;
 
-const rows: PropDocs<Own> = {
-  size: stateIconRows.size,
-  weight: stateIconRows.weight,
-  trigger: {
-    type: '"hover" | "view" | "none"',
-    default: '"hover"',
-    description:
-      "What plays it: a pointer or the keyboard's focus on the link or button around it, coming on screen for the first time, or only playKey and actionsRef.",
-  },
-  repeat: {
-    type: 'number | "infinite"',
-    default: "1",
-    description:
-      "How many times it plays in a row. infinite goes on while the pointer or the focus stays.",
-  },
-  rest: { type: "number", default: "0.6", description: "Seconds between two repetitions." },
-  speed: {
-    type: "number",
-    default: "1",
-    description: "2 plays twice as fast. 0 plays nothing.",
-  },
-  playKey: {
-    type: "unknown",
-    description: "Plays the icon each time this value changes. Not when the page opens.",
-  },
-  actionsRef: {
-    type: "Ref<{ play: () => void; stop: () => void }>",
-    description: "Receives two functions to play the icon from your own code.",
-  },
-  label: stateIconRows.label,
+const rows: PropDocs<Omit<AnimatedIconOwnProps, "parts" | "look">> = {
+  ...shared,
   mirror: {
     type: "boolean",
     default: "true for those that point along the text",
