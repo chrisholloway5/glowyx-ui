@@ -49,13 +49,14 @@ describe("Illustration", () => {
 
   it("leaves the details out of a small picture only", () => {
     const hides = "[&_[data-detail]]:hidden";
+    const wide = (steps: number) => `w-(--glowyx-illustration-width,--spacing(${steps}))`;
     const { rerender } = render(<Sheet size="sm" />);
-    expect(picture()).toHaveClass("w-24", "max-w-full", hides);
+    expect(picture()).toHaveClass(wide(24), "max-w-full", hides);
     rerender(<Sheet />);
-    expect(picture()).toHaveClass("w-40", "max-w-full");
+    expect(picture()).toHaveClass(wide(40), "max-w-full");
     expect(picture()).not.toHaveClass(hides);
     rerender(<Sheet size="lg" />);
-    expect(picture()).toHaveClass("w-60");
+    expect(picture()).toHaveClass(wide(60));
   });
 
   it("moves only when asked to, and is whole on the server either way", () => {
