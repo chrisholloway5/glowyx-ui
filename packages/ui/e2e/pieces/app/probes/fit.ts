@@ -160,10 +160,13 @@ type Cut = { where: "side" | "box"; by: Element | null };
  */
 function cutOf(parent: Element, boxes: DOMRect[]): Cut | undefined {
   const { left, right, top, bottom } = round(boxes);
-  // A line's box is a little taller than what is drawn in it.
-  const across = runsDown(parent) ? "width" : "height";
-  const slack = Math.min(...boxes.map((box) => box[across])) * 0.2 + 1;
-  const [slackX, slackY] = across === "width" ? [slack, 1] : [1, slack];
+  // A line's box is a little taller than what is drawn in it. On a path each letter has a turned one.
+  const turned = parent.closest("textPath") !== null;
+  const down = runsDown(parent);
+  const tall = ({ width, height }: DOMRect) =>
+    turned ? Math.max(width, height) : down ? width : height;
+  const slack = Math.min(...boxes.map(tall)) * 0.2 + 1;
+  const [slackX, slackY] = [turned || down ? slack : 1, turned || !down ? slack : 1];
   let [checkX, checkY] = [true, true];
   for (let el: Element | null = parent; el && el !== document.body; el = el.parentElement) {
     const style = getComputedStyle(el);
