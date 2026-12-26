@@ -430,7 +430,7 @@ export function ContactBookingForm({
         duration={duration}
         locale={locale}
         layout={isWide ? "columns" : "strip"}
-        labels={labels.picker}
+        labels={{ ...labels.picker, timeZone: labels.zoneName }}
       >
         <div className="mb-4 flex min-w-0 flex-wrap items-center gap-x-3 border-border border-b pb-3">
           <p aria-hidden="true" className="font-medium text-sm">

@@ -385,7 +385,7 @@ it("says the number of free times when the zone changes, and names the zone in t
   expect(renderToString(<ContactBookingForm {...props} />)).toContain("Brussels (GMT+1)");
   process.env.TZ = "America/New_York";
   const { user } = show(props);
-  const zoneField = screen.getByRole("combobox", { name: labels.picker.timeZone ?? "" });
+  const zoneField = screen.getByRole("combobox", { name: labels.zoneName });
   await user.clear(zoneField);
   await user.type(zoneField, "Brussels");
   await user.click(await screen.findByRole("option", { name: /^Brussels/ }));

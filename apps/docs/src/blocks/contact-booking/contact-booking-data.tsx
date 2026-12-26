@@ -59,10 +59,9 @@ export const ways: readonly TalkWay[] = [
 ];
 
 /** The words of the days and the times, which the library writes in English. */
-const picker: Partial<AppointmentPickerLabels & DateStripLabels> = {
+const picker: Partial<Omit<AppointmentPickerLabels, "timeZone"> & DateStripLabels> = {
   day: "Day",
   time: "Time",
-  timeZone: "Your time zone",
   findZone: "Search a city or country",
   showZones: "Show all time zones",
   free: (count) => (count ? `${count} free ${count === 1 ? "time" : "times"}` : "no free times"),
@@ -130,6 +129,8 @@ export const labels = {
   times: "Choose a time",
   /** Before the choice of the time zone. */
   zone: "All times in",
+  /** The name of that choice, for a screen reader. */
+  zoneName: "Your time zone",
   /** The form, for a screen reader. */
   form: "Your details",
   back: "Another time",
