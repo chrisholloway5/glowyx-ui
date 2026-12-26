@@ -5,7 +5,7 @@ import { testSectionContract } from "../../../../../packages/ui/test/section-con
 import { BlogMagazine } from "./blog-magazine";
 import * as data from "./blog-magazine-data";
 import { BlogMagazineFresh } from "./blog-magazine-fresh";
-import { clockOf, zonesOf } from "./blog-magazine-zones";
+import { clockOf, newestFirst, zonesOf } from "./blog-magazine-zones";
 
 const { labels, pieces, briefs, topics } = data;
 const left = "One day at the fish market, from three in the morning";
@@ -133,6 +133,18 @@ describe("BlogMagazine", () => {
     expect(screen.getByText(labels.updated, { exact: false }).textContent).toBe("Updated 12:30");
   });
 
+  it("takes two changes of one minute, and a page whose time isn't known", () => {
+    const noise = vi.spyOn(console, "error").mockImplementation(() => {});
+    const updates = ["One", "Two"].map((text) => ({ time: "2026-06-09T09:00", text }));
+    render(<BlogMagazine pieces={[titled("ferry", { updates })]} lead="ferry" now="2026-06-09" />);
+    expect(
+      within(screen.getByRole("list", { name: labels.updates })).getAllByRole("listitem"),
+    ).toHaveLength(2);
+    expect(screen.getByRole("status").textContent).not.toContain("00:00");
+    expect(noise).not.toHaveBeenCalled();
+    noise.mockRestore();
+  });
+
   it("has no picture on a quiet day", () => {
     const { container, rerender } = render(
       <BlogMagazine pieces={[titled("quiet", { media: null })]} topics={[]} />,
@@ -183,12 +195,45 @@ describe("zonesOf", () => {
     expect(bands.flatMap((band) => band.pieces.map(({ id }) => id))).toEqual(["c", "d"]);
   });
 
+  it("keeps the newest in its subject when an older one is on top", () => {
+    const list = ["01", "05", "08", "03"].map((day) =>
+      titled(day, { published: `2026-06-${day}` }),
+    );
+    const { lead, bands } = zonesOf(list, { ...none, lead: "01" });
+    expect(lead?.id).toBe("01");
+    expect(bands.map((band) => band.pieces.map(({ id }) => id))).toEqual([["08", "05", "03"]]);
+  });
+
+  it("gives back what belonged to a story that is gone", () => {
+    const list = ["05", "08", "03"].map((day) => titled(day, { published: `2026-06-${day}` }));
+    const { lead, beside, bands } = zonesOf(list, { ...none, lead: "gone", beside: ["08", "03"] });
+    expect([lead?.id, beside]).toEqual(["08", []]);
+    expect(bands.map((band) => band.pieces.map(({ id }) => id))).toEqual([["05", "03"]]);
+  });
+
+  it("shows a brief once that is in the list twice", () => {
+    const list = ["a", "b"].map((id) => titled(id));
+    const { briefs: shown } = zonesOf([], { ...none, briefs: [...list, ...list] });
+    expect(shown.map(({ id }) => id)).toEqual(["a", "b"]);
+  });
+
   it("has a large piece and three titles for a subject at most", () => {
     const { bands } = zonesOf(
       Array.from({ length: 9 }, (_, at) => titled(`${at}`)),
       none,
     );
     expect(bands.map((band) => band.pieces.length)).toEqual([4]);
+  });
+});
+
+describe("newestFirst", () => {
+  it("goes by the moment and not by how it is written", () => {
+    const times = [
+      "2026-06-09T10:30:00Z",
+      "2026-06-09T12:15:00+02:00",
+      "2026-06-09T09:00:00-02:00",
+    ];
+    expect(newestFirst(times, (time) => time, "UTC")).toEqual([times[2], times[0], times[1]]);
   });
 });
 
@@ -228,6 +273,22 @@ describe("BlogMagazineFresh", () => {
     await wait();
     expect(status.textContent).toBe("3 new pieces since 14:45");
     expect(screen.getByRole("button", { name: labels.show })).toBeTruthy();
+  });
+
+  it("begins anew when the page was put together anew", () => {
+    const { rerender } = render(
+      <BlogMagazineFresh since={data.now} time="14:45" count={3}>
+        As of 14:45
+      </BlogMagazineFresh>,
+    );
+    expect(screen.getByRole("button", { name: labels.show })).toBeTruthy();
+    rerender(
+      <BlogMagazineFresh since="2026-06-09T15:10" time="15:10" count={0}>
+        As of 15:10
+      </BlogMagazineFresh>,
+    );
+    expect(screen.getByRole("status").textContent).toBe("As of 15:10");
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("stays as it is without a connection, and asks again", async () => {

@@ -38,7 +38,7 @@ import {
   text,
 } from "./blog-magazine-data";
 import { BlogMagazineFresh } from "./blog-magazine-fresh";
-import { clockOf, zonesOf } from "./blog-magazine-zones";
+import { clockOf, newestFirst, zonesOf } from "./blog-magazine-zones";
 
 export interface BlogMagazineProps extends Omit<SectionProps, "title" | "children"> {
   title?: ReactNode;
@@ -97,7 +97,10 @@ export function BlogMagazine({
   /** The level of a title below the heading of its zone. */
   const below = Math.min(6, headingLevel + 2) as 3 | 4 | 5 | 6;
   const today = articleDay(now, { timeZone });
-  const time = formatTimeOfDay(clockOf(now, timeZone) || "00:00", { locale });
+  const date = formatArticleDate(now, { ...dates, dateStyle: "full" });
+  // Of a day alone nobody knows the time, and midnight would be wrong.
+  const clock = clockOf(now, timeZone);
+  const time = clock && formatTimeOfDay(clock, { locale });
   /** The time of what is of today, and the day of what is older. */
   const when = (moment: string) => {
     const day = articleDay(moment, { timeZone });
@@ -139,9 +142,7 @@ export function BlogMagazine({
     </div>
   );
 
-  const updates = [...(lead?.updates ?? [])]
-    .sort((a, b) => (a.time < b.time ? 1 : a.time > b.time ? -1 : 0))
-    .slice(0, 3);
+  const updates = newestFirst(lead?.updates ?? [], ({ time }) => time, timeZone).slice(0, 3);
   const changed = updates[0]?.time ?? lead?.updated;
   const isAlone = briefs.length + opinions.length === 0;
   const hasPicture = lead?.media !== null;
@@ -152,7 +153,7 @@ export function BlogMagazine({
         <SectionTitle className="min-w-0 text-xl/7 @2xl:text-2xl/8">{title}</SectionTitle>
         <BlogMagazineFresh
           since={now}
-          time={time}
+          time={time || date}
           count={fresh}
           // Only its own: what a server writes itself, such as `asOf`, can't go to the browser.
           labels={{
@@ -160,7 +161,7 @@ export function BlogMagazine({
             ...(ownLabels?.show && { show: ownLabels.show }),
           }}
         >
-          {labels.asOf(time, formatArticleDate(now, { ...dates, dateStyle: "full" }))}
+          {time ? labels.asOf(time, date) : date}
         </BlogMagazineFresh>
       </div>
 
@@ -242,7 +243,10 @@ export function BlogMagazine({
                 className="m-0 mt-5 grid list-none grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-primary border-s-2 p-0 ps-4"
               >
                 {updates.map((update) => (
-                  <li key={update.time} className="col-span-2 grid grid-cols-subgrid">
+                  <li
+                    key={`${update.time} ${update.text}`}
+                    className="col-span-2 grid grid-cols-subgrid"
+                  >
                     <span className="text-muted-foreground text-sm/6 tabular-nums">
                       {when(update.time)}
                     </span>

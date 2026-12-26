@@ -26,6 +26,21 @@ export function clockOf(moment: string, timeZone = "UTC"): string {
   }).format(new Date(moment));
 }
 
+/** The newest first, by the minute on the paper's clock. Those of one minute stay as they came. */
+export function newestFirst<T>(
+  list: readonly T[],
+  momentOf: (one: T) => string,
+  timeZone?: string,
+): T[] {
+  return list
+    .map((one) => {
+      const moment = momentOf(one);
+      return { one, at: `${articleDay(moment, { timeZone })} ${clockOf(moment, timeZone)}` };
+    })
+    .sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0))
+    .map(({ one }) => one);
+}
+
 /**
  * Gives each piece its one place. All zones take from the same list, in this order: the lead, what
  * belongs to it, the opinions, the briefs, and then the subjects. What has been taken is gone.
@@ -40,18 +55,18 @@ export function zonesOf(pieces: readonly MagazinePiece[], choice: ZoneChoice) {
     return piece ? [piece] : [];
   };
 
-  const kept = new Set([...choice.beside, ...choice.opinions]);
-  const newest = sorted.find(({ id }) => !kept.has(id)) ?? sorted[0];
-  const [lead] = [choice.lead, newest?.id].flatMap((id) => (id ? take(id) : []));
-  const beside = choice.beside.flatMap(take);
+  const chosen = choice.lead === null ? undefined : free.get(choice.lead);
+  const onTop = chosen ?? sorted.find(({ id }) => !choice.opinions.includes(id)) ?? sorted[0];
+  const [lead] = onTop ? take(onTop.id) : [];
+  // They belong to the story that was chosen. Below another one they would be about something else.
+  const beside = chosen ? choice.beside.flatMap(take) : [];
   const opinions = choice.opinions.flatMap(take);
 
   const shown = new Set([lead, ...beside, ...opinions].map((piece) => piece?.id));
-  const at = ({ published }: Brief) =>
-    `${articleDay(published, { timeZone })} ${clockOf(published, timeZone)}`;
-  const briefs = choice.briefs
-    .filter(({ id }) => !shown.has(id))
-    .sort((a, b) => (at(a) < at(b) ? 1 : at(a) > at(b) ? -1 : 0));
+  const once = new Map(choice.briefs.map((brief) => [brief.id, brief]));
+  const briefs = newestFirst([...once.values()], ({ published }) => published, timeZone).filter(
+    ({ id }) => !shown.has(id),
+  );
   for (const { id } of briefs) free.delete(id);
 
   const bands = choice.topics.flatMap((topic) => {
