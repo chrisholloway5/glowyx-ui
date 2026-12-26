@@ -14,6 +14,11 @@ interface Money {
 type TableProps = Omit<ComponentPropsWithoutRef<"table">, "children">;
 
 const breaks: CSSProperties = { overflowWrap: "break-word", wordBreak: "break-word" };
+/**
+ * A label is broken only where a word of it is longer than about half a phone. The others would be too, letter
+ * by letter, where a long sum stands behind them.
+ */
+const labelBreaks = (label: string) => (/\S{21}/.test(label) ? breaks : undefined);
 const line = `1px solid ${emailColors.border}`;
 /** In one line, however narrow the phone is. */
 const end: CSSProperties = { textAlign: "end", whiteSpace: "nowrap" };
@@ -278,11 +283,20 @@ export function EmailTotals({
               key={at}
               data-slot="email-totals-row"
             >
-              <th scope="row" style={{ ...cell, ...breaks, textAlign: "start" }}>
+              <th scope="row" style={{ ...cell, ...labelBreaks(label), textAlign: "start" }}>
                 {label}
               </th>
-              <td style={{ ...cell, ...end, color: emailColors.text, paddingInlineStart: "16px" }}>
-                {(text ?? formatMoney(amount ?? "", { currency, locale })).replace(/ /g, "\u00a0")}
+              <td
+                style={{
+                  ...cell,
+                  ...end,
+                  // Words may be many.
+                  ...(text !== undefined && { ...breaks, whiteSpace: "normal" }),
+                  color: emailColors.text,
+                  paddingInlineStart: "16px",
+                }}
+              >
+                {text ?? formatMoney(amount ?? "", { currency, locale }).replace(/ /g, "\u00a0")}
               </td>
             </tr>
           );
@@ -371,7 +385,13 @@ export function EmailFacts({
             >
               <th
                 scope="row"
-                style={{ ...cell, width: "35%", color: emailColors.muted, fontWeight: 400 }}
+                style={{
+                  ...cell,
+                  ...labelBreaks(label),
+                  width: "35%",
+                  color: emailColors.muted,
+                  fontWeight: 400,
+                }}
               >
                 {label}
               </th>

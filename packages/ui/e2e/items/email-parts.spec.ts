@@ -5,10 +5,10 @@ import { fixture } from "../support.js";
 const openPage = fixture("../items/email-parts.fixture");
 
 /** Opens the mail as a mail program does: without our stylesheet and without a script. */
-async function openMail(page: Page, width: number, dir: "ltr" | "rtl" = "ltr") {
+async function openMail(page: Page, width: number, which: "ltr" | "rtl" | "long" = "ltr") {
   await page.setViewportSize({ width, height: 900 });
   await openPage(page);
-  const html = await page.getByRole("textbox", { name: dir, exact: true }).inputValue();
+  const html = await page.getByRole("textbox", { name: which, exact: true }).inputValue();
   await page.setContent(html);
   await expect(page.getByText("What the test looks at:")).toBeVisible();
 }
@@ -70,6 +70,39 @@ test.describe("on a phone of 320px", () => {
     expect(picture).toMatchObject({ width: 48, height: 48 });
     expect((await box(name)).x - picture.right).toBeCloseTo(12, 0);
   });
+});
+
+test("the longest words and sums stay in a phone, and no short word is broken for them", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openMail(page, 320, "long");
+  const beyond = await page.evaluate(() => {
+    const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const found: string[] = [];
+    for (let node = words.nextNode(); node; node = words.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const { left, right, width } = range.getBoundingClientRect();
+      if (width && (left < 0 || right > 320)) found.push(node.textContent ?? "");
+    }
+    return { found, scroll: document.documentElement.scrollWidth };
+  });
+  expect(beyond).toEqual({ found: [], scroll: 320 });
+  for (const name of ["Delivery", "Altogether"]) {
+    const height = await page.getByRole("rowheader", { name }).evaluate((cell) => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return range.getBoundingClientRect().height;
+    });
+    expect(height, name).toBeLessThan(26);
+  }
+  // A long label leaves room for the number behind it.
+  const number = await page.getByText("00340434161094021501").evaluate((cell) => {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    return range.getBoundingClientRect().height;
+  });
+  expect(number).toBeLessThan(42);
 });
 
 test("on a wide screen the columns share the line, less the space between", {
@@ -135,4 +168,19 @@ test("the code looks spaced, and a copy of it has no spaces", {
   // What two presses mark, as people do before they copy.
   await code.dblclick({ position: { x: 20, y: 18 } });
   expect(await page.evaluate(() => String(getSelection()).trim())).toBe("481920");
+});
+
+test("a code that is wider than a phone is broken between its groups, and still copied whole", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await openMail(page, 320, "long");
+  const code = page.getByRole("group", { name: "4 8 1 9 2 0 4 6" });
+  const [first, second] = [
+    await box(code.locator("span").first()),
+    await box(code.locator("span").last()),
+  ];
+  expect(second.y).toBeGreaterThanOrEqual(first.bottom - 8);
+  for (const { height } of [first, second]) expect(height).toBeLessThan(50);
+  await code.locator("span").first().dblclick();
+  expect(await page.evaluate(() => String(getSelection()).trim())).toBe("48192046");
 });

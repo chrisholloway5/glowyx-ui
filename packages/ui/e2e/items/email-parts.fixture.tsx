@@ -68,22 +68,56 @@ const parts = (dir: "ltr" | "rtl") => (
   </EmailSection>
 );
 
+/** Longer than any phone is wide. */
+const word = "Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenamt";
+const long = (
+  <EmailSection>
+    <EmailText>What the test looks at:</EmailText>
+    <EmailButton href="#long" fallback>
+      {word}
+    </EmailButton>
+    <EmailLines
+      currency="IDR"
+      locale="id-ID"
+      items={[{ name: word, detail: word, quantity: 12, total: "1250000", image: picture }]}
+    />
+    <EmailTotals
+      currency="IDR"
+      locale="id-ID"
+      rows={[
+        { label: word, amount: "1250000" },
+        { label: "Delivery", text: "Free with your membership until the end of March" },
+        { label: "Altogether", amount: "1250000", strong: true },
+      ]}
+    />
+    <EmailFacts
+      facts={[
+        { label: "Sendungsverfolgungsnummer", value: "00340434161094021501" },
+        { label: word, value: word },
+      ]}
+    />
+    <EmailFacts columns={2} facts={[{ label: word, value: word }]} />
+    <EmailCode code="WXYZ-2345-ABCD-6789" size="lg" label={word} note={word} />
+    <EmailCode code="48192046" size="lg" />
+  </EmailSection>
+);
+
 /** Writes the mails as they are sent, so that a test can open them as a page of their own. */
 function App() {
   const [sent, setSent] = useState<string[]>([]);
   useEffect(() => {
-    const frame = (dir: "ltr" | "rtl") =>
+    const frame = (dir: "ltr" | "rtl", inside = parts(dir)) =>
       renderEmail(
         <EmailFrame title="Parts" dir={dir}>
-          {parts(dir)}
+          {inside}
         </EmailFrame>,
       );
-    Promise.all([frame("ltr"), frame("rtl")]).then((mails) =>
+    Promise.all([frame("ltr"), frame("rtl"), frame("ltr", long)]).then((mails) =>
       setSent(mails.map(({ html }) => html)),
     );
   }, []);
   return sent.map((html, at) => (
-    <textarea key={html} aria-label={at ? "rtl" : "ltr"} readOnly value={html} />
+    <textarea key={html} aria-label={["ltr", "rtl", "long"][at]} readOnly value={html} />
   ));
 }
 

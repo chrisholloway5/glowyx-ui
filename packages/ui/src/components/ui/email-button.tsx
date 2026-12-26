@@ -112,6 +112,9 @@ export function EmailButton({
               borderRadius: emailRadius,
               color,
               fontWeight: 500,
+              // One word may be wider than a phone.
+              overflowWrap: "break-word",
+              wordBreak: "break-word",
               ...(variant === "plain" && { textDecoration: "underline" }),
               ...style,
             }}

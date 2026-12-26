@@ -116,6 +116,25 @@ describe("EmailLines", () => {
 });
 
 describe("EmailTotals", () => {
+  it("breaks words that stand for a sum, and a label only within a very long word", () => {
+    render(
+      <EmailTotals
+        {...euro}
+        rows={[
+          { label: "Delivery", text: "Free until the end of March" },
+          { label: "Zahlungsabwicklungsgebühr", amount: "1.00" },
+        ]}
+      />,
+    );
+    const words = screen.getByText("Free until the end of March");
+    expect(words).toHaveStyle({ whiteSpace: "normal" });
+    expect(screen.getByText("€1.00")).toHaveStyle({ whiteSpace: "nowrap" });
+    const breaks = (name: string) =>
+      screen.getByRole("rowheader", { name }).style.getPropertyValue("word-break");
+    expect(breaks("Delivery")).toBe("");
+    expect(breaks("Zahlungsabwicklungsgebühr")).toBe("break-word");
+  });
+
   it("names each sum, in the money's own way, and the one that counts is strong", () => {
     render(
       <EmailTotals
