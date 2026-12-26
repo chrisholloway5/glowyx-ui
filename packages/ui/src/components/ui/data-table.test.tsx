@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, forwardRef } from "react";
+import { createRef, forwardRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -443,6 +443,41 @@ describe("DataTable: addresses", () => {
     const link = screen.getByRole("link", { name: "INV-1" });
     expect(link).not.toHaveAttribute("href");
     expect(link).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
+function Shrinking({ from = invoices }: { from?: readonly Invoice[] }) {
+  const [rows, setRows] = useState(from);
+  return (
+    <Invoices
+      options={{ rows }}
+      rowActions={({ id }) => (
+        <button type="button" onClick={() => setRows(rows.filter((row) => row.id !== id))}>
+          Delete {id}
+        </button>
+      )}
+    />
+  );
+}
+
+describe("DataTable: a row that goes", () => {
+  const press = async (id: string) => {
+    screen.getByRole("button", { name: `Delete ${id}` }).focus();
+    await userEvent.keyboard("{Enter}");
+  };
+
+  it("leaves the focus on the same button of the row that takes its place", async () => {
+    render(<Shrinking />);
+    await press("INV-2");
+    expect(screen.getByRole("button", { name: "Delete INV-3" })).toHaveFocus();
+  });
+
+  it("goes to the row before after the last one, and to the table's first button at the end", async () => {
+    render(<Shrinking from={invoices.slice(0, 2)} />);
+    await press("INV-2");
+    expect(screen.getByRole("button", { name: "Delete INV-1" })).toHaveFocus();
+    await press("INV-1");
+    expect(screen.getByRole("table")).toContainElement(document.activeElement as HTMLElement);
   });
 });
 

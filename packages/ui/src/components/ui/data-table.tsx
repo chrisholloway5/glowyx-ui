@@ -28,9 +28,11 @@ import { useAnnounce } from "../../hooks/use-announce.js";
 import type { DataTableModel } from "../../hooks/use-data-table.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { handFocusOn } from "../../lib/hand-focus-on.js";
+import { rowFocus } from "../../lib/row-focus.js";
 import { type TableHeaderCell, tableHeaderRows } from "../../lib/table-header-rows.js";
 import {
   columnLabel,
@@ -382,7 +384,7 @@ const DrawnRow = memo(
     const bar =
       isSelected &&
       (tone ?? "default") === "default" &&
-      "[:where(&>:first-child)]:relative [&>:first-child]:before:absolute [&>:first-child]:before:inset-y-0 [&>:first-child]:before:start-0 [&>:first-child]:before:border-primary [&>:first-child]:before:border-s-2 [&>:first-child]:before:content-['']";
+      "[:where(&)>:where(:first-child)]:relative [&>:first-child]:before:absolute [&>:first-child]:before:inset-y-0 [&>:first-child]:before:start-0 [&>:first-child]:before:border-primary [&>:first-child]:before:border-s-2 [&>:first-child]:before:content-['']";
 
     const drawCell = (column: DataColumn<unknown>) => {
       const context: TableCellContext<unknown> = {
@@ -1060,6 +1062,11 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   ref,
 ) {
   const words = { ...defaultLabels, ...labels };
+  const root = useRef<HTMLDivElement>(null);
+  const [focus] = useState(rowFocus);
+  useIsomorphicLayoutEffect(() => {
+    if (root.current) focus.settle(root.current);
+  });
   const { yes, no } = words;
   const hydrated = useHydrated();
   // A server doesn't know the reader's language and time zone, so both begin with the same ones.
@@ -1251,11 +1258,11 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
 
   return (
     <div
-      ref={ref}
+      ref={useMergedRefs(root, ref)}
       data-slot="data-table"
       data-loading={loading ? "" : undefined}
       className={cn("w-full min-w-0", className)}
-      {...props}
+      {...mergePropsN<"div">([focus.handlers, props])}
     >
       <WholeContext.Provider value={whole}>
         {alert && message === undefined && (

@@ -93,7 +93,8 @@ function Grouped() {
 
 function Actions() {
   const [pressed, setPressed] = useState("nothing");
-  const table = useDataTable({ rows, columns, getRowId: ({ id }) => id });
+  const [left, setLeft] = useState(rows);
+  const table = useDataTable({ rows: left, columns, getRowId: ({ id }) => id });
   return (
     <>
       <DataTable
@@ -110,7 +111,14 @@ function Actions() {
               }
             />
             <MenuContent>
-              <MenuItem onClick={() => setPressed(`deleted ${name}`)}>Delete</MenuItem>
+              <MenuItem
+                onClick={() => {
+                  setPressed(`deleted ${name}`);
+                  setLeft(left.filter((row) => row.name !== name));
+                }}
+              >
+                Delete
+              </MenuItem>
             </MenuContent>
           </Menu>
         )}

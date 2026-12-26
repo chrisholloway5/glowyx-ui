@@ -236,6 +236,20 @@ test("the focus stays near when the button it was on goes", async ({ page }) => 
   expect(await isIn()).toBe(true);
 });
 
+test("a row that its own menu deletes leaves the focus in the row after it", async ({ page }) => {
+  await open(page);
+  for (const [name, next] of [
+    ["Lin", "Tom"],
+    ["Mei", "Tom"],
+  ] as const) {
+    await page.getByRole("button", { name: `Menu of ${name}` }).press("Enter");
+    await expect(page.getByRole("menuitem", { name: "Delete" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(row(page, "Actions", name)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: `Menu of ${next}` })).toBeFocused();
+  }
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
   test("the light stands still", async ({ page }) => {
