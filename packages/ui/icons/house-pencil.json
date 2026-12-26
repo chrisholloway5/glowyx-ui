@@ -1,0 +1,14 @@
+{
+  "id": "house-pencil",
+  "title": "House edit",
+  "category": "home",
+  "tags": [
+    "edit home",
+    "change home",
+    "rename home",
+    "write home",
+    "edit property",
+    "change property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-pencil" }]
+}

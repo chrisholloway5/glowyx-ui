@@ -1,0 +1,14 @@
+{
+  "id": "house-lock",
+  "title": "House with lock",
+  "category": "home",
+  "tags": [
+    "private home",
+    "locked home",
+    "protected home",
+    "secure home",
+    "private property",
+    "locked property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-lock" }]
+}

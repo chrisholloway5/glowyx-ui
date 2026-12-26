@@ -1,0 +1,14 @@
+{
+  "id": "house-x",
+  "title": "House with cross",
+  "category": "home",
+  "tags": [
+    "delete home",
+    "cancel home",
+    "home failed",
+    "close home",
+    "delete property",
+    "cancel property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-cross" }]
+}

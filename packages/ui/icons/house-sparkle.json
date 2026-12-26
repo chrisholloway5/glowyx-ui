@@ -1,0 +1,14 @@
+{
+  "id": "house-sparkle",
+  "title": "House with spark",
+  "category": "home",
+  "tags": [
+    "home with ai",
+    "generate home",
+    "smart home",
+    "magic home",
+    "property with ai",
+    "generate property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-sparkle" }]
+}

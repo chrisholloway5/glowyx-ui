@@ -1,0 +1,14 @@
+{
+  "id": "house-music",
+  "title": "House with note",
+  "category": "home",
+  "tags": [
+    "home music",
+    "home song",
+    "home sound",
+    "home audio",
+    "property music",
+    "property song"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-music" }]
+}

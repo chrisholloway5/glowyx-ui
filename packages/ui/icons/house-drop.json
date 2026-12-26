@@ -1,0 +1,14 @@
+{
+  "id": "house-drop",
+  "title": "House with drop",
+  "category": "home",
+  "tags": [
+    "home water",
+    "wet home",
+    "home moisture",
+    "home liquid",
+    "property water",
+    "wet property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-drop" }]
+}

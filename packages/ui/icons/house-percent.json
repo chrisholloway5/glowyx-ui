@@ -1,0 +1,14 @@
+{
+  "id": "house-percent",
+  "title": "House with percent sign",
+  "category": "home",
+  "tags": [
+    "home discount",
+    "home rate",
+    "home offer",
+    "home sale",
+    "property discount",
+    "property rate"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-percent" }]
+}

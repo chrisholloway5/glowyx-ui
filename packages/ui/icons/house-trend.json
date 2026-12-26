@@ -1,0 +1,17 @@
+{
+  "id": "house-trend",
+  "title": "House with line going up",
+  "category": "home",
+  "tags": [
+    "house value",
+    "home growth",
+    "rising home",
+    "home trend",
+    "home performance",
+    "property growth",
+    "appraisal",
+    "price estimate",
+    "mortgage"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-trend" }]
+}

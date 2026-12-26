@@ -1,0 +1,14 @@
+{
+  "id": "house-minus",
+  "title": "House with minus",
+  "category": "home",
+  "tags": [
+    "remove home",
+    "take away home",
+    "fewer home",
+    "less home",
+    "remove property",
+    "take away property"
+  ],
+  "shapes": [{ "part": "home-beside" }, { "part": "badge-minus" }]
+}
