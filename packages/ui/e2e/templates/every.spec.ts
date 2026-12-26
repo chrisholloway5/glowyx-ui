@@ -167,21 +167,25 @@ for (const { id, pages, size } of templates) {
         const page = await context.newPage();
         await openTemplate(page, shown, { scripts: false });
         await expect(page.locator("h1")).toBeVisible();
-        // What only a script would bring to light. A text for another width stands somewhere else in this one.
-        const unseen = await page.locator("main :is(h1, h2, h3, p, a)").evaluateAll((all) => {
-          const words = (text: string) => text.replace(/\s+/g, " ").trim();
-          // biome-ignore lint/performance/useDomNodeTextContent: what is seen, and not all that is there
-          const seen = words(document.querySelector("main")?.innerText ?? "");
-          return all
-            .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
-            .filter((each) =>
-              each.checkVisibility()
-                ? !each.checkVisibility({ opacityProperty: true })
-                : !seen.includes(words(each.textContent)),
-            )
-            .map((each) => each.textContent);
-        });
-        expect(unseen).toEqual([]);
+        // What only a script would bring to light. A text for another width is seen in that one.
+        const unseenAt = async (width: number) => {
+          await page.setViewportSize({ width, height: 800 });
+          return await page.locator("main :is(h1, h2, h3, p, a)").evaluateAll((all) => {
+            const words = (text: string) => text.replace(/\s+/g, " ").trim();
+            // biome-ignore lint/performance/useDomNodeTextContent: what is seen, and not all that is there
+            const seen = words(document.querySelector("main")?.innerText ?? "");
+            return all
+              .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
+              .filter((each) =>
+                each.checkVisibility()
+                  ? !each.checkVisibility({ opacityProperty: true })
+                  : !seen.includes(words(each.textContent)),
+              )
+              .map((each) => words(each.textContent));
+          });
+        };
+        const onPhones = await unseenAt(390);
+        expect((await unseenAt(1280)).filter((text) => onPhones.includes(text))).toEqual([]);
         await context.close();
       });
 
