@@ -106,7 +106,24 @@ jobs:
         with:
           artifact-ids: ${{ needs.pack.outputs.artifact-id }}
           path: ${{ runner.temp }}/package
-      - env:
+      - id: check
+        name: Check that it is the same file
+        env:
           TAG: ${{ github.event.release.tag_name }}
           INTEGRITY: ${{ needs.pack.outputs.integrity }}
-        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --stage --tag="$TAG" --integrity="$INTEGRITY"
+        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --check --tag="$TAG" --integrity="$INTEGRITY"
+      # Staging only: the owner makes it public, on npmjs.com. The command stands here and not in a
+      # script, so that everybody can see it, OpenSSF Scorecard too.
+      # npm says why it refused a trusted publisher only when it is told to be verbose. Bash has to be
+      # asked for by name: only then does the step fail when npm does, and not just when tee does.
+      - id: npm
+        name: Stage it
+        shell: bash
+        env:
+          TARBALL: ${{ steps.check.outputs.tarball }}
+        run: npm stage publish "${TARBALL:?}" --loglevel=verbose 2>&1 | tee "$RUNNER_TEMP/npm.txt"
+      - name: Say what came of it
+        if: ${{ !cancelled() && steps.npm.outcome != 'skipped' }}
+        env:
+          OUTCOME: ${{ steps.npm.outcome }}
+        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --said="$RUNNER_TEMP/npm.txt" --outcome="$OUTCOME"

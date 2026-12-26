@@ -206,9 +206,15 @@ describe("release.yml", () => {
     expect(workflow).toContain(`environment: ${TRUSTED_PUBLISHER["Environment name"]}\n`);
   });
 
-  // stage.test.ts checks what the script asks npm to do.
-  it("never publishes by itself", () => {
-    expect(workflow).not.toMatch(/npm publish|changeset publish/);
+  // OpenSSF Scorecard finds the packaging by these very words, in a job that names npm's address. And
+  // whoever reads the file sees that nothing is published here. stage.test.ts runs the job's commands.
+  it("stages with a command that everybody can see, and never publishes by itself", () => {
+    const publishing = workflow.replace(/ *#.*$/gm, "").match(/^.*\bpublish\b.*$/gm);
+    expect(publishing).toEqual([expect.stringMatching(/^ {8}run: npm stage publish "/)]);
+    expect(job("stage")).toContain(`${publishing?.[0]}\n`);
+    expect(job("stage")).toMatch(
+      /uses: actions\/setup-node@.+\n {8}with:\n(?: {10}.+\n)* {10}registry-url: https:\/\/registry\.npmjs\.org\n/,
+    );
   });
 
   it("hands the checksum of the checked file to the stage job", () => {
