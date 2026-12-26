@@ -1,0 +1,12 @@
+{
+  "id": "message-headset",
+  "title": "Support chat",
+  "category": "communication",
+  "tags": ["help desk", "live chat", "customer service", "agent"],
+  "shapes": [
+    { "part": "message" },
+    { "role": "cut", "path": "M8.25 9.75V9a3.75 3.75 0 0 1 7.5 0v.75" },
+    { "role": "dot", "rect": [6.75, 9.75, 3, 3.75, 1] },
+    { "role": "dot", "rect": [14.25, 9.75, 3, 3.75, 1] }
+  ]
+}

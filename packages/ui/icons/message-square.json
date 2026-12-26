@@ -1,0 +1,24 @@
+{
+  "id": "message-square",
+  "title": "Square speech bubble",
+  "category": "communication",
+  "tags": ["talk", "comment", "messenger", "square"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 2.25],
+        [21.75, 2.25],
+        [21.75, 17.25],
+        [15.75, 17.25, 0.5],
+        [12, 21.75, 0.75],
+        [8.25, 17.25, 0.5],
+        [2.25, 17.25]
+      ],
+      "r": 1.5,
+      "close": true
+    },
+    { "role": "cut", "line": [6.75, 8.25, 17.25, 8.25] },
+    { "role": "cut", "line": [6.75, 12, 13.5, 12] }
+  ]
+}

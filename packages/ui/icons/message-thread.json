@@ -1,0 +1,11 @@
+{
+  "id": "message-thread",
+  "title": "Comment thread",
+  "category": "communication",
+  "tags": ["replies", "discussion", "nested", "forum"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 9, 3] },
+    { "role": "line", "points": [[5.25, 14.25], [5.25, 18, 2.25], [8.25, 18]] },
+    { "role": "body", "rect": [11.25, 14.25, 10.5, 7.5, 2.25] }
+  ]
+}
