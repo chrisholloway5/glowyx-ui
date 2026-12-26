@@ -421,7 +421,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
-- [ ] **More components,** among them a data table, an image gallery and a notification center.
+- [ ] **More components,** among them a data table.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 - [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
 - [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
