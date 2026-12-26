@@ -121,8 +121,13 @@ function pack(
   const changed = isSame ? cards.findIndex((card, at) => card !== last.cards[at]) : -1;
   const gap = px(columnGap);
   // One that people see keeps its column, whatever grows: only what is below it moves. Those further down
-  // are packed anew. At first the columns are those that the server has guessed.
-  const kept = isSame ? last.columns : styles.map((each) => Number(each.gridColumnStart) - 1);
+  // are packed anew. At first the columns are those that the server has guessed, and none is kept for
+  // another order.
+  const kept = isSame
+    ? last.columns
+    : last && last.tolerance !== tolerance
+      ? []
+      : styles.map((each) => Number(each.gridColumnStart) - 1);
   const until = isSeen.lastIndexOf(true) + 1;
   const plan = masonryPlan(
     styles.map(({ blockSize }) => px(blockSize)),
