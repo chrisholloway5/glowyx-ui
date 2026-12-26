@@ -53,7 +53,7 @@ export const queries: readonly (readonly [
   ["date range", "date-range-picker", "over a report's Period Picker"],
   ["password input", "password-field", "over Input, which takes one too"],
   ["data grid", "table", "MUI, over a hook for the cells of one"],
-  ["tanstack table", "table", "a package it goes with"],
+  ["tanstack table", "data-table", "what people build with that package, over the plain Table"],
   ["carousel", "carousel", "over Scroll Row, and a hook for the time between two slides"],
   ["swiper", "carousel", "a package for it"],
   ["CarouselItem", "carousel", "a part's name in shadcn/ui"],

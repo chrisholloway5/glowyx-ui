@@ -26,22 +26,7 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: [
-      "login",
-      "login form",
-      "login page",
-      "sign in form",
-      "sign in page",
-      "register",
-      "auth",
-      "authentication",
-    ],
-    note: "There’s no login page to copy yet. A Form with an Email Field and a Password Field makes one.",
-    href: "/docs/components/password-field/",
-    title: "Password Field",
-  },
-  {
-    names: ["team section", "profile page"],
+    names: ["profile page"],
     note: "There’s no such section to copy yet. Sections shows those that are there.",
     href: "/docs/blocks/",
     title: "Sections",
