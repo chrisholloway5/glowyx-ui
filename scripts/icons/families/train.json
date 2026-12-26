@@ -1,0 +1,50 @@
+{
+  "id": "train",
+  "title": "Train",
+  "category": "transport",
+  "names": ["train", "railway"],
+  "shapes": [{ "part": "train" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "moon",
+    "pin",
+    "swap",
+    "clock",
+    "down",
+    "user",
+    "up",
+    "search",
+    "music"
+  ],
+  "own": {
+    "plus": { "category": "rail" },
+    "check": { "category": "rail" },
+    "x": { "category": "rail" },
+    "alert": { "category": "rail" },
+    "moon": { "category": "rail" },
+    "pin": { "category": "rail" },
+    "swap": { "category": "rail" },
+    "clock": {
+      "category": "rail",
+      "tags": [
+        "train delay",
+        "train history",
+        "recent train",
+        "scheduled train",
+        "train time",
+        "railway history",
+        "late",
+        "wait",
+        "platform"
+      ]
+    },
+    "down": { "category": "rail" },
+    "user": { "category": "rail" },
+    "up": { "category": "rail" },
+    "search": { "category": "rail" },
+    "music": { "category": "rail" }
+  }
+}

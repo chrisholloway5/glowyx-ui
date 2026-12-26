@@ -1,0 +1,14 @@
+{
+  "id": "train-user",
+  "title": "Train with person",
+  "category": "rail",
+  "tags": [
+    "my train",
+    "assigned train",
+    "train owner",
+    "personal train",
+    "my railway",
+    "assigned railway"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "train-pin",
+  "title": "Train with map pin",
+  "category": "rail",
+  "tags": [
+    "train location",
+    "train place",
+    "nearby train",
+    "track train",
+    "railway location",
+    "railway place"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-pin" }]
+}

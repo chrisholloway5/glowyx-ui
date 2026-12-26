@@ -1,0 +1,14 @@
+{
+  "id": "train-search",
+  "title": "Train search",
+  "category": "rail",
+  "tags": [
+    "find train",
+    "look for train",
+    "browse train",
+    "train lookup",
+    "find railway",
+    "look for railway"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-search" }]
+}

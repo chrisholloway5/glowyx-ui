@@ -1,0 +1,14 @@
+{
+  "id": "train-check",
+  "title": "Train with check",
+  "category": "rail",
+  "tags": [
+    "train done",
+    "approved train",
+    "confirmed train",
+    "train complete",
+    "railway done",
+    "approved railway"
+  ],
+  "shapes": [{ "part": "train" }, { "part": "badge-check" }]
+}
