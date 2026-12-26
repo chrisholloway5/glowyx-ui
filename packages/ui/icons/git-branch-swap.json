@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-swap",
+  "title": "Git branch with two arrows",
+  "category": "development",
+  "tags": [
+    "transfer branch",
+    "exchange branch",
+    "swap branch",
+    "replace branch",
+    "transfer version control",
+    "exchange version control"
+  ],
+  "shapes": [{ "part": "git-branch" }, { "part": "badge-swap" }]
+}
