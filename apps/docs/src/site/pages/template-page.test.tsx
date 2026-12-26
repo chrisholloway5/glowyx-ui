@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { renderToString } from "react-dom/server";
+import { prerender } from "react-dom/static";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { itemHref } from "../../content/kinds.ts";
 import { items } from "../../lists/items.ts";
@@ -39,10 +40,14 @@ describe("the list of templates", () => {
 });
 
 describe.each(templates.map((item) => [item.id, item] as const))("the page of %s", (id, item) => {
-  const drawn = () => read(renderToString(<TemplatePage item={item} />));
+  // The site is built this way: a page with code on it waits for the colours of the code.
+  const drawn = async () => {
+    const { prelude } = await prerender(<TemplatePage item={item} />);
+    return read(await new Response(prelude).text());
+  };
 
-  it("says without a script what it is, and leads to each of its pages and to all it is made of", () => {
-    const page = drawn();
+  it("says without a script what it is, and leads to each of its pages and to all it is made of", async () => {
+    const page = await drawn();
     expect(page.querySelector("h1")?.textContent).toBe(item.title);
     const links = hrefs(page);
     for (const { path, title, does, sections } of item.pages) {
@@ -54,21 +59,23 @@ describe.each(templates.map((item) => [item.id, item] as const))("the page of %s
     }
     expect(links).toContain(`/docs/fonts/${item.look.pairing}/`);
     expect(links).toContain("/docs/components/button/");
+    // Code that is shown as code may have such signs.
+    for (const code of page.querySelectorAll("pre")) code.remove();
     expect(page.body.textContent).not.toMatch(/undefined|\[object|`/);
     for (const code of page.querySelectorAll("#make-it-yours ~ * code"))
       expect(code.textContent).not.toBe("");
   });
 
-  it("gives the command and the file as soon as npm has its package, and neither before", () => {
+  it("gives the command and the file as soon as npm has its package, and neither before", async () => {
     vi.stubEnv("NPM_VERSION", item.since);
-    const out = drawn();
+    const out = await drawn();
     expect(out.body.textContent).toContain(
       `npx create-next-app@latest my-site --example "https://github.com/chrisholloway5/glowyx-ui/tree/v${item.since}/templates/${id}"`,
     );
     expect(hrefs(out)).toContain(`/templates/${id}.zip`);
 
     vi.stubEnv("NPM_VERSION", "0.0.1");
-    const before = drawn();
+    const before = await drawn();
     expect(before.body.textContent).not.toContain("create-next-app");
     expect(hrefs(before)).not.toContain(`/templates/${id}.zip`);
     expect(before.body.textContent).toContain(`version ${item.since} of the package`);
