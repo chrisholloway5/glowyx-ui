@@ -181,6 +181,50 @@ export const exceptions: Readonly<
     html: 200 * kB,
     why: "Eight portraits are drawn in place of photos, 7 kB each, and React's data has them again. Your photos weigh nothing here.",
   },
+  "/blocks/docs-page/": {
+    script: 430 * kB,
+    html: 280 * kB,
+    gz: 32 * kB,
+    why: "A whole page of a documentation: the list of all pages, a text with code and tables, and around it the header with its search and the footer, 69 kB of script.",
+  },
+  "/docs/blocks/docs-page/": {
+    html: 140 * kB,
+    why: "It is made of 16 components and seven files, each with its link or its button to copy.",
+  },
+  "/blocks/docs-home-page/": {
+    script: 385 * kB,
+    why: "The page itself is light. Around it stand the header of a documentation, with its search and its menus, and the footer.",
+  },
+  "/blocks/api-reference-page/": {
+    script: 420 * kB,
+    html: 1_350 * kB,
+    gz: 85 * kB,
+    why: "Nine calls of an interface, all there without scripts: each with its code in several languages and its answers, 58 pieces of code in all, and a button to copy each. Three quarters of its HTML are class names.",
+  },
+  "/docs/blocks/api-reference-page/": {
+    html: 140 * kB,
+    why: "It is made of 13 components and nine files, each with its link or its button to copy.",
+  },
+  "/blocks/site-header-docs/": {
+    script: 330 * kB,
+    why: "A search in a window of its own, a menu of versions, and the list of all pages for a phone.",
+  },
+  "/blocks/settings-shell/": {
+    script: 335 * kB,
+    why: "A whole settings area: its pages with a search, a form with a bar to save it, and the question before unsaved words are left.",
+  },
+  "/blocks/settings-account/": {
+    script: 355 * kB,
+    why: "Addresses with a menu each, a phone number with all countries to search in, and a question before what can't be taken back.",
+  },
+  "/blocks/settings-profile/": {
+    script: 355 * kB,
+    why: "A picture that is cut to size before it is sent, 36 kB of script, and links that can be put in another order.",
+  },
+  "/docs/components/resource-scheduler/": {
+    script: 470 * kB,
+    why: "Four calendars with rows for people and rooms. Events are moved in them, and changed in a panel with its form.",
+  },
   "/docs/components/checkout-parts/": {
     script: 450 * kB,
     why: "All steps of a checkout: contact, an address that is searched for, saved cards and the fields of a payment.",
