@@ -1,7 +1,7 @@
 "use client";
 
-import { LiveValue } from "glowyx-ui";
-import { useEffect, useState } from "react";
+import { LiveValue, useInView } from "glowyx-ui";
+import { useRef } from "react";
 import type { CombinationOf } from "../content/item.ts";
 import type liveValue from "../content/items/live-value.ts";
 
@@ -16,18 +16,15 @@ const first: Record<Look["state"], number | null> = {
 };
 
 export default function LiveValueVariant({ mark, good, size, state }: Look) {
-  const [value, setValue] = useState(first[state]);
-
-  // Only a value that changes is marked. This one keeps its mark, so that it can be looked at.
-  useEffect(() => {
-    if (state !== "up" && state !== "down") return;
-    const timer = setTimeout(() => setValue(104.2), 50);
-    return () => clearTimeout(timer);
-  }, [state]);
+  const ref = useRef<HTMLSpanElement>(null);
+  // Only a value that changes while it is seen is marked. It keeps the mark, so that it can be looked at.
+  const isSeen = useInView(ref, { once: true });
+  const isChanging = state === "up" || state === "down";
 
   return (
     <LiveValue
-      value={value}
+      ref={ref}
+      value={isSeen && isChanging ? 104.2 : first[state]}
       mark={mark}
       good={good}
       size={size}

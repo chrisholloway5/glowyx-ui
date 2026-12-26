@@ -234,10 +234,12 @@ export const LiveValue = forwardRef<HTMLSpanElement, LiveValueProps>(function Li
               className="me-[0.2em] inline-flex size-[0.85em] shrink-0 self-center"
             >
               {isOld ? (
-                <ClockIcon className="size-full" />
+                <ClockIcon data-slot="live-value-clock" className="size-full" />
               ) : (
                 mark === "arrow" &&
-                direction && <Arrow className={cn("size-full", inks[verdict])} />
+                direction && (
+                  <Arrow data-slot="live-value-arrow" className={cn("size-full", inks[verdict])} />
+                )
               )}
             </span>
           )}
@@ -269,7 +271,9 @@ export const LiveValue = forwardRef<HTMLSpanElement, LiveValueProps>(function Li
                   fallback={
                     <>
                       <span aria-hidden="true">{"\u2013"}</span>
-                      <span className="sr-only">{words.none}</span>
+                      <span data-slot="live-value-none" className="sr-only">
+                        {words.none}
+                      </span>
                     </>
                   }
                 />
