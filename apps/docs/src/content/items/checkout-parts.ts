@@ -174,7 +174,8 @@ const address: PropDocs<CheckoutAddressOwnProps> = {
   },
   labels: {
     type: "Partial<CheckoutAddressLabels>",
-    description: "The words: another, same and billing.",
+    description:
+      "The words: another, same and billing, and name, which names the choices where there is no title.",
   },
   fieldLabels: {
     type: "Partial<AddressFormLabels>",
@@ -239,7 +240,7 @@ const delivery: PropDocs<CheckoutDeliveryOwnProps> = {
   },
   labels: {
     type: "Partial<CheckoutDeliveryLabels>",
-    description: "The words: ship, pickup and missing.",
+    description: "The words: ship, pickup and missing, and name for the choice between the two.",
   },
   optionLabels: {
     type: "Partial<ShippingOptionsLabels>",
@@ -322,7 +323,7 @@ export default {
     {
       id: "order",
       title: "An order is placed once",
-      text: "While `onPlaceOrder` waits, a second press does nothing. Each attempt has an `id`. After a lost answer the next one has the same `id`, so your server can tell that it has this order already. After a refusal it is a new one.",
+      text: "While `onPlaceOrder` waits, a second press does nothing. Each attempt has an `id`. After a lost answer the next one has the same `id`, so your server can tell that it has this order already. After a refusal it is a new one, and after a reload too: there your server has to see by the cart that it has the order. When the sum isn't the one of the first attempt, the cart was changed in between, so don't answer with the first order.",
     },
     {
       id: "draft",
@@ -417,7 +418,8 @@ export default {
       rows: {
         key: {
           type: "string | undefined",
-          description: "Names the draft. undefined while you don't know yet whose it is.",
+          description:
+            "Names the draft. undefined while you don't know yet whose it is. With another key the fields begin anew.",
         },
         values: {
           type: "CheckoutValues",

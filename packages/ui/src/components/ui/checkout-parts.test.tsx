@@ -186,6 +186,24 @@ describe("CheckoutAddress", () => {
     );
   });
 
+  it("takes saved addresses that come late, and still has the choice of a draft", () => {
+    const page = (list: typeof saved, before?: string) => (
+      <CheckoutFrame defaultValues={{ "delivery.saved": before }}>
+        <CheckoutAddress saved={list} countries={["IE"]} />
+      </CheckoutFrame>
+    );
+    const { rerender, unmount } = render(page([]));
+    rerender(page(saved));
+    expect(screen.getByRole("radio", { name: /Home/ })).toBeChecked();
+    unmount();
+    const again = render(page([], "work"));
+    again.rerender(page(saved, "work"));
+    expect(screen.getByRole("radio", { name: /Work/ })).toBeChecked();
+    // One that was taken off the list isn't changed for another behind somebody's back.
+    again.rerender(page(saved.slice(0, 1), "work"));
+    expect(screen.getByRole("radio", { name: /Home/ })).not.toBeChecked();
+  });
+
   it("starts with the usual one of the saved, and brings the fields for another", async () => {
     const onAddressChange = vi.fn();
     render(
@@ -370,6 +388,44 @@ function Sent({ option, way, address }: SentProps) {
   );
 }
 
+/** Whose page knows an address. */
+function Known() {
+  const start = { ...filled, "delivery.line2": "Flat 3" };
+  return (
+    <CheckoutFrame draft={useCheckoutDraft("known")} defaultValues={start}>
+      <CheckoutMain>
+        <CheckoutAddress countries={["IE"]} />
+      </CheckoutMain>
+    </CheckoutFrame>
+  );
+}
+
+interface LateProps {
+  list: typeof saved;
+  onAddressChange: (address: object) => void;
+}
+
+function Late({ list, onAddressChange }: LateProps) {
+  return (
+    <CheckoutFrame draft={useCheckoutDraft("late")}>
+      <CheckoutAddress saved={list} countries={["IE"]} onAddressChange={onAddressChange} />
+    </CheckoutFrame>
+  );
+}
+
+interface WayProps {
+  pickup?: string;
+  onWayChange: (way: string) => void;
+}
+
+function Way(props: WayProps) {
+  return (
+    <CheckoutFrame draft={useCheckoutDraft("way")}>
+      <CheckoutDelivery options={deliveries} currency="EUR" {...props} />
+    </CheckoutFrame>
+  );
+}
+
 /** As a reload does it. */
 function leave(unmount: () => void) {
   act(() => void window.dispatchEvent(new Event("pagehide")));
@@ -432,6 +488,60 @@ describe("useCheckoutDraft", () => {
     );
   });
 
+  it("keeps a line empty that was emptied, though the page filled it in", async () => {
+    const second = () => document.querySelector<HTMLInputElement>('[name="delivery.line2"]');
+    const { unmount } = render(<Known />);
+    expect(second()).toHaveValue("Flat 3");
+    await userEvent.clear(second() as HTMLInputElement);
+    leave(unmount);
+    render(<Known />);
+    expect(slot("checkout-restored")).not.toBeEmptyDOMElement();
+    // Or the parcel goes to a door that nobody lives behind any more.
+    expect(second()?.value ?? "").toBe("");
+  });
+
+  it("tells the page of a saved address that comes later than the draft", async () => {
+    const heard = vi.fn();
+    const first = render(<Late list={saved} onAddressChange={heard} />);
+    await userEvent.click(screen.getByRole("radio", { name: /Work/ }));
+    leave(first.unmount);
+    const second = render(<Late list={[]} onAddressChange={heard} />);
+    second.rerender(<Late list={saved} onAddressChange={heard} />);
+    expect(screen.getByRole("radio", { name: /Work/ })).toBeChecked();
+    expect(heard).toHaveBeenLastCalledWith(saved[1]?.address);
+  });
+
+  it("doesn't say that somebody picks it up when the cart can't be collected any more", async () => {
+    const onWayChange = vi.fn();
+    const first = render(<Way pickup="Our two shops" onWayChange={onWayChange} />);
+    await userEvent.click(screen.getByRole("radio", { name: "I pick it up" }));
+    leave(first.unmount);
+    render(<Way onWayChange={onWayChange} />);
+    expect(screen.getByRole("radio", { name: /By post/ })).toBeInTheDocument();
+    expect(onWayChange).toHaveBeenLastCalledWith("ship");
+  });
+
+  it("begins anew for somebody else, and puts nothing of the first into their draft", async () => {
+    const { rerender, unmount } = render(<Kept name="ida" />);
+    await userEvent.type(email(), "ida@example.com");
+    // Signed out, without a new page.
+    rerender(<Kept name="noor" />);
+    expect(email()).toHaveValue("");
+    await userEvent.type(email(), "noor@example.com");
+    leave(unmount);
+    expect(sessionStorage.getItem("glowyx-draft-noor")).toMatch(/noor@/);
+    expect(sessionStorage.getItem("glowyx-draft-noor")).not.toMatch(/ida@/);
+    expect(sessionStorage.getItem("glowyx-draft-ida")).toMatch(/ida@/);
+  });
+
+  it("says nothing of a draft in which everything was taken back", async () => {
+    const { unmount } = render(<Kept />);
+    await userEvent.type(email(), "i{Backspace}");
+    leave(unmount);
+    render(<Kept />);
+    expect(slot("checkout-restored")).toBeEmptyDOMElement();
+  });
+
   it("isn't disturbed by typing: a field keeps its focus and its text", async () => {
     render(<Kept />);
     await userEvent.type(email(), "ida");
@@ -441,9 +551,15 @@ describe("useCheckoutDraft", () => {
 });
 
 it("leaves the heading out for a step that has one, and names its choices all the same", () => {
-  render(<CheckoutAddress title={null} saved={saved} />);
+  render(
+    <Form>
+      <CheckoutAddress title={null} saved={saved} labels={{ name: "Where to" }} />
+      <CheckoutDelivery title={null} options={deliveries} currency="EUR" pickup={<p>Shops</p>} />
+    </Form>,
+  );
   expect(screen.queryByRole("heading")).toBeNull();
-  expect(screen.getByRole("radiogroup")).toBeInTheDocument();
+  expect(screen.getByRole("radiogroup", { name: "Where to" })).toBeInTheDocument();
+  expect(screen.getByRole("radiogroup", { name: "Delivery or pickup" })).toBeInTheDocument();
 });
 
 it("draws the whole page on a server", () => {

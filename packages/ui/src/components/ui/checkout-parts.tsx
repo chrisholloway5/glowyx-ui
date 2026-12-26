@@ -65,6 +65,14 @@ export function useCheckoutDraft(key: string | undefined): CheckoutDraft {
     restored: false,
     turn: 0,
   });
+  // Another buyer: what the first one entered isn't theirs.
+  const [owner, setOwner] = useState(key);
+  if (key !== owner) {
+    setOwner(key);
+    if (owner !== undefined) {
+      setState(({ turn }) => ({ values: {}, restored: false, turn: turn + 1 }));
+    }
+  }
   const {
     found,
     restore,
@@ -73,8 +81,10 @@ export function useCheckoutDraft(key: string | undefined): CheckoutDraft {
   useEffect(() => {
     if (!found) return;
     const values = restore();
+    // Empty ones count too: they were emptied, and the page may have filled them in. But nobody misses them.
+    const restored = Object.values(values).some((value) => value !== undefined && value !== "");
     // eslint-disable-next-line -- only an effect can read the browser's store
-    setState(({ turn }) => ({ values, restored: true, turn: turn + 1 }));
+    setState(({ turn }) => ({ values, restored, turn: turn + 1 }));
   }, [found, restore]);
 
   const clear = useCallback(() => {
@@ -106,13 +116,17 @@ const CheckoutContext = createContext<CheckoutContextValue>({
   keep: () => {},
 });
 
-/** Tells the page what a draft has put back, or what went with it. Its total depends on that. */
-function useRetell(tell: () => void) {
+/**
+ * Tells the page what a draft has put back, or what went with it. Its total depends on that. `isThere`:
+ * whether what the draft speaks of has been loaded, as it is told once more then.
+ */
+function useRetell(tell: () => void, isThere = true) {
   const { turn } = useContext(CheckoutContext);
   const retell = useStableCallback(tell);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: isThere is no value of the effect, but a reason for it
   useEffect(() => {
     if (turn > 0) retell();
-  }, [turn, retell]);
+  }, [turn, retell, isThere]);
 }
 
 interface OrderContextValue {
@@ -627,12 +641,15 @@ export interface CheckoutAddressLabels {
   same: string;
   /** Above the fields of another one. Default `"Billing address"`. */
   billing: string;
+  /** Names the choices and the fields where there is no title, as in a step. Default `"Delivery address"`. */
+  name: string;
 }
 
 const addressLabels: CheckoutAddressLabels = {
   another: "Another address",
   same: "The billing address is the same",
   billing: "Billing address",
+  name: "Delivery address",
 };
 
 export interface CheckoutAddressOwnProps
@@ -671,9 +688,9 @@ function addressIn(values: CheckoutValues, name: string): Address {
   return address;
 }
 
-/** And back. A part that has gone is said too, so that a draft forgets it. */
+/** And back. An empty part is said too, or a reload would bring back what the page had filled in. */
 const valuesOf = (address: Address, name: string): CheckoutValues =>
-  Object.fromEntries(allParts.map((part) => [`${name}.${part}`, address[part] || undefined]));
+  Object.fromEntries(allParts.map((part) => [`${name}.${part}`, address[part] ?? ""]));
 
 const ANOTHER = "another";
 
@@ -684,7 +701,6 @@ type AddressFieldsProps = Omit<
   words: CheckoutAddressLabels;
   saved: readonly CheckoutSavedAddress[];
   billing: boolean;
-  name: ReactNode;
 };
 
 /** All that begins anew when a draft is put back. */
@@ -692,7 +708,6 @@ function AddressFields({
   words,
   saved,
   billing,
-  name,
   onAddressChange,
   fieldLabels,
   ...form
@@ -701,20 +716,15 @@ function AddressFields({
   const titleId = useContext(GroupContext);
   const [address, setAddress] = useState(() => addressIn(initial, "delivery"));
   const [other, setOther] = useState(() => addressIn(initial, "billing"));
-  const [chosen, setChosen] = useState(() => {
-    const before = initial["delivery.saved"];
-    if (before === ANOTHER || saved.some(({ id }) => id === before)) return before as string;
-    return saved.find(({ usual }) => usual)?.id ?? null;
-  });
+  const [chosen, setChosen] = useState(text(initial["delivery.saved"]) || null);
   const [same, setSame] = useState(initial["billing.same"] !== false);
-  // One that was taken off the list can't be sent any more.
-  const isGone = chosen !== null && chosen !== ANOTHER && !saved.some(({ id }) => id === chosen);
-  const current = isGone ? null : chosen;
+  // One that was taken off the list can't be sent any more, and isn't changed for another in silence.
+  const isThere = chosen === ANOTHER || saved.some(({ id }) => id === chosen);
+  const usual = chosen === null ? saved.find((each) => each.usual)?.id : undefined;
+  const current = isThere ? chosen : (usual ?? null);
   const addressOf = (id: string | null) => saved.find((each) => each.id === id)?.address ?? address;
-  useRetell(() => onAddressChange?.(addressOf(current)));
-  const named = titleId
-    ? { "aria-labelledby": titleId }
-    : { "aria-label": typeof name === "string" ? name : undefined };
+  useRetell(() => onAddressChange?.(addressOf(current)), saved.length > 0);
+  const named = titleId ? { "aria-labelledby": titleId } : { "aria-label": words.name };
 
   return (
     <>
@@ -839,7 +849,6 @@ export const CheckoutAddress = forwardRef<HTMLElement, CheckoutAddressProps>(
           <>
             <AddressFields
               words={{ ...addressLabels, ...labels }}
-              name={title}
               {...{ saved, billing, countries, first, onLookup, onPostalCode, locale, container }}
               {...{ onAddressChange, fieldLabels }}
             />
@@ -862,12 +871,15 @@ export interface CheckoutDeliveryLabels {
   pickup: string;
   /** Default `"Choose a delivery."` */
   missing: string;
+  /** Names the choice between the two. Default `"Delivery or pickup"`. */
+  name: string;
 }
 
 const deliveryLabels: CheckoutDeliveryLabels = {
   ship: "Deliver it to me",
   pickup: "I pick it up",
   missing: "Choose a delivery.",
+  name: "Delivery or pickup",
 };
 
 export interface CheckoutDeliveryOwnProps
@@ -920,23 +932,23 @@ function DeliveryFields({
   ...shipping
 }: DeliveryFieldsProps) {
   const { initial, keep } = useContext(CheckoutContext);
-  const titleId = useContext(GroupContext) || undefined;
+  const hasPickup = pickup != null && pickup !== false;
   const [ownWay, setOwnWay] = useState<CheckoutWay>(initial.way === "pickup" ? "pickup" : "ship");
   const way = givenWay ?? ownWay;
   // What the options begin with, also when they come back from behind the pickup.
   const [start, setStart] = useState(text(initial.shipping) || null);
   const option = useRef(start);
   useRetell(() => {
-    onWayChange?.(ownWay);
+    // What is in the cart now may not be there to collect.
+    onWayChange?.(hasPickup ? ownWay : "ship");
     onOptionChange?.(option.current);
   });
-  const hasPickup = pickup != null && pickup !== false;
   return (
     <>
       {hasPickup && (
         <Field name="way">
           <RadioGroup
-            aria-labelledby={titleId}
+            aria-label={words.name}
             value={way}
             onValueChange={(next: CheckoutWay) => {
               setOwnWay(next);
@@ -966,7 +978,7 @@ function DeliveryFields({
             defaultValue={start}
             onValueChange={(next) => {
               option.current = next;
-              keep({ shipping: next ?? undefined });
+              keep({ shipping: next ?? "" });
               onOptionChange?.(next);
             }}
           />
