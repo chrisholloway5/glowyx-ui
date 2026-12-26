@@ -3,21 +3,5 @@
   "title": "Heart rate",
   "category": "health",
   "tags": ["heartbeat", "cardio", "vitals", "fitness", "health"],
-  "shapes": [
-    {
-      "part": "heart"
-    },
-    {
-      "role": "cut",
-      "points": [
-        [6.75, 11.25],
-        [9, 11.25],
-        [10.75, 8.25],
-        [13.25, 14.25],
-        [15, 11.25],
-        [17.25, 11.25]
-      ],
-      "r": 0.5
-    }
-  ]
+  "shapes": [{ "part": "heart-pulse" }]
 }
