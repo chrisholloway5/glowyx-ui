@@ -242,8 +242,10 @@ async function checkPictures(one: Drawing, report: Report): Promise<void> {
     }
     const lost = [...left];
     // The wider gap around a badge may also open one to the outside, which does no harm.
-    const at = (value: number) => Math.min(size - 1, Math.floor((value * size) / 24));
-    const closed = lost.filter(({ x, y }) => (bold.ink[at(y) * size + at(x)] as number) > 0.5);
+    const closed = lost.filter(({ pixels }) => {
+      const blank = pixels.filter((at) => (bold.ink[at] as number) < 0.5).length;
+      return blank < pixels.length / 4;
+    });
     if (closed.length > 0 || lost.length === 0) {
       const near = closed.map(({ x, y }) => `${x},${y}`).join(" and ") || "a narrow place";
       report("opening", "mend", `an opening near ${near} closes in bold: make it 2.25 or wider`);
