@@ -1,0 +1,14 @@
+{
+  "id": "trash-zap",
+  "title": "Trash with bolt",
+  "category": "interface",
+  "tags": [
+    "fast trash",
+    "instant trash",
+    "trash power",
+    "trash automation",
+    "fast bin",
+    "instant bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-bolt", "inside": true, "move": [-6.75, -4.5] }]
+}

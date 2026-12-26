@@ -1,0 +1,14 @@
+{
+  "id": "trash-leaf",
+  "title": "Trash with leaf",
+  "category": "interface",
+  "tags": [
+    "green trash",
+    "eco trash",
+    "sustainable trash",
+    "natural trash",
+    "green bin",
+    "eco bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-leaf", "inside": true, "move": [-6.75, -4.5] }]
+}

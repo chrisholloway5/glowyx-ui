@@ -1,0 +1,7 @@
+{
+  "id": "trash-user",
+  "title": "Trash with person",
+  "category": "interface",
+  "tags": ["my trash", "assigned trash", "trash owner", "personal trash", "my bin", "assigned bin"],
+  "shapes": [{ "part": "bin" }, { "part": "badge-user", "inside": true, "move": [-6.75, -4.5] }]
+}

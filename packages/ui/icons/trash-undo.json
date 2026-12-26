@@ -1,0 +1,15 @@
+{
+  "id": "trash-undo",
+  "title": "Trash with arrow back",
+  "category": "interface",
+  "tags": [
+    "restore trash",
+    "undo trash",
+    "return trash",
+    "revert trash",
+    "restore bin",
+    "undo bin"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "bin" }, { "part": "badge-undo", "inside": true, "move": [-6.75, -4.5] }]
+}

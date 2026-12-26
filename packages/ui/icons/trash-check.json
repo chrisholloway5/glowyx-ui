@@ -1,0 +1,14 @@
+{
+  "id": "trash-check",
+  "title": "Trash with check",
+  "category": "interface",
+  "tags": [
+    "trash done",
+    "approved trash",
+    "confirmed trash",
+    "trash complete",
+    "bin done",
+    "approved bin"
+  ],
+  "shapes": [{ "part": "bin" }, { "part": "badge-check", "inside": true, "move": [-6.75, -4.5] }]
+}
