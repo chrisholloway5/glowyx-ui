@@ -85,6 +85,10 @@ export interface OrderConfirmationProps extends Omit<SectionProps, "title" | "ch
   children?: ReactNode;
 }
 
+/** The time in the shop's zone. Without yours the clock of whoever draws the page counts. */
+const todayAt = (now: InstantLike | undefined, timeZone: TimeZoneId) =>
+  toWallTime(now ?? Date.now(), timeZone);
+
 const linkButton = (variant: "default" | "outline") =>
   cn(
     buttonVariants({ variant }),
@@ -131,7 +135,7 @@ export function OrderConfirmation({
   const Heading = `h${Math.min(headingLevel + 1, 6)}` as "h2";
   const level = Math.min(headingLevel + 1, 6) as 2;
 
-  const today = toWallTime(now ?? Date.now(), timeZone);
+  const today = todayAt(now, timeZone);
   const day = (date: string) =>
     formatDate(date, { locale, parts: { weekday: "long", day: "numeric", month: "long" } });
   /** "13 January", or with the time of one that ends within a day. */

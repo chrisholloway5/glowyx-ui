@@ -47,11 +47,19 @@ export interface OrderConfirmationOrder
 const placed = sampleOrders.find(({ number }) => number === "5307");
 if (!placed) throw new Error("There is no sample order 5307.");
 
-const { shop: _, ...known } = placed;
-
 /** What somebody sees who has just paid here. For one who has only the link leave `customer` and `addresses` out. */
 export const order: OrderConfirmationOrder = {
-  ...known,
+  number: placed.number,
+  placedAt: placed.placedAt,
+  status: placed.status,
+  customer: placed.customer,
+  addresses: placed.addresses,
+  lines: placed.lines,
+  shipments: placed.shipments,
+  currency: placed.currency,
+  amounts: placed.amounts,
+  arrives: placed.arrives,
+  returnBy: placed.returnBy,
   payment: { ...placed.payment, state: "paid" },
   changeAddress: { href: "/orders/5307/address", until: "2026-01-12T18:00:00+01:00" },
 };
