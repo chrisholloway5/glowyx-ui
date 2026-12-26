@@ -1,0 +1,17 @@
+{
+  "id": "tablet-lock",
+  "title": "Tablet with lock",
+  "category": "devices",
+  "tags": [
+    "private tablet",
+    "locked tablet",
+    "protected tablet",
+    "secure tablet",
+    "private pad",
+    "locked pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

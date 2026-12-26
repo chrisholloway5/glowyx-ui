@@ -1,0 +1,17 @@
+{
+  "id": "tablet-wifi",
+  "title": "Tablet with wireless signal",
+  "category": "devices",
+  "tags": [
+    "wireless tablet",
+    "connected tablet",
+    "smart tablet",
+    "tablet online",
+    "wireless pad",
+    "connected pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-wifi", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

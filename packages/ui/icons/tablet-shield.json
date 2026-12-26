@@ -1,0 +1,17 @@
+{
+  "id": "tablet-shield",
+  "title": "Tablet with shield",
+  "category": "devices",
+  "tags": [
+    "tablet protection",
+    "safe tablet",
+    "tablet security",
+    "insured tablet",
+    "pad protection",
+    "safe pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

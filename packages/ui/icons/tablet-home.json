@@ -1,0 +1,17 @@
+{
+  "id": "tablet-home",
+  "title": "Tablet with house",
+  "category": "devices",
+  "tags": [
+    "home tablet",
+    "tablet at home",
+    "household tablet",
+    "house tablet",
+    "home pad",
+    "pad at home"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

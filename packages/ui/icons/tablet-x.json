@@ -1,0 +1,17 @@
+{
+  "id": "tablet-x",
+  "title": "Tablet with cross",
+  "category": "devices",
+  "tags": [
+    "delete tablet",
+    "cancel tablet",
+    "tablet failed",
+    "close tablet",
+    "delete pad",
+    "cancel pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tablet-music",
+  "title": "Tablet with note",
+  "category": "devices",
+  "tags": ["tablet music", "tablet song", "tablet sound", "tablet audio", "pad music", "pad song"],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-music", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

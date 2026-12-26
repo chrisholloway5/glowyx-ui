@@ -1,0 +1,17 @@
+{
+  "id": "tablet-search",
+  "title": "Tablet search",
+  "category": "devices",
+  "tags": [
+    "find tablet",
+    "look for tablet",
+    "browse tablet",
+    "tablet lookup",
+    "find pad",
+    "look for pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "tablet-minus",
+  "title": "Tablet with minus",
+  "category": "devices",
+  "tags": [
+    "remove tablet",
+    "take away tablet",
+    "fewer tablet",
+    "less tablet",
+    "remove pad",
+    "take away pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

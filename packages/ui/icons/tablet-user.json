@@ -1,0 +1,17 @@
+{
+  "id": "tablet-user",
+  "title": "Tablet with person",
+  "category": "devices",
+  "tags": [
+    "my tablet",
+    "assigned tablet",
+    "tablet owner",
+    "personal tablet",
+    "my pad",
+    "assigned pad"
+  ],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tablet-up",
+  "title": "Tablet with arrow up",
+  "category": "devices",
+  "tags": ["upload tablet", "tablet up", "send tablet", "raise tablet", "upload pad", "pad up"],
+  "shapes": [
+    { "part": "tablet" },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
+}
