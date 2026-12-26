@@ -244,17 +244,14 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
       const { source, target } = givenLinks[link.rows[0] as number] as GraphLink;
       return { source, target, value: link.value, label: link.label };
     };
-    const idAt = (index: number) => {
+    /** What `value` may call the link: without a direction the ids in either order, those of the data first. */
+    const idsAt = (index: number) => {
       const link = linkOf(index);
-      return link ? `${link.source}>${link.target}` : null;
-    };
-
-    const isPicked = (index: number) => {
-      const link = linkOf(index);
-      if (!link || picked === null) return false;
+      if (!link) return [];
       const { source, target } = link;
-      return picked === `${source}>${target}` || (!directed && picked === `${target}>${source}`);
+      return [`${source}>${target}`, ...(directed ? [] : [`${target}>${source}`])];
     };
+    const isPicked = (index: number) => picked !== null && idsAt(index).includes(picked);
 
     const { cell, height } = sizes[size];
     const longest = Math.min(16, Math.max(0, ...nodes.map(({ name }) => name.length)) * 0.47 + 0.5);
@@ -375,11 +372,11 @@ export const AdjacencyMatrix = forwardRef<HTMLElement, AdjacencyMatrixProps>(
               }),
             };
           }}
-          isPicked={picked === null ? undefined : isPicked}
+          isPicked={isPicked}
           onPick={
             canPick
               ? (index) => {
-                  const next = isPicked(index) ? null : idAt(index);
+                  const next = isPicked(index) ? null : (idsAt(index)[0] ?? null);
                   setPicked(next);
                   onValueChange?.(next, next === null ? null : (linkOf(index) ?? null));
                 }
