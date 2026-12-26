@@ -99,6 +99,12 @@ export const exceptions: Readonly<
     gz: 28 * kB,
     why: "A whole enquiry: files to upload, chips, nine answers to choose from and what was left out. Half of its HTML is the class names of those controls.",
   },
+  "/blocks/job-page/": {
+    script: 385 * kB,
+    html: 185 * kB,
+    gz: 26 * kB,
+    why: "A whole application under the job: files to upload, an address that is checked for slips, a list of what is missing and a draft that is kept.",
+  },
   "/blocks/shell-sidebar/": {
     script: 385 * kB,
     why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, and a search over all pages. The list of notices comes with the first press on the bell.",
