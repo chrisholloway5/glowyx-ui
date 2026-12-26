@@ -38,6 +38,7 @@
 [![Tested in Chromium, Firefox and WebKit](https://img.shields.io/badge/tested_in-Chromium_%7C_Firefox_%7C_WebKit-2ea44f)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/ci.yml)
 [![Built to WCAG 2.2, level AA](https://img.shields.io/badge/built_to-WCAG_2.2_AA-2ea44f)](https://glowyx-ui.com/docs/accessibility/)
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728/badge)](https://www.bestpractices.dev/projects/18728)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chrisholloway5/glowyx-ui/badge)](https://scorecard.dev/viewer/?uri=github.com/chrisholloway5/glowyx-ui)
 [![CodeQL](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/codeql.yml)
 [![Fuzzing](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml/badge.svg)](https://github.com/chrisholloway5/glowyx-ui/actions/workflows/fuzz.yml)
