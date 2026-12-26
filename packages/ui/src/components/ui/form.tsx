@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 // Base UI's own default for the values: an object that holds anything.
@@ -98,6 +99,14 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
       }}
       onSubmitCapture={(event) => {
         onSubmitCapture?.(event);
+        // While no field is wrong, what is left of the errors was for fields that have gone. It must
+        // not meet one that takes over a name. At once, or Base UI would take it for the reply.
+        if (
+          Object.keys(given.errors ?? {}).length > 0 &&
+          !event.currentTarget.querySelector("[data-invalid]")
+        ) {
+          flushSync(() => setGiven({ of: errors, errors: undefined }));
+        }
         submittedFrom.current = focusedBeside(event.currentTarget);
         if (spokenRef.current) spokenRef.current.textContent = "";
         speakIfFocusStayed();
