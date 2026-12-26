@@ -51,6 +51,21 @@ export function StickyInFixed() {
   return <StickyInside fixed />;
 }
 
+/** Nothing around it is a flex box, as on most pages. */
+export function InBlock() {
+  return (
+    <div style={{ width: "100%" }}>
+      <Backdrop id="backdrop">
+        <BackdropContent>
+          <p id="words" style={{ margin: 0 }}>
+            Come on Monday
+          </p>
+        </BackdropContent>
+      </Backdrop>
+    </div>
+  );
+}
+
 export function LongWords() {
   return (
     <div style={{ width: "100%" }}>
