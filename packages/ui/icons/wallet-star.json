@@ -1,0 +1,14 @@
+{
+  "id": "wallet-star",
+  "title": "Wallet with star",
+  "category": "payments",
+  "tags": [
+    "favorite purse",
+    "featured purse",
+    "best purse",
+    "rate purse",
+    "favorite balance",
+    "featured balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-star" }]
+}

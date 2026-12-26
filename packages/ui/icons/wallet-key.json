@@ -1,0 +1,14 @@
+{
+  "id": "wallet-key",
+  "title": "Wallet with key",
+  "category": "payments",
+  "tags": [
+    "purse access",
+    "purse permission",
+    "unlock purse",
+    "purse credentials",
+    "balance access",
+    "balance permission"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-key" }]
+}
