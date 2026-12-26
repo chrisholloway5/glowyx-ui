@@ -7,6 +7,9 @@ export default {
   description:
     "The frame, head, provider buttons and notices every sign-in and sign-up screen uses.",
   exports: [
+    "AuthAddress",
+    "AuthAddressOwnProps",
+    "AuthAddressProps",
     "AuthDescription",
     "AuthDescriptionProps",
     "AuthDivider",

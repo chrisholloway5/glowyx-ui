@@ -267,6 +267,42 @@ export const AuthNotice = forwardRef<HTMLElement, AuthNoticeProps>(function Auth
   );
 });
 
+/** It wraps after the @ first: the rest is the part that people have to look at. */
+const wrapping = (address: string) => {
+  const end = address.lastIndexOf("@") + 1;
+  return (
+    <>
+      {address.slice(0, end)}
+      {end > 0 && <wbr />}
+      {address.slice(end)}
+    </>
+  );
+};
+
+export interface AuthAddressOwnProps {
+  /** The address, whole. It is never cut short. */
+  children: string;
+}
+
+export type AuthAddressProps = AuthAddressOwnProps & Omit<PartProps<"bdi">, "children">;
+
+/**
+ * An email address in a sentence, such as "We wrote to ada@example.com", where people have to see a slip
+ * in it. It reads from left to right in every language.
+ */
+export const AuthAddress = forwardRef<HTMLElement, AuthAddressProps>(function AuthAddress(
+  { children, ...props },
+  ref,
+) {
+  return usePart(
+    "bdi",
+    "auth-address",
+    "wrap-anywhere font-medium text-foreground",
+    { ...props, children: wrapping(children) },
+    ref,
+  );
+});
+
 export interface AuthIdentityOwnProps {
   /** Who is signing in: the address, or the name of the account. */
   value: string;
@@ -335,7 +371,7 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
             <span data-slot="auth-identity-text" className="flex min-w-0 flex-[1_1_9rem] flex-col">
               {/* An address is written from left to right in every language. */}
               <bdi id={id} data-slot="auth-identity-value" className="wrap-anywhere font-medium">
-                {value}
+                {wrapping(value)}
               </bdi>
               {detail != null && detail !== false && (
                 <span

@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import {
+  AuthAddress,
   AuthDescription,
   AuthDivider,
   AuthErrand,
@@ -85,6 +86,21 @@ describe("AuthPage", () => {
     expect(screen.getByText("or with a code")).toBeInTheDocument();
     expect(screen.queryByRole("link")).toBeNull();
     expect(button("Join")).toBeInTheDocument();
+  });
+});
+
+describe("AuthAddress", () => {
+  it("is whole, and wraps after the @ first", () => {
+    render(
+      <p>
+        We wrote to <AuthAddress className="mine">ada@example.com</AuthAddress>.
+      </p>,
+    );
+    const address = screen.getByText("ada@example.com");
+    expect(address).toHaveClass("mine");
+    expect(address.querySelector("wbr")?.previousSibling).toHaveTextContent("ada@");
+    render(<AuthAddress>ada</AuthAddress>);
+    expect(screen.getByText("ada").innerHTML).toBe("ada");
   });
 });
 
