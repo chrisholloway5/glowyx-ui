@@ -221,6 +221,24 @@ describe("with a status of the caller's", () => {
     expect(shows()).toBe("success");
   });
 
+  it("says a second success again and counts it anew, though it came too quickly for a spinner", async () => {
+    const { rerender } = render(element({ status: "pending" }));
+    rerender(element({ status: "success" }));
+    await wait(1500);
+    expect(spoken()).toBe("Saved");
+    rerender(element({ status: "pending" }));
+    await wait(100);
+    rerender(element({ status: "success" }));
+    // Empty for a moment, or a screen reader takes the same words for the old ones.
+    await wait(250);
+    expect(spoken()).toBe("");
+    await wait(750);
+    expect(spoken()).toBe("Saved");
+    expect(shows()).toBe("success");
+    await wait(1000);
+    expect(shows()).toBe("idle");
+  });
+
   it("goes to the newest when it changes again in mid-change", async () => {
     const { rerender } = render(element({ status: "error" }));
     for (const status of ["pending", "success", "idle"] as const) rerender(element({ status }));

@@ -134,7 +134,7 @@ export const StatusButton = forwardRef<HTMLElement, StatusButtonProps>(function 
     if (mounted.current) onStatusChange?.(next);
   };
 
-  /** How the last run ended. Two in a row can end alike, so they are counted. */
+  /** How the last run ended. One that is over at once is never drawn as pending, so they are counted. */
   const [ended, setEnded] = useState({ times: 0, status: "idle" as StatusButtonStatus });
   const end = (status: StatusButtonStatus) => {
     setEnded(({ times }) => ({ times: times + 1, status }));
@@ -156,7 +156,13 @@ export const StatusButton = forwardRef<HTMLElement, StatusButtonProps>(function 
   );
 
   const asked = givenStatus ?? (pending ? "pending" : ended.status);
-  const result = `${asked} ${ended.times}`;
+  /** Two in a row can end alike, also with a status of the caller's: each counts and is said. */
+  const [last, setLast] = useState({ asked, times: 0 });
+  if (last.asked !== asked) {
+    setLast({ asked, times: last.times + (last.asked === "pending" ? 1 : 0) });
+  }
+  const turn = `${ended.times} ${last.times}`;
+  const result = `${asked} ${turn}`;
   /** The success that has been shown for long enough. */
   const [over, setOver] = useState<string | null>(null);
   if (over !== null && over !== result) setOver(null);
@@ -184,7 +190,7 @@ export const StatusButton = forwardRef<HTMLElement, StatusButtonProps>(function 
     setOver(result);
     tell("idle");
   });
-  const shown = `${face} ${ended.times}`;
+  const shown = `${face} ${turn}`;
   // biome-ignore lint/correctness/useExhaustiveDependencies: a second success in a row counts anew.
   useEffect(() => {
     if (face !== "success" || !(resetAfter <= LONGEST)) return;
