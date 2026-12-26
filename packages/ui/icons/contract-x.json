@@ -1,0 +1,14 @@
+{
+  "id": "contract-x",
+  "title": "Contract with cross",
+  "category": "business",
+  "tags": [
+    "delete agreement",
+    "cancel agreement",
+    "agreement failed",
+    "close agreement",
+    "delete contract",
+    "cancel contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-cross" }]
+}

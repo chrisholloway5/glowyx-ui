@@ -1,0 +1,14 @@
+{
+  "id": "contract-lock",
+  "title": "Contract with lock",
+  "category": "business",
+  "tags": [
+    "private agreement",
+    "locked agreement",
+    "protected agreement",
+    "secure agreement",
+    "private contract",
+    "locked contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-lock" }]
+}

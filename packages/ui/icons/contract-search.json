@@ -1,0 +1,14 @@
+{
+  "id": "contract-search",
+  "title": "Contract search",
+  "category": "business",
+  "tags": [
+    "find agreement",
+    "look for agreement",
+    "browse agreement",
+    "agreement lookup",
+    "find contract",
+    "look for contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "contract-star",
+  "title": "Contract with star",
+  "category": "business",
+  "tags": [
+    "favorite agreement",
+    "featured agreement",
+    "best agreement",
+    "rate agreement",
+    "favorite contract",
+    "featured contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-star" }]
+}

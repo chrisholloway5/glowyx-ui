@@ -1,0 +1,14 @@
+{
+  "id": "contract-clock",
+  "title": "Contract with clock",
+  "category": "business",
+  "tags": [
+    "agreement history",
+    "recent agreement",
+    "scheduled agreement",
+    "agreement time",
+    "contract history",
+    "recent contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-clock" }]
+}

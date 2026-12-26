@@ -1,0 +1,14 @@
+{
+  "id": "contract-pencil",
+  "title": "Contract edit",
+  "category": "business",
+  "tags": [
+    "edit agreement",
+    "change agreement",
+    "rename agreement",
+    "write agreement",
+    "edit contract",
+    "change contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-pencil" }]
+}

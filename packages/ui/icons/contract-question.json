@@ -1,0 +1,14 @@
+{
+  "id": "contract-question",
+  "title": "Contract with question mark",
+  "category": "business",
+  "tags": [
+    "agreement help",
+    "unknown agreement",
+    "agreement missing",
+    "which agreement",
+    "contract help",
+    "unknown contract"
+  ],
+  "shapes": [{ "part": "contract" }, { "part": "badge-question" }]
+}
