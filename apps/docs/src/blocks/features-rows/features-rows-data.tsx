@@ -1,4 +1,4 @@
-import { SceneCalendar, SceneChecklist, SceneTable } from "glowyx-ui";
+import { SceneCalendar, SceneChart, SceneChecklist } from "glowyx-ui";
 import type { ReactNode } from "react";
 
 export interface FeatureRow {
@@ -8,7 +8,10 @@ export interface FeatureRow {
   description: string;
   points?: readonly string[];
   link?: { label: string; href: string };
-  /** Any element of 4:3, such as an `img` with its `width`, `height` and `alt`. Without one the words take the row. */
+  /**
+   * Any element of 4:3, such as an `img` with its `width`, `height` and `alt`: a detail that can be read,
+   * and not a whole window made small. Without one the words take the row.
+   */
   picture?: ReactNode;
 }
 
@@ -29,24 +32,23 @@ export const rows: readonly FeatureRow[] = [
       "Asks again those who haven't answered",
     ],
     link: { label: "See how a week fills up", href: "#calendar" },
-    picture: <SceneCalendar />,
+    picture: <SceneCalendar density="compact" />,
   },
   {
     label: "On the day",
     title: "Nobody has to ask what is next",
     description:
-      "The jobs stand in the order in which they are due, and the next one is lit. Tick it off, and the others see it.",
-    points: ["One list for the crew and the volunteers", "Notes and photos beside each job"],
+      "The jobs stand in the order in which they are due, and the next one is lit. Tick it off, and everybody sees it, from the crew to the volunteer at the door.",
     link: { label: "Go through a day", href: "#checklists" },
-    picture: <SceneChecklist />,
+    picture: <SceneChecklist density="compact" />,
   },
   {
     label: "After",
-    title: "Know how each place did, and do it again",
+    title: "See which evening filled the house",
     description:
-      "What was planned and what it took stand side by side. Next year begins with that, and not with an empty page.",
-    points: ["Hours and costs for each place", "One click makes it next year's plan"],
-    link: { label: "Read about reports", href: "#places" },
-    picture: <SceneTable />,
+      "Count at the door, and the days stand side by side. Next year begins with that, and not with an empty page.",
+    points: ["Guests, hours and costs of each evening", "One click makes it next year's plan"],
+    link: { label: "Read about reports", href: "#reports" },
+    picture: <SceneChart density="compact" />,
   },
 ];

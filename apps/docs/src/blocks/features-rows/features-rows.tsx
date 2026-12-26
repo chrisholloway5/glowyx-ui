@@ -110,7 +110,8 @@ export function FeaturesRows({
     rows.slice(0, index).filter(({ picture }) => picture).length;
   return (
     <Section {...props}>
-      <SectionHeader align="center">
+      {/* The line of `connected` comes down from the middle of the page. */}
+      <SectionHeader align={connected ? "center" : "start"}>
         <SectionTitle>{title}</SectionTitle>
         {description && <SectionDescription>{description}</SectionDescription>}
       </SectionHeader>
