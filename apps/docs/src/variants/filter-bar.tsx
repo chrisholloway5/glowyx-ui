@@ -23,7 +23,7 @@ const conditions: Record<string, QueryCondition[]> = {
   "one filter": [status],
   empty: [],
   "pinned empty": [],
-  "unknown field": [{ id: "1", field: "colour", operator: "is", value: "green" }, status],
+  "unknown field": [{ id: "2", field: "colour", operator: "is", value: "green" }, status],
 };
 
 export default function FilterBarVariant({ state, ...look }: CombinationOf<typeof filterBar>) {

@@ -451,9 +451,12 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
   const { stage, condition, before, isAdding } = edit;
   const field = fields.find(({ id }) => id === condition?.field);
   const popup = useRef<HTMLDivElement>(null);
+  /** What takes the focus. A text in it is selected, so that typing begins a new one. */
   const main = () => {
     const place = popup.current?.querySelector("[data-slot=filter-bar-value]");
-    return place ? tabbableIn(place)[0] : undefined;
+    const [first] = place ? tabbableIn(place) : [];
+    if (first instanceof HTMLInputElement) first.select();
+    return first;
   };
   const place = `${stage} ${field?.id}`;
   const lastPlace = useRef(place);
@@ -614,7 +617,11 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
                     update({ stage: "fields", isAdding, isTyped: false });
                   }}
                 >
-                  <ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" />
+                  <ChevronLeftIcon
+                    aria-hidden="true"
+                    data-slot="filter-bar-back-icon"
+                    className="rtl:-scale-x-100"
+                  />
                 </Button>
               )}
               <PopoverTitle className="wrap-anywhere min-w-0">{field.label}</PopoverTitle>
@@ -976,6 +983,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
               {isBroken && (
                 <TriangleAlertIcon
                   aria-hidden="true"
+                  data-slot="filter-chip-warning"
                   className="size-3.5 shrink-0 text-destructive forced-colors:text-[CanvasText]"
                 />
               )}
@@ -988,8 +996,10 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
             part(
               "operator",
               labels.changeOperator(says.operator),
-              "shrink-0 text-muted-foreground",
-              says.operator,
+              "text-muted-foreground",
+              <span data-slot="filter-chip-says" className="truncate">
+                {says.operator}
+              </span>,
             )}
           {(!says || says.value) &&
             part(
@@ -1032,7 +1042,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
               )}
               onClick={(event) => remove(condition, event)}
             >
-              <XIcon aria-hidden="true" className="size-3.5" />
+              <XIcon aria-hidden="true" data-slot="filter-chip-remove-icon" className="size-3.5" />
             </button>
           )}
         </>
@@ -1043,6 +1053,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
       ...(says && {
         role: "group",
         "aria-label": isBroken ? `${says.sentence}. ${labels.broken}` : says.sentence,
+        "aria-disabled": disabled || undefined,
       }),
       "data-size": size,
       "data-variant": variant,
@@ -1084,7 +1095,7 @@ export const FilterAdd = forwardRef<HTMLButtonElement, FilterAddProps>(function 
     >
       {children ?? (
         <>
-          <PlusIcon aria-hidden="true" className="size-3.5" />
+          <PlusIcon aria-hidden="true" data-slot="filter-add-icon" className="size-3.5" />
           {bar.addLabel}
         </>
       )}
