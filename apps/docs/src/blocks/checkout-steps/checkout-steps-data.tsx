@@ -247,8 +247,15 @@ export const labels = {
     name: "Ways to get it",
     free: "Free",
     near: (day: string, date: string) => `${day}, ${date}`,
-    option: ({ day, title, price }: { day?: string; title: string; price?: string }) =>
-      [day, title, price].filter(Boolean).join(", "),
+    option: ({
+      day,
+      title,
+      price,
+    }: {
+      day?: string | undefined;
+      title: string;
+      price?: string | undefined;
+    }) => [day, title, price].filter(Boolean).join(", "),
     found: (count: number) => (count === 1 ? "1 way to get it" : `${count} ways to get it`),
     /** No way leads there. */
     none: "We can't deliver to this address.",
@@ -258,8 +265,15 @@ export const labels = {
   },
   places: {
     list: "Shops to collect from",
-    ready: ({ day, isRelative, time }: { day: string; isRelative: boolean; time?: string }) =>
-      `Ready ${isRelative ? "" : "on "}${day}${time ? ` from ${time}` : ""}`,
+    ready: ({
+      day,
+      isRelative,
+      time,
+    }: {
+      day: string;
+      isRelative: boolean;
+      time?: string | undefined;
+    }) => `Ready ${isRelative ? "" : "on "}${day}${time ? ` from ${time}` : ""}`,
     stock: { "in-stock": "In stock", low: "Only a few left" },
   },
   methods: { name: "How you pay" },

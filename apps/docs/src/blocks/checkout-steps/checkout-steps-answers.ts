@@ -107,7 +107,7 @@ export function choiceIn(
 }
 
 /** What a step was answered with. It isn't settled any more once this is another one. */
-export type CheckoutSettled = Partial<Record<CheckoutStep, string>>;
+export type CheckoutSettled = { readonly [Step in CheckoutStep]?: string | undefined };
 
 interface Facts {
   values: CheckoutValues;
