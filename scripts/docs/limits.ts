@@ -13,6 +13,7 @@ import { gzip } from "node:zlib";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, itemHref } from "../../apps/docs/src/content/kinds.ts";
 import { blockFiles, loadLibrary } from "../items/library.ts";
+import { betweenTags, decoded, withoutScripts } from "./html.ts";
 
 interface Limit {
   title: string;
@@ -158,14 +159,6 @@ export async function chunkWith(text: string, out: string): Promise<string> {
   return `_next/static/${only.replaceAll("\\", "/")}`;
 }
 
-const entities: Readonly<Record<string, string>> = {
-  "&lt;": "<",
-  "&gt;": ">",
-  "&amp;": "&",
-  "&quot;": '"',
-  "&#x27;": "'",
-};
-
 /** Whether a page shows this file, coloured or not. A few lines of it are none of a visitor's weight. */
 export function showsFile(html: string, source: string): boolean {
   const lines = source
@@ -173,10 +166,7 @@ export function showsFile(html: string, source: string): boolean {
     .map((line) => line.trim())
     .filter((line) => line.length > 40);
   if (lines.length === 0) return false;
-  const text = html
-    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<[^>]*>/g, "")
-    .replace(/&(?:lt|gt|amp|quot|#x27);/g, (entity) => entities[entity] ?? entity);
+  const text = decoded(betweenTags(withoutScripts(html)));
   return lines.filter((line) => text.includes(line)).length > lines.length / 2;
 }
 

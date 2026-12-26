@@ -1,6 +1,7 @@
 /** What the docs site needs to work at the address it is deployed to, and not only on this machine. */
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { decoded, withoutScripts } from "./html.ts";
 
 export interface SiteSettings {
   basePath: string;
@@ -51,8 +52,6 @@ const LOADS: Readonly<Record<string, string>> = {
 /** Links in a page's head that nothing is loaded for. */
 const SAYS_ONLY = /\srel="(?:canonical|alternate|author|license|me|next|prev|help|search)"/i;
 
-const decoded = (text: string) => text.replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
-
 function safely(address: string): string {
   try {
     return decodeURIComponent(address);
@@ -69,8 +68,7 @@ function readPage(html: string) {
   // Code that is fetched when it first shows (site/code/late-code.tsx) stands in the router's copy.
   const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json(?=\\?")/g));
   // The second copy of a page's content, for the router, holds nothing new and is half of its bytes.
-  const markup = html.replace(/(<script[^>]*>)[\s\S]*?<\/script>/gi, "$1");
-  for (const [tag, name = ""] of markup.matchAll(/<([a-z][\w-]*)[^<>]*>/gi)) {
+  for (const [tag, name = ""] of withoutScripts(html).matchAll(/<([a-z][\w-]*)[^<>]*>/gi)) {
     for (const [, key, value = ""] of tag.matchAll(/\s(id|href|src)="([^"]*)"/g)) {
       if (key === "id") {
         ids.add(decoded(value));

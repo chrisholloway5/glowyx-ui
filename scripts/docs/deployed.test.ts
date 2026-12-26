@@ -143,6 +143,20 @@ describe("siteProblems", () => {
     ]);
   });
 
+  it("tells titles apart that only look alike before a browser reads them", async () => {
+    await put("docs/a/index.html", "<title>What&#x27;s new</title>");
+    await put("docs/b/index.html", "<title>What&amp;#x27;s new</title>");
+    expect(await problems()).toEqual([]);
+  });
+
+  it("passes over what is in a script, however its end is written", async () => {
+    await put(
+      "docs/a/index.html",
+      `<title>A</title><script>self.push('<a href="/gone/">')</script ><a href="/other/">B</a>`,
+    );
+    expect(await problems()).toEqual(["docs/a/index.html points to /other/, outside /glowyx-ui"]);
+  });
+
   it("finds a file that a page loads from another host, and lets it link there", async () => {
     await put(
       "docs/a/index.html",
