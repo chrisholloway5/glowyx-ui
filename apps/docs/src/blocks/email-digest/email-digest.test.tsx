@@ -77,6 +77,12 @@ describe("EmailDigest", () => {
     ["Ana, one thing waits for you.", { things: [thing(1, true)] }],
     ["Ana, nothing waits for you. This has changed.", { things: [thing(1)] }],
     ["Ana, nothing waits for you, and nothing has changed.", quiet],
+    // Twelve tasks done are a change, though none of them is told by its name.
+    ["Ana, nothing waits for you. This has changed.", { ...quiet, figures: data.figures }],
+    [
+      "Ana, nothing waits for you, and nothing has changed.",
+      { ...quiet, figures: [{ value: 0, label: "tasks done" }] },
+    ],
   ])("says %s", (sentence, props) => {
     show(props);
     expect(screen.queryByText(sentence, { selector: "p" })).not.toBeNull();

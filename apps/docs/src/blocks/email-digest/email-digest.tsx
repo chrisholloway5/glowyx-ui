@@ -151,7 +151,9 @@ export function EmailDigest({
   // What waits stands first, and is the last to be left out.
   const waits = things.filter((thing) => thing.waits);
   const ordered = [...waits, ...things.filter((thing) => !thing.waits)];
-  const summary = labels.summary(reader, waits.length, things.length - waits.length);
+  // Figures alone tell of a change, too.
+  const changes = things.length || figures.filter(({ value }) => value !== 0).length;
+  const summary = labels.summary(reader, waits.length, changes - waits.length);
   const first = waits.map(({ title }) => title).join(" · ") || summary;
   // One more takes no more room than the line that counts it.
   const shown = ordered.length === limit + 1 ? ordered : ordered.slice(0, limit);
