@@ -31,15 +31,16 @@ const group: PropDocs<ShareActionsOwnProps> = {
       "What is offered, in this order. Of the device's sheet and the copy, a row shows one: the sheet, which can copy too, under a finger, and else the copy.",
   },
   layout: {
-    type: '"row" | "column" | "menu"',
+    type: '"row" | "column"',
     default: '"row"',
-    description: "Beside each other, below each other, or in a menu that one button opens.",
+    description:
+      "Beside each other or below each other. For a menu that one button opens, take a `ShareMenu`.",
   },
   show: {
     type: '"icons" | "text"',
     default: '"icons"',
     description:
-      "Icons with tooltips, or icons with words. The rows of a menu always have words, so there it is about the button that opens it.",
+      "Icons with tooltips, or icons with words. The rows of a `ShareMenu` always have words, so there it is about the button that opens it.",
   },
   size: {
     type: '"sm" | "md"',
@@ -126,6 +127,7 @@ export default {
     "send by email",
     "print page",
   ],
+  needs: ["share-menu"],
   imports: ["ShareActions"],
   usage: `<ShareActions
   url="https://kelpworth.example/guides/tides"
@@ -168,6 +170,12 @@ export default {
       text: "Phones have one, and some computers. Under a finger it takes the place of the copy, and the style sheet decides that, so nothing moves while the page loads. A person who closes the sheet has done nothing wrong, and nothing is said. Where it is refused, as in many frames, the address is copied instead.",
     },
     {
+      id: "menu",
+      title: "In a menu",
+      text: "A `ShareMenu` is one button with the same ways behind it, for a card or the head of a page where a row has no room. It takes the same props but for `layout`. It has a file of its own, so a page with a row of buttons doesn't load a menu.",
+      code: '<ShareMenu actions={["device", "copy", "email", "print"]} />',
+    },
+    {
       id: "print",
       title: "On paper",
       text: "`print` prints the whole page in its light colours, after pictures that load late have arrived. The buttons themselves aren't on the paper. To print one part of a page, take a Print Area.",
@@ -205,5 +213,5 @@ export default {
     { keys: "Escape", action: "Closes the menu, and the focus goes back to its button." },
   ],
   accessibility:
-    "The buttons are a group called “Share this page”, and each says what it does with a verb. “Link copied” is said once, politely, and shown for two seconds as a tick; “Not copied” as a cross. Email and services are links, and one that opens a new tab says so in its name. As a menu it is one button and a Menu, whose rows can be reached by their first letters.",
+    "The buttons are a group called “Share this page”, and each says what it does with a verb. “Link copied” is said once, politely, and shown for two seconds as a tick; “Not copied” as a cross. Email and services are links, and one that opens a new tab says so in its name. A ShareMenu is one button and a Menu, whose rows can be reached by their first letters.",
 } as const satisfies Item;

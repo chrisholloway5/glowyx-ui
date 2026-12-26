@@ -241,4 +241,17 @@ export default {
     "A region with a name. It never takes the focus: that there are changes is said once, politely, and so is that they are saved, or why not. When its buttons go, the focus goes back to the field that was used last. A field that gets the focus is scrolled out from under the bar. Discard and Save are 44px high where people point with a finger, and with little room they stand under the text.",
   motion:
     "It fades in over 150 ms and moves 8px from its edge. With reduced motion it is there and gone at once.",
+  variables: [
+    {
+      name: "--glowyx-save-bar-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner of a bar that floats.",
+    },
+    {
+      name: "--glowyx-save-bar-width",
+      default: "40rem",
+      description: "How wide a bar that floats gets.",
+    },
+  ],
 } as const satisfies Item;

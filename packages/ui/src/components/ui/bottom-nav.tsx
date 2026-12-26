@@ -153,7 +153,7 @@ const hideClasses = { sm: "sm:hidden", md: "md:hidden", lg: "lg:hidden" };
 const variantClasses = {
   bar: "border-border border-t bg-background/92 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md",
   floating: cn(
-    "mx-auto mb-(--glowyx-bottom-nav-gap) w-[calc(100%-1.5rem)] max-w-md rounded-[calc(var(--radius)*1.5)] border [--glowyx-bottom-nav-gap:max(0.75rem,env(safe-area-inset-bottom,0px))] border-border bg-popover text-popover-foreground",
+    "mx-auto mb-(--glowyx-bottom-nav-gap) w-[calc(100%-1.5rem)] max-w-(--glowyx-bottom-nav-width,--theme(--container-md)) rounded-(--glowyx-bottom-nav-radius,calc(var(--radius)*1.5)) border [--glowyx-bottom-nav-gap:max(0.75rem,env(safe-area-inset-bottom,0px))] border-border bg-popover text-popover-foreground",
     popupClasses.shadow,
   ),
 };
@@ -284,7 +284,7 @@ const inLine =
   "[@media(orientation:landscape)_and_(max-height:28rem)]:min-h-12 [@media(orientation:landscape)_and_(max-height:28rem)]:flex-row [@media(orientation:landscape)_and_(max-height:28rem)]:gap-1.5";
 
 const itemClasses = cn(
-  "relative box-border flex min-h-14 w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none flex-col items-center justify-center gap-0.5 px-1 py-1 text-center font-medium text-muted-foreground text-xs/4 no-underline [-webkit-tap-highlight-color:transparent]",
+  "relative box-border flex min-h-(--glowyx-bottom-nav-height,--spacing(14)) w-full min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none flex-col items-center justify-center gap-0.5 px-1 py-1 text-center font-medium text-muted-foreground text-xs/4 no-underline [-webkit-tap-highlight-color:transparent]",
   inLine,
   "transition-colors duration-150 motion-reduce:transition-none hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground",
   "rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
@@ -439,7 +439,7 @@ export const BottomNavAction = forwardRef<HTMLElement, BottomNavActionProps>(
       "button",
       "bottom-nav-action",
       cn(
-        "relative -mt-4 box-content flex size-12 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center self-center rounded-full border-4 border-background bg-primary bg-clip-padding text-primary-foreground no-underline",
+        "relative -mt-4 box-content flex size-12 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center self-center rounded-full border-4 border-background bg-(--glowyx-bottom-nav-action-fill,--theme(--color-primary)) bg-clip-padding text-primary-foreground no-underline",
         "in-data-[variant=floating]:border-popover [@media(orientation:landscape)_and_(max-height:28rem)]:mt-0 [@media(orientation:landscape)_and_(max-height:28rem)]:size-10",
         "drop-shadow-[0_4px_10px_color-mix(in_oklab,var(--glow-1,transparent)_35%,transparent)]",
         "transition-[filter] duration-150 motion-reduce:transition-none hover:brightness-110 disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 forced-colors:disabled:text-[GrayText]",

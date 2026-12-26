@@ -314,4 +314,22 @@ export default {
     limit: 6500,
     why: "Nine parts, and the menu with what each kind of tool becomes in it.",
   },
+  variables: [
+    {
+      name: "--glowyx-toolbar-height",
+      default: "2.25rem",
+      description: "The height of a button.",
+    },
+    {
+      name: "--glowyx-toolbar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.75)",
+      description: "The corner of a bar with a frame.",
+    },
+    {
+      name: "--glowyx-toolbar-pad",
+      default: "0.25rem",
+      description: "The space between a frame and the buttons.",
+    },
+  ],
 } as const satisfies Item;

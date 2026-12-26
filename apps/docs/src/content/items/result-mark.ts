@@ -97,4 +97,11 @@ export default {
     "Hidden from screen readers unless it has a label, which makes it an image with that name. Each result has a mark of its own, so nobody has to tell them by colour. In forced colours the mark has the system's colours and no halo.",
   motion:
     "The ring closes, or the disc grows, in 350 ms. The mark then draws itself in 200 while the halo widens once, and after 650 ms all is still. It is CSS alone, so it also plays on a page from the server before any script. A new result draws only its mark. With reduced motion the mark is there at once, and onDrawn is still called.",
+  variables: [
+    {
+      name: "--glowyx-result-mark-size",
+      default: "4.5rem",
+      description: "How large it is.",
+    },
+  ],
 } as const satisfies Item;

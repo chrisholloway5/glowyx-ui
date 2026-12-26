@@ -109,7 +109,7 @@ export const BackToTop = forwardRef<HTMLElement, BackToTopProps>(function BackTo
     "button",
     "back-to-top",
     cn(
-      "pointer-events-auto relative box-border inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-2 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border border-border bg-popover font-medium text-muted-foreground no-underline",
+      "pointer-events-auto relative box-border inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-2 rounded-(--glowyx-back-to-top-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border border-border bg-popover font-medium text-muted-foreground no-underline",
       popupClasses.shadow,
       variant === "label"
         ? cn("min-w-0 py-1 wrap-anywhere", pills[size], "pointer-coarse:min-h-11")
@@ -152,7 +152,7 @@ export const BackToTop = forwardRef<HTMLElement, BackToTopProps>(function BackTo
                 pathLength="1"
                 strokeDasharray="1 1"
                 data-slot="back-to-top-progress"
-                className="stroke-primary [stroke-dashoffset:calc(1-var(--glowyx-back-to-top-progress,0))] forced-colors:stroke-[Highlight]"
+                className="stroke-(color:--glowyx-back-to-top-fill,--theme(--color-primary)) [stroke-dashoffset:calc(1-var(--glowyx-back-to-top-progress,0))] forced-colors:stroke-[Highlight]"
               />
             </svg>
           )}

@@ -258,4 +258,22 @@ export default {
     "A section named by its title, with an ordered list. Each item's title is a heading with a button in it, and its state is read as a word. The checkbox of an item stands beside that button. A locked item is no button, and its reason is read with it. The count is the value of the progress bar. When an item gets done, that is said politely, and when several do at once, only the count.",
   motion:
     "Items open and close in 150 ms, and the progress bar fills in the same time. With reduced motion both are there at once.",
+  variables: [
+    {
+      name: "--glowyx-setup-checklist-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the card.",
+    },
+    {
+      name: "--glowyx-setup-checklist-pad",
+      default: "1.25rem",
+      description: "The space inside the card and the popup.",
+    },
+    {
+      name: "--glowyx-setup-checklist-list-width",
+      default: "24rem",
+      description: "How wide the popup is.",
+    },
+  ],
 } as const satisfies Item;

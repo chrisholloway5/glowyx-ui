@@ -191,7 +191,7 @@ const classes = {
     "group/anchored-toast pointer-events-none z-60 data-anchor-hidden:invisible [&:has(>[data-limited])]:hidden",
   root: [
     // As round as one line is high, which leaves two lines a box with round corners.
-    "flex w-max max-w-[min(18rem,var(--available-width,100vw))] items-center gap-1.5 rounded-[1rem] px-3 py-1.5 font-medium text-[0.8125rem] leading-5 forced-colors:border",
+    "flex w-max max-w-[min(var(--glowyx-anchored-toast-width,18rem),var(--available-width,100vw))] items-center gap-1.5 rounded-(--glowyx-anchored-toast-radius,1rem) px-3 py-1.5 font-medium text-[0.8125rem] leading-5 forced-colors:border",
     "transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none",
     "data-ending-style:opacity-0 data-starting-style:opacity-0",
     moveClasses,

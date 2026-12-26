@@ -838,7 +838,7 @@ function TaskList({
       aria-label={bodyProps.role ? label : undefined}
       id={id}
       data-slot="task-tray-body"
-      className="max-h-[min(20rem,50dvh)] overflow-y-auto overscroll-contain border-border border-t py-1 focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring"
+      className="max-h-[min(var(--glowyx-task-tray-list-height,20rem),50dvh)] overflow-y-auto overscroll-contain border-border border-t py-1 focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring"
     >
       <ul data-slot="task-tray-list" className="m-0 flex list-none flex-col p-0">
         {live.map(row)}
@@ -1045,7 +1045,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(function TaskTray
     "section",
     "task-tray",
     cn(
-      "flex w-88 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-(--glowyx-radius-popup,--theme(--radius-lg)) border-(length:--glowyx-line,1px) border-border bg-popover text-popover-foreground",
+      "flex w-(--glowyx-task-tray-width,--spacing(88)) max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-(--glowyx-task-tray-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) border-(length:--glowyx-line,1px) border-border bg-popover text-popover-foreground",
       position === "static" ? "max-w-full" : popupClasses.shadow,
       positions[position],
     ),

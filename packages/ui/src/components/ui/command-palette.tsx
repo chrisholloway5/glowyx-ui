@@ -228,9 +228,9 @@ function TriggerKeys({ hotkey }: { hotkey: string }) {
 }
 
 const triggerSizes = {
-  sm: "gap-2 rounded-md px-2.5",
-  md: "gap-2 rounded-md px-3",
-  lg: "gap-2.5 rounded-md px-3.5",
+  sm: "gap-2 rounded-(--glowyx-command-palette-trigger-radius,--theme(--radius-md)) px-2.5",
+  md: "gap-2 rounded-(--glowyx-command-palette-trigger-radius,--theme(--radius-md)) px-3",
+  lg: "gap-2.5 rounded-(--glowyx-command-palette-trigger-radius,--theme(--radius-md)) px-3.5",
 };
 const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 
@@ -367,9 +367,9 @@ export type CommandPaletteContentProps<Item = unknown> = CommandPaletteContentOw
   Omit<ListProps<Item>, keyof CommandPaletteContentOwnProps<Item>>;
 
 const widths: Record<Size, string> = {
-  sm: "max-w-lg",
-  md: "max-w-[40rem]",
-  lg: "max-w-3xl",
+  sm: "max-w-(--glowyx-command-palette-width,--theme(--container-lg))",
+  md: "max-w-(--glowyx-command-palette-width,40rem)",
+  lg: "max-w-(--glowyx-command-palette-width,--theme(--container-3xl))",
 };
 
 const inputOf = (popup: Element | null) =>

@@ -306,4 +306,12 @@ export default {
     limit: 5_000,
     why: "Seven parts in two densities: links over whole rows, a menu for each, rows that fold, and a focus that stays in the list.",
   },
+  variables: [
+    {
+      name: "--glowyx-notification-list-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The mark of what wasn't read, and its tint.",
+    },
+  ],
 } as const satisfies Item;

@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 654,
-    "templates": 1,
+    "components": 659,
+    "templates": 2,
     "icons": 7085,
     "fonts": 532,
-    "variables": 885,
+    "variables": 947,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -48,8 +48,11 @@
       "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone.",
       "event-calendar-month": "Event Calendar Month | A month of events, with long ones running over its days and the rest behind a count.",
       "event-calendar-week": "Event Calendar Week | A week, some days or one day of events against the hours, with an all-day row.",
+      "event-form": "Event Form | Makes or changes a calendar event: title, times, all day, repeats and place.",
       "event-tray": "Event Tray | What has no time yet, beside a calendar, to drag onto its day or place by keyboard.",
+      "interval-timer": "Interval Timer | Runs through rounds of work and rest, and shows and says what comes next.",
       "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
+      "recurrence-editor": "Recurrence Editor | Says how something repeats: every weekday, or monthly on the last Friday.",
       "time-grid": "Time Grid | Columns of days or people against the hours: the ground for week views and planners.",
       "time-range-field": "Time Range Field | From and to in one field, with the length in between and nights that end next day.",
       "time-slots": "Time Slots | Free times of one day as buttons, in groups for morning, afternoon and evening.",
@@ -89,6 +92,8 @@
     "navigation": {
       "back-link": "Back Link | A link to the page above that brings back the list as people left it.",
       "command-palette": "Command Palette | Opens over an app at a key press to find a page or run a command.",
+      "course-outline": "Course Outline | The chapters and lessons of a course, how long they take and what is left.",
+      "exam-navigator": "Exam Navigator | All questions of a test as numbers: answered, open, or marked to look at again.",
       "language-switcher": "Language Switcher | Lets people read the same page in another language, each named in itself.",
       "mega-menu": "Mega Menu | Wide panels for a Navigation Menu: columns of links, a picture, a last row.",
       "navigation-menu": "Navigation Menu | A row of links for a website, some of which open a panel with more links.",
@@ -306,6 +311,7 @@
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
     },
     "templates": {
+      "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
     },
     "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." },

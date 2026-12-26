@@ -15,6 +15,7 @@ import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { hostInText } from "../../lib/host-in-text.js";
 import { formatClock, spokenTime } from "../../lib/media-time.js";
 import { safeUrl, sourceHost } from "../../lib/safe-url.js";
 import { Image } from "./image.js";
@@ -183,7 +184,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
   };
 
   const host = sourceHost(src);
-  const line = notice === undefined ? host && words.notice(host, kind) : notice;
+  const line = notice === undefined ? host && hostInText(words.notice(host, kind), [host]) : notice;
   const hasNotice = !refused && allowed !== true && line !== false && line != null && line !== "";
   const hasLength = duration !== undefined && Number.isFinite(duration) && duration > 0;
   const Mark = markIcons[kind];

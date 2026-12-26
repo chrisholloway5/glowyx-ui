@@ -40,15 +40,18 @@ describe("SamplePortrait", () => {
   });
 
   it("shows more or less of the person, and leaves the wall out when asked", () => {
-    const { container, rerender } = render(<SamplePortrait crop="head" />);
+    const { container, rerender } = render(<SamplePortrait crop="bust" />);
     const view = () => container.querySelector("[viewBox]")?.getAttribute("viewBox");
     const shapes = () =>
       container.querySelectorAll("[data-slot=sample-picture-drawing] path").length;
-    const head = view();
+    const bust = view();
     const withWall = shapes();
     rerender(<SamplePortrait crop="half" ground="none" />);
-    expect(view()).not.toBe(head);
+    expect(view()).not.toBe(bust);
     expect(shapes()).toBe(withWall - 1);
+    // Nothing is drawn that the edge of the picture hides.
+    rerender(<SamplePortrait crop="head" ground="none" />);
+    expect(shapes()).toBeLessThan(withWall - 1);
   });
 
   it("puts className last, keeps data-slot and hands on the ref", () => {

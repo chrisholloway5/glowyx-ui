@@ -278,7 +278,9 @@ export const ScrollProgress = forwardRef<HTMLElement, ScrollProgressProps>(funct
                 ? "pointer-events-none absolute inset-0"
                 : cn(
                     "flex w-full",
-                    size === "sm" ? "h-0.5" : "h-1",
+                    size === "sm"
+                      ? "h-(--glowyx-scroll-progress-height,--spacing(0.5))"
+                      : "h-(--glowyx-scroll-progress-height,--spacing(1))",
                     edge !== "inline" && "absolute inset-x-0",
                     edge === "top" && "top-0",
                     edge === "bottom" && "bottom-0",

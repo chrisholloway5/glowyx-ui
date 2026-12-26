@@ -19,10 +19,10 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { usePrint } from "../../hooks/use-print.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { ShareFrameContext } from "../../lib/share-frame.js";
 import { Button } from "./button.js";
 import { CopyButton } from "./copy-button.js";
 import { IconButton } from "./icon-button.js";
-import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "./menu.js";
 
 export interface ShareContent {
   /**
@@ -174,9 +174,9 @@ export interface ShareActionsOwnProps extends ShareContent {
    * can copy too, under a finger, and else the copy. Default `["device", "copy", "email"]`.
    */
   actions?: readonly (ShareActionName | ShareService)[] | undefined;
-  /** Beside each other, below each other, or in a menu that one button opens. Default `"row"`. */
-  layout?: "row" | "column" | "menu" | undefined;
-  /** Icons with tooltips, or icons with words. The rows of a menu always have words. Default `"icons"`. */
+  /** Beside each other or below each other. For a menu that one button opens, take a ShareMenu. Default `"row"`. */
+  layout?: "row" | "column" | undefined;
+  /** Icons with tooltips, or icons with words. The rows of a ShareMenu always have words. Default `"icons"`. */
   show?: "icons" | "text" | undefined;
   /** The height, 32 or 40px, and 44px under a finger. Default `"sm"`. */
   size?: "sm" | "md" | undefined;
@@ -226,7 +226,7 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
   if (!shared) throw new Error("ShareAction belongs inside <ShareActions>.");
   const { content, layout, show, size, words, said, mark, printing, onShare, run } = shared;
   const isHydrated = useHydrated();
-  const isRow = layout === "menu";
+  const menu = useContext(ShareFrameContext);
   // A column stands before the text more often than behind it, and so the tooltip covers none. Without
   // room there it goes to the other side.
   const tooltipSide = layout === "column" ? "inline-start" : "top";
@@ -240,7 +240,7 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
     className,
   );
 
-  if (action === "copy" && !isRow) {
+  if (action === "copy" && !menu) {
     return (
       <CopyButton
         ref={ref}
@@ -263,8 +263,8 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
 
   const own = {
     device: {
-      label: isRow ? words.more : words.share,
-      icon: isRow ? <Share2Icon aria-hidden="true" /> : mark,
+      label: menu ? words.more : words.share,
+      icon: menu ? <Share2Icon aria-hidden="true" /> : mark,
     },
     copy: { label: words.copy, icon: <LinkIcon aria-hidden="true" /> },
     email: { label: words.email, icon: <MailIcon aria-hidden="true" /> },
@@ -305,8 +305,8 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
       )}
     </>
   );
-  if (isRow) {
-    const Row = (isLink ? MenuLinkItem : MenuItem) as ElementType;
+  if (menu) {
+    const Row = isLink ? menu.LinkItem : menu.Item;
     return (
       <Row {...common} {...link} className={className}>
         {icon}
@@ -350,7 +350,6 @@ const onePlace = { device: "not-pointer-coarse:hidden", copy: "pointer-coarse:hi
 const layouts = {
   row: "flex flex-wrap items-center gap-1",
   column: "flex w-fit flex-col gap-1",
-  menu: "inline-flex",
 };
 
 /** Passes the page on: by a copy of its address, the device's own share sheet, an email or on paper. */
@@ -378,7 +377,7 @@ export const ShareActions = forwardRef<HTMLElement, ShareActionsProps>(function 
   const body = useRef<HTMLElement | null>(null);
   const { print, printing } = usePrint(body);
   const isHydrated = useHydrated();
-  const isMenu = layout === "menu";
+  const menu = useContext(ShareFrameContext);
 
   const said =
     status === "copied" ? words.copied : status === "failed" ? words.notCopied : undefined;
@@ -411,7 +410,7 @@ export const ShareActions = forwardRef<HTMLElement, ShareActionsProps>(function 
   // the script does, and so nothing moves when React wakes the page. Without a sheet it is the copy.
   const hasBoth = actions.includes("device") && actions.includes("copy");
   const isOpen = canShare || !isHydrated;
-  const places: Record<string, string> = hasBoth && isOpen && !isMenu ? onePlace : {};
+  const places: Record<string, string> = hasBoth && isOpen && !menu ? onePlace : {};
   const list =
     children ??
     actions.map((action) => {
@@ -420,50 +419,38 @@ export const ShareActions = forwardRef<HTMLElement, ShareActionsProps>(function 
       return <ShareAction key={action} action={action} className={places[action]} />;
     });
 
-  const trigger = { size, className: cn(quiet, underFinger[show]) };
+  const look = { size, className: cn(quiet, underFinger[show]) };
+  const trigger =
+    show === "icons" ? (
+      <IconButton {...look} label={words.group} tooltip={said ?? true}>
+        {mark}
+      </IconButton>
+    ) : (
+      <Button {...look} variant="ghost">
+        {mark}
+        {words.share}
+      </Button>
+    );
   return usePart(
     "div",
     "share-actions",
     // On paper it takes no room. It isn't gone, as a browser takes the focus from what is gone, and it would
     // be lost after printing.
-    cn(layouts[layout], "print:size-0 print:overflow-hidden", className),
+    cn(menu ? "inline-flex" : layouts[layout], "print:size-0 print:overflow-hidden", className),
     {
-      role: isMenu ? undefined : "group",
-      "aria-label": isMenu ? undefined : words.group,
+      role: menu ? undefined : "group",
+      "aria-label": menu ? undefined : words.group,
       ...props,
       children: (
         <ShareContext.Provider
           value={{ content, layout, show, size, words, said, mark, printing, onShare, run }}
         >
-          {isMenu ? (
-            <Menu>
-              <MenuTrigger
-                data-slot="share-actions-trigger"
-                render={
-                  show === "icons" ? (
-                    <IconButton {...trigger} label={words.group} tooltip={said ?? true}>
-                      {mark}
-                    </IconButton>
-                  ) : (
-                    <Button {...trigger} variant="ghost">
-                      {mark}
-                      {words.share}
-                    </Button>
-                  )
-                }
-              />
-              <MenuContent align="end" className="print:hidden">
-                {list}
-              </MenuContent>
-            </Menu>
-          ) : (
-            list
-          )}
+          {menu ? menu.draw(trigger, list) : list}
           {region}
         </ShareContext.Provider>
       ),
     },
     ref,
-    { "data-layout": layout, "data-show": show, "data-size": size },
+    { "data-layout": menu ? "menu" : layout, "data-show": show, "data-size": size },
   );
 });

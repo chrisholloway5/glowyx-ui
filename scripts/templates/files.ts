@@ -26,6 +26,7 @@ export const SHARED_FILES: readonly string[] = [
   "app/robots.ts",
   "app/share/[picture]/route.tsx",
   "app/sitemap.ts",
+  "components/light-on-paper.tsx",
   "components/router-links.tsx",
   "lib/metadata.ts",
   "next.config.ts",

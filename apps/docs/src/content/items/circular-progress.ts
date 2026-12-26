@@ -167,4 +167,11 @@ export default {
     "A progressbar, named by a CircularProgressLabel, aria-label or aria-labelledby: in development the console says when it has none. It reads the same figure that is shown, and \"indeterminate progress\" while the length isn't known. The changing value isn't announced, but how it ended is. In forced colours the ring has the system's highlight colour.",
   motion:
     "The ring moves to a new value over 150 ms. With the value null a quarter of it turns, and with reduced motion that is a still, dashed ring. The first number after that begins at its place, without winding there.",
+  variables: [
+    {
+      name: "--glowyx-circular-progress-size",
+      default: "2.5rem",
+      description: "How large the ring is.",
+    },
+  ],
 } as const satisfies Item;

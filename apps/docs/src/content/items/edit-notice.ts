@@ -214,4 +214,12 @@ export default {
   accessibility:
     "Each change is read once, politely, and locked and deleted at once, also while a dialog is open. The notice never takes the focus. When the button that has it goes, the focus stays in the notice. In the dialog each field is a group of two radio buttons named by its label, each read with its value. Save says which choices are missing and goes to the first.",
   motion: "None of its own. The dialog fades in, and with reduced motion it is simply there.",
+  variables: [
+    {
+      name: "--glowyx-edit-notice-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of one that stands in a line.",
+    },
+  ],
 } as const satisfies Item;

@@ -131,7 +131,7 @@ const scales = ["scale-0", "scale-50", "scale-75", ""];
 const tones = {
   default: {
     idle: "bg-[color-mix(in_oklab,var(--muted-foreground)_75%,var(--background))]",
-    fill: "bg-primary",
+    fill: "bg-(--glowyx-page-dots-fill,--theme(--color-primary))",
     ring: "focus-visible:ring-ring",
   },
   "on-image": {

@@ -263,6 +263,8 @@ import countUpItem from "../content/items/count-up.ts";
 import countdownItem from "../content/items/countdown.ts";
 import countrySelectItem from "../content/items/country-select.ts";
 import couponFieldItem from "../content/items/coupon-field.ts";
+import courseOutlineItem from "../content/items/course-outline.ts";
+import courseOutlineSumsItem from "../content/items/course-outline-sums.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
@@ -303,6 +305,7 @@ import dateTextInputItem from "../content/items/date-text-input.ts";
 import dateTileItem from "../content/items/date-tile.ts";
 import dateTimePickerItem from "../content/items/date-time-picker.ts";
 import dateTimePickerPartsItem from "../content/items/date-time-picker-parts.ts";
+import dateTimePickerTimesItem from "../content/items/date-time-picker-times.ts";
 import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
@@ -371,10 +374,13 @@ import eventCalendarMonthItem from "../content/items/event-calendar-month.ts";
 import eventCalendarPartsItem from "../content/items/event-calendar-parts.ts";
 import eventCalendarWeekItem from "../content/items/event-calendar-week.ts";
 import eventDragMathItem from "../content/items/event-drag-math.ts";
+import eventFormItem from "../content/items/event-form.ts";
+import eventFormDraftItem from "../content/items/event-form-draft.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
 import eventTrayItem from "../content/items/event-tray.ts";
 import eventTrayTimeItem from "../content/items/event-tray-time.ts";
+import examNavigatorItem from "../content/items/exam-navigator.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
@@ -1046,6 +1052,7 @@ import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import holdNoticeItem from "../content/items/hold-notice.ts";
 import horizonChartItem from "../content/items/horizon-chart.ts";
 import horizonChartBandsItem from "../content/items/horizon-chart-bands.ts";
+import hostInTextItem from "../content/items/host-in-text.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
 import hoverFillItem from "../content/items/hover-fill.ts";
@@ -1081,6 +1088,8 @@ import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
+import intervalPlanItem from "../content/items/interval-plan.ts";
+import intervalTimerItem from "../content/items/interval-timer.ts";
 import invoiceItem from "../content/items/invoice.ts";
 import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
@@ -1285,6 +1294,7 @@ import popoverItem from "../content/items/popover.ts";
 import popoverLayoutItem from "../content/items/popover-layout.ts";
 import popoverLayoutContextItem from "../content/items/popover-layout-context.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
+import portfolioItem from "../content/items/portfolio.ts";
 import portraitFiguresItem from "../content/items/portrait-figures.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import presenceItem from "../content/items/presence.ts";
@@ -1363,6 +1373,9 @@ import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import reasoningItem from "../content/items/reasoning.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
+import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
+import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
+import recurrenceSplitItem from "../content/items/recurrence-split.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
 import regionSearchItem from "../content/items/region-search.ts";
@@ -1444,6 +1457,8 @@ import settingsPartsItem from "../content/items/settings-parts.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
 import shareActionsItem from "../content/items/share-actions.ts";
 import shareBarItem from "../content/items/share-bar.ts";
+import shareFrameItem from "../content/items/share-frame.ts";
+import shareMenuItem from "../content/items/share-menu.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
@@ -1590,6 +1605,7 @@ import toggleItem from "../content/items/toggle.ts";
 import toggleGroupItem from "../content/items/toggle-group.ts";
 import toggleStyleItem from "../content/items/toggle-style.ts";
 import tokenSourceItem from "../content/items/token-source.ts";
+import toneFileItem from "../content/items/tone-file.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import toolApprovalItem from "../content/items/tool-approval.ts";
 import toolApprovalTextItem from "../content/items/tool-approval-text.ts";
@@ -1929,13 +1945,16 @@ export const items = listOf(
   eventCalendarAgendaItem,
   eventCalendarMonthItem,
   eventCalendarWeekItem,
+  eventFormItem,
   eventTrayItem,
+  intervalTimerItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
   periodPickerItem,
   periodStepperItem,
   rangeCalendarItem,
+  recurrenceEditorItem,
   relativeTimeItem,
   timeFieldItem,
   timeGridItem,
@@ -2042,6 +2061,8 @@ export const items = listOf(
   collapsibleItem,
   commandItem,
   commandPaletteItem,
+  courseOutlineItem,
+  examNavigatorItem,
   languageSwitcherItem,
   loadMoreItem,
   megaMenuItem,
@@ -2421,6 +2442,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  portfolioItem,
   softwareSiteItem,
   articleEndItem,
   bentoGalleryItem,
@@ -3288,6 +3310,7 @@ export const items = listOf(
   copyTextItem,
   correlationsItem,
   countTextItem,
+  courseOutlineSumsItem,
   createIconItem,
   partContextItem,
   cronItem,
@@ -3308,6 +3331,7 @@ export const items = listOf(
   dateRangeTextItem,
   dateSegmentsItem,
   dateTimePickerPartsItem,
+  dateTimePickerTimesItem,
   dateTimePickerValueItem,
   dateUtilsItem,
   rateLimitItem,
@@ -3339,6 +3363,7 @@ export const items = listOf(
   useEventCalendarDragItem,
   eventCalendarPartsItem,
   eventDragMathItem,
+  eventFormDraftItem,
   eventLayoutItem,
   eventTimeTextItem,
   eventTrayTimeItem,
@@ -3379,6 +3404,7 @@ export const items = listOf(
   holdHiddenInputsItem,
   holdNoticeItem,
   horizonChartBandsItem,
+  hostInTextItem,
   hotkeyItem,
   iconPartsItem,
   icsItem,
@@ -3387,6 +3413,7 @@ export const items = listOf(
   imageMarksItem,
   imageMarkupEditItem,
   inputGroupContextItem,
+  intervalPlanItem,
   invoiceCheckItem,
   journeyMapMoodItem,
   journeyTimesItem,
@@ -3480,6 +3507,8 @@ export const items = listOf(
   rangeBarMathItem,
   readSpamTrapItem,
   recurrenceItem,
+  recurrenceChoicesItem,
+  recurrenceSplitItem,
   regionDataItem,
   regionListItem,
   regionSearchItem,
@@ -3516,6 +3545,8 @@ export const items = listOf(
   sequenceDiagramRowsItem,
   settingsFormsItem,
   settingsPartsItem,
+  shareFrameItem,
+  shareMenuItem,
   sheetHeightsItem,
   shopDataItem,
   shopQueryItem,
@@ -3569,6 +3600,7 @@ export const items = listOf(
   toastStoreItem,
   toggleStyleItem,
   tokenSourceItem,
+  toneFileItem,
   toneStylesItem,
   toolApprovalTextItem,
   toolCallTextItem,

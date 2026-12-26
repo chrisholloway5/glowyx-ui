@@ -215,4 +215,17 @@ export default {
   },
   accessibility:
     "The fallback of a section or a line is an alert, and is read out once. That of a page moves the focus to its title. If the focus was in the part that crashed, it goes to the fallback, and after another try to the part that is back. A focus elsewhere is left alone.",
+  variables: [
+    {
+      name: "--glowyx-error-boundary-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the note in place of what broke.",
+    },
+    {
+      name: "--glowyx-error-boundary-pad",
+      default: "1rem",
+      description: "The space inside that note.",
+    },
+  ],
 } as const satisfies Item;

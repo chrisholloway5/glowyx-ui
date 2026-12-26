@@ -67,10 +67,10 @@ const widths: Record<Size, Record<Thickness, number>> = {
 
 const sizeClasses: Record<Size, string> = {
   xs: "w-4",
-  sm: "w-6",
-  md: "w-10 text-[0.6875rem]",
-  lg: "w-16 text-sm",
-  xl: "w-24 text-xl",
+  sm: "w-(--glowyx-circular-progress-size,--spacing(6))",
+  md: "w-(--glowyx-circular-progress-size,--spacing(10)) text-[0.6875rem]",
+  lg: "w-(--glowyx-circular-progress-size,--spacing(16)) text-sm",
+  xl: "w-(--glowyx-circular-progress-size,--spacing(24)) text-xl",
 };
 
 /** The tick and the cross. A half has less room for them. */

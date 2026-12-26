@@ -1,11 +1,11 @@
 import {
-  ArticleTopics,
   NextLink,
   PreviousLink,
   PreviousNext,
   Section,
   type SectionProps,
   ShareActions,
+  Tag,
   type Topic,
 } from "glowyx-ui";
 import {
@@ -49,7 +49,18 @@ export function ArticleEnd({
     <Section spacing="sm" width="sm" {...props}>
       {hasLine && (
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 not-last:mb-6">
-          <ArticleTopics topics={topics} look="tags" label={labels.topics} />
+          {topics.length > 0 && (
+            <ul
+              aria-label={labels.topics}
+              className="flex min-w-0 list-none flex-wrap gap-x-1.5 gap-y-1"
+            >
+              {topics.map(({ id, name, href }) => (
+                <li key={id} className="flex min-w-0 max-w-full">
+                  <Tag href={href}>{name}</Tag>
+                </li>
+              ))}
+            </ul>
+          )}
           {share && (
             <ShareActions
               {...share}
@@ -69,7 +80,7 @@ export function ArticleEnd({
       )}
       {question && (
         <div className="border-border border-y py-6 not-last:mb-6 empty:hidden">
-          <ArticleEndQuestion article={article} labels={ownLabels} />
+          <ArticleEndQuestion article={article} labels={labels} />
         </div>
       )}
       {/* In the narrowest places the titles need the room of the pictures. */}
