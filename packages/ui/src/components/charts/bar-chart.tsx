@@ -288,6 +288,7 @@ function BarRows({
           "--chart-value-column": `min(${longest(texts.flat()) + 1}ch, 40%)`,
         } as CSSProperties
       }
+      suppressHydrationWarning
     >
       {rows.map((row, i) => (
         <li
@@ -336,7 +337,7 @@ function BarRows({
                     </span>
                   ) : null}
                   {/* A right-to-left page would move a minus sign to the number's other end. */}
-                  <bdi>{texts[s]?.[i]}</bdi>
+                  <bdi suppressHydrationWarning>{texts[s]?.[i]}</bdi>
                 </span>
               </Fragment>
             );
@@ -402,7 +403,12 @@ const PlainBars = forwardRef<HTMLElement, PlainProps>(function BarChart(
               noValueLabel={noValueLabel}
             />
             {description ? (
-              <p data-slot="bar-chart-description" id={descriptionId} className="sr-only">
+              <p
+                data-slot="bar-chart-description"
+                id={descriptionId}
+                className="sr-only"
+                suppressHydrationWarning
+              >
                 {description}
               </p>
             ) : null}

@@ -85,7 +85,11 @@ export function ChartScaleLegend({
   const inWord = labels === "words";
   const inner = labels === "edges" ? shown : [];
   const number = (i: number) => (
-    <bdi data-slot={`${slot}-number`} className="whitespace-nowrap tabular-nums">
+    <bdi
+      data-slot={`${slot}-number`}
+      className="whitespace-nowrap tabular-nums"
+      suppressHydrationWarning
+    >
       {texts[i]}
     </bdi>
   );
@@ -119,7 +123,7 @@ export function ChartScaleLegend({
                   className="block h-2.5 bg-(--chart-color) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText] [:first-child>&]:rounded-s-[calc(var(--radius)/4)] [:last-child>&]:rounded-e-[calc(var(--radius)/4)]"
                   style={colorOf(color)}
                 />
-                <span data-slot={`${slot}-range`} className="sr-only">
+                <span data-slot={`${slot}-range`} className="sr-only" suppressHydrationWarning>
                   {edges[i] === edges[i + 1]
                     ? texts[i]
                     : rangeLabel(texts[i] ?? null, texts[i + 1] ?? null)}

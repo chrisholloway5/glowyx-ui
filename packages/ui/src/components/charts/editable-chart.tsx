@@ -436,6 +436,7 @@ function Handles({
                 }}
                 className="peer pointer-events-none absolute m-0 size-6 -translate-x-1/2 -translate-y-1/2 opacity-0"
                 style={spot}
+                suppressHydrationWarning
               />
               <span
                 data-slot={`${slot}-grab`}
@@ -487,7 +488,7 @@ function Handles({
                 )}
                 style={beside}
               >
-                <bdi>{written}</bdi>
+                <bdi suppressHydrationWarning>{written}</bdi>
               </span>
               {typing === row ? (
                 <Typed
@@ -816,7 +817,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function EditableChart(
         />
       </ChartPlot>
       {keepTotal ? (
-        <p id={totalId} data-slot={`${slot}-total`} className="mt-1 text-muted-foreground">
+        <p
+          id={totalId}
+          data-slot={`${slot}-total`}
+          className="mt-1 text-muted-foreground"
+          suppressHydrationWarning
+        >
           {totalText(exactFormat([sumOf(list)], locale, format).format(sumOf(list)))}
         </p>
       ) : null}

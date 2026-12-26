@@ -266,7 +266,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
                       {step.name}
                     </span>
                   )}
-                  <span data-slot={`${slot}-words`} className="sr-only">
+                  <span data-slot={`${slot}-words`} className="sr-only" suppressHydrationWarning>
                     {`: ${step.words}`}
                   </span>
                   <span
@@ -281,6 +281,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
                         step.total !== null && "font-semibold text-foreground",
                         size !== "sm" && "text-sm",
                       )}
+                      suppressHydrationWarning
                     >
                       {step.written}
                     </bdi>
@@ -291,12 +292,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
                         className="inline-flex items-center gap-1 tabular-nums"
                       >
                         <ChartSwatch swatch="bar" index={s} color={series[s]?.color} />
-                        <bdi>{text}</bdi>
+                        <bdi suppressHydrationWarning>{text}</bdi>
                       </span>
                     ))}
                     {step.first ? (
                       <span data-slot={`${slot}-share`} className="tabular-nums">
-                        <bdi>{step.first.words ?? step.first.text}</bdi>
+                        <bdi suppressHydrationWarning>{step.first.words ?? step.first.text}</bdi>
                       </span>
                     ) : null}
                     {step.change ? (
@@ -314,7 +315,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
                             className="size-3 shrink-0"
                           />
                         ) : null}
-                        <bdi>{step.change}</bdi>
+                        <bdi suppressHydrationWarning>{step.change}</bdi>
                       </span>
                     ) : null}
                   </span>
@@ -421,6 +422,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
                               ? "border-transparent bg-warning text-warning-foreground"
                               : "border-border bg-card text-muted-foreground",
                           )}
+                          suppressHydrationWarning
                         >
                           {step.previous.text}
                         </bdi>

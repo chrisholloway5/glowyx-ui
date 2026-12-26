@@ -306,8 +306,9 @@ const Player = forwardRef<HTMLDivElement, ChartPlayerProps>(function ChartPlayer
         )}
         // As wide as the longest, so that the slider doesn't move with it.
         style={last > 0 && below ? { minWidth: `${Math.ceil(letters)}ch` } : undefined}
+        suppressHydrationWarning
       >
-        <bdi>{date}</bdi>
+        <bdi suppressHydrationWarning>{date}</bdi>
       </span>
       {last > 0 ? (
         <>

@@ -77,7 +77,7 @@ export function MarimekkoNames({
   );
   const shareOf = (i: number) =>
     shares[i] ? (
-      <span data-slot={`${slot}-share`} className="shrink-0 tabular-nums">
+      <span data-slot={`${slot}-share`} className="shrink-0 tabular-nums" suppressHydrationWarning>
         {shares[i]}
       </span>
     ) : null;
@@ -118,6 +118,7 @@ export function MarimekkoNames({
                       tone(i),
                     )}
                     style={{ left: round(place.left), width: round(place.width), top: `${top}rem` }}
+                    suppressHydrationWarning
                   >
                     {nameOf(i, "max-w-full truncate")}
                     {shareOf(i)}
@@ -144,6 +145,7 @@ export function MarimekkoNames({
               way === "auto" && "@max-[28rem]:hidden",
             )}
             style={{ width: `calc(${widest}ch + 0.5rem)` }}
+            suppressHydrationWarning
           >
             {ticks.map((text, i) => (
               <span
@@ -151,6 +153,7 @@ export function MarimekkoNames({
                 data-slot={`${slot}-tick`}
                 className="absolute inset-x-0 translate-y-1/2 pr-2"
                 style={{ bottom: `${round((i / last) * 100)}%` }}
+                suppressHydrationWarning
               >
                 {text}
               </span>
@@ -169,6 +172,7 @@ export function MarimekkoNames({
             style={{
               width: `min(40cqi, ${longestText(names.map((text, i) => `${text} ${shares[i] ?? ""}`)) + 1}ch + 0.5rem)`,
             }}
+            suppressHydrationWarning
           >
             {columns.map(({ at, wide: size }, i) =>
               spaced[i] ? (
@@ -208,6 +212,7 @@ export function MarimekkoNames({
                   i % 2 === 1 && last > 2 && "@max-[20rem]:hidden",
                 )}
                 style={{ left: `${round((i / last) * 100)}%` }}
+                suppressHydrationWarning
               >
                 {text}
               </span>

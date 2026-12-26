@@ -320,7 +320,7 @@ function Extremes({ bands }: { bands: readonly number[] }) {
         translate: `${centredInside(x(row))} ${shift}`,
       }}
     >
-      <bdi>{formatValue(value)}</bdi>
+      <bdi suppressHydrationWarning>{formatValue(value)}</bdi>
     </span>
   ));
 }

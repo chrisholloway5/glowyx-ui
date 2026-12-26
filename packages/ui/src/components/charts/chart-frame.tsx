@@ -1595,6 +1595,7 @@ function Stage({ children }: { children: ReactNode }) {
             "--chart-foot": `${foot}rem`,
           } as CSSProperties
         }
+        suppressHydrationWarning
       >
         {/* Holds the row above the plot, which the first add-on would take. */}
         <div data-slot={`${slot}-above`} className="[grid-area:above]" />
@@ -1694,6 +1695,7 @@ function PlotShell({ children }: { children: ReactNode }) {
           "--chart-gutter-end": gutterOf(gutterEnd),
         } as CSSProperties
       }
+      suppressHydrationWarning
       {...cursor.plot}
     >
       {upright ? (inside ? null : axes) : names}
@@ -1713,6 +1715,7 @@ function PlotShell({ children }: { children: ReactNode }) {
           className="peer pointer-events-none [position:sticky] inset-x-0 z-1 m-0 h-[calc(100%-var(--chart-foot))] w-[100cqi] scroll-mt-1 scroll-mb-8 self-start opacity-0 outline-none [grid-area:1/1]"
           aria-label={frame.label}
           aria-describedby={frame.descriptionId}
+          suppressHydrationWarning
           {...cursor.input}
         />
         <span

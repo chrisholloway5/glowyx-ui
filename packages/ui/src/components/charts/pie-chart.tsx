@@ -342,7 +342,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                 }
               >
                 {parts.name === undefined ? null : <bdi>{parts.name}</bdi>}
-                {parts.text ? <bdi>{parts.text}</bdi> : null}
+                {parts.text ? <bdi suppressHydrationWarning>{parts.text}</bdi> : null}
               </span>
             ) : null,
           )}
@@ -390,7 +390,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                   data-slot={`${slot}-share`}
                   className="block text-muted-foreground tabular-nums"
                 >
-                  <bdi>{parts.text}</bdi>
+                  <bdi suppressHydrationWarning>{parts.text}</bdi>
                 </span>
               ) : null}
             </Tag>

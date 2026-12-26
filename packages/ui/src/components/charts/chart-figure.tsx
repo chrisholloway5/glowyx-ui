@@ -116,8 +116,12 @@ function HiddenTable({
   moreRows: string;
 }) {
   const cells = (list: readonly string[]) =>
-    // biome-ignore lint/suspicious/noArrayIndexKey: a cell is its column
-    list.map((cell, i) => <td key={i}>{cell}</td>);
+    list.map((cell, i) => (
+      // biome-ignore lint/suspicious/noArrayIndexKey: a cell is its column
+      <td key={i} suppressHydrationWarning>
+        {cell}
+      </td>
+    ));
   return (
     // A table never shrinks below its content, so the box around it does the hiding.
     <div data-slot={`${slot}-table`} className="sr-only">
@@ -127,7 +131,7 @@ function HiddenTable({
           <tr>
             {head.map((text, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a header is its column
-              <th key={i} scope="col">
+              <th key={i} scope="col" suppressHydrationWarning>
                 {text}
               </th>
             ))}
@@ -137,7 +141,9 @@ function HiddenTable({
           {rows.slice(0, MOST_ROWS).map((row, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: rows are positions, and the caller's labels may repeat
             <tr key={i}>
-              <th scope="row">{row.header}</th>
+              <th scope="row" suppressHydrationWarning>
+                {row.header}
+              </th>
               {cells(row.cells)}
             </tr>
           ))}
@@ -281,7 +287,12 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
             children
           )}
           {hiddenWords ? (
-            <p data-slot={`${slot}-description`} id={wordsId} className="sr-only">
+            <p
+              data-slot={`${slot}-description`}
+              id={wordsId}
+              className="sr-only"
+              suppressHydrationWarning
+            >
               {words}
             </p>
           ) : null}
@@ -357,6 +368,7 @@ export function ChartFigurePlot({
         className="peer pointer-events-none absolute inset-0 m-0 size-full opacity-0 outline-none"
         aria-label={label}
         aria-describedby={descriptionId}
+        suppressHydrationWarning
         {...cursor.input}
       />
       <span

@@ -114,7 +114,7 @@ export function ChartTooltipDelta({
       >
         <path d={{ up: "M4 1L7.5 7H.5Z", down: "M4 7L.5 1H7.5Z", neutral: "M1 3H7V5H1Z" }[tone]} />
       </svg>
-      <bdi>
+      <bdi suppressHydrationWarning>
         {new Intl.NumberFormat(locale, { style: "percent", signDisplay: "exceptZero" }).format(
           whole / 100,
         )}

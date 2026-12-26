@@ -148,8 +148,9 @@ export function ChartBarLabel({
       aria-hidden="true"
       className="pointer-events-none absolute flex h-4 items-center justify-center overflow-hidden whitespace-nowrap rounded-xs bg-card/85 text-foreground tabular-nums leading-4 [print-color-adjust:exact]"
       style={style}
+      suppressHydrationWarning
     >
-      <bdi data-slot={`${slot}-bar-label-text`} className="px-0.5">
+      <bdi data-slot={`${slot}-bar-label-text`} className="px-0.5" suppressHydrationWarning>
         {text}
       </bdi>
     </span>

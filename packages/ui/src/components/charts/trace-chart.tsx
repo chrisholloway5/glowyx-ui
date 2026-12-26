@@ -465,6 +465,7 @@ function Bar({
               ? { left: `calc(${round(left)}% - 6px)`, transform: "translate(-100%, -50%)" }
               : { left: `calc(${round(left + width)}% + 6px)` }
           }
+          suppressHydrationWarning
         >
           {text}
         </bdi>
@@ -914,6 +915,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                   "--trace-sum": `calc(${widths.reduce((sum, wide) => sum + wide, 0)}ch + ${widths.length}rem)`,
                 } as CSSProperties
               }
+              suppressHydrationWarning
             >
               {parts.filter((part) => !isAfter(part))}
               <div
@@ -990,6 +992,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                 left: `${round(left)}%`,
                                 transform: `translateX(-${round(left)}%)`,
                               }}
+                              suppressHydrationWarning
                             >
                               {text}
                             </bdi>
@@ -1045,6 +1048,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                               <span
                                 data-slot={`${slot}-fold-text`}
                                 className="max-h-full truncate rounded-sm bg-card @max-md:hidden px-0.5 py-1 text-muted-foreground [writing-mode:vertical-rl]"
+                                suppressHydrationWarning
                               >
                                 {labels.fold(write(gap.length))}
                               </span>
@@ -1111,6 +1115,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                 "@max-md:pt-0.5 @max-md:pb-2",
                               )}
                               style={item.gap ? { marginTop: item.gap } : undefined}
+                              suppressHydrationWarning
                             >
                               <div
                                 {...as.gridcell}
@@ -1257,6 +1262,7 @@ export const TraceChart = forwardRef<HTMLElement, TraceChartProps>(function Trac
                                     "whitespace-nowrap ps-4 text-muted-foreground tabular-nums @max-md:hidden",
                                     column !== "group" && "text-end",
                                   )}
+                                  suppressHydrationWarning
                                 >
                                   {texts[column](node)}
                                 </div>
@@ -1377,6 +1383,7 @@ export const TraceChartToolbar = forwardRef<HTMLElement, TraceChartToolbarProps>
             <span
               data-slot="trace-chart-range"
               className="ms-auto text-muted-foreground tabular-nums"
+              suppressHydrationWarning
             >
               {counted ?? shown ?? write(tree.end - tree.start)}
             </span>
@@ -1462,6 +1469,7 @@ export const TraceChartDetails = forwardRef<HTMLElement, TraceChartDetailsProps>
                   "wrap-anywhere tabular-nums",
                   code && "whitespace-pre-wrap font-mono",
                 )}
+                suppressHydrationWarning
               >
                 {value}
               </dd>

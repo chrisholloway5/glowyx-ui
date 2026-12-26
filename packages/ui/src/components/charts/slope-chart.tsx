@@ -478,7 +478,11 @@ function Labels({
         const active = mark?.series === s;
         const strong = active || slope.front;
         const value = (
-          <bdi data-slot={`${slot}-value`} className="shrink-0 text-muted-foreground tabular-nums">
+          <bdi
+            data-slot={`${slot}-value`}
+            className="shrink-0 text-muted-foreground tabular-nums"
+            suppressHydrationWarning
+          >
             {slope.texts[column]}
           </bdi>
         );
@@ -909,6 +913,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SlopeChart(
           ...style,
         } as CSSProperties
       }
+      suppressHydrationWarning
     >
       <ChartPlot>
         <Lines slopes={slopes} screenRef={screenRef} />

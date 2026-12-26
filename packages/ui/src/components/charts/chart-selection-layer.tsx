@@ -99,7 +99,11 @@ export function SelectionLayer({
               : { right: `calc(${percent(100 - right)} + 0.5rem)`, marginTop: "0.5rem" }),
         }}
       >
-        <span data-slot={`${slot}-selection-pill-count`} aria-hidden="true">
+        <span
+          data-slot={`${slot}-selection-pill-count`}
+          aria-hidden="true"
+          suppressHydrationWarning
+        >
           {count}
         </span>
         {drawing ? null : (
@@ -192,7 +196,12 @@ export function SelectionToolbar({
         className="flex h-5 min-w-0 flex-1 flex-wrap justify-end overflow-hidden text-muted-foreground text-sm tabular-nums leading-5"
       >
         <span data-slot={`${slot}-selection-room`} className="h-5 w-px" />
-        <span data-slot={`${slot}-selection-count`} dir="auto" className="whitespace-nowrap">
+        <span
+          data-slot={`${slot}-selection-count`}
+          dir="auto"
+          className="whitespace-nowrap"
+          suppressHydrationWarning
+        >
           {text}
         </span>
       </span>

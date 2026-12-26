@@ -166,7 +166,11 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
                 : { background: steps.colors[step], color: steps.onColors[step] }
             }
           >
-            {n === null ? null : <bdi data-slot={`${slot}-value`}>{number.format(n)}</bdi>}
+            {n === null ? null : (
+              <bdi data-slot={`${slot}-value`} suppressHydrationWarning>
+                {number.format(n)}
+              </bdi>
+            )}
             {kind === "none" ? <span aria-hidden="true">–</span> : null}
             {n === null || running ? (
               <span data-slot={`${slot}-note`} className="sr-only">
@@ -196,7 +200,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
         numeric
         className={cn(side, "w-px text-muted-foreground", row && "border-border border-b pb-2")}
       >
-        <bdi>{text}</bdi>
+        <bdi suppressHydrationWarning>{text}</bdi>
       </TableCell>
     ) : null;
 
@@ -300,6 +304,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
                   data-slot={`${slot}-period`}
                   className="block"
                   style={{ minWidth: `${least}rem` }}
+                  suppressHydrationWarning
                 >
                   {plain.format(period)}
                 </span>

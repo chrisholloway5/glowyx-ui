@@ -233,6 +233,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
       textAnchor="middle"
       fontSize={fontSize}
       className={cn("font-semibold tabular-nums [unicode-bidi:plaintext]", color)}
+      suppressHydrationWarning
     >
       {text}
     </text>
@@ -348,6 +349,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                   <bdi
                     data-slot="liquid-gauge-target-value"
                     className="block whitespace-nowrap font-medium text-foreground tabular-nums"
+                    suppressHydrationWarning
                   >
                     {targetText}
                   </bdi>
@@ -389,6 +391,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
       "data-shape": shape,
       "data-size": size,
       "aria-label": label,
+      suppressHydrationWarning: true,
       // The role has to have a number between its ends, so without one it is a group with a text in it.
       ...(known
         ? {

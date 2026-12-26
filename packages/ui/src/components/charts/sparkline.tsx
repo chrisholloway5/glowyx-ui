@@ -325,6 +325,8 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
       ),
     },
     ref,
-    named ? { role: "img", "aria-label": name } : { "aria-hidden": "true" },
+    named
+      ? { role: "img", "aria-label": name, suppressHydrationWarning: true }
+      : { "aria-hidden": "true" },
   );
 });

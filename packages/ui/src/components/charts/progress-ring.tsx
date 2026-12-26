@@ -302,6 +302,7 @@ export const ProgressRing = forwardRef<HTMLElement, ProgressRingProps>(function 
           data-slot={`${slot}-box`}
           data-size={size}
           className={cn("@container relative max-w-full shrink-0", alone ? "w-full" : width)}
+          suppressHydrationWarning
           {...(isMeter
             ? {
                 role: "meter",
@@ -365,6 +366,7 @@ export const ProgressRing = forwardRef<HTMLElement, ProgressRingProps>(function 
                 style={{
                   fontSize: `min(2.25rem, ${round(96 / Math.max(4, (headline as string).length))}cqi)`,
                 }}
+                suppressHydrationWarning
               >
                 {headline}
               </bdi>
@@ -372,6 +374,7 @@ export const ProgressRing = forwardRef<HTMLElement, ProgressRingProps>(function 
                 <span
                   data-slot={`${slot}-center-note`}
                   className="line-clamp-2 max-w-[62%] wrap-anywhere text-[length:min(0.75rem,10cqi)] text-muted-foreground"
+                  suppressHydrationWarning
                 >
                   {note}
                 </span>

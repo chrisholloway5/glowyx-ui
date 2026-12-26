@@ -187,7 +187,11 @@ export function CalendarHeatmapGrid({
             data-slot={`${slot}-month`}
             className="rounded-lg border border-border p-2"
           >
-            <div data-slot={`${slot}-month-name`} className="mb-1 font-medium leading-4">
+            <div
+              data-slot={`${slot}-month-name`}
+              className="mb-1 font-medium leading-4"
+              suppressHydrationWarning
+            >
               {formatDate(block.id, { locale })}
             </div>
             {showDays === "none" ? null : (
@@ -198,7 +202,7 @@ export function CalendarHeatmapGrid({
               >
                 {names.map((name, at) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: a letter is its weekday, and Tuesday and Thursday share one
-                  <span key={at} data-slot={`${slot}-weekday`}>
+                  <span key={at} data-slot={`${slot}-weekday`} suppressHydrationWarning>
                     {name}
                   </span>
                 ))}
@@ -235,6 +239,7 @@ export function CalendarHeatmapGrid({
               key={at}
               data-slot={`${slot}-weekday`}
               className="flex items-center whitespace-nowrap leading-none"
+              suppressHydrationWarning
             >
               {name}
             </span>
@@ -263,6 +268,7 @@ export function CalendarHeatmapGrid({
                 data-slot={`${slot}-month-name`}
                 className={cn("whitespace-nowrap", isYear(month) && "font-medium text-foreground")}
                 style={{ gridRow: 1, gridColumn: `${week + 1} / -1` }}
+                suppressHydrationWarning
               >
                 {nameOf(month)}
               </span>

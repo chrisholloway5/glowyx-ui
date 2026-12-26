@@ -302,7 +302,7 @@ function LastPrice({
               ),
         }}
       >
-        <bdi>{formatValue(price, 0)}</bdi>
+        <bdi suppressHydrationWarning>{formatValue(price, 0)}</bdi>
       </span>
     </div>
   );

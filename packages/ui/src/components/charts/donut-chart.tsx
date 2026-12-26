@@ -431,6 +431,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                         style={{
                           fontSize: `min(var(--text-2xl, 1.5rem), ${round(textSize)}cqi)`,
                         }}
+                        suppressHydrationWarning
                       >
                         {headline}
                       </bdi>
@@ -469,7 +470,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
             )}
           </div>
           {description ? (
-            <p data-slot="donut-chart-description" id={descriptionId} className="sr-only">
+            <p
+              data-slot="donut-chart-description"
+              id={descriptionId}
+              className="sr-only"
+              suppressHydrationWarning
+            >
               {description}
             </p>
           ) : null}

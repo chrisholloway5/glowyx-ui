@@ -240,6 +240,7 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
               ? {}
               : { [upright ? "width" : "height"]: `calc(${track} + 0.625rem)` }),
           }}
+          suppressHydrationWarning
         >
           {overflow ? (
             <svg
@@ -388,7 +389,11 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
       className={cn("flex min-w-0 items-center gap-1.5", strong && "font-medium text-foreground")}
     >
       {sample}
-      <span data-slot={`${slot}-key-text`} className="wrap-anywhere min-w-0">
+      <span
+        data-slot={`${slot}-key-text`}
+        className="wrap-anywhere min-w-0"
+        suppressHydrationWarning
+      >
         {text}
       </span>
     </span>
@@ -485,7 +490,12 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
             </div>
           ) : null}
           {words ? (
-            <p data-slot={`${slot}-description`} id={id} className="sr-only">
+            <p
+              data-slot={`${slot}-description`}
+              id={id}
+              className="sr-only"
+              suppressHydrationWarning
+            >
               {words}
             </p>
           ) : null}
@@ -497,6 +507,7 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
       // A meter has to have a number.
       role: values ? "figure" : single ? "meter" : "group",
       "aria-label": label,
+      suppressHydrationWarning: true,
       ...(words ? { "aria-describedby": id } : {}),
       ...(single ? pointers[0]?.says : {}),
       "data-orientation": upright ? "vertical" : "horizontal",

@@ -384,7 +384,7 @@ export const ChartLegend = forwardRef<HTMLElement, ChartLegendProps>(function Ch
                       i === 0 && "text-foreground",
                     )}
                   >
-                    <bdi>{texts[item.key]}</bdi>
+                    <bdi suppressHydrationWarning>{texts[item.key]}</bdi>
                   </td>
                 ) : null,
               )}

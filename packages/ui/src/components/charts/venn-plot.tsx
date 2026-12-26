@@ -126,6 +126,7 @@ export function VennPlot({
                 x2={round(line.toX)}
                 y2={round(line.toY)}
                 className="stroke-muted-foreground [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
+                suppressHydrationWarning
               />
               <circle
                 data-slot={`${slot}-line-end`}
@@ -164,9 +165,10 @@ export function VennPlot({
             aria-hidden="true"
             className="pointer-events-none absolute w-max -translate-1/2 whitespace-nowrap text-center text-foreground text-sm tabular-nums @max-[20rem]:text-xs"
             style={percent(text)}
+            suppressHydrationWarning
           >
             {words.map((word) => (
-              <bdi key={word} className="block" data-slot={`${slot}-word`}>
+              <bdi key={word} className="block" data-slot={`${slot}-word`} suppressHydrationWarning>
                 {word}
               </bdi>
             ))}

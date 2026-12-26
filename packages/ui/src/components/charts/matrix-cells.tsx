@@ -226,6 +226,7 @@ const Cells = memo(function Cells({
                 circle && !missing && "absolute inset-x-0 bottom-0.5",
                 missing && "rounded-sm bg-card px-0.5",
               )}
+              suppressHydrationWarning
             >
               {text}
             </span>
@@ -505,6 +506,7 @@ export function MatrixCells({
             : {}),
         } as CSSProperties
       }
+      suppressHydrationWarning
     >
       <div
         data-slot={`${slot}-grid`}
@@ -711,7 +713,11 @@ export function MatrixCells({
             <span data-slot={`${slot}-total-room`} className="w-10 shrink-0">
               <TotalBar slot={slot} style={{ width: shareOf(share) }} className="h-1" />
             </span>
-            <span data-slot={`${slot}-total`} className="whitespace-nowrap tabular-nums">
+            <span
+              data-slot={`${slot}-total`}
+              className="whitespace-nowrap tabular-nums"
+              suppressHydrationWarning
+            >
               {text}
             </span>
           </span>
@@ -744,6 +750,7 @@ export function MatrixCells({
             <span
               data-slot={`${slot}-total`}
               className={cn("hidden whitespace-nowrap leading-4 tabular-nums", sumRoom)}
+              suppressHydrationWarning
             >
               {text}
             </span>

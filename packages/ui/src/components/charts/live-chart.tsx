@@ -573,7 +573,11 @@ function Drawing({
                   className="size-1.5 shrink-0 rounded-full bg-(--chart-color) [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
                 />
               ) : null}
-              <bdi data-slot="live-chart-value-text" className="min-w-0 truncate">
+              <bdi
+                data-slot="live-chart-value-text"
+                className="min-w-0 truncate"
+                suppressHydrationWarning
+              >
                 {latest ? write(s, latest.value) : ""}
               </bdi>
             </span>,
@@ -596,6 +600,7 @@ function Drawing({
               (ticks.length - i) % 2 === 0 && "@max-sm:hidden",
             )}
             style={{ left: `${round(place)}%`, translate: `${centredInside(place)} 0` }}
+            suppressHydrationWarning
           >
             {text}
           </span>

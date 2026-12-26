@@ -681,7 +681,7 @@ export function ChartEndLabels({ keys, side = "end", labelText }: ChartEndLabels
               data-place={round(place)}
               className={cn("min-w-0 truncate", meant === item.index && "font-medium")}
             >
-              <bdi>{text}</bdi>
+              <bdi suppressHydrationWarning>{text}</bdi>
             </span>
           </span>
         );

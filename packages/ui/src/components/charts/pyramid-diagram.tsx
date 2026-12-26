@@ -340,6 +340,7 @@ export const PyramidDiagram = forwardRef<HTMLElement, PyramidDiagramProps>(funct
                         <bdi
                           data-slot={`${slot}-value`}
                           className="text-muted-foreground tabular-nums"
+                          suppressHydrationWarning
                         >
                           {written[i]}
                         </bdi>

@@ -199,6 +199,7 @@ function PanelValue({
               data-slot={`${slot}-value-text`}
               className="text-end text-muted-foreground tabular-nums"
               style={{ minWidth: `${widths[s] ?? 0}ch` }}
+              suppressHydrationWarning
             >
               {write(group.values[s]?.[at] ?? null)}
             </bdi>
@@ -322,6 +323,7 @@ function Stage({
         className="peer pointer-events-none absolute inset-x-0 top-0 m-0 h-6 w-full opacity-0 outline-none"
         aria-label={label}
         aria-describedby={descriptionId}
+        suppressHydrationWarning
         {...cursor.input}
       />
       {children}
@@ -557,7 +559,12 @@ function Panels({
                     </div>
                   </ChartContext.Provider>
                 </div>
-                <p id={wordsId} data-slot={`${slot}-summary`} className="sr-only">
+                <p
+                  id={wordsId}
+                  data-slot={`${slot}-summary`}
+                  className="sr-only"
+                  suppressHydrationWarning
+                >
                   {words}
                 </p>
               </figure>

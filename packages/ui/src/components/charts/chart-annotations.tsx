@@ -396,6 +396,7 @@ function Labels({ placed }: { placed: readonly PlacedAnnotation[] }) {
           dir="auto"
           className={cn(pill, band ? "left-1" : "right-1")}
           style={{ top: `calc(${round(at)}% + ${round(shift)}px)` }}
+          suppressHydrationWarning
         >
           {item.label}
         </span>
@@ -637,7 +638,9 @@ export function AnnotationList({
   return (
     <ul data-slot={`${slot}-annotations`} className="sr-only">
       {placed.map(({ key, words }) => (
-        <li key={key}>{words}</li>
+        <li key={key} suppressHydrationWarning>
+          {words}
+        </li>
       ))}
     </ul>
   );

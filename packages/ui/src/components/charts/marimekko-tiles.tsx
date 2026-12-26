@@ -100,6 +100,7 @@ export function MarimekkoTiles({
           "--bottom": below ? "0px" : "0.5rem",
         } as CSSProperties
       }
+      suppressHydrationWarning
     >
       <MarimekkoNames
         {...names}
@@ -165,8 +166,13 @@ export function MarimekkoTiles({
                       maxWidth: `clamp(0px, (100cqw - ${longestText([text]) + 1.5}ch) * 9999, 20rem)`,
                       maxHeight: "clamp(0px, (100cqh - 1.25rem) * 9999, 1rem)",
                     }}
+                    suppressHydrationWarning
                   >
-                    <bdi data-slot={`${slot}-number-text`} className="px-0.5">
+                    <bdi
+                      data-slot={`${slot}-number-text`}
+                      className="px-0.5"
+                      suppressHydrationWarning
+                    >
                       {text}
                     </bdi>
                   </span>

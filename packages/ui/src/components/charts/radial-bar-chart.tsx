@@ -241,7 +241,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
         >
           {ring.name}
         </bdi>{" "}
-        <bdi data-slot={`${slot}-value`} className="text-muted-foreground tabular-nums">
+        <bdi
+          data-slot={`${slot}-value`}
+          className="text-muted-foreground tabular-nums"
+          suppressHydrationWarning
+        >
           {written(ring)}
         </bdi>
       </Tag>

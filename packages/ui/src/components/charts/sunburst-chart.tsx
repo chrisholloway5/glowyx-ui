@@ -592,6 +592,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
               <bdi
                 data-slot={`${slot}-middle-value`}
                 className="max-w-full truncate font-semibold text-sm tabular-nums @xs:text-lg"
+                suppressHydrationWarning
               >
                 {amounts.format((middle ?? view).value)}
               </bdi>
@@ -599,6 +600,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
                 <bdi
                   data-slot={`${slot}-middle-share`}
                   className="max-w-full truncate text-[0.6875rem] text-muted-foreground tabular-nums leading-tight"
+                  suppressHydrationWarning
                 >
                   {ofAll((middle ?? view).value)}
                 </bdi>

@@ -180,6 +180,7 @@ function LowerLabels({
                     ...(wrap ? { width: "max-content" } : {}),
                   }
             }
+            suppressHydrationWarning
           >
             {icon ? (
               <span
@@ -205,7 +206,7 @@ function LowerLabels({
                 className={cn(text, "absolute top-0 max-w-full truncate")}
                 style={{ left: `${round(place)}%`, translate: `${centredInside(place)} 0` }}
               >
-                <bdi>{major}</bdi>
+                <bdi suppressHydrationWarning>{major}</bdi>
               </span>
             ) : (
               <span
@@ -220,7 +221,7 @@ function LowerLabels({
                   width: `calc(${round(next - place)}% - ${i === majors.length - 2 ? 1.5 : 0}rem)`,
                 }}
               >
-                <bdi>{major}</bdi>
+                <bdi suppressHydrationWarning>{major}</bdi>
               </span>
             );
           })}
@@ -451,6 +452,7 @@ export function ChartValueAxis({
           <bdi
             data-slot={`${slot}-tick-text`}
             className={cn(inside && "rounded-sm bg-card/85 px-1 [print-color-adjust:exact]")}
+            suppressHydrationWarning
           >
             {tick.text}
           </bdi>

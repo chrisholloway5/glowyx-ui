@@ -286,7 +286,7 @@ const Inner = forwardRef<HTMLElement, ErasedProps>(function ChartTable(
                     )}
                   >
                     {/* Not by dir on the cell: a name in another direction would keep it at the other side. */}
-                    <bdi>{names[row]}</bdi>
+                    <bdi suppressHydrationWarning>{names[row]}</bdi>
                   </th>
                   {columns.map(({ key, values, format: writer, style, low, span }) => {
                     const value = values[row] ?? null;
@@ -308,7 +308,11 @@ const Inner = forwardRef<HTMLElement, ErasedProps>(function ChartTable(
                           data-slot="chart-table-value"
                           className={cn("relative", value === null && "text-muted-foreground")}
                         >
-                          {value === null ? noValueLabel : <bdi>{writer.format(value)}</bdi>}
+                          {value === null ? (
+                            noValueLabel
+                          ) : (
+                            <bdi suppressHydrationWarning>{writer.format(value)}</bdi>
+                          )}
                         </span>
                       </TableCell>
                     );
@@ -333,7 +337,11 @@ const Inner = forwardRef<HTMLElement, ErasedProps>(function ChartTable(
                   </th>
                   {columns.map(({ key, result, format: writer }) => (
                     <TableCell key={key} className={cn(cell, "text-end tabular-nums")}>
-                      {result === null ? noValueLabel : <bdi>{writer.format(result)}</bdi>}
+                      {result === null ? (
+                        noValueLabel
+                      ) : (
+                        <bdi suppressHydrationWarning>{writer.format(result)}</bdi>
+                      )}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -361,6 +369,7 @@ const Inner = forwardRef<HTMLElement, ErasedProps>(function ChartTable(
                 data-slot="chart-table-status"
                 role="status"
                 className="text-center text-muted-foreground text-xs tabular-nums"
+                suppressHydrationWarning
               >
                 {fillTemplate(text.shown, {
                   from: numbers.format(current * maxRows + 1),

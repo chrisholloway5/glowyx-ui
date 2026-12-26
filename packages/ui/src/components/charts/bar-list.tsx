@@ -363,7 +363,9 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                 </span>
                 <span data-slot={`${slot}-value`} className={cn(cell, "relative font-medium")}>
                   {comma}
-                  <bdi>{own === null ? noValueLabel : number.format(own)}</bdi>
+                  <bdi suppressHydrationWarning>
+                    {own === null ? noValueLabel : number.format(own)}
+                  </bdi>
                 </span>
                 {share ? (
                   <span
@@ -373,7 +375,9 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                     {own === null ? null : (
                       <>
                         {comma}
-                        <bdi>{part === 0 && own > 0 ? `<${percent(0.01)}` : percent(part)}</bdi>
+                        <bdi suppressHydrationWarning>
+                          {part === 0 && own > 0 ? `<${percent(0.01)}` : percent(part)}
+                        </bdi>
                       </>
                     )}
                   </span>
@@ -391,7 +395,11 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                       </>
                     ) : (
                       <>
-                        <span data-slot={`${slot}-change-words`} className="sr-only">
+                        <span
+                          data-slot={`${slot}-change-words`}
+                          className="sr-only"
+                          suppressHydrationWarning
+                        >
                           {`, ${changeText(change.way, percent(Math.abs(change.by), { maximumFractionDigits: 1 }))}`}
                         </span>
                         <span
@@ -408,7 +416,7 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                           >
                             <path d={arrows[change.way]} />
                           </svg>
-                          <bdi>
+                          <bdi suppressHydrationWarning>
                             {percent(change.by, {
                               maximumFractionDigits: 1,
                               signDisplay: "exceptZero",

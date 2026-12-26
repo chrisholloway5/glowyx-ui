@@ -355,6 +355,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
                         patterns || dimmed ? "var(--card-foreground)" : shadeOf(color, 0).text,
                     } as CSSProperties
                   }
+                  suppressHydrationWarning
                 >
                   {written[i]}
                 </bdi>
@@ -407,13 +408,13 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
                   data-slot={`${slot}-value`}
                   className="whitespace-nowrap py-0.5 text-end tabular-nums"
                 >
-                  <bdi>{entry.text}</bdi>
+                  <bdi suppressHydrationWarning>{entry.text}</bdi>
                 </td>
                 <td
                   data-slot={`${slot}-share`}
                   className="whitespace-nowrap py-0.5 ps-4 text-end text-muted-foreground tabular-nums"
                 >
-                  <bdi>{entry.share}</bdi>
+                  <bdi suppressHydrationWarning>{entry.share}</bdi>
                 </td>
               </tr>
             ))}
@@ -440,11 +441,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
                 data-slot={`${slot}-value`}
                 className="wrap-anywhere min-w-0 text-muted-foreground tabular-nums"
               >
-                <bdi>{entry.text}</bdi>
+                <bdi suppressHydrationWarning>{entry.text}</bdi>
                 {entry.share ? (
                   <>
                     {", "}
-                    <bdi>{entry.share}</bdi>
+                    <bdi suppressHydrationWarning>{entry.share}</bdi>
                   </>
                 ) : null}
               </span>
@@ -456,6 +457,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
         <p
           data-slot={`${slot}-over`}
           className={cn("font-medium text-destructive", legend === "none" && "sr-only")}
+          suppressHydrationWarning
         >
           {excess}
         </p>

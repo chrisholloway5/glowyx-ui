@@ -458,6 +458,7 @@ function DrawnChart({
         data-base-ui-swipe-ignore="x"
         className="@container relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[input:focus-visible]:ring-ring"
         style={{ "--chart-gutter": gutter } as CSSProperties}
+        suppressHydrationWarning
         {...cursor.plot}
       >
         <div
@@ -473,7 +474,7 @@ function DrawnChart({
               style={{ top: `${tick.y}%`, translate: "0 -50%" }}
             >
               {/* A right-to-left page would move a minus sign to the number's other end. */}
-              <bdi>{tickTexts[i]}</bdi>
+              <bdi suppressHydrationWarning>{tickTexts[i]}</bdi>
             </span>
           ))}
         </div>
@@ -491,6 +492,7 @@ function DrawnChart({
           max={count - 1}
           step={1}
           value={current}
+          suppressHydrationWarning
           {...cursor.input}
         />
         {cursor.active === null ? null : (
@@ -560,6 +562,7 @@ function DrawnChart({
             "--chart-label-slot": labelSlot(count, currentStride, mode),
           } as CSSProperties
         }
+        suppressHydrationWarning
       >
         {rows.map((row, i) => {
           const at = x(i);
@@ -586,7 +589,12 @@ function DrawnChart({
         })}
       </div>
       {description ? (
-        <p data-slot={`${chart}-description`} id={descriptionId} className="sr-only">
+        <p
+          data-slot={`${chart}-description`}
+          id={descriptionId}
+          className="sr-only"
+          suppressHydrationWarning
+        >
           {description}
         </p>
       ) : null}
@@ -612,7 +620,9 @@ function DrawnChart({
                 {series.map((item, s) => {
                   const value = valueAt(s, i);
                   return (
-                    <td key={item.key}>{value === null ? noValueLabel : formatValue(value)}</td>
+                    <td key={item.key} suppressHydrationWarning>
+                      {value === null ? noValueLabel : formatValue(value)}
+                    </td>
                   );
                 })}
               </tr>

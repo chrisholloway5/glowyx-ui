@@ -180,7 +180,7 @@ const alarms = signals.flatMap((found, row) => (found.length > 0 ? [row] : []));
   accessibility: `${chartAccessibility} The slider adds what is out of the ordinary to a value, such as "Above the upper limit of 504 g", a list after the plot names every such value, and the last column of the table has them too. The marks differ by shape and size besides colour: a ringed diamond for a value beyond a limit, a square for a run and a triangle for a trend.`,
   motion: chartFrameMotion,
   size: {
-    limit: 3_500,
+    limit: 3_600,
     why: "Limits by phase, zones, signals with their shapes and the words for each of them belong to one chart, or a value is marked without a reason.",
   },
 } as const satisfies Item;

@@ -299,6 +299,7 @@ function Extremes() {
               top: `${round(y)}%`,
               translate: `${shift} ${beside ? "-50%" : above ? "calc(-100% - 5px)" : "5px"}`,
             }}
+            suppressHydrationWarning
           >
             {frame.formatValue(value, series)}
           </span>

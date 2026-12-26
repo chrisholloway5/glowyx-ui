@@ -146,6 +146,7 @@ export function TileMapTiles({ cells, grid, showValues, active, picked }: TileMa
                   !showValues && "not-forced-colors:hidden",
                 )}
                 style={{ fontSize: `min(28cqi, ${round(150 / letters)}cqi, 0.75rem)` }}
+                suppressHydrationWarning
               >
                 {mark}
               </bdi>
