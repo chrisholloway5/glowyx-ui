@@ -48,6 +48,9 @@ let round = 0;
 const tell = () => {
   for (const listener of [...listeners]) listener();
 };
+/** Whether a message says that the server doesn't answer. It goes with the next answer. */
+let isSilent = false;
+
 let left = 0;
 const onLeave = () => {
   left = Date.now();
@@ -90,14 +93,19 @@ function ask<T>(key: string, load: Load<T>, again = false) {
     tell();
   };
   load(request.signal).then(
-    (data) => settle({ data }),
+    (data) => {
+      settle({ data });
+      if (isSilent) toast.dismiss("silent");
+      isSilent = false;
+    },
     (error: unknown) => {
       const isKept = last?.data !== undefined && !(error instanceof NotAllowed);
       settle({ data: isKept ? last.data : undefined, error });
       // What stands there stays, with a form that somebody may be filling in, but not without a word.
       if (isKept && !request.signal.aborted) {
+        isSilent = true;
         toast.warning("The server doesn’t answer", {
-          id: "stale",
+          id: "silent",
           description: "What stands here may have changed in the meantime.",
         });
       }
