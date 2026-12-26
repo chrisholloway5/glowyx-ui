@@ -1028,6 +1028,10 @@
       "types": "./dist/components/ui/empty-state.d.ts",
       "default": "./dist/components/ui/empty-state.js"
     },
+    "./enter-exit": {
+      "types": "./dist/components/effects/enter-exit.d.ts",
+      "default": "./dist/components/effects/enter-exit.js"
+    },
     "./error-boundary": {
       "types": "./dist/components/ui/error-boundary.d.ts",
       "default": "./dist/components/ui/error-boundary.js"
@@ -2504,6 +2508,10 @@
       "types": "./dist/components/effects/shimmer-text.d.ts",
       "default": "./dist/components/effects/shimmer-text.js"
     },
+    "./shine-sweep": {
+      "types": "./dist/components/effects/shine-sweep.d.ts",
+      "default": "./dist/components/effects/shine-sweep.js"
+    },
     "./shipping-options": {
       "types": "./dist/components/ui/shipping-options.d.ts",
       "default": "./dist/components/ui/shipping-options.js"
@@ -3575,6 +3583,10 @@
     "./weekday-picker": {
       "types": "./dist/components/ui/weekday-picker.d.ts",
       "default": "./dist/components/ui/weekday-picker.js"
+    },
+    "./weight-text": {
+      "types": "./dist/components/effects/weight-text.d.ts",
+      "default": "./dist/components/effects/weight-text.js"
     },
     "./wheel-picker": {
       "types": "./dist/components/ui/wheel-picker.d.ts",

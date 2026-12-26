@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 659,
+    "components": 662,
     "templates": 2,
     "icons": 7085,
     "fonts": 532,
@@ -159,7 +159,8 @@
       "split-text-order": "Split Text: order | Starts the letters or words from the middle, the ends or in a scattered order.",
       "spoiler-text": "Spoiler Text | Covers a few words until the reader asks to see them.",
       "text-ring": "Text Ring | A round seal of slowly turning text, with an icon or a button in its middle.",
-      "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play."
+      "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play.",
+      "weight-text": "Weight Text | Letters of a variable font that grow bolder and lighter without moving the line."
     },
     "background-effects": {
       "media-backdrop": "Media Backdrop | A picture or a silent film that fills a section, with words readable on top.",
@@ -168,10 +169,12 @@
     "interactive-effects": {
       "confetti": "Confetti | Paper and streamers for a moment worth celebrating, once and gone.",
       "curtain-reveal": "Curtain Reveal | The page slides up off a footer that waited below it, or over a title.",
+      "enter-exit": "Enter and Exit | Lets something come in softly, and leave softly before it is taken out of the page.",
       "floating-reactions": "Floating Reactions | Reactions that rise and drift away over a stream or a call.",
       "preview-list": "Preview List | A list of links that shows a picture of each one as you go through it.",
       "scroll-stage": "Scroll Stage | A screen or video that rises, straightens or grows to full width on scroll.",
       "scroll-story": "Scroll Story | Steps of text scroll past a picture that stays and follows along.",
+      "shine-sweep": "Shine Sweep | One band of light that passes over a button, a badge, a card or a picture.",
       "sideways-scroll": "Sideways Scroll | A row of panels that goes sideways while the page scrolls down.",
       "smooth-list": "Smooth List | A list or grid whose items glide to their new places when it is sorted or filtered.",
       "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll."

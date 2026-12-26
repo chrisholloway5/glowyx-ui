@@ -80,6 +80,12 @@ export const guide: Guide = {
             <Names ids={frames()} /> show a page or a player that you name. If it belongs to another
             site, allow that site in <InlineCode>frame-src</InlineCode>.
           </P>
+          <P>
+            The page that you hand to <Names ids={["sandbox-preview"]} /> as{" "}
+            <InlineCode>html</InlineCode> is under your policy too. Its own scripts run only with{" "}
+            <InlineCode>'unsafe-inline'</InlineCode> for scripts, which a nonce switches off. Serve
+            such a page from another domain, and give its address to <InlineCode>src</InlineCode>.
+          </P>
           <SubHeading>Pictures</SubHeading>
           {drawnWithData.length > 0 ? (
             <P>

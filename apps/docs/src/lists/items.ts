@@ -365,6 +365,7 @@ import emojiEnItem from "../content/items/emoji-en.ts";
 import emptyIllustrationsItem from "../content/items/empty-illustrations.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
+import enterExitItem from "../content/items/enter-exit.ts";
 import errorBoundaryItem from "../content/items/error-boundary.ts";
 import errorIllustrationsItem from "../content/items/error-illustrations.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
@@ -1462,6 +1463,7 @@ import shareFrameItem from "../content/items/share-frame.ts";
 import shareMenuItem from "../content/items/share-menu.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
+import shineSweepItem from "../content/items/shine-sweep.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
@@ -1823,6 +1825,7 @@ import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
 import weekPickerItem from "../content/items/week-picker.ts";
 import weekdayPickerItem from "../content/items/weekday-picker.ts";
+import weightTextItem from "../content/items/weight-text.ts";
 import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
 import windowPlaceItem from "../content/items/window-place.ts";
@@ -2269,6 +2272,7 @@ export const items = listOf(
   textRingItem,
   typewriterItem,
   waveTextItem,
+  weightTextItem,
   auroraItem,
   beamsItem,
   gridPatternItem,
@@ -2285,6 +2289,7 @@ export const items = listOf(
   confettiItem,
   curtainRevealItem,
   dockItem,
+  enterExitItem,
   expandingCardItem,
   expandingPanelsItem,
   flipCardItem,
@@ -2304,6 +2309,7 @@ export const items = listOf(
   scrollSceneItem,
   scrollStageItem,
   scrollStoryItem,
+  shineSweepItem,
   sidewaysScrollItem,
   smoothListItem,
   spotlightCardItem,
