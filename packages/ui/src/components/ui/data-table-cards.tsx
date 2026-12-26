@@ -355,7 +355,7 @@ function OneCard({
       }
       className={cn(
         // Holds the hidden words, which would otherwise escape a scrolling container.
-        "@container/data-table-card relative h-full min-w-0 transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
+        "@container/data-table-card relative h-full min-w-0 [contain-intrinsic-inline-size:min(16rem,75vw)] transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
         surfaces[surface].card,
         children ? surface !== "lines" && "overflow-hidden" : pads[size],
         isSelected && [
