@@ -115,7 +115,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 |---|---|
 | Docs site | On a push to `main` and once a day: takes the pictures of new and changed pieces, builds and deploys the site, then checks what is live |
 | Guides | Follows each install guide in an empty folder, weekly and when a guide changes |
-| Release | Checks a version and stages it on npm, for the owner to approve |
+| Release | Checks a version, stages it on npm for the owner to approve, and adds the same file and its signed provenance to the GitHub Release |
 | Fuzzing | Tries what reads texts, numbers, dates and files on inputs that nobody thought of, for half an hour each week ([how](https://github.com/chrisholloway5/glowyx-ui/blob/main/CONTRIBUTING.md#fuzz-tests)) |
 | CodeQL | Security scanning of code and workflows |
 | Dependency review | Fails a pull request that adds a vulnerable dependency |
