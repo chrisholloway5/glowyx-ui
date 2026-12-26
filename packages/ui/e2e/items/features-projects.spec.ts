@@ -52,9 +52,9 @@ test("takes a press anywhere on a project, and shows focus round all of it", asy
     .click({ position: { x: 60, y: 60 } });
   await expect(page).toHaveURL(/#long-meadow$/);
   const link = page.getByRole("link", { name: "A room for one chair" });
-  await link.focus();
-  await page.keyboard.press("Shift+Tab");
+  // A key first, or the browser takes the focus for one of the mouse. WebKit's Tab leaves links out.
   await page.keyboard.press("Tab");
+  await link.focus();
   const [ring, item] = await Promise.all([
     link.evaluate((el) => getComputedStyle(el, "::after").outlineStyle),
     link.evaluate((el) => {
