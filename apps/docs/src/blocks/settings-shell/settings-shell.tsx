@@ -141,6 +141,8 @@ export function SettingsShell({
   const open = pageOf(groups, path);
   const isClosed = open !== undefined && !may(open.page);
 
+  const line = isClosed || pageDescription === undefined ? open?.page.text : pageDescription;
+
   const Title = `h${headingLevel}` as "h1";
   const query = words.trim();
   const hits = query
@@ -244,11 +246,7 @@ export function SettingsShell({
                 </Title>
                 {!isClosed && actions}
               </div>
-              {(pageDescription ?? open?.page.text) && (
-                <p className="text-pretty text-muted-foreground">
-                  {pageDescription ?? open?.page.text}
-                </p>
-              )}
+              {line && <p className="text-pretty text-muted-foreground">{line}</p>}
             </header>
             {isClosed ? (
               <Closed
@@ -284,18 +282,19 @@ export function SettingsShell({
  * gives does so for a link to the page that is open already.
  */
 function useArrival(page: RefObject<HTMLElement | null>, path: string) {
-  const again = useRef<(id: string) => void>(() => {});
+  const again = useRef<(id: string) => unknown>(() => {});
   // biome-ignore lint/correctness/useExhaustiveDependencies: another page is another place to arrive at
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let lit: HTMLElement | undefined;
+    let later: MutationObserver | undefined;
     const goOut = () => {
       clearTimeout(timer);
       lit?.removeAttribute("data-found");
     };
     const arrive = (id: string) => {
       const place = id && document.getElementById(id);
-      if (!place || !page.current?.contains(place)) return;
+      if (!place || !page.current?.contains(place)) return false;
       goOut();
       lit = place;
       place.setAttribute("data-found", "");
@@ -303,20 +302,35 @@ function useArrival(page: RefObject<HTMLElement | null>, path: string) {
       if (!place.hasAttribute("tabindex")) place.tabIndex = -1;
       place.focus({ preventScroll: true });
       place.scrollIntoView?.({ block: "start" });
+      return true;
     };
+    const stop = () => later?.disconnect();
     const read = () => {
+      stop();
+      let id = "";
       try {
-        arrive(decodeURIComponent(window.location.hash.slice(1)));
+        id = decodeURIComponent(window.location.hash.slice(1));
       } catch {
         // A broken percent sign names nothing.
       }
+      if (!id || arrive(id) || !page.current) return;
+      // The page may still be loading. Whoever does something meanwhile stays where they are.
+      later = new MutationObserver(() => {
+        if (arrive(id)) stop();
+      });
+      later.observe(page.current, { childList: true, subtree: true });
     };
     again.current = arrive;
     read();
     window.addEventListener("hashchange", read);
+    window.addEventListener("pointerdown", stop, true);
+    window.addEventListener("keydown", stop, true);
     return () => {
       goOut();
+      stop();
       window.removeEventListener("hashchange", read);
+      window.removeEventListener("pointerdown", stop, true);
+      window.removeEventListener("keydown", stop, true);
     };
   }, [path, page]);
   return (href: string) => {
@@ -441,7 +455,7 @@ function Everything({
                   )}
                 </SettingsRowLabel>
                 <SettingsRowDescription>
-                  {marks[page.href] && (
+                  {may(page) && marks[page.href] && (
                     <>
                       <span className="font-medium text-destructive">{marks[page.href]}.</span>{" "}
                     </>

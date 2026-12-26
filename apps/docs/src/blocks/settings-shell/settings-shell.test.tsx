@@ -104,6 +104,30 @@ describe("the list of pages", () => {
   });
 });
 
+describe("the line below the title", () => {
+  it("is left out with null, and tells nothing of a page that is closed", () => {
+    const { rerender } = render(<SettingsShell pageDescription={null} />);
+    expect(screen.queryByText(general?.text ?? "")).not.toBeInTheDocument();
+    const billing = pages.find(({ href }) => href === "/settings/billing");
+    rerender(
+      <SettingsShell path="/settings/billing" rights={[]} pageDescription="It ends in 4242." />,
+    );
+    expect(screen.queryByText("It ends in 4242.")).not.toBeInTheDocument();
+    expect(screen.getByText(billing?.text ?? "")).toBeInTheDocument();
+  });
+
+  it("says nothing in either list about what waits on a page that is closed", () => {
+    const { rerender } = render(
+      <SettingsShell rights={[]} marks={{ "/settings/billing": "Refused" }} />,
+    );
+    expect(screen.queryByText("Refused")).not.toBeInTheDocument();
+    rerender(
+      <SettingsShell path="/settings" rights={[]} marks={{ "/settings/billing": "Refused" }} />,
+    );
+    expect(screen.queryByText(/Refused/)).not.toBeInTheDocument();
+  });
+});
+
 describe("the search", () => {
   const field = () => screen.getByRole("searchbox", { name: labels.search });
   const hits = () => names(screen.getByRole("navigation", { name: labels.search }));
@@ -171,6 +195,30 @@ describe("arriving at a panel", () => {
     await user.type(screen.getByRole("searchbox", { name: labels.search }), "close the workspace");
     await user.keyboard("{Enter}");
     expect(screen.getByRole("region", { name: samplePage.end })).toHaveFocus();
+  });
+
+  it("waits for a page that is still on its way, and arrives once", async () => {
+    window.history.replaceState(null, "", "/settings/general#end");
+    const { rerender } = render(<SettingsShell loading />);
+    expect(document.body).toHaveFocus();
+    rerender(<SettingsShell />);
+    const panel = () => screen.getByRole("region", { name: samplePage.end });
+    await waitFor(() => expect(panel()).toHaveFocus());
+    // Loading anew brings nobody back from where they are by now.
+    act(() => screen.getByLabelText(labels.sample.workspaceName).focus());
+    rerender(<SettingsShell loading />);
+    rerender(<SettingsShell />);
+    await act(async () => {});
+    expect(panel()).not.toHaveFocus();
+  });
+
+  it("leaves whoever does something else meanwhile where they are", async () => {
+    window.history.replaceState(null, "", "/settings/general#end");
+    const { rerender } = render(<SettingsShell loading />);
+    await userEvent.setup().click(screen.getByRole("searchbox", { name: labels.search }));
+    rerender(<SettingsShell />);
+    await act(async () => {});
+    expect(screen.getByRole("searchbox", { name: labels.search })).toHaveFocus();
   });
 
   it("lets an address be that names nothing, or is broken", () => {

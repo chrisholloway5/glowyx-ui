@@ -26,7 +26,7 @@ export default {
       text: "All pages stand once, as `groups` in `settings-shell-data.tsx`. The column, the list at `/settings` and the search are made from that list. `/settings` is a page of its own: on a phone it is the way in, and each page leads back to it.",
     },
     {
-      text: "`places` are the single settings of a page, for the search. The `id` is that of the panel or the row on the page, and `words` what else people call it. Whoever follows a hit lands on that panel, which is lit up for a moment.",
+      text: "`places` are the single settings of a page, for the search. The `id` is that of the panel or the row on the page, and `words` what else people call it. Whoever follows a hit lands on that panel, which is lit up for a moment, also when the page was still loading.",
       code: '{ label: "Light or dark", id: "theme", words: "theme mode night" }\n\n<SettingsForm id="theme" …>',
     },
     {
@@ -41,7 +41,7 @@ export default {
       code: '<SettingsShell marks={{ "/settings/billing": "Card refused" }} />',
     },
     {
-      text: 'Panels with a Save button of their own ask before somebody leaves with changes. Give them `save="bar"`, and one bar at the foot of the page saves them all; the frame brings it along.',
+      text: 'Panels with a Save button of their own ask before somebody leaves with changes. Give them `save="bar"`, and one bar at the foot of the page saves them all; the frame brings it along. Links and closing the tab are held back; Back inside an app only where its router has `block`, which Next.js\'s has not.',
     },
     {
       text: "Inside an app's frame that has room at its edges already, pass `gutter={0}`, and `leave={null}` where the app's own navigation is in sight.",

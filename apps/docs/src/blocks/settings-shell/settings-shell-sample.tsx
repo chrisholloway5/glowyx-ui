@@ -50,7 +50,8 @@ export function SamplePage({ page, labels, headingLevel, locale, timeZone }: Sam
           </Field>
           <Field name="handle">
             <FieldLabel>{labels.workspaceHandle}</FieldLabel>
-            <InputGroup>
+            {/* An address reads from left to right in every language. */}
+            <InputGroup dir="ltr">
               <InputGroupAddon>{page.site}</InputGroupAddon>
               <InputGroupInput defaultValue={page.handle} autoCapitalize="none" required />
             </InputGroup>
