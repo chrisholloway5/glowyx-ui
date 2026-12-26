@@ -127,8 +127,8 @@ npm run figma:kit`}
       content: (
         <List>
           <li>
-            Components that Figma can't show as they are: those that draw on a canvas, that fade out
-            behind a mask, or that are nothing without their movement.
+            Components that Figma can't show as they are: those that draw on a canvas, that play a
+            video, or whose words are turned.
           </li>
           <li>
             Some combinations of variants. Where a component has very many, the file has every value
