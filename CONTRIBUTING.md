@@ -20,6 +20,7 @@ Thanks for wanting to help! Glowyx UI is a free, open-source React component lib
 - **Respect reduced motion.** Every animated effect must calm down when the user's system asks for reduced motion.
 - **Keep it light.** Don't add heavy dependencies, such as 3D or WebGL libraries, to the package.
 - **Server-rendering safe.** Never touch `window` or `document` when a module loads.
+- **Everything new comes with tests** of what it does, in the same pull request. A fix comes with a test that fails without it.
 
 ## Development setup
 
