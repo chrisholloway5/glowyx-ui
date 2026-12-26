@@ -18,11 +18,11 @@ export default {
   ],
   makeItYours: [
     {
-      text: "Hand in your `product`, and what adds it. `onAdd` gets the variant and the quantity, and may be a function on your server. Give back `{ error }` with a reason, and it stands below the button. Leave `onAdd` out, and the button only shows what it would do.",
+      text: "Hand in your `product`, and what adds it. `onAdd` gets the variant and the quantity, and may be a function on your server. Give back `{ error }` with a reason, and it stands below the button. Leave `onAdd` out, and the button only shows what it would do. Leave `onNotify` out, and the page says that nothing noted the email.",
       code: "<ProductPage\n  product={product}\n  onAdd={addToCart}\n  onNotify={noteAddress}\n/>",
     },
     {
-      text: "The colour stands in the address, so that a link leads to one of them. Hand in `search` from your server, and its page begins with that colour. `address` names the options that stand there.",
+      text: "The colour stands in the address, so that a link leads to one of them. Hand in `search` from your server, and its page begins with that colour. A link to a colour that is gone says so. `address` names the options that stand there.",
       code: "export default async function Page({ params, searchParams }) {\n  const product = await findProduct((await params).slug);\n  return <ProductPage product={product} search={await searchParams} />;\n}",
     },
     {

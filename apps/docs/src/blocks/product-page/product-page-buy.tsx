@@ -4,6 +4,7 @@ import { cn } from "cn";
 import {
   type AddressSearch,
   addressField,
+  Badge,
   Button,
   BuyBox,
   BuyBoxAction,
@@ -23,6 +24,9 @@ import {
   DialogTrigger,
   ImageGallery,
   type ImageGalleryItem,
+  ImageGalleryStage,
+  ImageGalleryThumbnails,
+  InlineMessage,
   Link,
   PriceGroup,
   PriceLowest,
@@ -126,6 +130,14 @@ const fieldsFor = ({ options, variants }: ShopProduct, address: readonly string[
     }),
   );
 
+/** The same options as they stand in the address, to see whether it asks for one that there isn't. */
+const textsFor = (address: readonly string[]) =>
+  Object.fromEntries(address.map((name) => [nameOf(name), addressField.text()]));
+
+/** Whether it was taken of something else than what is chosen. */
+const isOfAnother = ({ shows = {} }: ShopPhoto, value: Readonly<Record<string, string>>) =>
+  Object.entries(shows).some(([name, shown]) => value[name] && value[name] !== shown);
+
 /** A photograph goes to the gallery as a file. What is drawn needs an address only to be told apart. */
 const toItem = (photo: ShopPhoto, at: number, key: string): ImageGalleryItem =>
   photo.src
@@ -215,7 +227,7 @@ export function ProductPageBuy({
   most = ourMost,
   successor = ourSuccessor,
   onAdd = moment,
-  onNotify = moment,
+  onNotify,
   currency = ourCurrency,
   locale = ourLocale,
   labels: ownLabels,
@@ -228,13 +240,25 @@ export function ProductPageBuy({
   // A colour is part of the address, and a size is not: who sends a link sends the coat, not the fit.
   const fields = useMemo(() => fieldsFor(product, address), [product, address]);
   const [inAddress, setAddress] = useAddressState(fields, { initial: search });
+  const texts = useMemo(() => textsFor(address), [address]);
+  const [asked] = useAddressState(texts, { initial: search });
+  const [chosenFor, setChosenFor] = useState<string>();
   const [others, setOthers] = useState<Record<string, string>>({});
   const value: Record<string, string> = { ...others };
   for (const option of options) {
     const chosen = inAddress[nameOf(option.name)];
     if (chosen) value[option.name] = chosen;
   }
+  // Said until something is chosen: a page that quietly shows another colour sells the wrong one.
+  const isOldLink =
+    chosenFor !== product.id &&
+    address.some((name) => {
+      const text = asked[nameOf(name)];
+      const values = options.find((option) => option.name === name)?.values ?? [];
+      return text && !values.some((one) => one.value === text);
+    });
   const choose = (next: Record<string, string>) => {
+    setChosenFor(product.id);
     const isField = (option: string) => Object.hasOwn(fields, nameOf(option));
     const all = Object.entries(next);
     setAddress(
@@ -244,6 +268,7 @@ export function ProductPageBuy({
   };
 
   const photos = productPhotos(product, value);
+  const isOther = photos.some((photo) => isOfAnother(photo, value));
   const { was } = productPrice(product, value);
   const available = variants
     .filter(({ options: one, available }) => {
@@ -264,7 +289,7 @@ export function ProductPageBuy({
       onValueChange={choose}
       max={most}
       onAdd={onAdd}
-      onNotify={onNotify}
+      onNotify={onNotify ?? (async () => ({ error: labels.box.sample }))}
       currency={currency}
       locale={locale}
       labels={labels.box}
@@ -315,7 +340,16 @@ export function ProductPageBuy({
           ratio={4 / 5}
           zoom="lightbox"
           labels={labels.gallery}
-        />
+        >
+          <ImageGalleryThumbnails />
+          <ImageGalleryStage>
+            {isOther && (
+              <Badge variant="secondary" className="h-auto max-w-full shrink whitespace-normal">
+                {labels.otherPhoto}
+              </Badge>
+            )}
+          </ImageGalleryStage>
+        </ImageGallery>
         <div className="flex min-w-0 flex-col gap-5 @2xl/section:col-start-2">
           {successor ? (
             <div className="flex flex-col items-start gap-3 rounded-lg bg-muted p-5">
@@ -332,10 +366,11 @@ export function ProductPageBuy({
             </div>
           ) : (
             <>
+              {isOldLink && <InlineMessage tone="info">{labels.oldLink}</InlineMessage>}
               <BuyBoxOptions
                 labels={labels.options}
                 stockText={({ stock = 0 }) =>
-                  stock > 0 && stock <= FEW ? labels.stock.low(stock).toLowerCase() : undefined
+                  stock > 0 && stock <= FEW ? labels.options.few(stock) : undefined
                 }
               >
                 {options.map(({ name: option }) => (
@@ -369,7 +404,9 @@ export function ProductPageBuy({
         </div>
       </div>
       {children}
-      {!successor && <Bar target={target} photo={photos[0]} labels={labels} />}
+      {!successor && (
+        <Bar target={target} photo={isOther ? undefined : photos[0]} labels={labels} />
+      )}
     </BuyBox>
   );
 }

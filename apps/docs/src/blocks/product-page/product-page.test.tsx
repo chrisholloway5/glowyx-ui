@@ -95,6 +95,39 @@ describe("what people choose", () => {
     expect(renderToString(<ProductPage search="?colour=nonsense" />)).toContain("in moss");
   });
 
+  it("says that a link led to a colour that is gone, until one is chosen", async () => {
+    expect(renderToString(<ProductPage search="?colour=clay" />)).toContain("led to isn&#x27;t");
+    expect(renderToString(<ProductPage search="?colour=pine" />)).not.toContain("led to isn");
+    history.replaceState(null, "", "?colour=clay");
+    const user = userEvent.setup();
+    render(<ProductPage />);
+    expect(screen.getByText(labels.oldLink)).toBeDefined();
+    // The one that is chosen already is an answer too.
+    await user.click(size("M"));
+    expect(screen.queryByText(labels.oldLink)).toBeNull();
+  });
+
+  it("says so when there is no picture of what is chosen", async () => {
+    const user = userEvent.setup();
+    const pictures = product.pictures.filter(({ shows }) => shows?.Colour === "moss");
+    render(<ProductPage product={{ ...product, pictures }} />);
+    expect(screen.queryByText(labels.otherPhoto)).toBeNull();
+    await user.click(size("Harbour blue"));
+    expect(screen.getByText(labels.otherPhoto)).toBeDefined();
+    await user.click(size("Moss"));
+    expect(screen.queryByText(labels.otherPhoto)).toBeNull();
+  });
+
+  it("says how few there are in your own words", async () => {
+    const user = userEvent.setup();
+    const few = product.variants.find(
+      ({ options, stock }) => options.Colour === "moss" && stock === 2,
+    );
+    render(<ProductPage labels={{ options: { few: (count) => `noch ${count} Stück` } }} />);
+    await user.click(size(few?.options.Size ?? ""));
+    await waitFor(() => expect(document.body.textContent).toContain("noch 2 Stück"));
+  });
+
   it("has all that one needs to know in the server's page, the name before the pictures", () => {
     document.body.innerHTML = renderToString(<ProductPage />);
     const name = screen.getByRole("heading", { level: 1, name: "Rain coat" });
@@ -159,6 +192,17 @@ describe("the way into the cart", () => {
       variant: expect.objectContaining({ id: "rain-coat-moss-xs" }),
       email: "ida@example.com",
     });
+  });
+
+  it("promises no message while nothing notes the address", async () => {
+    const user = userEvent.setup();
+    render(<ProductPage />);
+    await user.click(size("XS, sold out"));
+    await user.click(notify());
+    await user.type(await screen.findByRole("textbox", { name: "Your email" }), "ida@example.com");
+    await user.click(notify());
+    expect((await screen.findAllByText(labels.box.sample)).length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toContain("We will write to");
   });
 });
 

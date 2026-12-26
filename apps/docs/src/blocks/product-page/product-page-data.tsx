@@ -117,6 +117,10 @@ export const labels = {
   rating: (stars: number, reviews: number) =>
     `${stars} of 5 stars, ${reviews === 1 ? "1 review" : `${reviews} reviews`}`,
   photos: (name: string) => `Pictures of ${name}`,
+  /** On the picture, when there is none of what is chosen. */
+  otherPhoto: "The picture shows another version",
+  /** For a link to a colour that is gone. The page begins with one that there is. */
+  oldLink: "What this link led to isn't sold any more. This is what there is now.",
   gallery: {
     pictures: "Pictures",
     choose: "Choose a picture",
@@ -143,6 +147,8 @@ export const labels = {
       `${value}, not made in ${others.join(", ")}`,
     changedFrom: (value: string) => `changed from ${value}`,
     choose: "Choose",
+    /** Beside a kind of which there are few. */
+    few: (count: number) => `only ${count} left`,
     /** Said after a change, with the new price. */
     message: ({ names, price, stock, soldOut }: VariantPickerMessage) =>
       `${names.join(", ")}${price ? `: ${price}` : ""}${soldOut ? ", sold out" : stock ? `, ${stock}` : ""}`,
@@ -162,6 +168,8 @@ export const labels = {
     notify: "Tell me when it is back",
     email: "Your email",
     emailHint: "One message when it is back, and nothing else.",
+    /** The answer until you hand in `onNotify`, so that nobody waits for a message. */
+    sample: "This page isn't connected to a shop yet, so your address was noted nowhere.",
     noted: (email: string, item: string) => `We will write to ${email} when ${item} is back.`,
   },
   quantity: {
