@@ -160,6 +160,38 @@ test(
   },
 );
 
+test(
+  "fills a column that centres it, with and without thumbnails",
+  everywhere,
+  async ({ page }) => {
+    for (const width of [900, 400]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, "Centred");
+      const galleries = page.locator("[data-slot=image-gallery]");
+      // Without its padding.
+      const column = await galleries
+        .first()
+        .evaluate((it) => (it.parentElement?.clientWidth ?? 0) - 32);
+      await expect.poll(async () => (await box(galleries.first())).width).toBe(column);
+      expect((await box(galleries.last())).width).toBe(column - 32);
+      expect(await tooWide(page)).toBeLessThanOrEqual(0);
+    }
+  },
+);
+
+test(
+  "keeps the thumbnails at the picture beside words that are longer",
+  everywhere,
+  async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 900 });
+    await open(page, "Beside");
+    const [below, start] = [await box(view(page).first()), await box(view(page).last())];
+    const [rowBelow, column] = [await box(row(page).first()), await box(row(page).last())];
+    expect(rowBelow.y - (below.y + below.height)).toBeLessThan(12);
+    expect(Math.abs(column.height - start.height)).toBeLessThan(12);
+  },
+);
+
 test("a picture that fails says what it was, in the same room", everywhere, async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
   await open(page, "Broken");

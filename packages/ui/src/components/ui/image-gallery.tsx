@@ -242,7 +242,8 @@ export const ImageGallery = forwardRef<HTMLElement, ImageGalleryProps>(function 
     "div",
     "image-gallery",
     cn(
-      "group/image-gallery grid min-w-0",
+      // It fills a box that centres it, and beside longer words its rows stay together.
+      "group/image-gallery grid min-w-0 content-start self-stretch justify-self-stretch",
       thumbnails === "below" && "grid-cols-[minmax(0,1fr)]",
       thumbnails === "start" && "grid-cols-[auto_minmax(0,1fr)]",
       thumbnails === "end" && "grid-cols-[minmax(0,1fr)_auto]",

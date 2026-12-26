@@ -3272,6 +3272,16 @@ export {
   type AnchorHeadingProps,
 } from "./components/ui/heading-anchor.js";
 export {
+  HeadingEyebrow,
+  type HeadingEyebrowOwnProps,
+  type HeadingEyebrowProps,
+  HeadingGroup,
+  type HeadingGroupOwnProps,
+  type HeadingGroupProps,
+  HeadingLead,
+  type HeadingLeadProps,
+} from "./components/ui/heading-group.js";
+export {
   HelpLink,
   type HelpLinkOwnProps,
   type HelpLinkProps,
@@ -3388,6 +3398,17 @@ export {
   type UseImageCropperReturn,
   useImageCropper,
 } from "./components/ui/image-cropper.js";
+export {
+  ImageGallery,
+  type ImageGalleryItem,
+  type ImageGalleryLabels,
+  type ImageGalleryOwnProps,
+  type ImageGalleryProps,
+  ImageGalleryStage,
+  type ImageGalleryStageProps,
+  ImageGalleryThumbnails,
+  type ImageGalleryThumbnailsProps,
+} from "./components/ui/image-gallery.js";
 export {
   ImageMagnifier,
   type ImageMagnifierOwnProps,

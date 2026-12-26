@@ -2346,6 +2346,18 @@
       ]
     },
     {
+      "name": "image-gallery",
+      "type": "registry:ui",
+      "title": "Image Gallery",
+      "description": "One large picture with thumbnails to switch it, as on a product page.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image-magnifier",
       "type": "registry:ui",
       "title": "Image Magnifier",
@@ -11171,6 +11183,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/heading-anchor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heading-group",
+      "type": "registry:ui",
+      "title": "Heading Group",
+      "description": "A section's opening: a small line above, the heading and an introduction below.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading-group.tsx",
           "type": "registry:ui"
         }
       ]

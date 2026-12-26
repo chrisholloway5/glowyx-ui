@@ -1023,6 +1023,7 @@ import gridPatternItem from "../content/items/grid-pattern.ts";
 import handFocusOnItem from "../content/items/hand-focus-on.ts";
 import headingItem from "../content/items/heading.ts";
 import headingAnchorItem from "../content/items/heading-anchor.ts";
+import headingGroupItem from "../content/items/heading-group.ts";
 import headingIdItem from "../content/items/heading-id.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
@@ -1055,6 +1056,7 @@ import imageCompareItem from "../content/items/image-compare.ts";
 import imageCoverItem from "../content/items/image-cover.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
+import imageGalleryItem from "../content/items/image-gallery.ts";
 import imageMagnifierItem from "../content/items/image-magnifier.ts";
 import imageMarksItem from "../content/items/image-marks.ts";
 import imageMarkupItem from "../content/items/image-markup.ts";
@@ -1995,6 +1997,7 @@ export const items = listOf(
   imageCompareItem,
   imageCoverItem,
   imageCropperItem,
+  imageGalleryItem,
   imageMagnifierItem,
   imageMarkupItem,
   imagePlaceholderItem,
@@ -2645,6 +2648,7 @@ export const items = listOf(
   fontHanumanItem,
   headingItem,
   headingAnchorItem,
+  headingGroupItem,
   fontPairingHebrewItem,
   fontHeeboItem,
   fontHeptaSlabItem,

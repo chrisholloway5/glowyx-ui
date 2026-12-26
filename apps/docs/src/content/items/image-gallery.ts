@@ -100,8 +100,8 @@ export default {
     },
     {
       id: "still",
-      title: "Nothing jumps",
-      text: "All pictures share one `ratio`, so what stands below or beside the gallery stays in its place. A pointer that passes over the thumbnails changes nothing: a press does.",
+      title: "Its size, and why nothing jumps",
+      text: "The gallery is as wide as the box it stands in; in a row give it a width, such as `w-1/2`. All pictures share one `ratio`, so what stands below or beside it stays in its place. A pointer that passes over the thumbnails changes nothing: a press does.",
     },
     {
       id: "colour",

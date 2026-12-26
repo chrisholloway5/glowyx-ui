@@ -1244,6 +1244,10 @@
       "types": "./dist/components/ui/heading-anchor.d.ts",
       "default": "./dist/components/ui/heading-anchor.js"
     },
+    "./heading-group": {
+      "types": "./dist/components/ui/heading-group.d.ts",
+      "default": "./dist/components/ui/heading-group.js"
+    },
     "./heading-id": {
       "types": "./dist/lib/heading-id.d.ts",
       "default": "./dist/lib/heading-id.js"
@@ -1343,6 +1347,10 @@
     "./image-export": {
       "types": "./dist/lib/image-export.d.ts",
       "default": "./dist/lib/image-export.js"
+    },
+    "./image-gallery": {
+      "types": "./dist/components/ui/image-gallery.d.ts",
+      "default": "./dist/components/ui/image-gallery.js"
     },
     "./image-magnifier": {
       "types": "./dist/components/ui/image-magnifier.d.ts",

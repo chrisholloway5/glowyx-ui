@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->614 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->616 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,7 +13,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (41) ·
 [Data display](#data-display) (52) ·
-[Media](#media) (31) ·
+[Media](#media) (32) ·
 [Navigation](#navigation) (42) ·
 [Layout](#layout) (21) ·
 [Overlays](#overlays) (24) ·
@@ -29,7 +29,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Website sections](#website-sections) (27) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
-[Typography](#typography) (20) ·
+[Typography](#typography) (21) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
 [Hooks](#hooks) (104)
 
@@ -251,6 +251,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Image Compare](https://glowyx-ui.com/docs/components/image-compare/) | Two pictures of the same thing with a line to drag between before and after. |
 | [Image Cover](https://glowyx-ui.com/docs/components/image-cover/) | Puts words on a picture so that they can be read whatever the picture shows. |
 | [Image Cropper](https://glowyx-ui.com/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
+| [Image Gallery](https://glowyx-ui.com/docs/components/image-gallery/) | One large picture with thumbnails to switch it, as on a product page. |
 | [Image Magnifier](https://glowyx-ui.com/docs/components/image-magnifier/) | Shows the detail under the pointer larger, in a lens or in a panel beside it. |
 | [Image Markup](https://glowyx-ui.com/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |
 | [Image Placeholder](https://glowyx-ui.com/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
@@ -782,6 +783,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Footnotes](https://glowyx-ui.com/docs/components/footnotes/) | Numbered notes in a text, readable in place and listed at the end. |
 | [Heading](https://glowyx-ui.com/docs/components/heading/) | A heading whose level for the page's outline and whose size are chosen apart. |
 | [Heading Anchor](https://glowyx-ui.com/docs/components/heading-anchor/) | A heading with an address of its own and a button that copies the link to it. |
+| [Heading Group](https://glowyx-ui.com/docs/components/heading-group/) | A section's opening: a small line above, the heading and an introduction below. |
 | [Icon Text](https://glowyx-ui.com/docs/components/icon-text/) | Puts an icon beside words so that it sits right at any size and on any lines. |
 | [Inline Code](https://glowyx-ui.com/docs/components/inline-code/) | A name, value or command from code inside a sentence. |
 | [Inline List](https://glowyx-ui.com/docs/components/inline-list/) | Names or facts in one line, joined as the language does: Ana, Ben and 3 more. |

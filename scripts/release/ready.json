@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 642,
+    "components": 644,
     "templates": 1,
     "icons": 7085,
     "fonts": 532,
@@ -81,6 +81,7 @@
       "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
+      "image-gallery": "Image Gallery | One large picture with thumbnails to switch it, as on a product page.",
       "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
       "pan-zoom": "Pan Zoom | A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
       "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
@@ -237,6 +238,7 @@
       "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
       "heading": "Heading | A heading whose level for the page's outline and whose size are chosen apart.",
       "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
+      "heading-group": "Heading Group | A section's opening: a small line above, the heading and an introduction below.",
       "icon-text": "Icon Text | Puts an icon beside words so that it sits right at any size and on any lines.",
       "inline-code": "Inline Code | A name, value or command from code inside a sentence.",
       "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up.",

@@ -73,3 +73,21 @@ export const Broken = () => (
     />
   </div>
 );
+
+/** In the middle of a column, which leaves a box as wide as what is in it. */
+export const Centred = () => (
+  <div style={{ ...frame, display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <ImageGallery label="Centred" items={six} />
+    <ImageGallery label="With a margin" items={six} style={{ marginInline: 16 }} />
+  </div>
+);
+
+/** As on a product's page, where the words are longer than the gallery is high. */
+export const Beside = () => (
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, padding: 16 }}>
+    <ImageGallery label="Below" items={six} />
+    <p style={{ height: 1200 }}>All about it</p>
+    <ImageGallery label="At the start" items={many} thumbnails="start" />
+    <p style={{ height: 1200 }}>All about it</p>
+  </div>
+);

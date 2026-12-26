@@ -71,6 +71,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/file-type-icon.js",
   "dist/components/ui/grid-loader.js",
   "dist/components/ui/grid.js",
+  "dist/components/ui/heading-group.js",
   "dist/components/ui/heading.js",
   "dist/components/ui/hero-parts.js",
   "dist/components/ui/icon-text.js",
