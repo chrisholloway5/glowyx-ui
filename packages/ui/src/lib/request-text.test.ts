@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  hideSecrets,
   isSecretName,
   joinAddress,
   pathInAddress,
@@ -127,6 +128,21 @@ describe("secrets", () => {
     "password",
     "X-Session-Token",
     "key",
+    "password_confirmation",
+    "passwordConfirm",
+    "password2",
+    "dbpassword",
+    "pass",
+    "passcode",
+    "pin",
+    "otp",
+    "cvc",
+    "session_id",
+    "sessionId",
+    "JSESSIONID",
+    "appsecret",
+    "csrfToken",
+    "api_keys",
   ])("knows %s", (name) => expect(isSecretName(name)).toBe(true));
   it.each([
     "Accept",
@@ -135,7 +151,13 @@ describe("secrets", () => {
     "monkey",
     "author",
     "tokens_used",
+    "max_tokens",
+    "pageToken",
     "publicKey",
+    "passenger",
+    "compass",
+    "spin",
+    "passwordless",
   ])("lets %s be", (name) => expect(isSecretName(name)).toBe(false));
 
   const request = get({
@@ -229,6 +251,122 @@ describe("secrets", () => {
     const url = "https://api.example.com/@ada:x/a@b?mail=a:b@c";
     expect(requestToText(get({ url }), "curl")).toContain(url);
     expect(secretsInAddress(get({ url }))).toEqual([]);
+  });
+
+  it.each([
+    ["a number", '{"pin": 1234, "table": 4}', '{"pin": "<secret>", "table": 4}'],
+    [
+      "a list",
+      '{"api_keys": ["pw-1", 7], "n": [8]}',
+      '{"api_keys": ["<secret>", "<secret>"], "n": [8]}',
+    ],
+    [
+      "an object",
+      '{"credentials": {"user": "ada", "on": true}, "user": "bob"}',
+      '{"credentials": {"user": "<secret>", "on": true}, "user": "bob"}',
+    ],
+    ["a list of objects", '[{"token": "pw-1"}, {"a": 1}]', '[{"token": "<secret>"}, {"a": 1}]'],
+    ["a variable without quotes", '{"token": {{t}}, "id": {{id}}}', '{"token": {{t}}, "id": 7}'],
+    ["JSON that isn't done", '{"password": "pw-1', '{"password": "<secret>"'],
+    ["a name without quotes", "{password: 'pw-1', a: 2}", '{password: "<secret>", a: 2}'],
+    [
+      "an address",
+      '{"to": "https://a.example/?sig=pw-1&n=2"}',
+      '{"to": "https://a.example/?sig=<secret>&n=2"}',
+    ],
+  ])("are found in JSON as %s", (_, text, written) => {
+    const request = get({ method: "POST", body: { kind: "json", text } });
+    const variables = { t: "pw-9", id: "7" };
+    expect(readyRequest(request, variables, { secrets: false }).body).toBe(written);
+    expect(readyRequest(request, variables).body).toBe(
+      text.replace("{{t}}", "pw-9").replace("{{id}}", "7"),
+    );
+  });
+
+  it.each([
+    [
+      "grant_type=refresh_token&client_secret=pw-1&n=2",
+      "grant_type=refresh_token&client_secret=<secret>&n=2",
+    ],
+    ["API_KEY=pw-1\nPORT=80", "API_KEY=<secret>\nPORT=80"],
+    ["user: ada\npassword: pw-1\nport: 80", 'user: ada\npassword: "<secret>"\nport: 80'],
+    ["Hello, the table by the window at 7:30?", "Hello, the table by the window at 7:30?"],
+  ])("are found by their names in a plain text: %s", (text, written) => {
+    const request = get({ method: "POST", body: { kind: "text", text } });
+    expect(readyRequest(request, {}, { secrets: false }).body).toBe(written);
+    expect(readyRequest(request).body).toBe(text);
+  });
+
+  it("don't take long to look for in a long body", () => {
+    const long = "A".repeat(200_000);
+    for (const text of [
+      long,
+      `x=1;${long}`,
+      '"\\'.repeat(50_000),
+      " ".repeat(200_000),
+      "a ".repeat(99_999),
+    ]) {
+      const from = performance.now();
+      requestToText(get({ method: "POST", body: { kind: "json", text } }), "curl");
+      expect(performance.now() - from).toBeLessThan(1500);
+    }
+  });
+
+  it("are known by the name that a variable has or gives", () => {
+    const variables = { botToken: "pw-1", field: "api_key", host: "https://a.example" };
+    const request = get({
+      url: "{{host}}/bot{{botToken}}/send",
+      query: [pair("{{field}}", "pw-2")],
+    });
+    expect(requestToText(request, "curl", { variables })).toBe(
+      "curl --globoff --url 'https://a.example/bot{{botToken}}/send?api_key=<secret>'",
+    );
+    expect(secretsOf(request, variables)).toEqual(["botToken", "api_key"]);
+  });
+
+  it("in the address are found in a variable, too", () => {
+    const variables = {
+      base: "https://ada:pw-1@a.example",
+      id: { value: "pw-2", secret: true },
+    } as const;
+    expect(secretsInAddress(get({ url: "{{base}}/v1/{{id}}" }), variables).sort()).toEqual([
+      "id",
+      "password",
+    ]);
+    expect(secretsInAddress(get({ url: "https://ada:{{id}}@a.example" }), variables)).toEqual([
+      "id",
+    ]);
+  });
+
+  it.each([
+    "ada:pw-1@api.example.com/v1",
+    "//ada:pw-1@api.example.com/v1",
+    "https:/ada:pw-1@a.example",
+  ])("before the server's name are found in %s, which a browser takes as well", (url) => {
+    expect(requestToText(get({ url }), "curl")).not.toContain("pw-1");
+    expect(secretsInAddress(get({ url }))).toHaveLength(1);
+    expect(pathInAddress(url)).not.toContain("pw-1");
+  });
+
+  it("are taken out of a message, however the address has written them", () => {
+    const variables = { key: { value: "pw 1/ü", secret: true } } as const;
+    const request = get({
+      url: "https://ada:p@ss%22@a.example/{{key}}",
+      query: [pair("token", "{{key}}")],
+      headers: [pair("Authorization", "Bearer pw-3")],
+    });
+    const { href } = new URL(readyRequest(request, variables).url);
+    const hidden = (text: string) => hideSecrets(text, request, variables);
+    expect(hidden(`Not a URL: ${href}`)).toBe(
+      "Not a URL: https://ada:<secret>@a.example/<secret>?token=<secret>",
+    );
+    expect(hidden("Bearer pw-3 is no value")).not.toContain("pw-3");
+    expect(hidden("Failed to fetch")).toBe("Failed to fetch");
+  });
+
+  it("without a name of their own are told of all the same", () => {
+    const body = { kind: "form", pairs: [pair("", "pw-1", { secret: true })] } as const;
+    expect(secretsOf(get({ method: "POST", body }))).toEqual(["<secret>"]);
   });
 
   it("in the address are named", () => {

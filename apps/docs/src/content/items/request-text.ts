@@ -20,7 +20,7 @@ export default {
     "secretsOf",
   ],
   size: {
-    limit: 2_800,
-    why: "One request as three things: ready for fetch, as a command and as code, with one rule for secrets in all of them.",
+    limit: 3_200,
+    why: "One request as three things: ready for fetch, as a command and as code, with one rule for secrets in all of them. They are looked for in addresses, headers, forms, JSON, plain text and the errors of a browser.",
   },
 } as const satisfies Item;
