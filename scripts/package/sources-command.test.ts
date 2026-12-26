@@ -162,6 +162,21 @@ describe("the command", () => {
     expect(when()).toBe(before);
   });
 
+  it("leaves out what a build writes in the app's folder, and reads such names deeper down", () => {
+    for (const name of ["dist", "build", "out", "public", "coverage"]) {
+      put(`${name}/a.js`, 'import { ActionMenu } from "glowyx-ui";');
+    }
+    expect(run("sources", "used.css").stdout).toContain(" 0 files");
+    // Deeper down it can be an address of the site, or a folder of the code.
+    for (const file of ["app/coverage/page.tsx", "src/pages/public/index.tsx", "app/build/x.ts"]) {
+      put(file, 'import { Glow } from "glowyx-ui";');
+      expect(run("sources", "used.css").stdout, file).toContain(" 1 files");
+      rmSync(join(app, file));
+    }
+    put("shared/public/card.tsx", 'import { Glow } from "glowyx-ui";');
+    expect(run("sources", "used.css", "--from", "shared").stdout).toContain(" 1 files");
+  });
+
   it("reads other folders instead, and finds the package above the app", () => {
     put("shared/ui.ts", 'export { Button } from "glowyx-ui";');
     put("apps/web/page.tsx", 'import { Glow } from "glowyx-ui";');

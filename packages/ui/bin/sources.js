@@ -13,8 +13,8 @@ const HEAD = `/*
 `;
 
 const CODE = /\.(?:[cm]?[jt]sx?|mdx|astro)$/;
-/** Folders with what others wrote or a build did. Those that start with a dot are left out too. */
-const NOT_READ = new Set(["node_modules", "dist", "build", "out", "public", "coverage"]);
+/** In the app's own folder these hold what a build made. Deeper down such a name can be a page's address. */
+const NOT_READ = new Set(["dist", "build", "out", "public", "coverage"]);
 
 /**
  * @typedef {object} Uses What a file, or an app, takes from the package.
@@ -80,15 +80,16 @@ function addNames(uses, code) {
 }
 
 /**
- * Every file with code in a folder and in those below it.
+ * Every file with code in a folder and in those below it, but for packages and names with a dot in front.
  * @param {string} folder
+ * @param {string} app
  * @returns {string[]}
  */
-function codeFiles(folder) {
+function codeFiles(folder, app) {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name.startsWith(".")) return [];
     const path = join(folder, entry.name);
-    if (entry.isDirectory()) return NOT_READ.has(entry.name) ? [] : codeFiles(path);
+    if (/^\.|^node_modules$/.test(entry.name) || NOT_READ.has(relative(app, path))) return [];
+    if (entry.isDirectory()) return codeFiles(path, app);
     return CODE.test(entry.name) ? [path] : [];
   });
 }
@@ -179,7 +180,7 @@ export function writeSources({ app, out, from = ["."], all = false }) {
     for (const folder of from) {
       const root = resolve(app, folder);
       if (!existsSync(root)) throw new Error(`There is no folder ${folder}`);
-      for (const file of codeFiles(root)) {
+      for (const file of codeFiles(root, app)) {
         const { names, paths, whole } = usesOf(readFileSync(file, "utf8"));
         for (const name of names) uses.names.add(name);
         for (const path of paths) uses.paths.add(path);
