@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-moon",
+  "title": "Keyboard with moon",
+  "category": "devices",
+  "tags": [
+    "keyboard at night",
+    "night keyboard",
+    "sleeping keyboard",
+    "keyboard do not disturb",
+    "typing at night",
+    "night typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-moon" }]
+}

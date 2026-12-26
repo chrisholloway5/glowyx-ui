@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-code",
+  "title": "Keyboard with angle brackets",
+  "category": "devices",
+  "tags": [
+    "keyboard code",
+    "keyboard source",
+    "embed keyboard",
+    "developer keyboard",
+    "typing code",
+    "typing source"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-code" }]
+}

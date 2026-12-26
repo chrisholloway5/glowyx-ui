@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-lock",
+  "title": "Keyboard with lock",
+  "category": "devices",
+  "tags": [
+    "private keyboard",
+    "locked keyboard",
+    "protected keyboard",
+    "secure keyboard",
+    "private typing",
+    "locked typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "keyboard-zap",
+  "title": "Keyboard with bolt",
+  "category": "devices",
+  "tags": [
+    "fast keyboard",
+    "instant keyboard",
+    "keyboard power",
+    "keyboard automation",
+    "fast typing",
+    "instant typing"
+  ],
+  "shapes": [{ "part": "keyboard" }, { "part": "badge-bolt" }]
+}
