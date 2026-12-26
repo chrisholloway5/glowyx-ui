@@ -1,0 +1,14 @@
+{
+  "id": "bomb-heart",
+  "title": "Bomb with heart",
+  "category": "games",
+  "tags": [
+    "loved bomb",
+    "liked bomb",
+    "bomb wishlist",
+    "health bomb",
+    "loved explosion",
+    "liked explosion"
+  ],
+  "shapes": [{ "part": "bomb" }, { "part": "badge-heart" }]
+}
