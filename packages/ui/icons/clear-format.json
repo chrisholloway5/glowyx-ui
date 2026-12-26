@@ -9,19 +9,8 @@
       "points": [[3.75, 7.5], [3.75, 3.75], [15.75, 3.75], [15.75, 7.5]],
       "r": 0.75
     },
-    {
-      "role": "line",
-      "line": [9.75, 3.75, 9.75, 20.25]
-    },
-    {
-      "role": "line",
-      "line": [6.75, 20.25, 12.75, 20.25]
-    },
-    {
-      "part": "badge-cross"
-    }
-  ],
-  "allow": {
-    "centre": "the T makes room for the cross; the two are centred together"
-  }
+    { "role": "line", "line": [9.75, 3.75, 9.75, 20.25] },
+    { "role": "line", "line": [6.75, 20.25, 12.75, 20.25] },
+    { "part": "badge-cross" }
+  ]
 }
