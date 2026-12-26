@@ -20,6 +20,9 @@ export const words = {
   older: (version: string) => `This sheet is for version ${version}.`,
   newer: (version: string) => `Read it for ${version}`,
 
+  /** For an address such as /docs/guides, before the link to the first sheet there. */
+  folder: "This is a part of the handbook. It begins with",
+
   /** In the title block below each sheet. */
   sheet: "Sheet",
   sheetOf: (place: number, all: number) => `${place} of ${all}`,
