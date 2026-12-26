@@ -15,7 +15,7 @@ import { CodeTabs } from "@/components/code-tabs";
 import { PlottedSheet } from "@/components/plotted-sheet";
 import { code, line, paper, speed } from "@/content/figure";
 import { home } from "@/content/home";
-import { newest } from "@/content/product";
+import { newest, versions } from "@/content/product";
 import { pages, site, startOf } from "@/content/site";
 import { locale, words } from "@/content/words";
 import { lengthOf } from "@/lib/geometry";
@@ -57,7 +57,7 @@ export default function Home() {
           </div>
           <figure>
             <PlottedSheet label={home.picture} />
-            <figcaption className="flex flex-wrap justify-between gap-x-6 ps-5 pt-3 text-muted-foreground text-sm">
+            <figcaption className="flex flex-wrap justify-between gap-x-6 pt-3 pl-5 text-muted-foreground text-sm">
               <span>{home.length(length / 1000)}</span>
               <span>{home.time(length / speed, speed)}</span>
               <span>
@@ -117,6 +117,11 @@ export default function Home() {
               </section>
             ))}
           </div>
+          {versions.slice(1).map(({ id, name }) => (
+            <p key={id} className="mt-4">
+              <Link href={startOf(id).href}>{home.older(name)}</Link>
+            </p>
+          ))}
         </section>
 
         {release && (

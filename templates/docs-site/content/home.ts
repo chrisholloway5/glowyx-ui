@@ -17,6 +17,7 @@ export const home = {
     text: "Points in millimetres, a sheet of paper, and a machine at the other end of the cable. Change a number, and it is another drawing.",
   },
   contents: "All sheets",
+  older: (version: string) => `The handbook of version ${version}`,
   news: "What's new",
   allNews: "All versions, and what each of them changes",
 };
