@@ -2,6 +2,7 @@
 
 import { CartButton, type CartItem, InlineMessage, useSteadyPending } from "glowyx-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { labels as ourLabels, whole as ourWhole } from "./cart-drawer-data";
 import type { CartDrawerPanel, CartDrawerPanelProps } from "./cart-drawer-panel";
 
@@ -19,6 +20,7 @@ export function CartDrawerButton(props: CartDrawerPanelProps) {
   const { cart, open, onOpenChange, whole = ourWhole } = props;
   const labels = { ...ourLabels, ...props.labels };
   const [Panel, setPanel] = useState<typeof CartDrawerPanel | null>(null);
+  const [isReady, setReady] = useState(false);
   const [isLost, setLost] = useState(false);
   const isSlow = useSteadyPending(open && !Panel);
 
@@ -41,9 +43,14 @@ export function CartDrawerButton(props: CartDrawerPanelProps) {
   useEffect(() => {
     if (!open || Panel) return;
     let isGone = false;
-    setLost(false);
     fetchPanel().then(
-      (loaded) => isGone || setPanel(() => loaded.CartDrawerPanel),
+      (loaded) => {
+        if (isGone) return;
+        setLost(false);
+        // It is there closed for a moment, so that it slides in the first time as well.
+        flushSync(() => setPanel(() => loaded.CartDrawerPanel));
+        setReady(true);
+      },
       () => {
         if (isGone) return;
         setLost(true);
@@ -54,10 +61,6 @@ export function CartDrawerButton(props: CartDrawerPanelProps) {
       isGone = true;
     };
   }, [open, Panel, fetchPanel]);
-
-  // It is there closed for a moment, so that it slides in the first time as well.
-  const [isReady, setReady] = useState(false);
-  useEffect(() => setReady(Panel !== null), [Panel]);
 
   return (
     <div className="flex min-w-0 flex-col items-end gap-1.5">
@@ -78,7 +81,7 @@ export function CartDrawerButton(props: CartDrawerPanelProps) {
         labels={labels.opener}
       />
       <InlineMessage tone="error" live="polite">
-        {isLost && (
+        {isLost && !open && (
           <>
             {labels.lost} {whole && <a href={whole.href}>{whole.label}</a>}
           </>
