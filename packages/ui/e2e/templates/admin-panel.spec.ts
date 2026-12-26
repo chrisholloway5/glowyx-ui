@@ -268,6 +268,64 @@ test.describe("working through a list", () => {
     await expect(h1(page)).toContainText("To send");
     await expect(h1(page)).toContainText(first);
   });
+
+  test("leaves whoever has looked on in the meantime where they are when a step is done", async ({
+    page,
+  }) => {
+    await open(page, `/orders/?${pack}`);
+    const list = await numbers(page);
+    await open(page, `/orders/order/?id=first&${pack}&pretend=slow`);
+    await expect(h1(page)).toHaveText(`Order ${list[0]}To pack`, { timeout: 15_000 });
+    for (const key of ["e", "j", "j"]) await page.keyboard.press(key);
+    await expect(h1(page)).toContainText(list[2] ?? "");
+    const bar = page.getByRole("navigation", { name: "Work through the list" });
+    await expect(bar).toContainText("1 done", { timeout: 10_000 });
+    await expect(h1(page)).toContainText(list[2] ?? "");
+  });
+
+  test("says of a list without an order, and of an end without a list, what they are", async ({
+    page,
+  }) => {
+    await open(page, `/orders/order/?id=first&${pack}&q=zzzzz`);
+    await expect(h1(page)).toHaveText("Nothing waits in “Your list”");
+    await open(page, "/orders/order/?id=end");
+    await expect(page.locator("main")).toContainText("There is no order end");
+  });
+});
+
+test("asks again for what has stood there for a while, once somebody is back at the window", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await open(page, "/");
+  const busy = page.locator("main [aria-busy=true]");
+  await expect(page.locator("main")).toContainText("beside the 4 weeks before");
+  await expect(busy).toHaveCount(0);
+  await page.clock.pauseAt(Date.now() + 60_000);
+  const away = async (seconds: number) => {
+    await page.evaluate(() => dispatchEvent(new Event("blur")));
+    await page.clock.fastForward(seconds * 1000);
+    await page.evaluate(() => dispatchEvent(new Event("focus")));
+  };
+  await away(10);
+  await expect(busy).toHaveCount(0);
+  await away(40);
+  await expect(busy).not.toHaveCount(0);
+  // The old answer stands there until the new one has come.
+  await expect(page.locator("main")).toContainText("beside the 4 weeks before");
+  await page.clock.resume();
+  await expect(busy).toHaveCount(0);
+});
+
+test("counts the pieces in the report's table on a phone when the picture shows them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "/reports/");
+  const heads = () => page.locator("main thead th:visible").allTextContents();
+  await expect.poll(heads).toEqual(["Month", "Orders", "Sales"]);
+  await page.getByRole("button", { name: "Pieces" }).click();
+  await expect.poll(heads).toEqual(["Month", "Pieces", "Sales"]);
 });
 
 test.describe("one order", () => {
