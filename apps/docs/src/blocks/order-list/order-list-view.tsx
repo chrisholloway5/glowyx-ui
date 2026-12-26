@@ -99,7 +99,7 @@ const kinds = ["all", "open", "returns"] as const;
 const fields = {
   q: addressField.text(),
   year: addressField.text(),
-  show: addressField.choice(kinds, "all"),
+  kind: addressField.choice(kinds, "all"),
 };
 
 /** A search over all of them, and each order with its state first and what can be done with it last. */
@@ -127,7 +127,7 @@ export function OrderListView({
   const query = {
     text: state.q.trim(),
     year: /^\d{4}$/.test(state.year) ? Number(state.year) : null,
-    kind: state.show as OrderListKind,
+    kind: state.kind as OrderListKind,
   };
   // With another search the list begins at its top again.
   const key = JSON.stringify(query);
@@ -179,7 +179,7 @@ export function OrderListView({
   return (
     <Tabs
       value={query.kind}
-      onValueChange={(kind) => setState({ show: kind as OrderListKind })}
+      onValueChange={(kind) => setState({ kind: kind as OrderListKind })}
       className="min-w-0"
     >
       <div className="flex min-w-0 flex-wrap items-center gap-3">
@@ -243,7 +243,7 @@ export function OrderListView({
               <Button
                 variant="outline"
                 className={wraps}
-                onClick={() => setState({ q: "", year: "", show: "all" })}
+                onClick={() => setState({ q: "", year: "", kind: "all" })}
               >
                 {labels.showAll}
               </Button>
