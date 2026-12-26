@@ -136,6 +136,10 @@ const parts: Readonly<Record<string, { id: string; name: string; show: string; s
     ...{ id: "menu", name: "Language switcher menu", show: "language-switcher-menu" },
     slot: "menu-content",
   },
+  "mega-menu": {
+    ...{ id: "panel", name: "Mega menu panel", show: "mega-menu-columns" },
+    slot: "navigation-menu-popup",
+  },
   menubar: { id: "menu", name: "Menubar menu", show: "menubar-basic", slot: "menu-content" },
   "model-picker": {
     ...{ id: "list", name: "Model picker list", show: "model-picker-basic" },
