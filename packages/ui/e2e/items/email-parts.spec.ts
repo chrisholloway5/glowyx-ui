@@ -133,7 +133,6 @@ test("the code looks spaced, and a copy of it has no spaces", {
   expect(end.y).toBe(start.y);
   expect(end.x - start.right).toBeCloseTo(8, 0);
   // What two presses mark, as people do before they copy.
-  const box1 = await box(code);
-  await page.mouse.dblclick(box1.x + 20, box1.y + box1.height / 2);
+  await code.dblclick({ position: { x: 20, y: 18 } });
   expect(await page.evaluate(() => String(getSelection()).trim())).toBe("481920");
 });
