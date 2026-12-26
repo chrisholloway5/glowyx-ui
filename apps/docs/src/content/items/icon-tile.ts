@@ -91,7 +91,7 @@ export default {
       name: "--glowyx-icon-tile-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.625)",
-      description: "The corner.",
+      description: "The corner of a `square` tile.",
     },
   ],
 } as const satisfies Item;

@@ -182,8 +182,9 @@ describe("Reactions", () => {
 
   it.each(["pill", "plain"] as const)("marks one's own with a line, too: %s", (variant) => {
     render(<Row variant={variant} />);
-    expect(reaction("Love")).toHaveClass("border-primary");
-    expect(reaction("Like")).not.toHaveClass("border-primary");
+    const line = "border-(color:--glowyx-reactions-fill,--theme(--color-primary))";
+    expect(reaction("Love")).toHaveClass(line);
+    expect(reaction("Like")).not.toHaveClass(line);
   });
 
   it("has no buttons without onToggle, and is not there when nobody has reacted", () => {
