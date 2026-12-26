@@ -298,7 +298,7 @@ export const CheckoutMain = forwardRef<HTMLElement, CheckoutMainProps>(function 
           data-slot="checkout-column"
           // The focus comes here when the button that had it is gone.
           tabIndex={-1}
-          className="mx-auto w-full max-w-[34rem] outline-hidden @5xl/checkout:me-0"
+          className="mx-auto w-full max-w-[34rem] outline-none @5xl/checkout:me-0"
         >
           {/* Always there, so that a screen reader hears of the words when they come. */}
           <div role="status" data-slot="checkout-restored">

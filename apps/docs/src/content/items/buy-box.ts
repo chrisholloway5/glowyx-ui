@@ -137,6 +137,7 @@ export default {
   ],
   usage:
     '<BuyBox product={coat} currency="EUR" onAdd={({ variant, quantity }) => addToCart(variant.id, quantity)}>\n  <BuyBoxTitle />\n  <BuyBoxPrice />\n  <BuyBoxOptions />\n  <BuyBoxQuantity />\n  <BuyBoxStock />\n  <BuyBoxAction />\n</BuyBox>',
+  usageImports: [{ from: "./api", names: ["addToCart", "coat"] }],
   clientUsage: true,
   examples: ["buy-box-basic", "buy-box-single", "buy-box-sold-out", "buy-box-two-places"],
   exampleTitles: {
@@ -199,7 +200,17 @@ export default {
     },
     {
       component: "BuyBoxPrice",
-      rows: {},
+      rows: {
+        value: {
+          type: "number | string | null",
+          description:
+            "The price. Default: that of the chosen variant, or the lowest one while something is open.",
+        },
+        was: {
+          type: "number | string | null",
+          description: "The price before. Default: that of the same variant.",
+        },
+      },
       inherits: piece("price", "Price", "Takes every prop of Price, and yours win. See"),
     },
     {
@@ -219,7 +230,13 @@ export default {
     },
     {
       component: "BuyBoxStock",
-      rows: {},
+      rows: {
+        className: {
+          type: "string",
+          description:
+            "Styles the place that it keeps free until something is chosen, not the words in it.",
+        },
+      },
       inherits: piece(
         "stock-status",
         "Stock Status",
@@ -246,7 +263,16 @@ export default {
     },
     {
       component: "BuyBoxDelivery",
-      rows: {},
+      rows: {
+        arrives: {
+          type: "string | number | Date | [from, to]",
+          description: "The day it arrives, or the first and the last of several.",
+        },
+        orderBy: {
+          type: "string | number | Date | null",
+          description: "Until when to order for that day.",
+        },
+      },
       inherits: piece(
         "delivery-estimate",
         "Delivery Estimate",

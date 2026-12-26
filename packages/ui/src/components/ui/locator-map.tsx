@@ -460,7 +460,7 @@ export const LocatorMap = forwardRef<HTMLElement, LocatorMapProps>(function Loca
                   seen.current = next;
                 }}
                 onViewCommitted={(next) => setZoom(next.zoom)}
-                className="bg-transparent [--glowyx-pan-zoom-max-height:none]"
+                className="bg-transparent [&_[data-slot=pan-zoom-shape]]:max-h-none"
               >
                 <PanZoomContent width={viewBox[2]} height={viewBox[3]}>
                   {drawing}
@@ -486,7 +486,7 @@ const round = (n: number) => Math.round(n * 100) / 100;
 const PinContext = createContext<{ place: Place; isChosen: boolean; side: NameSide } | null>(null);
 
 const target =
-  "group/pin absolute flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-foreground outline-hidden";
+  "group/pin absolute flex min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full border-0 bg-transparent p-0 text-foreground outline-none";
 /** On the mark and not on the target, which is larger than what is seen. */
 const mark = cn(
   "flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background",
@@ -697,7 +697,7 @@ const Rows = forwardRef<HTMLUListElement, RowsProps>(function Rows(
                 data-slot="locator-map-row-button"
                 onClick={() => choose(place.value, true)}
                 className={cn(
-                  "block w-full cursor-pointer border-0 bg-transparent p-0 text-start text-sm/6 outline-hidden",
+                  "block w-full cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 text-start text-sm/6 outline-none",
                   // Its ring goes round the row, inside the edge: a list that scrolls would cut it off.
                   "after:pointer-events-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:after:inset-ring-ring",
                   "forced-colors:focus-visible:after:outline-3 forced-colors:focus-visible:after:outline-[Highlight] forced-colors:focus-visible:after:-outline-offset-3",
