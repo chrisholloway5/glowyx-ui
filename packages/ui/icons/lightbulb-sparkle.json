@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-sparkle",
+  "title": "Light bulb with spark",
+  "category": "business",
+  "tags": [
+    "idea with ai",
+    "generate idea",
+    "smart idea",
+    "magic idea",
+    "suggestion with ai",
+    "generate suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-sparkle" }]
+}

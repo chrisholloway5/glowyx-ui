@@ -1,0 +1,17 @@
+{
+  "id": "lightbulb-question",
+  "title": "Light bulb with question mark",
+  "category": "business",
+  "tags": [
+    "hypothesis",
+    "idea help",
+    "unknown idea",
+    "idea missing",
+    "which idea",
+    "suggestion help",
+    "assumption",
+    "science",
+    "question"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-question" }]
+}

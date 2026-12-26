@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-share",
+  "title": "Light bulb with arrow out",
+  "category": "business",
+  "tags": [
+    "share idea",
+    "open idea",
+    "export idea",
+    "external idea",
+    "share suggestion",
+    "open suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-arrow-out" }]
+}

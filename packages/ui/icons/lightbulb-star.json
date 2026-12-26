@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-star",
+  "title": "Light bulb with star",
+  "category": "business",
+  "tags": [
+    "favorite idea",
+    "featured idea",
+    "best idea",
+    "rate idea",
+    "favorite suggestion",
+    "featured suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-star" }]
+}
