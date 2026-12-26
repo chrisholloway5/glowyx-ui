@@ -33,7 +33,9 @@ const show = (props: Partial<AddToCalendarProps> = {}, now = before) => {
   return render(<AddToCalendar event={evening} {...props} />);
 };
 const button = () => screen.getByRole("button");
-const items = () => screen.getAllByRole("menuitem").map(({ textContent }) => textContent);
+/** The menu comes after the page, so the first one takes a moment. */
+const items = async () =>
+  (await screen.findAllByRole("menuitem")).map(({ textContent }) => textContent);
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -135,7 +137,7 @@ describe("a menu", () => {
     });
     expect(button()).toHaveAttribute("aria-haspopup", "menu");
     fireEvent.click(button());
-    expect(items()).toEqual([
+    expect(await items()).toEqual([
       "Calendar file (.ics)",
       "Subscribe",
       "Google Calendar (opens in a new tab)",
@@ -161,11 +163,11 @@ describe("a menu", () => {
     ]);
   });
 
-  it("leaves out a calendar that can't take the event, and is a button when none can", () => {
+  it("leaves out a calendar that can't take the event, and is a button when none can", async () => {
     const weekly = { ...evening, recurrence: "FREQ=WEEKLY" };
     const { rerender } = show({ event: weekly, links: ["google", "outlook"] });
     fireEvent.click(button());
-    expect(items()).toEqual(["Calendar file (.ics)", "Google Calendar (opens in a new tab)"]);
+    expect(await items()).toEqual(["Calendar file (.ics)", "Google Calendar (opens in a new tab)"]);
     fireEvent.click(screen.getByRole("menuitem", { name: /file/ }));
     rerender(<AddToCalendar event={weekly} links={["outlook"]} />);
     expect(button()).not.toHaveAttribute("aria-haspopup");
