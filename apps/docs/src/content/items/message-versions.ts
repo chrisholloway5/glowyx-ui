@@ -72,8 +72,7 @@ export default {
   category: "ai",
   keywords: ["branch", "regenerate", "alternatives", "variants", "previous answer", "edit"],
   imports: ["MessageActions", "MessageVersions"],
-  usage:
-    "<MessageActions>\n  <MessageVersions count={answers.length} index={index} onIndexChange={setIndex} />\n</MessageActions>",
+  usage: "<MessageActions>\n  <MessageVersions count={3} defaultIndex={2} />\n</MessageActions>",
   examples: ["message-versions-basic", "message-versions-ask-again", "message-versions-prompt"],
   exampleTitles: {
     "message-versions-ask-again": "A new version with each try",
