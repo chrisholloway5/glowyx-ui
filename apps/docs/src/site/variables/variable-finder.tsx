@@ -15,17 +15,20 @@ const NO_NAMES: readonly string[] = [];
 const load = () => import("../../generated/variables").then(({ variables }) => variables);
 
 const chip =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border px-3 text-muted-foreground text-sm hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=page]:border-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground";
+  "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border px-3 text-muted-foreground text-sm hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring aria-[current]:border-foreground aria-[current]:bg-muted aria-[current]:text-foreground";
 
 /** The groups to go to, and a field that looks through all of them at once. What it finds takes the place of `children`. */
 export function VariableFinder({
   groups,
   current,
+  within,
   children,
 }: {
   groups: readonly { id: string; title: string; count: number }[];
   /** The id of the group whose page this is. */
   current?: string;
+  /** The id of the group that this page is a part of. */
+  within?: string;
   children: ReactNode;
 }) {
   const inputId = useId();
@@ -80,6 +83,7 @@ export function VariableFinder({
                   href={`/docs/variables/${id}/`}
                   className={chip}
                   {...(id === current && { "aria-current": "page" })}
+                  {...(id === within && { "aria-current": "true" })}
                 >
                   {title} <span className="text-muted-foreground tabular-nums">{count}</span>
                 </SiteLink>

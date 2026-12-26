@@ -131,12 +131,13 @@ export function ComponentVariablesPage() {
 export function VariableGroupPage({ group: id }: { group: string }) {
   const group = variables.find((each) => each.id === id);
   if (!group) throw new Error(`There is no group of variables "${id}"`);
+  const isFamily = ofComponents.includes(group);
   return (
     <div data-full-width="" className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <p className="text-sm">
           <TextLink href="/docs/variables/">Variables</TextLink>
-          {ofComponents.includes(group) && (
+          {isFamily && (
             <>
               {" / "}
               <TextLink href={LIST}>Components</TextLink>
@@ -145,7 +146,7 @@ export function VariableGroupPage({ group: id }: { group: string }) {
         </p>
         <PageHeader title={group.title}>{group.lead} A click on a name copies it.</PageHeader>
       </div>
-      <VariableFinder groups={groups} current={id}>
+      <VariableFinder groups={groups} {...(isFamily ? { within: "components" } : { current: id })}>
         <VariableParts title={group.title} parts={group.parts} />
       </VariableFinder>
     </div>
