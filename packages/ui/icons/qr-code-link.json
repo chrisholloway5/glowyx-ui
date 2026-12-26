@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-link",
+  "title": "QR code with chain link",
+  "category": "offers",
+  "tags": [
+    "qr code link",
+    "linked qr code",
+    "connect qr code",
+    "qr code url",
+    "scan code link",
+    "linked scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-link" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-cog",
+  "title": "QR code settings",
+  "category": "offers",
+  "tags": [
+    "qr code settings",
+    "configure qr code",
+    "manage qr code",
+    "qr code options",
+    "scan code settings",
+    "configure scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-gear" }]
+}

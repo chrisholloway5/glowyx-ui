@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-clock",
+  "title": "QR code with clock",
+  "category": "offers",
+  "tags": [
+    "qr code history",
+    "recent qr code",
+    "scheduled qr code",
+    "qr code time",
+    "scan code history",
+    "recent scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-clock" }]
+}

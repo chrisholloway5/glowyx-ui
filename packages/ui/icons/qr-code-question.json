@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-question",
+  "title": "QR code with question mark",
+  "category": "offers",
+  "tags": [
+    "qr code help",
+    "unknown qr code",
+    "qr code missing",
+    "which qr code",
+    "scan code help",
+    "unknown scan code"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-question" }]
+}

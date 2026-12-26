@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-alert",
+  "title": "QR code with alert",
+  "category": "offers",
+  "tags": [
+    "qr code warning",
+    "qr code problem",
+    "qr code error",
+    "check qr code",
+    "scan code warning",
+    "scan code problem"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-alert" }]
+}

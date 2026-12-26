@@ -1,0 +1,14 @@
+{
+  "id": "qr-code-dollar",
+  "title": "QR code with dollar sign",
+  "category": "offers",
+  "tags": [
+    "qr code price",
+    "qr code cost",
+    "paid qr code",
+    "qr code payment",
+    "scan code price",
+    "scan code cost"
+  ],
+  "shapes": [{ "part": "qr-code-beside" }, { "part": "badge-dollar" }]
+}
