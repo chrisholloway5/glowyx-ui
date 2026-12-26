@@ -11567,6 +11567,18 @@
       ]
     },
     {
+      "name": "bar-focus",
+      "type": "registry:lib",
+      "title": "Bar focus",
+      "description": "Keeps the page still when somebody goes with the keys into a bar that sticks to an edge.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bar-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "bar-race-chart-ranks",
       "type": "registry:lib",
       "title": "Bar Race Chart Ranks",

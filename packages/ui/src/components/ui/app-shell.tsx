@@ -20,7 +20,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useScrollRestore } from "../../hooks/use-scroll-restore.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
-import { barFocus } from "../../lib/bar-focus.js";
+import { barFocusBottom, barFocusTop } from "../../lib/bar-focus.js";
 import { layoutWriter, type Responsive, type Space, spaceSteps } from "../../lib/layout-props.js";
 import { focusTarget } from "../../lib/skip-link-target.js";
 import { tabbableIn } from "../../lib/tabbable.js";
@@ -266,7 +266,7 @@ export const AppShellHeader = forwardRef<HTMLElement, AppShellHeaderProps>(funct
       layout === "sidebar-first" && "col-start-3 row-start-1",
       scroll === "page"
         ? [
-            holds ? cn("sticky", barFocus.top) : "relative",
+            holds ? cn("sticky", barFocusTop) : "relative",
             away
               ? "-top-[calc(var(--glowyx-app-shell-bar)+1px)]"
               : "top-[var(--glowyx-inset-before,0px)]",
@@ -427,7 +427,7 @@ export const AppShellFooter = forwardRef<HTMLElement, AppShellFooterProps>(funct
       layout === "sidebar-first" && "col-start-3 row-start-3",
       holds && [
         "sticky bottom-[var(--glowyx-inset-before,0px)] z-40 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]",
-        barFocus.bottom,
+        barFocusBottom,
       ],
     ),
     props,

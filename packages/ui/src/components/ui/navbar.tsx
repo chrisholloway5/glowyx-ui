@@ -24,7 +24,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
-import { barFocus } from "../../lib/bar-focus.js";
+import { barFocusTop } from "../../lib/bar-focus.js";
 import { navItemClasses } from "../../lib/nav-item-classes.js";
 import { Container, type ContainerOwnProps } from "./container.js";
 
@@ -180,7 +180,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           : "relative",
       // What is sticky keeps no margin to the window's edge, so the gap of a floating one is there twice.
       sticky && "top-[calc(var(--glowyx-inset-before,0px)+var(--glowyx-navbar-gap,0px))]",
-      sticky && barFocus.top,
+      sticky && barFocusTop,
       variant !== "floating" && [
         isClear ? "bg-transparent forced-colors:bg-[Canvas]" : solid,
         lined ? "border-border" : "border-transparent",
