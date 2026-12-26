@@ -1,0 +1,10 @@
+{
+  "id": "gender-neutral",
+  "title": "Gender neutral",
+  "category": "people",
+  "tags": ["neuter", "not binary", "any gender", "unspecified"],
+  "shapes": [
+    { "role": "line", "circle": [12, 8.25, 6] },
+    { "role": "line", "line": [12, 14.25, 12, 21.75] }
+  ]
+}
