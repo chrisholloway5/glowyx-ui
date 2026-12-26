@@ -54,7 +54,13 @@ const columns = async (page: Page, names: string[]) => {
 };
 const breads = ["Bread", "Rolls", "Cakes", "Tarts"];
 
-test("Tab runs down one column and then the next, and on along the bar", async ({ page }) => {
+/** Safari's Tab leaves out links unless one asks it to. */
+const tabKey = (browser: string) => (browser === "webkit" ? "Alt+Tab" : "Tab");
+
+test("Tab runs down one column and then the next, and on along the bar", async ({
+  page,
+  browserName,
+}) => {
   await open(page, "Plain");
   await word(page, "Bar").focus();
   await page.keyboard.press("Enter");
@@ -62,13 +68,13 @@ test("Tab runs down one column and then the next, and on along the bar", async (
   expect(await columns(page, breads)).toBe(4);
   for (const name of breads) {
     for (const count of [1, 2, 3]) {
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(tabKey(browserName));
       await expect(link(page, `${name} ${count}`)).toBeFocused();
     }
   }
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tabKey(browserName));
   await expect(word(page, "Screen")).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press(`Shift+${tabKey(browserName)}`);
   await expect(link(page, "Tarts 3")).toBeFocused();
 });
 
@@ -240,14 +246,14 @@ for (const [story, dir] of [
 
 test("the keys go through the sections and the links of the open one", {
   tag: "@engines",
-}, async ({ page }) => {
+}, async ({ page, browserName }) => {
   await open(page, "Plain");
   await word(page, "Shop").focus();
   await page.keyboard.press("Enter");
   await expect(tab(page, "Garden")).toBeVisible();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tabKey(browserName));
   await expect(tab(page, "Garden")).toBeFocused();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tabKey(browserName));
   await expect(link(page, "Garden lamps 1")).toBeFocused();
   // The links of closed sections are in the page, and no key stops at them.
   await page.keyboard.press("ArrowUp");
@@ -256,7 +262,7 @@ test("the keys go through the sections and the links of the open one", {
   await page.keyboard.press("Enter");
   await expect(link(page, "Attic lamps 1")).toBeVisible();
   await expect(tab(page, "Attic")).toBeFocused();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tabKey(browserName));
   await expect(link(page, "Attic lamps 1")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(popup(page)).toBeHidden();
