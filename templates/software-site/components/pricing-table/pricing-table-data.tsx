@@ -1,7 +1,8 @@
 import type { PlanPriceLabels, PlanPriceOwnProps } from "glowyx-ui";
-import { prices } from "@/content/prices";
+import { priceNote, prices, priceText } from "@/content/prices";
 
-export { locale } from "@/content/prices";
+/** What is in each plan stands beside the prices. */
+export { contents as groups, locale } from "@/content/prices";
 
 /** A plan has `prices` by the month and by the year, or `price: "free"` or `price: "custom"` in their place. */
 export type TablePlan = PlanPriceOwnProps["plan"];
@@ -47,7 +48,7 @@ export interface PricingTableLabels extends Partial<PlanPriceLabels> {
 export const text = {
   title: "Every plan, line by line",
   description: "Nothing here is written smaller than the rest.",
-  note: "Prices without sales tax. Change or leave at the end of any month.",
+  note: priceNote,
 };
 
 export const labels: PricingTableLabels = {
@@ -78,63 +79,5 @@ export const plans: readonly TablePlan[] = Object.values(prices).map((price) => 
   ...price,
   description: "",
   features: [],
-  action: { label: price.id === "room" ? "Start" : "Choose", href: price.href },
+  action: { label: priceText(price) === "free" ? "Start" : "Choose", href: price.href },
 }));
-
-export const groups: readonly TableGroup[] = [
-  {
-    name: "Events",
-    lines: [
-      { name: "Events a year", values: { room: "2", house: "No limit", town: "No limit" } },
-      { name: "Houses", values: { room: "1", house: "1", town: "12" } },
-      { name: "Board and checklists", values: { room: true, house: true, town: true } },
-      {
-        name: "Last year's plan as a start",
-        about:
-          "Copies the jobs, the order and the names. Dates move to the new evening by themselves.",
-        values: { room: false, house: true, town: true },
-      },
-      { name: "Plans to print and hang up", values: { room: true, house: true, town: true } },
-    ],
-  },
-  {
-    name: "People",
-    lines: [
-      { name: "People", values: { room: "No limit", house: "No limit", town: "No limit" } },
-      {
-        name: "Shifts and swaps",
-        about: "Everybody sees their shifts on the phone and can offer a swap. You say yes or no.",
-        values: { room: false, house: true, town: true },
-      },
-      { name: "Roles and approvals", values: { room: false, house: false, town: true } },
-    ],
-  },
-  {
-    name: "Money",
-    lines: [
-      { name: "Hours and costs", values: { room: false, house: true, town: true } },
-      {
-        name: "One stock of chairs and lights",
-        about:
-          "Says which house has what on which evening, before two of them need the same ladder.",
-        values: { room: false, house: false, town: true },
-      },
-      { name: "Reports for those who pay", values: { room: false, house: false, town: true } },
-    ],
-  },
-  {
-    name: "Help",
-    lines: [
-      { name: "Guides and films", values: { room: true, house: true, town: true } },
-      {
-        name: "Answers by mail",
-        values: { room: "In 3 days", house: "In 1 day", town: "In 2 hours" },
-      },
-      {
-        name: "Somebody to call",
-        about: "Every day, from eight in the morning until your last guest has gone.",
-        values: { room: false, house: false, town: true },
-      },
-    ],
-  },
-];

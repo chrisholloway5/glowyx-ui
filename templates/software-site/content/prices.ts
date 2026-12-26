@@ -7,17 +7,20 @@ type Plan = PlanPriceOwnProps["plan"];
 /** How prices are written. Another currency goes here, and nowhere else. */
 export const locale = "en-US";
 const currency = "USD";
+/** Stands below the prices. */
+export const priceNote = "Prices without sales tax.";
 
+export type PlanId = "room" | "house" | "town";
 export type Period = "month" | "year";
 
-/** The name, the price and the way on. What a plan holds stands with the cards and the table. */
+/** The name, the price and the way on. */
 interface Price extends Pick<Plan, "id" | "name" | "currency" | "price" | "recommended"> {
   /** What a month costs, and what is charged for a whole year. Without them, `price` says "free" or "custom". */
   prices?: Partial<Record<Period, MoneyAmount>>;
   href: string;
 }
 
-/** Every price of the site, once, the cheapest plan first. */
+/** Every price of the site, once, the cheapest plan first. Each holds all that is in the one before it. */
 export const prices = {
   room: { id: "room", name: "Room", currency, price: "free", href: startWith("room") },
   house: {
@@ -35,9 +38,89 @@ export const prices = {
     prices: { month: 120, year: 1200 },
     href: startWith("town"),
   },
-} satisfies Record<string, Price>;
+} satisfies { [Id in PlanId]: Price & { id: Id } };
 
-export type PlanId = keyof typeof prices;
+/**
+ * How many events a year the free plan holds. The first page and others promise it: without a free plan,
+ * delete it, and TypeScript shows you each of their sentences.
+ */
+export const freeEvents = 2;
+
+export interface PlanLine {
+  name: string;
+  /** A sentence more, for a line that needs it. */
+  about?: string;
+  /** Whether a plan has it, or how much of it. */
+  values: Readonly<Record<PlanId, boolean | string>>;
+}
+
+/** What is in each plan, once. The table shows every line, and a card those that its plan has more of. */
+export const contents: readonly { name: string; lines: readonly PlanLine[] }[] = [
+  {
+    name: "Events",
+    lines: [
+      {
+        name: "Events a year",
+        values: { room: String(freeEvents), house: "No limit", town: "No limit" },
+      },
+      { name: "Houses", values: { room: "1", house: "1", town: "12" } },
+      { name: "Board and checklists", values: { room: true, house: true, town: true } },
+      {
+        name: "Last year's plan as a start",
+        about:
+          "Copies the jobs, the order and the names. Dates move to the new evening by themselves.",
+        values: { room: false, house: true, town: true },
+      },
+      { name: "Plans to print and hang up", values: { room: true, house: true, town: true } },
+      {
+        name: "Works without a connection",
+        about: "The list of the day is kept on each phone, and catches up later.",
+        values: { room: false, house: true, town: true },
+      },
+    ],
+  },
+  {
+    name: "People",
+    lines: [
+      { name: "People", values: { room: "No limit", house: "No limit", town: "No limit" } },
+      { name: "Reminders by mail", values: { room: true, house: true, town: true } },
+      {
+        name: "Shifts and swaps",
+        about: "Everybody sees their shifts on the phone and can offer a swap. You say yes or no.",
+        values: { room: false, house: true, town: true },
+      },
+      { name: "Roles and approvals", values: { room: false, house: false, town: true } },
+    ],
+  },
+  {
+    name: "Money",
+    lines: [
+      { name: "Hours and costs", values: { room: false, house: true, town: true } },
+      {
+        name: "One stock of chairs and lights",
+        about:
+          "Says which house has what on which evening, before two of them need the same ladder.",
+        values: { room: false, house: false, town: true },
+      },
+      { name: "Reports for those who pay", values: { room: false, house: false, town: true } },
+    ],
+  },
+  {
+    name: "Help",
+    lines: [
+      { name: "Guides and films", values: { room: true, house: true, town: true } },
+      {
+        name: "Answers by mail",
+        values: { room: "In 3 days", house: "In 1 day", town: "In 2 hours" },
+      },
+      {
+        name: "Somebody to call",
+        about: "Every day, from eight in the morning until your last guest has gone.",
+        values: { room: false, house: false, town: true },
+      },
+    ],
+  },
+];
 
 /** A price in a sentence, by the rules of the cards: "free", "$48 a month", "$480 a year", "price on request". */
 export function priceText(
