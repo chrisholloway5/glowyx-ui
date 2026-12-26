@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-alert",
+  "title": "Puzzle piece with alert",
+  "category": "development",
+  "tags": [
+    "extension warning",
+    "extension problem",
+    "extension error",
+    "check extension",
+    "plugin warning",
+    "plugin problem"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-alert" }]
+}

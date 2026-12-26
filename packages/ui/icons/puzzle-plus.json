@@ -1,0 +1,14 @@
+{
+  "id": "puzzle-plus",
+  "title": "Puzzle piece with plus",
+  "category": "development",
+  "tags": [
+    "add extension",
+    "new extension",
+    "create extension",
+    "extra extension",
+    "add plugin",
+    "new plugin"
+  ],
+  "shapes": [{ "part": "puzzle" }, { "part": "badge-plus" }]
+}
