@@ -128,6 +128,8 @@ export async function buildTemplate(id: string): Promise<string> {
   writeFileSync(join(folder, "next.config.mjs"), config(id));
   await run("node_modules/next/dist/bin/next", ["build"], folder, {
     NEXT_PUBLIC_BASE_PATH: addressOf(id),
+    // Next leaves out what only a server can answer, so a template with such a part says what stands in.
+    NEXT_PUBLIC_WITHOUT_SERVER: "1",
   });
   // Next adds what it misses there, and would also change the file of whoever begins with the template.
   const [own, now] = [join(repo, folderOf(id)), folder].map((place) =>

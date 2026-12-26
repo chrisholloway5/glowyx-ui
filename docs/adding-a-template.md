@@ -45,6 +45,7 @@ A page that shows a product needs more than drawings. The screens of Software Pr
 - **Words that could be true.** One invented business with its own prices, places and people, the same on every page. No filler, no praise of itself, no names or pictures of anybody real.
 - **Each fact once.** A price stands in one file, and every page takes it from there.
 - **A look of its own:** another pairing and another colour than the templates that are there. A test compares them.
+- **A server only where it has to be one.** Our own copy of a template is a site of plain files. One with a route that answers, such as `app/api/chat/route.ts`, reads `process.env.NEXT_PUBLIC_WITHOUT_SERVER`, which `build.ts` sets, and lets the browser do there what the route would.
 - **Every link leads somewhere**, forms say what happened, and nothing pretends: where a server is needed, the code says so in a comment, and the README too.
 
 ## Its page on the site
