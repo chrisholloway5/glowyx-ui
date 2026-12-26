@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-search",
+  "title": "Security camera search",
+  "category": "security",
+  "tags": [
+    "find surveillance camera",
+    "look for surveillance camera",
+    "browse surveillance camera",
+    "surveillance camera lookup",
+    "find cctv",
+    "look for cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-search" }]
+}

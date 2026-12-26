@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-pause",
+  "title": "Security camera with pause",
+  "category": "security",
+  "tags": [
+    "pause surveillance camera",
+    "surveillance camera on hold",
+    "hold surveillance camera",
+    "suspended surveillance camera",
+    "pause cctv",
+    "cctv on hold"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-pause" }]
+}

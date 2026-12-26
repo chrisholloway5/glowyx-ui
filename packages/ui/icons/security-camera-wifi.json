@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-wifi",
+  "title": "Security camera with wireless signal",
+  "category": "security",
+  "tags": [
+    "wireless surveillance camera",
+    "connected surveillance camera",
+    "smart surveillance camera",
+    "surveillance camera online",
+    "wireless cctv",
+    "connected cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-wifi" }]
+}
