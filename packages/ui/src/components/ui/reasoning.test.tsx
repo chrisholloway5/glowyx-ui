@@ -17,18 +17,19 @@ const START = Date.parse("2026-12-24T09:00:00Z");
 
 interface ThoughtProps extends ReasoningProps {
   trigger?: ReasoningTriggerProps;
-  content?: ReasoningContentProps;
+  /** What the content gets. The name `content` is taken by HTML. */
+  thoughts?: ReasoningContentProps;
 }
 /** Some thoughts, in English whatever the computer speaks. */
 const Thought = ({
   trigger,
-  content,
+  thoughts,
   children = "The boat is faster.",
   ...props
 }: ThoughtProps) => (
   <Reasoning {...props}>
     <ReasoningTrigger locale="en" {...trigger} />
-    <ReasoningContent {...content}>{children}</ReasoningContent>
+    <ReasoningContent {...thoughts}>{children}</ReasoningContent>
   </Reasoning>
 );
 const Own = () => <p>Mine</p>;
@@ -332,7 +333,7 @@ describe("the window", () => {
     await act(async () => {});
     await user.click(line());
     expect(height()).toBe("");
-    rerender(<Thought status="running" content={{ maxHeight: 120 }} />);
+    rerender(<Thought status="running" thoughts={{ maxHeight: 120 }} />);
     expect(height()).toBe("120px");
   });
 

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->535 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->537 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -23,7 +23,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (33) ·
-[Chat and AI](#chat-and-ai) (32) ·
+[Chat and AI](#chat-and-ai) (34) ·
 [Commerce](#commerce) (39) ·
 [Website templates](#website-templates) (14) ·
 [App templates](#app-templates) (1) ·
@@ -576,10 +576,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Prompt Queue](https://glowyx-ui.com/docs/components/prompt-queue/) | Prompts written while the assistant is busy, to reorder, edit or send now. |
 | [Prompt Suggestions](https://glowyx-ui.com/docs/components/prompt-suggestions/) | Questions people can ask with one press, before the first message or after an answer. |
 | [Prompt Template](https://glowyx-ui.com/docs/components/prompt-template/) | A ready-made prompt with gaps to fill in, so people needn't start from an empty box. |
+| [Reasoning](https://glowyx-ui.com/docs/components/reasoning/) | The assistant's thinking, folded away under one line that says how long it took. |
 | [Response Comparison](https://glowyx-ui.com/docs/components/response-comparison/) | Two or more answers to one prompt side by side, to read together and choose the better. |
 | [Sources](https://glowyx-ui.com/docs/components/sources/) | The pages and documents an answer stands on, as a short list that opens. |
 | [Streaming Text](https://glowyx-ui.com/docs/components/streaming-text/) | Shows an answer while it arrives, with the Markdown engine of your choice or none. |
 | [Tool Approval](https://glowyx-ui.com/docs/components/tool-approval/) | Asks a person before the assistant does something, and shows exactly what it will do. |
+| [Tool Call](https://glowyx-ui.com/docs/components/tool-call/) | Shows a tool the assistant used: its state, what went in and what came out. |
 | [Tool Picker](https://glowyx-ui.com/docs/components/tool-picker/) | Switches on what the assistant may use in this chat: search, files, connected apps. |
 | [Voice Input](https://glowyx-ui.com/docs/components/voice-input/) | A microphone button for a prompt: speak, see that you are heard, and get text or sound. |
 | [Voice Orb](https://glowyx-ui.com/docs/components/voice-orb/) | Shows whether a voice assistant listens, thinks or speaks, and moves with the sound. |

@@ -271,6 +271,7 @@ import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
+import demoChatItem from "../content/items/demo-chat.ts";
 import densityChartItem from "../content/items/density-chart.ts";
 import densityChartGroupsItem from "../content/items/density-chart-groups.ts";
 import descriptionListItem from "../content/items/description-list.ts";
@@ -817,6 +818,7 @@ import ratingItem from "../content/items/rating.ts";
 import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
+import reasoningItem from "../content/items/reasoning.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
@@ -1024,6 +1026,8 @@ import tokenSourceItem from "../content/items/token-source.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import toolApprovalItem from "../content/items/tool-approval.ts";
 import toolApprovalTextItem from "../content/items/tool-approval-text.ts";
+import toolCallItem from "../content/items/tool-call.ts";
+import toolCallTextItem from "../content/items/tool-call-text.ts";
 import toolPickerItem from "../content/items/tool-picker.ts";
 import toolbarItem from "../content/items/toolbar.ts";
 import tooltipItem from "../content/items/tooltip.ts";
@@ -1075,6 +1079,7 @@ import useDateSettingsItem from "../content/items/use-date-settings.ts";
 import useDeadlineItem from "../content/items/use-deadline.ts";
 import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts";
 import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
+import useDemoChatItem from "../content/items/use-demo-chat.ts";
 import useDialogBodyItem from "../content/items/use-dialog-body.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDocumentOrderItem from "../content/items/use-document-order.ts";
@@ -1701,10 +1706,12 @@ export const items = listOf(
   promptQueueItem,
   promptSuggestionsItem,
   promptTemplateItem,
+  reasoningItem,
   responseComparisonItem,
   sourcesItem,
   streamingTextItem,
   toolApprovalItem,
+  toolCallItem,
   toolPickerItem,
   voiceInputItem,
   voiceOrbItem,
@@ -2168,6 +2175,7 @@ export const items = listOf(
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
+  demoChatItem,
   densityChartGroupsItem,
   diagramLinksItem,
   useDialogBodyItem,
@@ -2399,6 +2407,7 @@ export const items = listOf(
   tokenSourceItem,
   toneStylesItem,
   toolApprovalTextItem,
+  toolCallTextItem,
   traceChartRowsItem,
   traceTreeItem,
   transferCodeItem,
@@ -2420,6 +2429,7 @@ export const items = listOf(
   useChartRangeItem,
   useChartSizeItem,
   useCurrentLinkItem,
+  useDemoChatItem,
   useFocusHandoverItem,
   useFocusInSightItem,
   useFormatLocaleItem,

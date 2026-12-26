@@ -5665,6 +5665,18 @@
       ]
     },
     {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "The assistant's thinking, folded away under one line that says how long it took.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "response-comparison",
       "type": "registry:ui",
       "title": "Response Comparison",
@@ -5708,6 +5720,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tool-approval.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool Call",
+      "description": "Shows a tool the assistant used: its state, what went in and what came out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tool-call.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11946,6 +11970,18 @@
       ]
     },
     {
+      "name": "demo-chat",
+      "type": "registry:lib",
+      "title": "Demo Chat",
+      "description": "Keeps the chats of useDemoChat, and writes their answers from a script.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/demo-chat.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "density-chart-groups",
       "type": "registry:lib",
       "title": "Density Chart Groups",
@@ -14706,6 +14742,18 @@
       ]
     },
     {
+      "name": "tool-call-text",
+      "type": "registry:lib",
+      "title": "Tool Call Text",
+      "description": "Writes any value as text to read, and names what JSON doesn't know.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tool-call-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "trace-chart-rows",
       "type": "registry:lib",
       "title": "Trace Chart Rows",
@@ -14953,6 +15001,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-current-link.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-demo-chat",
+      "type": "registry:hook",
+      "title": "useDemoChat",
+      "description": "Answers in the AI templates without a server, and shows where yours goes in.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-demo-chat.ts",
           "type": "registry:hook"
         }
       ]

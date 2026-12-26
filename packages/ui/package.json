@@ -1913,6 +1913,10 @@
       "types": "./dist/lib/read-spam-trap.d.ts",
       "default": "./dist/lib/read-spam-trap.js"
     },
+    "./reasoning": {
+      "types": "./dist/components/ui/reasoning.d.ts",
+      "default": "./dist/components/ui/reasoning.js"
+    },
     "./recurrence": {
       "types": "./dist/lib/recurrence.d.ts",
       "default": "./dist/lib/recurrence.js"
@@ -2540,6 +2544,10 @@
     "./tool-approval": {
       "types": "./dist/components/ui/tool-approval.d.ts",
       "default": "./dist/components/ui/tool-approval.js"
+    },
+    "./tool-call": {
+      "types": "./dist/components/ui/tool-call.d.ts",
+      "default": "./dist/components/ui/tool-call.js"
     },
     "./tool-picker": {
       "types": "./dist/components/ui/tool-picker.d.ts",

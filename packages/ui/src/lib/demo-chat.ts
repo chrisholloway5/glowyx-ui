@@ -25,9 +25,9 @@ export interface ChatToolPart extends Timed {
   status: RunStatus;
   title?: string | undefined;
   summary?: string | undefined;
-  input?: unknown;
+  input?: unknown | undefined;
   /** Any data, also what a chart or a table of yours is drawn from. */
-  output?: unknown;
+  output?: unknown | undefined;
   /** Why it failed. */
   error?: string | undefined;
 }

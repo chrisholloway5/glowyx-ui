@@ -4533,6 +4533,18 @@ export {
   type ReactionsProps,
 } from "./components/ui/reactions.js";
 export {
+  Reasoning,
+  ReasoningContent,
+  type ReasoningContentOwnProps,
+  type ReasoningContentProps,
+  type ReasoningLabels,
+  type ReasoningOwnProps,
+  type ReasoningProps,
+  ReasoningTrigger,
+  type ReasoningTriggerOwnProps,
+  type ReasoningTriggerProps,
+} from "./components/ui/reasoning.js";
+export {
   RelativeTime,
   type RelativeTimeOwnProps,
   type RelativeTimeProps,
@@ -5688,6 +5700,26 @@ export {
   ToolApprovalTitle,
   type ToolApprovalTitleProps,
 } from "./components/ui/tool-approval.js";
+export {
+  ToolCall,
+  ToolCallContent,
+  type ToolCallContentProps,
+  ToolCallError,
+  type ToolCallErrorOwnProps,
+  type ToolCallErrorProps,
+  ToolCallInput,
+  type ToolCallInputOwnProps,
+  type ToolCallInputProps,
+  type ToolCallLabels,
+  ToolCallOutput,
+  type ToolCallOutputOwnProps,
+  type ToolCallOutputProps,
+  type ToolCallOwnProps,
+  type ToolCallProps,
+  ToolCallTrigger,
+  type ToolCallTriggerOwnProps,
+  type ToolCallTriggerProps,
+} from "./components/ui/tool-call.js";
 export {
   ToolPicker,
   type ToolPickerChangeDetails,

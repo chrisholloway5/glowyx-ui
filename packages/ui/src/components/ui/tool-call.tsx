@@ -450,7 +450,7 @@ export interface ToolCallInputOwnProps {
    * What the tool was given, of any kind: it is written as text to read, and never as HTML. A JSON text
    * may still be arriving. With `undefined` or an empty text there is no such part.
    */
-  value?: unknown;
+  value?: unknown | undefined;
   /** What stands above it. `null` for nothing. Default "Input". */
   label?: ReactNode | undefined;
   /** Your own drawing of it, in place of the text. */
@@ -464,7 +464,7 @@ export interface ToolCallOutputOwnProps {
    * What came back, of any kind: it is written as text to read, and never as HTML. With `undefined`
    * there is no such part, and an empty text says that there is no output.
    */
-  value?: unknown;
+  value?: unknown | undefined;
   /** What stands above it. `null` for nothing. Default "Output". */
   label?: ReactNode | undefined;
   /** Your own drawing of it, such as a table, in place of the text. */
