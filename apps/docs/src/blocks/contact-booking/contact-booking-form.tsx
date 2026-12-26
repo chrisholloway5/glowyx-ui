@@ -111,7 +111,7 @@ const sampleTimes = async ({ start, end }: AppointmentRange): Promise<Times> => 
  * Stands in for your app, and books nothing. The answer says so to everybody who tries it, for as long as this
  * function is there: put your own request in its place.
  */
-const sampleBook = async (_: Booking): Promise<BookingAnswer> => {
+const sampleBook: (booking: Booking) => Promise<BookingAnswer> = async () => {
   await wait(900);
   if (!navigator.onLine) throw new TypeError("No connection");
 };
@@ -217,6 +217,16 @@ export function ContactBookingForm({
       }));
   };
 
+  /** "2:30 PM", and with the weekday where it is another one than in the visitor's own zone. */
+  const clockOf = (start: string, timeZone: string) => {
+    const wall = toWallTime(start, timeZone);
+    const isOther = wall.slice(0, 10) !== toWallTime(start, viewer).slice(0, 10);
+    return formatDate(wall, {
+      locale,
+      parts: { hour: "numeric", minute: "2-digit", ...(isOther && { weekday: "long" }) },
+    });
+  };
+
   const form = useMessageForm(
     async ({ name = "", email = "", phone, message }, { signal }) => {
       if (!time) return { ok: false };
@@ -241,15 +251,6 @@ export function ContactBookingForm({
   );
   const isPending = form.status === "pending";
 
-  /** "2:30 PM", and with the weekday where it is another one than in the visitor's own zone. */
-  const clockOf = (start: string, timeZone: string) => {
-    const wall = toWallTime(start, timeZone);
-    const isOther = wall.slice(0, 10) !== toWallTime(start, viewer).slice(0, 10);
-    return formatDate(wall, {
-      locale,
-      parts: { hour: "numeric", minute: "2-digit", ...(isOther && { weekday: "long" }) },
-    });
-  };
   const write = ({ start, end = start }: Appointment, parts: object) =>
     formatDateRange(
       { start: toWallTime(start, viewer), end: toWallTime(end, viewer) },
