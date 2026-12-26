@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 624,
+    "components": 628,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -241,6 +241,7 @@
       "site-header-floating": "Floating Site Header | A pill above the page that draws together as people scroll, and unrolls on a phone.",
       "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
+      "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
       "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
     },
@@ -248,7 +249,8 @@
       "features-split": "Feature Beside a Picture | One benefit told in full: the words and a checklist beside a large picture.",
       "features-grid": "Features in a Grid | Three to nine short features with an icon each, in a calm grid.",
       "features-rows": "Features in Rows | Three or four features in turn, picture and text changing sides from row to row.",
-      "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points."
+      "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points.",
+      "features-projects": "Features: Selected Work | Finished projects as large pictures with name, year and kind, to filter by kind."
     },
     "sections-pricing": {
       "pricing-cards": "Pricing Cards | Two to four plans side by side with a switch between monthly and yearly.",
@@ -266,6 +268,8 @@
       "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer."
     },
     "sections-writing": {
+      "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
+      "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
     },
     "sections-pages": {

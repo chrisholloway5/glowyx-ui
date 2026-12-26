@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { BlogList } from "./blog-list";
 import * as data from "./blog-list-data";
@@ -42,4 +42,11 @@ it("says that there is nothing yet, without a link to more of it", () => {
   expect(screen.getByText(data.labels.none)).toBeTruthy();
   expect(screen.queryByRole("list")).toBeNull();
   expect(screen.queryByRole("link")).toBeNull();
+});
+
+it("takes notes whose pages aren't there yet, all with the same address", () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  render(<BlogList notes={data.notes.map((each) => ({ ...each, href: "#" }))} />);
+  expect(error).not.toHaveBeenCalled();
+  error.mockRestore();
 });

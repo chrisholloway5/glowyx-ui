@@ -107,7 +107,7 @@ export function BlogList({
         <ul className="m-0 list-none border-border border-b p-0">
           {shown.map((note) => (
             <li
-              key={note.href}
+              key={`${note.href} ${note.title}`}
               className="group/note relative grid grid-cols-1 gap-y-1.5 border-border border-t py-6 @2xl:grid-cols-[7.5rem_minmax(0,1fr)] @2xl:gap-x-10 @2xl:py-7"
             >
               <Title note={note} labels={labels} />
@@ -133,7 +133,7 @@ export function BlogList({
         <ul className="m-0 list-none p-0">
           {shown.map((note) => (
             <li
-              key={note.href}
+              key={`${note.href} ${note.title}`}
               className="group/note relative flex min-w-0 items-baseline gap-x-3 py-2.5"
             >
               <Title note={note} labels={labels} small />
@@ -152,7 +152,7 @@ export function BlogList({
         // The figures are the list's own, so a screen reader says them too.
         <ol className="m-0 list-outside list-decimal ps-13 marker:font-(--glowyx-heading-weight,800) marker:text-4xl marker:text-primary marker:tabular-nums @2xl:ps-16 @2xl:marker:text-5xl">
           {shown.map((note) => (
-            <li key={note.href} className="group/note relative py-4 @2xl:py-5">
+            <li key={`${note.href} ${note.title}`} className="group/note relative py-4 @2xl:py-5">
               <Title note={note} labels={labels} />
               {note.summary && (
                 <p lang={note.lang} className="mt-1 max-w-prose text-pretty text-muted-foreground">

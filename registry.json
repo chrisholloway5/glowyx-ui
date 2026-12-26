@@ -6974,6 +6974,42 @@
       ]
     },
     {
+      "name": "article-end",
+      "type": "registry:block",
+      "title": "Article: Ending",
+      "description": "Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/article-end/article-end.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-end/article-end-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/article-end/article-end-question.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-list",
+      "type": "registry:block",
+      "title": "Blog: Titles and Dates",
+      "description": "Articles as plain lines with date, title and a sentence, without any pictures.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/blog-list/blog-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/blog-list/blog-list-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-bar",
       "type": "registry:block",
       "title": "Call to Action in One Row",
@@ -7110,6 +7146,26 @@
       ]
     },
     {
+      "name": "features-projects",
+      "type": "registry:block",
+      "title": "Features: Selected Work",
+      "description": "Finished projects as large pictures with name, year and kind, to filter by kind.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/features-projects/features-projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-projects/features-projects-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/features-projects/features-projects-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-header-floating",
       "type": "registry:block",
       "title": "Floating Site Header",
@@ -7229,6 +7285,22 @@
         },
         {
           "path": "apps/docs/src/blocks/page-intro-plain/page-intro-plain-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-intro-facts",
+      "type": "registry:block",
+      "title": "Page Opening with Facts",
+      "description": "Title at the start, a list of hard facts at the end: for projects, services and jobs.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/page-intro-facts/page-intro-facts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/page-intro-facts/page-intro-facts-data.tsx",
           "type": "registry:component"
         }
       ]

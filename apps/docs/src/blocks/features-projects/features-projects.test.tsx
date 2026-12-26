@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { FeaturesProjects } from "./features-projects";
 import * as data from "./features-projects-data";
@@ -54,4 +54,11 @@ it("has no chips for one kind of work, and no link for a project without a page"
   expect(screen.queryByRole("radiogroup")).toBeNull();
   expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["Table for ten"]);
   expect(names()).toEqual(["Table for ten", "Stands for a potter"]);
+});
+
+it("takes projects whose pages aren't there yet, all with the same address", () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  render(<FeaturesProjects projects={data.projects.map((each) => ({ ...each, href: "#" }))} />);
+  expect(error).not.toHaveBeenCalled();
+  error.mockRestore();
 });

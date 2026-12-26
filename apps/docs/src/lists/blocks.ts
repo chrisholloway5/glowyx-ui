@@ -8,6 +8,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "article-end": () =>
+    import("../blocks/article-end/article-end.tsx").then((file) => ({ default: file.ArticleEnd })),
+  "blog-list": () =>
+    import("../blocks/blog-list/blog-list.tsx").then((file) => ({ default: file.BlogList })),
   "changelog-page": () =>
     import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
       default: file.ChangelogPage,
@@ -25,6 +29,10 @@ export const blocks = {
   "features-grid": () =>
     import("../blocks/features-grid/features-grid.tsx").then((file) => ({
       default: file.FeaturesGrid,
+    })),
+  "features-projects": () =>
+    import("../blocks/features-projects/features-projects.tsx").then((file) => ({
+      default: file.FeaturesProjects,
     })),
   "features-rows": () =>
     import("../blocks/features-rows/features-rows.tsx").then((file) => ({
@@ -53,6 +61,10 @@ export const blocks = {
   "not-found-page": () =>
     import("../blocks/not-found-page/not-found-page.tsx").then((file) => ({
       default: file.NotFoundPage,
+    })),
+  "page-intro-facts": () =>
+    import("../blocks/page-intro-facts/page-intro-facts.tsx").then((file) => ({
+      default: file.PageIntroFacts,
     })),
   "page-intro-plain": () =>
     import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({

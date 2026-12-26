@@ -55,6 +55,7 @@ import arcDiagramTextItem from "../content/items/arc-diagram-text.ts";
 import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
+import articleEndItem from "../content/items/article-end.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
 import askSelectionItem from "../content/items/ask-selection.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
@@ -100,6 +101,7 @@ import beamsItem from "../content/items/beams.ts";
 import bentoGridItem from "../content/items/bento-grid.ts";
 import bentoGridPlanItem from "../content/items/bento-grid-plan.ts";
 import blockquoteItem from "../content/items/blockquote.ts";
+import blogListItem from "../content/items/blog-list.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
 import bottomNavItem from "../content/items/bottom-nav.ts";
@@ -367,6 +369,7 @@ import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import featuresGridItem from "../content/items/features-grid.ts";
+import featuresProjectsItem from "../content/items/features-projects.ts";
 import featuresRowsItem from "../content/items/features-rows.ts";
 import featuresSplitItem from "../content/items/features-split.ts";
 import featuresTabsItem from "../content/items/features-tabs.ts";
@@ -1201,6 +1204,7 @@ import overlayFrameItem from "../content/items/overlay-frame.ts";
 import packingLayoutItem from "../content/items/packing-layout.ts";
 import pageDotsItem from "../content/items/page-dots.ts";
 import pageHeaderItem from "../content/items/page-header.ts";
+import pageIntroFactsItem from "../content/items/page-intro-facts.ts";
 import pageIntroPlainItem from "../content/items/page-intro-plain.ts";
 import pageLookItem from "../content/items/page-look.ts";
 import pagerItem from "../content/items/pager.ts";
@@ -2356,6 +2360,8 @@ export const items = listOf(
   voucherItem,
   wishlistButtonItem,
   softwareSiteItem,
+  articleEndItem,
+  blogListItem,
   ctaBarItem,
   ctaCenteredItem,
   changelogPageItem,
@@ -2364,6 +2370,7 @@ export const items = listOf(
   featuresGridItem,
   featuresRowsItem,
   featuresTabsItem,
+  featuresProjectsItem,
   siteHeaderFloatingItem,
   siteFooterEmailItem,
   heroScreenBelowItem,
@@ -2371,6 +2378,7 @@ export const items = listOf(
   logosRowItem,
   notFoundPageItem,
   pageIntroPlainItem,
+  pageIntroFactsItem,
   heroPortfolioItem,
   pricingCardsItem,
   pricingTableItem,

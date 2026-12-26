@@ -200,13 +200,13 @@ export function FeaturesProjectsList({
         {found.map((project, index) =>
           look === "pictures" ? (
             <Tile
-              key={project.href ?? project.name}
+              key={`${project.href} ${project.name}`}
               project={project}
               column={columns[index] ?? "start"}
               isLower={index === columns.indexOf("end")}
             />
           ) : (
-            <Line key={project.href ?? project.name} project={project} />
+            <Line key={`${project.href} ${project.name}`} project={project} />
           ),
         )}
       </ul>
