@@ -28,18 +28,22 @@ export default {
 }`,
     },
     {
-      text: "`onSave` gets only what was changed, so that two people who save different settings don't undo each other. Reject its promise with an Error to say why nothing was saved, or say it at the settings themselves.",
+      text: "`onSave` gets only what was changed, so that two people who save different settings don't undo each other. Return `{ ok: false, message }` to say why nothing was saved, or `errors` to say it at the settings themselves. A promise that is rejected with an Error says no as well.",
       code: `async function save(changes) {
   const answer = await fetch("/api/settings", {
     method: "PATCH",
     body: JSON.stringify(changes),
   });
-  if (answer.status === 422) throw { fields: { address: "This address is taken." } };
-  if (!answer.ok) throw new Error("The server didn't answer. Try again.");
+  if (answer.status === 422) return { ok: false, errors: { address: "This address is taken." } };
+  if (!answer.ok) return { ok: false };
 }`,
     },
     {
-      text: "Hand in new `values` when somebody else has saved, with their name in `changedBy`. What this person hasn't touched is up to date at once, a note says what that was, and a setting that both have changed shows both.",
+      text: "Hand in new `values` when somebody else has saved, with their name in `changedBy`. What this person hasn't touched is up to date at once, a note says what that was, and a setting that both have changed shows both. What comes back after a save of one's own is no news, also where the server has trimmed it.",
+    },
+    {
+      text: "`onDelete` runs after the question, and the question stays open when it says no. Whoever sits at a computer that was left open can type the word as well, so let your server ask who is there: `useStepUp` puts that question over this one.",
+      code: 'const protect = useStepUp();\n\n<SettingsPage onDelete={() => protect(removePage, { action: "delete the page" })} />',
     },
     {
       text: "`locked` at a setting says why it can't be changed, and `locked` of the page says it for all of them. Then there is no bar.",

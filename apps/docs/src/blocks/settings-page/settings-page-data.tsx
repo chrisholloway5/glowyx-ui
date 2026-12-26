@@ -211,7 +211,7 @@ export const values: Values = {
   owner: "Sana Lindqvist",
 };
 
-/** Who saved last. `null` where that isn't known. */
+/** Who saved last: hand it in anew together with `values`. `null` where that isn't known. */
 export const changedBy: { name: string; when: string } | null = {
   name: "Jun",
   when: "3 days ago",
@@ -249,6 +249,8 @@ export const labels = {
   discard: "Discard",
   saved: "Saved",
   failed: "Nothing was saved. Try again.",
+  /** After too many tries. */
+  wait: "Nothing was saved. Wait a moment and try again.",
   invalid: (count: number) =>
     count === 1 ? "1 field needs a look" : `${count} fields need a look`,
   show: "Show",
@@ -259,6 +261,8 @@ export const labels = {
   keep: "Keep editing",
 
   lastSaved: (name: string, when: string) => `Last saved by ${name}, ${when}`,
+  /** After a save on this page, until `changedBy` tells of somebody later. */
+  lastSavedByYou: "Last saved by you",
   /** Somebody else has saved while this page was open. `name` is `null` where that isn't known. */
   meanwhile: (name: string | null, settings: string) =>
     `${name ?? "Somebody else"} has saved this meanwhile: ${settings}. What you haven't touched is up to date.`,
@@ -286,6 +290,8 @@ export const labels = {
   /** Above the field in which a word has to be typed. */
   type: (word: string) => `Type ${word} to go on`,
   notDeleted: "That didn't work, and nothing was deleted.",
+  /** Without an answer nobody knows. */
+  noAnswer: "No answer came, so it may be deleted or not. Try again.",
   loading: "Loading your settings",
   notLoaded: "Your settings could not be loaded",
   retry: "Try again",

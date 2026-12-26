@@ -31,6 +31,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { heard, type Refusal } from "./settings-page-answer";
 import { DangerZone } from "./settings-page-danger";
 import {
   changedBy as ourChangedBy,
@@ -56,15 +57,15 @@ export interface SettingsPageProps
   values?: Values;
   /**
    * Saves what was changed, by name. The bar shows that it works until the promise that it returns is
-   * settled. Reject it with an Error to say why nothing was saved, or with `{ fields: { address: "…" } }`
-   * to say it at the settings themselves.
+   * settled. To say no, return `{ ok: false, message }`, or `{ ok: false, errors: { address: "…" } }` to
+   * say it at the settings themselves, or reject the promise with an Error.
    */
   onSave?: (changes: Values) => unknown;
   changedBy?: { name: string; when: string } | null;
   /** Why whoever is signed in can change nothing here: "Only Sana can change these settings". */
   locked?: ReactNode;
   danger?: typeof ourDanger;
-  /** Does what can't be taken back, after the question. If its promise fails the question says so. */
+  /** Does what can't be taken back, after the question. It says no as `onSave` does. */
   onDelete?: () => unknown;
   status?: "ready" | "loading" | "error";
   onRetry?: () => unknown;
@@ -77,12 +78,6 @@ export interface SettingsPageProps
 }
 
 const noValues: Values = {};
-
-/** What a rejected save says about single settings. */
-function fieldsOf(reason: unknown): Record<string, string> | null {
-  const fields = (reason as { fields?: Record<string, string> } | null)?.fields;
-  return fields && Object.keys(fields).length > 0 ? fields : null;
-}
 
 /** Safari leaves a field that gets the focus where it is, or at the edge, whatever its scroll margin says. */
 function clearTheRow({ target }: FocusEvent<HTMLElement>) {
@@ -112,7 +107,17 @@ export function SettingsPage({
 }: SettingsPageProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const isSample = !onSave;
-  const draft = useDraft(givenValues ?? (status === "ready" ? ourValues : noValues), sections);
+  const draft = useDraft(
+    givenValues ?? (status === "ready" ? ourValues : noValues),
+    sections,
+    changedBy,
+  );
+  /** Who had saved last when somebody saved here: until the page names another, it was they. */
+  const [savedOver, setSavedOver] = useState<typeof changedBy>();
+  const isOwnSave =
+    savedOver !== undefined &&
+    savedOver?.name === changedBy?.name &&
+    savedOver?.when === changedBy?.when;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState(false);
   const { active } = useScrollSpy({ ids: sections.map(({ id }) => id) });
@@ -125,22 +130,26 @@ export function SettingsPage({
   const changesIn = ({ settings }: SettingsSection) =>
     settings.filter(({ name }) => draft.changed.includes(name)).length;
   const touchedSections = sections.filter((section) => changesIn(section) > 0);
-  const by = changedBy?.name ?? null;
 
   async function save() {
     // As it is now: what is typed from here on stays a change.
     const sent = Object.fromEntries(draft.changed.map((name) => [name, draft.now[name] ?? null]));
     setErrors({});
-    setTouched(true);
+    draft.start();
     try {
-      await (onSave ?? pretend)(sent);
+      await heard(() => (onSave ?? pretend)(sent));
     } catch (reason) {
-      const fields = fieldsOf(reason);
-      if (!fields) throw reason;
+      draft.stop();
+      const { message, fields, isTooEarly } = reason as Refusal;
+      const wrong = Object.keys(fields).length;
       setErrors(fields);
-      throw new Error(labels.invalid(Object.keys(fields).length), { cause: reason });
+      throw new Error(
+        message || (wrong > 0 ? labels.invalid(wrong) : isTooEarly ? labels.wait : labels.failed),
+        { cause: reason },
+      );
     }
     draft.keep(sent);
+    if (!isSample) setSavedOver(changedBy);
   }
 
   return (
@@ -156,9 +165,11 @@ export function SettingsPage({
           {description && (
             <p className="mt-2 max-w-prose text-pretty text-muted-foreground">{description}</p>
           )}
-          {changedBy && status === "ready" && (
+          {(changedBy || isOwnSave) && status === "ready" && (
             <p className="mt-1 text-muted-foreground text-sm">
-              {labels.lastSaved(changedBy.name, changedBy.when)}
+              {isOwnSave || !changedBy
+                ? labels.lastSavedByYou
+                : labels.lastSaved(changedBy.name, changedBy.when)}
             </p>
           )}
           {changedBy && status === "loading" && <Skeleton className="mt-1.5 h-4.5 w-48" />}
@@ -189,35 +200,47 @@ export function SettingsPage({
               aria-labelledby={titleId}
               errors={errors}
               onFocus={clearTheRow}
+              tabIndex={-1}
               // Whatever is jumped to or gets the focus stops below the row of links and above the bar.
-              className="min-w-0 pt-6 [--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4rem)] **:scroll-mt-(--settings-page-top) **:scroll-mb-32 @5xl/settings:col-start-1 @5xl/settings:row-start-1 @5xl/settings:[--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]"
+              className="min-w-0 pt-6 outline-hidden [--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4rem)] **:scroll-mt-(--settings-page-top) **:scroll-mb-32 @5xl/settings:col-start-1 @5xl/settings:row-start-1 @5xl/settings:[--settings-page-top:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)]"
             >
               {locked && (
                 <InlineMessage tone="info" className="mb-6">
                   {locked}
                 </InlineMessage>
               )}
-              {draft.meanwhile.length > 0 && (
-                <Callout tone="info" className="mb-8">
-                  <CalloutContent>
-                    {labels.meanwhile(
-                      by,
-                      list.format(
-                        settings
-                          .filter(({ name }) => draft.meanwhile.includes(name))
-                          .map(({ label }) => label),
-                      ),
+              {/* It stays in the page, so that a screen reader says what comes into it. */}
+              <div aria-live="polite">
+                {draft.meanwhile.length > 0 && (
+                  <Callout tone="info" className="mb-8">
+                    <CalloutContent>
+                      {labels.meanwhile(
+                        draft.by,
+                        list.format(
+                          settings
+                            .filter(({ name }) => draft.meanwhile.includes(name))
+                            .map(({ label }) => label),
+                        ),
+                      )}
+                    </CalloutContent>
+                    {draft.clashes.length < draft.meanwhile.length && (
+                      <CalloutActions>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={({ currentTarget }) => {
+                            // It goes, and the focus with it would be nowhere.
+                            currentTarget.closest("form")?.focus({ preventScroll: true });
+                            draft.seen();
+                          }}
+                        >
+                          {labels.gotIt}
+                        </Button>
+                      </CalloutActions>
                     )}
-                  </CalloutContent>
-                  {draft.clashes.length < draft.meanwhile.length && (
-                    <CalloutActions>
-                      <Button variant="outline" size="sm" onClick={draft.seen}>
-                        {labels.gotIt}
-                      </Button>
-                    </CalloutActions>
-                  )}
-                </Callout>
-              )}
+                  </Callout>
+                )}
+              </div>
               {sections.map((section, at) => {
                 const { id, title, text, settings } = section;
                 const count = changesIn(section);
@@ -245,7 +268,7 @@ export function SettingsPage({
                           clash={
                             draft.clashes.includes(setting.name)
                               ? {
-                                  by,
+                                  by: draft.by,
                                   value: draft.saved[setting.name] ?? null,
                                   take: () => draft.take(setting.name),
                                 }
@@ -260,8 +283,8 @@ export function SettingsPage({
                         <DangerZone
                           danger={danger}
                           onDelete={async () => {
+                            await heard(onDelete ?? pretend);
                             setTouched(true);
-                            await (onDelete ?? pretend)();
                           }}
                           labels={labels}
                         />
@@ -285,6 +308,7 @@ export function SettingsPage({
                   className="mt-8"
                   labels={{
                     ...labels,
+                    saved: isSample ? sampleNote : labels.saved,
                     changes: (count) =>
                       labels.changes(
                         count ?? 0,

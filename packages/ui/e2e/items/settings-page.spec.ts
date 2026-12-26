@@ -110,3 +110,18 @@ test("a change waits for Save, and Discard takes it back", async ({ page }) => {
   await expect(remind).toBeChecked();
   await expect(bar(page)).toHaveCount(0);
 });
+
+test("keeps the focus at the question, and leaves it with the button that asked", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await openPiece(page, show);
+  await button(page, "Delete the page").click();
+  const question = page.getByRole("alertdialog");
+  const word = question.getByRole("textbox", { name: "Type lindqvist to go on" });
+  await word.fill("lindqvist");
+  await word.press("Enter");
+  await expect(question).toHaveCount(0);
+  await expect(button(page, "Delete the page")).toBeFocused();
+  await expect(page.getByText("This is a sample: nothing was kept or deleted.")).toBeVisible();
+});

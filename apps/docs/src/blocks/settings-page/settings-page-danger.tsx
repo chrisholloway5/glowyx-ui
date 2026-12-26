@@ -13,10 +13,12 @@ import {
   Input,
 } from "glowyx-ui";
 import { useId, useState } from "react";
+import type { Refusal } from "./settings-page-answer";
 import type { danger as ourDanger, labels as ourLabels } from "./settings-page-data";
 
 interface DangerZoneProps {
   danger: NonNullable<typeof ourDanger>;
+  /** Rejects with a Refusal. */
   onDelete: () => Promise<unknown>;
   labels: typeof ourLabels;
 }
@@ -26,7 +28,7 @@ export function DangerZone({ danger, onDelete, labels }: DangerZoneProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [isBusy, setIsBusy] = useState(false);
-  const [hasFailed, setHasFailed] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
   const id = useId();
   const { word } = danger;
   const isTyped = word === undefined || typed.trim() === word;
@@ -34,12 +36,14 @@ export function DangerZone({ danger, onDelete, labels }: DangerZoneProps) {
   async function remove() {
     if (!isTyped || isBusy) return;
     setIsBusy(true);
-    setHasFailed(false);
+    setProblem(null);
     try {
       await onDelete();
       setIsOpen(false);
-    } catch {
-      setHasFailed(true);
+    } catch (reason) {
+      const { message, isCalledOff, isTooEarly, isAnswer } = reason as Refusal;
+      const words = isTooEarly ? labels.wait : isAnswer ? labels.notDeleted : labels.noAnswer;
+      if (!isCalledOff) setProblem(message || words);
     } finally {
       setIsBusy(false);
     }
@@ -56,7 +60,7 @@ export function DangerZone({ danger, onDelete, labels }: DangerZoneProps) {
         className="h-auto min-h-10 max-w-full whitespace-normal text-destructive"
         onClick={() => {
           setTyped("");
-          setHasFailed(false);
+          setProblem(null);
           setIsOpen(true);
         }}
       >
@@ -89,7 +93,9 @@ export function DangerZone({ danger, onDelete, labels }: DangerZoneProps) {
               />
             </div>
           )}
-          {hasFailed && <InlineMessage tone="error">{labels.notDeleted}</InlineMessage>}
+          <InlineMessage tone="error" live="assertive">
+            {problem}
+          </InlineMessage>
           <AlertDialogFooter>
             <AlertDialogClose render={<Button variant="outline" disabled={isBusy} />}>
               {labels.cancel}

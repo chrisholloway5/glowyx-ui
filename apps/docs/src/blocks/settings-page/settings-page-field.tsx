@@ -75,7 +75,19 @@ export function SettingField({
       {clash && (
         <InlineMessage tone="warning" className="mt-0.5">
           {labels.clash(clash.by, written(setting, clash.value, labels, locale))}{" "}
-          <Button variant="link" onClick={clash.take}>
+          <Button
+            variant="link"
+            onClick={({ currentTarget }) => {
+              // It goes, and the focus with it would be nowhere.
+              currentTarget
+                .closest("[data-slot=field]")
+                ?.querySelector<HTMLElement>(
+                  "input:not([type=hidden],[aria-hidden=true],[tabindex='-1']),textarea,button:not([tabindex='-1']),[tabindex='0']",
+                )
+                ?.focus();
+              clash.take();
+            }}
+          >
             {labels.takeTheirs}
           </Button>
         </InlineMessage>
