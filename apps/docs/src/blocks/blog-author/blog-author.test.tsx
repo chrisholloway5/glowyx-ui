@@ -40,6 +40,16 @@ describe("BlogAuthor", () => {
     expect(screen.getByText(labels.none)).toBeTruthy();
   });
 
+  // The place of its button would be kept free until the page has woken up, and then go.
+  it("folds only a long text about the person", () => {
+    const { container, rerender } = render(<BlogAuthor />);
+    expect(container.querySelector("[data-slot=show-more]")).toBeNull();
+    rerender(
+      <BlogAuthor person={{ ...person, bio: "She repairs boats, and more. ".repeat(20) }} />,
+    );
+    expect(container.querySelector("[data-slot=show-more]")?.textContent).toContain("She repairs");
+  });
+
   it("names the others who wrote a piece, and leads to them", () => {
     render(<BlogAuthor />);
     const [planks, oars] = screen.getAllByRole("link", { name: "with Marta Ellingrud" });

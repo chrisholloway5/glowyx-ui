@@ -49,6 +49,14 @@ describe("BlogTopic", () => {
     expect(screen.getByText(`${pieces.length} pieces since 2016`)).toBeTruthy();
   });
 
+  // The place of its button would be kept free until the page has woken up, and then go.
+  it("folds a long introduction only", () => {
+    const { container, rerender } = render(<BlogTopic />);
+    expect(container.querySelector("[data-slot=show-more]")).toBeNull();
+    rerender(<BlogTopic description={"All about boats, and more. ".repeat(20)} />);
+    expect(container.querySelector("[data-slot=show-more]")?.textContent).toContain("All about");
+  });
+
   it("keeps the order of whoever wrote the page, and sorts only the rest by date", () => {
     render(<BlogTopic />);
     expect(heads()).toEqual([

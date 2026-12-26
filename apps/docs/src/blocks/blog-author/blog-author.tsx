@@ -22,6 +22,12 @@ import {
 import { BlogAuthorLinks } from "./blog-author-links";
 import { BlogAuthorList } from "./blog-author-list";
 
+/**
+ * Up to so many letters are simply shown. More get a button that folds them, whose place has to be
+ * kept free until the page has measured them: below a short text everything would move up then.
+ */
+const SHORT = 320;
+
 export interface BlogAuthorProps extends Omit<SectionProps, "title" | "children"> {
   person?: Writer;
   pieces?: readonly AuthorPiece[];
@@ -49,6 +55,11 @@ export function BlogAuthor({
   const all = pieces ?? ourPieces;
   const oldest = sortArticles(all as Parameters<typeof sortArticles>[0], "oldest", { timeZone })[0];
   const hasLeft = until !== undefined;
+  const paragraphs = bio?.split(/\n\s*\n/).map((paragraph) => (
+    <p key={paragraph} className="text-pretty text-muted-foreground not-first:mt-3 @5xl:text-sm/6">
+      {paragraph}
+    </p>
+  ));
   return (
     <Section headingLevel={headingLevel} {...props}>
       <div className="grid grid-cols-1 gap-y-12 @5xl:grid-cols-[17rem_minmax(0,1fr)] @5xl:gap-x-20">
@@ -78,25 +89,21 @@ export function BlogAuthor({
                   )}
             </p>
           </div>
-          {bio && (
-            <ShowMore
-              lines={8}
-              tolerance={2}
-              moreLabel={labels.more}
-              lessLabel={labels.less}
-              hiddenLabel={labels.about(name)}
-              className="col-span-full max-w-prose @5xl:mt-5"
-            >
-              {bio.split(/\n\s*\n/).map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-pretty text-muted-foreground not-first:mt-3 @5xl:text-sm/6"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </ShowMore>
-          )}
+          {bio &&
+            (bio.length > SHORT ? (
+              <ShowMore
+                lines={8}
+                tolerance={2}
+                moreLabel={labels.more}
+                lessLabel={labels.less}
+                hiddenLabel={labels.about(name)}
+                className="col-span-full max-w-prose @5xl:mt-5"
+              >
+                {paragraphs}
+              </ShowMore>
+            ) : (
+              <div className="col-span-full max-w-prose @5xl:mt-5">{paragraphs}</div>
+            ))}
           {!hasLeft && desk && (
             <div className="col-span-full max-w-prose border-foreground border-t-2 pt-3 text-sm/6 @5xl:mt-6">
               <p className="font-medium text-foreground">{labels.desk}</p>

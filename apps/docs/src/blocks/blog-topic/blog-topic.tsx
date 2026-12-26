@@ -43,6 +43,12 @@ import {
 } from "./blog-topic-data";
 import { BlogTopicPages } from "./blog-topic-pages";
 
+/**
+ * Up to so many letters are simply shown. More get a button that folds them, whose place has to be
+ * kept free until the page has measured them: below a short text everything would move up then.
+ */
+const SHORT = 320;
+
 export interface BlogTopicProps extends Omit<SectionProps, "title" | "children"> {
   /** The name of the subject. */
   title?: string;
@@ -140,6 +146,11 @@ export function BlogTopic({
       {words !== undefined && <span>{labels.minutes(readingMinutes(words))}</span>}
     </ArticleMeta>
   );
+  const paragraphs = description?.split(/\n\s*\n/).map((paragraph) => (
+    <p key={paragraph} className="text-pretty text-lg/7 not-first:mt-3">
+      {paragraph}
+    </p>
+  ));
   const row =
     "group/piece relative flex min-w-0 flex-col gap-x-6 *:max-w-full @2xl:flex-row @2xl:items-baseline @2xl:justify-between";
   const heading = "text-2xl/8 tracking-tight @2xl:text-3xl/9";
@@ -181,21 +192,21 @@ export function BlogTopic({
                 )
               : labels.page(page, pages)}
           </p>
-          {isFirst && description && (
-            <ShowMore
-              lines={7}
-              tolerance={2}
-              moreLabel={labels.more}
-              lessLabel={labels.less}
-              className="mt-6 max-w-prose"
-            >
-              {description.split(/\n\s*\n/).map((paragraph) => (
-                <p key={paragraph} className="text-pretty text-lg/7 not-first:mt-3">
-                  {paragraph}
-                </p>
-              ))}
-            </ShowMore>
-          )}
+          {isFirst &&
+            description &&
+            (description.length > SHORT ? (
+              <ShowMore
+                lines={7}
+                tolerance={2}
+                moreLabel={labels.more}
+                lessLabel={labels.less}
+                className="mt-6 max-w-prose"
+              >
+                {paragraphs}
+              </ShowMore>
+            ) : (
+              <div className="mt-6 max-w-prose">{paragraphs}</div>
+            ))}
           {!isFirst && (
             <p className="mt-4">
               <Link href={home}>{labels.start}</Link>
