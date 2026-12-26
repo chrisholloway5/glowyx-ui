@@ -421,7 +421,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
   /** In a column of its own, or below the name of the feature where there is no room for one. */
   const shareCell = ({ yes, partly }: ReturnType<typeof shareOf>) => (
     <TableCell pin="end" numeric className={cn("font-medium", canNarrow && hiddenNarrow)}>
-      <bdi>{yes}</bdi>
+      <bdi suppressHydrationWarning>{yes}</bdi>
       {partly && (
         <>
           {" "}
@@ -429,7 +429,7 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
             data-slot="support-table-partly-share"
             className="block font-normal text-muted-foreground text-xs"
           >
-            <bdi>{words.partlyShare(partly)}</bdi>
+            <bdi suppressHydrationWarning>{words.partlyShare(partly)}</bdi>
           </span>
         </>
       )}
@@ -443,7 +443,8 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
         !isNarrow && "@md/support-table:hidden",
       )}
     >
-      {words.share} <bdi>{yes}</bdi> {partly && <bdi>{words.partlyShare(partly)}</bdi>}
+      {words.share} <bdi suppressHydrationWarning>{yes}</bdi>{" "}
+      {partly && <bdi suppressHydrationWarning>{words.partlyShare(partly)}</bdi>}
     </span>
   );
   /** A server doesn't know the room, so it writes both and CSS shows one. */
