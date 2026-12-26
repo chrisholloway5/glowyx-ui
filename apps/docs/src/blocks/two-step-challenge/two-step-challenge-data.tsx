@@ -24,7 +24,7 @@ export const support = [
   "The last bill, or the last four digits of the card",
   "The name of somebody in your workspace who can speak for you",
 ];
-export const supportHref = "/contact";
+export const supportHref = "/support";
 
 /** The language of the times. */
 export const locale = "en-US";
