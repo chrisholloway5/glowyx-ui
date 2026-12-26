@@ -3,8 +3,8 @@
 import { Input, Switch, Toggle, ToggleGroup } from "glowyx-ui";
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { chipClass } from "../chosen";
 import { LoadFailed } from "../load-failed";
+import { wear } from "../looks";
 import { type Control, controlId } from "./control.ts";
 import { type ControlProps, isOptional, Name, nameId, Row } from "./row";
 
@@ -13,6 +13,7 @@ function SwitchControl({ control, value, onChange }: ControlProps) {
     <label className="flex min-h-8 cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <Name control={control} />
       <Switch
+        {...wear("look-switch")}
         id={controlId(control.part, control.prop)}
         aria-labelledby={nameId(control)}
         checked={value === true}
@@ -40,11 +41,7 @@ function Chips({ control, value, onChange }: ControlProps) {
         className="flex-wrap gap-1"
       >
         {options.map((option) => (
-          <Toggle
-            key={String(option)}
-            value={String(option)}
-            className={`${chipClass} h-7 rounded-md border px-2 font-mono font-normal text-code`}
-          >
+          <Toggle key={String(option)} {...wear("look-chip")} value={String(option)}>
             {String(option)}
           </Toggle>
         ))}
@@ -57,9 +54,9 @@ function TextControl({ control, value, onChange }: ControlProps) {
   return (
     <Row control={control}>
       <Input
+        {...wear("look-field")}
         id={controlId(control.part, control.prop)}
         aria-labelledby={nameId(control)}
-        size="sm"
         value={typeof value === "string" ? value : ""}
         onValueChange={onChange}
         autoComplete="off"

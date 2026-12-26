@@ -249,7 +249,7 @@ const Picker = forwardRef<HTMLFieldSetElement, Omit<BundlePickerProps, "currency
       const item = [...items].find((each) => each.dataset.bundleItem === first);
       const options = item?.querySelector("[data-slot=bundle-picker-options]");
       const [target] = options ? tabbableIn(options) : [];
-      target?.focus({ focusVisible: true });
+      target?.focus({ focusVisible: true } as FocusOptions);
       const reason = item?.dataset.missing;
       if (reason) announce(reason);
     });

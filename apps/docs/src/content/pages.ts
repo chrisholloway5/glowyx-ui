@@ -67,21 +67,12 @@ export const ownPages: readonly SitePage[] = [
     group: "browse",
   },
   {
-    path: "/docs/templates/",
-    title: "Templates",
-    searchTitle: "Free Next.js templates made of React components",
-    description:
-      "Whole websites and apps, each a Next.js project to start with one command or to download, made of the sections and components here.",
-    names: ["templates", "starter", "nextjs template", "website template", "whole site", "theme"],
-    group: "browse",
-  },
-  {
     path: "/docs/blocks/",
-    title: "Sections",
-    searchTitle: "React sections and whole pages to copy",
+    title: "Templates",
+    searchTitle: "React templates: sections and whole pages",
     description:
       "Sections and whole pages made of the components, for websites, apps and shops, to copy and make your own.",
-    names: ["sections", "blocks", "examples of pages", "landing page", "page sections"],
+    names: ["templates", "blocks", "sections", "examples of pages", "landing page"],
     group: "browse",
   },
   {
@@ -187,10 +178,10 @@ const rules = {
     ]),
   }),
   block: ({ title, description }: PageItem) => ({
-    searchTitle: fitting([`${title}: React section`, title]),
+    searchTitle: fitting([`${title}: React template`, title]),
     description: described(description, [
-      "A React section to copy, change and keep, for phone, tablet and desktop.",
-      "A React section to copy and change.",
+      "A React template to copy, change and keep, for phone, tablet and desktop.",
+      "A React template to copy and change.",
       "To copy and change.",
     ]),
   }),

@@ -184,13 +184,15 @@ describe("writePages", () => {
     expect(writePages([block], src)).toMatchObject({ written: 0, removed: 0 });
   });
 
-  it("removes a list that nobody writes any more, and leaves what stands in for one", () => {
+  it("removes a list that nobody writes any more, and leaves what isn't its own", () => {
     mkdirSync(join(src, "generated", "panels"), { recursive: true });
     writeFileSync(join(src, "generated", "panels", "old.tsx"), "");
-    writeFileSync(join(src, "generated", "nav.d.ts"), "");
+    // One stands in for a list. The other is written after the package is built (write-looks.ts).
+    const others = ["nav.d.ts", "looks.css"].map((name) => join(src, "generated", name));
+    for (const other of others) writeFileSync(other, "");
     writePages([block], src);
     expect(existsSync(join(src, "generated", "panels"))).toBe(false);
-    expect(existsSync(join(src, "generated", "nav.d.ts"))).toBe(true);
+    expect(others.filter((other) => !existsSync(other))).toEqual([]);
   });
 
   it("leaves the site's own pages alone", () => {

@@ -3,6 +3,7 @@
 import { Button } from "glowyx-ui";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CopyButton } from "../copy-button";
+import { wear } from "../looks";
 import { copyOf, type Printed, type Run } from "./print.ts";
 
 /** What fits before the code folds. */
@@ -104,12 +105,10 @@ export function PanelCode({
       {long ? (
         <div data-needs-script="" data-panel-more="" className="px-2 pb-2">
           <Button
-            variant="ghost"
-            size="sm"
+            {...wear("look-all-lines")}
             aria-expanded={open}
             aria-controls="usage"
             onClick={() => setOpen(!open)}
-            className="h-auto min-h-8 whitespace-normal text-start text-muted-foreground hover:bg-background hover:text-foreground"
           >
             {open ? "Show fewer lines" : `Show all ${lines} lines`}
           </Button>

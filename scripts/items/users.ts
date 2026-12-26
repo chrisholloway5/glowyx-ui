@@ -70,17 +70,17 @@ function readUsers(library: Library): Users {
     return from.startsWith("glowyx-ui/") && !from.endsWith(".css") ? [ANY] : [];
   }
 
-  /** What a test opens without an import: its fixture by name, and a source file to read or to bundle. */
+  /** What a test opens without an import: its fixture by name, and a file to read or to bundle. */
   function opened(path: string): string[] {
     const text = library.read(path);
     const fixtures = Array.from(
       text.matchAll(/\b(?:fixture|\w+Page)\(\s*["'`](?:\.\.\/items\/)?([\w-]+)/g),
       ([, name]) => `packages/ui/e2e/items/${name}.fixture.tsx`,
     );
-    const sources = Array.from(
-      text.matchAll(/["'`/]([\w-]+\.tsx?)["'`]/g),
-      ([, name = ""]) => named.get(name) ?? [],
-    );
+    const sources = Array.from(text.matchAll(/["'`/]([\w-]+\.tsx?)["'`]/g), ([, name = ""]) => [
+      ...(named.get(name) ?? []),
+      posix.join(posix.dirname(path), name),
+    ]);
     const own = path.endsWith(".spec.ts") ? [path.replace(/\.spec\.ts$/, ".fixture.tsx")] : [];
     return [...own, ...fixtures, ...sources.flat()].filter((file) => known.has(file));
   }

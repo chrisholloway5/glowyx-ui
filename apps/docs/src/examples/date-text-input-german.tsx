@@ -1,3 +1,5 @@
+"use client";
+
 import { DateTextInput, Field, FieldError, FieldLabel } from "glowyx-ui";
 
 const labels = {

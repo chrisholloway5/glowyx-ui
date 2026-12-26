@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("mentions-input");
@@ -29,7 +30,7 @@ test("Undo and Redo know what was chosen, with its id", { tag: "@engines" }, asy
   await expect(stored(page)).toHaveText("Hi @[Adam Keller](user:13)");
 });
 
-test("a mention goes from one field to the other by the clipboard", async ({ page, context }) => {
+withClipboard("a mention goes from one field to the other", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
   await open(page, "Two");
   await box(page).click();

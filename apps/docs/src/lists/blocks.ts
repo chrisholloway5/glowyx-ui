@@ -8,13 +8,23 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "cta-bar": () =>
+    import("../blocks/cta-bar/cta-bar.tsx").then((file) => ({ default: file.CtaBar })),
   "cta-centered": () =>
     import("../blocks/cta-centered/cta-centered.tsx").then((file) => ({
       default: file.CtaCentered,
     })),
+  "features-grid": () =>
+    import("../blocks/features-grid/features-grid.tsx").then((file) => ({
+      default: file.FeaturesGrid,
+    })),
   "features-rows": () =>
     import("../blocks/features-rows/features-rows.tsx").then((file) => ({
       default: file.FeaturesRows,
+    })),
+  "features-split": () =>
+    import("../blocks/features-split/features-split.tsx").then((file) => ({
+      default: file.FeaturesSplit,
     })),
   "features-tabs": () =>
     import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
@@ -26,6 +36,10 @@ export const blocks = {
     })),
   "logos-row": () =>
     import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
+  "page-intro-plain": () =>
+    import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({
+      default: file.PageIntroPlain,
+    })),
   "pricing-cards": () =>
     import("../blocks/pricing-cards/pricing-cards.tsx").then((file) => ({
       default: file.PricingCards,

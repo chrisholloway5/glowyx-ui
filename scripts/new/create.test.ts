@@ -25,6 +25,7 @@ const pieces: [Kind, string, string?][] = [
   ["hook", "use-sample"],
   ["block", "sample-page", "app-templates"],
   ["block", "sample-section", "website-templates"],
+  ["template", "sample-site"],
   ["theme", "theme-sample"],
   ["font", "sample-font"],
   ["lib", "sample-words"],
@@ -46,7 +47,7 @@ describe("newPiece", () => {
       "packages/ui/src/components/ui/sample-part.test.tsx",
       "packages/ui/src/components/ui/sample-part.tsx",
     ]);
-    // The package holds no template, so its changelog has nothing to say of one.
+    // The package holds no section, so its changelog has nothing to say of one.
     expect(paths["sample-page"]).toEqual([
       "apps/docs/src/blocks/sample-page/sample-page.test.tsx",
       "apps/docs/src/blocks/sample-page/sample-page.tsx",
@@ -56,6 +57,17 @@ describe("newPiece", () => {
     expect(paths["sample-section"]).toContain(
       "apps/docs/src/blocks/sample-section/sample-section-data.tsx",
     );
+    // A whole template is a project, and sync writes the rest of its files.
+    expect(paths["sample-site"]).toEqual([
+      "apps/docs/src/content/items/sample-site.ts",
+      "templates/sample-site/README.md",
+      "templates/sample-site/app/globals.css",
+      "templates/sample-site/app/icon.svg",
+      "templates/sample-site/app/layout.tsx",
+      "templates/sample-site/app/not-found.tsx",
+      "templates/sample-site/app/page.tsx",
+      "templates/sample-site/content/site.ts",
+    ]);
     expect(paths["theme-sample"]).toEqual([
       ".changeset/theme-sample.md",
       "apps/docs/src/content/items/theme-sample.ts",
@@ -94,7 +106,7 @@ describe("newPiece", () => {
   });
 
   it("starts a theme with every token of the default one", () => {
-    const [, css = ""] = written.flat().find(([path]) => path.endsWith(".css")) ?? [];
+    const [, css = ""] = written.flat().find(([path]) => path.endsWith("theme-sample.css")) ?? [];
     const { "glow-dark": _, ...light } = parseTokens(
       read("packages/ui/src/styles/tokens.css"),
     ).light;

@@ -1,3 +1,5 @@
+"use client";
+
 import { TimeSlots } from "glowyx-ui";
 
 const classes = [

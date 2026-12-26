@@ -169,7 +169,7 @@ describe("pageParts", () => {
       entry("block", "dashboard", { title: "Dashboard" }),
     );
     expect(parts["packages/ui/README.md"]?.groups).toEqual({
-      lines: `- [**App templates** (1)](${site}/blocks/): Dashboard
+      lines: `- [**App sections** (1)](${site}/blocks/): Dashboard
 - [**Themes and styles** (1)](${site}/themes/): Our theme
 - [**Typography** (1)](${site}/categories/typography/): Link
 - [**Fonts and pairings** (1)](${site}/fonts/): Inter`,
