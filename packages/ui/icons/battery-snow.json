@@ -1,0 +1,14 @@
+{
+  "id": "battery-snow",
+  "title": "Battery with snowflake",
+  "category": "hardware",
+  "tags": [
+    "cold battery",
+    "frozen battery",
+    "winter battery",
+    "battery cooling",
+    "cold charge",
+    "frozen charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-snow" }]
+}

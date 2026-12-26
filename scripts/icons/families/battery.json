@@ -1,0 +1,55 @@
+{
+  "id": "battery",
+  "title": "Battery",
+  "category": "hardware",
+  "names": ["battery", "charge"],
+  "shapes": [{ "part": "battery" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "heart",
+    "leaf",
+    "clock",
+    "down",
+    "lock",
+    "sync",
+    "cog",
+    "question",
+    "off",
+    "medical",
+    "moon",
+    "flame",
+    "snow",
+    "shield"
+  ],
+  "own": {
+    "leaf": {
+      "tags": [
+        "battery saver",
+        "green battery",
+        "eco battery",
+        "sustainable battery",
+        "natural battery",
+        "green charge",
+        "power saving",
+        "eco mode",
+        "long life"
+      ]
+    },
+    "question": {
+      "tags": [
+        "battery unknown",
+        "battery help",
+        "unknown battery",
+        "battery missing",
+        "which battery",
+        "charge help",
+        "battery problem",
+        "status",
+        "not detected"
+      ]
+    }
+  }
+}

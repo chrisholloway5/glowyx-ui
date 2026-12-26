@@ -1,0 +1,14 @@
+{
+  "id": "battery-clock",
+  "title": "Battery with clock",
+  "category": "hardware",
+  "tags": [
+    "battery history",
+    "recent battery",
+    "scheduled battery",
+    "battery time",
+    "charge history",
+    "recent charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-clock" }]
+}

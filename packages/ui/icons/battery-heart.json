@@ -1,0 +1,14 @@
+{
+  "id": "battery-heart",
+  "title": "Battery with heart",
+  "category": "hardware",
+  "tags": [
+    "loved battery",
+    "liked battery",
+    "battery wishlist",
+    "health battery",
+    "loved charge",
+    "liked charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-heart" }]
+}

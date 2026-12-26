@@ -1,0 +1,14 @@
+{
+  "id": "battery-moon",
+  "title": "Battery with moon",
+  "category": "hardware",
+  "tags": [
+    "battery at night",
+    "night battery",
+    "sleeping battery",
+    "battery do not disturb",
+    "charge at night",
+    "night charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-moon" }]
+}

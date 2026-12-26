@@ -1,0 +1,17 @@
+{
+  "id": "battery-leaf",
+  "title": "Battery with leaf",
+  "category": "hardware",
+  "tags": [
+    "battery saver",
+    "green battery",
+    "eco battery",
+    "sustainable battery",
+    "natural battery",
+    "green charge",
+    "power saving",
+    "eco mode",
+    "long life"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-leaf" }]
+}

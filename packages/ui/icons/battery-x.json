@@ -1,0 +1,14 @@
+{
+  "id": "battery-x",
+  "title": "Battery with cross",
+  "category": "hardware",
+  "tags": [
+    "delete battery",
+    "cancel battery",
+    "battery failed",
+    "close battery",
+    "delete charge",
+    "cancel charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-cross" }]
+}

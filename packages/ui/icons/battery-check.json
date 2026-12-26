@@ -1,0 +1,14 @@
+{
+  "id": "battery-check",
+  "title": "Battery with check",
+  "category": "hardware",
+  "tags": [
+    "battery done",
+    "approved battery",
+    "confirmed battery",
+    "battery complete",
+    "charge done",
+    "approved charge"
+  ],
+  "shapes": [{ "part": "battery" }, { "part": "badge-check" }]
+}
