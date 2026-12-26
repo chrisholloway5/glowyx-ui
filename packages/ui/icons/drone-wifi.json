@@ -1,0 +1,14 @@
+{
+  "id": "drone-wifi",
+  "title": "Drone with wireless signal",
+  "category": "aviation",
+  "tags": [
+    "wireless drone",
+    "connected drone",
+    "smart drone",
+    "drone online",
+    "wireless quadcopter",
+    "connected quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-wifi" }]
+}

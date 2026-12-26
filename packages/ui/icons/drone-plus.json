@@ -1,0 +1,14 @@
+{
+  "id": "drone-plus",
+  "title": "Drone with plus",
+  "category": "aviation",
+  "tags": [
+    "add drone",
+    "new drone",
+    "create drone",
+    "extra drone",
+    "add quadcopter",
+    "new quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "drone-camera",
+  "title": "Drone with camera",
+  "category": "aviation",
+  "tags": [
+    "photo of drone",
+    "drone picture",
+    "scan drone",
+    "drone snapshot",
+    "photo of quadcopter",
+    "quadcopter picture"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-camera" }]
+}

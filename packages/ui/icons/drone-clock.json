@@ -1,0 +1,14 @@
+{
+  "id": "drone-clock",
+  "title": "Drone with clock",
+  "category": "aviation",
+  "tags": [
+    "drone history",
+    "recent drone",
+    "scheduled drone",
+    "drone time",
+    "quadcopter history",
+    "recent quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-clock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "drone-check",
+  "title": "Drone with check",
+  "category": "aviation",
+  "tags": [
+    "drone done",
+    "approved drone",
+    "confirmed drone",
+    "drone complete",
+    "quadcopter done",
+    "approved quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-check" }]
+}

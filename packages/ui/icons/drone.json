@@ -4,23 +4,9 @@
   "category": "transport",
   "tags": ["quadcopter", "aerial photo", "delivery", "flying camera"],
   "shapes": [
-    {
-      "role": "line",
-      "line": [7.5, 7.5, 9.5, 9.5],
-      "repeat": [4, 12, 12]
-    },
-    {
-      "role": "body",
-      "circle": [5.25, 5.25, 3],
-      "repeat": [4, 12, 12]
-    },
-    {
-      "role": "body",
-      "rect": [9, 9, 6, 6, 2.25]
-    },
-    {
-      "role": "dot",
-      "circle": [12, 12, 1]
-    }
+    { "role": "line", "line": [7.5, 7.5, 9.5, 9.5], "repeat": [4, 12, 12] },
+    { "role": "body", "circle": [5.25, 5.25, 3], "repeat": [4, 12, 12] },
+    { "role": "body", "rect": [9, 9, 6, 6, 2.25] },
+    { "role": "dot", "circle": [12, 12, 1] }
   ]
 }

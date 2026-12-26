@@ -1,0 +1,14 @@
+{
+  "id": "drone-pin",
+  "title": "Drone with map pin",
+  "category": "aviation",
+  "tags": [
+    "drone location",
+    "drone place",
+    "nearby drone",
+    "track drone",
+    "quadcopter location",
+    "quadcopter place"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-pin" }]
+}

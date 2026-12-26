@@ -1,0 +1,14 @@
+{
+  "id": "drone-lock",
+  "title": "Drone with lock",
+  "category": "aviation",
+  "tags": [
+    "private drone",
+    "locked drone",
+    "protected drone",
+    "secure drone",
+    "private quadcopter",
+    "locked quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-lock" }]
+}
