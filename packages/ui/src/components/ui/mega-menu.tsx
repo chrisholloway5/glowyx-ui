@@ -18,6 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -316,7 +317,7 @@ export const MegaMenuLink = forwardRef<HTMLAnchorElement, MegaMenuLinkProps>(fun
             <>
               {" "}
               <Badge variant="secondary" className="-my-1 ms-1 align-[0.1em]">
-                {badge}
+                <bdi>{badge}</bdi>
               </Badge>
             </>
           )}
@@ -485,6 +486,18 @@ export const MegaMenuTabs = forwardRef<HTMLElement, MegaMenuTabsProps>(function 
     onValueChange?.(value);
   });
   useEffect(() => () => clearTimeout(rest.current), []);
+
+  // A section that closes with the focus in it would drop it. Its button takes it, without a scroll.
+  const measure = useRef<HTMLDivElement>(null);
+  useIsomorphicLayoutEffect(() => {
+    const section = measure.current?.querySelector(
+      "[data-slot=mega-menu-section][hidden]:focus-within",
+    );
+    const button = section?.parentElement?.querySelector<HTMLElement>(
+      "[data-slot=mega-menu-trigger]",
+    );
+    button?.focus({ preventScroll: true });
+  }, [open]);
   const onPointerMove = (event: PointerEvent<HTMLElement>, value: string) => {
     const { currentTarget: button, clientX: x } = event;
     const before = last.current;
@@ -571,6 +584,7 @@ export const MegaMenuTabs = forwardRef<HTMLElement, MegaMenuTabsProps>(function 
   if (sections.length === 0) return null;
   return (
     <div
+      ref={measure}
       data-slot="mega-menu-tabs-measure"
       className="@container/mega-menu-tabs col-span-full min-w-0"
     >

@@ -276,6 +276,17 @@ test("the keys go through the sections and the links of the open one", {
   await expect(word(page, "Shop")).toBeFocused();
 });
 
+test("a link with the focus hands it to its section when the mouse opens another", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Plain");
+  await openPanel(page, "Shop");
+  await link(page, "Garden lamps 2").focus();
+  await tab(page, "Cellar").hover();
+  await expect(link(page, "Cellar lamps 1")).toBeVisible();
+  await expect(tab(page, "Garden")).toBeFocused();
+});
+
 test("the panel grows with the section that opens", async ({ page }) => {
   await open(page, "Plain");
   await openPanel(page, "Shop");

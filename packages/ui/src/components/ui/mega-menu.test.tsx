@@ -150,6 +150,8 @@ describe("MegaMenuLink", () => {
     );
     expect(screen.getByRole("link", { name: "Rye New" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Oat 0" })).toBeInTheDocument();
+    // "3 left" would read "left 3" where people read from right to left.
+    expect(screen.getByText("New").closest("bdi")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Corn" })).toBeInTheDocument();
   });
 
@@ -293,6 +295,17 @@ describe("MegaMenuTabs", () => {
     expect(part("tabs")).toBeNull();
     rerender(<Tabs items={[{ value: "empty", label: "Empty", content: null }, ...items]} />);
     expect(screen.queryByRole("button", { name: "Empty" })).toBeNull();
+  });
+
+  it("doesn't lose the focus with the section that it is in", async () => {
+    const { rerender } = render(<Tabs value="garden" />);
+    screen.getByRole("link", { name: "Garden lamps" }).focus();
+    rerender(<Tabs value="kitchen" />);
+    expect(button("Garden")).toHaveFocus();
+    // Elsewhere it stays.
+    button("Shop").focus();
+    rerender(<Tabs value="garden" />);
+    expect(button("Shop")).toHaveFocus();
   });
 
   describe("under the mouse", () => {
