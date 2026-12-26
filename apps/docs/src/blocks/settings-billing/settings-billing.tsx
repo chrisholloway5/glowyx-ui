@@ -3,13 +3,11 @@
 import { cn } from "cn";
 import {
   Badge,
-  Button,
   buttonVariants,
   Callout,
   CalloutActions,
   CalloutContent,
   CalloutTitle,
-  type FormResult,
   formatMoney,
   InlineMessage,
   Meter,
@@ -24,10 +22,17 @@ import {
   SettingsPanelLock,
   SettingsPanelTitle,
   Skeleton,
-  useFormSubmit,
 } from "glowyx-ui";
 import { DownloadIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ReactNode, useState } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+  type Ref,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { ActButton, type Answer, useAct, useKept } from "./settings-billing-act";
 import { BillToPanel } from "./settings-billing-bill-to";
 import {
   type Bill,
@@ -50,9 +55,6 @@ interface Options {
   /** Aborted once nobody waits for the answer. */
   signal: AbortSignal;
 }
-/** What your server said. Nothing in return counts as a success. */
-// biome-ignore lint/suspicious/noConfusingVoidType: a function that returns nothing is a success
-type Answer<Data = never> = Promise<FormResult<Data> | void>;
 
 export interface BillingActions {
   /**
@@ -95,7 +97,11 @@ const small = "wrap-anywhere h-auto max-w-full whitespace-normal";
 const linkButton = cn(buttonVariants({ variant: "outline", size: "sm" }), breaks);
 const link = "font-medium text-foreground underline underline-offset-4";
 
-const brands = { visa: "Visa", mastercard: "Mastercard", amex: "American Express" };
+const brands: Readonly<Record<string, string>> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+};
 
 /** What is paid next, when and how. Each fact has one way to change it. */
 export function SettingsBilling({
@@ -119,23 +125,57 @@ export function SettingsBilling({
   const isSample = actions === undefined;
   const { replaceCard, saveBillTo, keepPlan } = actions ?? pretend;
 
-  // What was saved here counts until the page hands in something newer.
-  const [saved, setSaved] = useState({ of: givenBillTo, is: givenBillTo });
-  const billTo = saved.of === givenBillTo ? saved.is : givenBillTo;
-  const [kept, setKept] = useState<{ of: Subscription; next: Subscription["next"] }>();
-  const isKept = kept?.of === given;
-  const subscription: Subscription = isKept
-    ? { ...given, status: "active", next: kept.next }
-    : given;
+  const [saved, setSaved] = useKept(givenBillTo);
+  const billTo = saved ?? givenBillTo;
+  const [kept, setKept] = useKept(given);
+  const isKept = kept !== undefined;
+  const subscription = kept ?? given;
+  const keeping = useAct(keepPlan, labels, (data) =>
+    setKept({ ...given, status: "active", next: data?.next ?? null }),
+  );
 
   const { plan, status, period, seats, seatPrice, currency, next, tax, until, failed } =
     subscription;
+
+  // Two buttons lead to the provider while a payment is missing, and only one window may open.
+  const card = JSON.stringify(payment);
+  const [replacing, setReplacing] = useState<{ of: string; from: string; isDone: boolean }>();
+  const replaced = useAct(replaceCard, labels, () =>
+    setReplacing((last) => last && { ...last, isDone: true }),
+  );
+  const isReplaced = !replaced.pending && replacing?.isDone;
+
+  const planTitle = useRef<HTMLHeadingElement>(null);
+  /** The notice on top goes with the button that was pressed in it, and the focus would be nowhere. */
+  const isInNotice = useRef(false);
+  const notice = {
+    onFocus: () => {
+      isInNotice.current = true;
+    },
+    onBlur: () => {
+      isInNotice.current = false;
+    },
+  };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the notice goes by the status
+  useEffect(() => {
+    const title = planTitle.current;
+    if (isInNotice.current && title?.ownerDocument.activeElement === title?.ownerDocument.body) {
+      title?.focus();
+    }
+    isInNotice.current = false;
+  }, [status]);
+
   const money = (amount: string, of = currency) => formatMoney(amount, { currency: of, locale });
   const day = (date: string) =>
     new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
 
-  const title = (text: ReactNode) => (
-    <SettingsPanelTitle render={<Heading />} className="wrap-anywhere">
+  const title = (text: ReactNode, ref?: Ref<HTMLHeadingElement>) => (
+    <SettingsPanelTitle
+      render={<Heading />}
+      ref={ref}
+      tabIndex={ref ? -1 : undefined}
+      className="wrap-anywhere"
+    >
       {text}
     </SettingsPanelTitle>
   );
@@ -186,48 +226,65 @@ export function SettingsBilling({
     );
   }
 
-  const replace = (words: string, isMain = false) => (
-    <Act
-      run={replaceCard}
-      done={isSample ? labels.sample : ""}
-      isMain={isMain}
-      isSample={isSample}
-      labels={labels}
-    >
-      {words}
-    </Act>
-  );
+  const replace = (words: string, from: "notice" | "panel") => {
+    // What came of it stands where it was pressed, or in the panel once the notice has gone.
+    const isHere =
+      (replacing?.from === "notice" && status === "failed" ? "notice" : "panel") === from;
+    return (
+      <ActButton
+        act={() => {
+          if (replaced.pending) return;
+          setReplacing({ of: card, from, isDone: false });
+          replaced.act();
+        }}
+        pending={replaced.pending}
+        message={isHere ? replaced.message : null}
+        said={
+          !isHere || !isReplaced
+            ? ""
+            : isSample
+              ? labels.sample
+              : replacing.of === card
+                ? labels.replacedSoon
+                : labels.replaced
+        }
+        isMain={from === "notice"}
+        {...{ isSample, labels }}
+      >
+        {words}
+      </ActButton>
+    );
+  };
 
   return (
     <div {...props} className={root}>
       {status === "trial" && until && (
         <Callout tone="info">
-          <CalloutTitle>{labels.trial(day(until))}</CalloutTitle>
-          <CalloutContent>{labels.trialText(next ? money(next.amount) : undefined)}</CalloutContent>
+          <CalloutTitle suppressHydrationWarning>{labels.trial(day(until))}</CalloutTitle>
+          <CalloutContent suppressHydrationWarning>
+            {labels.trialText(next ? money(next.amount) : undefined)}
+          </CalloutContent>
         </Callout>
       )}
       {status === "failed" && failed && (
-        <Callout tone="warning" toneLabel={labels.warning}>
-          <CalloutTitle>{labels.failed(money(failed.amount), day(failed.date))}</CalloutTitle>
-          <CalloutContent>{labels.failedText(failed.reason, until && day(until))}</CalloutContent>
-          <CalloutActions>{replace(labels.replace, true)}</CalloutActions>
+        <Callout {...notice} tone="warning" toneLabel={labels.warning}>
+          <CalloutTitle suppressHydrationWarning>
+            {labels.failed(money(failed.amount), day(failed.date))}
+          </CalloutTitle>
+          <CalloutContent suppressHydrationWarning>
+            {labels.failedText(failed.reason, until && day(until))}
+          </CalloutContent>
+          <CalloutActions>{replace(labels.replace, "notice")}</CalloutActions>
         </Callout>
       )}
       {status === "ending" && until && (
-        <Callout tone="info">
-          <CalloutTitle>{labels.ending(day(until))}</CalloutTitle>
+        <Callout {...notice} tone="info">
+          <CalloutTitle suppressHydrationWarning>{labels.ending(day(until))}</CalloutTitle>
           <CalloutContent>{labels.endingText}</CalloutContent>
           <CalloutActions>
-            <Act
-              run={keepPlan}
-              onDone={(data) => setKept({ of: given, next: data?.next ?? null })}
-              done=""
-              isSample={isSample}
-              labels={labels}
-              isMain
-            >
+            <ActButton {...keeping} {...{ isSample, labels }} isMain>
               {labels.keep}
-            </Act>
+            </ActButton>
           </CalloutActions>
         </Callout>
       )}
@@ -239,6 +296,7 @@ export function SettingsBilling({
               <>
                 {labels.plan}: {plan}
               </>,
+              planTitle,
             )}
             {state}
           </div>
@@ -248,10 +306,14 @@ export function SettingsBilling({
             <>
               <p className="text-muted-foreground text-sm">{labels.next}</p>
               <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 font-semibold tabular-nums">
-                <span className="text-3xl tracking-tight">{money(next.amount)}</span>{" "}
-                <span className="text-base">{labels.on(day(next.date))}</span>
+                <span className="text-3xl tracking-tight" suppressHydrationWarning>
+                  {money(next.amount)}
+                </span>{" "}
+                <span className="text-base" suppressHydrationWarning>
+                  {labels.on(day(next.date))}
+                </span>
               </p>
-              <p className="text-muted-foreground text-sm leading-6">
+              <p className="text-muted-foreground text-sm leading-6" suppressHydrationWarning>
                 {labels.madeOf(seats, money(seatPrice), period)}. {tax}
               </p>
             </>
@@ -259,11 +321,14 @@ export function SettingsBilling({
             // The server hasn't said yet what is charged after a plan was kept.
             !isKept && <p className="font-semibold text-base">{labels.nothing}</p>
           )}
-          {isKept && (
-            <InlineMessage size="md" tone={isSample ? "info" : "success"} className="mt-2">
-              {isSample ? labels.sample : labels.isKept}
-            </InlineMessage>
-          )}
+          <InlineMessage
+            size="md"
+            tone={isSample ? "info" : "success"}
+            live="polite"
+            className="mt-2"
+          >
+            {isKept && (isSample ? labels.sample : labels.isKept)}
+          </InlineMessage>
         </SettingsPanelBody>
         <SettingsPanelFooter>
           <a href={hrefs.seats} className={linkButton}>
@@ -287,14 +352,14 @@ export function SettingsBilling({
             </SettingsPanelBody>
             {payment?.kind !== "bill" && (
               <SettingsPanelFooter>
-                {replace(payment ? labels.replace : labels.addCard)}
+                {replace(payment ? labels.replace : labels.addCard, "panel")}
               </SettingsPanelFooter>
             )}
           </SettingsPanel>
           <BillToPanel
             billTo={billTo}
             onSave={saveBillTo}
-            onSaved={(is) => setSaved({ of: givenBillTo, is })}
+            onSaved={setSaved}
             {...{ isSample, labels, Heading }}
           />
         </div>
@@ -340,7 +405,9 @@ export function SettingsBilling({
                     className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5">
-                      <span className="font-medium">{day(bill.date)}</span>
+                      <span className="font-medium" suppressHydrationWarning>
+                        {day(bill.date)}
+                      </span>
                       <span className="text-muted-foreground">{bill.number}</span>
                     </div>
                     <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
@@ -350,11 +417,14 @@ export function SettingsBilling({
                       >
                         {labels.billStatuses[bill.status]}
                       </Badge>
-                      <span className="tabular-nums">{money(bill.amount, bill.currency)}</span>
+                      <span className="tabular-nums" suppressHydrationWarning>
+                        {money(bill.amount, bill.currency)}
+                      </span>
                     </span>
                     <a
                       href={bill.href}
                       aria-label={labels.downloadOf(bill.number, day(bill.date))}
+                      suppressHydrationWarning
                       className={linkButton}
                     >
                       <DownloadIcon aria-hidden="true" />
@@ -372,55 +442,14 @@ export function SettingsBilling({
       </SettingsPanel>
 
       {(status === "active" || status === "trial" || status === "failed") && (
-        <p className="px-1 text-pretty text-sm leading-6">
-          {labels.cancelText(next && status !== "failed" ? day(next.date) : undefined)}{" "}
+        <p className="px-1 text-pretty text-sm leading-6" suppressHydrationWarning>
+          {/* Neither a trial nor a payment that is missing is paid until any day. */}
+          {labels.cancelText(next && status === "active" ? day(next.date) : undefined)}{" "}
           <a href={hrefs.cancel} className={link}>
             {labels.cancel}
           </a>
         </p>
       )}
-    </div>
-  );
-}
-
-interface ActProps<Data> {
-  run: (options: Options) => Answer<Data>;
-  /** Said once it has worked. */
-  done: string;
-  onDone?: (data: Data | undefined) => void;
-  isMain?: boolean;
-  isSample: boolean;
-  labels: typeof ourLabels;
-  children: ReactNode;
-}
-
-/** A button that does one thing on the server, and says beside itself what came of it. */
-function Act<Data = never>(props: ActProps<Data>) {
-  const { run, done, onDone, isMain, isSample, labels, children } = props;
-  const form = useFormSubmit<null, Data>((_, options) => run(options), {
-    offlineMessage: labels.offline,
-    onDone,
-  });
-  return (
-    <div className="flex min-w-0 max-w-full flex-col items-start gap-2">
-      <Button
-        variant={isMain ? "default" : "outline"}
-        size="sm"
-        loading={form.pending}
-        onClick={() => form.submit(null)}
-        className={breaks}
-      >
-        {children}
-      </Button>
-      <InlineMessage
-        size="md"
-        tone={form.message ? "error" : isSample ? "info" : "success"}
-        toneLabel={form.message ? labels.error : undefined}
-        live="polite"
-        className="empty:hidden"
-      >
-        {form.message ?? (form.done ? done : "")}
-      </InlineMessage>
     </div>
   );
 }
@@ -455,8 +484,10 @@ function Method({ payment, next, labels, locale }: MethodProps) {
           <PaymentMark kind="card" size="lg" />
         </span>
         <div className="min-w-0">
-          <p className="font-medium tabular-nums">{labels.card(brands[brand], last4)}</p>
-          <p className="text-muted-foreground">{labels.expires(month)}</p>
+          <p className="font-medium tabular-nums">{labels.card(brands[brand] ?? brand, last4)}</p>
+          <p className="text-muted-foreground" suppressHydrationWarning>
+            {labels.expires(month)}
+          </p>
         </div>
       </div>
       {next && next.date.slice(0, 7) > expires && (

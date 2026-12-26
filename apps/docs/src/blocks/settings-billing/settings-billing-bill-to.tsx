@@ -47,11 +47,17 @@ export function BillToPanel({
   const [said, setSaid] = useState("");
   const change = useRef<HTMLButtonElement>(null);
   const form = useRef<HTMLElement>(null);
+  const isOnItsWay = useRef(false);
   const hasMoved = useRef(false);
   useEffect(() => {
     if (!hasMoved.current) return;
-    if (isOpen) form.current?.querySelector("input")?.focus();
-    else change.current?.focus();
+    if (isOpen) {
+      form.current?.querySelector("input")?.focus();
+      return;
+    }
+    // Somebody may have gone on to something else while the answer was on its way.
+    const { activeElement, body } = document;
+    if (!activeElement || activeElement === body) change.current?.focus();
   }, [isOpen]);
   const open = (next: boolean) => {
     hasMoved.current = true;
@@ -84,9 +90,8 @@ export function BillToPanel({
           </dl>
           <InlineMessage
             size="md"
-            tone={isSample ? "info" : "success"}
+            tone={isSample || said === labels.billToStopped ? "info" : "success"}
             live="polite"
-            className="empty:hidden"
           >
             {said}
           </InlineMessage>
@@ -117,11 +122,19 @@ export function BillToPanel({
       values={{ ...billTo }}
       labels={{ ...labels.form, error: labels.error }}
       action={async (values, options) => {
-        const answer = await onSave(values, options);
+        isOnItsWay.current = true;
+        let answer: Awaited<ReturnType<typeof onSave>>;
+        try {
+          answer = await onSave(values, options);
+        } finally {
+          if (!options.signal.aborted) isOnItsWay.current = false;
+        }
         if (answer && !answer.ok) return answer;
+        // The server has said yes, also when the form was closed before that.
         onSaved({ ...values, ...answer?.data });
         setSaid(isSample ? labels.sample : labels.billToSaved);
-        open(false);
+        // It may be open again by now, with something else in it.
+        if (!options.signal.aborted) open(false);
         return answer;
       }}
     >
@@ -161,7 +174,16 @@ export function BillToPanel({
         </Field>
       </SettingsPanelBody>
       <SettingsPanelFooter>
-        <Button variant="ghost" size="sm" onClick={() => open(false)} className={breaks}>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setSaid(isOnItsWay.current ? labels.billToStopped : "");
+            isOnItsWay.current = false;
+            open(false);
+          }}
+          className={breaks}
+        >
           {labels.cancelChange}
         </Button>
       </SettingsPanelFooter>

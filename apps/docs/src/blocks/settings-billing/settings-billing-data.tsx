@@ -20,8 +20,13 @@ export interface Subscription {
 }
 
 export type PaymentMethod =
-  /** `brand` is what the card is called. `expires` is its last month: "2027-08". */
-  | { kind: "card"; brand: "visa" | "mastercard" | "amex"; last4: string; expires: string }
+  /** `brand` is one of these, or a name as it is to be read: "JCB". `expires` is its last month: "2027-08". */
+  | {
+      kind: "card";
+      brand: "visa" | "mastercard" | "amex" | (string & {});
+      last4: string;
+      expires: string;
+    }
   /** By bank transfer, so many days after each bill. */
   | { kind: "bill"; days: number };
 
@@ -153,6 +158,9 @@ export const labels = {
   noPayment: "There is no card yet.",
   addCard: "Add a card",
   replace: "Replace the card",
+  /** Said when the new card stands above already, and when it is still to come. */
+  replaced: "This card is used from now on.",
+  replacedSoon: "Done. The new card stands here as soon as our payment provider has confirmed it.",
   /** The fields are the provider's, so nobody here ever has the number. */
   replaceNote: "The number goes straight to our payment provider.",
 
@@ -171,6 +179,8 @@ export const labels = {
   noEmail: "Enter where the bills go.",
   wrongEmail: "This isn’t a whole address, such as bills@example.com.",
   billToSaved: "Saved. The next bill is made out like this.",
+  /** The form was closed before an answer came. */
+  billToStopped: "It was on its way already, so it may be saved all the same.",
 
   usage: "What you use",
   usageText: "Against what the plan holds.",
@@ -192,6 +202,7 @@ export const labels = {
   error: "Error:",
   warning: "Warning:",
   offline: "No answer came, so it may not have changed. Try again.",
+  wait: "That was too often. Wait a while, and try again.",
   /** Stands there until `actions` are yours. */
   sample: "This is a sample: nothing was changed.",
   form: {

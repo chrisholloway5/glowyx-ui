@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { multiplyMoney } from "glowyx-ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -41,6 +41,14 @@ const actionsWith = (own: Partial<BillingActions> = {}): BillingActions => ({
   keepPlan: vi.fn(async () => {}),
   ...own,
 });
+/** An answer that comes when the test says so. */
+function later<Value = void>() {
+  let resolve: (value: Value) => void = () => {};
+  const promise = new Promise<Value>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
 const button = (name: string) => screen.getByRole("button", { name });
 
 describe("the next payment", () => {
@@ -82,6 +90,64 @@ describe("a payment that didn't go through", () => {
     );
     expect(actions.replaceCard).toHaveBeenCalled();
   });
+
+  it("opens the provider's fields once, whichever of the two buttons is pressed", async () => {
+    const answer = later();
+    const replaceCard = vi.fn(() => answer.promise);
+    render(<SettingsBilling subscription={failed} actions={actionsWith({ replaceCard })} />);
+    const [first, second] = screen.getAllByRole("button", { name: labels.replace });
+    await userEvent.click(first as HTMLElement);
+    await userEvent.click(second as HTMLElement);
+    expect(replaceCard).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves the focus on the plan when the notice has gone with its button", async () => {
+    const actions = actionsWith();
+    const { rerender } = render(<SettingsBilling subscription={failed} actions={actions} />);
+    await userEvent.click(
+      screen.getAllByRole("button", { name: labels.replace })[0] as HTMLElement,
+    );
+    rerender(<SettingsBilling subscription={subscription} actions={actions} />);
+    expect(screen.getByRole("heading", { name: "Plan: Studio" })).toHaveFocus();
+  });
+});
+
+describe("another card", () => {
+  const replace = () => userEvent.click(button(labels.replace));
+
+  it("is promised until it is there, and then named", async () => {
+    const actions = actionsWith();
+    const { rerender } = render(<SettingsBilling actions={actions} />);
+    await replace();
+    expect(await screen.findByText(labels.replacedSoon)).toBeVisible();
+    const card = { kind: "card", brand: "JCB", last4: "0505", expires: "2029-01" } as const;
+    rerender(<SettingsBilling actions={actions} payment={card} />);
+    expect(screen.getByText("JCB, ending in 0505")).toBeVisible();
+    expect(screen.getByText(labels.replaced)).toBeVisible();
+    expect(screen.queryByText(labels.replacedSoon)).toBeNull();
+  });
+
+  it.each([
+    [{ ok: false as const, retryAfter: 60 }, labels.wait],
+    [
+      { ok: false as const, errors: { card: "This card can’t be used." } },
+      "This card can’t be used.",
+    ],
+    [{ ok: false as const }, labels.offline],
+  ])("that is refused with %j says why", async (answer, words) => {
+    render(<SettingsBilling actions={actionsWith({ replaceCard: async () => answer })} />);
+    await replace();
+    expect(await screen.findByText(words)).toBeVisible();
+  });
+
+  it("isn't spoken of when the person closed the provider's window", async () => {
+    const replaceCard = async () => ({ ok: false as const, canceled: true });
+    render(<SettingsBilling actions={actionsWith({ replaceCard })} />);
+    await replace();
+    await waitFor(() => expect(button(labels.replace)).not.toHaveAttribute("aria-busy", "true"));
+    expect(screen.queryByText(labels.offline)).toBeNull();
+    expect(screen.queryByText(labels.replacedSoon)).toBeNull();
+  });
 });
 
 describe("a plan that was cancelled", () => {
@@ -95,6 +161,23 @@ describe("a plan that was cancelled", () => {
     expect(await screen.findByText(labels.isKept)).toBeInTheDocument();
     expect(screen.getByText("on July 15, 2026")).toBeInTheDocument();
     expect(screen.queryByText(labels.ending("July 15, 2026"))).toBeNull();
+    // The button has gone with its notice.
+    expect(screen.getByRole("heading", { name: "Plan: Studio" })).toHaveFocus();
+    expect(screen.getByText(labels.isKept).closest("[aria-live], [role=status]")).not.toBeNull();
+  });
+
+  it("stays kept when the page is drawn again, until it says something else", async () => {
+    const actions = actionsWith();
+    const { rerender } = render(<SettingsBilling subscription={ending} actions={actions} />);
+    await userEvent.click(button(labels.keep));
+    expect(await screen.findByText(labels.isKept)).toBeVisible();
+    rerender(<SettingsBilling subscription={{ ...ending }} actions={actions} />);
+    expect(screen.queryByRole("button", { name: labels.keep })).toBeNull();
+    rerender(<SettingsBilling subscription={subscription} actions={actions} />);
+    // And cancelled once more, by somebody else.
+    rerender(<SettingsBilling subscription={{ ...ending }} actions={actions} />);
+    expect(button(labels.keep)).toBeVisible();
+    expect(screen.queryByText(labels.isKept)).toBeNull();
   });
 
   it("promises no sum that the server hasn't said", async () => {
@@ -160,6 +243,47 @@ describe("who gets the bill", () => {
     expect(await screen.findByText("This number isn’t known in the register.")).toBeInTheDocument();
     expect(field).toHaveValue("GB 1");
   });
+});
+
+describe("a form that was closed too early", () => {
+  it("says that it may be saved, and leaves what is typed after that alone", async () => {
+    const user = userEvent.setup();
+    const answer = later<{ ok: true }>();
+    const saveBillTo = vi.fn(() => answer.promise);
+    render(<SettingsBilling actions={actionsWith({ saveBillTo })} />);
+    await user.click(button(labels.changeBillTo));
+    await user.type(screen.getByRole("textbox", { name: labels.taxNumber }), "GB 1");
+    await user.click(button(labels.form.save));
+    await user.click(button(labels.cancelChange));
+    expect(screen.getByText(labels.billToStopped)).toBeVisible();
+    await user.click(button(labels.changeBillTo));
+    const company = screen.getByRole("textbox", { name: labels.company });
+    await user.type(company, " and Sons");
+    await act(async () => answer.resolve({ ok: true }));
+    expect(company).toBeVisible();
+    expect(company).toHaveValue("Harbour Studio Ltd and Sons");
+  });
+
+  it("shows what the server has said yes to all the same", async () => {
+    const user = userEvent.setup();
+    const answer = later<{ ok: true }>();
+    render(<SettingsBilling actions={actionsWith({ saveBillTo: () => answer.promise })} />);
+    await user.click(button(labels.changeBillTo));
+    await user.type(screen.getByRole("textbox", { name: labels.taxNumber }), "GB 1");
+    await user.click(button(labels.form.save));
+    await user.click(button(labels.cancelChange));
+    await act(async () => answer.resolve({ ok: true }));
+    expect(screen.getByText("GB 1")).toBeVisible();
+    expect(screen.getByText(labels.billToSaved)).toBeVisible();
+  });
+});
+
+it("doesn't call a trial paid", () => {
+  render(
+    <SettingsBilling subscription={{ ...subscription, status: "trial", until: "2026-07-15" }} />,
+  );
+  expect(screen.getByRole("link", { name: labels.cancel })).toBeVisible();
+  expect(screen.queryByText(/paid already/)).toBeNull();
 });
 
 describe("whoever may not see it", () => {
