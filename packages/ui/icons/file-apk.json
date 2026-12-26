@@ -2,6 +2,6 @@
   "id": "file-apk",
   "title": "APK file",
   "category": "files",
-  "tags": ["android app", "install", "package", "mobile"],
+  "tags": ["mobile app", "install", "package", "mobile"],
   "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["APK", 12, 14.25] }]
 }
