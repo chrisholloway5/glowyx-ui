@@ -178,7 +178,7 @@ function ProductsAt({
           </Button>
         )}
       </PageTop>
-      <div className={`${gutter} border-border border-b`}>
+      <div className={`${gutter} border-border border-b print:hidden`}>
         <DataTableViews
           table={table}
           size="sm"

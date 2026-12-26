@@ -33,7 +33,7 @@ import {
 import { CirclePause, Ellipsis, PackageX } from "lucide-react";
 import dynamic from "next/dynamic";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { customerHref, orderHref, pages } from "@/content/site";
+import { customerHref, orderHref, pages, site } from "@/content/site";
 import { act } from "@/lib/act";
 import { holdReasons, isHere, states } from "@/lib/orders";
 import { cancelOrders, getOrder, holdOrders, type OrderDetail, stepOrders } from "@/lib/server";
@@ -215,7 +215,7 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
     <>
       {bar}
       <header
-        className={`${gutter} flex min-h-17 flex-wrap items-center gap-x-6 gap-y-2 border-border border-b py-3`}
+        className={`${gutter} flex min-h-17 flex-wrap items-center gap-x-6 gap-y-2 border-border border-b py-3 print:hidden`}
       >
         <div className="min-w-0 flex-1 basis-56">
           <h1
@@ -289,7 +289,7 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
                 {mayChange && (
                   <MenuItem onClick={() => setEditing(true)}>Change address or note</MenuItem>
                 )}
-                <MenuItem onClick={() => void print()}>Print the packing list</MenuItem>
+                <MenuItem onClick={() => void print()}>Print the order</MenuItem>
                 {mayHold && (
                   <>
                     <MenuSeparator />
@@ -358,8 +358,9 @@ function Sheet({
       <div className="grid flex-1 content-start @5xl/order:grid-cols-[minmax(0,1fr)_21rem] @5xl/order:content-stretch">
         <div className="min-w-0 border-border @5xl/order:border-e">
           <div ref={sheetRef}>
-            {/* On paper only: the page above isn't printed with it. */}
-            <div className="hidden px-6 pb-4 print:block">
+            {/* On paper only, in place of what stands above and beside the lines. */}
+            <div className={`${gutter} hidden pb-4 print:block`}>
+              <p>{site.name}, order</p>
               <p className="font-mono font-semibold text-2xl">{order.id}</p>
               <p>{order.customer}</p>
               <p>{order.address}</p>
@@ -367,7 +368,10 @@ function Sheet({
             </div>
             <Lines order={order} />
           </div>
-          <section aria-labelledby="history" className={`${gutter} border-border border-t py-4`}>
+          <section
+            aria-labelledby="history"
+            className={`${gutter} border-border border-t py-4 print:hidden`}
+          >
             <h2 id="history" className={`${heading} mb-3`}>
               What has happened
             </h2>
@@ -382,7 +386,7 @@ function Sheet({
             />
           </section>
         </div>
-        <div className="border-border @max-5xl/order:order-first @max-5xl/order:border-b">
+        <div className="border-border @max-5xl/order:order-first @max-5xl/order:border-b print:hidden">
           <section aria-labelledby="where" className={`${gutter} py-4 lg:px-5`}>
             <div className="mb-2 flex items-center justify-between">
               <h2 id="where" className={heading}>

@@ -25,7 +25,7 @@ export function AccountMenu({ onKeys }: { onKeys: () => void }) {
   return (
     <UserMenu name={me.name} email={me.email}>
       <UserMenuTrigger size="sm" />
-      <UserMenuContent>
+      <UserMenuContent className="min-w-68">
         <UserMenuHeader />
         <MenuSeparator />
         {me.may("settings") && (

@@ -179,7 +179,7 @@ function ProductForm() {
         </Alert>
       )}
       <ErrorSummary className="my-3" />
-      <Section title="What it is" about="As it stands on orders and packing lists.">
+      <Section title="What it is" about="As it stands on every order.">
         <FormGrid>
           <FormGridItem span="full">
             <Field name="name">

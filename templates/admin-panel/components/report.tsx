@@ -148,7 +148,7 @@ function ReportAt({
         </Button>
       </PageTop>
       <div
-        className={`${gutter} flex flex-wrap items-center gap-2 border-border border-b py-2 text-sm`}
+        className={`${gutter} flex flex-wrap items-center gap-2 border-border border-b py-2 text-sm print:hidden`}
       >
         <ToggleGroup
           aria-label="What is counted"
