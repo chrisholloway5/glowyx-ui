@@ -1,0 +1,14 @@
+{
+  "id": "cpu-off",
+  "title": "Processor off",
+  "category": "hardware",
+  "tags": [
+    "no processor",
+    "processor disabled",
+    "turn off processor",
+    "without processor",
+    "no chip",
+    "chip disabled"
+  ],
+  "shapes": [{ "part": "chip" }, { "part": "slash" }]
+}

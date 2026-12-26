@@ -1,0 +1,17 @@
+{
+  "id": "cpu-up",
+  "title": "Processor with arrow up",
+  "category": "hardware",
+  "tags": [
+    "upload processor",
+    "processor up",
+    "send processor",
+    "raise processor",
+    "upload chip",
+    "chip up"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

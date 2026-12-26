@@ -1,0 +1,17 @@
+{
+  "id": "cpu-shield",
+  "title": "Processor with shield",
+  "category": "hardware",
+  "tags": [
+    "processor protection",
+    "safe processor",
+    "processor security",
+    "insured processor",
+    "chip protection",
+    "safe chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cpu-cog",
+  "title": "Processor settings",
+  "category": "hardware",
+  "tags": [
+    "processor settings",
+    "configure processor",
+    "manage processor",
+    "processor options",
+    "chip settings",
+    "configure chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

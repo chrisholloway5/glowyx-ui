@@ -1,0 +1,17 @@
+{
+  "id": "cpu-search",
+  "title": "Processor search",
+  "category": "hardware",
+  "tags": [
+    "find processor",
+    "look for processor",
+    "browse processor",
+    "processor lookup",
+    "find chip",
+    "look for chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

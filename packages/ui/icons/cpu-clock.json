@@ -1,0 +1,17 @@
+{
+  "id": "cpu-clock",
+  "title": "Processor with clock",
+  "category": "hardware",
+  "tags": [
+    "processor history",
+    "recent processor",
+    "scheduled processor",
+    "processor time",
+    "chip history",
+    "recent chip"
+  ],
+  "shapes": [
+    { "part": "chip" },
+    { "part": "badge-clock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
