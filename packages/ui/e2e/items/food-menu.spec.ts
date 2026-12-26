@@ -81,6 +81,24 @@ test("has the order at the foot of a phone, with the sum in its name", { tag }, 
   await expect(page.getByRole("button", { name: "View order, 1, €9.40" })).toBeFocused();
 });
 
+test("the last dish can be put back on a phone, whose order stays open", { tag }, async ({
+  page,
+}) => {
+  await open(page, 390, 700);
+  await plus(page, "Lentil soup").click();
+  await page.getByRole("button", { name: /^View order/ }).click();
+  const drawer = page.getByRole("dialog", { name: "Your order" });
+  await drawer.getByRole("button", { name: "Take Lentil soup out" }).click();
+  await drawer.getByRole("button", { name: "Put it back" }).click();
+  await expect(drawer.getByRole("button", { name: "Take Lentil soup out" })).toBeVisible();
+  await drawer.getByRole("button", { name: "Take Lentil soup out" }).click();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^View order/ })).toHaveCount(0);
+  await plus(page, "Lentil soup").click();
+  await expect(page.getByRole("button", { name: /^View order/ })).toBeVisible();
+});
+
 test("lunch ends while the page is open, and the order says so", { tag }, async ({ page }) => {
   await page.clock.install({ time: new Date("2026-10-09T14:28:30+01:00") });
   await open(page, 1280, 800, { at: null });
@@ -92,6 +110,15 @@ test("lunch ends while the page is open, and the order says so", { tag }, async 
   await expect(plus(page, "Plate of the day")).toHaveCount(0);
   await expect(page.getByText(/Only from 11:30 to 14:30\. It isn't in the sum/)).toBeVisible();
   await expect(page.getByText("€14.40", { exact: true })).toBeVisible();
+});
+
+test("leaves the words room beside the pictures with large text", { tag }, async ({ page }) => {
+  await open(page, 390, 800);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const words = page.getByRole("heading", { name: "Leaves and tomatoes" });
+  expect((await words.boundingBox())?.width).toBeGreaterThan(170);
 });
 
 test("keeps the filter's answer beside the courses, and finds by a word", { tag }, async ({

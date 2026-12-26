@@ -11,7 +11,10 @@ export interface MenuLine {
 
 export type MenuWay = "delivery" | "collection";
 
-/** What a line can be missing by now: the dish left the menu, ran out, isn't served at this hour, or doesn't travel. */
+/**
+ * What a line can be missing by now: the dish left the menu, or can't be had with these choices any more, it ran out,
+ * isn't served at this hour, or doesn't travel.
+ */
 export type Obstacle = "gone" | "soldOut" | "notNow" | "collectOnly";
 
 /** The same dish with the same choices is one line. */
@@ -36,23 +39,37 @@ export function placeOf(courses: readonly MenuCourse[], { dish: id }: Pick<MenuL
   return undefined;
 }
 
-export const chosenOf = (dish: MenuDish, choices: AddOnPickerValue): MenuOption[] =>
+export const chosenOf = (
+  dish: MenuDish,
+  choices: AddOnPickerValue,
+): (MenuOption & { count: number })[] =>
   (dish.groups ?? []).flatMap(({ id, options }) =>
-    options.filter((option) => (choices[id]?.[option.id] ?? 0) > 0),
+    options.flatMap((option) => {
+      const count = choices[id]?.[option.id] ?? 0;
+      return count > 0 ? [{ ...option, count }] : [];
+    }),
   );
 
 /** One of it, with what was chosen, exact to the cent. Your server has to work it out again. */
 export const priceOf = (dish: MenuDish, choices: AddOnPickerValue, currency: string) =>
   chosenOf(dish, choices).reduce(
-    (sum, { price = 0 }) => sum + toMinor(price, currency),
+    (sum, { price = 0, count }) => sum + toMinor(price, currency) * count,
     toMinor(dish.price, currency),
   );
 
-/** What is in it with these choices. `undefined` as soon as nobody has said it of one part. */
-export function containsOf(dish: MenuDish, choices: AddOnPickerValue): string[] | undefined {
-  const parts = [dish.contains, ...chosenOf(dish, choices).map(({ contains }) => contains)];
-  const known = parts.filter((part) => part !== undefined);
-  return known.length < parts.length ? undefined : [...new Set(known.flat())];
+/**
+ * What is known to be in it with these choices, and whether the kitchen has said it of every part. What is known
+ * counts all the same: nuts in the sauce don't go away because nobody has said what is in the bread.
+ */
+export function containsOf(
+  dish: MenuDish,
+  choices: AddOnPickerValue,
+): { contains: string[]; isWhole: boolean } {
+  const parts = [dish, ...chosenOf(dish, choices)].map(({ contains }) => contains);
+  return {
+    contains: [...new Set(parts.flatMap((part) => part ?? []))],
+    isWhole: !parts.includes(undefined),
+  };
 }
 
 /** Whether a course is served at `"12:40"`. Nobody knows the time before the page has woken up: `null` says yes. */
@@ -74,6 +91,11 @@ export function obstacleOf(
     Object.values(options).filter((count) => count > 0),
   );
   if (chosenOf(place.dish, line.choices).length < wanted.length) return "gone";
+  const isAsChosen = (place.dish.groups ?? []).every(({ id, least = 0, most = Infinity }) => {
+    const count = Object.values(line.choices[id] ?? {}).reduce((sum, each) => sum + each, 0);
+    return count >= least && count <= most;
+  });
+  if (!isAsChosen) return "gone";
   if (place.dish.soldOut) return "soldOut";
   if (!isServed(place.course, time)) return "notNow";
   if (place.dish.collectOnly && way === "delivery") return "collectOnly";

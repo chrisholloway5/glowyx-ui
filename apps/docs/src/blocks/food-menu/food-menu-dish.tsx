@@ -77,12 +77,13 @@ export function FoodMenuDish({
         <p className="m-0 text-muted-foreground text-xs/5">
           {dish.contains ? inside && labels.contains(inside) : labels.notStated}
           {dish.contains && !inside && !near && labels.none}
-          {inside && near && ". "}
+          {(inside || !dish.contains) && near && ". "}
           {near && labels.mayContain(near)}
         </p>
       </div>
       {(dish.picture || !closed) && (
-        <div className={cn("relative", dish.picture && "size-24")}>
+        // Of the window at most, or large text has no room beside it.
+        <div className={cn("relative", dish.picture && "size-[min(6rem,28vw)]")}>
           {dish.picture && (
             <div
               className={cn(

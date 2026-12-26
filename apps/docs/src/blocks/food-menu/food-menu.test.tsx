@@ -60,6 +60,17 @@ it("adds up exactly, and knows what is missing until it is delivered", () => {
   expect(sums()).toMatchObject({ total: "0.00", short: null });
 });
 
+it("counts an extra as often as it was chosen", () => {
+  const groups = [
+    { id: "more", name: "More", options: [{ id: "egg", name: "Egg", price: "1.50" }] },
+  ];
+  const menu = [
+    { id: "a", name: "A", dishes: [{ id: "rice", name: "Rice", price: "10.00", groups }] },
+  ];
+  const sums = sumsOf(menu, [line("rice", 2, { more: { egg: 3 } })], null, "EUR");
+  expect(sums.total).toBe("29.00");
+});
+
 it("knows what can't come along, and why", () => {
   const noon = { time: "12:40", way: "delivery" } as const;
   expect(obstacleOf(courses, line("plate"), noon)).toBeUndefined();
@@ -69,6 +80,10 @@ it("knows what can't come along, and why", () => {
   expect(obstacleOf(courses, line("prawns"), { ...noon, way: "collection" })).toBeUndefined();
   expect(obstacleOf(courses, line("fondue"), noon)).toBe("gone");
   expect(obstacleOf(courses, line("flat-bread", 1, { sauce: { truffle: 1 } }), noon)).toBe("gone");
+  // The dish has got sizes since, or the kitchen gives fewer of them.
+  expect(obstacleOf(courses, line("flat-bread", 1, { size: { large: 1 } }), noon)).toBe("gone");
+  const two = { size: { small: 1, large: 1 }, sauce: { pepper: 1 } };
+  expect(obstacleOf(courses, line("flat-bread", 1, two), noon)).toBe("gone");
   const night = { id: "n", name: "Night", dishes: [], served: { start: "22:00", end: "02:00" } };
   expect(["21:59", "22:00", "01:59", "02:00"].map((time) => isServed(night, time))).toEqual([
     false,
@@ -104,7 +119,8 @@ it("asks for size and sauce, and doesn't add before both are chosen", async () =
 });
 
 it("leaves out what has nuts and what nobody has said, and names both", async () => {
-  render(<FoodMenu lines={[line("flat-bread", 1, { sauce: { walnut: 1 } })]} />);
+  const choices = { size: { small: 1 }, sauce: { walnut: 1 } };
+  render(<FoodMenu lines={[line("flat-bread", 1, choices)]} />);
   fireEvent.click(screen.getByRole("button", { name: labels.filter }));
   const nuts = await screen.findByRole("group", { name: labels.leaveOut });
   fireEvent.click(within(nuts).getByText("Nuts"));
@@ -119,6 +135,105 @@ it("leaves out what has nuts and what nobody has said, and names both", async ()
   fireEvent.click(screen.getByRole("button", { name: /^Choose for Flat bread with herbs/ }));
   const walnut = await screen.findByRole("radio", { name: /^Walnut/ });
   expect(walnut.ariaDisabled ?? walnut.hasAttribute("data-disabled")).toBeTruthy();
+});
+
+it("warns of all that is known of a line, and that something isn't", async () => {
+  const sauces = [{ id: "house", name: "Of the house" }];
+  const groups = [{ id: "sauce", name: "Sauce", options: sauces }];
+  const facts = { price: "9.00", groups };
+  const menu = [
+    {
+      id: "a",
+      name: "A",
+      dishes: [
+        { ...facts, id: "cake", name: "Cake", contains: ["nuts"] },
+        { ...facts, id: "rice", name: "Rice", contains: ["soya"], traces: ["nuts"] },
+        { ...facts, id: "soup", name: "Soup", contains: [] },
+      ],
+    },
+  ];
+  const lines = ["cake", "rice", "soup"].map((dish) => line(dish, 1, { sauce: { house: 1 } }));
+  render(<FoodMenu courses={menu} lines={[...lines, line("soup")]} last={[line("cake")]} />);
+  const texts = () =>
+    within(order())
+      .getAllByRole("listitem")
+      .map((item) => item.querySelector("[data-slot=inline-message]")?.textContent ?? "");
+  expect(texts()).toEqual(["", "", "", ""]);
+  fireEvent.click(screen.getByRole("button", { name: labels.filter }));
+  const nuts = await screen.findByRole("group", { name: labels.leaveOut });
+  fireEvent.click(within(nuts).getByText("Nuts"));
+  expect(texts()).toEqual([
+    "Contains nuts. Allergens not stated",
+    "Traces of nuts. Allergens not stated",
+    "Allergens not stated",
+    "",
+  ]);
+  expect(screen.getByText("1 × Cake (contains nuts)")).toBeTruthy();
+});
+
+it("can leave out what is only in a sauce", async () => {
+  const options = [{ id: "satay", name: "Satay", contains: ["peanuts"] }];
+  const groups = [{ id: "sauce", name: "Sauce", options }];
+  const dishes = [{ id: "rice", name: "Rice", price: "9.00", contains: [], groups }];
+  render(<FoodMenu courses={[{ id: "a", name: "A", dishes }]} last={null} />);
+  fireEvent.click(screen.getByRole("button", { name: labels.filter }));
+  const without = await screen.findByRole("group", { name: labels.leaveOut });
+  expect(within(without).getByText("Peanuts")).toBeTruthy();
+});
+
+it("parts what isn't stated from the traces that are", () => {
+  const dishes = [{ id: "jar", name: "Jar", price: "4.00", traces: ["nuts"] }];
+  render(<FoodMenu courses={[{ id: "a", name: "A", dishes }]} last={null} />);
+  expect(screen.getByText("Allergens not stated. Traces of nuts")).toBeTruthy();
+});
+
+it("goes by the hour at which a closed kitchen opens again", async () => {
+  const onOrder = vi.fn();
+  const late = { id: "late", name: "Late", served: { start: "21:00", end: "23:30" } };
+  const menu = [...courses, { ...late, dishes: [{ id: "toast", name: "Toast", price: "20.00" }] }];
+  const lines = [line("plate", 2), line("toast")];
+  render(
+    <FoodMenu courses={menu} at="2026-10-09T23:00:00+01:00" lines={lines} onOrder={onOrder} />,
+  );
+  expect(within(order()).getByText(/^Only from 21:00 to 23:30/)).toBeTruthy();
+  await act(async () => {
+    fireEvent.click(within(order()).getByRole("button", { name: labels.send }));
+  });
+  expect(onOrder).toHaveBeenCalledWith(
+    expect.objectContaining({
+      lines: [lines[0]],
+      from: expect.stringMatching(/^2026-10-10T10:30/),
+    }),
+  );
+});
+
+it("takes no order while nobody knows when the kitchen opens", () => {
+  const onOrder = vi.fn();
+  const hours = { timeZone: "Europe/Lisbon", week: {} };
+  render(<FoodMenu hours={hours} lines={[line("lentil-soup", 3)]} onOrder={onOrder} />);
+  fireEvent.click(within(order()).getByRole("button", { name: labels.send }));
+  expect(within(order()).getByText(labels.closedLong)).toBeTruthy();
+  expect(onOrder).not.toHaveBeenCalled();
+});
+
+it("doesn't call a dish ordered that ran out while its sizes were open", async () => {
+  const { rerender } = render(<FoodMenu />);
+  fireEvent.click(screen.getByRole("button", { name: /^Choose for Flat bread with herbs/ }));
+  const dialog = await screen.findByRole("dialog");
+  fireEvent.click(within(dialog).getByRole("radio", { name: /^For two/ }));
+  fireEvent.click(within(dialog).getByRole("radio", { name: /^Roasted pepper/ }));
+  const now = courses.map((course) => ({
+    ...course,
+    dishes: course.dishes.map((dish) =>
+      dish.id === "flat-bread" ? { ...dish, soldOut: true } : dish,
+    ),
+  }));
+  rerender(<FoodMenu courses={now} />);
+  fireEvent.click(within(dialog).getByRole("button", { name: /^Add, / }));
+  expect(
+    await screen.findByText(`Flat bread with herbs (sold out today). ${labels.notOrdered}`),
+  ).toBeTruthy();
+  expect(screen.queryByText(/Flat bread with herbs is in your order/)).toBeNull();
 });
 
 it("puts in what the guest had last time, but for what isn't there today", () => {

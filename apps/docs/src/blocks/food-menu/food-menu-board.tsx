@@ -132,7 +132,9 @@ export function FoodMenuBoard({
   else if (!collection) way = "delivery";
   const [query, setQuery] = useState("");
   const [choice, setChoice] = useState(nothing);
-  const [open, setOpen] = useState<MenuDish | null>(null);
+  /** The dish whose sizes are open, by its id: what it is may change meanwhile. */
+  const [open, setOpen] = useState<string | null>(null);
+  const [isOrderOpen, setOrderOpen] = useState(false);
   const [isRepeated, setRepeated] = useState(false);
   const [isSending, setSending] = useState(false);
   const [answer, setAnswer] = useState<{ text: string; isFine: boolean } | null>(null);
@@ -161,9 +163,37 @@ export function FoodMenuBoard({
       .filter((one) => ids.includes(one.id))
       .map(({ label }) => label.toLowerCase())
       .join(", ");
-  const obstacle = (line: MenuLine) => obstacleOf(courses, line, { time, way });
+  // What is ordered while the kitchen is closed is made when it opens, so that hour counts.
+  const madeAt =
+    state && !state.open && state.changesAt
+      ? toWallTime(state.changesAt, hours.timeZone).slice(11, 16)
+      : time;
+  const obstacle = (line: MenuLine) => obstacleOf(courses, line, { time: madeAt, way });
   const servedText = (course: MenuCourse, say: (start: string, end: string) => string) =>
     course.served ? say(timeText(course.served.start), timeText(course.served.end)) : "";
+
+  const why = { gone: labels.gone, soldOut: labels.soldOut, collectOnly: labels.collectOnly };
+  /** Why a line can't come along, or `""`. */
+  const reasonFor = (line: MenuLine): string => {
+    const problem = obstacle(line);
+    if (problem !== "notNow") return problem ? why[problem] : "";
+    const course = placeOf(courses, line)?.course;
+    return course ? servedText(course, labels.notNow) : "";
+  };
+  /** What the guest leaves out and a line has all the same, or may have. */
+  const warningOf = (line: MenuLine): string => {
+    const dish = placeOf(courses, line)?.dish;
+    if (!dish || choice.without.length === 0) return "";
+    const { contains, isWhole } = containsOf(dish, line.choices);
+    const fit = allergenFit({ contains, traces: dish.traces }, { without: choice.without });
+    return [
+      fit.contains.length > 0 && labels.contains(namesOf(allergens, fit.contains)),
+      fit.traces.length > 0 && labels.mayContain(namesOf(allergens, fit.traces)),
+      !isWhole && labels.notStated,
+    ]
+      .filter(Boolean)
+      .join(". ");
+  };
 
   /** Why the filter leaves a dish out, or `null` where it fits. */
   const reasonOf = (dish: MenuDish): string | null => {
@@ -192,7 +222,13 @@ export function FoodMenuBoard({
   });
   const all = courses.flatMap(({ dishes }) => dishes);
   const isLeavingOut = choice.without.length + (choice.diets?.length ?? 0);
-  const used = new Set(all.flatMap(({ contains = [], traces = [] }) => [...contains, ...traces]));
+  const used = new Set(
+    all.flatMap(({ contains = [], traces = [], groups = [] }) => [
+      ...contains,
+      ...traces,
+      ...groups.flatMap(({ options }) => options.flatMap((option) => option.contains ?? [])),
+    ]),
+  );
 
   // The order holds what can come along, and shows the rest beside it.
   const good = lines.filter((line) => !obstacle(line));
@@ -222,11 +258,22 @@ export function FoodMenuBoard({
   };
   const addOne = (line: MenuLine) => {
     const { total } = add([line]);
-    announce(labels.added(placeOf(courses, line)?.dish.name ?? "", money(total)));
+    const name = placeOf(courses, line)?.dish.name ?? "";
+    // It may have run out while its sizes were open.
+    const reason = reasonFor(line);
+    announce(
+      reason
+        ? `${labels.hiddenDish(name, reason.toLowerCase())}. ${labels.notOrdered}`
+        : labels.added(name, money(total)),
+    );
   };
 
   const send = async () => {
     if (isSending) return;
+    if (state && !state.open && !state.changesAt) {
+      setAnswer({ text: labels.closedLong, isFine: false });
+      return;
+    }
     if (sums.count === 0 || sums.short) {
       setAnswer({
         text: sums.short ? labels.short(money(sums.short)) : labels.empty,
@@ -265,17 +312,16 @@ export function FoodMenuBoard({
   const before = (last ?? []).map((line) => ({
     line,
     name: placeOf(courses, line)?.dish.name ?? line.dish,
-    problem: obstacle(line),
+    reason: reasonFor(line),
   }));
-  const again = before.filter(({ problem }) => !problem);
-  const why = { gone: labels.gone, soldOut: labels.soldOut, collectOnly: labels.collectOnly };
-  const lost = before.flatMap(({ line, name, problem }) => {
-    const course = placeOf(courses, line)?.course;
-    if (!problem) return [];
-    const reason =
-      problem === "notNow" && course ? servedText(course, labels.notNow) : why[problem as "gone"];
-    return [labels.hiddenDish(name, reason.toLowerCase())];
-  });
+  const again = before.filter(({ reason }) => !reason);
+  const lost = before.flatMap(({ name, reason }) =>
+    reason ? [labels.hiddenDish(name, reason.toLowerCase())] : [],
+  );
+  const withWarning = (line: MenuLine, name: string) => {
+    const warning = warningOf(line);
+    return warning ? labels.hiddenDish(name, warning.toLowerCase()) : name;
+  };
 
   const cart = (title: ReactNode) => (
     <FoodMenuCart
@@ -286,14 +332,7 @@ export function FoodMenuBoard({
       sums={sums}
       way={way}
       obstacleOf={obstacle}
-      avoidedIn={(line) => {
-        const dish = placeOf(courses, line)?.dish;
-        const contains = dish && containsOf(dish, line.choices);
-        return namesOf(
-          allergens,
-          choice.without.filter((one) => contains?.includes(one)),
-        );
-      }}
+      warningOf={warningOf}
       timeOf={(course) => servedText(course, labels.notNow)}
       onSend={() => void send()}
       isSending={isSending}
@@ -358,7 +397,9 @@ export function FoodMenuBoard({
             </Heading>
             {again.length > 0 && (
               <p className="m-0 text-muted-foreground">
-                {again.map(({ line, name }) => `${line.quantity} × ${name}`).join(", ")}
+                {again
+                  .map(({ line, name }) => `${line.quantity} × ${withWarning(line, name)}`)
+                  .join(", ")}
               </p>
             )}
             {lost.length > 0 && (
@@ -473,7 +514,7 @@ export function FoodMenuBoard({
             </p>
           )}
           {found.map(({ course, shown, left }) => {
-            const isNow = isServed(course, time);
+            const isNow = isServed(course, madeAt);
             return (
               <section
                 key={course.id}
@@ -521,7 +562,7 @@ export function FoodMenuBoard({
                             closed={closed}
                             onAdd={() =>
                               dish.groups?.length
-                                ? setOpen(dish)
+                                ? setOpen(dish.id)
                                 : addOne({ dish: dish.id, choices: {}, quantity: 1 })
                             }
                             allergens={allergens}
@@ -555,9 +596,10 @@ export function FoodMenuBoard({
           )}
         </aside>
       </div>
-      {lines.length > 0 && (
+      {/* While it is open it stays, also without a line: the last one can be put back in there. */}
+      {(lines.length > 0 || isOrderOpen) && (
         <StickyBar edge="bottom" variant="surface" className="py-3 @5xl/section:hidden">
-          <Drawer side="bottom">
+          <Drawer side="bottom" open={isOrderOpen} onOpenChange={setOrderOpen}>
             <DrawerTrigger
               render={
                 <Button size="lg" className="h-auto min-h-11 w-full whitespace-normal py-2" />
@@ -576,7 +618,7 @@ export function FoodMenuBoard({
         </StickyBar>
       )}
       <FoodMenuOptions
-        dish={open}
+        dish={open === null ? null : (placeOf(courses, { dish: open })?.dish ?? null)}
         onAdd={addOne}
         onClose={() => setOpen(null)}
         allergens={allergens}

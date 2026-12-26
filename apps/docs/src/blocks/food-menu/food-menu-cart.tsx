@@ -31,8 +31,8 @@ export interface FoodMenuCartProps {
   way: MenuWay;
   /** Why a line can't come along now. */
   obstacleOf: (line: MenuLine) => Obstacle | undefined;
-  /** What the guest leaves out and this line has, such as "nuts". */
-  avoidedIn: (line: MenuLine) => string;
+  /** What the guest leaves out and this line has or may have, such as "Contains nuts". */
+  warningOf: (line: MenuLine) => string;
   timeOf: (course: MenuCourse) => string;
   onSend: () => void;
   isSending: boolean;
@@ -53,7 +53,7 @@ export function FoodMenuCart({
   sums,
   way,
   obstacleOf,
-  avoidedIn,
+  warningOf,
   timeOf,
   onSend,
   isSending,
@@ -82,7 +82,7 @@ export function FoodMenuCart({
             const place = placeOf(courses, line);
             const name = nameOf(line);
             const obstacle = obstacleOf(line);
-            const avoided = avoidedIn(line);
+            const warning = warningOf(line);
             const reasons: Record<Obstacle, string> = {
               gone: labels.gone,
               soldOut: labels.soldOut,
@@ -113,9 +113,9 @@ export function FoodMenuCart({
                     {reasons[obstacle]}. {labels.notOrdered}
                   </InlineMessage>
                 )}
-                {avoided && (
+                {warning && (
                   <InlineMessage tone="error" toneLabel={null} className="col-span-full">
-                    {labels.contains(avoided)}
+                    {warning}
                   </InlineMessage>
                 )}
                 <QuantityStepper
