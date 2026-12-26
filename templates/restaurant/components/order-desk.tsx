@@ -139,6 +139,8 @@ export function OrderDesk() {
         <Button
           size="lg"
           className="w-full"
+          // The last dish was taken out, and can still be put back.
+          disabled={count === 0}
           onClick={() => {
             setBasketOpen(false);
             setPlace({ step: "checkout" });

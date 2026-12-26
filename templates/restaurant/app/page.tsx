@@ -1,7 +1,8 @@
+import { cn } from "cn";
 import {
   Backdrop,
   BackdropLayer,
-  Button,
+  buttonVariants,
   Link,
   Section,
   SectionHeader,
@@ -52,20 +53,21 @@ export default function Home() {
         </h1>
         <p className="mt-6 max-w-md text-pretty text-base/7 md:text-lg/8">{home.text}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button size="lg" nativeButton={false} render={<a href={pages.book.href} />}>
+          <a href={pages.book.href} className={buttonVariants({ size: "lg" })}>
             {home.book}
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="dark:bg-background/40"
-            nativeButton={false}
-            render={<a href={pages.menu.href} />}
+          </a>
+          <a
+            href={pages.menu.href}
+            className={cn(
+              buttonVariants({ size: "lg", variant: "outline" }),
+              "dark:bg-background/40",
+            )}
           >
             {home.card}
-          </Button>
+          </a>
         </div>
-        <OpenNow className="mt-6 text-center" />
+        {/* The wall is bright here, so the words bring some shade along. */}
+        <OpenNow className="mt-6 rounded-3xl bg-background/70 px-4 py-1.5 text-center" />
       </Backdrop>
 
       <Section spacing="lg" separate width="md">
@@ -97,9 +99,9 @@ export default function Home() {
         <div className="mx-auto mt-10 max-w-xl text-center">
           <SectionTitle className="text-4xl md:text-5xl">{home.table.title}</SectionTitle>
           <p className="mt-4 text-pretty text-muted-foreground">{home.table.text}</p>
-          <Button className="mt-7" nativeButton={false} render={<a href={pages.book.href} />}>
+          <a href={pages.book.href} className={cn(buttonVariants(), "mt-7")}>
             {home.table.action}
-          </Button>
+          </a>
         </div>
       </Section>
 

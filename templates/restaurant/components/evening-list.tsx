@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Button,
+  buttonVariants,
   DateTile,
   downloadFile,
   IconButton,
@@ -114,19 +114,13 @@ export function EveningList({ now: made, most, short = false }: EveningListProps
                       >
                         <CalendarPlus />
                       </IconButton>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        nativeButton={false}
-                        render={
-                          <a
-                            href={`mailto:${site.email}?subject=${subject}`}
-                            aria-label={evenings.writeNamed(name, long)}
-                          />
-                        }
+                      <a
+                        href={`mailto:${site.email}?subject=${subject}`}
+                        aria-label={evenings.writeNamed(name, long)}
+                        className={buttonVariants({ size: "sm", variant: "outline" })}
                       >
                         {evenings.write}
-                      </Button>
+                      </a>
                     </span>
                   }
                 />

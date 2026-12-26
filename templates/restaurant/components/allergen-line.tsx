@@ -19,11 +19,13 @@ export function AllergenLine({ dish, avoid }: AllergenLineProps) {
   }
   const { contains, traces, diet } = { traces: [], ...dish };
   const parts = [
-    contains.length > 0 ? menu.contains(contains.map(nameOf).join(", ")) : menu.containsNone,
+    contains.length > 0
+      ? menu.contains(contains.map(nameOf).join(", "))
+      : traces.length === 0 && menu.containsNone,
     traces.length > 0 && menu.traces(traces.map(nameOf).join(", ")),
   ].filter(Boolean);
   return (
-    <p className="mt-1 text-muted-foreground text-xs/5">
+    <p className="mt-1 text-muted-foreground text-xs/5 print:mt-0 print:text-[0.7rem]/4">
       {diet && (
         <span className="font-medium text-foreground/80">
           {diets.find(({ id }) => id === diet)?.label}.{" "}

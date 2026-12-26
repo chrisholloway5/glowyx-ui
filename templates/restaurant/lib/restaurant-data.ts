@@ -1,6 +1,7 @@
 import { groupEqualDays } from "glowyx-ui";
 import { hours, money } from "@/content/house";
 import { pages, place, site } from "@/content/site";
+import { dayOf } from "./moments";
 
 const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const whole = (href: string) => new URL(href, site.url).href;
@@ -8,6 +9,8 @@ const whole = (href: string) => new URL(href, site.url).href;
 /** What search engines read about the house: where it is, when it is open, and where the card and the tables are. */
 export function restaurantData(): string {
   const { lines, city, postcode, country } = place.address;
+  const today = dayOf(Date.now());
+  const special = (hours.overrides ?? []).filter(({ date }) => date >= today);
   const data = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -34,7 +37,7 @@ export function restaurantData(): string {
           closes: end,
         })),
       ),
-      ...(hours.overrides ?? []).flatMap(({ date, spans }) =>
+      ...special.flatMap(({ date, spans }) =>
         // Closed all day is written as a day that opens and closes at midnight.
         (spans.length > 0 ? spans : [{ start: "00:00", end: "00:00" }]).map(({ start, end }) => ({
           "@type": "OpeningHoursSpecification",

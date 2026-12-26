@@ -1,7 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import {
-  Button,
+  buttonVariants,
   Link,
   MobileNav,
   MobileNavContent,
@@ -68,16 +69,16 @@ export function SiteHeader() {
         </Link>
         <div className="flex items-center justify-end gap-7">
           <ul className="hidden gap-7 lg:flex">{after.map(linkTo)}</ul>
-          <Button
-            size="sm"
-            variant="outline"
-            nativeButton={false}
-            render={<a href={pages.book.href} />}
-            className="bg-transparent px-3 sm:px-4 dark:bg-transparent"
+          <a
+            href={pages.book.href}
+            className={cn(
+              buttonVariants({ size: "sm", variant: "outline" }),
+              "bg-transparent px-3 sm:px-4 dark:bg-transparent",
+            )}
           >
             <span className="sm:hidden">{header.bookShort}</span>
             <span className="hidden sm:inline">{header.book}</span>
-          </Button>
+          </a>
         </div>
       </nav>
     </header>
