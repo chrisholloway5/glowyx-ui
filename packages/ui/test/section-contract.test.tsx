@@ -114,6 +114,11 @@ describe("lastingTextsOf", () => {
     expect(lastingTextsOf(root)).toEqual(["A photo", "Read"]);
     expect(textsOf(root)).toEqual(["0 of 200", "A board", "A photo", "Drawn", "Read"]);
   });
+
+  it("leaves out what a section names as changing, and that alone", () => {
+    const root = holds("<p>Order within <time>5 minutes</time></p><time>Thursday</time>");
+    expect(lastingTextsOf(root, "p time")).toEqual(["Order within", "Thursday"]);
+  });
 });
 
 describe("emptyBoxes", () => {

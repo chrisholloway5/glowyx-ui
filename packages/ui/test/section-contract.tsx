@@ -31,6 +31,11 @@ export interface SectionContract<Props> {
   addresses?: readonly string[] | undefined;
   /** Texts of its data that only another state shows. A test of the section's own has to look for them. */
   later?: readonly string[] | undefined;
+  /**
+   * A selector for what says something else once the script is there, as only the browser knows it, such as
+   * the time that is left: `"[data-slot=delivery-estimate-left]"`. Say why beside it.
+   */
+  changing?: string | undefined;
 }
 
 function stringsIn(data: unknown): string[] {
@@ -136,9 +141,10 @@ export function leftInEnglish(root: Element, known: readonly string[] = []): str
  * in a drawing is a picture and no text, and the picture of a closed panel may come with the script: some weigh
  * more than all the words of their section. A script that a server sends along, as with a slider, is code.
  */
-export function lastingTextsOf(root: Element): string[] {
+export function lastingTextsOf(root: Element, changing?: string): string[] {
   const copy = root.cloneNode(true) as Element;
-  for (const part of copy.querySelectorAll("[data-slot=character-count], [role=img], script"))
+  const own = changing ? `, ${changing}` : "";
+  for (const part of copy.querySelectorAll(`[data-slot=character-count], [role=img], script${own}`))
     part.remove();
   return textsOf(copy);
 }
@@ -231,6 +237,7 @@ export function testSectionContract<Props extends object>(
     data,
     addresses,
     later = [],
+    changing,
   }: SectionContract<Props> = {},
 ): void {
   const draw = (props: object = {}) => createElement(Section, props as Props);
@@ -289,7 +296,7 @@ export function testSectionContract<Props extends object>(
         const container = document.createElement("div");
         container.innerHTML = renderToString(app);
         document.body.append(container);
-        const sent = lastingTextsOf(container);
+        const sent = lastingTextsOf(container, changing);
         if (data && look === all[0]) {
           const words = wordsOf(container);
           const texts = textsIn({ ...data, labels: undefined });
@@ -300,7 +307,7 @@ export function testSectionContract<Props extends object>(
         const onRecoverableError = vi.fn();
         const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));
         // In the whole page, as a closed panel may have gone to its end.
-        expect(lastingTextsOf(document.body)).toEqual(sent);
+        expect(lastingTextsOf(document.body, changing)).toEqual(sent);
         // jsdom has a document, so React 18 warns of each layout effect on this server. A real one has none.
         const calls = said
           .flatMap((spy) => spy.mock.calls)
