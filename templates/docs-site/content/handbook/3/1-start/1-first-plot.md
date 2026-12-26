@@ -20,7 +20,7 @@ pip install nibfarer
 npm install --global nibfarer
 ```
 
-JavaScript needs Node.js 20 or later, and Python 3.10 or later. The commands for the terminal come with the package for JavaScript.
+JavaScript needs Node.js 20 or later, and Python 3.10 or later. Both bring the command `nibfarer`, which the next steps use. In a project of JavaScript it is `npx nibfarer`.
 
 ## Put the pen in
 
@@ -56,8 +56,13 @@ plotter = connect()
 plotter.plot(page)
 ```
 
-```bash tab="Terminal"
-nibfarer draw circle.svg --paper A4
+```bash tab="Terminal" mark="3"
+cat > circle.svg << end
+<svg width="210mm" height="297mm" viewBox="0 0 210 297">
+  <circle cx="105" cy="148.5" r="40" />
+</svg>
+end
+nibfarer draw circle.svg --paper A4 --fit none
 ```
 
 Run it. The pen goes to the edge of the circle, comes down, draws, lifts, and returns to the corner.
@@ -75,7 +80,7 @@ page.save("circle.svg")
 ```
 
 ```bash tab="Terminal"
-nibfarer preview circle.svg --paper A4
+nibfarer preview circle.svg --paper A4 --fit none
 ```
 
 ## What next

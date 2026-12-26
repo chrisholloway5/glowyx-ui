@@ -38,8 +38,9 @@ plotter.plot(page, order="nearest", crosses=False)
 | `crosses` | boolean | `false` | Whether each pen draws crosses in the corners |
 | `warmUp` | boolean | `false` | Whether each pen first draws a line in the margin |
 | `onPenChange` | function | none | Called with the name of the next pen |
+| `from` | number | `0` | The line to go on from, after [a plot that was cut off](#errors) |
 
-Python writes `warm_up` and `on_pen_change`: all names there have an underscore between two words.
+Python writes `warm_up` and `on_pen_change`: all names there have an underscore between two words. `from` is a word of its own in Python, so there it is `from_line`.
 
 ## estimate
 

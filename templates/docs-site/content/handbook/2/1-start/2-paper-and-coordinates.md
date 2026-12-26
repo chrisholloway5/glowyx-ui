@@ -14,7 +14,7 @@ A sheet knows its size, so a drawing for A4 can't run over the edge of the table
 
 ## Sizes
 
-`"A3"`, `"A4"`, `"A5"` and `"letter"` are known by name. For all others give a width and a height, such as `sheet([120, 120])`.
+`"A3"`, `"A4"` and `"A5"` are known by name. For all others give a width and a height, such as `sheet([120, 120])`.
 
 ## The margin
 

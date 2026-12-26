@@ -44,7 +44,7 @@ const millimetres = (length: number) =>
 
 /** Two sheets of A4: the corner that is 0, 0 stays the upper left one, however the paper lies. */
 function paper(): Drawing {
-  const [short, long, margin] = [210, 297, 15];
+  const [short, long, margin] = [210, 297, 10];
   const beside = short + 70;
   const arrows = (x: number) => `M${x} -14h52m-7 -5l7 5l-7 5M${x - 14} 0v52m-5 -7l5 7l5 -7`;
   const lines = [
@@ -71,7 +71,7 @@ function paper(): Drawing {
   };
 }
 
-/** Forty short lines, plotted in the order of the file and in the best one. */
+/** Many short lines, plotted in the order of the file and in the best one. */
 function order(): Drawing {
   const next = chance(11);
   const size = 150;

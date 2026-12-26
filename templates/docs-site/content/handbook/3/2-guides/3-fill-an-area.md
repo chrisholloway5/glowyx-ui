@@ -24,7 +24,7 @@ page.fill(sun, gap=2, angle=45)
 
 ## Choose the gap
 
-The gap makes the tone. Begin with four times the width of your pen, and halve it for a darker one. Two directions over each other look darker and more even than one with half the gap.
+The gap makes the tone. Begin with four times the width of your pen, and halve it for a darker one. Two directions over each other take as much ink as one with half the gap, and look more even.
 
 ![Four circles filled with lines: 4 mm apart at 45 degrees, 2 mm apart at 45 degrees, 4 mm apart and level, and 4 mm apart in two directions that cross.](drawing:hatching "The gap, then the angle. The last circle is filled twice.")
 
