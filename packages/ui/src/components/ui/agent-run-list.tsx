@@ -400,6 +400,9 @@ interface Run {
 
 const RunContext = createContext<Run | null>(null);
 
+/** What a browser's timer can wait, some 24 days. A longer one would run at once. */
+const LONGEST = 2 ** 31 - 1;
+
 const unitsOf = (seconds: number): DurationUnit[] =>
   seconds < 60 ? ["second"] : seconds < 3600 ? ["minute"] : ["hour", "minute"];
 
@@ -410,12 +413,10 @@ function useSilence(news: string, updatedAt: InstantLike | null | undefined, isR
   const key = `${at} ${news}`;
   const [silence, setSilence] = useState<{ key: string; since: number } | null>(null);
   useEffect(() => {
-    if (!isRunning || !Number.isFinite(staleAfter)) return;
     const since = at ?? Date.now();
-    const timer = setTimeout(
-      () => setSilence({ key, since }),
-      Math.max(0, since + staleAfter - Date.now()),
-    );
+    const left = Math.max(0, since + staleAfter - Date.now());
+    if (!isRunning || left > LONGEST) return;
+    const timer = setTimeout(() => setSilence({ key, since }), left);
     return () => clearTimeout(timer);
   }, [key, at, staleAfter, isRunning]);
   const isSilent = isRunning && silence?.key === key;

@@ -233,6 +233,13 @@ describe("AgentRun", () => {
     expect(run("A")).not.toHaveTextContent("No news");
   });
 
+  it("doesn't take a very long staleAfter for none at all", () => {
+    // A browser runs a timer at once that is longer than 24 days.
+    render(<Runs staleAfter={Number.MAX_SAFE_INTEGER} rows={[{ value: "A" }]} />);
+    wait(1000);
+    expect(run("A")).not.toHaveTextContent("No news");
+  });
+
   it("counts the silence from updatedAt", () => {
     render(<Runs staleAfter={30_000} rows={[{ value: "A", updatedAt: "2026-03-09T09:55:00Z" }]} />);
     wait(1);
