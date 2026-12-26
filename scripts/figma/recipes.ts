@@ -50,7 +50,8 @@ const opened: Readonly<Record<string, readonly [Opening, slot: string]>> = {
 /** The same for those whose variants are all closed on their page, for they can't be open at once. */
 const openedEach: Readonly<Record<string, readonly [Opening, ...slots: string[]]>> = {
   "bottom-sheet": ["press", "bottom-sheet-content"],
-  "confirm-popover": ["press", "confirm-popover-content"],
+  // Its arrow lies beside it, in the box that places both.
+  "confirm-popover": ["press", "popover-positioner"],
   "dialog-layout": ["press", "dialog-content"],
   "drawer-layout": ["press", "drawer-content"],
   "expanding-card": ["press", "expanding-card-content"],

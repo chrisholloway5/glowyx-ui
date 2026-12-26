@@ -741,7 +741,8 @@ export class Drafter {
         rule: fill ? rule : "NONE",
       },
     ];
-    if (shape.clip) this.#clipped(shape.clip, box, drawn ? pen / 2 : 0);
+    if (shape.clip === "shape") this.#odd("a clip path");
+    else if (shape.clip) this.#clipped(shape.clip, box, drawn ? pen / 2 : 0);
     return {
       kind: "vector",
       name: "shape",

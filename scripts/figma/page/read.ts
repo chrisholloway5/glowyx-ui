@@ -69,7 +69,8 @@ export interface RawShape {
   matrix: readonly [number, number, number, number, number, number];
   /** Every element around it up to the svg, whose opacity counts too. */
   within: string[];
-  clip?: Rect;
+  /** What a clip path leaves of the page around it, or that it is no plain rectangle. */
+  clip?: Rect | "shape";
 }
 
 /** Text of an SVG. */
@@ -198,11 +199,12 @@ function pathOf(shape: SVGGeometryElement): string {
   }
 }
 
-/** The part of the page that a clip path leaves, when it is a plain rectangle. */
-function clipOf(element: Element): Rect | undefined {
+/** The part of the page that a clip path leaves, when it is a plain rectangle, or that it is another shape. */
+function clipOf(element: Element): Rect | "shape" | undefined {
   const id = /^url\("?#([^")]+)"?\)$/.exec(getComputedStyle(element).clipPath)?.[1];
-  const [rect, ...others] = id ? (document.getElementById(id)?.children ?? []) : [];
-  if (!(rect instanceof SVGRectElement) || others.length > 0) return undefined;
+  if (!id) return undefined;
+  const [rect, ...others] = document.getElementById(id)?.children ?? [];
+  if (!(rect instanceof SVGRectElement) || others.length > 0) return "shape";
   const matrix = (element as SVGGraphicsElement).getScreenCTM();
   if (!matrix) return undefined;
   const { x, y, width, height } = rect;
@@ -230,7 +232,7 @@ const silent =
 function drawings(
   parent: Element,
   within: string[],
-  clip: Rect | undefined,
+  clip: Rect | "shape" | undefined,
   found: RawKid[],
 ): void {
   for (const element of parent.children) {
