@@ -27,7 +27,8 @@ const rules = [
   "[:where(&)_:where(hr)+:where(p,ul,ol,dl,blockquote,figure,pre,table,details,h1,h2,h3,h4,h5,h6,hr,section,aside,article,nav,form,img,picture,video,audio,iframe):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*2)]",
   // The same for what a page is full of. A `+` before a div has Chrome style every div of the page again
   // whenever something is added to it, a popup too. So what is in the div is asked: is it in one that
-  // follows a heading? One with nothing but words keeps the room of a paragraph.
+  // follows a heading? One with nothing but words keeps the room of a paragraph, and so does one that a
+  // heading is put before later on, as Chrome and Safari only ask once.
   "[:where(&)_:where(div,a,button,span):where(:has(>:nth-child(1_of_:where(:is(h1,h2,h3,h4,h5,h6,[data-slot$=heading])+*>*)))):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*0.55)]",
   "[:where(&)_:where(div,a,button,span):where(:has(>:nth-child(1_of_:where(hr+*>*)))):where(:not([data-prose]_[data-slot]:not([data-prose])_*)):not(br_br_br)]:mt-[calc(var(--glowyx-prose-gap)*2)]",
   "[li:not(br):where(&_:not(:first-child,[data-slot],[data-prose]_[data-slot]:not([data-prose])_*))]:mt-[calc(var(--glowyx-prose-gap)*0.4)]",
