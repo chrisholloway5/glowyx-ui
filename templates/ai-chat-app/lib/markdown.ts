@@ -24,12 +24,14 @@ export type Block =
 /** How deep a list or a quote can stand in another. What is deeper is text, so that nobody can choke the page. */
 const DEEP = 8;
 
-const fence = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$/;
-const heading = /^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+const fence = /^ {0,3}(`{3,}|~{3,})([^`]*)$/;
+const heading = /^ {0,3}(#{1,6})\s+([\s\S]*)$/;
+/** The hashes that may close a heading. Without a space before them they are a part of it, as in C#. */
+const hashes = /(?:^|\s)#+$/;
 const rule = /^ {0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/;
 const quote = /^ {0,3}>\s?/;
 const item = /^( {0,3})([-*+]|\d{1,9}[.)])(\s+)(?=\S)/;
-const divider = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+const divider = /^\s*(?:\|\s*)?:?-+:?\s*(?:\|\s*:?-+:?\s*)*(?:\|\s*)?$/;
 
 export function blocksOf(markdown: string): Block[] {
   return read(markdown.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n"), 0);
@@ -50,7 +52,7 @@ function read(lines: readonly string[], depth: number): Block[] {
       continue;
     }
 
-    const [, marks = "", language = ""] = fence.exec(line) ?? [];
+    const [, marks = "", about = ""] = fence.exec(line) ?? [];
     if (marks) {
       endOfText();
       const inside: string[] = [];
@@ -61,6 +63,7 @@ function read(lines: readonly string[], depth: number): Block[] {
           .split(marks[0] ?? "")
           .join("");
       for (at++; at < lines.length && !isEnd(lines[at] ?? ""); at++) inside.push(lines[at] ?? "");
+      const [language = ""] = about.trim().split(/\s/, 1);
       blocks.push({ kind: "code", language: language.toLowerCase(), text: inside.join("\n") });
       continue;
     }
@@ -71,7 +74,7 @@ function read(lines: readonly string[], depth: number): Block[] {
       blocks.push({
         kind: "heading",
         level: title[1]?.length ?? 1,
-        inside: inlinesOf(title[2] ?? ""),
+        inside: inlinesOf((title[2] ?? "").trimEnd().replace(hashes, "").trimEnd()),
       });
       continue;
     }
@@ -108,11 +111,12 @@ function read(lines: readonly string[], depth: number): Block[] {
       if (head.length === sides.length) {
         const rows: Inline[][][] = [];
         for (at += 2; at < lines.length && (lines[at] ?? "").includes("|"); at++) {
-          const cells = cellsOf(lines[at] ?? "");
-          rows.push(head.map((_, column) => inlinesOf(cells[column] ?? "")));
+          // One that is too short stays so. To fill it would let a few letters make a million cells.
+          const cells = cellsOf(lines[at] ?? "").slice(0, head.length);
+          rows.push(cells.map((cell) => inlinesOf(cell)));
         }
         at--;
-        blocks.push({ kind: "table", head: head.map(inlinesOf), sides, rows });
+        blocks.push({ kind: "table", head: head.map((cell) => inlinesOf(cell)), sides, rows });
         continue;
       }
     }
@@ -186,7 +190,7 @@ function cellsOf(line: string): string[] {
 const special = /[\\`*_~[!<\n]|https?:\/\//g;
 const marksOf = /(\*\*|__|~~|\*|_)/y;
 const link =
-  /!?\[((?:[^[\]\\]|\\.|\[[^[\]]*\])*)\]\(\s*<?([^\s<>()]*(?:\([^\s()]*\)[^\s<>()]*)*)>?(?:\s+["'(][^)]*)?\s*\)/y;
+  /!?\[((?:[^[\]\\]|\\.|\[[^[\]]*\])*)\]\(\s{0,9}<?([^\s<>()]*(?:\([^\s()]*\)[^\s<>()]*)*)>?(?:\s{1,9}["'(][^)]{0,500})?\s{0,9}\)/y;
 const source = /\[\^(\d{1,4})\]/y;
 const bareLink = /https?:\/\/[^\s<>"'`]+/y;
 const angled = /<(https?:\/\/[^\s<>]+|[\w.+-]+@[\w-]+\.[\w.-]+)>/y;
@@ -227,7 +231,7 @@ export function inlinesOf(text: string, depth = 0): Inline[] {
     }
 
     if (letter === "\n") {
-      if (/ {2,}$/.test(words)) {
+      if (words.endsWith("  ")) {
         words = words.trimEnd();
         add({ kind: "break" });
       } else words += " ";
@@ -288,7 +292,9 @@ export function inlinesOf(text: string, depth = 0): Inline[] {
     if (letter === "h") {
       const [found = ""] = matchAt(bareLink, text, at) ?? [];
       // The full stop belongs to the sentence, and a bracket that was opened before it, too.
-      let address = found.replace(/[.,;:!?*_~]+$/, "");
+      let length = found.length;
+      while (/[.,;:!?*_~]/.test(found.charAt(length - 1))) length--;
+      let address = found.slice(0, length);
       if (address.endsWith(")") && !address.includes("(")) address = address.slice(0, -1);
       if (address) add({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
       // Nothing follows the two strokes, so it is a word.

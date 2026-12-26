@@ -8,8 +8,8 @@ export interface Marks {
   sources: number;
 }
 
-const FENCE = /^ {0,3}(`{3,}|~{3,})[^\n]*\n([\s\S]*?)(?:^ {0,3}\1[^\n]*$|(?![\s\S]))/gm;
-const TABLE = /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/gm;
+const FENCE = /^ {0,3}(`{3,}(?!`)|~{3,}(?!~))[^\n]*\n([\s\S]*?)(?:^ {0,3}\1[^\n]*$|(?![\s\S]))/gm;
+const TABLE = /^[ \t]*(?:\|[ \t]*)?:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+(?:\|[ \t]*)?$/gm;
 
 export function marksOf({ text, sources }: Pick<Answer, "text" | "sources">): Marks {
   let code = 0;
@@ -26,11 +26,10 @@ export const plainOf = (markdown: string): string =>
     .replace(FENCE, "$2")
     .replace(TABLE, " ")
     .replace(/\[\^\d+\]/g, "")
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/!?\[([^[\]]*)\]\([^)[]*\)/g, "$1")
     .replace(/^\s{0,3}(?:#{1,6}\s+|>\s?|[-*+]\s+|\d{1,9}[.)]\s+)/gm, "")
     .replace(/[*_~`]+/g, "")
-    .replace(/\s*\|\s*/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(/[\s|]+/g, " ")
     .trim();
 
 /** How an answer begins: its first sentence, or as much of it as a line holds. */

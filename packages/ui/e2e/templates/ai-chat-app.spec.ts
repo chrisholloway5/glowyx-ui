@@ -6,6 +6,7 @@ import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { POST } from "../../../../templates/ai-chat-app/app/api/chat/route.ts";
 import { site } from "../../../../templates/ai-chat-app/content/site.ts";
 import { fit } from "../../../../templates/ai-chat-app/lib/fit.ts";
+import { gistOf, marksOf, plainOf } from "../../../../templates/ai-chat-app/lib/gist.ts";
 import { limits } from "../../../../templates/ai-chat-app/lib/limits.ts";
 import { blocksOf } from "../../../../templates/ai-chat-app/lib/markdown.ts";
 import { piecesIn, streamOf } from "../../../../templates/ai-chat-app/lib/pieces.ts";
@@ -274,12 +275,38 @@ test.describe("what an assistant writes", () => {
   });
 
   test("ends however it is written, and soon", () => {
-    const nasty = ["[", "*", "_a", "`", "> ", "- ", "![](", "|a", "**a*", "<http://", "~~~", "\\"];
-    for (const part of nasty) {
-      const start = performance.now();
-      blocksOf(part.repeat(20_000));
-      expect(performance.now() - start, part).toBeLessThan(2_000);
+    const many = (part: string) => part.repeat(20_000 / part.length);
+    const nasty = ["[", "*", "_a", "`", "> ", "- ", "![](", "|a", "**a*", "<http://", "~~~", "\\"]
+      .concat("\n", "a  \n", "- a\n\n", '[a](b "', "[^1]", "https://a.")
+      .map(many)
+      .concat(
+        `# a${many(" ")}b`,
+        `# ${many("#")}b`,
+        `|a|\n${many(" ")}b`,
+        `|a|\n${many("|-")}b`,
+        `[a](b${many(" ")}c`,
+        `https://a${many(".")}b`,
+        `- a\n${many("b\n")}`,
+        // Two thousand columns, and rows that have one of them.
+        `${"|a".repeat(2_000)}|\n${"|-".repeat(2_000)}|\n${many("|b\n")}`,
+      );
+    const readers = { blocksOf, gistOf, plainOf, marksOf: (text: string) => marksOf({ text }) };
+    for (const text of nasty) {
+      for (const [name, reader] of Object.entries(readers)) {
+        const start = performance.now();
+        reader(text);
+        expect(performance.now() - start, `${name} ${text.slice(0, 12)}`).toBeLessThan(500);
+      }
     }
+  });
+
+  test("keeps the hash of a name at the end of a heading", () => {
+    const title = (level: number, text: string) => [
+      { kind: "heading", level, inside: [{ kind: "text", text }] },
+    ];
+    expect(blocksOf("# Learn C#")).toEqual(title(1, "Learn C#"));
+    expect(blocksOf("## Learn C# ##")).toEqual(title(2, "Learn C#"));
+    expect(blocksOf("### Learn ###  ")).toEqual(title(3, "Learn"));
   });
 
   test("runs nothing, loads nothing and links nowhere unsafe", async ({ page }) => {
