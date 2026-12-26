@@ -56,4 +56,4 @@ Both work as they stand, send nothing, and say so to whoever tries them. No addr
 - [ ] Your own terms and your own privacy notice are there, a lawyer has read them, and the notice above them is gone.
 - [ ] The privacy notice names all that you have added. The site as it comes sets no cookies and loads nothing from other servers. Statistics, a map, a film from elsewhere, a form that reaches your server or a payment change that.
 
-`npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` when you build it.
+`npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` both when you build it and when you start it with `npm start`.
