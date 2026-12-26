@@ -93,6 +93,12 @@ export type PageKind = keyof typeof limits;
 export const exceptions: Readonly<
   Record<string, Partial<Pick<Limit, "script" | "html" | "gz">> & { why: string }>
 > = {
+  "/blocks/contact-project/": {
+    script: 355 * kB,
+    html: 230 * kB,
+    gz: 28 * kB,
+    why: "A whole enquiry: files to upload, chips, nine answers to choose from and what was left out. Half of its HTML is the class names of those controls.",
+  },
   "/docs/components/data-table/": {
     script: 460 * kB,
     why: "Its first example has all that goes with a table: search, filters, the order of the columns, actions and pages.",
