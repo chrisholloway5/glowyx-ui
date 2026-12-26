@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { type ComponentPropsWithoutRef, createRef, forwardRef, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { LinkPreview, LinkPreviewSkeleton } from "./link-preview.js";
