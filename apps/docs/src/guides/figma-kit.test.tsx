@@ -17,6 +17,13 @@ describe("Figma kit", () => {
     for (const [, name] of run) expect(scripts).toHaveProperty([name ?? ""]);
   });
 
+  it("calls the file of a release as the script names it", () => {
+    const [, name] = /PACKED = "(.+)"/.exec(readRepo("scripts/figma/plugin.ts")) ?? [];
+    expect(guide.text).toContain(
+      `each release on GitHub has the plugin among its files, as ${name}.zip`,
+    );
+  });
+
   it("calls the plugin, its button and its fonts by their names", () => {
     const { name } = JSON.parse(readRepo("apps/figma/manifest.json")) as { name: string };
     expect(guide.text).toContain(`Choose Plugins, Development, ${name}.`);

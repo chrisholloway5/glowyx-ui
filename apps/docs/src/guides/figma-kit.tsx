@@ -4,6 +4,9 @@ import { A, GuideLink, List } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
 import type { Guide } from "./types";
 
+/** Where the finished file is in Figma's Community, as soon as it is there: docs/figma-kit.md. */
+const COMMUNITY_URL: string | undefined = undefined;
+
 export const guide: Guide = {
   lead: (
     <>
@@ -14,39 +17,28 @@ export const guide: Guide = {
   ),
   sections: [
     {
-      id: "make-the-plugin",
-      title: "Make the plugin",
+      id: "get-it",
+      title: "Get the kit",
       content: (
         <>
+          {COMMUNITY_URL && (
+            <P>
+              The quickest way is <A href={COMMUNITY_URL}>the finished file</A> in Figma's
+              Community. Open a copy of it, and skip to{" "}
+              <GuideLink to="figma-kit" hash="use-it">
+                Design with it
+              </GuideLink>
+              . With the plugin you can also draw it into a file of your own.
+            </P>
+          )}
           <P>
-            The kit isn't in the Figma Community yet. For now, somebody who has{" "}
-            <A href="https://nodejs.org/">Node.js</A> makes the plugin from{" "}
-            <A href={GITHUB_URL}>our repository</A>:
+            From version 0.3.0 on, <A href={`${GITHUB_URL}/releases`}>each release on GitHub</A> has
+            the plugin among its files, as <InlineCode>glowyx-ui-figma-kit.zip</InlineCode>.
+            Download it and unpack it. You need nothing else, and no code.
           </P>
-          <CodeBlock
-            lang="bash"
-            code={`git clone ${GITHUB_URL}.git
-cd glowyx-ui
-npm ci
-npx playwright install chromium
-npm run build
-npm run figma:kit`}
-          />
           <P>
-            The last step opens every component in a browser and measures it, which takes about an
-            hour the first time. Then the plugin is in the folder{" "}
-            <InlineCode>apps/figma/dist</InlineCode>. It is three files, and a designer needs
-            nothing else: send them the folder.
+            You also need Figma's desktop app, as the browser can't open a plugin from your disk.
           </P>
-        </>
-      ),
-    },
-    {
-      id: "run-it",
-      title: "Run it in Figma",
-      content: (
-        <>
-          <P>You need Figma's desktop app, as the browser can't open a plugin from your disk.</P>
           <ol className="flex max-w-[36rem] list-decimal flex-col gap-2 text-pretty ps-5 leading-7 marker:text-muted-foreground">
             <li>Open a new, empty design file.</li>
             <li>
@@ -63,6 +55,34 @@ npm run figma:kit`}
             The plugin has no access to the network. It writes into the open file and nowhere else.
           </P>
         </>
+      ),
+    },
+    {
+      id: "use-it",
+      title: "Design with it",
+      content: (
+        <List>
+          <li>
+            Open Assets, search for a component by its name, and drag it into your design. Its
+            properties are the props of the code, so what you choose is what a developer writes.
+          </li>
+          <li>
+            For the dark look, choose the mode Dark of the collection Colours on a frame or a page.
+            On{" "}
+            <GuideLink to="figma-kit" hash="the-free-plan">
+              the free plan
+            </GuideLink>
+            , take the component whose name ends in "dark".
+          </li>
+          <li>
+            For your own colours, change a variable, and every component that uses it follows. The{" "}
+            <A href="/theme/">theme maker</A> shows which colours go together.
+          </li>
+          <li>
+            A component's description says what it is for, and links to its page here, with the
+            code.
+          </li>
+        </List>
       ),
     },
     {
@@ -143,6 +163,33 @@ npm run figma:kit`}
             may be a hair narrower than in the browser.
           </li>
         </List>
+      ),
+    },
+    {
+      id: "make-the-plugin",
+      title: "Make the plugin yourself",
+      content: (
+        <>
+          <P>
+            For a kit of the newest code, or of a library that you changed. You need{" "}
+            <A href="https://nodejs.org/">Node.js</A>:
+          </P>
+          <CodeBlock
+            lang="bash"
+            code={`git clone ${GITHUB_URL}.git
+cd glowyx-ui
+npm ci
+npx playwright install chromium
+npm run build
+npm run figma:kit`}
+          />
+          <P>
+            The last step opens every component in a browser and measures it, which takes an hour or
+            two the first time. Then the plugin is in the folder{" "}
+            <InlineCode>apps/figma/dist</InlineCode>. With names behind it, such as{" "}
+            <InlineCode>npm run figma:kit button dialog</InlineCode>, it makes a kit of only these.
+          </P>
+        </>
       ),
     },
   ],
