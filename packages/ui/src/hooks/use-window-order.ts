@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 /** The open windows from back to front. Another list at each change. */
 let order: readonly HTMLElement[] = [];
 /** The same ones as they were opened. F6 goes by this one: the other changes with every step. */
 let opened: readonly HTMLElement[] = [];
 const listeners = new Set<() => void>();
-/** What had the focus in the page before F6 went into a window. */
+/** What had the focus in the page before it went into a window. */
 let left: HTMLElement | null = null;
 
 function change(next: readonly HTMLElement[]) {
@@ -34,6 +34,15 @@ function onKeyDown(event: KeyboardEvent) {
   if (to > 0) windows[to - 1]?.focus();
   else if (left?.isConnected && left !== document.body) left.focus();
   else (active as HTMLElement | null)?.blur();
+}
+
+/** A window that opens takes the focus itself, and F6 goes back from there too. */
+function onFocusIn({ target, relatedTarget: from }: FocusEvent) {
+  const isInWindow = (node: EventTarget | null) =>
+    opened.some((popup) => popup.contains(node as Node | null));
+  if (!isInWindow(target) || isInWindow(from)) return;
+  // A menu of the window is none of the page's parts, and gone by then.
+  if (from instanceof HTMLElement && !from.closest("[data-base-ui-portal]")) left = from;
 }
 
 /** A press in a frame is one that the page never hears of. All it sees is that the focus is there. */
@@ -65,9 +74,15 @@ const readOnServer = () => none;
 /** The open windows from back to front. */
 export const windowOrder = read;
 
+/** The level of the one in front, when there are more windows than levels. */
+const TOP = 8;
+
 export interface WindowOrder {
-  /** How many windows are behind this one. */
-  depth: number;
+  /**
+   * From `0`, at the back, to `8`. The nine windows in front each have their own, those behind them share
+   * `0`. One that closes keeps its level, and so fades away where it is.
+   */
+  level: number;
   /** Whether another one is in front of it. */
   isBehind: boolean;
   /** Brings it to the front. */
@@ -76,7 +91,7 @@ export interface WindowOrder {
 
 /**
  * The place of a window among all that are open on the page. A new one comes to the front. Their
- * elements never move in the page, which would load a video in them again: only `depth` changes.
+ * elements never move in the page, which would load a video in them again: only `level` changes.
  */
 export function useWindowOrder(popup: HTMLElement | null, isOpen: boolean): WindowOrder {
   const now = useSyncExternalStore(subscribe, read, readOnServer);
@@ -85,6 +100,7 @@ export function useWindowOrder(popup: HTMLElement | null, isOpen: boolean): Wind
     if (!popup || !isOpen) return;
     if (opened.length === 0) {
       window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("focusin", onFocusIn);
       window.addEventListener("blur", onBlur);
     }
     opened = [...opened, popup];
@@ -93,6 +109,7 @@ export function useWindowOrder(popup: HTMLElement | null, isOpen: boolean): Wind
       opened = opened.filter((other) => other !== popup);
       if (opened.length === 0) {
         window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("focusin", onFocusIn);
         window.removeEventListener("blur", onBlur);
         left = null;
       }
@@ -105,5 +122,9 @@ export function useWindowOrder(popup: HTMLElement | null, isOpen: boolean): Wind
   }, [popup]);
 
   const at = popup ? now.indexOf(popup) : -1;
-  return { depth: Math.max(0, at), isBehind: at >= 0 && at < now.length - 1, raise };
+  const inFront = now.length - 1 - at;
+  const [last, setLast] = useState(0);
+  const level = at < 0 ? last : Math.max(0, Math.min(at, TOP - inFront));
+  if (level !== last) setLast(level);
+  return { level, isBehind: at >= 0 && inFront > 0, raise };
 }

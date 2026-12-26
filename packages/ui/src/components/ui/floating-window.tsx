@@ -510,7 +510,7 @@ export const FloatingWindowContent = forwardRef<HTMLDivElement, FloatingWindowCo
       keyboard.ref,
       ref as Ref<HTMLElement>,
     );
-    const { depth, isBehind, raise } = useWindowOrder(element, isOpen);
+    const { level, isBehind, raise } = useWindowOrder(element, isOpen);
     const measured = useRoom(element, bounds);
     const { announce, region } = useAnnounce({ delay: 0 });
 
@@ -609,7 +609,7 @@ export const FloatingWindowContent = forwardRef<HTMLDivElement, FloatingWindowCo
           initialFocus={() => (value.wasOpen.current ? false : value.popup.current)}
           {...props}
           style={(state) => ({
-            zIndex: 41 + Math.min(depth, 8),
+            zIndex: 41 + level,
             ...(!isSheet && {
               width: size.width,
               height: size.height,
