@@ -87,7 +87,7 @@ Five minutes are enough:
 
 3. Read it through and press **Publish**. Everybody can see the file from then on.
 4. If the icons have a file of their own, publish it the same way, as `Glowyx UI icons`. Put the address of each file into the description of the other.
-5. Put the address of the components' file into the guide: `COMMUNITY_URL` in `apps/docs/src/guides/figma-kit.tsx`. The sentence there that the plugin hasn't run in Figma yet goes away with that. Take the same one out of `apps/figma/README.md` and out of the beginning of this page.
+5. Put the address of the components' file into the guide: `COMMUNITY_URL` in `apps/docs/src/guides/figma-kit.tsx`. The sentence there that the plugin hasn't run in Figma yet goes away with that. Take the same one out of `apps/figma/README.md` and out of the beginning of this page, and run `npm run sync`: from then on the roadmap counts the kit as finished.
 
 **On the free plan** the published file has the free form: three pages, and each component once light and once dark. Whoever wants one component with a mode for dark runs the plugin in a file of their own, on a paid plan. So the plugin goes to the release too:
 

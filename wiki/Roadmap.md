@@ -158,7 +158,7 @@ Finished too, beside these pieces:
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 9 of 10 |
-| [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
+| [The Figma kit](#the-figma-kit) | 0.3.0 | 7 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
 | [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 4 of 7 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
@@ -244,12 +244,12 @@ For 0.3.0. It gathers on [a branch](https://github.com/chrisholloway5/glowyx-ui/
 
 - [x] A script that reads the components in a browser and writes down their boxes, colours, sizes and variants.
 - [x] A plugin that draws the kit from it: colours, sizes and corners as variables for light and dark, styles for text and shadows, the icons, and the components with their states.
-- [x] A check that holds each drawing against the browser's picture. It covers the components of 0.2.0: 11 of the 416 are left out, each with a reason.
+- [x] A check that holds each drawing against the browser's picture. It covers every component there is: 13 of the 614 are left out, each with a reason, such as a video or a canvas.
 - [x] A page for the docs, a readme for designers, and the steps to publish it.
-- [ ] The newest components in it, and one whole run from start to end.
-- [ ] Its size: how long it takes to load, and whether it fits into a free plan.
-- [ ] Mending the drawings that differ most, and looking at twenty or more beside the browser's.
-- [ ] The first run in Figma itself, light and dark. So far it has only drawn into a stand-in for Figma.
+- [x] The newest components in it, and one whole run from start to end: 601 components with 14,069 variants, 1,141 variables and 7,085 icons.
+- [x] Its size: 294,000 layers on a free plan, where each component is there twice, light and dark. If that is too much for one file, the icons get a file of their own, or the plugin leaves out the dark components.
+- [x] Mending the drawings that differ most, and looking at more than a hundred beside the browser's.
+- [ ] The first run in Figma itself, light and dark: how long it takes, and how much of Figma's memory it needs. So far it has only drawn into a stand-in for Figma.
 - [ ] Publishing it to Figma's Community, so that designers get it without the plugin.
 - [ ] A last run with all that is in 0.3.0.
 

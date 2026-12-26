@@ -170,7 +170,7 @@ Finished too, beside these pieces:
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 9 of 10 |
-| [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
+| [The Figma kit](#the-figma-kit) | 0.3.0 | 7 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
 | [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 4 of 7 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
