@@ -83,4 +83,21 @@ describe("BlogArchive", () => {
     fireEvent.click(screen.getByRole("button", { name: data.labels.clear }));
     expect(document.querySelectorAll("time")).toHaveLength(all);
   });
+
+  it("leaves the drawing of far years to later, also among many answers", () => {
+    const pieces = Array.from({ length: 450 }, (_, at) => ({
+      ...one(`${2000 + (at % 20)}-03-07`, `The ${at}th boat`),
+      id: `p${at}`,
+    }));
+    render(<BlogArchive pieces={pieces} gaps={{}} />);
+    const far = () => document.querySelectorAll('section[class*="content-visibility:auto"]').length;
+    expect(far()).toBe(20);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "boat" } });
+    expect(screen.getByText("450 pieces", { selector: "[role=status]" })).toBeTruthy();
+    expect(far()).toBe(20);
+    // Asked where a title inside is, a browser draws the year after all.
+    expect(document.getElementById("year-2007")?.tagName).toBe("SECTION");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "11th" } });
+    expect(far()).toBe(0);
+  });
 });

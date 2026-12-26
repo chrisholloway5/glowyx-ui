@@ -19,7 +19,7 @@ import {
   useAddressState,
   useScrollSpy,
 } from "glowyx-ui";
-import { createElement, memo, useDeferredValue, useEffect, useMemo, useRef } from "react";
+import { createElement, memo, useDeferredValue, useEffect, useId, useMemo, useRef } from "react";
 import {
   type ArchivePiece,
   gaps as ourGaps,
@@ -68,28 +68,34 @@ const Year = memo(function Year({
 }: YearProps) {
   const months = groupArticles(pieces, "month", { locale, timeZone });
   const first = pieces[0];
-  const id = idOf(year);
+  const titleId = useId();
   return (
     <section
-      aria-labelledby={id}
+      // Not on the title: to ask where that is, as the list of years does, the browser would have to draw
+      // every far year after all.
+      id={idOf(year)}
+      aria-labelledby={titleId}
       // About as high as it will be, so that the scrollbar stays where it is.
       style={
         far
-          ? { containIntrinsicBlockSize: `auto ${6 + pieces.length * 2.75 + months.length}rem` }
+          ? {
+              // While somebody asks a year gets shorter and longer, and its last height would be wrong.
+              containIntrinsicBlockSize: `${brief ? "" : "auto "}${6 + pieces.length * 2.75 + months.length}rem`,
+            }
           : undefined
       }
       className={cn(
-        "last:pb-0",
+        "scroll-mt-(--top) last:pb-0 @5xl:scroll-mt-[calc(var(--top)+1rem)]",
         brief ? "pb-8" : "pb-10 @5xl:pb-16",
         far && "[content-visibility:auto]",
       )}
     >
-      <div className="flex items-baseline justify-between gap-x-4 border-foreground border-b-2 bg-(--glowyx-section-ground,var(--background)) pt-2 pb-1.5 @max-5xl:sticky @max-5xl:top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] @max-5xl:z-10">
+      <div className="flex items-baseline justify-between gap-x-4 border-foreground border-b-2 bg-(--glowyx-section-ground,var(--background)) pt-2 pb-1.5 @max-5xl:sticky @max-5xl:top-(--top) @max-5xl:z-10">
         <SectionItemTitle
           size="lg"
-          id={id}
+          id={titleId}
           className={cn(
-            "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1.5rem)] text-3xl/tight tabular-nums tracking-tight",
+            "text-3xl/tight tabular-nums tracking-tight",
             !brief && "@5xl:text-5xl/tight",
           )}
         >
@@ -229,11 +235,11 @@ export function BlogArchiveList({
   }, [query, chosen]);
 
   return (
-    <div className="grid grid-cols-1 gap-y-6 @5xl:grid-cols-[13rem_minmax(0,1fr)] @5xl:gap-x-16">
-      <div
-        style={{ "--top": top } as object}
-        className="flex min-w-0 flex-col gap-5 @5xl:sticky @5xl:top-[calc(var(--top)+1.5rem)] @5xl:col-start-1 @5xl:row-span-2 @5xl:row-start-1 @5xl:max-h-[calc(100dvh-var(--top)-3rem)] @5xl:self-start"
-      >
+    <div
+      style={{ "--top": top } as object}
+      className="grid grid-cols-1 gap-y-6 @5xl:grid-cols-[13rem_minmax(0,1fr)] @5xl:gap-x-16"
+    >
+      <div className="flex min-w-0 flex-col gap-5 @5xl:sticky @5xl:top-[calc(var(--top)+1.5rem)] @5xl:col-start-1 @5xl:row-span-2 @5xl:row-start-1 @5xl:max-h-[calc(100dvh-var(--top)-3rem)] @5xl:self-start">
         <SearchField
           aria-label={labels.find}
           placeholder={labels.find}
@@ -312,10 +318,7 @@ export function BlogArchiveList({
         </ChoiceChips>
       )}
 
-      <div
-        ref={list}
-        className="min-w-0 scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)] @5xl:col-start-2"
-      >
+      <div ref={list} className="min-w-0 scroll-mt-[calc(var(--top)+2rem)] @5xl:col-start-2">
         <p role="status" className="text-muted-foreground text-sm not-empty:pb-4">
           {asked && (total > 0 ? labels.count(total) : labels.none)}
         </p>
@@ -327,7 +330,7 @@ export function BlogArchiveList({
             gap={gaps[key]}
             query={query}
             brief={asked}
-            far={!asked && pieces.length > MANY}
+            far={total > MANY}
             headingLevel={headingLevel}
             locale={locale}
             timeZone={timeZone}
