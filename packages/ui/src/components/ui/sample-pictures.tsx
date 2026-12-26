@@ -1,14 +1,18 @@
-import { cn } from "cn";
+import { forwardRef, type ReactNode } from "react";
 import {
-  type ComponentPropsWithoutRef,
-  type CSSProperties,
-  forwardRef,
-  type ReactNode,
-  useId,
-} from "react";
+  c,
+  type Fills,
+  glowing,
+  PictureFrame,
+  type PictureFrameOwnProps,
+  type PictureFrameProps,
+  windows,
+} from "../../lib/picture-frame.js";
+import { moreScenes, objects } from "../../lib/sample-pictures-additions.js";
+import { seedOf } from "../../lib/seeded-random.js";
 
 /**
- * Ten scenes drawn for this library, so that no template needs a photograph from somewhere else. No
+ * Twenty scenes drawn for this library, so that no template needs a photograph from somewhere else. No
  * "use client": a server draws them, and a page carries none of their code.
  *
  * Every scene is 1200 by 800. Its subject stands right of the middle and its left third is quiet, for
@@ -16,70 +20,7 @@ import {
  * and no blur in it: they cost frames on phones.
  */
 
-/** A shade, by its place in the picture: from the air to the nearest shapes, then what the light makes. */
-type Shade =
-  "sky" | "haze" | "far" | "mid" | "near" | "deep" | "pale" | "warm" | "sun" | "lit" | "skin";
-
-const mix = (color: string, percent: number, into: string) =>
-  `color-mix(in oklab, ${color} ${percent}%, ${into})`;
-
-const brand = "var(--primary)";
-const coral = "var(--glow-2, oklch(0.7 0.19 30))";
-const amber = "var(--glow-3, oklch(0.87 0.16 95))";
-
-/**
- * Each shade by day and at dusk. By day what is near is darker, at dusk too, but all of it is deep, and
- * `lit` turns from a cool pane into a warm light. White and black stand for paper and night: the page's
- * own background can't, as a picture may be asked to stay light in a dark page.
- */
-const shades: Readonly<Record<Shade, readonly [day: string, dusk: string]>> = {
-  sky: [mix(brand, 13, "white"), mix(brand, 29, "black")],
-  haze: [mix(coral, 13, "white"), mix(coral, 34, mix(brand, 46, "black"))],
-  far: [mix(brand, 25, "white"), mix(brand, 50, "black")],
-  mid: [mix(brand, 43, "white"), mix(brand, 41, "black")],
-  near: [mix(brand, 72, "white"), mix(brand, 32, "black")],
-  deep: [mix(brand, 62, "black"), mix(brand, 21, "black")],
-  pale: [mix(amber, 5, "white"), mix(brand, 63, "black")],
-  warm: [mix(coral, 62, "white"), mix(coral, 66, mix(brand, 30, "black"))],
-  sun: [mix(amber, 72, "white"), mix(amber, 90, "white")],
-  lit: [mix(brand, 18, "white"), mix(amber, 88, coral)],
-  skin: [mix(coral, 40, mix(amber, 22, "white")), mix(coral, 48, mix(brand, 34, "black"))],
-};
-
-const shade = (name: Shade) => `var(--glowyx-picture-${name})`;
-
-const palette = Object.fromEntries(
-  Object.entries(shades).map(([name, [day, dusk]]) => [
-    `--glowyx-picture-${name}`,
-    `color-mix(in oklab, ${day}, ${dusk} calc(var(--glowyx-picture-dusk) * 100%))`,
-  ]),
-);
-
-const c = Object.fromEntries(
-  Object.keys(shades).map((name) => [name, shade(name as Shade)]),
-) as Readonly<Record<Shade, string>>;
-
-/** Faint by day and strong at dusk: the light round a lamp. */
-const glowing: CSSProperties = { opacity: "calc(0.3 + 0.45 * var(--glowyx-picture-dusk))" };
-
-/** The gradients of one picture, as `fill` takes them. */
-interface Fills {
-  /** From the sky down to the haze. */
-  sky: string;
-  /** Light that ends in nothing, from the middle. */
-  halo: string;
-  /** Shadow that comes in from the side away from the light. */
-  shadow: string;
-  /** Light that falls and fades. */
-  ray: string;
-}
-
-const windows = (across: readonly number[], down: readonly number[], width = 34, height = 48) =>
-  down.flatMap((y) =>
-    across.map((x) => <rect key={`${x} ${y}`} x={x} y={y} width={width} height={height} />),
-  );
-
-const scenes = {
+const firstScenes = {
   hills: {
     label: "Hills and a small house under a low sun",
     draw: ({ sky, halo, shadow }: Fills) => (
@@ -405,46 +346,53 @@ const scenes = {
   },
   object: {
     label: "A vase with a dry branch on two blocks",
-    draw: ({ sky, halo, shadow, ray }: Fills) => (
-      <>
-        <path fill={sky} d="M0 0H1200V800H0z" />
-        <path fill={ray} d="M60 80l270 60v380L60 430z" />
-        <circle fill={halo} cx="776" cy="330" r="460" />
-        <circle fill={c.warm} cx="776" cy="330" r="236" />
-        <path fill={c.far} d="M0 690h1200v110H0z" />
-        <path
-          fill="none"
-          stroke={c.deep}
-          strokeWidth="6"
-          strokeLinecap="round"
-          d="M742 330c-4-90-20-150-60-216M738 252c20-40 46-66 84-84M724 190c-30-14-60-18-92-14"
-        />
-        <g fill={c.sun}>
-          <circle cx="682" cy="112" r="15" />
-          <circle cx="824" cy="166" r="15" />
-          <circle cx="630" cy="176" r="13" />
-          <circle cx="784" cy="194" r="11" />
-          <circle cx="702" cy="160" r="10" />
-          <circle cx="668" cy="178" r="9" />
-        </g>
-        <path fill={c.mid} d="M560 610h200v190H560z" />
-        <path fill={c.pale} d="M640 564h300v236H640z" />
-        <path fill={shadow} d="M640 564h300v236H640z" />
-        <path
-          fill={c.near}
-          d="M704 306h76c0 60 90 84 90 160 0 54-34 82-58 98H672c-24-16-58-44-58-98 0-76 90-100 90-160z"
-        />
-        <path
-          fill={c.pale}
-          d="M619 436c40 20 206 20 246 0 4 14 5 26 4 40-46 20-208 20-254 0-1-14 0-26 4-40z"
-        />
-        <path
-          fill={shadow}
-          d="M704 306h76c0 60 90 84 90 160 0 54-34 82-58 98H672c-24-16-58-44-58-98 0-76 90-100 90-160z"
-        />
-        <rect fill={c.near} x="694" y="298" width="96" height="16" rx="8" />
-      </>
-    ),
+    draw: (fills: Fills, turn: number) => {
+      const { sky, halo, shadow, ray } = fills;
+      return (
+        <>
+          <path fill={sky} d="M0 0H1200V800H0z" />
+          <path fill={ray} d="M60 80l270 60v380L60 430z" />
+          <circle fill={halo} cx="776" cy="330" r="460" />
+          <circle fill={c.warm} cx="776" cy="330" r="236" />
+          <path fill={c.far} d="M0 690h1200v110H0z" />
+          <path fill={c.mid} d="M560 610h200v190H560z" />
+          <path fill={c.pale} d="M640 564h300v236H640z" />
+          <path fill={shadow} d="M640 564h300v236H640z" />
+          {objects[turn - 1]?.(fills) ?? (
+            <>
+              <path
+                fill="none"
+                stroke={c.deep}
+                strokeWidth="6"
+                strokeLinecap="round"
+                d="M742 330c-4-90-20-150-60-216M738 252c20-40 46-66 84-84M724 190c-30-14-60-18-92-14"
+              />
+              <g fill={c.sun}>
+                <circle cx="682" cy="112" r="15" />
+                <circle cx="824" cy="166" r="15" />
+                <circle cx="630" cy="176" r="13" />
+                <circle cx="784" cy="194" r="11" />
+                <circle cx="702" cy="160" r="10" />
+                <circle cx="668" cy="178" r="9" />
+              </g>
+              <path
+                fill={c.near}
+                d="M704 306h76c0 60 90 84 90 160 0 54-34 82-58 98H672c-24-16-58-44-58-98 0-76 90-100 90-160z"
+              />
+              <path
+                fill={c.pale}
+                d="M619 436c40 20 206 20 246 0 4 14 5 26 4 40-46 20-208 20-254 0-1-14 0-26 4-40z"
+              />
+              <path
+                fill={shadow}
+                d="M704 306h76c0 60 90 84 90 160 0 54-34 82-58 98H672c-24-16-58-44-58-98 0-76 90-100 90-160z"
+              />
+              <rect fill={c.near} x="694" y="298" width="96" height="16" rx="8" />
+            </>
+          )}
+        </>
+      );
+    },
   },
   stage: {
     label: "A stage with a microphone and a stool in a beam of light",
@@ -496,7 +444,15 @@ const scenes = {
       </>
     ),
   },
-} as const satisfies Record<string, { label: string; draw: (fills: Fills) => ReactNode }>;
+} as const satisfies Record<
+  string,
+  { label: string; draw: (fills: Fills, turn: number) => ReactNode }
+>;
+
+const scenes = { ...firstScenes, ...moreScenes };
+
+/** How many arrangements these have. The others have one. */
+const arrangements = 6;
 
 export type SampleScene = keyof typeof scenes;
 
@@ -508,141 +464,39 @@ export type Picture =
   | { src: string; alt: string; width: number; height: number; scene?: undefined }
   | { scene: SampleScene; alt: string; src?: undefined };
 
-export interface SamplePictureOwnProps {
+export interface SamplePictureOwnProps extends PictureFrameOwnProps {
   scene: SampleScene;
   /** What a screen reader says. Default: a sentence about the scene. `""` makes it decoration. */
   label?: string | undefined;
-  /** Default: `day` in light mode and `dusk` in dark mode, without a script. */
-  light?: "day" | "dusk" | undefined;
   /**
-   * The part that stays when the box is narrower than the drawing. `start` keeps the quiet third, for
-   * words, and `end` the subject. Default `center`.
+   * Which of six arrangements of `dish`, `facade` and `object`: a number from 1, or a text such as an
+   * id, which always gives the same. Default `1`.
    */
-  focus?: "start" | "center" | "end" | undefined;
+  seed?: number | string | undefined;
 }
 
-export type SamplePictureProps = Omit<
-  ComponentPropsWithoutRef<"svg">,
-  "children" | "viewBox" | "preserveAspectRatio"
-> &
-  SamplePictureOwnProps;
-
-const crops = {
-  start: "xMinYMid slice",
-  center: "xMidYMid slice",
-  end: "xMaxYMid slice",
-} as const;
-
-const dusks = { day: 0, dusk: 1 } as const;
-
-/** The label in lines of some 24 letters: SVG doesn't wrap text. */
-function linesOf(text: string): string[] {
-  const lines: string[] = [];
-  for (const word of text.split(" ")) {
-    const last = lines.at(-1);
-    if (last !== undefined && last.length + word.length < 24)
-      lines[lines.length - 1] = `${last} ${word}`;
-    else lines.push(word);
-  }
-  return lines;
-}
+export type SamplePictureProps = SamplePictureOwnProps &
+  Omit<PictureFrameProps, "draw" | "view" | keyof SamplePictureOwnProps>;
 
 /**
  * A drawn scene in the theme's colours, in place of a photograph. It fills any box as a picture with
  * `object-fit: cover` does, and is 3 by 2 where nothing gives it a height.
  */
 export const SamplePicture = forwardRef<SVGSVGElement, SamplePictureProps>(function SamplePicture(
-  { scene, label, light, focus = "center", className, style, ...props },
+  { scene, label, seed = 1, ...props },
   ref,
 ) {
   const { label: ownLabel, draw } = scenes[scene] ?? scenes.hills;
-  const name = label ?? ownLabel;
-  // Fixed ids are why copied drawings lose their colours: the second takes the first one's gradients,
-  // and none when that one is hidden. React's own ids hold signs that url() would need escaped.
-  const id = `glowyx-picture-${useId().replace(/[^\w-]/g, "")}`;
-  const fills = {
-    sky: `url(#${id}-sky)`,
-    halo: `url(#${id}-halo)`,
-    shadow: `url(#${id}-shadow)`,
-    ray: `url(#${id}-ray)`,
-  };
-  const lines = linesOf(name);
-
+  const place = typeof seed === "string" ? seedOf(seed) : Number.isFinite(seed) ? seed - 1 : 0;
+  // A number beyond the last begins again, on both sides.
+  const turn = ((Math.trunc(place) % arrangements) + arrangements) % arrangements;
   return (
-    // biome-ignore lint/a11y/noSvgWithoutTitle: named or hidden in the spread below; a title would show as a tooltip
-    <svg
+    <PictureFrame
       ref={ref}
-      data-slot="sample-picture"
       data-scene={scene}
-      {...(name ? { role: "img", "aria-label": name } : { "aria-hidden": true })}
+      label={label ?? ownLabel}
+      draw={(fills) => draw(fills, turn)}
       {...props}
-      className={cn("block aspect-3/2 h-full w-full forced-color-adjust-none", className)}
-      style={
-        {
-          "--glowyx-picture-dusk": light ? dusks[light] : "var(--glow-dark, 0)",
-          ...palette,
-          ...style,
-        } as CSSProperties
-      }
-    >
-      {/* Mirrored in here and not on the root, whose own corners, borders and transforms are the caller's. */}
-      <g
-        data-slot="sample-picture-drawing"
-        className="origin-center in-[.wireframe]:hidden rtl:[transform:scaleX(-1)]"
-      >
-        <svg
-          aria-hidden="true"
-          width="100%"
-          height="100%"
-          viewBox="0 0 1200 800"
-          preserveAspectRatio={crops[focus]}
-        >
-          <defs>
-            <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={c.sky} />
-              <stop offset="1" stopColor={c.haze} />
-            </linearGradient>
-            <radialGradient id={`${id}-halo`}>
-              <stop offset="0" stopColor={c.sun} stopOpacity="0.8" />
-              <stop offset="0.35" stopColor={c.sun} stopOpacity="0.32" />
-              <stop offset="1" stopColor={c.sun} stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id={`${id}-shadow`} x1="0" y1="0" x2="1" y2="0.3">
-              <stop offset="0.35" stopColor={c.deep} stopOpacity="0" />
-              <stop offset="1" stopColor={c.deep} stopOpacity="0.3" />
-            </linearGradient>
-            <linearGradient id={`${id}-ray`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={c.pale} stopOpacity="0.75" />
-              <stop offset="1" stopColor={c.pale} stopOpacity="0.15" />
-            </linearGradient>
-          </defs>
-          {draw(fills)}
-        </svg>
-      </g>
-      {/* What a wireframe shows for a picture. Out here its lines go from corner to corner of any box. */}
-      <g data-slot="sample-picture-wireframe" className="not-in-[.wireframe]:hidden">
-        <rect width="100%" height="100%" fill="var(--muted)" />
-        <line x1="0" y1="0" x2="100%" y2="100%" stroke="var(--border)" strokeWidth="1.5" />
-        {name && (
-          <text
-            y="50%"
-            textAnchor="middle"
-            fill="var(--muted-foreground)"
-            stroke="var(--muted)"
-            strokeWidth="8"
-            strokeLinejoin="round"
-            paintOrder="stroke"
-            fontSize="0.875rem"
-          >
-            {lines.map((line, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none has a state
-              <tspan key={i} x="50%" dy={i ? "1.4em" : `${0.35 - (lines.length - 1) * 0.7}em`}>
-                {line}
-              </tspan>
-            ))}
-          </text>
-        )}
-      </g>
-    </svg>
+    />
   );
 });

@@ -18,6 +18,16 @@ const scenes: readonly SampleScene[] = [
   "portrait",
   "object",
   "stage",
+  "dish",
+  "dining-room",
+  "gym",
+  "treatment-room",
+  "classroom",
+  "facade",
+  "plan",
+  "site",
+  "instrument",
+  "machine",
 ];
 
 const row = { display: "flex", flexWrap: "wrap", gap: 16 } as const;
@@ -47,6 +57,19 @@ export function Lights() {
         <SamplePicture key={`${scene} day`} scene={scene} light="day" />,
         <SamplePicture key={`${scene} dusk`} scene={scene} light="dusk" />,
       ])}
+    </div>
+  );
+}
+
+/** The six arrangements of the scenes that have them. */
+export function Seeds() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8, width: "100%" }}>
+      {(["dish", "facade", "object"] as const).flatMap((scene) =>
+        [1, 2, 3, 4, 5, 6].map((seed) => (
+          <SamplePicture key={`${scene} ${seed}`} scene={scene} seed={seed} />
+        )),
+      )}
     </div>
   );
 }

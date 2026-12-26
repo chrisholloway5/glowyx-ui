@@ -14,7 +14,7 @@ export default {
     "SampleScene",
   ],
   size: {
-    limit: 7000,
-    why: "It is ten drawings, and a scene is chosen by its name. A server draws them, so a page only carries them when a client component does.",
+    limit: 6700,
+    why: "It is ten of the twenty drawings, and a scene is chosen by its name. A server draws them, so a page only carries them when a client component does.",
   },
 } as const satisfies Item;
