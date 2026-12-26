@@ -19,7 +19,7 @@ const rows: PropDocs<TaxIdFieldOwnProps> = {
   onCheck: {
     type: "(id: string, signal: AbortSignal) => Promise<TaxIdResult>",
     description:
-      "Asks your server about a number once it is whole and typing has rested for half a second. Answer { status, name, address }, where status is valid, invalid or unavailable. A rejected promise counts as unavailable. signal ends when the answer isn't wanted any more.",
+      "Asks your server about a number once it is whole and typing has rested for half a second. Where a longer number fits too, as in Romania, it waits until the field is left. Answer { status, name, address }, where status is valid, invalid or unavailable. A rejected promise counts as unavailable. signal ends when the answer isn't wanted any more.",
   },
   onError: {
     type: "(error: unknown) => void",

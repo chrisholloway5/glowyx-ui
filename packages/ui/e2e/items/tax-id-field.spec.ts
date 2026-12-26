@@ -51,3 +51,11 @@ test("nothing below moves while a number is checked", async ({ page }) => {
   // Its name is of one line, and in its own direction inside the sentence.
   expect(await send(page).boundingBox()).toEqual(before);
 });
+
+test("a long name from the register doesn't widen the field", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "LongName");
+  await expect(line(page)).toContainText("Registered to");
+  expect((await input(page).boundingBox())?.width).toBeLessThanOrEqual(200);
+});

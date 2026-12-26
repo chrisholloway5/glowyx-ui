@@ -85,8 +85,9 @@ export interface TaxIdFieldOwnProps {
   /** Runs with the text at every change, and with the tidy number beside it. */
   onValueChange?: ((value: string, details: TaxIdFieldChangeDetails) => void) | undefined;
   /**
-   * Asks your server about a number once it is whole and typing has stopped. `signal` ends when the
-   * answer isn't wanted any more. A promise that is rejected counts as `unavailable`.
+   * Asks your server about a number once it is whole and typing has stopped. Where a longer one fits
+   * too, as in Romania, that is after the field is left. `signal` ends when the answer isn't wanted any
+   * more. A promise that is rejected counts as `unavailable`.
    */
   onCheck?: ((id: string, signal: AbortSignal) => Promise<TaxIdResult>) | undefined;
   /** Runs with what `onCheck` threw. Without this handler it goes to the console. */
@@ -131,6 +132,10 @@ const isolated = (text: string | null | undefined) => {
   const bare = text?.trim();
   return bare ? `\u2068${bare}\u2069` : "";
 };
+
+/** Whether a whole number is also the beginning of a longer one: Romania's have two to ten figures. */
+const goesOn = (id: string, pattern: RegExp) =>
+  ["1", "11", "111", "A"].some((more) => pattern.test(id + more));
 
 /** Changes the text as typing does, so that React, a Field and a form library all hear of it. */
 function writeInto(input: HTMLInputElement, text: string) {
@@ -230,8 +235,9 @@ export const TaxIdField = forwardRef<HTMLInputElement, TaxIdFieldProps>(function
   const id = normalizeTaxId(text, country);
   const isWhole = format ? format.pattern.test(id) : id !== "";
 
-  // Where no shape is known, only leaving the field says that the number is whole.
-  const isAsked = onCheck && givenResult === undefined && isWhole && (format || isLeft);
+  // Where no shape is known, or a longer number fits too, only leaving the field says that it is whole.
+  const isDone = isLeft || (format !== null && !goesOn(id, format.pattern));
+  const isAsked = onCheck && givenResult === undefined && isWhole && isDone;
   const question = isAsked && !disabled ? `${country.trim().toUpperCase()} ${id}` : null;
   const [answer, setAnswer] = useState<{ question: string; result: TaxIdResult } | null>(null);
   const isAnswered = answer !== null && answer.question === question;
@@ -381,7 +387,11 @@ export const TaxIdField = forwardRef<HTMLInputElement, TaxIdFieldProps>(function
           data-slot="tax-id-field-message"
           tone={tones[says]}
           toneLabel={null}
-          className={says === "example" ? "text-muted-foreground" : undefined}
+          className={cn(
+            // Anywhere, so that a long name can't widen a grid that the field stands in.
+            "*:data-[slot=inline-message-text]:wrap-anywhere",
+            says === "example" && "text-muted-foreground",
+          )}
         >
           {line}
         </InlineMessage>

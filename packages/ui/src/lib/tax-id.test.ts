@@ -72,6 +72,7 @@ describe("normalizeTaxId", () => {
     ["12.345.678/0001-90", "BR", "12345678000190"],
     ["DE\u00a0123\u2009456\u2011789\u200b", "DE", "DE123456789"],
     ["ＤＥ１２３４５６７８９", "DE", "DE123456789"],
+    ["ATU١٢٣٤٥٦٧٨", "AT", "ATU12345678"],
   ])("makes of %j in %s %s", (text, country, id) => {
     expect(normalizeTaxId(text, country)).toBe(id);
     expect(normalizeTaxId(id, country)).toBe(id);
@@ -79,8 +80,12 @@ describe("normalizeTaxId", () => {
 
   it("keeps a number that itself begins with the letters of its country", () => {
     expect(normalizeTaxId("FRFR345678901", "FR")).toBe("FRFR345678901");
-    expect(normalizeTaxId("FR345678901", "FR")).toBe("FRFR345678901");
     expect(normalizeTaxId("BR345678000190", "BR")).toBe("BR345678000190");
+  });
+
+  it("makes no whole number of a French one whose two signs behind FR are missing", () => {
+    expect(normalizeTaxId("FR 345 678 901", "FR")).toBe("FR345678901");
+    expect(taxIdFormat("FR")?.pattern.test("FR345678901")).toBe(false);
   });
 
   it("adds no letters to half a number, nor to one of another country", () => {

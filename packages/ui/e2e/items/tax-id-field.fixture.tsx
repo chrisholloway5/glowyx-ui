@@ -1,4 +1,4 @@
-import { TaxIdField, type TaxIdFieldProps, type TaxIdResult } from "glowyx-ui";
+import { Field, FieldLabel, TaxIdField, type TaxIdFieldProps, type TaxIdResult } from "glowyx-ui";
 import { useState } from "react";
 
 function Company({ narrow, ...props }: Partial<TaxIdFieldProps> & { narrow?: boolean }) {
@@ -28,3 +28,17 @@ const check = (id: string): Promise<TaxIdResult> =>
   Promise.resolve({ status: id.endsWith("8") ? "valid" : "invalid", name: "شركة النور" });
 
 export const Checked = () => <Company onCheck={check} />;
+
+/** Below its label in a grid, whose column grows with the longest word in it. */
+export const LongName = () => (
+  <div style={{ display: "grid", width: 200 }}>
+    <Field>
+      <FieldLabel>VAT number</FieldLabel>
+      <TaxIdField
+        country="AT"
+        defaultValue="ATU12345678"
+        result={{ status: "valid", name: "Donaudampfschifffahrtsgesellschaft" }}
+      />
+    </Field>
+  </div>
+);

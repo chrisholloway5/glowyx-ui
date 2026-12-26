@@ -5,6 +5,8 @@
  * use it too.
  */
 
+import { asciiDigits } from "./decimal-text.js";
+
 export interface TaxIdFormat {
   /** What it is in English, such as "VAT number". */
   label: string;
@@ -105,8 +107,7 @@ export function taxIdFormat(country: string): TaxIdFormat | null {
  * part of it. Letters are added only to what is a whole number then. All else stays as it was typed.
  */
 export function normalizeTaxId(text: string, country: string): string {
-  const bare = text
-    .normalize("NFKC")
+  const bare = asciiDigits(text.normalize("NFKC"))
     // "VAT No.: GB 123 4567 89", as it is copied from an invoice.
     .replace(/^[^:]*:/, "")
     .replace(/[\s./\p{Pd}\p{Cf}]/gu, "")
@@ -125,8 +126,9 @@ export function normalizeTaxId(text: string, country: string): string {
     if (!lead) break;
     rest = rest.slice(lead.length);
   }
-  // A Portuguese number would also pass for the end of a French one: "PT123456789".
-  if (prefix && rest === bare && taxIdCountry(bare)) return bare;
+  // The end of a French number may be any two letters and nine figures. "PT123456789" is Portuguese, and
+  // "FR123456789" lacks the two signs behind FR.
+  if (prefix && rest === bare && (bare.startsWith(prefix) || taxIdCountry(bare))) return bare;
   if (isWhole(rest)) return prefix + rest;
   // Not whole yet. Its letters come back only if they were there.
   return prefix && leads.some((one) => bare.startsWith(one)) ? prefix + rest : bare;

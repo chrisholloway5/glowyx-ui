@@ -168,6 +168,24 @@ describe("TaxIdField", () => {
     expect(onCheck).toHaveBeenCalledTimes(2);
   });
 
+  it("doesn't ask about half a number that would also pass for a whole one", async () => {
+    const { calls, onCheck } = promised();
+    render(<Austrian country="RO" onCheck={onCheck} />);
+    // Two to ten figures: whoever looks at the paper after four of them isn't done.
+    type("RO1234");
+    await pass(2000);
+    expect(onCheck).not.toHaveBeenCalled();
+    type("RO1234567890");
+    await pass(600);
+    expect(calls.map(({ id }) => id)).toEqual(["RO1234567890"]);
+    type("RO12345678");
+    await pass(2000);
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    fireEvent.blur(input());
+    await pass(600);
+    expect(calls.map(({ id }) => id)).toEqual(["RO1234567890", "RO12345678"]);
+  });
+
   it("claims nothing where it knows no shape, and asks after the field is left", async () => {
     const { onCheck } = promised();
     render(<Austrian country="US" onCheck={onCheck} />);
