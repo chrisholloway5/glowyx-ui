@@ -468,7 +468,7 @@ function SamplePage({
 }: typeof ourSamplePage & { headingLevel: 1 | 2 | 3 }) {
   const Heading = `h${headingLevel}` as "h1";
   return (
-    <div className="wrap-break-word max-w-5xl">
+    <div className="wrap-break-word @container max-w-5xl">
       <Heading className="font-semibold text-2xl tracking-tight">{title}</Heading>
       <p className="mt-1 text-muted-foreground">{text}</p>
       <ul
@@ -480,7 +480,7 @@ function SamplePage({
         {jobs.map((job) => (
           <li
             key={job.time}
-            className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 sm:grid-cols-[3.25rem_minmax(0,1fr)_auto] sm:items-center"
+            className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3 @md:grid-cols-[3.25rem_minmax(0,1fr)_auto] @md:items-center"
           >
             <bdi className="text-muted-foreground text-sm/6 tabular-nums">{job.time}</bdi>
             <div className="min-w-0">
@@ -492,7 +492,7 @@ function SamplePage({
               </a>
               <p className="text-muted-foreground text-sm">{job.whose}</p>
             </div>
-            <p className="text-sm max-sm:col-start-2 max-sm:mt-1">{job.state}</p>
+            <p className="text-sm @max-md:col-start-2 @max-md:mt-1">{job.state}</p>
           </li>
         ))}
       </ul>
