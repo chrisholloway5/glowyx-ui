@@ -1,0 +1,14 @@
+{
+  "id": "sim-card-wifi",
+  "title": "SIM card with wireless signal",
+  "category": "calls",
+  "tags": [
+    "wireless sim",
+    "connected sim",
+    "smart sim",
+    "sim online",
+    "wireless mobile plan",
+    "connected mobile plan"
+  ],
+  "shapes": [{ "part": "sim-card-beside" }, { "part": "badge-wifi" }]
+}

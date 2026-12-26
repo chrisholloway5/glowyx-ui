@@ -1,0 +1,27 @@
+{
+  "id": "sim-card",
+  "title": "SIM card",
+  "category": "calls",
+  "names": ["sim", "mobile plan"],
+  "shapes": [{ "part": "sim-card-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "search",
+    "sync",
+    "clock",
+    "swap",
+    "lock",
+    "zap",
+    "cog",
+    "dollar",
+    "off",
+    "question",
+    "globe",
+    "key",
+    "down"
+  ]
+}
