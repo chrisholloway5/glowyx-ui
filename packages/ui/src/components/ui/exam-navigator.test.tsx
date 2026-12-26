@@ -177,6 +177,13 @@ describe("ExamNavigator", () => {
     Reflect.deleteProperty(Element.prototype, "scrollBy");
   });
 
+  // As in jsdom, where people try their own pages.
+  it("is drawn as a row where nothing can scroll", () => {
+    expect("scrollBy" in Element.prototype).toBe(false);
+    render(<Made layout="row" value="e" />);
+    expect(screen.getAllByRole("button").length).toBeGreaterThan(1);
+  });
+
   it("takes other words, a ref, a class and other props", () => {
     const ref = createRef<HTMLElement>();
     render(

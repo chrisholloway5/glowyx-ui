@@ -135,7 +135,7 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
     const [outer, inner] = [box.getBoundingClientRect(), here.getBoundingClientRect()];
     // Only this row, never the page. The distance has the right sign in both directions of writing.
     const left = inner.left + inner.width / 2 - (outer.left + outer.width / 2);
-    box.scrollBy({ left, behavior: isPlaced.current && !isStill ? "smooth" : "instant" });
+    box.scrollBy?.({ left, behavior: isPlaced.current && !isStill ? "smooth" : "instant" });
     isPlaced.current = true;
   }, [layout, value, isThere, isStill]);
 
