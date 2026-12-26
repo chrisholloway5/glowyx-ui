@@ -205,6 +205,7 @@ import choiceChipsItem from "../content/items/choice-chips.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
 import chordLayoutItem from "../content/items/chord-layout.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
+import citationItem from "../content/items/citation.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import cloudStateIconItem from "../content/items/cloud-state-icon.ts";
@@ -1160,6 +1161,7 @@ import messageEditorItem from "../content/items/message-editor.ts";
 import messageFormItem from "../content/items/message-form.ts";
 import messageFormMailItem from "../content/items/message-form-mail.ts";
 import messageStateIconItem from "../content/items/message-state-icon.ts";
+import messageVersionsItem from "../content/items/message-versions.ts";
 import meterItem from "../content/items/meter.ts";
 import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
@@ -1376,6 +1378,8 @@ import samplePortraitsItem from "../content/items/sample-portraits.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
+import sandboxPageItem from "../content/items/sandbox-page.ts";
+import sandboxPreviewItem from "../content/items/sandbox-preview.ts";
 import sankeyLayoutItem from "../content/items/sankey-layout.ts";
 import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
@@ -2291,6 +2295,7 @@ export const items = listOf(
   attachmentItem,
   changeReviewItem,
   chatNoticeItem,
+  citationItem,
   conversationItem,
   conversationListItem,
   conversationMarkerItem,
@@ -2301,6 +2306,7 @@ export const items = listOf(
   messageItem,
   messageActionsItem,
   messageEditorItem,
+  messageVersionsItem,
   microphonePickerItem,
   modelMarkItem,
   modelPickerItem,
@@ -2312,6 +2318,7 @@ export const items = listOf(
   promptTemplateItem,
   reasoningItem,
   responseComparisonItem,
+  sandboxPreviewItem,
   sourcesItem,
   streamingTextItem,
   thinkingIndicatorItem,
@@ -3440,6 +3447,7 @@ export const items = listOf(
   sampleScenesItem,
   sampleSeriesItem,
   sampleTasksItem,
+  sandboxPageItem,
   sankeyLayoutItem,
   schemaFormFieldsItem,
   screenPartsItem,

@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 224 finished, 10 being made, 160 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 227 finished, 10 being made, 157 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 328 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 514 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +218 | +8 | **643** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +221 | +8 | **646** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -63,10 +63,10 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**660 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**663 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 147</summary>
+<summary>Components: 150</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
@@ -76,7 +76,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 - **Layout:** Backdrop, Bento Grid, Masonry, Section Parts
 - **Overlays:** Action Sheet, Help Panel, Responsive Popover, Session Timeout, Tour
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
-- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Ask Selection, Attachment, Change Review, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
+- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Ask Selection, Attachment, Change Review, Chat Notice, Citation, Conversation, Generated Label, Message Actions, Message Versions, Model Picker, Prompt Suggestions, Reasoning, Sandbox Preview, Sources, Streaming Text, Thinking Indicator, Tool Call
 - **Commerce:** Address Check, Address Form, Allergen Filter, Balance Card, Bundle Picker, Cart, Delivery Estimate, Invoice, Journey Card, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Transfer Details, Voucher
 - **Typography:** Blockquote, Footnotes, Heading, Heading Anchor, Icon Text, Inline Code, Numbered Clauses, Prose, Text
 
@@ -434,11 +434,11 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 224 finished, 10 being made, 160 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 791 React components.
+**By name:** 227 finished, 10 being made, 157 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 791 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 147 | 5 | 29 |
+| Components | 150 | 5 | 26 |
 | Charts | 12 | 2 | 0 |
 | Effects | 16 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
@@ -452,7 +452,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 Still to come in 0.3.0:
 
 <details>
-<summary>Components: 29</summary>
+<summary>Components: 26</summary>
 
 - **Forms and inputs:** Request Builder
 - **Dates and times:** Add to Calendar
@@ -461,7 +461,7 @@ Still to come in 0.3.0:
 - **Navigation:** Email Foot
 - **Layout:** Email Columns, Email Frame
 - **Feedback:** Notification Center
-- **Chat and AI:** Artifact, Citation, Inline Assist, Message Versions, Sandbox Preview
+- **Chat and AI:** Artifact, Inline Assist
 - **Commerce:** Buy Box, Checkout Parts, Email Button, Email Lines
 - **Typography:** Email Text
 
@@ -591,19 +591,19 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 218 more React components, 1 more whole template, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 221 more React components, 1 more whole template, 402 more fonts, 29 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 607 | 191 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 28,707 | 8,523 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 610 | 194 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 28,739 | 8,555 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 665 | 29 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 607 by group</summary>
+<summary>The 610 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -620,7 +620,7 @@ Each of them goes through the same steps:
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 30 | 7 | Preview List, Scroll Stage, Sideways Scroll, Floating Reactions, Scroll Story, Sticky Cards |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
-| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 39 | 17 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 42 | 20 | Tool Call, Attachment, Agent Question, Citation, Reasoning, Chat Notice |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 53 | 21 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 20 | 9 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 

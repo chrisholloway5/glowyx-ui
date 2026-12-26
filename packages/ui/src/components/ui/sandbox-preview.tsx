@@ -228,7 +228,7 @@ export const SandboxPreview = forwardRef<HTMLElement, SandboxPreviewProps>(funct
     }
     const address = safeUrl(src, { schemes: ["http", "https", "blob"] });
     return address ? { src: address.href, sandbox: sandboxTokens(allow) } : undefined;
-  }, [settled, src, rights]);
+  }, [settled, src, rights]); // eslint-disable-line -- as said above
 
   // Each run has a frame of its own: after a press, for another `reloadKey` and for another text.
   const [asked, setAsked] = useState<{ frame: unknown; reloadKey: unknown; isOn: boolean }>();

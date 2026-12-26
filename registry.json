@@ -6050,6 +6050,18 @@
       ]
     },
     {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "A small number in a sentence that shows which source backs it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/citation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation",
       "type": "registry:ui",
       "title": "Conversation",
@@ -6165,6 +6177,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-versions",
+      "type": "registry:ui",
+      "title": "Message Versions",
+      "description": "Steps between the versions of an answer that was asked for again, or of a prompt.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-versions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6297,6 +6321,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/response-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sandbox-preview",
+      "type": "registry:ui",
+      "title": "Sandbox Preview",
+      "description": "Runs a page the assistant wrote in a closed frame, with reload, widths and errors.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sandbox-preview.tsx",
           "type": "registry:ui"
         }
       ]
@@ -22539,6 +22575,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sample-tasks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sandbox-page",
+      "type": "registry:lib",
+      "title": "Sandbox Page",
+      "description": "Makes the document for a frame in which a page by a stranger runs, cut off.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sandbox-page.ts",
           "type": "registry:lib"
         }
       ]

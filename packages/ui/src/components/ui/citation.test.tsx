@@ -143,6 +143,13 @@ describe("Citation", () => {
     expect(drawn(screen.getByRole("link"))).toBe("4");
   });
 
+  it("keeps its place among several in order on a page in another direction", async () => {
+    render(<Citation sources={[guide, book]} />);
+    await userEvent.setup().click(screen.getByRole("button", { name: "Sources 1, 2" }));
+    // "1 of 2" would else read "of 2 1" there.
+    expect(await screen.findByRole("status")).toHaveAttribute("dir", "auto");
+  });
+
   it("goes through several, each step said once, and holds at the ends", async () => {
     render(<Citation index={2} sources={[guide, book, shop]} />);
     const user = userEvent.setup();

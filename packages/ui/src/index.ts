@@ -2123,6 +2123,16 @@ export {
   type CircularProgressValueProps,
 } from "./components/ui/circular-progress.js";
 export {
+  Citation,
+  CitationGroup,
+  type CitationGroupOwnProps,
+  type CitationGroupProps,
+  type CitationLabels,
+  type CitationOwnProps,
+  type CitationProps,
+  type CitationSource,
+} from "./components/ui/citation.js";
+export {
   CodeBlock,
   CodeBlockContent,
   type CodeBlockContentOwnProps,
@@ -3980,6 +3990,11 @@ export {
   useMessageForm,
 } from "./components/ui/message-form.js";
 export {
+  MessageVersions,
+  type MessageVersionsOwnProps,
+  type MessageVersionsProps,
+} from "./components/ui/message-versions.js";
+export {
   Meter,
   MeterLabel,
   type MeterLabelProps,
@@ -5496,6 +5511,19 @@ export {
   type SceneProps,
   SceneTable,
 } from "./components/ui/sample-scenes.js";
+export {
+  SandboxPreview,
+  SandboxPreviewBar,
+  type SandboxPreviewBarProps,
+  SandboxPreviewConsole,
+  type SandboxPreviewConsoleProps,
+  type SandboxPreviewDevice,
+  SandboxPreviewFrame,
+  type SandboxPreviewFrameProps,
+  type SandboxPreviewLabels,
+  type SandboxPreviewOwnProps,
+  type SandboxPreviewProps,
+} from "./components/ui/sandbox-preview.js";
 export {
   SaveBar,
   SaveBarActions,
@@ -8194,6 +8222,16 @@ export {
   withReturnPath,
 } from "./lib/safe-return-path.js";
 export { type SafeUrl, type SafeUrlOptions, safeUrl, sourceHost } from "./lib/safe-url.js";
+export {
+  type SandboxNews,
+  type SandboxPageLine,
+  type SandboxPageOptions,
+  type SandboxRight,
+  sandboxNews,
+  sandboxPage,
+  sandboxPolicy,
+  sandboxTokens,
+} from "./lib/sandbox-page.js";
 export {
   type FormFieldOption,
   type FormFieldSpec,

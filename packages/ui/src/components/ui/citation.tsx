@@ -380,6 +380,7 @@ export const Citation = forwardRef<HTMLElement, CitationProps>(function Citation
           </Button>
           <span
             role="status"
+            dir="auto"
             data-slot="citation-position"
             className="text-muted-foreground text-xs tabular-nums"
           >
@@ -566,7 +567,7 @@ export interface CitationGroupOwnProps {
   /** The Citations. Anything else among them isn't shown. */
   children?: ReactNode | undefined;
   /** How well they back the sentence together. Default: as well as the best of them. */
-  support?: CitationOwnProps["support"];
+  support?: CitationOwnProps["support"] | undefined;
 }
 export type CitationGroupProps = CitationGroupOwnProps &
   Omit<CitationProps, keyof CitationGroupOwnProps | "source" | "sources" | "index">;

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->607 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->610 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -23,7 +23,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Background effects](#background-effects) (8) ·
 [Interactive effects](#interactive-effects) (30) ·
 [Animated icons](#animated-icons) (38) ·
-[Chat and AI](#chat-and-ai) (39) ·
+[Chat and AI](#chat-and-ai) (42) ·
 [Commerce](#commerce) (53) ·
 [Templates](#templates) (1) ·
 [Website sections](#website-sections) (27) ·
@@ -609,6 +609,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Attachment](https://glowyx-ui.com/docs/components/attachment/) | A file in a prompt or a message, with its picture, its upload and a way out. |
 | [Change Review](https://glowyx-ui.com/docs/components/change-review/) | Shows what is to change in a text, to accept or reject piece by piece. |
 | [Chat Notice](https://glowyx-ui.com/docs/components/chat-notice/) | Says in the chat that an answer failed, stopped or hit a limit, and what to do next. |
+| [Citation](https://glowyx-ui.com/docs/components/citation/) | A small number in a sentence that shows which source backs it. |
 | [Conversation](https://glowyx-ui.com/docs/components/conversation/) | Holds the messages of a chat, and follows the answer as it grows. |
 | [Conversation List](https://glowyx-ui.com/docs/components/conversation-list/) | The list of past chats: by day, with search, rename, pin and delete. |
 | [Conversation Marker](https://glowyx-ui.com/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
@@ -619,6 +620,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Message](https://glowyx-ui.com/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |
 | [Message Actions](https://glowyx-ui.com/docs/components/message-actions/) | The small buttons under an answer: copy, try again, good, bad, and more. |
 | [Message Editor](https://glowyx-ui.com/docs/components/message-editor/) | Edits a sent prompt in its place, and says what sending it again will do. |
+| [Message Versions](https://glowyx-ui.com/docs/components/message-versions/) | Steps between the versions of an answer that was asked for again, or of a prompt. |
 | [Microphone Picker](https://glowyx-ui.com/docs/components/microphone-picker/) | Lets people choose a microphone or a speaker by name, and test it. |
 | [Model Mark](https://glowyx-ui.com/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
 | [Model Picker](https://glowyx-ui.com/docs/components/model-picker/) | Chooses the model that answers, with what each is good at and how hard it should think. |
@@ -630,6 +632,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Prompt Template](https://glowyx-ui.com/docs/components/prompt-template/) | A ready-made prompt with gaps to fill in, so people needn't start from an empty box. |
 | [Reasoning](https://glowyx-ui.com/docs/components/reasoning/) | The assistant's thinking, folded away under one line that says how long it took. |
 | [Response Comparison](https://glowyx-ui.com/docs/components/response-comparison/) | Two or more answers to one prompt side by side, to read together and choose the better. |
+| [Sandbox Preview](https://glowyx-ui.com/docs/components/sandbox-preview/) | Runs a page the assistant wrote in a closed frame, with reload, widths and errors. |
 | [Sources](https://glowyx-ui.com/docs/components/sources/) | The pages and documents an answer stands on, as a short list that opens. |
 | [Streaming Text](https://glowyx-ui.com/docs/components/streaming-text/) | Shows an answer while it arrives, with the Markdown engine of your choice or none. |
 | [Thinking Indicator](https://glowyx-ui.com/docs/components/thinking-indicator/) | Says what the assistant is doing right now, and for how long, until the answer comes. |
