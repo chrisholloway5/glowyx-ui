@@ -1,0 +1,14 @@
+{
+  "id": "postcard-share",
+  "title": "Postcard with arrow out",
+  "category": "mail",
+  "tags": [
+    "share postcard",
+    "open postcard",
+    "export postcard",
+    "external postcard",
+    "share greeting",
+    "open greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-arrow-out" }]
+}

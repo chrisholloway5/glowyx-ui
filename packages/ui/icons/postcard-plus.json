@@ -1,0 +1,14 @@
+{
+  "id": "postcard-plus",
+  "title": "Postcard with plus",
+  "category": "mail",
+  "tags": [
+    "add postcard",
+    "new postcard",
+    "create postcard",
+    "extra postcard",
+    "add greeting",
+    "new greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-plus" }]
+}

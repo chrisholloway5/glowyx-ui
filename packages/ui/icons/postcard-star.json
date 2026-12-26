@@ -1,0 +1,14 @@
+{
+  "id": "postcard-star",
+  "title": "Postcard with star",
+  "category": "mail",
+  "tags": [
+    "favorite postcard",
+    "featured postcard",
+    "best postcard",
+    "rate postcard",
+    "favorite greeting",
+    "featured greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-star" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "postcard-camera",
+  "title": "Postcard with camera",
+  "category": "mail",
+  "tags": [
+    "photo of postcard",
+    "postcard picture",
+    "scan postcard",
+    "postcard snapshot",
+    "photo of greeting",
+    "greeting picture"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-camera" }]
+}

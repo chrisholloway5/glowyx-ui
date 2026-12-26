@@ -1,0 +1,14 @@
+{
+  "id": "postcard-user",
+  "title": "Postcard with person",
+  "category": "mail",
+  "tags": [
+    "my postcard",
+    "assigned postcard",
+    "postcard owner",
+    "personal postcard",
+    "my greeting",
+    "assigned greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-user" }]
+}

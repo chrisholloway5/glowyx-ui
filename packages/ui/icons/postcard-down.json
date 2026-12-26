@@ -1,0 +1,14 @@
+{
+  "id": "postcard-down",
+  "title": "Postcard with arrow down",
+  "category": "mail",
+  "tags": [
+    "download postcard",
+    "postcard down",
+    "save postcard",
+    "lower postcard",
+    "download greeting",
+    "greeting down"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-arrow-down" }]
+}
