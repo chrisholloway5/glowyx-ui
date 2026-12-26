@@ -4,6 +4,7 @@ import {
   addDays,
   availableSpans,
   BentoTileText,
+  type DateParts,
   daysBetween,
   epochOf,
   formatDate,
@@ -103,12 +104,14 @@ export function BentoLocalOffer({
     today !== null && time !== null
       ? openDays(hours, today, time, zone).find((date) => offers[weekdayOf(date)])
       : undefined;
-  const offer = next && offers[weekdayOf(next)];
+  const offer = next ? offers[weekdayOf(next)] : undefined;
   const say = (date: PlainDate) => {
     if (date === today) return labels.today;
     // The weekday alone is the one of this week.
     const isNear = today !== null && daysBetween(today, date) < 7;
-    const parts = { weekday: "long", ...(!isNear && { day: "numeric", month: "long" }) } as const;
+    const parts: DateParts = isNear
+      ? { weekday: "long" }
+      : { weekday: "long", day: "numeric", month: "long" };
     return labels.onDay(formatDate(date, { locale, parts }));
   };
   return (

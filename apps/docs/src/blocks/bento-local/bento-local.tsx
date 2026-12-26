@@ -10,7 +10,6 @@ import {
   SectionHeader,
   type SectionProps,
   SectionTitle,
-  type Weekday,
 } from "glowyx-ui";
 import { NavigationIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
@@ -53,7 +52,7 @@ export interface BentoLocalProps extends Omit<SectionProps, "title" | "children"
 
 /** Whether there is something on a day on which it opens. */
 const hasOffer = (offers: NonNullable<typeof ourOffers>, hours: PlaceFacts["hours"]) =>
-  ([0, 1, 2, 3, 4, 5, 6] as const satisfies Weekday[]).some(
+  ([0, 1, 2, 3, 4, 5, 6] as const).some(
     (day) => offers[day] && (!hours || hours.week[day]?.length),
   );
 
