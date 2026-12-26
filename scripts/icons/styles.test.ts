@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { type Drawing, drawing, drawingIds, readDrawing } from "./drawing.ts";
-import { toPathData } from "./geometry.ts";
+import { flatten, isInside, type Point, toPathData } from "./geometry.ts";
 import { difference, picture, pictureOf } from "./pictures.ts";
 import { Region } from "./regions.ts";
-import { art, pens, svg, visibleShapes } from "./styles.ts";
+import { art, pens, solidRegion, svg, visibleShapes } from "./styles.ts";
 
 const make = (...shapes: unknown[]) => {
   const one = drawing(
@@ -14,6 +14,11 @@ const make = (...shapes: unknown[]) => {
   return one;
 };
 const disc = { role: "body", circle: [12, 12, 9.75] };
+const isInk = (point: Point, outline: ReturnType<Region["outline"]>) =>
+  isInside(
+    point,
+    outline.map((subpath) => flatten(subpath)),
+  );
 
 describe("the line styles", () => {
   it("draw one geometry with three pens", () => {
@@ -77,6 +82,41 @@ describe("the solid style", () => {
       { role: "dot", circle: [18, 12, 1.5] },
     );
     expect(art(one, "solid").fill?.match(/M/gi)).toHaveLength(3);
+  });
+
+  it("leaves a dot filled where it lies on a line beside the mass", () => {
+    const { shapes } = make(
+      { role: "body", rect: [3, 3, 9, 18, 0] },
+      { role: "line", line: [18, 3, 18, 21] },
+      { role: "dot", circle: [18, 12, 2.25] },
+    );
+    const outline = solidRegion(shapes).outline();
+    expect(outline).toHaveLength(2);
+    expect(isInk([18, 12], outline)).toBe(true);
+  });
+
+  it("takes a dot out of a dot, as the line styles do", () => {
+    const { shapes } = make(
+      { role: "body", circle: [6, 6, 3] },
+      { role: "dot", circle: [16.5, 16.5, 4.5] },
+      { role: "dot", circle: [16.5, 16.5, 1.5] },
+    );
+    const outline = solidRegion(shapes).outline();
+    expect(isInk([16.5, 13.5], outline)).toBe(true);
+    expect(isInk([16.5, 16.5], outline)).toBe(false);
+  });
+
+  it("ends a line round before what stands in front, and leaves no crumb behind it", () => {
+    const { shapes } = make(
+      { role: "body", circle: [7.5, 7.5, 5.25] },
+      { role: "line", line: [2.25, 18, 21.75, 18] },
+      { role: "dot", circle: [18, 18, 3], clear: 1.5 },
+    );
+    const outline = solidRegion(shapes).outline();
+    // The body, the line up to the gap, and the dot: nothing of the line on its other side.
+    expect(outline).toHaveLength(3);
+    expect(isInk([13.4, 18], outline)).toBe(true);
+    expect(isInk([13.4, 18.8], outline)).toBe(false);
   });
 
   it("draws a drawing without mass with a heavy pen", () => {
