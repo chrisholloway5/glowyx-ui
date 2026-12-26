@@ -162,7 +162,8 @@ for (const { id, pages, size } of templates) {
       expect(await page.evaluate(() => "stayed" in window)).toBe(true);
     });
 
-    for (const path of paths) {
+    // The page for wrong addresses is one that people see too.
+    for (const path of [...paths, "/404/"]) {
       const shown: Shown = { id, kind: "template", show: path, open: openTemplate };
       for (const [name, check] of Object.entries(shared)) {
         test(`${path} ${name}`, async ({ page }) => {
