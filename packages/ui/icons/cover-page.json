@@ -1,0 +1,12 @@
+{
+  "id": "cover-page",
+  "title": "Cover page",
+  "category": "text",
+  "tags": ["title page", "report", "book", "front"],
+  "shapes": [
+    { "part": "page" },
+    { "role": "dot", "rect": [8.25, 5.25, 7.5, 6, 0.75] },
+    { "role": "cut", "line": [9, 14.25, 15, 14.25] },
+    { "role": "cut", "line": [10.5, 17.25, 13.5, 17.25] }
+  ]
+}

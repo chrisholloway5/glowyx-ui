@@ -1,0 +1,12 @@
+{
+  "id": "page-footer",
+  "title": "Page footer",
+  "category": "text",
+  "tags": ["bottom of page", "document", "print", "note"],
+  "shapes": [
+    { "part": "page" },
+    { "role": "cut", "line": [9, 6.75, 15, 6.75] },
+    { "role": "cut", "line": [9, 11.25, 12.75, 11.25] },
+    { "role": "dot", "rect": [8.25, 15.75, 7.5, 3, 0.75] }
+  ]
+}

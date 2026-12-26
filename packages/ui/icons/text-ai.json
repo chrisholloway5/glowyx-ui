@@ -1,0 +1,8 @@
+{
+  "id": "text-ai",
+  "title": "Rewrite text",
+  "category": "text",
+  "tags": ["improve wording", "rephrase", "assistant", "tone"],
+  "mirror": true,
+  "shapes": [{ "part": "text-beside" }, { "part": "badge-sparkle" }]
+}
