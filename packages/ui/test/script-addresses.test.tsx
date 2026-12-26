@@ -11,6 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { AuthIdentity, AuthSwitch } from "../src/components/ui/auth-parts.js";
+import { AuthProviders } from "../src/components/ui/auth-providers.js";
 import * as Ui from "../src/index.js";
 
 const script = "javascript:alert(1)";
@@ -292,6 +294,9 @@ const own: Record<string, ReactElement> = {
       labels={{ add: name }}
     />
   ),
+  AuthIdentity: <AuthIdentity value="ines@example.com" changeHref={script} changeLabel={name} />,
+  AuthProviders: <AuthProviders providers={[{ id: "a", name, href: script }]} />,
+  AuthSwitch: <AuthSwitch question="New here?" action={name} href={script} />,
   AvatarGroup: <Ui.AvatarGroup label="Team" people={[{ name, href: script }]} />,
   BundlePickerItem: (
     <Ui.BundlePicker currency="EUR" locale="en-IE">
