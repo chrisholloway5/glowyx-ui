@@ -190,7 +190,8 @@ export const NumberCell = forwardRef<HTMLSpanElement, NumberCellProps>(function 
       value={value}
       fallback={<EmptyCell label={emptyLabel} />}
       className={cn(
-        muted && muteds,
+        // On the strongest tints quiet text would be hard to read.
+        muted && step === null && muteds,
         // It stands where the cell puts it, as a number in a card stands at the start.
         step !== null && [
           "-my-1 block rounded-sm px-2 py-1 [print-color-adjust:exact]",
@@ -213,11 +214,11 @@ export interface DateCellOwnProps extends Mutable {
   /** Says how long ago it was, and writes the date after a week. Default `false`. */
   relative?: boolean | undefined;
   /** The parts of the date, as in Intl.DateTimeFormat. It wins over the two styles. */
-  format?: LocalTimeProps["parts"];
+  format?: LocalTimeProps["parts"] | undefined;
   /** How the date is written. Default `"medium"`: 29 Mar 2026. */
   dateStyle?: FormatDateOptions["dateStyle"] | undefined;
   /** Writes the time of a moment too. Default `"none"`. */
-  timeStyle?: LocalTimeProps["timeStyle"];
+  timeStyle?: LocalTimeProps["timeStyle"] | undefined;
   /** Whose day it is. Default: that of DateSettingsProvider, else the visitor's. */
   timeZone?: TimeZoneId | undefined;
   /** Default: that of DateSettingsProvider, else the visitor's. */
@@ -291,7 +292,7 @@ export interface PersonCellOwnProps extends Mutable {
   /** The name of the person, the company or the product. Without one there is a dash. */
   name: string | null | undefined;
   /** `"square"` for a company, a product or a file. Default `"circle"`. */
-  shape?: AvatarNameProps["shape"];
+  shape?: AvatarNameProps["shape"] | undefined;
 }
 export type PersonCellProps = PersonCellOwnProps & Omit<AvatarNameProps, "name" | "shape" | "size">;
 

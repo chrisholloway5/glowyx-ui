@@ -73,7 +73,7 @@ test("a cut text opens by keyboard and gives the focus back", {
 
 test("what is pressed in a cell doesn't press its row", { tag: "@engines" }, async ({ page }) => {
   await open(page, "InTable");
-  await row(page, "Tom").getByRole("button", { name: /2/ }).click();
+  await row(page, "Tom").getByRole("button", { name: "2 more" }).click();
   await expect(page.getByRole("dialog", { name: "Tags" })).toContainText("Repairs");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
