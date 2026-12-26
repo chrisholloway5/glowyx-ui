@@ -23,7 +23,9 @@ export default function MediaBackdropPicture() {
         <Heading level={3} size="display-md">
           The last ferry is the best one
         </Heading>
-        <Text size="lead">Every evening at nine, from May to September.</Text>
+        <Text size="lead" tone="default">
+          Every evening at nine, from May to September.
+        </Text>
         <a href="#timetable" className={buttonVariants({ size: "lg", className: "mt-3" })}>
           See the timetable
         </a>

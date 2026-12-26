@@ -22,10 +22,16 @@ const fade = (from: string, to: string) =>
 const masked = (image: string) => `{-webkit-mask-image:${image};mask-image:${image}}`;
 const scrim = "[data-media-backdrop-scrim";
 
-// The words' column at one side, as wide as in a Backdrop, and on a phone all of the box.
-const side = "max(min(44rem,62%),min(28rem,100%))";
+// The place of the words: a BackdropContent with its margins is 44rem wide.
+const width = "var(--glowyx-media-backdrop-width,44rem)";
+const height = "var(--glowyx-media-backdrop-height,20rem)";
+// From the side of the box, or of a page that stands in the middle of a wider one.
+const side = `(${width} + max(0px,50% - var(--glowyx-width-page,72rem)/2 - 2rem))`;
 const along = (angle: number) =>
-  masked(`linear-gradient(${angle}deg,${fade(side, `calc(${side}*1.7)`)})`);
+  masked(`linear-gradient(${angle}deg,${fade(`calc${side}`, `calc(${side}*1.7)`)})`);
+// The oval round them is √2 times as wide and high, and .62 of this one are at full strength. The layer has
+// its size, larger than the box if need be, because a gradient takes no max() in Chrome.
+const beyond = (size: string) => `min(0px,50% - ${size}*1.15)`;
 
 /** The page's own colour in one mode, and the light in the other. */
 const paper = (inDark: string, inLight: string) =>
@@ -47,11 +53,12 @@ const styles = [
   `[data-media-backdrop-ink]{position:absolute;inset:0;mix-blend-mode:screen;background:${paper(page, cobalt)}}`,
   `[data-media-backdrop-ink=light]{mix-blend-mode:multiply;background:${paper(cobalt, page)}}`,
   `${scrim}]{position:absolute;inset:0;background:${page}}`,
-  `${scrim}=bottom]${masked(`linear-gradient(0deg,${fade("max(45%,min(20rem,100%))", "100%")})`)}`,
-  `${scrim}=center]${masked(`radial-gradient(max(48rem,50%) max(26rem,75%),${fade("62%", "100%")})`)}`,
+  `${scrim}=bottom]${masked(`linear-gradient(0deg,${fade(`max(45%,${height})`, "100%")})`)}`,
+  `${scrim}=center]{inset:${beyond(height)} ${beyond(width)}}`,
+  `${scrim}=center]${masked(`radial-gradient(closest-side,${fade("62%", "100%")})`)}`,
   `${scrim}=vignette]${masked("radial-gradient(#0000 35%,rgb(0 0 0/.16),rgb(0 0 0/.5),rgb(0 0 0/.84),#000)")}`,
   `${scrim}=start]${along(90)}`,
-  // After the other: \`:where\` counts for nothing, so the order decides.
+  // After the other: `:where` counts for nothing, so the order decides.
   `${scrim}=start]:where(:dir(rtl),[dir=rtl],[dir=rtl] *)${along(270)}`,
 ].join("");
 
@@ -79,7 +86,7 @@ export interface MediaBackdropOwnProps {
   /**
    * Where the page's own colour lies over the picture, so that words can be read: all over, at the bottom,
    * at the side where a line begins, in the middle, or round the edge, which is no place for words.
-   * Default `"even"`.
+   * `--glowyx-media-backdrop-width` and `-height` say how much room the words take. Default `"even"`.
    */
   scrim?: "none" | "even" | "bottom" | "start" | "center" | "vignette" | undefined;
   /**

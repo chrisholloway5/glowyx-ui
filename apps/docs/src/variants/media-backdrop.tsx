@@ -14,6 +14,8 @@ export default function MediaBackdropVariant({
         scrim={scrim}
         scrimStrength={scrimStrength}
         treatment={treatment}
+        // Room for few words, as the box is a quarter of a section.
+        className="[--glowyx-media-backdrop-height:4rem] [--glowyx-media-backdrop-width:8rem]"
       />
     </div>
   );

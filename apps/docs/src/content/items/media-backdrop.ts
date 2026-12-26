@@ -96,7 +96,7 @@ export default {
       </BackdropLayer>
       <BackdropContent>
         <Heading level={1}>The last ferry is the best one</Heading>
-        <Text size="lead">Every evening at nine, from May to September.</Text>
+        <Text size="lead" tone="default">Every evening at nine, from May to September.</Text>
       </BackdropContent>
       <BackdropPause />
     </Backdrop>
@@ -106,7 +106,7 @@ export default {
     {
       id: "words",
       title: "Words on top",
-      text: "The veil is there because you don't know every frame of a film, nor the next picture that somebody puts in. With `medium`, text keeps 4.5:1 even over a white or a black frame, and so does muted text with `strong`. With `soft`, text can fall to 2.1:1: take it for a calm picture that you have looked at in both modes. `bottom`, `start` and `center` are that thick where a BackdropContent stands, and clear further away.",
+      text: "The veil is there because you don't know every frame of a film, nor the next picture that somebody puts in. With `medium`, text keeps 4.5:1 even over a white or a black frame, and so does muted text with `strong`: a `Text` of size `lead` is muted until its `tone` says `default`. With `soft`, text can fall to 2.1:1: take it for a calm picture that you have looked at in both modes. `start`, `bottom` and `center` are that thick only where the words are expected, and clear further away: 44rem from the side, which is a BackdropContent, 20rem from the bottom, or both of them round the middle. Give words that need more or less room their own two numbers, or take `even`.",
     },
     {
       id: "white-words",
@@ -135,11 +135,30 @@ export default {
   ],
   exampleTitles: {
     "media-backdrop-picture": "A picture at the top of a page",
-    "media-backdrop-video": "A film",
+    "media-backdrop-video": "A film, with white words in both modes",
     "media-backdrop-start": "Words on one side, the picture on the other",
     "media-backdrop-duotone": "In the theme's colours",
   },
   props: [{ component: "MediaBackdrop", rows: mediaBackdropProps, inherits: renderNote("div") }],
+  variables: [
+    {
+      name: "--glowyx-media-backdrop-width",
+      default: "44rem",
+      description:
+        "The room that the words take from the side, or in the middle, their margin included.",
+    },
+    {
+      name: "--glowyx-media-backdrop-height",
+      default: "20rem",
+      description: "The room that they take from the bottom, or in the middle.",
+    },
+  ],
+  panel: {
+    controls: {
+      // The drawing of the example stays in the middle, and it is there already.
+      MediaBackdrop: { position: false, load: false },
+    },
+  },
   variants: {
     axes: {
       scrim: ["none", "even", "bottom", "start", "center", "vignette"],

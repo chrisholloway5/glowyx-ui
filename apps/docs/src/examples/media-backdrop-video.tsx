@@ -13,22 +13,26 @@ import { useEffect, useState } from "react";
 
 /** How long the film is, in seconds. At its end every wave is where it began. */
 const length = 5;
-const colors = ["#a9c4f7", "#8fb1f3", "#7a9fee", "#6690e6", "#5480dc", "#4470cf"];
+const sky = [
+  { color: "#aab6f6", outline: "M0 0H960V540H0z" },
+  { color: "#ffe9c7", outline: "M620 110a44 44 0 1 0 88 0a44 44 0 1 0-88 0z" },
+];
+const waves = ["#93acf0", "#7593ea", "#587be2", "#4064d4", "#2d4fbd", "#2040a0"];
 
-/** The sea at a moment: the outline of each wave, in a picture of 960 by 540. */
-const sea = (time: number) =>
-  colors.map((color, i) => {
+/** The sea at a moment, in a picture of 960 by 540: the sky, the sun and the outline of each wave. */
+const sea = (time: number) => [
+  ...sky,
+  ...waves.map((color, i) => {
     const turn = (time / length) * 2 * Math.PI + i;
     const x = (((time / length) * (i % 2 ? 480 : -480)) % 480) - 480;
-    const y = 210 + i * 58 + Math.sin(turn) * 10;
+    const y = 240 + i * 52 + Math.sin(turn) * 10;
     const swell = 34 + Math.cos(turn) * 12;
     return { color, outline: `M${x} ${y}q120-${swell} 240 0${"t240 0".repeat(7)}V540H${x}z` };
-  });
+  }),
+];
 
 const poster = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><path fill="#dbe7fd" d="M0 0h960v540H0z"/>${sea(
-    0,
-  )
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">${sea(0)
     .map(({ color, outline }) => `<path fill="${color}" d="${outline}"/>`)
     .join("")}</svg>`,
 )}`;
@@ -47,8 +51,6 @@ function useFilm(): string | undefined {
 
     const start = performance.now();
     const draw = () => {
-      pen.fillStyle = "#dbe7fd";
-      pen.fillRect(0, 0, 960, 540);
       for (const { color, outline } of sea((performance.now() - start) / 1000)) {
         pen.fillStyle = color;
         pen.fill(new Path2D(outline));
@@ -82,15 +84,17 @@ function useFilm(): string | undefined {
 
 export default function MediaBackdropVideo() {
   return (
-    <Backdrop height="hero" className="w-full rounded-lg">
+    <Backdrop surface="dark" height="hero" className="w-full justify-end rounded-lg">
       <BackdropLayer>
-        <MediaBackdrop src={useFilm()} poster={poster} scrim="center" />
+        <MediaBackdrop src={useFilm()} poster={poster} scrim="bottom" />
       </BackdropLayer>
-      <BackdropContent align="center">
+      <BackdropContent>
         <Heading level={3} size="display-md">
           Swim before breakfast
         </Heading>
-        <Text size="lead">We meet at six on the long pier, in any weather but fog.</Text>
+        <Text size="lead" tone="default">
+          We meet at six on the long pier, in any weather but fog.
+        </Text>
       </BackdropContent>
       <BackdropPause />
     </Backdrop>

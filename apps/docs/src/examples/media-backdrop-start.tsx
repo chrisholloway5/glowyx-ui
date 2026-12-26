@@ -17,6 +17,8 @@ export default function MediaBackdropStart() {
           picture={<SamplePicture scene="workshop" label="" />}
           scrim="start"
           scrimStrength="strong"
+          // The words are narrower than a BackdropContent can be.
+          className="[--glowyx-media-backdrop-width:30rem]"
         />
       </BackdropLayer>
       <BackdropContent className="max-w-md">
