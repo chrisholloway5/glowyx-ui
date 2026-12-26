@@ -643,6 +643,8 @@ export const tokenNames = [
   "--glowyx-aurora-blur",
   "--glowyx-media-backdrop-width",
   "--glowyx-media-backdrop-height",
+  "--glowyx-curtain-reveal-radius",
+  "--glowyx-curtain-reveal-rim",
   "--glowyx-scroll-stage-radius",
   "--glowyx-sticky-cards-top",
   "--glowyx-sticky-cards-peek",
