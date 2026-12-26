@@ -82,9 +82,11 @@ function cutBack(
   width: number,
   widthOf: (front: Shape) => number,
 ): Shape[] {
+  // Outline says whether a dot stays: bold, with its wider gap, would take a cat's eye away.
+  const pen = (one: number) => (shape.role === "dot" ? Math.min(one, pens.outline) : one);
   const blockers = inFront
     .filter((front) => front.group !== shape.group)
-    .map((front) => blocker(front, width, widthOf(front)))
+    .map((front) => blocker(front, pen(width), pen(widthOf(front))))
     .filter((test) => test !== undefined);
   if (blockers.length === 0) return [shape];
   const blocked = (point: Point) => blockers.some((test) => test(point));
