@@ -242,6 +242,17 @@ describe("valueScale", () => {
     expect(at(12)).toBeCloseTo(79.7, 1);
   });
 
+  it("keeps a single stretch of a log scale that begins above 0", () => {
+    expect(valueScale([100], { kind: "log", ticks: 1 }).domain).toEqual([80, 120]);
+    expect(valueScale([100, 150], { kind: "log", ticks: 1 }).ticks).toEqual([100, 150]);
+  });
+
+  it("counts what is too small to be told from 0 as 0, and stays on its side", () => {
+    for (const values of [[1e-306, 3e-306], [2.3e-308], [0]])
+      expect(valueScale(values).domain).toEqual([0, 1]);
+    expect(valueScale([-1e-306]).domain).toEqual([-1, 0]);
+  });
+
   it("puts 0.5 and 2 equally far from 1 on a log scale", () => {
     const { at } = valueScale([0.1, 10], { kind: "log" });
     expect(at(1) - at(0.5)).toBeCloseTo(at(2) - at(1), 9);

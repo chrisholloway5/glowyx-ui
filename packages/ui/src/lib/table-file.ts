@@ -44,7 +44,7 @@ export interface ParseCsvOptions {
 // is taken for the file's own, and what follows it for the first cell.
 const formula = /^\ufeff*[=+\-@\t\r\n＝＋－＠][\s\S]/;
 // "-12.50" from a database starts like a formula and is none.
-const plainNumber = /^[+-]?\d+(?:[.,]\d+)*%?$/;
+const plainNumber = /^\ufeff*[+-]?\d+(?:[.,]\d+)*%?$/;
 
 const pad = (value: number, length = 2) => String(value).padStart(length, "0");
 
