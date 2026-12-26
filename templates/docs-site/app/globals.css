@@ -52,4 +52,6 @@ html {
   font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: -0.005em;
+  /* A word that is wider than a phone breaks, and doesn't push the page wider. */
+  overflow-wrap: anywhere;
 }
