@@ -142,7 +142,10 @@ export function RecordsTable<Row>({
                 // biome-ignore lint/suspicious/noArrayIndexKey: grey lines have nothing else
                 <TableRow key={at}>
                   <TableCell colSpan={width} className={edges}>
-                    <Skeleton className="h-3.5" style={{ width: `${88 - ((at * 17) % 40)}%` }} />
+                    {/* As high as a line, so that no row moves when they come. */}
+                    <span className="flex h-[1lh] items-center">
+                      <Skeleton className="h-3.5" style={{ width: `${88 - ((at * 17) % 40)}%` }} />
+                    </span>
                   </TableCell>
                 </TableRow>
               ))

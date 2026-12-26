@@ -250,7 +250,7 @@ function ProductForm() {
               value={values.price}
               onValueChange={(price) => set({ price })}
             />
-            <FieldError />
+            <Problem missing="Say what one costs." />
           </Field>
         </FormGrid>
         <Repeater
@@ -276,7 +276,7 @@ function ProductForm() {
                   value={step.from}
                   onValueChange={(from) => update({ from })}
                 />
-                <FieldError />
+                <Problem missing="From how many?" />
               </Field>
               <Field name={name("price")} validate={() => problemOf(index, "price")}>
                 <FieldLabel>For each</FieldLabel>
@@ -288,7 +288,7 @@ function ProductForm() {
                   value={step.price}
                   onValueChange={(price) => update({ price })}
                 />
-                <FieldError />
+                <Problem missing="At what price?" />
               </Field>
             </RepeaterItem>
           )}
@@ -319,7 +319,7 @@ function ProductForm() {
               value={values.stock}
               onValueChange={(stock) => set({ stock })}
             />
-            <FieldError />
+            <Problem missing="How many are there?" />
           </Field>
           <Field name="low">
             <FieldLabel>Order again from</FieldLabel>
@@ -330,7 +330,7 @@ function ProductForm() {
               value={values.low ?? usualLow}
               onValueChange={(low) => set({ low })}
             />
-            <FieldError />
+            <Problem missing="From how many?" />
           </Field>
         </FormGrid>
       </Section>
@@ -352,6 +352,16 @@ function ProductForm() {
         onConfirm={proceed}
       />
     </Form>
+  );
+}
+
+/** What is wrong with a number, in our words where nothing was written, and not in the browser's. */
+function Problem({ missing }: { missing: string }) {
+  return (
+    <>
+      <FieldError match="valueMissing">{missing}</FieldError>
+      <FieldError match="customError" />
+    </>
   );
 }
 

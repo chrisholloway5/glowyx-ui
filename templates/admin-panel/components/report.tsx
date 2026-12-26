@@ -261,6 +261,8 @@ function Rows({
   const me = useMe();
   const edges = "first:ps-4 last:pe-4 lg:first:ps-6 lg:last:pe-6";
   const figure = `${edges} font-mono text-[0.94em]`;
+  /** Each column has its share of the room, so that none moves when the figures come. */
+  const head = `${edges} @lg/records:w-[15%]`;
   const total = data?.total;
   const whole = total?.[show] ?? 0;
   const share = (part: number) =>
@@ -327,19 +329,19 @@ function Rows({
       <TableHeader>
         <TableRow>
           <TableHead className={edges}>{column}</TableHead>
-          <TableHead numeric className={edges}>
+          <TableHead numeric className={head}>
             Orders
           </TableHead>
-          <TableHead numeric className={`${edges} @max-lg/records:hidden print:table-cell`}>
+          <TableHead numeric className={`${head} @max-lg/records:hidden print:table-cell`}>
             Pieces
           </TableHead>
-          <TableHead numeric className={edges}>
+          <TableHead numeric className={head}>
             Sales
           </TableHead>
-          <TableHead numeric className={`${edges} @max-2xl/records:hidden print:table-cell`}>
+          <TableHead numeric className={`${head} @max-2xl/records:hidden print:table-cell`}>
             One order
           </TableHead>
-          <TableHead numeric className={`${edges} @max-lg/records:hidden print:table-cell`}>
+          <TableHead numeric className={`${head} @max-lg/records:hidden print:table-cell`}>
             Share
           </TableHead>
         </TableRow>
@@ -358,7 +360,9 @@ function Rows({
               // biome-ignore lint/suspicious/noArrayIndexKey: grey lines have nothing else
               <TableRow key={at}>
                 <TableCell colSpan={6} className={edges}>
-                  <Skeleton className="h-3.5 w-4/5" />
+                  <span className="flex h-[1lh] items-center">
+                    <Skeleton className="h-3.5 w-4/5" />
+                  </span>
                 </TableCell>
               </TableRow>
             ))}
@@ -368,7 +372,7 @@ function Rows({
           <TableHead scope="row" className={`${edges} font-semibold text-foreground`}>
             Together
           </TableHead>
-          {total ? cells(total, true) : <TableCell colSpan={5} />}
+          {total ? cells(total, true) : <TableCell colSpan={5}>&nbsp;</TableCell>}
         </TableRow>
       </TableFooter>
     </Table>
