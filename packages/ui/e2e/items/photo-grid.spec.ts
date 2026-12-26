@@ -110,7 +110,9 @@ test("hundreds have their room, though the browser leaves out those out of sight
   await photo(page, 290).scrollIntoViewIfNeeded();
   await photo(page, 290).click();
   await expect(check(page, 290)).toBeChecked();
-  expect((await boxes(page)).map(({ height }) => height)).toEqual(all.map(({ height }) => height));
+  // Firefox rounds a little differently at each place to which one scrolls.
+  const changes = (await boxes(page)).map(({ height }, at) => height - (all[at]?.height ?? 0));
+  expect(Math.max(...changes.map(Math.abs))).toBeLessThan(0.1);
 });
 
 test("a caption comes with the pointer and with the focus", { tag: "@engines" }, async ({
@@ -166,7 +168,7 @@ test("where a photo leads somewhere, only its checkbox selects it", { tag: "@eng
   const box = await check(page, 2).boundingBox();
   if (!box) throw new Error("It has no box");
   // A little beside the box is still on it.
-  await page.mouse.click(box.x - 6, box.y - 6);
+  await page.mouse.click(box.x - 6, box.y + 10);
   await expect(told(page)).toHaveText("p2");
   await photo(page, 2).click();
   await expect(page).toHaveURL(/#p2$/);

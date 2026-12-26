@@ -202,8 +202,9 @@ export const PhotoGridItem = forwardRef<HTMLElement, PhotoGridItemProps>(functio
     "photo-grid-item",
     cn(
       "m-0 box-border min-w-0 p-0",
+      // Twice the ratio, since shares of less than 1 in all would leave a part of the row empty.
       !isSquares &&
-        "max-w-full grow-(--glowyx-photo-grid-ratio) basis-[calc(var(--glowyx-photo-grid-ratio)*var(--glowyx-photo-grid-row))]",
+        "max-w-full grow-[calc(2*var(--glowyx-photo-grid-ratio))] basis-[calc(var(--glowyx-photo-grid-ratio)*var(--glowyx-photo-grid-row))]",
     ),
     {
       ...props,
