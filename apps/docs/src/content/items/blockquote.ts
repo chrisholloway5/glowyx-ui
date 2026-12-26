@@ -70,7 +70,7 @@ export default {
     {
       id: "source",
       title: "The source",
-      text: "What stands in a `blockquote` was said by the person quoted, so the name goes beside it: BlockquoteSource is the caption of the figure around both. Put the name of a book or an article in `cite`, and not the name of a person. The attribute `cite` of BlockquoteText takes an address, but no browser shows it: for a link that people can follow, put one in the source as well.",
+      text: "What stands in a `blockquote` was said by the person quoted, so the name goes beside it: BlockquoteSource is the caption of the figure around both. Put the name of a book or an article in `cite`, and not the name of a person. The attribute `cite` of BlockquoteText takes an address, but no browser shows it: for a link that people can follow, put one in the source as well. Put BlockquoteText itself into the Blockquote and not a component of yours that draws it: beside a source, Blockquote takes any other component for words, and sets them in a `blockquote` of their own.",
       code: '<BlockquoteSource>\n  Harbour office, <Link href="/rules">rules of 2026</Link>\n</BlockquoteSource>',
     },
     {
@@ -95,6 +95,8 @@ export default {
     { component: "BlockquoteText", rows: textProps },
     { component: "BlockquoteSource", rows: sourceProps, inherits: partsNote },
   ],
+  // Blockquote looks for its parts by their type, and a part with a control is another component.
+  panel: { controls: { BlockquoteText: { quoteMarks: false } } },
   variants: {
     axes: {
       variant: ["line", "marks", "card", "epigraph"],
