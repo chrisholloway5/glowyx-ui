@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-x",
+  "title": "Stethoscope with cross",
+  "category": "medicine",
+  "tags": [
+    "delete doctor",
+    "cancel doctor",
+    "doctor failed",
+    "close doctor",
+    "delete check-up",
+    "cancel check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-cross" }]
+}

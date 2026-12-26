@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-heart",
+  "title": "Stethoscope with heart",
+  "category": "medicine",
+  "tags": [
+    "loved doctor",
+    "liked doctor",
+    "doctor wishlist",
+    "health doctor",
+    "loved check-up",
+    "liked check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-heart" }]
+}

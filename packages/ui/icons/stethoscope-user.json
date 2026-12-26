@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-user",
+  "title": "Stethoscope with person",
+  "category": "medicine",
+  "tags": [
+    "my doctor",
+    "assigned doctor",
+    "doctor owner",
+    "personal doctor",
+    "my check-up",
+    "assigned check-up"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-user" }]
+}

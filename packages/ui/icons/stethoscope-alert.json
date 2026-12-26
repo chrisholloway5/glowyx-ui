@@ -1,0 +1,14 @@
+{
+  "id": "stethoscope-alert",
+  "title": "Stethoscope with alert",
+  "category": "medicine",
+  "tags": [
+    "doctor warning",
+    "doctor problem",
+    "doctor error",
+    "check doctor",
+    "check-up warning",
+    "check-up problem"
+  ],
+  "shapes": [{ "part": "stethoscope-beside" }, { "part": "badge-alert" }]
+}
