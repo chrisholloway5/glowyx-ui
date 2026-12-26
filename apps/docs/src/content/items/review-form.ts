@@ -247,7 +247,7 @@ export default {
     },
   ],
   size: {
-    limit: 6500,
+    limit: 5500,
     why: "It is a whole form in six parts, with a draft, steps and an answer.",
   },
   variants: {

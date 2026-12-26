@@ -555,8 +555,8 @@ export const ReviewFormRating = forwardRef<HTMLDivElement, ReviewFormRatingProps
           <span
             aria-hidden="true"
             data-slot="review-form-score"
-            // Its line is there from the start, wherever it stands.
-            className="min-h-lh font-medium text-muted-foreground"
+            // Its place is there from the start, beside the stars or below them.
+            className="min-h-lh min-w-20 font-medium text-muted-foreground"
           >
             {given[(over ?? held.rating) - 1]}
           </span>
@@ -831,7 +831,7 @@ export const ReviewFormPhotos = forwardRef<HTMLDivElement, ReviewFormPhotosProps
         >
           <FileUploadDropzone
             variant="compact"
-            className="cursor-auto items-start gap-2 border-transparent bg-transparent p-0 hover:bg-transparent"
+            className="-mx-px cursor-auto items-start gap-2 border-transparent bg-transparent p-0 hover:bg-transparent"
           >
             <FileUploadList className="contents">
               {(file) => (
