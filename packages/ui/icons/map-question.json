@@ -1,0 +1,7 @@
+{
+  "id": "map-question",
+  "title": "Map with question mark",
+  "category": "maps",
+  "tags": ["map help", "unknown map", "map missing", "which map", "area help", "unknown area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-question" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "map-x",
+  "title": "Map with cross",
+  "category": "maps",
+  "tags": ["delete map", "cancel map", "map failed", "close map", "delete area", "cancel area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-cross" }]
+}

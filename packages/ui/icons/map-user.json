@@ -1,0 +1,7 @@
+{
+  "id": "map-user",
+  "title": "Map with person",
+  "category": "maps",
+  "tags": ["my map", "assigned map", "map owner", "personal map", "my area", "assigned area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-user" }]
+}

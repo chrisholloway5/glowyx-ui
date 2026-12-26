@@ -1,0 +1,14 @@
+{
+  "id": "map-check",
+  "title": "Map with check",
+  "category": "maps",
+  "tags": [
+    "map done",
+    "approved map",
+    "confirmed map",
+    "map complete",
+    "area done",
+    "approved area"
+  ],
+  "shapes": [{ "part": "map" }, { "part": "badge-check" }]
+}

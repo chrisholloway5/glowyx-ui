@@ -1,0 +1,7 @@
+{
+  "id": "map-clock",
+  "title": "Map with clock",
+  "category": "maps",
+  "tags": ["map history", "recent map", "scheduled map", "map time", "area history", "recent area"],
+  "shapes": [{ "part": "map" }, { "part": "badge-clock" }]
+}
