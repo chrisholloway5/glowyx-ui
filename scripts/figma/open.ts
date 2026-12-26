@@ -2,8 +2,9 @@
 import type { Browser, CDPSession, Page } from "@playwright/test";
 import { build } from "vite";
 import { openPiece } from "../../packages/ui/e2e/pieces/page.ts";
+import { familyOf } from "./draft.ts";
 import type { Dyes } from "./dyes.ts";
-import { fontFiles } from "./fonts.ts";
+import { fontFiles, kitFonts } from "./fonts.ts";
 import type * as figmaRead from "./page/read.ts";
 import type { Changes, RawBox, RawGradient, Rect, Styles, Turned } from "./page/read.ts";
 import { moving } from "./recipes.ts";
@@ -108,9 +109,35 @@ html body{font-family:Inter;-webkit-font-smoothing:antialiased}
     });
   }, css);
   await openPiece(page, shown);
+  await inKitFonts(page);
   await page.addScriptTag({ content: await readerScript() });
   await calm(page);
   return page;
+}
+
+/** Lays words in a font of the system out in the one that the kit has in its place, or they'd get other lines there. */
+async function inKitFonts(page: Page): Promise<void> {
+  const others = await page.evaluate((known) => {
+    const all = [...document.querySelectorAll("body *")].map((element) =>
+      getComputedStyle(element),
+    );
+    const names = new Set(all.map(({ fontFamily }) => fontFamily));
+    return [...names].filter(
+      (name) => !known.some((font) => name.replaceAll('"', "").startsWith(font)),
+    );
+  }, Object.values(kitFonts));
+  if (others.length === 0) return;
+  await page.evaluate(
+    (fonts) => {
+      const all = [...document.querySelectorAll<HTMLElement>("body *")];
+      const found = all.map(
+        (element) => [element, fonts[getComputedStyle(element).fontFamily]] as const,
+      );
+      for (const [element, font] of found)
+        if (font) element.style.setProperty("font-family", `"${font}"`, "important");
+    },
+    Object.fromEntries(others.map((name) => [name, kitFonts[familyOf(name)]])),
+  );
 }
 
 /** Waits until the page is as it stays, and holds it there. */
