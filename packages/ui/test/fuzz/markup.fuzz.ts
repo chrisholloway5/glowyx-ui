@@ -14,7 +14,7 @@ import {
   rememberedScript,
 } from "../../src/lib/remembered.js";
 import { noOrphan, tidyText } from "../../src/lib/tidy-text.js";
-import { parseVtt } from "../../src/lib/webvtt.js";
+import { parseVtt, thumbnailAt } from "../../src/lib/webvtt.js";
 import { anyText, holds, reads, textOf } from "./fuzz.js";
 
 const markdown = [
@@ -53,6 +53,31 @@ holds(
   },
 );
 reads("completeMarkdown", markdown, completeMarkdown);
+/** Some words with a mark on both sides, or with an address behind them. */
+const marked = fc
+  .tuple(
+    fc.constantFrom("", "*", "**", "~~", "`", "["),
+    fc.array(fc.constantFrom("a", "word", "10", "é", "it's"), { minLength: 1, maxLength: 3 }),
+  )
+  .map(([mark, words]) =>
+    mark === "[" ? `[${words.join(" ")}](https://a.b/c_d)` : mark + words.join(" ") + mark,
+  );
+holds(
+  "completeMarkdown shows the words that have arrived, with every mark closed",
+  [fc.array(marked, { minLength: 1, maxLength: 4 }), fc.nat()],
+  (pieces, cut) => {
+    const whole = pieces.join(" ");
+    expect(completeMarkdown(whole)).toBe(whole);
+    const arrived = whole.slice(0, 1 + (cut % whole.length));
+    const completed = completeMarkdown(arrived);
+    const words = (text: string) => text.replace(/\]\([^)]*\)?|[*~`[\]]/g, "").trim();
+    expect(words(completed)).toBe(words(arrived));
+    for (const mark of ["*", "~", "`"]) expect(completed.split(mark).length % 2).toBe(1);
+    // "[1]" is a text as well, and stays as it is.
+    if (!arrived.endsWith("]"))
+      expect(completed.split("[")).toHaveLength(completed.split("](https://a.b/c_d)").length);
+  },
+);
 
 const vtt = [
   ..."<>&;:.,- \n\tav/1",
@@ -68,7 +93,7 @@ const vtt = [
     "<00:01.500>",
   ],
   ...["&amp;", "&lt;", "&#x41;", "&#9999999999;", "NOTE", "STYLE", "\ufeff", "1:00:00,000"],
-  "00:01.000 --> 00:02.000\n",
+  ...["00:01.000 --> 00:02.000\n", "00:02.000 --> 00:02.000\n"],
 ];
 reads("parseVtt", vtt, (text) => {
   const cues = parseVtt(text);
@@ -79,6 +104,22 @@ reads("parseVtt", vtt, (text) => {
     expect(cue.text).not.toBe("");
   }
 });
+holds(
+  "thumbnailAt gives the picture that began last, until it ends",
+  [
+    fc.array(fc.tuple(fc.nat(30), fc.integer({ min: 1, max: 9 })), { maxLength: 8 }),
+    fc.integer({ min: -1, max: 45 }),
+  ],
+  (all, seconds) => {
+    const cues = all
+      .sort(([a], [b]) => a - b)
+      .map(([start, length], i) => ({ id: `${i}`, start, end: start + length, text: `${i}.png` }));
+    const last = cues.filter(({ start }) => start <= seconds).at(-1);
+    expect(thumbnailAt(cues, seconds)?.src).toBe(
+      last && seconds < last.end ? last.text : undefined,
+    );
+  },
+);
 const time = (ms: number) => new Date(ms).toISOString().slice(11, 23);
 holds(
   "parseVtt reads back what a file says",
@@ -175,6 +216,58 @@ for (const locale of ["en", "de", "fr", "es", "pl"]) {
     expect(tidyText(once, { locale })).toBe(once);
   });
 }
+/**
+ * What people type, and what is printed for it. No piece says anything about the one beside it: the
+ * range has words around it, since two numbers in a row can be one of a phone.
+ */
+const always = [
+  "word",
+  "a-b",
+  "2026-12-26",
+  "`it's`",
+  "https://a.b/it's",
+  '<b title="it\'s">',
+  "a.txt",
+];
+const printed: Record<string, [typed: string, tidy: string][]> = {
+  en: [
+    ['"word"', "“word”"],
+    ["it's", "it’s"],
+    ["'90s", "’90s"],
+    ["5'10\"", "5′10″"],
+    ["p. 10-12 f.", "p. 10–12 f."],
+    ["wait...", "wait…"],
+    ["a -- b", "a—b"],
+    ['("so")', "(“so”)"],
+    ["\"He said 'no'\"", "“He said ‘no’”"],
+    ["'yes',", "‘yes’,"],
+  ],
+  de: [
+    ['"Wort"', "„Wort“"],
+    ["geht's", "geht’s"],
+    ["p. 10-12 f.", "p. 10–12 f."],
+    ["wart...", "wart…"],
+    ["a -- b", "a\u00a0– b"],
+    ["\"Er sagt 'nein'\"", "„Er sagt ‚nein‘“"],
+  ],
+  es: [
+    ['"sol"', "«sol»"],
+    ["p. 10-12 f.", "p. 10–12 f."],
+    ["a -- b -- c", "a —b— c"],
+    ['¿"qué"?', "¿«qué»?"],
+  ],
+};
+for (const [locale, pairs] of Object.entries(printed)) {
+  const pair = fc.constantFrom(...pairs, ...always.map((text) => [text, text] as const));
+  holds(
+    `tidyText in ${locale} puts the right sign for each that was typed`,
+    [fc.array(pair, { minLength: 1, maxLength: 6 }), fc.constantFrom(" ", "\n")],
+    (all, between) => {
+      const [typed = "", tidy] = [0, 1].map((side) => all.map((one) => one[side]).join(between));
+      expect(tidyText(typed, { locale })).toBe(tidy);
+    },
+  );
+}
 reads("noOrphan", prose, (text) => {
   const tied = noOrphan(text);
   const words = (all: string) => all.replace(/\s+/g, " ");
@@ -204,6 +297,57 @@ holds(
     const page = new DOMParser().parseFromString(feed, "application/xml");
     expect(page.querySelector("parsererror")).toBeNull();
     expect(page.querySelectorAll("entry")).toHaveLength(entries.length);
+  },
+);
+/** An attribute with any marks around it, or with none, and signs in it that mean something elsewhere. */
+const attribute = fc
+  .tuple(
+    fc.constantFrom("href", "SRC", "title", "data-src", "alt", "cite"),
+    fc.constantFrom('"', "'", ""),
+    textOf(["/a", "b", "?c=1", "#d", "&amp;", "https://e.f", "..", "mailto:g"], 4),
+    fc.constantFrom("", ">", "/>", " src=x ", "'", '"'),
+  )
+  .map(([name, mark, value, extra]) => {
+    const inside = `${value}${extra}`.replaceAll(mark || /[\s"'<>=`]/g, "");
+    return inside || mark ? `${name}=${mark}${inside}${mark}` : name;
+  });
+const html = fc
+  .array(
+    fc.oneof(
+      fc.constantFrom("a", " ", 'href="/b"', "&lt;a href='/c'&gt;", "</a>", "<br>", "<!-- c -->"),
+      fc
+        .tuple(fc.constantFrom("a", "IMG", "code"), fc.array(attribute, { maxLength: 3 }))
+        .map(([name, all]) => `<${[name, ...all].join(" ")} >`),
+    ),
+    { maxLength: 6 },
+  )
+  .map((all) => all.join(""))
+  // XML can't hold these signs, and they are left out.
+  .filter((text) => !/[\p{Cc}\p{Cs}\ufffe\uffff]/u.test(text));
+holds(
+  "toAtom makes the addresses of an entry whole, and changes nothing else in it",
+  [html],
+  (html) => {
+    const base = "https://a.example/b/";
+    const feed = toAtom({
+      title: "News",
+      url: "https://a.example/",
+      feedUrl: "https://a.example/feed.xml",
+      entries: [{ id: "1", url: base, title: "One", updated: "2026-12-26", html }],
+    });
+    const entry = new DOMParser().parseFromString(feed, "application/xml").querySelector("content");
+    const [given, made] = [html, entry?.textContent ?? ""].map((text) => {
+      const { body } = new DOMParser().parseFromString(text, "text/html");
+      for (const element of body.querySelectorAll("*")) {
+        for (const { name, value } of [...element.attributes]) {
+          if (!["href", "src", "cite"].includes(name)) continue;
+          const isAddress = URL.canParse(value, base);
+          element.setAttribute(name, isAddress ? new URL(value, base).href : value.trim());
+        }
+      }
+      return body.innerHTML;
+    });
+    expect(made).toBe(given);
   },
 );
 
@@ -276,5 +420,6 @@ holds(
     const cookie = `${encodeURIComponent(key)}=${encodeURIComponent(encodeRemembered(value, version))}`;
     const read = cookieText(`x=1; ${cookie}; y=2`, key);
     expect(decodeRemembered(read, { version, days: 1 })).toEqual(JSON.parse(JSON.stringify(value)));
+    expect(decodeRemembered(read, { version: `${version}x`, days: 1 })).toBeUndefined();
   },
 );
