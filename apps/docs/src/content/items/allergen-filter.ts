@@ -220,8 +220,16 @@ export default {
   ],
   props: [
     { component: "AllergenFilter", rows: filter, inherits: renderNote("div") },
-    { component: "AllergenMarks", rows: marks, inherits: renderNote("ul") },
-    { component: "AllergenKey", rows: key, inherits: renderNote("dl") },
+    {
+      component: "AllergenMarks",
+      rows: marks,
+      inherits: { ...renderNote("div"), text: "Also takes any ul attribute. More on render in" },
+    },
+    {
+      component: "AllergenKey",
+      rows: key,
+      inherits: { ...renderNote("div"), text: "Also takes any dl attribute. More on render in" },
+    },
     { component: "Allergen", rows: allergen },
     { component: "AllergenChoice", rows: choice },
     { component: "AllergenFacts", rows: facts },

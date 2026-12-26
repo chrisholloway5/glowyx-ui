@@ -179,7 +179,14 @@ export default {
     },
   ],
   props: [
-    { component: "JourneyCard", rows: card, inherits: renderNote("article") },
+    {
+      component: "JourneyCard",
+      rows: card,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any article attribute. More on render in",
+      },
+    },
     { component: "JourneyCardLeg", rows: leg },
   ],
   variants: {

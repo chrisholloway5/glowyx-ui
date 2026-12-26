@@ -179,7 +179,14 @@ export default {
     },
   ],
   props: [
-    { component: "BalanceCard", rows: card, inherits: renderNote("article") },
+    {
+      component: "BalanceCard",
+      rows: card,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any article attribute. More on render in",
+      },
+    },
     { component: "BalanceCardFigure", rows: figure },
   ],
   variants: {
