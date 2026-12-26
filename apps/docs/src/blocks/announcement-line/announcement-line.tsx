@@ -17,7 +17,7 @@ const key = "announcement-line";
 const closedBefore = "[html[data-remembered-announcement-line=true]_&]:hidden";
 
 export interface AnnouncementLineProps
-  extends Pick<BannerProps, "tone" | "variant" | "id" | "className" | "style" | "ref"> {
+  extends Pick<BannerProps, "tone" | "variant" | "id" | "className" | "style"> {
   message?: Announcement | null;
   /** Whether people can close it. Without the button it is always there. */
   closable?: boolean;
