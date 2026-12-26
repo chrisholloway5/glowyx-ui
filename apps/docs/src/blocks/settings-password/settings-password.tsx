@@ -39,6 +39,8 @@ import {
 } from "./settings-password-data";
 import { pretendToSave, pretendToSend } from "./settings-password-sample";
 
+const saidNow = (text: string) => ({ text, at: Date.now() });
+
 export interface PasswordChange {
   /** `null` for a first password. */
   current: string | null;
@@ -134,7 +136,7 @@ export function SettingsPassword({
     onDone: (data, change) => {
       const signedOut = data?.signedOut ?? (change.signOutOthers ? devices : 0);
       const text = change.current === null ? labels.doneFirst : labels.done(signedOut);
-      setDone({ text: isSample ? labels.sample : text, at: Date.now() });
+      setDone(saidNow(isSample ? labels.sample : text));
       setIsAgain(false);
       if (!isSample) setLast({ of: hasPassword, has: true });
     },
@@ -164,7 +166,11 @@ export function SettingsPassword({
   const at = done && !isSample ? done.at : changedAt;
 
   return (
-    <SettingsPanel {...props} id={id} className={cn("wrap-break-word mx-auto max-w-3xl", className)}>
+    <SettingsPanel
+      {...props}
+      id={id}
+      className={cn("wrap-break-word mx-auto max-w-3xl", className)}
+    >
       <SettingsPanelHeader>
         <SettingsPanelTitle render={<Heading />}>
           {title ?? (has ? labels.title : labels.firstTitle)}
