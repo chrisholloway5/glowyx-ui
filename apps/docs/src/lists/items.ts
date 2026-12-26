@@ -1293,6 +1293,7 @@ import popoverItem from "../content/items/popover.ts";
 import popoverLayoutItem from "../content/items/popover-layout.ts";
 import popoverLayoutContextItem from "../content/items/popover-layout-context.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
+import portfolioItem from "../content/items/portfolio.ts";
 import portraitFiguresItem from "../content/items/portrait-figures.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import presenceItem from "../content/items/presence.ts";
@@ -2440,6 +2441,7 @@ export const items = listOf(
   variantPickerItem,
   voucherItem,
   wishlistButtonItem,
+  portfolioItem,
   softwareSiteItem,
   articleEndItem,
   bentoGalleryItem,

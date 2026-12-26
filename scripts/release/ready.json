@@ -2,7 +2,7 @@
   "version": "0.3.0",
   "counts": {
     "components": 659,
-    "templates": 1,
+    "templates": 2,
     "icons": 7085,
     "fonts": 532,
     "variables": 885,
@@ -311,6 +311,7 @@
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
     },
     "templates": {
+      "portfolio": "Portfolio | A website for one person who shows their work and wants to be asked for more.",
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
     },
     "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." },
