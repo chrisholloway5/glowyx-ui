@@ -202,6 +202,25 @@ for (const { id, pages, size } of templates) {
       await expect(page.locator("h1").first()).toHaveText(heading, { useInnerText: true });
     });
 
+    test("says that a page is on its way when that takes a while", async ({ page, context }) => {
+      test.skip(further.length === 0, "it has one page");
+      const { link, heading } = await besideLink(page, context);
+      let answer = () => {};
+      const isAnswered = new Promise<void>((done) => {
+        answer = done;
+      });
+      await page.route(/_rsc=/, async (route) => {
+        await isAnswered;
+        await route.fallback();
+      });
+      const sign = page.locator("[data-page-coming]");
+      await link.click();
+      await expect(sign).toHaveCSS("opacity", "1");
+      answer();
+      await expect(page.locator("h1").first()).toHaveText(heading, { useInnerText: true });
+      await expect(sign).toHaveCount(0);
+    });
+
     // The page for wrong addresses is one that people see too.
     for (const path of [...paths, "/404/"]) {
       const shown: Shown = { id, kind: "template", show: path, open: openTemplate };
