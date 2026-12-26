@@ -203,4 +203,11 @@ export default {
     "DrawerBar's text names the drawer. A body that scrolls and has nothing to focus becomes a region with that name. The edge of a resizable drawer is a separator that says its width.",
   motion:
     "Slides in as every Drawer does. A floating one, or one with a body, moves aside a little when another opens from it. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-drawer-layout-bar-height",
+      default: "3.5rem",
+      description: "The least height of the bar with the title.",
+    },
+  ],
 } as const satisfies Item;

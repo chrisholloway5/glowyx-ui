@@ -194,4 +194,17 @@ export default {
   motion:
     "Follows the finger, and slides to its height over 250 ms. With reduced motion it goes there at once.",
   size: { limit: 4400, why: "The heights, the handle and the footer that stays in sight." },
+  variables: [
+    {
+      name: "--glowyx-bottom-sheet-radius",
+      type: "radius",
+      default: "1.25rem",
+      description: "The two corners at the top.",
+    },
+    {
+      name: "--glowyx-bottom-sheet-width",
+      default: "40rem",
+      description: "The most width of a sheet that isn't as wide as the window.",
+    },
+  ],
 } as const satisfies Item;

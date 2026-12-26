@@ -210,4 +210,16 @@ export default {
     limit: 3500,
     why: "Eight parts, the loading and keeping of what a card shows, and the group.",
   },
+  variables: [
+    {
+      name: "--glowyx-hover-card-width",
+      default: "20rem",
+      description: "How wide it is.",
+    },
+    {
+      name: "--glowyx-hover-card-gap",
+      default: "0.75rem",
+      description: "The space between two of its parts.",
+    },
+  ],
 } as const satisfies Item;

@@ -67,8 +67,8 @@ const corners = {
 
 const sizes = {
   round: {
-    md: "size-12 [&_svg:not([class*='size-'])]:size-5",
-    lg: "size-14 [&_svg:not([class*='size-'])]:size-6",
+    md: "size-(--glowyx-speed-dial-size,--spacing(12)) [&_svg:not([class*='size-'])]:size-5",
+    lg: "size-(--glowyx-speed-dial-size,--spacing(14)) [&_svg:not([class*='size-'])]:size-6",
   },
   pill: {
     md: "h-auto min-h-12 gap-2.5 px-5 py-1.5 text-base [&_svg:not([class*='size-'])]:size-5",
@@ -374,7 +374,7 @@ export const SpeedDialContent = forwardRef<HTMLDivElement, SpeedDialContentProps
             data-direction={direction}
             className={mergeClassName(
               [
-                "group/speed-dial flex max-h-(--available-height) max-w-(--available-width) gap-2 overflow-auto p-3 outline-none [scrollbar-width:thin]",
+                "group/speed-dial flex max-h-(--available-height) max-w-(--available-width) gap-(--glowyx-speed-dial-gap,--spacing(2)) overflow-auto p-3 outline-none [scrollbar-width:thin]",
                 "*:pointer-events-auto",
                 "transition-opacity duration-100 ease-out data-ending-style:opacity-0 motion-reduce:transition-none",
                 isRow ? "flex-row" : "flex-col",
@@ -404,8 +404,8 @@ const itemClasses = {
     "transition-[opacity,scale,translate] duration-150 ease-out group-data-starting-style/speed-dial:scale-75 group-data-starting-style/speed-dial:opacity-0 motion-reduce:transition-none",
   ].join(" "),
   circle: [
-    "flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-popover text-popover-foreground shadow-md transition-[color,background-color,border-color] duration-150 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-5",
-    "group-data-highlighted/speed-dial-item:border-primary group-data-highlighted/speed-dial-item:bg-primary group-data-highlighted/speed-dial-item:text-primary-foreground",
+    "flex size-(--glowyx-speed-dial-action-size,--spacing(11)) shrink-0 items-center justify-center rounded-full border border-border bg-popover text-popover-foreground shadow-md transition-[color,background-color,border-color] duration-150 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-5",
+    "group-data-highlighted/speed-dial-item:border-(color:--glowyx-speed-dial-action-fill,--theme(--color-primary)) group-data-highlighted/speed-dial-item:bg-(--glowyx-speed-dial-action-fill,--theme(--color-primary)) group-data-highlighted/speed-dial-item:text-primary-foreground",
     "group-data-disabled/speed-dial-item:border-border! group-data-disabled/speed-dial-item:bg-muted! group-data-disabled/speed-dial-item:text-muted-foreground!",
     "group-data-disabled/speed-dial-item:group-data-highlighted/speed-dial-item:border-foreground!",
     "forced-colors:group-data-highlighted/speed-dial-item:bg-[Highlight] forced-colors:group-data-highlighted/speed-dial-item:text-[HighlightText] forced-colors:group-data-highlighted/speed-dial-item:forced-color-adjust-none",

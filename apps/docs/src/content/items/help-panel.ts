@@ -256,4 +256,11 @@ export default {
     limit: 5000,
     why: "Five parts in one file: the topics with loading and the way back, the link, the content, and three frames for wide, narrow and phone.",
   },
+  variables: [
+    {
+      name: "--glowyx-help-panel-width",
+      default: "24rem",
+      description: "How wide the panel is beside the page.",
+    },
+  ],
 } as const satisfies Item;

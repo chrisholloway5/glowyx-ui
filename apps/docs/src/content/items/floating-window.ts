@@ -280,4 +280,17 @@ export default {
   accessibility:
     "A dialog that isn't modal, named by its title. All that dragging does goes without it: a menu in the head has the corners, the centre and the arrow keys, and the edges are separators with a name and a value in pixels. Focus goes to the window when it opens and back to the trigger when it closes. A window that is open from the start doesn't take it.",
   motion: "It fades in and out and grows a little. With reduced motion it is simply there.",
+  variables: [
+    {
+      name: "--glowyx-floating-window-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-dialog, 1rem)",
+      description: "The corner of a window. As a sheet on a phone it has corners of its own.",
+    },
+    {
+      name: "--glowyx-floating-window-bar-height",
+      default: "2.75rem",
+      description: "The least height of the bar that moves it.",
+    },
+  ],
 } as const satisfies Item;
