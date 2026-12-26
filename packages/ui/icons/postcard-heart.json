@@ -1,0 +1,14 @@
+{
+  "id": "postcard-heart",
+  "title": "Postcard with heart",
+  "category": "mail",
+  "tags": [
+    "loved postcard",
+    "liked postcard",
+    "postcard wishlist",
+    "health postcard",
+    "loved greeting",
+    "liked greeting"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-heart" }]
+}

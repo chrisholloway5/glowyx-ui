@@ -1,0 +1,14 @@
+{
+  "id": "postcard-alert",
+  "title": "Postcard with alert",
+  "category": "mail",
+  "tags": [
+    "postcard warning",
+    "postcard problem",
+    "postcard error",
+    "check postcard",
+    "greeting warning",
+    "greeting problem"
+  ],
+  "shapes": [{ "part": "postcard-beside" }, { "part": "badge-alert" }]
+}
