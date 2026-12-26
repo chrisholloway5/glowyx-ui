@@ -1,0 +1,17 @@
+{
+  "id": "phone-check",
+  "title": "Phone with check",
+  "category": "calls",
+  "tags": [
+    "call done",
+    "approved call",
+    "confirmed call",
+    "call complete",
+    "telephone done",
+    "approved telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

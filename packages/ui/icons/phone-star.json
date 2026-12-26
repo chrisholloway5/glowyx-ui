@@ -1,0 +1,17 @@
+{
+  "id": "phone-star",
+  "title": "Phone with star",
+  "category": "calls",
+  "tags": [
+    "favorite call",
+    "featured call",
+    "best call",
+    "rate call",
+    "favorite telephone",
+    "featured telephone"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

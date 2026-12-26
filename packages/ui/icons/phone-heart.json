@@ -1,0 +1,20 @@
+{
+  "id": "phone-heart",
+  "title": "Phone with heart",
+  "category": "calls",
+  "tags": [
+    "crisis line",
+    "loved call",
+    "liked call",
+    "call wishlist",
+    "health call",
+    "loved telephone",
+    "helpline",
+    "suicide prevention",
+    "talk"
+  ],
+  "shapes": [
+    { "part": "phone" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

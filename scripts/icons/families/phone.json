@@ -1,0 +1,135 @@
+{
+  "id": "phone",
+  "title": "Phone",
+  "category": "calls",
+  "names": ["call", "telephone"],
+  "shapes": [{ "part": "phone" }],
+  "badges": [
+    "check",
+    "x",
+    "alert",
+    "pause",
+    "minus",
+    "play",
+    "pencil",
+    "dollar",
+    "search",
+    "ban",
+    "clock",
+    "medical",
+    "lock",
+    "zap",
+    "star",
+    "shield",
+    "cog",
+    "up",
+    "left",
+    "question",
+    "info",
+    "heart",
+    "key",
+    "sync",
+    "mail",
+    "bell",
+    "eye",
+    "home",
+    "flag",
+    "swap",
+    "sparkle",
+    "moon"
+  ],
+  "corner": "top",
+  "own": {
+    "pause": {
+      "tags": [
+        "call hold",
+        "pause call",
+        "call on hold",
+        "hold call",
+        "suspended call",
+        "pause telephone",
+        "on hold",
+        "wait",
+        "pause"
+      ]
+    },
+    "dollar": {
+      "tags": [
+        "cost per minute",
+        "call price",
+        "call cost",
+        "paid call",
+        "call payment",
+        "telephone price",
+        "tariff",
+        "charge",
+        "price"
+      ]
+    },
+    "ban": {
+      "tags": [
+        "call block",
+        "blocked call",
+        "no call",
+        "forbidden call",
+        "not allowed call",
+        "blocked telephone",
+        "reject",
+        "unwanted",
+        "spam"
+      ]
+    },
+    "medical": {
+      "tags": [
+        "medical app",
+        "medical call",
+        "health call",
+        "call for patients",
+        "emergency call",
+        "medical telephone",
+        "telemedicine",
+        "phone",
+        "doctor"
+      ]
+    },
+    "zap": {
+      "tags": [
+        "call emergency",
+        "fast call",
+        "instant call",
+        "call power",
+        "call automation",
+        "fast telephone",
+        "112",
+        "911",
+        "sos"
+      ]
+    },
+    "heart": {
+      "tags": [
+        "crisis line",
+        "loved call",
+        "liked call",
+        "call wishlist",
+        "health call",
+        "loved telephone",
+        "helpline",
+        "suicide prevention",
+        "talk"
+      ]
+    },
+    "sync": {
+      "tags": [
+        "call back",
+        "phone rotate",
+        "refresh call",
+        "sync call",
+        "update call",
+        "renew call",
+        "return call",
+        "ring again",
+        "later"
+      ]
+    }
+  }
+}
