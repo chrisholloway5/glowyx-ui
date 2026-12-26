@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-clock",
+  "title": "Megaphone with clock",
+  "category": "marketing",
+  "tags": [
+    "announcement history",
+    "recent announcement",
+    "scheduled announcement",
+    "announcement time",
+    "campaign history",
+    "recent campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-clock" }]
+}

@@ -26,7 +26,8 @@
     "bookmark",
     "list",
     "crown",
-    "dot"
+    "dot",
+    "swap"
   ],
   "own": {
     "shield": {

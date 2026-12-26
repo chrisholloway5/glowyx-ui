@@ -1,0 +1,14 @@
+{
+  "id": "file-swap",
+  "title": "File with two arrows",
+  "category": "files",
+  "tags": [
+    "transfer document",
+    "exchange document",
+    "swap document",
+    "replace document",
+    "transfer page",
+    "exchange page"
+  ],
+  "shapes": [{ "part": "file" }, { "part": "badge-swap" }]
+}

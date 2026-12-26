@@ -36,7 +36,9 @@
     "flag",
     "swap",
     "sparkle",
-    "moon"
+    "moon",
+    "globe",
+    "user"
   ],
   "corner": "top",
   "own": {
@@ -130,6 +132,7 @@
         "ring again",
         "later"
       ]
-    }
+    },
+    "globe": { "title": "International call" }
   }
 }

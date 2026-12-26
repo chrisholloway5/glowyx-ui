@@ -63,7 +63,8 @@
     "euro",
     "down",
     "up",
-    "info"
+    "info",
+    "share"
   ],
   "inside": [12, 10.5, 1.25],
   "own": {
@@ -83,6 +84,7 @@
       ]
     },
     "sparkle": { "allow": { "double": "a sparkle has four points, a plus has four blunt arms" } },
-    "fuel": { "allow": { "sliver": "the hose of the pump is thin in every size" } }
+    "fuel": { "allow": { "sliver": "the hose of the pump is thin in every size" } },
+    "share": { "title": "Share location" }
   }
 }

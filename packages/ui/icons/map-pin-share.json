@@ -1,0 +1,17 @@
+{
+  "id": "map-pin-share",
+  "title": "Share location",
+  "category": "maps",
+  "tags": [
+    "share location",
+    "open location",
+    "export location",
+    "external location",
+    "share place",
+    "open place"
+  ],
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-arrow-out", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
+}

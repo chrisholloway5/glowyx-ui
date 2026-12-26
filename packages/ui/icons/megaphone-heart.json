@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-heart",
+  "title": "Megaphone with heart",
+  "category": "marketing",
+  "tags": [
+    "loved announcement",
+    "liked announcement",
+    "announcement wishlist",
+    "health announcement",
+    "loved campaign",
+    "liked campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-heart" }]
+}
