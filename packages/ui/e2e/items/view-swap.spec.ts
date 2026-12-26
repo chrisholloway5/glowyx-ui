@@ -128,6 +128,14 @@ test("the margins of a view count for the height it begins from", everywhere, as
   expect(await height(root)).toBeCloseTo(before, 0);
 });
 
+test("a change out of sight leaves the box as high as its view", everywhere, async ({ page }) => {
+  const root = await open(page, "OutOfSight");
+  await go(page, "two");
+  await page.getByRole("button", { name: "Show" }).click();
+  await expect(page.getByText("two").last()).toBeVisible();
+  expect(await height(root)).toBeCloseTo(260, 0);
+});
+
 test(
   "the focus goes to the new view only when it was in the old one",
   everywhere,

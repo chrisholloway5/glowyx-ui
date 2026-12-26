@@ -177,9 +177,10 @@ export const ViewSwap = forwardRef<HTMLElement, ViewSwapProps>(function ViewSwap
       ? box.offsetHeight
       : last.offsetHeight + px(margins.marginTop) + px(margins.marginBottom);
     move.current?.cancel();
-    const to = px(getComputedStyle(box).height);
+    // No number in a part of the page that isn't shown: it would come up with a box of no height.
+    const to = Number.parseFloat(getComputedStyle(box).height);
     const heights = [{ height: `${from}px` }, { height: `${to}px` }];
-    const animation = box.animate(tallest ? null : heights, {
+    const animation = box.animate(tallest || Number.isNaN(to) ? null : heights, {
       duration: length,
       easing: "cubic-bezier(0, 0, 0.2, 1)",
     });

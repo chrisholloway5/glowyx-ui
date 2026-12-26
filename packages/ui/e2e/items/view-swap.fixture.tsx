@@ -106,6 +106,31 @@ export function Margins() {
   );
 }
 
+/** In a part of the page that isn't shown at first, as in a window that is closed. */
+export function OutOfSight() {
+  const [value, setValue] = useState("one");
+  const [shown, setShown] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setValue("two")}>
+        two
+      </button>
+      <button type="button" onClick={() => setShown(true)}>
+        Show
+      </button>
+      <div style={{ display: shown ? "block" : "none" }}>
+        <ViewSwap value={value} duration={20}>
+          {["one", "two"].map((name) => (
+            <ViewSwapPanel key={name} value={name}>
+              <div style={{ height: heights[name] }}>{name}</div>
+            </ViewSwapPanel>
+          ))}
+        </ViewSwap>
+      </div>
+    </>
+  );
+}
+
 /** A first view that a choice from a list ends. */
 export function AfterAChoice() {
   const [country, setCountry] = useState<string | null>(null);
