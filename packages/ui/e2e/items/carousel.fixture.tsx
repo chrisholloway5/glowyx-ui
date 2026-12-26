@@ -266,3 +266,14 @@ export const Field = () => (
     </Carousel>
   </Frame>
 );
+
+/** In a row beside something that is higher. */
+export const Beside = () => (
+  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+    <Carousel label="Rooms">
+      <CarouselViewport>{slides(3)}</CarouselViewport>
+      <Controls />
+    </Carousel>
+    <p style={{ height: 900 }}>All about them</p>
+  </div>
+);
