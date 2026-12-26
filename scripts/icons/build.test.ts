@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { deserialize, serialize } from "node:v8";
 import sharp from "sharp";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { build, componentName, indexSource, moduleSource } from "./build.ts";
+import { build, componentName, indexSource, moduleSource, moduleTypes } from "./build.ts";
 import { iconsFolder, readDrawing } from "./drawing.ts";
 import type { Made } from "./make.ts";
 import { large, save, sheet } from "./sheet.ts";
@@ -31,22 +31,31 @@ it("names components after the drawing and the style", () => {
   expect(componentName("volume-1", "bold")).toBe("Volume1BoldIcon");
 });
 
-it("writes path data that styles share once", () => {
-  const source = moduleSource(
-    "x",
-    new Map([
-      ["outline", { stroke: { d: "M1 1h2", width: 1.5 } }],
-      ["thin", { stroke: { d: "M1 1h2", width: 1 } }],
-      ["solid", { fill: "M5 5h2v2Z" }],
-    ]),
-    true,
-  );
+it("writes path data that styles share once, and a module for several drawings", () => {
+  const arts: Made["arts"] = new Map([
+    ["outline", { stroke: { d: "M1 1h2", width: 1.5 } }],
+    ["thin", { stroke: { d: "M1 1h2", width: 1 } }],
+    ["solid", { fill: "M5 5h2v2Z" }],
+  ]);
+  const y: Made["arts"] = new Map([
+    ["outline", { fill: "M2 2Z" }],
+    ["solid", { fill: "M2 2Z" }],
+  ]);
+  const source = moduleSource([
+    { id: "x", arts, mirror: true },
+    { id: "y", arts: y },
+  ]);
   expect(source).toBe(`import { createIcon } from "../lib/create-icon.js";
 const d0 = "M1 1h2";
 export const XIcon = /* @__PURE__ */ createIcon("XIcon", { stroke: { d: d0, width: 1.5 }, mirror: true });
 export const XThinIcon = /* @__PURE__ */ createIcon("XThinIcon", { stroke: { d: d0, width: 1 }, mirror: true });
 export const XSolidIcon = /* @__PURE__ */ createIcon("XSolidIcon", { fill: "M5 5h2v2Z", mirror: true });
+const d1 = "M2 2Z";
+export const YIcon = /* @__PURE__ */ createIcon("YIcon", { fill: d1 });
+export const YSolidIcon = /* @__PURE__ */ createIcon("YSolidIcon", { fill: d1 });
 `);
+  expect(moduleSource([])).toBe("export {};\n");
+  expect(moduleTypes([])).toBe("export {};\n");
 });
 
 it("writes modules, types, an index and plain files for the drawings it is given", async () => {
@@ -54,13 +63,19 @@ it("writes modules, types, an index and plain files for the drawings it is given
   const svg = join(folder, "svg");
   expect(await build({ ids: ["bell", "arrow-right"], out, svg })).toEqual([]);
   const read = (...path: string[]) => readFileSync(join(folder, ...path), "utf8");
-  expect(read("icons", "bell.js")).toContain("export const BellDuotoneIcon");
-  expect(read("icons", "arrow-right.js")).toContain("mirror: true");
-  expect(read("icons", "bell.d.ts")).toContain(
+  expect(read("icons", "icons-be.js")).toContain("export const BellDuotoneIcon");
+  expect(read("icons", "icons-ar.js")).toContain("mirror: true");
+  expect(read("icons", "icons-be.d.ts")).toContain(
     "/** Bell, solid. */\nexport declare const BellSolidIcon: Icon;",
   );
   expect(read("icons", "index.js")).toBe(indexSource(["bell", "arrow-right"]));
-  expect(read("icons", "index.d.ts")).toContain("export type { Icon, IconProps }");
+  expect(read("icons", "index.js")).toContain(' BellDuotoneIcon } from "./icons-be.js";');
+  expect(
+    read("icons", "index.d.ts"),
+  ).toBe(`export type { Icon, IconProps } from "../lib/create-icon.js";
+export * from "./icons-ar.js";
+export * from "./icons-be.js";
+`);
   for (const style of styles) expect(read("svg", style, "bell.svg")).toMatch(/^<svg /);
   const { icons } = JSON.parse(read("svg", "icons.json"));
   expect(icons[1]).toMatchObject({ id: "arrow-right", category: "arrows", mirror: true });
@@ -84,7 +99,7 @@ it("keeps what it made until the drawing or a part of it changes", async () => {
   const options = { ids: ["bell"], from, out, kept };
   const built = async () => {
     expect(await build(options)).toEqual([]);
-    return readFileSync(join(out, "bell.js"), "utf8");
+    return readFileSync(join(out, "icons-be.js"), "utf8");
   };
   const first = await built();
 
@@ -102,7 +117,7 @@ it("keeps what it made until the drawing or a part of it changes", async () => {
   const drawing = JSON.parse(readFileSync(join(from, "bell.json"), "utf8"));
   writeFileSync(join(from, "bell.json"), JSON.stringify({ ...drawing, title: "Loud bell" }));
   expect(await built()).toBe(first);
-  expect(readFileSync(join(out, "bell.d.ts"), "utf8")).toContain("/** Loud bell, solid. */");
+  expect(readFileSync(join(out, "icons-be.d.ts"), "utf8")).toContain("/** Loud bell, solid. */");
 
   mark();
   const part = join(from, "parts", "bell.json");

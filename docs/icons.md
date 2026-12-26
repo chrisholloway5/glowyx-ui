@@ -75,6 +75,6 @@ Draw from the thing itself and these rules. Don't open, copy or trace another ic
 6. `npm run icons:check` checks the whole set. It looks only at what has changed since the last time, which takes a few seconds, and compares every drawing with all others: no two may look the same or have the same title. `node scripts/icons/check.ts --all` looks at everything again and lists every remark, as CI does.
 7. Add a note for the changelog: `npx changeset`, `minor` for a new icon.
 
-`npm run build` writes the modules into `packages/ui/dist/icons`, and people import one as `import { CupIcon, CupSolidIcon } from "glowyx-ui/icons/cup"`. `node scripts/icons/build.ts --svg <folder>` writes plain SVG files too.
+`npm run build` writes the icons into `packages/ui/dist/icons`, and people import one as `import { CupIcon, CupSolidIcon } from "glowyx-ui/icons/cup"`. Icons whose ids begin alike share a file there: `scripts/icons/files.ts` says why, and a test says when a file needs to be cut in two. `node scripts/icons/build.ts --svg <folder>` writes plain SVG files too.
 
 Good ones to learn from: `cup` (body and lines), `calendar` (floating details), `home` (its own solid), `users` and `car` (the gap), `settings` (hole), `bell-off` (slash), `package` (points), `leaf` (free curves), `sun` (repeat), `wifi` (soft lines).

@@ -2585,9 +2585,585 @@
       "types": "./dist/icons/index.d.ts",
       "default": "./dist/icons/index.js"
     },
-    "./icons/*": {
-      "types": "./dist/icons/*.d.ts",
-      "default": "./dist/icons/*.js"
+    "./icons/a*": {
+      "types": "./dist/icons/icons-a.d.ts",
+      "default": "./dist/icons/icons-a.js"
+    },
+    "./icons/ai*": {
+      "types": "./dist/icons/icons-ai.d.ts",
+      "default": "./dist/icons/icons-ai.js"
+    },
+    "./icons/al*": {
+      "types": "./dist/icons/icons-al.d.ts",
+      "default": "./dist/icons/icons-al.js"
+    },
+    "./icons/ap*": {
+      "types": "./dist/icons/icons-ap.d.ts",
+      "default": "./dist/icons/icons-ap.js"
+    },
+    "./icons/ar*": {
+      "types": "./dist/icons/icons-ar.d.ts",
+      "default": "./dist/icons/icons-ar.js"
+    },
+    "./icons/b*": {
+      "types": "./dist/icons/icons-b.d.ts",
+      "default": "./dist/icons/icons-b.js"
+    },
+    "./icons/ba*": {
+      "types": "./dist/icons/icons-ba.d.ts",
+      "default": "./dist/icons/icons-ba.js"
+    },
+    "./icons/bag": {
+      "types": "./dist/icons/icons-bag.d.ts",
+      "default": "./dist/icons/icons-bag.js"
+    },
+    "./icons/bag*": {
+      "types": "./dist/icons/icons-bag.d.ts",
+      "default": "./dist/icons/icons-bag.js"
+    },
+    "./icons/ban": {
+      "types": "./dist/icons/icons-ban.d.ts",
+      "default": "./dist/icons/icons-ban.js"
+    },
+    "./icons/ban*": {
+      "types": "./dist/icons/icons-ban.d.ts",
+      "default": "./dist/icons/icons-ban.js"
+    },
+    "./icons/bat*": {
+      "types": "./dist/icons/icons-bat.d.ts",
+      "default": "./dist/icons/icons-bat.js"
+    },
+    "./icons/be*": {
+      "types": "./dist/icons/icons-be.d.ts",
+      "default": "./dist/icons/icons-be.js"
+    },
+    "./icons/bo*": {
+      "types": "./dist/icons/icons-bo.d.ts",
+      "default": "./dist/icons/icons-bo.js"
+    },
+    "./icons/boo*": {
+      "types": "./dist/icons/icons-boo.d.ts",
+      "default": "./dist/icons/icons-boo.js"
+    },
+    "./icons/br*": {
+      "types": "./dist/icons/icons-br.d.ts",
+      "default": "./dist/icons/icons-br.js"
+    },
+    "./icons/bu*": {
+      "types": "./dist/icons/icons-bu.d.ts",
+      "default": "./dist/icons/icons-bu.js"
+    },
+    "./icons/bus": {
+      "types": "./dist/icons/icons-bus.d.ts",
+      "default": "./dist/icons/icons-bus.js"
+    },
+    "./icons/bus*": {
+      "types": "./dist/icons/icons-bus.d.ts",
+      "default": "./dist/icons/icons-bus.js"
+    },
+    "./icons/c*": {
+      "types": "./dist/icons/icons-c.d.ts",
+      "default": "./dist/icons/icons-c.js"
+    },
+    "./icons/ca*": {
+      "types": "./dist/icons/icons-ca.d.ts",
+      "default": "./dist/icons/icons-ca.js"
+    },
+    "./icons/cal*": {
+      "types": "./dist/icons/icons-cal.d.ts",
+      "default": "./dist/icons/icons-cal.js"
+    },
+    "./icons/car": {
+      "types": "./dist/icons/icons-car.d.ts",
+      "default": "./dist/icons/icons-car.js"
+    },
+    "./icons/car*": {
+      "types": "./dist/icons/icons-car.d.ts",
+      "default": "./dist/icons/icons-car.js"
+    },
+    "./icons/car-*": {
+      "types": "./dist/icons/icons-car-.d.ts",
+      "default": "./dist/icons/icons-car-.js"
+    },
+    "./icons/ce*": {
+      "types": "./dist/icons/icons-ce.d.ts",
+      "default": "./dist/icons/icons-ce.js"
+    },
+    "./icons/ch*": {
+      "types": "./dist/icons/icons-ch.d.ts",
+      "default": "./dist/icons/icons-ch.js"
+    },
+    "./icons/cha*": {
+      "types": "./dist/icons/icons-cha.d.ts",
+      "default": "./dist/icons/icons-cha.js"
+    },
+    "./icons/char*": {
+      "types": "./dist/icons/icons-char.d.ts",
+      "default": "./dist/icons/icons-char.js"
+    },
+    "./icons/ci*": {
+      "types": "./dist/icons/icons-ci.d.ts",
+      "default": "./dist/icons/icons-ci.js"
+    },
+    "./icons/cl*": {
+      "types": "./dist/icons/icons-cl.d.ts",
+      "default": "./dist/icons/icons-cl.js"
+    },
+    "./icons/clo*": {
+      "types": "./dist/icons/icons-clo.d.ts",
+      "default": "./dist/icons/icons-clo.js"
+    },
+    "./icons/co*": {
+      "types": "./dist/icons/icons-co.d.ts",
+      "default": "./dist/icons/icons-co.js"
+    },
+    "./icons/code": {
+      "types": "./dist/icons/icons-code.d.ts",
+      "default": "./dist/icons/icons-code.js"
+    },
+    "./icons/code*": {
+      "types": "./dist/icons/icons-code.d.ts",
+      "default": "./dist/icons/icons-code.js"
+    },
+    "./icons/coin*": {
+      "types": "./dist/icons/icons-coin.d.ts",
+      "default": "./dist/icons/icons-coin.js"
+    },
+    "./icons/com*": {
+      "types": "./dist/icons/icons-com.d.ts",
+      "default": "./dist/icons/icons-com.js"
+    },
+    "./icons/con*": {
+      "types": "./dist/icons/icons-con.d.ts",
+      "default": "./dist/icons/icons-con.js"
+    },
+    "./icons/cr*": {
+      "types": "./dist/icons/icons-cr.d.ts",
+      "default": "./dist/icons/icons-cr.js"
+    },
+    "./icons/d*": {
+      "types": "./dist/icons/icons-d.d.ts",
+      "default": "./dist/icons/icons-d.js"
+    },
+    "./icons/da*": {
+      "types": "./dist/icons/icons-da.d.ts",
+      "default": "./dist/icons/icons-da.js"
+    },
+    "./icons/de*": {
+      "types": "./dist/icons/icons-de.d.ts",
+      "default": "./dist/icons/icons-de.js"
+    },
+    "./icons/di*": {
+      "types": "./dist/icons/icons-di.d.ts",
+      "default": "./dist/icons/icons-di.js"
+    },
+    "./icons/dr*": {
+      "types": "./dist/icons/icons-dr.d.ts",
+      "default": "./dist/icons/icons-dr.js"
+    },
+    "./icons/e*": {
+      "types": "./dist/icons/icons-e.d.ts",
+      "default": "./dist/icons/icons-e.js"
+    },
+    "./icons/em*": {
+      "types": "./dist/icons/icons-em.d.ts",
+      "default": "./dist/icons/icons-em.js"
+    },
+    "./icons/en*": {
+      "types": "./dist/icons/icons-en.d.ts",
+      "default": "./dist/icons/icons-en.js"
+    },
+    "./icons/f*": {
+      "types": "./dist/icons/icons-f.d.ts",
+      "default": "./dist/icons/icons-f.js"
+    },
+    "./icons/fa*": {
+      "types": "./dist/icons/icons-fa.d.ts",
+      "default": "./dist/icons/icons-fa.js"
+    },
+    "./icons/fac*": {
+      "types": "./dist/icons/icons-fac.d.ts",
+      "default": "./dist/icons/icons-fac.js"
+    },
+    "./icons/fi*": {
+      "types": "./dist/icons/icons-fi.d.ts",
+      "default": "./dist/icons/icons-fi.js"
+    },
+    "./icons/fil*": {
+      "types": "./dist/icons/icons-fil.d.ts",
+      "default": "./dist/icons/icons-fil.js"
+    },
+    "./icons/fl*": {
+      "types": "./dist/icons/icons-fl.d.ts",
+      "default": "./dist/icons/icons-fl.js"
+    },
+    "./icons/fo*": {
+      "types": "./dist/icons/icons-fo.d.ts",
+      "default": "./dist/icons/icons-fo.js"
+    },
+    "./icons/g*": {
+      "types": "./dist/icons/icons-g.d.ts",
+      "default": "./dist/icons/icons-g.js"
+    },
+    "./icons/ga*": {
+      "types": "./dist/icons/icons-ga.d.ts",
+      "default": "./dist/icons/icons-ga.js"
+    },
+    "./icons/gi*": {
+      "types": "./dist/icons/icons-gi.d.ts",
+      "default": "./dist/icons/icons-gi.js"
+    },
+    "./icons/gl*": {
+      "types": "./dist/icons/icons-gl.d.ts",
+      "default": "./dist/icons/icons-gl.js"
+    },
+    "./icons/h*": {
+      "types": "./dist/icons/icons-h.d.ts",
+      "default": "./dist/icons/icons-h.js"
+    },
+    "./icons/ha*": {
+      "types": "./dist/icons/icons-ha.d.ts",
+      "default": "./dist/icons/icons-ha.js"
+    },
+    "./icons/han*": {
+      "types": "./dist/icons/icons-han.d.ts",
+      "default": "./dist/icons/icons-han.js"
+    },
+    "./icons/he*": {
+      "types": "./dist/icons/icons-he.d.ts",
+      "default": "./dist/icons/icons-he.js"
+    },
+    "./icons/hea*": {
+      "types": "./dist/icons/icons-hea.d.ts",
+      "default": "./dist/icons/icons-hea.js"
+    },
+    "./icons/ho*": {
+      "types": "./dist/icons/icons-ho.d.ts",
+      "default": "./dist/icons/icons-ho.js"
+    },
+    "./icons/hou*": {
+      "types": "./dist/icons/icons-hou.d.ts",
+      "default": "./dist/icons/icons-hou.js"
+    },
+    "./icons/i*": {
+      "types": "./dist/icons/icons-i.d.ts",
+      "default": "./dist/icons/icons-i.js"
+    },
+    "./icons/in*": {
+      "types": "./dist/icons/icons-in.d.ts",
+      "default": "./dist/icons/icons-in.js"
+    },
+    "./icons/j*": {
+      "types": "./dist/icons/icons-j.d.ts",
+      "default": "./dist/icons/icons-j.js"
+    },
+    "./icons/k*": {
+      "types": "./dist/icons/icons-k.d.ts",
+      "default": "./dist/icons/icons-k.js"
+    },
+    "./icons/ke*": {
+      "types": "./dist/icons/icons-ke.d.ts",
+      "default": "./dist/icons/icons-ke.js"
+    },
+    "./icons/l*": {
+      "types": "./dist/icons/icons-l.d.ts",
+      "default": "./dist/icons/icons-l.js"
+    },
+    "./icons/la*": {
+      "types": "./dist/icons/icons-la.d.ts",
+      "default": "./dist/icons/icons-la.js"
+    },
+    "./icons/li*": {
+      "types": "./dist/icons/icons-li.d.ts",
+      "default": "./dist/icons/icons-li.js"
+    },
+    "./icons/lig*": {
+      "types": "./dist/icons/icons-lig.d.ts",
+      "default": "./dist/icons/icons-lig.js"
+    },
+    "./icons/lo*": {
+      "types": "./dist/icons/icons-lo.d.ts",
+      "default": "./dist/icons/icons-lo.js"
+    },
+    "./icons/m*": {
+      "types": "./dist/icons/icons-m.d.ts",
+      "default": "./dist/icons/icons-m.js"
+    },
+    "./icons/ma*": {
+      "types": "./dist/icons/icons-ma.d.ts",
+      "default": "./dist/icons/icons-ma.js"
+    },
+    "./icons/mai*": {
+      "types": "./dist/icons/icons-mai.d.ts",
+      "default": "./dist/icons/icons-mai.js"
+    },
+    "./icons/map": {
+      "types": "./dist/icons/icons-map.d.ts",
+      "default": "./dist/icons/icons-map.js"
+    },
+    "./icons/map*": {
+      "types": "./dist/icons/icons-map.d.ts",
+      "default": "./dist/icons/icons-map.js"
+    },
+    "./icons/me*": {
+      "types": "./dist/icons/icons-me.d.ts",
+      "default": "./dist/icons/icons-me.js"
+    },
+    "./icons/message": {
+      "types": "./dist/icons/icons-message.d.ts",
+      "default": "./dist/icons/icons-message.js"
+    },
+    "./icons/message*": {
+      "types": "./dist/icons/icons-message.d.ts",
+      "default": "./dist/icons/icons-message.js"
+    },
+    "./icons/mi*": {
+      "types": "./dist/icons/icons-mi.d.ts",
+      "default": "./dist/icons/icons-mi.js"
+    },
+    "./icons/mo*": {
+      "types": "./dist/icons/icons-mo.d.ts",
+      "default": "./dist/icons/icons-mo.js"
+    },
+    "./icons/mon*": {
+      "types": "./dist/icons/icons-mon.d.ts",
+      "default": "./dist/icons/icons-mon.js"
+    },
+    "./icons/n*": {
+      "types": "./dist/icons/icons-n.d.ts",
+      "default": "./dist/icons/icons-n.js"
+    },
+    "./icons/ne*": {
+      "types": "./dist/icons/icons-ne.d.ts",
+      "default": "./dist/icons/icons-ne.js"
+    },
+    "./icons/o*": {
+      "types": "./dist/icons/icons-o.d.ts",
+      "default": "./dist/icons/icons-o.js"
+    },
+    "./icons/p*": {
+      "types": "./dist/icons/icons-p.d.ts",
+      "default": "./dist/icons/icons-p.js"
+    },
+    "./icons/pa*": {
+      "types": "./dist/icons/icons-pa.d.ts",
+      "default": "./dist/icons/icons-pa.js"
+    },
+    "./icons/pack*": {
+      "types": "./dist/icons/icons-pack.d.ts",
+      "default": "./dist/icons/icons-pack.js"
+    },
+    "./icons/pal*": {
+      "types": "./dist/icons/icons-pal.d.ts",
+      "default": "./dist/icons/icons-pal.js"
+    },
+    "./icons/par*": {
+      "types": "./dist/icons/icons-par.d.ts",
+      "default": "./dist/icons/icons-par.js"
+    },
+    "./icons/ph*": {
+      "types": "./dist/icons/icons-ph.d.ts",
+      "default": "./dist/icons/icons-ph.js"
+    },
+    "./icons/pi": {
+      "types": "./dist/icons/icons-pi.d.ts",
+      "default": "./dist/icons/icons-pi.js"
+    },
+    "./icons/pi*": {
+      "types": "./dist/icons/icons-pi.d.ts",
+      "default": "./dist/icons/icons-pi.js"
+    },
+    "./icons/pl*": {
+      "types": "./dist/icons/icons-pl.d.ts",
+      "default": "./dist/icons/icons-pl.js"
+    },
+    "./icons/po*": {
+      "types": "./dist/icons/icons-po.d.ts",
+      "default": "./dist/icons/icons-po.js"
+    },
+    "./icons/pr*": {
+      "types": "./dist/icons/icons-pr.d.ts",
+      "default": "./dist/icons/icons-pr.js"
+    },
+    "./icons/q*": {
+      "types": "./dist/icons/icons-q.d.ts",
+      "default": "./dist/icons/icons-q.js"
+    },
+    "./icons/r*": {
+      "types": "./dist/icons/icons-r.d.ts",
+      "default": "./dist/icons/icons-r.js"
+    },
+    "./icons/re*": {
+      "types": "./dist/icons/icons-re.d.ts",
+      "default": "./dist/icons/icons-re.js"
+    },
+    "./icons/ro*": {
+      "types": "./dist/icons/icons-ro.d.ts",
+      "default": "./dist/icons/icons-ro.js"
+    },
+    "./icons/robot": {
+      "types": "./dist/icons/icons-robot.d.ts",
+      "default": "./dist/icons/icons-robot.js"
+    },
+    "./icons/robot*": {
+      "types": "./dist/icons/icons-robot.d.ts",
+      "default": "./dist/icons/icons-robot.js"
+    },
+    "./icons/s*": {
+      "types": "./dist/icons/icons-s.d.ts",
+      "default": "./dist/icons/icons-s.js"
+    },
+    "./icons/sa*": {
+      "types": "./dist/icons/icons-sa.d.ts",
+      "default": "./dist/icons/icons-sa.js"
+    },
+    "./icons/sc*": {
+      "types": "./dist/icons/icons-sc.d.ts",
+      "default": "./dist/icons/icons-sc.js"
+    },
+    "./icons/se*": {
+      "types": "./dist/icons/icons-se.d.ts",
+      "default": "./dist/icons/icons-se.js"
+    },
+    "./icons/sea*": {
+      "types": "./dist/icons/icons-sea.d.ts",
+      "default": "./dist/icons/icons-sea.js"
+    },
+    "./icons/ser*": {
+      "types": "./dist/icons/icons-ser.d.ts",
+      "default": "./dist/icons/icons-ser.js"
+    },
+    "./icons/sh*": {
+      "types": "./dist/icons/icons-sh.d.ts",
+      "default": "./dist/icons/icons-sh.js"
+    },
+    "./icons/shi*": {
+      "types": "./dist/icons/icons-shi.d.ts",
+      "default": "./dist/icons/icons-shi.js"
+    },
+    "./icons/si*": {
+      "types": "./dist/icons/icons-si.d.ts",
+      "default": "./dist/icons/icons-si.js"
+    },
+    "./icons/sm*": {
+      "types": "./dist/icons/icons-sm.d.ts",
+      "default": "./dist/icons/icons-sm.js"
+    },
+    "./icons/so*": {
+      "types": "./dist/icons/icons-so.d.ts",
+      "default": "./dist/icons/icons-so.js"
+    },
+    "./icons/sp*": {
+      "types": "./dist/icons/icons-sp.d.ts",
+      "default": "./dist/icons/icons-sp.js"
+    },
+    "./icons/sq*": {
+      "types": "./dist/icons/icons-sq.d.ts",
+      "default": "./dist/icons/icons-sq.js"
+    },
+    "./icons/st*": {
+      "types": "./dist/icons/icons-st.d.ts",
+      "default": "./dist/icons/icons-st.js"
+    },
+    "./icons/sta*": {
+      "types": "./dist/icons/icons-sta.d.ts",
+      "default": "./dist/icons/icons-sta.js"
+    },
+    "./icons/sto*": {
+      "types": "./dist/icons/icons-sto.d.ts",
+      "default": "./dist/icons/icons-sto.js"
+    },
+    "./icons/su*": {
+      "types": "./dist/icons/icons-su.d.ts",
+      "default": "./dist/icons/icons-su.js"
+    },
+    "./icons/t*": {
+      "types": "./dist/icons/icons-t.d.ts",
+      "default": "./dist/icons/icons-t.js"
+    },
+    "./icons/ta*": {
+      "types": "./dist/icons/icons-ta.d.ts",
+      "default": "./dist/icons/icons-ta.js"
+    },
+    "./icons/tab*": {
+      "types": "./dist/icons/icons-tab.d.ts",
+      "default": "./dist/icons/icons-tab.js"
+    },
+    "./icons/te*": {
+      "types": "./dist/icons/icons-te.d.ts",
+      "default": "./dist/icons/icons-te.js"
+    },
+    "./icons/th*": {
+      "types": "./dist/icons/icons-th.d.ts",
+      "default": "./dist/icons/icons-th.js"
+    },
+    "./icons/to*": {
+      "types": "./dist/icons/icons-to.d.ts",
+      "default": "./dist/icons/icons-to.js"
+    },
+    "./icons/toy-*": {
+      "types": "./dist/icons/icons-toy-.d.ts",
+      "default": "./dist/icons/icons-toy-.js"
+    },
+    "./icons/tr*": {
+      "types": "./dist/icons/icons-tr.d.ts",
+      "default": "./dist/icons/icons-tr.js"
+    },
+    "./icons/tra*": {
+      "types": "./dist/icons/icons-tra.d.ts",
+      "default": "./dist/icons/icons-tra.js"
+    },
+    "./icons/u*": {
+      "types": "./dist/icons/icons-u.d.ts",
+      "default": "./dist/icons/icons-u.js"
+    },
+    "./icons/us*": {
+      "types": "./dist/icons/icons-us.d.ts",
+      "default": "./dist/icons/icons-us.js"
+    },
+    "./icons/v*": {
+      "types": "./dist/icons/icons-v.d.ts",
+      "default": "./dist/icons/icons-v.js"
+    },
+    "./icons/vi*": {
+      "types": "./dist/icons/icons-vi.d.ts",
+      "default": "./dist/icons/icons-vi.js"
+    },
+    "./icons/w*": {
+      "types": "./dist/icons/icons-w.d.ts",
+      "default": "./dist/icons/icons-w.js"
+    },
+    "./icons/wa*": {
+      "types": "./dist/icons/icons-wa.d.ts",
+      "default": "./dist/icons/icons-wa.js"
+    },
+    "./icons/wal*": {
+      "types": "./dist/icons/icons-wal.d.ts",
+      "default": "./dist/icons/icons-wal.js"
+    },
+    "./icons/we*": {
+      "types": "./dist/icons/icons-we.d.ts",
+      "default": "./dist/icons/icons-we.js"
+    },
+    "./icons/wi*": {
+      "types": "./dist/icons/icons-wi.d.ts",
+      "default": "./dist/icons/icons-wi.js"
+    },
+    "./icons/x": {
+      "types": "./dist/icons/icons-x.d.ts",
+      "default": "./dist/icons/icons-x.js"
+    },
+    "./icons/x*": {
+      "types": "./dist/icons/icons-x.d.ts",
+      "default": "./dist/icons/icons-x.js"
+    },
+    "./icons/y*": {
+      "types": "./dist/icons/icons-y.d.ts",
+      "default": "./dist/icons/icons-y.js"
+    },
+    "./icons/z*": {
+      "types": "./dist/icons/icons-z.d.ts",
+      "default": "./dist/icons/icons-z.js"
     },
     "./language-styles.css": {
       "types": "./dist/language-styles.css.d.ts",

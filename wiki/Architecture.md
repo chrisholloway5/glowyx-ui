@@ -48,7 +48,7 @@ Every CSS variable is listed once: the shared ones in `packages/ui/src/tokens/`,
 
 ## Icons
 
-The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`, works out five styles from each drawing and writes a module for it, imported as `glowyx-ui/icons/<id>`. [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules.
+The icon set is drawn as data. `scripts/icons/build.ts`, part of `npm run build`, works out five styles from each drawing and writes them into modules that drawings share, so that thousands of icons stay a few hundred files. Each is imported as `glowyx-ui/icons/<id>`, and a build keeps only the icons it uses. [Drawing icons](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/icons.md) has the rules.
 
 ## Building blocks
 

@@ -44,12 +44,17 @@ export const ${name} = forwardRef((props, ref) =>
 );
 `;
 
-/** An icon's module, as scripts/icons/build.ts writes it. */
-const icon = (name: string, extra = "") => `import { createIcon } from "../lib/create-icon.js";
-${extra}
-export const ${name}Icon = /* @__PURE__ */ createIcon("${name}Icon", { fill: "M2 2h20v20Z" });
+/** An icon as scripts/icons/build.ts writes it. */
+const icon = (
+  name: string,
+) => `export const ${name}Icon = /* @__PURE__ */ createIcon("${name}Icon", { fill: "M2 2h20v20Z" });
 export const ${name}SolidIcon = /* @__PURE__ */ createIcon("${name}SolidIcon", { fill: "M1 1h22v22Z" });
 `;
+
+/** A module that two drawings share. */
+const icons = (extra = "") => `import { createIcon } from "../lib/create-icon.js";
+${extra}
+${icon("Calendar")}${icon("Camera")}`;
 
 /** Text that is over the budget even gzipped, as hashes hardly shrink. */
 const heavy = Array.from({ length: 400 }, (_, i) =>
@@ -77,11 +82,11 @@ function install(changed: Record<string, string> = {}): void {
       pieces.map(([name, path]) => [`dist/${path}`, component(name, name.toLowerCase())]),
     ),
     "dist/components/ui/button.js": component("Button", "button"),
-    "dist/icons/index.js": `export { BellIcon, BellSolidIcon } from "./bell.js";
-export { CalendarIcon, CalendarSolidIcon } from "./calendar.js";
+    "dist/icons/index.js": `export { BellIcon, BellSolidIcon } from "./icons-b.js";
+export { CalendarIcon, CalendarSolidIcon, CameraIcon, CameraSolidIcon } from "./icons-ca.js";
 `,
-    "dist/icons/bell.js": icon("Bell"),
-    "dist/icons/calendar.js": icon("Calendar"),
+    "dist/icons/icons-b.js": `import { createIcon } from "../lib/create-icon.js";\n${icon("Bell")}`,
+    "dist/icons/icons-ca.js": icons(),
     "dist/lib/create-icon.js": `import { forwardRef } from "react";
 export const createIcon = (name, paths) => forwardRef(() => [name, paths]);
 `,
@@ -139,16 +144,13 @@ describe("check-size", { timeout: 120_000 }, () => {
   });
 
   it("fails an icon that brings another icon or its own other styles along", () => {
-    const extra = 'import { BellIcon } from "./bell.js";\nglobalThis.probe = BellIcon;';
-    const also = "globalThis.probe2 = CalendarSolidIcon;";
-    install({ "dist/icons/calendar.js": `${icon("Calendar", extra)}${also}\n` });
+    const extra = 'import { BellIcon } from "./icons-b.js";\nglobalThis.probe = BellIcon;';
+    const also = "globalThis.probe2 = [CameraIcon, CalendarSolidIcon];";
+    install({ "dist/icons/icons-ca.js": `${icons(extra)}${also}\n` });
 
-    expect(check()).toEqual({
-      code: 1,
-      printed: "",
-      problems:
-        "the CalendarIcon build contains bell.js\nthe CalendarIcon build contains the other styles\n",
-    });
+    expect(check()).toEqual(
+      failed("the CalendarIcon build contains BellIcon, CalendarSolidIcon, CameraIcon"),
+    );
   });
 
   it.each(["components/charts/chart-parts.js", "lib/chart-utils.js"])(
@@ -257,7 +259,6 @@ export { ChartLegend } from "./components/charts/chart-legend.js";
         "the line-chart build contains bar-chart, aurora, gradient-text",
         "the aurora build contains bar-chart, line-chart, gradient-text",
         "the gradient-text build contains bar-chart, line-chart, aurora",
-        "the CalendarIcon build contains bell.js",
       ),
     );
   });
