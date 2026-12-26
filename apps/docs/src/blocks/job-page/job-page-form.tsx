@@ -301,8 +301,9 @@ function Application({
     return (
       <div className="min-w-0">
         <MessageFormSent
-          email={sent.email}
-          reply={labels.promise}
+          // Nobody answers what was never sent.
+          email={sent.isSample ? undefined : sent.email}
+          reply={sent.isSample ? undefined : labels.promise}
           focusOnMount
           headingLevel={Math.min(headingLevel + 1, 6) as 3}
           labels={{

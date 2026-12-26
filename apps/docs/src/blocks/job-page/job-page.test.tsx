@@ -211,6 +211,7 @@ it("says of the sample that nothing was sent, before it says anything else", asy
   await press(user);
   await screen.findByRole("heading", { name: "Nothing was sent. This is a sample" });
   expect(screen.queryByText("We have your application")).toBeNull();
+  expect(screen.queryByText(/The answer goes to/)).toBeNull();
 });
 
 it("says what is sure without a connection: nothing was sent, and nothing was asked", async () => {

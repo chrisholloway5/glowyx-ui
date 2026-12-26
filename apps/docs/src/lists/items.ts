@@ -164,6 +164,7 @@ import cartFillIconItem from "../content/items/cart-fill-icon.ts";
 import cartLineItem from "../content/items/cart-line.ts";
 import cartLinesItem from "../content/items/cart-lines.ts";
 import cartPageItem from "../content/items/cart-page.ts";
+import caseStudyItem from "../content/items/case-study.ts";
 import categoryTilesItem from "../content/items/category-tiles.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
@@ -1148,6 +1149,7 @@ import inviteAcceptItem from "../content/items/invite-accept.ts";
 import invoiceItem from "../content/items/invoice.ts";
 import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
+import jobPageItem from "../content/items/job-page.ts";
 import journeyCardItem from "../content/items/journey-card.ts";
 import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
@@ -1580,9 +1582,11 @@ import siteFooterEmailItem from "../content/items/site-footer-email.ts";
 import siteFooterNewsletterItem from "../content/items/site-footer-newsletter.ts";
 import siteFooterPublicationItem from "../content/items/site-footer-publication.ts";
 import siteFooterSimpleItem from "../content/items/site-footer-simple.ts";
+import siteFooterWordmarkItem from "../content/items/site-footer-wordmark.ts";
 import siteHeaderDocsItem from "../content/items/site-header-docs.ts";
 import siteHeaderFloatingItem from "../content/items/site-header-floating.ts";
 import siteHeaderFocusItem from "../content/items/site-header-focus.ts";
+import siteHeaderFullscreenItem from "../content/items/site-header-fullscreen.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
 import siteHeaderOnePageItem from "../content/items/site-header-one-page.ts";
 import siteHeaderPublicationItem from "../content/items/site-header-publication.ts";
@@ -2623,6 +2627,7 @@ export const items = listOf(
   blogTopicItem,
   ctaBarItem,
   ctaLightItem,
+  caseStudyItem,
   ctaCenteredItem,
   changelogPageItem,
   contactSplitItem,
@@ -2643,9 +2648,12 @@ export const items = listOf(
   featuresServicesItem,
   siteHeaderFloatingItem,
   siteFooterEmailItem,
+  siteFooterWordmarkItem,
   siteFooterNewsletterItem,
+  siteHeaderFullscreenItem,
   heroScreenBelowItem,
   stepsTimelineItem,
+  jobPageItem,
   legalPageItem,
   logosRowItem,
   logosMarqueeItem,

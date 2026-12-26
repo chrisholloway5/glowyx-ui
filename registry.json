@@ -7962,6 +7962,22 @@
       ]
     },
     {
+      "name": "case-study",
+      "type": "registry:block",
+      "title": "Case Study",
+      "description": "A customer's story as a page: the facts, the problem, what was done, what came of it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/case-study/case-study.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/case-study/case-study-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-centered",
       "type": "registry:block",
       "title": "Centred Call to Action",
@@ -8358,6 +8374,26 @@
       ]
     },
     {
+      "name": "site-footer-wordmark",
+      "type": "registry:block",
+      "title": "Footer with Large Name",
+      "description": "The name as wide as the page at the very end, with a few links above it.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-wordmark/site-footer-wordmark.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-wordmark/site-footer-wordmark-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-wordmark/site-footer-wordmark-name.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-footer-newsletter",
       "type": "registry:block",
       "title": "Footer with Newsletter",
@@ -8373,6 +8409,26 @@
         },
         {
           "path": "apps/docs/src/blocks/site-footer-newsletter/site-footer-newsletter-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-fullscreen",
+      "type": "registry:block",
+      "title": "Full Screen Menu Header",
+      "description": "Only a logo and the word Menu; pressing it opens a stage with huge links.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-fullscreen/site-header-fullscreen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-fullscreen/site-header-fullscreen-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-fullscreen/site-header-fullscreen-menu.tsx",
           "type": "registry:component"
         }
       ]
@@ -8405,6 +8461,38 @@
         },
         {
           "path": "apps/docs/src/blocks/steps-timeline/steps-timeline-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "job-page",
+      "type": "registry:block",
+      "title": "Job Page",
+      "description": "One job: what one does, what it pays, how it goes on, and a short application.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/job-page/job-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/job-page/job-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/job-page/job-page-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/job-page/job-page-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/job-page/job-page-schema.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/job-page/job-page-words.tsx",
           "type": "registry:component"
         }
       ]

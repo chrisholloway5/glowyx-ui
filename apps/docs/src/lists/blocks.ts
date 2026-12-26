@@ -52,6 +52,8 @@ export const blocks = {
     import("../blocks/cart-drawer/cart-drawer.tsx").then((file) => ({ default: file.CartDrawer })),
   "cart-page": () =>
     import("../blocks/cart-page/cart-page.tsx").then((file) => ({ default: file.CartPage })),
+  "case-study": () =>
+    import("../blocks/case-study/case-study.tsx").then((file) => ({ default: file.CaseStudy })),
   "category-tiles": () =>
     import("../blocks/category-tiles/category-tiles.tsx").then((file) => ({
       default: file.CategoryTiles,
@@ -144,6 +146,8 @@ export const blocks = {
     import("../blocks/invite-accept/invite-accept.tsx").then((file) => ({
       default: file.InviteAccept,
     })),
+  "job-page": () =>
+    import("../blocks/job-page/job-page.tsx").then((file) => ({ default: file.JobPage })),
   "legal-page": () =>
     import("../blocks/legal-page/legal-page.tsx").then((file) => ({ default: file.LegalPage })),
   "logos-marquee": () =>
@@ -298,6 +302,10 @@ export const blocks = {
     import("../blocks/site-footer-simple/site-footer-simple.tsx").then((file) => ({
       default: file.SiteFooterSimple,
     })),
+  "site-footer-wordmark": () =>
+    import("../blocks/site-footer-wordmark/site-footer-wordmark.tsx").then((file) => ({
+      default: file.SiteFooterWordmark,
+    })),
   "site-header-docs": () =>
     import("../blocks/site-header-docs/site-header-docs.tsx").then((file) => ({
       default: file.SiteHeaderDocs,
@@ -309,6 +317,10 @@ export const blocks = {
   "site-header-focus": () =>
     import("../blocks/site-header-focus/site-header-focus.tsx").then((file) => ({
       default: file.SiteHeaderFocus,
+    })),
+  "site-header-fullscreen": () =>
+    import("../blocks/site-header-fullscreen/site-header-fullscreen.tsx").then((file) => ({
+      default: file.SiteHeaderFullscreen,
     })),
   "site-header-menus": () =>
     import("../blocks/site-header-menus/site-header-menus.tsx").then((file) => ({
