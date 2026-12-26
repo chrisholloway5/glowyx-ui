@@ -1,0 +1,14 @@
+{
+  "id": "air-conditioner-up",
+  "title": "Air conditioner with arrow up",
+  "category": "appliances",
+  "tags": [
+    "upload air conditioning",
+    "air conditioning up",
+    "send air conditioning",
+    "raise air conditioning",
+    "upload cooling",
+    "cooling up"
+  ],
+  "shapes": [{ "part": "air-conditioner" }, { "part": "badge-arrow-up" }]
+}

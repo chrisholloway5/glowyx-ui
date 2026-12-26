@@ -1,0 +1,8 @@
+{
+  "id": "air-conditioner",
+  "title": "Air conditioner",
+  "category": "appliances",
+  "names": ["air conditioning", "cooling"],
+  "shapes": [{ "part": "air-conditioner" }],
+  "badges": ["plus", "check", "x", "alert", "down", "cog", "up", "clock", "sync", "wifi", "zap"]
+}
