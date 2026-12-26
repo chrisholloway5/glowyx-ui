@@ -1,0 +1,19 @@
+{
+  "id": "users-right",
+  "title": "Users with arrow right",
+  "category": "people",
+  "tags": [
+    "next people",
+    "forward people",
+    "outgoing people",
+    "move people",
+    "next team",
+    "forward team"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-arrow-right" }
+  ]
+}

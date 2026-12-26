@@ -1,0 +1,18 @@
+{
+  "id": "users-search",
+  "title": "Users search",
+  "category": "people",
+  "tags": [
+    "find people",
+    "look for people",
+    "browse people",
+    "people lookup",
+    "find team",
+    "look for team"
+  ],
+  "shapes": [
+    { "part": "user-beside", "move": [6, 0] },
+    { "part": "user-beside", "clear": 1.5 },
+    { "part": "badge-search" }
+  ]
+}
