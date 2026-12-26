@@ -73,7 +73,7 @@ const shades = {
 } as const;
 
 const shade = cn(
-  "pointer-events-none absolute -top-56 -bottom-[100vh] -z-10 bg-background/70 forced-colors:hidden",
+  "pointer-events-none absolute -top-56 -z-10 bg-background/70 forced-colors:hidden",
   "mask-[linear-gradient(to_top,#000_calc(100%-14rem),rgb(0_0_0/.84),rgb(0_0_0/.5),rgb(0_0_0/.16),transparent),var(--side)] mask-intersect",
   "[--one:linear-gradient(to_right,#000_calc(100%-16rem),rgb(0_0_0/.84),rgb(0_0_0/.5),rgb(0_0_0/.16),transparent)]",
   "[--both:linear-gradient(to_right,transparent,rgb(0_0_0/.16),rgb(0_0_0/.5),rgb(0_0_0/.84),#000_16rem,#000_calc(100%-16rem),rgb(0_0_0/.84),rgb(0_0_0/.5),rgb(0_0_0/.16),transparent)]",
@@ -130,7 +130,17 @@ export function HeroPictureFull({
         )}
       >
         {/* 70 % of the ground leaves the words 5:1 on pure white and on pure black. It goes with them, however many they are. */}
-        <div aria-hidden="true" data-part="shade" className={cn(shade, shades[align])} />
+        <div
+          aria-hidden="true"
+          data-part="shade"
+          className={cn(
+            shade,
+            shades[align],
+            // To the foot of the picture and not much further: tools that measure contrast don't see that it is cut off
+            // there, and would take it for the ground of what comes next.
+            credit ? "-bottom-28 @5xl:-bottom-12" : "-bottom-8 @2xl:-bottom-12",
+          )}
+        />
         {eyebrow && <HeroEyebrow className="text-foreground">{eyebrow}</HeroEyebrow>}
         <HeroTitle id={titleId} headingLevel={headingLevel}>
           {title}
