@@ -14,6 +14,7 @@ import {
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { fieldClasses } from "../../lib/field-styles.js";
 import { type FieldLook, fieldVariants } from "../../lib/field-variants.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Field, FieldDescription, FieldError, type FieldProps } from "./field.js";
 
 export interface FloatingLabelOwnProps {
@@ -117,8 +118,9 @@ const controlSizes = {
 const labelSize = { md: "text-xs/4", lg: "text-[0.8125rem]/4" };
 
 /** An input knows that it is empty only by its placeholder, so one without gets a space. */
-function withPlaceholder(control: ReactNode): ReactNode {
-  if (!isValidElement(control)) return control;
+function withPlaceholder(child: ReactNode): ReactNode {
+  const control = unwrapElement(child);
+  if (!isValidElement(control)) return child;
   const { props } = control as ReactElement<{ placeholder?: string; children?: ReactNode }>;
   // What holds other parts, such as a Select, isn't the input itself.
   if (props.placeholder || props.children !== undefined) return control;

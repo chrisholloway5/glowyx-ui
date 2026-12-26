@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { FieldVariantProvider } from "../../hooks/field-variant-provider.js";
 import { Field, FieldError } from "./field.js";
 import { FloatingField, FloatingLabel } from "./floating-label.js";
@@ -28,6 +29,16 @@ describe("FloatingField", () => {
     expect(input).toHaveAttribute("name", "email");
     expect(input).toBeInvalid();
   });
+
+  it.runIf(hasServerComponents)(
+    "knows that an input from a server component is empty",
+    async () => {
+      const input = await fromServer(<Input type="email" />);
+      render(<FloatingField label="Email">{input}</FloatingField>);
+      // The label rests in the input as long as this shows.
+      expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute("placeholder", " ");
+    },
+  );
 
   it("is no error with an empty one, such as state that isn't filled yet", () => {
     render(
