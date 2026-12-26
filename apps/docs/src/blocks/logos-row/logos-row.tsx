@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Link, Section, type SectionProps } from "glowyx-ui";
+import { Link, SampleNotice, Section, type SectionProps } from "glowyx-ui";
 import { ArrowRightIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
 import { type CustomerLogo, labels as ourLabels, logos as ourLogos, text } from "./logos-row-data";
@@ -40,13 +40,14 @@ export function LogosRow({
       >
         <div
           className={cn(
-            "flex flex-wrap items-center justify-center gap-x-4 text-center text-sm",
+            "flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-center text-sm",
             beside && "@5xl:max-w-48 @5xl:shrink-0 @5xl:justify-start @5xl:text-start",
           )}
         >
           <p id={titleId} className="min-w-0 text-balance text-muted-foreground">
             {title}
           </p>
+          {logos.some(({ sample }) => sample) && <SampleNotice>{labels.sample}</SampleNotice>}
           {link && (
             <Link
               href={link.href}
