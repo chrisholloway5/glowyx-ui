@@ -66,13 +66,17 @@ export function usesOf(code) {
  * @returns {[before: string, word?: string]}
  */
 function lastWord(code) {
-  for (let rest = code.trimEnd(); ; ) {
-    const word = rest.slice(-20).match(/\b(?:from|import|(?:import|require)\s*\()$/)?.[0];
-    if (word) return [rest.slice(0, -word.length), word];
-    const block = rest.endsWith("*/");
-    const comment = rest.lastIndexOf(block ? "/*" : "//");
-    if (comment < 0 || (!block && comment < rest.lastIndexOf("\n"))) return [rest];
-    rest = rest.slice(0, comment).trimEnd();
+  let line = code.length; // Where the last line that has ended begins: only there can a `//` comment end.
+  for (let rest = code; ; ) {
+    const text = rest.trimEnd();
+    const word = text.slice(-20).match(/\b(?:from|import|(?:import|require)\s*\()$/)?.[0];
+    if (word) return [text.slice(0, -word.length), word];
+    if (rest.includes("\n", text.length)) line = text.lastIndexOf("\n") + 1;
+    const block = text.endsWith("*/");
+    const from = block ? 0 : line;
+    const comment = text.slice(from).lastIndexOf(block ? "/*" : "//");
+    if (comment < 0) return [text];
+    rest = text.slice(0, from + comment);
   }
 }
 

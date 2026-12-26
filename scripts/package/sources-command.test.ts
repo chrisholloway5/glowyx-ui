@@ -123,6 +123,13 @@ describe("usesOf", () => {
     expect(uses(code)).toEqual({ ...none, whole: true });
   });
 
+  it("stays quick in a long line full of addresses", () => {
+    const code = `[${'"https://a.b", "glowyx-ui", '.repeat(2000)}]`;
+    const start = performance.now();
+    expect(uses(code)).toEqual(none);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it.each([
     'import type { ButtonProps } from "glowyx-ui"',
     'export type { ButtonProps } from "glowyx-ui"',
