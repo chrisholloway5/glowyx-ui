@@ -1,0 +1,8 @@
+{
+  "id": "music-note",
+  "title": "Music note",
+  "category": "audio",
+  "names": ["song", "track"],
+  "shapes": [{ "part": "music-note" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "pencil", "heart", "down"]
+}

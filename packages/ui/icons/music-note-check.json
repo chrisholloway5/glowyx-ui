@@ -1,0 +1,14 @@
+{
+  "id": "music-note-check",
+  "title": "Music note with check",
+  "category": "audio",
+  "tags": [
+    "song done",
+    "approved song",
+    "confirmed song",
+    "song complete",
+    "track done",
+    "approved track"
+  ],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-check" }]
+}

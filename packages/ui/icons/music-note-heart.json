@@ -1,0 +1,14 @@
+{
+  "id": "music-note-heart",
+  "title": "Music note with heart",
+  "category": "audio",
+  "tags": [
+    "loved song",
+    "liked song",
+    "song wishlist",
+    "health song",
+    "loved track",
+    "liked track"
+  ],
+  "shapes": [{ "part": "music-note" }, { "part": "badge-heart" }]
+}
