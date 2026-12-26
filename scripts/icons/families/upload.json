@@ -1,0 +1,8 @@
+{
+  "id": "upload",
+  "title": "Upload",
+  "category": "interface",
+  "names": ["upload", "send file"],
+  "shapes": [{ "part": "upload" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "search", "pause", "clock", "play"]
+}
