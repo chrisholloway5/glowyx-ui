@@ -1,0 +1,14 @@
+{
+  "id": "school-clock",
+  "title": "School with clock",
+  "category": "education",
+  "tags": [
+    "school history",
+    "recent school",
+    "scheduled school",
+    "school time",
+    "campus history",
+    "recent campus"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-clock" }]
+}
