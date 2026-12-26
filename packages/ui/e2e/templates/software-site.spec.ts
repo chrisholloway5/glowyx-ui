@@ -6,7 +6,12 @@ import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { features } from "../../../../templates/software-site/content/features.ts";
-import { contents, prices, priceText } from "../../../../templates/software-site/content/prices.ts";
+import {
+  contents,
+  isFree,
+  prices,
+  priceText,
+} from "../../../../templates/software-site/content/prices.ts";
 import { site } from "../../../../templates/software-site/content/site.ts";
 import { serve } from "../pieces/page.ts";
 import { openTemplate } from "./page.ts";
@@ -82,6 +87,12 @@ test("writes a price in a sentence by the rules of the cards", () => {
   expect(priceText({ prices: { year: 540 } })).toBe("$540 a year");
   expect(priceText({ prices: { month: 0 } })).toBe("free");
   expect(priceText({ price: "custom" })).toBe("price on request");
+});
+
+test("knows a free plan by its price, and not by the word for it, which may change", () => {
+  expect(Object.values(prices).filter((plan) => isFree(plan))).toEqual([prices.room]);
+  expect(isFree({ prices: { month: 0 } })).toBe(true);
+  expect(isFree({ price: "custom" })).toBe(false);
 });
 
 test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {

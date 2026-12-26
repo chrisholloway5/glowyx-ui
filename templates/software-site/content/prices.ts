@@ -127,16 +127,23 @@ export const contents: readonly { name: string; lines: readonly PlanLine[] }[] =
   },
 ];
 
+type Cost = Pick<Price, "price" | "prices">;
+
+/** The period whose price a plan shows: the chosen one if it has a price for it, or else the one that it has. */
+const shownPeriod = ({ prices: sums }: Cost, chosen: Period) =>
+  ([chosen, "month", "year"] as const).find((period) => sums?.[period] !== undefined);
+
+/** Whether a plan costs nothing. Ask this and not for the word "free", which you may write in another way. */
+export function isFree(plan: Cost, chosen: Period = "month"): boolean {
+  const period = shownPeriod(plan, chosen);
+  return plan.price === "free" || (!!period && Number(plan.prices?.[period]) === 0);
+}
+
 /** A price in a sentence, by the rules of the cards: "free", "$48 a month", "$480 a year", "price on request". */
-export function priceText(
-  { price, prices: sums }: Pick<Price, "price" | "prices">,
-  chosen: Period = "month",
-): string {
-  // A plan without a price for the period that somebody has chosen shows the one that it has.
-  const order: Period[] = [chosen, "month", "year"];
-  const period = order.find((each) => sums?.[each] !== undefined);
-  const sum = period && sums?.[period];
-  if (price === "free" || Number(sum) === 0) return "free";
+export function priceText(plan: Cost, chosen: Period = "month"): string {
+  if (isFree(plan, chosen)) return "free";
+  const period = shownPeriod(plan, chosen);
+  const sum = period && plan.prices?.[period];
   if (!sum) return "price on request";
   return `${formatMoney(sum, { currency, locale, trimZeros: true })} a ${period}`;
 }
