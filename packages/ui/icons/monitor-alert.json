@@ -1,0 +1,14 @@
+{
+  "id": "monitor-alert",
+  "title": "Monitor with alert",
+  "category": "devices",
+  "tags": [
+    "screen warning",
+    "screen problem",
+    "screen error",
+    "check screen",
+    "desktop warning",
+    "desktop problem"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-alert", "inside": true, "move": [-6.75, -9] }]
+}

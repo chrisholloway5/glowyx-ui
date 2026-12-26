@@ -1,0 +1,14 @@
+{
+  "id": "monitor-check",
+  "title": "Monitor with check",
+  "category": "devices",
+  "tags": [
+    "screen done",
+    "approved screen",
+    "confirmed screen",
+    "screen complete",
+    "desktop done",
+    "approved desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-check", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "monitor-lock",
+  "title": "Monitor with lock",
+  "category": "devices",
+  "tags": [
+    "private screen",
+    "locked screen",
+    "protected screen",
+    "secure screen",
+    "private desktop",
+    "locked desktop"
+  ],
+  "shapes": [{ "part": "monitor" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "monitor",
+  "title": "Monitor",
+  "category": "devices",
+  "names": ["screen", "desktop"],
+  "shapes": [{ "part": "monitor" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "down",
+    "minus",
+    "search",
+    "left",
+    "lock",
+    "right",
+    "cog",
+    "eye",
+    "wifi",
+    "chart",
+    "user",
+    "trend",
+    "shield",
+    "mail"
+  ],
+  "inside": [12, 9.75],
+  "own": {
+    "eye": {
+      "tags": [
+        "surveillance",
+        "view screen",
+        "preview screen",
+        "watch screen",
+        "visible screen",
+        "view desktop",
+        "watch",
+        "monitoring",
+        "control room"
+      ]
+    },
+    "wifi": {
+      "tags": [
+        "video live",
+        "wireless screen",
+        "connected screen",
+        "smart screen",
+        "screen online",
+        "wireless desktop",
+        "stream",
+        "broadcast",
+        "on air"
+      ]
+    }
+  }
+}
