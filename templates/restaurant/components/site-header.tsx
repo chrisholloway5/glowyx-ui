@@ -19,6 +19,9 @@ import { OpenNow } from "./opening";
 const before = [pages.menu, pages.order, pages.evenings];
 const after = [pages.way];
 
+/** A long name is written smaller, breaks where it has to, and stays whole on a narrow phone. */
+const nameSize = site.name.length > 14 ? "text-xl sm:text-2xl lg:text-3xl" : "text-3xl";
+
 /** The head of every page: the name in the middle, and the lamp hangs from it. */
 export function SiteHeader() {
   const path = addressOf(usePathname());
@@ -40,7 +43,7 @@ export function SiteHeader() {
     <header className="relative z-20 print:hidden">
       <nav
         aria-label={header.main}
-        className="mx-auto grid h-20 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 lg:px-6"
+        className="mx-auto grid min-h-20 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-4 lg:px-6"
       >
         <div>
           <MobileNav path={path}>
@@ -63,7 +66,10 @@ export function SiteHeader() {
         <Link
           href={pages.home.href}
           variant="plain"
-          className="font-serif text-3xl text-foreground leading-none tracking-tight"
+          className={cn(
+            "wrap-anywhere hyphens-auto text-balance text-center font-serif text-foreground leading-none tracking-tight",
+            nameSize,
+          )}
         >
           {site.name}
         </Link>
