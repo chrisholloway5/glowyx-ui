@@ -28,6 +28,8 @@ export const blocks = {
     import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
       default: file.ChangelogPage,
     })),
+  "check-inbox": () =>
+    import("../blocks/check-inbox/check-inbox.tsx").then((file) => ({ default: file.CheckInbox })),
   "contact-project": () =>
     import("../blocks/contact-project/contact-project.tsx").then((file) => ({
       default: file.ContactProject,
@@ -72,6 +74,10 @@ export const blocks = {
     })),
   "figures-row": () =>
     import("../blocks/figures-row/figures-row.tsx").then((file) => ({ default: file.FiguresRow })),
+  "forgot-password": () =>
+    import("../blocks/forgot-password/forgot-password.tsx").then((file) => ({
+      default: file.ForgotPassword,
+    })),
   "hero-portfolio": () =>
     import("../blocks/hero-portfolio/hero-portfolio.tsx").then((file) => ({
       default: file.HeroPortfolio,
@@ -92,6 +98,10 @@ export const blocks = {
     })),
   "logos-row": () =>
     import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
+  "new-password": () =>
+    import("../blocks/new-password/new-password.tsx").then((file) => ({
+      default: file.NewPassword,
+    })),
   "not-found-page": () =>
     import("../blocks/not-found-page/not-found-page.tsx").then((file) => ({
       default: file.NotFoundPage,
@@ -154,6 +164,14 @@ export const blocks = {
     import("../blocks/shop-campaign/shop-campaign.tsx").then((file) => ({
       default: file.ShopCampaign,
     })),
+  "sign-in-card": () =>
+    import("../blocks/sign-in-card/sign-in-card.tsx").then((file) => ({
+      default: file.SignInCard,
+    })),
+  "sign-up-card": () =>
+    import("../blocks/sign-up-card/sign-up-card.tsx").then((file) => ({
+      default: file.SignUpCard,
+    })),
   "site-footer-columns": () =>
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,
@@ -214,4 +232,6 @@ export const blocks = {
     import("../blocks/testimonials-grid/testimonials-grid.tsx").then((file) => ({
       default: file.TestimonialsGrid,
     })),
+  "verify-code": () =>
+    import("../blocks/verify-code/verify-code.tsx").then((file) => ({ default: file.VerifyCode })),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType }>>>;

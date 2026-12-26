@@ -244,6 +244,22 @@
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
     },
+    "./auth-parts": {
+      "types": "./dist/components/ui/auth-parts.d.ts",
+      "default": "./dist/components/ui/auth-parts.js"
+    },
+    "./auth-providers": {
+      "types": "./dist/components/ui/auth-providers.d.ts",
+      "default": "./dist/components/ui/auth-providers.js"
+    },
+    "./auth-resend": {
+      "types": "./dist/components/ui/auth-resend.d.ts",
+      "default": "./dist/components/ui/auth-resend.js"
+    },
+    "./auth-steps": {
+      "types": "./dist/hooks/auth-steps.d.ts",
+      "default": "./dist/hooks/auth-steps.js"
+    },
     "./auto-height": {
       "types": "./dist/components/effects/auto-height.d.ts",
       "default": "./dist/components/effects/auto-height.js"

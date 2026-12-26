@@ -1680,6 +1680,52 @@ export {
   type AudioRecorderProps,
 } from "./components/ui/audio-recorder.js";
 export {
+  AuthAddress,
+  type AuthAddressOwnProps,
+  type AuthAddressProps,
+  AuthDescription,
+  type AuthDescriptionProps,
+  AuthDivider,
+  type AuthDividerOwnProps,
+  type AuthDividerProps,
+  AuthErrand,
+  type AuthErrandProps,
+  AuthHeader,
+  type AuthHeaderProps,
+  AuthIdentity,
+  type AuthIdentityOwnProps,
+  type AuthIdentityProps,
+  AuthLegal,
+  type AuthLegalProps,
+  AuthNotice,
+  type AuthNoticeOwnProps,
+  type AuthNoticeProps,
+  AuthPage,
+  type AuthPageOwnProps,
+  type AuthPageProps,
+  AuthPanel,
+  type AuthPanelOwnProps,
+  type AuthPanelProps,
+  AuthSwitch,
+  type AuthSwitchOwnProps,
+  type AuthSwitchProps,
+  AuthTitle,
+  type AuthTitleProps,
+} from "./components/ui/auth-parts.js";
+export {
+  type AuthProviderOption,
+  AuthProviders,
+  type AuthProvidersLabels,
+  type AuthProvidersOwnProps,
+  type AuthProvidersProps,
+} from "./components/ui/auth-providers.js";
+export {
+  AuthResend,
+  type AuthResendLabels,
+  type AuthResendOwnProps,
+  type AuthResendProps,
+} from "./components/ui/auth-resend.js";
+export {
   Autocomplete,
   AutocompleteContent,
   type AutocompleteContentProps,
@@ -7617,6 +7663,17 @@ export {
   type YearCalendarSingleProps,
   type YearCalendarSpan,
 } from "./components/ui/year-calendar.js";
+export {
+  secondsToWait,
+  type UseReturnPathOptions,
+  type UseReturnPathReturn,
+  type UseWaitUntilReturn,
+  useGoneOn,
+  useReturnPath,
+  useReturns,
+  useStepFocus,
+  useWaitUntil,
+} from "./hooks/auth-steps.js";
 export type {
   ChartActiveView,
   ChartAxisSide,

@@ -27,7 +27,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Commerce](#commerce) (60) ·
 [Templates](#templates) (5) ·
 [Website sections](#website-sections) (49) ·
-[App sections](#app-sections) (3) ·
+[App sections](#app-sections) (9) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -815,8 +815,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
+| [Check Your Inbox](https://glowyx-ui.com/docs/blocks/check-inbox/) | Says which mail to look for, sends it again and lets people mend a wrong address. |
 | [Figures in a Row](https://glowyx-ui.com/docs/blocks/figures-row/) | Three to six key figures side by side, each with its change and a small line. |
+| [Forgot Password](https://glowyx-ui.com/docs/blocks/forgot-password/) | Asks for the address and sends a link, without telling who has an account. |
+| [New Password](https://glowyx-ui.com/docs/blocks/new-password/) | Sets a new password from the link in the mail, and says what happens to other devices. |
 | [Sidebar Shell](https://glowyx-ui.com/docs/blocks/shell-sidebar/) | An app's frame with a sidebar: workspace, grouped pages, search, account and content. |
+| [Sign-in Card](https://glowyx-ui.com/docs/blocks/sign-in-card/) | Address, password, passkey and two providers in one quiet card: what most apps need. |
+| [Sign-up Card](https://glowyx-ui.com/docs/blocks/sign-up-card/) | Name, address and one password with honest advice: an account in under a minute. |
+| [Verify Code](https://glowyx-ui.com/docs/blocks/verify-code/) | Six digits from a mail or a text message, filled in by the phone, a paste or by hand. |
 
 ## Shop sections
 

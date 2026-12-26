@@ -76,6 +76,8 @@ import audioRecorderItem from "../content/items/audio-recorder.ts";
 import auroraItem from "../content/items/aurora.ts";
 import authPartsItem from "../content/items/auth-parts.ts";
 import authProvidersItem from "../content/items/auth-providers.ts";
+import authResendItem from "../content/items/auth-resend.ts";
+import authStepsItem from "../content/items/auth-steps.ts";
 import autoHeightItem from "../content/items/auto-height.ts";
 import autocompleteItem from "../content/items/autocomplete.ts";
 import availabilityUtilsItem from "../content/items/availability-utils.ts";
@@ -204,6 +206,7 @@ import chartTooltipLinesItem from "../content/items/chart-tooltip-lines.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import chartZoomItem from "../content/items/chart-zoom.ts";
 import chatNoticeItem from "../content/items/chat-notice.ts";
+import checkInboxItem from "../content/items/check-inbox.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import checkboxListItem from "../content/items/checkbox-list.ts";
 import checkboxTreeItem from "../content/items/checkbox-tree.ts";
@@ -1037,6 +1040,7 @@ import fontZenOldMinchoItem from "../content/items/font-zen-old-mincho.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
 import footnotesItem from "../content/items/footnotes.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
+import forgotPasswordItem from "../content/items/forgot-password.ts";
 import formItem from "../content/items/form.ts";
 import formChangesItem from "../content/items/form-changes.ts";
 import formDataItem from "../content/items/form-data.ts";
@@ -1247,6 +1251,7 @@ import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
+import newPasswordItem from "../content/items/new-password.ts";
 import notFoundPageItem from "../content/items/not-found-page.ts";
 import notificationCenterItem from "../content/items/notification-center.ts";
 import notificationListItem from "../content/items/notification-list.ts";
@@ -1525,6 +1530,8 @@ import sidebarItem from "../content/items/sidebar.ts";
 import sidenoteItem from "../content/items/sidenote.ts";
 import sidewaysScrollItem from "../content/items/sideways-scroll.ts";
 import sidewaysScrollWayItem from "../content/items/sideways-scroll-way.ts";
+import signInCardItem from "../content/items/sign-in-card.ts";
+import signUpCardItem from "../content/items/sign-up-card.ts";
 import signatureInkItem from "../content/items/signature-ink.ts";
 import signaturePadItem from "../content/items/signature-pad.ts";
 import signaturePictureItem from "../content/items/signature-picture.ts";
@@ -1871,6 +1878,7 @@ import vennDiagramItem from "../content/items/venn-diagram.ts";
 import vennLabelsItem from "../content/items/venn-labels.ts";
 import vennPlotItem from "../content/items/venn-plot.ts";
 import vennSetsItem from "../content/items/venn-sets.ts";
+import verifyCodeItem from "../content/items/verify-code.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
@@ -2600,8 +2608,14 @@ export const items = listOf(
   teamGridItem,
   testimonialsGridItem,
   analyticsDashboardItem,
+  checkInboxItem,
   figuresRowItem,
+  forgotPasswordItem,
+  newPasswordItem,
   shellSidebarItem,
+  signInCardItem,
+  signUpCardItem,
+  verifyCodeItem,
   categoryTilesItem,
   productDetailsItem,
   productListItem,
@@ -3362,6 +3376,8 @@ export const items = listOf(
   audioPeaksItem,
   authPartsItem,
   authProvidersItem,
+  authResendItem,
+  authStepsItem,
   availabilityUtilsItem,
   avatarGroupLayoutItem,
   avatarInitialsItem,

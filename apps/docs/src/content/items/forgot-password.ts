@@ -38,7 +38,7 @@ export default {
       code: '<ForgotPassword notice="That link has run out. Ask for a new one." linkMinutes={20} waits={[60, 300]} />',
     },
     {
-      text: "With `action` the form works without a script too: it posts `email` there. Answer with the same page and `defaultSent`.",
+      text: "With `action` the form works without a script too: it posts `email` there. Answer with the same page, `defaultSent`, and the address as `defaultEmail`, so that people see a slip in it.",
     },
   ],
   accessibility:

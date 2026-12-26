@@ -8478,6 +8478,30 @@
       ]
     },
     {
+      "name": "check-inbox",
+      "type": "registry:block",
+      "title": "Check Your Inbox",
+      "description": "Says which mail to look for, sends it again and lets people mend a wrong address.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/check-inbox/check-inbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/check-inbox/check-inbox-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/check-inbox/check-inbox-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/check-inbox/check-inbox-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "figures-row",
       "type": "registry:block",
       "title": "Figures in a Row",
@@ -8498,6 +8522,54 @@
       ]
     },
     {
+      "name": "forgot-password",
+      "type": "registry:block",
+      "title": "Forgot Password",
+      "description": "Asks for the address and sends a link, without telling who has an account.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/forgot-password/forgot-password.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/forgot-password/forgot-password-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/forgot-password/forgot-password-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/forgot-password/forgot-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "new-password",
+      "type": "registry:block",
+      "title": "New Password",
+      "description": "Sets a new password from the link in the mail, and says what happens to other devices.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/new-password/new-password.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/new-password/new-password-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/new-password/new-password-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/new-password/new-password-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shell-sidebar",
       "type": "registry:block",
       "title": "Sidebar Shell",
@@ -8513,6 +8585,78 @@
         },
         {
           "path": "apps/docs/src/blocks/shell-sidebar/shell-sidebar-notices.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-card",
+      "type": "registry:block",
+      "title": "Sign-in Card",
+      "description": "Address, password, passkey and two providers in one quiet card: what most apps need.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/sign-in-card/sign-in-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/sign-in-card/sign-in-card-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/sign-in-card/sign-in-card-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/sign-in-card/sign-in-card-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-card",
+      "type": "registry:block",
+      "title": "Sign-up Card",
+      "description": "Name, address and one password with honest advice: an account in under a minute.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/sign-up-card/sign-up-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/sign-up-card/sign-up-card-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/sign-up-card/sign-up-card-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/sign-up-card/sign-up-card-sample.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "verify-code",
+      "type": "registry:block",
+      "title": "Verify Code",
+      "description": "Six digits from a mail or a text message, filled in by the phone, a paste or by hand.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/verify-code/verify-code.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/verify-code/verify-code-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/verify-code/verify-code-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/verify-code/verify-code-sample.ts",
           "type": "registry:component"
         }
       ]
@@ -20273,6 +20417,30 @@
         {
           "path": "packages/ui/src/components/ui/auth-providers.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-resend",
+      "type": "registry:component",
+      "title": "Auth Resend",
+      "description": "The button that sends a mail or a code again, and says how long it takes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/auth-resend.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-steps",
+      "type": "registry:hook",
+      "title": "Auth Steps",
+      "description": "Where the steps of signing in lead, how long to wait and where the focus goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/auth-steps.ts",
+          "type": "registry:hook"
         }
       ]
     },

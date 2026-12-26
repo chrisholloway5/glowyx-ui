@@ -75,6 +75,8 @@ export const labels = {
       If {email} has an account, a link is on its way. It works for {minutes} minutes.
     </>
   ),
+  /** Stands in `sent` for an address that the page wasn't told. */
+  unnamed: "that address",
   sentHint:
     "Nothing there after five minutes? Look among the junk, and whether the address is right.",
   other: "Use another address",

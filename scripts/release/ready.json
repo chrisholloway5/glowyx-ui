@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 715,
+    "components": 721,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -368,6 +368,14 @@
     },
     "sections-dashboards": {
       "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
+    },
+    "sections-accounts": {
+      "check-inbox": "Check Your Inbox | Says which mail to look for, sends it again and lets people mend a wrong address.",
+      "forgot-password": "Forgot Password | Asks for the address and sends a link, without telling who has an account.",
+      "new-password": "New Password | Sets a new password from the link in the mail, and says what happens to other devices.",
+      "sign-in-card": "Sign-in Card | Address, password, passkey and two providers in one quiet card: what most apps need.",
+      "sign-up-card": "Sign-up Card | Name, address and one password with honest advice: an account in under a minute.",
+      "verify-code": "Verify Code | Six digits from a mail or a text message, filled in by the phone, a paste or by hand."
     },
     "sections-work": {
       "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."

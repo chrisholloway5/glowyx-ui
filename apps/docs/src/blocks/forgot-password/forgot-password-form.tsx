@@ -65,7 +65,10 @@ export interface ForgotPasswordFormProps {
   onRequest?: ForgotPasswordAction | undefined;
   /** The address from the page for signing in, so that nobody types it twice. */
   defaultEmail?: string | undefined;
-  /** Whether it was sent already, for the page with which your server answers a form without a script. */
+  /**
+   * Whether it was sent already, for the page with which your server answers a form without a script.
+   * Give it the address as `defaultEmail`, or nobody sees a slip in it.
+   */
   defaultSent?: boolean | undefined;
   /** How long to wait before each further mail, in seconds. */
   waits: readonly number[];
@@ -120,14 +123,8 @@ export function ForgotPasswordForm({
       setEmail(values.email);
       setIsSent(true);
     },
-    {
-      onDone: (_, values) => {
-        setEmail(values.email);
-        setIsSent(true);
-      },
-      offlineMessage: labels.offline,
-    },
-  );
+    offlineMessage: labels.offline,
+  });
   const { waiting, time } = useWaitUntil(retryAt, locale);
   useGoneOn(pending, reset);
 
@@ -145,28 +142,31 @@ export function ForgotPasswordForm({
             {labels.sentTitle}
           </AuthTitle>
           <AuthDescription>
-            {labels.sent(<AuthAddress>{email}</AuthAddress>, linkMinutes)}
+            {labels.sent(email ? <AuthAddress>{email}</AuthAddress> : labels.unnamed, linkMinutes)}
           </AuthDescription>
           <AuthDescription>{labels.sentHint}</AuthDescription>
         </AuthHeader>
-        <div className="flex flex-col items-start gap-3">
-          <AuthResend
-            waits={waits}
-            offlineMessage={labels.resend.offline}
-            send={async (signal) => {
-              const answer = await ask({ email }, { signal });
-              if (answer.ok || !(answer.message || answer.retryAfter)) return { ok: true };
-              return { ...answer, message: answer.message ?? labels.resend.tooMany };
-            }}
-            labels={labels.resend}
-          />
+        <div className="flex flex-col items-start gap-3 noscript:hidden">
+          {email && (
+            <AuthResend
+              waits={waits}
+              offlineMessage={labels.resend.offline}
+              send={async (signal) => {
+                const answer = await ask({ email }, { signal });
+                return answer.ok
+                  ? answer
+                  : { ...answer, message: answer.message ?? labels.resend.tooMany };
+              }}
+              labels={labels.resend}
+            />
+          )}
           <Button
             variant="link"
             onClick={() => {
               reset();
               setIsSent(false);
             }}
-            className="wrap-anywhere h-auto min-h-10 max-w-full whitespace-normal px-0 py-2 text-start noscript:hidden"
+            className="wrap-anywhere h-auto min-h-10 max-w-full whitespace-normal px-0 py-2 text-start"
           >
             {labels.other}
           </Button>

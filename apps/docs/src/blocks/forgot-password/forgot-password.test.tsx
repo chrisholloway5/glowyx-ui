@@ -167,3 +167,8 @@ it.each([0, Number.NaN])(
     expect(title()).toHaveTextContent(data.text.title);
   },
 );
+
+it("has a whole sentence for a page that was sent without a script and without the address", () => {
+  render(<ForgotPassword defaultSent />);
+  expect(document.body).toHaveTextContent("If that address has an account, a link is on its way.");
+});
