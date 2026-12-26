@@ -135,8 +135,17 @@ export function DocsOptions({ caption, options, labels: ownLabels }: DocsOptions
               scope="row"
               className="h-auto whitespace-normal py-3 ps-0 align-top font-normal text-foreground"
             >
-              <code className={cn(code, "font-medium")}>{name}</code>
-              {type && <code className={cn(code, "block text-muted-foreground")}>{type}</code>}
+              {/* Code goes from left to right in every language. */}
+              <code dir="ltr" className={cn(code, "font-medium")}>
+                {name}
+              </code>
+              {type && (
+                <span className="block text-muted-foreground">
+                  <code dir="ltr" className={code}>
+                    {type}
+                  </code>
+                </span>
+              )}
               {isRequired && (
                 <Badge variant="outline" className="mt-1.5">
                   {labels.required}
@@ -147,7 +156,10 @@ export function DocsOptions({ caption, options, labels: ownLabels }: DocsOptions
               {text}
               {fallback !== undefined && (
                 <span className="block text-muted-foreground">
-                  {labels.fallback} <code className={code}>{fallback}</code>
+                  {labels.fallback}{" "}
+                  <code dir="ltr" className={code}>
+                    {fallback}
+                  </code>
                 </span>
               )}
             </TableCell>

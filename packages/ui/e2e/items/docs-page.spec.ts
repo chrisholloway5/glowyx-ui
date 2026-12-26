@@ -44,6 +44,66 @@ test("two hundred pages: the link that was pressed stays where it is on the next
   await expect(list(page).getByRole("link", { name: "Run it 50" })).toBeInViewport();
 });
 
+test("two hundred pages: the list keeps its place whichever link leads on", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const open = (path: string, pages = tree) =>
+    openPiece(page, show, { props: { tree: pages, path } });
+  const group = (name: string) => list(page).getByRole("button", { name, exact: true });
+  const far = () => list(page).evaluate((nav) => nav.parentElement?.scrollTop ?? 0);
+  await open("/docs/1/1");
+  await group("Publish").click();
+  await list(page).evaluate((nav) => nav.parentElement?.scrollTo(0, 60));
+
+  // By Next, a link in the text or the search, and by a reload: no link of the list was pressed.
+  for (const path of ["/docs/1/2", "/docs/1/2"]) {
+    await open(path);
+    await expect(group("Publish")).toHaveAttribute("aria-expanded", "true");
+    await expect.poll(far).toBe(60);
+  }
+  // A search led to a page far away in a group that was folded.
+  await open("/docs/3/40");
+  await expect(group("Publish")).toHaveAttribute("aria-expanded", "true");
+  await expect(list(page).getByRole("link", { name: "Run it 40" })).toBeInViewport();
+  const there = await far();
+  // By a reload, with two groups to open again above it.
+  await open("/docs/3/40");
+  await expect.poll(far).toBe(there);
+
+  // Another list, such as that of the API, has a place of its own.
+  const other = tree.map(({ title, pages }) => ({
+    title,
+    pages: pages.map(({ href, ...each }) => ({ ...each, href: `/api${href}` })),
+  }));
+  await open("/api/docs/0/1", other);
+  await expect(group("Publish")).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(far).toBe(0);
+  await expect(list(page).getByRole("link", { name: "Start 1", exact: true })).toBeInViewport();
+  await open("/docs/3/40");
+  await expect.poll(far).toBe(there);
+});
+
+test("forty groups: one opens where it is, and the list doesn't run away", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const parts = Array.from({ length: 40 }, (_, part) => ({
+    title: `Part ${part + 1}`,
+    pages: Array.from({ length: 10 }, (_, at) => ({
+      title: `Page ${part + 1}.${at + 1}`,
+      href: `/docs/${part + 1}/${at + 1}`,
+    })),
+  }));
+  await openPiece(page, show, { props: { tree: parts, path: "/docs/40/2" } });
+  await expect(list(page).getByRole("link", { name: "Page 40.2", exact: true })).toBeInViewport();
+  const group = list(page).getByRole("button", { name: "Part 37" });
+  await expect(group).toBeInViewport();
+  const before = (await group.boundingBox())?.y ?? 0;
+  // As a screen reader presses it: the focus stays where it was.
+  await group.dispatchEvent("click");
+  await expect(list(page).getByRole("link", { name: "Page 37.1", exact: true })).toBeVisible();
+  // The browser would bring the current page back in the frames while the group opens.
+  await page.waitForTimeout(500);
+  expect(Math.abs(((await group.boundingBox())?.y ?? 0) - before)).toBeLessThan(2);
+});
+
 test("the last heading can be marked, however little stands below it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 });
   await openPiece(page, show);
@@ -109,6 +169,18 @@ test("nothing is wider than the window, and long code scrolls in its frame", asy
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(wide, `${width}`).toBe(0);
   }
+});
+
+test("from right to left the names and types of options stay in the order of code", async ({
+  page,
+}) => {
+  await openPiece(page, show, { dir: "rtl" });
+  const code = page.getByRole("table").locator("code");
+  await expect(code.first()).toBeVisible();
+  const directions = await code.evaluateAll((all) =>
+    all.map((one) => getComputedStyle(one).direction),
+  );
+  expect(new Set(directions)).toEqual(new Set(["ltr"]));
 });
 
 test("on paper there is the text alone, with all tabs one after another", async ({ page }) => {
