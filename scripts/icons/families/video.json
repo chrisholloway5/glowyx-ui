@@ -1,0 +1,29 @@
+{
+  "id": "video",
+  "title": "Video",
+  "category": "video",
+  "names": ["video camera", "film"],
+  "shapes": [{ "part": "video" }],
+  "badges": [
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "minus",
+    "message",
+    "play",
+    "home",
+    "pause",
+    "down",
+    "stop",
+    "search",
+    "lock",
+    "user",
+    "pencil",
+    "up",
+    "share",
+    "star",
+    "heart"
+  ],
+  "inside": [9, 12, 1.25]
+}

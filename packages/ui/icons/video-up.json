@@ -1,0 +1,17 @@
+{
+  "id": "video-up",
+  "title": "Video with arrow up",
+  "category": "video",
+  "tags": [
+    "upload video camera",
+    "video camera up",
+    "send video camera",
+    "raise video camera",
+    "upload film",
+    "film up"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

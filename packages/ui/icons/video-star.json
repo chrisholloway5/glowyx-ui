@@ -1,0 +1,17 @@
+{
+  "id": "video-star",
+  "title": "Video with star",
+  "category": "video",
+  "tags": [
+    "favorite video camera",
+    "featured video camera",
+    "best video camera",
+    "rate video camera",
+    "favorite film",
+    "featured film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

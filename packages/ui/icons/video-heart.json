@@ -1,0 +1,17 @@
+{
+  "id": "video-heart",
+  "title": "Video with heart",
+  "category": "video",
+  "tags": [
+    "loved video camera",
+    "liked video camera",
+    "video camera wishlist",
+    "health video camera",
+    "loved film",
+    "liked film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

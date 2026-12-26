@@ -1,0 +1,17 @@
+{
+  "id": "video-down",
+  "title": "Video with arrow down",
+  "category": "video",
+  "tags": [
+    "download video camera",
+    "video camera down",
+    "save video camera",
+    "lower video camera",
+    "download film",
+    "film down"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "video-wifi",
+  "title": "Video with wireless signal",
+  "category": "video",
+  "tags": [
+    "wireless video camera",
+    "connected video camera",
+    "smart video camera",
+    "video camera online",
+    "wireless film",
+    "connected film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-wifi", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

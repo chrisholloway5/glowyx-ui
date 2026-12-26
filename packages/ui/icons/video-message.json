@@ -1,0 +1,17 @@
+{
+  "id": "video-message",
+  "title": "Video with speech bubble",
+  "category": "video",
+  "tags": [
+    "video camera comment",
+    "video camera chat",
+    "video camera feedback",
+    "discuss video camera",
+    "film comment",
+    "film chat"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-message", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "video-pencil",
+  "title": "Video edit",
+  "category": "video",
+  "tags": [
+    "edit video camera",
+    "change video camera",
+    "rename video camera",
+    "write video camera",
+    "edit film",
+    "change film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-pencil", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}

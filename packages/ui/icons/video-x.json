@@ -1,0 +1,17 @@
+{
+  "id": "video-x",
+  "title": "Video with cross",
+  "category": "video",
+  "tags": [
+    "delete video camera",
+    "cancel video camera",
+    "video camera failed",
+    "close video camera",
+    "delete film",
+    "cancel film"
+  ],
+  "shapes": [
+    { "part": "video" },
+    { "part": "badge-cross", "inside": true, "scale": 1.25, "move": [-9.75, -6.75] }
+  ]
+}
