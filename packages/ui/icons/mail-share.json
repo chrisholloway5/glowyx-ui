@@ -1,0 +1,14 @@
+{
+  "id": "mail-share",
+  "title": "Mail with arrow out",
+  "category": "mail",
+  "tags": [
+    "share email",
+    "open email",
+    "export email",
+    "external email",
+    "share message",
+    "open message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-arrow-out" }]
+}

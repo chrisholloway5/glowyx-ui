@@ -1,0 +1,14 @@
+{
+  "id": "mail-crown",
+  "title": "Mail with crown",
+  "category": "mail",
+  "tags": [
+    "premium email",
+    "vip email",
+    "email leader",
+    "top email",
+    "premium message",
+    "vip message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-crown" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mail-pencil",
+  "title": "Mail edit",
+  "category": "mail",
+  "tags": [
+    "edit email",
+    "change email",
+    "rename email",
+    "write email",
+    "edit message",
+    "change message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-pencil" }]
+}

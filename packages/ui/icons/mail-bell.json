@@ -1,0 +1,14 @@
+{
+  "id": "mail-bell",
+  "title": "Mail with bell",
+  "category": "mail",
+  "tags": [
+    "email reminder",
+    "email notification",
+    "email alarm",
+    "notify about email",
+    "message reminder",
+    "message notification"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-bell" }]
+}

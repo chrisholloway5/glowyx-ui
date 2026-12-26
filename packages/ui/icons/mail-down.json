@@ -1,0 +1,14 @@
+{
+  "id": "mail-down",
+  "title": "Mail with arrow down",
+  "category": "mail",
+  "tags": [
+    "download email",
+    "email down",
+    "save email",
+    "lower email",
+    "download message",
+    "message down"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-arrow-down" }]
+}

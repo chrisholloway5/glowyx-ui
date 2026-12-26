@@ -1,0 +1,14 @@
+{
+  "id": "mail-info",
+  "title": "Mail with info",
+  "category": "mail",
+  "tags": [
+    "about email",
+    "email details",
+    "email information",
+    "more about email",
+    "about message",
+    "message details"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-info" }]
+}
