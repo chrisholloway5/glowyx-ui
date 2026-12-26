@@ -61,8 +61,8 @@ export interface Details {
 
 /**
  * All that the page has to know and to do. Your projects go in as one of these. Leave out what nobody may do,
- * and its button goes. Whatever saves something can give a promise: until it is kept the page waits, and
- * with `false` or an error it says that it wasn't saved.
+ * and its button goes. Whatever gives `unknown` can give a promise: until it is kept the page waits, and
+ * with `false` or an error it says that it wasn't.
  */
 export interface Space {
   projects: readonly Project[];
@@ -75,16 +75,16 @@ export interface Space {
   createProject?: (details: Details) => unknown;
   changeProject?: (id: string, details: Details) => unknown;
   changeInstructions?: (id: string, instructions: string) => unknown;
-  putAway?: (id: string, isAway: boolean) => void;
+  putAway?: (id: string, isAway: boolean) => unknown;
   deleteProject?: (id: string) => unknown;
   /** Opens your own way to let somebody in. */
   invite?: (id: string) => void;
   addFiles?: (project: string, files: readonly File[]) => void;
-  removeFile?: (project: string, file: string) => void;
+  removeFile?: (project: string, file: string) => unknown;
   /** Brings one back that was taken out. */
-  restoreFile?: (project: string, file: string) => void;
+  restoreFile?: (project: string, file: string) => unknown;
   /** Reads one again that has failed. */
   retryFile?: (project: string, file: string) => void;
   /** Moves a conversation into another project, or with `null` out of all of them. */
-  moveChat?: (chat: string, from: string | null, to: string | null) => void;
+  moveChat?: (chat: string, from: string | null, to: string | null) => unknown;
 }

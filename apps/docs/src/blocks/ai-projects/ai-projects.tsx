@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { Button, DateSettingsProvider, IconButton } from "glowyx-ui";
 import { XIcon } from "lucide-react";
-import { type ComponentProps, useLayoutEffect, useRef, useState } from "react";
+import { type ComponentProps, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AllProjects } from "./ai-projects-all";
 import {
   type Labels,
@@ -16,7 +16,7 @@ import {
   timeZone as ourTimeZone,
   uploads as ourUploads,
 } from "./ai-projects-data";
-import { DeleteDialog, DetailsDialog } from "./ai-projects-dialogs";
+import { attempt, DeleteDialog, DetailsDialog, isKept } from "./ai-projects-dialogs";
 import { type Done, OneProject } from "./ai-projects-one";
 import { type Sample, useSampleSpace } from "./ai-projects-sample";
 import type { Project, Space } from "./ai-projects-types";
@@ -93,14 +93,33 @@ function Page({
   const heading = useRef<HTMLHeadingElement>(null);
   const project = projects.find(({ id }) => id === openId);
 
-  const say = (next: Done | null) => {
-    setDone(next);
-    next?.place?.current?.focus({ preventScroll: true });
-  };
   const closeDone = () => {
     setDone(null);
     (done?.place?.current ?? heading.current)?.focus({ preventScroll: true });
   };
+  const sayNotKept = (name: string) => setDone({ text: labels.notKept(name) });
+  /** Says nothing before it is kept. Whoever has opened another page by then stays there. */
+  async function doIt(how: () => unknown, name: string, next: Done, then?: () => void) {
+    let answer: unknown;
+    try {
+      answer = how();
+    } catch {
+      answer = false;
+    }
+    const isLater = answer instanceof Promise;
+    const kept = isLater ? await isKept(answer) : answer !== false;
+    setDone(kept ? next : { text: labels.notKept(name) });
+    if (!kept) return;
+    if (!isLater) next.place?.current?.focus({ preventScroll: true });
+    then?.();
+  }
+  // What was pressed goes with what it stood for, now or when the app has heard of it, and the focus with it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a row can go with each change of the projects
+  useEffect(() => {
+    const { activeElement } = document;
+    if (!activeElement || activeElement === document.body)
+      done?.place?.current?.focus({ preventScroll: true });
+  }, [projects, done]);
 
   // Another page of it: the focus goes to its heading, as on a page that is loaded.
   const shown = useRef(openId);
@@ -110,18 +129,25 @@ function Page({
     heading.current?.focus();
   }, [openId]);
 
-  const putAway = space.putAway;
-  const away = putAway && {
-    putAway: ({ id, name }: Project) => {
-      putAway(id, true);
-      setDone({ text: labels.isPutAway(name), undo: (last) => last.putAway?.(id, false) });
-      openProject(null);
-    },
-    bringBack: ({ id }: Project) => {
-      putAway(id, false);
-      setDone(null);
-    },
-  };
+  const canPutAway = space.putAway !== undefined;
+  const putAway = ({ id, name }: Project) =>
+    doIt(
+      () => space.putAway?.(id, true),
+      name,
+      {
+        text: labels.isPutAway(name),
+        undo: (last) => last.putAway?.(id, false),
+        needs: id,
+      },
+      () => shown.current === id && openProject(null),
+    );
+  const bringBack = ({ id, name }: Project) =>
+    doIt(() => space.putAway?.(id, false), name, {
+      text: labels.isBack(name),
+      undo: (last) => last.putAway?.(id, true),
+      needs: id,
+      place: heading,
+    });
 
   return (
     <DateSettingsProvider locale={locale} timeZone={timeZone} now={now}>
@@ -144,7 +170,7 @@ function Page({
               hrefOf={hrefOf}
               onOpen={openProject}
               onNew={createProject && (() => setEdited(null))}
-              onBringBack={away?.bringBack}
+              onBringBack={canPutAway ? bringBack : undefined}
               level={headingLevel}
               labels={labels}
             />
@@ -160,10 +186,11 @@ function Page({
               heading={heading}
               hrefOf={hrefOf}
               onEdit={changeProject && setEdited}
-              onPutAway={away?.putAway}
-              onBringBack={away?.bringBack}
+              onPutAway={canPutAway ? putAway : undefined}
+              onBringBack={canPutAway ? bringBack : undefined}
               onDelete={deleteProject && setDoomed}
-              onDone={say}
+              onDo={doIt}
+              onLate={sayNotKept}
               level={headingLevel}
               locale={locale}
               timeZone={timeZone}
@@ -181,13 +208,14 @@ function Page({
               <span aria-hidden="true" className="wrap-anywhere line-clamp-3 min-w-0 flex-1">
                 {done.text}
               </span>
-              {done.undo && (
+              {done.undo && projects.some(({ id }) => id === done.needs) && (
                 <Button
                   size="sm"
                   variant="secondary"
-                  onClick={() => {
-                    done.undo?.(space);
+                  onClick={async () => {
                     closeDone();
+                    const isBack = await isKept(attempt(() => done.undo?.(space)));
+                    if (!isBack) setDone({ ...done, text: `${labels.notUndone} ${done.text}` });
                   }}
                 >
                   {labels.undo}
@@ -205,6 +233,9 @@ function Page({
           onSave={(details) =>
             edited ? changeProject?.(edited.id, details) : createProject?.(details)
           }
+          onLate={(name) =>
+            edited ? sayNotKept(edited.name) : setDone({ text: labels.notMade(name) })
+          }
           labels={labels}
         />
         <DeleteDialog
@@ -215,7 +246,8 @@ function Page({
             if (answer !== false) setDone({ text: labels.isDeleted(name) });
             return answer;
           }}
-          onPutAway={away && doomed && !doomed.isAway ? away.putAway : undefined}
+          onLate={({ name }) => sayNotKept(name)}
+          onPutAway={canPutAway && doomed && !doomed.isAway ? putAway : undefined}
           labels={labels}
         />
       </div>

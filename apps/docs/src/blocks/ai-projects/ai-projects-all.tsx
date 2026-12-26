@@ -20,12 +20,14 @@ import type { Project } from "./ai-projects-types";
 /** From so many entries on a list has a search. */
 export const MANY = 7;
 
-/** Whether each word of a search stands in a text. */
-export const isFound = (text: string, query: string) =>
-  query
+/** Whether each word of a search stands in one of these texts, of which some may be missing. */
+export const isFound = (texts: readonly (string | undefined)[], query: string) => {
+  const text = texts.filter(Boolean).join("\n");
+  return query
     .split(/\s+/)
     .filter(Boolean)
     .every((word) => findText(text, word, { limit: 1 }).length > 0);
+};
 
 export const titleClasses =
   "wrap-anywhere m-0 text-balance rounded-sm font-semibold text-2xl tracking-tight @2xl/projects:text-3xl focus-visible:outline-hidden";
@@ -66,7 +68,7 @@ export function AllProjects({
   const byDate = [...projects].sort((one, other) => other.updatedAt - one.updatedAt);
   const here = byDate.filter(({ isAway }) => !isAway);
   const away = byDate.filter(({ isAway }) => isAway);
-  const found = here.filter(({ name, description }) => isFound(`${name} ${description}`, query));
+  const found = here.filter(({ name, description }) => isFound([name, description], query));
   const isEmpty = !loading && here.length === 0;
   const newOne = onNew && (
     <Button onClick={onNew}>

@@ -248,6 +248,38 @@ describe("the files", () => {
   });
 });
 
+describe("a long list", () => {
+  it("goes on with the first new one when its button for all goes", async () => {
+    const shelf = Array.from({ length: 12 }, (_, at) => file(`file-${at + 1}`));
+    const people = Array.from({ length: 12 }, (_, at) => ({ name: `Person ${at + 1}` }));
+    render(<AiProjects space={spaceWith(project({ files: shelf, people }))} />);
+    await press("Show all 12 files");
+    expect(document.activeElement?.textContent).toMatch(/^file-9\.txt/);
+    await press("Show all 12 people");
+    expect(document.activeElement?.textContent).toMatch(/Person 9$/);
+  });
+
+  it("isn't searched for what is missing in it", async () => {
+    const many = Array.from({ length: 9 }, (_, at) => chat(`${at}`, { title: "Letter" }));
+    render(<AiProjects space={spaceWith(project({ chats: many }))} />);
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search in these chats" }), "fin");
+    expect(screen.getByText("No chat has “fin”.")).toBeTruthy();
+  });
+
+  it("keeps the focus at a file that is read once more", async () => {
+    const shelf = [file("scan", { status: "failed" })];
+    const space = spaceWith(project({ files: shelf }));
+    const { rerender } = render(<AiProjects space={space} />);
+    await press("Try again");
+    rerender(
+      <AiProjects
+        space={{ ...space, projects: [project({ files: [file("scan", { status: "reading" })] })] }}
+      />,
+    );
+    expect(document.activeElement?.textContent).toMatch(/^scan\.txt/);
+  });
+});
+
 describe("the chats", () => {
   it("of a hundred with one title are told apart by what was asked, and found by it", async () => {
     const many = Array.from({ length: 100 }, (_, at) =>
@@ -275,6 +307,102 @@ describe("the chats", () => {
     expect(screen.getAllByText("Chat a is in Two now.").length).toBeGreaterThan(0);
     await press("Undo");
     expect(moveChat).toHaveBeenLastCalledWith("a", "two", "one");
+  });
+});
+
+describe("what isn't kept", () => {
+  /** An answer of the server that comes when the test says so. */
+  function pending() {
+    let settle = (_: boolean) => {};
+    const answer = new Promise<boolean>((resolve) => {
+      settle = resolve;
+    });
+    return { answer, settle: (isKept: boolean) => act(async () => settle(isKept)) };
+  }
+  const dialog = () => screen.queryByRole("dialog");
+  const said = (text: string) => screen.queryAllByText(text).length > 0;
+
+  it("is said also when its window was closed before that, and never in another window", async () => {
+    const { answer, settle } = pending();
+    render(<AiProjects space={spaceWith(project(), { changeProject: () => answer })} />);
+    await press("Options for this project");
+    await choose("Change name and description");
+    await userEvent.click(within(dialog() as HTMLElement).getByRole("button", { name: "Save" }));
+    await userEvent.click(within(dialog() as HTMLElement).getByRole("button", { name: "Cancel" }));
+    await press("Options for this project");
+    await choose("Change name and description");
+    await settle(false);
+    expect(within(dialog() as HTMLElement).queryByText(data.labels.notSaved)).toBeNull();
+    expect(said(data.labels.notKept("One"))).toBe(true);
+  });
+
+  it("and what is kept late closes no other window", async () => {
+    const { answer, settle } = pending();
+    render(<AiProjects space={spaceWith(project(), { changeProject: () => answer })} />);
+    await press("Options for this project");
+    await choose("Change name and description");
+    await userEvent.click(within(dialog() as HTMLElement).getByRole("button", { name: "Save" }));
+    await userEvent.click(within(dialog() as HTMLElement).getByRole("button", { name: "Cancel" }));
+    await press("Options for this project");
+    await choose("Change name and description");
+    await settle(true);
+    await act(() => new Promise((goOn) => setTimeout(goOn, 100)));
+    expect(dialog()?.hasAttribute("data-open")).toBe(true);
+  });
+
+  it("is said when somebody has opened another project by then", async () => {
+    const { answer, settle } = pending();
+    const space = spaceWith(project(), { changeInstructions: () => answer });
+    const { rerender } = render(<AiProjects space={space} />);
+    await press("Change the instructions");
+    await press("Save");
+    rerender(<AiProjects space={{ ...space, openId: "two" }} />);
+    await settle(false);
+    expect(said(data.labels.notKept("One"))).toBe(true);
+  });
+
+  it("leaves a chat where it was, and there is nothing to take back", async () => {
+    render(<AiProjects space={spaceWith(project(), { moveChat: () => false })} />);
+    await press("Options for Chat a");
+    await choose("Take it out of the project");
+    expect(said(data.labels.notKept("Chat a"))).toBe(true);
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  });
+
+  it("isn't said to be done before the server has kept it", async () => {
+    const { answer, settle } = pending();
+    const openProject = vi.fn();
+    render(<AiProjects space={spaceWith(project(), { putAway: () => answer, openProject })} />);
+    await press("Options for this project");
+    await choose("Put away");
+    expect(said(data.labels.isPutAway("One"))).toBe(false);
+    expect(openProject).not.toHaveBeenCalled();
+    await settle(true);
+    expect(said(data.labels.isPutAway("One"))).toBe(true);
+    expect(openProject).toHaveBeenCalledWith(null);
+  });
+
+  it("is told when it couldn't be taken back, and can be tried once more", async () => {
+    const removeFile = vi.fn();
+    const restoreFile = vi.fn(() => Promise.reject(new Error("offline")));
+    render(<AiProjects space={spaceWith(project(), { removeFile, restoreFile })} />);
+    await press("Take plan.txt out");
+    await press("Undo");
+    expect(said(`${data.labels.notUndone} plan.txt is taken out.`)).toBe(true);
+    await press("Undo");
+    expect(restoreFile).toHaveBeenCalledTimes(2);
+  });
+
+  it("no longer offers to move a chat back when somebody has deleted its project", async () => {
+    const space = spaceWith(project());
+    const { rerender } = render(<AiProjects space={space} />);
+    await press("Options for Chat a");
+    await choose("Move to");
+    await choose("Two");
+    expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy();
+    rerender(<AiProjects space={{ ...space, openId: "two", projects: space.projects.slice(1) }} />);
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    expect(said("Chat a is in Two now.")).toBe(true);
   });
 });
 

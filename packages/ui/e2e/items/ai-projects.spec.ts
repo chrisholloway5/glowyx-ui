@@ -136,3 +136,33 @@ test("nothing is deleted before one has read how much it is", async ({ page }) =
   await expect(page.getByRole("button", { name: "Fair", exact: true })).toBeHidden();
   await expect(page.getByRole("button", { name: "Roof", exact: true })).toBeVisible();
 });
+
+test("the keyboard goes on where it was when a chat moves away and a file is taken out", async ({
+  page,
+}) => {
+  await openPiece(page, show);
+  const chats = page.getByRole("region", { name: "Chats" });
+  await chats
+    .getByRole("button", { name: /^Options for / })
+    .first()
+    .press("Enter");
+  await page.getByRole("menuitem", { name: "Take it out of the project" }).press("Enter");
+  await expect(chats.getByRole("heading", { name: "Chats" })).toBeFocused();
+  await page.getByRole("button", { name: "Undo" }).press("Enter");
+  await expect(chats.getByRole("heading", { name: "Chats" })).toBeFocused();
+
+  const files = page.getByRole("region", { name: "Files" });
+  await files
+    .getByRole("button", { name: /^Take .* out$/ })
+    .first()
+    .press("Enter");
+  await expect(files.getByRole("heading", { name: "Files" })).toBeFocused();
+
+  // Back from the pile of those that were put away.
+  await page.getByRole("button", { name: "Options for this project" }).press("Enter");
+  await page.getByRole("menuitem", { name: "Put away" }).press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await page.getByRole("button", { name: /^Put away \(/ }).press("Enter");
+  await page.getByRole("button", { name: "Bring back" }).first().press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+});

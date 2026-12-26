@@ -49,9 +49,7 @@ export function Chats({
   const headingId = useId();
   const Heading = `h${level}` as "h2";
   const isSearching = query.trim() !== "";
-  const found = chats.filter(({ title, preview, by }) =>
-    isFound(`${title} ${preview} ${by}`, query),
-  );
+  const found = chats.filter(({ title, preview, by }) => isFound([title, preview, by], query));
   // One more alone isn't worth a button.
   const shown = isAll || isSearching || found.length <= FIRST + 1 ? found : found.slice(0, FIRST);
 

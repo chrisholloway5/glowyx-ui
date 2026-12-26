@@ -36,6 +36,12 @@ import type { Person, Project, ProjectFile } from "./ai-projects-types";
 
 /** So many files or people stand there before one asks for all. */
 const FIRST = 8;
+/** The button for all goes when it is pressed: on with the first one that is new. */
+const focusNext = (list: HTMLElement | null) =>
+  list?.querySelectorAll<HTMLElement>(":scope > li")[FIRST]?.focus();
+/** An entry that takes the focus of a button that goes. */
+const reachable =
+  "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
 interface PartProps {
   heading?: RefObject<HTMLHeadingElement | null>;
@@ -73,6 +79,8 @@ export interface InstructionsCardProps {
   max: number;
   /** Without it they can only be read. */
   onSave: ((instructions: string) => unknown) | undefined;
+  /** Called when they weren't kept, and the form is closed by then. */
+  onLate: () => void;
   level: 2 | 3;
   locale: string;
   timeZone: string;
@@ -85,6 +93,7 @@ export function InstructionsCard({
   project: { instructions, instructionsAt, chats },
   max,
   onSave,
+  onLate,
   level,
   locale,
   timeZone,
@@ -119,7 +128,7 @@ export function InstructionsCard({
           onSubmit={(event) => {
             event.preventDefault();
             const text = String(new FormData(event.currentTarget).get("instructions") ?? "").trim();
-            void save(() => onSave(text), close);
+            void save(() => onSave(text), close, onLate);
           }}
         >
           <Field
@@ -246,6 +255,7 @@ export function FilesCard({
   labels,
 }: FilesCardProps) {
   const [isAll, setAll] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
   const shown = isAll || files.length <= FIRST + 1 ? files : files.slice(0, FIRST);
   const used = files.reduce((sum, { size }) => sum + size, 0);
   const inWords = labels.used(formatBytes(used, { locale }), formatBytes(room, { locale }));
@@ -286,13 +296,17 @@ export function FilesCard({
       >
         {trouble}
       </p>
-      <ul className="m-0 mt-2 list-none p-0 empty:hidden">
+      <ul ref={list} className="m-0 mt-2 list-none p-0 empty:hidden">
         {shown.map((file) => {
           const { id, name, size, status, error } = file;
           const Mark =
             status === "failed" ? FileWarningIcon : status === "reading" ? FileClockIcon : FileIcon;
           return (
-            <li key={id} className="flex min-w-0 items-start gap-2.5 py-1.5 text-sm">
+            <li
+              key={id}
+              tabIndex={-1}
+              className={`flex min-w-0 items-start gap-2.5 py-1.5 text-sm ${reachable}`}
+            >
               <Mark aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1">
                 <span className="wrap-anywhere block">{name}</span>
@@ -310,7 +324,11 @@ export function FilesCard({
                     size="sm"
                     variant="secondary"
                     className="mt-1.5"
-                    onClick={() => onRetry(file)}
+                    onClick={({ currentTarget }) => {
+                      // The button goes as soon as the file is being read.
+                      currentTarget.closest("li")?.focus();
+                      onRetry(file);
+                    }}
                   >
                     <RotateCcwIcon aria-hidden="true" />
                     {labels.again}
@@ -333,7 +351,15 @@ export function FilesCard({
         })}
       </ul>
       {shown.length < files.length && (
-        <Button size="sm" variant="outline" className="mt-2" onClick={() => setAll(true)}>
+        <Button
+          size="sm"
+          variant="outline"
+          className="mt-2"
+          onClick={() => {
+            flushSync(() => setAll(true));
+            focusNext(list.current);
+          }}
+        >
           {labels.allFiles(files.length)}
         </Button>
       )}
@@ -351,6 +377,7 @@ export interface PeopleCardProps {
 /** Who can see all of it, which everybody should know before they write something down. */
 export function PeopleCard({ people, onInvite, level, labels }: PeopleCardProps) {
   const [isAll, setAll] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
   const shown = isAll || people.length <= FIRST + 1 ? people : people.slice(0, FIRST);
   return (
     <Part
@@ -369,9 +396,13 @@ export function PeopleCard({ people, onInvite, level, labels }: PeopleCardProps)
         {people.length > 1 ? labels.seeAll : labels.onlyYou}
       </p>
       {people.length > 1 && (
-        <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0">
+        <ul ref={list} className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0">
           {shown.map(({ name, initials = initialsOf(name), src, role }) => (
-            <li key={name} className="flex min-w-0 items-center gap-3 text-sm">
+            <li
+              key={name}
+              tabIndex={-1}
+              className={`flex min-w-0 items-center gap-3 text-sm ${reachable}`}
+            >
               <Avatar size="sm">
                 {src && <AvatarImage src={src} alt="" />}
                 <AvatarFallback>{initials}</AvatarFallback>
@@ -389,7 +420,15 @@ export function PeopleCard({ people, onInvite, level, labels }: PeopleCardProps)
         </ul>
       )}
       {shown.length < people.length && (
-        <Button size="sm" variant="outline" className="mt-3" onClick={() => setAll(true)}>
+        <Button
+          size="sm"
+          variant="outline"
+          className="mt-3"
+          onClick={() => {
+            flushSync(() => setAll(true));
+            focusNext(list.current);
+          }}
+        >
           {labels.allPeople(people.length)}
         </Button>
       )}

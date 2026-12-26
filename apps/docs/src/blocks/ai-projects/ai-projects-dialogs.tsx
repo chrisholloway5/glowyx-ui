@@ -22,29 +22,54 @@ import {
   Input,
   Textarea,
 } from "glowyx-ui";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Labels } from "./ai-projects-data";
 import type { Details, Project } from "./ai-projects-types";
 
+/** Whether something was kept: no `false`, and no error. */
+export async function isKept(answer: unknown): Promise<boolean> {
+  try {
+    return (await answer) !== false;
+  } catch {
+    return false;
+  }
+}
+
+/** Does what may throw at once, as before any promise. */
+export const attempt = async (how: () => unknown): Promise<unknown> => how();
+
 /**
  * Waits for what saves something. Until it is kept nothing closes, and with `false` or an error it says that
- * it wasn't.
+ * it wasn't. Somebody may close the form before that. Then `late` is called when it fails, and what is open by then is
+ * left alone.
  */
 export function useSaving() {
   const [state, setState] = useState<"idle" | "saving" | "failed">("idle");
+  const run = useRef(0);
+  useEffect(
+    () => () => {
+      run.current += 1;
+    },
+    [],
+  );
   return {
     isSaving: state === "saving",
     hasFailed: state === "failed",
-    reset: () => setState("idle"),
-    save: async (how: () => unknown, then: () => void) => {
+    reset: () => {
+      run.current += 1;
+      setState("idle");
+    },
+    save: async (how: () => unknown, then: () => void, late: () => void) => {
+      run.current += 1;
+      const { current: own } = run;
       setState("saving");
-      try {
-        if ((await how()) === false) throw new Error();
-        setState("idle");
-        then();
-      } catch {
-        setState("failed");
+      const kept = await isKept(attempt(how));
+      if (own !== run.current) {
+        if (!kept) late();
+        return;
       }
+      setState(kept ? "idle" : "failed");
+      if (kept) then();
     },
   };
 }
@@ -54,11 +79,13 @@ interface DetailsDialogProps {
   project: Project | null | undefined;
   onClose: () => void;
   onSave: (details: Details) => unknown;
+  /** Called with the name when it wasn't kept, and the dialog is closed by then. */
+  onLate: (name: string) => void;
   labels: Labels;
 }
 
 /** Asks for the name of a project and what it is about. */
-export function DetailsDialog({ project, onClose, onSave, labels }: DetailsDialogProps) {
+export function DetailsDialog({ project, onClose, onSave, onLate, labels }: DetailsDialogProps) {
   const { isSaving, hasFailed, reset, save } = useSaving();
   const close = () => {
     reset();
@@ -78,7 +105,11 @@ export function DetailsDialog({ project, onClose, onSave, labels }: DetailsDialo
             const [name = "", description = ""] = ["name", "description"].map((key) =>
               String(data.get(key) ?? "").trim(),
             );
-            void save(() => onSave({ name, description }), close);
+            void save(
+              () => onSave({ name, description }),
+              close,
+              () => onLate(name),
+            );
           }}
         >
           <Field
@@ -117,13 +148,22 @@ interface DeleteDialogProps {
   project: Project | undefined;
   onClose: () => void;
   onDelete: (project: Project) => unknown;
+  /** Called when it wasn't deleted, and the dialog is closed by then. */
+  onLate: (project: Project) => void;
   /** The milder way. */
   onPutAway: ((project: Project) => void) | undefined;
   labels: Labels;
 }
 
 /** Says how much goes with a project, and offers to put it away in its place. */
-export function DeleteDialog({ project, onClose, onDelete, onPutAway, labels }: DeleteDialogProps) {
+export function DeleteDialog({
+  project,
+  onClose,
+  onDelete,
+  onLate,
+  onPutAway,
+  labels,
+}: DeleteDialogProps) {
   const { isSaving, hasFailed, reset, save } = useSaving();
   const close = () => {
     reset();
@@ -168,7 +208,13 @@ export function DeleteDialog({ project, onClose, onDelete, onPutAway, labels }: 
               <Button
                 variant="destructive"
                 loading={isSaving}
-                onClick={() => void save(() => onDelete(project), close)}
+                onClick={() =>
+                  void save(
+                    () => onDelete(project),
+                    close,
+                    () => onLate(project),
+                  )
+                }
               >
                 {labels.delete}
               </Button>

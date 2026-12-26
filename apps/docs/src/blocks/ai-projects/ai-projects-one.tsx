@@ -38,8 +38,10 @@ import type { Project, Space } from "./ai-projects-types";
 /** What has just been done, and how it is taken back. */
 export interface Done {
   text: string;
-  /** It gets the projects as they are by then. */
-  undo?: ((space: Space) => void) | undefined;
+  /** It gets the projects as they are by then, and gives what they answer. */
+  undo?: ((space: Space) => unknown) | undefined;
+  /** The project that taking it back needs. Somebody else can delete it in the meantime. */
+  needs?: string | undefined;
   /** Takes the focus: what was pressed goes, and later the button that takes it back. */
   place?: RefObject<HTMLElement | null> | undefined;
 }
@@ -57,7 +59,10 @@ export interface OneProjectProps {
   onPutAway: ((project: Project) => void) | undefined;
   onBringBack: ((project: Project) => void) | undefined;
   onDelete: ((project: Project) => void) | undefined;
-  onDone: (done: Done | null) => void;
+  /** Says what has been done, once `how` is kept, or that `name` is as it was. */
+  onDo: (how: () => unknown, name: string, done: Done) => void;
+  /** Says that something wasn't kept. */
+  onLate: (name: string) => void;
   level: 1 | 2;
   locale: string;
   timeZone: string;
@@ -77,7 +82,8 @@ export function OneProject({
   onPutAway,
   onBringBack,
   onDelete,
-  onDone,
+  onDo,
+  onLate,
   level,
   locale,
   timeZone,
@@ -290,14 +296,13 @@ export function OneProject({
             others={space.projects.filter((one) => one.id !== id && !one.isAway)}
             onMove={
               space.moveChat &&
-              ((chat, to) => {
-                space.moveChat?.(chat.id, id, to?.id ?? null);
-                onDone({
+              ((chat, to) =>
+                onDo(() => space.moveChat?.(chat.id, id, to?.id ?? null), chat.title, {
                   text: to ? labels.isIn(chat.title, to.name) : labels.isOut(chat.title),
                   undo: ({ moveChat }) => moveChat?.(chat.id, to?.id ?? null, id),
+                  needs: id,
                   place: list,
-                });
-              })
+                }))
             }
             level={next}
             labels={labels}
@@ -313,6 +318,7 @@ export function OneProject({
                 ? undefined
                 : (text) => space.changeInstructions?.(id, text)
             }
+            onLate={() => onLate(name)}
             level={next}
             locale={locale}
             timeZone={timeZone}
@@ -328,11 +334,11 @@ export function OneProject({
               isAway || !space.removeFile
                 ? undefined
                 : (file) => {
-                    space.removeFile?.(id, file.id);
                     setTrouble("");
-                    onDone({
+                    onDo(() => space.removeFile?.(id, file.id), file.name, {
                       text: labels.isOut(file.name),
                       undo: space.restoreFile && (({ restoreFile }) => restoreFile?.(id, file.id)),
+                      needs: id,
                       place: shelf,
                     });
                   }

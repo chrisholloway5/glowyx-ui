@@ -128,7 +128,12 @@ export const labels = {
   isOut: (name: string) => `${name} is taken out.`,
   isIn: (name: string, project: string) => `${name} is in ${project} now.`,
   isPutAway: (name: string) => `${name} is put away.`,
+  isBack: (name: string) => `${name} is back among your projects.`,
   isDeleted: (name: string) => `${name} is deleted.`,
+  /** Said when the page has gone on to something else by then, or where it has no other place for it. */
+  notKept: (name: string) => `That didn't work. ${name} is as it was before.`,
+  notUndone: "That couldn't be taken back.",
+  notMade: (name: string) => `That didn't work. ${name} wasn't made.`,
   /** The windows. */
   detailsTitle: "Name and description",
   name: "Name",
