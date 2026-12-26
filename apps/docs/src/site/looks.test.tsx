@@ -110,12 +110,12 @@ it("a part has the look's name in place of them, and all else as before", () => 
 });
 
 it("keeps the classes that others look for, and all of them while it loads", () => {
-  const className = "glowyx peer bg-muted size-8";
+  const className = "glowyx peer bg-muted size-8 disabled:not-aria-busy:opacity-50";
   const drawn = (given: object) =>
     (wear("look-copy").render({ className, ...given }).props as { className: string }).className;
   expect(drawn({})).toBe("look-copy peer bg-muted");
   expect(drawn({ "aria-disabled": "false" })).toBe("look-copy peer bg-muted");
   for (const given of [{ disabled: true }, { "aria-disabled": "true" }])
-    expect(drawn(given)).toBe("look-copy peer bg-muted is-disabled:opacity-50");
+    expect(drawn(given)).toBe("look-copy peer bg-muted is-disabled:not-aria-busy:opacity-50");
   expect(drawn({ disabled: true, "aria-busy": true })).toBe(className);
 });

@@ -135,22 +135,23 @@ const SOUGHT = /^(?:(?:group|peer)(?:\/.+)?|bg-(?:muted|secondary|accent))$/;
 
 /**
  * The same mode gives what is out of use more of its colour, and finds it by a class with these words in
- * it. The class itself would win over others of the look. This one means nothing to Tailwind.
+ * it. The class itself would win over others of the look. With "is-" before it, it says nothing to Tailwind.
  */
-const OUT_OF_USE = "is-disabled:opacity-50";
-const isOutOfUse = (given: Given) =>
-  given.disabled || String(given["aria-disabled"] ?? false) === "true";
+const FADED = /disabled:(?:not-aria-busy:)?opacity-50/;
 
 function drawnAs(name: LookName) {
   const tag = tags[looks[name].part];
   return (given: Given): ReactElement => {
-    const kept = given.className?.split(" ").filter((each) => SOUGHT.test(each)) ?? [];
-    const short = [name, ...kept, ...(isOutOfUse(given) ? [OUT_OF_USE] : [])].join(" ");
+    const { className = "", disabled } = given;
+    const isOut = disabled || String(given["aria-disabled"]) === "true";
+    const kept = className.split(" ").filter((each) => SOUGHT.test(each));
+    const [faded] = (isOut && FADED.exec(className)) || [];
+    if (faded) kept.push(`is-${faded}`);
     return createElement(tag, {
       ...(tag === "button" && { type: "button" }),
       ...given,
       // While it loads it has classes that aren't in its look.
-      className: given["aria-busy"] ? given.className : short,
+      className: given["aria-busy"] ? className : [name, ...kept].join(" "),
     });
   };
 }

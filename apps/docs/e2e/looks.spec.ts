@@ -70,7 +70,7 @@ const differences = (page: Page) =>
     return { found, pairs: parts.length / 2 };
   });
 
-/** Has every part in the state that only a pointer or a keyboard brings. */
+/** Has the parts that are in use in the state that only a pointer or a keyboard brings. */
 async function force(page: Page, pseudo: string) {
   const devtools = await page.context().newCDPSession(page);
   await devtools.send("DOM.enable");
@@ -78,7 +78,7 @@ async function force(page: Page, pseudo: string) {
   const { root } = await devtools.send("DOM.getDocument");
   const { nodeIds } = await devtools.send("DOM.querySelectorAll", {
     nodeId: root.nodeId,
-    selector: "[data-pair]",
+    selector: '[data-pair$="at rest"], [data-pair$="chosen"]',
   });
   for (const nodeId of nodeIds)
     await devtools.send("CSS.forcePseudoState", {
