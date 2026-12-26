@@ -10,7 +10,7 @@ import {
   SectionTitle,
 } from "glowyx-ui";
 import { CircleCheckIcon, CircleUserRoundIcon, GlobeIcon, MailIcon } from "lucide-react";
-import { type ReactNode, useId } from "react";
+import type { ReactNode } from "react";
 import {
   type Checker,
   authors as ourAuthors,
@@ -38,7 +38,6 @@ const below = "col-span-full min-w-0 @lg:col-span-1 @lg:col-start-2";
 
 function AboutOne({ writer, more }: { writer: Writer; more: string }) {
   const { id, name, role, text, picture, href, links = [], articles = [] } = writer;
-  const moreId = useId();
   // Somebody with a name alone gets one line, and no large face beside nothing.
   const isShort = !text && links.length === 0 && articles.length === 0;
   const isSpread = links.length > 0 || articles.length > 0;
@@ -94,10 +93,10 @@ function AboutOne({ writer, more }: { writer: Writer; more: string }) {
           )}
           {articles.length > 0 && (
             <div className="min-w-0">
-              <p id={moreId} className="wrap-break-word font-medium">
+              <p aria-hidden="true" className="wrap-break-word font-medium">
                 {more}
               </p>
-              <ul aria-labelledby={moreId} className="mt-1 grid list-none grid-cols-1 gap-1">
+              <ul aria-label={more} className="mt-1 grid list-none grid-cols-1 gap-1">
                 {articles.map(({ title, href }) => (
                   <li key={title} className="min-w-0">
                     <Link href={href} standalone variant="quiet">
