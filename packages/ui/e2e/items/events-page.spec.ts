@@ -68,6 +68,9 @@ test("a day chosen far down in the calendar starts the list there, at its top", 
     .click();
   await expect(days(page).first()).toHaveAttribute("data-day", "2027-03-18");
   await expect(days(page).first()).toBeInViewport({ ratio: 1 });
+  const top = async () => (await days(page).first().boundingBox())?.y ?? -1;
+  await expect.poll(top).toBeGreaterThanOrEqual(0);
+  await expect.poll(top).toBeLessThan(60);
   await expect.poll(() => page.url()).toContain("day=2027-03-18");
 });
 

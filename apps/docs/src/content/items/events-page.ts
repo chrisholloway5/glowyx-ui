@@ -23,6 +23,9 @@ export default {
       code: 'dates: { "2027-03-17": { cancelled: true, note: "The speaker is ill." } }',
     },
     {
+      text: "What begins or ends before five in the morning belongs to the evening before and stands under it. After midnight the list begins with what is left of the night. Without an end three hours are assumed.",
+    },
+    {
       text: "Our sample stands still at a Friday afternoon. Put `at = null` in the data file, and it goes by the clock of `timeZone`. Hand over the time and the query of the address on your server, and its page has the list already, also for somebody without scripts.",
       code: "<EventsPage at={null} now={Date.now()} search={await searchParams} />",
     },
