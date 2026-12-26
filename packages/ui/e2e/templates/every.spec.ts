@@ -191,14 +191,25 @@ for (const { id, pages, size } of templates) {
             const words = (text: string) => text.replace(/\s+/g, " ").trim();
             // biome-ignore lint/performance/useDomNodeTextContent: what is seen, and not all that is there
             const seen = words(document.querySelector("main")?.innerText ?? "");
-            return all
-              .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
-              .filter((each) =>
-                each.checkVisibility()
-                  ? !each.checkVisibility({ opacityProperty: true })
-                  : !seen.includes(words(each.textContent)),
-              )
-              .map((each) => words(each.textContent));
+            return (
+              all
+                .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
+                // A form that needs a script may be put away, if something is seen in its place.
+                .filter((each) => {
+                  const away = each.closest('[class~="noscript:hidden"]');
+                  const others = [...(away?.parentElement?.children ?? [])];
+                  return !others.some(
+                    (other) =>
+                      other.matches('[class~="noscript:block"]') && other.checkVisibility(),
+                  );
+                })
+                .filter((each) =>
+                  each.checkVisibility()
+                    ? !each.checkVisibility({ opacityProperty: true })
+                    : !seen.includes(words(each.textContent)),
+                )
+                .map((each) => words(each.textContent))
+            );
           });
         };
         const onPhones = await unseenAt(390);
