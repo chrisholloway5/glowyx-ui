@@ -46,7 +46,7 @@ export interface SidewaysScrollOwnProps {
   /** Shows a thin line with a light that marks the place. Default `true`. */
   progress?: boolean | undefined;
   /** What stands still above the row, such as a heading. */
-  header?: ReactNode;
+  header?: ReactNode | undefined;
   /** Called with the number of the item, from 0, when people come to another one. */
   onIndexChange?: ((index: number) => void) | undefined;
 }

@@ -2268,6 +2268,10 @@
       "types": "./dist/components/effects/scroll-stage.d.ts",
       "default": "./dist/components/effects/scroll-stage.js"
     },
+    "./scroll-story": {
+      "types": "./dist/components/effects/scroll-story.d.ts",
+      "default": "./dist/components/effects/scroll-story.js"
+    },
     "./scroll-to": {
       "types": "./dist/lib/scroll-to.d.ts",
       "default": "./dist/lib/scroll-to.js"
@@ -2367,6 +2371,10 @@
     "./sidenote": {
       "types": "./dist/components/ui/sidenote.d.ts",
       "default": "./dist/components/ui/sidenote.js"
+    },
+    "./sideways-scroll": {
+      "types": "./dist/components/effects/sideways-scroll.d.ts",
+      "default": "./dist/components/effects/sideways-scroll.js"
     },
     "./signature-pad": {
       "types": "./dist/components/ui/signature-pad.d.ts",

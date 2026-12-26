@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 612,
+    "components": 614,
     "templates": 1,
     "icons": 1245,
     "fonts": 130,
-    "variables": 660,
+    "variables": 663,
     "hooks": 104,
     "themes": 1,
     "kits": 0
@@ -154,6 +154,8 @@
       "floating-reactions": "Floating Reactions | Reactions that rise and drift away over a stream or a call.",
       "preview-list": "Preview List | A list of links that shows a picture of each one as you go through it.",
       "scroll-stage": "Scroll Stage | A screen or video that rises, straightens or grows to full width on scroll.",
+      "scroll-story": "Scroll Story | Steps of text scroll past a picture that stays and follows along.",
+      "sideways-scroll": "Sideways Scroll | A row of panels that goes sideways while the page scrolls down.",
       "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll."
     },
     "icons": {

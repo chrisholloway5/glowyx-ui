@@ -763,6 +763,19 @@ export {
   type ScrollStageProps,
 } from "./components/effects/scroll-stage.js";
 export {
+  ScrollStory,
+  type ScrollStoryOwnProps,
+  type ScrollStoryPicture,
+  type ScrollStoryProps,
+  ScrollStoryStage,
+  type ScrollStoryStageProps,
+  ScrollStoryStep,
+  type ScrollStoryStepProps,
+  ScrollStorySteps,
+  type ScrollStoryStepsProps,
+  type ScrollStoryValueChangeDetails,
+} from "./components/effects/scroll-story.js";
+export {
   SeededArt,
   type SeededArtOwnProps,
   type SeededArtProps,
@@ -772,6 +785,14 @@ export {
   type ShimmerTextOwnProps,
   type ShimmerTextProps,
 } from "./components/effects/shimmer-text.js";
+export {
+  SidewaysScroll,
+  SidewaysScrollItem,
+  type SidewaysScrollItemOwnProps,
+  type SidewaysScrollItemProps,
+  type SidewaysScrollOwnProps,
+  type SidewaysScrollProps,
+} from "./components/effects/sideways-scroll.js";
 export {
   SplitText,
   type SplitTextOwnProps,

@@ -211,7 +211,9 @@ test("a picture that stays above changes before it covers the step", { tag: "@en
   // The picture is 122 px high, which is more than half of it.
   await page.setViewportSize({ width: 390, height: 220 });
   await open(page, "Sticky");
-  const bottom = await page.getByTestId("stage").evaluate((el) => el.offsetHeight);
+  const bottom = await page
+    .getByTestId("stage")
+    .evaluate((el) => el.getBoundingClientRect().height);
   for (const name of ["b", "c", "d", "e"]) {
     const step = page.getByTestId(`step-${name}`);
     const top = await step.evaluate((el) => el.getBoundingClientRect().top + scrollY);
