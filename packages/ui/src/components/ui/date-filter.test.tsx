@@ -210,12 +210,18 @@ describe("DateFilterContent", () => {
     render(<Panel defaultValue={{ operator: "is" }} onValueChange={onValueChange} />);
     await user().click(screen.getByRole("button", { name: "Apply" }));
     expect(parts()[0]).toHaveFocus();
+    expect(parts()[0]).toHaveAttribute("aria-invalid", "true");
     expect(onValueChange).not.toHaveBeenCalled();
     await choose("is in the last");
     const amount = screen.getByRole("textbox", { name: "Number" });
     await user().clear(amount);
     await user().click(screen.getByRole("button", { name: "Apply" }));
     expect(amount).toHaveFocus();
+    // Marked, and told why: the line has said it before, so nobody would hear it again.
+    expect(amount).toHaveAttribute("aria-invalid", "true");
+    expect(amount).toHaveAccessibleDescription("Fill this in to filter.");
+    await user().type(amount, "3");
+    expect(amount).not.toHaveAttribute("aria-invalid", "true");
     expect(onValueChange).not.toHaveBeenCalled();
   });
 

@@ -7,6 +7,7 @@ import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type KeyboardEvent,
+  useId,
   useImperativeHandle,
   useRef,
   useState,
@@ -212,6 +213,7 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
     forwardedRef,
   ) {
     const root = useRef<HTMLDivElement>(null);
+    const sentenceId = useId();
     useImperativeHandle(forwardedRef, () => root.current as HTMLDivElement, []);
     const settings = useDateSettings({
       locale: ownLocale,
@@ -250,6 +252,9 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
     // One that isn't known is left as it came.
     const next = isKnown(operator) ? conditionOf(draft) : value;
     const isWhole = !isKnown(operator) || isWholeDateFilter(next);
+    // The line may have said it before, and wouldn't be heard again: the control tells it then.
+    const isWrong = isRefused && !isWhole;
+    const describedBy = isWrong ? sentenceId : undefined;
 
     const tell = (condition: DateFilterValue | null, shown: Draft) => {
       const told = JSON.stringify(condition);
@@ -352,6 +357,8 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
           <DateField
             {...shared}
             aria-label={words.date ?? english.date}
+            invalid={isWrong}
+            aria-describedby={describedBy}
             value={draft.date}
             onValueChange={(date) => change({ date })}
           />
@@ -360,6 +367,8 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
           <DateRangeField
             {...shared}
             aria-label={nameOf(operator)}
+            invalid={isWrong}
+            aria-describedby={describedBy}
             labels={{ startDate: labels?.startDate, endDate: labels?.endDate }}
             allowOpen
             value={{ start: draft.date, end: draft.end }}
@@ -375,6 +384,8 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
               {...shared}
               className="min-w-0 flex-1"
               aria-label={words.amount ?? english.amount}
+              aria-invalid={isWrong || undefined}
+              aria-describedby={describedBy}
               min={1}
               max={9999}
               format={{ maximumFractionDigits: 0, useGrouping: false }}
@@ -404,11 +415,12 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
           </div>
         )}
         <p
+          id={sentenceId}
           role="status"
           data-slot="date-filter-matches"
           className={cn(
             "min-h-5 wrap-break-word text-muted-foreground text-sm",
-            isRefused && !isWhole && "text-destructive",
+            isWrong && "text-destructive",
           )}
         >
           {/* A range that begins with a digit would be torn apart on a page of the other direction. */}
