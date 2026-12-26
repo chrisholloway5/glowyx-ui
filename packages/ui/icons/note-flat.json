@@ -1,0 +1,9 @@
+{
+  "id": "note-flat",
+  "title": "Note flat",
+  "category": "music",
+  "tags": ["half tone down", "accidental", "notation", "music"],
+  "shapes": [
+    { "role": "line", "path": "M8.25 2.25V20.25c4.5-2 8.25-4.5 8.25-7.75c0-3.5-5-3.5-8.25-.25" }
+  ]
+}

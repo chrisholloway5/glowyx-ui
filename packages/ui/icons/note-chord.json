@@ -1,0 +1,12 @@
+{
+  "id": "note-chord",
+  "title": "Chord of notes",
+  "category": "music",
+  "tags": ["harmony", "triad", "notation", "three notes"],
+  "shapes": [
+    { "role": "dot", "ellipse": [12, 6.75, 3.75, 2.25] },
+    { "role": "dot", "ellipse": [12, 12.75, 3.75, 2.25] },
+    { "role": "dot", "ellipse": [12, 18.75, 3.75, 2.25] },
+    { "role": "line", "line": [15.75, 2.25, 15.75, 18.75] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "note-quarter",
+  "title": "Note quarter",
+  "category": "music",
+  "tags": ["music note", "beat", "melody", "crotchet"],
+  "shapes": [
+    { "role": "dot", "ellipse": [12, 18.5, 3.75, 3] },
+    { "role": "line", "line": [15.75, 2.25, 15.75, 18.5] }
+  ]
+}

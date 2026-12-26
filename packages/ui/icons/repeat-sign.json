@@ -1,0 +1,14 @@
+{
+  "id": "repeat-sign",
+  "title": "Repeat sign",
+  "category": "music",
+  "tags": ["play again", "bar line", "notation", "loop section"],
+  "shapes": [
+    {
+      "role": "dot",
+      "path": "M3.25 8.5a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0zM3.25 15.5a1.75 1.75 0 1 1 3.5 0a1.75 1.75 0 1 1-3.5 0z"
+    },
+    { "role": "line", "line": [11.25, 3.75, 11.25, 20.25] },
+    { "role": "dot", "rect": [15, 3, 4.5, 18, 0.5] }
+  ]
+}
