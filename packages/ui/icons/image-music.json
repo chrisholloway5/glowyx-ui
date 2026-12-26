@@ -1,0 +1,14 @@
+{
+  "id": "image-music",
+  "title": "Image with note",
+  "category": "photography",
+  "tags": [
+    "photo music",
+    "photo song",
+    "photo sound",
+    "photo audio",
+    "picture music",
+    "picture song"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-music" }]
+}

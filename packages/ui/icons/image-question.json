@@ -1,0 +1,14 @@
+{
+  "id": "image-question",
+  "title": "Image with question mark",
+  "category": "photography",
+  "tags": [
+    "photo help",
+    "unknown photo",
+    "photo missing",
+    "which photo",
+    "picture help",
+    "unknown picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-question" }]
+}

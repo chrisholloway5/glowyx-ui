@@ -1,0 +1,14 @@
+{
+  "id": "image-clock",
+  "title": "Image with clock",
+  "category": "photography",
+  "tags": [
+    "photo history",
+    "recent photo",
+    "scheduled photo",
+    "photo time",
+    "picture history",
+    "recent picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-clock" }]
+}

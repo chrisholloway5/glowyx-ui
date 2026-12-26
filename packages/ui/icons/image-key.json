@@ -1,0 +1,14 @@
+{
+  "id": "image-key",
+  "title": "Image with key",
+  "category": "photography",
+  "tags": [
+    "photo access",
+    "photo permission",
+    "unlock photo",
+    "photo credentials",
+    "picture access",
+    "picture permission"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-key" }]
+}

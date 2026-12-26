@@ -1,0 +1,14 @@
+{
+  "id": "image-lock",
+  "title": "Image with lock",
+  "category": "photography",
+  "tags": [
+    "private photo",
+    "locked photo",
+    "protected photo",
+    "secure photo",
+    "private picture",
+    "locked picture"
+  ],
+  "shapes": [{ "part": "image" }, { "part": "badge-lock" }]
+}

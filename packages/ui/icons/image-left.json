@@ -1,0 +1,15 @@
+{
+  "id": "image-left",
+  "title": "Image with arrow left",
+  "category": "photography",
+  "tags": [
+    "previous photo",
+    "photo back",
+    "incoming photo",
+    "receive photo",
+    "previous picture",
+    "picture back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "image" }, { "part": "badge-arrow-left" }]
+}
