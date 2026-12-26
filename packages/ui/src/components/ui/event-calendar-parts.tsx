@@ -127,7 +127,7 @@ export function EventCalendarMore({
           {label}
         </span>
         <span aria-hidden="true" data-slot="event-calendar-more-text" className="truncate">
-          {text}
+          <bdi>{text}</bdi>
         </span>
       </PopoverTrigger>
       <PopoverContent size="sm" align="start">

@@ -357,7 +357,7 @@ function Outside({
         {`${text}, ${dayName(date)}`}
       </span>
       <span aria-hidden="true" data-slot="event-calendar-week-count" className="truncate">
-        {text}
+        <bdi>{text}</bdi>
       </span>
     </button>
   );

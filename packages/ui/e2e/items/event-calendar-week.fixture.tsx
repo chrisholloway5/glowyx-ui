@@ -22,6 +22,7 @@ const start: CalendarEvent[] = [
   { id: "call", title: "Short call", start: "2026-12-16T10:30", end: "2026-12-16T11:30" },
   { id: "night", title: "Night shift", start: "2026-12-18T21:00", end: "2026-12-19T03:00" },
   ...["Fair", "Trip", "Leave", "Move"].map(whole),
+  { ...whole("Fixed"), start: "2026-12-14T16:00", end: "2026-12-14T17:00", readOnly: true },
 ];
 
 function App() {

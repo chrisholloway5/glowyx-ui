@@ -68,17 +68,17 @@ test("draws an event by dragging, and makes one with a press", everywhere, async
   await expect(page.locator("[data-slot=time-grid-mark]")).toBeHidden();
   await expect(page.locator("[data-dragging][data-event-id]")).toContainText("09:00 – 11:00");
   await page.mouse.up();
-  await expect(told(page)).toContainText("new-8 2026-12-14T09:00:00Z 2026-12-14T11:00:00Z");
+  await expect(told(page)).toContainText("new-9 2026-12-14T09:00:00Z 2026-12-14T11:00:00Z");
   // Within one slot too, and only once.
   const slot = await at(page, "2026-12-14", 12.05);
   await drag(page, slot, { x: slot.x, y: slot.y + 8 });
   await page.mouse.up();
-  await expect(told(page)).toContainText("new-9 2026-12-14T12:00:00Z 2026-12-14T12:15:00Z");
+  await expect(told(page)).toContainText("new-10 2026-12-14T12:00:00Z 2026-12-14T12:15:00Z");
   await expect(event(page, "Added")).toHaveCount(2);
 
   const free = await at(page, "2026-12-14", 14.25);
   await page.mouse.click(free.x, free.y);
-  await expect(told(page)).toContainText("new-10 2026-12-14T14:00:00Z 2026-12-14T14:30:00Z");
+  await expect(told(page)).toContainText("new-11 2026-12-14T14:00:00Z 2026-12-14T14:30:00Z");
   await expect(event(page, "Added")).toHaveCount(3);
 });
 
@@ -133,7 +133,7 @@ test("Space picks up, and neither it nor Enter opens anything", everywhere, asyn
   await page.keyboard.press("Enter");
   await page.keyboard.press("Shift+ArrowDown");
   await page.keyboard.press("Space");
-  await expect(told(page)).toContainText("new-8 2026-12-15T12:00:00Z 2026-12-15T12:30:00Z");
+  await expect(told(page)).toContainText("new-9 2026-12-15T12:00:00Z 2026-12-15T12:30:00Z");
   await expect(page.getByText("Pressed: Lunch")).toBeVisible();
 });
 
@@ -205,6 +205,19 @@ test(
   },
 );
 
+test(
+  "an event that can't be moved stays, and nothing is drawn from it",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    await drag(page, await at(page, "2026-12-14", 16.5), await at(page, "2026-12-14", 18.5));
+    await expect(page.locator("[data-dragging]")).toHaveCount(0);
+    await page.mouse.up();
+    await expect(event(page, "Added")).toHaveCount(0);
+    await expect(told(page)).toContainText("fixed 2026-12-14T16:00 2026-12-14T17:00");
+  },
+);
+
 test("the hours open for an event outside them, below the heads", async ({ page }) => {
   await open(page);
   await page.getByRole("columnheader").nth(4).getByRole("button").click();
@@ -258,6 +271,6 @@ test.describe("with fingers", () => {
     // A short press on a free slot makes an event, as with a mouse.
     const { x, y } = await at(page, "2026-12-16", 9.25);
     await page.touchscreen.tap(x, y);
-    await expect(told(page)).toContainText("new-8 2026-12-16T09:00:00Z 2026-12-16T09:30:00Z");
+    await expect(told(page)).toContainText("new-9 2026-12-16T09:00:00Z 2026-12-16T09:30:00Z");
   });
 });
