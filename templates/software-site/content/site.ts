@@ -38,7 +38,7 @@ export const pages = {
   pricing: page(
     "/pricing",
     "Prices",
-    "Free for two events a year. Every plan holds as many people as you have.",
+    "What each plan costs by the month and by the year, and what is in it, line by line.",
   ),
   contact: page(
     "/contact",

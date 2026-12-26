@@ -1,4 +1,5 @@
 import type { Question } from "glowyx-ui";
+import { freeEvents, prices } from "@/content/prices";
 import { pages, site } from "@/content/site";
 
 export interface HelpLine {
@@ -29,14 +30,13 @@ export const questions: readonly Question[] = [
   {
     id: "try",
     question: "Can we try it without paying?",
-    answer:
-      "Yes, for as long as you like. The Room plan is free, holds two events a year and asks for no card. When a third event comes, you choose House, and everything you have planned moves along.",
+    answer: `Yes, for as long as you like. ${prices.room.name} is free, holds ${freeEvents} events a year and asks for no card. When you need more, you choose a larger plan, and everything you have planned moves along.`,
   },
   {
     id: "helpers",
     question: "Does every helper need an account?",
     answer:
-      "No. You send them a link, and behind it they see their own jobs, tick them off and say when they can't come. Only those who plan need an account, and none of them costs extra.",
+      "No. You send them a link, and behind it they see their own jobs, tick them off and say when they can't come. Only those who plan need an account.",
   },
   {
     id: "last-year",
@@ -59,8 +59,7 @@ export const questions: readonly Question[] = [
   {
     id: "change",
     question: "Can we change to another plan later?",
-    answer:
-      "Yes, at the end of any month, up or down. If you go back to Room, all your events stay there to read, and two of them stay open for changes.",
+    answer: `Yes, at the end of any month, up or down. If you go back to ${prices.room.name}, all your events stay there to read, and ${freeEvents} of them stay open for changes.`,
   },
   {
     id: "leave",
@@ -78,12 +77,12 @@ export const questions: readonly Question[] = [
     id: "no-connection",
     question: "Does it work without a connection?",
     answer:
-      "Yes, on House and Town. Few cellars have a signal, so the list of the day is kept on your phone. What you tick off down there goes out as soon as you are back upstairs.",
+      "Yes, if your plan has it: the table above says which do. Few cellars have a signal, so the list of the day is kept on your phone. What you tick off down there goes out as soon as you are back upstairs.",
   },
   {
     id: "on-the-evening",
     question: "Who helps us on the evening itself?",
     answer:
-      "On Town, somebody picks up the phone, also at night. On House we answer within a working day. And for everybody there is a page to print, with the ten things that go wrong most often and what to do about each.",
+      "Somebody picks up the phone until your last guest has gone, if your plan has that: the table above says which do. And for everybody there is a page to print, with the ten things that go wrong most often and what to do about each.",
   },
 ];
