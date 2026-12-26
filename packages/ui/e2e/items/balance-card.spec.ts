@@ -63,7 +63,8 @@ test("the card opens the account, and what is on it does its own", engines, asyn
   await page.getByText("IE29 AIBK 9311 5212 3456 78").click({ clickCount: 3 });
   expect(await page.evaluate(() => getSelection()?.toString())).toContain("9311 5212");
   expect(await hash()).toBe("");
-  await page.getByText("€1,240.50").click();
+  // The link's surface lies over the figure, and gets the press.
+  await page.getByText("€1,240.50").click({ force: true });
   expect(await hash()).toBe("#everyday");
 });
 
