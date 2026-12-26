@@ -209,5 +209,10 @@ function Figure({
 
 function Sign({ children }: { children: string | undefined }) {
   if (!children) return null;
-  return <span className="font-medium text-[0.4em] tracking-normal">{children}</span>;
+  // Beside a very long number on a phone, two fifths of its size would be too small to read.
+  return (
+    <span className="font-medium text-[length:max(0.4em,0.625rem)] tracking-normal">
+      {children}
+    </span>
+  );
 }
