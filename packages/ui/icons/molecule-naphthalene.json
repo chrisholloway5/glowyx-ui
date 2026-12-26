@@ -1,0 +1,17 @@
+{
+  "id": "molecule-naphthalene",
+  "title": "Naphthalene",
+  "category": "science",
+  "tags": ["two rings", "molecule", "chemistry", "structure", "atoms"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[7, 6.25], [12, 9.25], [12, 14.75], [7, 17.75], [2.25, 14.75], [2.25, 9.25]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "points": [[12, 9.25], [17, 6.25], [21.75, 9.25], [21.75, 14.75], [17, 17.75], [12, 14.75]]
+    }
+  ]
+}

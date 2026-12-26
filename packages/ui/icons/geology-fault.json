@@ -1,0 +1,20 @@
+{
+  "id": "geology-fault",
+  "title": "Fault",
+  "category": "science",
+  "tags": ["earthquake", "physics", "school", "experiment", "principle"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 3.75, 1], [12, 3.75, 0.5], [8.25, 15.75, 0.5], [2.25, 15.75, 1]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[15.75, 8.25, 0.5], [21.75, 8.25, 1], [21.75, 20.25, 1], [12, 20.25, 0.5]],
+      "close": true
+    },
+    { "role": "cut", "line": [2.25, 9.75, 10.25, 9.75] },
+    { "role": "cut", "line": [13.75, 14.25, 21.75, 14.25] }
+  ]
+}

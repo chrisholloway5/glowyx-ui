@@ -1,0 +1,15 @@
+{
+  "id": "lab-test-tube-rack",
+  "title": "Test tube rack",
+  "category": "science",
+  "tags": ["holder", "laboratory", "chemistry", "experiment", "glassware"],
+  "shapes": [
+    { "role": "body", "path": "M6 2.25h4.5v12a2.25 2.25 0 0 1-4.5 0z" },
+    { "role": "body", "path": "M13.5 2.25h4.5v12a2.25 2.25 0 0 1-4.5 0z" },
+    {
+      "role": "line",
+      "points": [[6, 9.75], [2.25, 9.75], [2.25, 20.25], [21.75, 20.25], [21.75, 9.75], [18, 9.75]]
+    },
+    { "role": "line", "line": [10.5, 9.75, 13.5, 9.75] }
+  ]
+}
