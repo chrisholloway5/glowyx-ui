@@ -440,7 +440,7 @@ function rowsOf(agenda: Agenda, { date, rows, line }: AgendaDay, now: number | n
   const drawn: ReactElement[] = rows.map((row, i) => {
     const { id } = row.event;
     // An app that gives two events one id shall see both of them.
-    const key = `${date} ${seen.has(id) ? i : id}`;
+    const key = `${date} ${id}${seen.has(id) ? ` ${i}` : ""}`;
     seen.add(id);
     return <Row key={key} {...{ agenda, row }} date={i === 0 ? date : null} />;
   });

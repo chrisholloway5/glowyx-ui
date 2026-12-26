@@ -368,6 +368,15 @@ describe("the events", () => {
     expect(screen.getByText(arabic.title).tagName).toBe("BDI");
     vi.restoreAllMocks();
   });
+
+  it("with one id that is a small number are no strangers to React either", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<Frame events={["1", "1", "2"].map((id) => ({ ...lunch, id }))} />);
+    expect(rows()).toHaveLength(3);
+    expect(error).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+  });
 });
 
 describe("now", () => {
