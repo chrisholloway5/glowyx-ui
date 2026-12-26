@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-star",
+  "title": "Apple with star",
+  "category": "food",
+  "tags": [
+    "favorite fruit",
+    "featured fruit",
+    "best fruit",
+    "rate fruit",
+    "favorite healthy snack",
+    "featured healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-star", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-leaf",
+  "title": "Apple with leaf",
+  "category": "food",
+  "tags": [
+    "green fruit",
+    "eco fruit",
+    "sustainable fruit",
+    "natural fruit",
+    "green healthy snack",
+    "eco healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-leaf", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

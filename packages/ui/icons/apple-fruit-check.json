@@ -1,0 +1,17 @@
+{
+  "id": "apple-fruit-check",
+  "title": "Apple with check",
+  "category": "food",
+  "tags": [
+    "fruit done",
+    "approved fruit",
+    "confirmed fruit",
+    "fruit complete",
+    "healthy snack done",
+    "approved healthy snack"
+  ],
+  "shapes": [
+    { "part": "apple-fruit" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
