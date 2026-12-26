@@ -1,0 +1,8 @@
+{
+  "id": "footprints",
+  "title": "Footprints",
+  "category": "health",
+  "names": ["steps", "walking"],
+  "shapes": [{ "part": "footprints-beside" }],
+  "badges": ["plus", "check", "x", "alert", "pin", "star", "flag", "heart", "up", "search"]
+}

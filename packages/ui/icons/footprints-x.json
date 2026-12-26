@@ -1,0 +1,14 @@
+{
+  "id": "footprints-x",
+  "title": "Footprints with cross",
+  "category": "health",
+  "tags": [
+    "delete steps",
+    "cancel steps",
+    "steps failed",
+    "close steps",
+    "delete walking",
+    "cancel walking"
+  ],
+  "shapes": [{ "part": "footprints-beside" }, { "part": "badge-cross" }]
+}
