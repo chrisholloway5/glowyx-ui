@@ -184,6 +184,11 @@ describe("the command", () => {
     expect(when()).toBe(before);
   });
 
+  it("reads .md files, which some sites take for MDX", () => {
+    put("docs/intro.md", '# Hello\n\nimport { Glow } from "glowyx-ui";\n\n<Glow />\n');
+    expect(run("sources", "used.css").stdout).toContain(" 1 files");
+  });
+
   it("leaves out what a build writes in the app's folder, and reads such names deeper down", () => {
     for (const name of ["dist", "build", "out", "public", "coverage"]) {
       put(`${name}/a.js`, 'import { ActionMenu } from "glowyx-ui";');

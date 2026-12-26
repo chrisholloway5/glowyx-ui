@@ -20,7 +20,7 @@ const HEAD = `/*
  */
 `;
 
-const CODE = /\.(?:[cm]?[jt]sx?|mdx|astro)$/;
+const CODE = /\.(?:[cm]?[jt]sx?|mdx?|astro)$/;
 /** In the app's own folder these hold what a build made. Deeper down such a name can be a page's address. */
 const NOT_READ = new Set(["dist", "build", "out", "public", "coverage"]);
 
