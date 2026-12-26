@@ -1,0 +1,14 @@
+{
+  "id": "drone-search",
+  "title": "Drone search",
+  "category": "aviation",
+  "tags": [
+    "find drone",
+    "look for drone",
+    "browse drone",
+    "drone lookup",
+    "find quadcopter",
+    "look for quadcopter"
+  ],
+  "shapes": [{ "part": "drone-beside" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "drone",
+  "title": "Drone",
+  "category": "transport",
+  "names": ["drone", "quadcopter"],
+  "shapes": [{ "part": "drone-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "camera",
+    "search",
+    "wifi",
+    "clock",
+    "zap",
+    "lock",
+    "pin",
+    "cog",
+    "play"
+  ],
+  "own": {
+    "plus": { "category": "aviation" },
+    "check": { "category": "aviation" },
+    "x": { "category": "aviation" },
+    "alert": { "category": "aviation" },
+    "camera": { "category": "aviation" },
+    "search": { "category": "aviation" },
+    "wifi": { "category": "aviation" },
+    "clock": { "category": "aviation" },
+    "zap": { "category": "aviation" },
+    "lock": { "category": "aviation" },
+    "pin": { "category": "aviation" },
+    "cog": { "category": "aviation" },
+    "play": { "category": "aviation" }
+  }
+}
