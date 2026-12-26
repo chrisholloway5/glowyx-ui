@@ -29,6 +29,14 @@ const shown = (page: Page) =>
       .join(" ");
   });
 
+/** It shows these slides, and knows it: what comes next is reckoned from there. */
+async function shows(page: Page, slides: string) {
+  await expect.poll(() => shown(page)).toBe(slides);
+  const first = page.getByTestId(`Slide ${slides.split(" ")[0]}`);
+  await expect(first).toHaveAttribute("data-current");
+  await expect(first).not.toHaveAttribute("inert");
+}
+
 /** As a finger does it: the browser scrolls, and nobody has asked the carousel. */
 const swipe = (page: Page, by: number, axis: "left" | "top" = "left") =>
   view(page).evaluate((box, [by, axis]) => box.scrollBy({ [axis]: by, behavior: "smooth" }), [
@@ -41,19 +49,19 @@ test("the buttons, the dots and the keys move it", { tag: "@engines" }, async ({
   expect(await shown(page)).toBe("1");
   await expect(previous(page)).toHaveAttribute("aria-disabled", "true");
   await next(page).click();
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   await expect(previous(page)).not.toHaveAttribute("aria-disabled");
   await dot(page, "Go to 4 of 8").click();
-  await expect.poll(() => shown(page)).toBe("4");
+  await shows(page, "4");
   await expect(dot(page, "Go to 4 of 8")).toHaveAttribute("aria-current", "true");
   await view(page).focus();
   await page.keyboard.press("ArrowLeft");
-  await expect.poll(() => shown(page)).toBe("3");
+  await shows(page, "3");
   await page.keyboard.press("End");
-  await expect.poll(() => shown(page)).toBe("8");
+  await shows(page, "8");
   await expect(next(page)).toHaveAttribute("aria-disabled", "true");
   await page.keyboard.press("Home");
-  await expect.poll(() => shown(page)).toBe("1");
+  await shows(page, "1");
   await expect(told(page)).toHaveText("1 3 2 7 0");
 });
 
@@ -62,7 +70,7 @@ test("on the way from the first to the fifth it stops at none", { tag: "@engines
 }) => {
   await open(page, "One");
   await dot(page, "Go to 5 of 8").click();
-  await expect.poll(() => shown(page)).toBe("5");
+  await shows(page, "5");
   // It stays there, and has never called another one the current.
   await page.waitForTimeout(400);
   expect(await shown(page)).toBe("5");
@@ -73,7 +81,7 @@ test("two quick presses lead two slides on", { tag: "@engines" }, async ({ page 
   await open(page, "One");
   await next(page).click();
   await next(page).click();
-  await expect.poll(() => shown(page)).toBe("3");
+  await shows(page, "3");
   await expect(told(page)).toHaveText("1 2");
 });
 
@@ -82,7 +90,7 @@ test("a swipe tells the number, and only that of the slide that it leads to", {
 }, async ({ page }) => {
   await open(page, "One");
   await swipe(page, 400);
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   await expect(told(page)).toHaveText("1");
   await expect(dot(page, "Go to 2 of 8")).toHaveAttribute("aria-current", "true");
 });
@@ -97,12 +105,12 @@ test("three in view reach the last one at a width that is no whole number", {
   await next(page).focus();
   for (const slides of ["2 3 4", "3 4 5", "4 5 6", "5 6 7", "6 7 8"]) {
     await page.keyboard.press("Enter");
-    await expect.poll(() => shown(page)).toBe(slides);
+    await shows(page, slides);
   }
   await expect(next(page)).toHaveAttribute("aria-disabled", "true");
   await expect(next(page)).toBeFocused();
   await previous(page).click();
-  await expect.poll(() => shown(page)).toBe("5 6 7");
+  await shows(page, "5 6 7");
 });
 
 test("the focus brings a slide in, where several are in view", { tag: "@engines" }, async ({
@@ -130,7 +138,7 @@ test("a slide out of view can't take the focus, where one fills it", {
   await swipe(page, 616);
   await expect(view(page)).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  await expect.poll(() => shown(page)).toBe("3");
+  await shows(page, "3");
 });
 
 test("moves its own row and never the page", { tag: "@engines" }, async ({ page }) => {
@@ -139,7 +147,7 @@ test("moves its own row and never the page", { tag: "@engines" }, async ({ page 
   await page.evaluate(() => scrollTo({ top: 100, behavior: "instant" }));
   await view(page).evaluate((box) => box.focus({ preventScroll: true }));
   await page.keyboard.press("ArrowRight");
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   expect(await page.evaluate(() => scrollY)).toBe(100);
 });
 
@@ -149,11 +157,11 @@ test("from right to left the keys and the way are turned", { tag: "@engines" }, 
   await open(page, "One", { dir: "rtl" });
   await view(page).focus();
   await page.keyboard.press("ArrowLeft");
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   await swipe(page, -400);
-  await expect.poll(() => shown(page)).toBe("3");
+  await shows(page, "3");
   await page.keyboard.press("ArrowRight");
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   await expect(told(page)).toHaveText("1 2 1");
 });
 
@@ -183,10 +191,10 @@ test("the controls go when all slides fit, and come back", async ({ page }) => {
   await expect(next(page)).toBeVisible();
   await expect(page.getByTestId("dots").getByRole("button")).toHaveCount(3);
   await next(page).click();
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   // It keeps its slide when the window becomes another one.
   await page.setViewportSize({ width: 400, height: 700 });
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   await expect(dot(page, "Go to 2 of 3")).toHaveAttribute("aria-current", "true");
 });
 
@@ -224,7 +232,7 @@ test("keeps the slide, and the focus in it, when others come before it", {
 }, async ({ page }) => {
   await open(page, "Grows");
   await next(page).click();
-  await expect.poll(() => shown(page)).toBe("6");
+  await shows(page, "6");
   await page.getByRole("button", { name: "Two earlier ones" }).click();
   await page.getByRole("button", { name: "In slide 6" }).focus();
   await expect(page.getByTestId("dots").getByRole("button")).toHaveCount(6);
@@ -239,13 +247,13 @@ test("shows its slide in a part of the page that opens later", { tag: "@engines"
 }) => {
   await open(page, "Closed");
   await page.getByRole("button", { name: "Open" }).click();
-  await expect.poll(() => shown(page)).toBe("4 5");
+  await shows(page, "4 5");
   await expect(page.getByTestId("dots").getByRole("button")).toHaveCount(7);
   await next(page).click();
-  await expect.poll(() => shown(page)).toBe("5 6");
+  await shows(page, "5 6");
   await page.getByRole("button", { name: "Open" }).click();
   await page.getByRole("button", { name: "Open" }).click();
-  await expect.poll(() => shown(page)).toBe("5 6");
+  await shows(page, "5 6");
 });
 
 test("an upright one takes the arrows up and down", { tag: "@engines" }, async ({ page }) => {
@@ -253,11 +261,11 @@ test("an upright one takes the arrows up and down", { tag: "@engines" }, async (
   await view(page).focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowDown");
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   await swipe(page, 200, "top");
-  await expect.poll(() => shown(page)).toBe("3");
+  await shows(page, "3");
   await page.keyboard.press("ArrowUp");
-  await expect.poll(() => shown(page)).toBe("2");
+  await shows(page, "2");
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
@@ -269,7 +277,7 @@ test("without snapping it rests anywhere", { tag: "@engines" }, async ({ page })
   await page.waitForTimeout(300);
   expect(await at()).toBe(90);
   await next(page).click();
-  await expect.poll(() => shown(page)).toBe("2 3");
+  await shows(page, "2 3");
 });
 
 test("follows the slide with its height", { tag: "@engines" }, async ({ page }) => {
@@ -280,6 +288,48 @@ test("follows the slide with its height", { tag: "@engines" }, async ({ page }) 
   await expect.poll(height).toBe(312);
   await next(page).click();
   await expect.poll(height).toBe(172);
+});
+
+test("every control has its place, and the slides have the rest", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 1400 });
+  await open(page, "Around");
+  const place = async (scene: string, part: string) => {
+    const box = await page.getByTestId(scene).locator(part).first().boundingBox();
+    if (!box) throw new Error(`${part} has no box in ${scene}`);
+    return { ...box, end: box.x + box.width, bottom: box.y + box.height };
+  };
+  for (const scene of [
+    "horizontal, overlay",
+    "horizontal, below",
+    "vertical, overlay",
+    "vertical, below",
+  ]) {
+    const root = await place(scene, "section");
+    const slide = await place(scene, "[data-slot=carousel-slide]");
+    const next = await place(scene, "[data-slot=carousel-next]");
+    const previous = await place(scene, "[data-slot=carousel-previous]");
+    expect((await place(scene, "[data-testid=head]")).bottom).toBeLessThan(slide.y);
+    expect(slide.x).toBeCloseTo(root.x, 0);
+    if (scene.endsWith("overlay")) {
+      expect(slide.width).toBeCloseTo(root.width, 0);
+      expect(previous.y).toBeGreaterThan(slide.y);
+      expect(next.end).toBeLessThan(slide.end);
+      continue;
+    }
+    const bars = await place(scene, "[data-testid=bars]");
+    expect(next.end).toBeCloseTo(root.end, 0);
+    if (scene.startsWith("vertical")) {
+      expect(slide.end).toBeLessThan(next.x);
+      expect(bars.y).toBeGreaterThan(previous.bottom);
+      expect(bars.bottom).toBeLessThan(next.y);
+    } else {
+      expect(slide.width).toBeCloseTo(root.width, 0);
+      expect(next.y).toBeGreaterThan(slide.bottom);
+      expect(bars.end).toBeLessThan(previous.x);
+    }
+  }
 });
 
 test("keys in a field of a slide are the field's", async ({ page }) => {
@@ -303,7 +353,7 @@ test.describe("fading", () => {
     await page.keyboard.press("Tab");
     await expect(previous(page)).toBeFocused();
     await next(page).click();
-    await expect.poll(() => shown(page)).toBe("2");
+    await shows(page, "2");
     const heights = await page
       .locator("[data-slot=carousel-slide]")
       .evaluateAll((all) => new Set(all.map((each) => each.getBoundingClientRect().top)).size);
@@ -322,9 +372,9 @@ test.describe("fading", () => {
       await page.mouse.up();
     };
     await drag(500, 200);
-    await expect.poll(() => shown(page)).toBe("2");
+    await shows(page, "2");
     await drag(200, 500);
-    await expect.poll(() => shown(page)).toBe("1");
+    await shows(page, "1");
     await drag(300, 297);
     // At the first one there is nothing before it.
     await drag(200, 500);
@@ -349,7 +399,7 @@ test.describe("rotating", () => {
     expect(await live(page)).toBe("off");
     for (const slide of ["2", "3", "1"]) {
       await wait(page);
-      await expect.poll(() => shown(page)).toBe(slide);
+      await shows(page, slide);
     }
     await expect(start(page)).toBeVisible();
     expect(await live(page)).toBe("polite");
@@ -375,7 +425,7 @@ test.describe("rotating", () => {
     await page.keyboard.press("Enter");
     await expect(stop(page)).toBeFocused();
     await wait(page);
-    await expect.poll(() => shown(page)).toBe("2");
+    await shows(page, "2");
   });
 
   test("stops for good at a press", async ({ page }) => {
@@ -383,7 +433,7 @@ test.describe("rotating", () => {
     await expect(stop(page)).toBeVisible();
     await next(page).click();
     await expect(start(page)).toBeVisible();
-    await expect.poll(() => shown(page)).toBe("2");
+    await shows(page, "2");
     await page.mouse.move(0, 0);
     await wait(page);
     await page.waitForTimeout(200);

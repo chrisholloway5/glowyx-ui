@@ -67,7 +67,7 @@ interface Layout extends Extent, CarouselRoom {
 
 /** How long it is quiet when it has stopped, in ms, in a browser that doesn't say so. */
 const QUIET = 120;
-/** How long it may take until a move begins, and until a browser says that it is over. */
+/** How long a busy browser may take until a move begins or goes on, and until it says that it is over. */
 const PATIENCE = 1000;
 /** How long whoever keeps the number may think about it. */
 const ANSWER = 500;
@@ -144,6 +144,12 @@ export function useCarouselScroll({
   const scrollTo = (view: HTMLElement, { sign }: Layout, to: number, behavior: ScrollBehavior) =>
     view.scrollTo?.({ [axis === "x" ? "left" : "top"]: sign * to, behavior });
 
+  /** Whether it is where it was to go. */
+  const isThere = () => {
+    const now = layout.current;
+    return !now || Math.abs((now.rests[here.current ?? 0] ?? 0) - now.at) <= CAROUSEL_SLACK;
+  };
+
   const look = () => {
     const [view, now] = [ref.current, layout.current];
     if (!view || !now) return;
@@ -170,9 +176,9 @@ export function useCarouselScroll({
     look();
     if (here.current === undefined) return;
     setSettled(here.current);
-    const rest = now?.rests[here.current] ?? 0;
     // Something else moved it on its way, where nothing snapped, and no browser makes up for that.
-    if (wasRiding && view && now && Math.abs(rest - now.at) > CAROUSEL_SLACK) {
+    if (wasRiding && view && now && !isThere()) {
+      const rest = now.rests[here.current] ?? 0;
       if (getComputedStyle(view).scrollSnapType !== "none") scrollTo(view, now, rest, "smooth");
     }
     if (here.current !== index) timer.current = setTimeout(() => obey.current?.(), ANSWER);
@@ -181,6 +187,16 @@ export function useCarouselScroll({
   const wait = (ms: number) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(settle, ms);
+  };
+
+  const setOut = (view: HTMLElement, now: Layout, rest: number) => {
+    scrollTo(view, now, rest, "smooth");
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      // It hasn't moved at all.
+      scrollTo(view, now, rest, "instant");
+      settle();
+    }, PATIENCE);
   };
 
   const bring: UseCarouselScrollReturn["bring"] = useStableCallback((to, atOnce = false) => {
@@ -200,8 +216,7 @@ export function useCarouselScroll({
     isMoving.current = true;
     // Safari would stop at the first slide on the way.
     view.style.scrollSnapType = "none";
-    scrollTo(view, now, rest, "smooth");
-    wait(PATIENCE);
+    setOut(view, now, rest);
   });
 
   /** Other slides, or another room for them. */
@@ -236,10 +251,8 @@ export function useCarouselScroll({
     const to = place < 0 ? Math.min(was, now.slides.length - 1) : place;
     here.current = to;
     const rest = now.rests[to] ?? 0;
-    if (isRiding.current) {
-      scrollTo(view, now, rest, "smooth");
-      wait(PATIENCE);
-    } else {
+    if (isRiding.current) setOut(view, now, rest);
+    else {
       let goal = rest;
       if (before && place >= 0 && Math.abs(before.at - (before.rests[was] ?? 0)) > CAROUSEL_SLACK) {
         // Somebody is moving it, or nothing snaps: the slide keeps its place in the view.
@@ -261,19 +274,17 @@ export function useCarouselScroll({
     }
     isMoving.current = true;
     look();
-    // A finger may lie still on it for a while: the browser knows, where it says so.
-    wait(saysEnd && !isRiding.current ? PATIENCE : QUIET);
+    // A finger may lie still on it for a while, which the browser knows, where it says so. And one that
+    // has a lot to do may stand still on the way.
+    wait((isRiding.current ? isThere() : !saysEnd) ? QUIET : PATIENCE);
   });
   const onWheel = useStableCallback(({ deltaX, deltaY }: WheelEvent) => {
     // Not one that moves the page.
     if (Math.abs(deltaX) > Math.abs(deltaY) === (axis === "x")) release();
   });
   const onScrollEnd = useStableCallback(() => {
-    const now = layout.current;
-    const rest = now?.rests[here.current ?? 0] ?? 0;
-    // The end of a way that another one has taken over.
-    if (isRiding.current && now && Math.abs(rest - now.at) > CAROUSEL_SLACK) wait(QUIET);
-    else settle();
+    // Or it is the end of a way that another one has taken over.
+    if (!isRiding.current || isThere()) settle();
   });
 
   useIsomorphicLayoutEffect(() => {
@@ -301,10 +312,12 @@ export function useCarouselScroll({
       view.addEventListener("touchstart", release, how);
       view.addEventListener("wheel", onWheel, how);
 
-      const sizes = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(refresh);
+      let sizes: ResizeObserver | undefined;
       const watch = () => {
         sizes?.disconnect();
-        for (const each of [view, ...view.children]) sizes?.observe(each);
+        if (typeof ResizeObserver === "undefined") return;
+        sizes = new ResizeObserver(refresh);
+        for (const each of [view, ...view.children]) sizes.observe(each);
       };
       const slides = new MutationObserver(() => {
         watch();

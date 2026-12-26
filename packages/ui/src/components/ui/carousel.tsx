@@ -251,6 +251,17 @@ function countIn(children: ReactNode): number | undefined {
   return undefined;
 }
 
+/*
+ * The room before the buttons beside or below the slides. No gap of the grid, which would be there without
+ * them too, and not on the buttons, which may stand in an element of somebody's own.
+ */
+const apart = {
+  horizontal:
+    "[&>:is([data-slot=carousel-previous],[data-slot=carousel-rotation])]:ms-4 [&>[data-slot=carousel-next]]:ms-2",
+  vertical:
+    "[&>:is([data-slot=carousel-previous],[data-slot=carousel-next],[data-slot=carousel-rotation])]:ms-3",
+};
+
 /** What a server can say when as many slides are in view at every width: in a room of 1000. */
 function planOf(
   count: number,
@@ -493,10 +504,8 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     "carousel",
     cn(
       "isolate grid min-w-0 items-center gap-y-4",
-      isVertical
-        ? "grid-cols-[minmax(0,1fr)_auto] gap-x-3"
-        : "grid-cols-[minmax(0,1fr)_auto_auto_auto]",
-      controls === "below" && !isVertical && "gap-x-2",
+      isVertical ? "grid-cols-[minmax(0,1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto_auto_auto]",
+      controls === "below" && apart[orientation],
       // The slides, and what is over them, are in one row, and what is below them in the next. What
       // stands before the slides in the source moves both down.
       "[--glowyx-carousel-bar:2] [--glowyx-carousel-row:1] [:where(&>*)]:col-span-full",
@@ -789,7 +798,7 @@ export const CarouselRotation = forwardRef<HTMLElement, CarouselRotationProps>(
               "row-(--glowyx-carousel-row) me-(--glowyx-carousel-inset,--spacing(3)) mt-(--glowyx-carousel-inset,--spacing(3)) self-start justify-self-end",
               isVertical ? "col-1" : "col-span-full",
             )
-          : "col-2 row-(--glowyx-carousel-bar)",
+          : cn("col-2 row-(--glowyx-carousel-bar)", isVertical && "justify-self-center"),
       ),
       { ...props, children: children ?? (advance.playing ? <PauseIcon /> : <PlayIcon />) },
       useMergedRefs<HTMLElement>(rotation, ref),
@@ -928,6 +937,7 @@ export const CarouselIndicator = forwardRef<HTMLElement, CarouselIndicatorProps>
     const { count, stops, at, words, advance, line, isVertical, controls, isKnown } = deck;
     const isOver = placement === "over";
     const isBeside = controls === "below";
+    /** Whether it is as long as the slides are. */
     const isWide = variant === "bars" || variant === "progress";
     const position = words.position(at + 1, stops.length);
     /** Afterwards the line is moved without drawing anything again. */
@@ -944,13 +954,12 @@ export const CarouselIndicator = forwardRef<HTMLElement, CarouselIndicatorProps>
           ? [
               "z-1 row-(--glowyx-carousel-row)",
               isVertical
-                ? "col-1 me-(--glowyx-carousel-inset,--spacing(3)) justify-self-end"
+                ? "col-1 my-(--glowyx-carousel-inset,--spacing(3)) me-(--glowyx-carousel-inset,--spacing(3)) justify-self-end"
                 : "col-span-full mb-(--glowyx-carousel-inset,--spacing(3)) max-w-[calc(100%-2*var(--glowyx-carousel-inset,--spacing(3)))] self-end justify-self-center",
             ]
           : isVertical
             ? [
-                "col-2 row-(--glowyx-carousel-row) justify-self-center",
-                variant !== "dots" && variant !== "count" && "self-stretch",
+                "col-2 row-(--glowyx-carousel-row) ms-3 justify-self-center",
                 // Between the two buttons.
                 isBeside && "my-14",
               ]
@@ -963,9 +972,11 @@ export const CarouselIndicator = forwardRef<HTMLElement, CarouselIndicatorProps>
             ? "rounded-full bg-black/65 px-2.5 py-1 text-white text-xs forced-colors:border"
             : "text-muted-foreground text-sm"),
         variant === "count" && "whitespace-nowrap tabular-nums",
+        // Not `h-full`, which would take no notice of the margins.
+        isVertical && isWide && "h-auto self-stretch",
         variant === "progress" && [
           "overflow-clip rounded-full forced-colors:border",
-          isVertical ? "h-full w-0.5" : "h-0.5 w-full",
+          isVertical ? "w-0.5" : "h-0.5 w-full",
           isOver ? "bg-white/40" : "bg-border",
         ],
         !isKnown && [unsure, "invisible"],

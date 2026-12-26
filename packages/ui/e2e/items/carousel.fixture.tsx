@@ -194,6 +194,27 @@ export const Rotating = () => (
   </Frame>
 );
 
+/** The controls in all their places, with something above the slides. */
+export const Around = () => (
+  <Frame width={440}>
+    {(["horizontal", "vertical"] as const).map((orientation) =>
+      (["overlay", "below"] as const).map((controls) => (
+        <div key={`${orientation}, ${controls}`} data-testid={`${orientation}, ${controls}`}>
+          <Carousel label="Rooms" orientation={orientation} controls={controls}>
+            <p data-testid="head">Above it</p>
+            <CarouselViewport style={orientation === "vertical" ? { height: 200 } : undefined}>
+              {slides(4)}
+            </CarouselViewport>
+            <CarouselPrevious />
+            <CarouselNext />
+            {controls === "below" && <CarouselIndicator variant="bars" data-testid="bars" />}
+          </Carousel>
+        </div>
+      )),
+    )}
+  </Frame>
+);
+
 export const Heights = () => (
   <Frame width={640}>
     <Carousel label="Rooms" autoHeight>
