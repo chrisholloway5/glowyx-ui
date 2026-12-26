@@ -1,0 +1,17 @@
+{
+  "id": "newspaper-ad",
+  "title": "Advert",
+  "category": "marketing",
+  "tags": ["advertisement", "sponsored", "promotion", "ad"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    {
+      "role": "cut",
+      "points": [[5.25, 15.75, 0.75], [7.5, 9, 0.25], [8.25, 9, 0.25], [10.5, 15.75, 0.75]]
+    },
+    { "role": "cut", "line": [6.25, 13.5, 9.5, 13.5] },
+    { "role": "cut", "circle": [15, 13.5, 2.25] },
+    { "role": "cut", "line": [17.25, 9, 17.25, 15.75] }
+  ],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

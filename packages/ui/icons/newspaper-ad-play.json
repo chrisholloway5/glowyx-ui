@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-play",
+  "title": "Advert with play",
+  "category": "marketing",
+  "tags": [
+    "start advertisement",
+    "run advertisement",
+    "play advertisement",
+    "resume advertisement",
+    "start sponsored post",
+    "run sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-play" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}
