@@ -46,7 +46,7 @@ export const privacy = {
       clauses: [
         "This website sets no cookies and counts nobody. Its pictures and typefaces come from the same server as its pages.",
         "That server learns the address of your connection, the page that you ask for and the time, as every server does. It keeps them for seven days, to find faults and attacks.",
-        "Your browser remembers whether you chose day or night, and a letter that you haven’t sent yet, until you close the tab. Neither leaves your device.",
+        "Your browser remembers whether you chose day or night. It also keeps a letter that you haven’t sent yet, until you close the tab. Neither leaves your device.",
       ],
     },
     {

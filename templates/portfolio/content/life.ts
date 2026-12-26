@@ -5,7 +5,7 @@ export const sentence = "I make printed things for places that are easy to walk 
 
 export const story: readonly string[] = [
   "I came to drawing by way of an archive. For three years I put old maps into flat drawers, and learned that the ones people asked for were never the most exact. They were the ones that knew what they were for.",
-  "Since 2021 I have worked on my own, in a room above a bakery. I take on five or six works a year, so that there is time to walk the paths, stand at the printer’s and throw away the first idea.",
+  "Since 2021 I have worked on my own, in a room above a bakery. I take on few works at a time, so that there is time to walk the paths, stand at the printer’s and throw away the first idea.",
   "I draw, set the type and see things through to the press. For photographs, words and websites I know good people, and bring them along when a work needs them.",
 ];
 

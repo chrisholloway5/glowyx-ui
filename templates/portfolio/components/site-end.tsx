@@ -27,7 +27,7 @@ export function SiteEnd() {
         </div>
       </div>
       <SiteFooterBar>
-        <p>© 2026 {site.name}</p>
+        <p>© {site.name}</p>
         {[...menu, pages.privacy].map(({ title, href }) => (
           <SiteFooterLink key={href} href={href}>
             {title}
