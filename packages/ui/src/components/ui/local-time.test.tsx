@@ -178,6 +178,15 @@ describe("LocalTime", () => {
     expect(errors).not.toHaveBeenCalled();
   });
 
+  it("has a little room at its ends with a tooltip, which a class can take away", () => {
+    const { rerender } = render(<At value={MOMENT} zones={["Asia/Tokyo"]} />);
+    const margins = () =>
+      [...screen.getByTestId("time").classList].filter((name) => /^-?m[a-z]-/.test(name));
+    expect(margins()).toEqual(["-ms-0.5", "me-(--glowyx-local-time-end)"]);
+    rerender(<At value={MOMENT} zones={["Asia/Tokyo"]} className="mx-0 px-0" />);
+    expect(margins()).toEqual(["mx-0"]);
+  });
+
   it("shows them in a tooltip on focus, and tells a screen reader", async () => {
     render(<At value={MOMENT} zones={["Asia/Tokyo"]} />);
     await userEvent.tab();

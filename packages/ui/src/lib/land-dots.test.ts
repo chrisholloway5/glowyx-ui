@@ -169,7 +169,7 @@ describe("dotsPath", () => {
     expect(dotsPath(sea)).toMatchObject({ count: 0, land: { d: "" } });
   });
 
-  it("gives the same text each time, within a tenth of a second", () => {
+  it("gives the same text each time, in a moment", () => {
     // Some 7 ms for the coarse dots of the world and 22 ms for the fine ones on a desktop.
     const first = dotsPath(world, { density: "fine" }).land.d;
     let best = Number.POSITIVE_INFINITY;
@@ -178,6 +178,7 @@ describe("dotsPath", () => {
       expect(dotsPath(world, { density: "fine" }).land.d === first).toBe(true);
       best = Math.min(best, performance.now() - start);
     }
-    expect(best).toBeLessThan(100);
+    // Looking at all other dots for each one would take a second.
+    expect(best).toBeLessThan(400);
   });
 });

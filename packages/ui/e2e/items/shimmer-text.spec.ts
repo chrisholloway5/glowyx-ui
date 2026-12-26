@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { itemPage, picture, states, testEffectPage, worstContrast } from "./page.js";
+import { expectFitted, itemPage, picture, states, testEffectPage, worstContrast } from "./page.js";
 
 const { open } = itemPage("shimmer-text");
 testEffectPage("shimmer-text", open, { scene: "Status", continuous: true });
@@ -97,6 +97,13 @@ test("keeps the tails and slanted ends of a tight line", { tag: "@engines" }, as
   expect(black.height).toBeGreaterThan(30);
   expect(Math.abs(lit.height - black.height), "tails").toBeLessThanOrEqual(1);
   expect(Math.abs(lit.width - black.width), "the slanted f").toBeLessThanOrEqual(1);
+});
+
+test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Fitted");
+  await expectFitted(page);
 });
 
 test("holds its place off screen, goes out when paused, and starts from the beginning", {

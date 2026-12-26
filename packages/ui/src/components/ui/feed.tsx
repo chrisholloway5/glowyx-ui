@@ -404,7 +404,7 @@ const Stream = forwardRef(function Feed<Item>(
       ? "grid items-start gap-4"
       : separation === "lines"
         ? // The line stands between the items: as a border of theirs it would follow their round corners.
-          "flex flex-col gap-10 [&>*+*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:inset-x-0 [&>*+*]:before:-top-5 [&>*+*]:before:border-border [&>*+*]:before:border-t"
+          "flex flex-col gap-10 [&>:where(:not(:first-child))]:relative [&>:where(:not(:first-child))]:before:pointer-events-none [&>:where(:not(:first-child))]:before:absolute [&>:where(:not(:first-child))]:before:inset-x-0 [&>:where(:not(:first-child))]:before:-top-5 [&>:where(:not(:first-child))]:before:border-border [&>:where(:not(:first-child))]:before:border-t"
         : "flex flex-col gap-4";
   const load = async (options: { signal: AbortSignal }) => {
     setBusy(true);

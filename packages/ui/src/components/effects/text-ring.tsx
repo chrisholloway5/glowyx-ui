@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   Children,
@@ -20,6 +20,7 @@ import { useElementSize } from "../../hooks/use-element-size.js";
 import { useFrame } from "../../hooks/use-frame.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { safeSeconds, seconds, within } from "../../lib/effect-numbers.js";
@@ -215,7 +216,7 @@ export interface TextRingOwnProps {
   variant?: "plain" | "card" | undefined;
 }
 
-export type TextRingProps = Omit<useRender.ComponentProps<"div">, "ref"> & TextRingOwnProps;
+export type TextRingProps = Omit<UseRenderComponentProps<"div">, "ref"> & TextRingOwnProps;
 
 /**
  * A round seal: words that turn slowly round whatever is in the middle, an icon, a picture or a button.

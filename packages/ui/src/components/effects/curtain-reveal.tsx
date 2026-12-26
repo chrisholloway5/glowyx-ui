@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   createContext,
@@ -16,6 +16,7 @@ import {
 import { useAttach } from "../../hooks/use-attach.js";
 import { useFocusInSight } from "../../hooks/use-focus-in-sight.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -85,7 +86,7 @@ export interface CurtainRevealOwnProps {
 }
 
 export type CurtainRevealProps = Omit<
-  useRender.ComponentProps<"div">,
+  UseRenderComponentProps<"div">,
   "ref" | keyof CurtainRevealOwnProps
 > &
   CurtainRevealOwnProps;
@@ -243,7 +244,7 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
   });
 });
 
-export type CurtainRevealFrontProps = Omit<useRender.ComponentProps<"div">, "ref">;
+export type CurtainRevealFrontProps = Omit<UseRenderComponentProps<"div">, "ref">;
 
 /** What moves: the content of the page. It needs a colour that covers, and has the page's from the start. */
 export const CurtainRevealFront = forwardRef<HTMLElement, CurtainRevealFrontProps>(
@@ -270,7 +271,7 @@ export const CurtainRevealFront = forwardRef<HTMLElement, CurtainRevealFrontProp
   },
 );
 
-export type CurtainRevealBackProps = Omit<useRender.ComponentProps<"div">, "ref">;
+export type CurtainRevealBackProps = Omit<UseRenderComponentProps<"div">, "ref">;
 
 /** What waits below. Give it its colour itself, because it reaches a little further than what it holds. */
 export const CurtainRevealBack = forwardRef<HTMLElement, CurtainRevealBackProps>(

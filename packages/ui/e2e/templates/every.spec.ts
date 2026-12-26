@@ -237,7 +237,7 @@ for (const { id, pages, size } of templates) {
 
     test("prints dark words on white paper, also at night", async ({ page }) => {
       await page.emulateMedia({ colorScheme: "dark" });
-      await openTemplate(page, { id, kind: "template", show: "/", open: openTemplate });
+      await openTemplate(page, { id, show: "/" });
       await expect(page.locator("html")).toHaveClass(/(^| )dark( |$)/);
       await page.emulateMedia({ media: "print", colorScheme: "dark" });
       const pale = await page.evaluate(() => {

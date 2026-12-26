@@ -23,8 +23,8 @@ function inDevelopment(): boolean {
  * a press on it is one on the link, and a Truncate there can show its tooltip.
  */
 const lifted = [
-  "[:where(&_:is(a,button,input,select,textarea,summary,label,audio,video[controls],iframe,[role=button],[role=link],[role=checkbox],[role=switch],[role=radio],[role=slider],[role=combobox],[data-slot=link-overlay]>*):not([data-slot=link-overlay]))]:relative",
-  "[:where(&_:is(a,button,input,select,textarea,summary,label,audio,video[controls],iframe,[role=button],[role=link],[role=checkbox],[role=switch],[role=radio],[role=slider],[role=combobox],[data-slot=link-overlay]>*):not([data-slot=link-overlay]))]:z-2",
+  "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label,audio,video[controls],iframe,[role=button],[role=link],[role=checkbox],[role=switch],[role=radio],[role=slider],[role=combobox],[data-slot=link-overlay]>*):not([data-slot=link-overlay]))]:relative",
+  "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label,audio,video[controls],iframe,[role=button],[role=link],[role=checkbox],[role=switch],[role=radio],[role=slider],[role=combobox],[data-slot=link-overlay]>*):not([data-slot=link-overlay]))]:z-2",
 ].join(" ");
 
 export interface LinkAreaOwnProps {
@@ -52,7 +52,7 @@ export const LinkArea = forwardRef<HTMLElement, LinkAreaProps>(function LinkArea
       lifted,
       selectable && [
         // Not the paragraph with the link itself: the surface would shrink to it.
-        "[:where(&_p:not(:has([data-slot=link-overlay])))]:relative [:where(&_p:not(:has([data-slot=link-overlay])))]:z-2",
+        "[:where(&)_:where(p:not(:has([data-slot=link-overlay])))]:relative [:where(&)_:where(p:not(:has([data-slot=link-overlay])))]:z-2",
       ],
       lift && [
         "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",

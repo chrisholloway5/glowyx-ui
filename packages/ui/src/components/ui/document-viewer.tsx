@@ -73,6 +73,7 @@ import type {
   DocumentSource,
   DocumentText,
 } from "../../lib/pdf-source.js";
+import { runsScript } from "../../lib/script-address.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Input } from "./input.js";
 import { Label } from "./label.js";
@@ -777,7 +778,7 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
     opening,
     open,
     tools,
-    href,
+    href: runsScript(href) ? undefined : href,
     fileName,
     renderOverlay,
     dimPages,

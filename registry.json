@@ -6195,6 +6195,30 @@
       ]
     },
     {
+      "name": "answer-feedback",
+      "type": "registry:ui",
+      "title": "Answer Feedback",
+      "description": "Asks what was wrong, or right, with an answer: a few reasons and a note.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/answer-feedback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "artifact",
+      "type": "registry:ui",
+      "title": "Artifact",
+      "description": "A panel beside the chat for what the assistant made: preview, source, versions.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/artifact.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ask-selection",
       "type": "registry:ui",
       "title": "Ask Selection",
@@ -6310,6 +6334,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/generated-label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-assist",
+      "type": "registry:ui",
+      "title": "Inline Assist",
+      "description": "Has the assistant write or change a text where it stands, for you to keep or not.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inline-assist.tsx",
           "type": "registry:ui"
         }
       ]
@@ -21677,6 +21713,18 @@
       ]
     },
     {
+      "name": "inline-assist-text",
+      "type": "registry:lib",
+      "title": "Inline Assist Text",
+      "description": "Reads what is marked in a field, and writes there so that Undo knows it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/inline-assist-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "input-group-context",
       "type": "registry:lib",
       "title": "Input Group Context",
@@ -23129,6 +23177,18 @@
       ]
     },
     {
+      "name": "script-address",
+      "type": "registry:lib",
+      "title": "Script Address",
+      "description": "Keeps an address that runs a script out of a link, which React 18 lets through.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/script-address.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "scroll-box",
       "type": "registry:component",
       "title": "Scroll Box",
@@ -24480,6 +24540,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-rate-limited.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-render",
+      "type": "registry:hook",
+      "title": "useRender",
+      "description": "Base UI's useRender, which draws a link whose address runs a script without that address.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-render.ts",
           "type": "registry:hook"
         }
       ]

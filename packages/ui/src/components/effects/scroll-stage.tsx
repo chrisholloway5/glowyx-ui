@@ -1,12 +1,13 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -79,7 +80,7 @@ export interface ScrollStageOwnProps {
 }
 
 export type ScrollStageProps = Omit<
-  useRender.ComponentProps<"div">,
+  UseRenderComponentProps<"div">,
   "ref" | keyof ScrollStageOwnProps
 > &
   ScrollStageOwnProps;

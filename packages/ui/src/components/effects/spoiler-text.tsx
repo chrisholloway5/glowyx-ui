@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { EyeOff } from "lucide-react";
 import {
@@ -15,6 +15,7 @@ import {
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
+import { useRender } from "../../hooks/use-render.js";
 import { changeDetails } from "../../lib/change-details.js";
 
 const root = "[data-glowyx-spoiler-text]";
@@ -84,7 +85,7 @@ export interface SpoilerTextOwnProps {
   hideLabel?: string | undefined;
 }
 
-export type SpoilerTextProps = Omit<useRender.ComponentProps<"span">, "ref"> & SpoilerTextOwnProps;
+export type SpoilerTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & SpoilerTextOwnProps;
 
 const ring =
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";

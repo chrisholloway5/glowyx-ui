@@ -99,7 +99,7 @@ export const avatarGroupClasses = {
       "[--glowyx-avatar-lap:calc(var(--glowyx-avatar-cover)*2)] [&_[data-slot=avatar-fallback]]:text-[0.85em]",
   },
   /** A link or a trigger around an avatar has its corners, for its focus ring. */
-  item: "relative flex shrink-0 [:where(&>*):not(br)]:rounded-(--glowyx-avatar-radius,calc(infinity*1px)) [:where(&>*):not(br)]:no-underline",
+  item: "relative flex shrink-0 [:where(&)>:not(br)]:rounded-(--glowyx-avatar-radius,calc(infinity*1px)) [:where(&)>:not(br)]:no-underline",
   /** For every item of a group that overlaps. */
   cut: [
     "[--glowyx-avatar-corner-end:min(var(--glowyx-avatar-radius,calc(infinity*1px)),var(--glowyx-avatar-across)/2)] [--glowyx-avatar-corner-start:min(var(--glowyx-avatar-radius,calc(infinity*1px)),var(--glowyx-avatar-across)/2)]",

@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -15,6 +15,7 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
 import { hash, seedOf } from "../../lib/seeded-random.js";
@@ -120,7 +121,7 @@ export interface FloatingReactionsOwnProps {
   summaryLabel?: ((count: number, kinds: readonly string[]) => string) | undefined;
 }
 
-export type FloatingReactionsProps = Omit<useRender.ComponentProps<"div">, "ref" | "children"> &
+export type FloatingReactionsProps = Omit<UseRenderComponentProps<"div">, "ref" | "children"> &
   FloatingReactionsOwnProps;
 
 /** One that can be seen. */

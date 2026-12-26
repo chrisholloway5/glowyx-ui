@@ -27,6 +27,11 @@ type Orientation = "horizontal" | "vertical";
  * and more beside the button of an open popup. Those take themselves out of the flow in their style
  * attribute, and `[style*='position:']` leaves them out of the count.
  *
+ * A wrapper may say `display: contents` in its style attribute too, which is asked of its children:
+ * `:has(>:nth-child(n of [style*=contents]>*))`. With a plain `[style*=contents]>*` in a stylesheet,
+ * Chrome styles all that is in an element again whenever its style attribute changes, wherever it is:
+ * the whole page as soon as a dialog holds the page still.
+ *
  * `before` and `after` are 1 on a part with a neighbour on that side. It has square corners there,
  * and lies 1px over the neighbour before it, so that two borders are one line. They are variables
  * because those reach through a wrapper.
@@ -36,8 +41,8 @@ type Orientation = "horizontal" | "vertical";
 const joinedClasses = [
   "[&:not(:has([data-slot=button-group]))>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
   "[&:not(:has([data-slot=button-group]))>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
-  "[&:not(:has([data-slot=button-group]))>:is(.contents,[style*=contents])>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
-  "[&:not(:has([data-slot=button-group]))>:is(.contents,[style*=contents])>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
+  "[&:not(:has([data-slot=button-group]))>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>:nth-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-before:1]",
+  "[&:not(:has([data-slot=button-group]))>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>:nth-last-child(n+2_of_:not([hidden],[type=hidden],[style*='position:']))]:[--glowyx-button-group-after:1]",
 ];
 
 /** The gap around other groups. In :where(), so that the caller's gap wins. */
@@ -46,14 +51,14 @@ const aroundGroups = "[:where(&:has([data-slot=button-group]))]:gap-1.5";
 /** What a part does with `before` and `after`. */
 const partClasses: Record<Orientation, readonly string[]> = {
   horizontal: [
-    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:ms-[calc(var(--glowyx-button-group-before,0)*-1px)]",
-    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-s-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
-    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-e-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:ms-[calc(var(--glowyx-button-group-before,0)*-1px)]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:rounded-s-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:rounded-e-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
   ],
   vertical: [
-    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:mt-[calc(var(--glowyx-button-group-before,0)*-1px)]",
-    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-t-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
-    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:rounded-b-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:mt-[calc(var(--glowyx-button-group-before,0)*-1px)]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:rounded-t-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-before,0)))]",
+    "[&:not(:has([data-slot=button-group]))_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:rounded-b-[calc(var(--glowyx-button-group-corner)*(1-var(--glowyx-button-group-after,0)))]",
   ],
 };
 
@@ -64,12 +69,12 @@ const groupClasses = [
   // gives way first. In :where(), so that the caller's shrink-* wins.
   "[:where(&:not(:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)))]:shrink-0",
   // The ring of the part with the focus lies over its neighbours, and so does the edge of a wrong one.
-  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:focus-within:z-20",
-  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:aria-invalid:z-10",
-  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:data-invalid:z-10",
-  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*)]:has-aria-invalid:z-10",
+  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:focus-within:z-20",
+  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:aria-invalid:z-10",
+  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:data-invalid:z-10",
+  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*)]:has-aria-invalid:z-10",
   // Pressed, or its menu is open. A filled button keeps its fill, which its text is made for.
-  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is([data-variant=outline],[data-variant=ghost]):is([aria-expanded=true],[aria-pressed=true])]:bg-muted",
+  "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*):is([data-variant=outline],[data-variant=ghost]):is([aria-expanded=true],[aria-pressed=true])]:bg-muted",
   // Beside a field, all corners are a field's.
   "has-[input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,select,[data-slot=select-trigger]]:[--glowyx-button-group-corner:calc(var(--radius)*0.875)]",
 ];
@@ -80,9 +85,9 @@ const orientationClasses: Record<Orientation, readonly string[]> = {
     "[--glowyx-button-group-corner:calc(var(--radius)*4)]",
     // What people type in takes the room that is left, unless the caller says `flex-none`, and a
     // select only what it needs.
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)):not(.flex-none)]:flex-1",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)):not(.flex-none)]:min-w-32",
-    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,[style*=contents])>*):is([data-slot=select-trigger],select,:has(>select))]:w-auto",
+    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)):not(.flex-none)]:flex-1",
+    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*):is(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea,:has(input:not([type=hidden],[type=checkbox],[type=radio],[aria-hidden=true]),textarea)):not(.flex-none)]:min-w-32",
+    "[&_:is([data-slot=button-group]>*,[data-slot=button-group]>:is(.contents,:where([data-slot=button-group]>*):has(>:nth-child(n_of_:where([style*=contents]>*))))>*):is([data-slot=select-trigger],select,:has(>select))]:w-auto",
   ],
   // Half a pill would be a quarter of a circle on each side.
   vertical: ["w-fit flex-col [--glowyx-button-group-corner:var(--radius)]"],

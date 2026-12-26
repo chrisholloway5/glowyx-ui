@@ -82,5 +82,7 @@ it("reads the real library", () => {
     "components/ui/button",
     "lib/button-variants",
     "lib/merge-class-name",
+    "lib/script-address",
+    "lib/unwrap-element",
   ]);
 });

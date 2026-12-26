@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   Children,
@@ -20,6 +20,7 @@ import {
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useElementSize } from "../../hooks/use-element-size.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
@@ -101,7 +102,7 @@ export interface ScrollStoryOwnProps {
 }
 
 export type ScrollStoryProps = Omit<
-  useRender.ComponentProps<"div">,
+  UseRenderComponentProps<"div">,
   "ref" | keyof ScrollStoryOwnProps
 > &
   ScrollStoryOwnProps;
@@ -280,7 +281,7 @@ const surface =
   "box-border min-w-0 overflow-clip rounded-xl border border-border border-solid bg-card text-card-foreground";
 
 export interface ScrollStoryStageProps
-  extends Omit<useRender.ComponentProps<"div">, "ref" | "children"> {
+  extends Omit<UseRenderComponentProps<"div">, "ref" | "children"> {
   /** The picture: one for all steps, which may move by itself, or a function that draws it for a step. */
   children?: ScrollStoryPicture | undefined;
 }
@@ -320,7 +321,7 @@ export const ScrollStoryStage = forwardRef<HTMLElement, ScrollStoryStageProps>(
   },
 );
 
-export type ScrollStoryStepsProps = Omit<useRender.ComponentProps<"ol">, "ref">;
+export type ScrollStoryStepsProps = Omit<UseRenderComponentProps<"ol">, "ref">;
 
 /** The steps, in the order in which they are read. */
 export const ScrollStorySteps = forwardRef<HTMLElement, ScrollStoryStepsProps>(
@@ -347,8 +348,7 @@ export const ScrollStorySteps = forwardRef<HTMLElement, ScrollStoryStepsProps>(
   },
 );
 
-export interface ScrollStoryStepProps
-  extends Omit<useRender.ComponentProps<"li">, "ref" | "value"> {
+export interface ScrollStoryStepProps extends Omit<UseRenderComponentProps<"li">, "ref" | "value"> {
   /** Its name, once in the story. */
   value: string;
 }

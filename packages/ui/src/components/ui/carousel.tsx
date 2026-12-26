@@ -519,7 +519,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
       controls === "below" && apart[orientation],
       // The slides, and what is over them, are in one row, and what is below them in the next. What
       // stands before the slides in the source moves both down.
-      "[--glowyx-carousel-bar:2] [--glowyx-carousel-row:1] [:where(&>*)]:col-span-full",
+      "[--glowyx-carousel-bar:2] [--glowyx-carousel-row:1] [:where(&)>*]:col-span-full",
       "[&:has(>:not([data-slot^=carousel-])~[data-slot=carousel-viewport])]:[--glowyx-carousel-bar:3] [&:has(>:not([data-slot^=carousel-])~[data-slot=carousel-viewport])]:[--glowyx-carousel-row:2]",
       // In a slide of another carousel, what that one says isn't for this one.
       !hasGap && "[--glowyx-carousel-gap:1rem]",

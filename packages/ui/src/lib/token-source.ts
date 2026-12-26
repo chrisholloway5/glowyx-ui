@@ -841,6 +841,8 @@ export const tokenNames = [
   "--glowyx-agent-screen-radius",
   "--glowyx-agent-screen-thumb-width",
   "--glowyx-agent-screen-list-height",
+  "--glowyx-artifact-radius",
+  "--glowyx-artifact-height",
   "--glowyx-attachment-radius",
   "--glowyx-attachment-tile-size",
   "--glowyx-conversation-width",

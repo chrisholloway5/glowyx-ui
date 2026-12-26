@@ -1,9 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, Fragment, forwardRef, useRef } from "react";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 import { safeSeconds, seconds, within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
@@ -70,7 +71,7 @@ export interface WaveTextOwnProps {
   paused?: boolean | undefined;
 }
 
-export type WaveTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type WaveTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   WaveTextOwnProps;
 
 /** Muted text over which a soft wave passes, rests, and passes again. No line changes its height or its breaks. */

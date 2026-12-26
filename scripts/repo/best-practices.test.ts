@@ -88,7 +88,7 @@ describe("the answers for the OpenSSF Best Practices badge", () => {
 
   it("leave to the maintainer what only the maintainer knows, and give a reason for the rest", () => {
     // The site skips a "?", and the maintainer answers there.
-    const open = ["know_secure_design", "know_common_errors", "documentation_achievements"];
+    const open = ["know_secure_design", "know_common_errors"];
     expect(questions.filter((id) => status(id) === "?")).toEqual(open);
     const others = questions.filter((id) => !open.includes(id));
     expect(others.filter((id) => !/^(?:Met|Unmet|N\/A)$/.test(status(id) ?? ""))).toEqual([]);

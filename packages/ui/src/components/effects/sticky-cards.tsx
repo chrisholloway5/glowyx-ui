@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -18,6 +18,7 @@ import {
 import { useAttach } from "../../hooks/use-attach.js";
 import { useFocusInSight } from "../../hooks/use-focus-in-sight.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -80,7 +81,7 @@ export interface StickyCardsOwnProps {
 }
 
 export type StickyCardsProps = Omit<
-  useRender.ComponentProps<"ul">,
+  UseRenderComponentProps<"ul">,
   "ref" | keyof StickyCardsOwnProps
 > &
   StickyCardsOwnProps;
@@ -222,7 +223,7 @@ export const StickyCards = forwardRef<HTMLElement, StickyCardsProps>(function St
   });
 });
 
-export type StickyCardProps = Omit<useRender.ComponentProps<"li">, "ref">;
+export type StickyCardProps = Omit<UseRenderComponentProps<"li">, "ref">;
 
 /** One place in the pile. It draws nothing itself: put a Card in it, or a panel of your own. */
 export const StickyCard = forwardRef<HTMLElement, StickyCardProps>(function StickyCard(

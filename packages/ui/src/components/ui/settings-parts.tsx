@@ -126,7 +126,7 @@ const inners = {
     // description would push them apart.
     "@min-[48rem]/settings-panel:[&>[data-slot=settings-panel-header]]:row-span-4 @min-[48rem]/settings-panel:[&>[data-slot=settings-panel-header]]:row-start-1",
     "@min-[48rem]/settings-panel:[&>:not([data-slot=settings-panel-header])]:col-start-2",
-    "@min-[48rem]/settings-panel:[&>:not([data-slot=settings-panel-header],.sr-only)~:not([data-slot=settings-panel-header])]:mt-5",
+    "@min-[48rem]/settings-panel:[&>:is(:nth-child(n+2_of_:not([data-slot=settings-panel-header],.sr-only)),:not([data-slot=settings-panel-header],.sr-only)~:where(.sr-only:not([data-slot=settings-panel-header])))]:mt-5",
   ),
   plain: "gap-5",
 };
@@ -454,7 +454,7 @@ export const SettingsPanelLock = forwardRef<HTMLElement, SettingsPanelLockProps>
             {isSaid(action) && (
               <span
                 data-slot="settings-panel-lock-action"
-                className="shrink-0 font-medium [:where(&_a:not([data-slot],.glowyx))]:text-inherit [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4"
+                className="shrink-0 font-medium [:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4"
               >
                 {action}
               </span>

@@ -26,9 +26,9 @@ const leads = { sm: "body", md: "body-lg", lg: "lead" } as const;
  * the part's own wins. The `:not(br)` weighs just more than the margin of 0 that the stylesheet gives each part.
  */
 const spaces = {
-  sm: "[:where(&>:not([data-slot=heading],:first-child)):not(br)]:mt-2 [:where(&>[data-slot=heading]:not(:first-child)):not(br)]:mt-1",
-  md: "[:where(&>:not([data-slot=heading],:first-child)):not(br)]:mt-3 [:where(&>[data-slot=heading]:not(:first-child)):not(br)]:mt-2",
-  lg: "[:where(&>:not([data-slot=heading],:first-child)):not(br)]:mt-4 [:where(&>[data-slot=heading]:not(:first-child)):not(br)]:mt-3",
+  sm: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-2 [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-1",
+  md: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-3 [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-2",
+  lg: "[:where(&)>:not(br):where(:not([data-slot=heading],:first-child))]:mt-4 [:where(&)>:not(br):where([data-slot=heading]:not(:first-child))]:mt-3",
 };
 
 /** The opening of a section: a small line, the heading, and an introduction. */

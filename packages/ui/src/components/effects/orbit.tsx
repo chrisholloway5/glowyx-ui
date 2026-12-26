@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   Children,
@@ -19,6 +19,7 @@ import { useAttach } from "../../hooks/use-attach.js";
 import { useFrame } from "../../hooks/use-frame.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
@@ -112,7 +113,7 @@ export interface OrbitOwnProps {
   paused?: boolean | undefined;
 }
 
-export type OrbitProps = Omit<useRender.ComponentProps<"div">, "ref"> & OrbitOwnProps;
+export type OrbitProps = Omit<UseRenderComponentProps<"div">, "ref"> & OrbitOwnProps;
 
 /**
  * Things that circle round something in the middle. It is a square as wide as its place, and holds one
@@ -261,7 +262,7 @@ export interface OrbitRingOwnProps {
   itemSize?: number | undefined;
 }
 
-export type OrbitRingProps = Omit<useRender.ComponentProps<"ul">, "ref" | "start"> &
+export type OrbitRingProps = Omit<UseRenderComponentProps<"ul">, "ref" | "start"> &
   OrbitRingOwnProps;
 
 /** As few digits as do, and the same on a server. */
@@ -371,7 +372,7 @@ export const OrbitRing = forwardRef<HTMLElement, OrbitRingProps>(function OrbitR
   });
 });
 
-export type OrbitItemProps = Omit<useRender.ComponentProps<"div">, "ref">;
+export type OrbitItemProps = Omit<UseRenderComponentProps<"div">, "ref">;
 
 /**
  * An icon, a picture or a link on a ring, on a small disc that stays upright all the way round. Make it

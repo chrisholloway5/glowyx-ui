@@ -1,12 +1,13 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
 import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
+import { useRender } from "../../hooks/use-render.js";
 
 // Each glow is deepened toward the text colour so the words keep 4.5:1 in light and dark mode.
 // The value after each comma is for a page that doesn't define that variable.
@@ -38,8 +39,7 @@ export interface GradientTextOwnProps {
   paused?: boolean | undefined;
 }
 
-export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &
-  GradientTextOwnProps;
+export type GradientTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & GradientTextOwnProps;
 
 /** Paints its text with a slowly moving gradient. The words stay ordinary, selectable text. */
 export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function GradientText(

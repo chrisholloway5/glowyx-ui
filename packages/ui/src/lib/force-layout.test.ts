@@ -324,18 +324,20 @@ describe("forceLayout", () => {
     expect(leastGap(places, () => 6)).toBeGreaterThan(3.98);
   });
 
-  it("settles 500 nodes with 2,000 links under 100 ms, and 5,000 in reasonable time", () => {
+  it("settles 500 nodes with 2,000 links in a moment, and 5,000 in reasonable time", () => {
     // The best of a few runs: other work on the machine makes one slower, never faster.
     const best = (graph: ReturnType<typeof network>) => {
       let least = Number.POSITIVE_INFINITY;
-      for (let i = 0; i < 8 && least > 60; i++) {
+      for (let i = 0; i < 8 && least > 250; i++) {
         const start = performance.now();
         forceLayout(graph);
         least = Math.min(least, performance.now() - start);
       }
       return least;
     };
-    expect(best(network(500, 4))).toBeLessThan(100);
+    // 45 ms and 130 ms on a desktop, but GitHub's machine once took 104 ms for the first. If each node
+    // looked at every other one, a desktop would take 600 ms and 10 seconds.
+    expect(best(network(500, 4))).toBeLessThan(500);
     expect(best(network(5000, 1))).toBeLessThan(1500);
   }, 30_000);
 

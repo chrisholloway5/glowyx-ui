@@ -289,7 +289,7 @@ export const Invoice = forwardRef<HTMLElement, InvoiceProps>(function Invoice(
                 data-slot="invoice-sheet"
                 className={cn(
                   // Blocks one after the other, for a page can't end inside of anything else.
-                  "space-y-(--glowyx-invoice-gap,--spacing(7)) @min-[34rem]/invoice:space-y-(--glowyx-invoice-gap,--spacing(10)) print:aspect-auto print:p-0",
+                  "[:where(&)>:not(br):where(:not(:last-child))]:mb-(--glowyx-invoice-gap,--spacing(7)) @min-[34rem]/invoice:[:where(&)>:not(br):where(:not(:last-child))]:mb-(--glowyx-invoice-gap,--spacing(10)) print:aspect-auto print:p-0",
                   paper !== "none" &&
                     "p-(--glowyx-invoice-pad,--spacing(4)) @min-[20rem]/invoice:p-(--glowyx-invoice-pad,--spacing(5)) @min-[34rem]/invoice:p-(--glowyx-invoice-pad,--spacing(12))",
                   sheet.inner,

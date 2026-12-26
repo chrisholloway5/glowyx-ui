@@ -128,7 +128,7 @@ export const ImageCoverContent = forwardRef<HTMLElement, ImageCoverContentProps>
       "image-cover-content",
       cn(
         // Above the frost, and without a position: that would hold the surface of a link that covers all.
-        "z-1 col-start-1 row-start-1 flex min-w-0 flex-col gap-3 wrap-break-word p-5 [:where(&>*)]:max-w-[min(100%,--theme(--container-xl))]",
+        "z-1 col-start-1 row-start-1 flex min-w-0 flex-col gap-3 wrap-break-word p-5 [:where(&)>*]:max-w-[min(100%,--theme(--container-xl))]",
         isCentred ? "items-center text-center" : "items-start",
         placement === "start" && !isPanel && "@lg/image-cover:self-center",
         isPanel
