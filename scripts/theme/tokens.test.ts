@@ -157,6 +157,8 @@ describe("the list of variables", () => {
       type: "size",
       description: "Its height.",
       derives: "2.5rem",
+      // The root, as the entry names no other part.
+      parts: ["button"],
     });
     expect(tokenProblems([], own)).toEqual([
       "apps/docs/src/content/items/button.ts: --glowyx-card-gap doesn't begin with --glowyx-button-",

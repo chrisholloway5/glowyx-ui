@@ -292,7 +292,8 @@ function checkToken(
 ) {
   const { name, group, type, description, light, dark, value, derives, theme, wireframe } = token;
   for (const key of Object.keys(token)) {
-    if (!["name", "group", ...own].includes(key)) say(`has a "${key}", which nothing reads`);
+    if (!["name", "group", ...own, ...(fromEntry ? ["parts"] : [])].includes(key))
+      say(`has a "${key}", which nothing reads`);
   }
   if (!tokenTypes.includes(type)) say(`is of the type "${type}", and there is none by that name`);
   if (!description?.endsWith(".")) say("has no sentence on what it is for, with a full stop");
