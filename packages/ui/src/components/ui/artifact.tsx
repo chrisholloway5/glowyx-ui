@@ -752,7 +752,7 @@ export const ArtifactCard = forwardRef<HTMLElement, ArtifactCardProps>(function 
         <>
           <span
             data-slot="artifact-card-icon"
-            className="grid size-10 shrink-0 place-items-center rounded-[calc(var(--glowyx-artifact-radius,var(--radius))*0.6)] bg-muted text-muted-foreground [&_svg:not([class*='size-'])]:size-5"
+            className="grid size-10 shrink-0 place-items-center rounded-[calc(var(--glowyx-artifact-radius,var(--radius))*0.6)] bg-muted text-muted-foreground forced-colors:border [&_svg:not([class*='size-'])]:size-5"
           >
             {isWriting || status === "error" ? (
               <StatusIcon
