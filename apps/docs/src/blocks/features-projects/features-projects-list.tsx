@@ -91,13 +91,14 @@ function Tile({ project, column, isLower }: TileProps) {
         isLower && "@5xl:mt-20",
       )}
     >
-      <div className="flex min-w-0 items-baseline justify-between gap-x-6">
+      {/* Beside the words the kind would leave them half a line on a phone. */}
+      <div className="grid min-w-0 gap-x-6 gap-y-1.5 @2xl:grid-cols-[minmax(0,1fr)_fit-content(40%)] @2xl:items-baseline">
         <div className="min-w-0">
           <Name name={name} href={href} />
           {what && <p className="mt-1.5 text-pretty text-muted-foreground">{what}</p>}
         </div>
-        <p className="shrink-0 text-end text-muted-foreground text-sm">
-          <span className="block">{kind}</span> <Year year={year} />
+        <p className="wrap-anywhere flex min-w-0 flex-wrap gap-x-3 text-muted-foreground text-sm @2xl:block @2xl:text-end">
+          <span className="@2xl:block">{kind}</span> <Year year={year} />
         </p>
       </div>
       <Picture project={project} className="order-first mb-4 aspect-(--ratio) rounded-xl" />
