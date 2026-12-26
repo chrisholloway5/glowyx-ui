@@ -598,7 +598,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **7,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [x] **1,250 or more CSS variables,** to change single components and not only the whole theme. The goal was 1,450 until 26 December. Many components take their whole look from the theme, and a variable that nobody would set doesn't count.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
-- [ ] **More components,** among them a record panel and a support table.
+- [ ] **More components,** among them a request builder and a clip feed.
 - [ ] **Repairs:** the [faults that we know](#faults-that-we-know).
 - [x] **Calendars for events:** a month, a week or a few days, with events to move and to stretch.
 - [x] **Dates in more ways:** typed as people say them, such as "next friday", together with a time, as free times to book, and as a countdown.
