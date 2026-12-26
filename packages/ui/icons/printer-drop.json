@@ -1,0 +1,40 @@
+{
+  "id": "printer-drop",
+  "title": "Printer with drop",
+  "category": "hardware",
+  "tags": [
+    "printer water",
+    "wet printer",
+    "printer moisture",
+    "printer liquid",
+    "print water",
+    "wet print"
+  ],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[6.75, 8.25, 0], [6.75, 2.25, 1.5], [17.25, 2.25, 1.5], [17.25, 8.25, 0]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [2.25, 8.25, 3],
+        [21.75, 8.25, 3],
+        [21.75, 17.25, 3],
+        [17.25, 17.25, 0],
+        [17.25, 14.25, 1.5],
+        [6.75, 14.25, 1.5],
+        [6.75, 17.25, 0],
+        [2.25, 17.25, 3]
+      ],
+      "close": true,
+      "only": "lines"
+    },
+    { "role": "body", "rect": [2.25, 8.25, 19.5, 9, 3], "only": "solid", "clear": 1.5 },
+    { "role": "dot", "circle": [17.25, 11.25, 1] },
+    { "role": "body", "rect": [6.75, 14.25, 10.5, 7.5, 1.5], "only": "lines" },
+    { "role": "body", "rect": [6.75, 15.75, 10.5, 6, 1.5], "only": "solid", "clear": 1.5 },
+    { "part": "badge-drop" }
+  ]
+}
