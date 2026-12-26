@@ -9,9 +9,9 @@ export const metadata = metadataOf(pages.notes);
 export default function Notes() {
   return (
     <Hang
-      margin={<h1 className="font-semibold text-lg tracking-tight lg:pt-3">{pages.notes.title}</h1>}
+      margin={<h1 className="font-bold text-lg tracking-tight lg:pt-3">{pages.notes.title}</h1>}
     >
-      <p className="display text-[clamp(2.125rem,1.1rem+4.4vw,5.25rem)]">{sentence}</p>
+      <p className="display text-[clamp(2.125rem,1.1rem+4vw,4.75rem)]">{sentence}</p>
       <div className="mt-12 sm:mt-16">
         <NoteList />
       </div>

@@ -8,7 +8,7 @@ import {
   useAnnounce,
   useLayoutMotion,
 } from "glowyx-ui";
-import { useRef } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { ProjectWall } from "@/components/project-wall";
 import type { Kind } from "@/content/projects";
 import { words } from "@/content/words";
@@ -21,6 +21,14 @@ export interface WorksProps {
   kinds: Readonly<Record<Kind, string>>;
 }
 
+/**
+ * The page comes from the server with all works. Opened with a kind in its address, it would show them and then
+ * take most of them away, so this keeps their place empty until the right ones hang there.
+ */
+const waitForKind =
+  'if(new URLSearchParams(location.search).has("kind"))document.currentScript.parentElement.style.visibility="hidden"';
+const never = () => () => {};
+
 /** The large words are the filter. The kind stands in the address, so that a link leads to the posters, and Back undoes a choice. */
 export function Works({ works, kinds }: WorksProps) {
   const all = Object.keys(kinds) as Kind[];
@@ -28,7 +36,17 @@ export function Works({ works, kinds }: WorksProps) {
     { kind: addressField.choice(all, null) },
     { history: "push" },
   );
+  const room = useRef<HTMLDivElement>(null);
   const wall = useRef<HTMLUListElement>(null);
+  const isFromServer = useSyncExternalStore(
+    never,
+    () => false,
+    () => true,
+  );
+  useLayoutEffect(() => {
+    if (!isFromServer) room.current?.style.removeProperty("visibility");
+  }, [isFromServer]);
+
   const before = useLayoutMotion(wall, { duration: 500 });
   const { announce, region } = useAnnounce();
   const worksOf = (one: Kind | null) =>
@@ -53,7 +71,7 @@ export function Works({ works, kinds }: WorksProps) {
           <Toggle
             key={one}
             value={one}
-            className="group/kind display h-auto items-baseline gap-1.5 border-0 px-2 py-1 text-[clamp(1.75rem,1.1rem+2vw,3.5rem)] text-muted-foreground hover:bg-transparent! hover:text-foreground active:bg-transparent! data-pressed:bg-transparent! data-pressed:text-foreground"
+            className="group/kind display h-auto items-baseline gap-1.5 border-0 px-2 py-1 text-[clamp(1.75rem,0.4rem+2.4vw,3.25rem)] text-muted-foreground hover:bg-transparent! hover:text-foreground active:bg-transparent! data-pressed:bg-transparent! data-pressed:text-foreground"
           >
             <span className="decoration-[0.07em] decoration-primary underline-offset-[0.16em] group-data-pressed/kind:underline">
               {one === "all" ? words.everything : kinds[one]}
@@ -65,7 +83,11 @@ export function Works({ works, kinds }: WorksProps) {
         ))}
       </ToggleGroup>
       {region}
-      <div className="mt-12 sm:mt-16">
+      <div ref={room} className="mt-12 sm:mt-16" suppressHydrationWarning>
+        {isFromServer && (
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: our own line, as a script in the page
+          <script dangerouslySetInnerHTML={{ __html: waitForKind }} />
+        )}
         <ProjectWall ref={wall} works={worksOf(kind)} first />
       </div>
     </>

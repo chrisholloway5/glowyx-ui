@@ -65,7 +65,7 @@ export default async function ProjectPage(props: Props) {
         <div className="grid max-w-[42rem] gap-10">
           {project.parts.map(({ title, text }) => (
             <div key={title}>
-              <h2 className="font-semibold text-2xl tracking-tight">{title}</h2>
+              <h2 className="font-bold text-2xl tracking-tight">{title}</h2>
               <p className="mt-3 text-pretty text-lg leading-relaxed">{text}</p>
             </div>
           ))}

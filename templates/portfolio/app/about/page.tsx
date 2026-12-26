@@ -18,11 +18,9 @@ export default function About() {
   return (
     <>
       <Hang
-        margin={
-          <h1 className="font-semibold text-lg tracking-tight lg:pt-3">{pages.about.title}</h1>
-        }
+        margin={<h1 className="font-bold text-lg tracking-tight lg:pt-3">{pages.about.title}</h1>}
       >
-        <p className="display text-[clamp(2.125rem,1.1rem+4.4vw,5.25rem)]">{sentence}</p>
+        <p className="display text-[clamp(2.125rem,1.1rem+4vw,4.75rem)]">{sentence}</p>
       </Hang>
 
       <Section width="xl" spacing="sm">
@@ -68,7 +66,7 @@ export default function About() {
             {life.map(({ title, stations }) => (
               <section key={title}>
                 <div className={row}>
-                  <h2 className="font-semibold text-2xl tracking-tight lg:col-start-2 print:col-start-2 print:text-lg">
+                  <h2 className="font-bold text-2xl tracking-tight lg:col-start-2 print:col-start-2 print:text-lg">
                     {title}
                   </h2>
                 </div>
@@ -83,7 +81,7 @@ export default function About() {
                     >
                       <p className="note pt-0.5">{years}</p>
                       <div className="max-w-[42rem]">
-                        <h3 className="font-sans font-semibold text-lg print:text-sm">{what}</h3>
+                        <h3 className="font-bold text-lg print:text-sm">{what}</h3>
                         <p className="text-muted-foreground print:text-sm">{where}</p>
                         {text && (
                           <p className="mt-2 text-pretty print:mt-1 print:text-sm">{text}</p>
@@ -97,7 +95,7 @@ export default function About() {
             {/* On the screen they have pages of their own. */}
             <section className="hidden print:block">
               <div className={row}>
-                <h2 className="col-start-2 font-semibold text-lg tracking-tight">
+                <h2 className="col-start-2 font-bold text-lg tracking-tight">
                   {words.chosenWorks}
                 </h2>
               </div>

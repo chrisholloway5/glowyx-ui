@@ -12,11 +12,9 @@ export default function Contact() {
   return (
     <>
       <Hang
-        margin={
-          <h1 className="font-semibold text-lg tracking-tight lg:pt-3">{pages.contact.title}</h1>
-        }
+        margin={<h1 className="font-bold text-lg tracking-tight lg:pt-3">{pages.contact.title}</h1>}
       >
-        <p className="display text-[clamp(2.125rem,1.1rem+4.4vw,5.25rem)]">{sentence}</p>
+        <p className="display text-[clamp(2.125rem,1.1rem+4vw,4.75rem)]">{sentence}</p>
       </Hang>
 
       <Hang
@@ -46,7 +44,7 @@ export default function Contact() {
           {steps.map(({ title, text }, at) => (
             <li key={title} className="border-border border-t pt-4">
               <span className="note">{at + 1}</span>
-              <h3 className="mt-2 font-semibold text-xl tracking-tight">{title}</h3>
+              <h3 className="mt-2 font-bold text-xl tracking-tight">{title}</h3>
               <p className="mt-2 text-pretty text-muted-foreground">{text}</p>
             </li>
           ))}

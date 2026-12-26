@@ -46,7 +46,7 @@ export function ProjectWall({ works, headingLevel = 2, ref, first = false }: Pro
             <div className="mt-4 grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline">
               <span className="note">{work.number}</span>
               <div>
-                <Title className="font-semibold text-xl leading-snug tracking-tight">
+                <Title className="font-bold text-xl leading-snug tracking-tight">
                   <LinkOverlay
                     href={work.href}
                     tone="default"
