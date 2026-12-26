@@ -1,18 +1,44 @@
 /**
  * The roadmap: ROADMAP.md, which people write, and what `npm run sync` counts for it: how far each goal
- * is, and what the version that is being built holds and what of it is new. A release makes plain text of
- * the latter (scripts/release/record.ts), so a version that is out keeps its numbers. The wiki's page is a
- * copy.
+ * is, what is finished, begun and planned by name (scripts/roadmap), and what the version that is being
+ * built holds and what of it is new. A release makes plain text of the latter (scripts/release/record.ts),
+ * so a version that is out keeps its numbers. The wiki's page is a copy. docs/roadmap has a page for each
+ * version to come, which says of every piece what it is.
  *
  * What is new gathers on a branch of its own, so `main` can't count it. Sync writes it down there, in
  * ready.json, and a branch where nothing is new shows what that file says.
  */
+import { existsSync } from "node:fs";
+import { join, posix } from "node:path";
 import type { Kind, PageItem } from "../../apps/docs/src/content/item.ts";
 import { hasPage, isDrawn, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { styles as iconStyles } from "../icons/styles.ts";
 import type { Library } from "../items/library.ts";
 import { type Contents, contentsOf, lastRelease, RELEASED, stylesOf } from "../release/contents.ts";
-import { countsOf } from "./docs-lists.ts";
+import {
+  type Goal,
+  goalsTable,
+  ICON_PAGE,
+  iconPage,
+  makingPart,
+  pageOf,
+  planPart,
+  readyPart,
+  standing,
+  versionPage,
+} from "../roadmap/lists.ts";
+import {
+  byVersion,
+  isReact,
+  type Names,
+  newNames,
+  type Piece,
+  PLAN as PLAN_LIST,
+  piecesOf,
+  readMaking,
+  readPlan,
+} from "../roadmap/plan.ts";
+import { countsOf, drawingFiles, iconsByCategory } from "./docs-lists.ts";
 import { formatted } from "./files.ts";
 import { anchor, groups, link, type Part, site } from "./front-pages.ts";
 import { picks } from "./front-picks.ts";
@@ -87,7 +113,7 @@ export function roadmapSection(
     all: items.length,
     added: newOf(items).length,
   });
-  const grown = (what: keyof typeof counts) => {
+  const grown = (what: "looks" | "icons" | "styles" | "variables") => {
     const before = last.counts[what];
     return {
       all: counts[what],
@@ -248,6 +274,7 @@ function tally(
     variables: counts.variables ?? 0,
     hooks: count("hook"),
     themes: count("theme", (id) => themeSort(id) === "theme"),
+    kits: counts.kits ?? 0,
   };
 }
 
@@ -261,6 +288,7 @@ const words: Readonly<Record<keyof Tally, string>> = {
   variables: "CSS variables",
   hooks: "hooks",
   themes: "themes",
+  kits: "Figma kits",
 };
 
 /** How much there is more of each: "9 more icons and 1 more hook". */
@@ -276,15 +304,22 @@ function moreIn(ready: Tally, released: Tally): string {
 interface Ready {
   version: string;
   counts: Tally;
+  /** The names of what is new in it. */
+  pieces: Names;
 }
+
+const releasedIds = (last: Contents) => new Set(Object.values(last.pieces).flat());
+
+const noCounts = Object.fromEntries(Object.keys(words).map((what) => [what, 0])) as Tally;
 
 /** What is ready for this version: counted when something of it is on this branch, and as noted when not. */
 function readyFor(library: Library, version: string, isHere: boolean): Ready | undefined {
   if (isHere) {
     const { pieces, counts } = contentsOf(library, version);
-    return { version, counts: tally(library, pieces, counts) };
+    const names = newNames(library, releasedIds(lastRelease(library)));
+    return { version, counts: tally(library, pieces, counts), pieces: names };
   }
-  let noted: Ready;
+  let noted: Partial<Ready>;
   try {
     noted = JSON.parse(library.read(READY));
   } catch {
@@ -292,7 +327,8 @@ function readyFor(library: Library, version: string, isHere: boolean): Ready | u
       `${READY}: isn't JSON any more. Take the side with the higher numbers, and run npm run sync.`,
     );
   }
-  return noted.version === version ? noted : undefined;
+  if (noted.version !== version || !noted.counts) return undefined;
+  return { version, counts: { ...noCounts, ...noted.counts }, pieces: noted.pieces ?? {} };
 }
 
 /** The text of ready.json, which stays as it is on a branch where nothing is new. */
@@ -306,6 +342,9 @@ const PLAN = "## What comes next";
 const OUT = "## What is out";
 const PART = /<!-- *sync:next *-->[\s\S]*?<!-- *\/sync:next *-->/;
 const EMPTY_PART = "<!-- sync:next -->\n<!-- /sync:next -->";
+/** What a version's section has only until it is out: its pieces by name, the steps, and what it waits for. */
+const PLANNED = /<!-- *sync:(plan-[\d.]+) *-->[\s\S]*?<!-- *\/sync:\1 *-->/g;
+const WORK = /^#### (?:Step by step|Before it can go out)\n[\s\S]*?(?=^#### |^<!-- |$(?![\s\S]))/gm;
 
 /** The page in pieces: each heading of the second or third level, with what is below it. */
 const blocksOf = (page: string) => page.split(/^(?=#{2,3} )/m).map((block) => block.trim());
@@ -319,48 +358,131 @@ function progress(plan: string): string {
 }
 
 /** Every version on the page, with where it stands: first those to come, then those that are out. */
-function versionsTable(page: string): string {
+function versionsTable(page: string, pieces: readonly Piece[]): string {
   const [plans = "", isOut = ""] = page.split(`\n${OUT}\n`);
-  const rowsOf = (part: string, state: (block: string, i: number) => string) =>
+  const rowsOf = (part: string, state: (block: string, i: number) => string, named: boolean) =>
     blocksOf(part)
       .filter((block) => /^### \d+\.\d/.test(block))
       .map((block, i) => {
         const title = block.replace(/^### |\n[\s\S]*/g, "");
-        return `| [${title}](${anchor(title)}) | ${state(block, i)} |`;
+        const [version] = title.split(":");
+        const own = named ? pieces.filter((piece) => piece.version === version) : [];
+        return `| [${title}](${anchor(title)}) | ${state(block, i)} | ${standing(own)} |`;
       });
   const rows = [
-    ...rowsOf(plans, progress),
-    ...rowsOf(isOut, (_, i) => (i === 0 ? "**out, the newest**" : "out")),
+    ...rowsOf(plans, progress, true),
+    ...rowsOf(isOut, (_, i) => (i === 0 ? "**out, the newest**" : "out"), false),
   ];
-  return ["| Version | Where it stands |", "|:---|:---|", ...rows].join("\n");
+  return ["| Version | Where it stands | Its pieces by name |", "|:---|:---|:---|", ...rows].join(
+    "\n",
+  );
 }
 
-/** What sync writes between the marks of the page, by name. */
-export function roadmapParts(library: Library): Record<string, Part> {
+const goalTitles: Readonly<Record<keyof Tally, string>> = {
+  components: "**React components**, with sections and pages to copy",
+  templates: "**Whole templates**: a finished website or app to start from",
+  icons: "**Icons**, each counted once, though every one comes in five styles",
+  fonts: "**Fonts**, without the pairings",
+  variables: "**CSS variables**: settings for colours, sizes and corners",
+  kits: "**A Figma kit** for designers",
+  themes: "**Themes**: ready-made looks",
+  hooks: "**Hooks**: small helpers for developers",
+};
+
+/** The goals of the plan, with what there is, what is ready, and what is being made on branches. */
+function goalsOf(
+  library: Library,
+  released: Tally,
+  ready: Tally,
+  pieces: readonly Piece[],
+): Goal[] {
+  const { goals } = readPlan(library);
+  const { icons, kits } = readMaking(library);
+  const made = (fits: (group: string) => boolean) =>
+    pieces.filter(({ state, group }) => (state === "built" || state === "begun") && fits(group))
+      .length;
+  const isFont = (group: string) => group.startsWith("fonts-") && group !== "fonts-pairing";
+  const drawn = Object.values(icons).reduce((sum, count) => sum + count, 0);
+  const more: Partial<Tally> = {
+    components: made(isReact),
+    templates: made((group) => group === "templates"),
+    icons: drawn - ready.icons,
+    fonts: made(isFont),
+    hooks: made((group) => group === "hooks"),
+    themes: made((group) => group === "themes"),
+    kits: kits - ready.kits,
+  };
+  return (Object.keys(goalTitles) as (keyof Tally)[]).flatMap((what) => {
+    const [goal, version] = goals[what] ?? [];
+    if (goal === undefined || version === undefined) return [];
+    return [
+      {
+        title: goalTitles[what],
+        released: released[what],
+        ready: ready[what],
+        made: ready[what] + Math.max(0, more[what] ?? 0),
+        goal,
+        version,
+      },
+    ];
+  });
+}
+
+/** What the page and those of docs/roadmap are made from. */
+function standOf(library: Library) {
   const last = lastRelease(library);
   const next = nextVersion(last.version);
   const section = roadmapSection(library, next, false);
   const ready = readyFor(library, next, section !== undefined);
+  const pieces = piecesOf(library, {
+    released: releasedIds(last),
+    ready: ready?.pieces ?? {},
+    next,
+  });
+  const versions = [...new Set(pieces.map(({ version }) => version))].sort(byVersion);
+  return { last, next, section, ready, pieces, versions };
+}
+
+/** What sync writes between the marks of the page, by name. */
+export function roadmapParts(library: Library): Record<string, Part> {
+  const { last, next, section, ready, pieces, versions } = standOf(library);
   const released = tally(library, last.pieces, last.counts);
-  const numbers = (when: string, of: Tally) =>
-    Object.entries(of).map(([what, count]) => [`${what}-${when}`, { words: number(count) }]);
+  const goals = goalsOf(library, released, ready?.counts ?? released, pieces);
   const news = ready ? moreIn(ready.counts, released) : "";
   const until = `Until it is out, \`npm install glowyx-ui\` gives you ${last.version}.`;
   return {
     version: { words: last.version },
     "next-version": { words: next },
-    ...Object.fromEntries(numbers("released", released)),
-    ...Object.fromEntries(numbers("ready", ready?.counts ?? released)),
-    versions: { lines: versionsTable(library.read(ROADMAP)) },
+    goals: { lines: goals.length > 0 ? goalsTable(goals, next) : "" },
+    versions: { lines: versionsTable(library.read(ROADMAP), pieces) },
+    finished: { lines: readyPart(pieces, next) },
+    making: { lines: makingPart(library, pieces) },
+    ...Object.fromEntries(
+      versions.map((version) => [`plan-${version}`, { lines: planPart(pieces, version) }]),
+    ),
     next: {
       lines: ready
         ? [
             `**Ready so far, and not released yet${news && `: ${news}`}.** ${until}`,
             section?.body ??
-              `They wait on a branch of their own, \`${GATHERS}\`, and [the roadmap there](${github}/blob/${GATHERS}/ROADMAP.md) names many of them.`,
+              `They wait on a branch of their own, [\`${GATHERS}\`](${github}/tree/${GATHERS}).`,
           ].join("\n\n")
         : "",
     },
+  };
+}
+
+/** The pages of docs/roadmap, by path: one for each version to come, and one on the icons. */
+export function roadmapPages(library: Library): Record<string, string> {
+  const { pieces, versions } = standOf(library);
+  const ids = new Set(drawingFiles(library).map((path) => posix.basename(path, ".json")));
+  if (!existsSync(join(library.root, PLAN_LIST))) return {};
+  const pages = versions.map((version) => [pageOf(version), versionPage(library, pieces, version)]);
+  return {
+    ...Object.fromEntries(pages),
+    [ICON_PAGE]: iconPage(library, Object.fromEntries(iconsByCategory(library)), (id) =>
+      ids.has(id),
+    ),
   };
 }
 
@@ -407,7 +529,11 @@ function withRelease(page: string, version: string, news: string | undefined, bo
     .join("\n")
     .replace(/^\*\*Goal:\*\* .*\n+/m, "")
     .replace(/^- \[x\] /gm, "- ")
-    .replace(PART, () => body);
+    .replace(PLANNED, "")
+    .replace(WORK, "")
+    .replace(PART, () => body)
+    .replace(/\n{3,}/g, "\n\n")
+    .trimEnd();
   const released = `${news ? `### ${version}: ${news}` : heading}\n${text}`;
   const out = at(OUT);
   const from = blocks.indexOf(own);
@@ -416,10 +542,52 @@ function withRelease(page: string, version: string, news: string | undefined, bo
     .join("\n\n")}\n`;
 }
 
+/** The plan without what has come, and with the rest of this version in the next one. */
+function planAfter(library: Library, version: string): [string, string][] {
+  const plan = readPlan(library);
+  const { ready } = standOf(library);
+  const has = new Set(Object.values(ready?.pieces ?? {}).flatMap((own) => Object.keys(own)));
+  const next = nextVersion(version);
+  type Lists = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+  const without = <T extends object>(own: T) =>
+    Object.fromEntries(Object.entries(own).filter(([id]) => !has.has(id)));
+  const later = (
+    lists: Lists,
+    rest: (own: object) => object,
+    join: (a: object, b: object) => object,
+  ) =>
+    Object.entries(lists).reduce<Record<string, object>>((all, [planned, own]) => {
+      const to = byVersion(planned, version) > 0 ? planned : next;
+      const left = rest(own);
+      if (Object.keys(left).length > 0) all[to] = join(all[to] ?? {}, left);
+      return all;
+    }, {});
+  const groupsOf = (own: object) =>
+    Object.fromEntries(
+      Object.entries(own)
+        .map(([group, names]) => [group, without(names)] as const)
+        .filter(([, names]) => Object.keys(names).length > 0),
+    );
+  const joined = (a: object, b: object) => {
+    const all: Record<string, object> = { ...a };
+    for (const [group, names] of Object.entries(b)) all[group] = { ...all[group], ...names };
+    return all;
+  };
+  const after = {
+    ...plan,
+    pieces: later(plan.pieces, groupsOf, joined),
+    additions: without(plan.additions),
+    variables: later(plan.variables, (own) => own, joined),
+    templates: later(plan.templates, without, (a, b) => ({ ...a, ...b })),
+  };
+  return [[PLAN_LIST, JSON.stringify(after)]];
+}
+
 /**
  * What a release writes, by path. On the page the section on this version goes to those that are out, with
- * its numbers as plain text, which stays as it is when the library grows. The other file is the list from
- * which the next version's news are counted. Sync has to run afterwards.
+ * its numbers as plain text, which stays as it is when the library grows. So does its page in docs/roadmap,
+ * with what came. The plan loses that, and released.json is the list from which the next version's news are
+ * counted. Sync has to run afterwards.
  */
 export function recordRelease(library: Library, version: string): [string, string][] {
   if (version === lastRelease(library).version) return [];
@@ -427,8 +595,14 @@ export function recordRelease(library: Library, version: string): [string, strin
   const section = roadmapSection(library, version);
   const page = library.read(ROADMAP);
   const later = withRelease(page, version, section?.news, section?.body);
+  const { next, pieces } = standOf(library);
+  const isPlanned =
+    section !== undefined && version === next && existsSync(join(library.root, PLAN_LIST));
   return [
     ...(later === page ? [] : [[ROADMAP, later] satisfies [string, string]]),
-    ...formatted([[RELEASED, contents]]),
+    ...(isPlanned
+      ? [[pageOf(version), versionPage(library, pieces, version, true)] satisfies [string, string]]
+      : []),
+    ...formatted([[RELEASED, contents], ...(isPlanned ? planAfter(library, version) : [])]),
   ];
 }
