@@ -1,0 +1,143 @@
+/*
+ * Fonts that the device has, stretched to the size of those that are on their way, so that no line breaks
+ * anew when they arrive. For another font, fontFallbackCss() from glowyx-ui gives you its rules.
+ */
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 65.64%;
+  ascent-override: 145.94%;
+  descent-override: 72.36%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 86.7%;
+  ascent-override: 110.5%;
+  descent-override: 54.79%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 500;
+  size-adjust: 64.89%;
+  ascent-override: 147.64%;
+  descent-override: 73.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 600 900;
+  size-adjust: 81.67%;
+  ascent-override: 117.31%;
+  descent-override: 58.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 500;
+  size-adjust: 65.5%;
+  ascent-override: 146.26%;
+  descent-override: 72.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600 900;
+  size-adjust: 81.67%;
+  ascent-override: 117.3%;
+  descent-override: 58.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 96.89%;
+  ascent-override: 103.21%;
+  descent-override: 20.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 98.2%;
+  ascent-override: 101.84%;
+  descent-override: 20.37%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 500;
+  size-adjust: 95.78%;
+  ascent-override: 104.41%;
+  descent-override: 20.88%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 600 900;
+  size-adjust: 92.5%;
+  ascent-override: 108.11%;
+  descent-override: 21.62%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 500;
+  size-adjust: 96.68%;
+  ascent-override: 103.43%;
+  descent-override: 20.69%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 600 900;
+  size-adjust: 92.5%;
+  ascent-override: 108.1%;
+  descent-override: 21.62%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Share Tech Mono Fallback";
+  src: local("Roboto Mono"), local("Roboto Mono Regular"), local("RobotoMono-Regular");
+  font-weight: 100 900;
+  size-adjust: 89.99%;
+  ascent-override: 98.35%;
+  descent-override: 26.89%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Share Tech Mono Fallback";
+  src: local("Menlo Regular"), local("Menlo-Regular");
+  font-weight: 100 900;
+  size-adjust: 89.69%;
+  ascent-override: 98.67%;
+  descent-override: 26.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Share Tech Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  font-weight: 100 900;
+  size-adjust: 89.99%;
+  ascent-override: 98.35%;
+  descent-override: 26.89%;
+  line-gap-override: 0%;
+}
