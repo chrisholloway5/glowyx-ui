@@ -20,10 +20,12 @@ import {
   SettingsPanelTitle,
   TagsInput,
   Textarea,
+  useAnnounce,
   useFormSubmit,
+  useSettingsLock,
 } from "glowyx-ui";
-import { type ComponentPropsWithoutRef, type ReactNode, useRef, useState } from "react";
-import { addressesIn, problemWith, tidy } from "./invite-team-addresses";
+import { type ComponentPropsWithoutRef, type ReactNode, useMemo, useRef, useState } from "react";
+import { addressesIn, checkerOf, tidy } from "./invite-team-addresses";
 import { Choice } from "./invite-team-choice";
 import {
   type InviteLink,
@@ -38,6 +40,7 @@ import {
 } from "./invite-team-data";
 import { LinkPanel } from "./invite-team-link";
 import { pretend } from "./invite-team-sample";
+import { isFocusLost, offered, useKept, whyNot } from "./invite-team-state";
 
 export interface Invitation {
   /** Only those without a problem. The others stay in the field. */
@@ -91,6 +94,13 @@ export interface InviteTeamProps
   timeZone?: string;
 }
 
+/** Gives a field what closes it, with the reason, while the panel around it is locked. */
+const WithLock = ({
+  children,
+}: {
+  children: (lock: ReturnType<typeof useSettingsLock>) => ReactNode;
+}) => children(useSettingsLock());
+
 const breaks = "wrap-anywhere h-auto min-h-8 max-w-full whitespace-normal";
 
 /** Many addresses at once. What is wrong with one stops none of the others. */
@@ -118,42 +128,87 @@ export function InviteTeam({
   const { send, ...linkActions } = actions ?? pretend;
 
   const [addresses, setAddresses] = useState<string[]>([]);
-  const [role, setRole] = useState(defaultRole);
+  const [chosen, setRole] = useState(defaultRole);
+  const role = offered(roles, chosen, defaultRole);
   const [note, setNote] = useState("");
   const [refused, setRefused] = useState<Readonly<Record<string, string>>>({});
-  const [sentTo, setSentTo] = useState<readonly string[]>([]);
+  // Whoever was invited a moment ago isn't invited twice, also before the page hears of it.
+  const [invited, setInvited] = useKept(team.invited);
   const [said, setSaid] = useState<{ text: string; isWrong: boolean }>();
-  const [link, setLink] = useState({ of: givenLink, is: givenLink });
+  const [link, setLink] = useKept(givenLink);
   const form = useRef<HTMLFormElement>(null);
 
-  // Whoever was invited a moment ago isn't invited twice, also before the page hears of it.
-  const known = { members: team.members, invited: [...team.invited, ...sentTo] };
-  const problemOf = (address: string) => problemWith(address, known, refused, labels);
+  const problemOf = useMemo(
+    () =>
+      checkerOf(
+        { members: team.members, invited, refused },
+        { notWhole: labels.notWhole, isMember: labels.isMember, isInvited: labels.isInvited },
+      ),
+    [team.members, invited, refused, labels.notWhole, labels.isMember, labels.isInvited],
+  );
   const good = addresses.filter((address) => problemOf(address) === null);
   const bad = addresses.filter((address) => problemOf(address) !== null);
+  const { announce, region } = useAnnounce();
 
-  const more = team.seats ? Math.max(0, team.seats.used + good.length - team.seats.total) : 0;
-  const free = team.seats ? team.seats.total - team.seats.used : 0;
+  // A seat is promised to everybody who is invited, so only what is left after that is free.
+  const { seats } = team;
+  const open = useMemo(() => {
+    const isIn = new Set(team.members.map((one) => one.toLowerCase()));
+    return new Set(invited.map((one) => one.toLowerCase()).filter((one) => !isIn.has(one))).size;
+  }, [team.members, invited]);
+  const free = seats ? seats.total - seats.used - open : 0;
+  const more = seats ? Math.max(0, good.length - Math.max(0, free)) : 0;
   const { amount, currency } = team.seatPrice;
 
+  const goToField = () =>
+    form.current?.querySelector<HTMLElement>("input:not([type=hidden], [aria-hidden])")?.focus();
   const { submit, pending, message, reset } = useFormSubmit<
     Invitation,
     { refused?: Readonly<Record<string, string>> }
-  >(send, {
-    offlineMessage: labels.offline,
-    onDone: (data, sent) => {
-      const back = data?.refused ?? {};
-      const gone = sent.addresses.filter((address) => back[address] === undefined);
-      const left = sent.addresses.length - gone.length;
-      setRefused((before) => ({ ...before, ...back }));
-      setSentTo((before) => [...before, ...gone]);
-      setAddresses((now) => now.filter((address) => !gone.includes(address)));
-      if (left === 0) setNote("");
-      const text = left > 0 ? labels.sentSome(gone.length, left) : labels.sent(gone.length);
-      setSaid({ text: isSample ? labels.sample : text, isWrong: false });
-      form.current?.querySelector<HTMLElement>("input:not([type=hidden], [aria-hidden])")?.focus();
+  >(
+    async (invitation, options) => {
+      const answer = await send(invitation, options);
+      if (!answer || answer.ok || answer.canceled) return answer;
+      return { ok: false, message: whyNot(answer, labels, labels.offline) };
     },
-  });
+    {
+      offlineMessage: labels.offline,
+      onDone: (data, sent) => {
+        const back = data?.refused ?? {};
+        // A server may write them in small letters.
+        const isBack = new Set(Object.keys(back).map((address) => address.toLowerCase()));
+        const gone = sent.addresses.filter((address) => !isBack.has(address.toLowerCase()));
+        const left = sent.addresses.length - gone.length;
+        setRefused((before) => ({ ...before, ...back }));
+        if (gone.length > 0) setInvited((before) => [...before, ...gone]);
+        const isGone = new Set(gone);
+        setAddresses((now) => now.filter((address) => !isGone.has(address)));
+        // Unless somebody has written on meanwhile.
+        if (left === 0) setNote((now) => (now.trim() === sent.note ? "" : now));
+        const text =
+          left === 0
+            ? labels.sent(gone.length)
+            : gone.length === 0
+              ? labels.noneSent
+              : labels.sentSome(gone.length, left);
+        setSaid({ text: isSample ? labels.sample : text, isWrong: !isSample && gone.length === 0 });
+        const isOnButton = document.activeElement?.matches("[type=submit]");
+        if (isFocusLost() || isOnButton) goToField();
+      },
+    },
+  );
+
+  const change = (next: string[]) => {
+    setAddresses(next);
+    setSaid(undefined);
+    // One that is taken out and put in again may be tried once more.
+    const isThere = new Set(next.map((address) => address.toLowerCase()));
+    setRefused((before) =>
+      Object.fromEntries(
+        Object.entries(before).filter(([address]) => isThere.has(address.toLowerCase())),
+      ),
+    );
+  };
 
   return (
     <div
@@ -176,9 +231,7 @@ export function InviteTeam({
           if (good.length > 0) submit({ addresses: good, role, note: note.trim() });
           else {
             setSaid({ text: bad.length > 0 ? labels.allWrong : labels.none, isWrong: true });
-            form.current
-              ?.querySelector<HTMLElement>("input:not([type=hidden], [aria-hidden])")
-              ?.focus();
+            goToField();
           }
         }}
       >
@@ -191,47 +244,56 @@ export function InviteTeam({
           <SettingsPanelBody>
             <Field name="addresses">
               <FieldLabel>{labels.addresses}</FieldLabel>
-              <TagsInput
-                inputMode="email"
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                placeholder={addresses.length === 0 ? labels.placeholder : undefined}
-                value={addresses}
-                onValueChange={(next) => {
-                  setAddresses(next);
-                  setSaid(undefined);
-                }}
-                onPaste={(event) => {
-                  // The names out of a mail program would become addresses too.
-                  const pasted = event.clipboardData.getData("text").trim();
-                  if (!/[<\s]/.test(pasted)) return;
-                  event.preventDefault();
-                  const has = new Set(addresses.map((address) => address.toLowerCase()));
-                  const fresh = addressesIn(pasted).filter((address) => {
-                    const isNew = !has.has(address.toLowerCase());
-                    has.add(address.toLowerCase());
-                    return isNew;
-                  });
-                  setAddresses([...addresses, ...fresh]);
-                }}
-                separators={[",", ";", "Enter"]}
-                normalize={tidy}
-                validate={problemOf}
-                showClear={addresses.length > 3}
-                labels={{
-                  added: (tags) =>
-                    labels.added(tags.length, tags.filter((tag) => problemOf(tag) !== null).length),
-                  removed: labels.removed,
-                  cleared: labels.allRemoved,
-                  duplicate: labels.isThere,
-                  invalid: labels.problem,
-                  remove: labels.remove,
-                  edit: labels.edit,
-                  hint: labels.editHint,
-                  clear: labels.clear,
-                }}
-              />
+              <WithLock>
+                {(lock) => (
+                  <TagsInput
+                    {...lock}
+                    inputMode="email"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder={addresses.length === 0 ? labels.placeholder : undefined}
+                    value={addresses}
+                    onValueChange={change}
+                    onPaste={(event) => {
+                      // The names out of a mail program would become addresses too.
+                      const pasted = event.clipboardData.getData("text").trim();
+                      if (!/[<\s,;，；、]/.test(pasted)) return;
+                      event.preventDefault();
+                      if (lock.readOnly) return;
+                      const isThere = new Set(addresses.map((address) => address.toLowerCase()));
+                      const found = addressesIn(pasted);
+                      const fresh = found.filter((address) => !isThere.has(address.toLowerCase()));
+                      if (fresh.length === 0) {
+                        if (found[0]) announce(labels.isThere(found[0]));
+                        return;
+                      }
+                      change([...addresses, ...fresh]);
+                      announce(labels.added(fresh.length, fresh.filter(problemOf).length));
+                    }}
+                    separators={[",", ";", "Enter"]}
+                    normalize={tidy}
+                    validate={problemOf}
+                    showClear={addresses.length > 3}
+                    labels={{
+                      added: (tags) =>
+                        labels.added(
+                          tags.length,
+                          tags.filter((tag) => problemOf(tag) !== null).length,
+                        ),
+                      removed: labels.removed,
+                      cleared: labels.allRemoved,
+                      duplicate: labels.isThere,
+                      invalid: labels.problem,
+                      remove: labels.remove,
+                      edit: labels.edit,
+                      hint: labels.editHint,
+                      clear: labels.clear,
+                    }}
+                  />
+                )}
+              </WithLock>
+              {region}
               <FieldDescription>{labels.addressesHint}</FieldDescription>
               {bad.length > 0 && (
                 <div className="wrap-anywhere flex min-w-0 flex-col gap-1 text-sm">
@@ -252,12 +314,17 @@ export function InviteTeam({
             </Field>
             <Field name="note">
               <FieldLabel>{labels.note}</FieldLabel>
-              <Textarea
-                rows={2}
-                maxLength={500}
-                value={note}
-                onValueChange={(next) => setNote(next)}
-              />
+              <WithLock>
+                {(lock) => (
+                  <Textarea
+                    {...lock}
+                    rows={2}
+                    maxLength={500}
+                    value={note}
+                    onValueChange={(next) => setNote(next)}
+                  />
+                )}
+              </WithLock>
               <FieldDescription>{labels.noteHint}</FieldDescription>
             </Field>
             <InlineMessage
@@ -265,7 +332,6 @@ export function InviteTeam({
               tone={message || said?.isWrong ? "error" : isSample ? "info" : "success"}
               toneLabel={message || said?.isWrong ? labels.error : undefined}
               live="polite"
-              className="empty:hidden"
             >
               {message ?? said?.text}
             </InlineMessage>
@@ -279,7 +345,7 @@ export function InviteTeam({
                         more,
                         formatMoney(multiplyMoney(amount, more, currency), { currency, locale }),
                       )
-                    : free > 0 && labels.free(free)}
+                    : free > 0 && labels.free(free, open)}
                 </span>
               )
             }
@@ -303,8 +369,8 @@ export function InviteTeam({
       </form>
       {linkDays && !locked && (
         <LinkPanel
-          link={link.of === givenLink ? link.is : givenLink}
-          onChange={(is) => setLink({ of: givenLink, is })}
+          link={link}
+          onChange={(next) => setLink(() => next)}
           actions={linkActions}
           days={linkDays}
           {...{ roles, defaultRole, layout, isSample, labels, Heading, locale, timeZone }}

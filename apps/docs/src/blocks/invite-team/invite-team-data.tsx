@@ -8,13 +8,16 @@ export interface InviteRole {
 export interface InviteTeam {
   /** The name of the workspace. */
   name: string;
-  /** How many people it is paid for, and how many are in it. `null` when nobody counts. */
+  /**
+   * How many people it is paid for, and how many are in it, without those who are only invited.
+   * `null` when nobody counts.
+   */
   seats: { total: number; used: number } | null;
   /** What one more costs in a month: a decimal, in this currency. */
   seatPrice: { amount: string; currency: string };
   /** The addresses of everybody who is in it. */
   members: readonly string[];
-  /** Those who have been asked and haven't come yet. */
+  /** Those who have been asked and haven't come yet. Each holds a seat. */
   invited: readonly string[];
 }
 
@@ -107,13 +110,14 @@ export const labels = {
   note: "A few words from you",
   noteHint: "They stand above the link in the mail. You can leave them out.",
 
-  free: (count: number) =>
-    count === 1 ? "1 seat is still free." : `${count} seats are still free.`,
+  /** `open` is how many are invited and haven't come: their seats are taken off already. */
+  free: (count: number, open: number) =>
+    `${count === 1 ? "1 seat is" : `${count} seats are`} still free${open === 0 ? "" : `, besides ${open} for open invitations`}.`,
   /** `sum` is what all the new seats cost in a month. */
   cost: (count: number, sum: string) =>
     count === 1
-      ? `Every seat is taken. One more costs ${sum} a month, from the day somebody joins.`
-      : `There aren’t enough seats. ${count} more cost ${sum} a month, from the day people join.`,
+      ? `1 more seat is needed. It costs ${sum} a month, from the day somebody joins.`
+      : `${count} more seats are needed. They cost ${sum} a month, from the day people join.`,
   send: (count: number) =>
     count === 0
       ? "Send invitations"
@@ -126,6 +130,9 @@ export const labels = {
   /** After it, when some came back from the server. */
   sentSome: (count: number, left: number) =>
     `${count === 1 ? "1 invitation is" : `${count} invitations are`} on the way. ${left === 1 ? "1 address is" : `${left} addresses are`} still here, with the reason.`,
+
+  /** When the server took none of them. */
+  noneSent: "None of them went out. Each is still here, with the reason.",
 
   link: "Or share a link",
   linkText:
@@ -142,6 +149,8 @@ export const labels = {
     `Whoever joins comes as ${role}. It works until ${day}, and ${used} of ${max} have come by it.`,
   linkOver: "This link has ended. Nobody can join with it any more.",
   linkFull: "As many have come by this link as may. Nobody else can join with it.",
+  /** Your server made one and didn't send it along. */
+  linkUnknown: "The link is made. Load the page again to see it.",
   endLink: "Turn the link off",
   linkEnded: "The link is off. Whoever has it can’t join any more.",
 
@@ -149,6 +158,8 @@ export const labels = {
   error: "Error:",
   offline: "No answer came, so they may not have gone out. Try again.",
   linkOffline: "No answer came, so it may not have changed. Try again.",
+  /** When your server asks to be left alone for a while. */
+  wait: "That was too often. Wait a while, and try again.",
   /** What stands there until `actions` are yours. */
   sample: "This is a sample: no mail was sent, and no link works.",
 };

@@ -11,12 +11,38 @@ test("takes addresses from the keyboard, sends the good ones and keeps the wrong
   await field.focus();
   await page.keyboard.type("mara@example.com,theo@example.com,kofi@harbour");
   await page.keyboard.press("Enter");
-  await expect(
-    page.getByText("There aren’t enough seats. 2 more cost $24.00 a month"),
-  ).toBeVisible();
+  await expect(page.getByText("2 more seats are needed. They cost $24.00 a month")).toBeVisible();
   // The field is empty now, so this sends.
   await page.keyboard.press("Enter");
   await expect(page.getByText("This is a sample: no mail was sent").first()).toBeVisible();
+  await expect(page.locator("[data-slot=tags-input-tag]")).toHaveCount(1);
+  await expect(field).toBeFocused();
+});
+
+test("takes three hundred rows out of a table at once, also on a phone", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPiece(page, show);
+  const field = page.getByRole("textbox", { name: "Email addresses" });
+  await field.focus();
+  const rows = Array.from({ length: 300 }, (_, i) => `Person ${i}\tperson.${i}@example.org\tOslo`);
+  await field.evaluate(
+    (box, text) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData("text/plain", text);
+      box.dispatchEvent(
+        new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
+      );
+    },
+    `Name\tMail\tTown\n${rows.join("\n")}`,
+  );
+  await expect(page.getByRole("button", { name: "Send 300 invitations" })).toBeVisible();
+  await expect(page.getByText("300 more seats are needed. They cost $3,600.00")).toBeVisible();
+  await expect(page.getByText("Name Mail Town: This isn’t a whole address")).toBeVisible();
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  expect(wide).toBe(false);
+  await page.keyboard.press("Enter");
   await expect(page.locator("[data-slot=tags-input-tag]")).toHaveCount(1);
   await expect(field).toBeFocused();
 });

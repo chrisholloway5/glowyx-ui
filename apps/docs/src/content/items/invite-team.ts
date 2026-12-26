@@ -33,7 +33,7 @@ export default {
       code: '<ResponsiveDialogContent>\n  <InviteTeam layout="plain" linkDays={null} onLater={close} />\n</ResponsiveDialogContent>',
     },
     {
-      text: "`seats` and `seatPrice` say what more people cost, before anything is sent. Pass `seats: null` where nobody counts them.",
+      text: "`seats` and `seatPrice` say what more people cost, before anything is sent. `used` counts those who are in, and each open invitation holds a seat beside them. Pass `seats: null` where nobody counts them.",
     },
     {
       text: "The link lets in whoever has it, so it ends, and only so many can come by it. `linkDays={null}` offers none, for a company that lets in only people it knows.",

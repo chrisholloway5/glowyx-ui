@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from "react";
 import type { InviteActions } from "./invite-team";
 import { Choice } from "./invite-team-choice";
 import type { InviteLink, InviteRole, labels as ourLabels } from "./invite-team-data";
+import { isFocusLost, offered, whyNot } from "./invite-team-state";
 
 interface LinkPanelProps {
   link: InviteLink | null;
@@ -53,19 +54,25 @@ export function LinkPanel({
   locale,
   timeZone,
 }: LinkPanelProps) {
-  const [role, setRole] = useState(defaultRole);
+  const [chosen, setRole] = useState(defaultRole);
+  const role = offered(roles, chosen, defaultRole);
   const [length, setLength] = useState(String(days[1] ?? days[0] ?? 7));
   const [said, setSaid] = useState("");
   const { submit, pending, message, reset } = useFormSubmit<"make" | "end", InviteLink | undefined>(
-    async (what, options): Promise<FormResult<InviteLink | undefined>> =>
-      what === "make"
-        ? await actions.makeLink({ role, days: Number(length) }, options)
-        : ((await actions.endLink(options)) ?? { ok: true }),
+    async (what, options): Promise<FormResult<InviteLink | undefined>> => {
+      const answer = await (what === "make"
+        ? actions.makeLink({ role, days: Number(length) }, options)
+        : actions.endLink(options));
+      if (!answer || answer.ok || answer.canceled) return answer ?? { ok: true };
+      return { ok: false, message: whyNot(answer, labels, labels.linkOffline) };
+    },
     {
       offlineMessage: labels.linkOffline,
       onDone: (data, what) => {
-        onChange(what === "make" ? (data ?? null) : null);
-        setSaid(isSample ? labels.sample : what === "make" ? "" : labels.linkEnded);
+        const made = what === "make" ? (data ?? null) : null;
+        onChange(made);
+        const news = what === "end" ? labels.linkEnded : made ? "" : labels.linkUnknown;
+        setSaid(isSample ? labels.sample : news);
         setMoved((count) => count + 1);
       },
     },
@@ -74,7 +81,7 @@ export function LinkPanel({
   const title = useRef<HTMLHeadingElement>(null);
   const [moved, setMoved] = useState(0);
   useEffect(() => {
-    if (moved > 0) title.current?.focus();
+    if (moved > 0 && isFocusLost()) title.current?.focus();
   }, [moved]);
   // `null` until the page is there: a server doesn't know the time of the person who looks.
   const now = useNow();
@@ -93,7 +100,7 @@ export function LinkPanel({
         <SettingsPanelTitle render={<Heading />} ref={title} tabIndex={-1}>
           {labels.link}
         </SettingsPanelTitle>
-        <SettingsPanelDescription>
+        <SettingsPanelDescription suppressHydrationWarning>
           {link === null
             ? labels.linkText
             : isOver
@@ -166,7 +173,6 @@ export function LinkPanel({
           tone={message ? "error" : isSample ? "info" : "success"}
           toneLabel={message ? labels.error : undefined}
           live="polite"
-          className="empty:hidden"
         >
           {message ?? said}
         </InlineMessage>
