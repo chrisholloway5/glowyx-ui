@@ -3,22 +3,10 @@ import {
   buttonVariants,
   formatDate,
   type InstantLike,
-  MoneyProvider,
-  Price,
-  ProductCard,
-  ProductCardBody,
-  ProductCardFooter,
-  ProductCardMedia,
-  ProductCardTitle,
-  productPrice,
-  ScrollRow,
-  ScrollRowItem,
-  ScrollRowViewport,
   Section,
   SectionItemTitle,
   type SectionProps,
   SectionTitle,
-  ShopPicture,
   type TimeZoneId,
   toWallTime,
 } from "glowyx-ui";
@@ -35,6 +23,7 @@ import {
   timeZone as ourTimeZone,
   text,
 } from "./shop-campaign-data";
+import { ShopCampaignGoods } from "./shop-campaign-goods";
 
 export interface ShopCampaignProps extends Omit<SectionProps, "title" | "children"> {
   /** The picture beside the words and some goods, the words on the picture, or two campaigns side by side. */
@@ -165,59 +154,14 @@ export function ShopCampaign({
         <div className="min-w-0 p-[min(1.5rem,6cqw)] @2xl:p-10 @4xl:col-span-5">
           {words(first)}
           {goods.length > 0 && (
-            <MoneyProvider currency={currency} locale={locale}>
-              <ScrollRow
-                // The section around it is the landmark.
-                role="group"
-                label={labels.goods}
-                previousLabel={labels.previous}
-                nextLabel={labels.next}
-                respondTo="container"
-                itemWidth="max(7.5rem,calc((100% - 2rem)/3))"
-                className="mt-8 border-border border-t pt-6"
-              >
-                <ScrollRowViewport>
-                  {goods.map((product) => {
-                    const [picture] = product.pictures;
-                    const { value, was, from, isSoldOut } = productPrice(product);
-                    return (
-                      <ScrollRowItem key={product.id}>
-                        <ProductCard size="sm">
-                          <ProductCardBody>
-                            <ProductCardTitle headingLevel={level} href={`${path}${product.slug}`}>
-                              {product.name}
-                            </ProductCardTitle>
-                          </ProductCardBody>
-                          <ProductCardFooter>
-                            {isSoldOut ? (
-                              <p className="m-0 text-muted-foreground text-sm">{labels.soldOut}</p>
-                            ) : (
-                              <Price
-                                value={value}
-                                was={was}
-                                from={from}
-                                size="sm"
-                                labels={{ from: labels.from, now: labels.now, was: labels.was }}
-                              />
-                            )}
-                          </ProductCardFooter>
-                          <ProductCardMedia ratio={1} dimmed={isSoldOut}>
-                            {picture && (
-                              <ShopPicture
-                                picture={picture}
-                                alt=""
-                                loading="lazy"
-                                className="aspect-auto size-full"
-                              />
-                            )}
-                          </ProductCardMedia>
-                        </ProductCard>
-                      </ScrollRowItem>
-                    );
-                  })}
-                </ScrollRowViewport>
-              </ScrollRow>
-            </MoneyProvider>
+            <ShopCampaignGoods
+              products={goods}
+              path={path}
+              currency={currency}
+              locale={locale}
+              headingLevel={level}
+              labels={ownLabels}
+            />
           )}
         </div>
       </div>

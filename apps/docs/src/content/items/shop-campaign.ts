@@ -17,6 +17,9 @@ export default {
       text: "Write into `terms` what the sale leaves out, and what a crossed-out price was: in many countries it has to be the lowest one of the last 30 days. The last day stands there in words. There is no clock that counts down, as a sale that begins again each morning is a false one.",
     },
     {
+      text: "From a page on the server, pass `labels` that are texts, and change those that are functions, such as `from`, in the data file.",
+    },
+    {
       text: '`look="over"` lays the words over the calm side of one large picture, and below it on a phone. `look="pair"` shows two campaigns beside each other. Both leave out the goods.',
       code: '<ShopCampaign look="pair" title="On at the moment" campaigns={[winterSale, springGlazes]} />',
     },
