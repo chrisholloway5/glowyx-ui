@@ -6,4 +6,5 @@ export default {
   title: "Data Table View",
   description:
     "What Data Table and Data Table Cards share: values as text, presses, ticks and notices.",
+  exports: ["TableViewLabels"],
 } as const satisfies Item;

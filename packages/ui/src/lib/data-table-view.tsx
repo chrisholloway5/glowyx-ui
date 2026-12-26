@@ -1,5 +1,8 @@
-"use client";
-
+/**
+ * What Data Table and Data Table Cards have in common: how a value is written, which press is meant for a
+ * row, how rows are ticked, and what is said and shown while rows load, when there are none and when
+ * something went wrong. Only client components import it, so it has no "use client" of its own.
+ */
 import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef } from "react";
 import { Alert, AlertDescription } from "../components/ui/alert.js";
 import { AlertActions } from "../components/ui/alert-actions.js";
@@ -11,12 +14,6 @@ import { useIsomorphicLayoutEffect } from "../hooks/use-isomorphic-layout-effect
 import { useStableCallback } from "../hooks/use-stable-callback.js";
 import { handFocusOn } from "./hand-focus-on.js";
 import { columnLabel, type DataColumn, type DataValue } from "./table-model.js";
-
-/*
- * What Data Table and Data Table Cards have in common: how a value is written, which press is meant for a
- * row, how rows are ticked, and what is said and shown while rows load, when there are none and when
- * something went wrong.
- */
 
 /** The words that both of them say. */
 export interface TableViewLabels {
