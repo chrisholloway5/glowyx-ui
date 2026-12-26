@@ -1,0 +1,29 @@
+{
+  "id": "banknote",
+  "title": "Banknote",
+  "category": "payments",
+  "names": ["cash", "bill"],
+  "shapes": [{ "part": "banknote" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "swap",
+    "minus",
+    "zap",
+    "search",
+    "trend",
+    "clock",
+    "chart",
+    "star",
+    "heart",
+    "user",
+    "lock",
+    "dollar",
+    "percent",
+    "share",
+    "down",
+    "up"
+  ]
+}

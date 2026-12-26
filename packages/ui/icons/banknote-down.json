@@ -1,0 +1,7 @@
+{
+  "id": "banknote-down",
+  "title": "Banknote with arrow down",
+  "category": "payments",
+  "tags": ["download cash", "cash down", "save cash", "lower cash", "download bill", "bill down"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "banknote-check",
+  "title": "Banknote with check",
+  "category": "payments",
+  "tags": [
+    "cash done",
+    "approved cash",
+    "confirmed cash",
+    "cash complete",
+    "bill done",
+    "approved bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-check" }]
+}

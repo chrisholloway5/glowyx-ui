@@ -1,0 +1,14 @@
+{
+  "id": "banknote-lock",
+  "title": "Banknote with lock",
+  "category": "payments",
+  "tags": [
+    "private cash",
+    "locked cash",
+    "protected cash",
+    "secure cash",
+    "private bill",
+    "locked bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-lock" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "banknote-star",
+  "title": "Banknote with star",
+  "category": "payments",
+  "tags": [
+    "favorite cash",
+    "featured cash",
+    "best cash",
+    "rate cash",
+    "favorite bill",
+    "featured bill"
+  ],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-star" }]
+}

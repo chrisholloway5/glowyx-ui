@@ -1,0 +1,7 @@
+{
+  "id": "banknote-share",
+  "title": "Banknote with arrow out",
+  "category": "payments",
+  "tags": ["share cash", "open cash", "export cash", "external cash", "share bill", "open bill"],
+  "shapes": [{ "part": "banknote" }, { "part": "badge-arrow-out" }]
+}
