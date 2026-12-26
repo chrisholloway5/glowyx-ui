@@ -1441,6 +1441,18 @@ export {
   type ArticleTopicsProps,
 } from "./components/ui/article-parts.js";
 export {
+  AskSelection,
+  AskSelectionAction,
+  type AskSelectionActionOwnProps,
+  type AskSelectionActionProps,
+  type AskSelectionDetails,
+  type AskSelectionOwnProps,
+  type AskSelectionProps,
+  PromptQuote,
+  type PromptQuoteOwnProps,
+  type PromptQuoteProps,
+} from "./components/ui/ask-selection.js";
+export {
   AspectRatio,
   type AspectRatioOwnProps,
   type AspectRatioProps,
@@ -1885,6 +1897,21 @@ export {
   CartLineTitle,
   type CartLineTitleProps,
 } from "./components/ui/cart-line.js";
+export {
+  ChangeReview,
+  ChangeReviewBar,
+  type ChangeReviewBarOwnProps,
+  type ChangeReviewBarProps,
+  type ChangeReviewChange,
+  type ChangeReviewDecision,
+  type ChangeReviewDecisions,
+  type ChangeReviewLabels,
+  type ChangeReviewOwnProps,
+  type ChangeReviewProps,
+  ChangeReviewText,
+  type ChangeReviewTextProps,
+  type ChangeReviewView,
+} from "./components/ui/change-review.js";
 export {
   CharacterCount,
   type CharacterCountOwnProps,
@@ -2710,6 +2737,24 @@ export {
 } from "./components/ui/drawer-layout.js";
 export { DropCap, type DropCapOwnProps, type DropCapProps } from "./components/ui/drop-cap.js";
 export {
+  DueDate,
+  type DueDateDetails,
+  type DueDateLabels,
+  type DueDateOwnProps,
+  type DueDateProps,
+  type DueState,
+} from "./components/ui/due-date.js";
+export {
+  DurationField,
+  type DurationFieldIsoProps,
+  type DurationFieldLabels,
+  type DurationFieldNumberProps,
+  type DurationFieldOwnProps,
+  type DurationFieldPreset,
+  type DurationFieldProblem,
+  type DurationFieldProps,
+} from "./components/ui/duration-field.js";
+export {
   EditConflictDialog,
   type EditConflictDialogProps,
   type EditConflictField,
@@ -2979,6 +3024,20 @@ export {
   type FileUploadTriggerProps,
   type UploadFile,
 } from "./components/ui/file-upload.js";
+export {
+  FilterAdd,
+  type FilterAddProps,
+  FilterBar,
+  type FilterBarChange,
+  type FilterBarLabels,
+  type FilterBarOwnProps,
+  type FilterBarProps,
+  FilterChip,
+  type FilterChipOwnProps,
+  type FilterChipProps,
+  FilterClear,
+  type FilterClearProps,
+} from "./components/ui/filter-bar.js";
 export { FitText, type FitTextOwnProps, type FitTextProps } from "./components/ui/fit-text.js";
 export {
   FloatingCard,
@@ -3314,6 +3373,46 @@ export {
   type InputGroupTextProps,
 } from "./components/ui/input-group.js";
 export {
+  Invoice,
+  type InvoiceColumn,
+  type InvoiceFact,
+  InvoiceFacts,
+  type InvoiceFactsOwnProps,
+  type InvoiceFactsProps,
+  InvoiceHeader,
+  type InvoiceHeaderOwnProps,
+  type InvoiceHeaderProps,
+  type InvoiceKind,
+  type InvoiceLabels,
+  type InvoiceLine,
+  InvoiceLines,
+  type InvoiceLinesOwnProps,
+  type InvoiceLinesProps,
+  InvoiceNotes,
+  type InvoiceNotesOwnProps,
+  type InvoiceNotesProps,
+  type InvoiceOwnProps,
+  type InvoicePaper,
+  InvoiceParties,
+  type InvoicePartiesProps,
+  InvoiceParty,
+  type InvoicePartyOwnProps,
+  type InvoicePartyProps,
+  InvoicePayment,
+  type InvoicePaymentOwnProps,
+  type InvoicePaymentProps,
+  type InvoiceProps,
+  type InvoiceStatus,
+  type InvoiceTax,
+  InvoiceTaxes,
+  type InvoiceTaxesOwnProps,
+  type InvoiceTaxesProps,
+  InvoiceTotals,
+  type InvoiceTotalsOwnProps,
+  type InvoiceTotalsProps,
+  type InvoiceTotalsRow,
+} from "./components/ui/invoice.js";
+export {
   Item,
   ItemActions,
   type ItemActionsOwnProps,
@@ -3353,6 +3452,13 @@ export {
 } from "./components/ui/key-value-editor.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
+export {
+  LanguageSwitcher,
+  type LanguageSwitcherLabels,
+  type LanguageSwitcherLanguage,
+  type LanguageSwitcherOwnProps,
+  type LanguageSwitcherProps,
+} from "./components/ui/language-switcher.js";
 export { LayoutItem, type LayoutItemProps } from "./components/ui/layout-item.js";
 export {
   Lightbox,
@@ -4041,6 +4147,17 @@ export {
   type NumberTextProps,
 } from "./components/ui/number-text.js";
 export {
+  Clause,
+  type ClauseOwnProps,
+  type ClauseProps,
+  ClauseRef,
+  type ClauseRefOwnProps,
+  type ClauseRefProps,
+  Clauses,
+  type ClausesOwnProps,
+  type ClausesProps,
+} from "./components/ui/numbered-clauses.js";
+export {
   type Ingredient,
   IngredientList,
   type IngredientListLabels,
@@ -4433,6 +4550,21 @@ export {
   type PlanPriceOwnProps,
   type PlanPriceProps,
 } from "./components/ui/plan-parts.js";
+export {
+  PlanPicker,
+  PlanPickerChange,
+  type PlanPickerChangeOwnProps,
+  type PlanPickerChangeProps,
+  type PlanPickerCurrent,
+  type PlanPickerDay,
+  type PlanPickerLabels,
+  type PlanPickerOption,
+  type PlanPickerOwnProps,
+  PlanPickerPlan,
+  type PlanPickerPlanOwnProps,
+  type PlanPickerPlanProps,
+  type PlanPickerProps,
+} from "./components/ui/plan-picker.js";
 export {
   Poll,
   type PollChoice,
@@ -6278,6 +6410,30 @@ export {
   type TooltipTitleProps,
 } from "./components/ui/tooltip-extras.js";
 export {
+  Tour,
+  TourActions,
+  type TourActionsProps,
+  TourContent,
+  type TourContentProps,
+  TourDescription,
+  type TourDescriptionProps,
+  TourHeader,
+  type TourHeaderProps,
+  type TourLabels,
+  TourProgress,
+  type TourProgressProps,
+  type TourProps,
+  TourSkip,
+  type TourSkipProps,
+  TourSpotlight,
+  type TourSpotlightProps,
+  type TourStep,
+  TourTitle,
+  type TourTitleProps,
+  type UseTourReturn,
+  useTour,
+} from "./components/ui/tour.js";
+export {
   Transcript,
   TranscriptCue,
   type TranscriptCueOwnProps,
@@ -6315,6 +6471,20 @@ export {
   type TransferListProps,
   type TransferListSide,
 } from "./components/ui/transfer-list.js";
+export {
+  TreeSelect,
+  TreeSelectContent,
+  type TreeSelectContentOwnProps,
+  type TreeSelectContentProps,
+  type TreeSelectLabels,
+  type TreeSelectOne,
+  type TreeSelectOwnProps,
+  type TreeSelectProps,
+  type TreeSelectSeveral,
+  TreeSelectTrigger,
+  type TreeSelectTriggerOwnProps,
+  type TreeSelectTriggerProps,
+} from "./components/ui/tree-select.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
   toastUndo,
@@ -7448,6 +7618,7 @@ export {
   diffWords,
   parsePatch,
 } from "./lib/diff-lines.js";
+export { type DiffProseOptions, diffProse, type ProseChange } from "./lib/diff-prose.js";
 export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
 export { type DownloadFileOptions, downloadFile } from "./lib/download-file.js";
 export {

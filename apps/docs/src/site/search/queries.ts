@@ -54,8 +54,9 @@ export const queries: readonly (readonly [
   ["password input", "password-field", "over Input, which takes one too"],
   ["data grid", "table", "MUI, over a hook for the cells of one"],
   ["tanstack table", "table", "a package it goes with"],
-  ["carousel", "scroll-row", "over a hook for the time between two slides"],
-  ["swiper", "scroll-row", "a package for it"],
+  ["carousel", "carousel", "over Scroll Row, and a hook for the time between two slides"],
+  ["swiper", "carousel", "a package for it"],
+  ["CarouselItem", "carousel", "a part's name in shadcn/ui"],
   ["image gallery", ["lightbox", "photo-collage"], "over the drawing of a picture"],
   ["upload", "file-upload", "over a small icon that moves"],
   ["upload image", "file-upload", "over the drawing of it"],
@@ -160,7 +161,7 @@ export const queries: readonly (readonly [
   ["font pairings", "/docs/fonts/", "a gallery by its other name"],
 
   ["xyzzy", null, "nonsense"],
-  ["image slider", "scroll-row", "every word has to fit: Slider has nothing called “image”"],
+  ["image slider", "carousel", "every word has to fit: Slider has nothing called “image”"],
   ["button onclick", ["copy-button"], "in no table of Button's: the note leads to its props"],
 ];
 

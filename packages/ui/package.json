@@ -176,6 +176,10 @@
       "types": "./dist/components/ui/article-parts.d.ts",
       "default": "./dist/components/ui/article-parts.js"
     },
+    "./ask-selection": {
+      "types": "./dist/components/ui/ask-selection.d.ts",
+      "default": "./dist/components/ui/ask-selection.js"
+    },
     "./aspect-ratio": {
       "types": "./dist/components/ui/aspect-ratio.d.ts",
       "default": "./dist/components/ui/aspect-ratio.js"
@@ -403,6 +407,10 @@
     "./cause-diagram": {
       "types": "./dist/components/charts/cause-diagram.d.ts",
       "default": "./dist/components/charts/cause-diagram.js"
+    },
+    "./change-review": {
+      "types": "./dist/components/ui/change-review.d.ts",
+      "default": "./dist/components/ui/change-review.js"
     },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
@@ -868,6 +876,10 @@
       "types": "./dist/lib/diff-lines.d.ts",
       "default": "./dist/lib/diff-lines.js"
     },
+    "./diff-prose": {
+      "types": "./dist/lib/diff-prose.d.ts",
+      "default": "./dist/lib/diff-prose.js"
+    },
     "./diff-viewer": {
       "types": "./dist/components/ui/diff-viewer.d.ts",
       "default": "./dist/components/ui/diff-viewer.js"
@@ -924,9 +936,17 @@
       "types": "./dist/components/ui/drop-cap.d.ts",
       "default": "./dist/components/ui/drop-cap.js"
     },
+    "./due-date": {
+      "types": "./dist/components/ui/due-date.d.ts",
+      "default": "./dist/components/ui/due-date.js"
+    },
     "./dumbbell-chart": {
       "types": "./dist/components/charts/dumbbell-chart.d.ts",
       "default": "./dist/components/charts/dumbbell-chart.js"
+    },
+    "./duration-field": {
+      "types": "./dist/components/ui/duration-field.d.ts",
+      "default": "./dist/components/ui/duration-field.js"
     },
     "./duration-format": {
       "types": "./dist/lib/duration-format.d.ts",
@@ -1063,6 +1083,10 @@
     "./file-upload": {
       "types": "./dist/components/ui/file-upload.d.ts",
       "default": "./dist/components/ui/file-upload.js"
+    },
+    "./filter-bar": {
+      "types": "./dist/components/ui/filter-bar.d.ts",
+      "default": "./dist/components/ui/filter-bar.js"
     },
     "./find-text": {
       "types": "./dist/lib/find-text.d.ts",
@@ -1328,6 +1352,10 @@
       "types": "./dist/components/ui/input-group.d.ts",
       "default": "./dist/components/ui/input-group.js"
     },
+    "./invoice": {
+      "types": "./dist/components/ui/invoice.d.ts",
+      "default": "./dist/components/ui/invoice.js"
+    },
     "./item-list": {
       "types": "./dist/components/ui/item-list.d.ts",
       "default": "./dist/components/ui/item-list.js"
@@ -1355,6 +1383,10 @@
     "./language-styles": {
       "types": "./dist/lib/language-styles.d.ts",
       "default": "./dist/lib/language-styles.js"
+    },
+    "./language-switcher": {
+      "types": "./dist/components/ui/language-switcher.d.ts",
+      "default": "./dist/components/ui/language-switcher.js"
     },
     "./layered-layout": {
       "types": "./dist/lib/layered-layout.d.ts",
@@ -1632,6 +1664,10 @@
       "types": "./dist/components/ui/number-text.d.ts",
       "default": "./dist/components/ui/number-text.js"
     },
+    "./numbered-clauses": {
+      "types": "./dist/components/ui/numbered-clauses.d.ts",
+      "default": "./dist/components/ui/numbered-clauses.js"
+    },
     "./nutrition-table": {
       "types": "./dist/components/ui/nutrition-table.d.ts",
       "default": "./dist/components/ui/nutrition-table.js"
@@ -1815,6 +1851,10 @@
     "./plan-parts": {
       "types": "./dist/components/ui/plan-parts.d.ts",
       "default": "./dist/components/ui/plan-parts.js"
+    },
+    "./plan-picker": {
+      "types": "./dist/components/ui/plan-picker.d.ts",
+      "default": "./dist/components/ui/plan-picker.js"
     },
     "./play-pause-icon": {
       "types": "./dist/components/icons/play-pause-icon.d.ts",
@@ -2728,6 +2768,10 @@
       "types": "./dist/components/charts/tornado-chart.d.ts",
       "default": "./dist/components/charts/tornado-chart.js"
     },
+    "./tour": {
+      "types": "./dist/components/ui/tour.d.ts",
+      "default": "./dist/components/ui/tour.js"
+    },
     "./trace-chart": {
       "types": "./dist/components/charts/trace-chart.d.ts",
       "default": "./dist/components/charts/trace-chart.js"
@@ -2759,6 +2803,10 @@
     "./tree-data": {
       "types": "./dist/lib/tree-data.d.ts",
       "default": "./dist/lib/tree-data.js"
+    },
+    "./tree-select": {
+      "types": "./dist/components/ui/tree-select.d.ts",
+      "default": "./dist/components/ui/tree-select.js"
     },
     "./truncate": {
       "types": "./dist/components/ui/truncate.d.ts",

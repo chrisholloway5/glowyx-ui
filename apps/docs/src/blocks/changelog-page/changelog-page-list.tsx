@@ -78,8 +78,9 @@ const Entry = memo(function Entry({
       tabIndex={-1}
       className={cn(
         "group/release relative scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+2rem)] rounded-sm pb-14 last:pb-0 focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-offset-8 @5xl:grid @5xl:grid-cols-12 @5xl:gap-x-8 @5xl:pb-20",
-        // In the page for a link and for a search engine, and out of sight until somebody asks for it.
-        folded && "not-target:hidden",
+        // In the page for a link and for a search engine, and out of sight until somebody asks for it. Without
+        // scripts nobody can ask, so it is in sight.
+        folded && "not-target:hidden noscript:block! noscript:@5xl:grid!",
       )}
     >
       <div className="@5xl:col-span-3">
@@ -259,7 +260,11 @@ export function ChangelogPageList({
               {labels.reset}
             </Button>
           ) : (
-            <Button variant="outline" onClick={() => setShown(shown + first)}>
+            <Button
+              variant="outline"
+              className="noscript:hidden"
+              onClick={() => setShown(shown + first)}
+            >
               {labels.earlier}
             </Button>
           )}

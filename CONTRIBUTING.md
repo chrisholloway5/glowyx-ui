@@ -20,6 +20,8 @@ Thanks for wanting to help! Glowyx UI is a free, open-source React component lib
 - **Respect reduced motion.** Every animated effect must calm down when the user's system asks for reduced motion.
 - **Keep it light.** Don't add heavy dependencies, such as 3D or WebGL libraries, to the package.
 - **Server-rendering safe.** Never touch `window` or `document` when a module loads.
+- **Everything new comes with tests** of what it does, in the same pull request. A fix comes with a test that fails without it.
+- **The tools settle the style.** Code is TypeScript in [strict mode](tsconfig.base.json), and [Biome](https://biomejs.dev) formats and checks it by [our rules](biome.json). CI fails on a mistake. Where a rule doesn't fit, a `biome-ignore` comment there says why.
 
 ## Development setup
 
@@ -105,6 +107,18 @@ New code that reads a text gets rules too. In `packages/ui/test/fuzz/fuzz.ts`, `
 ### Commit messages
 
 Short, present-tense summaries work best: `Add delay prop to Tooltip`, `Fix focus ring on Switch in dark mode`.
+
+## Who decides
+
+Glowyx UI has one maintainer, [chrisholloway5](https://github.com/chrisholloway5). The maintainer:
+
+- answers issues, discussions and security reports
+- reviews pull requests and merges them
+- keeps the [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap)
+- [releases each version](docs/releasing.md), and has to approve it on npm with a second factor
+- looks after the [Code of Conduct](CODE_OF_CONDUCT.md)
+
+Whether a change goes in is discussed in its issue or its pull request, where everybody can read along and take part. If people don't agree in the end, the maintainer decides.
 
 ## Reporting security issues
 

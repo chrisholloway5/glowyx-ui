@@ -1,6 +1,6 @@
-import { SceneBoard, SceneCalendar, SceneChecklist, SceneTable } from "glowyx-ui";
 import { CalendarDaysIcon, ListChecksIcon, SquareKanbanIcon, TableIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { ProductPicture } from "@/components/product-picture";
 import { features as all, type Feature } from "@/content/features";
 import { featurePages } from "@/content/site";
 
@@ -32,9 +32,6 @@ export const labels = {
   play: "Play",
 };
 
-/** On a phone a picture shows a quarter of itself, as the whole would be too small to read. */
-const onPhones = { crop: "start", className: "@2xl:[--glowyx-sample-scenes-crop:0]" } as const;
-
 const { board, calendar, checklists, places } = all;
 
 const moreAbout = ({ id, name }: Feature) => ({
@@ -53,7 +50,7 @@ export const features: readonly TabFeature[] = [
       "When more than one door opens at once, a table says which is ready, which waits for somebody, and for whom.",
     points: ["Sort by what is late", "Send it as a page to those who pay"],
     link: moreAbout(places),
-    picture: <SceneTable {...onPhones} label="A table of places with their states" />,
+    picture: <ProductPicture name="places" />,
   },
   {
     id: board.id,
@@ -64,7 +61,7 @@ export const features: readonly TabFeature[] = [
       "Jobs move from left to right. What nobody has taken yet is always at the start, where it can't be missed.",
     points: ["Give a job away by dropping it on a name", "See at once who has too much"],
     link: moreAbout(board),
-    picture: <SceneBoard {...onPhones} label="A board with jobs in four columns" />,
+    picture: <ProductPicture name="board" />,
   },
   {
     id: calendar.id,
@@ -75,7 +72,7 @@ export const features: readonly TabFeature[] = [
       "The lights take two hours and need a ladder. The calendar keeps both free, and asks before two people want the same ladder.",
     points: ["Shifts on everybody's own phone", "Swaps need one tap from you"],
     link: moreAbout(calendar),
-    picture: <SceneCalendar {...onPhones} label="A calendar of a week with jobs at their hours" />,
+    picture: <ProductPicture name="calendar" />,
   },
   {
     id: checklists.id,
@@ -86,6 +83,6 @@ export const features: readonly TabFeature[] = [
       "From the first chair to the open door: one list, in order, for all who are there. A tap ticks something off for everybody.",
     points: ["Works without a connection", "Large type for a tablet by the door"],
     link: moreAbout(checklists),
-    picture: <SceneChecklist {...onPhones} label="A list of nine jobs, two of them done" />,
+    picture: <ProductPicture name="checklist" />,
   },
 ];

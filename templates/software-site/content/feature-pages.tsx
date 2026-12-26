@@ -1,13 +1,4 @@
 import {
-  SceneBoard,
-  SceneCalendar,
-  SceneChart,
-  SceneChat,
-  SceneChecklist,
-  SceneInbox,
-  SceneTable,
-} from "glowyx-ui";
-import {
   BellIcon,
   BoxesIcon,
   CalendarPlusIcon,
@@ -24,6 +15,7 @@ import {
 import type { ReactNode } from "react";
 import type { GridFeature } from "@/components/features-grid/features-grid-data";
 import type { FeaturePoint } from "@/components/features-split/features-split-data";
+import { ProductPicture } from "@/components/product-picture";
 import type { Feature } from "./features";
 import { featurePages, pages } from "./site";
 
@@ -44,13 +36,6 @@ export interface FeaturePage {
   small: { title: string; description: string; features: readonly GridFeature[] };
 }
 
-/** On a phone a drawn screen shows the part of itself that says most. */
-const drawn = {
-  crop: "start",
-  label: "",
-  className: "@2xl:[--glowyx-sample-scenes-crop:0]",
-} as const;
-
 /** What stands on the page of each feature. Its title and its first sentence are in features.ts. */
 export const featureContent: Record<Feature["id"], FeaturePage> = {
   board: {
@@ -65,7 +50,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "A job that waits", text: "says for whom, and since which day." },
           { start: "Done is done twice:", text: "a second person looks before it is closed." },
         ],
-        picture: <SceneBoard {...drawn} highlight={0} />,
+        picture: <ProductPicture name="board" />,
       },
       {
         eyebrow: "Handing over",
@@ -76,7 +61,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "Talk stands beside the job,", text: "and not in five different mailboxes." },
           { start: "Only those it concerns", text: "are told that something is new." },
         ],
-        picture: <SceneInbox {...drawn} />,
+        picture: <ProductPicture name="job" />,
         link: { label: "See how the day itself goes", href: featurePages.checklists.href },
       },
     ],
@@ -114,7 +99,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "A shift that is too long", text: "is marked before anybody has worked it." },
           { start: "Days off stay free,", text: "because people write them in themselves." },
         ],
-        picture: <SceneCalendar {...drawn} />,
+        picture: <ProductPicture name="calendar" />,
       },
       {
         eyebrow: "Rooms and things",
@@ -125,7 +110,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "You see who has it,", text: "until when, and whether they would share." },
           { start: "What is out for repair", text: "can't be booked until it is back." },
         ],
-        picture: <SceneTable {...drawn} />,
+        picture: <ProductPicture name="things" />,
         link: { label: "See all houses in one table", href: featurePages.places.href },
       },
     ],
@@ -163,7 +148,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "What is late", text: "goes to somebody who has time, if you say so." },
           { start: "It works in the cellar:", text: "without a connection it catches up later." },
         ],
-        picture: <SceneChecklist {...drawn} />,
+        picture: <ProductPicture name="checklist" />,
       },
       {
         eyebrow: "When it changes",
@@ -177,7 +162,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
             text: "stands above the list until they have read it.",
           },
         ],
-        picture: <SceneChat {...drawn} />,
+        picture: <ProductPicture name="change" />,
         link: { label: "See how a job gets a name", href: featurePages.board.href },
       },
     ],
@@ -215,7 +200,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "Open a line", text: "and you are on that evening's board." },
           { start: "Every house keeps its ways:", text: "columns and names are its own." },
         ],
-        picture: <SceneTable {...drawn} highlight={2} />,
+        picture: <ProductPicture name="places" />,
       },
       {
         eyebrow: "Afterwards",
@@ -226,7 +211,7 @@ export const featureContent: Record<Feature["id"], FeaturePage> = {
           { start: "Counted at the door,", text: "by two phones or by ten." },
           { start: "One page for those who pay,", text: "without the names of your helpers." },
         ],
-        picture: <SceneChart {...drawn} />,
+        picture: <ProductPicture name="report" />,
         link: { label: "See which plan holds how many houses", href: pages.pricing.href },
       },
     ],

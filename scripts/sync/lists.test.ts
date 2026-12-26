@@ -6,6 +6,7 @@ import { repo } from "../items/load.ts";
 import { entry, example, folderOf, shell } from "../items/made-up.ts";
 import { writeFiles } from "./files.ts";
 import { byHand, lists, written } from "./lists.ts";
+import { isRoadmapPage } from "./roadmap.ts";
 
 const src = "packages/ui/src";
 const madeUp = {
@@ -72,7 +73,9 @@ describe("the lists", () => {
     expect(first.pieces).toBe(7);
     // Four of Switch and one of Bar Chart.
     expect(first.looks).toBe(5);
-    expect([...first.outOfDate.keys()].sort()).toEqual(written(root).sort());
+    // Without a plan there are no pages of what is to come.
+    const expected = written(root).filter((path) => !isRoadmapPage(path));
+    expect([...first.outOfDate.keys()].sort()).toEqual(expected.sort());
     expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
 
     writeFileSync(join(root, "wiki/Home.md"), read("wiki/Home.md").replace("5 comp", "6 comp"));

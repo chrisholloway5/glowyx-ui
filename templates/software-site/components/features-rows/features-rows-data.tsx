@@ -1,5 +1,5 @@
-import { SceneCalendar, SceneChart, SceneChecklist } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { ProductPicture } from "@/components/product-picture";
 import { featurePages, site } from "@/content/site";
 
 export interface FeatureRow {
@@ -32,7 +32,7 @@ export const rows: readonly FeatureRow[] = [
       "Asks again those who haven't answered",
     ],
     link: { label: "See how a week fills up", href: featurePages.calendar.href },
-    picture: <SceneCalendar density="compact" />,
+    picture: <ProductPicture name="calendar" view="detail" />,
   },
   {
     label: "On the day",
@@ -40,7 +40,7 @@ export const rows: readonly FeatureRow[] = [
     description:
       "The jobs stand in the order in which they are due, and the next one is lit. Tick it off, and everybody sees it, from the crew to the volunteer at the door.",
     link: { label: "Go through a day", href: featurePages.checklists.href },
-    picture: <SceneChecklist density="compact" />,
+    picture: <ProductPicture name="checklist" view="detail" />,
   },
   {
     label: "After",
@@ -49,6 +49,6 @@ export const rows: readonly FeatureRow[] = [
       "Count at the door, and the days stand side by side. Next year begins with that, and not with an empty page.",
     points: ["Guests, hours and costs of each evening", "One click makes it next year's plan"],
     link: { label: "See all evenings at once", href: featurePages.places.href },
-    picture: <SceneChart density="compact" />,
+    picture: <ProductPicture name="report" view="detail" />,
   },
 ];

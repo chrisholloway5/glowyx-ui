@@ -26,6 +26,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useScrollSpy } from "../../hooks/use-scroll-spy.js";
+import { barFocusTop } from "../../lib/bar-focus.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { findScroller, placeInView } from "../../lib/scroll-range.js";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip.js";
@@ -448,6 +449,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
       cn(
         // Also in a grid or a row, where a child as high as the text would have no way to stick.
         "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-10 flex w-full min-w-0 flex-col self-start",
+        barFocusTop,
         wide[wideFrom].nav,
         !hasBar && wide[wideFrom].gone,
       ),

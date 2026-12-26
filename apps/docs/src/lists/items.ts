@@ -54,6 +54,7 @@ import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
+import askSelectionItem from "../content/items/ask-selection.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import asyncComboboxItem from "../content/items/async-combobox.ts";
 import attachmentItem from "../content/items/attachment.ts";
@@ -81,6 +82,7 @@ import badgeItem from "../content/items/badge.ts";
 import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
+import barFocusItem from "../content/items/bar-focus.ts";
 import barListItem from "../content/items/bar-list.ts";
 import barRaceChartItem from "../content/items/bar-race-chart.ts";
 import barRaceChartRanksItem from "../content/items/bar-race-chart-ranks.ts";
@@ -133,6 +135,7 @@ import cartLineItem from "../content/items/cart-line.ts";
 import cartLinesItem from "../content/items/cart-lines.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
+import changeReviewItem from "../content/items/change-review.ts";
 import changelogPageItem from "../content/items/changelog-page.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
@@ -302,6 +305,7 @@ import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
 import dialogLayoutItem from "../content/items/dialog-layout.ts";
 import diffLinesItem from "../content/items/diff-lines.ts";
+import diffProseItem from "../content/items/diff-prose.ts";
 import diffViewerItem from "../content/items/diff-viewer.ts";
 import diffViewerRowsItem from "../content/items/diff-viewer-rows.ts";
 import differenceChartItem from "../content/items/difference-chart.ts";
@@ -322,8 +326,11 @@ import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import drillBarChartItem from "../content/items/drill-bar-chart.ts";
 import drillBarChartTreeItem from "../content/items/drill-bar-chart-tree.ts";
 import dropCapItem from "../content/items/drop-cap.ts";
+import dueDateItem from "../content/items/due-date.ts";
 import dumbbellChartItem from "../content/items/dumbbell-chart.ts";
+import durationFieldItem from "../content/items/duration-field.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
+import durationPartsItem from "../content/items/duration-parts.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import editNoticeItem from "../content/items/edit-notice.ts";
 import editableChartItem from "../content/items/editable-chart.ts";
@@ -376,6 +383,8 @@ import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
 import fileUploadItem from "../content/items/file-upload.ts";
+import filterBarItem from "../content/items/filter-bar.ts";
+import filterBarConditionsItem from "../content/items/filter-bar-conditions.ts";
 import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
@@ -609,6 +618,8 @@ import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
+import invoiceItem from "../content/items/invoice.ts";
+import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
 import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
@@ -621,10 +632,12 @@ import labelClassesItem from "../content/items/label-classes.ts";
 import labelledSeparatorItem from "../content/items/labelled-separator.ts";
 import landDotsItem from "../content/items/land-dots.ts";
 import languageStylesItem from "../content/items/language-styles.ts";
+import languageSwitcherItem from "../content/items/language-switcher.ts";
 import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
 import layoutToggleIconsItem from "../content/items/layout-toggle-icons.ts";
+import legalPageItem from "../content/items/legal-page.ts";
 import levelIconsItem from "../content/items/level-icons.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
@@ -661,6 +674,7 @@ import marimekkoNamesItem from "../content/items/marimekko-names.ts";
 import marimekkoTilesItem from "../content/items/marimekko-tiles.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
+import markedTextItem from "../content/items/marked-text.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import maskPainterItem from "../content/items/mask-painter.ts";
 import maskPainterDrawingItem from "../content/items/mask-painter-drawing.ts";
@@ -712,12 +726,14 @@ import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
+import notFoundPageItem from "../content/items/not-found-page.ts";
 import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
 import numberScrubItem from "../content/items/number-scrub.ts";
 import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
+import numberedClausesItem from "../content/items/numbered-clauses.ts";
 import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
@@ -781,6 +797,7 @@ import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
 import planPartsItem from "../content/items/plan-parts.ts";
+import planPickerItem from "../content/items/plan-picker.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import polarGridItem from "../content/items/polar-grid.ts";
@@ -1087,6 +1104,7 @@ import toolbarItem from "../content/items/toolbar.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
+import tourItem from "../content/items/tour.ts";
 import traceChartItem from "../content/items/trace-chart.ts";
 import traceChartRowsItem from "../content/items/trace-chart-rows.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
@@ -1097,6 +1115,8 @@ import transferListItem from "../content/items/transfer-list.ts";
 import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
+import treeSelectItem from "../content/items/tree-select.ts";
+import treeSelectOptionsItem from "../content/items/tree-select-options.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
@@ -1323,6 +1343,7 @@ export const items = listOf(
   fieldItem,
   fieldTriggerItem,
   fileUploadItem,
+  filterBarItem,
   floatingLabelItem,
   formItem,
   formLayoutItem,
@@ -1379,6 +1400,7 @@ export const items = listOf(
   toggleItem,
   toggleGroupItem,
   transferListItem,
+  treeSelectItem,
   unitInputItem,
   appointmentPickerItem,
   calendarItem,
@@ -1395,6 +1417,8 @@ export const items = listOf(
   dateTileItem,
   dateTimePickerItem,
   dayHeadingItem,
+  dueDateItem,
+  durationFieldItem,
   eventCalendarItem,
   eventCalendarAgendaItem,
   eventCalendarMonthItem,
@@ -1504,6 +1528,7 @@ export const items = listOf(
   collapsibleItem,
   commandItem,
   commandPaletteItem,
+  languageSwitcherItem,
   loadMoreItem,
   menubarItem,
   mobileNavItem,
@@ -1576,6 +1601,7 @@ export const items = listOf(
   speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
+  tourItem,
   alertItem,
   alertActionsItem,
   anchoredToastItem,
@@ -1774,7 +1800,9 @@ export const items = listOf(
   agentQuestionItem,
   agentRunListItem,
   agentScreenItem,
+  askSelectionItem,
   attachmentItem,
+  changeReviewItem,
   chatNoticeItem,
   conversationItem,
   conversationListItem,
@@ -1823,6 +1851,7 @@ export const items = listOf(
   deliveryTrackerItem,
   freeShippingMeterItem,
   giftOptionsItem,
+  invoiceItem,
   nutritionTableItem,
   orderCardItem,
   orderSummaryItem,
@@ -1833,6 +1862,7 @@ export const items = listOf(
   paymentMethodPickerItem,
   paymentScheduleItem,
   pickupPickerItem,
+  planPickerItem,
   priceItem,
   priceTiersItem,
   productCardItem,
@@ -1865,7 +1895,9 @@ export const items = listOf(
   featuresRowsItem,
   featuresTabsItem,
   heroScreenBelowItem,
+  legalPageItem,
   logosRowItem,
+  notFoundPageItem,
   pageIntroPlainItem,
   pricingCardsItem,
   pricingTableItem,
@@ -2008,6 +2040,7 @@ export const items = listOf(
   fontNotoSerifScItem,
   fontNotoSerifTcItem,
   numberTextItem,
+  numberedClausesItem,
   fontNunitoItem,
   fontOnestItem,
   fontOpenSansItem,
@@ -2192,6 +2225,7 @@ export const items = listOf(
   axisRangeMathItem,
   backgroundFrameItem,
   barChartAdditionsItem,
+  barFocusItem,
   barRaceChartRanksItem,
   barcodeCheckItem,
   barcodeEncodeItem,
@@ -2296,6 +2330,7 @@ export const items = listOf(
   useDialogBodyItem,
   dialogFrameItem,
   diffLinesItem,
+  diffProseItem,
   diffViewerRowsItem,
   directionProviderItem,
   dockLensItem,
@@ -2305,6 +2340,7 @@ export const items = listOf(
   downloadFileItem,
   drillBarChartTreeItem,
   durationFormatItem,
+  durationPartsItem,
   edgeInsetItem,
   editableChartValuesItem,
   effectNumbersItem,
@@ -2325,6 +2361,7 @@ export const items = listOf(
   fileKindItem,
   fileRulesItem,
   fileSizeItem,
+  filterBarConditionsItem,
   findTextItem,
   focusAfterMenuItem,
   fontFallbacksItem,
@@ -2358,6 +2395,7 @@ export const items = listOf(
   imageMarksItem,
   imageMarkupEditItem,
   inputGroupContextItem,
+  invoiceCheckItem,
   journeyMapMoodItem,
   keepOpenOnToastPressItem,
   keyValueEditorPairsItem,
@@ -2379,6 +2417,7 @@ export const items = listOf(
   marimekkoTilesItem,
   markActionItem,
   markStepsItem,
+  markedTextItem,
   maskPainterDrawingItem,
   matchScoreItem,
   matrixCellsItem,
@@ -2535,6 +2574,7 @@ export const items = listOf(
   transferCodeItem,
   treeDataItem,
   treeLayoutItem,
+  treeSelectOptionsItem,
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,

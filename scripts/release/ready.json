@@ -1,12 +1,264 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 595,
+    "components": 608,
     "templates": 1,
-    "icons": 7187,
+    "icons": 7085,
     "fonts": 130,
-    "variables": 658,
+    "variables": 660,
     "hooks": 104,
-    "themes": 1
+    "themes": 1,
+    "kits": 0
+  },
+  "pieces": {
+    "forms": {
+      "angle-slider": "Angle Slider | Turns a dial to choose an angle, or a value on a knob.",
+      "async-combobox": "Async Combobox | Finds one or several options on a server, page by page, with all states shown.",
+      "checkbox-tree": "Checkbox Tree | Nested checkboxes on the page, for rights and scopes, where parents tick children.",
+      "filter-bar": "Filter Bar | Conditions as chips above a list: add one, change its value, take it away.",
+      "floating-label": "Floating Label | A field with its label inside the frame, that moves up and stays readable.",
+      "key-value-editor": "Key Value Editor | Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
+      "mentions-input": "Mentions Input | A text area that suggests people, topics or commands after @, # or /.",
+      "message-form": "Message Form | A contact form with its errors, its sending and its answer already thought through.",
+      "question-matrix": "Question Matrix | Several statements answered on one scale, as a table, and as cards on a phone.",
+      "repeater": "Repeater | A group of fields people can add, remove and put in order, as often as needed.",
+      "schema-form": "Schema Form | Draws a whole form from a list of its fields, with your own controls where needed.",
+      "share-actions": "Share Actions | Passes a page on: a copy of its address, the device's own share sheet, email or print.",
+      "signature-pad": "Signature Pad | Signs by finger, pen or mouse, or by typing a name, and gives a clean picture.",
+      "signup-form": "Signup Form | One email field and one button for newsletters, with an answer that helps.",
+      "split-input": "Split Input | Shares 100 percent, or any total, between several lines, and says what is left.",
+      "theme-toggle": "Theme Toggle | Switches between light, dark and the system's theme.",
+      "transfer-list": "Transfer List | Moves entries between two lists: what is there and what is chosen.",
+      "tree-select": "Tree Select | Chooses one or several entries of a tree in a dropdown, with search.",
+      "unit-input": "Unit Input | A number with its unit: weight, length, storage or time, converted when asked."
+    },
+    "dates": {
+      "appointment-picker": "Appointment Picker | Pick a day, then a free time, in one's own time zone: booking in one piece.",
+      "countdown": "Countdown | The time left until a moment in days, hours, minutes and seconds.",
+      "date-filter": "Date Filter | A table's date condition: is, before, after, between, in the last or empty.",
+      "date-text-input": "Date Text Input | One text field that understands dates as people write them, and says what it read.",
+      "date-tile": "Date Tile | A day as a small tile with month and number, for lists of events and tickets.",
+      "date-time-picker": "Date Time Picker | A day and a time in one field, with the time zone when it matters.",
+      "day-heading": "Day Heading | Today, Yesterday or the date, over a chat, a feed or a list grouped by day.",
+      "due-date": "Due Date | Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
+      "duration-field": "Duration Field | A length of time as hours and minutes, typed in parts or as 1h 30m.",
+      "event-calendar": "Event Calendar | The frame of a full calendar: its events, its views, its heading and its days.",
+      "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone.",
+      "event-calendar-month": "Event Calendar Month | A month of events, with long ones running over its days and the rest behind a count.",
+      "event-calendar-week": "Event Calendar Week | A week, some days or one day of events against the hours, with an all-day row.",
+      "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
+      "time-grid": "Time Grid | Columns of days or people against the hours: the ground for week views and planners.",
+      "time-range-field": "Time Range Field | From and to in one field, with the length in between and nights that end next day.",
+      "time-slots": "Time Slots | Free times of one day as buttons, in groups for morning, afternoon and evening.",
+      "weekday-picker": "Weekday Picker | Seven small buttons to choose days of the week, for alarms, shifts and repeats."
+    },
+    "data-display": {
+      "activity-feed": "Activity Feed | Who did what and when: a history of people's actions, grouped by day.",
+      "article-parts": "Article Parts | The card, the byline and the topics that every blog list and article shares.",
+      "avatar-group": "Avatar Group | The first few avatars of a group, a number for the rest, and a list of everybody.",
+      "barcode": "Barcode | Draws a barcode for a product, a parcel or a ticket, with its check digit.",
+      "contact-details": "Contact Details | Phone, email, address and hours as facts people can press, copy and read.",
+      "data-table-export": "Data Table Export | A menu to download or copy a table's rows, or to print them all.",
+      "diff-viewer": "Diff Viewer | Shows what changed between two texts, side by side or in one column.",
+      "empty-illustrations": "Empty Illustrations | Pictures for lists, searches, inboxes and carts with nothing in them.",
+      "error-illustrations": "Error Illustrations | Pictures for pages not found, broken, offline, closed or forbidden.",
+      "feed": "Feed | A stream of posts or news that grows as people read, with a notice of new ones.",
+      "person-parts": "Person Parts | A colleague's picture, name, role and links, for team pages of every shape.",
+      "question-list": "Question List | Questions that open to their answers, with an address for each one.",
+      "quote-parts": "Quote Parts | A customer's words with who said them, where and when, and a mark on sample text.",
+      "sortable-tree": "Sortable Tree | A nested list people arrange by dragging, from a menu or with the keyboard.",
+      "swipe-actions": "Swipe Actions | Actions behind a row that a swipe brings out, and the same ones in a menu."
+    },
+    "media": {
+      "audio-recorder": "Audio Recorder | Records a voice note, plays it back and hands over the file.",
+      "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
+      "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
+      "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
+      "logo": "Logo | Shows your own logo: light or dark, whole or only its sign.",
+      "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
+    },
+    "navigation": {
+      "command-palette": "Command Palette | Opens over an app at a key press to find a page or run a command.",
+      "language-switcher": "Language Switcher | Lets people read the same page in another language, each named in itself.",
+      "navigation-menu": "Navigation Menu | A row of links for a website, some of which open a panel with more links.",
+      "pull-to-refresh": "Pull to Refresh | Pull a list down to fetch what is new, with a button that does the same.",
+      "route-announcer": "Route Announcer | Tells screen readers that the page has changed, and moves the focus there.",
+      "scroll-progress": "Scroll Progress | A thin line or ring that shows how far one has read.",
+      "shortcuts-help": "Shortcuts Help | A dialog that lists an app's keyboard shortcuts, opened with the question mark.",
+      "tabs-sync": "Synced Tabs | Tabs that change together all over a site and remember the choice.",
+      "user-menu": "User Menu | The signed-in person's picture and name, with account, theme and sign out.",
+      "wizard": "Wizard | Leads through a long form one step at a time and checks each before the next.",
+      "workspace-switcher": "Workspace Switcher | Shows the team or project one is in and switches to another, with a search."
+    },
+    "layout": {
+      "backdrop": "Backdrop | A part of a page with an effect or a picture behind its content.",
+      "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle.",
+      "section-parts": "Section Parts | The width, space, ground and heading that every section of a website shares."
+    },
+    "overlays": {
+      "action-sheet": "Action Sheet | A menu on wide screens that is a sheet of large buttons on phones.",
+      "help-panel": "Help Panel | Help beside the work: a panel that any label or heading can open at its own topic.",
+      "responsive-popover": "Responsive Popover | A popover on wide screens that is a bottom sheet on phones.",
+      "session-timeout": "Session Timeout | Warns before somebody is signed out and lets them stay with one press.",
+      "tour": "Tour | Leads people through a screen, step by step, with a light on each part."
+    },
+    "feedback": {
+      "anchored-toast": "Anchored Toast | A short word such as Copied, right at the button that was pressed.",
+      "bars-loader": "Bars Loader | Upright bars that rise and fall while something loads or plays.",
+      "dots-loader": "Dots Loader | Three dots that move while something is on its way.",
+      "edit-notice": "Edit Notice | Says that someone else is editing, or has changed what you are working on.",
+      "grid-loader": "Grid Loader | Small squares that light up in a pattern while work goes on.",
+      "locked-content": "Locked Content | Shows that something is there but needs a sign-in, a plan or a right to be used.",
+      "notification-list": "Notification List | Rows of what happened: who, what, when, read or not, and what to do about it.",
+      "password-strength": "Password Strength | Shows how good a new password is and what would make it better.",
+      "progress-sections": "Progress Sections | One whole in its parts: storage by kind, votes, or a sum with a goal.",
+      "pulse-loader": "Pulse Loader | Rings of light that spread from a point while something is found or connected.",
+      "quick-exit": "Quick Exit | Leaves a sensitive page at once, for people who must not be seen reading it.",
+      "status-button": "Status Button | A button that shows its action running, done or failed, in its own place.",
+      "task-tray": "Task Tray | Uploads, exports and other work that goes on in a corner while people move about.",
+      "watermark": "Watermark | Repeats a word such as Draft or Confidential faintly over what it covers."
+    },
+    "charts": {
+      "adjacency-matrix": "Adjacency Matrix | A dense network as a table: a filled cell where row and column are connected.",
+      "arc-diagram": "Arc Diagram | A row of names with arcs between those that belong together.",
+      "chart-export": "Chart Export | Saves a chart as PNG, SVG or CSV, copies it, or prints it, exactly as it looks.",
+      "correlation-matrix": "Correlation Matrix | How strongly each pair of measures moves together, from -1 to 1.",
+      "drill-bar-chart": "Drill-Down Bar Chart | Bars that open into the parts they are made of, with a way back to the top.",
+      "marimekko-chart": "Marimekko Chart | Shares inside columns whose width shows how big each column is.",
+      "pyramid-diagram": "Pyramid Diagram | Layers that build on each other, from a broad base to a narrow top.",
+      "radar-chart": "Radar Chart | Compares one to three profiles over the same five to eight qualities.",
+      "radial-bar-chart": "Radial Bar Chart | A few values as concentric arcs, each on its own track.",
+      "share-bar": "Share Bar | Parts of a whole on one line: storage used, a budget, a vote.",
+      "slope-chart": "Slope Chart | Compares before and after for many things at once with one straight line each.",
+      "venn-diagram": "Venn Diagram | Two or three groups and what they have in common."
+    },
+    "text-effects": {
+      "media-text": "Media Text | Large letters that show a picture, a video or moving light.",
+      "outline-text": "Outline Text | Outlined letters that fill with ink on view, hover or scroll, or near the pointer.",
+      "scramble-text-hover": "Scramble Text: on hover | Lets Scramble Text play when its link or button is hovered or focused.",
+      "split-text-order": "Split Text: order | Starts the letters or words from the middle, the ends or in a scattered order.",
+      "spoiler-text": "Spoiler Text | Covers a few words until the reader asks to see them.",
+      "text-ring": "Text Ring | A round seal of slowly turning text, with an icon or a button in its middle.",
+      "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play."
+    },
+    "background-effects": {
+      "media-backdrop": "Media Backdrop | A picture or a silent film that fills a section, with words readable on top.",
+      "pause-motion": "Pause Motion | One button that stops everything moving on the page, and remembers it."
+    },
+    "interactive-effects": {
+      "curtain-reveal": "Curtain Reveal | The page slides up off a footer that waited below it, or over a title.",
+      "floating-reactions": "Floating Reactions | Reactions that rise and drift away over a stream or a call.",
+      "preview-list": "Preview List | A list of links that shows a picture of each one as you go through it.",
+      "scroll-stage": "Scroll Stage | A screen or video that rises, straightens or grows to full width on scroll.",
+      "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll."
+    },
+    "icons": {
+      "animated-actions": "Animated Actions | The verbs of every toolbar: add, edit, delete, save, search and more.",
+      "animated-alerts": "Animated Alerts | Info, warning, success, error and other signs that something matters.",
+      "animated-arrows": "Animated Arrows | Arrows and chevrons that lean the way they point.",
+      "animated-communication": "Animated Communication | Bells, mail, messages, phones and mentions that call for attention.",
+      "animated-navigation": "Animated Navigation | Home, calendar, map pin, globe, log in and out: icons for getting around.",
+      "animated-transfers": "Animated Transfers | Download, upload, send, share, refresh, undo and the like.",
+      "cart-fill-icon": "Cart Fill Icon | A cart that fills as things are put in and shakes when one is refused.",
+      "cloud-state-icon": "Cloud State Icon | A cloud that shows saved, saving, offline or a clash.",
+      "document-state-icon": "Document State Icon | A page that is a draft, in review, signed, published or put away.",
+      "level-icons": "Level Icons | Battery, wireless and mobile signal that show how much there is.",
+      "message-state-icon": "Message State Icon | Ticks that tell whether a message was sent, delivered or read.",
+      "parcel-state-icon": "Parcel State Icon | A parcel from packed to on its way to handed over, or on its way back.",
+      "sort-icon": "Sort Icon | Shows in a table's heading which way a column is sorted."
+    },
+    "ai": {
+      "agent-question": "Agent Question | Lets the assistant ask back: a few choices or your own words, then a line with the answer.",
+      "agent-run-list": "Agent Run List | Agents at work side by side: what each does, how far it is, and who waits for you.",
+      "agent-screen": "Agent Screen | Watches an agent use a browser or a computer, and lets people take over.",
+      "ask-selection": "Ask Selection | Offers to ask about, quote or explain the words somebody has just marked.",
+      "attachment": "Attachment | A file in a prompt or a message, with its picture, its upload and a way out.",
+      "change-review": "Change Review | Shows what is to change in a text, to accept or reject piece by piece.",
+      "chat-notice": "Chat Notice | Says in the chat that an answer failed, stopped or hit a limit, and what to do next.",
+      "conversation": "Conversation | Holds the messages of a chat, and follows the answer as it grows.",
+      "generated-label": "Generated Label | Marks what a machine wrote, explains how it came about, and can put it back.",
+      "message-actions": "Message Actions | The small buttons under an answer: copy, try again, good, bad, and more.",
+      "model-picker": "Model Picker | Chooses the model that answers, with what each is good at and how hard it should think.",
+      "prompt-suggestions": "Prompt Suggestions | Questions people can ask with one press, before the first message or after an answer.",
+      "reasoning": "Reasoning | The assistant's thinking, folded away under one line that says how long it took.",
+      "sources": "Sources | The pages and documents an answer stands on, as a short list that opens.",
+      "streaming-text": "Streaming Text | Shows an answer while it arrives, with the Markdown engine of your choice or none.",
+      "thinking-indicator": "Thinking Indicator | Says what the assistant is doing right now, and for how long, until the answer comes.",
+      "tool-call": "Tool Call | Shows a tool the assistant used: its state, what went in and what came out."
+    },
+    "commerce": {
+      "address-check": "Address Check | Shows a typed address beside the one the post knows, and lets the customer decide.",
+      "address-form": "Address Form | Address fields that follow the chosen country: their order, names and what is needed.",
+      "bundle-picker": "Bundle Picker | Offers things that go together, each to take or leave, with one price for all.",
+      "cart": "Cart | The shopping cart: its lines, what was removed, its total and the way to pay.",
+      "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
+      "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
+      "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
+      "payment-method-picker": "Payment Method Picker | Chooses how to pay: a saved card, a new one, a bank, a wallet or later.",
+      "payment-schedule": "Payment Schedule | Shows what is due when: instalments, a deposit and the rest, or coming renewals.",
+      "plan-picker": "Plan Picker | Chooses or changes a subscription inside an app, and shows what the change costs.",
+      "product-filters": "Product Filters | Filters a list by brand, size, colour and more, with counts and what is applied.",
+      "product-grid": "Product Grid | A list of products in columns that fit, with loading, none found and load more.",
+      "review-form": "Review Form | Lets a customer give stars, words and pictures, and saves what was begun.",
+      "shipping-options": "Shipping Options | Chooses how and when an order arrives, by the day it comes and what it costs.",
+      "size-guide": "Size Guide | A table of sizes in centimetres and inches that finds the size for your measures.",
+      "store-credit": "Store Credit | Pays a part with a gift card, credit or points, and says what is left to pay.",
+      "transfer-details": "Transfer Details | What to type for a bank transfer, each part to copy, with a code for the bank's app.",
+      "voucher": "Voucher | A coupon or gift card as a thing: its worth, code, terms and until when it holds."
+    },
+    "typography": {
+      "blockquote": "Blockquote | A quotation with its source, from a short line to several paragraphs.",
+      "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
+      "heading": "Heading | A heading whose level for the page's outline and whose size are chosen apart.",
+      "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
+      "icon-text": "Icon Text | Puts an icon beside words so that it sits right at any size and on any lines.",
+      "inline-code": "Inline Code | A name, value or command from code inside a sentence.",
+      "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up.",
+      "prose": "Prose | Styles a whole text from Markdown or a CMS, and leaves components inside it alone.",
+      "text": "Text | A paragraph, line or word in one of the theme's text styles and tones."
+    },
+    "hooks": {
+      "use-event-drag": "useEventDrag | Moves, stretches and draws events by pointer, touch and keyboard, with a preview.",
+      "use-router-links": "useRouterLinks | Lets your router open the plain links of a page, whoever wrote them."
+    },
+    "sections-heroes": {
+      "hero-screen-below": "Hero with a Screen Below | Centred words with a wide product screen beneath, the top of it above the fold."
+    },
+    "sections-frames": {
+      "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
+      "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
+      "site-header-menus": "Site Header with Menus | Links that open small panels of pages, each with an icon and a line of text."
+    },
+    "sections-features": {
+      "features-split": "Feature Beside a Picture | One benefit told in full: the words and a checklist beside a large picture.",
+      "features-grid": "Features in a Grid | Three to nine short features with an icon each, in a calm grid.",
+      "features-rows": "Features in Rows | Three or four features in turn, picture and text changing sides from row to row.",
+      "features-tabs": "Features in Tabs | Switch between a few features; each shows its own picture and points."
+    },
+    "sections-pricing": {
+      "pricing-cards": "Pricing Cards | Two to four plans side by side with a switch between monthly and yearly.",
+      "pricing-table": "Pricing Table | Every feature of every plan in one table whose heads stay in view."
+    },
+    "sections-proof": {
+      "logos-row": "Logos in a Row | A quiet row of customer or partner marks under a short sentence.",
+      "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
+    },
+    "sections-contact": {
+      "cta-bar": "Call to Action in One Row | A slim band with a sentence at one end and the button at the other.",
+      "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
+      "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
+      "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer."
+    },
+    "sections-writing": {
+      "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
+    },
+    "sections-pages": {
+      "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
+      "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
+    },
+    "templates": {
+      "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
+    },
+    "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." }
   }
 }

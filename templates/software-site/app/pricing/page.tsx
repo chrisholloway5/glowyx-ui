@@ -3,7 +3,7 @@ import { CtaBar } from "@/components/cta-bar/cta-bar";
 import { PricingCards } from "@/components/pricing-cards/pricing-cards";
 import { PricingTable } from "@/components/pricing-table/pricing-table";
 import { QuestionsAccordion } from "@/components/questions-accordion/questions-accordion";
-import { freeEvents, prices } from "@/content/prices";
+import { eventsAYear, freeEvents, prices } from "@/content/prices";
 import { pages } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
@@ -19,7 +19,7 @@ export default function Pricing() {
       <CtaBar
         look="band"
         title="Not sure yet?"
-        description={`${prices.room.name} is free for ${freeEvents} events a year. Change when it gets too small.`}
+        description={`${prices.room.name} is free for ${eventsAYear(freeEvents)}. Change when it gets too small.`}
         action={{ label: "Start for nothing", href: prices.room.href }}
         secondAction={null}
       />

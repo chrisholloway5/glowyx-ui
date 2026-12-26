@@ -1,5 +1,5 @@
 import type { Question } from "glowyx-ui";
-import { freeEvents, prices } from "@/content/prices";
+import { eventsAYear, freeEvents, prices } from "@/content/prices";
 import { pages, site } from "@/content/site";
 
 export interface HelpLine {
@@ -30,7 +30,7 @@ export const questions: readonly Question[] = [
   {
     id: "try",
     question: "Can we try it without paying?",
-    answer: `Yes, for as long as you like. ${prices.room.name} is free, holds ${freeEvents} events a year and asks for no card. When you need more, you choose a larger plan, and everything you have planned moves along.`,
+    answer: `Yes, for as long as you like. ${prices.room.name} is free, holds ${eventsAYear(freeEvents)} and asks for no card. When you need more, you choose a larger plan, and everything you have planned moves along.`,
   },
   {
     id: "helpers",
@@ -59,13 +59,12 @@ export const questions: readonly Question[] = [
   {
     id: "change",
     question: "Can we change to another plan later?",
-    answer: `Yes, at the end of any month, up or down. If you go back to ${prices.room.name}, all your events stay there to read, and ${freeEvents} of them stay open for changes.`,
+    answer: `Yes, at the end of any month, up or down. If you go back to ${prices.room.name}, all your events stay there to read, and you can go on changing ${freeEvents} of them.`,
   },
   {
     id: "leave",
     question: "How do we leave?",
-    answer:
-      "With one button in the settings, at the end of any month. You get a file with all your plans, people and costs, which opens in any spreadsheet.\n\nThirty days later we delete our copy. If you need it gone sooner, say so, and it is gone the same day.",
+    answer: `With one button in the settings, at the end of any month. You get a file with all your plans, people and costs, which opens in any spreadsheet.\n\nWe delete our copy after ${site.keptFor}. If you need it gone sooner, say so, and it is gone the same day.`,
   },
   {
     id: "who-sees",

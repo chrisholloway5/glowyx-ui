@@ -51,6 +51,7 @@ export const groups: readonly FooterGroup[] = [
     links: [
       { label: "Prices", href: pages.pricing.href },
       { label: "Start a plan", href: onPages.start },
+      { label: pages.news.title, href: pages.news.href },
       { label: "Contact", href: pages.contact.href },
     ],
   },
@@ -60,4 +61,7 @@ export const places: readonly FooterPlace[] = [
   { label: "Write us a mail", href: `mailto:${site.email}`, icon: <MailIcon /> },
 ];
 
-export const legal: readonly FooterLink[] = [];
+export const legal: readonly FooterLink[] = [
+  { label: "Terms", href: pages.terms.href },
+  { label: "Privacy", href: pages.privacy.href },
+];

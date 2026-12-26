@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { freeEvents } from "@/content/prices";
+import { eventsAYear, freeEvents } from "@/content/prices";
 import { pages, places } from "@/content/site";
 
 export interface BarLink {
@@ -17,7 +17,7 @@ export const text: {
   secondAction: BarLink;
 } = {
   title: "See it with your own evening in it",
-  description: `Free for ${freeEvents} events a year. You need an address, and no card.`,
+  description: `Free for ${eventsAYear(freeEvents)}. You need an address, and no card.`,
   action: { label: "Start a plan", href: places.start },
   secondAction: { label: "Compare the plans", href: pages.pricing.href },
 };

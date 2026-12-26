@@ -85,3 +85,19 @@ export function Older() {
     </div>
   );
 }
+
+/** One long word of another language, in a narrow column. */
+export function Narrow() {
+  return (
+    <div style={{ width: 220 }}>
+      <LoadMore
+        hasMore
+        variant="progress"
+        loaded={3}
+        total={12}
+        labels={{ load: "Unverträglichkeitsbescheinigungen" }}
+        onLoadMore={async () => {}}
+      />
+    </div>
+  );
+}

@@ -12,7 +12,13 @@ export function usesOf(library: Library): (item: TemplateItem) => Set<string> {
   return (item) => {
     const pairing = library.byId.get(item.look.pairing);
     const paired = pairing?.kind === "font" ? Object.values(pairing.pairing ?? {}) : [];
-    const uses = new Set([...sectionsOf(item), item.look.pairing, ...paired, "font-fallbacks"]);
+    const uses = new Set([
+      ...sectionsOf(item),
+      item.look.pairing,
+      ...paired,
+      "font-fallbacks",
+      ...(item.libs ?? []),
+    ]);
     for (const path of filesIn(library.root, folderOf(item.id))) {
       if (!/\.tsx?$/.test(path)) continue;
       for (const { from, names } of library.facts(path).imports) {
