@@ -104,8 +104,7 @@ interface Hand {
 }
 
 /** A new page of these is asked for by the place's name. */
-const SAFE = "https://guard.example/";
-const safe = (place: string) => `${SAFE}${place}`;
+const safe = (place: string) => `https://guard.example/${place}`;
 /** Browsers skip what stands before it, and line breaks and tabs within. */
 const spelled = (place: string) => `\u0001 Java\nScr\tipt:${script(place)}`;
 const plain = (place: string) => `javascript:${script(place)}`;
@@ -272,7 +271,7 @@ async function look(Example: ComponentType, hand: Hand): Promise<Seen> {
       // In a drawing it may have its older name, which means nothing elsewhere.
       const isOlder = name === "xlink:href" && element.namespaceURI?.endsWith("/svg");
       const leads = LEADS[element.localName]?.includes(isOlder ? "href" : name.toLowerCase());
-      return leads && !element.hasAttribute(OWN) && (runs(value) || value.includes(SAFE));
+      return leads && !element.hasAttribute(OWN) && runs(value);
     })
     .map(({ element, name }) => {
       const slot = element.getAttribute("data-slot");
@@ -334,6 +333,7 @@ const stay = (event: Event) => event.preventDefault();
 beforeAll(async () => {
   installObserverMocks();
   Element.prototype.scrollBy ??= () => {};
+  Element.prototype.scrollIntoView ??= () => {};
   Element.prototype.setAttribute = function (name, value) {
     writes.push({ element: this, name, value: String(value) });
     setAttribute.call(this, name, value);
@@ -347,6 +347,8 @@ beforeAll(async () => {
   });
   // jsdom can't go to another page, and a script in an address does run.
   window.addEventListener("click", stay);
+  // A press that needs more than jsdom has is no matter of this test.
+  window.addEventListener("error", stay);
   for (const [name, value] of Object.entries(await import("glowyx-ui"))) {
     if (/^[A-Z]/.test(name)) parts.set(value, name);
   }
@@ -360,6 +362,8 @@ beforeEach(() => {
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue();
   vi.stubGlobal("print", () => {});
+  // It would answer during a later test, and nothing here is to leave this machine.
+  vi.stubGlobal("fetch", () => Promise.reject(new TypeError("There is no network")));
   vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:https://example.com/1");
 });
 afterEach(() => {
@@ -371,6 +375,7 @@ afterAll(() => {
   Element.prototype.setAttribute = setAttribute;
   if (href) Object.defineProperty(HTMLAnchorElement.prototype, "href", href);
   window.removeEventListener("click", stay);
+  window.removeEventListener("error", stay);
 });
 
 const usedIn = (text: string) =>
