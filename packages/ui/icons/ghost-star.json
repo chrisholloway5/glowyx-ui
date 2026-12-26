@@ -1,0 +1,14 @@
+{
+  "id": "ghost-star",
+  "title": "Ghost with star",
+  "category": "games",
+  "tags": [
+    "favorite ghost",
+    "featured ghost",
+    "best ghost",
+    "rate ghost",
+    "favorite spooky",
+    "featured spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-star" }]
+}

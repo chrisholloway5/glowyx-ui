@@ -1,0 +1,8 @@
+{
+  "id": "ghost",
+  "title": "Ghost",
+  "category": "games",
+  "names": ["ghost", "spooky"],
+  "shapes": [{ "part": "ghost" }],
+  "badges": ["plus", "check", "x", "alert", "ban", "star", "moon", "heart", "user"]
+}

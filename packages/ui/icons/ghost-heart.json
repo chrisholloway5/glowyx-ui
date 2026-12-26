@@ -1,0 +1,14 @@
+{
+  "id": "ghost-heart",
+  "title": "Ghost with heart",
+  "category": "games",
+  "tags": [
+    "loved ghost",
+    "liked ghost",
+    "ghost wishlist",
+    "health ghost",
+    "loved spooky",
+    "liked spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-heart" }]
+}

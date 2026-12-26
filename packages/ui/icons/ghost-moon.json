@@ -1,0 +1,14 @@
+{
+  "id": "ghost-moon",
+  "title": "Ghost with moon",
+  "category": "games",
+  "tags": [
+    "ghost at night",
+    "night ghost",
+    "sleeping ghost",
+    "ghost do not disturb",
+    "spooky at night",
+    "night spooky"
+  ],
+  "shapes": [{ "part": "ghost" }, { "part": "badge-moon" }]
+}
