@@ -1,0 +1,10 @@
+{
+  "id": "roman-four",
+  "title": "Roman four",
+  "category": "letters",
+  "tags": ["4", "iv", "roman numeral", "chapter"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["IV", 12, 9] }
+  ]
+}

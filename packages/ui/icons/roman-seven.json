@@ -1,0 +1,10 @@
+{
+  "id": "roman-seven",
+  "title": "Roman seven",
+  "category": "letters",
+  "tags": ["7", "vii", "roman numeral", "chapter"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["VII", 12, 9] }
+  ]
+}
