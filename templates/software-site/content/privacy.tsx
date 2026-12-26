@@ -12,7 +12,7 @@ const mail = <Link href={`mailto:${site.email}`}>{site.email}</Link>;
  */
 export const privacy = {
   title: pages.privacy.title,
-  description: "What we know about you and your helpers, what for, and when it is deleted.",
+  description: "What we know about you and your helpers, what for, and how long.",
   facts: [
     { label: "Valid from", date: "2026-10-01" },
     { label: "For", value: "This website and your plans" },
