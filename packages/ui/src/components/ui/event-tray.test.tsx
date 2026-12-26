@@ -406,6 +406,18 @@ describe("with a day and a time", () => {
     await waitFor(() => expect(card("Call")).toHaveFocus());
   });
 
+  it("keeps the time on another day, and takes another time there", async () => {
+    render(<Frame />);
+    const dialog = await open("Paint the gate");
+    await userEvent.click(within(dialog).getByRole("button", { name: /29 December/ }));
+    expect(when()).toHaveTextContent("Tuesday 29 December, 09:00 to 10:30");
+    const times = within(dialog).getByRole("listbox", { name: "Times on 29 December 2026" });
+    await userEvent.click(within(times).getByRole("option", { name: "14:15" }));
+    expect(when()).toHaveTextContent("Tuesday 29 December, 14:15 to 15:45");
+    await userEvent.click(put());
+    expect(onEventPlace.mock.calls[0]?.[1]).toMatchObject({ start: "2026-12-29T14:15:00Z" });
+  });
+
   it("opens with a press on the item too, and gives the focus back", async () => {
     render(<Frame />);
     await userEvent.click(card("Paint"));

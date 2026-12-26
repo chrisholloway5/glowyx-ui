@@ -7,7 +7,6 @@ import {
   createContext,
   forwardRef,
   type HTMLAttributes,
-  type KeyboardEvent,
   type ReactNode,
   type Ref,
   type RefObject,
@@ -26,7 +25,6 @@ import {
 } from "../../hooks/use-date-settings.js";
 import { FieldGroupInput, useFieldGroup } from "../../hooks/use-field-group.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
-import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useNow } from "../../hooks/use-now.js";
 import {
@@ -40,7 +38,6 @@ import type { DateSegmentProblem } from "../../lib/date-segments.js";
 import {
   type DateTimeProblem,
   type DateTimeRules,
-  freeTimesOn,
   isDateTime,
   isSameDateTime,
   problemOf,
@@ -64,7 +61,6 @@ import type { FieldVariant } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { type TimeZoneId, timeZoneLabel, toWallTime } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
-import { Calendar } from "./calendar.js";
 import { incompleteText } from "./date-field-parts.js";
 import {
   DatePopup,
@@ -75,24 +71,25 @@ import {
   useDatePopupFrame,
 } from "./date-picker-parts.js";
 import { DateTimeFrame } from "./date-time-picker-parts.js";
+import {
+  DayAndTimes,
+  type TimesLabels,
+  timesLabels,
+  timesLayouts,
+} from "./date-time-picker-times.js";
 import type { FieldTriggerOwnProps, FieldTriggerProps } from "./field-trigger.js";
 import type { PopoverContentProps, PopoverProps } from "./popover.js";
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
-import { TimePicker, TimePickerColumns, TimePickerList } from "./time-picker.js";
 import { TimeZoneSelect } from "./time-zone-select.js";
 
 /** Why what is typed can't be used. */
 export type DateTimePickerProblem = DateSegmentProblem | "unavailable";
 
-export interface DateTimePickerLabels extends DateLabels {
+export interface DateTimePickerLabels extends DateLabels, TimesLabels {
   /** The name of the popup, and of the button that opens it. Default "Choose date and time". */
   choose: string;
   /** The same button with a value. Default "Change date and time, 24 December 2026 at 14:30". */
   change: (dateTime: string) => string;
-  /** The name of the times. Default "Times on 24 December 2026", and "Times" while there is no day. */
-  times: (date: string | null) => string;
-  /** Stands in place of the times where the limits leave none. Default "No times available." */
-  noTimes: string;
   /** The button that takes the present time. Default "Now". */
   now: string;
   /** The button that closes the popup. Default "Done". */
@@ -122,8 +119,7 @@ export interface DateTimePickerLabels extends DateLabels {
 const english = {
   choose: "Choose date and time",
   change: (dateTime) => `Change date and time, ${dateTime}`,
-  times: (date) => (date ? `Times on ${date}` : "Times"),
-  noTimes: "No times available.",
+  ...timesLabels,
   now: "Now",
   done: "Done",
   timeZone: "Time zone",
@@ -565,34 +561,13 @@ export type DateTimePickerContentProps =
 
 type PanelProps = Omit<DateTimePickerContentOwnProps, "inline">;
 
-// Beside each other the calendar says how high the times are, and they scroll in that room. Below it
-// a list is one row that scrolls sideways, so that the popup fits a phone.
-const layouts = {
-  narrow: {
-    box: "w-98",
-    main: "@min-[23rem]:flex-row",
-    side: "@min-[23rem]:relative @min-[23rem]:w-26 @min-[23rem]:flex-1 @min-[23rem]:border-s @min-[23rem]:border-t-0 @min-[23rem]:pt-0",
-    list: "flex-row overflow-x-auto [scrollbar-width:none] @min-[23rem]:absolute @min-[23rem]:inset-0 @min-[23rem]:max-h-none @min-[23rem]:flex-col @min-[23rem]:overflow-x-hidden @min-[23rem]:[scrollbar-width:thin]",
-    columns:
-      "[&>*]:max-h-36 @min-[23rem]:absolute @min-[23rem]:inset-0 @min-[23rem]:[&>*]:max-h-none",
-  },
-  wide: {
-    box: "w-116",
-    main: "@min-[27rem]:flex-row",
-    side: "@min-[27rem]:relative @min-[27rem]:w-42 @min-[27rem]:flex-1 @min-[27rem]:border-s @min-[27rem]:border-t-0 @min-[27rem]:pt-0",
-    list: "",
-    columns:
-      "[&>*]:max-h-36 @min-[27rem]:absolute @min-[27rem]:inset-0 @min-[27rem]:[&>*]:max-h-none",
-  },
-};
-
 function useLayout(times: DateTimePickerContentOwnProps["times"]) {
   const { step, rules } = usePicker("DateTimePickerContent");
   const { hourCycle } = useDateSettings();
   const isList = (times ?? (step >= 15 && !rules.seconds ? "list" : "columns")) === "list";
   return {
     isList,
-    layout: layouts[!isList && (hourCycle === 12 || rules.seconds) ? "wide" : "narrow"],
+    layout: timesLayouts[!isList && (hourCycle === 12 || rules.seconds) ? "wide" : "narrow"],
   };
 }
 
@@ -783,40 +758,16 @@ function Panel({
     if (value && twice.length < 2) finish();
   };
   const present = now === null ? null : valueNow(now, settings.timeZone, step, rules);
-  const dayName = day && formatDate(day, { locale, dateStyle: "long" });
-  const [first, last] = (["min", "max"] as const).map((end) => wallLimit(rules, end)?.slice(0, 10));
-  const today = nowWall?.slice(0, 10);
   return (
     <DateSettingsProvider timeZone={zone}>
       <div data-slot="date-time-picker-panel" className="@container relative flex flex-col gap-2">
-        <div data-slot="date-time-picker-main" className={cn("flex flex-col gap-2", layout.main)}>
-          <Calendar
-            aria-label={words.chooseDate}
-            className="mx-auto shrink-0"
-            value={day}
-            // A press on the chosen day says "this one", and not "none".
-            onValueChange={(next) => pressDay(next ?? (day as PlainDate))}
-            min={first}
-            max={last}
-            isDateDisabled={rules.isDateDisabled}
-            disabled={isOff}
-            readOnly={control.readOnly}
-          />
-          <div
-            data-slot="date-time-picker-times"
-            className={cn("-mx-2 border-border border-t pt-1", layout.side)}
-          >
-            <Times
-              {...{ day, time, rules, step, isList, isOff, again, enter }}
-              label={words.times(dayName)}
-              readOnly={control.readOnly}
-              isToday={!!today && (day ?? clampDate(today, first, last)) === today}
-              isReady={now !== null}
-              onChoose={pressTime}
-              className={isList ? layout.list : layout.columns}
-            />
-          </div>
-        </div>
+        <DayAndTimes
+          {...{ day, time, rules, step, isList, isOff, layout, again, enter }}
+          today={nowWall?.slice(0, 10)}
+          readOnly={control.readOnly}
+          onDay={pressDay}
+          onTime={pressTime}
+        />
         {twice.length > 1 && wall && zone && (
           <div data-slot="date-time-picker-twice" className="flex flex-col gap-2 px-1">
             <p data-slot="date-time-picker-note" className={noteClasses}>
@@ -928,105 +879,5 @@ function Panel({
         {region}
       </div>
     </DateSettingsProvider>
-  );
-}
-
-interface TimesProps {
-  day: PlainDate | null;
-  time: PlainTime | null;
-  rules: DateTimeRules;
-  step: number;
-  isList: boolean;
-  isOff: boolean;
-  readOnly: boolean | undefined;
-  /** Whether the dot beside the present time says something true. */
-  isToday: boolean;
-  /** Whether the present time is known, at which an empty list opens. */
-  isReady: boolean;
-  label: string;
-  onChoose: (time: PlainTime) => void;
-  again: (target: EventTarget) => void;
-  enter: () => void;
-  className: string;
-}
-
-function Times({
-  day,
-  time,
-  rules,
-  step,
-  isList,
-  isOff,
-  readOnly,
-  isToday,
-  isReady,
-  label,
-  onChoose,
-  again,
-  enter,
-  className,
-}: TimesProps) {
-  const { words } = usePickerWords();
-  const list = useRef<HTMLDivElement>(null);
-  const isFree = day ? freeTimesOn(day, rules) : null;
-  /** The limits of this day alone. */
-  const [min, max] = (["min", "max"] as const).map((end) => {
-    const limit = day ? wallLimit(rules, end) : undefined;
-    return limit?.startsWith(`${day}T`) ? limit.slice(11) : undefined;
-  });
-
-  // The list brings the time into view from top to bottom. As a row it has to be done here.
-  useIsomorphicLayoutEffect(() => {
-    const row = list.current;
-    const target = row?.querySelector<HTMLElement>("[data-picker-target]");
-    if (!row || !target || row.contains(row.ownerDocument.activeElement)) return;
-    const [box, own] = [row.getBoundingClientRect(), target.getBoundingClientRect()];
-    // A popup that is still growing in measures smaller than it scrolls.
-    const scale = box.width / row.offsetWidth || 1;
-    row.scrollLeft += (own.left + own.width / 2 - (box.left + box.width / 2)) / scale;
-  }, [time, min, max, isReady]);
-
-  const picker = {
-    value: time,
-    onValueChange: (next: PlainTime | null) => next && onChoose(next),
-    step,
-    granularity: rules.seconds ? ("second" as const) : ("minute" as const),
-    disabled: isOff,
-    readOnly,
-    labels: { choose: label, none: words.noTimes },
-    isTimeDisabled: isFree ? (one: PlainTime) => !isFree(one) : undefined,
-  };
-  return (
-    // Begun anew for other limits, it opens at the chosen time again.
-    <TimePicker key={`${min} ${max}`} {...picker} min={min} max={max}>
-      {isList ? (
-        <TimePickerList
-          ref={list}
-          onClick={(event) => again(event.target)}
-          onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
-            const { key, currentTarget, target } = event;
-            if (event.altKey || event.ctrlKey || event.metaKey) return;
-            if (key === "Enter" || key === " ") again(target);
-            if (key !== "ArrowLeft" && key !== "ArrowRight") return;
-            // Where it is a row, these are the keys one tries.
-            const isForward =
-              (key === "ArrowRight") === (getComputedStyle(currentTarget).direction !== "rtl");
-            const option = (target as Element)[
-              isForward ? "nextElementSibling" : "previousElementSibling"
-            ];
-            event.preventDefault();
-            (option as HTMLElement | null)?.focus();
-          }}
-          className={cn(className, !isToday && "[&_[data-slot=time-picker-now]]:hidden")}
-        />
-      ) : (
-        <TimePickerColumns
-          onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
-            if (event.key === "Enter") enter();
-          }}
-          className={className}
-        />
-      )}
-    </TimePicker>
   );
 }
