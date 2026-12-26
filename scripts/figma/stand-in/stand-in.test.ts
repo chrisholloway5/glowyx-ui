@@ -1,0 +1,242 @@
+import { describe, expect, it } from "vitest";
+import type { ComponentNode, Effect, FrameNode, TextNode } from "../../../apps/figma/src/api.ts";
+import { plans } from "./document.ts";
+import { makeStandIn } from "./figma.ts";
+
+const INTER = { family: "Inter", style: "Regular" };
+const RED = { type: "SOLID", color: { r: 1, g: 0, b: 0 } } as const;
+
+/** A row that is as large as what is in it. */
+function row() {
+  const { figma, document } = makeStandIn();
+  const frame = figma.createFrame();
+  frame.layoutMode = "HORIZONTAL";
+  frame.layoutSizingHorizontal = "HUG";
+  frame.layoutSizingVertical = "HUG";
+  const child = figma.createRectangle();
+  frame.appendChild(child);
+  return { figma, document, frame, child };
+}
+
+describe("the stand-in refuses what Figma refuses", () => {
+  it("a text whose font isn't loaded", async () => {
+    const { figma } = makeStandIn();
+    const text = figma.createText();
+    expect(() => {
+      text.characters = "Save";
+    }).toThrow(/unloaded font "Inter Regular"/);
+    await figma.loadFontAsync(INTER);
+    text.characters = "Save";
+    expect(() => text.setRangeFontName(0, 4, { ...INTER, style: "Bold" })).toThrow(/unloaded/);
+  });
+
+  it("a font that isn't there", async () => {
+    const { figma } = makeStandIn();
+    await expect(figma.loadFontAsync({ family: "Nowhere", style: "Regular" })).rejects.toThrow(
+      /could not be loaded/,
+    );
+  });
+
+  it("more modes, pages or variables than there may be", () => {
+    const { figma } = makeStandIn({ plan: plans.starter });
+    const collection = figma.variables.createVariableCollection("Colours");
+    expect(() => collection.addMode("Dark")).toThrow("in addMode: Limited to 1 modes only");
+    figma.createPage();
+    figma.createPage();
+    expect(() => figma.createPage()).toThrow(/only comes with 3 pages/);
+    for (let at = 0; at < 5000; at++)
+      figma.variables.createVariable(`size/${at}`, collection, "FLOAT");
+    expect(() => figma.variables.createVariable("one/more", collection, "FLOAT")).toThrow(/5,000/);
+  });
+
+  it("two variables of one name, and names it can't write", () => {
+    const { figma } = makeStandIn();
+    const collection = figma.variables.createVariableCollection("Colours");
+    figma.variables.createVariable("core/primary", collection, "COLOR");
+    expect(() => figma.variables.createVariable("core/primary", collection, "COLOR")).toThrow();
+    expect(() => figma.variables.createVariable("a.b", collection, "COLOR")).toThrow(/invalid/);
+  });
+
+  it("a page that hasn't been loaded", () => {
+    const { figma } = makeStandIn();
+    const page = figma.createPage();
+    expect(() => page.children).toThrow(/not been explicitly loaded/);
+    expect(() => page.appendChild(figma.createFrame())).toThrow(/not been explicitly loaded/);
+  });
+
+  it("a layer in the wrong place", () => {
+    const { figma } = makeStandIn();
+    const component = figma.createComponent();
+    const frame = figma.createFrame();
+    expect(() => frame.appendChild(figma.createSection())).toThrow(/section/i);
+    expect(() => component.appendChild(figma.createComponent())).toThrow(/component/);
+    expect(() => frame.appendChild(frame)).toThrow(/itself/);
+    const set = figma.combineAsVariants([component], figma.currentPage);
+    expect(() => set.appendChild(frame)).toThrow(/only have components/);
+  });
+
+  it("a set of nothing, or of what is no component", () => {
+    const { figma } = makeStandIn();
+    expect(() => figma.combineAsVariants([], figma.currentPage)).toThrow(/empty/);
+    const frame = figma.createFrame() as unknown as ComponentNode;
+    expect(() => figma.combineAsVariants([frame], figma.currentPage)).toThrow(/component/);
+  });
+
+  it("the properties of a set whose variants have unequal ones or are there twice", () => {
+    const { figma } = makeStandIn();
+    const nodes = ["size=sm", "size=md, state=default"].map((name) => {
+      const node = figma.createComponent();
+      node.name = name;
+      return node;
+    });
+    const set = figma.combineAsVariants(nodes, figma.currentPage);
+    expect(() => set.componentPropertyDefinitions).toThrow(/existing errors/);
+    if (nodes[1]) nodes[1].name = "size=sm";
+    expect(() => set.componentPropertyDefinitions).toThrow(/existing errors/);
+    if (nodes[1]) nodes[1].name = "size=md";
+    expect(set.componentPropertyDefinitions).toHaveProperty("size");
+  });
+
+  it("to fill a parent without auto layout, and to hug without a layout of its own", () => {
+    const { figma, child } = row();
+    const loose = figma.createRectangle();
+    expect(() => {
+      loose.layoutSizingHorizontal = "FILL";
+    }).toThrow();
+    expect(() => {
+      child.layoutSizingHorizontal = "HUG";
+    }).toThrow();
+    expect(() => {
+      figma.createFrame().layoutSizingVertical = "HUG";
+    }).toThrow();
+  });
+
+  it("a size of nothing, a colour from 0 to 255, and a colour of three with an opacity in it", () => {
+    const { figma } = makeStandIn();
+    const node = figma.createRectangle();
+    expect(() => node.resize(0, 10)).toThrow();
+    expect(() => {
+      node.fills = [{ type: "SOLID", color: { r: 255, g: 0, b: 0 } }];
+    }).toThrow(/0 to 1/);
+    expect(() => {
+      node.fills = [{ type: "SOLID", color: { r: 1, g: 0, b: 0, a: 1 } as never }];
+    }).toThrow(/r, g, b/);
+  });
+
+  it("path data that it can't read", () => {
+    const { figma } = makeStandIn();
+    const node = figma.createVector();
+    const draw = (data: string) => () => {
+      node.vectorPaths = [{ windingRule: "NONZERO", data }];
+    };
+    expect(draw("M0 0L10 10")).toThrow();
+    expect(draw("M 0 0 A 5 5 0 0 1 10 10")).toThrow(/Invalid command at A/);
+    expect(draw("M 0 0 L 10 10 Z")).not.toThrow();
+  });
+
+  it("the shadow with a spread on a frame that neither has a fill nor cuts", () => {
+    const { figma } = makeStandIn();
+    const frame = figma.createFrame();
+    frame.fills = [];
+    const shadow: Effect = {
+      type: "DROP_SHADOW",
+      color: { r: 0, g: 0, b: 0, a: 0.5 },
+      offset: { x: 0, y: 0 },
+      radius: 4,
+      spread: 2,
+      visible: true,
+      blendMode: "NORMAL",
+    };
+    expect(() => {
+      frame.effects = [shadow];
+    }).toThrow(/spread/);
+    frame.fills = [RED];
+    frame.clipsContent = true;
+    frame.effects = [shadow];
+    expect(frame.effects).toHaveLength(1);
+  });
+
+  it("whatever is done to a layer that was removed", () => {
+    const { figma } = makeStandIn();
+    const frame = figma.createFrame();
+    frame.remove();
+    expect(() => {
+      frame.name = "ghost";
+    }).toThrow(/does not exist/);
+  });
+
+  it("an entry of data that is too large", () => {
+    const { figma } = makeStandIn();
+    const long = "x".repeat(101 * 1024);
+    expect(() => figma.createFrame().setSharedPluginData("some_kit", "print", long)).toThrow(
+      /100 kB/,
+    );
+  });
+});
+
+describe("the stand-in lays out as Figma does", () => {
+  const sized = (frame: FrameNode) => [frame.width, frame.height];
+
+  it("makes a frame as large as its children, paddings and lines", () => {
+    const { frame, child } = row();
+    child.resize(40, 20);
+    frame.paddingLeft = 10;
+    frame.paddingRight = 10;
+    expect(sized(frame)).toEqual([60, 20]);
+    frame.strokes = [RED];
+    for (const side of ["Top", "Right", "Bottom", "Left"] as const)
+      frame[`stroke${side}Weight`] = 1;
+    frame.strokesIncludedInLayout = true;
+    expect(sized(frame)).toEqual([62, 22]);
+    expect([child.x, child.y]).toEqual([11, 1]);
+  });
+
+  it("shares what is left among the children that fill", () => {
+    const { figma, frame, child } = row();
+    frame.layoutSizingHorizontal = "FIXED";
+    frame.resize(200, 50);
+    child.resize(50, 20);
+    const others = [figma.createRectangle(), figma.createRectangle()];
+    for (const one of others) {
+      frame.appendChild(one);
+      one.layoutSizingHorizontal = "FILL";
+    }
+    frame.itemSpacing = 10;
+    expect(others.map(({ x, width }) => [x, width])).toEqual([
+      [60, 65],
+      [135, 65],
+    ]);
+  });
+
+  it("puts children in the middle or at the end, and leaves loose ones where they are", () => {
+    const { figma, frame, child } = row();
+    frame.layoutSizingHorizontal = "FIXED";
+    frame.layoutSizingVertical = "FIXED";
+    frame.resize(100, 100);
+    child.resize(20, 20);
+    frame.primaryAxisAlignItems = "CENTER";
+    frame.counterAxisAlignItems = "MAX";
+    expect([child.x, child.y]).toEqual([40, 80]);
+    const loose = figma.createRectangle();
+    frame.appendChild(loose);
+    loose.layoutPositioning = "ABSOLUTE";
+    loose.x = 3;
+    expect([loose.x, child.x]).toEqual([3, 40]);
+  });
+
+  it("asks how large a text is, and breaks it at the width it is given", async () => {
+    const { figma } = makeStandIn({
+      measure: ({ characters }, wide) =>
+        wide === null
+          ? [characters.length * 10, 20]
+          : [wide, 20 * Math.ceil((characters.length * 10) / wide)],
+    });
+    await figma.loadFontAsync(INTER);
+    const text: TextNode = figma.createText();
+    text.characters = "Hello there";
+    expect(text.width).toBe(110);
+    text.textAutoResize = "HEIGHT";
+    text.resize(60, 20);
+    expect([text.width, text.height]).toEqual([60, 40]);
+  });
+});

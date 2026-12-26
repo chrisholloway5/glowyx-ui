@@ -1,0 +1,300 @@
+/**
+ * Draws what is in the stand-in as HTML, the way Figma would show it: by its own numbers and not by the
+ * kit's data, so that a mistake of the plugin shows. A shape is an SVG and a text is text.
+ */
+import type {
+  Effect,
+  Paint,
+  Rgb1,
+  ShadowEffect,
+  VariableAlias,
+} from "../../../apps/figma/src/api.ts";
+import { type Document, weightOf } from "./document.ts";
+import {
+  type StandInBox,
+  StandInFrame,
+  type StandInNode,
+  StandInText,
+  StandInVector,
+} from "./nodes.ts";
+
+export type Mode = "Light" | "Dark";
+type Four = [number, number, number, number];
+
+const n = (x: number) => String(Math.round(x * 1000) / 1000);
+const escaped = (text: string) => text.replace(/[&<>"]/g, (letter) => `&#${letter.charCodeAt(0)};`);
+
+/** A rectangle with four corners, as path data. Corners that are too large for it shrink together. */
+function rounded(x: number, y: number, width: number, height: number, corners: Four): string {
+  const [w, h] = [Math.max(0, width), Math.max(0, height)];
+  const [a, b, c, d] = corners;
+  const less = Math.min(
+    1,
+    ...(
+      [
+        [w, a + b],
+        [h, b + c],
+        [w, c + d],
+        [h, d + a],
+      ] as const
+    ).map(([side, sum]) => (sum > 0 ? side / sum : 1)),
+  );
+  const [tl, tr, br, bl] = corners.map((corner) => Math.max(0, corner * less)) as Four;
+  const arc = (r: number, dx: number, dy: number) =>
+    r > 0 ? `a${n(r)} ${n(r)} 0 0 1 ${n(dx)} ${n(dy)}` : "";
+  return [
+    `M${n(x + tl)} ${n(y)}H${n(x + w - tr)}${arc(tr, tr, tr)}`,
+    `V${n(y + h - br)}${arc(br, -br, br)}`,
+    `H${n(x + bl)}${arc(bl, -bl, -bl)}`,
+    `V${n(y + tl)}${arc(tl, tl, -tl)}Z`,
+  ].join("");
+}
+
+export class Picture {
+  readonly #document: Document;
+  readonly #mode: Mode;
+  #last = 0;
+
+  constructor(document: Document, mode: Mode) {
+    this.#document = document;
+    this.#mode = mode;
+  }
+
+  #colour(color: Rgb1, bound?: { color?: VariableAlias }): string {
+    const variable = bound?.color && this.#document.variable(bound.color.id);
+    const { r, g, b, a = 1 } = (variable ? variable.value(this.#mode) : color) as Rgb1;
+    return `rgb(${[r, g, b].map((part) => n(part * 255)).join(" ")} / ${n(a)})`;
+  }
+
+  /** A paint as a value for `fill`, with what has to be defined for it. */
+  #paint(paint: Paint, width: number, height: number): { value: string; defs: string } {
+    if (paint.type === "SOLID") {
+      const { color, opacity = 1, boundVariables } = paint;
+      return { value: this.#colour({ ...color, a: opacity }, boundVariables), defs: "" };
+    }
+    const id = `p${++this.#last}`;
+    if (paint.type === "IMAGE") {
+      const bytes = this.#document.images.get(paint.imageHash ?? "");
+      const fit = paint.scaleMode === "FIT" ? "meet" : "slice";
+      const source = `data:image/png;base64,${Buffer.from(bytes ?? []).toString("base64")}`;
+      return {
+        value: `url(#${id})`,
+        defs: `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${n(width)}" height="${n(height)}"><image href="${source}" width="${n(width)}" height="${n(height)}" preserveAspectRatio="xMidYMid ${fit}"/></pattern>`,
+      };
+    }
+    // Figma's matrix goes from the box to the gradient, and SVG's the other way.
+    const [[a, c, e], [b, d, f]] = paint.gradientTransform;
+    const [A, B, C, D] = [a / (width || 1), b / (width || 1), c / (height || 1), d / (height || 1)];
+    const det = A * D - B * C || 1e-9;
+    const back = [
+      D / det,
+      -B / det,
+      -C / det,
+      A / det,
+      (C * f - D * e) / det,
+      (B * e - A * f) / det,
+    ];
+    const stops = paint.gradientStops
+      .map(
+        ({ position, color, boundVariables }) =>
+          `<stop offset="${n(position)}" stop-color="${this.#colour(color, boundVariables)}"/>`,
+      )
+      .join("");
+    const matrix = `matrix(${back.map((x) => x.toFixed(6)).join(" ")})`;
+    const shared = `id="${id}" gradientUnits="userSpaceOnUse" gradientTransform="${matrix}"`;
+    return {
+      value: `url(#${id})`,
+      defs:
+        paint.type === "GRADIENT_LINEAR"
+          ? `<linearGradient ${shared} x1="0" y1="0" x2="1" y2="0">${stops}</linearGradient>`
+          : `<radialGradient ${shared} cx="0.5" cy="0.5" r="0.5">${stops}</radialGradient>`,
+    };
+  }
+
+  #shadow(effect: ShadowEffect, width: number, height: number, corners: Four): string {
+    const { offset, radius, spread = 0 } = effect;
+    const colour = this.#colour(effect.color, effect.boundVariables);
+    const id = `c${++this.#last}`;
+    const own = rounded(0, 0, width, height, corners);
+    const far = 400;
+    const around = `M${-far} ${-far}H${n(width + far)}V${n(height + far)}H${-far}Z`;
+    const grown = corners.map((corner) => (corner > 0 ? Math.max(0, corner + spread) : 0)) as Four;
+    const shrunk = corners.map((corner) => Math.max(0, corner - spread)) as Four;
+    const soft = `style="filter:blur(${n(radius / 2)}px)"`;
+    if (effect.type === "DROP_SHADOW") {
+      const shape = rounded(
+        offset.x - spread,
+        offset.y - spread,
+        width + 2 * spread,
+        height + 2 * spread,
+        grown,
+      );
+      return `<clipPath id="${id}"><path clip-rule="evenodd" d="${around}${own}"/></clipPath><g clip-path="url(#${id})"><path d="${shape}" fill="${colour}" ${soft}/></g>`;
+    }
+    const hole = rounded(
+      offset.x + spread,
+      offset.y + spread,
+      width - 2 * spread,
+      height - 2 * spread,
+      shrunk,
+    );
+    return `<clipPath id="${id}"><path d="${own}"/></clipPath><g clip-path="url(#${id})"><path fill-rule="evenodd" d="${around}${hole}" fill="${colour}" ${soft}/></g>`;
+  }
+
+  /** Lines inside or outside the edge, as the area between two rectangles. */
+  #line(node: StandInBox, width: number, height: number, corners: Four): string {
+    const [stroke] = node.strokes;
+    if (!stroke) return "";
+    const weights: Four = [
+      node.strokeTopWeight,
+      node.strokeRightWeight,
+      node.strokeBottomWeight,
+      node.strokeLeftWeight,
+    ];
+    if (weights.every((weight) => weight === 0)) return "";
+    const { value, defs } = this.#paint(stroke, width, height);
+    const [t, r, b, l] = weights;
+    if (node.dashPattern.length > 0) {
+      const middle = rounded(l / 2, t / 2, width - (l + r) / 2, height - (t + b) / 2, corners);
+      return `${defs}<path d="${middle}" fill="none" stroke="${value}" stroke-width="${n(t)}" stroke-dasharray="${node.dashPattern.map(n).join(" ")}"/>`;
+    }
+    const sides = [Math.min(t, l), Math.min(t, r), Math.min(b, r), Math.min(b, l)];
+    const own = rounded(0, 0, width, height, corners);
+    const other =
+      node.strokeAlign === "OUTSIDE"
+        ? rounded(
+            -l,
+            -t,
+            width + l + r,
+            height + t + b,
+            corners.map((corner, at) => (corner > 0 ? corner + (sides[at] ?? 0) : 0)) as Four,
+          )
+        : rounded(
+            l,
+            t,
+            width - l - r,
+            height - t - b,
+            corners.map((corner, at) => Math.max(0, corner - (sides[at] ?? 0))) as Four,
+          );
+    return `${defs}<path fill-rule="evenodd" d="${own}${other}" fill="${value}"/>`;
+  }
+
+  #svg(inside: string): string {
+    return (
+      inside &&
+      `<svg width="1" height="1" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">${inside}</svg>`
+    );
+  }
+
+  #text(node: StandInText): string {
+    const runs: { look: StandInText["letters"][number]; text: string }[] = [];
+    for (const [at, look] of node.letters.entries()) {
+      const last = runs.at(-1);
+      const letter = node.characters[at] ?? "";
+      if (last && last.look === look) last.text += letter;
+      else runs.push({ look, text: letter });
+    }
+    const spans = runs.map(({ look, text }) => {
+      const { weight, italic } = weightOf(look.font.style);
+      const [fill] = look.fills;
+      const spacing =
+        look.spacing.unit === "PIXELS"
+          ? `${n(look.spacing.value)}px`
+          : `${n(look.spacing.value / 100)}em`;
+      const style = [
+        `font:${italic ? "italic " : ""}${weight} ${n(look.size)}px "${look.font.family}"`,
+        `letter-spacing:${spacing}`,
+        "value" in look.line ? `line-height:${n(look.line.value)}px` : "line-height:normal",
+        `color:${fill?.type === "SOLID" ? this.#colour({ ...fill.color, a: fill.opacity ?? 1 }, fill.boundVariables) : "transparent"}`,
+        ...(look.decoration === "NONE"
+          ? []
+          : [`text-decoration:${look.decoration === "UNDERLINE" ? "underline" : "line-through"}`]),
+        ...(look.case === "UPPER" ? ["text-transform:uppercase"] : []),
+      ];
+      return `<span style='${style.join(";")}'>${escaped(text)}</span>`;
+    });
+    const [first] = node.letters;
+    const line = first && "value" in first.line ? `${n(first.line.value)}px` : "normal";
+    const hugs = node.textAutoResize === "WIDTH_AND_HEIGHT";
+    const cut = node.textTruncation === "ENDING" && node.maxLines;
+    const style = [
+      // The letters of a line stand on it as in a browser, whatever the font of the page is.
+      `font:${n(first?.size ?? 12)}px/${line} "${first?.font.family}"`,
+      `text-align:${node.textAlignHorizontal.toLowerCase()}`,
+      `white-space:${hugs ? "pre" : "pre-wrap"}`,
+      ...(cut === 1 ? ["white-space:pre;overflow:hidden;text-overflow:ellipsis"] : []),
+      ...(cut && cut > 1
+        ? [
+            `display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:${cut}`,
+          ]
+        : []),
+    ];
+    return `<div style='position:absolute;left:0;top:0;width:${hugs ? "max-content" : `${n(node.width)}px`};${style.join(";")}'>${spans.join("")}</div>`;
+  }
+
+  #vector(node: StandInVector): string {
+    const { width, height } = node;
+    const [fill] = node.fills;
+    const [stroke] = node.strokes;
+    const inside = fill && this.#paint(fill, width, height);
+    const line = stroke && this.#paint(stroke, width, height);
+    const cap = { ROUND: "round", SQUARE: "square" }[node.strokeCap] ?? "butt";
+    const join = { ROUND: "round", BEVEL: "bevel" }[node.strokeJoin] ?? "miter";
+    const pen = line
+      ? ` stroke="${line.value}" stroke-width="${n(node.strokeWeight)}" stroke-linecap="${cap}" stroke-linejoin="${join}"${node.dashPattern.length > 0 ? ` stroke-dasharray="${node.dashPattern.map(n).join(" ")}"` : ""}`
+      : "";
+    const paths = node.vectorPaths.map(({ data, windingRule }) => {
+      const filled = inside && windingRule !== "NONE" ? inside.value : "none";
+      return `<path d="${data}" fill="${filled}" fill-rule="${windingRule === "EVENODD" ? "evenodd" : "nonzero"}"${pen}/>`;
+    });
+    return this.#svg(`${inside?.defs ?? ""}${line?.defs ?? ""}${paths.join("")}`);
+  }
+
+  /** A layer and all in it. Its corner goes where it is told, or where the layer lies in its parent. */
+  draw(node: StandInNode, [x, y]: readonly [number, number] = [node.x, node.y]): string {
+    const { width, height } = node;
+    const style = [
+      `position:absolute;left:${n(x)}px;top:${n(y)}px;width:${n(width)}px;height:${n(height)}px`,
+      ...(node.opacity < 1 ? [`opacity:${n(node.opacity)}`] : []),
+    ];
+    let inside = "";
+    if (node instanceof StandInText) inside = this.#text(node);
+    else if (node instanceof StandInVector) inside = this.#vector(node);
+    else {
+      const box = node as StandInBox;
+      const corners: Four = [
+        box.topLeftRadius,
+        box.topRightRadius,
+        box.bottomRightRadius,
+        box.bottomLeftRadius,
+      ];
+      const own = rounded(0, 0, width, height, corners);
+      const shadows = box.effects.filter(
+        (one): one is ShadowEffect => one.type !== "BACKGROUND_BLUR",
+      );
+      const of = (type: Effect["type"]) =>
+        shadows
+          .filter((one) => one.type === type)
+          .reverse()
+          .map((one) => this.#shadow(one, width, height, corners))
+          .join("");
+      const fills = box.fills.map((fill) => {
+        const { value, defs } = this.#paint(fill, width, height);
+        return `${defs}<path d="${own}" fill="${value}"/>`;
+      });
+      const blur = box.effects.find(({ type }) => type === "BACKGROUND_BLUR");
+      const round = `border-radius:${corners.map((corner) => `${n(corner)}px`).join(" ")}`;
+      const behind = blur
+        ? `<div style="position:absolute;inset:0;${round};backdrop-filter:blur(${n(blur.radius / 2)}px)"></div>`
+        : "";
+      const children =
+        node instanceof StandInFrame ? node.children.map((child) => this.draw(child)).join("") : "";
+      const clipped =
+        node instanceof StandInFrame && node.clipsContent && children
+          ? `<div style="position:absolute;inset:0;overflow:hidden;${round}">${children}</div>`
+          : children;
+      inside = `${behind}${this.#svg(of("DROP_SHADOW") + fills.join("") + of("INNER_SHADOW"))}${clipped}${this.#svg(this.#line(box, width, height, corners))}`;
+    }
+    return `<div data-name="${escaped(node.name)}" style="${style.join(";")}">${inside}</div>`;
+  }
+}
