@@ -46,9 +46,9 @@ The components draw what your app gives them, in the browser or on your server. 
 
 You can count on this:
 
-- **Text stays text.** No component takes HTML from you, so what somebody typed is shown and never run.
+- **Text stays text.** No component has a prop of its own for HTML, so what somebody typed is shown and never run. React's `dangerouslySetInnerHTML` works on them as on any element.
 - **Nothing is sent by itself.** There is no tracking. A component asks another server only when you give it an address there, such as that of a picture, a sound or a video.
-- **A `Link` never runs a script.** With an address that begins with `javascript:` its words stay, and nobody can press them.
+- **A `Link` doesn't follow `javascript:`.** When such an address is in its `href`, or in the `href` or `to` of the router's link in `render`, the words stay, and nobody can press them.
 - **`toCsv` and `toTsv` keep a spreadsheet from running a cell as a formula**, unless you ask for it.
 - **A Content Security Policy can be on.** The docs say [what it has to allow](https://glowyx-ui.com/docs/content-security-policy/).
 
