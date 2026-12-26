@@ -183,7 +183,10 @@ for (const { id, pages, size } of templates) {
       expect(await page.evaluate(() => "stayed" in window)).toBe(true);
     });
 
-    test("opens a page also when what is fetched ahead of it breaks off", async ({ page, context }) => {
+    test("opens a page also when what is fetched ahead of it breaks off", async ({
+      page,
+      context,
+    }) => {
       test.skip(further.length === 0, "it has one page");
       const { link, heading } = await besideLink(page, context);
       // Next.js draws nothing where a page should be if its prefetch breaks off after the page's own answer.
