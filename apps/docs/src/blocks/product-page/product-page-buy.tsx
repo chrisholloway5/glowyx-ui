@@ -206,7 +206,7 @@ function Guide(props: GuideProps) {
       >
         {labels.guide}
       </Button>
-      <InlineMessage tone="error" live="polite" className="basis-full empty:hidden">
+      <InlineMessage tone="error" live="polite" className="basis-full">
         {state === "lost" ? labels.guideLost : null}
       </InlineMessage>
       {Table && <Table {...props} open={open} onOpenChange={setOpen} opener={opener} />}
