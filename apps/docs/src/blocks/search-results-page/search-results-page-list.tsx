@@ -144,7 +144,7 @@ export function SearchResultsList({
 
   const [held, setHeld] = useState(() => {
     const answer = first ?? (search === sampleSearch ? searchIndex(q, kind, page) : null);
-    return answer && isAsked ? { key, q, answer } : null;
+    return answer && isAsked ? { key, q, kind, page, answer } : null;
   });
   const [failed, setFailed] = useState<string | null>(null);
   const [running, setRunning] = useState<string | null>(null);
@@ -165,7 +165,7 @@ export function SearchResultsList({
       (answer) => {
         // It came too late: other words stand in the field by now.
         if (signal.aborted) return;
-        setHeld({ key, q, answer });
+        setHeld({ key, q, kind, page, answer });
         setFailed(null);
         setRunning(null);
       },
@@ -185,7 +185,9 @@ export function SearchResultsList({
   const answer = held?.answer;
   const counts = answer?.counts ?? {};
   const everything = kinds.reduce((sum, one) => sum + (counts[one] ?? 0), 0);
-  const total = kind ? (counts[kind] ?? 0) : everything;
+  /** What stands there may still be the kind and the page from before. */
+  const heldKind = held ? held.kind : kind;
+  const total = heldKind ? (counts[heldKind] ?? 0) : everything;
   const pageCount = Math.max(1, Math.ceil(total / perPage));
   const number = new Intl.NumberFormat(locale);
 
@@ -238,8 +240,8 @@ export function SearchResultsList({
         ? labels.searching
         : isNothing
           ? labels.nothing(shownFor)
-          : isOtherKind && kind
-            ? labels.nothingIn(labels.kinds[kind], shownFor)
+          : isOtherKind && heldKind
+            ? labels.nothingIn(labels.kinds[heldKind]?.all ?? heldKind, shownFor)
             : labels.found(number.format(total), shownFor, total);
   const said = isAsked ? title || "" : isShort(q) ? labels.short : "";
 
@@ -296,7 +298,7 @@ export function SearchResultsList({
                 setState({ kind: kinds.find((one) => one === chosen) ?? null }, { history: "push" })
               }
               locale={locale}
-              className="@5xl/section:flex-col @5xl/section:items-start @5xl/section:self-start"
+              className="@5xl/section:*:data-[slot=choice-chips-row]:flex-col @5xl/section:*:data-[slot=choice-chips-row]:items-start"
             >
               <ChoiceChip value="all" count={held ? everything : undefined}>
                 {labels.all}
@@ -308,7 +310,7 @@ export function SearchResultsList({
                   count={held ? (counts[one] ?? 0) : undefined}
                   disabled={held !== null && !counts[one] && one !== kind}
                 >
-                  {labels.kinds[one]}
+                  {labels.kinds[one]?.all}
                 </ChoiceChip>
               ))}
             </ChoiceChips>
@@ -394,18 +396,15 @@ export function SearchResultsList({
             )}
 
             {isAsked && !hasFailed && answer && total > 0 && (
-              <div
-                // Results that have to wait for the next ones step back, but not for a moment only.
-                className={cn("transition-opacity", isLoading && "opacity-60 delay-300")}
-              >
-                {answer.best && page === 1 && !kind && (
+              <div>
+                {answer.best && held?.page === 1 && !heldKind && (
                   <Best best={answer.best} label={labels.best} as={Title} />
                 )}
                 <ol
                   // Safari takes a list without numbers for none.
                   // biome-ignore lint/a11y/noRedundantRoles: see above
                   role="list"
-                  start={(page - 1) * perPage + 1}
+                  start={((held?.page ?? 1) - 1) * perPage + 1}
                   className="mt-2 list-none divide-y divide-border p-0"
                 >
                   {answer.results.map((result) => (
@@ -430,23 +429,26 @@ export function SearchResultsList({
                           {...to({ page: Math.max(1, page - 1) })}
                         />
                       </PaginationItem>
-                      {paginationRange({ page: Math.min(page, pageCount), pageCount }).map(
-                        (one, at) => (
-                          <PaginationItem key={one === "ellipsis" ? `gap-${at}` : one}>
-                            {one === "ellipsis" ? (
-                              <PaginationEllipsis label={labels.morePages} />
-                            ) : (
-                              <PaginationLink
-                                current={one === page}
-                                aria-label={labels.page(number.format(one))}
-                                {...to({ page: one })}
-                              >
-                                {number.format(one)}
-                              </PaginationLink>
-                            )}
-                          </PaginationItem>
-                        ),
-                      )}
+                      {paginationRange({
+                        page: Math.min(page, pageCount),
+                        pageCount,
+                        siblings: 0,
+                      }).map((one, at) => (
+                        <PaginationItem key={one === "ellipsis" ? `gap-${at}` : one}>
+                          {one === "ellipsis" ? (
+                            <PaginationEllipsis label={labels.morePages} />
+                          ) : (
+                            <PaginationLink
+                              // At once, as the answer to the press: the results follow.
+                              current={one === page}
+                              aria-label={labels.page(number.format(one))}
+                              {...to({ page: one })}
+                            >
+                              {number.format(one)}
+                            </PaginationLink>
+                          )}
+                        </PaginationItem>
+                      ))}
                       <PaginationItem>
                         <PaginationNext
                           label={labels.next}
@@ -480,7 +482,8 @@ function Found({
   locale: string;
   as: "h2";
 }) {
-  const Icon = kind === "file" ? null : icons[kind];
+  // A kind that the server has and this file doesn't know is a page like any other.
+  const Icon = kind === "file" ? null : (icons[kind] ?? FileTextIcon);
   const ending = /\.([a-z\d]{2,4})(?:[?#]|$)/i.exec(href)?.[1]?.toUpperCase();
   const path = kind === "file" ? [] : pathOf(href);
   return (
@@ -504,7 +507,7 @@ function Found({
           )}
           {kind === "file" && ending
             ? labels.file(ending, size === undefined ? null : formatBytes(size, { locale }))
-            : labels.kinds[kind]}
+            : labels.kinds[kind]?.one}
         </span>
         {date && <time dateTime={date}>{formatDate(date, { locale, dateStyle: "medium" })}</time>}
         {path.length > 0 && (
@@ -537,7 +540,13 @@ function Best({
       <Badge variant="secondary">{label}</Badge>
       <Title className="mt-3 font-semibold text-lg leading-snug">{best.title}</Title>
       <p className="mt-1 text-pretty text-muted-foreground">{best.text}</p>
-      <a href={best.link.href} className={cn(buttonVariants({ variant: "outline" }), "mt-4")}>
+      <a
+        href={best.link.href}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "wrap-anywhere mt-4 h-auto min-h-10 max-w-full whitespace-normal py-2 text-center",
+        )}
+      >
         {best.link.label}
         <ArrowRightIcon aria-hidden="true" className="rtl:rotate-180" />
       </a>

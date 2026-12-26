@@ -23,7 +23,7 @@ export default {
     },
     {
       text: 'Your own search is one function, handed over in a file with "use client". It gives as many results as `perPage` says, and how many there are of each kind for these words, also while one kind is chosen. An error that it throws is shown with a button to try again.',
-      code: 'const search: Search = async (query, { kind, page, signal }) => {\n  const asked = new URLSearchParams({ q: query, kind: kind ?? "", page: String(page) });\n  const response = await fetch(`/api/search?${asked}`, { signal });\n  if (!response.ok) throw new Error(response.statusText);\n  return response.json();\n};\n\n<SearchResultsPage search={search} />',
+      code: 'const search: Search = async (query, { kind, page, signal }) => {\n  const asked = new URLSearchParams({ q: query, kind: kind ?? "", page: String(page) });\n  const response = await fetch("/api/search?" + asked, { signal });\n  if (!response.ok) throw new Error(response.statusText);\n  return response.json();\n};\n\n<SearchResultsPage search={search} />',
     },
     {
       text: "A site of some hundred pages needs no server for it: write the list in `search-results-page-index.ts` while you build the site. It comes along with this page only, and takes words in quotes as they stand.",
@@ -53,5 +53,5 @@ export default {
   accessibility:
     "The field stands in a search landmark and has a label that everybody sees. It keeps the focus while people type, and the number of results is said once they stop. The results are an ordered list below a heading with their number. After another page of results the focus is on that heading, as the link that was pressed belongs to the page before. A found word is a `mark` with a ground on which it can be read in both modes.",
   motion:
-    "Results that have to wait for the next ones turn paler after a moment, and shapes stand in for the very first. With reduced motion the shapes don't pulse.",
+    "None but the sign that turns in the field while a search takes its time, and the shapes that stand in for the very first results. With reduced motion the shapes don't pulse.",
 } as const satisfies Item;

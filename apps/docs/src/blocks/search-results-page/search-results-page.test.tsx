@@ -153,6 +153,23 @@ it("keeps the results while the next ones are on their way, but not once the fie
   expect(heading()).toBe(labels.searching);
 });
 
+it("keeps what belongs to the page before until the next page is there", async () => {
+  let answer: (one: data.Answer) => void = () => {};
+  const search: data.Search = () => new Promise((resolve) => (answer = resolve));
+  render(<SearchResultsPage search={search} first={searchIndex("bins", null, 1)} />);
+  fireEvent.click(screen.getByRole("link", { name: "Page 2" }));
+  expect(screen.getByText(labels.best)).toBeTruthy();
+  // The press is answered at once.
+  expect(screen.getByRole("link", { name: "Page 2" }).getAttribute("aria-current")).toBe("page");
+  await act(async () => answer(searchIndex("bins", null, 2)));
+  expect(screen.queryByText(labels.best)).toBeNull();
+  expect(screen.getByText("Bin calendar 2026")).toBeTruthy();
+  fireEvent.click(screen.getByRole("radio", { name: /Files/ }));
+  expect(heading()).toBe("34 results for “bins”");
+  await act(async () => answer(searchIndex("bins", "file", 1)));
+  expect(heading()).toBe("5 results for “bins”");
+});
+
 it("says that the search has failed, keeps the words, and tries again", async () => {
   const search = vi
     .fn<data.Search>()
@@ -231,7 +248,7 @@ it("takes an old link to a page that is gone to the last one", async () => {
 });
 
 it("has no row of kinds where there is only one", () => {
-  render(<SearchResultsPage labels={{ kinds: { page: "Pages" } as typeof labels.kinds }} />);
+  render(<SearchResultsPage labels={{ kinds: { page: { all: "Pages", one: "Page" } } }} />);
   expect(screen.queryByRole("radiogroup")).toBeNull();
 });
 

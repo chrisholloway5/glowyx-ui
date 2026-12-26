@@ -75,13 +75,14 @@ export const labels = {
   /** Names the chips. */
   kindsLabel: "Show",
   all: "Everything",
+  /** What a chip says, and what a single one of them is. Leave out what you don't have. */
   kinds: {
-    page: "Pages",
-    help: "Help",
-    news: "News",
-    file: "Files",
-    person: "People",
-  } as Record<Kind, string>,
+    page: { all: "Pages", one: "Page" },
+    help: { all: "Help", one: "Help" },
+    news: { all: "News", one: "News" },
+    file: { all: "Files", one: "File" },
+    person: { all: "People", one: "Person" },
+  } as Partial<Record<Kind, { all: string; one: string }>>,
   /** `count` is written already, `number` is for the plural. */
   found: (count: string, words: string, number: number) =>
     `${count} ${number === 1 ? "result" : "results"} for “${words}”`,
@@ -94,7 +95,7 @@ export const labels = {
   nothing: (words: string) => `Nothing found for “${words}”`,
   nothingIn: (kind: string, words: string) => `Nothing for “${words}” in ${kind}`,
   showAll: (count: string) => `Show all ${count}`,
-  near: "Did you mean",
+  near: "These words find something",
   popular: "Or go to a page that many people look for",
   ask: "Or ask a person",
   failed: "The search doesn’t answer",
