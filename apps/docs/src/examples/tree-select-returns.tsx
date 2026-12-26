@@ -51,7 +51,7 @@ function Rooms({ returns, label, start }: (typeof kinds)[number]) {
 
 export default function TreeSelectReturns() {
   return (
-    <div className="grid w-full max-w-3xl gap-6 sm:grid-cols-3">
+    <div className="grid w-full max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-6">
       {kinds.map((kind) => (
         <Rooms key={kind.returns} {...kind} />
       ))}
