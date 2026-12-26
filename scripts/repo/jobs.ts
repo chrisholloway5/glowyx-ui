@@ -101,9 +101,11 @@ export function outputsOf(plan: Plan): string {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [before] = process.argv.slice(2);
-  const { paths, written } = before ? changesSince(before) : { paths: [], written: undefined };
+  const { paths, written, fonts } = before
+    ? changesSince(before)
+    : { paths: [], written: undefined, fonts: undefined };
   const library = await loadLibrary();
-  const plan = planFor(library, touched(paths, library, written));
+  const plan = planFor(library, touched(paths, library, written, fonts));
   console.log(outputsOf(plan));
   console.error(plan.words);
   const { GITHUB_STEP_SUMMARY: summary } = process.env;
