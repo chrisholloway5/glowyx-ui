@@ -81,7 +81,12 @@ test("on a phone the bar says which call is in sight, and its list leads to anot
   await openPiece(page, show);
   await goTo(page, "list-payments");
   const bar = page.getByRole("button", { name: "Calls: List payments" });
-  await bar.click();
+  await expect(bar).toBeVisible();
+  // Going into the bar moves nothing.
+  const before = await page.evaluate(() => scrollY);
+  await bar.focus();
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+  await page.keyboard.press("Enter");
   const sheet = page.getByRole("dialog", { name: "Calls" });
   await expect(sheet.getByRole("link", { name: /^List payments/ })).toBeFocused();
   await sheet.getByRole("link", { name: /^Read a refund/ }).click();

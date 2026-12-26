@@ -144,7 +144,8 @@ export function ApiCalls({ groups, title, skipTo, labels }: ApiCallsProps) {
       </div>
       <div
         ref={inset}
-        className="sticky top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-20 -mx-(--glowyx-container-side) h-11 border-border border-b bg-background lg:hidden noscript:hidden print:hidden"
+        // The page keeps clear of what is under the bar, and would jump for its own button without this.
+        className="*:scroll-mt-[calc(-1rem-var(--glowyx-inset-top,0px))] sticky top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-20 -mx-(--glowyx-container-side) h-11 border-border border-b bg-background lg:hidden noscript:hidden print:hidden"
       >
         <Drawer
           open={isShown}
