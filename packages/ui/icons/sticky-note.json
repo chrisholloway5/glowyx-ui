@@ -2,6 +2,6 @@
   "id": "sticky-note",
   "title": "Sticky note",
   "category": "work",
-  "tags": ["memo", "reminder", "annotation", "quick note"],
+  "tags": ["memo", "reminder", "annotation", "quick note", "annotation of a diagram"],
   "shapes": [{ "part": "sticky-note" }]
 }

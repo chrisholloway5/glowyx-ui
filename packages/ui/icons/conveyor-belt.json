@@ -2,7 +2,7 @@
   "id": "conveyor-belt",
   "title": "Conveyor belt",
   "category": "manufacturing",
-  "tags": ["production", "transport", "packages", "sorting"],
+  "tags": ["production", "transport", "packages", "sorting", "assembly line"],
   "shapes": [
     { "role": "body", "rect": [2.25, 14.25, 19.5, 6, 3] },
     {

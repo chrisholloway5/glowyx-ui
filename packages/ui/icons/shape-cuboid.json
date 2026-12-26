@@ -2,7 +2,7 @@
   "id": "shape-cuboid",
   "title": "Shape cuboid",
   "category": "shapes",
-  "tags": ["3d", "block", "geometry", "solid"],
+  "tags": ["3d", "block", "geometry", "solid", "deployment node"],
   "shapes": [
     {
       "role": "body",

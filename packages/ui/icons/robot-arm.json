@@ -2,7 +2,7 @@
   "id": "robot-arm",
   "title": "Robot arm",
   "category": "tools",
-  "tags": ["automation", "manufacturing", "assembly", "industry"],
+  "tags": ["automation", "manufacturing", "assembly", "industry", "assembly line"],
   "mirror": true,
   "shapes": [
     {
