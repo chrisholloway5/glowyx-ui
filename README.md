@@ -23,7 +23,7 @@
 
 </div>
 
-Glowyx UI is a free React library of <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->1,506 icons<!-- /sync:icons -->, <!-- sync:hooks -->102 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->130 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
+Glowyx UI is a free React library of <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. There are also <!-- sync:icons -->2,342 icons<!-- /sync:icons -->, <!-- sync:hooks -->102 hooks<!-- /sync:hooks --> and <!-- sync:fonts -->130 fonts<!-- /sync:fonts -->. Install it as a package, like MUI, or copy a component's source into your project, like shadcn/ui. Both come from the same files, and the package works with or without Tailwind CSS.
 
 ```bash
 npm install glowyx-ui
@@ -67,7 +67,7 @@ Counted in every variant, size and state you can ask for with props, the library
 
 <!-- /sync:groups -->
 
-The icons aren't in the table: there are <!-- sync:icons -->1,506 icons<!-- /sync:icons -->, each in five styles. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for.
+The icons aren't in the table: there are <!-- sync:icons -->2,342 icons<!-- /sync:icons -->, each in five styles. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for.
 
 **To find a piece,** press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility. The wiki's [catalogue](https://github.com/chrisholloway5/glowyx-ui/wiki/Component-Catalogue) has everything in the table on one page, each with a line about what it is.
 
