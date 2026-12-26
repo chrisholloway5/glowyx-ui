@@ -25,7 +25,7 @@ const before = "calc(100% + .3em)";
 // The lit edge is a narrow band that runs over the front of the ink and out at the other end.
 const band = "max(3px,.07em)";
 
-// Physical sides: the front runs towards one, and which one is `start` is asked below.
+// Left and right as they are: the front runs towards one, and which one is `start` is asked below.
 const sides = {
   right: (front: string, back: string) => `inset(-.3em ${front} -.3em ${back})`,
   left: (front: string, back: string) => `inset(-.3em ${back} -.3em ${front})`,

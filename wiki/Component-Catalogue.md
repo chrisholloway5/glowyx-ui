@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->548 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->549 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -19,7 +19,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Overlays](#overlays) (23) ·
 [Feedback](#feedback) (42) ·
 [Charts](#charts) (68) ·
-[Text effects](#text-effects) (11) ·
+[Text effects](#text-effects) (12) ·
 [Background effects](#background-effects) (7) ·
 [Interactive effects](#interactive-effects) (26) ·
 [Animated icons](#animated-icons) (33) ·
@@ -465,6 +465,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Count Up](https://glowyx-ui.com/docs/components/count-up/) | A number that counts up in light, each digit cooling to the text colour as it settles. |
 | [Gradient Text](https://glowyx-ui.com/docs/components/gradient-text/) | Text painted with a slowly moving gradient. The words stay real, selectable text. |
 | [Media Text](https://glowyx-ui.com/docs/components/media-text/) | Large letters that show a picture, a video or moving light. |
+| [Outline Text](https://glowyx-ui.com/docs/components/outline-text/) | Outlined letters that fill with ink on view, hover or scroll, or near the pointer. |
 | [Rotating Text](https://glowyx-ui.com/docs/components/rotating-text/) | One word at a time in the same place, for the end of a headline. |
 | [Scramble Text](https://glowyx-ui.com/docs/components/scramble-text/) | Text that comes through as static and resolves into words. |
 | [Shimmer Text](https://glowyx-ui.com/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |

@@ -292,6 +292,7 @@ export const drawings = {
   "order-card": () => import("../variants/order-card.tsx"),
   "order-summary": () => import("../variants/order-summary.tsx"),
   "otp-field": () => import("../variants/otp-field.tsx"),
+  "outline-text": () => import("../variants/outline-text.tsx"),
   "overflow-list": () => import("../variants/overflow-list.tsx"),
   "page-dots": () => import("../variants/page-dots.tsx"),
   "page-header": () => import("../variants/page-header.tsx"),

@@ -4574,6 +4574,18 @@
       ]
     },
     {
+      "name": "outline-text",
+      "type": "registry:ui",
+      "title": "Outline Text",
+      "description": "Outlined letters that fill with ink on view, hover or scroll, or near the pointer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/outline-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rotating-text",
       "type": "registry:ui",
       "title": "Rotating Text",

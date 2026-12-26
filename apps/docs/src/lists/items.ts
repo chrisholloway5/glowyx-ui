@@ -703,6 +703,7 @@ import orderCardItem from "../content/items/order-card.ts";
 import orderStatesItem from "../content/items/order-states.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
+import outlineTextItem from "../content/items/outline-text.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
 import packingLayoutItem from "../content/items/packing-layout.ts";
@@ -1631,6 +1632,7 @@ export const items = listOf(
   countUpItem,
   gradientTextItem,
   mediaTextItem,
+  outlineTextItem,
   rotatingTextItem,
   scrambleTextItem,
   shimmerTextItem,

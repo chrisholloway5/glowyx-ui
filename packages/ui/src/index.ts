@@ -691,6 +691,11 @@ export {
   type OrbitRingProps,
 } from "./components/effects/orbit.js";
 export {
+  OutlineText,
+  type OutlineTextOwnProps,
+  type OutlineTextProps,
+} from "./components/effects/outline-text.js";
+export {
   Particles,
   type ParticlesOwnProps,
   type ParticlesProps,

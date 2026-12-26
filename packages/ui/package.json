@@ -1588,6 +1588,10 @@
       "types": "./dist/components/ui/otp-field.d.ts",
       "default": "./dist/components/ui/otp-field.js"
     },
+    "./outline-text": {
+      "types": "./dist/components/effects/outline-text.d.ts",
+      "default": "./dist/components/effects/outline-text.js"
+    },
     "./overflow-list": {
       "types": "./dist/components/ui/overflow-list.d.ts",
       "default": "./dist/components/ui/overflow-list.js"
