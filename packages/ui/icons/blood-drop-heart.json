@@ -1,0 +1,14 @@
+{
+  "id": "blood-drop-heart",
+  "title": "Blood drop with heart",
+  "category": "medicine",
+  "tags": [
+    "loved blood",
+    "liked blood",
+    "blood wishlist",
+    "health blood",
+    "loved donation",
+    "liked donation"
+  ],
+  "shapes": [{ "part": "blood-drop" }, { "part": "badge-heart" }]
+}
