@@ -164,6 +164,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-item-list-picture-size": ["1.75rem", "3rem"],
   "glowyx-item-list-radius": ["var(--radius)", "calc(var(--radius) * 0.875)"],
   "glowyx-journey-map-mood-height": ["4rem", "8rem"],
+  "glowyx-json-viewer-indent": ["0.875rem"],
   "glowyx-kanban-card-pad": ["0.5rem", "1rem"],
   "glowyx-key-value-editor-gap": ["0.75rem"],
   "glowyx-like-button-fill": [
@@ -202,6 +203,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-outline-text-line": ["max(1px, 0.012em)", "max(1px, 0.04em)"],
   "glowyx-pad-page": ["1rem", "2rem"],
   "glowyx-pagination-size": ["var(--glowyx-control-md, 2.25rem)"],
+  "glowyx-parameter-list-gap": ["0.5rem"],
   "glowyx-payment-card-width": [
     "12.5rem",
     "23.75rem",
@@ -248,6 +250,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-ranking-list-height": ["2.5rem", "3.5rem"],
   "glowyx-rating-summary-height": ["0.375rem", "0.625rem"],
   "glowyx-reactions-height": ["1.5rem"],
+  "glowyx-record-panel-width": ["20rem", "34rem"],
   "glowyx-repeater-gap": ["0.75rem", "1.25rem"],
   "glowyx-repeater-pad": ["0.75rem", "1.25rem"],
   "glowyx-result-mark-size": ["3rem", "7rem"],
@@ -282,6 +285,8 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-status-button-height": ["2rem", "2.75rem"],
   "glowyx-stepper-mark-size": ["1.5rem", "2.5rem"],
   "glowyx-stock-status-dot-size": ["0.375rem"],
+  "glowyx-support-table-column": ["4.5rem"],
+  "glowyx-support-table-name": ["7rem"],
   "glowyx-table-cell-x": [
     "min(var(--glowyx-pad-cell, 0.75rem), 0.5rem)",
     "max(var(--glowyx-pad-cell, 0.75rem), 1rem)",
