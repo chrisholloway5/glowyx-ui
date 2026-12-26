@@ -1,6 +1,7 @@
 /**
  * Two bars of a chart: the short one has no room for its number, and its label squeezes itself to nothing. So does the
- * turned name of a slice, whose box is still a few pixels wide and high on the page.
+ * turned name of a slice, whose box is still a few pixels wide and high on the page. The name of another slice is whole:
+ * only its line is taller than its box.
  */
 export default function SoundSqueezed() {
   return (
@@ -23,13 +24,24 @@ export default function SoundSqueezed() {
           <span className="sr-only">{share} percent</span>
         </div>
       ))}
-      <span
-        aria-hidden="true"
-        style={{ display: "block", maxWidth: 0, overflow: "clip", rotate: "40deg" }}
-      >
-        Power
-      </span>
-      <span className="sr-only">Power, 12 percent</span>
+      {["Power", "Rent"].map((name, i) => (
+        <span
+          key={name}
+          aria-hidden="true"
+          style={{
+            display: "block",
+            width: "fit-content",
+            maxWidth: i ? "20rem" : 0,
+            margin: "2rem",
+            overflowX: "clip",
+            lineHeight: 1,
+            rotate: "80deg",
+          }}
+        >
+          <bdi>{name}</bdi>
+        </span>
+      ))}
+      <span className="sr-only">Power 12 percent, rent 30 percent</span>
     </div>
   );
 }

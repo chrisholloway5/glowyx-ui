@@ -156,6 +156,16 @@ const contained = ({ contain }: CSSStyleDeclaration) => /paint|strict|content/.t
 
 type Cut = { where: "side" | "box"; by: Element | null };
 
+/** Whether it stands at an angle, as a name along the slice of a chart does. */
+function slanted(text: Element): boolean {
+  for (let el: Element | null = text; el && el !== document.body; el = el.parentElement) {
+    const { rotate, transform } = getComputedStyle(el);
+    if (rotate !== "none" || (transform !== "none" && new DOMMatrix(transform).b !== 0))
+      return true;
+  }
+  return false;
+}
+
 /**
  * What cuts a text off, if anything does: a box that hides what reaches past it, or the page's own
  * side, beyond which nobody can scroll. Text that ends in an ellipsis is cut off on purpose, and what
@@ -168,8 +178,14 @@ function cutOf(parent: Element, boxes: DOMRect[]): Cut | undefined {
   const down = runsDown(parent);
   const tall = ({ width, height }: DOMRect) =>
     turned ? Math.max(width, height) : down ? width : height;
-  const slack = Math.min(...boxes.map(tall)) * 0.2 + 1;
-  const [slackX, slackY] = [turned || down ? slack : 1, turned || !down ? slack : 1];
+  // At an angle, what a line is taller than its box reaches past it on every side.
+  const leans = !turned && slanted(parent);
+  const high = leans
+    ? Number.parseFloat(getComputedStyle(parent).fontSize)
+    : Math.min(...boxes.map(tall));
+  const slack = high * 0.2 + 1;
+  const isLoose = turned || leans;
+  const [slackX, slackY] = [isLoose || down ? slack : 1, isLoose || !down ? slack : 1];
   let [checkX, checkY] = [true, true];
   for (let el: Element | null = parent; el && el !== document.body; el = el.parentElement) {
     const style = getComputedStyle(el);
