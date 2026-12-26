@@ -358,4 +358,12 @@ describe("on a server", () => {
     expect(html).toContain("noscript:");
     expect(html).toContain('id="refunds"');
   });
+
+  it("leaves out `hidden`, which Tailwind's reset would hold against every class", () => {
+    const panels = renderToString(<QuestionList questions={questions} />).match(
+      /<div[^>]*data-slot="accordion-content"[^>]*>/g,
+    );
+    expect(panels).toHaveLength(3);
+    for (const panel of panels ?? []) expect(panel).not.toMatch(/\shidden(?:=|\s|>)/);
+  });
 });

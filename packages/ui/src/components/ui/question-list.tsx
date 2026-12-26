@@ -351,8 +351,19 @@ export const QuestionItem = forwardRef<HTMLElement, QuestionItemProps>(function 
         </div>
       )}
       <AccordionContent
-        className={cn(contentClasses, inset)}
-        render={(own, { hidden }) => <div {...own}>{row(own.children, !hidden)}</div>}
+        // Base UI writes `hidden="until-found"` itself. React would write a plain `hidden` into the server's HTML,
+        // which Tailwind's reset lets nothing show again: neither paper nor a browser without scripts. Until
+        // the script is there, a class hides it.
+        className={cn(
+          "data-closed:data-starting-style:not-[[hidden]]:hidden",
+          contentClasses,
+          inset,
+        )}
+        render={(own, { hidden }) => (
+          <div {...own} hidden={own.hidden ? undefined : own.hidden}>
+            {row(own.children, !hidden)}
+          </div>
+        )}
       >
         {answer}
       </AccordionContent>
