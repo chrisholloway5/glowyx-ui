@@ -340,9 +340,12 @@ export const AppointmentPicker = forwardRef<HTMLDivElement, AppointmentPickerPro
 
     let { slots } = view;
     const isOwn = readOnly || kept === value?.start;
-    if (value && isOwn && chosenDay === day && !slots.some(({ at }) => at === chosenAt)) {
+    const listed = slots.find(({ at }) => at === chosenAt);
+    if (value && isOwn && chosenDay === day && !listed?.isFree) {
       // The server counts it as taken, and so it is: by the one who reads this.
-      slots = [...slots, { ...value, at: chosenAt, isFree: true }].sort((a, b) => a.at - b.at);
+      const free = { at: chosenAt, isFree: true, disabled: false, seats: undefined };
+      const others = slots.filter((slot) => slot !== listed);
+      slots = [...others, { ...listed, ...value, ...free }].sort((a, b) => a.at - b.at);
     }
 
     const calendar = settings.system?.id;
@@ -718,6 +721,9 @@ export const AppointmentPickerSlots = forwardRef<HTMLDivElement, AppointmentPick
     const lengths = new Set(
       view.slots.map(({ at, end }) => (end ? momentOf(end) - at : duration && duration * 60_000)),
     );
+    // As the slot has it, for a server may write one moment in two ways.
+    const start = (pending ?? value)?.start;
+    const chosen = slots.find(({ at }) => at === momentOf(start))?.start ?? start ?? null;
     const Heading = `h${headingLevel}` as "h3";
     return (
       // biome-ignore lint/a11y/useSemanticElements: a fieldset would take the group's name into a form
@@ -768,7 +774,7 @@ export const AppointmentPickerSlots = forwardRef<HTMLDivElement, AppointmentPick
                 follow("first time");
               })
             }
-            value={(pending ?? value)?.start ?? null}
+            value={chosen}
             onValueChange={picker.choose}
             onConfirm={picker.confirm}
             labels={{ count: picker.countText, ...words.slots }}
@@ -895,7 +901,9 @@ export const AppointmentPickerSummary = forwardRef<HTMLDivElement, AppointmentPi
         end > at
           ? formatDateRange({ start, end: toWallTime(end, zone) }, options)
           : formatDate(start, options);
-      text = words.chosen(when, timeZoneLabel(at, zone, settings.locale, "short"));
+      // Some browsers write "GMT+0" for "GMT". And a line may break behind a hyphen, but not a minus.
+      const short = timeZoneLabel(at, zone, settings.locale, "short");
+      text = words.chosen(when, short.replace(/\+0$/, "").replace("-", "−"));
     }
     const Icon = value && !pending ? CalendarCheckIcon : CalendarIcon;
     return usePart(

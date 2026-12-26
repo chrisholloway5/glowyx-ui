@@ -126,7 +126,7 @@ it("keeps the moment when the zone changes", async () => {
   expect(heading()).toBe("Wednesday 23 December");
   expect(times()).toEqual(["17:30", "18:30"]);
   expect(screen.getByRole("radio", { name: "18:30" })).toBeChecked();
-  expect(summary()).toMatch(/^Wednesday 23 December 2026 18:30–19:00 \(/);
+  expect(summary()).toBe("Wednesday 23 December 2026 18:30–19:00 (GMT−5)");
   // Behind the date line the day before or after can be in another month.
   rerender(<AppointmentPicker {...props} slots={slots} timeZone="Pacific/Kiritimati" />);
   expect(heading()).toBe("Thursday 24 December");
@@ -430,6 +430,18 @@ it("shows an appointment that is booked, also when its time isn't free", async (
   await user.click(screen.getByRole("radio", { name: "11:00" }));
   expect(onValueChange).not.toHaveBeenCalled();
   expect(summary()).toBe("Thursday 24 December 2026 10:00–10:30 (CET)");
+});
+
+it("knows a chosen time that is written in another way, and one's own that is taken", () => {
+  const slots = [{ start: slot(24, 9), disabled: true, note: "with Ines" }, slot(24, 10)];
+  const value = { start: "2026-12-24T10:00+01:00" };
+  const { rerender } = render(
+    <AppointmentPicker {...berlin} slots={[slot(24, 9)]} value={value} />,
+  );
+  expect(screen.getByRole("radio", { name: "10:00" })).toBeChecked();
+  rerender(<AppointmentPicker {...berlin} slots={slots} value={value} readOnly />);
+  expect(times()).toEqual(["10:00", "11:00"]);
+  expect(screen.getByRole("radio", { name: /^10:00\s+with Ines$/ })).toBeChecked();
 });
 
 it("lets people choose the zone, and writes one that is fixed", async () => {
