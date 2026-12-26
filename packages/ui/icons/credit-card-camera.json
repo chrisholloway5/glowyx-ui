@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-camera",
+  "title": "Credit card with camera",
+  "category": "payments",
+  "tags": [
+    "photo of bank card",
+    "bank card picture",
+    "scan bank card",
+    "bank card snapshot",
+    "photo of payment card",
+    "payment card picture"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-camera" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-x",
+  "title": "Credit card with cross",
+  "category": "payments",
+  "tags": [
+    "delete bank card",
+    "cancel bank card",
+    "bank card failed",
+    "close bank card",
+    "delete payment card",
+    "cancel payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-cross" }]
+}

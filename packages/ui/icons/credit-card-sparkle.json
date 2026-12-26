@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-sparkle",
+  "title": "Credit card with spark",
+  "category": "payments",
+  "tags": [
+    "bank card with ai",
+    "generate bank card",
+    "smart bank card",
+    "magic bank card",
+    "payment card with ai",
+    "generate payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-sparkle" }]
+}

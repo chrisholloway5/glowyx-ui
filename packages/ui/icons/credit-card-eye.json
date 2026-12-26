@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-eye",
+  "title": "Credit card with eye",
+  "category": "payments",
+  "tags": [
+    "view bank card",
+    "preview bank card",
+    "watch bank card",
+    "visible bank card",
+    "view payment card",
+    "preview payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-eye" }]
+}

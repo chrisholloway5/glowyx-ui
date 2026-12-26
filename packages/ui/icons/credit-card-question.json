@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-question",
+  "title": "Credit card with question mark",
+  "category": "payments",
+  "tags": [
+    "bank card help",
+    "unknown bank card",
+    "bank card missing",
+    "which bank card",
+    "payment card help",
+    "unknown payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-question" }]
+}

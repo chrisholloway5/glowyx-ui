@@ -1,0 +1,17 @@
+{
+  "id": "credit-card-clock",
+  "title": "Credit card with clock",
+  "category": "payments",
+  "tags": [
+    "pay later",
+    "bank card history",
+    "recent bank card",
+    "scheduled bank card",
+    "bank card time",
+    "payment card history",
+    "buy now",
+    "credit",
+    "instalments"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-clock" }]
+}

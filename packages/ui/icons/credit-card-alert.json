@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-alert",
+  "title": "Credit card with alert",
+  "category": "payments",
+  "tags": [
+    "bank card warning",
+    "bank card problem",
+    "bank card error",
+    "check bank card",
+    "payment card warning",
+    "payment card problem"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-alert" }]
+}

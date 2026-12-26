@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-shield",
+  "title": "Credit card with shield",
+  "category": "payments",
+  "tags": [
+    "bank card protection",
+    "safe bank card",
+    "bank card security",
+    "insured bank card",
+    "payment card protection",
+    "safe payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-shield" }]
+}

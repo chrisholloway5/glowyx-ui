@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-star",
+  "title": "Credit card with star",
+  "category": "payments",
+  "tags": [
+    "favorite bank card",
+    "featured bank card",
+    "best bank card",
+    "rate bank card",
+    "favorite payment card",
+    "featured payment card"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-star" }]
+}

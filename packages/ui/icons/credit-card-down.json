@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-down",
+  "title": "Credit card with arrow down",
+  "category": "payments",
+  "tags": [
+    "download bank card",
+    "bank card down",
+    "save bank card",
+    "lower bank card",
+    "download payment card",
+    "payment card down"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-home",
+  "title": "Credit card with house",
+  "category": "payments",
+  "tags": [
+    "home bank card",
+    "bank card at home",
+    "household bank card",
+    "house bank card",
+    "home payment card",
+    "payment card at home"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-home" }]
+}

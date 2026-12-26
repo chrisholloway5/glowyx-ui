@@ -1,0 +1,15 @@
+{
+  "id": "credit-card-right",
+  "title": "Credit card with arrow right",
+  "category": "payments",
+  "tags": [
+    "next bank card",
+    "forward bank card",
+    "outgoing bank card",
+    "move bank card",
+    "next payment card",
+    "forward payment card"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "card" }, { "part": "badge-arrow-right" }]
+}

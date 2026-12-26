@@ -1,0 +1,14 @@
+{
+  "id": "credit-card-pin",
+  "title": "Credit card with map pin",
+  "category": "payments",
+  "tags": [
+    "bank card location",
+    "bank card place",
+    "nearby bank card",
+    "track bank card",
+    "payment card location",
+    "payment card place"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-pin" }]
+}

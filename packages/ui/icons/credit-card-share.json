@@ -1,0 +1,17 @@
+{
+  "id": "credit-card-share",
+  "title": "Credit card with arrow out",
+  "category": "payments",
+  "tags": [
+    "game card",
+    "contact share",
+    "share bank card",
+    "open bank card",
+    "export bank card",
+    "external bank card",
+    "memory",
+    "switch",
+    "console"
+  ],
+  "shapes": [{ "part": "card" }, { "part": "badge-arrow-out" }]
+}
