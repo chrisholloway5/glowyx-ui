@@ -1,0 +1,14 @@
+{
+  "id": "robot-vacuum-drop",
+  "title": "Robot vacuum with drop",
+  "category": "cleaning",
+  "tags": [
+    "robot vacuum water",
+    "wet robot vacuum",
+    "robot vacuum moisture",
+    "robot vacuum liquid",
+    "cleaner water",
+    "wet cleaner"
+  ],
+  "shapes": [{ "part": "robot-vacuum" }, { "part": "badge-drop" }]
+}
