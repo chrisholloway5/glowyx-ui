@@ -414,7 +414,11 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
               "starting:scale-50 starting:opacity-0 transition-[scale,opacity] duration-150 motion-reduce:transition-none",
           )}
         />
-        <span data-slot="pay-button-label" className="min-w-0" suppressHydrationWarning>
+        <span
+          data-slot="pay-button-label"
+          className="wrap-anywhere min-w-0"
+          suppressHydrationWarning
+        >
           {label}
         </span>
       </Button>

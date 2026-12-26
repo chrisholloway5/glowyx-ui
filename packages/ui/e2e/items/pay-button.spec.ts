@@ -53,3 +53,20 @@ test("in large text on a small phone neither a word nor the sum is cut in two", 
     });
   expect(lines).toEqual([1, 1, 1]);
 });
+
+test("a sum wider than the button takes a second line", { tag: "@engines" }, async ({ page }) => {
+  await openPage(page);
+  const label = page
+    .getByRole("button", { name: /1,234,567,890/ })
+    .locator("[data-slot=pay-button-label]");
+  // The text itself: the box around it is no wider than its place, whatever runs out of it.
+  const room = await label.evaluate((element) => {
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    const { left, right } = element.getBoundingClientRect();
+    return Array.from(text.getClientRects()).every(
+      (one) => one.left >= left - 1 && one.right <= right + 1,
+    );
+  });
+  expect(room).toBe(true);
+});
