@@ -163,7 +163,7 @@ export default {
       name: "--glowyx-cart-button-fill",
       type: "color",
       default: "var(--primary)",
-      description: "The badge with the number of things.",
+      description: "The badge with the number of things, unless the button is filled.",
     },
   ],
 } as const satisfies Item;
