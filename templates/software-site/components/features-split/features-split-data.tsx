@@ -1,5 +1,6 @@
 import { SceneFlow } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { pages, places } from "@/content/site";
 
 export interface FeaturePoint {
   /** The first words, in bold: what somebody gets who reads no further. */
@@ -7,13 +8,17 @@ export interface FeaturePoint {
   text: string;
 }
 
+/**
+ * No page shows these: that of a feature has parts of its own, in content/feature-pages.tsx. They stand
+ * where you put a `FeaturesSplit` without words.
+ */
 export const text = {
   eyebrow: "Helpers",
   title: "Forty people want to help, and nobody types a list",
   description:
     "Put one form on your page. What comes in is read, answered and sorted, and only the odd one out lands with you.",
-  action: { label: "Make your form", href: "#start" },
-  secondAction: { label: "See how it is read", href: "#forms" },
+  action: { label: "Start a plan", href: places.start },
+  secondAction: { label: "Compare the plans", href: pages.pricing.href },
 };
 
 /** Three or four. An empty list leaves them out. */
