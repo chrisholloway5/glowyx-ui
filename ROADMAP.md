@@ -21,9 +21,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 287 finished, 4 being made, 129 to come, 436 fonts and pairings finished |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 790 to come |
-| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 609 to come |
-| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 595 to come |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,079 to come |
+| [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 757 to come |
+| [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 646 to come |
 | [0.2.2: fixes](#022-fixes) | **out, the newest** |  |
 | [0.2.1: fixes](#021-fixes) | out |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -82,15 +82,15 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Commerce | 32 | +23 | 55 | 140 | 250 | 22 % `■■□□□□□□□□` |
 | Typography | 11 | +13 | 32 | 84 | 140 | 17 % `■□□□□□□□□□` |
 | Tools for themes | 0 | 0 | 16 | 4 | 20 | 0 % `□□□□□□□□□□` |
-| Charts | 56 | +15 | 65 | 254 | 390 | 18 % `■□□□□□□□□□` |
-| Text effects | 9 | +7 | 18 | 71 | 105 | 15 % `■□□□□□□□□□` |
-| Background effects | 6 | +3 | 43 | 108 | 160 | 5 % `□□□□□□□□□□` |
-| Interactive effects | 23 | +12 | 53 | 177 | 265 | 13 % `■□□□□□□□□□` |
-| Animated icons | 20 | +18 | 64 | 208 | 310 | 12 % `■□□□□□□□□□` |
-| Sections and pages for websites | 0 | +42 | 298 | 670 | 1,010 | 4 % `□□□□□□□□□□` |
+| Charts | 56 | +15 | 136 | 183 | 390 | 18 % `■□□□□□□□□□` |
+| Text effects | 9 | +7 | 35 | 54 | 105 | 15 % `■□□□□□□□□□` |
+| Background effects | 6 | +3 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
+| Interactive effects | 23 | +12 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
+| Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
+| Sections and pages for websites | 0 | +42 | 486 | 482 | 1,010 | 4 % `□□□□□□□□□□` |
 | Sections and pages for apps | 1 | 0 | 459 | 560 | 1,020 | 0 % `□□□□□□□□□□` |
-| Sections and pages for shops and bookings | 0 | 0 | 86 | 174 | 260 | 0 % `□□□□□□□□□□` |
-| **Together** | 417 | +275 | 1,993 | 3,675 | 6,360 | 10 % `■□□□□□□□□□` |
+| Sections and pages for shops and bookings | 0 | 0 | 140 | 120 | 260 | 0 % `□□□□□□□□□□` |
+| **Together** | 417 | +275 | 2,446 | 3,222 | 6,360 | 10 % `■□□□□□□□□□` |
 
 <!-- /sync:groups -->
 
@@ -338,7 +338,7 @@ Finished too, beside these pieces:
 |:---|:---|:---|
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
-| [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 3 of 11 |
+| [From 2,000 to 6,000 React components](#from-2000-to-6000-react-components) | 0.4.0 | 4 of 12 |
 | [Icons: from 1,245 to 30,000](#icons-from-1245-to-30000) | 0.3.0 | 9 of 12 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 8 of 11 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
@@ -403,9 +403,10 @@ For 0.4.0. The goals have grown threefold, and these steps make room for them. U
 - [x] A goal for every group, counted by a script.
 - [x] A look at what people build in twenty kinds of apps, and at which of those jobs other kits help with. We take over jobs, never a design, a name or code.
 - [x] Names for 574 more pieces and for the sixteen templates that had none, each with one sentence, and each held against the whole list, so that nothing comes twice.
-- [ ] The same for charts, effects, animated icons and sections for websites. In seven groups, such as layout and navigation, the good ideas ran out before the goal did.
+- [x] The same for 488 charts, effects, animated icons, hooks and sections for websites, shops and bookings.
+- [ ] A look through about sixty more kits for the web and for phones, for jobs that we don't help with yet.
 - [ ] Names for what 0.5.0 still lacks, and then 0.6.0.
-- [ ] A look at the goals that may be too high for honest pieces, first the hooks, the charts and the icons. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page, and the time goes into [other things](#more-than-components).
+- [ ] A look at the goals that may be too high for honest pieces. In nine groups the good ideas ran out before the goal did, layout, navigation, text effects and background effects among them. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page, and the time goes into [other things](#more-than-components).
 
 **The room:**
 
@@ -789,18 +790,19 @@ Each of them goes through the same steps:
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 1 being made, 790 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,569 React components.
+**By name:** 1 being made, 1,079 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,823 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 1 | 474 |
-| Charts | 0 | 0 | 14 |
-| Effects | 0 | 0 | 21 |
-| Sections and pages for websites | 0 | 0 | 85 |
+| Charts | 0 | 0 | 36 |
+| Effects | 0 | 0 | 53 |
+| Animated icons | 0 | 0 | 19 |
+| Sections and pages for websites | 0 | 0 | 216 |
 | Sections and pages for apps | 0 | 0 | 144 |
-| Sections and pages for shops and bookings | 0 | 0 | 14 |
+| Sections and pages for shops and bookings | 0 | 0 | 64 |
 | Whole templates | 0 | 0 | 8 |
-| For developers | 0 | 0 | 15 |
+| For developers | 0 | 0 | 50 |
 | Themes and styles | 0 | 0 | 15 |
 
 Still to come in 0.4.0:
@@ -824,33 +826,40 @@ Still to come in 0.4.0:
 </details>
 
 <details>
-<summary>Charts: 14</summary>
+<summary>Charts: 36</summary>
 
-Bullet Chart, Chart Brush, Chart from Cells, Data Lineage, Error Budget, Flow Diagram, Gauge, Plant Diagram, Resource Load, Sankey Chart, Scatter Chart, Service Map, Treemap, Uptime Bar
-
-</details>
-
-<details>
-<summary>Effects: 21</summary>
-
-- **Text effects:** Line Reveal, Overflow Text, Rolling Number, Scroll Text, Text Morph
-- **Background effects:** Cell Grid, Corner Glow, Dither, Light Paths, Light Rays, Mesh Gradient, Meteors, Pattern, Perspective Grid, Radiating Rings, Sparkles, Star Field
-- **Interactive effects:** Globe, Live Pill, Parallax, Scroll Reveal
+Break Even Chart, Bullet Chart, Burndown Chart, Chart Brush, Chart from Cells, Chart Options, Data Lineage, Decision Tree, Density Map, Error Budget, Event Strip, Finish Forecast, Flow Diagram, Gauge, History Timeline, Missing Data Chart, Path Explorer, Picture Heatmap, Place Among Others, Plant Diagram, Price History, Process Lanes, Resource Load, Sankey Chart, Scatter Chart, Scroll Depth, Series Picker, Service Map, Size Comparison, Task Network, Track Replay, Treemap, Typical Day Chart, Uptime Bar, Usual Range Chart, Work in Progress Chart
 
 </details>
 
 <details>
-<summary>Sections and pages for websites: 85</summary>
+<summary>Effects: 53</summary>
 
-- **Heroes:** Bento Hero, Booking Hero, Centred Hero, Editorial Hero, Event Hero, Hero for a Phone App, Hero over an Effect, Hero with Code, Hero with Email Form, Hero with Film, Hero with Picture Band, Hero with Request Form, Local Business Hero, Prompt Hero, Search Hero, Split Hero with Picture, Split Hero with Screen
-- **Landing pages:** Landing: AI Product, Landing: Charity, Landing: Clinic, Landing: Course, Landing: Developer Product, Landing: Gym, Landing: Hotel, Landing: Mobile App, Landing: Portfolio, Landing: Restaurant, Landing: Software, Landing: Studio, Landing: Trades, Programme Page, Service Page
-- **Headers and footers:** Countdown Bar, Footer with a Last Call, Help Centre Opening, Organisation Footer, Service Notice, Site Header with Mega Menu
-- **Features:** Bento: Product Features, Bento: Product in the Middle, Features: Accordion, Features: Long List, Features: One Large Screen, Features: Picture Cards, Features: Security, How It Works: Step by Step, Integrations: Grid
-- **Pricing:** Comparison: Before and After, Comparison: Side by Side, Pricing: Build Your Own, Pricing: By Team Size, Pricing: For Large Customers, Pricing: Free and Paid, Pricing: Give an Amount, Pricing: List of Services, Pricing: One Price, Pricing: Rate Card
-- **Customers and proof:** Logos: Wall by Field, Numbers: With Sources, Testimonials: Wall
-- **Contact and calls to action:** Anonymous Report, Call to Action: Talk to a Person, Call to Action: With a Picture, Contact: Ask First and Then Show, Contact: Channels, Contact: Just a Form, Contact: Several Places, Questions: All Open
-- **Articles and docs:** Blog: Cards, Blog: One Large and Some Small, Blog: Overview Page
-- **Company and small pages:** About Page, About: Our Story, About: What We Hold To, Careers, Coming Soon Page, Contact Page, Event Page, Link Page, Maintenance Page, Pricing Page, Server Error Page, Status Page, Team: One Person, Team: Rows
+- **Text effects:** Line Reveal, Overflow Text, Rolling Number, Running Total, Scroll Text, Speech Bubble, Stretch Text, Struck Out Word, Text Around a Shape, Text Morph, Text That Adapts, Typed Examples
+- **Background effects:** Cell Grid, Contrast Veil, Corner Glow, Dither, Evening Tint, Light Paths, Light Rays, Map Ground, Mesh Gradient, Meteors, Pattern, Perspective Grid, Radiating Rings, Ruled Paper, Slow Pan, Sparkles, Star Field, State Ground
+- **Interactive effects:** Corner Video, Deep Zoom, Depth Photo, Fly to Target, Gliding Focus, Globe, Layer Fader, Live Pill, Mix and Match, Model Viewer, Off-screen Arrow, Page Sound Switch, Parallax, Photo Booth, Picture to Share, Picture Tour, Scroll Reveal, Session Replay, Snap Sections, Start Countdown, Timed Reveal, Try a Colour, Zoom for the Room
+
+</details>
+
+<details>
+<summary>Animated icons: 19</summary>
+
+Allergen Icons, Animated Clinic Icons, Animated Data Icons, Animated Home Device Icons, Animated Money Icons, Animated Parking Icons, Damage Icons, Deal State Icon, Flight State Icon, Open Sign Icon, Pairing State Icon, Printer State Icon, Priority Icon, Property Icons, Reaction Icons, Sharing Level Icon, Table State Icon, Trend Arrow Icon, Window State Icon
+
+</details>
+
+<details>
+<summary>Sections and pages for websites: 216</summary>
+
+- **Heroes:** Bento Hero, Booking Hero, Centred Hero, Editorial Hero, Event Hero, Hero for a Phone App, Hero over an Effect, Hero with Code, Hero with Email Form, Hero with Film, Hero with Picture Band, Hero with Request Form, Hero: From Here to There, Hero: On Air Now, Hero: Today Here, Local Business Hero, Prompt Hero, Search Hero, Split Hero with Picture, Split Hero with Screen
+- **Landing pages:** Landing: AI Product, Landing: Bakery, Landing: Car Workshop, Landing: Care Home, Landing: Charity, Landing: Cleaning Service, Landing: Clinic, Landing: Course, Landing: Developer Product, Landing: Driving School, Landing: Gym, Landing: Hotel, Landing: Insurance, Landing: Mobile App, Landing: Pharmacy, Landing: Portfolio, Landing: Restaurant, Landing: Shared Office, Landing: Software, Landing: Solar Roof, Landing: Staffing Agency, Landing: Studio, Landing: Tax Adviser, Landing: Trades, Landing: University, Programme Page, Service Page
+- **Headers and footers:** Appeal Above the Page, Countdown Bar, Footer with a Last Call, Funded by Line, Header for Two Audiences, Header With Emergency Line, Help Centre Opening, Organisation Footer, Service Notice, Site Header with Mega Menu
+- **Features:** A Day With Us, A Look at It Now, Accepted Insurers, Bento: Product Features, Bento: Product in the Middle, Bin Collection Days, Building Diary, Does It Work With Mine, Features: Accordion, Features: Long List, Features: One Large Screen, Features: Picture Cards, Features: Security, Flats in the New House, From Gift to Change, How It Works: Step by Step, How We Hire, In Season Now, Integrations: Grid, Made With It, Materials to Choose From, Next Free Dates, Our Places Near By, Plan of the Grounds, Roadworks and Closures, Rooms and Their Seating, Routes We Serve, This Week's Meals, Training Groups, What Is in It, What to Bring, What We Need Right Now, What You Get Here, Where We Stand This Week, Who Plays Tonight, Who We Buy From, Your First Visit
+- **Pricing:** Comparison: Before and After, Comparison: Side by Side, Fees Explained, Money From the State, Price Change Notice, Pricing: Build Your Own, Pricing: By Team Size, Pricing: For Large Customers, Pricing: Free and Paid, Pricing: Give an Amount, Pricing: List of Services, Pricing: One Price, Pricing: Rate Card, Sponsor Packages, What It Cost Others, What You Pay Yourself, Who Pays Less, Yearly Service Contract, Yourself or With Us
+- **Customers and proof:** Before and After Cases, List of Works, Logos: Wall by Field, Numbers: With Sources, Sponsors by Level, Still Standing Today, Tested by Others, Testimonials: Wall, What Became of Them
+- **Contact and calls to action:** Anonymous Report, Away and Who Stands In, Call to Action: Talk to a Person, Call to Action: With a Picture, Cancel a Contract Here, Contact: Ask First and Then Show, Contact: Channels, Contact: Just a Form, Contact: Several Places, Help Right Now, Lost and Found, My Child Is Ill Today, Price From a Photo, Questions: All Open, Refer a Patient, Repeat a Prescription, Send Us a Tip Safely, Tell Us What Changed, Use One of Our Pictures, What Is My House Worth, Who Is in Charge Here, Write to Your Representative
+- **Articles and docs:** Blog: Cards, Blog: One Large and Some Small, Blog: Overview Page, Books to Read, Error Codes Explained, For and Against, Go On Reading, Guide for Moving Up, Letters From Readers, Match Report, Press Release Page, Test With Several Things, What Changes in January, What Happened So Far
+- **Company and small pages:** About Page, About: Our Story, About: What We Hold To, Access to the Building, After the Event, Agendas and Minutes, Artist Page, Award Page, Board and Committees, Book Page, Calls for Bids, Careers, Climate and Nature Page, Collection Search, Coming Soon Page, Contact Page, Crisis Page, Degree Page, Donation Page, Event Called Off, Event Page, Exhibition Page, Film Page, Find a Place Nearby, Getting There, House Rules Page, How Long We Support What, How to Get a Place, How to Help the Project, Investors Page, Join the Club, Link Page, Maintenance Page, New Patients Page, No Longer There Page, Object Page, Official Notices, Open Call Page, Partner Programme, Petition Page, Plan Your Visit, Play Page, Policies Page, Pricing Page, Recall Page, Results Page, Server Error Page, Session Page, Speaker Page, Sponsor a Child or Animal, Statistics Release, Status Page, Team: One Person, Team: Rows, Treatment Page, Volunteer Page, We Are Closing, What Is Open Today
 
 </details>
 
@@ -869,10 +878,10 @@ Bullet Chart, Chart Brush, Chart from Cells, Data Lineage, Error Budget, Flow Di
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 14</summary>
+<summary>Sections and pages for shops and bookings: 64</summary>
 
-- **Shop:** Checkout Start, Invoice Page, One-Page Checkout, Order Page, Product Quick View, Shop Account Home, Shop Home, Shop Search Results
-- **Bookings and tickets:** Appointment Booking, Class Timetable, Names for the Tickets, Place to Stay, Ticket Choice, Ticket Pass
+- **Shop:** Artwork to Buy, Buy for Somebody Else, Buy It Again, Catering Request, Checkout Start, Delivery Page, Find a Tariff, Gift Guide, Hire a Thing, Hire for These Dates, I Am Here to Collect, Invoice Page, Last Pieces in Your Size, Made to Your Measures, One Maker's Page, One-Page Checkout, Open a Business Account, Order Ahead for Pick-up, Order Page, Order Samples, Order With a Prescription, Parts From a Drawing, Pay a Bill by Link, Pictures From Buyers, Product Quick View, Put Your Name on It, Register Your Product, Return Rules, Sale at a Set Hour, Send In for Repair, Shop Account Home, Shop Home, Shop Search Results, Tell Me When It's Back, This Week's Box, Trade In Your Old One, Try at Home First, Used but Checked, Wine and Drinks List
+- **Bookings and tickets:** Appointment Booking, Book a Home Visit, Book a Parking Space, Book a Ride, Booking for a Group, Bring the Car In, Check In From Home, Choose Your Season, Class Timetable, Course Catalogue, Court by the Hour, Extras for Your Stay, Find a Person to See, Join the Waiting List, Names for the Tickets, Passes by Day and Age, Place to Stay, Sell Back a Ticket, Showtimes by Film, Ticket Choice, Ticket Pass, Tickets by Time of Entry, Tour and Tasting Page, Use a Voucher, Your Trip Has Changed
 
 </details>
 
@@ -884,9 +893,9 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 </details>
 
 <details>
-<summary>For developers: 15</summary>
+<summary>For developers: 50</summary>
 
-- **Hooks:** useDashboardState, useHover, useListKeys, useRevealInvalid with tabs
+- **Hooks:** useCamera, useCodeScanner, useComposing, useDashboardState, useDeviceTilt, useDoublePress, useDownload, useEffectBudget, useGamepad, useHover, useItemList, useListKeys, useLoad, useLoadPages, useLocalDatabase, useLocalFile, useMediaDevices, useOutbox, usePosition, usePreload, usePushMessages, useRevealInvalid with tabs, useScreenShare, useSearchList, useSendOnLeave, useServerClock, useServerEvents, useSpeech, useSteadyValue, useTabLeader, useTabTalk, useTaskQueue, useTogether, useTurnGesture, useTween, useTwoFingers, useUpload, useVariant, useViewTime
 - **Helpers without a page of their own:** Component variables, Layer tokens, Layout tokens, Motion tokens, Pattern Tiles, Shader Parts, Theme file, Tile Math, useCanvasLayer, useShaderLayer, useThemeInks
 
 </details>
@@ -955,15 +964,15 @@ Course, Customer Management, Event, Help Desk, Identity and Access, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 609 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,123 React components.
+**By name:** 757 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 2,525 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 0 | 225 |
-| Charts | 0 | 0 | 23 |
-| Effects | 0 | 0 | 59 |
-| Animated icons | 0 | 0 | 31 |
-| Sections and pages for websites | 0 | 0 | 156 |
+| Charts | 0 | 0 | 46 |
+| Effects | 0 | 0 | 91 |
+| Animated icons | 0 | 0 | 69 |
+| Sections and pages for websites | 0 | 0 | 211 |
 | Sections and pages for apps | 0 | 0 | 62 |
 | Sections and pages for shops and bookings | 0 | 0 | 1 |
 | Whole templates | 0 | 0 | 6 |
@@ -991,40 +1000,40 @@ Still to come in 0.5.0:
 </details>
 
 <details>
-<summary>Charts: 23</summary>
+<summary>Charts: 46</summary>
 
-Beeswarm Chart, Bubble Map, Chart Limit, Chart Measure, Chord Diagram, Circle Packing, Elevation Chart, Energy Flow, Error Bars, Experiment Result, Icicle Chart, Interval Chart, Network Graph, Pictogram Chart, Polar Area Chart, Price Hours, Region Map, Request Waterfall, Risk Matrix, Sleep Chart, Status Grid, Tree Diagram, Word Cloud
-
-</details>
-
-<details>
-<summary>Effects: 59</summary>
-
-- **Text effects:** Curved Text, Glitch Text, Gradient Text: patterns, Inline Media, Proximity Text, Scroll Marquee, Scroll Words, Shadow Text, Split Flap, Text Annotation
-- **Background effects:** Ambient Glow, Blob Shape, Dot Field, Dot Landscape, Floating Items, Glyph Field, Guide Lines, Horizon, Image Filter, Lamp, Light Blinds, Light Column, Light Curtain, Line Waves, Mist, Moving Pattern, Scan Beam, Section Divider, Shader Canvas, Shape Mask, Silk, Topography, Weather Effect
-- **Interactive effects:** Assembly Steps, Card Fan, Card Stack, Demo Cursor, Dim Siblings, Edge Blur, Glass Panel, Growing Popover, Hold Button, Logo Cycle, Marching Border, Nudge, Page Transition, Peek Through, Pointer Badge, Pointer Parallax, Scroll Compare, Scroll Draw, Scroll Path, Scroll Trace, Slide to Confirm, Stamp Mark, Swipe Deck, Tear-off, Tilt Card layers, Tilted Wall
+Beeswarm Chart, Bubble Map, Cause Loop Diagram, Chart Limit, Chart Maker, Chart Measure, Chord Diagram, Circle Packing, Coalition Builder, Concept Map, Daylight Map, Draw Your Guess, Elevation Chart, Energy Flow, Error Bars, Experiment Result, Function Graph, Icicle Chart, Interval Chart, Meteogram, Network Graph, Pictogram Chart, Polar Area Chart, Price Hours, Quantile Chart, Rain Radar, Reach Map, Region Map, Request Waterfall, Risk in People, Risk Matrix, Season Split Chart, Sharing Curve, Similarity Map, Sleep Chart, Spectrogram, Status Grid, Survival Chart, Test Size Chart, Threshold Chart, Transit Map, Tree Diagram, Two Measure Map, Value Stream, Wind Rose, Word Cloud
 
 </details>
 
 <details>
-<summary>Animated icons: 31</summary>
+<summary>Effects: 91</summary>
 
-Alarm State Icon, Animated AI Icons, Animated Chart Icons, Animated Commerce, Animated Media Icons, Animated Reward Icons, Animated Time Icons, Bin Level Icon, Calendar Day Icon, Call State Icon, Card Tap Icon, Charging State Icon, Clock Time Icon, Contrast Icon, Dice Icon, Event Answer Icon, Flag Raise Icon, Flame Icon, Gauge Level Icon, Heart Rate Icon, Medal Rank Icon, Passkey State Icon, People Count Icon, Raised Hand Icon, Record State Icon, Rotate Device Icon, Seat State Icon, Shield State Icon, Text Size Icon, Thermometer Level Icon, Traffic Light Icon
+- **Text effects:** Curved Text, Familiar Measure, Glitch Text, Gradient Text: patterns, Handwritten Text, Inline Media, Paced Reader, Proximity Text, Scroll Marquee, Scroll Words, Shadow Text, Split Flap, Text Annotation, Text Behind a Person, Text in a Shape, Text Lens, Title Sequence, Word Links, Writing Demo
+- **Background effects:** Ambient Glow, Blob Shape, Burn-in Guard, Data Ground, Dot Field, Dot Landscape, Filling Ground, Floating Items, Glyph Field, Guide Lines, Horizon, Image Filter, Lamp, Light Blinds, Light Column, Light Curtain, Line Waves, Mist, Moving Pattern, Ornament Frame, Point Network, Product Floor, Scan Beam, Section Divider, Security Pattern, Shader Canvas, Shape Mask, Silk, Skyline, Topography, Weather Effect, Window Shadow
+- **Interactive effects:** Advent Calendar, Assembly Steps, Branching Story, Card Fan, Card Stack, Demo Cursor, Dim Siblings, Dwell Press, Edge Blur, Finds Trail, Glass Panel, Growing Popover, Hold Button, Logo Cycle, Marching Border, Nudge, Page Corner, Page Transition, Peek Through, Pointer Badge, Pointer Parallax, Press Display, Reward Moment, Scroll Compare, Scroll Draw, Scroll Path, Scroll Trace, Shelf of Spines, Slide to Confirm, Sound Along the Page, Stamp Mark, Swipe Deck, Tear-off, Tilt Card layers, Tilted Wall, True Scale Scroll, Try-on Mirror, View in Your Room, Virtual Walk, Zoom Levels
 
 </details>
 
 <details>
-<summary>Sections and pages for websites: 156</summary>
+<summary>Animated icons: 69</summary>
+
+Alarm State Icon, Animated Access Icons, Animated AI Icons, Animated Baby Icons, Animated Beach Icons, Animated Body Icons, Animated Building Site Icons, Animated Chart Icons, Animated Cleaning Icons, Animated Clothing Icons, Animated Commerce, Animated Cycling Icons, Animated Drink Icons, Animated Emergency Icons, Animated Energy Icons, Animated Factory Icons, Animated Farm Icons, Animated Food Icons, Animated Game Icons, Animated Garden Icons, Animated Giving Icons, Animated Heating Icons, Animated Hotel Icons, Animated Hygiene Icons, Animated Instrument Icons, Animated Kitchen Icons, Animated Laundry Icons, Animated Law Icons, Animated Media Icons, Animated Pet Icons, Animated Public Office Icons, Animated Rescue Icons, Animated Reward Icons, Animated Road Icons, Animated School Icons, Animated Science Icons, Animated Sport Icons, Animated Time Icons, Animated Transit Icons, Animated Warehouse Icons, Animated Water Icons, Animated Winter Sport Icons, Bin Level Icon, Calendar Day Icon, Call State Icon, Car Control Icons, Car Warning Icons, Card Tap Icon, Charging State Icon, Clock Time Icon, Contrast Icon, Dice Icon, Event Answer Icon, Flag Raise Icon, Flame Icon, Gauge Level Icon, Heart Rate Icon, Medal Rank Icon, Passkey State Icon, People Count Icon, Raised Hand Icon, Record State Icon, Rotate Device Icon, Seat State Icon, Shield State Icon, Text Size Icon, Thermometer Level Icon, Traffic Light Icon, Turn Sign Icons
+
+</details>
+
+<details>
+<summary>Sections and pages for websites: 211</summary>
 
 - **Heroes:** Before and After Hero, Calculator Hero, Campaign Hero, Collage Hero, Customer Quote Hero, Download Hero, Flow Hero, Hero over a Silent Film, Hero with Area Check, Hero with Audience Switch, Hero with Floating Cards, Hero with Live Chart, Hero with Player, Hero with Proof, Hero with Questions, Hero with Tabs, Offer Hero, Slides Hero, Two Ways In, Upload Hero
-- **Landing pages:** Landing: Architects, Landing: Band, Landing: Builder, Landing: Cinema and Stage, Landing: Club and Congregation, Landing: Conference, Landing: Consultancy, Landing: Corner Shop, Landing: Council, Landing: Estate Agent, Landing: Guided Journey, Landing: House for Sale, Landing: Law Firm, Landing: Manufacturer, Landing: Money App, Landing: Museum, Landing: Newsletter, Landing: Nursery and School, Landing: Open Source, Landing: Photographer, Landing: Podcast, Landing: Product Launch, Landing: Removals, Landing: Salon, Landing: Sports Team, Landing: Therapist, Landing: Venue for Hire, Landing: Wedding, Service Start Page
+- **Landing pages:** Landing: Animal Shelter, Landing: Architects, Landing: Author, Landing: Band, Landing: Builder, Landing: Campsite, Landing: Cinema and Stage, Landing: Club and Congregation, Landing: Conference, Landing: Consultancy, Landing: Corner Shop, Landing: Council, Landing: Crowdfunding, Landing: Election Candidate, Landing: Estate Agent, Landing: Farm Shop, Landing: Festival, Landing: Food Truck, Landing: Funeral Home, Landing: Guided Journey, Landing: Holiday Camp, Landing: Holiday Place, Landing: House for Sale, Landing: Housing Association, Landing: Internet Provider, Landing: Language School, Landing: Law Firm, Landing: Library, Landing: Manufacturer, Landing: Money App, Landing: Museum, Landing: Music School, Landing: Newsletter, Landing: Nursery and School, Landing: Open Source, Landing: Photographer, Landing: Podcast, Landing: Product Launch, Landing: Race, Landing: Radio Station, Landing: Removals, Landing: Repair Shop, Landing: Research Group, Landing: Salon, Landing: Self-storage, Landing: Sports Team, Landing: Swimming Pool, Landing: Taxi and Rides, Landing: Therapist, Landing: Trade Association, Landing: Translator, Landing: Venue for Hire, Landing: Vet, Landing: Video Game, Landing: Wedding, Landing: Winery and Brewery, Landing: Zoo and Park, Service Start Page
 - **Headers and footers:** Centred Logo Header, Discount Code Bar, Floating Announcement, Footer with Region Choice, New Service Notice, Official Site Notice, Open in the App Bar, Page Opening with Cover, Page Opening with Sections, Page Opening with Subpages, Preview Bar, Region Suggestion, Rotating Announcements, Section Bar, Ticker Bar, Two-row Site Header
 - **Features:** Bento: Company at a Glance, Bento: Personal Page, Bento: Working Pieces, Features: Annotated Picture, Features: By Role, Features: Cards That Open, Features: Every Device, Features: For Developers, Features: For You or Not, Features: Guided Click-Through, Features: Opening Panels, Features: Pinned Picture, Features: Questions to an Assistant, Features: Searchable List, Features: Sliding Cards, Features: Technical Data, Features: Try It Here, Features: Video with Chapters, Features: What Is Inside, Features: Words Over a Picture, How It Works: First Steps in Code, How It Works: Flow Diagram, How It Works: Stacking Cards, How It Works: Who Does What, Integrations: Directory, Integrations: Hub, Integrations: One Connection, Integrations: Ready-Made Recipes
 - **Pricing:** Comparison: Moving Over, Comparison: One in Place of Many, Comparison: Us and One Other, Comparison: Which One Is Yours, Pricing: By Who and When, Pricing: Choose a Row, Pricing: Credit Packs, Pricing: Fee or Share, Pricing: Usage Calculator
 - **Customers and proof:** Logos: Awards and Memberships, Logos: Marks with a Result, Numbers: Measured Against Others, Numbers: On the Way to a Goal, Numbers: One Claim and One Chart, Press: What Others Wrote, Testimonials: Choose a Person, Testimonials: Gliding Rows, Testimonials: On Film, Testimonials: Ratings with Source
 - **Contact and calls to action:** Appeal Form, Call to Action: Follows Along, Call to Action: Get the App, Call to Action: Inside an Article, Call to Action: Two Ways, Call to Action: What Happens Next, Contact: Report a Problem, Contact: We Call You, Loss Report, Newsletter: Small Window, Questions: Ask Your Own, Questions: By Topic, Questions: Find the Fault, Questions: With Search
 - **Articles and docs:** Article: Part of a Series, Article: Recipe or Instructions, Article: Sources and Changes, Article: Verdict, Blog: Glossary, Download Page, Release Page, Resources: Library, Resources: One Guide, Roadmap Page
-- **Company and small pages:** About: A Letter, About: In Chapters, About: In Pictures, About: Over the Years, Accessibility Statement, Age Check Page, Branches Page, Brand Page, Consultation Page, Feature Page, Incident Page, Life Event Guide, No Access Page, Offline Page, Press Page, Privacy Page, Security and Trust Page, Team: Cards with a Life Story, Team: Directory, Thank-you Page
+- **Company and small pages:** About: A Letter, About: In Chapters, About: In Pictures, About: Over the Years, Accessibility Statement, After the Treatment, Age Check Page, Animal to Adopt, Audio Tour, Branches Page, Brand Page, Bring a Group, Consultation Page, Exhibitions: Now and Next, Facts by Letter, Feature Page, Funded Project Page, Fundraiser Page, Hall of Fame, Incident Page, Kit for Promoters, Learn a Trade Here, Leave a Legacy, Life Event Guide, Looking for a Home, Missing Notice, No Access Page, Obituary Page, Offline Page, Open Data Page, Press Page, Privacy Page, Publications, Race Results, Representative Page, Security and Trust Page, Take Part in a Study, Team: Cards with a Life Story, Team: Directory, Thank-you Page, The Town's Budget, Trail Page, Visiting Somebody Page, What Is Learnt When, Where the Money Goes, Who We Are, Openly
 
 </details>
 
@@ -1100,17 +1109,17 @@ Charity, Insurance Claims, Podcast, Public Services, Purchasing, Warehouse
 
 <!-- sync:plan-0.6.0 -->
 
-**By name:** 595 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 2,685 React components.
+**By name:** 646 to come. [The page on 0.6.0](docs/roadmap/0.6.0.md) names all of them and says of each what it is. With all of these, there are 3,138 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
 | Components | 0 | 0 | 194 |
-| Charts | 0 | 0 | 28 |
-| Effects | 0 | 0 | 37 |
-| Animated icons | 0 | 0 | 33 |
-| Sections and pages for websites | 0 | 0 | 13 |
+| Charts | 0 | 0 | 54 |
+| Effects | 0 | 0 | 53 |
+| Animated icons | 0 | 0 | 36 |
+| Sections and pages for websites | 0 | 0 | 15 |
 | Sections and pages for apps | 0 | 0 | 208 |
-| Sections and pages for shops and bookings | 0 | 0 | 52 |
+| Sections and pages for shops and bookings | 0 | 0 | 56 |
 | Whole templates | 0 | 0 | 6 |
 | For developers | 0 | 0 | 4 |
 | Themes and styles | 0 | 0 | 20 |
@@ -1135,36 +1144,36 @@ Still to come in 0.6.0:
 </details>
 
 <details>
-<summary>Charts: 28</summary>
+<summary>Charts: 54</summary>
 
-Bracket Chart, Chart Margins, Chart Notes, Chart Sound, Concentric Diagram, Cycle Diagram, Family Tree, Flame Graph, Flow Map, Growth Chart, Hexbin Chart, Histogram Heatmap, Order Book, Ownership Chart, Parallel Coordinates, Parliament Chart, Periodic Table, Pitch Chart, Polar Line Chart, Query Plan, Run Splits, Scatter Matrix, Schema Diagram, Set Intersections, Stock Chart, Stream Chart, Sun Arc, Tournament Bracket
-
-</details>
-
-<details>
-<summary>Effects: 37</summary>
-
-- **Text effects:** Dot Matrix Text, Drawn Text, Neon Text, Particle Text
-- **Background effects:** Bokeh, Day Sky, Flow Field, Metaballs, Needle Field, Radar Sweep, Vortex, Water Light
-- **Interactive effects:** Book Cover, Card Ring, Counter Scroll, Diorama, Drag Wall, Envelope, Exploded Layers, Foil Card, Folder Card, Greeting Card, Isometric Stage, Keyboard Map, Leaflet Fold, Loose Cards, Package Box, Pointer Trail, Prize Wheel, Scale Journey, Scratch Card, Scroll Sequence, Section Tone, Tag Sphere, Vertical Dock, Wallet Cards, Zoom Through
+Agreement Chart, Arrow Field Chart, Bit Field Diagram, Bracket Chart, Calibration Chart, Chance Limits Chart, Chart Margins, Chart Notes, Chart Sound, Circuit Diagram, Clustered Heatmap, Comfort Chart, Concentric Diagram, Contour Chart, Cost Curve, Cycle Diagram, Family Tree, Flame Graph, Flow Map, Geometry Sketch, Ground Layers, Growth Chart, Hearing Chart, Heart Trace, Hexbin Chart, Histogram Heatmap, Likeness Tree, Molecule Drawing, Order Book, Ownership Chart, Parallel Coordinates, Parliament Chart, Payoff Chart, Peak Chart, Periodic Table, Pitch Chart, Polar Line Chart, Query Plan, Run Splits, Scatter Matrix, Schema Diagram, Sequence Alignment, Set Intersections, Sky Chart, Stock Chart, Storyline Chart, Stream Chart, Sun Arc, Sun Path Chart, Support Map, Syntax Diagram, Ternary Chart, Timing Diagram, Tournament Bracket
 
 </details>
 
 <details>
-<summary>Animated icons: 33</summary>
+<summary>Effects: 53</summary>
 
-Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device Icons, Animated Editor Icons, Animated Travel Icons, Animated Work Icons, Balance Scale Icon, Ballot Box Icon, Door State Icon, Fan Speed Icon, Gift State Icon, Hourglass Progress Icon, Key Press Icon, Lamp Level Icon, Lift Icon, Mailbox Icon, Moon Phase Icon, Picture In Picture Icon, Plant Growth Icon, Playback Speed Icon, Pointer Mode Icon, Position Accuracy Icon, Puzzle Fit Icon, Room State Icon, Server State Icon, Snap Icon, Stack Order Icon, Storage Level Icon, Tank Level Icon, Ticket State Icon, Umbrella Icon, Wind Direction Icon
+- **Text effects:** Dot Matrix Text, Drawn Text, Neon Text, Particle Text, Rolling Credits
+- **Background effects:** Bokeh, Crowd Scene, Day Sky, Flag Cloth, Flow Field, Garland, Living Still, Metaballs, Needle Field, Photo Mosaic, Radar Sweep, Vortex, Water Light
+- **Interactive effects:** Balance Beam, Book Cover, Card Ring, Colouring Page, Combination Lock, Counter Scroll, Diorama, Drag Wall, Envelope, Exploded Layers, Foil Card, Folder Card, Greeting Card, Guess the Number, Isometric Stage, Keyboard Map, Leaflet Fold, Loose Cards, Memorial Candle, Package Box, Page Mascot, Pointer Trail, Prize Wheel, Quiz Buzzer, Scale Journey, Scratch Card, Screen Ruler, Scroll Sequence, Section Tone, Spirit Level, Spot the Difference, Tag Sphere, Vertical Dock, Wallet Cards, Zoom Through
 
 </details>
 
 <details>
-<summary>Sections and pages for websites: 13</summary>
+<summary>Animated icons: 36</summary>
+
+Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device Icons, Animated Editor Icons, Animated Faith Icons, Animated Feast Icons, Animated Stage Icons, Animated Travel Icons, Animated Work Icons, Balance Scale Icon, Ballot Box Icon, Door State Icon, Fan Speed Icon, Gift State Icon, Hourglass Progress Icon, Key Press Icon, Lamp Level Icon, Lift Icon, Mailbox Icon, Moon Phase Icon, Picture In Picture Icon, Plant Growth Icon, Playback Speed Icon, Pointer Mode Icon, Position Accuracy Icon, Puzzle Fit Icon, Room State Icon, Server State Icon, Snap Icon, Stack Order Icon, Storage Level Icon, Tank Level Icon, Ticket State Icon, Umbrella Icon, Wind Direction Icon
+
+</details>
+
+<details>
+<summary>Sections and pages for websites: 15</summary>
 
 - **Heroes:** Hero with Live Activity, Places Hero
 - **Headers and footers:** Side Site Header
-- **Features:** Features: What It Is Made Of
+- **Features:** Features: What It Is Made Of, Where It Has Been
 - **Customers and proof:** Numbers: Where We Are
-- **Contact and calls to action:** Call to Action: Bring a Friend
+- **Contact and calls to action:** Call to Action: Bring a Friend, Guest Book
 - **Articles and docs:** Article: In Pictures, Article: Live, Article: The Short Version
 - **Company and small pages:** Old Browser Page, Team: Around the World, Team: Credits, Yearly Report Page
 
@@ -1185,10 +1194,10 @@ Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device I
 </details>
 
 <details>
-<summary>Sections and pages for shops and bookings: 52</summary>
+<summary>Sections and pages for shops and bookings: 56</summary>
 
-- **Shop:** Address Book, Ask for a Price, Build a Box, Delivery to Several Places, Delivery Windows, Department Page, Digital Product Page, Gift Card, Gift Cards and Credit, Gift List for an Occasion, Grocery Shop, Help Me Choose, Home to Let, Invoice Editor, Kitchen Screen, Made to Order, Makers from A to Z, Marketplace Home, Offer to Accept, Offers of One Product, Order at the Table, Payment Not Finished, Places to Order From, Points and Rewards, Product Page as a Story, Product Page for Trade, Product Page with Stacked Pictures, Product Questions, Regular Deliveries, Return Page, Review an Order, Saved Things, Second-hand Listing, Sell Something, Seller Page, Shop Search Panel, Shop the Look, Something Is Wrong, Till, Trade Account Home, Trade Order List, Used Vehicle, Wide Product List, Withdraw from a Purchase, Your Downloads
-- **Bookings and tickets:** Places to Stay List, Rooms and Rates, Seat Choice, Trips and Fares, Waiting Room, Your Booking, Your Bookings
+- **Shop:** Address Book, Ask for a Price, Auction Catalogue, Auction Lot Page, Build a Box, Delivery to Several Places, Delivery Windows, Department Page, Digital Product Page, Gift Card, Gift Cards and Credit, Gift List for an Occasion, Grocery Shop, Help Me Choose, Home to Let, Invoice Editor, Kitchen Screen, Made to Order, Makers from A to Z, Marketplace Home, Offer to Accept, Offers of One Product, Order at the Table, Payment Not Finished, Places to Order From, Points and Rewards, Product Page as a Story, Product Page for Trade, Product Page with Stacked Pictures, Product Questions, Regular Deliveries, Return Page, Review an Order, Saved Things, Second-hand Listing, Sell Something, Seller Page, Shop Search Panel, Shop the Look, Something Is Wrong, Till, Trade Account Home, Trade Order List, Used Vehicle, Wide Product List, Withdraw from a Purchase, Your Downloads
+- **Bookings and tickets:** Book a Stand, Choose Your Pitch, Places to Stay List, Rooms and Rates, Seat Choice, Trips and Fares, Waiting Room, Your Booking, Your Bookings
 
 </details>
 
