@@ -1,0 +1,57 @@
+{
+  "id": "invoice",
+  "title": "Invoice",
+  "category": "billing",
+  "names": ["bill", "invoice"],
+  "shapes": [{ "part": "invoice-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "mail",
+    "minus",
+    "filter",
+    "pencil",
+    "trend",
+    "search",
+    "clock",
+    "lock",
+    "user",
+    "down",
+    "up",
+    "share",
+    "question",
+    "info",
+    "sync",
+    "shield"
+  ],
+  "own": {
+    "minus": {
+      "tags": [
+        "credit note",
+        "remove bill",
+        "take away bill",
+        "fewer bill",
+        "less bill",
+        "remove invoice",
+        "refund",
+        "correction",
+        "invoice"
+      ]
+    },
+    "sync": {
+      "tags": [
+        "invoice recurring",
+        "refresh bill",
+        "sync bill",
+        "update bill",
+        "renew bill",
+        "refresh invoice",
+        "subscription",
+        "automatic",
+        "monthly"
+      ]
+    }
+  }
+}

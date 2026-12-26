@@ -1,0 +1,14 @@
+{
+  "id": "invoice-info",
+  "title": "Invoice with info",
+  "category": "billing",
+  "tags": [
+    "about bill",
+    "bill details",
+    "bill information",
+    "more about bill",
+    "about invoice",
+    "invoice details"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-info" }]
+}

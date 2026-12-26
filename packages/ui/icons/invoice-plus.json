@@ -1,0 +1,7 @@
+{
+  "id": "invoice-plus",
+  "title": "Invoice with plus",
+  "category": "billing",
+  "tags": ["add bill", "new bill", "create bill", "extra bill", "add invoice", "new invoice"],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-plus" }]
+}

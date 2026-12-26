@@ -1,0 +1,14 @@
+{
+  "id": "invoice-filter",
+  "title": "Invoice with funnel",
+  "category": "billing",
+  "tags": [
+    "filter bill",
+    "sort bill",
+    "narrow bill",
+    "bill criteria",
+    "filter invoice",
+    "sort invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-filter" }]
+}
