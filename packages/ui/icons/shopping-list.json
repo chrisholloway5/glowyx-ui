@@ -1,0 +1,7 @@
+{
+  "id": "shopping-list",
+  "title": "Shopping list",
+  "category": "commerce",
+  "tags": ["groceries", "errands", "to buy", "list"],
+  "shapes": [{ "part": "shopping-list" }]
+}
