@@ -121,6 +121,15 @@ export const ownPages: readonly SitePage[] = [
     group: "browse",
   },
   {
+    path: "/docs/variables/components/",
+    title: "Variables: components",
+    searchTitle: "CSS variables of single components",
+    description:
+      "Every component that has CSS variables of its own, by category, with the way to each of them.",
+    names: ["components variables", "component variables"],
+    group: null,
+  },
+  {
     path: "/docs/hooks/",
     title: "Hooks",
     searchTitle: "React hooks with types and examples",

@@ -145,7 +145,12 @@ describe("variableRows", () => {
     ]);
     expect(groupWords(root).motion).toEqual({ title: "Motion", lead: "Times and easings." });
     // A group that nothing is in has no page.
-    expect(Object.keys(groupWords(root))).toEqual(["colors", "shape", "motion", "components"]);
+    const ids = Object.keys(groupWords(root));
+    expect(ids.filter((id) => !id.startsWith("components-"))).toEqual([
+      "colors",
+      "shape",
+      "motion",
+    ]);
   });
 
   it("takes a piece's own variables from its entry", () => {
@@ -160,7 +165,7 @@ describe("variableRows", () => {
     const dock = { ...drawn, id: "dock", variables } as Item;
     expect(variableRows([dock]).at(-1)).toMatchObject({
       name: "--glowyx-dock-scale",
-      group: "components",
+      group: "components-hooks",
       type: "number",
       what: "How large it grows.",
       light: "1.5",

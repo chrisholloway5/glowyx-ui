@@ -4,6 +4,7 @@
  * their number and the search read this.
  */
 import type { Item } from "../../apps/docs/src/content/item.ts";
+import { categories, hasPage } from "../../apps/docs/src/content/kinds.ts";
 import {
   componentGroups,
   loadGroups,
@@ -65,10 +66,18 @@ const own: Readonly<Record<string, GroupWords>> = {
     lead: "The styles of the type scale, each with a size, a line height, a letter spacing and a weight.",
   },
 };
-const components: GroupWords = {
-  title: "Components",
-  lead: "What a single component can have set beside the theme, on it or on anything round it.",
-};
+
+/** The variables of single components, by category: all on one page would weigh more with each that comes. */
+const componentGroup = (category: string): VariableGroup => `components-${category}`;
+const componentWords = Object.entries(categories).map(
+  ([id, title]): [VariableGroup, GroupWords] => [
+    componentGroup(id),
+    {
+      title: `Components: ${title}`,
+      lead: "What a single component can have set beside the theme, on it or on anything round it.",
+    },
+  ],
+);
 
 /** The order of the pages: what people set most comes first. Any other file follows, by name. */
 const order = [
@@ -117,7 +126,7 @@ export function groupWords(root = repo): Readonly<Record<VariableGroup, GroupWor
     ...ids
       .sort((a, b) => placeOf(a) - placeOf(b) || (a < b ? -1 : 1))
       .map((id) => [id, wordsOf(id)] as const),
-    ["components", components] as const,
+    ...componentWords,
   ]);
 }
 
@@ -149,12 +158,15 @@ function rowOf(token: Token, group: VariableGroup, usedBy: readonly string[] = [
 
 /** Every row. scripts/theme/tokens.test.ts checks that no source reads a variable that isn't in the list. */
 export function variableRows(items: readonly Item[], root = repo): readonly VariableRow[] {
+  const category = new Map(items.filter(hasPage).map((item) => [item.id, item.category]));
   return [
     ...loadGroups(root).flatMap((group) =>
       settable(group).map((token) => rowOf(token, groupOf(token))),
     ),
     ...componentGroups(items).flatMap((group) =>
-      settable(group).map((token) => rowOf(token, "components", [group.id])),
+      settable(group).map((token) =>
+        rowOf(token, componentGroup(category.get(group.id) ?? "hooks"), [group.id]),
+      ),
     ),
   ];
 }
