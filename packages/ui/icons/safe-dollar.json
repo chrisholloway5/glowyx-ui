@@ -1,0 +1,14 @@
+{
+  "id": "safe-dollar",
+  "title": "Safe with dollar sign",
+  "category": "security",
+  "tags": [
+    "strongbox price",
+    "strongbox cost",
+    "paid strongbox",
+    "strongbox payment",
+    "vault price",
+    "vault cost"
+  ],
+  "shapes": [{ "part": "safe" }, { "part": "badge-dollar" }]
+}
