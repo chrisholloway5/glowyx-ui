@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "no
 import { join } from "node:path";
 import type { DrawnItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
+import { pagePicture, presetOf } from "../../../apps/docs/src/content/templates.ts";
 import type { Width } from "../../../apps/docs/src/site/picture-src.ts";
 import {
   blockFiles,
@@ -14,6 +15,7 @@ import {
   stemOf,
 } from "../../items/library.ts";
 import { repo } from "../../items/load.ts";
+import { filesIn, folderOf } from "../../templates/files.ts";
 
 /** The folder of all pictures. Git ignores it, and a deploy keeps it from one build to the next. */
 export const PICTURES = join(repo, "apps", "docs", "public", "pictures");
@@ -21,10 +23,13 @@ export const PICTURES = join(repo, "apps", "docs", "public", "pictures");
 export const modes = ["light", "dark"] as const;
 export type Mode = (typeof modes)[number];
 
-/** One picture, in each mode. Only a template has a width: the window it is shown in. */
+/** One picture, in each mode. Only a section and a template have a width: the window it is shown in. */
 export interface Shot {
+  /** What its file is named after: a piece's id, or for one page of a template `pagePicture`. */
   id: string;
   width?: Width;
+  /** The page of a template that it shows. */
+  page?: string;
 }
 
 const widths: readonly Width[] = [1280, 768, 360];
@@ -32,7 +37,13 @@ const widths: readonly Width[] = [1280, 768, 360];
 /** The pictures of a piece. A hook, a theme and a font have none. */
 export function picturesOf(item: Item): Shot[] {
   if (isDrawn(item)) return [{ id: item.id }];
-  return item.kind === "block" ? widths.map((width) => ({ id: item.id, width })) : [];
+  if (item.kind === "block") return widths.map((width) => ({ id: item.id, width }));
+  if (item.kind !== "template") return [];
+  return item.pages.map(({ path }) => ({
+    id: pagePicture(item.id, path),
+    width: 1280,
+    page: path,
+  }));
 }
 
 /** The name of a picture's file: "button-light.webp", "pricing-page-360-dark.webp". */
@@ -53,6 +64,19 @@ const COMMON = [
   "apps/docs/src/fonts/archivo.woff2",
 ];
 
+/** The files that are a piece's own in what is shown of it: an example, a section, a whole template and its look. */
+function ownFiles(library: Library, item: Item): string[] {
+  if (isDrawn(item)) return [`apps/docs/src/examples/${exampleOf(item)}.tsx`];
+  if (item.kind !== "template") return blockFiles(library, item.id);
+  const presets = Object.keys(item.look.settings).flatMap(
+    (key) => presetOf[key as keyof typeof presetOf] ?? [],
+  );
+  return [
+    ...filesIn(library.root, folderOf(item.id)),
+    ...presets.map((id) => `${SOURCES}/themes/${id}.css`),
+  ];
+}
+
 /**
  * Gives a function that names the state of a piece's picture: another hash, another picture. It holds
  * the texts of the piece's files, of all they need, and of what the example uses.
@@ -69,9 +93,7 @@ export function hashes(library: Library, common: readonly string[] = COMMON) {
   const homes = new Map(publicNames(library).map(({ name, path }) => [name, stemOf(path)]));
   const sources = new Map(library.sources.map((path) => [path.replace(/\.tsx?$/, ""), path]));
   return (item: Item): string => {
-    const own = isDrawn(item)
-      ? [`apps/docs/src/examples/${exampleOf(item)}.tsx`]
-      : blockFiles(library, item.id);
+    const own = ownFiles(library, item);
     const used = own
       .filter((path) => /\.tsx?$/.test(path))
       .flatMap((path) => library.facts(path).imports)

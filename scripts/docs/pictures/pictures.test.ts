@@ -100,13 +100,23 @@ describe("the crop round a piece", () => {
 });
 
 describe("which pictures are taken", () => {
-  it("gives one to what draws something, three to a template and none to the rest", () => {
+  it("gives one to what draws something, three to a section and none to the rest", () => {
     expect(picturesOf(item("button"))).toEqual([{ id: "button" }]);
     expect(picturesOf(item("analytics-dashboard")).map(({ width }) => width)).toEqual([
       1280, 768, 360,
     ]);
     expect(picturesOf(item("use-in-view"))).toEqual([]);
     expect(pictureFile({ id: "a", width: 360 }, "dark")).toBe("a-360-dark.webp");
+  });
+
+  it("gives a whole template one for each of its pages, the first under its own name", () => {
+    for (const template of library.items) {
+      if (template.kind !== "template") continue;
+      const shots = picturesOf(template);
+      expect(shots.map(({ page }) => page)).toEqual(template.pages.map(({ path }) => path));
+      expect(shots[0]).toEqual({ id: template.id, width: 1280, page: "/" });
+      expect(new Set(shots.map(({ id }) => id)).size).toBe(shots.length);
+    }
   });
 
   it("knows a piece by all that its picture depends on", () => {

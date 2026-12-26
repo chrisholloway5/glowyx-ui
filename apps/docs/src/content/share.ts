@@ -26,7 +26,7 @@ function uses(items: readonly Item[]): ReadonlyMap<string, number> {
   return count;
 }
 
-/** The pieces with a share image of their own: every template, and the drawn pieces that most others use. */
+/** The pieces with a share image of their own: every template and section, and the drawn pieces that most others use. */
 export function sharedPieces(items: readonly Item[]): PageItem[] {
   const count = uses(items);
   const used = (item: Item) => count.get(item.id) ?? 0;
@@ -34,5 +34,5 @@ export function sharedPieces(items: readonly Item[]): PageItem[] {
     .filter(isDrawn)
     .sort((a, b) => used(b) - used(a))
     .slice(0, DRAWN);
-  return [...drawn, ...items.filter((item) => item.kind === "block")];
+  return [...drawn, ...items.filter((item) => item.kind === "block" || item.kind === "template")];
 }
