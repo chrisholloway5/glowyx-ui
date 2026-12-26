@@ -51,6 +51,7 @@ const files = {
   [`${blocks}/hero/hero.tsx`]:
     'import { words } from "./hero-data";\n\nexport const Hero = () => words;\n',
   [`${blocks}/hero/hero-data.tsx`]: 'export const words = "Ours";\n',
+  [`${blocks}/hero/hero-sample.ts`]: 'export const words = "Ours";\n',
   [`${blocks}/hero/hero.test.tsx`]: "// Stays here.\n",
   [`${blocks}/foot/foot.tsx`]: "export const Foot = () => null;\n",
   ...entry("lib", "feed"),
@@ -106,15 +107,16 @@ describe("sync of a template", () => {
     expect(isWritten(`${site}/lib/start.ts`, root)).toBe(false);
   });
 
-  it("writes the words of a section once, and then leaves them alone", async () => {
-    const words = join(root, site, "components/hero/hero-data.tsx");
-    expect(readFileSync(words, "utf8")).toBe('export const words = "Ours";\n');
-    writeFileSync(words, 'export const words = "Theirs";\n');
+  it.each([
+    ["the words of a section", "hero-data.tsx"],
+    ["what stands in for its server", "hero-sample.ts"],
+  ])("writes %s once, and then leaves that alone", async (_, name) => {
+    const own = join(root, site, "components/hero", name);
+    expect(readFileSync(own, "utf8")).toBe('export const words = "Ours";\n');
+    writeFileSync(own, 'export const words = "Theirs";\n');
     expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
-    rmSync(words);
-    expect([...(await lists(root)).outOfDate.keys()]).toEqual([
-      `${site}/components/hero/hero-data.tsx`,
-    ]);
+    rmSync(own);
+    expect([...(await lists(root)).outOfDate.keys()]).toEqual([`${site}/components/hero/${name}`]);
     writeFiles((await lists(root)).outOfDate, root);
   });
 
@@ -159,7 +161,13 @@ describe("sync of a template", () => {
   });
 
   it("knows its own files of a template from their names", () => {
-    const own = ["README.md", "content/site.ts", "components/hero/hero-data.tsx", "app/layout.tsx"];
+    const own = [
+      "README.md",
+      "content/site.ts",
+      "components/hero/hero-data.tsx",
+      "components/hero/hero-sample.ts",
+      "app/layout.tsx",
+    ];
     for (const path of own) expect(isWritten(`${site}/${path}`, root), path).toBe(false);
     for (const path of [
       "package.json",

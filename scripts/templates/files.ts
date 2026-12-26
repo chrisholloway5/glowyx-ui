@@ -67,8 +67,8 @@ export const sectionsOf = ({ pages }: Pick<TemplateItem, "pages">): string[] => 
   ...new Set(pages.flatMap(({ sections }) => [...sections])),
 ];
 
-/** Whether it holds the words of a section, which each template has of its own. */
-const isData = (path: string) => /-data\.tsx?$/.test(path);
+/** Whether it holds the words of a section or what stands in for its server: each template has its own. */
+const isOwn = (path: string) => /-(?:data|sample)\.tsx?$/.test(path);
 
 /** The files of a folder and what is in it, but for what a build or an installation left there. */
 export function filesIn(root: string, folder: string): string[] {
@@ -91,7 +91,7 @@ export function isWritten(path: string, root = repo): boolean {
   if (!inside) return false;
   if ([LOOK, LOOK_CSS, STAND_INS, MANIFEST].includes(inside)) return true;
   const [, section] = /^components\/(.+\/.+)$/.exec(inside) ?? [];
-  if (section) return !isData(section) && existsSync(join(root, BLOCKS, section));
+  if (section) return !isOwn(section) && existsSync(join(root, BLOCKS, section));
   // By its name it can't be told from a file of one's own, so that one mustn't have the name of any there.
   const [, lib] = /^lib\/([\w-]+\.ts)$/.exec(inside) ?? [];
   return (!!lib && existsSync(join(root, LIB, lib))) || existsSync(join(repo, BASE, inside));
@@ -119,8 +119,8 @@ export function templateFiles(library: Library, item: TemplateItem): Written {
   for (const id of sectionsOf(item)) {
     for (const path of blockFiles(library, id)) {
       const target = `${folder}/components${path.slice(BLOCKS.length)}`;
-      // The words are there to begin with, and then left alone.
-      if (isData(path) && existsSync(join(library.root, target))) continue;
+      // Both are there to begin with, and then left alone.
+      if (isOwn(path) && existsSync(join(library.root, target))) continue;
       copies.set(target, library.read(path));
     }
   }

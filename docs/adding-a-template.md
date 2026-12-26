@@ -22,7 +22,7 @@ node scripts/templates/try.ts flower-shop # as somebody gets it: unpacked, insta
 |---|---|
 | `package.json` | What its files import, in the versions that this repository tests |
 | `content/look.ts`, `app/look.css`, `app/font-fallbacks.css` | `look` in the entry: the presets, and a pairing of fonts |
-| `components/<section>/` | The sections that the entry names. The `-data` file is the template's own: sync writes it once, and then leaves it |
+| `components/<section>/` | The sections that the entry names. The `-data` file, and a `-sample` file that stands in for a server, are the template's own: sync writes them once, and then leaves them |
 | `lib/<id>.ts` | Code that the package doesn't hold, such as `feed-xml`. The entry names it in `libs` |
 | `LICENSE`, `next.config.ts`, `lib/metadata.ts`, `app/sitemap.ts`, `app/share/…` and other shared files | `scripts/templates/base/` |
 

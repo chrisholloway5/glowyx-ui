@@ -62,7 +62,11 @@ async function addFonts(folder: string): Promise<void> {
   const pinned: Record<string, Pinned> = JSON.parse(
     readFileSync(join(repo, "scripts/docs/font-files.json"), "utf8"),
   );
-  const css = readFileSync(join(folder, "app/look.css"), "utf8");
+  // Not only those of the pairing: a template may ask for an italic in a stylesheet of its own.
+  const css = readdirSync(join(folder, "app"))
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => readFileSync(join(folder, "app", name), "utf8"))
+    .join("\n");
   for (const [, name = "", sheet = "/index.css"] of css.matchAll(
     /@import "(@fontsource[^/]*\/[^/"]+)(\/[^"]+)?"/g,
   )) {
