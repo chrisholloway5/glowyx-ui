@@ -15,7 +15,7 @@ export const text = {
   title: "Your whole event on one page",
   description: `${site.name} turns a date into jobs and gives each one a name. Nobody has to ask what is next.`,
   action: { label: "Start a plan", href: places.start },
-  secondAction: { label: "See a finished one", href: places.example },
+  secondAction: { label: "See how it works", href: places.how },
   note: `Free for ${freeEvents} events a year. No card.`,
   /** What is seen on the screen, in one sentence, for those who don't see it. */
   screenLabel: "A board with the jobs for an open house in four columns, from to do until done",

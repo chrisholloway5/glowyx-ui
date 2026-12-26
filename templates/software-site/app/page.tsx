@@ -20,7 +20,7 @@ export default function Home() {
       <HeroScreenBelow look="rising" />
       <LogosRow />
       <FeaturesTabs />
-      <FeaturesRows id="example" look="connected" />
+      <FeaturesRows id="how-it-works" look="connected" />
       <TestimonialsGrid />
       <CtaCentered id="start" note={null}>
         <StartForm />

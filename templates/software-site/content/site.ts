@@ -61,7 +61,7 @@ export const allPages = (): Page[] => [...Object.values(pages), ...Object.values
 /** Places on a page that others lead to: an `id` there. */
 export const places = {
   start: `${pages.home.href}#start`,
-  example: `${pages.home.href}#example`,
+  how: `${pages.home.href}#how-it-works`,
 };
 
 /** The form to start with, which knows the plan that somebody has chosen. */
