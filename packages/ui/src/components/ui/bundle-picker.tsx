@@ -27,6 +27,7 @@ import { MoneyProvider, useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type MoneyAmount, sumMoney } from "../../lib/money.js";
+import { linkTo } from "../../lib/script-address.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 import { AddToCartButton } from "./add-to-cart-button.js";
 import { Checkbox } from "./checkbox.js";
@@ -427,7 +428,7 @@ export const BundlePickerItem = forwardRef<HTMLDivElement, BundlePickerItemProps
         {href ? (
           <a
             data-slot="bundle-picker-link"
-            href={href}
+            {...linkTo(href)}
             className="rounded-sm text-inherit underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
           >
             {name}

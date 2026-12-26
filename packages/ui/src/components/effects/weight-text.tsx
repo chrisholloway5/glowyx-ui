@@ -1,9 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, Fragment, forwardRef, type ReactNode, useRef } from "react";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { safeSeconds, seconds, within } from "../../lib/effect-numbers.js";
@@ -89,7 +90,7 @@ export interface WeightTextOwnProps {
   paused?: boolean | undefined;
 }
 
-export type WeightTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type WeightTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   WeightTextOwnProps;
 
 /** Letters of a variable font that grow bolder and lighter without moving the line. */

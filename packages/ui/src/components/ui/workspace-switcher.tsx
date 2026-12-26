@@ -29,6 +29,7 @@ import { initialsOf } from "../../lib/avatar-initials.js";
 import { changeDetails } from "../../lib/change-details.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { NavCollapsedContext } from "../../lib/nav-collapsed.js";
+import { runsScript } from "../../lib/script-address.js";
 import { hueClasses, hueFor } from "../../lib/text-hue.js";
 import { isLink, typeOf, unwrapElement } from "../../lib/unwrap-element.js";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar.js";
@@ -668,7 +669,7 @@ export type WorkspaceSwitcherItemProps = WorkspaceSwitcherItemOwnProps &
 export const WorkspaceSwitcherItem = forwardRef<HTMLDivElement, WorkspaceSwitcherItemProps>(
   function WorkspaceSwitcherItem({ item, className, children, render, ...props }, ref) {
     const { choose, close } = usePartOf(useContext(ActionsContext), "WorkspaceSwitcherItem");
-    const { href } = item;
+    const href = runsScript(item.href) ? undefined : item.href;
     const linked = href !== undefined || isLink(render);
     const pressed = useRef(false);
     const link = {

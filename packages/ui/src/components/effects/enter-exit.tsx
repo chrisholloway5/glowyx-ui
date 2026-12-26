@@ -1,11 +1,12 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, memo, type ReactNode, useRef } from "react";
 import { useEnterExit } from "../../hooks/use-enter-exit.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useRender } from "../../hooks/use-render.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { handFocusOn } from "../../lib/hand-focus-on.js";
 
@@ -58,7 +59,7 @@ export interface EnterExitOwnProps {
   onExited?: (() => void) | undefined;
 }
 
-export type EnterExitProps = Omit<useRender.ComponentProps<"div">, "ref"> & EnterExitOwnProps;
+export type EnterExitProps = Omit<UseRenderComponentProps<"div">, "ref"> & EnterExitOwnProps;
 
 /** Holds what it drew last while `held`: the caller's words are often gone before the box is. */
 const Kept = memo(

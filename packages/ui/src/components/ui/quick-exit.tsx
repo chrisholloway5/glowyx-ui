@@ -13,6 +13,7 @@ import {
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { edgeInsetStyle } from "../../lib/edge-inset.js";
+import { runsScript } from "../../lib/script-address.js";
 
 export interface QuickExitOwnProps {
   /** Where it leads: a harmless page of somebody else's that loads quickly. */
@@ -187,7 +188,7 @@ function Presses({ count }: { count: number }) {
  */
 export const QuickExit = forwardRef<HTMLAnchorElement, QuickExitProps>(function QuickExit(
   {
-    href,
+    href: address,
     label = "Leave this page",
     shortcut = true,
     shortcutLabel = pressShift,
@@ -204,6 +205,8 @@ export const QuickExit = forwardRef<HTMLAnchorElement, QuickExitProps>(function 
   },
   ref,
 ) {
+  // One that runs a script would do so here and stay. Whoever presses it still has to get away.
+  const href = runsScript(address) ? "about:blank" : address;
   const link = useRef<HTMLAnchorElement>(null);
   const setLink = useMergedRefs<HTMLAnchorElement>(link, ref);
   const exit = () => {

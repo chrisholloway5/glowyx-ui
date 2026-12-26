@@ -119,6 +119,22 @@ const parts: Record<string, (link: Given) => ReactElement> = {
       </Ui.NavbarContent>
     </Ui.Navbar>
   ),
+  MegaMenuLink: (link) => (
+    <Ui.NavigationMenu label="Pages" defaultValue="a">
+      <Ui.NavigationMenuList>
+        <Ui.NavigationMenuItem value="a">
+          <Ui.NavigationMenuTrigger>Open</Ui.NavigationMenuTrigger>
+          <Ui.NavigationMenuContent>
+            <Ui.MegaMenuPanel>
+              <Ui.MegaMenuColumn title="Column">
+                <Ui.MegaMenuLink title={name} {...link} />
+              </Ui.MegaMenuColumn>
+            </Ui.MegaMenuPanel>
+          </Ui.NavigationMenuContent>
+        </Ui.NavigationMenuItem>
+      </Ui.NavigationMenuList>
+    </Ui.NavigationMenu>
+  ),
   MenuLinkItem: (link) => (
     <Ui.Menu defaultOpen>
       <Ui.MenuTrigger>Open</Ui.MenuTrigger>
@@ -126,6 +142,27 @@ const parts: Record<string, (link: Given) => ReactElement> = {
         <Ui.MenuLinkItem {...link}>{name}</Ui.MenuLinkItem>
       </Ui.MenuContent>
     </Ui.Menu>
+  ),
+  NavigationMenuLink: (link) => (
+    <Ui.NavigationMenu label="Pages">
+      <Ui.NavigationMenuList>
+        <Ui.NavigationMenuItem>
+          <Ui.NavigationMenuLink {...link}>{name}</Ui.NavigationMenuLink>
+        </Ui.NavigationMenuItem>
+      </Ui.NavigationMenuList>
+    </Ui.NavigationMenu>
+  ),
+  NavigationMenuPanelLink: (link) => (
+    <Ui.NavigationMenu label="Pages" defaultValue="a">
+      <Ui.NavigationMenuList>
+        <Ui.NavigationMenuItem value="a">
+          <Ui.NavigationMenuTrigger>Open</Ui.NavigationMenuTrigger>
+          <Ui.NavigationMenuContent>
+            <Ui.NavigationMenuPanelLink title={name} {...link} />
+          </Ui.NavigationMenuContent>
+        </Ui.NavigationMenuItem>
+      </Ui.NavigationMenuList>
+    </Ui.NavigationMenu>
   ),
   "OrderCardActions, in the row": (link) => (
     <Ui.OrderCard number={7} status={{ label: "Sent" }}>
@@ -234,6 +271,28 @@ const drawn: Record<string, (link: ReactElement) => ReactElement> = {
 
 /** Those that take an address and draw the link themselves. */
 const own: Record<string, ReactElement> = {
+  AddToCalendar: (
+    <Ui.AddToCalendar
+      event={{ id: "a", title: name, start: "2027-03-01T10:00:00Z", end: "2027-03-01T11:00:00Z" }}
+      href={script}
+      links={[]}
+      allowPast
+      labels={{ file: name }}
+    />
+  ),
+  AvatarGroup: <Ui.AvatarGroup label="Team" people={[{ name, href: script }]} />,
+  BundlePickerItem: (
+    <Ui.BundlePicker currency="EUR" locale="en-IE">
+      <Ui.BundlePickerItem value="a" name={name} price="24.00" href={script} />
+    </Ui.BundlePicker>
+  ),
+  "Cart, its lines": (
+    <Ui.Cart
+      currency="EUR"
+      locale="en-IE"
+      items={[{ id: "a", name, price: "24.00", quantity: 1, href: script }]}
+    />
+  ),
   BrowserFrame: (
     <Ui.BrowserFrame label={name}>
       <Ui.BrowserFrameScreen pageSrc={script} />
@@ -265,8 +324,28 @@ const own: Record<string, ReactElement> = {
   ErrorSummary: <Ui.ErrorSummary errors={[{ message: name, href: script }]} />,
   FigureCredit: <Ui.FigureCredit href={script}>{name}</Ui.FigureCredit>,
   FileItem: <Ui.FileItem name={name} href={script} />,
+  FilePreview: <Ui.FilePreview file={{ url: script, name: `${name}.zip` }} />,
+  "FilePreview, of a picture": <Ui.FilePreview file={{ url: script, name: `${name}.png` }} />,
   FileUpload: <Ui.FileUpload defaultValue={[{ id: "a", name, size: 3, url: script }]} />,
   GeneratedImage: <Ui.GeneratedImage src="/a.png" alt={name} href={script} />,
+  LanguageSwitcher: (
+    <Ui.LanguageSwitcher
+      variant="inline"
+      languages={[
+        { code: "en", name: "English", href: "/en" },
+        { code: "de", name, href: script },
+      ]}
+      defaultValue="en"
+    />
+  ),
+  "LanguageSwitcher, by its hrefFor": (
+    <Ui.LanguageSwitcher
+      variant="inline"
+      languages={[{ code: "de", name }]}
+      hrefFor={() => script}
+      defaultValue="en"
+    />
+  ),
   LightboxTrigger: (
     <Ui.Lightbox items={[{ src: script, alt: name }]}>
       <Ui.LightboxTrigger index={0}>{name}</Ui.LightboxTrigger>
@@ -295,6 +374,7 @@ const own: Record<string, ReactElement> = {
   ),
   OrderCard: <Ui.OrderCard number={7} status={{ label: name }} href={script} />,
   Pager: <Ui.Pager total={50} hrefFor={() => script} labels={{ next: name }} />,
+  QuickExit: <Ui.QuickExit href={script} label={name} />,
   RatingSummaryCount: <Ui.RatingSummary average={4} count={12} countHref={script} />,
   SettingsRow: (
     <Ui.SettingsList>
@@ -303,8 +383,30 @@ const own: Record<string, ReactElement> = {
       </Ui.SettingsRow>
     </Ui.SettingsList>
   ),
+  ShareAction: (
+    <Ui.ShareActions url="https://a.example/">
+      <Ui.ShareAction action={{ id: "a", label: name, icon, href: () => script }} />
+    </Ui.ShareActions>
+  ),
+  SignupFormNote: (
+    <Ui.SignupForm>
+      <Ui.SignupFormNote privacyHref={script} privacyLabel={name} />
+    </Ui.SignupForm>
+  ),
   SkipLink: <Ui.SkipLink href={script}>{name}</Ui.SkipLink>,
   TagGroup: <Ui.TagGroup label="Tags" items={[{ value: "a", label: name, href: script }]} />,
+  VoucherAction: (
+    <Ui.Voucher>
+      <Ui.VoucherTitle>Spring coats</Ui.VoucherTitle>
+      <Ui.VoucherAction href={script}>{name}</Ui.VoucherAction>
+    </Ui.Voucher>
+  ),
+  WorkspaceSwitcherItem: (
+    <Ui.WorkspaceSwitcher items={[{ id: "a", name, href: script }]} defaultOpen>
+      <Ui.WorkspaceSwitcherTrigger />
+      <Ui.WorkspaceSwitcherContent />
+    </Ui.WorkspaceSwitcher>
+  ),
 };
 
 const runs = (address: string) => /^javascript:/i.test(address.replace(/[\t\n\r]/g, "").trim());

@@ -28,6 +28,7 @@ import { formatDate } from "../../lib/date-format.js";
 import { daysBetween, type PlainDate } from "../../lib/date-utils.js";
 import { cobalt, coral } from "../../lib/glow.js";
 import type { MoneyAmount } from "../../lib/money.js";
+import { linkTo } from "../../lib/script-address.js";
 import type { InstantLike, TimeZoneId } from "../../lib/time-zone.js";
 import { Button } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
@@ -842,7 +843,7 @@ export const VoucherAction = forwardRef<HTMLDivElement, VoucherActionProps>(func
           )}
           {!isButton && href !== undefined && (
             <a
-              href={href}
+              {...linkTo(href)}
               data-slot="voucher-link"
               className={cn(
                 buttonVariants({ variant: onCollect ? "outline" : "default", size }),

@@ -18,6 +18,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Checkbox } from "./checkbox.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Form, type FormProps } from "./form.js";
@@ -224,7 +225,7 @@ export const SignupFormNote = forwardRef<HTMLElement, SignupFormNoteProps>(funct
           {privacyHref && (
             <>
               {" "}
-              <a data-slot="signup-form-privacy" href={privacyHref}>
+              <a data-slot="signup-form-privacy" {...linkTo(privacyHref)}>
                 {privacyLabel}
               </a>
             </>

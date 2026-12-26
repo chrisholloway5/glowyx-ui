@@ -26,6 +26,7 @@ import {
 } from "../../lib/avatar-group-layout.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { linkTo } from "../../lib/script-address.js";
 
 export type { AvatarGroupPerson, AvatarGroupRest };
 
@@ -212,7 +213,7 @@ const drawPerson = ({ name, src, href }: AvatarGroupPerson) => {
   if (href === undefined) return inside;
   return (
     <a
-      href={href}
+      {...linkTo(href)}
       data-slot="avatar-group-link"
       className="relative focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background"
     >

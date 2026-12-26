@@ -20,6 +20,7 @@ import { buttonVariants } from "../../lib/button-variants.js";
 import { downloadFile } from "../../lib/download-file.js";
 import { type FileKind, fileKind } from "../../lib/file-kind.js";
 import { formatBytes } from "../../lib/file-size.js";
+import { runsScript } from "../../lib/script-address.js";
 import { AudioPlayer } from "./audio-player.js";
 import { Button } from "./button.js";
 import { FileTypeIcon } from "./file-type-icon.js";
@@ -277,7 +278,7 @@ export const FilePreview = forwardRef<HTMLDivElement, FilePreviewProps>(function
   const { name, size } = file;
   const type = file.type || undefined;
   const blob = "slice" in file ? file : undefined;
-  const given = "slice" in file ? undefined : (file.url ?? undefined);
+  const given = "slice" in file || runsScript(file.url) ? undefined : (file.url ?? undefined);
   const kind = fileKind(name, type);
   const viewer = viewerOf(kind, name, type);
   const renderer = renderers?.[kind];

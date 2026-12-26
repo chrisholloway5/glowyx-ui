@@ -42,6 +42,7 @@ import { changeDetails } from "../../lib/change-details.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { navItemClasses } from "../../lib/nav-item-classes.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { withoutScript } from "../../lib/script-address.js";
 import { focusTarget } from "../../lib/skip-link-target.js";
 import { isFocusable } from "../../lib/tabbable.js";
 import { typeOf, unwrapElement } from "../../lib/unwrap-element.js";
@@ -881,7 +882,7 @@ const BarLink = forwardRef<HTMLAnchorElement, NavigationMenuLinkProps & { isAway
         data-slot="navigation-menu-link"
         active={isCurrent}
         className={mergeClassName(wordClasses(bar), className)}
-        {...props}
+        {...withoutScript(props)}
       >
         {children}
         <Mark ref={mark as Ref<HTMLSpanElement>} of={bar} />
@@ -932,7 +933,7 @@ export const NavigationMenuPanelLink = forwardRef<HTMLAnchorElement, NavigationM
           ),
           className,
         )}
-        {...props}
+        {...withoutScript(props)}
       >
         {!isShort && isThere(icon) && (
           <span

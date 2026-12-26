@@ -19,6 +19,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { rankItems } from "../../lib/match-score.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { runsScript } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 import {
   Combobox,
@@ -188,11 +189,12 @@ function entryOf(
   const { code, region } = given;
   const [own, lang] = nameOf(region ? withoutRegion(code) : code, code);
   const name = (given.name ?? own) + (region ? ` (${region})` : "");
+  const href = given.href ?? hrefFor?.(code);
   return {
     code,
     name,
     lang: given.name === undefined ? lang : tagOf(code),
-    href: given.href ?? hrefFor?.(code),
+    href: runsScript(href) ? undefined : href,
     suggestion: given.suggestion ?? name,
   };
 }
