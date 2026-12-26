@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-dollar",
+  "title": "Card terminal with dollar sign",
+  "category": "payments",
+  "tags": [
+    "card reader price",
+    "card reader cost",
+    "paid card reader",
+    "card reader payment",
+    "payment terminal price",
+    "payment terminal cost"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-dollar" }]
+}

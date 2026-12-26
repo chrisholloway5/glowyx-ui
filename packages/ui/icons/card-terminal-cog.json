@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-cog",
+  "title": "Card terminal settings",
+  "category": "payments",
+  "tags": [
+    "card reader settings",
+    "configure card reader",
+    "manage card reader",
+    "card reader options",
+    "payment terminal settings",
+    "configure payment terminal"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "badge-gear" }]
+}

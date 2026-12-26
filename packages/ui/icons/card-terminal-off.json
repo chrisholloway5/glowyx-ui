@@ -1,0 +1,14 @@
+{
+  "id": "card-terminal-off",
+  "title": "Card terminal off",
+  "category": "payments",
+  "tags": [
+    "no card reader",
+    "card reader disabled",
+    "turn off card reader",
+    "without card reader",
+    "no payment terminal",
+    "payment terminal disabled"
+  ],
+  "shapes": [{ "part": "card-terminal" }, { "part": "slash" }]
+}

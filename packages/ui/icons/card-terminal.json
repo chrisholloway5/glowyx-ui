@@ -3,51 +3,6 @@
   "title": "Card terminal",
   "category": "business",
   "tags": ["pos", "card reader", "chip and pin", "payment"],
-  "allow": {
-    "pixels": "the lower edge of the screen makes room for two rows of keys"
-  },
-  "shapes": [
-    {
-      "role": "body",
-      "points": [[8.25, 17.25, 0], [15.75, 17.25, 0], [15.75, 21.75], [8.25, 21.75]],
-      "r": 0.75,
-      "close": true
-    },
-    {
-      "role": "body",
-      "rect": [5.25, 2.25, 13.5, 15, 3]
-    },
-    {
-      "role": "cut",
-      "line": [8.25, 17.25, 15.75, 17.25]
-    },
-    {
-      "role": "hole",
-      "rect": [8.25, 5.25, 7.5, 3.75, 0.75]
-    },
-    {
-      "role": "dot",
-      "circle": [9, 11.75, 0.75]
-    },
-    {
-      "role": "dot",
-      "circle": [12, 11.75, 0.75]
-    },
-    {
-      "role": "dot",
-      "circle": [15, 11.75, 0.75]
-    },
-    {
-      "role": "dot",
-      "circle": [9, 14.25, 0.75]
-    },
-    {
-      "role": "dot",
-      "circle": [12, 14.25, 0.75]
-    },
-    {
-      "role": "dot",
-      "circle": [15, 14.25, 0.75]
-    }
-  ]
+  "allow": { "pixels": "the lower edge of the screen makes room for two rows of keys" },
+  "shapes": [{ "part": "card-terminal" }]
 }
