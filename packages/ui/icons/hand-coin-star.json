@@ -1,0 +1,17 @@
+{
+  "id": "hand-coin-star",
+  "title": "Hand with coin with star",
+  "category": "payments",
+  "tags": [
+    "favorite payout",
+    "featured payout",
+    "best payout",
+    "rate payout",
+    "favorite donation",
+    "featured donation"
+  ],
+  "shapes": [
+    { "part": "hand-coin-beside" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
