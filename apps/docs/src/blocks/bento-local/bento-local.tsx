@@ -10,6 +10,7 @@ import {
   SectionHeader,
   type SectionProps,
   SectionTitle,
+  type Weekday,
 } from "glowyx-ui";
 import { NavigationIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
@@ -49,6 +50,12 @@ export interface BentoLocalProps extends Omit<SectionProps, "title" | "children"
   currency?: string;
   labels?: Partial<typeof ourLabels>;
 }
+
+/** Whether there is something on a day on which it opens. */
+const hasOffer = (offers: NonNullable<typeof ourOffers>, hours: PlaceFacts["hours"]) =>
+  ([0, 1, 2, 3, 4, 5, 6] as const satisfies Weekday[]).some(
+    (day) => offers[day] && (!hours || hours.week[day]?.length),
+  );
 
 /** On a phone the whole row, or half of it. */
 const row = { base: "full", sm: 1 } as const;
@@ -144,7 +151,7 @@ export function BentoLocal({
             )}
           </BentoTile>
         )}
-        {offers && zone && (
+        {offers && zone && hasOffer(offers, hours) && (
           <BentoTile variant="muted" columnSpan={row}>
             <BentoLocalOffer {...{ offers, hours, zone, currency }} {...clock} />
           </BentoTile>

@@ -2,8 +2,11 @@
 
 import {
   addDays,
+  availableSpans,
   BentoTileText,
+  daysBetween,
   epochOf,
+  formatDate,
   formatMoney,
   type InstantLike,
   LocatorMap,
@@ -13,10 +16,10 @@ import {
   OpeningHoursStatus,
   OpeningHoursTable,
   type PlaceFacts,
+  type PlainDate,
   toWallTime,
   useNow,
   type Weekday,
-  weekdayNames,
 } from "glowyx-ui";
 import { type CSSProperties, useMemo } from "react";
 import { labels as ourLabels, type offers as ourOffers, type SmallPlan } from "./bento-local-data";
@@ -60,6 +63,20 @@ export function BentoLocalHours({
   );
 }
 
+const weekdayOf = (date: PlainDate) => new Date(`${date}T00:00Z`).getUTCDay() as Weekday;
+/** How far ahead somebody is told of something, in days: past a holiday, and past the weeks without anybody there. */
+const AHEAD = 60;
+
+/** The days on which it is still open from now on. On a holiday nobody cooks, nor once the door is shut. */
+function openDays(hours: PlaceFacts["hours"], today: PlainDate, time: number, zone: string) {
+  // Without hours nobody knows of a day on which it is closed.
+  if (!hours) return Array.from({ length: 7 }, (_, later) => addDays(today, later));
+  return availableSpans(hours, {
+    start: new Date(time).toISOString(),
+    end: new Date(time + AHEAD * 86_400_000).toISOString(),
+  }).map(({ start }) => toWallTime(start, zone).slice(0, 10));
+}
+
 /** What there is today where the place is, or on the next day that it is open and has something. */
 export function BentoLocalOffer({
   offers,
@@ -83,30 +100,24 @@ export function BentoLocalOffer({
   const time = at === null ? clock : epochOf(at);
   const today = time === null ? null : toWallTime(time, zone).slice(0, 10);
   const next =
-    today === null
-      ? undefined
-      : [0, 1, 2, 3, 4, 5, 6]
-          .map((later) => {
-            const date = addDays(today, later);
-            return { later, date, day: new Date(`${date}T00:00Z`).getUTCDay() as Weekday };
-          })
-          .find(({ date, day }) => {
-            // On a holiday nobody cooks.
-            const special = hours?.overrides?.find((other) => other.date === date);
-            const spans = special?.spans ?? hours?.week[day] ?? [];
-            return offers[day] && (!hours || spans.length > 0);
-          });
-  const offer = next && offers[next.day];
-  const when = !next
-    ? labels.everyDay
-    : next.later === 0
-      ? labels.today
-      : labels.onDay(weekdayNames(locale, "long", 0)[next.day] ?? "");
+    today !== null && time !== null
+      ? openDays(hours, today, time, zone).find((date) => offers[weekdayOf(date)])
+      : undefined;
+  const offer = next && offers[weekdayOf(next)];
+  const say = (date: PlainDate) => {
+    if (date === today) return labels.today;
+    // The weekday alone is the one of this week.
+    const isNear = today !== null && daysBetween(today, date) < 7;
+    const parts = { weekday: "long", ...(!isNear && { day: "numeric", month: "long" }) } as const;
+    return labels.onDay(formatDate(date, { locale, parts }));
+  };
   return (
     <BentoTileText
       title={
         <>
-          <span className="block font-normal text-muted-foreground text-sm/5">{when}</span>
+          <span className="block font-normal text-muted-foreground text-sm/5">
+            {next ? say(next) : labels.everyDay}
+          </span>
           {offer?.title ?? labels.anyOffer}
         </>
       }

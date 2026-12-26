@@ -56,12 +56,34 @@ it("has today's dish by the clock of the place, and on a day without one the nex
   expect(screen.getByText("Split pea soup")).toBeTruthy();
   expect(screen.getByText("Today")).toBeTruthy();
   expect(screen.getByText("£5.80")).toBeTruthy();
-  // Half past eleven at night in London, and already tomorrow in Paris.
-  rerender(<BentoLocal at="2027-03-18T23:30:00Z" />);
-  expect(screen.getByText("Split pea soup")).toBeTruthy();
+  // A quarter past midnight in Paris, and in London nobody has opened on this Thursday.
+  rerender(<BentoLocal at="2027-03-17T23:15:00Z" />);
+  expect(screen.getByText("On Thursday")).toBeTruthy();
   rerender(<BentoLocal at="2027-03-21T10:00:00Z" />);
   expect(screen.getByText("On Tuesday")).toBeTruthy();
   expect(screen.getByText("Leek and mustard soup")).toBeTruthy();
+});
+
+it("goes on to the next open day once the kitchen has closed, and looks past a week", () => {
+  // It is open until half past nine on a Thursday.
+  const { rerender } = render(<BentoLocal at="2027-03-18T21:29:00Z" />);
+  expect(screen.getByText("Split pea soup")).toBeTruthy();
+  rerender(<BentoLocal at="2027-03-18T21:30:00Z" />);
+  expect(screen.getByText("On Friday")).toBeTruthy();
+  expect(screen.getByText("Tomato and barley soup")).toBeTruthy();
+  // Fish on Fridays only, and this one is Good Friday.
+  rerender(<BentoLocal at="2027-03-26T10:00:00Z" offers={{ 5: { title: "Fish" } }} />);
+  expect(screen.getByText("On Friday 2 April")).toBeTruthy();
+  expect(screen.getByText("Fish")).toBeTruthy();
+});
+
+it("offers nothing where nothing will be, and has no cell for offers without one", () => {
+  const { rerender } = render(<BentoLocal offers={{ 0: { title: "Roast" } }} />);
+  // It never opens on a Sunday.
+  expect(screen.queryByText("Roast")).toBeNull();
+  expect(screen.queryByText(labels.everyDay)).toBeNull();
+  rerender(<BentoLocal offers={{}} />);
+  expect(tiles()).toHaveLength(6);
 });
 
 it("has no cell for a fact that is missing", () => {
