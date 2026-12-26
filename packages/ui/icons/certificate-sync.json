@@ -1,0 +1,26 @@
+{
+  "id": "certificate-sync",
+  "title": "Certificate with round arrow",
+  "category": "business",
+  "tags": [
+    "refresh certificate",
+    "sync certificate",
+    "update certificate",
+    "renew certificate",
+    "refresh diploma",
+    "sync diploma"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 2.25, 19.5, 13.5, 3.75], "flip": "x" },
+    { "role": "cut", "line": [6.75, 6.75, 12, 6.75], "flip": "x" },
+    { "role": "cut", "line": [6.75, 11.25, 9, 11.25], "flip": "x" },
+    {
+      "role": "body",
+      "path": "M14.25 15.75a3.75 3.75 0 1 1 4.5 0v6l-2.25-1.5l-2.25 1.5z",
+      "clear": 1.5,
+      "flip": "x"
+    },
+    { "role": "cut", "path": "M14.25 15.75a3.75 3.75 0 0 0 4.5 0", "only": "lines", "flip": "x" },
+    { "part": "badge-sync" }
+  ]
+}
