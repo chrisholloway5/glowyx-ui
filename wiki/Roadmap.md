@@ -23,19 +23,20 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 ## The goals
 
-| | Released | Ready for 0.3.0 | Goal | Planned for |
-|:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 566 | 2,000 or more | 0.6.0 |
-| **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
-| **Icons**, each in five styles and counted once | 1,245 | 1,245 | 10,000 or more | 0.5.0 |
-| **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | 636 | 644 | 2,000 or more | 0.6.0 |
-| **A Figma kit** for designers | none | none | one | 0.3.0 |
-| **Themes**: ready-made looks | 1 | 1 | 60 or more | 0.6.0 |
-| **Hooks**: small helpers for developers | 102 | 104 | 200 or more | no version yet |
+| | Released | Ready for 0.3.0 | With what is being made | Goal | Planned for |
+|:---|---:|---:|---:|---:|:---|
+| **React components**, with sections and pages to copy | 417 | 566 | 617 | 2,000 or more | 0.6.0 |
+| **Whole templates**: a finished website or app to start from | 0 | 0 | 1 | 10 or more | 0.3.0 |
+| **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | 1,245 | 1,245 | **7,131** | 10,000 or more | 0.5.0 |
+| **Fonts** | 130 | 130 | 533 | 500 or more | 0.3.0 |
+| **CSS variables**: settings for colours, sizes and corners | 636 | 644 | 644 | 2,000 or more | 0.6.0 |
+| **A Figma kit** for designers | none | none | being made | one | 0.3.0 |
+| **Themes**: ready-made looks | 1 | 1 | 1 | 60 or more | 0.6.0 |
+| **Hooks**: small helpers for developers | 102 | 104 | 104 | 200 or more | no version yet |
 
 - **Released** is what the newest version has.
 - **Ready** is that and what is finished for the next version. You can't install the new ones yet. They are counted from time to time, so there can be more by now.
+- **With what is being made** also has what is built or drawn on a branch and not checked yet, counted by hand on 26 December 2026. Some of it won't pass, or will be made anew. So far these are 50 components, one template, 5,886 icons and 403 fonts.
 - Only what somebody can use counts. The same component in another size or colour isn't a new one. The first row is a little higher than the number in the readme, which leaves out the sections and pages.
 
 ## Started, not finished
@@ -61,7 +62,7 @@ After it come the other nine: Portfolio, Accounts and Billing, Agency, Restauran
 
 For 0.3.0.
 
-- [x] More than 500 fonts are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
+- [x] 403 new fonts and 34 new pairings are added on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500), each with its page.
 - [ ] A second look by somebody who didn't add them.
 - [ ] Bringing them together with the rest of 0.3.0, without making the docs pages heavier.
 
@@ -69,7 +70,7 @@ For 0.3.0.
 
 6,000 or more for 0.3.0, all of them for 0.5.0.
 
-- [x] More than 7,000 icons are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
+- [x] 7,131 icons are drawn, 5,886 of them new, on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
 - [ ] A look at every new drawing: is it right, and does it look like one of the set?
 - [ ] Search words for all of them, so that people find an icon by what they call it.
 - [ ] A docs page that stays quick with that many.
