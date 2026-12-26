@@ -46,6 +46,13 @@ const KEYS = /^(Arrow.+|Page.+|Home|End|Tab|Escape| )$/;
 const STILL_FRAMES = 6;
 const STILL_TIME = 100;
 
+/**
+ * So often it glides, and then goes the rest at once: on a slow page every glide passes something that gets
+ * its true height only then. After so many goes it stays where it is, as what it looks for never stands still.
+ */
+const GLIDES = 2;
+const GOES = 6;
+
 const px = (length: string, whole: number) => {
   // "auto" is 0.
   const number = Number.parseFloat(length) || 0;
@@ -215,16 +222,16 @@ export function scrollToElement(
         finish(false);
       },
     };
-    /** Goes there, and once more if pictures that came on the way have pushed it off. */
+    /** Goes there, and again for as long as something that came on the way has pushed it off. */
     const move = () => {
       const moves = element.isConnected ? plan(element, boxes, block, offset) : null;
       // One that gets a new place goes there without a stop. The others would glide on to the old one.
       for (const box of gliding) if (!moves?.some((each) => each.box === box)) halt(box);
       gliding.clear();
       if (!moves) return finish(false);
-      if (moves.length === 0 || turns === 2) return finish(true);
+      if (moves.length === 0 || turns === GOES) return finish(true);
       turns++;
-      giveUp = go(moves, !isStill(), move);
+      giveUp = go(moves, turns <= GLIDES && !isStill(), move);
     };
 
     const listen = { capture: true, passive: true, signal: listening.signal };
