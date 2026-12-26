@@ -1,8 +1,8 @@
-import { articleSchema, breadcrumbSchema } from "glowyx-ui";
 import { paper } from "@/content/paper";
 import { pages } from "@/content/site";
 import type { Writer } from "@/content/writers";
 import type { Piece } from "./articles";
+import { articleSchema, breadcrumbSchema } from "./structured-data";
 
 const whole = (href: string) => new URL(href, paper.url).href;
 

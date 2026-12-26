@@ -1,4 +1,3 @@
-import { breadcrumbSchema, StructuredData } from "glowyx-ui";
 import { BlogTopic } from "@/components/blog-topic/blog-topic";
 import { Frame } from "@/components/frame";
 import { Picture } from "@/components/picture";
@@ -9,6 +8,7 @@ import { topicOf } from "@/content/topics";
 import { topic as words } from "@/content/words";
 import type { Piece } from "@/lib/articles";
 import { metadataOf } from "@/lib/metadata";
+import { breadcrumbSchema, StructuredData } from "@/lib/structured-data";
 import { contentsOf, PAGE_SIZE, subjectPages } from "@/lib/subjects";
 
 export const dynamicParams = false;

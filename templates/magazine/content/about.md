@@ -6,7 +6,7 @@ Whoever writes about a thing has done it, at least once, and mostly at least onc
 
 Nobody pays to be in the paper, and nobody can. The advertisements are on the last four pages of each issue and look like advertisements. If somebody gives us something, we send it back, with thanks, unless it's a cake.
 
-Where we were wrong we put it right in the piece itself, say so at its foot with the day, and list it [below](#corrections). We don't take pieces down.
+Where we were wrong we put it right in the piece itself, say so at its foot with the day, and list it [below](/about#corrections). We don't take pieces down.
 
 ## Tell us something
 

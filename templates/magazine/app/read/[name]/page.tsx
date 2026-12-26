@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup, formatDate, formatTimeOfDay, StructuredData } from "glowyx-ui";
+import { Avatar, AvatarGroup, formatDate, formatTimeOfDay } from "glowyx-ui";
 import { ArticleAuthor } from "@/components/article-author/article-author";
 import { ArticlePage } from "@/components/article-page/article-page";
 import { ArticleRelated } from "@/components/article-related/article-related";
@@ -19,8 +19,9 @@ import {
   partsOf,
   writtenBy,
 } from "@/lib/articles";
+import { dataOf } from "@/lib/facts";
 import { metadataOf } from "@/lib/metadata";
-import { dataOf } from "@/lib/structured-data";
+import { StructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => articles().map(({ id }) => ({ name: id }));
@@ -65,7 +66,7 @@ function Updates({ updates }: Pick<Piece, "updates">) {
 const linkTo = ({ title, href, series }: Piece) => ({
   title,
   href,
-  ...(series && { label: `Part ${series.part}` }),
+  label: `Part ${series?.part}`,
 });
 
 export default async function ArticleRoute(props: Props) {
@@ -77,7 +78,7 @@ export default async function ArticleRoute(props: Props) {
   const faces = authors.flatMap(({ id, name }) => {
     const writer = writerOf(id);
     return writer ? (
-      <Avatar key={id} name={name}>
+      <Avatar key={id} role="img" aria-label={name}>
         <Picture name={writer.tool} />
       </Avatar>
     ) : (

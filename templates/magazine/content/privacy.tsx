@@ -82,5 +82,5 @@ export const privacy = {
       ],
     },
   ],
-  versions: [{ version: "1", date: "2026-06-01", changes: "The first version." }],
+  versions: [{ date: "2026-06-01", title: "Version 1", text: "The first one." }],
 } satisfies LegalPageProps;

@@ -22,7 +22,6 @@ export function LettersYours({
     setReader("looking");
     readerOf(location.hash.slice(1)).then(setReader, () => setReader("failed"));
   };
-  // biome-ignore lint/correctness/useExhaustiveDependencies: once, as the page opens
   useEffect(look, []);
 
   if (typeof reader === "object" && reader !== null) {

@@ -19,14 +19,16 @@ export const metadata = metadataOf(pages.briefs);
 
 /** News by the day, the newest first, each with an address of its own. */
 export default function Briefs() {
-  const days = Map.groupBy(briefs(), ({ published }) =>
-    articleDay(published, { timeZone: paper.timeZone }),
-  );
+  const all = briefs().map((brief) => ({
+    ...brief,
+    day: articleDay(brief.published, { timeZone: paper.timeZone }),
+  }));
+  const days = [...new Set(all.map(({ day }) => day))];
   return (
     <Frame path={pages.briefs.href}>
       <PageHead title={words.title}>{words.text}</PageHead>
       <Container className="grid gap-12 pt-12 pb-20">
-        {[...days].map(([day, all]) => (
+        {days.map((day) => (
           <section
             key={day}
             className="border-foreground border-t-2 pt-4 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-12"
@@ -37,21 +39,23 @@ export default function Briefs() {
               </time>
             </h2>
             <ol className="m-0 max-w-prose list-none p-0 max-md:mt-4">
-              {all.map(({ id, title, published, blocks }) => (
-                <li key={id} className="border-border border-b py-5 first:pt-0 last:border-0">
-                  <Prose measure="none">
-                    <AnchorHeading id={id} level={3} className="mt-0">
-                      {title}
-                    </AnchorHeading>
-                    <Blocks blocks={blocks} />
-                    <p className="text-muted-foreground text-sm">
-                      <time dateTime={published}>
-                        {formatTimeOfDay(published.slice(11, 16), { locale: paper.locale })}
-                      </time>
-                    </p>
-                  </Prose>
-                </li>
-              ))}
+              {all
+                .filter((brief) => brief.day === day)
+                .map(({ id, title, published, blocks }) => (
+                  <li key={id} className="border-border border-b py-5 first:pt-0 last:border-0">
+                    <Prose measure="none">
+                      <AnchorHeading id={id} level={3} className="mt-0">
+                        {title}
+                      </AnchorHeading>
+                      <Blocks blocks={blocks} />
+                      <p className="text-muted-foreground text-sm">
+                        <time dateTime={published}>
+                          {formatTimeOfDay(published.slice(11, 16), { locale: paper.locale })}
+                        </time>
+                      </p>
+                    </Prose>
+                  </li>
+                ))}
             </ol>
           </section>
         ))}
