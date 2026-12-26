@@ -174,14 +174,14 @@ export function stagedSummary(packed: Packed, stageId?: string): string {
     : "";
   return `## glowyx-ui ${packed.version} is waiting for your approval
 
-It is staged on npm. Nobody can install it yet.
+It is staged on npm. Nobody can install it from there yet.
 
 ${packedTable(packed)}
 
 1. Sign in to [npmjs.com](https://www.npmjs.com) with the account that owns glowyx-ui.
 2. Open your account settings, then **Staged Packages**.
 3. Find glowyx-ui ${packed.version} and compare its SHASUM with the one above.
-4. Click **Approve** and confirm with your second factor. To stop the release, click **Reject** instead.
+4. Click **Approve** and confirm with your second factor. To stop the release, click **Reject** instead, and delete the GitHub Release and its tag: the same file is there, where anybody can download it.
 ${command}
 After that, npm scans the package. It can take 15 minutes or more before \`npm install glowyx-ui\` finds it.
 `;

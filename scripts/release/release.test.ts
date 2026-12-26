@@ -212,6 +212,13 @@ describe("stagedSummary", () => {
     expect(text).toContain("npm stage approve 1234-5678");
   });
 
+  // The GitHub Release has the file as soon as it is staged. Whoever rejects it has to know that.
+  it("doesn't say that the file is nowhere yet, only that it isn't on npm", () => {
+    const text = stagedSummary(packed);
+    expect(text).toContain("Nobody can install it from there yet.");
+    expect(text).toMatch(/click \*\*Reject\*\* instead, and delete the GitHub Release/);
+  });
+
   it("leaves out the command when npm gave no id", () => {
     expect(stagedSummary(packed)).not.toContain("npm stage approve");
   });
