@@ -10,5 +10,8 @@
     "about chat",
     "chat details"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-info", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-info", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

@@ -10,5 +10,8 @@
     "place at night",
     "night place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-moon", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-moon", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

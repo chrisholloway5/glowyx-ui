@@ -10,5 +10,8 @@
     "chat protection",
     "safe chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-shield", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-shield", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

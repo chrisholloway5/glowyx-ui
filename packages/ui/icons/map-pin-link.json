@@ -10,5 +10,8 @@
     "place link",
     "linked place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-link", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-link", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

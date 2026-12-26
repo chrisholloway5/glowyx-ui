@@ -10,6 +10,8 @@
     "premium chat",
     "vip chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-crown", "inside": true, "move": [-6.75, -9] }],
-  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-crown", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

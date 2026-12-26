@@ -12,6 +12,6 @@
   ],
   "shapes": [
     { "part": "pin" },
-    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -8.25] }
+    { "part": "badge-arrow-down", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
   ]
 }

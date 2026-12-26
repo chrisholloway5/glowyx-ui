@@ -10,5 +10,8 @@
     "refresh security",
     "sync security"
   ],
-  "shapes": [{ "part": "shield" }, { "part": "badge-sync", "inside": true, "move": [-6.75, -7.5] }]
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-sync", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
+  ]
 }

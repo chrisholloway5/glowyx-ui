@@ -10,5 +10,8 @@
     "green place",
     "eco place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-leaf", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-leaf", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

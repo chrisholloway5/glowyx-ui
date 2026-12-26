@@ -10,5 +10,8 @@
     "park place",
     "forest place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-tree", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-tree", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

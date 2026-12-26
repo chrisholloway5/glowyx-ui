@@ -10,5 +10,8 @@
     "chat access",
     "chat permission"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-key", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

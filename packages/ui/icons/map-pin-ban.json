@@ -10,5 +10,8 @@
     "blocked place",
     "no place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-ban", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-ban", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

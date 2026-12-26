@@ -10,5 +10,8 @@
     "home chat",
     "chat at home"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-home", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

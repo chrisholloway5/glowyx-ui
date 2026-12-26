@@ -10,5 +10,8 @@
     "chat music",
     "chat song"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-music", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-music", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

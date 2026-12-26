@@ -12,6 +12,6 @@
   ],
   "shapes": [
     { "part": "message" },
-    { "part": "badge-percent", "inside": true, "move": [-6.75, -9] }
+    { "part": "badge-percent", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
   ]
 }

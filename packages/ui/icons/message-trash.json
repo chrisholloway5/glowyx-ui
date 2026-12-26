@@ -10,5 +10,8 @@
     "delete chat",
     "throw away chat"
   ],
-  "shapes": [{ "part": "message" }, { "part": "badge-trash", "inside": true, "move": [-6.75, -9] }]
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-trash", "inside": true, "scale": 1.25, "move": [-6.75, -9] }
+  ]
 }

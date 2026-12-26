@@ -10,5 +10,9 @@
     "place with ai",
     "generate place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-sparkle", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-sparkle", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ],
+  "allow": { "double": "a sparkle has four points, a plus has four blunt arms" }
 }

@@ -10,5 +10,8 @@
     "shop place",
     "store place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-store", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-store", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

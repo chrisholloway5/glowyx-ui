@@ -10,5 +10,8 @@
     "security online",
     "public security"
   ],
-  "shapes": [{ "part": "shield" }, { "part": "badge-globe", "inside": true, "move": [-6.75, -7.5] }]
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-globe", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
+  ]
 }

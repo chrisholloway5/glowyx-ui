@@ -27,7 +27,7 @@
     "briefcase",
     "question"
   ],
-  "inside": [10.5, 10.5],
+  "inside": [10.5, 10.5, 1.25],
   "own": {
     "question": {
       "tags": [

@@ -65,13 +65,8 @@
     "up",
     "info"
   ],
-  "inside": [12, 10.5],
+  "inside": [12, 10.5, 1.25],
   "own": {
-    "flag": {
-      "allow": {
-        "pixels": "the mark sits in the middle of the round head, like every mark in a pin"
-      }
-    },
     "minus": {
       "allow": {
         "pixels": "the mark sits in the middle of the round head, like every mark in a pin"
@@ -86,6 +81,8 @@
         },
         { "role": "dot", "path": "M7.5 11.75h9V13a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 13z" }
       ]
-    }
+    },
+    "sparkle": { "allow": { "double": "a sparkle has four points, a plus has four blunt arms" } },
+    "fuel": { "allow": { "sliver": "the hose of the pump is thin in every size" } }
   }
 }

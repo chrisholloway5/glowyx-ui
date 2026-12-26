@@ -10,5 +10,8 @@
     "restroom place",
     "wc place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-toilet", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-toilet", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

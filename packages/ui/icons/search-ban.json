@@ -10,5 +10,8 @@
     "blocked find",
     "no find"
   ],
-  "shapes": [{ "part": "lens" }, { "part": "badge-ban", "inside": true, "move": [-8.25, -8.25] }]
+  "shapes": [
+    { "part": "lens" },
+    { "part": "badge-ban", "inside": true, "scale": 1.25, "move": [-8.25, -8.25] }
+  ]
 }

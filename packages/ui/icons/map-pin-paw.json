@@ -10,5 +10,8 @@
     "pet place",
     "animal place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-paw", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-paw", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

@@ -10,5 +10,8 @@
     "cold security",
     "frozen security"
   ],
-  "shapes": [{ "part": "shield" }, { "part": "badge-snow", "inside": true, "move": [-6.75, -7.5] }]
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-snow", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
+  ]
 }

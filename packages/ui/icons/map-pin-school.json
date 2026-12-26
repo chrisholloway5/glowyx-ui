@@ -10,5 +10,8 @@
     "school place",
     "student place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-school", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-school", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

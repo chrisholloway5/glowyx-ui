@@ -10,5 +10,8 @@
     "add security",
     "new security"
   ],
-  "shapes": [{ "part": "shield" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -7.5] }]
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
+  ]
 }

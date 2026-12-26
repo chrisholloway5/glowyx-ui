@@ -10,5 +10,8 @@
     "private place",
     "locked place"
   ],
-  "shapes": [{ "part": "pin" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -8.25] }]
+  "shapes": [
+    { "part": "pin" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -8.25] }
+  ]
 }

@@ -12,6 +12,6 @@
   ],
   "shapes": [
     { "part": "shield" },
-    { "part": "badge-briefcase", "inside": true, "move": [-6.75, -7.5] }
+    { "part": "badge-briefcase", "inside": true, "scale": 1.25, "move": [-6.75, -7.5] }
   ]
 }
