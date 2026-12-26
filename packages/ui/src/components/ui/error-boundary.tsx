@@ -15,6 +15,7 @@ import {
 } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { linkTo } from "../../lib/script-address.js";
 import { focusTarget } from "../../lib/skip-link-target.js";
 import { statusChip, statusClasses } from "../../lib/status-styles.js";
 import { Button } from "./button.js";
@@ -547,7 +548,7 @@ export const ErrorFallback = forwardRef<HTMLElement, ErrorFallbackProps>(functio
           <ResultActions>
             {button}
             {homeHref !== null && (
-              <a href={homeHref} className={buttonVariants({ variant: "outline" })}>
+              <a {...linkTo(homeHref)} className={buttonVariants({ variant: "outline" })}>
                 {labels.home}
               </a>
             )}

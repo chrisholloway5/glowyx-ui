@@ -8,6 +8,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { initialsOf } from "../../lib/avatar-initials.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Button } from "./button.js";
 
 /** An account that people have elsewhere and can sign in with. */
@@ -217,7 +218,7 @@ export const AuthProviders = forwardRef<HTMLElement, AuthProvidersProps>(functio
               return (
                 <a
                   key={id}
-                  href={href}
+                  {...linkTo(href)}
                   data-provider={id}
                   aria-busy={isBusy || undefined}
                   className={cn(buttonVariants({ variant: "outline" }), wayClasses, "px-4")}

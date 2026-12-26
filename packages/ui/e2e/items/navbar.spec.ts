@@ -53,6 +53,17 @@ test.describe("in a wide window", () => {
     expect(brand.width).toBeLessThan(80);
   });
 
+  test("the line is below the current link alone, also where the app says which one it is", async ({
+    page,
+  }) => {
+    await open(page, "told");
+    const lines = nav(page).locator("[data-slot=navbar-mark]");
+    await expect(lines).toHaveCount(3);
+    expect(await lines.evaluateAll((all) => all.map((el) => getComputedStyle(el).opacity))).toEqual(
+      ["0", "1", "0"],
+    );
+  });
+
   test("it leaves on the way down and is back at the first turn", { tag: "@engines" }, async ({
     page,
   }) => {

@@ -183,9 +183,9 @@ describe("Avatar", () => {
     for (const name of [
       "flex",
       "items-center",
-      "[:where(&>*):not(br)]:ring-2",
-      "[:where(&>*):not(br)]:ring-background",
-      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-cover)",
+      "[:where(&)>:not(br)]:ring-2",
+      "[:where(&)>:not(br)]:ring-background",
+      "[:where(&)>:where(:nth-child(n+2_of_:not([style*=fixed]))):not(br)]:-ms-(--glowyx-avatar-cover)",
     ]) {
       expect(defaultClasses(group), name).toEqual(expect.arrayContaining([name]));
     }

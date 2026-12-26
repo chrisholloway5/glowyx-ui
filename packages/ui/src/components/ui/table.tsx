@@ -65,14 +65,25 @@ const LookContext = createContext<Look>({
  * Cells that stay lose the lines of a table whose borders are collapsed. There the borders are separate
  * ones, and since a row then draws none, the cells do. Once for a header that stays, and once for a table
  * that turns out to have a pinned cell, which CSS finds, on a server too.
+ *
+ * A cell looks for a pinned one along its own row. Asked of the table, a browser would go through all of
+ * its cells for each of them, which takes seconds with some thousand. So a row without a pinned cell,
+ * such as one whose cell goes over all columns, reads from variables that the others have one.
  */
 const separateBorders = {
   sticky: "border-separate border-spacing-0",
   pinned: "has-[>*>tr>[data-pin]]:border-separate has-[>*>tr>[data-pin]]:border-spacing-0",
   stickyLines:
-    "[&>*>tr>*]:border-border [&>*>tr>*]:border-b-(length:--glowyx-table-line,var(--glowyx-line,1px)) [&>:is(tbody,tfoot)>tr:last-child>*]:border-b-0 [&>tfoot>tr:first-child>*]:border-t-(length:--glowyx-table-line,var(--glowyx-line,1px))",
+    "[&>*>tr>*]:border-border [&>*>tr>*]:border-b-(length:--glowyx-table-line,var(--glowyx-line,1px)) [&>:is(tbody,tfoot)>tr:last-child>:where(td,th)]:border-b-0 [&>tfoot>tr:first-child>:where(td,th)]:border-t-(length:--glowyx-table-line,var(--glowyx-line,1px))",
   pinnedLines:
-    "has-[>*>tr>[data-pin]]:[&>*>tr>*]:border-border has-[>*>tr>[data-pin]]:[&>*>tr>*]:border-b-(length:--glowyx-table-line,var(--glowyx-line,1px)) has-[>*>tr>[data-pin]]:[&>:is(tbody,tfoot)>tr:last-child>*]:border-b-0 has-[>*>tr>[data-pin]]:[&>tfoot>tr:first-child>*]:border-t-(length:--glowyx-table-line,var(--glowyx-line,1px))",
+    "[&>*>tr>:is(td,th):is([data-pin],[data-pin]~*,:has(~[data-pin]))]:border-border [&>*>tr>:is(td,th):is([data-pin],[data-pin]~*,:has(~[data-pin]))]:border-b-(length:--glowyx-table-line,var(--glowyx-line,1px)) [&>:is(tbody,tfoot)>tr:last-child>:is(td,th):is([data-pin],[data-pin]~*,:has(~[data-pin]))]:border-b-0 [&>tfoot>tr:first-child>:is(td,th):is([data-pin],[data-pin]~*,:has(~[data-pin]))]:border-t-(length:--glowyx-table-line,var(--glowyx-line,1px))",
+  otherLines: cn(
+    // Not from a table around this one.
+    "[:where(&)]:[--glowyx-table-cell-line:initial] [:where(&)]:[--glowyx-table-cell-style:initial] [:where(&)]:[--glowyx-table-cell-color:initial]",
+    "has-[>*>tr>[data-pin]]:[--glowyx-table-cell-line:var(--glowyx-table-line,var(--glowyx-line,1px))] has-[>*>tr>[data-pin]]:[--glowyx-table-cell-style:solid] has-[>*>tr>[data-pin]]:[--glowyx-table-cell-color:var(--border)]",
+    "[:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-width:var(--glowyx-table-cell-line,revert-layer)] [:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-style:var(--glowyx-table-cell-style,revert-layer)] [:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-color:var(--glowyx-table-cell-color,revert-layer)]",
+    "[:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-width:var(--glowyx-table-cell-line,revert-layer)] [:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-style:var(--glowyx-table-cell-style,revert-layer)] [:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-color:var(--glowyx-table-cell-color,revert-layer)]",
+  ),
 };
 
 /** Light mode has a soft shadow, and dark mode, which shows none, a lighter line. */
@@ -316,7 +327,10 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
               sticky && separateBorders.sticky,
               sticky && lines !== "none" && separateBorders.stickyLines,
               separateBorders.pinned,
-              lines !== "none" && separateBorders.pinnedLines,
+              lines !== "none" && [
+                separateBorders.pinnedLines,
+                !sticky && separateBorders.otherLines,
+              ],
             ),
             props,
             ref,
@@ -340,9 +354,9 @@ export const TableHeader = forwardRef<HTMLElement, TableHeaderProps>(
       sticky
         ? cn(
             "sticky top-0 z-20 [[data-sticks=page]>*>&]:top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))]",
-            "[&>tr>*]:bg-(--glowyx-table-surface) [:where(&>tr>*)]:relative",
-            "[&>tr:last-child>*]:before:pointer-events-none [&>tr:last-child>*]:before:absolute [&>tr:last-child>*]:before:inset-x-0 [&>tr:last-child>*]:before:top-full [&>tr:last-child>*]:before:h-2 [&>tr:last-child>*]:before:content-['']",
-            "[&>tr:last-child>*]:before:bg-linear-to-b [&>tr:last-child>*]:before:from-(--glowyx-table-shadow) [&>tr:last-child>*]:before:to-transparent [&>tr:last-child>*]:before:opacity-(--glowyx-table-top-edge,0)",
+            "[&>tr>*]:bg-(--glowyx-table-surface) [:where(&)>:where(tr)>*]:relative",
+            "[&>tr:last-child>:where(td,th)]:before:pointer-events-none [&>tr:last-child>:where(td,th)]:before:absolute [&>tr:last-child>:where(td,th)]:before:inset-x-0 [&>tr:last-child>:where(td,th)]:before:top-full [&>tr:last-child>:where(td,th)]:before:h-2 [&>tr:last-child>:where(td,th)]:before:content-['']",
+            "[&>tr:last-child>:where(td,th)]:before:bg-linear-to-b [&>tr:last-child>:where(td,th)]:before:from-(--glowyx-table-shadow) [&>tr:last-child>:where(td,th)]:before:to-transparent [&>tr:last-child>:where(td,th)]:before:opacity-(--glowyx-table-top-edge,0)",
             shadow,
           )
         : "",
@@ -361,9 +375,10 @@ export const TableBody = forwardRef<HTMLElement, TableBodyProps>(function TableB
     "table-body",
     cn(
       "[&>tr:last-child]:border-b-0",
-      // Without weight: the fill of a tone or of a selected row wins.
+      // Without weight: the fill of a tone or of a selected row wins. The variable is for a pinned cell
+      // alone: all that is in a row takes it on, and a new row at the top gives each below it another.
       stripes &&
-        "[:where(&>tr:nth-child(even))]:bg-(--glowyx-table-stripe,--theme(--color-muted/40%)) [:where(&>tr:nth-child(even))]:[--glowyx-table-fill:var(--glowyx-table-stripe,--theme(--color-muted/40%))]",
+        "[:where(&)>:where(tr:nth-child(even))]:bg-(--glowyx-table-stripe,--theme(--color-muted/40%)) [:where(&)>:where(tr:nth-child(even):has(>[data-pin]))]:[--glowyx-table-fill:var(--glowyx-table-stripe,--theme(--color-muted/40%))]",
       // What takes the focus is scrolled clear of a header that stays on the page.
       sticky &&
         "[[data-sticks=page]>*>&_:is(a,button,input,select,textarea,summary,[tabindex])]:scroll-mt-[calc(var(--glowyx-table-head,2.5rem)_+_var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_0.5rem)]",
@@ -405,7 +420,7 @@ export type TableRowProps = TableRowOwnProps & PartProps<"tr">;
 /** The bar is a border, which forced colours and paper keep. */
 const toneClasses = cn(
   "bg-(--glowyx-table-fill) [--glowyx-table-fill:color-mix(in_oklab,var(--glowyx-tone)_8%,transparent)]",
-  "[:where(&>:first-child)]:relative [&>:first-child]:before:pointer-events-none [&>:first-child]:before:absolute [&>:first-child]:before:inset-y-0 [&>:first-child]:before:start-0 [&>:first-child]:before:border-(--glowyx-tone) [&>:first-child]:before:border-s-3 [&>:first-child]:before:content-['']",
+  "[:where(&)>:where(:first-child)]:relative [&>:first-child]:before:pointer-events-none [&>:first-child]:before:absolute [&>:first-child]:before:inset-y-0 [&>:first-child]:before:start-0 [&>:first-child]:before:border-(--glowyx-tone) [&>:first-child]:before:border-s-3 [&>:first-child]:before:content-['']",
 );
 
 export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow(

@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { forwardRef, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
@@ -10,6 +10,7 @@ import { useHash } from "../../hooks/use-hash.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMediaQuery } from "../../hooks/use-media-query.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
@@ -52,7 +53,7 @@ export interface SidewaysScrollOwnProps {
 }
 
 export type SidewaysScrollProps = Omit<
-  useRender.ComponentProps<"section">,
+  UseRenderComponentProps<"section">,
   "ref" | keyof SidewaysScrollOwnProps
 > &
   SidewaysScrollOwnProps;
@@ -301,7 +302,7 @@ export interface SidewaysScrollItemOwnProps {
   fill?: boolean | undefined;
 }
 export type SidewaysScrollItemProps = Omit<
-  useRender.ComponentProps<"li">,
+  UseRenderComponentProps<"li">,
   "ref" | keyof SidewaysScrollItemOwnProps
 > &
   SidewaysScrollItemOwnProps;

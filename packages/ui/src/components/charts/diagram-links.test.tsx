@@ -159,8 +159,8 @@ describe("placeLabels", () => {
     expect((beside?.x ?? 0) - 20).toBeGreaterThanOrEqual(0);
   });
 
-  it("places 150 within 100 ms", () => {
-    const labels = Array.from({ length: 150 }, (_, i) => ({
+  it("places 500 in a moment", () => {
+    const labels = Array.from({ length: 500 }, (_, i) => ({
       route: [
         { x: i * 12, y: 0 },
         { x: i * 12, y: 40 },
@@ -170,7 +170,7 @@ describe("placeLabels", () => {
       ...words,
     }));
     let least = Number.POSITIVE_INFINITY;
-    for (let i = 0; i < 6 && least > 60; i++) {
+    for (let i = 0; i < 6 && least > 1000; i++) {
       const start = performance.now();
       placeLabels(
         labels,
@@ -178,7 +178,8 @@ describe("placeLabels", () => {
       );
       least = Math.min(least, performance.now() - start);
     }
-    expect(least).toBeLessThan(100);
+    // 170 ms on a desktop, and 15 ms for 150 of them. More than a look at each pair would be seconds.
+    expect(least).toBeLessThan(2000);
   });
 });
 

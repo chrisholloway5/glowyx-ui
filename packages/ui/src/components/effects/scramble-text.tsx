@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -17,6 +17,7 @@ import {
 } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
@@ -234,7 +235,7 @@ export interface ScrambleTextOwnProps {
   replay?: boolean | undefined;
 }
 
-export type ScrambleTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type ScrambleTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   ScrambleTextOwnProps;
 
 /** Text that comes through as static and resolves into words. Screen readers get the words alone. */

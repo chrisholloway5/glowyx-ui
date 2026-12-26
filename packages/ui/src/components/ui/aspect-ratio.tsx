@@ -62,16 +62,16 @@ const fills = cn(
   "[&>:is(img,video,iframe,svg,canvas,embed,object)]:absolute [&>:is(img,video,iframe,svg,canvas,embed,object)]:inset-0 [&>:is(img,video,iframe,svg,canvas,embed,object)]:-z-1",
   "[&>:is(img,video,iframe,svg,canvas,embed,object)]:size-full [&>:is(img,video,iframe,svg,canvas,embed,object)]:max-w-none",
   "[&>picture]:contents [&>picture>img]:absolute [&>picture>img]:inset-0 [&>picture>img]:-z-1 [&>picture>img]:size-full [&>picture>img]:max-w-none",
-  "[:where(&>img)]:text-muted-foreground [:where(&>img)]:text-sm [:where(&>picture>img)]:text-muted-foreground [:where(&>picture>img)]:text-sm",
-  "[:where(&>iframe):not(br)]:border-0",
+  "[:where(&)>:where(img)]:text-muted-foreground [:where(&)>:where(img)]:text-sm [:where(&)>:where(picture)>:where(img)]:text-muted-foreground [:where(&)>:where(picture)>:where(img)]:text-sm",
+  "[:where(&)>:where(iframe):not(br)]:border-0",
 );
 
 /** They weigh as much as one element, so that a class on the picture itself wins. */
 const fits = {
   cover:
-    "[:where(&>:is(img,video,canvas)):not(br)]:object-cover [:where(&>picture>img):not(br)]:object-cover",
+    "[:where(&)>:where(img,video,canvas):not(br)]:object-cover [:where(&)>:where(picture)>:where(img):not(br)]:object-cover",
   contain:
-    "[:where(&>:is(img,video,canvas)):not(br)]:object-contain [:where(&>picture>img):not(br)]:object-contain",
+    "[:where(&)>:where(img,video,canvas):not(br)]:object-contain [:where(&)>:where(picture)>:where(img):not(br)]:object-contain",
 };
 
 /** Holds a shape for what is inside, before that has loaded and after. */
@@ -93,7 +93,7 @@ export const AspectRatio = forwardRef<HTMLElement, AspectRatioProps>(function As
     classes.push(fills, fits[fit] ?? fits.cover);
     write(
       "position",
-      "[:where(&>:is(img,video,canvas)):not(br)]:object-(--glowyx-position) [:where(&>picture>img):not(br)]:object-(--glowyx-position)",
+      "[:where(&)>:where(img,video,canvas):not(br)]:object-(--glowyx-position) [:where(&)>:where(picture)>:where(img):not(br)]:object-(--glowyx-position)",
       stepsOf(position, (each) => (/[;{}]/.test(each) ? undefined : each.trim() || undefined)),
       "50% 50%",
     );

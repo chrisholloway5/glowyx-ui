@@ -1,11 +1,12 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useRef, useState } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { usePointerFollow } from "../../hooks/use-pointer-follow.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
@@ -151,10 +152,7 @@ export interface OutlineTextOwnProps {
   replay?: boolean | undefined;
 }
 
-export type OutlineTextProps = Omit<
-  useRender.ComponentProps<"span">,
-  "ref" | "children" | "color"
-> &
+export type OutlineTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children" | "color"> &
   OutlineTextOwnProps;
 
 /**

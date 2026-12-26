@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import {
   forwardRef,
   type ReactElement,
@@ -14,6 +14,7 @@ import {
 import { useBackground } from "../../hooks/use-background.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useInView } from "../../hooks/use-in-view.js";
+import { useRender } from "../../hooks/use-render.js";
 import { cobalt } from "../../lib/glow.js";
 
 /** From a full veil at `from` to none at `to`, slowly at both ends: a straight ramp has an edge that shows. */
@@ -109,7 +110,7 @@ export interface MediaBackdropOwnProps {
 
 /** No children: it stands beside the words, and is hidden from screen readers. */
 export type MediaBackdropProps = Omit<
-  useRender.ComponentProps<"div">,
+  UseRenderComponentProps<"div">,
   "ref" | "children" | "onError"
 > &
   MediaBackdropOwnProps;

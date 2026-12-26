@@ -22948,6 +22948,18 @@
       ]
     },
     {
+      "name": "script-address",
+      "type": "registry:lib",
+      "title": "Script Address",
+      "description": "Keeps an address that runs a script out of a link, which React 18 lets through.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/script-address.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "scroll-box",
       "type": "registry:component",
       "title": "Scroll Box",
@@ -24263,6 +24275,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-rate-limited.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-render",
+      "type": "registry:hook",
+      "title": "useRender",
+      "description": "Base UI's useRender, which draws a link whose address runs a script without that address.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-render.ts",
           "type": "registry:hook"
         }
       ]

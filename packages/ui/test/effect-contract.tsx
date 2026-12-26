@@ -1,5 +1,5 @@
 import { act, fireEvent, render as mount } from "@testing-library/react";
-import { createRef, type ReactElement, type Ref, StrictMode } from "react";
+import { createElement, createRef, type ReactElement, type Ref, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -348,6 +348,15 @@ export function testEffectContract({
     if (!decorative) {
       it("tells a screen reader its words", () => {
         expect(losesItsWords(show().root())).toBe(false);
+      });
+
+      it("leaves the address out of a link that runs a script, which React 18 lets through", () => {
+        // biome-ignore lint/security/noScriptUrl: the address that must not get through
+        const link = createElement("a", { href: "javascript:alert(1)" });
+        const { root } = show({ render: link });
+        expect(root().tagName).toBe("A");
+        expect(root()).not.toHaveAttribute("href");
+        expect(root()).toHaveAttribute("aria-disabled", "true");
       });
     }
 

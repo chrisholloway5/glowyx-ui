@@ -50,9 +50,9 @@ export const ownPages: readonly SitePage[] = [
   {
     path: "/",
     title: "Glowyx UI",
-    searchTitle: "Glowyx UI: React components in your colour",
+    searchTitle: "Glowyx UI: free React component library",
     description:
-      "Free, accessible React components, charts, effects and whole pages. Install the package from npm or copy the source.",
+      "Free, accessible React components, charts and effects, with or without Tailwind CSS. Install the npm package or copy the source with the shadcn CLI.",
     names: ["home", "start"],
     group: null,
   },

@@ -10,6 +10,12 @@
  */
 export function hasFocusGoneOn(popup = "[role=menu]"): boolean {
   let element = document.activeElement;
-  while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
-  return element !== null && element !== document.body && !element.closest(popup);
+  if (element === null || element === document.body) return false;
+  // `closest` ends at a shadow root, and one may be around the popup or, as a player's, within it.
+  while (!element.closest(popup)) {
+    const inner: Element | null | undefined = element.shadowRoot?.activeElement;
+    if (!inner) return true;
+    element = inner;
+  }
+  return false;
 }

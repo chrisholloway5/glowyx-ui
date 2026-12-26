@@ -294,6 +294,17 @@ export async function picture(
   };
 }
 
+/** On a page of `FittedWords`: no words go onto a second line, and what follows them stands where it would. */
+export async function expectFitted(page: Page): Promise<void> {
+  const lines = await linesOf(page.locator("[data-fitted] > *"));
+  expect(lines.length).toBeGreaterThan(0);
+  expect(lines).toEqual(lines.map(() => 1));
+  const [after, plain] = await page
+    .locator("[data-after]")
+    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().x));
+  expect(after).toBeCloseTo(plain ?? Number.NaN, 0);
+}
+
 /** Sets `paused`, waits, and expects no running animation under the root; then resizes the page and looks again. */
 export async function expectPausedStill(
   page: Page,

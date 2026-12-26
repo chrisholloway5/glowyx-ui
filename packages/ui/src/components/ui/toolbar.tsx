@@ -34,6 +34,7 @@ import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { withoutScript } from "../../lib/script-address.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 import {
   Menu,
@@ -651,7 +652,7 @@ function MoreItem({ entry }: { entry: Entry }) {
     return (
       <MenuLinkItem
         data-slot="toolbar-menu-item"
-        href={(element as HTMLAnchorElement | null)?.href}
+        href={(element as HTMLAnchorElement | null)?.href || undefined}
         target={(element as HTMLAnchorElement | null)?.target || undefined}
         onClick={(event) => {
           // Another tab or window is the browser's part.
@@ -972,7 +973,7 @@ export const ToolbarLink = forwardRef<HTMLElement, ToolbarLinkProps>(function To
             className,
           )}
           {...added}
-          {...props}
+          {...withoutScript(props)}
         />
       )}
     >

@@ -1,7 +1,7 @@
 import type { PageItem } from "../content/item.ts";
 import { isDrawn } from "../content/kinds.ts";
 import { npmVersion, onNpm } from "../content/on-npm.ts";
-import { SITE_URL, sourceUrl } from "../content/site.ts";
+import { GITHUB_URL, SITE_URL, sourceUrl } from "../content/site.ts";
 import { sourceOf } from "../content/source-file.ts";
 import { trailOf } from "../content/trail.ts";
 import { pageAt, pagesByPath, pieceAt, shareImage } from "./page-metadata";
@@ -9,8 +9,30 @@ import { pageAt, pagesByPath, pieceAt, shareImage } from "./page-metadata";
 /** Whether people can import a piece from the version on npm. */
 const inPackage = (item: PageItem) => (isDrawn(item) || item.kind === "hook") && onNpm(item.id);
 
+/** The front page is the site and the library itself. Google takes the site's name from it. */
+const frontPage = (): object[] => {
+  const url = `${SITE_URL}/`;
+  return [
+    { "@type": "WebSite", name: "Glowyx UI", alternateName: ["Glowyx", "glowyx-ui.com"], url },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Glowyx UI",
+      description: pageAt("/").description,
+      url,
+      image: shareImage("/"),
+      codeRepository: GITHUB_URL,
+      programmingLanguage: "TypeScript",
+      runtimePlatform: "React",
+      license: sourceUrl("LICENSE"),
+      isAccessibleForFree: true,
+      version: npmVersion(),
+    },
+  ];
+};
+
 /** What a page is, in the words of schema.org: its place on the site, and for a piece its source. */
 export function structuredData(path: string): object[] {
+  if (path === "/") return frontPage();
   const page = pageAt(path);
   const item = pieceAt(path);
   const url = `${SITE_URL}${path}`;

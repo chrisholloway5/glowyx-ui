@@ -464,11 +464,12 @@ const grammars: Record<string, Rule[]> = {
       /[\p{L}_]\w*(?=\+?=)/u,
       (text, reader) => {
         reader.emit(text, "property");
-        // `PORT=3000 node a.js`: the command is still to come.
+        // `PORT=3000 node a.js`: the command is still to come. The value is read whatever stands
+        // after it: in a long row of `a=` each would read all the rest, and leave it to the next.
         if (startsCommand(reader)) {
           reader.take(/\+?=/uy, "punctuation");
-          reader.take(/\d+(?=\s)/uy, "number");
-          reader.take(/[^\s"'`$()|&;<>\\]+(?=\s)/uy, "plain");
+          reader.take(/\d+(?![^\s;)|&<>])/uy, "number");
+          reader.take(/[^\s"'`$()|&;<>\\]+/uy, "plain");
         } else reader.last = text;
         return undefined;
       },

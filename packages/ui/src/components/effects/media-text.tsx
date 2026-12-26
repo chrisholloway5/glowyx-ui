@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -18,6 +18,7 @@ import { useAttach } from "../../hooks/use-attach.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { MotionScopeContext, useMotionScope } from "../../hooks/use-motion-scope.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { safeSeconds, seconds, within } from "../../lib/effect-numbers.js";
@@ -146,7 +147,7 @@ export interface MediaTextOwnProps {
   fallback?: string | undefined;
 }
 
-export type MediaTextProps = Omit<useRender.ComponentProps<"span">, "ref"> & MediaTextOwnProps;
+export type MediaTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & MediaTextOwnProps;
 
 /**
  * Large letters that show a picture, a video or moving light. The words stay ordinary text, and all

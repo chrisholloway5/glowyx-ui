@@ -17,6 +17,7 @@ import { useInView } from "../../hooks/use-in-view.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { linkTo } from "../../lib/script-address.js";
 import { findScroller, pageOf } from "../../lib/scroll-range.js";
 import { Button, buttonVariants } from "./button.js";
 
@@ -431,7 +432,7 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
               )}
               {href !== undefined && !hydrated ? (
                 <a
-                  href={href}
+                  {...linkTo(href)}
                   rel={at === "end" ? "next" : "prev"}
                   data-slot="load-more-link"
                   className={cn(buttonVariants({ variant: buttonVariant }), buttonClasses)}
