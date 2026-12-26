@@ -30,7 +30,7 @@ export function ProductPicture({
 }: ProductPictureProps) {
   const draw = (mode: "light" | "dark") => {
     const file = (each: View) =>
-      addressOf(`/product/${name}${each === "whole" ? "" : `-${each}`}-${mode}.avif`);
+      addressOf(`/product/${name}${each === "whole" ? "" : `-${each}`}-${mode}.webp`);
     const [width, height] = views[view];
     const [narrow, low] = views.detail;
     return (
