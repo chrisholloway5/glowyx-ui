@@ -616,17 +616,20 @@ function useLibrary(
   /** Chosen files as they were last seen: a server may not send them with the next search. */
   const [kept, setKept] = useState<ReadonlyMap<string, MediaAsset>>(new Map());
 
+  // From then on the owner says whether it is there: one that is deleted would come back otherwise.
+  const owned = useMemo(() => new Set(assets.map(({ id }) => id)), [assets]);
+  if (added.some(({ id }) => owned.has(id))) setAdded(added.filter(({ id }) => !owned.has(id)));
+
   const kindList = ownKinds?.join();
   const { every, byId } = useMemo(() => {
-    const there = new Set(assets.map(({ id }) => id));
     const only = kindList?.split(",");
-    const all = [...added.filter(({ id }) => !there.has(id)), ...assets];
+    const all = [...added.filter(({ id }) => !owned.has(id)), ...assets];
     const fitting = only ? all.filter((asset) => only.includes(kindOf(asset))) : all;
     return {
       every: fitting,
       byId: new Map([...(known ?? []), ...all].map((asset) => [asset.id, asset])),
     };
-  }, [assets, added, known, kindList]);
+  }, [assets, owned, added, known, kindList]);
 
   const news = chosen.filter((id) => byId.has(id) && kept.get(id) !== byId.get(id));
   if (news.length > 0) {

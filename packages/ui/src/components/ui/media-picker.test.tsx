@@ -513,6 +513,18 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(chosen()).toEqual(["l"]);
   });
 
+  it("forgets one that its owner has taken over and deletes", async () => {
+    const { tasks, onUpload } = byHand();
+    const { rerender } = render(<Page multiple onUpload={onUpload} />);
+    choose(file("sea.jpg"));
+    await act(async () => tasks[0]?.done(sea));
+    rerender(<Page multiple onUpload={onUpload} assets={[sea, ...assets]} />);
+    expect(names()).toHaveLength(6);
+    rerender(<Page multiple onUpload={onUpload} />);
+    expect(names()).toHaveLength(5);
+    expect(screen.getByText("1 chosen file is no longer there.")).toBeInTheDocument();
+  });
+
   it("stops one that is cancelled, and all when the picker goes", () => {
     const { tasks, onUpload } = byHand();
     const { unmount } = render(<Page onUpload={onUpload} />);
