@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { NewsletterTopics } from "./newsletter-topics";
 import * as data from "./newsletter-topics-data";
@@ -28,6 +28,10 @@ testSectionContract(NewsletterTopics, {
   ],
 });
 
+beforeEach(() => {
+  // jsdom scrolls nothing.
+  Element.prototype.scrollIntoView = vi.fn();
+});
 afterEach(() => {
   cleanup();
   history.replaceState(null, "", "/");
@@ -92,6 +96,7 @@ describe("NewsletterTopics", () => {
     fireEvent.click(screen.getByRole("button", { name: labels.subscribe }));
     expect(screen.getByText(labels.choose).getAttribute("role")).toBe("alert");
     expect(document.activeElement).toBe(box("The Sunday letter"));
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
     expect(screen.queryByText(labels.empty)).toBeNull();
     fireEvent.click(box("Kitchen"));
     expect(screen.queryByText(labels.choose)).toBeNull();
