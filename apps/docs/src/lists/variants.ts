@@ -352,6 +352,7 @@ export const drawings = {
   "stacked-bar-chart": () => import("../variants/stacked-bar-chart.tsx"),
   stat: () => import("../variants/stat.tsx"),
   status: () => import("../variants/status.tsx"),
+  "status-button": () => import("../variants/status-button.tsx"),
   stepper: () => import("../variants/stepper.tsx"),
   "sticky-bar": () => import("../variants/sticky-bar.tsx"),
   "sticky-buy-bar": () => import("../variants/sticky-buy-bar.tsx"),

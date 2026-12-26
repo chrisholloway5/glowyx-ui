@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->455 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->456 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -17,7 +17,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (21) ·
-[Feedback](#feedback) (30) ·
+[Feedback](#feedback) (31) ·
 [Charts](#charts) (67) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
@@ -325,6 +325,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Skeleton](https://glowyx-ui.com/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
 | [Skeleton Layouts](https://glowyx-ui.com/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
 | [Spinner](https://glowyx-ui.com/docs/components/spinner/) | A spinning mark that says something is loading. |
+| [Status Button](https://glowyx-ui.com/docs/components/status-button/) | A button that shows its action running, done or failed, in its own place. |
 | [Task Tray](https://glowyx-ui.com/docs/components/task-tray/) | Uploads, exports and other work that goes on in a corner while people move about. |
 | [Toast](https://glowyx-ui.com/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
 | [Toast Extras](https://glowyx-ui.com/docs/components/toast-extras/) | Progress, pictures, two buttons and time left for toasts. |

@@ -1945,6 +1945,10 @@
       "types": "./dist/components/ui/status.d.ts",
       "default": "./dist/components/ui/status.js"
     },
+    "./status-button": {
+      "types": "./dist/components/ui/status-button.d.ts",
+      "default": "./dist/components/ui/status-button.js"
+    },
     "./stepper": {
       "types": "./dist/components/ui/stepper.d.ts",
       "default": "./dist/components/ui/stepper.js"

@@ -4338,6 +4338,12 @@ export {
   type StatusProps,
 } from "./components/ui/status.js";
 export {
+  StatusButton,
+  type StatusButtonOwnProps,
+  type StatusButtonProps,
+  type StatusButtonStatus,
+} from "./components/ui/status-button.js";
+export {
   Stepper,
   StepperContent,
   type StepperContentOwnProps,

@@ -830,6 +830,7 @@ import statItem from "../content/items/stat.ts";
 import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
 import statusItem from "../content/items/status.ts";
+import statusButtonItem from "../content/items/status-button.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
@@ -1346,6 +1347,7 @@ export const items = listOf(
   skeletonItem,
   skeletonLayoutsItem,
   spinnerItem,
+  statusButtonItem,
   taskTrayItem,
   toastItem,
   toastExtrasItem,

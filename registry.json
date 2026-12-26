@@ -3022,6 +3022,18 @@
       ]
     },
     {
+      "name": "status-button",
+      "type": "registry:ui",
+      "title": "Status Button",
+      "description": "A button that shows its action running, done or failed, in its own place.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/status-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "task-tray",
       "type": "registry:ui",
       "title": "Task Tray",

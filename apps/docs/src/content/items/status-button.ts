@@ -111,6 +111,7 @@ export default {
     "status-button-error",
     "status-button-progress",
   ],
+  picture: { example: "status-button-progress", press: "Upload 12 photos", after: 1400 },
   exampleTitles: {
     "status-button-form": "In a form",
     "status-button-error": "When it fails",
