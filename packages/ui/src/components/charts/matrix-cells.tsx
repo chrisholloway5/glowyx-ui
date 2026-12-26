@@ -626,7 +626,12 @@ export function MatrixCells({
               ref={headRef}
               data-slot={`${slot}-head`}
               data-held=""
-              className={cn(held, "top-0 z-3 grid min-w-0 items-end pb-1 text-muted-foreground")}
+              className={cn(
+                held,
+                // The names have no say in how wide the grid is. Chrome would lay out upright ones to ask them, and then
+                // forget to draw the cells whose numbers have just got enough room.
+                "top-0 z-3 grid min-w-0 items-end pb-1 text-muted-foreground contain-inline-size",
+              )}
               style={{
                 gridRow: 1,
                 gridColumn: `2 / span ${n}`,
