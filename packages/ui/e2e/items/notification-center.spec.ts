@@ -63,15 +63,15 @@ test("a popover of 24rem that keeps to four fifths of the screen", everywhere, a
   await page.setViewportSize({ width: 900, height: 500 });
   await open(page, "Auto");
   await openBell(page);
-  const window = await box(dialog(page));
-  expect(window.width).toBeCloseTo(384, 0);
-  expect(window.height).toBeLessThanOrEqual(400.5);
+  const popup = await box(dialog(page));
+  expect(popup.width).toBeCloseTo(384, 0);
+  expect(popup.height).toBeLessThanOrEqual(400.5);
   const button = await box(bell(page));
   // Its right edge is that of the bell.
-  expect(Math.abs(window.x + window.width - button.x - button.width)).toBeLessThan(1.5);
+  expect(Math.abs(popup.x + popup.width - button.x - button.width)).toBeLessThan(1.5);
   // The list scrolls, and the two ends stay.
   const foot = await box(page.locator("[data-slot=notification-center-footer]"));
-  expect(foot.y + foot.height).toBeLessThanOrEqual(window.y + window.height + 0.5);
+  expect(foot.y + foot.height).toBeLessThanOrEqual(popup.y + popup.height + 0.5);
   await body(page).hover();
   await page.mouse.wheel(0, 5000);
   await expect.poll(() => top(page)).toBeGreaterThan(500);
