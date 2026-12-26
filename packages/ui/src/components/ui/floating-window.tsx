@@ -454,7 +454,7 @@ const contentClasses = {
     "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   ].join(" "),
   window: [
-    "top-0 left-0 rounded-(--glowyx-floating-window-radius,var(--glowyx-radius-dialog,1rem)) data-ending-style:scale-95 data-starting-style:scale-95",
+    "top-0 left-0 rounded-(--glowyx-floating-window-radius,1rem) data-ending-style:scale-95 data-starting-style:scale-95",
     // Lifted while it is moved.
     "has-[>*>*>[data-slot=floating-window-grip][data-dragging]]:shadow-[shadow:var(--glowyx-shadow-dialog,var(--popup-shadow,0_24px_48px_oklch(0.18_0.02_265_/_0.28)))]",
     "data-moving:ring-(length:--glowyx-ring-width,3px) data-moving:ring-ring",

@@ -284,7 +284,7 @@ export default {
     {
       name: "--glowyx-floating-window-radius",
       type: "radius",
-      default: "var(--glowyx-radius-dialog, 1rem)",
+      default: "1rem",
       description: "The corner of a window. As a sheet on a phone it has corners of its own.",
     },
     {
