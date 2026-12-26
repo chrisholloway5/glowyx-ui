@@ -916,10 +916,13 @@ const Tile = memo(function Tile({
       <span
         aria-hidden="true"
         data-slot="media-picker-name"
-        className={cn("min-w-0 truncate", isGrid ? "px-0.5 text-center" : "flex-1")}
+        className={cn("flex min-w-0", isGrid ? "justify-center px-0.5" : "flex-1")}
       >
-        {/* By itself: among Arabic the parts of "3-harbour.jpg" would change their places. */}
-        <bdi>{asset.name}</bdi>
+        {/* By itself: among Arabic the parts of "3-harbour.jpg" would change their places, and its
+            beginning would be cut off in place of its end. */}
+        <bdi data-slot="media-picker-name-text" className="truncate">
+          {asset.name}
+        </bdi>
       </span>
       {!isGrid && facts && (
         <span
@@ -1508,8 +1511,10 @@ function View({ library, search, onUse }: ViewProps) {
             {folderItems.map(({ value, label, count }) => (
               <ListboxItem key={value} value={value} label={label} icon={<FolderIcon />}>
                 <span data-slot="media-picker-folder" className="flex gap-2">
-                  <span data-slot="media-picker-folder-name" className="min-w-0 flex-1 truncate">
-                    {label}
+                  <span data-slot="media-picker-folder-name" className="flex min-w-0 flex-1">
+                    <bdi data-slot="media-picker-folder-text" className="truncate">
+                      {label}
+                    </bdi>
                   </span>
                   {count !== undefined && (
                     <span

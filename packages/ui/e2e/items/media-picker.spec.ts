@@ -229,6 +229,26 @@ for (const [what, host] of [
   });
 }
 
+test("a long name is cut at its end, whichever way it and the page are read", async ({ page }) => {
+  for (const dir of ["ltr", "rtl"] as const) {
+    await open(page, { dir });
+    await start(page, "Strangers");
+    for (const id of ["latin", "arabic"]) {
+      const isBegun = await dialog(page)
+        .locator(`[data-id=${id}] bdi`)
+        .evaluate((name) => {
+          const range = document.createRange();
+          range.setStart(name.firstChild as Text, 0);
+          range.setEnd(name.firstChild as Text, 1);
+          const first = range.getBoundingClientRect();
+          const box = (name.parentElement as HTMLElement).getBoundingClientRect();
+          return first.left >= box.left - 1 && first.right <= box.right + 1;
+        });
+      expect(isBegun, `${id}, ${dir}`).toBe(true);
+    }
+  }
+});
+
 test("runs nothing that stands in a name, an address or a description", async ({ page }) => {
   await open(page);
   await start(page, "Strangers");
