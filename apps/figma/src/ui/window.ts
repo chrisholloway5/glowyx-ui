@@ -20,7 +20,7 @@ function show(is: "choice" | "outcome"): void {
 function setWorking(now: boolean): void {
   working = now;
   byId("working").hidden = !now;
-  byId<HTMLFieldSetElement>("parts").disabled = now;
+  for (const id of ["parts", "plan"]) byId<HTMLFieldSetElement>(id).disabled = now;
   go.textContent = now ? "Stop" : "Make the kit";
   go.className = now ? "plain" : "";
   go.disabled = false;
@@ -86,7 +86,8 @@ async function start(): Promise<void> {
       .filter(({ id }) => chosen.has(`category:${id}`))
       .flatMap(({ components }) => components);
     setWorking(true);
-    send({ is: "make", wish: { icons: chosen.has("icons"), components } });
+    const { checked: dark } = byId<HTMLInputElement>("dark");
+    send({ is: "make", wish: { icons: chosen.has("icons"), components, dark } });
   });
 }
 

@@ -32,6 +32,6 @@ export async function drawKit(kit: Kit, plan: Plan = plans.professional) {
   for (const { component } of Object.values(kit.parts))
     for (const { variants } of component.sets) for (const { node } of variants) ruler.note(node);
   const { figma, document: file } = makeStandIn({ measure: ruler.measure, plan });
-  const run = () => makeKit(figma, sourceOf(kit), { icons: true, components: "all" });
+  const run = () => makeKit(figma, sourceOf(kit), { icons: true, components: "all", dark: true });
   return { file, notes: (await run()).notes, again: run };
 }

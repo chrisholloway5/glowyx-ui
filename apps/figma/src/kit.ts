@@ -215,6 +215,8 @@ export interface KitVariant {
   node: KitFrame;
   /** Of all that is drawn. The plugin leaves a variant alone whose print hasn't changed. */
   print: string;
+  /** Set when it is left out where each component is drawn twice, by day and by night. */
+  spare?: true;
 }
 
 /** A component set, or a single component when it has one variant without values. */
@@ -224,6 +226,8 @@ export interface KitSet {
   /** As in the code: "Button". */
   name: string;
   description: string;
+  /** The description where the spare variants are left out. */
+  brief?: string;
   link: string;
   /** Words that a designer may change, by the property's name. They are the same in every variant. */
   texts: Readonly<Record<string, string>>;

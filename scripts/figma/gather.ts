@@ -1,9 +1,18 @@
 /** Puts the kit together from what was read of each piece. */
 import type { DrawnItem, Item } from "../../apps/docs/src/content/item.ts";
 import { categories, inOrder } from "../../apps/docs/src/content/kinds.ts";
-import type { Kit, KitNode, KitPart, KitSet, KitVariable } from "../../apps/figma/src/kit.ts";
+import type {
+  Kit,
+  KitNode,
+  KitPart,
+  KitSet,
+  KitVariable,
+  KitVariant,
+} from "../../apps/figma/src/kit.ts";
 import type { Source } from "../../apps/figma/src/make.ts";
+import { printFor } from "../../apps/figma/src/print.ts";
 import { kitFonts } from "./fonts.ts";
+import { withoutHidden } from "./hidden.ts";
 import type { IconCategory } from "./icons.ts";
 import type { ReadSet } from "./piece.ts";
 import { thinned } from "./recipes.ts";
@@ -11,9 +20,11 @@ import type { Kept, KeptVariables } from "./store.ts";
 
 /**
  * The most layers of one set. Figma names no number, but a file has to do with 2 GB of memory, and every
- * layer takes some. On the free plan each set is there twice, by day and by night.
+ * layer takes some.
  */
 export const LAYERS = 600;
+/** The same on Figma's free plan, where each set is there twice, by day and by night. */
+export const FEW = 150;
 
 /** How many layers Figma gets for it. */
 export const layersOf = (node: KitNode): number =>
@@ -29,23 +40,48 @@ function* namesIn(what: unknown): Generator<string> {
   }
 }
 
-/** The set with as many of its variants as there is room for. */
-function fitted({ about, alone, ...set }: ReadSet, most: number): KitSet {
-  const layers = new Map(set.variants.map(({ values, node }) => [values, layersOf(node)]));
+/** What there is room for of a set, and what its description says then. */
+function thin({ about, alone, variants }: ReadSet, most: number) {
+  const layers = new Map(variants.map(({ values, node }) => [values, layersOf(node)]));
   const weigh = (values: ReadSet["variants"][number]["values"]) => layers.get(values) ?? 0;
-  const { kept, alone: more } = thinned(
-    [...layers.keys()],
-    set.variants[0]?.values ?? {},
-    most,
-    weigh,
-  );
+  const { kept, alone: more } = thinned([...layers.keys()], variants[0]?.values ?? {}, most, weigh);
   const single = [...new Set([...alone, ...more])].join(" and ");
   const [purpose = "", ...rest] = about;
-  const thin = `Each value of ${single} is here once, and not with all the others.`;
+  const said = `Each value of ${single} is here once, and not with all the others.`;
+  return { kept, description: [purpose, ...(single ? [said] : []), ...rest].join("\n\n") };
+}
+
+/** A variant without what nobody sees of it. */
+function trimmed(variant: KitVariant): KitVariant {
+  const node = withoutHidden(variant.node);
+  return layersOf(node) === layersOf(variant.node)
+    ? variant
+    : { ...variant, node, print: printFor(JSON.stringify(node)) };
+}
+
+/** The names of the properties that any text in a layer has its words from. */
+const propertiesOf = (node: KitNode): string[] =>
+  node.kind === "frame"
+    ? node.children.flatMap(propertiesOf)
+    : node.kind === "text" && node.property
+      ? [node.property]
+      : [];
+
+/** The set with as many of its variants as there is room for, with those marked that a free plan has none for. */
+function fitted(read: ReadSet, most: number, few: number): KitSet {
+  const { about: _, alone: __, ...set } = { ...read, variants: read.variants.map(trimmed) };
+  const { kept, description } = thin({ ...read, variants: set.variants }, most);
+  const variants = set.variants.filter(({ values }) => kept.has(values));
+  const less = thin({ ...read, variants }, few);
+  const words = new Set(variants.flatMap(({ node }) => propertiesOf(node)));
   return {
     ...set,
-    description: [purpose, ...(single ? [thin] : []), ...rest].join("\n\n"),
-    variants: set.variants.filter(({ values }) => kept.has(values)),
+    description,
+    ...(less.kept.size < variants.length && { brief: less.description }),
+    texts: Object.fromEntries(Object.entries(set.texts).filter(([name]) => words.has(name))),
+    variants: variants.map((variant) =>
+      less.kept.has(variant.values) ? variant : { ...variant, spare: true },
+    ),
   };
 }
 
@@ -62,8 +98,9 @@ export interface Ingredients {
   variables: KeptVariables;
   icons: readonly IconCategory[];
   kept(id: string): Kept | undefined;
-  /** The most layers of one set. */
+  /** The most layers of one set, and the most on a free plan. */
   layers?: number;
+  few?: number;
 }
 
 export function gather({
@@ -73,6 +110,7 @@ export function gather({
   icons,
   kept,
   layers = LAYERS,
+  few = FEW,
 }: Ingredients): Gathered {
   const parts: Record<string, KitPart> = {};
   const left: Record<string, string> = {};
@@ -88,7 +126,7 @@ export function gather({
       continue;
     }
     Object.assign(left, piece.without);
-    const sets = piece.component.sets.map((set) => fitted(set, layers));
+    const sets = piece.component.sets.map((set) => fitted(set, layers, few));
     parts[id] = { component: { ...piece.component, sets }, pictures: piece.pictures };
     // Their names say what they are, so two pieces that need the same colour mean the same.
     for (const variable of piece.made) made.set(variable.name, variable);

@@ -111,6 +111,28 @@ describe("the kit", () => {
       );
     });
 
+    it("has some to spare for a file that has each of them twice", () => {
+      const { kit } = gather({
+        ...{ items, version: "1.2.3", layers: 18, few: 17, icons: [] },
+        kept: (id) =>
+          readAs(id, {
+            component: { id: "button", title: "Button", category: "actions", sets: [read] },
+          }),
+        variables: {
+          ...{ hash: "1", variables: [...variables], made: [] },
+          ...{ textStyles: [...textStyles], effectStyles: [...effectStyles] },
+        },
+      });
+      const set = kit.parts.button?.component.sets[0];
+      expect(set?.variants.map(({ spare }) => spare === true)).toEqual([
+        ...[false, false, false],
+        ...[true, false, true],
+      ]);
+      expect(set?.description).not.toMatch(/Each value/);
+      expect(set?.brief).toMatch(/Each value of tone is here once/);
+      expect(setOf(18)?.brief).toBeUndefined();
+    });
+
     it("names what was thinned before together with it", () => {
       expect(setOf(17, { alone: ["size"] })?.description).toMatch(/value of size and tone is/);
       expect(setOf(17, { alone: ["tone"] })?.description).toMatch(/value of tone is/);

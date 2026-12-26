@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SolidPaint } from "../../apps/figma/src/api.ts";
-import type { Kit, KitFrame, KitNode, KitVariable } from "../../apps/figma/src/kit.ts";
+import type { Kit, KitFrame, KitNode, KitPart, KitVariable } from "../../apps/figma/src/kit.ts";
 import { makeKit, type Wish } from "../../apps/figma/src/make.ts";
 import { markOf } from "../../apps/figma/src/marks.ts";
 import { sourceOf } from "./gather.ts";
@@ -16,7 +16,7 @@ import {
   type StandInText,
 } from "./stand-in/nodes.ts";
 
-const all: Wish = { icons: true, components: "all" };
+const all: Wish = { icons: true, components: "all", dark: true };
 const run = ({ figma }: StandIn, kit: Kit = smallKit(), wish: Wish = all) =>
   makeKit(figma, sourceOf(kit), wish);
 async function made(options: StandInOptions = {}, kit?: Kit) {
@@ -244,6 +244,40 @@ describe("on the free plan", () => {
     expect(fill?.color).toEqual({ r: 0.8, g: 0.8, b: 0.8 });
     const variable = document.variable(fill?.boundVariables?.color?.id ?? "");
     expect(variable?.collection.name).toBe("Colours, dark");
+  });
+
+  it("leaves the night's components away when nobody wants them, or as they are", async () => {
+    const light = { ...all, dark: false };
+    const standIn = makeStandIn(starter);
+    const marks = () => layers(standIn.document).map((node) => markOf(node));
+    await run(standIn, undefined, light);
+    expect(marks()).toContain("set:button");
+    expect(marks()).not.toContain("set:button/dark");
+    await run(standIn);
+    const { id } = marked(standIn.document, "set:button/dark");
+    await run(standIn, undefined, light);
+    expect(marked(standIn.document, "set:button/dark").id).toBe(id);
+  });
+
+  it("has only the variants that aren't spare, and says so in the description", async () => {
+    const set = buttonSet({ id: "button", brief: "Fewer of them." });
+    const [first, ...others] = set.variants;
+    const kit = smallKit();
+    const component = {
+      ...(kit.parts.button?.component as KitPart["component"]),
+      sets: [
+        { ...set, variants: [first, ...others.map((one) => ({ ...one, spare: true as const }))] },
+      ],
+    } as KitPart["component"];
+    const parts = { ...kit.parts, button: { component, pictures: {} } };
+    const free = await made(starter, smallKit({ parts }));
+    for (const mark of ["set:button", "set:button/dark"]) {
+      expect(marked(free.document, mark).children).toHaveLength(1);
+      expect(marked(free.document, mark).description).toBe("Fewer of them.");
+    }
+    const paid = await made({}, smallKit({ parts }));
+    expect(marked(paid.document, "set:button").children).toHaveLength(set.variants.length);
+    expect(marked(paid.document, "set:button").description).toBe(set.description);
   });
 
   it("puts everything on three pages, with a section for each category", async () => {
@@ -489,7 +523,11 @@ describe("a second run", () => {
 
   it("makes only what is asked for, and the rest later", async () => {
     const standIn = makeStandIn();
-    const first = await run(standIn, smallKit(), { icons: false, components: ["button"] });
+    const first = await run(standIn, smallKit(), {
+      icons: false,
+      components: ["button"],
+      dark: true,
+    });
     expect(first).toMatchObject({ icons: 0, components: 1 });
     const second = await run(standIn);
     expect(second).toMatchObject({ icons: 2, components: 2 });

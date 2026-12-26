@@ -124,7 +124,7 @@ describe("the built plugin", () => {
         ...{ figma: Object.assign(figma, more), __html__: file("ui.html") },
         setTimeout,
       });
-      ui.onmessage({ is: "make", wish: { icons: true, components: "all" } });
+      ui.onmessage({ is: "make", wish: { icons: true, components: "all", dark: true } });
     });
     expect(report).toMatchObject({ icons: 2, components: 2, notes: [], stopped: false });
     expect(document.pages).toHaveLength(4);

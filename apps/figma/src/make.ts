@@ -8,7 +8,7 @@ import { Pen } from "./draw.ts";
 import { Fonts } from "./fonts.ts";
 import { Ground, stack } from "./ground.ts";
 import { makeIcons } from "./icons.ts";
-import type { KitHead, KitIcon, KitPart, KitVariable } from "./kit.ts";
+import type { KitHead, KitIcon, KitPart, KitSet, KitVariable } from "./kit.ts";
 import { byMark, mark, printOf, setPrint } from "./marks.ts";
 import type { Light, Supply } from "./paint.ts";
 import { printFor } from "./print.ts";
@@ -29,6 +29,11 @@ export interface Wish {
   icons: boolean;
   /** The ids of the components to make, or all. */
   components: "all" | readonly string[];
+  /**
+   * Whether each component is also there by night in a file whose plan has no modes. That is half of the
+   * file. Where there are modes, a component has both looks anyway.
+   */
+  dark: boolean;
 }
 
 export interface Report {
@@ -75,6 +80,13 @@ class Shelf implements Supply {
   }
 }
 
+/** A set without its spare variants, for a file that has each set twice. */
+const lighter = ({ brief, ...set }: KitSet): KitSet => ({
+  ...set,
+  description: brief ?? set.description,
+  variants: set.variants.filter(({ spare }) => !spare),
+});
+
 const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 export async function makeKit(
@@ -118,7 +130,7 @@ export async function makeKit(
   const { lights, modes } = shelf.variables;
   if (!modes)
     report.notes.push(
-      "This file's plan has one mode for each collection of variables. The dark look has variables and components of its own, whose names end in “dark”.",
+      "This file's plan has one mode for each collection of variables. The dark look has variables and components of its own, whose names end in “dark”. A component with very many variants has fewer combinations of them here.",
     );
 
   if (!(await next("Styles"))) return report;
@@ -152,9 +164,15 @@ export async function makeKit(
         shelf.pictures = pictures;
         const section = ground.section(place, `section:component:${component}`, kit.title);
         const nodes: SceneNode[] = [];
-        for (const set of kit.sets) {
+        for (const whole of kit.sets) {
+          const set = modes ? whole : lighter(whole);
           for (const light of lights) {
             const before = ground.made.get(`set:${set.id}${light === "dark" ? "/dark" : ""}`);
+            if (light === "dark" && !wish.dark) {
+              // One of an earlier run stays as it was.
+              if (before) nodes.push(before);
+              continue;
+            }
             const made = await makeSet({
               ...{ figma, supply: shelf, kit: set, light, place: section, before },
               pen: pen(light),

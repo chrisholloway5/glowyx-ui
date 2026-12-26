@@ -42,6 +42,15 @@
       label span:last-child {
         margin-left: auto;
       }
+      #plan {
+        margin-top: 12px;
+      }
+      #plan span {
+        margin-left: 0;
+      }
+      #plan p {
+        margin: 0 0 0 21px;
+      }
       .quiet {
         color: var(--figma-color-text-secondary, #666);
       }
@@ -95,6 +104,17 @@
         </p>
         <fieldset id="parts">
           <legend>What to make</legend>
+        </fieldset>
+        <fieldset id="plan">
+          <legend>On Figma's free plan</legend>
+          <label>
+            <input id="dark" type="checkbox" checked aria-describedby="dark-about" />
+            <span>A dark copy of each component</span>
+          </label>
+          <p id="dark-about" class="quiet">
+            Without them the file is half as large. On other plans one component is both light and
+            dark.
+          </p>
         </fieldset>
       </form>
       <div id="outcome" tabindex="-1" hidden>

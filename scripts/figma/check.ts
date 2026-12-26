@@ -6,6 +6,7 @@
  *   node scripts/figma/check.ts button dialog     every variant of these
  *     --most 12         at most so many variants of each
  *     --layers 1000     as for run.ts: how many layers of a component set go into the kit
+ *     --few 100         the same for Figma's free plan
  *     --out <folder>    puts the numbers and a sheet for each component there: the real one, the kit's,
  *                       and in red what differs
  *     --built           takes the page of the pieces as it was built last
@@ -24,7 +25,7 @@ import { workThrough } from "../docs/pictures/queue.ts";
 import { loadItems } from "../items/load.ts";
 import { compare, type Difference, sheet, shoot, type Three } from "./compare.ts";
 import { drawKit, drawnIn } from "./drawn.ts";
-import { LAYERS } from "./gather.ts";
+import { FEW, LAYERS } from "./gather.ts";
 import { openUp, viewOf } from "./looks.ts";
 import { type Mode, openPage } from "./open.ts";
 import type { Rect } from "./page/read.ts";
@@ -215,14 +216,15 @@ async function main(): Promise<number> {
     options: {
       most: { type: "string" },
       layers: { type: "string", default: String(LAYERS) },
+      few: { type: "string", default: String(FEW) },
       out: { type: "string" },
       built: { type: "boolean", default: false },
     },
   });
   const most = Number(values.most ?? (ids.length > 0 ? Number.POSITIVE_INFINITY : 6));
-  const layers = Number(values.layers);
+  const [layers, few] = [Number(values.layers), Number(values.few)];
   const { kit, failed: unread } = await makeKitData(
-    { ids, layers, icons: ids.length > 0 ? 0 : Infinity, again: false, built: values.built },
+    { ids, layers, few, icons: ids.length > 0 ? 0 : Infinity, again: false, built: values.built },
     (line) => console.log(line),
   );
   const { file, notes } = await drawKit(kit);

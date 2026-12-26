@@ -66,7 +66,7 @@ interface Shown extends Difference {
 /** Every icon that the plugin made, as "search solid". */
 async function drawn(ids: readonly string[]) {
   const { figma, document: file } = makeStandIn();
-  await makeKit(figma, sourceOf(kitOf(ids)), { icons: true, components: [] });
+  await makeKit(figma, sourceOf(kitOf(ids)), { icons: true, components: [], dark: true });
   const found = new Map<string, StandInNode>();
   const look = (nodes: readonly StandInNode[]) => {
     for (const node of nodes) {
