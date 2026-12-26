@@ -320,6 +320,48 @@ describe("MobileNav", () => {
     await waitFor(() => expect(content()).toBeNull());
   });
 
+  it("marks the current page outside of a list too, but not the pages above it", async () => {
+    const nowhere = createRef<HTMLElement>();
+    const at = (path: string) => (
+      <MobileNav defaultOpen path={path}>
+        <MobileNavTrigger />
+        {/* Nothing has this ref: the focus then goes to the first thing in it. */}
+        <MobileNavContent initialFocus={nowhere} header={null}>
+          <MobileNavLink href="/">Logo</MobileNavLink>
+          <MobileNavList>
+            <MobileNavLink href="/shop">Shop</MobileNavLink>
+          </MobileNavList>
+          <MobileNavFooter>
+            <MobileNavLink href="/contact">Contact</MobileNavLink>
+            <MobileNavLink href="/help" match="prefix">
+              Help
+            </MobileNavLink>
+            <MobileNavLink href="/visit" current={false}>
+              Visit
+            </MobileNavLink>
+          </MobileNavFooter>
+        </MobileNavContent>
+      </MobileNav>
+    );
+    const { rerender } = render(at("/contact"));
+    const current = () =>
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("aria-current") === "page")
+        .map((link) => link.textContent);
+    await waitFor(() => expect(screen.getByRole("link", { name: "Logo" })).toHaveFocus());
+    expect(current()).toEqual(["Contact"]);
+    for (const [path, names] of [
+      ["/", ["Logo"]],
+      ["/contact/map", []],
+      ["/help/returns", ["Help"]],
+      ["/visit", []],
+    ] as const) {
+      rerender(at(path));
+      expect(current(), path).toEqual(names);
+    }
+  });
+
   it("stays as its owner says", async () => {
     const onOpenChange = vi.fn();
     render(<Site open={false} onOpenChange={onOpenChange} />);

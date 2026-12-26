@@ -123,7 +123,7 @@ const linkProps: PropDocs<MobileNavLinkOwnProps> = {
     type: '"exact" | "prefix"',
     default: '"prefix"',
     description:
-      "Which pages it is current on. prefix takes those under its address too: /team on /team/3, never on /teams. exact takes only itself.",
+      "Which pages it is current on. prefix takes those under its address too: /team on /team/3, never on /teams. exact takes only itself, and is the default outside of a list.",
   },
   icon: { type: "ReactNode", description: "Stands before the text, hidden from screen readers." },
 };

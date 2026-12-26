@@ -33,7 +33,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { navItemClasses } from "../../lib/nav-item-classes.js";
+import { isCurrentPath, navItemClasses } from "../../lib/nav-item-classes.js";
 import { MenuCloseIcon } from "../icons/menu-close-icon.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js";
@@ -667,7 +667,7 @@ export interface MobileNavLinkOwnProps {
   current?: boolean | undefined;
   /**
    * Which pages it is current on: "prefix" takes those under its address too, "exact" only itself.
-   * Default `"prefix"`.
+   * Default `"prefix"`, and `"exact"` outside of a list.
    */
   match?: "exact" | "prefix" | undefined;
   /** Stands before the text, hidden from screen readers. */
@@ -709,10 +709,12 @@ export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(
 );
 
 const LooseLink = forwardRef<HTMLElement, MobileNavLinkProps>(function LooseLink(
-  // eslint-disable-next-line -- `match` is only kept out of the rest
-  { current, match: _match, icon, children, ...props },
+  // No other link can win over it here, so it doesn't stand for the pages under its address.
+  { match = "exact", current, icon, children, ...props },
   ref,
 ) {
+  const { path } = useNav("MobileNavLink");
+  const isCurrent = current ?? isCurrentPath(props.href ?? "", path, match);
   return usePart(
     "a",
     "mobile-nav-link",
@@ -728,7 +730,7 @@ const LooseLink = forwardRef<HTMLElement, MobileNavLinkProps>(function LooseLink
       ),
     },
     ref,
-    { "aria-current": current ? "page" : undefined },
+    { "aria-current": isCurrent ? "page" : undefined },
   );
 });
 
@@ -747,26 +749,6 @@ const ListLink = forwardRef<HTMLElement, MobileNavLinkProps>(function ListLink(
     () => (isChosen ? reveal(trail) : undefined),
     [isChosen, trail, reveal],
   );
-  const link = usePart(
-    "a",
-    "mobile-nav-link",
-    cn(rowClasses, trail.length > 0 && innerClasses),
-    {
-      ...props,
-      onClick,
-      className,
-      children: (
-        <>
-          <Mark>{icon}</Mark>
-          <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
-            {children}
-          </span>
-        </>
-      ),
-    },
-    ref,
-    { "aria-current": isCurrent ? "page" : undefined },
-  );
   if (levels === "drill") {
     return (
       <NavLevelsLink
@@ -784,7 +766,17 @@ const ListLink = forwardRef<HTMLElement, MobileNavLinkProps>(function ListLink(
   }
   return (
     <li data-slot="mobile-nav-item" className={itemClasses(trail.length)}>
-      {link}
+      <LooseLink
+        {...props}
+        ref={ref}
+        icon={icon}
+        current={isCurrent}
+        className={cn(rowClasses, trail.length > 0 && innerClasses, className)}
+      >
+        <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
+          {children}
+        </span>
+      </LooseLink>
     </li>
   );
 });
