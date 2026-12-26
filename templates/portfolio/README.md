@@ -41,7 +41,7 @@ A picture is a file in `public/work/` and an entry in `content/projects.ts`:
 - `width` and `height` are those of the file. The page keeps the place, so nothing jumps while the picture loads.
 - `alt` says what it shows, for people who don't see it. `caption` is what you want to say about it, and can be left out.
 - Any shape does. In a work, each row of `rows` holds one picture or two side by side.
-- For phones, add smaller files in `srcSet`, as the pictures that come with the site do. A file of 1700 pixels in AVIF or WebP is enough for most screens.
+- For phones, add smaller files in `srcSet`, as the pictures that come with the site do. A file of 1700 pixels in WebP or JPEG is enough for most screens. AVIF is lighter still, but Edge before version 121 shows nothing in its place.
 
 ## The form waits for your server
 

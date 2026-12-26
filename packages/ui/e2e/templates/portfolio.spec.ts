@@ -53,7 +53,7 @@ test("each picture is there in every width, in the size that the list says", asy
   expect(
     all
       .map((path) => path.replaceAll("\\", "/"))
-      .filter((path) => path.endsWith(".avif"))
+      .filter((path) => path.endsWith(".webp"))
       .sort(),
   ).toEqual([...used].sort());
 });

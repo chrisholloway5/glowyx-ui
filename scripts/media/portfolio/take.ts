@@ -4,7 +4,7 @@
  * CI. Look at each before you commit it.
  *
  * Each is a page of HTML in one of the files beside this one, and goes to templates/portfolio/public/work/ in
- * three widths: wall-640.avif, wall-1120.avif, wall-1680.avif. What it is in and how high it is stands in
+ * three widths: wall-640.webp, wall-1120.webp, wall-1680.webp. What it is in and how high it is stands in
  * templates/portfolio/content/projects.ts, whose test finds a picture that is missing.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -25,7 +25,7 @@ import { slowGarden } from "./slow-garden.ts";
 const FOLDER = join(repo, "templates/portfolio/public/work");
 const WIDTHS = [640, 1120, 1680];
 /** The most that the widest file of one may weigh, in bytes. */
-const MOST = 130_000;
+const MOST = 220_000;
 
 const scenes: Record<string, () => Scene> = {
   ...lowWater,
@@ -100,10 +100,14 @@ try {
     }
     if (process.env.TRY) continue;
     for (const width of WIDTHS) {
-      const file = await sharp(shot).resize({ width }).avif({ quality: 52, effort: 6 }).toBuffer();
+      // Not AVIF, which weighs less: Edge shows it only from 121 on, and we support 111.
+      const file = await sharp(shot)
+        .resize({ width })
+        .webp({ quality: 74, effort: 6, smartSubsample: true })
+        .toBuffer();
       if (file.length > MOST)
-        throw new Error(`${name}-${width}.avif would be ${file.length} bytes`);
-      const path = join(FOLDER, `${name}-${width}.avif`);
+        throw new Error(`${name}-${width}.webp would be ${file.length} bytes`);
+      const path = join(FOLDER, `${name}-${width}.webp`);
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, file);
       sum += file.length;

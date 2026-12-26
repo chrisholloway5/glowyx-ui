@@ -33,7 +33,7 @@ const drawn = (
   alt: string,
   caption?: string,
 ): Picture => {
-  const file = (width: number) => addressOf(`/work/${name}-${width}.avif`);
+  const file = (width: number) => addressOf(`/work/${name}-${width}.webp`);
   return {
     src: file(1680),
     srcSet: [640, 1120, 1680].map((width) => `${file(width)} ${width}w`).join(", "),
