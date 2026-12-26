@@ -51,12 +51,23 @@ import { StandInNote } from "./stand-in-note";
 import { Turns } from "./turns";
 
 /** The page doesn't wait for these. They come after it, so that they are there also when the connection goes. */
-const Register = later(() => import("./register").then((file) => file.Register));
+const Register = later(
+  () => import("./register").then((file) => file.Register),
+  () => (
+    <p role="status" className="absolute inset-0 z-3 rounded-t-2xl bg-background p-8">
+      The register comes as soon as there is a connection.
+    </p>
+  ),
+);
 const NewTitle = later(
   () => import("./new-title").then((file) => file.NewTitle),
   ({ title }) => title,
 );
 const SourceDrawer = later(() => import("./source-drawer").then((file) => file.SourceDrawer));
+
+export function loadRest() {
+  for (const part of [Register, NewTitle, SourceDrawer]) void part.load();
+}
 
 /** The longest answer that a screen reader reads out by itself, in letters. That is about a minute. */
 const SHORT = 1200;
@@ -86,9 +97,7 @@ export function Talk({ chat }: { chat: Chat }) {
   const keyboard = useKeyboardInset();
   const last = turns.at(-1)?.answer;
   const status = statusOf(last);
-  useEffect(() => {
-    for (const part of [Register, NewTitle, SourceDrawer]) void part.load();
-  }, []);
+  useEffect(loadRest, []);
 
   return (
     <Conversation

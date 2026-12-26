@@ -13,7 +13,9 @@ import { useChat } from "@/lib/chats";
 import { ChatWaiting } from "./chat-waiting";
 import { DeskBar } from "./desk-bar";
 import { LinkButton } from "./link-button";
-import { Talk } from "./talk";
+import { loadRest, Talk } from "./talk";
+
+export { loadRest };
 
 /** The conversation that the address names. */
 export function ChatView() {

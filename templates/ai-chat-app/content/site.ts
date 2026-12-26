@@ -79,9 +79,12 @@ export const pages = {
 /** For the sitemap and the pictures of shared links. */
 export const allPages = (): Page[] => Object.values(pages);
 
+/** On a site of plain files each page is a folder, and not every host finds it without the slash. */
+const folder = process.env.NEXT_PUBLIC_WITHOUT_SERVER ? "/" : "";
+
 /** A conversation, and a question in it. */
 export const chatHref = (id: string, question?: string) =>
-  `${pages.chat.href}?c=${encodeURIComponent(id)}${question ? `#${question}` : ""}`;
+  `${pages.chat.href}${folder}?c=${encodeURIComponent(id)}${question ? `#${question}` : ""}`;
 
 /** A file, and a passage in it. */
 export const fileHref = (id: string, at?: string) =>

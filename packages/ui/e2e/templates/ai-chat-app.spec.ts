@@ -24,11 +24,13 @@ const words = (page: Page) => answer(page).locator("[data-slot=message-content]"
 const cards = (page: Page) => page.locator('[data-message-id][data-from="user"]');
 const tabs = (page: Page) => page.getByRole("navigation", { name: "Questions" });
 
-/** Whether nothing of an answer is on its way. */
-const settled = (page: Page) =>
-  expect(page.locator('[data-message-id][data-status="running"]')).toHaveCount(0, {
+/** Waits until there is an answer, and nothing more of one is on its way. */
+async function settled(page: Page) {
+  await expect(answer(page)).toBeAttached();
+  await expect(page.locator('[data-message-id][data-status="running"]')).toHaveCount(0, {
     timeout: 20_000,
   });
+}
 
 async function ask(page: Page, question: string) {
   await field(page).fill(question);
@@ -467,13 +469,6 @@ test.describe("when it goes wrong", () => {
     context,
   }) => {
     await open(page);
-    await expect(
-      page
-        .getByRole("button", { name: /How to answer/ })
-        .or(page.getByRole("combobox", { name: /How to answer/ }))
-        .first(),
-    ).toBeVisible();
-    // The page of a conversation is there already.
     await ask(page, askOf("brown"));
     await settled(page);
     await context.setOffline(true);
@@ -485,6 +480,49 @@ test.describe("when it goes wrong", () => {
     await expect(page.locator('[data-from="assistant"][data-status="done"]')).toHaveCount(3, {
       timeout: 20_000,
     });
+  });
+
+  test("the first question of all stays in view as well when there is no connection", async ({
+    page,
+    context,
+  }) => {
+    await open(page);
+    // Whoever comes to the page has a moment of connection, and then the train is in the tunnel.
+    await page.waitForLoadState("networkidle");
+    // What the tests put in place of a server answers without a connection too, and a true one doesn't.
+    await page.route(/./, (route) => route.abort("internetdisconnected"));
+    await context.setOffline(true);
+    await ask(page, askOf("windfalls"));
+    await expect(cards(page)).toContainText(askOf("windfalls"));
+    await expect(answer(page)).toContainText("There is no connection");
+    // What seldom shows is there too.
+    await ask(page, askOf("keeping"));
+    await page.getByRole("button", { name: /^Register/ }).click();
+    await expect(page.getByRole("region", { name: /^Register/ })).toContainText("Waits");
+    await page.keyboard.press("Escape");
+    await page.unroute(/./);
+    await context.setOffline(false);
+    await expect(page.locator('[data-from="assistant"][data-status="done"]')).toHaveCount(2, {
+      timeout: 20_000,
+    });
+  });
+
+  test("the words of a question stay in view until there is something to show an answer with", async ({
+    page,
+  }) => {
+    await open(page);
+    const html = await page.evaluate(async () => (await fetch(location.href)).text());
+    // Only the scripts that the page can't begin without. The connection went before the others came.
+    const later = (url: URL) =>
+      url.pathname.includes("/chunks/") && !html.includes(url.pathname.split("/").at(-1) ?? "");
+    await page.route(later, (route) => route.abort());
+    await page.reload();
+    await ask(page, askOf("windfalls"));
+    await expect(page.locator("main")).toContainText(askOf("windfalls"));
+    await expect(page.locator("main")).toContainText("Your question is kept here");
+    await page.unroute(later);
+    await expect(words(page)).toContainText(textOf("windfalls").slice(0, 20), { timeout: 20_000 });
+    await expect(cards(page)).toHaveCount(1);
   });
 
   test("a page closed in the middle of an answer keeps what had come", async ({ page }) => {

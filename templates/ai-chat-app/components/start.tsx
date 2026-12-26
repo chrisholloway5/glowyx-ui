@@ -12,7 +12,11 @@ import { later } from "./later";
 import { PromptBox } from "./prompt-box";
 import { StandInNote } from "./stand-in-note";
 
-const ChatView = later(() => import("./chat-view").then((file) => file.ChatView), AskedWaiting);
+const ChatView = later(async () => {
+  const { ChatView, loadRest } = await import("./chat-view");
+  loadRest();
+  return ChatView;
+}, AskedWaiting);
 
 /**
  * The first page. A question that is asked here opens its conversation in the same page, under the address of the
