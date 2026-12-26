@@ -28,10 +28,9 @@ export default function StickyCardsSteps() {
     >
       <StickyCards
         render={<ol />}
-        // As high as a title, which then stays in sight.
-        peek={56}
         recede="none"
-        className="mx-auto w-full max-w-md px-4 pt-6 pb-24"
+        // As high as a title, which then stays in sight, also with larger text.
+        className="mx-auto w-full max-w-md px-4 pt-6 pb-24 [--glowyx-sticky-cards-peek:3.5rem]"
       >
         {steps.map(({ title, text }, i) => (
           <StickyCard key={title}>
