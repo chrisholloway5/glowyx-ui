@@ -335,7 +335,7 @@ export interface FontPairingPickerOwnProps
   /** What there is to choose from: entries of `fontPairings`, or your own. */
   pairings: readonly FontPairing[];
   /** The most columns there are. Fewer when there is no room for them. Default `2`. */
-  columns?: ChoiceCardGroupOwnProps["columns"];
+  columns?: ChoiceCardGroupOwnProps["columns"] | undefined;
   /** The language of the page that is to be set. A pairing that can't write it says so. */
   lang?: string | undefined;
   /** The words, for another language. Each one that is left out stays English. */

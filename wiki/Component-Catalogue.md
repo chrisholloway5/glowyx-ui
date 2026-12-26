@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->621 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->623 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -29,9 +29,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Website sections](#website-sections) (30) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
-[Typography](#typography) (21) ·
+[Typography](#typography) (23) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
-[Hooks](#hooks) (104)
+[Hooks](#hooks) (105)
 
 <!-- /sync:contents -->
 
@@ -788,6 +788,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/) | A quotation with its source, from a short line to several paragraphs. |
 | [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
 | [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
+| [Font Pairing Picker](https://glowyx-ui.com/docs/components/font-pairing-picker/) | Shows headings and text in matched fonts to choose from, as small page samples. |
+| [Font Specimen](https://glowyx-ui.com/docs/components/font-specimen/) | A page about one font: its weights, sizes, letters and a line to type in. |
 | [Footnotes](https://glowyx-ui.com/docs/components/footnotes/) | Numbered notes in a text, readable in place and listed at the end. |
 | [Heading](https://glowyx-ui.com/docs/components/heading/) | A heading whose level for the page's outline and whose size are chosen apart. |
 | [Heading Anchor](https://glowyx-ui.com/docs/components/heading-anchor/) | A heading with an address of its own and a button that copies the link to it. |
@@ -1504,6 +1506,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [useVirtualRows](https://glowyx-ui.com/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
 | [useVoiceRecorder](https://glowyx-ui.com/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |
 | [useWakeLock](https://glowyx-ui.com/docs/hooks/use-wake-lock/) | Keeps the screen from going dark while somebody cooks, presents or scans. |
+| [useWebFont](https://glowyx-ui.com/docs/hooks/use-web-font/) | Loads a font when it is first needed and says when it is there. |
 | [useWhyRender](https://glowyx-ui.com/docs/hooks/use-why-render/) | Writes to the console which prop or state made a component render, in development. |
 | [useWindowSize](https://glowyx-ui.com/docs/hooks/use-window-size/) | The width and height of the window, at most once a frame. |
 

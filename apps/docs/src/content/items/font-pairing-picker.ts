@@ -88,7 +88,7 @@ export default {
     {
       id: "apply",
       title: "Setting the page in it",
-      text: "The value is a pairing's id. `applyFontPairing` sets the fonts of a pairing on an element, in the variables that Tailwind and this library read: `--font-heading`, `--font-sans`, `--font-serif` and `--font-mono`. With a `source` it loads them first. It returns a promise of a function that takes them off, and fails without changing anything when a font can't be had.",
+      text: "The value is a pairing's id. `applyFontPairing` sets the fonts of a pairing on an element, in the variables that Tailwind and this library read: `--font-heading`, `--font-sans`, `--font-serif` and `--font-mono`. With a `source` it loads them first. It returns a promise of a function that takes them off and puts back what the element had, and fails without changing anything when a font can't be had.",
       code: "const undo = await applyFontPairing(pairing, document.documentElement, {\n  fonts: fontList,\n  source,\n});",
     },
     {

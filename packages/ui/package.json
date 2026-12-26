@@ -1176,6 +1176,14 @@
       "types": "./dist/lib/font-list.d.ts",
       "default": "./dist/lib/font-list.js"
     },
+    "./font-pairing-picker": {
+      "types": "./dist/components/ui/font-pairing-picker.d.ts",
+      "default": "./dist/components/ui/font-pairing-picker.js"
+    },
+    "./font-specimen": {
+      "types": "./dist/components/ui/font-specimen.d.ts",
+      "default": "./dist/components/ui/font-specimen.js"
+    },
     "./footnotes": {
       "types": "./dist/components/ui/footnotes.d.ts",
       "default": "./dist/components/ui/footnotes.js"
@@ -1547,6 +1555,10 @@
     "./load-state": {
       "types": "./dist/components/ui/load-state.d.ts",
       "default": "./dist/components/ui/load-state.js"
+    },
+    "./load-web-font": {
+      "types": "./dist/lib/load-web-font.d.ts",
+      "default": "./dist/lib/load-web-font.js"
     },
     "./loading-overlay": {
       "types": "./dist/components/ui/loading-overlay.d.ts",
@@ -3423,6 +3435,10 @@
     "./use-wake-lock": {
       "types": "./dist/hooks/use-wake-lock.d.ts",
       "default": "./dist/hooks/use-wake-lock.js"
+    },
+    "./use-web-font": {
+      "types": "./dist/hooks/use-web-font.d.ts",
+      "default": "./dist/hooks/use-web-font.js"
     },
     "./use-why-render": {
       "types": "./dist/hooks/use-why-render.d.ts",

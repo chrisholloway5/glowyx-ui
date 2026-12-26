@@ -147,7 +147,7 @@ export interface FontPartOwnProps {
 
 type Shared = Pick<FontPartOwnProps, "font" | "source" | "size" | "labels"> & {
   /** Whether a FontSpecimen says for all its parts that the font didn't come. */
-  isTold?: boolean;
+  isTold?: boolean | undefined;
 };
 const SpecimenContext = createContext<Shared>({});
 
