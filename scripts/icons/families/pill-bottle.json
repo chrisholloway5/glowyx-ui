@@ -1,0 +1,21 @@
+{
+  "id": "pill-bottle",
+  "title": "Pill bottle",
+  "category": "medicine",
+  "names": ["medication", "prescription"],
+  "shapes": [{ "part": "pill-bottle-blank" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "bell", "search", "user", "clock"],
+  "inside": [12, 14.25, 1.25],
+  "own": {
+    "alert": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "clock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}
