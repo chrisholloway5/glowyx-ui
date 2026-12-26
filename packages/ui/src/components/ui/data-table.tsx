@@ -379,6 +379,8 @@ const DrawnRow = memo(
     const { row, key, id = key } = entry;
     const name = (naming && view.write(columnValue(naming, row))) || id;
     const isLink = href !== undefined;
+    /** Whether the link's surface is its cell alone, which stays while the others scroll. */
+    const isHeld = naming !== undefined && pinOf(view, naming.id) !== undefined;
 
     // A bar at its start, as a row with a tone has one. The tone's stays when it has both.
     const bar =
@@ -525,9 +527,9 @@ const DrawnRow = memo(
         className={cn(
           "has-[[data-slot=link-overlay]:focus-visible]:-outline-offset-3",
           // An older Safari takes a row for the box that the link's surface fills only when it is moved.
-          // A cell that stays in place is such a box itself.
-          naming && !pinOf(view, naming.id) && "transform-[translate(0)]",
+          !isHeld && "transform-[translate(0)]",
         )}
+        data-hands-on={isHeld ? "" : undefined}
       />
     ) : (
       drawn

@@ -425,6 +425,25 @@ const Router = forwardRef<HTMLAnchorElement, { to: string; children?: React.Reac
   },
 );
 
+describe("DataTable: a link in a column that stays", () => {
+  it("tells its area that the surface is the cell's alone, and only there", () => {
+    const show = (start: string[]) => (
+      <Invoices
+        key={start.length}
+        rowHref={({ id }) => `#${id}`}
+        options={{ defaultState: { pinned: { start, end: [] } } }}
+      />
+    );
+    const areas = () => document.querySelectorAll("[data-link-area]");
+    const { rerender } = render(show(["id"]));
+    expect(areas()).toHaveLength(document.querySelectorAll("[data-hands-on]").length);
+    expect(areas().length).toBeGreaterThan(0);
+    rerender(show([]));
+    expect(areas().length).toBeGreaterThan(0);
+    expect(document.querySelector("[data-hands-on]")).toBeNull();
+  });
+});
+
 describe("DataTable: addresses", () => {
   it("leads nowhere when an address would run a script", () => {
     render(<Invoices rowHref={() => " java\nscript:alert(1)"} />);

@@ -93,6 +93,8 @@ function check(link: HTMLElement) {
       "LinkOverlay: there are two in one LinkArea, and only one of them can have its surface. Make the others a Link.",
     );
   }
+  // As a table's row does, whose link lies in a cell that stays while the others scroll.
+  if (area.hasAttribute("data-hands-on")) return;
   const { width, height } = getComputedStyle(link, "::after");
   const [wide, high] = [Number.parseFloat(width), Number.parseFloat(height)];
   // Not laid out, as in a tab that isn't open.
