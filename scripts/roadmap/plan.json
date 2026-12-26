@@ -1012,7 +1012,7 @@
         "traffic-light-icon": "Traffic Light Icon | Three lights, one of them on, told apart by place and shape."
       },
       "ai": {
-        "assistant-panel": "Assistant Panel | A copilot in your app: a button that opens a chat at the side, floating or full size.",
+        "assistant-panel": "Assistant Panel | A helper in your app: a button that opens a chat at the side, floating or full size.",
         "completion-textarea": "Completion Textarea | A text area that offers how the sentence could go on; Tab takes it.",
         "context-usage": "Context Usage | Shows how full the assistant's memory of this chat is, and what fills it.",
         "copy-page": "Copy Page | Hands a page over to an assistant: copy it as Markdown, or open it in one of your choice.",
