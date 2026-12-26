@@ -645,9 +645,13 @@ export class Placer {
     let stroke = look.border(box, this.#odd);
     const { soft, rings, style } = look.shadows();
     const radius = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
-      (corner) =>
+      (corner) => {
+        const own = look.px(`border-${corner}-radius`);
+        // Figma has no corner that is wider than high, so a share is one of the shorter side.
+        const isShare = /^[\d.]+%/.test(look.of(`border-${corner}-radius`));
         // Tailwind's endless corner is a number that nobody could read.
-        round(Math.min(ROUND, look.px(`border-${corner}-radius`))),
+        return round(Math.min(ROUND, isShare ? (own / 100) * Math.min(width, height) : own));
+      },
     ) as [number, number, number, number];
     const bound: Record<string, string> = {};
     const bind = (field: string, variable: string | undefined) => {
@@ -903,7 +907,8 @@ export class Placer {
         stroke = line;
         return;
       }
-      const corner = (own: number) => (own > 0 ? round(Math.min(own, least / 2) + off) : 0);
+      const corner = (own: number) =>
+        own > 0 ? round(Math.max(0, Math.min(own, least / 2) + off)) : 0;
       layers.push({
         kind: "rect",
         name: "ring",
@@ -925,7 +930,9 @@ export class Placer {
     for (const { inner, spread, color, variable } of rings) {
       const paint = { kind: "solid" as const, color, ...(variable && { variable }) };
       if (inner) {
-        add(0, spread, paint, "INSIDE");
+        // It begins where the border ends.
+        const line = look.of("border-top-style") === "none" ? 0 : look.px("border-top-width");
+        add(-line, spread, paint, "INSIDE");
         continue;
       }
       if (spread <= covered + 0.01) continue;

@@ -266,6 +266,21 @@ describe("rings", () => {
     const { kit } = await layersOf(from, from.box([0, 0, 40, 20], { look: { ...fill, ...ring } }));
     expect(kit.stroke ?? kit.children.at(-1)).toMatchObject({ align: "OUTSIDE", weight: 3 });
   });
+  it("inside a box begin where its border ends", async () => {
+    const from = page();
+    const sides = ["top", "right", "bottom", "left"].map((side) => ({
+      [`border-${side}-style`]: "solid",
+      [`border-${side}-width`]: "1px",
+    }));
+    const look = { "box-shadow": "rgb(0, 0, 255) 0px 0px 0px 1px inset" };
+    const { kit } = await layersOf(
+      from,
+      from.box([0, 0, 40, 20], { look: Object.assign(look, ...sides) }),
+    );
+    const ring = kit.children.find(({ name }) => name === "ring");
+    expect(ring).toMatchObject({ x: 1, y: 1, width: 38, height: 18, stroke: { align: "INSIDE" } });
+  });
+
   it("show around a frame that cuts off what is in it", async () => {
     const from = page();
     const long = from.box([0, 0, 90, 20], {}, [from.text("Far too long", [0, 1, 90])]);

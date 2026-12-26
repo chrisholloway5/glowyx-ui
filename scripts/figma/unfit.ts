@@ -16,6 +16,7 @@ const UNFIT = [
   "a control that the browser draws",
   "a background that is no plain gradient",
   "a shadow without a surface",
+  "dots at the left end of a line",
 ];
 
 /** The reasons to leave a look out, from what was odd about it. */
