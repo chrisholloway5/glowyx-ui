@@ -797,7 +797,10 @@ export const PlanPickerChange = forwardRef<HTMLElement, PlanPickerChangeProps>(
       : isSame
         ? words.unchanged
         : hasFailed
-          ? words.failed
+          ? // An element of yours can't be read out from here, so the usual words stand for it.
+            typeof error === "string"
+            ? error
+            : words.failed
           : [
               title,
               starts,

@@ -498,6 +498,14 @@ describe("PlanPickerChange", () => {
       );
     });
 
+    it("reads out your own message when it couldn't be worked out", () => {
+      const { rerender } = render(withChange({ dueNow: "10.00" }, { value: "studio" }));
+      rerender(withChange({ error: "Your card has expired." }, { value: "studio" }));
+      pause(600);
+      const heard = screen.getAllByRole("status").map((each) => each.textContent);
+      expect(heard).toContain("Your card has expired.");
+    });
+
     it("holds the place of the first ones", () => {
       render(withChange({ loading: true }, { value: "studio" }));
       expect(figures()).toEqual(["Due nowWorking out what it costs"]);
