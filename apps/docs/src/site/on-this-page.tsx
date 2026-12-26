@@ -32,9 +32,9 @@ export function OnThisPage({
       </p>
       <ul
         className={cn(
-          "flex gap-x-5",
+          "link-list flex gap-x-5 [&_a]:text-muted-foreground [&_a]:hover:text-foreground",
           column
-            ? "flex-wrap xl:flex-col"
+            ? "flex-wrap xl:flex-col xl:[&_a]:no-underline"
             : // One line on a phone, to the window's edge and beyond, so that the piece on show is in the
               // first view. The padding keeps the focus rings whole.
               "max-sm:-mx-(--gutter) max-sm:overflow-x-auto max-sm:whitespace-nowrap max-sm:px-(--gutter) max-sm:pb-2 sm:flex-wrap",
@@ -42,15 +42,7 @@ export function OnThisPage({
       >
         {sections.map(({ id, title }) => (
           <li key={id}>
-            <a
-              href={`#${id}`}
-              className={cn(
-                "block rounded-sm py-1 text-muted-foreground underline decoration-border underline-offset-4 focus-visible:outline-hidden hover:text-foreground hover:decoration-current focus-visible:ring-[3px] focus-visible:ring-ring",
-                column && "xl:no-underline",
-              )}
-            >
-              {title}
-            </a>
+            <a href={`#${id}`}>{title}</a>
           </li>
         ))}
       </ul>
