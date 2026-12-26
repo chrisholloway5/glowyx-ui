@@ -39,7 +39,10 @@ export interface NutritionExtra {
   value: NutritionAmount | null;
   /** Such as "mg" or "µg". */
   unit: string;
-  /** The share of the reference intake that is in 100 g or 100 ml, in percent. */
+  /**
+   * The share of the reference intake that is in 100 g or 100 ml, in percent. That of a portion or of the
+   * prepared food is reckoned from it.
+   */
   share?: number | undefined;
   /** How much of it is in 100 g or 100 ml of the prepared food. */
   prepared?: NutritionAmount | null | undefined;
@@ -411,11 +414,21 @@ export const NutritionTable = forwardRef<HTMLElement, NutritionTableProps>(funct
         : column.values[nutrient] !== undefined,
     );
 
-  /** The share by 100 that was given for a vitamin, for the portion. */
-  const shareIn = (share: number | undefined): NutritionFigure | null => {
-    const figure = readAmount(share);
-    if (!figure || (last.id === "portion" && !last.grams)) return null;
-    return { ...figure, amount: (figure.amount * (last.grams ?? 100)) / 100 };
+  /** The share by 100 that was given for a vitamin, for the figure in the last column. */
+  const shareIn = (extra: NutritionExtra): NutritionFigure | null => {
+    const share = readAmount(extra.share);
+    if (!share) return null;
+    const isReckoned = last.grams !== undefined && extra.portion === undefined;
+    const times = isReckoned ? (last.grams as number) / 100 : 1;
+    if (last.id === "hundred" || (isReckoned && !prepared)) {
+      return { ...share, amount: share.amount * times };
+    }
+    // Prepared, or with milk to it, it is another food: twice as much in it is twice the share.
+    const value = readAmount(extra.value);
+    const there = isReckoned ? readAmount(extra.prepared) : last.extra(extra);
+    if (!there || there.words !== undefined || !value?.amount || value.less) return null;
+    const amount = ((share.amount * there.amount) / value.amount) * times;
+    return { amount, digits: share.digits, less: there.less };
   };
 
   const isTiles = variant === "tiles";
@@ -449,7 +462,7 @@ export const NutritionTable = forwardRef<HTMLElement, NutritionTableProps>(funct
         const figure = column.extra(extra);
         return figure && [write(figure, extra.unit)];
       }),
-      share: writeShare(shareOf(shareIn(extra.share), 100)),
+      share: writeShare(shareOf(shareIn(extra), 100)),
     });
   }
 
@@ -597,7 +610,7 @@ export const NutritionTable = forwardRef<HTMLElement, NutritionTableProps>(funct
 /** One ingredient, with what it is made of itself. */
 export interface Ingredient {
   name: string;
-  /** How much of the food it is, in percent. */
+  /** How much of the food it is, in percent: 48, or "<2" for less than two. */
   percent?: number | string | undefined;
   /** Whether people can be allergic to it: then it is bold, and named again in words. */
   allergen?: boolean | undefined;
@@ -675,17 +688,23 @@ export const IngredientList = forwardRef<HTMLElement, IngredientListProps>(funct
   const locale = useFormatLocale(localeProp);
   const words = { ...englishList, ...labels };
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
+  /** With a space before it. "<2" is a limit, and what is no number stands as it is. */
+  const writePercent = (given: number | string | undefined) => {
+    const figure = readAmount(given);
+    if (!figure) return "";
+    const text = figure.words ?? percent.format(figure.amount / 100);
+    return figure.less ? ` <${text}` : ` ${text}`;
+  };
   const listOf = (all: readonly Ingredient[]): ReactNode =>
     all.map((one, index) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: two may have one name, and none has a state
       <Fragment key={index}>
         {index > 0 && words.separator}
         <bdi>{one.allergen ? strong(one.name) : one.name}</bdi>
-        {one.percent !== undefined && (
-          <span
-            data-slot="ingredient-percent"
-            className="whitespace-nowrap"
-          >{` ${percent.format(Number(one.percent) / 100)}`}</span>
+        {writePercent(one.percent) && (
+          <span data-slot="ingredient-percent" className="whitespace-nowrap">
+            {writePercent(one.percent)}
+          </span>
         )}
         {one.items && one.items.length > 0 && <> ({listOf(one.items)})</>}
       </Fragment>

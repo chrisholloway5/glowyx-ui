@@ -122,7 +122,8 @@ const extra: PropDocs<NutritionExtra> = {
   unit: { type: "string", required: true, description: "Such as “mg” or “µg”." },
   share: {
     type: "number",
-    description: "The share of the reference intake that is in 100 g or 100 ml, in percent.",
+    description:
+      "The share of the reference intake that is in 100 g or 100 ml, in percent. That of a portion or of the prepared food is reckoned from it.",
   },
   prepared: {
     type: "number | string | null",
@@ -172,7 +173,7 @@ const ingredient: PropDocs<Ingredient> = {
   name: { type: "string", required: true, description: "What it is called." },
   percent: {
     type: "number | string",
-    description: "How much of the food it is, in percent.",
+    description: 'How much of the food it is, in percent: 48, or "<2" for less than two.',
   },
   allergen: {
     type: "boolean",

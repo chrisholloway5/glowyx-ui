@@ -158,6 +158,29 @@ describe("NutritionTable", () => {
     expect(cells("Iron")).toEqual(["4 mg", "Not given", "–"]);
   });
 
+  it("gives a vitamin the share that belongs to the amount beside it", () => {
+    const iron = { label: "Iron", unit: "mg", value: 4, share: 28 };
+    const prepared = { values: { fat: "4.0" } };
+    const { rerender } = render(
+      table({
+        intake: true,
+        prepared,
+        portion: { amount: 250 },
+        extras: [iron, { ...iron, label: "Zinc", prepared: 2 }],
+      }),
+    );
+    // Nothing is known of the iron in the prepared food, and so its share isn't either.
+    expect(cells("Iron").slice(1)).toEqual(["Not given", "Not given", "–"]);
+    expect(cells("Zinc").slice(1)).toEqual(["2 mg", "5 mg", "35%"]);
+
+    rerender(table({ intake: true, prepared, extras: [{ ...iron, prepared: 2 }] }));
+    expect(cells("Iron")).toEqual(["4 mg", "2 mg", "14%"]);
+
+    const portion = { amount: 50, values: { fat: 5 } };
+    rerender(table({ intake: true, portion, extras: [{ ...iron, portion: "<1" }] }));
+    expect(cells("Iron")).toEqual(["4 mg", "<1 mg", "<7%"]);
+  });
+
   it("lists vitamins below, two of one name too", () => {
     render(
       table({
@@ -306,6 +329,23 @@ describe("IngredientList", () => {
       "Oats 48%, chocolate 12.5% (sugar, emulsifier (soya lecithin)), salt",
     );
     expect(slots("ingredient-allergen").map((each) => each.tagName)).toEqual(["STRONG", "STRONG"]);
+  });
+
+  it("writes a percentage that is a limit or a word as it is meant", () => {
+    render(
+      <IngredientList
+        locale="de"
+        items={[
+          { name: "Hafer", percent: "48.5" },
+          { name: "Salz", percent: "<2" },
+          { name: "Gewürze", percent: "in Spuren" },
+          { name: "Wasser", percent: "" },
+        ]}
+      />,
+    );
+    expect(slot("ingredient-list-items")?.textContent.replaceAll("\u00a0", " ")).toBe(
+      "Hafer 48,5 %, Salz <2 %, Gewürze in Spuren, Wasser",
+    );
   });
 
   it("names the allergens in words as well as in bold", () => {
