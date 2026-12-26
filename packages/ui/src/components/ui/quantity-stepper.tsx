@@ -175,7 +175,7 @@ const StepButton = forwardRef<HTMLButtonElement, StepButtonProps>(function StepB
       type="button"
       aria-disabled={blocked || undefined}
       className={cn(
-        "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) touch-manipulation select-none items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-0 bg-transparent p-0 text-muted-foreground [-webkit-touch-callout:none]",
+        "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) touch-manipulation select-none items-center justify-center rounded-(--glowyx-quantity-stepper-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border-0 bg-transparent p-0 text-muted-foreground [-webkit-touch-callout:none]",
         "transition-[color,background-color,box-shadow] duration-150 focus-visible:outline-hidden motion-reduce:transition-none",
         "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
         "not-aria-disabled:not-disabled:active:inset-shadow-[0_0_0_999px_--theme(--color-foreground/10%)] not-aria-disabled:not-disabled:hover:bg-[--theme(--color-foreground/8%)] not-aria-disabled:not-disabled:hover:text-foreground",
@@ -439,7 +439,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
               </StepButton>
             );
             const numberClasses = cn(
-              "m-0 box-border min-w-0 rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-0 bg-transparent px-1 py-0 text-center font-medium text-inherit tabular-nums",
+              "m-0 box-border min-w-0 rounded-(--glowyx-quantity-stepper-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border-0 bg-transparent px-1 py-0 text-center font-medium text-inherit tabular-nums",
               vertical ? "h-7" : numberHeight[size],
               textSize[size],
             );
@@ -536,7 +536,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                   <span
                     aria-hidden="true"
                     data-slot="quantity-stepper-pending"
-                    className="pointer-events-none absolute inset-0 animate-pulse rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-2 border-primary/70 motion-reduce:animate-none"
+                    className="pointer-events-none absolute inset-0 animate-pulse rounded-(--glowyx-quantity-stepper-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border-2 border-primary/70 motion-reduce:animate-none"
                   />
                 )}
               </span>
@@ -572,7 +572,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, QuantityStepperProps>(
                 onFocus={field.onFocus}
                 onBlur={field.onBlur}
                 className={cn(
-                  "box-border inline-flex w-fit items-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border text-foreground transition-[border-color] duration-150 motion-reduce:transition-none",
+                  "box-border inline-flex w-fit items-center rounded-(--glowyx-quantity-stepper-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) border text-foreground transition-[border-color] duration-150 motion-reduce:transition-none",
                   vertical ? "flex-col py-[3px]" : "px-[3px]",
                   across[orientation][size],
                   variantClasses[variant],

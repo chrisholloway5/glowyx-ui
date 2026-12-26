@@ -96,4 +96,11 @@ export default {
   },
   accessibility:
     "Plain words to a screen reader, and the icon is hidden. Each state has an icon of its own shape. The dot has four forms, for there, few, to order and gone, and its words are read in its place. A finger can't open its title, so put a legend beside a table of dots.",
+  variables: [
+    {
+      name: "--glowyx-stock-status-dot-size",
+      default: "0.5rem",
+      description: "How large the dot is.",
+    },
+  ],
 } as const satisfies Item;

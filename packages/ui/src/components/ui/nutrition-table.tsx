@@ -267,7 +267,12 @@ function Tiles({ size, title, head, lines, shareOf, missing }: TilesProps) {
       </p>
       <dl
         data-slot="nutrition-tiles"
-        className={cn("flex flex-wrap", isSmall ? "gap-1.5" : "gap-2")}
+        className={cn(
+          "flex flex-wrap",
+          isSmall
+            ? "gap-(--glowyx-nutrition-table-tile-gap,--spacing(1.5))"
+            : "gap-(--glowyx-nutrition-table-tile-gap,--spacing(2))",
+        )}
       >
         {lines.map(({ key, name, cells, share }) => {
           const cell = cells[cells.length - 1];
@@ -277,7 +282,9 @@ function Tiles({ size, title, head, lines, shareOf, missing }: TilesProps) {
               data-slot="nutrition-tile"
               className={cn(
                 "flex min-w-0 flex-col items-center border border-border text-center",
-                isSmall ? "rounded-md px-1 py-2 text-xs" : "rounded-lg px-1.5 py-3 text-sm",
+                isSmall
+                  ? "rounded-(--glowyx-nutrition-table-tile-radius,--theme(--radius-md)) px-1 py-2 text-xs"
+                  : "rounded-(--glowyx-nutrition-table-tile-radius,--theme(--radius-lg)) px-1.5 py-3 text-sm",
                 width,
               )}
             >

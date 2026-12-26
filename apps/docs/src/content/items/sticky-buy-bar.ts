@@ -143,4 +143,27 @@ export default {
   accessibility:
     "It is a region with a name such as “Buy Linen shirt”. It isn't announced when it comes, and its name is text and no second heading. While it is closed it can't be reached or read. If the focus is in it when it closes, the focus goes to the main button. What gets the focus in the page scrolls clear of it. A server draws nothing unless the bar is open from the start at every width, so without a script there is the main button alone.",
   motion: "It slides in over 200 ms. With reduced motion it is there at once.",
+  variables: [
+    {
+      name: "--glowyx-sticky-buy-bar-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a bar that stands off the edges.",
+    },
+    {
+      name: "--glowyx-sticky-buy-bar-height",
+      default: "4rem",
+      description: "The least height.",
+    },
+    {
+      name: "--glowyx-sticky-buy-bar-width",
+      default: "--theme(--container-7xl)",
+      description: "How wide what is in it gets.",
+    },
+    {
+      name: "--glowyx-sticky-buy-bar-picture-size",
+      default: "2.5rem",
+      description: "How large the picture is.",
+    },
+  ],
 } as const satisfies Item;

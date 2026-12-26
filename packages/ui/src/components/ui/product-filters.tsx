@@ -858,7 +858,7 @@ const Option = memo(
           "relative flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:text-muted-foreground",
           isSwatch
             ? "flex-col items-center gap-1 text-center text-xs"
-            : "min-h-9 items-center gap-2.5 py-1.5 text-sm pointer-coarse:min-h-11",
+            : "min-h-(--glowyx-product-filters-height,--spacing(9)) items-center gap-2.5 py-1.5 text-sm pointer-coarse:min-h-[max(2.75rem,var(--glowyx-product-filters-height,--spacing(9)))]",
           !isSwatch && indents[indent],
           className,
         )}
