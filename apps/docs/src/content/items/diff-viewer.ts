@@ -77,7 +77,7 @@ const shared: PropDocs<Shared> = {
     type: "boolean",
     default: "false",
     description:
-      "Shows a button that folds a file, and folds a file when it is ticked as viewed. It needs the header.",
+      "Shows a button that folds a file. It also folds with viewed: when that is ticked, or set by your app. It needs the header.",
   },
   notes: {
     type: "readonly DiffNote[]",
@@ -285,8 +285,8 @@ export default {
   return <DiffViewer before={before} after={after} title="settings.json" />;
 }`,
   size: {
-    limit: 8400,
-    why: "Two layouts and prose, a header with figures and a tick, hidden lines, comments, the keys and clean copying are all in the one component.",
+    limit: 8700,
+    why: "Two layouts, of which a server sends both, and prose, a header with figures and a tick, hidden lines, comments, the keys and clean copying are all in the one component.",
   },
   examples: [
     "diff-viewer-basic",
@@ -312,7 +312,7 @@ export default {
     {
       id: "width",
       title: "Two sides need room",
-      text: "`layout` counts the width of the component, not of the window. A server doesn't know it: there `auto` is one column and `split` has two sides, until the browser has measured. If you know where it will stand, say so, and nothing changes after the page has loaded.",
+      text: "`layout` counts the width of the component, not of the window. A server doesn't know it, so it sends `auto` and `split` in both layouts and the style sheet shows the one that fits: nothing moves when the page wakes up. Say `unified` where there is only room for one column, and the page is half as long.",
     },
     {
       id: "line-ends",

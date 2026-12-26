@@ -10,10 +10,12 @@ import {
   forwardRef,
   type KeyboardEvent,
   type MouseEvent,
+  memo,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
   type UIEvent,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -22,9 +24,12 @@ import {
 import { flushSync } from "react-dom";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useElementSize } from "../../hooks/use-element-size.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useInView } from "../../hooks/use-in-view.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { type DiffLine, type DiffPatchFile, parsePatch } from "../../lib/diff-lines.js";
 import {
   blocksOfHunks,
@@ -327,7 +332,7 @@ function hangingIndent(text: string): CSSProperties {
 
 const CHUNK = 20;
 
-/** What all rows of one file know. */
+/** What all rows of one file know. It stays the same while only a comment changes. */
 interface Sheet {
   labels: DiffViewerLabels;
   file: string | undefined;
@@ -578,31 +583,124 @@ function copyLines(event: ClipboardEvent<HTMLTableElement>) {
   event.preventDefault();
 }
 
+/** Below a table that scrolls, a row across it stays in sight. */
+const wideIn = ({ split, wrap }: Sheet) => !split && !wrap && "sticky left-0 w-[100cqi]";
+
+function Notes({ notes, sheet }: { notes: readonly DiffNote[]; sheet: Sheet }) {
+  return (
+    <div
+      dir="auto"
+      data-slot="diff-viewer-note"
+      className={cn("flex min-w-0 flex-col gap-2 p-3 font-sans text-sm", wideIn(sheet))}
+    >
+      {notes.map(({ content }, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: two comments on a line differ in nothing else
+        <Fragment key={i}>{content}</Fragment>
+      ))}
+    </div>
+  );
+}
+
+/** One row, and what stands below it. Only one with comments is drawn again when these change. */
+const Row = memo(function Row({
+  sheet,
+  before,
+  after,
+  change,
+  changes,
+  oldNotes,
+  newNotes,
+}: {
+  sheet: Sheet;
+  /** The line on each side. One that didn't change is on both. */
+  before: DiffLine | undefined;
+  after: DiffLine | undefined;
+  /** Which change begins here, from 1, and how many there are. */
+  change: number | undefined;
+  changes: number | undefined;
+  oldNotes: readonly DiffNote[] | undefined;
+  newNotes: readonly DiffNote[] | undefined;
+}) {
+  const { split, labels, onLineClick } = sheet;
+  const line = (before ?? after) as DiffLine;
+  const isStop = change === 1;
+  const found = split
+    ? [oldNotes, newNotes]
+    : [oldNotes && newNotes ? [...oldNotes, ...newNotes] : (oldNotes ?? newNotes)];
+  return (
+    <>
+      <tr
+        data-slot="diff-viewer-row"
+        data-kind={split && before !== after ? "changed" : line.kind}
+        data-after={after?.after}
+        data-change={change === undefined ? undefined : ""}
+        {...(change !== undefined &&
+          !onLineClick && {
+            tabIndex: isStop ? 0 : -1,
+            "aria-label": labels.change(change, changes as number),
+          })}
+        className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px]"
+      >
+        {split ? (
+          <>
+            <LineNumber sheet={sheet} line={before} side="before" isStop={isStop} />
+            <LineText sheet={sheet} line={before} side="before" />
+            <LineNumber sheet={sheet} line={after} side="after" isStop={isStop && !before} />
+            <LineText sheet={sheet} line={after} side="after" />
+          </>
+        ) : (
+          <>
+            <LineNumber sheet={sheet} line={line} side="before" isStop={isStop} />
+            <LineNumber sheet={sheet} line={line} side="after" isStop={isStop} />
+            <LineText sheet={sheet} line={line} side="after" />
+          </>
+        )}
+      </tr>
+      {(oldNotes || newNotes) && (
+        <tr data-slot="diff-viewer-notes">
+          {found.map((own, i) => (
+            <td
+              // biome-ignore lint/suspicious/noArrayIndexKey: the two sides never change places
+              key={i}
+              data-slot="diff-viewer-notes-cell"
+              colSpan={split ? 2 : 3}
+              className={cn(
+                "border-border border-y bg-muted/40 p-0 align-top",
+                i === 1 && "border-l",
+              )}
+            >
+              {own && <Notes notes={own} sheet={sheet} />}
+            </td>
+          ))}
+        </tr>
+      )}
+    </>
+  );
+});
+
 function Lines({
   blocks,
-  sheet,
+  sheet: shared,
+  split,
   notes,
-  roomy,
   size,
   onOpen,
 }: {
   blocks: readonly DiffBlock[];
-  sheet: Sheet;
+  sheet: Omit<Sheet, "split">;
+  split: boolean;
   notes: ReadonlyMap<string, readonly DiffNote[]>;
-  roomy: boolean;
   size: "sm" | "md";
   onOpen: OpenLines;
 }) {
-  const { split, wrap, labels, file, onLineClick } = sheet;
+  const sheet = useMemo<Sheet>(() => ({ ...shared, split }), [shared, split]);
+  const { wrap, labels, file, onLineClick } = sheet;
   const lines = blocks.flatMap((block) => (block.type === "lines" ? block.lines : []));
-  const most = Math.max(
-    1,
-    ...["before", "after"].map((side) => lastNumber(lines, side as DiffSide)),
-  );
-  const digits = String(most).length;
+  const digits = String(Math.max(lastNumber(lines, "before"), lastNumber(lines, "after"))).length;
   // The table of two sides stays where it is, and only the text in it moves: with one box to scroll for
   // both, they can't drift apart. What is around the table is as wide as the longest line needs.
-  const letters = split && !wrap ? Math.max(0, ...lines.map((line) => lettersOf(line.text))) : 0;
+  const letters =
+    split && !wrap ? lines.reduce((most, { text }) => Math.max(most, lettersOf(text)), 0) : 0;
   const style = {
     "--glowyx-diff-viewer-old": `calc(${digits}ch + 1rem)`,
     "--glowyx-diff-viewer-new": `calc(${digits + 2}ch + 0.875rem + 1px)`,
@@ -613,85 +711,36 @@ function Lines({
       }),
     }),
   } as CSSProperties;
-  const spans = split ? 4 : 3;
-  // Below a table that scrolls, it stays in sight.
-  const wide = !split && !wrap && "sticky left-0 w-[100cqi]";
-
   const notesOf = (line: DiffLine | undefined, side: DiffSide) =>
-    (line?.[side] !== undefined && notes.get(`${side}:${line[side]}`)) || [];
-  const card = (found: readonly DiffNote[]) => (
-    <div
-      dir="auto"
-      data-slot="diff-viewer-note"
-      className={cn("flex min-w-0 flex-col gap-2 p-3 font-sans text-sm", wide)}
-    >
-      {found.map(({ content }, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: two comments on a line differ in nothing else
-        <Fragment key={i}>{content}</Fragment>
-      ))}
-    </div>
-  );
+    line?.[side] === undefined ? undefined : notes.get(`${side}:${line[side]}`);
   const drawn = blocks.map((block): readonly SplitRow[] =>
     block.type === "gap" ? [] : split ? splitRows(block.lines) : block.lines.map(rowOf),
   );
   const starts = numberChanges(drawn);
   const drawRow = (row: SplitRow) => {
     const [before, after] = row;
-    const line = (before ?? after) as DiffLine;
     const change = starts.get(row);
-    const isStop = change === 1;
-    const found = [notesOf(before, "before"), notesOf(after, "after")] as const;
-    const one = [...found[0], ...found[1]];
     return (
-      <Fragment key={`${before?.before ?? "-"}:${after?.after ?? "-"}`}>
-        <tr
-          data-slot="diff-viewer-row"
-          data-kind={split && before !== after ? "changed" : line.kind}
-          data-after={after?.after}
-          data-change={change === undefined ? undefined : ""}
-          {...(change !== undefined &&
-            !onLineClick && {
-              tabIndex: isStop ? 0 : -1,
-              "aria-label": labels.change(change, starts.size),
-            })}
-          className="group/diff-row scroll-my-16 outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:-outline-offset-[3px]"
-        >
-          {split ? (
-            <>
-              <LineNumber sheet={sheet} line={before} side="before" isStop={isStop} />
-              <LineText sheet={sheet} line={before} side="before" />
-              <LineNumber sheet={sheet} line={after} side="after" isStop={isStop && !before} />
-              <LineText sheet={sheet} line={after} side="after" />
-            </>
-          ) : (
-            <>
-              <LineNumber sheet={sheet} line={line} side="before" isStop={isStop} />
-              <LineNumber sheet={sheet} line={line} side="after" isStop={isStop} />
-              <LineText sheet={sheet} line={line} side="after" />
-            </>
-          )}
-        </tr>
-        {one.length > 0 && (
-          <tr data-slot="diff-viewer-notes">
-            {(split ? found : [one]).map((own, i) => (
-              <td
-                // biome-ignore lint/suspicious/noArrayIndexKey: the two sides never change places
-                key={i}
-                data-slot="diff-viewer-notes-cell"
-                colSpan={split ? 2 : spans}
-                className={cn(
-                  "border-border border-y bg-muted/40 p-0 align-top",
-                  i === 1 && "border-l",
-                )}
-              >
-                {own.length > 0 && card(own)}
-              </td>
-            ))}
-          </tr>
-        )}
-      </Fragment>
+      <Row
+        key={`${before?.before ?? "-"}:${after?.after ?? "-"}`}
+        {...{ sheet, before, after, change }}
+        changes={change && starts.size}
+        oldNotes={notesOf(before, "before")}
+        newNotes={notesOf(after, "after")}
+      />
     );
   };
+
+  // The keys move the one stop for Tab by themselves, and the row that has it may be gone by now.
+  const table = useRef<HTMLTableElement>(null);
+  useEffect(() => {
+    const rows = table.current;
+    const stops = rows?.querySelectorAll<HTMLElement>(stopSelector);
+    if (!rows || stops?.length === 1) return;
+    const first = rows.querySelector<HTMLElement>("[data-change]");
+    const next = [...(stops ?? [])].find((stop) => stop === stop.ownerDocument.activeElement);
+    if (next ?? first) makeStop(next ?? stopIn(first as HTMLElement) ?? (first as HTMLElement));
+  });
 
   const heads = split
     ? [labels.oldLine, labels.oldCode, labels.newLine, labels.newCode]
@@ -699,8 +748,9 @@ function Lines({
   const widths = split
     ? ["w-(--glowyx-diff-viewer-old)", "", "w-(--glowyx-diff-viewer-new)", ""]
     : ["w-(--glowyx-diff-viewer-old)", "w-(--glowyx-diff-viewer-new)", ""];
-  const table = (
+  const drawnTable = (
     <table
+      ref={table}
       data-slot="diff-viewer-table"
       onCopy={copyLines}
       onPointerDown={(event: ReactPointerEvent<HTMLTableElement>) => {
@@ -767,12 +817,12 @@ function Lines({
             <tr key={`gap ${block.id}`} data-slot="diff-viewer-gap">
               <td
                 data-slot="diff-viewer-gap-cell"
-                colSpan={spans}
+                colSpan={split ? 4 : 3}
                 className="bg-muted/60 p-0 font-sans text-muted-foreground text-xs"
               >
                 <div
                   data-slot="diff-viewer-gap-row"
-                  className={cn("flex min-h-8 min-w-0 items-center gap-1 px-1", wide)}
+                  className={cn("flex min-h-8 min-w-0 items-center gap-1 px-1", wideIn(sheet))}
                 >
                   <Gap
                     gap={block}
@@ -797,10 +847,10 @@ function Lines({
         const { style, scrollLeft } = event.currentTarget;
         style.setProperty("--glowyx-diff-viewer-x", `${scrollLeft}px`);
       }}
-      className={cn("@container font-mono", (roomy ? roomySizes : textSizes)[size])}
+      className={cn("@container font-mono", (onLineClick ? roomySizes : textSizes)[size])}
     >
       <div data-slot="diff-viewer-lines" style={style}>
-        {table}
+        {drawnTable}
       </div>
     </ScrollBox>
   );
@@ -900,15 +950,20 @@ function Prose({
 
 const FIELDS = "input,textarea,select,[contenteditable]:not([contenteditable=false])";
 
-/** Puts the focus on a line, and makes it the one that Tab comes back to. */
-function goTo(target: HTMLElement) {
-  const table = target.closest("table");
-  for (const other of table?.querySelectorAll<HTMLElement>(
-    "[data-slot=diff-viewer-row][tabindex='0'],[data-slot=diff-viewer-line][tabindex='0']",
-  ) ?? []) {
+/** The place in a table that Tab leads to. */
+const stopSelector =
+  "[data-slot=diff-viewer-row][tabindex='0'],[data-slot=diff-viewer-line][tabindex='0']";
+
+function makeStop(target: HTMLElement) {
+  for (const other of target.closest("table")?.querySelectorAll<HTMLElement>(stopSelector) ?? []) {
     other.tabIndex = -1;
   }
   target.tabIndex = 0;
+}
+
+/** Puts the focus on a line, and makes it the one that Tab comes back to. */
+function goTo(target: HTMLElement) {
+  makeStop(target);
   target.focus({ preventScroll: true });
   target.scrollIntoView?.({ block: "nearest", inline: "nearest" });
 }
@@ -1019,7 +1074,7 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
   },
   ref,
 ) {
-  const labels = { ...defaultLabels, ...ownLabels };
+  const labels = useMemo(() => ({ ...defaultLabels, ...ownLabels }), [ownLabels]);
   const id = useId();
   const name = title ?? file?.file;
 
@@ -1050,6 +1105,13 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
     onValueChange: onOpenChange,
     name: "open",
   });
+  // Whether the tick was set here or by the app. One that the app refuses folds nothing.
+  const wasViewed = useRef(viewed);
+  useIsomorphicLayoutEffect(() => {
+    if (wasViewed.current === viewed) return;
+    wasViewed.current = viewed;
+    if (collapsible) setOpen(!viewed);
+  });
   const open = !collapsible || isOpen;
   const [asked, setAsked] = useState(false);
   const isTooLong = added + removed > limit && !asked;
@@ -1067,6 +1129,10 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
   const isMiddle = useElementSize(half)?.width;
   const isWide = useElementSize(whole)?.width;
   const split = layout === "split" ? isMiddle !== 0 : layout === "auto" && Boolean(isWide);
+  // A server can't measure. It draws both, and the style sheet shows the one that fits, or the page would
+  // jump as it wakes up.
+  const [hasWoken] = useState(useHydrated());
+  const isEither = layout !== "unified" && !hasWoken && isMiddle === undefined;
 
   // ---- The colours.
   const seen = useInView(root, { once: true, rootMargin: "400px 0px" });
@@ -1079,6 +1145,13 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
   const colors = useMemo(
     () => (isShown ? colorLines(parts, (code) => highlight(code, written)) : undefined),
     [isShown, parts, highlight, written],
+  );
+
+  const press = useStableCallback(onLineClick);
+  const hasPress = onLineClick !== undefined;
+  const sheet = useMemo(
+    () => ({ labels, file: name, wrap, words, colors, onLineClick: hasPress ? press : undefined }),
+    [labels, name, wrap, words, colors, hasPress, press],
   );
 
   // ---- What stands in place of the lines.
@@ -1143,15 +1216,21 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
     const blocks = file
       ? blocksOfHunks(file.hunks)
       : foldLines(compared?.lines ?? [], Math.max(0, context), openedLines, isKept);
-    body = (
-      <Lines
-        blocks={blocks}
-        sheet={{ labels, file: name, split, wrap, words, colors, onLineClick }}
-        notes={places}
-        roomy={onLineClick !== undefined}
-        size={size}
-        onOpen={openLines}
-      />
+    body = [true, false].map(
+      (isSplit) =>
+        (isEither || isSplit === split) && (
+          <div
+            key={String(isSplit)}
+            data-slot="diff-viewer-layout"
+            className={
+              isEither
+                ? eitherClasses[layout === "split" ? "split" : "auto"][isSplit ? 0 : 1]
+                : undefined
+            }
+          >
+            <Lines {...{ blocks, sheet, size }} split={isSplit} notes={places} onOpen={openLines} />
+          </div>
+        ),
     );
   }
 
@@ -1247,13 +1326,7 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
                   data-slot="diff-file-viewed"
                   className="flex min-h-6 cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 text-muted-foreground text-xs"
                 >
-                  <Checkbox
-                    checked={viewed}
-                    onCheckedChange={(next) => {
-                      setViewed(next);
-                      if (collapsible) setOpen(!next);
-                    }}
-                  />
+                  <Checkbox checked={viewed} onCheckedChange={setViewed} />
                   {labels.viewed}
                 </label>
               )}
@@ -1305,6 +1378,12 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
     },
   );
 });
+
+/** Two sides, and one column, while only the style sheet knows how wide the page is. */
+const eitherClasses = {
+  split: ["hidden @[40rem]:block", "@[40rem]:hidden"],
+  auto: ["hidden @[56rem]:block", "@[56rem]:hidden"],
+};
 
 const messageClasses =
   "m-0 flex min-h-20 flex-wrap items-center justify-center gap-3 px-4 py-6 text-center text-muted-foreground text-sm";

@@ -166,6 +166,39 @@ describe("DiffViewer", () => {
     ).toHaveTextContent("const n30 = 30;");
   });
 
+  it("draws no line again while somebody writes a comment", () => {
+    const line = vi.fn((_: string, value: number) => `Line ${value}`);
+    const labels = { line };
+    const page = (text: string) => (
+      <DiffViewer
+        {...{ before, after, labels }}
+        onLineClick={() => {}}
+        notes={[{ line: 30, content: <textarea aria-label="Comment" value={text} readOnly /> }]}
+      />
+    );
+    const { rerender } = render(page(""));
+    expect(line.mock.calls.length).toBeGreaterThan(10);
+    line.mockClear();
+    rerender(page("Why"));
+    expect(screen.getByRole("textbox")).toHaveValue("Why");
+    // Only the numbers of the line that it stands below.
+    expect(line.mock.calls.length).toBeLessThan(3);
+  });
+
+  it("keeps one stop for Tab when the texts change", () => {
+    const { rerender } = render(<DiffViewer {...{ before, after }} title="a.ts" />);
+    const stops = () => document.querySelectorAll("tr[tabindex='0']");
+    fireEvent.keyDown(screen.getByRole("group", { name: "a.ts" }), { key: "n" });
+    fireEvent.keyDown(document.activeElement as Element, { key: "n" });
+    expect(stops()).toHaveLength(1);
+    expect(stops()[0]).toHaveTextContent("add(n50);");
+    rerender(
+      <DiffViewer {...{ before }} after={before.replace("30 = 30", "30 = 31")} title="a.ts" />,
+    );
+    expect(stops()).toHaveLength(1);
+    expect(stops()[0]).toHaveTextContent("n30 = 30");
+  });
+
   it("closes a file with too many changes until somebody asks", async () => {
     const user = userEvent.setup();
     render(<DiffViewer before={before} after={after} limit={2} />);
@@ -247,6 +280,20 @@ describe("a patch", () => {
 });
 
 describe("DiffFile", () => {
+  it("folds with its tick, and not when the app refuses that", async () => {
+    const user = userEvent.setup();
+    const file = (viewed: boolean) => (
+      <DiffFile {...{ before, after, viewed }} title="a.ts" collapsible />
+    );
+    const { rerender } = render(file(false));
+    await user.click(screen.getByRole("checkbox"));
+    expect(screen.getByRole("table")).toBeInTheDocument();
+    rerender(file(true));
+    expect(screen.queryByRole("table")).toBeNull();
+    rerender(file(false));
+    expect(screen.getByRole("table")).toBeInTheDocument();
+  });
+
   it("leaves open and viewed to its owner", async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();

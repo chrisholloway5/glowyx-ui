@@ -1,7 +1,8 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const open = fixture("../items/diff-viewer.fixture");
+const { open: openScene } = itemPage("diff-viewer");
+const open = (page: Page) => openScene(page, "Files");
 test.use({ viewport: { width: 1280, height: 900 } });
 
 const fileOf = (page: Page, name: string) => page.getByRole("group", { name, exact: true }).first();
@@ -106,6 +107,39 @@ test("two sides become one column where there is no room, and come back", async 
   await page.setViewportSize({ width: 320, height: 900 });
   await expect.poll(layouts).toEqual(["unified", "unified", "unified", "unified"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+for (const width of [1280, 800, 320]) {
+  test(`nothing moves when the page is hydrated: ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const places = async () =>
+      Promise.all(
+        ["auto", "split", "wrapped", "unified"].map((name) => boxOf(fileOf(page, `${name}.ts`))),
+      );
+    await openScene(page, "Files", { hydrate: "never" });
+    const before = await places();
+    // What is there is seen: a table each, with its last line.
+    for (const name of ["auto", "split", "wrapped", "unified"]) {
+      const file = fileOf(page, `${name}.ts`);
+      await expect(file.locator("table:visible")).toHaveCount(1);
+      await expect(textOf(file, "end();").filter({ visible: true }).last()).toBeVisible();
+    }
+    await open(page);
+    expect(await places()).toEqual(before);
+    await expect(page.locator("table")).toHaveCount(4);
+  });
+}
+
+test("one stop for Tab is left when two sides become one column", async ({ page }) => {
+  await open(page);
+  const file = fileOf(page, "auto.ts");
+  await file.getByRole("button", { name: "Old line 2" }).focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowRight");
+  await expect(file.getByRole("button", { name: "New line 3" })).toBeFocused();
+  await page.setViewportSize({ width: 800, height: 900 });
+  await expect(file).toHaveAttribute("data-layout", "unified");
+  await expect(file.locator("tbody button[tabindex='0']")).toHaveCount(1);
 });
 
 test("a number is a button that shows its focus and is high enough", async ({ page }) => {
