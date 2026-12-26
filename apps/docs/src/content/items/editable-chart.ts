@@ -208,4 +208,11 @@ export default {
   accessibility:
     "The chart is a figure named by label, and holds a group of the same name with a native slider for each row, named by the row and read with its formatted value. Locked and read-only values can be reached and are said to be so. With keepTotal the group is described by the line that says the total stays. Nobody has to drag: the keys and the typed field reach every value. A table of all values follows for screen readers, and forced colours and print keep the marks.",
   motion: `${chartFrameMotion} While a value is dragged nothing glides: it is where the pointer is.`,
+  variables: [
+    {
+      name: "--glowyx-editable-chart-handle-size",
+      default: "0.75rem",
+      description: "How large the handle of a line's point is.",
+    },
+  ],
 } as const satisfies Item;

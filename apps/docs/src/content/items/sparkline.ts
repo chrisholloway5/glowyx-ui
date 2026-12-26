@@ -154,4 +154,21 @@ export default {
   accessibility:
     'Without label, aria-label or aria-labelledby it is decorative and hidden from assistive tech, so say the number and its trend in text beside it. With one of them it is an image with that name, so let the name say the trend, such as "Revenue, rising over 30 days", or let summary write the first, the last and the highest value. To link it, put it inside a link instead of rendering it as one.',
   motion: "It doesn't move.",
+  variables: [
+    {
+      name: "--glowyx-sparkline-height",
+      default: "2rem",
+      description: "How high the line is.",
+    },
+    {
+      name: "--glowyx-sparkline-width",
+      default: "6rem",
+      description: "How wide the line is.",
+    },
+    {
+      name: "--glowyx-sparkline-dot-size",
+      default: "0.375rem",
+      description: "How large the dot at the last value is.",
+    },
+  ],
 } as const satisfies Item;

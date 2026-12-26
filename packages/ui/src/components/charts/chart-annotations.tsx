@@ -315,7 +315,7 @@ const nominal = { sm: 112, md: 200, lg: 320 } as const;
 const LINE = 20;
 
 const pill =
-  "pointer-events-none absolute max-w-[45cqi] truncate rounded-sm border border-border bg-card px-1 text-foreground leading-4 [print-color-adjust:exact]";
+  "pointer-events-none absolute max-w-(--glowyx-chart-annotations-width,45cqi) truncate rounded-(--glowyx-chart-annotations-radius,--theme(--radius-sm)) border border-border bg-card px-1 text-foreground leading-4 [print-color-adjust:exact]";
 
 // All of it is hidden from screen readers, who have the list, where each name comes with its place.
 

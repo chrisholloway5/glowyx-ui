@@ -258,4 +258,12 @@ export default {
     { keys: "Escape", action: "Hides the tooltip." },
   ],
   motion: "Nothing moves. Colours change at once with the data.",
+  variables: [
+    {
+      name: "--glowyx-tile-map-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.4)",
+      description: "The corner of a square tile.",
+    },
+  ],
 } as const satisfies Item;

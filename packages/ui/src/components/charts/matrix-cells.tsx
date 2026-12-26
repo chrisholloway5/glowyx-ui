@@ -188,7 +188,7 @@ const Cells = memo(function Cells({
           data-slot={`${slot}-cell`}
           data-missing={missing ? "" : undefined}
           className={cn(
-            "relative flex min-w-0 items-center justify-center overflow-hidden rounded-[calc(var(--radius)*0.3)] [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
+            "relative flex min-w-0 items-center justify-center overflow-hidden rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
             auto && "@container",
             missing && noValueFill,
           )}
@@ -558,7 +558,7 @@ export function MatrixCells({
         {picked ? (
           <span
             data-slot={`${slot}-picked`}
-            className="pointer-events-none z-1 rounded-[calc(var(--radius)*0.3)] border-2 border-card outline-2 outline-primary forced-colors:outline-[Highlight]"
+            className="pointer-events-none z-1 rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) border-2 border-card outline-2 outline-primary forced-colors:outline-[Highlight]"
             style={outline(picked)}
           />
         ) : null}
@@ -566,7 +566,7 @@ export function MatrixCells({
           <span
             ref={activeRef}
             data-slot={`${slot}-active`}
-            className="pointer-events-none z-1 scroll-m-0.5 rounded-[calc(var(--radius)*0.3)] outline-2 outline-foreground"
+            className="pointer-events-none z-1 scroll-m-0.5 rounded-(--glowyx-heatmap-cell-radius,calc(var(--radius)*0.3)) outline-2 outline-foreground"
             style={outline(active)}
           />
         ) : null}

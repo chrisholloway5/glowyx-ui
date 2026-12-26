@@ -182,4 +182,11 @@ export default {
     limit: 3_200,
     why: "It draws a scale both ways, with bands, a target, and one reading or several.",
   },
+  variables: [
+    {
+      name: "--glowyx-linear-gauge-track-size",
+      default: "0.5rem",
+      description: "How thick the track is. The mark on it and the foot of the glass follow.",
+    },
+  ],
 } as const satisfies Item;

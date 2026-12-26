@@ -131,4 +131,22 @@ export default {
     limit: 3_300,
     why: "It is one card for every chart: it finds its side by CSS alone, sorts, compares, pins and shortens its list, and stands without a chart too.",
   },
+  variables: [
+    {
+      name: "--glowyx-chart-tooltip-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-chart-tooltip-pad",
+      default: "0.75rem",
+      description: "The space at the sides. Above and below it is two thirds of that.",
+    },
+    {
+      name: "--glowyx-chart-tooltip-width",
+      default: "18rem",
+      description: "The most width, in a chart that is wide enough for it.",
+    },
+  ],
 } as const satisfies Item;

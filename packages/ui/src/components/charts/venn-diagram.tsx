@@ -105,9 +105,9 @@ const slot = "venn-diagram";
 
 /** The most the plot grows to, and how wide it is taken for before a browser has measured it, in rem. */
 const widths = {
-  sm: { most: "max-w-72", rem: 18 },
-  md: { most: "max-w-104", rem: 26 },
-  lg: { most: "max-w-144", rem: 36 },
+  sm: { most: "max-w-(--glowyx-venn-diagram-width,--spacing(72))", rem: 18 },
+  md: { most: "max-w-(--glowyx-venn-diagram-width,--spacing(104))", rem: 26 },
+  lg: { most: "max-w-(--glowyx-venn-diagram-width,--spacing(144))", rem: 36 },
 } as const;
 
 const nameParts = (labels: readonly string[], count: number) => {

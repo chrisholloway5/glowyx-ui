@@ -254,11 +254,11 @@ function Card({
         : // The slider says the same.
           { "aria-hidden": true })}
       className={cn(
-        "wrap-break-word absolute z-10 rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground text-xs print:hidden",
+        "wrap-break-word absolute z-10 rounded-(--glowyx-chart-tooltip-radius,--theme(--radius-lg)) border border-border bg-popover px-(--glowyx-chart-tooltip-pad,--spacing(3)) py-[calc(var(--glowyx-chart-tooltip-pad,--spacing(3))*2/3)] text-popover-foreground text-xs print:hidden",
         popupClasses.shadow,
         pinned ? "pointer-events-auto select-text" : "pointer-events-none",
         // In a narrow plot it leaves a part of the marks free, whatever is in it.
-        "w-max max-w-[min(100%,max(9rem,75%))] @xs:max-w-[min(18rem,100%)]",
+        "w-max max-w-[min(100%,max(9rem,75%))] @xs:max-w-[min(var(--glowyx-chart-tooltip-width,18rem),100%)]",
         placement === "beside" &&
           "top-0 data-[side=left]:right-(--chart-near) data-[side=right]:left-(--chart-near) data-[side=left]:translate-x-[calc(-1*var(--chart-clear))] data-[side=right]:translate-x-(--chart-clear)",
         placement !== "beside" && "left-(--chart-left) translate-x-(--chart-x)",

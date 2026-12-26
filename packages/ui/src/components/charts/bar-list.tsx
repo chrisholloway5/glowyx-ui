@@ -88,7 +88,11 @@ export type BarListProps = BarListOwnProps &
 
 const slot = "bar-list";
 const texts = { sm: "text-xs", md: "text-sm", lg: "text-base" } as const;
-const rowClasses = { sm: "min-h-7", md: "min-h-9", lg: "min-h-11" } as const;
+const rowClasses = {
+  sm: "min-h-(--glowyx-bar-list-height,--spacing(7))",
+  md: "min-h-(--glowyx-bar-list-height,--spacing(9))",
+  lg: "min-h-(--glowyx-bar-list-height,--spacing(11))",
+} as const;
 const nameClasses = { sm: "gap-1.5 px-2 py-1", md: "gap-2 px-2.5 py-1.5", lg: "gap-2.5 px-3 py-2" };
 const words = {
   up: (percent: string) => `up ${percent}`,
@@ -150,7 +154,7 @@ function Row({ item: { href, render }, size, children, lit, pressed, onPress }: 
     tag,
     `${slot}-row`,
     cn(
-      "group/row relative col-span-full grid w-full min-w-0 items-center rounded-md text-start [grid-template-columns:inherit] supports-[grid-template-columns:subgrid]:grid-cols-subgrid",
+      "group/row relative col-span-full grid w-full min-w-0 items-center rounded-(--glowyx-bar-list-radius,--theme(--radius-md)) text-start [grid-template-columns:inherit] supports-[grid-template-columns:subgrid]:grid-cols-subgrid",
       rowClasses[size],
       tag !== "div" &&
         "cursor-(--glowyx-cursor-action,pointer) outline-ring focus-visible:outline-(length:--glowyx-ring-width,3px) forced-colors:border forced-colors:border-[Canvas]",
@@ -284,7 +288,7 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
         // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list without markers
         role="list"
         data-slot={`${slot}-list`}
-        className="relative grid list-none gap-x-3 gap-y-1"
+        className="relative grid list-none gap-x-3 gap-y-(--glowyx-bar-list-gap,--spacing(1))"
         style={{ gridTemplateColumns: `minmax(0, 1fr) repeat(${columns}, auto)` }}
       >
         {shown.map((i, place) => {
@@ -320,7 +324,7 @@ export const BarList = forwardRef<HTMLElement, BarListProps>(function BarList(
                       data-slot={`${slot}-bar`}
                       aria-hidden="true"
                       // A tint that every text reads on. The numbers beside it say what it shows.
-                      className="absolute inset-y-0 start-0 min-w-0.5 rounded-md bg-[color-mix(in_oklab,var(--chart-color)_calc(14%+6%*var(--glow-dark,0)),transparent)] transition-[background-color] duration-150 [print-color-adjust:exact] in-[a:hover]:bg-[color-mix(in_oklab,var(--chart-color)_26%,transparent)] in-[button:hover]:bg-[color-mix(in_oklab,var(--chart-color)_26%,transparent)] group-data-active/row:bg-[color-mix(in_oklab,var(--chart-color)_26%,transparent)] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]"
+                      className="absolute inset-y-0 start-0 min-w-0.5 rounded-(--glowyx-bar-list-radius,--theme(--radius-md)) bg-[color-mix(in_oklab,var(--chart-color)_calc(14%+6%*var(--glow-dark,0)),transparent)] transition-[background-color] duration-150 [print-color-adjust:exact] in-[a:hover]:bg-[color-mix(in_oklab,var(--chart-color)_26%,transparent)] in-[button:hover]:bg-[color-mix(in_oklab,var(--chart-color)_26%,transparent)] group-data-active/row:bg-[color-mix(in_oklab,var(--chart-color)_26%,transparent)] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText]"
                       style={
                         {
                           ...colorOf(seriesStyle(0, item.color ?? color).color),

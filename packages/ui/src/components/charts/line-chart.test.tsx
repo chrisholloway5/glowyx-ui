@@ -522,7 +522,7 @@ describe("LineChart", () => {
         "text-xs",
       ]),
     );
-    expect(figure).not.toHaveClass("h-64");
+    expect(figure).not.toHaveClass("h-(--glowyx-chart-frame-height,--spacing(64))");
     expect(ref.current).toBe(figure);
   });
 

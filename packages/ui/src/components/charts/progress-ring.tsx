@@ -65,9 +65,9 @@ const HOLE = 6;
 
 // All measures are of a drawing 100 wide. In a small one a gap and the edge of a head take more of it, to stay a pixel.
 const sizes = {
-  sm: { width: "w-12", gap: 3.2, edge: 2.4 },
-  md: { width: "w-28", gap: 2.5, edge: 1.5 },
-  lg: { width: "w-48", gap: 2, edge: 1.1 },
+  sm: { width: "w-(--glowyx-progress-ring-width,--spacing(12))", gap: 3.2, edge: 2.4 },
+  md: { width: "w-(--glowyx-progress-ring-width,--spacing(28))", gap: 2.5, edge: 1.5 },
+  lg: { width: "w-(--glowyx-progress-ring-width,--spacing(48))", gap: 2, edge: 1.1 },
 } as const;
 const strokes = { thin: 4, md: 7.5, thick: 12 } as const;
 

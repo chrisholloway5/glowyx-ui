@@ -256,4 +256,12 @@ export default {
     limit: 10_800,
     why: "It stands in for the same code in some ninety charts: scales, axes, cursor, words and table.",
   },
+  variables: [
+    {
+      name: "--glowyx-chart-frame-height",
+      default: "16rem",
+      description:
+        "How high the chart is, in every chart that fills its place and in the skeleton for one.",
+    },
+  ],
 } as const satisfies Item;

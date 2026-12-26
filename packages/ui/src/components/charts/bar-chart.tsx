@@ -111,7 +111,7 @@ interface PlainProps extends Omit<PartProps<"figure">, "children" | "defaultValu
 
 const rootClasses = {
   vertical:
-    "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
+    "relative @container flex h-(--glowyx-chart-frame-height,--spacing(64)) min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
   horizontal:
     "relative @container flex min-w-0 flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
 };
@@ -212,7 +212,7 @@ function BarMarks({
           dir="ltr"
           // Equal columns, whatever their bars' borders take: a wider bar would look like more. The plot takes the
           // pointer: WebKit tells nobody that the mouse left a bar which new rows removed.
-          className="pointer-events-none absolute inset-y-0 grid auto-cols-[minmax(0.125rem,3rem)] grid-flow-col grid-rows-1 items-end justify-center gap-0.5"
+          className="pointer-events-none absolute inset-y-0 grid auto-cols-[minmax(0.125rem,var(--glowyx-bar-chart-bar-width,3rem))] grid-flow-col grid-rows-1 items-end justify-center gap-(--glowyx-bar-chart-gap,--spacing(0.5))"
           style={{ left: percent(((row + 0.1) / count) * 100), width: percent(80 / count) }}
         >
           {series.map((item, s) => {
@@ -313,7 +313,7 @@ function BarRows({
                     value={value}
                     // Held at zero, as a column is.
                     className={cn(
-                      "col-start-1 h-4 @md:col-start-2",
+                      "col-start-1 h-(--glowyx-bar-chart-bar-height,--spacing(4)) @md:col-start-2",
                       value < 0
                         ? "justify-self-end rounded-s-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[margin-inline-end,width]"
                         : "rounded-e-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[margin-inline-start,width]",

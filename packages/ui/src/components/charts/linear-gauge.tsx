@@ -78,11 +78,32 @@ export type LinearGaugeProps = Omit<LinearGaugeOwnProps, "value" | "values"> &
 const slot = "linear-gauge";
 const MOST = 4;
 
-/** `track` and `foot` are in pixels at the usual text size, and grow with larger text. */
+/** `foot` is in pixels at the usual text size, and grows with larger text. */
 const sizes = {
-  sm: { across: "h-1", along: "w-1", height: "min-h-32", rem: 8, track: 4, foot: 14 },
-  md: { across: "h-2", along: "w-2", height: "min-h-48", rem: 12, track: 8, foot: 20 },
-  lg: { across: "h-3", along: "w-3", height: "min-h-72", rem: 18, track: 12, foot: 28 },
+  sm: {
+    across: "h-(--glowyx-linear-gauge-track-size,--spacing(1))",
+    along: "w-(--glowyx-linear-gauge-track-size,--spacing(1))",
+    height: "min-h-32",
+    rem: 8,
+    track: "var(--glowyx-linear-gauge-track-size,0.25rem)",
+    foot: 14,
+  },
+  md: {
+    across: "h-(--glowyx-linear-gauge-track-size,--spacing(2))",
+    along: "w-(--glowyx-linear-gauge-track-size,--spacing(2))",
+    height: "min-h-48",
+    rem: 12,
+    track: "var(--glowyx-linear-gauge-track-size,0.5rem)",
+    foot: 20,
+  },
+  lg: {
+    across: "h-(--glowyx-linear-gauge-track-size,--spacing(3))",
+    along: "w-(--glowyx-linear-gauge-track-size,--spacing(3))",
+    height: "min-h-72",
+    rem: 18,
+    track: "var(--glowyx-linear-gauge-track-size,0.75rem)",
+    foot: 28,
+  },
 } as const;
 
 const tones = {
@@ -217,7 +238,7 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
             ...place(at),
             ...(overflow || filled
               ? {}
-              : { [upright ? "width" : "height"]: `${(track + 10) / 16}rem` }),
+              : { [upright ? "width" : "height"]: `calc(${track} + 0.625rem)` }),
           }}
         >
           {overflow ? (
@@ -319,7 +340,7 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
           style={{
             width: `${foot / 16}rem`,
             height: `${foot / 16}rem`,
-            top: `calc(100% - ${track / 64}rem)`,
+            top: `calc(100% - ${track} / 4)`,
           }}
         />
       ) : null}

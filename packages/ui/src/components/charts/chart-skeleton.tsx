@@ -5,7 +5,11 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 export type ChartSkeletonShape = "line" | "bar" | "area" | "scatter" | "rows";
 
 // As a chart's own. Those stand in a client file, and this one also works on the server.
-const heights = { sm: "h-40", md: "h-64", lg: "h-96" };
+const heights = {
+  sm: "h-(--glowyx-chart-frame-height,--spacing(40))",
+  md: "h-(--glowyx-chart-frame-height,--spacing(64))",
+  lg: "h-(--glowyx-chart-frame-height,--spacing(96))",
+};
 
 /** Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */
 const css = (

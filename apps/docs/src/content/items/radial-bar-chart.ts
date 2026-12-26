@@ -198,4 +198,11 @@ export default {
     "The chart is a figure named by label, and described by description or by a sentence on the longest ring. Every value is on show beside the rings or in the legend, and a table for screen readers has them all, also those of merged rows. Rings are apart by place and name, and in forced colours by pattern. Rings that can be picked have a toggle button each, at least 24 pixels high, where they begin or in the legend; a click on the ring does the same.",
   motion:
     "Rings change their length in 150 ms, and with animate set to enter they grow once when the chart is first seen. With reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-radial-bar-chart-gap",
+      default: "1.5rem",
+      description: "The space between the rings and the names beside them.",
+    },
+  ],
 } as const satisfies Item;

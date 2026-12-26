@@ -43,7 +43,11 @@ export interface ChartBarsProps {
 const percent = (n: number) => `${round(n)}%`;
 /** How thick a bar gets, upright and level, and all bars of a row together in percent of their band. */
 const sizes = {
-  auto: { column: "3rem", row: "1.5rem", share: 0.8 },
+  auto: {
+    column: "var(--glowyx-bar-chart-bar-width,3rem)",
+    row: "var(--glowyx-bar-chart-bar-height,1.5rem)",
+    share: 0.8,
+  },
   thin: { column: "0.5rem", row: "0.5rem", share: 0.8 },
   full: { column: null, row: null, share: 1 },
 } as const;
@@ -231,7 +235,9 @@ export function ChartBars({
           : frame.formatValue(frame.values[item.index]?.[row] ?? span.to - span.from, item.index);
         const place = (s - (count - 1) / 2) * (shared ? 0 : 1);
         const share = `${round(group / count)}%`;
-        const slotWidth = most ? `min(${share}, ${most} + 2px)` : share;
+        const slotWidth = most
+          ? `min(${share}, ${most} + var(--glowyx-bar-chart-gap,0.125rem))`
+          : share;
         texts.push({
           id: `${row} ${item.key}`,
           at: place ? `calc(${percent(at)} + ${place} * ${slotWidth})` : percent(at),
@@ -306,7 +312,7 @@ export function ChartBars({
         dir="ltr"
         // Equal tracks, whatever their bars' borders take: a wider bar would look like more.
         className={cn(
-          "pointer-events-none absolute grid gap-0.5 transition-opacity duration-150 motion-reduce:transition-none",
+          "pointer-events-none absolute grid gap-(--glowyx-bar-chart-gap,--spacing(0.5)) transition-opacity duration-150 motion-reduce:transition-none",
           upright
             ? "inset-y-0 grid-flow-col grid-rows-1 justify-center"
             : "inset-x-0 grid-cols-1 content-center",

@@ -82,7 +82,11 @@ type ErasedProps = Omit<ShareBarOwnProps<object>, "index" | "series" | "idKey"> 
   };
 
 const slot = "share-bar";
-const heights = { sm: "h-1.5 rounded-full", md: "h-3 rounded-full", lg: "h-8 rounded-md" } as const;
+const heights = {
+  sm: "h-(--glowyx-share-bar-height,--spacing(1.5)) rounded-(--glowyx-share-bar-radius,calc(infinity*1px))",
+  md: "h-(--glowyx-share-bar-height,--spacing(3)) rounded-(--glowyx-share-bar-radius,calc(infinity*1px))",
+  lg: "h-(--glowyx-share-bar-height,--spacing(8)) rounded-(--glowyx-share-bar-radius,--theme(--radius-md))",
+} as const;
 /** The place of what is left: no row of the data has it. */
 const REST = -2;
 /** Less than this part of the whole is the noise of adding up. */
@@ -303,7 +307,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
         data-slot={`${slot}-track`}
         aria-hidden="true"
         className={cn(
-          "flex min-w-0 shrink-0 gap-0.5 overflow-hidden",
+          "flex min-w-0 shrink-0 gap-(--glowyx-share-bar-gap,--spacing(0.5)) overflow-hidden",
           heights[size],
           loading && empty && "animate-pulse motion-reduce:animate-none",
         )}

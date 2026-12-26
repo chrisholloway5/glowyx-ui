@@ -203,4 +203,18 @@ export default {
     limit: 4_400,
     why: "It draws spans, moments, groups of them, names, cut ends and the present, and puts each into words. All it reckons is in Timeline Spans already.",
   },
+  variables: [
+    {
+      name: "--glowyx-timeline-chart-radius",
+      type: "radius",
+      default: "calc(var(--radius) / 4)",
+      description: "The corner of a span. The track behind it and the frame round it follow.",
+    },
+    {
+      name: "--glowyx-timeline-chart-now-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line of the present, with its dot and its light.",
+    },
+  ],
 } as const satisfies Item;

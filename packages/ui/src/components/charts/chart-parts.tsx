@@ -453,7 +453,7 @@ function DrawnChart({
   const halfBand = mode === "band" ? `${50 / count}cqi` : "0px";
   const halfBars =
     mode === "band"
-      ? `min(${40 / count}cqi, ${series.length * 1.5}rem + ${series.length - 1}px)`
+      ? `min(${40 / count}cqi, ${series.length / 2} * var(--glowyx-bar-chart-bar-width,3rem) + ${(series.length - 1) / 2} * var(--glowyx-bar-chart-gap,0.125rem))`
       : "0px";
 
   return (
@@ -507,7 +507,7 @@ function DrawnChart({
             data-slot={`${chart}-tooltip`}
             data-side={tipSide}
             className={cn(
-              "pointer-events-none absolute top-0 z-10 w-max max-w-[min(16rem,100%)] rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
+              "pointer-events-none absolute top-0 z-10 w-max max-w-[min(var(--glowyx-chart-tooltip-width,16rem),100%)] rounded-(--glowyx-chart-tooltip-radius,--theme(--radius-lg)) border border-border bg-popover px-(--glowyx-chart-tooltip-pad,--spacing(3)) py-[calc(var(--glowyx-chart-tooltip-pad,--spacing(3))*2/3)] text-popover-foreground wrap-break-word",
               popupClasses.shadow,
               "data-[side=right]:left-(--chart-near) data-[side=right]:translate-x-(--chart-clear)",
               "data-[side=left]:right-(--chart-near) data-[side=left]:translate-x-[calc(-1*var(--chart-clear))]",

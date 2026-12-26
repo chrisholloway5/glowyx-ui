@@ -218,4 +218,12 @@ export default {
     "The chart is a figure named by label, and described by description or by a sentence on the highest and the lowest value. The cells are one stop in the Tab order, a slider that moves in both directions and says row, column and value, such as Tuesday, 14:00: 42 orders. A table with row and column headers follows for screen readers. Touch users tap a cell; where cells can be picked, a second tap or the button below picks it. Categories carry a letter or their name besides the colour. In forced colours every value is written and every cell has a border.",
   motion:
     "Nothing moves by itself. The tooltip and the outline follow the pointer and the keys at once.",
+  variables: [
+    {
+      name: "--glowyx-heatmap-cell-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.3)",
+      description: "The corner of a cell, in the correlation matrix and the adjacency matrix too.",
+    },
+  ],
 } as const satisfies Item;

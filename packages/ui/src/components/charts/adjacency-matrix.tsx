@@ -90,9 +90,9 @@ const englishOrders = { data: "As given", name: "By name", links: "By links", gr
 
 /** The width of a cell that it doesn't grow past, and the height past which rows scroll below the names. */
 const sizes = {
-  sm: { cell: 1.125, height: "max-h-72" },
-  md: { cell: 1.5, height: "max-h-112" },
-  lg: { cell: 2, height: "max-h-160" },
+  sm: { cell: 1.125, height: "max-h-(--glowyx-adjacency-matrix-height,--spacing(72))" },
+  md: { cell: 1.5, height: "max-h-(--glowyx-adjacency-matrix-height,--spacing(112))" },
+  lg: { cell: 2, height: "max-h-(--glowyx-adjacency-matrix-height,--spacing(160))" },
 } as const;
 
 /** matrix-cells draws more than 3,000 places as shapes, whose fill is a plain colour. */

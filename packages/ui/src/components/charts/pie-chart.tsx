@@ -263,7 +263,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
       <div
         data-slot={`${slot}-body`}
         className={cn(
-          "relative flex min-w-0 flex-col items-center justify-center gap-x-6 gap-y-3",
+          "relative flex min-w-0 flex-col items-center justify-center gap-x-(--glowyx-pie-chart-gap,--spacing(6)) gap-y-3",
           placed.length === 0 && always && classes.row,
         )}
       >

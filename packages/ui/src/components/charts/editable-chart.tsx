@@ -465,7 +465,9 @@ function Handles({
                         : "border-2 border-(--chart-color) shadow-[0_0_10px_color-mix(in_oklab,var(--chart-color)_calc(70%_*_var(--glow-dark,0)),transparent)]",
                     !locked &&
                       !readOnly &&
-                      (variant === "bar" ? "h-2.5 w-6 rounded-full" : "size-3 rounded-full"),
+                      (variant === "bar"
+                        ? "h-2.5 w-6 rounded-full"
+                        : "size-(--glowyx-editable-chart-handle-size,--spacing(3)) rounded-full"),
                     value === null && "border-dashed",
                     editable && !locked && (dragged || pointed === row) && "scale-140",
                   )}

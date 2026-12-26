@@ -194,4 +194,16 @@ export default {
     { keys: "Enter or Space", action: "Picks the segment, or lets go of it." },
   ],
   motion: chartMotionNote("Segments"),
+  variables: [
+    {
+      name: "--glowyx-donut-chart-width",
+      default: "12rem",
+      description: "How wide the ring gets at most.",
+    },
+    {
+      name: "--glowyx-donut-chart-gap",
+      default: "1rem",
+      description: "The space between the ring and its names.",
+    },
+  ],
 } as const satisfies Item;

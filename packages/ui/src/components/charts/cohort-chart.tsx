@@ -58,14 +58,18 @@ export type CohortChartProps = CohortChartOwnProps &
 
 const slot = "cohort-chart";
 
-const heights = { sm: "min-h-7", md: "min-h-9", lg: "min-h-12" } as const;
+const heights = {
+  sm: "min-h-(--glowyx-cohort-chart-height,--spacing(7))",
+  md: "min-h-(--glowyx-cohort-chart-height,--spacing(9))",
+  lg: "min-h-(--glowyx-cohort-chart-height,--spacing(12))",
+} as const;
 const texts = { sm: "text-xs", md: "text-xs", lg: "text-sm" } as const;
 const blanks = { sm: "min-h-40", md: "min-h-64", lg: "min-h-96" } as const;
 /** The most a period's column grows to, in rem. */
 const widths = { sm: 4, md: 5, lg: 6.5 } as const;
 
 const face =
-  "relative flex h-full items-center justify-center whitespace-nowrap rounded-[calc(var(--radius)*0.3)] px-1.5 tabular-nums";
+  "relative flex h-full items-center justify-center whitespace-nowrap rounded-(--glowyx-cohort-chart-radius,calc(var(--radius)*0.3)) px-1.5 tabular-nums";
 const dashed = "border border-muted-foreground border-dashed";
 
 /** How many of each group of newcomers are still there, period after period, as a table of shades. */
@@ -253,7 +257,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
         className={texts[size]}
         // Room for the edge of the columns that stay, or the box would scroll by that pixel. Its corners are as round as
         // a cell's, or they would cut one off.
-        containerClassName="rounded-[calc(var(--radius)*0.3+1px)] pb-px"
+        containerClassName="rounded-[calc(var(--glowyx-cohort-chart-radius,calc(var(--radius)*0.3))+1px)] pb-px"
       >
         <TableHeader>
           <TableRow>

@@ -86,14 +86,14 @@ const slot = "funnel-chart";
 
 /** The least height of a step that lies, and the height of the bars where they stand. */
 const barSizes = {
-  sm: "min-h-8",
-  md: "min-h-11",
-  lg: "min-h-16",
+  sm: "min-h-(--glowyx-funnel-chart-step-height,--spacing(8))",
+  md: "min-h-(--glowyx-funnel-chart-step-height,--spacing(11))",
+  lg: "min-h-(--glowyx-funnel-chart-step-height,--spacing(16))",
 } as const;
 const standingSizes = {
-  sm: "@md:h-24 @md:min-h-0",
-  md: "@md:h-44 @md:min-h-0",
-  lg: "@md:h-72 @md:min-h-0",
+  sm: "@md:h-(--glowyx-funnel-chart-bar-height,--spacing(24)) @md:min-h-0",
+  md: "@md:h-(--glowyx-funnel-chart-bar-height,--spacing(44)) @md:min-h-0",
+  lg: "@md:h-(--glowyx-funnel-chart-bar-height,--spacing(72)) @md:min-h-0",
 } as const;
 
 /** This many steps fit side by side at 28rem. */
@@ -153,7 +153,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function FunnelChart(
 
   const standing = orientation === "horizontal";
   const joined = shape !== "bars";
-  const gap = rate === "previous" || rate === "both" ? "1.5rem" : joined ? "1rem" : "0.25rem";
+  const gap =
+    rate === "previous" || rate === "both"
+      ? "var(--glowyx-funnel-chart-gap,1.5rem)"
+      : joined
+        ? "var(--glowyx-funnel-chart-gap,1rem)"
+        : "var(--glowyx-funnel-chart-gap,0.25rem)";
   const crowd = standing && names.length > ABREAST ? names.length / ABREAST : 1;
 
   const steps = funnelTexts(names, values, {

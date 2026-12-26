@@ -260,8 +260,8 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
                 width: percent(length),
                 minWidth: value === 0 ? undefined : 2,
                 borderRadius: back
-                  ? "calc(var(--radius)/2) 0 0 calc(var(--radius)/2)"
-                  : "0 calc(var(--radius)/2) calc(var(--radius)/2) 0",
+                  ? "var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2)) 0 0 var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2))"
+                  : "0 var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2)) var(--glowyx-bar-race-chart-radius,calc(var(--radius)/2)) 0",
                 background: shade.fill,
                 color: shade.text,
               }}

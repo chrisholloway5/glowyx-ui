@@ -19,8 +19,8 @@ import { fillTemplate } from "../../lib/chart-summary.js";
 import { colorOf } from "../../lib/chart-utils.js";
 
 const boxes = {
-  bar: "size-2.5 rounded-[calc(var(--radius)/4)]",
-  dot: "size-2.5 rounded-full bg-(--chart-color)",
+  bar: "size-(--glowyx-chart-legend-swatch-size,--spacing(2.5)) rounded-[calc(var(--radius)/4)]",
+  dot: "size-(--glowyx-chart-legend-swatch-size,--spacing(2.5)) rounded-full bg-(--chart-color)",
 } as const;
 
 export interface ChartSwatchProps {
@@ -43,7 +43,10 @@ export function ChartSwatch({ swatch, index, color, hollow = false }: ChartSwatc
         aria-hidden="true"
         data-slot="chart-swatch"
         viewBox="0 0 14 10"
-        className={cn("block h-2.5 w-3.5 shrink-0", hollow && "opacity-40")}
+        className={cn(
+          "block h-(--glowyx-chart-legend-swatch-size,--spacing(2.5)) w-[calc(var(--glowyx-chart-legend-swatch-size,--spacing(2.5))*1.4)] shrink-0",
+          hollow && "opacity-40",
+        )}
         style={{ ...colorOf(style.color), "--chart-dash": style.dash || "none" } as CSSProperties}
       >
         <path
@@ -70,7 +73,10 @@ export function ChartSwatch({ swatch, index, color, hollow = false }: ChartSwatc
         aria-hidden="true"
         data-slot="chart-swatch"
         viewBox="0 0 10 10"
-        className={cn("block size-2.5 shrink-0", hollow && "opacity-40")}
+        className={cn(
+          "block size-(--glowyx-chart-legend-swatch-size,--spacing(2.5)) shrink-0",
+          hollow && "opacity-40",
+        )}
         style={{ ...colorOf(style.color), "--chart-dash": style.dash || "none" } as CSSProperties}
       >
         <rect
@@ -98,7 +104,9 @@ export function ChartSwatch({ swatch, index, color, hollow = false }: ChartSwatc
         viewBox={line ? "0 0 16 2" : "0 0 10 10"}
         className={cn(
           "block shrink-0 overflow-visible forced-colors:stroke-[CanvasText]",
-          line ? "h-0.5 w-4 stroke-(--chart-color)" : "size-2.5",
+          line
+            ? "h-[calc(var(--glowyx-chart-legend-swatch-size,--spacing(2.5))*0.2)] w-[calc(var(--glowyx-chart-legend-swatch-size,--spacing(2.5))*1.6)] stroke-(--chart-color)"
+            : "size-(--glowyx-chart-legend-swatch-size,--spacing(2.5))",
           hollow && "opacity-40",
         )}
         style={colorOf(style.color)}
@@ -395,7 +403,7 @@ export const ChartLegend = forwardRef<HTMLElement, ChartLegendProps>(function Ch
         // Inside a chart its table and its slider name every series.
         aria-hidden={isStatic && inChart ? "true" : undefined}
         className={cn(
-          "flex min-w-0 list-none gap-x-4 gap-y-1",
+          "flex min-w-0 list-none gap-x-(--glowyx-chart-legend-gap,--spacing(4)) gap-y-1",
           column ? "flex-col" : "flex-wrap items-center",
         )}
       >
@@ -412,10 +420,11 @@ export const ChartLegend = forwardRef<HTMLElement, ChartLegendProps>(function Ch
     "div",
     "chart-legend",
     cn(
-      "relative flex min-w-0 shrink-0 flex-wrap items-start gap-x-4 gap-y-1 text-muted-foreground",
+      "relative flex min-w-0 shrink-0 flex-wrap items-start gap-x-(--glowyx-chart-legend-gap,--spacing(4)) gap-y-1 text-muted-foreground",
       size === "sm" ? "text-xs" : "text-sm",
       // Beside the plot it takes the height there is and scrolls; below a narrow one it has a height of its own.
-      column && "max-h-32 overflow-y-auto p-1 @sm:max-h-full @sm:max-w-[40%]",
+      column &&
+        "max-h-(--glowyx-chart-legend-list-height,--spacing(32)) overflow-y-auto p-1 @sm:max-h-full @sm:max-w-[40%]",
     ),
     {
       ...props,

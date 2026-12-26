@@ -335,4 +335,22 @@ const steps = spans.map((span) => ({
     limit: 9_500,
     why: "Three parts: a tree of rows with its keys, a time axis with folds and a zoom, a toolbar and the details of a step.",
   },
+  variables: [
+    {
+      name: "--glowyx-trace-chart-bar-height",
+      default: "0.875rem",
+      description: "How high a bar is, in a chart that is wide enough for its columns.",
+    },
+    {
+      name: "--glowyx-trace-chart-radius",
+      type: "radius",
+      default: "3px",
+      description: "The corner of a bar.",
+    },
+    {
+      name: "--glowyx-trace-chart-details-width",
+      default: "17rem",
+      description: "How wide the details beside a wide chart are.",
+    },
+  ],
 } as const satisfies Item;

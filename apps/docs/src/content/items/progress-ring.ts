@@ -166,4 +166,11 @@ export default {
     'The legend is a table of each goal\'s value and share, so the rings are never the only way in. It names them from the outside in, so they can be told apart without colour too, and pointing at a name lets the other rings fade. Without a legend a single ring is a meter that says "9,000 of 10,000 steps, 90%", and several rings have a table for screen readers. Forced colours and print keep the rings.',
   motion:
     "A ring glides to a new value in 300 ms. With reduced motion and in a hidden tab it is there at once. Nothing moves when it appears, unless you ask for that with animate.",
+  variables: [
+    {
+      name: "--glowyx-progress-ring-width",
+      default: "7rem",
+      description: "How wide the ring is.",
+    },
+  ],
 } as const satisfies Item;

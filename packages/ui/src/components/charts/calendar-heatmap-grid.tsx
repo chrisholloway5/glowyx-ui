@@ -32,7 +32,8 @@ export const calendarSizes = {
 type View = keyof typeof calendarSizes;
 
 /** The corners of a cell, also of one in the legend. */
-const cellClass = "rounded-[calc(var(--radius)*0.3)] [print-color-adjust:exact]";
+const cellClass =
+  "rounded-(--glowyx-calendar-heatmap-cell-radius,calc(var(--radius)*0.3)) [print-color-adjust:exact]";
 /** Forced colours take the shades away. There a square grows in the cell instead, step by step. */
 const stepClass =
   "forced-colors:forced-color-adjust-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]! forced-colors:bg-[linear-gradient(CanvasText_0_0)] forced-colors:bg-center forced-colors:bg-no-repeat forced-colors:[background-size:var(--glowyx-calendar-heatmap-step)_var(--glowyx-calendar-heatmap-step)]";

@@ -62,7 +62,11 @@ export interface SparklineOwnProps {
 
 export type SparklineProps = SparklineOwnProps & Omit<PartProps<"span">, "children">;
 
-const sizes = { sm: "h-5 w-16", md: "h-8 w-24", lg: "h-12 w-40" } as const;
+const sizes = {
+  sm: "h-(--glowyx-sparkline-height,--spacing(5)) w-(--glowyx-sparkline-width,--spacing(16))",
+  md: "h-(--glowyx-sparkline-height,--spacing(8)) w-(--glowyx-sparkline-width,--spacing(24))",
+  lg: "h-(--glowyx-sparkline-height,--spacing(12)) w-(--glowyx-sparkline-width,--spacing(40))",
+} as const;
 /** As many bars as have two pixels each and one between them. */
 const mostBars = { sm: 20, md: 30, lg: 60 } as const;
 
@@ -313,7 +317,7 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
             <span
               key={dot.x}
               data-slot="sparkline-dot"
-              className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]"
+              className="absolute size-(--glowyx-sparkline-dot-size,--spacing(1.5)) -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]"
               style={{ ...colorStyle, left: `${dot.x}%`, top: `${within(dot.y)}%` }}
             />
           ))}

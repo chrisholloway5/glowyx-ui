@@ -211,4 +211,22 @@ export default {
     "The chart is a figure named by label, and described by description or by a sentence on the largest part. The legend is a list or a table with every name, value and share, also of what is left; without a legend a table for screen readers has them. It is neither a progress bar nor a meter, which hold one value each. Parts are apart by gaps and stand in the order of the list, and in forced colours they differ by pattern. Parts that can be picked have a toggle button each in the legend, at least 24 pixels high; a click on the part does the same.",
   motion:
     "Parts glide to their new widths in 200 ms, and with animate set to enter the bar grows once when it is first seen. With reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-share-bar-height",
+      default: "0.75rem",
+      description: "How high the bar is.",
+    },
+    {
+      name: "--glowyx-share-bar-radius",
+      type: "radius",
+      default: "calc(infinity * 1px)",
+      description: "The corner of the bar.",
+    },
+    {
+      name: "--glowyx-share-bar-gap",
+      default: "0.125rem",
+      description: "The space between two parts.",
+    },
+  ],
 } as const satisfies Item;

@@ -222,4 +222,11 @@ export default {
     "The diagram is a figure named by label, and described by description or by its total and its largest part. The parts are one stop in the Tab order, a slider that says each by name with its count and share, such as Mail and Chat: 45, 22% of all. For screen readers a table follows with all of them. The circles have edges in different dashes, and their names stand beside them, so nothing depends on colour. Touch users tap a part; where parts can be picked, a second tap or the button below picks it.",
   motion:
     "The other parts fade over 150ms while one is pointed at, and at once for people who prefer reduced motion. Nothing else moves.",
+  variables: [
+    {
+      name: "--glowyx-venn-diagram-width",
+      default: "26rem",
+      description: "How wide the circles get at most together.",
+    },
+  ],
 } as const satisfies Item;

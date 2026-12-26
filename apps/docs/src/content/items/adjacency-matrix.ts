@@ -249,4 +249,11 @@ export default {
   accessibility:
     "The chart is a figure named by label, and described by description or by how many nodes and links there are. The cells are one stop in the Tab order, a slider that moves in both directions and says the link and the way back, such as Orders to Mail: 7. Mail to Orders: no link. For screen readers a table follows with every link, and without the empty pairs. The names of the active row and column light up. Pairs that point at each other are told by a ring and in words. Touch users tap a cell; where links can be picked, a second tap or the button below picks it. In forced colours every link has its value written, or a dot.",
   motion: matrixMotion,
+  variables: [
+    {
+      name: "--glowyx-adjacency-matrix-height",
+      default: "28rem",
+      description: "How high the matrix gets before its rows scroll below the names.",
+    },
+  ],
 } as const satisfies Item;

@@ -85,7 +85,11 @@ type ErasedProps = Omit<RadarChartOwnProps<object>, "index" | "series" | "maxKey
 const slot = "radar-chart";
 
 /** Names stand beside the circle from 20rem on, and are numbers with a key in a smaller place. */
-const widths = { sm: "max-w-xs", md: "max-w-sm", lg: "max-w-lg" } as const;
+const widths = {
+  sm: "max-w-(--glowyx-radar-chart-width,--theme(--container-xs))",
+  md: "max-w-(--glowyx-radar-chart-width,--theme(--container-sm))",
+  lg: "max-w-(--glowyx-radar-chart-width,--theme(--container-lg))",
+} as const;
 
 const scaled = "[vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]";
 /** For the first series, and in the dark only. */

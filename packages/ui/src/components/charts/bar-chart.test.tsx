@@ -304,7 +304,11 @@ describe("BarChart", () => {
   it("gives every bar in a group one width, from 2px to 3rem", () => {
     render(<Customers />);
     for (const group of all("bar-chart-group")) {
-      expect(group).toHaveClass("grid", "grid-flow-col", "auto-cols-[minmax(0.125rem,3rem)]");
+      expect(group).toHaveClass(
+        "grid",
+        "grid-flow-col",
+        "auto-cols-[minmax(0.125rem,var(--glowyx-bar-chart-bar-width,3rem))]",
+      );
     }
   });
 
@@ -332,7 +336,7 @@ describe("BarChart", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0]?.style.left).toBe("10%");
     expect(groups[0]?.style.width).toBe("80%");
-    expect(groups[0]).toHaveClass("justify-center", "gap-0.5");
+    expect(groups[0]).toHaveClass("justify-center", "gap-(--glowyx-bar-chart-gap,--spacing(0.5))");
     expect(all("bar-chart-bar", groups[0])).toHaveLength(2);
   });
 
@@ -620,11 +624,11 @@ describe("BarChart", () => {
     const figure = screen.getByRole("figure", { name: "Customers" });
     const shared = ["relative", "@container", "flex", "min-w-0", "flex-col", "text-xs"];
     expect(defaultClasses(figure)).toEqual(expect.arrayContaining(["h-80", "gap-3", ...shared]));
-    expect(figure).not.toHaveClass("h-64");
+    expect(figure).not.toHaveClass("h-(--glowyx-chart-frame-height,--spacing(64))");
     expect(ref.current).toBe(figure);
 
     rerender(<BarChart ref={ref} {...chart} label="Customers" locale="en-US" />);
-    expect(figure).toHaveClass("h-64");
+    expect(figure).toHaveClass("h-(--glowyx-chart-frame-height,--spacing(64))");
     // A horizontal chart grows with its rows.
     rerender(
       <BarChart
@@ -637,7 +641,7 @@ describe("BarChart", () => {
       />,
     );
     expect(defaultClasses(ref.current)).toEqual(expect.arrayContaining(["gap-6", ...shared]));
-    expect(ref.current).not.toHaveClass("h-64");
+    expect(ref.current).not.toHaveClass("h-(--glowyx-chart-frame-height,--spacing(64))");
     expect(ref.current).not.toHaveClass("gap-3");
   });
 

@@ -430,7 +430,11 @@ function useLook(): Look {
 
 const tickCounts = { sm: 3, md: 4, lg: 6 } as const;
 /** The heights of chart-figure with the button for a picked row below, which the plot would have to make room for. */
-const withAction = { sm: "h-51", md: "h-75", lg: "h-107" } as const;
+const withAction = {
+  sm: "h-[calc(var(--glowyx-chart-frame-height,--spacing(40))+--spacing(11))]",
+  md: "h-[calc(var(--glowyx-chart-frame-height,--spacing(64))+--spacing(11))]",
+  lg: "h-[calc(var(--glowyx-chart-frame-height,--spacing(96))+--spacing(11))]",
+} as const;
 /** The height of a row in rem, in a horizontal chart. */
 const rowHeights = { sm: 1.5, md: 2.25, lg: 3 } as const;
 /** The height in rem that a plot with a legend keeps, however many names that has: the figure then grows. */

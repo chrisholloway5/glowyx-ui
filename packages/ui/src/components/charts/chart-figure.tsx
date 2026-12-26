@@ -68,7 +68,11 @@ export interface ChartTableView {
 const MOST_ROWS = 500;
 
 /** The heights of the charts that fill their place. */
-export const chartHeights = { sm: "h-40", md: "h-64", lg: "h-96" } as const;
+export const chartHeights = {
+  sm: "h-(--glowyx-chart-frame-height,--spacing(40))",
+  md: "h-(--glowyx-chart-frame-height,--spacing(64))",
+  lg: "h-(--glowyx-chart-frame-height,--spacing(96))",
+} as const;
 
 export interface ChartFigurePartProps
   extends Pick<

@@ -296,7 +296,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
       <div
         data-slot={`${slot}-body`}
         className={cn(
-          "relative flex min-w-0 flex-col items-center justify-center gap-x-6 gap-y-3",
+          "relative flex min-w-0 flex-col items-center justify-center gap-x-(--glowyx-radial-bar-chart-gap,--spacing(6)) gap-y-3",
           // As soon as a legend fits beside the rings.
           !classes &&
             (width <= 192 ? "@sm:flex-row" : width <= 256 ? "@md:flex-row" : "@xl:flex-row"),

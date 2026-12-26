@@ -127,7 +127,11 @@ type ErasedProps = Omit<SmallMultiplesOwnProps<object>, "index" | "groupKey" | "
   };
 
 const slot = "small-multiples";
-const plotHeights = { sm: "h-16", md: "h-24", lg: "h-36" } as const;
+const plotHeights = {
+  sm: "h-(--glowyx-small-multiples-height,--spacing(16))",
+  md: "h-(--glowyx-small-multiples-height,--spacing(24))",
+  lg: "h-(--glowyx-small-multiples-height,--spacing(36))",
+} as const;
 const tickCounts = { sm: 2, md: 3, lg: 4 } as const;
 const grey = "color-mix(in oklab, var(--foreground, currentColor) 26%, transparent)";
 /** The two keys can't meet in another way: no field's name begins with a number and a space. */

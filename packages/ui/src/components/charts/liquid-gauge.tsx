@@ -136,9 +136,9 @@ const tones = {
 } as const;
 
 const sizes = {
-  sm: "[--glowyx-liquid-gauge-size:6rem]",
-  md: "[--glowyx-liquid-gauge-size:10rem]",
-  lg: "[--glowyx-liquid-gauge-size:14rem]",
+  sm: "[--liquid-gauge-size:var(--glowyx-liquid-gauge-size,6rem)]",
+  md: "[--liquid-gauge-size:var(--glowyx-liquid-gauge-size,10rem)]",
+  lg: "[--liquid-gauge-size:var(--glowyx-liquid-gauge-size,14rem)]",
 } as const;
 
 /** A vessel that is filled to its level: a tank, a battery, a glass of water. */
@@ -257,7 +257,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
               viewBox={`0 0 ${width} 100`}
               // In a narrow place it shrinks, and keeps its shape.
               className="block h-auto min-w-0 self-start overflow-visible"
-              style={{ width: `calc(var(--glowyx-liquid-gauge-size)*${width / 100})` }}
+              style={{ width: `calc(var(--liquid-gauge-size)*${width / 100})` }}
             >
               <clipPath id={`${id}-in`}>
                 <path d={inside} />

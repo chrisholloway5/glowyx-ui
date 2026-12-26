@@ -246,4 +246,12 @@ export default {
     'The chart is a figure named by label, and described by description or by a sentence with the sum and the best day. The days are one stop in the Tab order, a slider that says each day in full, such as Thursday, 24 December 2026: 3 commits. A table for screen readers lists the months with their sums and best days, since 365 rows help nobody; table="days" lists the days. Touch users tap a day; where days can be picked, a second tap or the button below picks it. Categories differ by pattern as well as by colour. In forced colours a square grows in each cell with its step.',
   motion:
     "Nothing moves by itself. The tooltip and the outline follow the pointer and the keys at once.",
+  variables: [
+    {
+      name: "--glowyx-calendar-heatmap-cell-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.3)",
+      description: "The corner of a day.",
+    },
+  ],
 } as const satisfies Item;

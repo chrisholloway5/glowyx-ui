@@ -99,4 +99,17 @@ export default {
     limit: 4_500,
     why: "It holds seven kinds of annotation with their labels, and every chart with axes loads them once.",
   },
+  variables: [
+    {
+      name: "--glowyx-chart-annotations-width",
+      default: "45cqi",
+      description: "The most width of a name. A longer one ends in dots.",
+    },
+    {
+      name: "--glowyx-chart-annotations-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.75)",
+      description: "The corner of a name.",
+    },
+  ],
 } as const satisfies Item;

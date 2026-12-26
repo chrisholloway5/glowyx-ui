@@ -229,4 +229,17 @@ export default {
   accessibility:
     "A figure named by label. Both layouts are the same ordered list, so a screen reader hears each message with its number, its two ends and its kind in words: 3, Server answers Browser: token. Groups are lists of their own with their label before them. Life lines, bars and arrows are hidden from it. The lit message has aria-current and is announced politely when it changes. The kinds differ by line and head, never by colour.",
   motion: "Nothing moves. A message that is lit out of sight is scrolled into view at once.",
+  variables: [
+    {
+      name: "--glowyx-sequence-diagram-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a name, a note and a group.",
+    },
+    {
+      name: "--glowyx-sequence-diagram-gap",
+      default: "0.75rem",
+      description: "The space between two steps, where the diagram is a list.",
+    },
+  ],
 } as const satisfies Item;

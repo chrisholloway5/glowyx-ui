@@ -76,7 +76,11 @@ const slot = "journey-map";
 const words = ["Very bad", "Bad", "Neutral", "Good", "Very good"] as const;
 const faces = [AngryIcon, FrownIcon, MehIcon, SmileIcon, LaughIcon] as const;
 const rootClasses = { sm: "text-xs", md: "text-sm", lg: "text-base" } as const;
-const plots = { sm: "h-16", md: "h-24", lg: "h-32" } as const;
+const plots = {
+  sm: "h-(--glowyx-journey-map-mood-height,--spacing(16))",
+  md: "h-(--glowyx-journey-map-mood-height,--spacing(24))",
+  lg: "h-(--glowyx-journey-map-mood-height,--spacing(32))",
+} as const;
 const cells = { sm: "px-2 py-2", md: "px-3 py-3", lg: "px-4 py-4" } as const;
 /** In rem: the lanes' names, and the least a stage takes. */
 const widths = { sm: [6.5, 9], md: [8, 11], lg: [10, 13] } as const;
@@ -362,11 +366,14 @@ export const JourneyMap = forwardRef<HTMLElement, JourneyMapProps>(function Jour
           key={stage.id}
           data-slot={`${slot}-stage`}
           data-selected={isPicked(stage.id)}
-          className="group/stage wrap-break-word min-w-0 rounded-lg border border-border data-selected:border-primary data-selected:bg-primary/8 forced-colors:data-selected:border-[Highlight]"
+          className="group/stage wrap-break-word min-w-0 rounded-(--glowyx-journey-map-radius,--theme(--radius-lg)) border border-border data-selected:border-primary data-selected:bg-primary/8 forced-colors:data-selected:border-[Highlight]"
         >
           <Heading
             data-slot={`${slot}-heading`}
-            className={cn("rounded-t-[calc(var(--radius)-1px)]", band)}
+            className={cn(
+              "rounded-t-[calc(var(--glowyx-journey-map-radius,var(--radius))-1px)]",
+              band,
+            )}
           >
             {head(stage, cells[size])}
           </Heading>
@@ -428,7 +435,10 @@ export const JourneyMap = forwardRef<HTMLElement, JourneyMapProps>(function Jour
       {layout === "table" ? null : (
         <div
           data-slot={`${slot}-stages`}
-          className={cn("flex min-w-0 flex-col gap-3", layout === "auto" && "@min-[40rem]:hidden")}
+          className={cn(
+            "flex min-w-0 flex-col gap-(--glowyx-journey-map-gap,--spacing(3))",
+            layout === "auto" && "@min-[40rem]:hidden",
+          )}
         >
           {sections}
         </div>

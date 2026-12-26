@@ -202,7 +202,7 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
     >
       <Problem
         data-slot="cause-diagram-problem"
-        className="wrap-break-word min-w-0 rounded-lg border border-foreground/70 bg-card p-3 font-semibold text-card-foreground leading-snug shadow-xs @[44rem]/causes:w-36 @[44rem]/causes:shrink-0"
+        className="wrap-break-word min-w-0 rounded-(--glowyx-cause-diagram-radius,--theme(--radius-lg)) border border-foreground/70 bg-card p-3 font-semibold text-card-foreground leading-snug shadow-xs @[44rem]/causes:w-(--glowyx-cause-diagram-problem-width,--spacing(36)) @[44rem]/causes:shrink-0"
       >
         {problem}
       </Problem>

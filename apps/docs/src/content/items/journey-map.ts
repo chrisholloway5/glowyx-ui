@@ -195,4 +195,22 @@ export default {
     limit: 3_100,
     why: "It is a table, sections of their own where there is no room for one, and a line over both that knows which stages have no mood.",
   },
+  variables: [
+    {
+      name: "--glowyx-journey-map-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a stage, where the stages stand one below the other.",
+    },
+    {
+      name: "--glowyx-journey-map-gap",
+      default: "0.75rem",
+      description: "The space between two stages that stand one below the other.",
+    },
+    {
+      name: "--glowyx-journey-map-mood-height",
+      default: "6rem",
+      description: "How high the line of the mood is.",
+    },
+  ],
 } as const satisfies Item;

@@ -151,4 +151,22 @@ export default {
     "The chart is a figure named by label, with an ordered list in it. Each step reads its name, its number, its shares and its loss in one go, such as Paid: 420, 35% of Cart, 780 lost, so there is nothing to hover and no hidden table. The shapes are hidden from screen readers. Steps that can be picked are toggle buttons, and the whole step is their target. The largest loss has an icon and words besides its colour, and the parts of a split step differ by pattern.",
   motion:
     "Bars glide to their new lengths in 200 ms, and with animate set to enter they grow once when they are first seen. With reduced motion and in a hidden tab they are there at once.",
+  variables: [
+    {
+      name: "--glowyx-funnel-chart-step-height",
+      default: "2.75rem",
+      description: "The least height of a step, where the steps run down.",
+    },
+    {
+      name: "--glowyx-funnel-chart-bar-height",
+      default: "11rem",
+      description: "How high the bars are together, where the steps run along the line.",
+    },
+    {
+      name: "--glowyx-funnel-chart-gap",
+      default: "1rem",
+      description:
+        "The space between two steps. Where they run along the line it is half as much again.",
+    },
+  ],
 } as const satisfies Item;

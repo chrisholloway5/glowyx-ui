@@ -196,4 +196,11 @@ export default {
     "The chart is a figure named by label, and described by description or by a summary in words. Its plot is one stop in the Tab order, a slider that goes from quality to quality and reads each with its values. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers. Series differ by the dash of their outline as well as by colour. In forced colours the tints go and the outlines stay.",
   motion:
     "Outlines glide to new values in 200 ms. With reduced motion and in a hidden tab they are there at once. The tooltip follows the pointer at once.",
+  variables: [
+    {
+      name: "--glowyx-radar-chart-width",
+      default: "24rem",
+      description: "How wide the web gets at most.",
+    },
+  ],
 } as const satisfies Item;

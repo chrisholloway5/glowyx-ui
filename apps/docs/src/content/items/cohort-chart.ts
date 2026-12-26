@@ -230,4 +230,17 @@ export default {
     { keys: "Enter or Space", action: "Picks the cohort, or lets go of it." },
   ],
   motion: "Nothing moves. Colours change at once with the data.",
+  variables: [
+    {
+      name: "--glowyx-cohort-chart-height",
+      default: "2.25rem",
+      description: "The least height of a cell.",
+    },
+    {
+      name: "--glowyx-cohort-chart-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.3)",
+      description: "The corner of a cell.",
+    },
+  ],
 } as const satisfies Item;
