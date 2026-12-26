@@ -1,0 +1,13 @@
+{
+  "id": "plan-table-round",
+  "title": "Round table on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "dining room", "four seats"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 5.25] },
+    { "role": "line", "line": [9, 2.25, 15, 2.25] },
+    { "role": "line", "line": [9, 21.75, 15, 21.75] },
+    { "role": "line", "line": [2.25, 9, 2.25, 15] },
+    { "role": "line", "line": [21.75, 9, 21.75, 15] }
+  ]
+}

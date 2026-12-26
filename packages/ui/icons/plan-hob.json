@@ -1,0 +1,13 @@
+{
+  "id": "plan-hob",
+  "title": "Hob on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "kitchen", "cooker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 1.5] },
+    { "role": "cut", "circle": [8.5, 8.5, 1.75] },
+    { "role": "cut", "circle": [15.5, 8.5, 1.75] },
+    { "role": "cut", "circle": [8.5, 15.5, 1.75] },
+    { "role": "cut", "circle": [15.5, 15.5, 1.75] }
+  ]
+}

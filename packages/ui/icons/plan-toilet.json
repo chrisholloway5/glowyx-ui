@@ -1,0 +1,10 @@
+{
+  "id": "plan-toilet",
+  "title": "Toilet on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "bathroom", "wc"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 4.5, 1] },
+    { "role": "body", "ellipse": [12, 15.75, 5.25, 6] }
+  ]
+}

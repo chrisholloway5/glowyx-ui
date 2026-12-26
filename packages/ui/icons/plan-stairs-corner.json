@@ -1,0 +1,27 @@
+{
+  "id": "plan-stairs-corner",
+  "title": "Corner stairs on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "landing", "angled steps"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 2.25],
+        [9.75, 2.25],
+        [9.75, 14.25],
+        [21.75, 14.25],
+        [21.75, 21.75],
+        [2.25, 21.75]
+      ],
+      "close": true,
+      "r": 1
+    },
+    { "role": "cut", "line": [2.25, 6.25, 9.75, 6.25] },
+    { "role": "cut", "line": [2.25, 10.25, 9.75, 10.25] },
+    { "role": "cut", "line": [9.75, 14.25, 9.75, 21.75] },
+    { "role": "cut", "line": [13.75, 14.25, 13.75, 21.75] },
+    { "role": "cut", "line": [17.75, 14.25, 17.75, 21.75] },
+    { "role": "cut", "line": [2.25, 14.25, 9.75, 14.25] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plan-stairs-spiral",
+  "title": "Spiral stairs on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "winding steps", "round staircase"],
+  "shapes": [
+    { "role": "body", "path": "M12 12V2.25a9.75 9.75 0 1 0 9.75 9.75z" },
+    { "role": "cut", "line": [12, 12, 5, 5] },
+    { "role": "cut", "line": [12, 12, 2.25, 12] },
+    { "role": "cut", "line": [12, 12, 5, 19] },
+    { "role": "cut", "line": [12, 12, 12, 21.75] },
+    { "role": "cut", "line": [12, 12, 19, 19] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "plan-table",
+  "title": "Dining table on a plan",
+  "category": "construction",
+  "tags": ["floor plan", "architect", "dining room", "six seats"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 5.25, 10.5, 13.5, 1] },
+    { "role": "line", "line": [2.25, 6.75, 2.25, 9.75] },
+    { "role": "line", "line": [2.25, 14.25, 2.25, 17.25] },
+    { "role": "line", "line": [21.75, 6.75, 21.75, 9.75] },
+    { "role": "line", "line": [21.75, 14.25, 21.75, 17.25] }
+  ]
+}
