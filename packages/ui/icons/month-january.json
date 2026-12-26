@@ -1,0 +1,7 @@
+{
+  "id": "month-january",
+  "title": "January",
+  "category": "time",
+  "tags": ["jan", "month 1", "calendar page", "winter"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["JAN", 12, 14.25] }]
+}

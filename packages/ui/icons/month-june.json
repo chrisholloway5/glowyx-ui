@@ -1,0 +1,7 @@
+{
+  "id": "month-june",
+  "title": "June",
+  "category": "time",
+  "tags": ["jun", "month 6", "calendar page", "summer"],
+  "shapes": [{ "part": "calendar-top" }, { "role": "cut", "letters": ["JUN", 12, 14.25] }]
+}
