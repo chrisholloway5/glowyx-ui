@@ -745,6 +745,7 @@ export const allPages = (): Page[] => Object.values(pages);
 } from "glowyx-ui";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { LightOnPaper } from "@/components/light-on-paper";
 import { RouterLinks } from "@/components/router-links";
 import { look } from "@/content/look";
 import { site } from "@/content/site";
@@ -774,6 +775,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <RouterLinks />
+          <LightOnPaper />
         </ThemeProvider>
       </body>
     </html>
