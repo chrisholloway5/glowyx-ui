@@ -37,6 +37,10 @@
       "types": "./dist/components/ui/add-to-cart-button.d.ts",
       "default": "./dist/components/ui/add-to-cart-button.js"
     },
+    "./address-check": {
+      "types": "./dist/components/ui/address-check.d.ts",
+      "default": "./dist/components/ui/address-check.js"
+    },
     "./address-display": {
       "types": "./dist/components/ui/address-display.d.ts",
       "default": "./dist/components/ui/address-display.js"
@@ -204,6 +208,10 @@
     "./bump-chart": {
       "types": "./dist/components/charts/bump-chart.d.ts",
       "default": "./dist/components/charts/bump-chart.js"
+    },
+    "./bundle-picker": {
+      "types": "./dist/components/ui/bundle-picker.d.ts",
+      "default": "./dist/components/ui/bundle-picker.js"
     },
     "./button": {
       "types": "./dist/components/ui/button.d.ts",
@@ -2061,6 +2069,14 @@
       "types": "./dist/components/ui/transcript.d.ts",
       "default": "./dist/components/ui/transcript.js"
     },
+    "./transfer-code": {
+      "types": "./dist/lib/transfer-code.d.ts",
+      "default": "./dist/lib/transfer-code.js"
+    },
+    "./transfer-details": {
+      "types": "./dist/components/ui/transfer-details.d.ts",
+      "default": "./dist/components/ui/transfer-details.js"
+    },
     "./transfer-progress-icon": {
       "types": "./dist/components/icons/transfer-progress-icon.d.ts",
       "default": "./dist/components/icons/transfer-progress-icon.js"
@@ -2568,6 +2584,10 @@
     "./volume-icon": {
       "types": "./dist/components/icons/volume-icon.d.ts",
       "default": "./dist/components/icons/volume-icon.js"
+    },
+    "./voucher": {
+      "types": "./dist/components/ui/voucher.d.ts",
+      "default": "./dist/components/ui/voucher.js"
     },
     "./waffle-chart": {
       "types": "./dist/components/charts/waffle-chart.d.ts",

@@ -4596,6 +4596,18 @@
       ]
     },
     {
+      "name": "address-check",
+      "type": "registry:ui",
+      "title": "Address Check",
+      "description": "Shows a typed address beside the one the post knows, and lets the customer decide.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/address-check.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "address-display",
       "type": "registry:ui",
       "title": "Address Display",
@@ -4615,6 +4627,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/app-store-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bundle-picker",
+      "type": "registry:ui",
+      "title": "Bundle Picker",
+      "description": "Offers things that go together, each to take or leave, with one price for all.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bundle-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4920,6 +4944,18 @@
       ]
     },
     {
+      "name": "transfer-details",
+      "type": "registry:ui",
+      "title": "Transfer Details",
+      "description": "What to type for a bank transfer, each part to copy, with a code for the bank's app.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/transfer-details.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "variant-matrix",
       "type": "registry:ui",
       "title": "Variant Matrix",
@@ -4939,6 +4975,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/variant-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voucher",
+      "type": "registry:ui",
+      "title": "Voucher",
+      "description": "A coupon or gift card as a thing: its worth, code, terms and until when it holds.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/voucher.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8985,6 +9033,18 @@
       ]
     },
     {
+      "name": "address-check-diff",
+      "type": "registry:lib",
+      "title": "Address Check Diff",
+      "description": "Finds what differs between a typed address and the one that the post knows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/address-check-diff.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "address-formats",
       "type": "registry:lib",
       "title": "Address Formats",
@@ -12472,6 +12532,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/trace-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "transfer-code",
+      "type": "registry:lib",
+      "title": "Transfer Code",
+      "description": "Writes the text of the QR code that fills in a euro transfer in a banking app.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/transfer-code.ts",
           "type": "registry:lib"
         }
       ]

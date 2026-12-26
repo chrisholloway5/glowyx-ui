@@ -7,6 +7,8 @@ import accountDataItem from "../content/items/account-data.ts";
 import addOnPickerItem from "../content/items/add-on-picker.ts";
 import addOnRulesItem from "../content/items/add-on-rules.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
+import addressCheckItem from "../content/items/address-check.ts";
+import addressCheckDiffItem from "../content/items/address-check-diff.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import agentPlanItem from "../content/items/agent-plan.ts";
@@ -68,6 +70,7 @@ import browserFrameItem from "../content/items/browser-frame.ts";
 import bumpChartItem from "../content/items/bump-chart.ts";
 import bumpChartPathsItem from "../content/items/bump-chart-paths.ts";
 import bumpChartRanksItem from "../content/items/bump-chart-ranks.ts";
+import bundlePickerItem from "../content/items/bundle-picker.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
@@ -860,6 +863,8 @@ import traceChartItem from "../content/items/trace-chart.ts";
 import traceChartRowsItem from "../content/items/trace-chart-rows.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
 import transcriptItem from "../content/items/transcript.ts";
+import transferCodeItem from "../content/items/transfer-code.ts";
+import transferDetailsItem from "../content/items/transfer-details.ts";
 import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
@@ -1017,6 +1022,7 @@ import voiceInputItem from "../content/items/voice-input.ts";
 import voiceOrbItem from "../content/items/voice-orb.ts";
 import voicePickerItem from "../content/items/voice-picker.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
+import voucherItem from "../content/items/voucher.ts";
 import waffleCellsItem from "../content/items/waffle-cells.ts";
 import waffleChartItem from "../content/items/waffle-chart.ts";
 import waterfallChartItem from "../content/items/waterfall-chart.ts";
@@ -1420,8 +1426,10 @@ export const items = listOf(
   workflowNodeItem,
   addToCartButtonItem,
   addOnPickerItem,
+  addressCheckItem,
   addressDisplayItem,
   appStoreButtonItem,
+  bundlePickerItem,
   cartButtonItem,
   cartLineItem,
   checkoutSectionItem,
@@ -1447,8 +1455,10 @@ export const items = listOf(
   stickyBuyBarItem,
   stockStatusItem,
   subscriptionOptionsItem,
+  transferDetailsItem,
   variantMatrixItem,
   variantPickerItem,
+  voucherItem,
   wishlistButtonItem,
   analyticsDashboardItem,
   presetBrandItem,
@@ -1734,6 +1744,7 @@ export const items = listOf(
   aboveKeyboardItem,
   accountDataItem,
   addOnRulesItem,
+  addressCheckDiffItem,
   addressFormatsItem,
   agentPlanTasksItem,
   answerCallsItem,
@@ -2026,6 +2037,7 @@ export const items = listOf(
   toolApprovalTextItem,
   traceChartRowsItem,
   traceTreeItem,
+  transferCodeItem,
   treeDataItem,
   treeLayoutItem,
   treemapLayoutItem,

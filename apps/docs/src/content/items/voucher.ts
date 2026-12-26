@@ -226,6 +226,6 @@ export default {
     },
   ],
   accessibility:
-    "An article named by its worth and its title: “15% off Spring coats”. Where it stands is a word, never only a colour. A hidden code reads “Code ending in 4F2A”. After collecting, that is said politely and the focus goes to the button that copies the code. The cut edge is only drawn, and it becomes a plain border in forced colours and on paper.",
+    "An article named by its worth and its title: “15% off Spring coats”. Where it stands is a word, never only a colour. A hidden code reads “Code ending in 4F2A”. After collecting, that is said politely and the focus goes to what took the place of the button: the link to the goods, or the button that copies the code. The cut edge is only drawn, and it becomes a plain border in forced colours and on paper.",
   motion: "Only the arrow beside “All terms” turns, over 150 ms. With reduced motion it doesn't.",
 } as const satisfies Item;

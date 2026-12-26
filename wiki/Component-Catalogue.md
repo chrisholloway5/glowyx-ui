@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->423 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->427 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,7 +24,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (23) ·
 [Animated icons](#animated-icons) (20) ·
 [Chat and AI](#chat-and-ai) (22) ·
-[Commerce](#commerce) (32) ·
+[Commerce](#commerce) (36) ·
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (11) ·
@@ -491,8 +491,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Add to Cart Button](https://glowyx-ui.com/docs/components/add-to-cart-button/) | Puts something in the cart and shows that it is on its way, in, or sold out. |
 | [Add-on Picker](https://glowyx-ui.com/docs/components/add-on-picker/) | Adds extras to a dish or a product within limits, each with its price. |
+| [Address Check](https://glowyx-ui.com/docs/components/address-check/) | Shows a typed address beside the one the post knows, and lets the customer decide. |
 | [Address Display](https://glowyx-ui.com/docs/components/address-display/) | Writes a postal address the way its country does, as text or a card to choose. |
 | [App Store Button](https://glowyx-ui.com/docs/components/app-store-button/) | Leads to your app for a phone or a computer, in a neutral look of its own. |
+| [Bundle Picker](https://glowyx-ui.com/docs/components/bundle-picker/) | Offers things that go together, each to take or leave, with one price for all. |
 | [Cart Button](https://glowyx-ui.com/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
 | [Cart Line](https://glowyx-ui.com/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
 | [Checkout Section](https://glowyx-ui.com/docs/components/checkout-section/) | One step of a checkout: open to fill in, then folded to what was entered. |
@@ -518,8 +520,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Sticky Buy Bar](https://glowyx-ui.com/docs/components/sticky-buy-bar/) | Keeps the buy button at hand once the main one has scrolled out of sight. |
 | [Stock Status](https://glowyx-ui.com/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Subscription Options](https://glowyx-ui.com/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
+| [Transfer Details](https://glowyx-ui.com/docs/components/transfer-details/) | What to type for a bank transfer, each part to copy, with a code for the bank's app. |
 | [Variant Matrix](https://glowyx-ui.com/docs/components/variant-matrix/) | Orders many variants at once: sizes across, colours down, a number in each cell. |
 | [Variant Picker](https://glowyx-ui.com/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |
+| [Voucher](https://glowyx-ui.com/docs/components/voucher/) | A coupon or gift card as a thing: its worth, code, terms and until when it holds. |
 | [Wishlist Button](https://glowyx-ui.com/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
 ## App templates
