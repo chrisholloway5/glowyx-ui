@@ -13,7 +13,8 @@ export function PlottedSheet({ label }: { label: string }) {
   const { width, height } = paper;
   const d = smoothPathOf(line);
   return (
-    <div role="img" aria-label={label} className="relative ps-5 pt-5">
+    // The rulers stand at the left in every language, as on the machine.
+    <div role="img" aria-label={label} className="relative pt-5 pl-5">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         aria-hidden="true"

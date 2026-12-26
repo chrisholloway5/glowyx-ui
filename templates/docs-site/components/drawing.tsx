@@ -23,7 +23,7 @@ export function Drawing({ name, alt }: DrawingProps) {
           className="absolute -translate-1/2 whitespace-nowrap bg-background px-1 font-mono text-[clamp(0.6875rem,2.6vw,0.8125rem)] text-muted-foreground leading-none"
           style={{ left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` }}
         >
-          {text}
+          <bdi>{text}</bdi>
         </span>
       ))}
     </div>
