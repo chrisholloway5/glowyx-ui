@@ -152,11 +152,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
   const all = keys.map((key) => data.map((each) => readValue(each, key)));
   const number = exactFormat(all.flat(), locale, format);
   const textOf = (each: number | null) => (each === null ? noValueLabel : number.format(each));
-  /** A ring's numbers: those of all its parts, in the order in which they follow each other. */
-  const written = ({ total, values }: Ring) =>
-    total === null
-      ? noValueLabel
-      : values.flatMap((each) => (each === null ? [] : [number.format(each)])).join(" + ");
+  /** A ring's numbers: those of all its parts, in the order in which they follow each other. Also what can't be drawn. */
+  const written = ({ row, values }: Ring) =>
+    (row < 0 ? values : all.map((list) => list[row] ?? null))
+      .flatMap((each) => (each === null ? [] : [number.format(each)]))
+      .join(" + ") || noValueLabel;
 
   const byRow = colorBy === "row" && series.length === 1;
   const palette = byRow

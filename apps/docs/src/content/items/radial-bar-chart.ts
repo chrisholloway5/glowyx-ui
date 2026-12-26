@@ -182,7 +182,7 @@ export default {
     {
       id: "zero-and-missing",
       title: "Zero, missing and negative values",
-      text: "Zero leaves its track empty, and a missing value has a dashed one. A ring can't begin before its start, so a negative value counts as missing in the drawing. The table for screen readers has its number.",
+      text: "Zero leaves its track empty, and a missing value has a dashed one. A ring can't begin before its start, so a negative value has a dashed track too, with its number beside it.",
     },
     layoutNote(
       "The rings never get larger than their size, and shrink with a narrow place. As soon as the names have no room beside them, a legend below has the names and values.",

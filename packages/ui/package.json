@@ -1453,6 +1453,10 @@
       "types": "./dist/components/effects/pulse-ring.d.ts",
       "default": "./dist/components/effects/pulse-ring.js"
     },
+    "./pyramid-diagram": {
+      "types": "./dist/components/charts/pyramid-diagram.d.ts",
+      "default": "./dist/components/charts/pyramid-diagram.js"
+    },
     "./qr-code": {
       "types": "./dist/components/ui/qr-code.d.ts",
       "default": "./dist/components/ui/qr-code.js"
@@ -1472,6 +1476,10 @@
     "./question-flow": {
       "types": "./dist/components/ui/question-flow.d.ts",
       "default": "./dist/components/ui/question-flow.js"
+    },
+    "./radial-bar-chart": {
+      "types": "./dist/components/charts/radial-bar-chart.d.ts",
+      "default": "./dist/components/charts/radial-bar-chart.js"
     },
     "./radio-group": {
       "types": "./dist/components/ui/radio-group.d.ts",
@@ -1700,6 +1708,10 @@
     "./setup-checklist": {
       "types": "./dist/components/ui/setup-checklist.d.ts",
       "default": "./dist/components/ui/setup-checklist.js"
+    },
+    "./share-bar": {
+      "types": "./dist/components/charts/share-bar.d.ts",
+      "default": "./dist/components/charts/share-bar.js"
     },
     "./shimmer-text": {
       "types": "./dist/components/effects/shimmer-text.d.ts",

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->418 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->421 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -18,7 +18,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (19) ·
 [Feedback](#feedback) (29) ·
-[Charts](#charts) (56) ·
+[Charts](#charts) (59) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
 [Interactive effects](#interactive-effects) (23) ·
@@ -360,10 +360,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pareto Chart](https://glowyx-ui.com/docs/components/pareto-chart/) | Sorted bars with a rising line of their share, to find the few causes that matter. |
 | [Pie Chart](https://glowyx-ui.com/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
 | [Progress Ring](https://glowyx-ui.com/docs/components/progress-ring/) | One to four goals as rings that close, and go on past 100%. |
+| [Pyramid Diagram](https://glowyx-ui.com/docs/components/pyramid-diagram/) | Layers that build on each other, from a broad base to a narrow top. |
+| [Radial Bar Chart](https://glowyx-ui.com/docs/components/radial-bar-chart/) | A few values as concentric arcs, each on its own track. |
 | [Range Area Chart](https://glowyx-ui.com/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
 | [Range Bar Chart](https://glowyx-ui.com/docs/components/range-bar-chart/) | Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month. |
 | [Ridgeline Chart](https://glowyx-ui.com/docs/components/ridgeline-chart/) | Many overlapping curves on one axis, one row for each group or month. |
 | [Sequence Diagram](https://glowyx-ui.com/docs/components/sequence-diagram/) | Who sends what to whom, in order: a sign-in, a payment, an API call. |
+| [Share Bar](https://glowyx-ui.com/docs/components/share-bar/) | Parts of a whole on one line: storage used, a budget, a vote. |
 | [Small Multiples](https://glowyx-ui.com/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
 | [Sparkline](https://glowyx-ui.com/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://glowyx-ui.com/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |

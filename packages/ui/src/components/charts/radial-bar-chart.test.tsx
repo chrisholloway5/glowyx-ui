@@ -64,7 +64,7 @@ describe("RadialBarChart", () => {
     );
   });
 
-  it("tells nothing from a missing value, and keeps a negative one in the table", () => {
+  it("tells nothing from a missing value, and writes a negative one beside its empty ring and in the table", () => {
     render(chart({ data: many(4, 0, null, -3) }));
     expect(slots("bar")).toHaveLength(1);
     expect(slots("track").map((track) => "missing" in track.dataset)).toEqual([
@@ -73,7 +73,7 @@ describe("RadialBarChart", () => {
       true,
       true,
     ]);
-    expect(texts("label")).toEqual(["Team 1 4", "Team 2 0", "Team 3 No data", "Team 4 No data"]);
+    expect(texts("label")).toEqual(["Team 1 4", "Team 2 0", "Team 3 No data", "Team 4 -3"]);
     expect(cells().slice(1)).toEqual([
       ["Team 1", "4"],
       ["Team 2", "0"],

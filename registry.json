@@ -3384,6 +3384,30 @@
       ]
     },
     {
+      "name": "pyramid-diagram",
+      "type": "registry:ui",
+      "title": "Pyramid Diagram",
+      "description": "Layers that build on each other, from a broad base to a narrow top.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/pyramid-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radial-bar-chart",
+      "type": "registry:ui",
+      "title": "Radial Bar Chart",
+      "description": "A few values as concentric arcs, each on its own track.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/radial-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "range-area-chart",
       "type": "registry:ui",
       "title": "Range Area Chart",
@@ -3427,6 +3451,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/sequence-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-bar",
+      "type": "registry:ui",
+      "title": "Share Bar",
+      "description": "Parts of a whole on one line: storage used, a budget, a vote.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/share-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10821,6 +10857,18 @@
       ]
     },
     {
+      "name": "map-frame",
+      "type": "registry:component",
+      "title": "Map Frame",
+      "description": "The land, the zoom and the slider that the data maps share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/map-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mark-action",
       "type": "registry:component",
       "title": "Mark Action",
@@ -11325,6 +11373,18 @@
       ]
     },
     {
+      "name": "pyramid-layers",
+      "type": "registry:lib",
+      "title": "Pyramid Layers",
+      "description": "How high the layers of a pyramid are, and where their names stand.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/pyramid-layers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "qr-code-refresh",
       "type": "registry:component",
       "title": "QR Code Refresh",
@@ -11356,6 +11416,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/query-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "radial-bar-rings",
+      "type": "registry:lib",
+      "title": "Radial Bar Rings",
+      "description": "Which rings a radial bar chart has, how long they are, and where names fit.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/radial-bar-rings.ts",
           "type": "registry:lib"
         }
       ]
@@ -12597,6 +12669,18 @@
       ]
     },
     {
+      "name": "use-map-frame",
+      "type": "registry:hook",
+      "title": "useMapFrame",
+      "description": "What shows of a map, and the reader who walks the marks on it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-map-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-part",
       "type": "registry:hook",
       "title": "usePart",
@@ -12833,6 +12917,18 @@
         {
           "path": "packages/ui/src/lib/world-outline.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "zoom-controls",
+      "type": "registry:component",
+      "title": "Zoom Controls",
+      "description": "Buttons to zoom in, zoom out and see everything, for large drawings.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/zoom-controls.tsx",
+          "type": "registry:ui"
         }
       ]
     }

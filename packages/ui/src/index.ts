@@ -355,6 +355,17 @@ export {
   type ProgressRingProps,
 } from "./components/charts/progress-ring.js";
 export {
+  PyramidDiagram,
+  type PyramidDiagramLayer,
+  type PyramidDiagramOwnProps,
+  type PyramidDiagramProps,
+} from "./components/charts/pyramid-diagram.js";
+export {
+  RadialBarChart,
+  type RadialBarChartOwnProps,
+  type RadialBarChartProps,
+} from "./components/charts/radial-bar-chart.js";
+export {
   RangeAreaChart,
   type RangeAreaChartOwnProps,
   type RangeAreaChartProps,
@@ -378,6 +389,11 @@ export {
   type SequenceDiagramOwnProps,
   type SequenceDiagramProps,
 } from "./components/charts/sequence-diagram.js";
+export {
+  ShareBar,
+  type ShareBarOwnProps,
+  type ShareBarProps,
+} from "./components/charts/share-bar.js";
 export {
   SmallMultiples,
   type SmallMultiplesOwnProps,

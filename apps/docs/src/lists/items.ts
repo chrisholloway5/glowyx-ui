@@ -522,6 +522,7 @@ import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import magneticItem from "../content/items/magnetic.ts";
+import mapFrameItem from "../content/items/map-frame.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
 import marqueeItem from "../content/items/marquee.ts";
@@ -652,12 +653,16 @@ import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pulseRingItem from "../content/items/pulse-ring.ts";
+import pyramidDiagramItem from "../content/items/pyramid-diagram.ts";
+import pyramidLayersItem from "../content/items/pyramid-layers.ts";
 import qrCodeItem from "../content/items/qr-code.ts";
 import qrCodeRefreshItem from "../content/items/qr-code-refresh.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
+import radialBarChartItem from "../content/items/radial-bar-chart.ts";
+import radialBarRingsItem from "../content/items/radial-bar-rings.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rangeAreaChartItem from "../content/items/range-area-chart.ts";
 import rangeBarChartItem from "../content/items/range-bar-chart.ts";
@@ -735,6 +740,7 @@ import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import settingsPartsItem from "../content/items/settings-parts.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
+import shareBarItem from "../content/items/share-bar.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
@@ -929,6 +935,7 @@ import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useListPlaceItem from "../content/items/use-list-place.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
+import useMapFrameItem from "../content/items/use-map-frame.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
 import useMediaStateItem from "../content/items/use-media-state.ts";
 import useMergedRefsItem from "../content/items/use-merged-refs.ts";
@@ -1019,6 +1026,7 @@ import workflowNodeItem from "../content/items/workflow-node.ts";
 import workflowNodeContextItem from "../content/items/workflow-node-context.ts";
 import worldOutlineItem from "../content/items/world-outline.ts";
 import yearCalendarItem from "../content/items/year-calendar.ts";
+import zoomControlsItem from "../content/items/zoom-controls.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items = listOf(
@@ -1303,10 +1311,13 @@ export const items = listOf(
   paretoChartItem,
   pieChartItem,
   progressRingItem,
+  pyramidDiagramItem,
+  radialBarChartItem,
   rangeAreaChartItem,
   rangeBarChartItem,
   ridgelineChartItem,
   sequenceDiagramItem,
+  shareBarItem,
   smallMultiplesItem,
   sparklineItem,
   stackedBarChartItem,
@@ -1872,6 +1883,7 @@ export const items = listOf(
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
   liveChartMathItem,
+  mapFrameItem,
   markActionItem,
   markStepsItem,
   maskPainterDrawingItem,
@@ -1914,9 +1926,11 @@ export const items = listOf(
   popupStylesItem,
   pricingMathItem,
   promptTemplatePartsItem,
+  pyramidLayersItem,
   qrCodeRefreshItem,
   qrEncodeItem,
   queryConditionsItem,
+  radialBarRingsItem,
   rangeBarMathItem,
   readSpamTrapItem,
   recurrenceItem,
@@ -2020,6 +2034,7 @@ export const items = listOf(
   useJourneyMapPaperItem,
   useListPlaceItem,
   useLoaderItem,
+  useMapFrameItem,
   usePartItem,
   usePointerFollowItem,
   useRateLimitedItem,
@@ -2040,6 +2055,7 @@ export const items = listOf(
   workflowGraphItem,
   workflowNodeContextItem,
   worldOutlineItem,
+  zoomControlsItem,
 );
 
 function listOf(...items: Item[]): readonly Item[] {
