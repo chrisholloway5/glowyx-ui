@@ -21,10 +21,13 @@ export interface Page {
   href: string;
 }
 
+/** The address of a path that Next names without what the site stands below. */
+export const addressOf = (path: string) => `${base}${path}`;
+
 const page = (path: `/${string}`, title: string, description: string): Page => ({
   title,
   description,
-  href: `${base}${path}`,
+  href: addressOf(path),
 });
 
 /** Every page, once. The menus, the sitemap and all links take the address from here. */

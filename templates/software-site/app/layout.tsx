@@ -9,6 +9,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { RouterLinks } from "@/components/router-links";
 import { SiteFooterColumns } from "@/components/site-footer-columns/site-footer-columns";
+import { SiteHeader } from "@/components/site-header";
 import { look } from "@/content/look";
 import { pages, site } from "@/content/site";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <ThemeProvider {...theme}>
           <SkipLink />
+          <SiteHeader />
           <main id="main" className="flex-1">
             {children}
           </main>
