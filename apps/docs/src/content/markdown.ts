@@ -311,7 +311,7 @@ const template = (item: TemplateItem): Parts => [
   list(
     item.pages.map(
       ({ title, path, does, sections }) =>
-        `${title} (\`${path}\`): ${does} Its sections: ${words(links(sections))}.`,
+        `${title} (\`${path}\`): ${does}${sections.length > 0 ? ` Its sections: ${words(links(sections))}.` : ""}`,
     ),
   ),
   "## Its look",

@@ -95,9 +95,11 @@ function Pages({ item }: { item: TemplateItem }) {
               <LiveLink href={path === "/" ? live : `${live}${path.slice(1)}/`}>{title}</LiveLink>
             </h3>
             <P>{does}</P>
-            <p className="text-pretty text-muted-foreground text-sm leading-6">
-              <ComponentLinks slugs={sections} />
-            </p>
+            {sections.length > 0 && (
+              <p className="text-pretty text-muted-foreground text-sm leading-6">
+                <ComponentLinks slugs={sections} />
+              </p>
+            )}
           </div>
         </li>
       ))}

@@ -131,45 +131,12 @@ const measured: readonly [
   ["TikTok Sans", 1000, -300, 0, 1000, 427, 459],
 ];
 
-/** How far the letters of a weight may be from those of its neighbour, before the stand-in needs a size of its own. */
-const apart = 0.05;
-
-/**
- * The weights whose letters are much wider or narrower than those of the next weight towards 400 or 700,
- * which stand for them otherwise. In Syne, a line in 800 is nearly half as long again as in 700. Without 100
- * and 200, in which hardly anybody sets a text: Inter and many others would need a rule more for them.
- */
-function widthsOf(
-  weights: readonly number[],
-  { xWidthAvg: regular, variants }: Measured,
-): Record<number, number> | undefined {
-  const bold = variants[700]?.xWidthAvg;
-  if (!bold) return;
-  const widths: Record<number, number> = {};
-  for (const [first, ...outwards] of [
-    [regular, 500],
-    [regular, 300],
-    [bold, 600],
-    [bold, 800, 900],
-  ] as const) {
-    let last: number = first;
-    for (const weight of outwards) {
-      const width = weights.includes(weight) ? variants[weight]?.xWidthAvg : undefined;
-      if (!width || Math.abs(width / last - 1) <= apart) continue;
-      widths[weight] = width;
-      last = width;
-    }
-  }
-  return Object.keys(widths).length > 0 ? widths : undefined;
-}
-
 /** Scripts whose fonts have no stand-in: their local fonts are other ones on every system. */
 const none = ["Simplified Chinese", "Traditional Chinese", "Japanese", "Korean", "Maths"];
 
 export function fallbackEntries(items: readonly Item[]): Record<string, FontMetrics> {
   const google = googleMetrics();
-  const entries = families(items).map((item): [string, FontMetrics] => {
-    const { id, font, about } = item;
+  const entries = families(items).map(({ id, font, about }): [string, FontMetrics] => {
     const { family, fallback, dependency } = font;
     const own = measured.find(([name]) => name === family);
     const known = google.get(family);
@@ -188,7 +155,6 @@ export function fallbackEntries(items: readonly Item[]): Record<string, FontMetr
       known?.variants[700]?.xWidthAvg,
     ];
     const script = about.scripts[0];
-    const widths = own || !known ? undefined : widthsOf(weightsOf(item), known);
     const has = !font.weights || font.weights.includes("700");
     return [
       id,
@@ -203,10 +169,7 @@ export function fallbackEntries(items: readonly Item[]): Record<string, FontMetr
         descent,
         lineGap,
         unitsPerEm,
-        ...(script === "Latin" && {
-          averageWidth: width,
-          ...(has && bold && { boldWidth: bold, ...(widths && { widths }) }),
-        }),
+        ...(script === "Latin" && { averageWidth: width, ...(has && bold && { boldWidth: bold }) }),
         ...(none.includes(script) && { standIn: false }),
       },
     ];
@@ -216,7 +179,7 @@ export function fallbackEntries(items: readonly Item[]): Record<string, FontMetr
 
 /** The text after the line "Written by …" of each file, one font to a line. */
 export function dataOf(items: readonly Item[]): Record<"font-list" | "font-fallbacks", string> {
-  const key = (name: string) => (/^([a-z]\w*|\d+)$/i.test(name) ? name : JSON.stringify(name));
+  const key = (name: string) => (/^[a-z]\w*$/i.test(name) ? name : JSON.stringify(name));
   const code = (value: unknown): string => {
     if (Array.isArray(value)) return `[${value.map(code).join(", ")}]`;
     if (typeof value !== "object" || value === null) return JSON.stringify(value);

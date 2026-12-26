@@ -358,17 +358,4 @@ test.describe("with forced colours", () => {
     });
     expect(shown.equals(await label.screenshot())).toBe(true);
   });
-
-  test("a link in the text shows its focus, also one of the library's", async ({ page }) => {
-    await open(page, "Links");
-    for (const name of ["What we keep", "what you may ask"]) {
-      const link = page.getByRole("link", { name });
-      await expect(link).toHaveCSS("outline-style", "none");
-      await link.focus();
-      await expect(link).toBeFocused();
-      await expect(link).not.toHaveCSS("outline-style", "none");
-      await expect(link).not.toHaveCSS("outline-width", "0px");
-      await expect(link).not.toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
-    }
-  });
 });

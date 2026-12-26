@@ -103,8 +103,22 @@ describe("a piece's page as Markdown", () => {
       vi.stubEnv("NPM_VERSION", "0.0.1");
       const before = pieceMarkdown(item);
       expect(before).not.toMatch(/create-next-app|\.zip/);
-      expect(before).toContain(`${REGISTRY_URL}/${item.pages[0].sections[0]}.json`);
+      for (const section of item.pages.flatMap(({ sections }) => sections)) {
+        expect(before).toContain(`${REGISTRY_URL}/${section}.json`);
+      }
       for (const { path } of item.pages) expect(before).toContain(`(\`${path}\`)`);
+    }
+  });
+
+  it("names the sections of a template's page, and none where it has none", () => {
+    for (const item of pieces) {
+      if (item.kind !== "template") continue;
+      const [{ title, path, does }] = item.pages;
+      const line = `${title} (\`${path}\`): ${does}`;
+      const withSections = (...sections: string[]) =>
+        pieceMarkdown({ ...item, pages: [{ title, path, does, sections }] });
+      expect(withSections("legal-page")).toContain(`${line} Its sections: [`);
+      expect(withSections()).toContain(`${line}\n`);
     }
   });
 

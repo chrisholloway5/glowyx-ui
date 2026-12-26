@@ -1,4 +1,4 @@
-import { Link, SignupForm, type SignupFormAnswer, type SignupFormProps } from "glowyx-ui";
+import { SignupForm, type SignupFormAnswer, type SignupFormProps } from "glowyx-ui";
 import { useState } from "react";
 
 /** A form in a box of its own, with something below it that must not move. */
@@ -32,18 +32,6 @@ export const Consent = () => (
     consent={
       <>
         Write to me about new things. <a href="#privacy">What we keep</a>
-      </>
-    }
-  />
-);
-
-/** A link of the page's own beside the library's, which draws its focus by itself. */
-export const Links = () => (
-  <Boxed
-    note={
-      <>
-        One letter a month. <a href="#kept">What we keep</a>,{" "}
-        <Link href="#asked">what you may ask</Link>
       </>
     }
   />

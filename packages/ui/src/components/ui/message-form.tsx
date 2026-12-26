@@ -416,7 +416,7 @@ export type MessageFormFieldsProps = MessageFormFieldsOwnProps &
 
 /** Links in a sentence of the caller's. */
 const links =
-  "[:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-4 [:where(&_a)]:outline-ring [:where(&_a)]:focus-visible:outline-(length:--glowyx-ring-width,3px) [:where(&_a)]:focus-visible:outline-offset-2";
+  "[:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-4 [:where(&_a)]:focus-visible:outline-hidden [:where(&_a)]:focus-visible:ring-(length:--glowyx-ring-width,3px) [:where(&_a)]:focus-visible:ring-ring";
 
 const isWide = ({ kind, span }: Drawn) =>
   span ? span === "full" : kind === "textarea" || kind === "files" || kind === "checkbox";
