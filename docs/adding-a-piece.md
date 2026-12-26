@@ -63,7 +63,7 @@ Good ones to read first: [Button](../packages/ui/src/components/ui/button.tsx) w
    ```
 
    Then open `http://localhost:4321/docs/components/<id>/`, or for another kind `/docs/hooks/<id>/`, `/docs/blocks/<id>/`, `/docs/themes/<id>/` or `/docs/fonts/<id>/`. Use it with the keyboard alone, with a finger, with nothing in it and with far too much in it.
-6. Open a pull request with the piece's own files. CI writes the lists for itself.
+6. Open a pull request with the piece's own files. CI writes the lists for itself, and checks your piece and those that use it. A file that several pieces share, such as a test helper, makes it check all of them, which takes half an hour.
 
 ## What is checked by itself
 

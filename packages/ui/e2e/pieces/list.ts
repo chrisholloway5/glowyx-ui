@@ -1,5 +1,6 @@
 import type { CheckName, Item, Kind } from "../../../../apps/docs/src/content/item.ts";
 import { loadItems } from "../../../../scripts/items/load.ts";
+import { onlyPieces } from "../../../../scripts/items/only.ts";
 
 /** One page of the app: an example, a block, or every variant of a piece. */
 export interface Shown {
@@ -29,10 +30,11 @@ export function exceptionFor(item: Item, show: string, check: CheckName): string
   )?.why;
 }
 
-/** Every piece with something to see, with its pages. */
-export async function loadPieces(): Promise<{ item: Item; pages: Shown[] }[]> {
+/** Every piece with something to see, with its pages: of all pieces, or of those that ONLY_PIECES names. */
+export async function loadPieces(only = onlyPieces()): Promise<{ item: Item; pages: Shown[] }[]> {
   const items = await loadItems();
   return items
+    .filter(({ id }) => only?.has(id) ?? true)
     .map((item) => ({ item, pages: pagesOf(item) }))
     .filter(({ pages }) => pages.length > 0);
 }

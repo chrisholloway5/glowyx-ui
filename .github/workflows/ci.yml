@@ -2,6 +2,9 @@ name: CI
 
 # A pull request may bring a piece's own files and nothing else: each job writes the lists for itself
 # first (npm run sync). docs/adding-a-piece.md tells the rest.
+#
+# A pull request checks the pieces that it touches (scripts/repo/touched.ts). On main, by hand and before a
+# release every piece is checked.
 
 on:
   push:
@@ -23,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      pieces: ${{ steps.check.outputs.pieces }}
-      site: ${{ steps.check.outputs.site }}
+      jobs: ${{ steps.check.outputs.jobs }}
+      only: ${{ steps.check.outputs.only }}
       shards: ${{ steps.check.outputs.shards }}
       parts: ${{ steps.check.outputs.parts }}
       browser_shards: ${{ steps.check.outputs.browser_shards }}
@@ -40,16 +43,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          package-manager-cache: false
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      # The jobs to run and the pieces to check in them, for what a pull request changes. Else it is all.
       - id: check
         env:
           BEFORE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
-        run: |
-          # What a pull request can change: "pieces" is false when it touches nothing but the docs site,
-          # and "site" too when it is only words for people.
-          node scripts/repo/touched.ts "$BEFORE" >> "$GITHUB_OUTPUT"
-          # As many jobs for the tests as the pieces need: "parts" is [1,2,…], "shards" how many.
-          node packages/ui/e2e/pieces/shards.ts >> "$GITHUB_OUTPUT"
+        run: node scripts/repo/jobs.ts "$BEFORE" >> "$GITHUB_OUTPUT"
 
   lint:
     name: Lint and types
@@ -76,6 +77,8 @@ jobs:
     needs: detect
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ONLY_PIECES: ${{ needs.detect.outputs.only }}
     strategy:
       fail-fast: false
       matrix:
@@ -91,13 +94,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run sync
-      # The pieces' own tests are left out too when no piece can have changed.
-      - run: npm test -- ${{ needs.detect.outputs.pieces == 'false' && '--project=docs --project=scripts' || '' }} --shard=${{ matrix.part }}/${{ needs.detect.outputs.test_shards }}
+      # All tests of the site and the scripts, and those of the pieces in ONLY_PIECES.
+      - run: npm test -- --shard=${{ matrix.part }}/${{ needs.detect.outputs.test_shards }}
 
   icons:
     name: Icons
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'icons')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -116,9 +119,11 @@ jobs:
   react18:
     name: Component tests (React 18)
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'react18')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ONLY_PIECES: ${{ needs.detect.outputs.only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -152,7 +157,7 @@ jobs:
   package:
     name: Package (Node ${{ matrix.node }})
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'package')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -175,7 +180,7 @@ jobs:
   registry:
     name: Copy registry
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'registry')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -193,7 +198,7 @@ jobs:
   server:
     name: Pieces on a server
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'server')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -212,9 +217,11 @@ jobs:
   pieces:
     name: Pieces (${{ matrix.part }} of ${{ needs.detect.outputs.shards }})
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'pieces')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ONLY_PIECES: ${{ needs.detect.outputs.only }}
     strategy:
       fail-fast: false
       matrix:
@@ -244,9 +251,11 @@ jobs:
   browser:
     name: Browser tests (${{ matrix.part }} of ${{ needs.detect.outputs.browser_shards }})
     needs: detect
-    if: needs.detect.outputs.pieces == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'browser')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ONLY_PIECES: ${{ needs.detect.outputs.only }}
     strategy:
       fail-fast: false
       matrix:
@@ -275,7 +284,7 @@ jobs:
   docs:
     name: Docs site
     needs: detect
-    if: needs.detect.outputs.site == 'true'
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'docs')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -384,13 +393,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # GitHub counts a job that was left out as a success. This fails unless it had nothing to do.
       - env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-          PIECES: ${{ needs.detect.outputs.pieces }}
-        run: |
-          echo "$RESULTS"
-          case " $RESULTS " in
-            *" failure "* | *" cancelled "*) exit 1 ;;
-            # Jobs are left out only when no piece can have changed. Else it is a mistake.
-            *" skipped "*) [ "$PIECES" = "false" ] ;;
-          esac
+          NEEDS: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+        run: node scripts/repo/passed.ts
