@@ -1,0 +1,14 @@
+{
+  "id": "mail-filter",
+  "title": "Mail with funnel",
+  "category": "mail",
+  "tags": [
+    "filter email",
+    "sort email",
+    "narrow email",
+    "email criteria",
+    "filter message",
+    "sort message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-filter" }]
+}

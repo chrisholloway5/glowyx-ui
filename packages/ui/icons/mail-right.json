@@ -1,0 +1,18 @@
+{
+  "id": "mail-right",
+  "title": "Mail with arrow right",
+  "category": "mail",
+  "tags": [
+    "mail forward",
+    "next email",
+    "forward email",
+    "outgoing email",
+    "move email",
+    "next message",
+    "send on",
+    "pass along",
+    "redirect"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "mail" }, { "part": "badge-arrow-right" }]
+}

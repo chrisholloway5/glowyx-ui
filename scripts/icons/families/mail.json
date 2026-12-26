@@ -1,0 +1,109 @@
+{
+  "id": "mail",
+  "title": "Mail",
+  "category": "mail",
+  "names": ["email", "message"],
+  "shapes": [{ "part": "mail" }],
+  "badges": [
+    "alert",
+    "dots",
+    "minus",
+    "filter",
+    "pencil",
+    "home",
+    "lock",
+    "clock",
+    "down",
+    "medical",
+    "up",
+    "pin",
+    "share",
+    "question",
+    "star",
+    "info",
+    "sync",
+    "shield",
+    "heart",
+    "cog",
+    "undo",
+    "right",
+    "left",
+    "dollar",
+    "key",
+    "eye",
+    "sparkle",
+    "bell",
+    "flag",
+    "code",
+    "zap",
+    "ban",
+    "crown"
+  ],
+  "own": {
+    "clock": {
+      "tags": [
+        "mail scheduled",
+        "email history",
+        "recent email",
+        "scheduled email",
+        "email time",
+        "message history",
+        "send later",
+        "clock",
+        "plan"
+      ]
+    },
+    "right": {
+      "tags": [
+        "mail forward",
+        "next email",
+        "forward email",
+        "outgoing email",
+        "move email",
+        "next message",
+        "send on",
+        "pass along",
+        "redirect"
+      ]
+    },
+    "left": {
+      "tags": [
+        "mail reply",
+        "previous email",
+        "email back",
+        "incoming email",
+        "receive email",
+        "previous message",
+        "answer",
+        "respond",
+        "back"
+      ]
+    },
+    "zap": {
+      "tags": [
+        "mail express",
+        "fast email",
+        "instant email",
+        "email power",
+        "email automation",
+        "fast message",
+        "fast delivery",
+        "urgent",
+        "priority"
+      ]
+    },
+    "ban": {
+      "tags": [
+        "spam",
+        "blocked email",
+        "no email",
+        "forbidden email",
+        "not allowed email",
+        "blocked message",
+        "junk mail",
+        "unwanted",
+        "filter"
+      ]
+    }
+  }
+}

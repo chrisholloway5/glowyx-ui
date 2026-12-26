@@ -1,0 +1,14 @@
+{
+  "id": "mail-sparkle",
+  "title": "Mail with spark",
+  "category": "mail",
+  "tags": [
+    "email with ai",
+    "generate email",
+    "smart email",
+    "magic email",
+    "message with ai",
+    "generate message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-sparkle" }]
+}

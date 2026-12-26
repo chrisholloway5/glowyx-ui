@@ -1,0 +1,14 @@
+{
+  "id": "mail-dollar",
+  "title": "Mail with dollar sign",
+  "category": "mail",
+  "tags": [
+    "email price",
+    "email cost",
+    "paid email",
+    "email payment",
+    "message price",
+    "message cost"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-dollar" }]
+}

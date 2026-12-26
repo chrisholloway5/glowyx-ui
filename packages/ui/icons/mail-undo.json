@@ -1,0 +1,15 @@
+{
+  "id": "mail-undo",
+  "title": "Mail with arrow back",
+  "category": "mail",
+  "tags": [
+    "restore email",
+    "undo email",
+    "return email",
+    "revert email",
+    "restore message",
+    "undo message"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "mail" }, { "part": "badge-undo" }]
+}

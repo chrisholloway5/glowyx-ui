@@ -1,0 +1,14 @@
+{
+  "id": "mail-key",
+  "title": "Mail with key",
+  "category": "mail",
+  "tags": [
+    "email access",
+    "email permission",
+    "unlock email",
+    "email credentials",
+    "message access",
+    "message permission"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-key" }]
+}

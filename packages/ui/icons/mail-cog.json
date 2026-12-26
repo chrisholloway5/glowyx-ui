@@ -1,0 +1,14 @@
+{
+  "id": "mail-cog",
+  "title": "Mail settings",
+  "category": "mail",
+  "tags": [
+    "email settings",
+    "configure email",
+    "manage email",
+    "email options",
+    "message settings",
+    "configure message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-gear" }]
+}

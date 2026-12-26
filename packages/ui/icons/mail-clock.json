@@ -1,0 +1,17 @@
+{
+  "id": "mail-clock",
+  "title": "Mail with clock",
+  "category": "mail",
+  "tags": [
+    "mail scheduled",
+    "email history",
+    "recent email",
+    "scheduled email",
+    "email time",
+    "message history",
+    "send later",
+    "clock",
+    "plan"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-clock" }]
+}

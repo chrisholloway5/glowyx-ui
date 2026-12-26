@@ -1,0 +1,7 @@
+{
+  "id": "mail-up",
+  "title": "Mail with arrow up",
+  "category": "mail",
+  "tags": ["upload email", "email up", "send email", "raise email", "upload message", "message up"],
+  "shapes": [{ "part": "mail" }, { "part": "badge-arrow-up" }]
+}

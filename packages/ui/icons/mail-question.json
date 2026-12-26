@@ -1,0 +1,14 @@
+{
+  "id": "mail-question",
+  "title": "Mail with question mark",
+  "category": "mail",
+  "tags": [
+    "email help",
+    "unknown email",
+    "email missing",
+    "which email",
+    "message help",
+    "unknown message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-question" }]
+}

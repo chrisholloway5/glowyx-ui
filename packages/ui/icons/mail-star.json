@@ -1,0 +1,14 @@
+{
+  "id": "mail-star",
+  "title": "Mail with star",
+  "category": "mail",
+  "tags": [
+    "favorite email",
+    "featured email",
+    "best email",
+    "rate email",
+    "favorite message",
+    "featured message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-star" }]
+}

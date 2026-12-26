@@ -1,0 +1,14 @@
+{
+  "id": "mail-home",
+  "title": "Mail with house",
+  "category": "mail",
+  "tags": [
+    "home email",
+    "email at home",
+    "household email",
+    "house email",
+    "home message",
+    "message at home"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-home" }]
+}
