@@ -26,8 +26,9 @@ import {
   useGoneOn,
   useReturnPath,
   useWaitUntil,
+  useReturns,
 } from "glowyx-ui";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { labels as ourLabels, strength as ourStrength } from "./sign-up-card-data";
 import { pretendToSignUp, sampleNote } from "./sign-up-card-sample";
 
@@ -173,14 +174,7 @@ export function SignUpCardForm({
 
   // Back from the next page with the back button, such as to mend the address: the browser shows this one
   // as it was left. A new field is empty, so the password is gone and the rest is there.
-  const [visit, setVisit] = useState(0);
-  useEffect(() => {
-    const onPageShow = ({ persisted }: PageTransitionEvent) => {
-      if (persisted) setVisit((last) => last + 1);
-    };
-    window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+  const visit = useReturns();
 
   /** From the page itself: a password manager may have filled it in before the script was there. */
   const typed = (field: string) =>

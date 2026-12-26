@@ -193,3 +193,12 @@ it("says that it is a sample", async () => {
   await save();
   expect(await screen.findByText(/This is a sample: the password was sent nowhere/)).toBeVisible();
 });
+
+it("takes the password out of a page that comes back from the browser's memory", async () => {
+  render(<NewPassword onSave={answering({ ok: true })} onDone={() => {}} />);
+  await save();
+  const event = new Event("pageshow");
+  Object.assign(event, { persisted: true });
+  act(() => void window.dispatchEvent(event));
+  expect(password()).toHaveValue("");
+});

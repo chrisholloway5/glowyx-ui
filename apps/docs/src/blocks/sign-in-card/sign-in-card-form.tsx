@@ -24,9 +24,10 @@ import {
   usePasskey,
   useReturnPath,
   useWaitUntil,
+  useReturns,
 } from "glowyx-ui";
 import { KeyRoundIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { labels as ourLabels } from "./sign-in-card-data";
 import { pretendToSignIn, sampleNote } from "./sign-in-card-sample";
 
@@ -159,14 +160,7 @@ export function SignInCardForm({
 
   // Back from the page behind the door with the back button: the browser shows this one as it was left,
   // with the password in it. A new field is empty.
-  const [visit, setVisit] = useState(0);
-  useEffect(() => {
-    const onPageShow = ({ persisted }: PageTransitionEvent) => {
-      if (persisted) setVisit((last) => last + 1);
-    };
-    window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+  const visit = useReturns();
 
   const problem =
     way === "passkey"

@@ -27,6 +27,7 @@ import {
   useGoneOn,
   useReturnPath,
   useStepFocus,
+  useReturns,
   useWaitUntil,
 } from "glowyx-ui";
 import { UnlinkIcon } from "lucide-react";
@@ -229,6 +230,9 @@ export function NewPasswordForm({
   useGoneOn(pending && !done, reset);
 
   // A field that somebody passes by is no mistake. It is one after a press on the button.
+  // Back with the back button, the browser shows this page as it was left. A new field is empty.
+  const visit = useReturns();
+
   const pressed = useRef(false);
   const isGoodEnough = (value: unknown) =>
     value
@@ -345,7 +349,7 @@ export function NewPasswordForm({
         {givenToken !== undefined && <input type="hidden" name={tokenName} value={givenToken} />}
         {/* Its field tells password managers which entry to change, or they save a second one. */}
         <AuthIdentity value={account} />
-        <Field name="password" validate={isGoodEnough}>
+        <Field key={visit} name="password" validate={isGoodEnough}>
           <FieldLabel>{labels.password}</FieldLabel>
           <PasswordField
             aria-required
