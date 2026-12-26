@@ -404,6 +404,17 @@ export class Drafter {
     );
   }
 
+  /** Whether a box shows more than fills: a line, round corners, a shadow. */
+  #hasEdge(look: Look, box: Rect): boolean {
+    const { soft, rings } = look.shadows();
+    const { patches } = look.ground(box, () => {});
+    return (
+      look.border(box, () => {}) !== undefined ||
+      look.px("border-top-left-radius") > 0 ||
+      soft.length + rings.length + patches.length > 0
+    );
+  }
+
   /** A box without content that is cut to a shape: the shape, with the box's fills. */
   #cut(cut: Exclude<Cut, string>, raw: RawBox, look: Look, common: Common): Draft[] {
     const subpaths = moved(cut.data, [1, 0, 0, 1, 0, 0]);
@@ -462,10 +473,11 @@ export class Drafter {
     if (raw.turned && raw.kids.length === 0) return this.#turned(raw.turned, raw.box, look, common);
     const clip = look.of("clip-path");
     const cut = clip.startsWith("url") ? "whole" : cutOf(clip, raw.box);
-    if (typeof cut === "object" && raw.kids.length === 0) return this.#cut(cut, raw, look, common);
-    // Around content only a plain rectangle can cut: a frame that hides what lies outside it.
+    const isPlain = raw.kids.length === 0 && !this.#hasEdge(look, raw.box);
+    if (typeof cut === "object" && isPlain) return this.#cut(cut, raw, look, common);
+    // Around more than a fill only a plain rectangle can cut: a frame that hides what lies outside it.
     const pane = typeof cut === "object" ? rectangleOf(cut) : undefined;
-    if (cut !== "whole" && (!pane || this.paints(look, raw.box))) this.#odd("a clip path");
+    if (cut !== "whole" && !pane) this.#odd("a clip path");
     if (raw.image) {
       const known = [...this.pictures].find(([, { source }]) => source === raw.image)?.[0];
       const name = known ?? `${this.#names}-${this.pictures.size}`;
@@ -484,7 +496,11 @@ export class Drafter {
     if (pane) {
       const [x, y] = raw.box;
       const box: Rect = [pane[0] + x, pane[1] + y, pane[2], pane[3]];
-      return kids.length > 0 ? [{ ...common, is: "box", look, kids, box, cuts: true }] : [];
+      const { stack: _, ...whole }: BoxDraft = { ...common, is: "box", look, kids, loose: true };
+      const inside = this.paints(look, raw.box) ? [{ ...whole, opacity: 1 }] : kids;
+      return inside.length > 0
+        ? [{ ...common, is: "box", look, kids: inside, box, cuts: true }]
+        : [];
     }
     if (root) return [{ ...common, is: "box", look, kids }];
 
@@ -747,7 +763,7 @@ export class Drafter {
     const at = boundsOf(lines);
     const cap = look.of("stroke-linecap");
     const join = look.of("stroke-linejoin");
-    const rule = look.of("fill-rule") === "evenodd" ? "EVENODD" : "NONZERO";
+    const rule = shape.rule ?? (look.of("fill-rule") === "evenodd" ? "EVENODD" : "NONZERO");
     // Only a line may stay open. A fill closes it, and then the line would close too.
     const open = subpaths.some(({ closed }) => !closed);
     if (fill && drawn && open) this.#odd("an open line with a fill");

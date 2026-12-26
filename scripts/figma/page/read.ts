@@ -2,6 +2,7 @@
  * Runs inside the page: says what is drawn there, as plain data that Node makes layers from. Built by
  * scripts/figma/open.ts and put on `window.figmaRead`.
  */
+import { cutOf } from "../clips.ts";
 import { MAPPED, PROPS } from "./props.ts";
 
 export type Rect = readonly [x: number, y: number, width: number, height: number];
@@ -64,6 +65,8 @@ export interface RawShape {
   is: "shape";
   key: string;
   data: string;
+  /** Set when a shape in it is a hole, whatever the sheet says of its fill. */
+  rule?: "EVENODD";
   /** The dashes of its line and where they begin, in its own units. */
   dashes?: { pattern: number[]; offset: number };
   matrix: readonly [number, number, number, number, number, number];
@@ -199,10 +202,19 @@ function pathOf(shape: SVGGeometryElement): string {
   }
 }
 
+/** A plain rectangle that the sheet cuts to a shape is that shape, from the rectangle's corner. */
+function cutRect(shape: SVGGeometryElement) {
+  const { clipPath, x, y, width, height } = getComputedStyle(shape);
+  if (!(shape instanceof SVGRectElement) || !/^(polygon|inset)/.test(clipPath)) return undefined;
+  const cut = cutOf(clipPath, [0, 0, number(width), number(height)]);
+  return typeof cut === "object" ? { ...cut, x: number(x), y: number(y) } : undefined;
+}
+
 /** The part of the page that a clip path leaves, when it is a plain rectangle, or that it is another shape. */
 function clipOf(element: Element): Rect | "shape" | undefined {
-  const id = /^url\("?#([^")]+)"?\)$/.exec(getComputedStyle(element).clipPath)?.[1];
-  if (!id) return undefined;
+  const { clipPath } = getComputedStyle(element);
+  const id = /^url\("?#([^")]+)"?\)$/.exec(clipPath)?.[1];
+  if (!id) return cutOf(clipPath, [0, 0, 1, 1]) === "whole" ? undefined : "shape";
   const [rect, ...others] = document.getElementById(id)?.children ?? [];
   if (!(rect instanceof SVGRectElement) || others.length > 0) return "shape";
   const matrix = (element as SVGGraphicsElement).getScreenCTM();
@@ -239,7 +251,8 @@ function drawings(
     const style = getComputedStyle(element);
     if (style.display === "none" || Number(style.opacity) === 0) continue;
     const key = keyOf(element);
-    const cut = clipOf(element) ?? clip;
+    const shape = element instanceof SVGGeometryElement ? cutRect(element) : undefined;
+    const cut = (shape ? undefined : clipOf(element)) ?? clip;
     if (element instanceof SVGTextElement) {
       const text = element.textContent?.trim();
       const matrix = element.getScreenCTM();
@@ -256,14 +269,15 @@ function drawings(
       });
     } else if (element instanceof SVGGeometryElement) {
       const matrix = element.getScreenCTM();
-      const data = pathOf(element);
+      const data = shape?.data ?? pathOf(element);
       if (!matrix || !data || style.visibility === "hidden") continue;
-      const { a, b, c, d, e, f } = matrix;
+      const { a, b, c, d, e, f } = matrix.translate(shape?.x ?? 0, shape?.y ?? 0);
       const dashes = dashesOf(element, style);
       found.push({
         is: "shape",
         key,
         data,
+        ...(shape?.rule === "EVENODD" && { rule: shape.rule }),
         ...(dashes && { dashes }),
         matrix: [a, b, c, d, e, f],
         within,
