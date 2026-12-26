@@ -138,6 +138,7 @@ const token = (name: string, type: Token["type"]): Token => ({
 export const smallDyes: Dyes = makeDyes(
   [
     ...[token("primary", "color"), token("card", "color"), token("button-bg", "color")],
+    token("veil", "color"),
     ...[token("control", "size"), token("button-height", "size"), token("corner", "radius")],
     ...[token("shadow-sm", "shadow"), token("title-weight", "number")],
   ],
@@ -150,13 +151,17 @@ const variable = (name: string, light: KitVariable["light"], dark?: KitVariable[
   type: dark === undefined ? ("FLOAT" as const) : ("COLOR" as const),
 });
 
-/** `primary` is blue by day and light blue by night, `card` white and black, `control` 36 pixels. */
+/**
+ * `primary` is blue by day and light blue by night, `card` white and black, `veil` half of that, and
+ * `control` 36 pixels.
+ */
 export const smallPalette = (): Palette =>
   new Palette(
     [
       variable("primary", [0, 0, 1, 1], [0.6, 0.6, 1, 1]),
       variable("card", [1, 1, 1, 1], [0, 0, 0, 1]),
       variable("button-bg", [1, 1, 1, 1], [0, 0, 0, 1]),
+      variable("veil", [1, 1, 1, 0.5], [0, 0, 0, 0.5]),
       variable("control", 36),
       variable("button-height", 40),
       variable("corner", 8),

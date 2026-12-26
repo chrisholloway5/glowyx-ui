@@ -51,7 +51,19 @@ describe("a fill", () => {
       light: [0, 0, 1, 0.1],
       dark: [0.6, 0.6, 1, 0.1],
       made: true,
+      thin: { of: "primary", percent: 10 },
     });
+  });
+
+  it("doesn't follow one that is see-through itself, for Figma would leave that as it is", () => {
+    const { look, palette, hear } = lookOf({
+      look: { "background-color": "rgba(255, 255, 255, 0.1)" },
+      night: { "background-color": "rgba(0, 0, 0, 0.1)" },
+      dyed: [{ colours: { "background-color": dyeOf("veil").replace(")", " / 0.2)") } }],
+    });
+    expect(look.fills(box, hear)).toMatchObject([{ variable: "mixed-veil-20" }]);
+    expect(palette.made.get("mixed-veil-20")).toMatchObject({ light: [1, 1, 1, 0.1] });
+    expect(palette.made.get("mixed-veil-20")).not.toHaveProperty("thin");
   });
 
   it("is a plain colour when it is the same by day and by night and nothing is behind it", () => {

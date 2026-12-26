@@ -17,7 +17,12 @@ export interface VariableAlias {
   readonly type: "VARIABLE_ALIAS";
   readonly id: string;
 }
-export type VariableValue = boolean | string | number | Rgb | Rgb1 | VariableAlias;
+/** So many percent of another colour. */
+export interface ComposedColor {
+  readonly color: VariableAlias;
+  readonly opacity: number;
+}
+export type VariableValue = boolean | string | number | Rgb | Rgb1 | VariableAlias | ComposedColor;
 export type VariableType = "BOOLEAN" | "COLOR" | "FLOAT" | "STRING";
 
 export interface SolidPaint {

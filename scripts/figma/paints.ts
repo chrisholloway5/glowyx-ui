@@ -158,6 +158,9 @@ export class Palette {
       const what = plain
         ? `${percent}% of --${thinned?.name}.`
         : `A mix of others: #${hex(day)} by day, #${hex(night)} by night.`;
+      // Figma takes a part of a colour, but only of one that isn't see-through already.
+      const whole = plain && thinned ? this.#known.get(thinned.name) : undefined;
+      const isSolid = whole?.every(([, , , alpha]) => alpha > 0.998);
       this.made.set(name, {
         name,
         path: `mixed/${name.slice("mixed-".length)}`,
@@ -168,6 +171,7 @@ export class Palette {
         description: `${what} The library works it out where it is used and has no variable for it.`,
         scopes: ["ALL_SCOPES"],
         made: true,
+        ...(thinned && isSolid && { thin: { of: thinned.name, percent } }),
       });
     }
     return name;

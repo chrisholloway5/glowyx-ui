@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { ComponentNode, Effect, FrameNode, TextNode } from "../../../apps/figma/src/api.ts";
+import type {
+  ComponentNode,
+  Effect,
+  FrameNode,
+  TextNode,
+  Variable,
+} from "../../../apps/figma/src/api.ts";
 import { plans } from "./document.ts";
 import { makeStandIn } from "./figma.ts";
 import type { StandInFrame } from "./nodes.ts";
@@ -78,6 +84,23 @@ describe("the stand-in refuses what Figma refuses", () => {
     figma.variables.createVariable("core/primary", collection, "COLOR");
     expect(() => figma.variables.createVariable("core/primary", collection, "COLOR")).toThrow();
     expect(() => figma.variables.createVariable("a.b", collection, "COLOR")).toThrow(/invalid/);
+  });
+
+  it("a part of a colour that is no part, or of what is no colour", () => {
+    const { figma } = makeStandIn();
+    const collection = figma.variables.createVariableCollection("Colours");
+    const [blue, faint, size] = (["COLOR", "COLOR", "FLOAT"] as const).map((type, at) =>
+      figma.variables.createVariable(`one/${at}`, collection, type),
+    ) as [Variable, Variable, Variable];
+    const set = (of: Variable, opacity: number) => () =>
+      faint.setValueForMode(collection.defaultModeId, {
+        color: figma.variables.createVariableAlias(of),
+        opacity,
+      });
+    expect(set(blue, 40)).not.toThrow();
+    expect(set(blue, 140)).toThrow(/0 to 100/);
+    expect(set(size, 40)).toThrow(/same type/);
+    expect(set(faint, 40)).toThrow(/follow itself/);
   });
 
   it("a page that hasn't been loaded", () => {

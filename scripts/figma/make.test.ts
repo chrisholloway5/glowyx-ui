@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SolidPaint } from "../../apps/figma/src/api.ts";
-import type { Kit, KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
+import type { Kit, KitFrame, KitNode, KitVariable } from "../../apps/figma/src/kit.ts";
 import { makeKit, type Wish } from "../../apps/figma/src/make.ts";
 import { markOf } from "../../apps/figma/src/marks.ts";
 import { sourceOf } from "./gather.ts";
@@ -52,6 +52,17 @@ function only(node: KitFrame): Kit {
   };
   return smallKit({ parts: { ...kit.parts, card: { component, pictures: {} } } as Kit["parts"] });
 }
+/** The small kit with a tenth of its main colour, which the library has no variable for. */
+function withPart(): Kit {
+  const kit = smallKit();
+  const part: KitVariable = {
+    ...{ name: "mixed-primary-10", path: "mixed/primary-10", collection: "Colours" },
+    ...{ type: "COLOR", description: "10% of --primary.", scopes: ["ALL_SCOPES"], made: true },
+    ...{ light: [0.2, 0.2, 0.2, 0.1], dark: [0.8, 0.8, 0.8, 0.1] },
+    thin: { of: "primary", percent: 10 },
+  };
+  return smallKit({ variables: [...kit.variables, part] });
+}
 /** Everything there is, as a person sees it: names, and how it lies together. */
 const outline = (document: Document) =>
   JSON.stringify([
@@ -89,6 +100,28 @@ describe("where a plan has modes and pages enough", () => {
       { type: "VARIABLE_ALIAS", id: primary?.id },
       { type: "VARIABLE_ALIAS", id: primary?.id },
     ]);
+  });
+
+  it.each([["professional"], ["starter"]] as const)(
+    "lets a part of a colour follow that colour, on the %s plan",
+    async (plan) => {
+      const { document } = await made({ plan: plans[plan] }, withPart());
+      const parts = document.variables.filter(({ name }) => name === "mixed/primary-10");
+      const shown = parts.flatMap((one) => [one.value("Light"), one.value("Dark")]);
+      expect(shown).toContainEqual({ r: 0.2, g: 0.2, b: 0.2, a: 0.1 });
+      expect(shown).toContainEqual({ r: 0.8, g: 0.8, b: 0.8, a: 0.1 });
+      const [primary] = document.variables.filter(({ name }) => name === "core/primary");
+      const [mode = ""] = primary?.values.keys() ?? [];
+      primary?.setValueForMode(mode, { r: 1, g: 0, b: 0, a: 1 });
+      expect(parts.map((one) => one.value("Light"))).toContainEqual({ r: 1, g: 0, b: 0, a: 0.1 });
+    },
+  );
+
+  it("gives a part of a colour its value where Figma can't take a part of another", async () => {
+    const { document, report } = await made({ parts: false }, withPart());
+    const part = document.variables.find(({ name }) => name === "mixed/primary-10");
+    expect(part?.value("Dark")).toEqual({ r: 0.8, g: 0.8, b: 0.8, a: 0.1 });
+    expect(report.notes).toEqual([]);
   });
 
   it("makes a page for each category, with one set for each component", async () => {

@@ -1,9 +1,11 @@
 /** Variables, collections and styles of the stand-in. */
 import type {
+  ComposedColor,
   Effect,
   FontName,
   LetterSpacing,
   LineHeight,
+  Rgb1,
   TextField,
   VariableAlias,
   VariableType,
@@ -21,6 +23,8 @@ const SCOPES = [
 ];
 const isAlias = (value: VariableValue): value is VariableAlias =>
   typeof value === "object" && "type" in value;
+const isPart = (value: VariableValue): value is ComposedColor =>
+  typeof value === "object" && "opacity" in value;
 
 /** A slash makes a folder, and Figma takes none of these: . { } */
 function checkName(where: string, name: string): void {
@@ -113,26 +117,35 @@ export class StandInVariable extends Marked {
     this.alive(where);
     if (!this.collection.modes.some((mode) => mode.modeId === modeId))
       throw new Refused(where, `the collection has no mode "${modeId}"`);
-    if (isAlias(value)) {
-      const other = this.collection.document.variable(value.id);
-      if (!other) throw new Refused(where, `no variable has the id "${value.id}"`);
+    if (isPart(value)) {
+      if (!this.collection.document.parts)
+        throw new Refused(where, 'Property "value" failed validation: Unrecognized key "opacity"');
+      checkNumber(where, value.opacity, 0);
+      if (value.opacity > 100)
+        throw new Refused(where, `an opacity goes from 0 to 100, not ${value.opacity}`);
+    }
+    const alias = isPart(value) ? value.color : value;
+    if (isAlias(alias)) {
+      const other = this.collection.document.variable(alias.id);
+      if (!other) throw new Refused(where, `no variable has the id "${alias.id}"`);
       if (other.resolvedType !== this.resolvedType)
         throw new Refused(where, `an alias needs the same type: ${other.name}`);
       for (let at: StandInVariable | undefined = other; at; at = at.follows())
         if (at === this) throw new Refused(where, `"${this.name}" would follow itself`);
     } else if (this.resolvedType === "COLOR") {
-      if (typeof value !== "object") throw new Refused(where, "a colour needs r, g, b and a");
-      checkColour(where, value, "a" in value);
+      if (typeof alias !== "object") throw new Refused(where, "a colour needs r, g, b and a");
+      checkColour(where, alias, "a" in alias);
     } else if (this.resolvedType === "FLOAT") checkNumber(where, value);
     else if (typeof value !== this.resolvedType.toLowerCase())
       throw new Refused(where, `${String(value)} is no ${this.resolvedType}`);
     this.values.set(modeId, value);
   }
-  /** The variable it is an alias of, in its first mode. */
+  /** The variable it is an alias or a part of, in its first mode. */
   follows(): StandInVariable | undefined {
     const value = this.values.get(this.collection.defaultModeId);
-    return value !== undefined && isAlias(value)
-      ? this.collection.document.variable(value.id)
+    const alias = value !== undefined && isPart(value) ? value.color : value;
+    return alias !== undefined && isAlias(alias)
+      ? this.collection.document.variable(alias.id)
       : undefined;
   }
   /** What it comes to in a mode of this name, or in the first. */
@@ -140,9 +153,14 @@ export class StandInVariable extends Marked {
     const { modes, defaultModeId } = this.collection;
     const id = modes.find(({ name }) => name === mode)?.modeId ?? defaultModeId;
     const value = this.values.get(id) as VariableValue;
-    return isAlias(value)
-      ? (this.collection.document.variable(value.id) as StandInVariable).value(mode)
-      : value;
+    const of = ({ id }: VariableAlias) =>
+      (this.collection.document.variable(id) as StandInVariable).value(mode);
+    if (isPart(value)) {
+      const whole = of(value.color) as Rgb1;
+      // One that is see-through already stays as it is.
+      return (whole.a ?? 1) < 1 ? whole : { ...whole, a: value.opacity / 100 };
+    }
+    return isAlias(value) ? of(value) : value;
   }
   number(): number {
     return Number(this.value());

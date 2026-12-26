@@ -84,6 +84,8 @@ export class Document {
   readonly effectStyles: StandInEffectStyle[] = [];
   readonly images = new Map<string, Uint8Array>();
   readonly loaded = new Set<string>();
+  /** Whether a variable may be so many percent of another. Figma has that since September 2026. */
+  parts = true;
   #last = 0;
 
   constructor(plan: Plan, fonts: readonly FontName[], measure: Measure) {

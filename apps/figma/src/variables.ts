@@ -95,12 +95,25 @@ function fill(
   }
   for (const about of wanted) {
     const variable = found.get(about.name) as Variable;
-    const follows = about.alias === undefined ? undefined : found.get(about.alias);
-    const [light, dark] = [about.light, about.dark ?? about.light];
-    const value = (own: KitValue) =>
-      follows ? figma.variables.createVariableAlias(follows) : figmaValue(own);
-    variable.setValueForMode(day, value(suffix === "/dark" ? dark : light));
-    if (night !== null) variable.setValueForMode(night, value(dark));
+    const { alias, thin, light, dark = light } = about;
+    const aliasOf = (name: string | undefined) => {
+      const other = name === undefined ? undefined : found.get(name);
+      return other && figma.variables.createVariableAlias(other);
+    };
+    const [follows, whole] = [aliasOf(alias), aliasOf(thin?.of)];
+    const set = (mode: string, own: KitValue) => {
+      if (whole && thin) {
+        try {
+          variable.setValueForMode(mode, { color: whole, opacity: thin.percent });
+          return;
+        } catch {
+          // A Figma from before September 2026 knows no part of another colour. It gets the value.
+        }
+      }
+      variable.setValueForMode(mode, follows ?? figmaValue(own));
+    };
+    set(day, suffix === "/dark" ? dark : light);
+    if (night !== null) set(night, dark);
   }
   return found;
 }

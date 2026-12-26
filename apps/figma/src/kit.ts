@@ -24,6 +24,8 @@ export interface KitVariable {
   dark?: KitValue;
   /** The variable whose value it has until somebody sets it. */
   alias?: string;
+  /** The variable that it is so many percent of, for a colour that is see-through. */
+  thin?: { readonly of: string; readonly percent: number };
   description: string;
   /** In which of Figma's lists it is offered. */
   scopes: readonly string[];

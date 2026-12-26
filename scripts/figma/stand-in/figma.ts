@@ -30,6 +30,8 @@ export interface StandInOptions {
   fonts?: readonly FontName[];
   /** How large a text is. Without it a letter is a bit more than half as wide as it is high. */
   measure?: Measure;
+  /** Whether a variable may be so many percent of another. */
+  parts?: boolean;
 }
 
 const roughly: Measure = (text, wide) => {
@@ -51,8 +53,10 @@ export function makeStandIn({
   plan = plans.professional,
   fonts = standInFonts,
   measure = roughly,
+  parts = true,
 }: StandInOptions = {}): StandIn {
   const document = new Document(plan, fonts, measure);
+  document.parts = parts;
   const first = new StandInPage(document, "Page 1");
   first.loaded = true;
   document.pages.push(first);
