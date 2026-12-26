@@ -1636,6 +1636,10 @@
       "types": "./dist/components/ui/number-text.d.ts",
       "default": "./dist/components/ui/number-text.js"
     },
+    "./numbered-clauses": {
+      "types": "./dist/components/ui/numbered-clauses.d.ts",
+      "default": "./dist/components/ui/numbered-clauses.js"
+    },
     "./nutrition-table": {
       "types": "./dist/components/ui/nutrition-table.d.ts",
       "default": "./dist/components/ui/nutrition-table.js"

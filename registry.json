@@ -6886,6 +6886,26 @@
       ]
     },
     {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal Page",
+      "description": "Terms or a privacy notice with numbered clauses, contents and dates of change.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page-print.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "logos-row",
       "type": "registry:block",
       "title": "Logos in a Row",
@@ -9064,6 +9084,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/number-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "numbered-clauses",
+      "type": "registry:ui",
+      "title": "Numbered Clauses",
+      "description": "Terms and contracts with numbers like 2.1(a), and references that keep up.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/numbered-clauses.tsx",
           "type": "registry:ui"
         }
       ]

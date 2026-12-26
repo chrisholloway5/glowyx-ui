@@ -42,6 +42,8 @@ export const blocks = {
     import("../blocks/hero-screen-below/hero-screen-below.tsx").then((file) => ({
       default: file.HeroScreenBelow,
     })),
+  "legal-page": () =>
+    import("../blocks/legal-page/legal-page.tsx").then((file) => ({ default: file.LegalPage })),
   "logos-row": () =>
     import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
   "page-intro-plain": () =>

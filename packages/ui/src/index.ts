@@ -4048,6 +4048,17 @@ export {
   type NumberTextProps,
 } from "./components/ui/number-text.js";
 export {
+  Clause,
+  type ClauseOwnProps,
+  type ClauseProps,
+  ClauseRef,
+  type ClauseRefOwnProps,
+  type ClauseRefProps,
+  Clauses,
+  type ClausesOwnProps,
+  type ClausesProps,
+} from "./components/ui/numbered-clauses.js";
+export {
   type Ingredient,
   IngredientList,
   type IngredientListLabels,

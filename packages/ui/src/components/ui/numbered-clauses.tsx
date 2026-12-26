@@ -54,7 +54,7 @@ export type ClausesProps = ClausesOwnProps & Omit<PartProps<"ol">, "start">;
 
 export interface ClauseOwnProps {
   /** A few words that say what it is about: a heading. */
-  title?: ReactNode;
+  title?: ReactNode | undefined;
   /** Its address on the page, by which a `ClauseRef` finds it. Keep it when the number changes. */
   id?: string | undefined;
   /** Its number, where it isn't the next one. Those after it go on from there. */
@@ -71,7 +71,7 @@ export interface ClauseRefOwnProps {
    * The words before the number, which belong to the link: `clause` gives "clause 2.1". Or a function that
    * gets the number, for a language that puts it elsewhere. Default: the number alone.
    */
-  children?: ReactNode | ((number: string) => ReactNode);
+  children?: (ReactNode | ((number: string) => ReactNode)) | undefined;
 }
 export type ClauseRefProps = ClauseRefOwnProps & Omit<LinkProps, "href" | "children">;
 

@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->579 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->580 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -26,10 +26,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (37) ·
 [Commerce](#commerce) (48) ·
 [Templates](#templates) (1) ·
-[Website sections](#website-sections) (17) ·
+[Website sections](#website-sections) (18) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
-[Typography](#typography) (19) ·
+[Typography](#typography) (20) ·
 [Fonts and pairings](#fonts-and-pairings) (150) ·
 [Hooks](#hooks) (104)
 
@@ -691,6 +691,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
+| [Legal Page](https://glowyx-ui.com/docs/blocks/legal-page/) | Terms or a privacy notice with numbered clauses, contents and dates of change. |
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
 | [Page Opening](https://glowyx-ui.com/docs/blocks/page-intro-plain/) | The top of an inside page: where people are, its title and one sentence. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
@@ -745,6 +746,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Link Overlay](https://glowyx-ui.com/docs/components/link-overlay/) | Makes a whole card or row open one link, with other links in it still working. |
 | [List](https://glowyx-ui.com/docs/components/list/) | Bulleted, numbered and icon lists for text, with marks that line up at any length. |
 | [Number Text](https://glowyx-ui.com/docs/components/number-text/) | Writes numbers, percentages, units and file sizes as the reader's language does. |
+| [Numbered Clauses](https://glowyx-ui.com/docs/components/numbered-clauses/) | Terms and contracts with numbers like 2.1(a), and references that keep up. |
 | [Prose](https://glowyx-ui.com/docs/components/prose/) | Styles a whole text from Markdown or a CMS, and leaves components inside it alone. |
 | [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/) | Lifts a sentence out of an article and shows it large beside the text. |
 | [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |

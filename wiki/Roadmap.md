@@ -25,11 +25,11 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | With what is being made | Goal | Planned for |
 |:---|---:|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 597 | 621 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 599 | 621 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 1 | 1 | 10 or more | 0.3.0 |
 | **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | 1,245 | 1,245 | **7,131** | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 533 | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | 636 | 658 | 644 | 2,000 or more | 0.6.0 |
+| **CSS variables**: settings for colours, sizes and corners | 636 | 660 | 644 | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | being made | one | 0.3.0 |
 | **Themes**: ready-made looks | 1 | 1 | 1 | 60 or more | 0.6.0 |
 | **Hooks**: small helpers for developers | 102 | 104 | 104 | 200 or more | no version yet |
@@ -162,18 +162,18 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 180 more React components, 1 more whole template, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 182 more React components, 1 more whole template, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 579 | 163 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,320 | 7,136 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 580 | 164 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,326 | 7,142 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 658 | 22 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 19 | 18 | Parts of a page and whole pages, to copy |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 660 | 24 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 579 by group</summary>
+<summary>The 580 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -192,7 +192,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 48 | 16 | Cart, Voucher, Product Grid, Product Filters, Size Guide, Review Form |
-| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 19 | 8 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
+| [Typography](https://glowyx-ui.com/docs/categories/typography/) | 20 | 9 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
 </details>
 

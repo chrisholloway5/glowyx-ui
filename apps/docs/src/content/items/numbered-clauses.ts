@@ -95,7 +95,7 @@ export default {
     {
       id: "real-numbers",
       title: "Numbers that can be quoted",
-      text: "The numbers are text in the page, on the server too: they are found by a search, come along when somebody copies the words, and are read aloud. Numbers that CSS writes can do none of that. They are worked out from what stands in what, so a new clause moves those after it, and every `ClauseRef` with them, also one that stands before the clause it names.",
+      text: "The numbers are text in the page, on the server too: they are found by a search, come along when somebody copies the words, and are read aloud. Numbers that CSS writes can do none of that. They are worked out from what stands in what, so a new clause moves those after it, and every `ClauseRef` with them, also one that stands before the clause it names. For that, write the clauses themselves into `Clauses`: one that a client component of your own draws is numbered too, but a reference further up learns of it only once the page is awake.",
     },
     {
       id: "ids",

@@ -626,6 +626,7 @@ import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
 import layoutToggleIconsItem from "../content/items/layout-toggle-icons.ts";
+import legalPageItem from "../content/items/legal-page.ts";
 import levelIconsItem from "../content/items/level-icons.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
@@ -719,6 +720,7 @@ import numberPadItem from "../content/items/number-pad.ts";
 import numberScrubItem from "../content/items/number-scrub.ts";
 import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
+import numberedClausesItem from "../content/items/numbered-clauses.ts";
 import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
@@ -1869,6 +1871,7 @@ export const items = listOf(
   featuresRowsItem,
   featuresTabsItem,
   heroScreenBelowItem,
+  legalPageItem,
   logosRowItem,
   pageIntroPlainItem,
   pricingCardsItem,
@@ -2012,6 +2015,7 @@ export const items = listOf(
   fontNotoSerifScItem,
   fontNotoSerifTcItem,
   numberTextItem,
+  numberedClausesItem,
   fontNunitoItem,
   fontOnestItem,
   fontOpenSansItem,

@@ -17,8 +17,8 @@ export default function NumberedClausesBasic() {
           the tool is worth.
         </Clause>
         <Clause>
-          Repairs are free if you tell us what happened. <ClauseRef to="care" /> says what we count
-          as damage.
+          Repairs are free if you tell us what happened. What we count as damage is in{" "}
+          <ClauseRef to="care">clause</ClauseRef>.
         </Clause>
       </Clause>
       <Clause title="Care" id="care">

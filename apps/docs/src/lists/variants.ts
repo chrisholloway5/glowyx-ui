@@ -302,6 +302,7 @@ export const drawings = {
   "number-pad": () => import("../variants/number-pad.tsx"),
   "number-scrub": () => import("../variants/number-scrub.tsx"),
   "number-text": () => import("../variants/number-text.tsx"),
+  "numbered-clauses": () => import("../variants/numbered-clauses.tsx"),
   "nutrition-table": () => import("../variants/nutrition-table.tsx"),
   "open-close-icons": () => import("../variants/open-close-icons.tsx"),
   "opening-hours": () => import("../variants/opening-hours.tsx"),
