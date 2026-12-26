@@ -35,6 +35,7 @@ testSectionContract(BentoLocal, {
     labels.hours,
     labels.closed,
     labels.closedDay,
+    labels.localTime,
     labels.to,
   ],
 });

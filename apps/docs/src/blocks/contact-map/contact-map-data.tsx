@@ -168,6 +168,8 @@ export const labels = {
   opens: (time: string, day?: string) =>
     day ? `Closed, opens ${day} at ${time}` : `Closed, opens at ${time}`,
   closed: "Closed",
+  /** Behind the time, for a reader whose clock shows another one. */
+  localTime: "local time",
   closedDay: "Closed",
   everyDay: "Every day",
   to: "to",

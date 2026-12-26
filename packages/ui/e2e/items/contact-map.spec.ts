@@ -76,9 +76,10 @@ test.describe(() => {
   test.use({ timezoneId: "Asia/Tokyo" });
   test("says by the clock of the place whether it is open", { tag }, async ({ page }) => {
     await openPiece(page, show);
-    await expect(page.getByText("Open, closes at 19:00")).toBeVisible();
+    // And says to a reader in Tokyo whose clock is meant.
+    await expect(page.getByText("Open, closes at 19:00 (local time)")).toBeVisible();
     await openPiece(page, show, { props: { at: "2027-03-11T19:30:00Z" } });
-    await expect(page.getByText("Closed, opens Friday at 08:00")).toBeVisible();
+    await expect(page.getByText(/^Closed, opens tomorrow at 08:00/)).toBeVisible();
   });
 });
 
