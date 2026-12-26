@@ -1,0 +1,49 @@
+name: Every browser
+
+# CI runs every browser test of a piece in Chromium, and those tagged @engines in Firefox and WebKit too. This
+# runs the others in Firefox and WebKit: by hand before a release, and once a week.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: every-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  items:
+    name: ${{ matrix.engine }} (${{ matrix.part }} of 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      REST_OF_ENGINES: 1
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: bash scripts/repo/browsers.sh chromium ${{ matrix.engine }}
+      - run: npx playwright test --project=items-${{ matrix.engine }} --shard=${{ matrix.part }}/8
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: traces-${{ matrix.engine }}-${{ matrix.part }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 3

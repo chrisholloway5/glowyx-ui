@@ -39,7 +39,8 @@ const withApp = { dependencies: ["pieces-app"] };
  * pieces: the checks that hold for every piece, on every example, block and table of variants (needs
  * npm run build).
  * items: what a piece proves by itself, in e2e/items/<id>.spec.ts (needs npm run build). The tests
- * tagged @engines run in Firefox and WebKit as well.
+ * tagged @engines run in Firefox and WebKit as well. With REST_OF_ENGINES=1 those two take all the others
+ * instead (.github/workflows/every-engine.yml).
  * templates: the whole templates, each page of each as a site (needs npm run build, and then
  * node scripts/templates/build.ts).
  * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two, and a template's id leaves
@@ -81,7 +82,7 @@ export default defineConfig({
     ...(["firefox", "webkit"] as const).map((name) => ({
       name: `items-${name}`,
       ...own("items"),
-      grep: /@engines/,
+      ...(process.env.REST_OF_ENGINES ? { grepInvert: /@engines/ } : { grep: /@engines/ }),
       ...withApp,
       use: engine(name === "firefox" ? "Desktop Firefox" : "Desktop Safari"),
     })),
