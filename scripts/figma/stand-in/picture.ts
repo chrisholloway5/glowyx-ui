@@ -287,8 +287,10 @@ export class Picture {
       const behind = blur
         ? `<div style="position:absolute;inset:0;${round};backdrop-filter:blur(${n(blur.radius / 2)}px)"></div>`
         : "";
-      const children =
-        node instanceof StandInFrame ? node.children.map((child) => this.draw(child)).join("") : "";
+      const layers = node instanceof StandInFrame ? [...node.children] : [];
+      if (node instanceof StandInFrame && node.layoutMode !== "NONE" && node.itemReverseZIndex)
+        layers.reverse();
+      const children = layers.map((child) => this.draw(child)).join("");
       const clipped =
         node instanceof StandInFrame && node.clipsContent && children
           ? `<div style="position:absolute;inset:0;overflow:hidden;${round}">${children}</div>`

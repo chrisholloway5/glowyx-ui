@@ -555,6 +555,7 @@ export class StandInFrame extends StandInBox {
   #main: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN" = "MIN";
   #cross: "MIN" | "CENTER" | "MAX" | "BASELINE" = "MIN";
   #inside = false;
+  #turned = false;
   #least: number | null = null;
   #clips = true;
 
@@ -636,6 +637,13 @@ export class StandInFrame extends StandInBox {
   set strokesIncludedInLayout(value: boolean) {
     this.#layout("set_strokesIncludedInLayout");
     this.#inside = value;
+  }
+  get itemReverseZIndex(): boolean {
+    return this.#turned;
+  }
+  set itemReverseZIndex(value: boolean) {
+    this.#layout("set_itemReverseZIndex");
+    this.#turned = value;
   }
   get minHeight(): number | null {
     return this.#least;

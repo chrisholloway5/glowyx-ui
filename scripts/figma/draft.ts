@@ -2,9 +2,10 @@
  * The first half of the way from a page to layers: what the reader saw becomes a tree of things to draw,
  * in the page's own coordinates, with what the sheet says of their sizes. place.ts then lays it out.
  */
-import type { Hold, KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
+import type { KitPath, KitRun, KitVector } from "../../apps/figma/src/kit.ts";
 import { type Cut, cropped, cutOf, rectangleOf } from "./clips.ts";
 import type { Reading } from "./open.ts";
+import { type Stack, stackOf, wrapped } from "./order.ts";
 import { said } from "./page/props.ts";
 import type { RawBox, RawKid, RawLabel, RawShape, RawText, Rect } from "./page/read.ts";
 import { Look, type Palette, svgGradient } from "./paints.ts";
@@ -23,7 +24,10 @@ interface Common {
   grows: boolean;
   /** Sides on which an automatic margin pushes it away: top, right, bottom, left. */
   pushed: readonly [boolean, boolean, boolean, boolean];
-  loose?: { under: boolean; hold?: readonly [Hold, Hold] };
+  /** Takes no room beside the others. */
+  loose?: true;
+  /** When it is painted. Without it, in the page's flow. */
+  stack?: Stack;
   look?: Look;
   opacity: number;
 }
@@ -126,7 +130,8 @@ export class Drafter {
       pushed: [margin("top"), margin("right"), margin("bottom"), margin("left")],
       look,
       opacity: Number(look.of("opacity") || 1),
-      ...(loose && { loose: { under: Number(look.of("z-index")) < 0 } }),
+      stack: stackOf(look),
+      ...(loose && { loose: true as const }),
     };
   }
 
@@ -271,7 +276,8 @@ export class Drafter {
     const common = this.#common(look, box, key.replace(/^.*::/, ""));
     if (content.trim() !== "") {
       const text = this.#paragraph([{ is: "text", key, text: content, lines: [box] }], look);
-      return text ? [{ ...text, ...(common.loose && { loose: common.loose }) }] : [];
+      const { loose, stack } = common;
+      return text ? [{ ...text, ...(stack && { stack }), ...(loose && { loose }) }] : [];
     }
     if (width < 0.05 || height < 0.05 || !this.paints(look, box)) return [];
     if (turned) this.#odd("a turned decoration");
@@ -383,7 +389,7 @@ export class Drafter {
       }
       const exact = [0, 2].every((at) => Math.abs((kid.box[at] ?? 0) - (raw.box[at] ?? 0)) < 0.6);
       if (kid.is !== "text" && exact && same(1) && same(3) && !clips) {
-        const { grows, pushed, loose } = common;
+        const { grows, pushed, loose, stack } = common;
         const saidBoth = kid.said.map((own, at) => (own === "set" ? own : common.said[at])) as [
           Said,
           Said,
@@ -395,6 +401,7 @@ export class Drafter {
             pushed,
             said: saidBoth,
             opacity: kid.opacity * common.opacity,
+            ...(stack && { stack: wrapped(stack, kid.stack) }),
             ...(loose && { loose }),
           },
         ];

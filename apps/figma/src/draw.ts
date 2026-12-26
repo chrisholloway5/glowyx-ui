@@ -210,6 +210,7 @@ export class Pen {
       node.primaryAxisAlignItems = layout.main;
       node.counterAxisAlignItems = layout.cross;
       node.itemSpacing = layout.gap;
+      node.itemReverseZIndex = layout.firstOnTop ?? false;
       const [top, right, bottom, left] = layout.padding;
       node.paddingTop = top;
       node.paddingRight = right;

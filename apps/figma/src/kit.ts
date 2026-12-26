@@ -84,6 +84,8 @@ export interface KitLayout {
   padding: readonly [number, number, number, number];
   main: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN";
   cross: "MIN" | "CENTER" | "MAX";
+  /** Whether an earlier child covers a later one. Without it, it is the other way round. */
+  firstOnTop?: true;
 }
 
 /** A field of a layer that Figma can bind to a number, by the variable's name. */

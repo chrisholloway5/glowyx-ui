@@ -94,7 +94,7 @@ function strayed(
 
 /** The same frame with its children where the browser had them, and no auto layout. */
 function still(frame: KitFrame): KitFrame {
-  const { layout: _, minHeight: __, bound = {}, ...rest } = frame;
+  const { layout, minHeight: _, bound = {}, ...rest } = frame;
   const kept = Object.entries(bound).filter(
     ([field]) => !/^(padding|itemSpacing|minHeight)/.test(field),
   );
@@ -103,11 +103,14 @@ function still(frame: KitFrame): KitFrame {
     across: frame.across === "HUG" ? "FIXED" : frame.across,
     down: frame.down === "HUG" ? "FIXED" : frame.down,
     ...(kept.length > 0 && { bound: Object.fromEntries(kept) }),
-    children: frame.children.map((child) => ({
-      ...child,
-      across: child.across === "FILL" ? "FIXED" : child.across,
-      down: child.down === "FILL" ? (child.kind === "text" ? "HUG" : "FIXED") : child.down,
-    })) as KitNode[],
+    // Without a layout the last one is always on top.
+    children: (layout?.firstOnTop ? [...frame.children].reverse() : frame.children).map(
+      (child) => ({
+        ...child,
+        across: child.across === "FILL" ? "FIXED" : child.across,
+        down: child.down === "FILL" ? (child.kind === "text" ? "HUG" : "FIXED") : child.down,
+      }),
+    ) as KitNode[],
   };
 }
 

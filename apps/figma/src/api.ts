@@ -201,6 +201,7 @@ export interface FrameNode extends BoxNode, Parent {
   set primaryAxisAlignItems(align: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN");
   counterAxisAlignItems: "MIN" | "CENTER" | "MAX" | "BASELINE";
   itemSpacing: number;
+  itemReverseZIndex: boolean;
   paddingTop: number;
   paddingRight: number;
   paddingBottom: number;

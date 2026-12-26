@@ -20,6 +20,7 @@ import type {
 } from "../../apps/figma/src/kit.ts";
 import type { ArtDraft, Axis, BoxDraft, Draft, Drafter, Said, TextDraft } from "./draft.ts";
 import { union } from "./draft.ts";
+import { Order } from "./order.ts";
 import type { Rect } from "./page/read.ts";
 import type { Look } from "./paints.ts";
 
@@ -236,19 +237,51 @@ export class Placer {
   /** What each thing would be as wide or as high as, if only its content counted. */
   readonly #natural = new Map<Item, readonly [number | null, number | null]>();
   readonly #rows = new Map<BoxDraft, Row | undefined>();
+  readonly #order: Order;
+  /** How many things come before each in the element it is in. */
+  readonly #turns = new Map<Draft, number>();
 
   constructor(drafter: Drafter, odd: (what: string) => void) {
     this.#drafter = drafter;
     this.#odd = odd;
+    this.#order = new Order(
+      (draft) =>
+        draft.is !== "box" || draft.image !== undefined || drafter.paints(draft.look, draft.box),
+    );
   }
 
   #flow(box: BoxDraft): Draft[] {
     return box.kids.filter(({ loose }) => !loose);
   }
 
+  /** Whether one thing is painted over another. Nothing when they don't lie over one another. */
+  #covers(one: Draft, other: Draft): boolean | undefined {
+    const first = (this.#turns.get(one) ?? 0) < (this.#turns.get(other) ?? 0);
+    const above = first ? this.#order.above(one, other) : this.#order.above(other, one);
+    return above === undefined ? undefined : (above === "first") === first;
+  }
+
+  /** Whether the earlier things of a row cover the later ones, and never the other way round. */
+  #firstOnTop(items: readonly Item[]): boolean {
+    const under = (item: Item): Draft[] =>
+      item.is === "group" ? item.row.items.flatMap(under) : [item];
+    const lists = items.map(under);
+    let found = false;
+    for (const [at, list] of lists.entries())
+      for (const later of lists.slice(at + 1))
+        for (const one of list)
+          for (const other of later) {
+            const covers = this.#covers(one, other);
+            if (covers === false) return false;
+            found ||= covers === true;
+          }
+    return found;
+  }
+
   #row(box: BoxDraft): Row | undefined {
     if (box.cuts) return undefined;
     if (!this.#rows.has(box)) {
+      for (const [at, kid] of box.kids.entries()) this.#turns.set(kid, at);
       const items = this.#flow(box);
       const room = this.#drafter.room(box.look, box.box);
       const row = items.length > 0 ? rowOf(items, hintsOf(box.look), room) : undefined;
@@ -475,7 +508,7 @@ export class Placer {
       if (both[across] === "FILL" || fits[cross](box)) return this.#node(item, both, from);
       return [this.#aside(item, both, { across, room, from, parent: parent(across) })];
     });
-    return { cross, children };
+    return { cross, children, ...(this.#firstOnTop(items) && { firstOnTop: true as const }) };
   }
 
   /** A child that lies elsewhere than its neighbours, in a frame that holds it there: Figma lines all children up alike. */
@@ -516,7 +549,7 @@ export class Placer {
 
   #group(item: Group, sizing: readonly [Sizing, Sizing], from: Rect): KitFrame {
     const { row, box } = item;
-    const { cross, children } = this.#children(row, sizing, box, box);
+    const { cross, children, firstOnTop } = this.#children(row, sizing, box, box);
     return {
       kind: "frame",
       ...this.#base(item, sizing, from),
@@ -527,6 +560,7 @@ export class Placer {
         padding: [0, 0, 0, 0],
         main: row.main,
         cross,
+        ...(firstOnTop && { firstOnTop }),
       },
       children,
     };
@@ -604,16 +638,24 @@ export class Placer {
       // CSS gives the width of the blur's bell, Figma twice that, as both do for a shadow.
       ...(blur && Number(blur) > 0 && { backdrop: 2 * Number(blur) }),
     };
-    const loose = item.kids.filter((kid) => kid.loose);
     if (item.kids.length === 0 && extra.layers.length === 0)
       return { kind: "rect", ...base, ...paint, ...(Object.keys(bound).length > 0 && { bound }) };
 
     const room = this.#drafter.room(look, box);
     let layout: KitLayout | undefined;
-    let flow: KitNode[] = [];
+    let content: KitNode[];
     if (row) {
       const placed = this.#children(row, sizing, room, box);
-      flow = placed.children;
+      const flow = this.#flow(item);
+      const loose = this.#order.sorted(item.kids.filter((kid) => kid.loose));
+      const lies = (kid: Draft) => flow.map((other) => this.#covers(kid, other));
+      const isUnder = (kid: Draft) => lies(kid).includes(false) && !lies(kid).includes(true);
+      const layersOf = (kids: Draft[]) => kids.flatMap((kid) => this.#loose(kid, box));
+      const under = layersOf(loose.filter(isUnder));
+      const above = layersOf(loose.filter((kid) => !isUnder(kid)));
+      content = placed.firstOnTop
+        ? [...above.reverse(), ...placed.children, ...under.reverse()]
+        : [...under, ...placed.children, ...above];
       const padding = [0, 0, 0, 0] as [number, number, number, number];
       const fields = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"];
       const edge = stroke?.align === "INSIDE" ? stroke.weight : 0;
@@ -640,13 +682,13 @@ export class Placer {
         padding: padding.map(round) as [number, number, number, number],
         main: row.main,
         cross: placed.cross,
+        ...(placed.firstOnTop && { firstOnTop: true as const }),
       };
     } else {
-      flow = this.#flow(item).flatMap((kid) => this.#fixed(kid, box));
+      content = this.#order
+        .sorted(item.kids)
+        .flatMap((kid) => (kid.loose ? this.#loose(kid, box) : this.#fixed(kid, box)));
     }
-    const above = loose.filter((kid) => !kid.loose?.under).flatMap((kid) => this.#loose(kid, box));
-    const under = loose.filter((kid) => kid.loose?.under).flatMap((kid) => this.#loose(kid, box));
-    const content = [...under, ...flow, ...above];
     // Only where something would be cut off: a frame that cuts hides the rings around it too.
     const cuts = clips && content.some((child) => pokesOut(child, width, height));
     const frame: KitFrame = {
@@ -656,7 +698,11 @@ export class Placer {
       ...(cuts && { clips: true as const }),
       ...(layout && { layout }),
       ...(Object.keys(bound).length > 0 && { bound }),
-      children: cuts ? content : [...content, ...extra.layers],
+      children: cuts
+        ? content
+        : layout?.firstOnTop
+          ? [...extra.layers, ...content]
+          : [...content, ...extra.layers],
     };
     const whole =
       soft.some(({ spread }) => spread !== 0) && !(cuts && fills.length > 0)
@@ -730,7 +776,9 @@ export class Placer {
       ...rest,
       ...(radius && { radius }),
       ...(Object.keys(bound).length > 0 && { bound }),
-      children: [surface, ...frame.children],
+      children: frame.layout?.firstOnTop
+        ? [...frame.children, surface]
+        : [surface, ...frame.children],
     };
   }
 
