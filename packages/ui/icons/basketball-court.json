@@ -1,0 +1,12 @@
+{
+  "id": "basketball-court",
+  "title": "Basketball court",
+  "category": "sports",
+  "tags": ["sports hall", "three-point line", "ground", "match"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 1.5] },
+    { "role": "cut", "line": [12, 3.75, 12, 20.25] },
+    { "role": "cut", "path": "M2.25 6.75h.75a5.25 5.25 0 0 1 0 10.5h-.75" },
+    { "role": "cut", "path": "M21.75 6.75h-.75a5.25 5.25 0 0 0 0 10.5h.75" }
+  ]
+}

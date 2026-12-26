@@ -1,0 +1,11 @@
+{
+  "id": "running-track",
+  "title": "Running track",
+  "category": "sports",
+  "tags": ["stadium", "lanes", "athletics", "oval"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 8.25] },
+    { "role": "cut", "rect": [6.75, 8.25, 10.5, 7.5, 3.75] },
+    { "role": "cut", "line": [12, 15.75, 12, 20.25] }
+  ]
+}

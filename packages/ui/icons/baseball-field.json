@@ -1,0 +1,13 @@
+{
+  "id": "baseball-field",
+  "title": "Baseball field",
+  "category": "sports",
+  "tags": ["ground", "bases", "diamond", "infield"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12 20.25L2.5 9.5a1 1 0 0 1 .25-1.5a15 15 0 0 1 18.5 0a1 1 0 0 1 .25 1.5z"
+    },
+    { "role": "cut", "points": [[8, 15.75], [12, 11.25], [16, 15.75]] }
+  ]
+}
