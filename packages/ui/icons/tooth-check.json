@@ -1,0 +1,14 @@
+{
+  "id": "tooth-check",
+  "title": "Tooth with check",
+  "category": "medicine",
+  "tags": [
+    "dentist done",
+    "approved dentist",
+    "confirmed dentist",
+    "dentist complete",
+    "teeth done",
+    "approved teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-check" }]
+}

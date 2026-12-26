@@ -1,0 +1,14 @@
+{
+  "id": "tooth-search",
+  "title": "Tooth search",
+  "category": "medicine",
+  "tags": [
+    "find dentist",
+    "look for dentist",
+    "browse dentist",
+    "dentist lookup",
+    "find teeth",
+    "look for teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-search" }]
+}

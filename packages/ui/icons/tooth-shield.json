@@ -1,0 +1,14 @@
+{
+  "id": "tooth-shield",
+  "title": "Tooth with shield",
+  "category": "medicine",
+  "tags": [
+    "dentist protection",
+    "safe dentist",
+    "dentist security",
+    "insured dentist",
+    "teeth protection",
+    "safe teeth"
+  ],
+  "shapes": [{ "part": "tooth" }, { "part": "badge-shield" }]
+}
