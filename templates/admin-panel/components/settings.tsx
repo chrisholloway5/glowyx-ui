@@ -23,9 +23,8 @@ import {
 } from "glowyx-ui";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { pages } from "@/content/site";
+import { pages, site } from "@/content/site";
 import { act } from "@/lib/act";
-import { people } from "@/lib/pretend";
 import { getSettings, saveSettings } from "@/lib/server";
 import type { Settings } from "@/lib/types";
 import { put, useAnswer } from "@/lib/use-answer";
@@ -87,7 +86,7 @@ function ForEverybody({ saved }: { saved: Settings | undefined }) {
         description={
           mayChange
             ? "Counts for the whole panel once it is saved."
-            : `Only ${people.owner.name} can change these.`
+            : `Only ${site.owner} can change these.`
         }
       >
         <SettingsRow name="goOn" disabled={locked}>

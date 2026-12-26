@@ -58,8 +58,7 @@ test("has its name in one file, so that a change holds everywhere", () => {
       return new RegExp(site.name, "i").test(text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""));
     })
     .map((path) => path.slice(folder.length + 1));
-  // The addresses of its people are the other place: they go with the sample.
-  expect(files.sort()).toEqual(["content/site.ts", "lib/pretend.ts"]);
+  expect(files).toEqual(["content/site.ts"]);
 });
 
 test.describe("the list of orders", () => {
@@ -742,4 +741,35 @@ test("prints an order without what stands round it", async ({ page }) => {
     await expect(page.getByRole("button", { name })).toHaveCount(0);
   }
   await expect(page.getByRole("navigation", { name: "Pages" })).toBeHidden();
+});
+
+test.describe("the tools of a list", () => {
+  for (const [path, width] of [
+    ["/orders/", 1280],
+    ["/orders/", 390],
+    ["/products/", 834],
+  ] as const) {
+    test(`come after ${path} at ${width} px without moving it`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      // Where the table begins, from the first time that it is drawn.
+      await page.addInitScript(() => {
+        const seen = new Set<number>();
+        Object.assign(window, { seen });
+        const look = () => {
+          const table = document.querySelector("main table");
+          if (table) seen.add(Math.round(table.getBoundingClientRect().top));
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+      await open(page, path);
+      await expect(page.getByRole("button", { name: "Export" })).toBeVisible();
+      await expect(page.locator("[data-slot=data-table-filters]")).toBeVisible();
+      await expect(page.locator("main tbody tr").nth(20)).toBeAttached();
+      const tops = await page.evaluate(() => [
+        ...(window as unknown as { seen: Set<number> }).seen,
+      ]);
+      expect(tops).toHaveLength(1);
+    });
+  }
 });

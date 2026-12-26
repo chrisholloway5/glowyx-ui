@@ -9,7 +9,7 @@ import {
   EmptyStateTitle,
 } from "glowyx-ui";
 import { Lock, ServerOff } from "lucide-react";
-import { people } from "@/lib/pretend";
+import { site } from "@/content/site";
 import { NotAllowed } from "@/lib/rights";
 import type { Answer } from "@/lib/use-answer";
 
@@ -49,7 +49,7 @@ export function NotOpen({ size = "md" }: { size?: "sm" | "md" }) {
       </EmptyStateMedia>
       <EmptyStateTitle>This isn’t open to you</EmptyStateTitle>
       <EmptyStateDescription>
-        {people.owner.name} decides who sees what. Ask there if you need it for your work.
+        {site.owner} decides who sees what. Ask there if you need it for your work.
       </EmptyStateDescription>
     </EmptyState>
   );

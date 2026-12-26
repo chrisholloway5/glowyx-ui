@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import type { Person, Role } from "./types";
 
 /**
@@ -11,10 +12,12 @@ export interface Pretending {
   role: Role;
 }
 
+const at = new URL(site.url).hostname;
+
 export const people: Readonly<Record<Role, Person>> = {
-  owner: { name: "Maren Quillfeld", email: "maren@spindlewharf.example", role: "owner" },
-  packing: { name: "Joss Aderemi", email: "joss@spindlewharf.example", role: "packing" },
-  reader: { name: "Tilda Oakhurst", email: "tilda@spindlewharf.example", role: "reader" },
+  owner: { name: site.owner, email: `maren@${at}`, role: "owner" },
+  packing: { name: "Joss Aderemi", email: `joss@${at}`, role: "packing" },
+  reader: { name: "Tilda Oakhurst", email: `tilda@${at}`, role: "reader" },
 };
 
 export const usual: Pretending = { slow: false, answers: "all", role: "owner" };

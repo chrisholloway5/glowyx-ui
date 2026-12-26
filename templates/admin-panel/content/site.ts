@@ -9,6 +9,8 @@ export const site = {
   /** Where it stands on the web: for the sitemap, and for links that people share. */
   url: "https://office.spindlewharf.example",
   description: `The inside of ${name}, which sends bicycle parts to workshops: orders, customers, stock and figures.`,
+  /** Who says what somebody may see and do: named wherever that is refused. */
+  owner: "Maren Quillfeld",
   /** Of the pictures that stand beside a shared link. */
   colour: "#1d4ed8",
   /** What every sum is in. */
