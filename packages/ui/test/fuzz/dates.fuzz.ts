@@ -201,8 +201,8 @@ const some = (min: number, max: number) =>
 const often: fc.Arbitrary<CronSchedule> = fc.record({
   minute: fc.oneof(fc.constant(null), some(0, 59)),
   hour: fc.oneof(fc.constant(null), some(0, 23)),
-  dayOfMonth: fc.constant(null),
-  month: fc.constant(null),
+  dayOfMonth: fc.oneof(fc.constant(null), some(1, 31)),
+  month: fc.constantFrom(null, [1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12]),
   weekday: fc.oneof(fc.constant(null), some(0, 6)),
 });
 holds(
@@ -212,21 +212,29 @@ holds(
     const [first] = nextCronRuns(schedule, { from, timeZone, count: 1 });
     const end = Date.parse(first ?? "");
     expect(end).toBeGreaterThan(from);
-    // A day on which the clocks change has rules of its own, and two days of minutes are enough.
-    fc.pre(timeZoneOffset(from - DAY, timeZone) === timeZoneOffset(end + DAY, timeZone));
-    fc.pre(end - from < 2 * DAY);
-    const offset = timeZoneOffset(from, timeZone) * 60_000;
-    const isOn = (ms: number) => {
-      const wall = new Date(ms + offset);
-      return (
-        (schedule.minute?.includes(wall.getUTCMinutes()) ?? true) &&
-        (schedule.hour?.includes(wall.getUTCHours()) ?? true) &&
-        (schedule.weekday?.includes(wall.getUTCDay()) ?? true)
-      );
+    // A day on which the clocks change has rules of its own, and some weeks are enough.
+    fc.pre(end - from < 40 * DAY);
+    const offset = timeZoneOffset(from, timeZone);
+    for (let at = from - DAY; at < end + 2 * DAY; at += DAY)
+      fc.pre(timeZoneOffset(at, timeZone) === offset);
+    const isOnDay = (wall: Date) => {
+      if (!(schedule.month?.includes(wall.getUTCMonth() + 1) ?? true)) return false;
+      const date = schedule.dayOfMonth?.includes(wall.getUTCDate());
+      const weekday = schedule.weekday?.includes(wall.getUTCDay());
+      // One of the two is enough when both are given.
+      return date === undefined || weekday === undefined
+        ? (date ?? weekday ?? true)
+        : date || weekday;
     };
-    let next = Math.floor(from / 60_000) * 60_000 + 60_000;
-    while (!isOn(next)) next += 60_000;
-    expect(first).toBe(new Date(next).toISOString());
+    const wall = new Date(from + offset * 60_000);
+    wall.setUTCSeconds(60, 0);
+    for (;;) {
+      if (!isOnDay(wall)) wall.setUTCHours(24, 0);
+      else if (!(schedule.hour?.includes(wall.getUTCHours()) ?? true)) wall.setUTCMinutes(60);
+      else if (!(schedule.minute?.includes(wall.getUTCMinutes()) ?? true)) wall.setUTCSeconds(60);
+      else break;
+    }
+    expect(first).toBe(new Date(wall.getTime() - offset * 60_000).toISOString());
   },
 );
 
