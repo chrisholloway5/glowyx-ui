@@ -61,13 +61,16 @@ test("a menu has the rest of what can be done, by the order's number", async ({ 
   await expect(page.getByRole("button", { name: "More for order 5288" })).toBeFocused();
 });
 
-test("words and days stay whole at 280 px with text of twice the size", async ({ page }) => {
+test("what has come says so in whole words at 280 px with text of twice the size", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 280, height: 700 });
   await open(page);
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
   const part = (name: string) => orders(page).locator(`[data-slot=order-card-${name}]`);
+  // "Wednesday" is too long for this in one of the three engines.
   expect(await brokenWords(part("headline").filter({ hasText: "Delivered" }))).toEqual([]);
   const wide = await part("meta").evaluateAll((lines) =>
     lines.flatMap((line) => (line.scrollWidth > line.clientWidth ? [line.textContent] : [])),
