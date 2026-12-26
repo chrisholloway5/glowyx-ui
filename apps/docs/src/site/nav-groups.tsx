@@ -3,6 +3,7 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "glowyx-ui";
 import { ChevronDown } from "lucide-react";
 import { type MouseEventHandler, useState } from "react";
+import { wear } from "./looks";
 import {
   categoryAt,
   docsHref,
@@ -87,7 +88,7 @@ export function NavGroups({
       }
     >
       <h2>
-        <CollapsibleTrigger>
+        <CollapsibleTrigger {...wear("look-nav-group")}>
           {title} {all ? <span>{pages.length}</span> : null}
           <ChevronDown aria-hidden="true" />
         </CollapsibleTrigger>

@@ -93,11 +93,13 @@ const settings = {
   "with more contrast": { contrast: "more" },
   "with less motion": { reducedMotion: "reduce" },
   "on paper": { media: "print" },
+  "on a phone": {},
 } as const;
 
 for (const [where, media] of Object.entries(settings)) {
   test(`a look has everything that its classes have, ${where}`, async ({ page }) => {
     await page.emulateMedia(media);
+    if (where === "on a phone") await page.setViewportSize({ width: 360, height: 700 });
     await page.goto("/docs/components/button/");
     await lay(page);
     expect(await differences(page)).toEqual({

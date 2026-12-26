@@ -8,9 +8,14 @@ import { CodeFiles } from "./code/code-files";
 import { CopyButton } from "./copy-button";
 import { InstallCommand } from "./install-command";
 import type * as LooksFile from "./looks";
+import { Menu } from "./menu";
+import { NavGroups } from "./nav-groups";
 import type { Control } from "./panel/control.ts";
 import { Panel } from "./panel/panel";
+import { KeyboardTable } from "./props-table";
+import { SearchButton } from "./search/search-button";
 import { Tabs } from "./tabs";
+import { ThemeToggle } from "./theme-toggle";
 
 /** Set, the frame is drawn with all the classes that the library gives it, and says each look's name. */
 let isBare = false;
@@ -41,6 +46,11 @@ const controls: readonly Control[] = [
 function Frame() {
   return (
     <>
+      <SearchButton />
+      <Menu />
+      <ThemeToggle />
+      <NavGroups guides={[["", "Start"]]} doors={[]} categories={[]} pathname="/docs/" />
+      <KeyboardTable keys={[{ keys: "Enter", action: "Opens it." }]} />
       <Tabs
         label="Ways"
         items={[

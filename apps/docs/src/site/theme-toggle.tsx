@@ -3,6 +3,7 @@
 import { Button, Toggle } from "glowyx-ui";
 import { Moon, SquareDashed, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { wear } from "./looks";
 
 function subscribe(onChange: () => void): () => void {
   const observer = new MutationObserver(onChange);
@@ -44,12 +45,16 @@ export function ThemeToggle() {
 
   return (
     <div className="flex items-center">
-      <Toggle size="icon" aria-label="Wireframe" pressed={wireframe} onPressedChange={setWireframe}>
+      <Toggle
+        {...wear("look-icon-toggle")}
+        aria-label="Wireframe"
+        pressed={wireframe}
+        onPressedChange={setWireframe}
+      >
         <SquareDashed aria-hidden="true" />
       </Toggle>
       <Button
-        variant="ghost"
-        size="icon"
+        {...wear("look-icon")}
         aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
         onClick={() => setMode(!dark)}
       >

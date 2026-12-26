@@ -2,6 +2,7 @@ import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
 import type { Key } from "../content/item.ts";
 import type { PropRow, PropsTable as PropsTableDoc } from "../content/types.ts";
+import { wear } from "./looks";
 import { TextLink, TextWithCode } from "./prose";
 import { WithBreaks } from "./with-breaks";
 
@@ -109,7 +110,9 @@ function Keys({ keys }: { keys: string }) {
     const at = offset;
     offset += part.length;
     return position % 2 === 0 && !WORDS.test(part) ? (
-      <Kbd key={at}>{part}</Kbd>
+      <Kbd key={at} {...wear("look-key")}>
+        {part}
+      </Kbd>
     ) : (
       <Fragment key={at}>{part}</Fragment>
     );

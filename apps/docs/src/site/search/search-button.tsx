@@ -10,6 +10,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { wear } from "../looks";
 import { SEARCH_EVENT } from "./open";
 import type { SearchDialogProps } from "./search-dialog";
 
@@ -106,17 +107,16 @@ export function SearchButton() {
   return (
     <>
       <Button
-        variant="outline"
+        {...wear("look-search")}
         data-needs-script=""
         aria-haspopup="dialog"
         aria-keyshortcuts={hotkeyAria(SHORTCUT)}
         loading={loading && !open}
         onClick={() => void show("")}
-        className="w-10 shrink-0 px-0 max-sm:border-transparent max-sm:bg-transparent max-sm:shadow-none text-muted-foreground hover:text-foreground sm:w-52 lg:w-44 sm:justify-start sm:gap-2 sm:ps-3 sm:pe-1.5"
       >
         <Search aria-hidden="true" />
         <span className="sr-only sm:not-sr-only">Search</span>
-        <Kbd aria-hidden="true" className="ms-auto max-sm:hidden">
+        <Kbd {...wear("look-search-key")} aria-hidden="true">
           {apple ? "⌘K" : "Ctrl K"}
         </Kbd>
       </Button>

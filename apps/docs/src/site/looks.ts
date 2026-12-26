@@ -33,6 +33,19 @@ export interface Look {
 }
 
 export const looks = {
+  /** The header: its two kinds of button with an icon, and search with its shortcut. */
+  "look-icon": { part: "Button", variant: "ghost", size: "icon" },
+  "look-icon-toggle": { part: "Toggle", size: "icon" },
+  "look-search": {
+    part: "Button",
+    variant: "outline",
+    className:
+      "w-10 shrink-0 px-0 max-sm:border-transparent max-sm:bg-transparent max-sm:shadow-none text-muted-foreground hover:text-foreground sm:w-52 lg:w-44 sm:justify-start sm:gap-2 sm:ps-3 sm:pe-1.5",
+  },
+  "look-search-key": { part: "Kbd", className: "ms-auto max-sm:hidden" },
+  /** The heading of a group in the sidebar. app/styles/nav.css has the rest of it. */
+  "look-nav-group": { part: "CollapsibleTrigger" },
+  "look-key": { part: "Kbd" },
   "look-tabs": { part: "TabsList" },
   "look-tab": { part: "TabsTrigger" },
   "look-tab-panel": { part: "TabsContent", className: "rounded-lg" },
