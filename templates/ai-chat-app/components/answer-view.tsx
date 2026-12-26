@@ -22,7 +22,6 @@ import {
   ToolCall,
   ToolCallTrigger,
 } from "glowyx-ui";
-import dynamic from "next/dynamic";
 import { useContext, useMemo } from "react";
 import { fileHref } from "@/content/site";
 import { askAgain, look } from "@/lib/chats";
@@ -30,6 +29,7 @@ import { citationOf } from "@/lib/source";
 import type { Answer, Source } from "@/lib/types";
 import { AnswerNotice } from "./answer-notice";
 import { FollowLink } from "./follow-link";
+import { later } from "./later";
 import { Markdown, SourcesContext } from "./markdown";
 
 const statusOf: Record<Answer["state"], RunStatus> = {
@@ -43,7 +43,7 @@ const statusOf: Record<Answer["state"], RunStatus> = {
 };
 
 /** It comes along when an assistant asks for leave. */
-const LeaveToSave = dynamic(() => import("./leave-to-save").then((file) => file.LeaveToSave));
+const LeaveToSave = later(() => import("./leave-to-save").then((file) => file.LeaveToSave));
 
 const none: readonly Source[] = [];
 const draw = (text: string) => <Markdown>{text}</Markdown>;

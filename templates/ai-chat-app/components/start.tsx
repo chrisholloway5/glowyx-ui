@@ -1,20 +1,34 @@
 "use client";
 
 import { Heading, SidebarTrigger } from "glowyx-ui";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useRef } from "react";
-import { chatHref, pathOf, site } from "@/content/site";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef } from "react";
+import { addressOf, chatHref, pages, site } from "@/content/site";
 import { starters } from "@/content/starters";
 import { beginChat } from "@/lib/chats";
 import { paint } from "@/lib/paint";
+import { AskedWaiting } from "./chat-waiting";
+import { later } from "./later";
 import { PromptBox } from "./prompt-box";
 import { StandInNote } from "./stand-in-note";
 
-/** The first page: a box of cards, each with a question to begin with, and in front the sheet to write one on, always in view. */
+const ChatView = later(() => import("./chat-view").then((file) => file.ChatView), AskedWaiting);
+
+/**
+ * The first page. A question that is asked here opens its conversation in the same page, under the address of the
+ * conversation. Next's router would fetch another page for it, and without a connection the browser would then show its own
+ * page for faults in place of what somebody has just written.
+ */
 export function Start() {
-  const router = useRouter();
+  const isAsked = addressOf(usePathname()).replace(/\/$/, "") === pages.chat.href;
+  useEffect(() => void ChatView.load(), []);
+  return isAsked ? <ChatView /> : <Box />;
+}
+
+/** A box of cards, each with a question to begin with, and in front the sheet to write one on, always in view. */
+function Box() {
   const ask = (question: string, files?: readonly string[]) => {
-    router.push(pathOf(chatHref(beginChat(question, files))));
+    window.history.pushState(null, "", chatHref(beginChat(question, files)));
     return true;
   };
 

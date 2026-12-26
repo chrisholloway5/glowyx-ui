@@ -16,18 +16,18 @@ import {
   type PromptInputTextareaProps,
   PromptInputToolbar,
 } from "glowyx-ui";
-import dynamic from "next/dynamic";
 import { type RefObject, useState } from "react";
 import { site } from "@/content/site";
 import { accepted, takeFiles, useFiles } from "@/lib/files";
 import { limits } from "@/lib/limits";
 import { useSettings } from "@/lib/settings";
+import { later } from "./later";
 
 /** It comes along once one can write, which it need not be waited for. */
-const WayPicker = dynamic(() => import("./way-picker").then((file) => file.WayPicker), {
-  ssr: false,
-  loading: () => <span className="h-8 w-24" />,
-});
+const WayPicker = later(
+  () => import("./way-picker").then((file) => file.WayPicker),
+  () => <span className="h-8 w-24" />,
+);
 
 interface PromptBoxProps
   extends Pick<PromptInputProps, "draftKey" | "onStop" | "label">,

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { ChatView, ChatWaiting } from "@/components/chat-view";
+import { ChatView } from "@/components/chat-view";
+import { ChatWaiting } from "@/components/chat-waiting";
 import { pages } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 

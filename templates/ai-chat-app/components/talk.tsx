@@ -28,7 +28,6 @@ import {
   GalleryVerticalEnd,
   Pencil,
 } from "lucide-react";
-import dynamic from "next/dynamic";
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { keys } from "@/content/keys";
 import { chatHref } from "@/content/site";
@@ -43,6 +42,7 @@ import type { Answer, Chat, Source } from "@/lib/types";
 import { useReading } from "@/lib/use-reading";
 import { ChatActions } from "./chat-actions";
 import { DeskBar } from "./desk-bar";
+import { later } from "./later";
 import { SourcesContext } from "./markdown";
 import { PromptBox } from "./prompt-box";
 import { QuestionTabs } from "./question-tabs";
@@ -50,10 +50,13 @@ import { RunningCard } from "./running-card";
 import { StandInNote } from "./stand-in-note";
 import { Turns } from "./turns";
 
-/** These come along when somebody wants them. */
-const Register = dynamic(() => import("./register").then((file) => file.Register));
-const NewTitle = dynamic(() => import("./new-title").then((file) => file.NewTitle));
-const SourceDrawer = dynamic(() => import("./source-drawer").then((file) => file.SourceDrawer));
+/** The page doesn't wait for these. They come after it, so that they are there also when the connection goes. */
+const Register = later(() => import("./register").then((file) => file.Register));
+const NewTitle = later(
+  () => import("./new-title").then((file) => file.NewTitle),
+  ({ title }) => title,
+);
+const SourceDrawer = later(() => import("./source-drawer").then((file) => file.SourceDrawer));
 
 /** The longest answer that a screen reader reads out by itself, in letters. That is about a minute. */
 const SHORT = 1200;
@@ -83,6 +86,9 @@ export function Talk({ chat }: { chat: Chat }) {
   const keyboard = useKeyboardInset();
   const last = turns.at(-1)?.answer;
   const status = statusOf(last);
+  useEffect(() => {
+    for (const part of [Register, NewTitle, SourceDrawer]) void part.load();
+  }, []);
 
   return (
     <Conversation
