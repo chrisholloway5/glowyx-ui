@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { BentoLocal } from "./bento-local";
+import * as data from "./bento-local-data";
+
+afterEach(cleanup);
+
+const { labels, offers, place, plan } = data;
+const { hours: _, ...withoutHours } = place;
+const { phone: __, ...withoutPhone } = place;
+
+testSectionContract(BentoLocal, {
+  looks: [
+    { place: withoutHours },
+    { place: withoutPhone },
+    { plan: null },
+    { pictures: [] },
+    { at: "2027-03-21T10:00:00Z" },
+  ],
+  optional: { description: null, offers: null, access: null, pictures: [], plan: null },
+  data,
+  // What there is on other days, and what the hours say at other times.
+  later: [
+    ...[plan?.blocks, plan?.green, plan?.water, plan?.bridges].map(String),
+    ...["Europe/London", "Good Friday", place.url, place.name, place.address?.postcode ?? ""],
+    ...Object.values(offers ?? {}).flatMap((offer) =>
+      offer ? [offer.title, offer.text ?? ""] : [],
+    ),
+    labels.onDay("Tuesday"),
+    labels.today,
+    labels.everyDay,
+    labels.anyOffer,
+    labels.hours,
+    labels.closed,
+    labels.closedDay,
+    labels.to,
+  ],
+});
+
+const tiles = () => document.querySelectorAll("[data-slot=bento-tile]");
+
+it("names the number and the street in its two links", () => {
+  render(<BentoLocal />);
+  const ring = screen.getByRole("link", { name: "Ring +44 1632 960 144" });
+  expect(ring.getAttribute("href")).toBe("tel:+441632960144");
+  const way = screen.getByRole("link", { name: "Directions to 4 Mill Lane" });
+  expect(way.getAttribute("href")).toContain("Mill%20Lane");
+  expect(screen.getAllByRole("link")).toHaveLength(2);
+});
+
+it("has today's dish by the clock of the place, and on a day without one the next", () => {
+  const { rerender } = render(<BentoLocal />);
+  expect(screen.getByText("Split pea soup")).toBeTruthy();
+  expect(screen.getByText("Today")).toBeTruthy();
+  expect(screen.getByText("£5.80")).toBeTruthy();
+  // Half past eleven at night in London, and already tomorrow in Paris.
+  rerender(<BentoLocal at="2027-03-18T23:30:00Z" />);
+  expect(screen.getByText("Split pea soup")).toBeTruthy();
+  rerender(<BentoLocal at="2027-03-21T10:00:00Z" />);
+  expect(screen.getByText("On Tuesday")).toBeTruthy();
+  expect(screen.getByText("Leek and mustard soup")).toBeTruthy();
+});
+
+it("has no cell for a fact that is missing", () => {
+  const { rerender } = render(<BentoLocal />);
+  expect(tiles()).toHaveLength(7);
+  rerender(<BentoLocal place={withoutPhone} access={null} />);
+  expect(tiles()).toHaveLength(5);
+  rerender(<BentoLocal place={withoutHours} offers={null} />);
+  expect(screen.queryByRole("table")).toBeNull();
+  expect(tiles()).toHaveLength(5);
+});
+
+it("says on a holiday that it is closed, and which one it is", () => {
+  render(<BentoLocal at="2027-03-26T10:00:00Z" />);
+  expect(screen.getByText(/^Closed, opens tomorrow at 09:00/)).toBeTruthy();
+  expect(screen.getByText("Good Friday")).toBeTruthy();
+});

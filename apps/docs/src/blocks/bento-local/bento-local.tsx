@@ -1,0 +1,163 @@
+import {
+  BentoGrid,
+  BentoTile,
+  BentoTileMedia,
+  BentoTileText,
+  type InstantLike,
+  type PlaceFacts,
+  Section,
+  SectionDescription,
+  SectionHeader,
+  type SectionProps,
+  SectionTitle,
+} from "glowyx-ui";
+import { NavigationIcon, PhoneIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import {
+  access as ourAccess,
+  at as ourAt,
+  currency as ourCurrency,
+  labels as ourLabels,
+  locale as ourLocale,
+  offers as ourOffers,
+  pictures as ourPictures,
+  place as ourPlace,
+  plan as ourPlan,
+  type SmallPlan,
+  text,
+} from "./bento-local-data";
+import { callHref, wayTo } from "./bento-local-links";
+import { BentoLocalHours, BentoLocalOffer, BentoLocalPlan } from "./bento-local-parts";
+
+export interface BentoLocalProps extends Omit<SectionProps, "title" | "children"> {
+  title?: ReactNode;
+  description?: ReactNode;
+  /** What it lacks has no cell, and the others close up. */
+  place?: PlaceFacts;
+  offers?: typeof ourOffers;
+  access?: typeof ourAccess;
+  /** The first one is large. */
+  pictures?: readonly ReactNode[];
+  plan?: SmallPlan | null;
+  /** Where the way leads. Default: Google Maps with the address, which is asked nothing before the press. */
+  wayHref?: string;
+  /** A moment that stands still, for a sample. */
+  at?: InstantLike | null;
+  /** The time on your server, so that its page says already whether you are open. */
+  now?: InstantLike;
+  locale?: string;
+  currency?: string;
+  labels?: Partial<typeof ourLabels>;
+}
+
+/** On a phone the whole row, or half of it. */
+const row = { base: "full", "2xl": 1 } as const;
+
+/** One place and what somebody in the street wants to know of it, in small cells in the order of need. */
+export function BentoLocal({
+  title = text.title,
+  description = text.description,
+  place = ourPlace,
+  offers = ourOffers,
+  access = ourAccess,
+  pictures = ourPictures,
+  plan = ourPlan,
+  wayHref = wayTo(place),
+  at = ourAt,
+  now,
+  locale = ourLocale,
+  currency = ourCurrency,
+  labels: ownLabels,
+  ...props
+}: BentoLocalProps) {
+  const labels = { ...ourLabels, ...ownLabels };
+  const { phone, address, hours } = place;
+  const zone = hours?.timeZone ?? place.timeZone;
+  const street = address?.lines.join(", ") ?? place.name;
+  const [large, ...others] = pictures;
+  const clock = { at, now, locale, labels: ownLabels };
+
+  return (
+    <Section {...props}>
+      <SectionHeader>
+        <SectionTitle>{title}</SectionTitle>
+        {description && <SectionDescription>{description}</SectionDescription>}
+      </SectionHeader>
+      <BentoGrid
+        columns={{ base: 2, "2xl": 3, "5xl": 4 }}
+        rowHeight={{ base: "auto", "2xl": 48 }}
+        gap={{ base: 3, "2xl": 4 }}
+        respondTo="container"
+      >
+        {hours && (
+          <BentoTile columnSpan={row} rowSpan={{ base: 1, "2xl": 2 }} className="p-6">
+            <BentoLocalHours hours={hours} {...clock} />
+          </BentoTile>
+        )}
+        {phone && (
+          <BentoTile variant="primary" href={callHref(phone)} columnSpan={wayHref ? 1 : row}>
+            <BentoTileText
+              icon={<PhoneIcon />}
+              title={
+                <>
+                  <span aria-hidden="true">{labels.ring}</span>
+                  <span className="sr-only">{labels.ringNamed(phone)}</span>
+                </>
+              }
+              description={
+                <bdi dir="ltr" aria-hidden="true" className="@2xl/section:whitespace-nowrap">
+                  {phone}
+                </bdi>
+              }
+            />
+          </BentoTile>
+        )}
+        {wayHref && (
+          <BentoTile href={wayHref} columnSpan={{ base: phone ? 1 : "full", "2xl": 2 }}>
+            <BentoTileText
+              icon={<NavigationIcon />}
+              title={
+                <>
+                  <span aria-hidden="true">{labels.way}</span>
+                  <span className="sr-only">{labels.wayNamed(street)}</span>
+                </>
+              }
+              description={
+                <>
+                  {street}
+                  {address && <>, {address.city}</>}
+                </>
+              }
+            />
+            {plan && (
+              <BentoTileMedia placement="side" className="@max-2xl/section:hidden">
+                <BentoLocalPlan plan={plan} name={place.name} />
+              </BentoTileMedia>
+            )}
+          </BentoTile>
+        )}
+        {offers && zone && (
+          <BentoTile variant="muted" columnSpan={row}>
+            <BentoLocalOffer {...{ offers, zone, currency }} {...clock} />
+          </BentoTile>
+        )}
+        {large && (
+          <BentoTile columnSpan={{ base: "full", "2xl": 2 }} rowSpan={{ base: 1, "2xl": 2 }}>
+            <BentoTileMedia>{large}</BentoTileMedia>
+          </BentoTile>
+        )}
+        {access && (
+          <BentoTile columnSpan={row}>
+            <BentoTileText title={access.title} description={access.text} />
+          </BentoTile>
+        )}
+        {others.map((picture, at) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: a picture has no other name, and none changes its place
+          <BentoTile key={at} columnSpan={row}>
+            <BentoTileMedia>{picture}</BentoTileMedia>
+          </BentoTile>
+        ))}
+      </BentoGrid>
+    </Section>
+  );
+}
