@@ -255,3 +255,16 @@ test("a chosen card is told by its border in forced colours", async ({ page, bro
   await page.getByRole("checkbox", { name: "Select Ada 2" }).click();
   await expect.poll(async () => (await edge("Ada 2")) === (await edge("Lin 3"))).toBe(false);
 });
+
+test("a record opens from a card on a phone, and gives the focus back to it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page, "Records");
+  await card(page, "Tom 4").getByText("Comes at noon").click();
+  await expect(page.getByRole("heading", { name: "All of Tom 4" })).toBeFocused();
+  await expect(page.locator("[data-row='4']")).toHaveAttribute("aria-current", "true");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "All of Tom 4" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Tom 4", exact: true })).toBeFocused();
+});

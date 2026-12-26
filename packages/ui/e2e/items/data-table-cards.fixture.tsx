@@ -9,8 +9,11 @@ import {
   MenuContent,
   MenuItem,
   MenuTrigger,
+  RecordPanel,
+  RecordPanelBody,
   SelectionBarAction,
   useDataTable,
+  useRecordPanel,
 } from "glowyx-ui";
 import { useState } from "react";
 
@@ -175,4 +178,19 @@ export function One() {
     selectionMode: "single",
   });
   return <DataTableCards table={table} label="One" surface="lines" />;
+}
+
+/** A record opens from a row or from a card, whichever is there. */
+export function Records() {
+  const table = useDataTable({ rows: eight, columns, getRowId: ({ id }) => id });
+  const panel = useRecordPanel({ table });
+  const both = { table, label: "Guests", features: [panel.feature] };
+  return (
+    <div style={{ display: "flex" }}>
+      <DataTableLayout table={<DataTable {...both} />} cards={<DataTableCards {...both} />} />
+      <RecordPanel panel={panel} title={({ name }) => `All of ${name}`}>
+        {({ town }) => <RecordPanelBody>{town}</RecordPanelBody>}
+      </RecordPanel>
+    </div>
+  );
 }
