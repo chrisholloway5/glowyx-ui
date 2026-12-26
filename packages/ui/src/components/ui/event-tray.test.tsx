@@ -305,6 +305,20 @@ describe("by dragging", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("draws no other item while one is on its way", () => {
+    const renderItem = vi.fn((item: EventDragItem) => item.title);
+    render(<Frame renderItem={renderItem} />);
+    press(card("Paint"), 20, 20);
+    move(60, 200);
+    renderItem.mockClear();
+    move(250, 600);
+    move(150, 700);
+    expect(inGrid("gate")).toHaveAttribute("data-dragging");
+    expect(renderItem.mock.calls.map(([item]) => item.id)).not.toContain("call");
+    letGo(150, 700);
+    expect(onEventPlace).toHaveBeenCalledOnce();
+  });
+
   it("leaves everything as it was when it is let go beside the days", () => {
     render(<Frame />);
     press(card("Paint"), 20, 20);
@@ -517,6 +531,19 @@ describe("a server that takes its time", () => {
     await planIt();
     expect(inGrid("gate")).toBeNull();
     await hears("Paint the gate couldn't be saved");
+  });
+
+  it("can't be put down again before it is saved", async () => {
+    onEventPlace.mockReturnValueOnce(new Promise(() => {}));
+    render(<Frame />);
+    await planIt();
+    press(card("Paint"), 20, 20);
+    move(60, 200);
+    move(250, 600);
+    letGo(250, 600);
+    act(() => card("Paint").focus());
+    await userEvent.keyboard(" {Enter}");
+    expect(onEventPlace).toHaveBeenCalledOnce();
   });
 
   it("does the same after a drag", async () => {

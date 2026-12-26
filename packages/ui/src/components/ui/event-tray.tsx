@@ -7,9 +7,12 @@ import {
   forwardRef,
   type HTMLAttributes,
   type KeyboardEvent,
+  memo,
   type ReactElement,
   type ReactNode,
   type RefAttributes,
+  type RefObject,
+  useCallback,
   useEffect,
   useId,
   useMemo,
@@ -215,17 +218,25 @@ function Plan<Data>({ item, snap, words, onPlan }: PlanProps<Data>) {
   );
 }
 
-interface TrayItemProps<Data> extends Pick<EventTrayOwnProps<Data>, "onItemPress" | "renderItem"> {
+type Source<Data> = ReturnType<UseEventDragReturn<Data>["getSourceProps"]>;
+
+/** All of them stay the same while another item is on its way: a long list isn't drawn at each step. */
+interface TrayItemProps<Data>
+  extends Pick<EventTrayOwnProps<Data>, "onItemPress" | "renderItem">,
+    Pick<Source<Data>, "aria-describedby" | "style"> {
   item: EventDragItem<Data>;
-  /** Only when the calendar takes something in. */
-  source: ReturnType<UseEventDragReturn<Data>["getSourceProps"]> | null;
+  /** Whether the calendar takes something in. */
+  canPlace: boolean;
+  /** Hands a press or a key to what useEventDrag has for the item by then. */
+  onSource: (item: EventDragItem<Data>, tell: (source: Source<Data>) => void) => void;
+  isHeld: boolean;
   isPending: boolean;
   isCompact: boolean;
-  /** Whether what is seen of the calendar has places to drag something to. */
-  hasSlots: () => boolean;
+  contentRef: RefObject<HTMLElement | null>;
+  lengthOf: ReturnType<typeof useLength>;
   snap: number;
   words: EventTrayLabels;
-  onPlan: (change: EventChange, cause: Event) => void;
+  onPlan: (item: EventDragItem<Data>, change: EventChange, cause: Event) => void;
 }
 
 const cardClasses = cn(
@@ -235,20 +246,28 @@ const cardClasses = cn(
 
 function useLength() {
   const { locale } = useEventCalendar().settings;
-  return ({ duration }: EventDragItem, style: "short" | "long") =>
-    duration === undefined
-      ? ""
-      : typeof duration === "object"
-        ? formatDuration(Math.max(1, duration.days), { unit: "day", style, locale })
-        : formatDuration(duration, { unit: "minute", units: ["hour", "minute"], style, locale });
+  return useCallback(
+    ({ duration }: EventDragItem, style: "short" | "long") =>
+      duration === undefined
+        ? ""
+        : typeof duration === "object"
+          ? formatDuration(Math.max(1, duration.days), { unit: "day", style, locale })
+          : formatDuration(duration, { unit: "minute", units: ["hour", "minute"], style, locale }),
+    [locale],
+  );
 }
 
-function TrayItem<Data>({
+function OneItem<Data>({
   item,
-  source,
+  canPlace,
+  onSource,
+  isHeld,
   isPending,
   isCompact,
-  hasSlots,
+  contentRef,
+  lengthOf,
+  style,
+  "aria-describedby": describedBy,
   snap,
   words,
   onItemPress,
@@ -257,10 +276,9 @@ function TrayItem<Data>({
 }: TrayItemProps<Data>) {
   const [isAsking, setIsAsking] = useState(false);
   const card = useRef<HTMLButtonElement>(null);
-  const lengthOf = useLength();
   const { title, tone = "brand" } = item;
   const short = lengthOf(item, "short");
-  const canPlan = source !== null && !isPending;
+  const canPlan = canPlace && !isPending;
 
   const inside = renderItem?.(item) ?? (
     <>
@@ -287,7 +305,7 @@ function TrayItem<Data>({
     canPlan && "pe-10",
     isPending && "opacity-60",
   );
-  if (!source && !onItemPress) {
+  if (!canPlace && !onItemPress) {
     return (
       <div data-slot="event-tray-card" className={look}>
         {inside}
@@ -297,10 +315,10 @@ function TrayItem<Data>({
   return (
     <>
       <button
-        {...source}
         ref={card}
         type="button"
         data-slot="event-tray-card"
+        data-dragging={isHeld ? "" : undefined}
         data-pending={isPending ? "" : undefined}
         className={cn(
           look,
@@ -309,13 +327,19 @@ function TrayItem<Data>({
           // It is in the calendar now.
           "data-dragging:opacity-0",
         )}
-        onKeyDown={(key: KeyboardEvent<HTMLElement>) => {
-          if (key.key === " " && canPlan && !hasSlots()) {
-            // A list of days has nowhere to move it to.
-            key.preventDefault();
-            setIsAsking(true);
-          } else source?.onKeyDown?.(key);
-        }}
+        {...(canPlan && {
+          style,
+          "aria-describedby": describedBy,
+          onPointerDown: (down) => onSource(item, (source) => source.onPointerDown?.(down)),
+          onKeyDown: (key: KeyboardEvent<HTMLElement>) => {
+            if (key.key === " " && !contentRef.current?.querySelector("[data-event-slot]")) {
+              // A list of days has nowhere to move it to.
+              key.preventDefault();
+              setIsAsking(true);
+            } else onSource(item, (source) => source.onKeyDown?.(key));
+          },
+          onKeyUp: (key) => onSource(item, (source) => source.onKeyUp?.(key)),
+        })}
         onClick={(press) => {
           if (onItemPress) {
             onItemPress(item, { element: press.currentTarget, event: press.nativeEvent });
@@ -346,7 +370,7 @@ function TrayItem<Data>({
                 // The focus is in the list when the item leaves it, and goes on to the next.
                 card.current?.focus();
                 setIsAsking(false);
-                onPlan(change, cause);
+                onPlan(item, change, cause);
               }}
             />
           </PopoverContent>
@@ -355,6 +379,8 @@ function TrayItem<Data>({
     </>
   );
 }
+// memo loses the type of the items' data.
+const TrayItem = memo(OneItem) as unknown as typeof OneItem;
 
 const layouts = {
   // Beside the calendar the list is as high as it, and scrolls.
@@ -393,8 +419,10 @@ function TrayWithRef<Data>(
   }: EventTrayProps<Data>,
   ref: ForwardedRef<HTMLDivElement>,
 ) {
-  const said = Object.entries(labels ?? {}).filter(([, word]) => word !== undefined);
-  const words: EventTrayLabels = { ...english, ...Object.fromEntries(said) };
+  const words = useMemo<EventTrayLabels>(() => {
+    const said = Object.entries(labels ?? {}).filter(([, word]) => word !== undefined);
+    return { ...english, ...Object.fromEntries(said) };
+  }, [labels]);
   const calendar = useEventCalendar<Data>();
   const { contentRef, dragOptions, setGuest, settings, range, setDate, size, headingLevel } =
     calendar;
@@ -439,31 +467,37 @@ function TrayWithRef<Data>(
   }, [preview, pendingKey, setGuest]);
   useEffect(() => () => setGuest(null), [setGuest]);
 
-  const plan = (item: EventDragItem<Data>, change: EventChange, cause: Event) => {
-    const event = eventOf(item, change);
-    let isOver = false;
-    const settle = () => {
-      isOver = true;
-      setPlanned((all) => all.filter((other) => other !== event));
-    };
-    const revert = () => {
-      if (isOver) return;
-      settle();
-      announce(words.failed(item.title));
-    };
-    announce(words.planned(item.title, whenOf(event)));
-    // It would be put where nobody sees it.
-    const { startDate } = eventSpan(event, timeZone);
-    if (range && (startDate < range.start || startDate > range.end)) setDate(startDate);
-    const answer = onPlace?.(item, change, { reason: "place", event: cause, revert });
-    if (!isPromise(answer) || isOver) return;
-    setPlanned((all) => [...all, event]);
-    // The error goes on to whoever listens for those that nobody has caught.
-    answer.then(settle, (error: unknown) => {
-      revert();
-      throw error;
-    });
-  };
+  const onSource = useStableCallback(
+    (item: EventDragItem<Data>, tell: (source: Source<Data>) => void) =>
+      tell(drag.getSourceProps(item)),
+  );
+  const onPlan = useStableCallback(
+    (item: EventDragItem<Data>, change: EventChange, cause: Event) => {
+      const event = eventOf(item, change);
+      let isOver = false;
+      const settle = () => {
+        isOver = true;
+        setPlanned((all) => all.filter((other) => other !== event));
+      };
+      const revert = () => {
+        if (isOver) return;
+        settle();
+        announce(words.failed(item.title));
+      };
+      announce(words.planned(item.title, whenOf(event)));
+      // It would be put where nobody sees it.
+      const { startDate } = eventSpan(event, timeZone);
+      if (range && (startDate < range.start || startDate > range.end)) setDate(startDate);
+      const answer = onPlace?.(item, change, { reason: "place", event: cause, revert });
+      if (!isPromise(answer) || isOver) return;
+      setPlanned((all) => [...all, event]);
+      // The error goes on to whoever listens for those that nobody has caught.
+      answer.then(settle, (error: unknown) => {
+        revert();
+        throw error;
+      });
+    },
+  );
 
   // ---- Out of it.
 
@@ -645,6 +679,7 @@ function TrayWithRef<Data>(
             )}
             {items.map((item, index) => {
               const isPending = pending.some(({ id }) => id === item.id);
+              const source = onPlace && drag.getSourceProps(item);
               return (
                 <li
                   key={item.id}
@@ -661,15 +696,20 @@ function TrayWithRef<Data>(
                 >
                   <TrayItem
                     item={item}
-                    source={onPlace ? drag.getSourceProps(item) : null}
+                    canPlace={onPlace !== undefined}
+                    onSource={onSource}
+                    isHeld={source?.["data-dragging"] !== undefined}
+                    aria-describedby={source?.["aria-describedby"]}
+                    style={source?.style}
                     isPending={isPending}
                     isCompact={isCompact}
-                    hasSlots={() => contentRef.current?.querySelector("[data-event-slot]") != null}
+                    contentRef={contentRef}
+                    lengthOf={lengthOf}
                     snap={snapMinutes}
                     words={words}
                     onItemPress={onItemPress}
                     renderItem={renderItem}
-                    onPlan={(change, cause) => plan(item, change, cause)}
+                    onPlan={onPlan}
                   />
                 </li>
               );
