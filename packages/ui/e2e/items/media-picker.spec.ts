@@ -261,6 +261,53 @@ test("runs nothing that stands in a name, an address or a description", async ({
   expect(await page.evaluate(() => "ran" in window)).toBe(false);
 });
 
+test("the files keep half of the room beside failed uploads and the details", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page);
+  await start(page, "Strangers");
+  const name = "longfilename".repeat(12);
+  await dialog(page)
+    .locator("input[type=file]")
+    .setInputFiles(
+      [`${name}.jpg`, "one.jpg", "two.jpg"].map((name, index) => ({
+        name,
+        mimeType: "image/jpeg",
+        buffer: Buffer.from("x".repeat(index === 0 ? 11 : 1)),
+      })),
+    );
+  await expect(dialog(page).getByText("The limit is 10 bytes.")).toBeVisible();
+  await page.evaluate(() => (window as unknown as { fail: () => void }).fail());
+  await expect(dialog(page).getByText("There is no room left for it.")).toBeAttached();
+  await dialog(page).getByRole("button", { name: "Details" }).click();
+  const tile = dialog(page).locator("[data-id=latin]");
+  // The details are drawn anew between down and up, and the file must not move from under the pointer.
+  await tile.click({ timeout: 5000 });
+  await expect(tile).toHaveAttribute("aria-selected", "true");
+  const main = await box(dialog(page).locator("[data-slot=media-picker-main]"));
+  const files = await box(dialog(page).locator("[data-slot=media-picker-scroller]"));
+  expect(files.height).toBeGreaterThan(main.height * 0.4);
+  const details = await box(dialog(page).getByRole("group", { name: "Details" }));
+  const bar = await box(dialog(page).locator("[data-slot=media-picker-bar]"));
+  expect(details.y + details.height).toBeLessThanOrEqual(bar.y);
+  // What there is no room for is reached by scrolling.
+  await dialog(page).getByRole("button", { name: "Cancel the upload of two.jpg" }).click();
+  await expect(dialog(page).getByText("two.jpg")).toHaveCount(0);
+});
+
+test("no button reaches out of a small window with large text", async ({ page }) => {
+  // Without the growth of the window, in which a box is a little off.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, { host: "html{font-size:200%}body{font-family:Arial!important}" });
+  await start(page, "Strangers");
+  const room = await box(dialog(page).locator("[data-slot=media-picker-toolbar]"));
+  for (const name of ["Upload", "Details", "Show chosen", "Clear", "Cancel", "Use none"]) {
+    const button = await box(dialog(page).getByRole("button", { name, exact: true }));
+    expect(button.x, name).toBeGreaterThanOrEqual(room.x - 1);
+    expect(button.x + button.width, name).toBeLessThanOrEqual(room.x + room.width + 1);
+  }
+});
+
 test("the focus stays in the window when the upload that has it ends", async ({ page }) => {
   await open(page);
   await start(page, "Cover");

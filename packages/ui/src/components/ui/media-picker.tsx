@@ -1209,7 +1209,7 @@ function Details({
       data-slot="media-picker-details"
       className={cn(
         "@max-4xl:col-span-full @4xl:flex min-w-0 @4xl:flex-col gap-3 overflow-y-auto overscroll-contain border-border text-sm @4xl:border-s @max-4xl:border-t @4xl:ps-4 @max-4xl:pt-3",
-        isOpen ? "flex @max-4xl:max-h-52" : "hidden",
+        isOpen ? "flex" : "hidden",
       )}
     >
       {asset && kind ? (
@@ -1321,6 +1321,7 @@ function Bar({ library, className }: { library: Library; className?: string | un
           pressed={library.only}
           disabled={count === 0 && !library.only}
           onPressedChange={library.setOnly}
+          className="max-w-full"
         >
           {words.onlyChosen}
         </Toggle>
@@ -1453,7 +1454,7 @@ function View({ library, search, onUse }: ViewProps) {
         )}
         {library.canUpload && (
           <>
-            <Button variant="outline" size={size} onClick={choose}>
+            <Button variant="outline" size={size} onClick={choose} className="max-w-full">
               <UploadIcon aria-hidden="true" />
               {words.upload}
             </Button>
@@ -1488,7 +1489,9 @@ function View({ library, search, onUse }: ViewProps) {
       <div
         data-slot="media-picker-body"
         className={cn(
-          "grid min-h-0 flex-1 auto-rows-auto grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-x-4 gap-y-3",
+          // Where the details don't fit beside the files they get a row below them, of at most half the
+          // room. It is as high whatever is in it: a press shows another file, which would move the files.
+          "grid min-h-0 flex-1 auto-rows-[minmax(0,13rem)] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(50%,1fr)] gap-x-4 gap-y-3",
           folders && "@2xl:grid-cols-[11rem_minmax(0,1fr)]",
           library.details &&
             (folders
@@ -1530,35 +1533,41 @@ function View({ library, search, onUse }: ViewProps) {
           </Listbox>
         )}
 
-        <div data-slot="media-picker-main" className="flex min-h-0 min-w-0 flex-col gap-2">
-          <InlineMessage tone="error" live="polite" className="empty:hidden">
-            {reasons.length > 0 &&
-              reasons.map((reason, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: two may have the same name, and they only change together
-                <span key={index} data-slot="media-picker-refused" className="block">
-                  {reason}
-                </span>
-              ))}
-          </InlineMessage>
-          {uploads.length > 0 && (
-            <ul
-              aria-label={words.uploads}
-              data-slot="media-picker-uploads"
-              className="flex max-h-36 shrink-0 flex-col gap-1 overflow-y-auto overscroll-contain"
-            >
-              {uploads.map((upload) => (
-                <UploadRow key={upload.id} upload={upload} library={library} />
-              ))}
-            </ul>
-          )}
-          {Boolean(library.error) && shown.length > 0 && (
-            <span data-slot="media-picker-error" className="flex flex-wrap items-center gap-2">
-              <InlineMessage tone="error" live="polite">
-                {library.error === true ? words.failed : library.error}
-              </InlineMessage>
-              {library.onRetry && <Going onPress={library.onRetry}>{words.retry}</Going>}
-            </span>
-          )}
+        <div data-slot="media-picker-main" className="flex min-h-0 min-w-0 flex-col">
+          {/* At most half of the room, however much there is to say: the rest is for the files. */}
+          <div
+            data-slot="media-picker-news"
+            className="flex max-h-[min(12rem,50%)] shrink-0 flex-col gap-2 overflow-y-auto overscroll-contain has-[>:not(:empty)]:pb-2"
+          >
+            <InlineMessage tone="error" live="polite" className="empty:hidden">
+              {reasons.length > 0 &&
+                reasons.map((reason, index) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: two may have the same name, and they only change together
+                  <span key={index} data-slot="media-picker-refused" className="block">
+                    {reason}
+                  </span>
+                ))}
+            </InlineMessage>
+            {uploads.length > 0 && (
+              <ul
+                aria-label={words.uploads}
+                data-slot="media-picker-uploads"
+                className="flex flex-col gap-1"
+              >
+                {uploads.map((upload) => (
+                  <UploadRow key={upload.id} upload={upload} library={library} />
+                ))}
+              </ul>
+            )}
+            {Boolean(library.error) && shown.length > 0 && (
+              <span data-slot="media-picker-error" className="flex flex-wrap items-center gap-2">
+                <InlineMessage tone="error" live="polite">
+                  {library.error === true ? words.failed : library.error}
+                </InlineMessage>
+                {library.onRetry && <Going onPress={library.onRetry}>{words.retry}</Going>}
+              </span>
+            )}
+          </div>
           <div
             ref={scroller}
             data-slot="media-picker-scroller"
@@ -1965,7 +1974,7 @@ export const MediaPickerContent = forwardRef<HTMLDivElement, MediaPickerContentP
               render={<Button />}
               disabled={chosen.length === 0 && value.length === 0}
               onClick={() => commit(chosen)}
-              className="max-sm:flex-1"
+              className="max-w-full max-sm:flex-1"
             >
               {words.use(chosen.length)}
             </DialogClose>
