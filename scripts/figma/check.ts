@@ -113,8 +113,9 @@ const some = <T>(list: readonly T[], most: number): T[] =>
     ? [...list]
     : Array.from({ length: most }, (_, at) => list[Math.floor((at * list.length) / most)] as T);
 
-/** Hides the page behind what is opened over it. */
-const ALONE = `main{visibility:hidden!important}
+/** Hides the page behind what is opened over it, which may be a part of the page itself. */
+const alone = (opened: string) => `main{visibility:hidden!important}
+${opened}{visibility:visible!important}
 [data-slot$="overlay"],[data-slot$="backdrop"]{display:none!important}`;
 
 /** Hides what variants that are open have over the others. It isn't part of them in the kit either. */
@@ -194,7 +195,7 @@ async function checkPiece(
       try {
         if (open) {
           await openUp(page, open, within);
-          await page.addStyleTag({ content: ALONE });
+          await page.addStyleTag({ content: alone(select) });
           // On a finer screen what opens finds its place to a finer step.
           const now = await page.locator(select).first().boundingBox();
           if (now) for (const spot of spots) spot.box = [now.x, now.y, spot.box[2], spot.box[3]];
