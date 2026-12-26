@@ -147,6 +147,55 @@ describe("the period", () => {
     ]);
   });
 
+  it("is shared by the providers inside another one", async () => {
+    const user = userEvent.setup();
+    const [changed, asked] = [vi.fn(), vi.fn()];
+    render(
+      <BillingPeriodProvider defaultValue="year" onValueChange={changed}>
+        <Prices plans={[starter]} onValueChange={asked} />
+        <Prices plans={[studio]} />
+      </BillingPeriodProvider>,
+    );
+    expect(charge("Starter")).toBe("Billed $108 once a year");
+    expect(charge("Studio")).toBe("Billed $288 per person once a year");
+    await user.click(screen.getAllByRole("radio", { name: "Monthly" })[0] as HTMLElement);
+    expect(amount("Starter")).toBe("$10 per month");
+    expect(amount("Studio")).toBe("$30 per person, per month");
+    expect([changed.mock.calls, asked.mock.calls]).toEqual([[["month"]], [["month"]]]);
+  });
+
+  it("belongs to the provider inside that begins with one, or is given one", async () => {
+    const user = userEvent.setup();
+    render(
+      <BillingPeriodProvider>
+        <BillingPeriodSwitch />
+        <Prices plans={[starter]} defaultValue="month" />
+        <Prices plans={[studio]} value="month" />
+      </BillingPeriodProvider>,
+    );
+    await user.click(screen.getAllByRole("radio", { name: "Yearly" })[0] as HTMLElement);
+    expect(amount("Starter")).toBe("$10 per month");
+    expect(amount("Studio")).toBe("$30 per person, per month");
+  });
+
+  it.each([
+    ["its own words", () => "Changed for all", "Changed for all"],
+    ["the words of a provider inside", undefined, "Jahrespreise"],
+  ])("is spoken once for all that share it, in %s", (_, changeLabel, said) => {
+    vi.useFakeTimers();
+    const page = (value: BillingPeriod) => (
+      <BillingPeriodProvider value={value} changeLabel={changeLabel}>
+        <Prices plans={[starter]} changeLabel={() => "Jahrespreise"} />
+        <Prices plans={[studio]} />
+      </BillingPeriodProvider>
+    );
+    const { rerender } = render(page("month"));
+    rerender(page("year"));
+    act(() => void vi.advanceTimersByTime(1000));
+    const spoken = screen.getAllByRole("status").map((region) => region.textContent);
+    expect(spoken.filter(Boolean)).toEqual([said]);
+  });
+
   it("is in the first paint of the server", () => {
     const html = renderToString(<Prices plans={[starter]} defaultValue="year" />);
     expect(html).toContain("Billed $108 once a year");
