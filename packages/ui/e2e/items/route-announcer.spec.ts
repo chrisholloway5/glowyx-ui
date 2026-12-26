@@ -18,13 +18,13 @@ test("the focus goes to the heading of a page that loads for a while, and Tab go
   await expect(heading(page, "The slow page")).toBeFocused();
   // Without a ring: Tab doesn't stop there.
   await expect(heading(page, "The slow page")).toHaveCSS("outline-style", "none");
-  // WebKit's Tab passes by links.
   await page.keyboard.press("Tab");
-  const next =
-    browserName === "webkit"
-      ? page.getByRole("button", { name: "After the link" })
-      : link(page, "Next in the slow page");
-  await expect(next).toBeFocused();
+  // Safari's Tab passes by links on a Mac, and WebKit's own on Windows. On Linux it stops at them.
+  const next = link(page, "Next in the slow page");
+  const button = page.getByRole("button", { name: "After the link" });
+  await expect(
+    browserName === "webkit" ? next.or(button).and(page.locator(":focus")) : next,
+  ).toBeFocused();
 });
 
 test("the page stays where it is, unless it is to start at its top", { tag: "@engines" }, async ({
