@@ -10,8 +10,5 @@
     "loved promo code",
     "liked promo code"
   ],
-  "shapes": [
-    { "part": "ticket-notched" },
-    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
-  ]
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-heart" }]
 }

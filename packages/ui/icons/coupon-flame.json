@@ -10,8 +10,5 @@
     "hot promo code",
     "promo code heat"
   ],
-  "shapes": [
-    { "part": "ticket-notched" },
-    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
-  ]
+  "shapes": [{ "part": "coupon-beside" }, { "part": "badge-flame" }]
 }
