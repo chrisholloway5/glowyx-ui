@@ -261,6 +261,11 @@ function Rows({
   const me = useMe();
   const edges = "first:ps-4 last:pe-4 lg:first:ps-6 lg:last:pe-6";
   const figure = `${edges} font-mono text-[0.94em]`;
+  // A narrow table has room for one count beside the sales: the pieces, if the picture shows them.
+  const ofOrders = show === "pieces" ? "@max-lg/records:hidden print:table-cell" : "";
+  const ofPieces = show === "pieces" ? "" : "@max-lg/records:hidden print:table-cell";
+  /** The columns behind the sales are hidden there. */
+  const atEdge = "@max-lg/records:pe-4";
   /** Each column has its share of the room, so that none moves when the figures come. */
   const head = `${edges} @lg/records:w-[15%]`;
   const total = data?.total;
@@ -292,13 +297,13 @@ function Rows({
     );
   const cells = (row: Pick<ReportRow, "orders" | "pieces" | "sales">, isTotal = false) => (
     <>
-      <TableCell numeric className={figure}>
+      <TableCell numeric className={`${figure} ${ofOrders}`}>
         {numberText(row.orders)}
       </TableCell>
-      <TableCell numeric className={`${figure} @max-lg/records:hidden print:table-cell`}>
+      <TableCell numeric className={`${figure} ${ofPieces}`}>
         {numberText(row.pieces)}
       </TableCell>
-      <TableCell numeric className={figure}>
+      <TableCell numeric className={`${figure} ${atEdge}`}>
         {moneyText(row.sales)}
       </TableCell>
       <TableCell
@@ -329,13 +334,13 @@ function Rows({
       <TableHeader>
         <TableRow>
           <TableHead className={edges}>{column}</TableHead>
-          <TableHead numeric className={head}>
+          <TableHead numeric className={`${head} ${ofOrders}`}>
             Orders
           </TableHead>
-          <TableHead numeric className={`${head} @max-lg/records:hidden print:table-cell`}>
+          <TableHead numeric className={`${head} ${ofPieces}`}>
             Pieces
           </TableHead>
-          <TableHead numeric className={head}>
+          <TableHead numeric className={`${head} ${atEdge}`}>
             Sales
           </TableHead>
           <TableHead numeric className={`${head} @max-2xl/records:hidden print:table-cell`}>
