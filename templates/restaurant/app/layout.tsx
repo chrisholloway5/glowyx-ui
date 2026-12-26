@@ -14,6 +14,7 @@ import { SiteHeader } from "@/components/site-header";
 import { money } from "@/content/house";
 import { look } from "@/content/look";
 import { site } from "@/content/site";
+import { preloadFonts } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export const viewport: Viewport = { themeColor: site.colour };
 const theme = { defaultSettings: look, defaultMode: "dark" } satisfies ThemeScriptOptions;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preloadFonts();
   return (
     // The script sets day or night before the first paint, so React finds another class than it wrote.
     <html lang={money.locale} className={themeClasses(look)} suppressHydrationWarning>
