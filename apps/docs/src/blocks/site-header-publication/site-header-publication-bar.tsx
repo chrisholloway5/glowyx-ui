@@ -6,27 +6,30 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 
 /** The article, or its title: found by its id, as it stands in another part of the page. */
 function useArticle(id: string, what?: string) {
-  const [, look] = useState(0);
+  const [times, look] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another element is another target
+  const article = useMemo(
+    () => ({
+      get current(): Element | null {
+        const found = document.getElementById(id);
+        return what ? (found?.querySelector(what) ?? null) : found;
+      },
+    }),
+    [id, what, times],
+  );
   useEffect(() => {
-    if (document.getElementById(id)) return;
-    // It may come later than the bar, as with a page that arrives in parts.
+    let last = article.current;
+    // It may come later than the bar, as with a page that arrives in parts, and another may take its place
+    // while the bar stays, as with a router.
     const watcher = new MutationObserver(() => {
-      if (!document.getElementById(id)) return;
-      watcher.disconnect();
-      look((times) => times + 1);
+      if (article.current === last) return;
+      last = article.current;
+      look((before) => before + 1);
     });
     watcher.observe(document.body, { childList: true, subtree: true });
     return () => watcher.disconnect();
-  }, [id]);
-  return useMemo(
-    () => ({
-      get current(): Element | null {
-        const article = document.getElementById(id);
-        return what ? (article?.querySelector(what) ?? null) : article;
-      },
-    }),
-    [id, what],
-  );
+  }, [article]);
+  return article;
 }
 
 export interface TitlePieceProps {
@@ -55,9 +58,10 @@ export function TitlePiece({ piece, sections, bar, path }: TitlePieceProps) {
         path={path}
         variant="line"
         className={cn(
-          "fixed inset-x-0 transition-[opacity,visibility] duration-150",
+          "@container/bar fixed inset-x-0 transition-[opacity,visibility] duration-150",
           // Out of sight it is out of the way of Tab and of a screen reader too: its links are the ones above.
-          isLarge && "invisible opacity-0",
+          // Not while somebody goes through it with the keys: they would be thrown back to the page's start.
+          isLarge && "invisible opacity-0 has-focus-visible:visible has-focus-visible:opacity-100",
         )}
       >
         {bar}
@@ -113,7 +117,7 @@ export interface ArticleMiddleProps {
 export function ArticleMiddle({ id, title, children }: ArticleMiddleProps) {
   const isAtTitle = useInView(useArticle(id, "h1, h2"), { initial: true });
   return (
-    <div className="grid min-w-0 grow basis-0 *:col-start-1 *:row-start-1">
+    <div className="grid min-w-0 grow basis-0 *:col-start-1 *:row-start-1 @max-[14rem]/bar:hidden">
       <div className={cn("min-w-0", !isAtTitle && "invisible")}>{children}</div>
       <p
         // The title stands in the page already.

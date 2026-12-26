@@ -82,6 +82,23 @@ function widthOf(name: string): number {
   return Math.max(2, Math.round(width * 100) / 100);
 }
 
+/**
+ * What leaves a phone's bar first, so that the name of the paper is read in full, also in large type. The
+ * widths are the bar's, and all that leaves is in the menu.
+ */
+const steps = [
+  { from: 14, hide: "max-md:@max-[14rem]/bar:hidden" },
+  { from: 17, hide: "max-md:@max-[17rem]/bar:hidden" },
+  { from: 20, hide: "max-md:@max-[20rem]/bar:hidden" },
+  { from: 24, hide: "max-md:@max-[24rem]/bar:hidden" },
+  { from: 28, hide: "max-md:@max-[28rem]/bar:hidden" },
+  { from: 34, hide: "max-md:@max-[34rem]/bar:hidden" },
+  { from: 40, hide: "max-md:@max-[40rem]/bar:hidden" },
+] as const;
+
+/** The class for what needs this much room, in rem. */
+const hideBelow = (room: number) => steps.find(({ from }) => from >= room)?.hide ?? "max-md:hidden";
+
 const ring =
   "rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring";
 
@@ -108,10 +125,18 @@ export function SiteHeaderPublication({
 }: SiteHeaderPublicationProps) {
   const labels = { ...ourLabels, ...ownLabels };
 
+  const em = widthOf(name);
+  // The name in the bar's size, the menu, the gaps and both edges. Search adds its button, and Subscribe a word.
+  const searchFrom = hideBelow(em * 1.125 + 8.5);
+  const subscribeFrom = hideBelow(em * 1.125 + 10.25 + widthOf(subscribe?.label ?? "") * 0.875);
+
   const searchLink = search && (
     <IconButton label={search.label} render={<a href={search.href} />}>
       <SearchIcon />
     </IconButton>
+  );
+  const searchInBar = searchLink && (
+    <span className={cn("contents", searchFrom)}>{searchLink}</span>
   );
   /** Everything of the header on a phone. */
   const menu = (
@@ -188,13 +213,13 @@ export function SiteHeaderPublication({
 
   if (article) {
     return (
-      <Navbar variant="line" path={path} {...props} className={className}>
+      <Navbar variant="line" path={path} {...props} className={cn("@container/bar", className)}>
         {small}
         <ArticleMiddle id={article.id} title={article.title}>
           {menuOfSections}
         </ArticleMiddle>
         <NavbarActions>
-          {searchLink}
+          {searchInBar}
           {(signIn || subscribe) && <span className="contents max-sm:hidden">{buttons}</span>}
           {menu}
         </NavbarActions>
@@ -203,7 +228,6 @@ export function SiteHeaderPublication({
     );
   }
 
-  const em = widthOf(name);
   // Between two ears a long name would be as small as a headline.
   const isBetween = ears !== null && em < 9;
   const Name = isFront ? "h1" : "p";
@@ -346,9 +370,12 @@ export function SiteHeaderPublication({
             {small}
             {menuOfSections}
             <NavbarActions>
-              {searchLink}
+              {searchInBar}
               {subscribe && (
-                <a href={subscribe.href} className={buttonVariants({ size: "sm" })}>
+                <a
+                  href={subscribe.href}
+                  className={cn(buttonVariants({ size: "sm" }), subscribeFrom)}
+                >
                   {subscribe.label}
                 </a>
               )}

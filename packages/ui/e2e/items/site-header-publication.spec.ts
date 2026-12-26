@@ -98,3 +98,66 @@ test("has every section in the phone's menu", async ({ page }) => {
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
 });
+
+test("leaves the focus where it is when somebody goes back up with the keys", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await openPiece(page, show);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  const bar = page.getByRole("navigation", { name: "Sections, in the bar" });
+  await bar.getByRole("link", { name: "Boats" }).focus();
+  await page.keyboard.press("ArrowRight");
+  const focused = () => page.evaluate(() => document.activeElement?.textContent);
+  const name = await focused();
+  expect(topics).toContain(name);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  expect(await focused()).toBe(name);
+  await expect(bar.getByRole("link", { name: name as string })).toBeInViewport();
+  // Once they have gone on, nothing lies over the name.
+  await page.evaluate(() => document.querySelector<HTMLElement>("article")?.focus());
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await expect(bar).toHaveCount(0);
+});
+
+test("follows the next article when one takes the place of another", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await openPiece(page, show, { props: { article: { id: "ferry", title: "The ferry" } } });
+  const title = page.locator("header p", { hasText: "The ferry" });
+  await page.evaluate(() => window.scrollTo(0, 700));
+  await expect(title).toBeVisible();
+  // As a router does with a header that stays in the layout.
+  await page.evaluate(() => {
+    const last = document.getElementById("ferry");
+    last?.replaceWith(last.cloneNode(true));
+    window.scrollTo(0, 0);
+  });
+  await expect(title).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 700));
+  await expect(title).toBeVisible();
+});
+
+for (const [width, size, props] of [
+  [390, 100, {}],
+  [320, 100, {}],
+  [390, 200, {}],
+  [390, 200, { article: { id: "ferry", title: "The ferry will stop here again" } }],
+  [320, 200, { article: { id: "ferry", title: "The ferry will stop here again" } }],
+  [390, 100, { name: "The Varrow Gazette", subscribe: { label: "Abonnieren", href: "#a" } }],
+] as const)
+  test(`keeps the name and the menu in a bar of ${width} px at ${size} %, ${JSON.stringify(props).slice(0, 20)}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await openPiece(page, show, { props });
+    await page.evaluate((size) => {
+      document.documentElement.style.fontSize = `${size}%`;
+      window.scrollTo(0, 1400);
+    }, size);
+    const bar = page.locator("header [data-slot=navbar], header[data-slot=navbar]").last();
+    await expect(bar.getByRole("button", { name: "Menu" })).toBeInViewport({ ratio: 1 });
+    const name = bar.locator("[data-slot=navbar-brand] > span").first();
+    expect(await name.evaluate((one) => one.scrollWidth - one.clientWidth)).toBeLessThan(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
