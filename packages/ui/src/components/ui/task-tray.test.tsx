@@ -201,6 +201,23 @@ describe("TaskTray", () => {
     expect(states()).toEqual(["done"]);
   });
 
+  it("hears nothing more from a try that has failed", async () => {
+    show();
+    const report = job();
+    let late: TaskTrayRunContext | undefined;
+    const work = vi.fn((context: TaskTrayRunContext) => {
+      late ??= context;
+      return report.work(context);
+    });
+    await act(async () => void tray.run({ title: "report.pdf" }, work));
+    await report.fail();
+    await press("Try again report.pdf");
+    await act(async () => late?.onProgress(90));
+    expect(rows()[0]).not.toHaveTextContent("90%");
+    await report.progress(20);
+    expect(rows()[0]).toHaveTextContent("20%");
+  });
+
   it("rejects at once when nobody can try again", async () => {
     show();
     const report = job();
@@ -271,6 +288,37 @@ describe("TaskTray", () => {
     await bound.done();
     await press("Close");
     expect(region()).toBeNull();
+  });
+
+  it("begins nothing that waits when all is stopped", async () => {
+    show({}, { concurrency: 1 });
+    const [first, second, third] = [job(), job(), job()];
+    await act(async () => {
+      tray.run({ title: "a.pdf" }, first.work);
+      tray.run({ title: "b.pdf" }, second.work);
+      tray.run({ title: "c.pdf" }, third.work);
+    });
+    await press("Close");
+    await press("Stop");
+    await pass(500);
+    expect(first.signal()?.aborted).toBe(true);
+    expect(second.work).not.toHaveBeenCalled();
+    expect(third.work).not.toHaveBeenCalled();
+  });
+
+  it("asks no longer once there is nothing left to stop", async () => {
+    show();
+    const report = job();
+    await act(async () => void tray.run({ title: "a.pdf" }, report.work));
+    await press("Close");
+    await report.done();
+    expect(screen.queryByText("Stop 0 tasks?")).toBeNull();
+    await pass(500);
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    // Nor does it come back for the next one.
+    await act(async () => void tray.add({ title: "b.pdf", onCancel: () => {} }));
+    await pass(500);
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
   it("gives the focus back when it goes", async () => {

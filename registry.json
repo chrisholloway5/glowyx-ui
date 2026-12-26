@@ -2578,6 +2578,18 @@
       ]
     },
     {
+      "name": "help-panel",
+      "type": "registry:ui",
+      "title": "Help Panel",
+      "description": "Help beside the work: a panel that any label or heading can open at its own topic.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/help-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
@@ -2645,6 +2657,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/responsive-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "session-timeout",
+      "type": "registry:ui",
+      "title": "Session Timeout",
+      "description": "Warns before somebody is signed out and lets them stay with one press.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/session-timeout.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2993,6 +3017,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "task-tray",
+      "type": "registry:ui",
+      "title": "Task Tray",
+      "description": "Uploads, exports and other work that goes on in a corner while people move about.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/task-tray.tsx",
           "type": "registry:ui"
         }
       ]

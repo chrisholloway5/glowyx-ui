@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->452 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->455 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -16,8 +16,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (17) ·
-[Overlays](#overlays) (19) ·
-[Feedback](#feedback) (29) ·
+[Overlays](#overlays) (21) ·
+[Feedback](#feedback) (30) ·
 [Charts](#charts) (67) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
@@ -283,12 +283,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Dialog Layout](https://glowyx-ui.com/docs/components/dialog-layout/) | Sizes for Dialog, and a body that scrolls between a fixed head and foot. |
 | [Drawer](https://glowyx-ui.com/docs/components/drawer/) | A panel that slides in from an edge of the screen and can be swiped away. |
 | [Drawer Layout](https://glowyx-ui.com/docs/components/drawer-layout/) | Fixed heads and feet, sizes, and drawers that leave the page in use. |
+| [Help Panel](https://glowyx-ui.com/docs/components/help-panel/) | Help beside the work: a panel that any label or heading can open at its own topic. |
 | [Hover Card](https://glowyx-ui.com/docs/components/hover-card/) | Details of a person or thing, on hover, by keyboard and by touch. |
 | [Menu](https://glowyx-ui.com/docs/components/menu/) | A list of actions that opens from a button. |
 | [Popover](https://glowyx-ui.com/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
 | [Popover Layout](https://glowyx-ui.com/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://glowyx-ui.com/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
 | [Responsive Dialog](https://glowyx-ui.com/docs/components/responsive-dialog/) | A dialog on wide screens that is a bottom sheet on phones. |
+| [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/) | Warns before somebody is signed out and lets them stay with one press. |
 | [Speed Dial](https://glowyx-ui.com/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://glowyx-ui.com/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
 | [Tooltip Extras](https://glowyx-ui.com/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
@@ -323,6 +325,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Skeleton](https://glowyx-ui.com/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
 | [Skeleton Layouts](https://glowyx-ui.com/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
 | [Spinner](https://glowyx-ui.com/docs/components/spinner/) | A spinning mark that says something is loading. |
+| [Task Tray](https://glowyx-ui.com/docs/components/task-tray/) | Uploads, exports and other work that goes on in a corner while people move about. |
 | [Toast](https://glowyx-ui.com/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
 | [Toast Extras](https://glowyx-ui.com/docs/components/toast-extras/) | Progress, pictures, two buttons and time left for toasts. |
 | [Undo Toast](https://glowyx-ui.com/docs/components/undo-toast/) | Does the thing at once and gives a few seconds to take it back. |

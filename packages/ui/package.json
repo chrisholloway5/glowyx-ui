@@ -929,6 +929,10 @@
       "types": "./dist/components/charts/heatmap.d.ts",
       "default": "./dist/components/charts/heatmap.js"
     },
+    "./help-panel": {
+      "types": "./dist/components/ui/help-panel.d.ts",
+      "default": "./dist/components/ui/help-panel.js"
+    },
     "./hierarchy-data": {
       "types": "./dist/lib/hierarchy-data.d.ts",
       "default": "./dist/lib/hierarchy-data.js"
@@ -1797,6 +1801,10 @@
       "types": "./dist/components/charts/sequence-diagram.d.ts",
       "default": "./dist/components/charts/sequence-diagram.js"
     },
+    "./session-timeout": {
+      "types": "./dist/components/ui/session-timeout.d.ts",
+      "default": "./dist/components/ui/session-timeout.js"
+    },
     "./settings-list": {
       "types": "./dist/components/ui/settings-list.d.ts",
       "default": "./dist/components/ui/settings-list.js"
@@ -2020,6 +2028,10 @@
     "./task-status-icon": {
       "types": "./dist/components/icons/task-status-icon.d.ts",
       "default": "./dist/components/icons/task-status-icon.js"
+    },
+    "./task-tray": {
+      "types": "./dist/components/ui/task-tray.d.ts",
+      "default": "./dist/components/ui/task-tray.js"
     },
     "./text": {
       "types": "./dist/components/ui/text.d.ts",

@@ -290,14 +290,16 @@ function createTasks(concurrency: number) {
       atWork.add(id);
       controller = new AbortController();
       const { signal } = controller;
-      const isGone = () => signal.aborted || !tasks.has(id);
+      // Also what a try that has failed still says, once there is another one.
+      const isGone = () => signal.aborted || controller.signal !== signal || !tasks.has(id);
       put(id, { status: "running", progress: null, error: undefined, onRetry: undefined });
       const onProgress = (progress: number | null) => {
         if (!isGone() && atWork.has(id)) put(id, { progress });
       };
       // Not in the caller's own event, where an error at once would be thrown at them.
       Promise.resolve()
-        .then(() => work({ signal, onProgress }))
+        // It may have been stopped since, as when all are at once.
+        .then(() => (isGone() ? (undefined as never) : work({ signal, onProgress })))
         .then(
           (result) => {
             if (isGone()) return;
@@ -631,7 +633,6 @@ export const TaskTrayItem = forwardRef<HTMLElement, TaskTrayItemProps>(function 
             <Button
               variant="ghost"
               size="icon-sm"
-              data-task-tray-cross=""
               aria-label={(active ? words.cancel : words.remove)(title)}
               onClick={cross}
               className="-ms-1 size-7 text-muted-foreground hover:text-foreground"
@@ -730,7 +731,7 @@ export const TaskTrayHeader = forwardRef<HTMLElement, TaskTrayHeaderProps>(funct
             aria-expanded={open}
             aria-controls={open ? listId : undefined}
             onClick={() => setOpen(!open)}
-            className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg ps-4 pe-2 text-start font-medium text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"
+            className="flex min-h-11 min-w-0 flex-1 cursor-(--glowyx-cursor-action,pointer) items-center gap-2 rounded-lg ps-4 pe-2 text-start font-medium text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
           >
             {!open && sum.active === 0 && (
               <TaskStatusIcon
@@ -837,7 +838,7 @@ function TaskList({
       aria-label={bodyProps.role ? label : undefined}
       id={id}
       data-slot="task-tray-body"
-      className="max-h-[min(20rem,50dvh)] overflow-y-auto overscroll-contain border-border border-t py-1 focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring"
+      className="max-h-[min(20rem,50dvh)] overflow-y-auto overscroll-contain border-border border-t py-1 focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring"
     >
       <ul data-slot="task-tray-list" className="m-0 flex list-none flex-col p-0">
         {live.map(row)}
@@ -848,7 +849,7 @@ function TaskList({
               data-slot="task-tray-done-toggle"
               aria-expanded={showsDone}
               onClick={() => setShowsDone(!showsDone)}
-              className="flex min-h-10 flex-1 cursor-pointer items-center gap-2 ps-4 pe-4 text-start text-muted-foreground text-sm hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"
+              className="flex min-h-10 flex-1 cursor-(--glowyx-cursor-action,pointer) items-center gap-2 ps-4 pe-4 text-start text-muted-foreground text-sm hover:text-foreground focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
             >
               <span data-slot="task-tray-done-text" className="flex-1">
                 {words.doneGroup(over.length)}
@@ -1006,6 +1007,10 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(function TaskTray
   /** What had the focus before the tray, for when the tray goes away with it. */
   const before = useRef<HTMLElement | null>(null);
   const stoppable = tasks.filter((task) => isActive(task) && task.onCancel);
+  /** What the question said last: it stays while the window fades out. */
+  const [count, setCount] = useState(0);
+  if (asks && stoppable.length === 0) setAsks(false);
+  else if (asks && count !== stoppable.length) setCount(stoppable.length);
   const clear = () => {
     const isLast = active === stoppable.length;
     // A server hears of it by its own handler.
@@ -1040,7 +1045,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(function TaskTray
     "section",
     "task-tray",
     cn(
-      "flex w-88 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground",
+      "flex w-88 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-(--glowyx-radius-popup,--theme(--radius-lg)) border-(length:--glowyx-line,1px) border-border bg-popover text-popover-foreground",
       position === "static" ? "max-w-full" : popupClasses.shadow,
       positions[position],
     ),
@@ -1090,7 +1095,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(function TaskTray
       <ConfirmDialog
         open={asks}
         onOpenChange={setAsks}
-        title={words.stopTitle(stoppable.length)}
+        title={words.stopTitle(count)}
         description={words.stopDescription}
         action={words.stop}
         cancel={words.keep}

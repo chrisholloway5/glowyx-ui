@@ -2342,6 +2342,23 @@ export {
 export { Grid, type GridOwnProps, type GridProps } from "./components/ui/grid.js";
 export { Heading, type HeadingOwnProps, type HeadingProps } from "./components/ui/heading.js";
 export {
+  HelpLink,
+  type HelpLinkOwnProps,
+  type HelpLinkProps,
+  HelpPanel,
+  HelpPanelContent,
+  type HelpPanelContentOwnProps,
+  type HelpPanelContentProps,
+  type HelpPanelLabels,
+  type HelpPanelOwnProps,
+  type HelpPanelProps,
+  HelpPanelProvider,
+  type HelpPanelProviderProps,
+  type HelpTopic,
+  type UseHelpPanelReturn,
+  useHelpPanel,
+} from "./components/ui/help-panel.js";
+export {
   HoverCard,
   HoverCardActions,
   type HoverCardActionsProps,
@@ -4030,6 +4047,13 @@ export {
   type SeparatorProps,
 } from "./components/ui/separator.js";
 export {
+  type SessionMoment,
+  SessionTimeout,
+  type SessionTimeoutLabels,
+  type SessionTimeoutOwnProps,
+  type SessionTimeoutProps,
+} from "./components/ui/session-timeout.js";
+export {
   SettingsGroup,
   type SettingsGroupOwnProps,
   type SettingsGroupProps,
@@ -4472,6 +4496,29 @@ export {
   type TagsInputTagProps,
   type TagsInputTagState,
 } from "./components/ui/tags-input.js";
+export {
+  TaskTray,
+  type TaskTrayAction,
+  TaskTrayHeader,
+  type TaskTrayHeaderProps,
+  TaskTrayItem,
+  type TaskTrayItemOwnProps,
+  type TaskTrayItemProps,
+  type TaskTrayLabels,
+  type TaskTrayNewTask,
+  type TaskTrayOwnProps,
+  type TaskTrayProps,
+  TaskTrayProvider,
+  type TaskTrayProviderProps,
+  type TaskTrayRunContext,
+  type TaskTrayRunOptions,
+  type TaskTrayStatus,
+  type TaskTraySum,
+  type TaskTrayTask,
+  type TaskTrayTaskInput,
+  type UseTaskTrayReturn,
+  useTaskTray,
+} from "./components/ui/task-tray.js";
 export { Text, type TextOwnProps, type TextProps } from "./components/ui/text.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {

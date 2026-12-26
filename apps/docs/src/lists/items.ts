@@ -476,6 +476,7 @@ import gridPatternItem from "../content/items/grid-pattern.ts";
 import headingItem from "../content/items/heading.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
+import helpPanelItem from "../content/items/help-panel.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
@@ -778,6 +779,7 @@ import separatorItem from "../content/items/separator.ts";
 import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
 import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts";
 import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
+import sessionTimeoutItem from "../content/items/session-timeout.ts";
 import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import settingsPartsItem from "../content/items/settings-parts.ts";
@@ -853,6 +855,7 @@ import tagItem from "../content/items/tag.ts";
 import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
+import taskTrayItem from "../content/items/task-tray.ts";
 import textItem from "../content/items/text.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
 import textHighlightItem from "../content/items/text-highlight.ts";
@@ -1306,12 +1309,14 @@ export const items = listOf(
   dialogLayoutItem,
   drawerItem,
   drawerLayoutItem,
+  helpPanelItem,
   hoverCardItem,
   menuItem,
   popoverItem,
   popoverLayoutItem,
   previewCardItem,
   responsiveDialogItem,
+  sessionTimeoutItem,
   speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
@@ -1341,6 +1346,7 @@ export const items = listOf(
   skeletonItem,
   skeletonLayoutsItem,
   spinnerItem,
+  taskTrayItem,
   toastItem,
   toastExtrasItem,
   undoToastItem,
