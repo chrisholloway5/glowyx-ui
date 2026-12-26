@@ -13,7 +13,6 @@ import {
 } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useHydrated } from "../../hooks/use-hydrated.js";
-import { useInView } from "../../hooks/use-in-view.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
@@ -311,42 +310,33 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
   const watches = times > 0 && state === "default";
 
   // Which box scrolls may only show once there is enough in it, so it is asked again each time.
-  const box = useRef<Element | null>(null);
-  const [hasBox, setHasBox] = useState(false);
+  const [box, setBox] = useState<Element | null>(null);
   // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
-    if (!watches) return;
-    box.current = findBox();
-    setHasBox(box.current !== null);
+    if (watches) setBox(findBox());
   });
   const rootMargin = `${Math.max(0, ahead || 0)}px 0px`;
-  const near = useInView(root, { rootMargin, root: hasBox ? box : undefined });
 
-  // Each time it comes to rest it looks again, so a tall window fills up.
+  // Each time it comes to rest it looks again, so a tall window fills up. By an observer of its own for
+  // each time: what one has said may be from before the last answer, and a busy browser corrects it late.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new key counts from the beginning
   useEffect(() => {
     const element = root.current;
-    if (!watches || !near || !element) return;
-    const go = () => {
-      const { auto, empty } = counts.current;
-      if (auto < times && empty < EMPTY) void load("auto");
-    };
+    const { auto, empty } = counts.current;
+    if (!watches || !element || auto >= times || empty >= EMPTY) return;
     if (typeof IntersectionObserver === "undefined") {
-      const timer = setTimeout(go);
+      const timer = setTimeout(() => void load("auto"));
       return () => clearTimeout(timer);
     }
-    // `near` may still be from before the last answer, and a busy browser corrects it late. A new
-    // observer is told how things are now, with the new entries in the page.
     const observer = new IntersectionObserver(
       (entries) => {
-        observer.disconnect();
-        if (entries[entries.length - 1]?.isIntersecting) go();
+        if (entries[entries.length - 1]?.isIntersecting) void load("auto");
       },
-      { root: box.current, rootMargin },
+      { root: box, rootMargin },
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [watches, near, times, resetKey, load, rootMargin]);
+  }, [watches, box, times, resetKey, load, rootMargin]);
 
   const Arrow = failed ? RotateCwIcon : at === "end" ? ArrowDownIcon : ArrowUpIcon;
   const buttonVariant = variant === "text" ? "link" : "outline";
