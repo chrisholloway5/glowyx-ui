@@ -1,0 +1,37 @@
+{
+  "id": "tent",
+  "title": "Tent",
+  "category": "outdoors",
+  "names": ["camping", "campsite"],
+  "shapes": [{ "part": "tent" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pin",
+    "star",
+    "user",
+    "heart",
+    "dollar",
+    "search",
+    "flame",
+    "clock",
+    "moon"
+  ],
+  "own": {
+    "moon": {
+      "tags": [
+        "overnight camp",
+        "camping at night",
+        "night camping",
+        "sleeping camping",
+        "camping do not disturb",
+        "campsite at night",
+        "moon",
+        "camping",
+        "stars"
+      ]
+    }
+  }
+}

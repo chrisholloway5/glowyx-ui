@@ -1,0 +1,14 @@
+{
+  "id": "tent-heart",
+  "title": "Tent with heart",
+  "category": "outdoors",
+  "tags": [
+    "loved camping",
+    "liked camping",
+    "camping wishlist",
+    "health camping",
+    "loved campsite",
+    "liked campsite"
+  ],
+  "shapes": [{ "part": "tent" }, { "part": "badge-heart" }]
+}
