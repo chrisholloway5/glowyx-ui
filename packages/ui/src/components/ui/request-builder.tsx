@@ -532,24 +532,6 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       </>
     ) : null;
 
-  const kindSelect = (
-    label: string,
-    now: string,
-    options: readonly (readonly [string, string])[],
-    choose: (kind: string) => void,
-  ) => (
-    <Field className="w-52 max-w-full">
-      <FieldLabel>{label}</FieldLabel>
-      <NativeSelect size={size} value={now} onValueChange={(next) => choose(next)}>
-        {options.map(([kind, name]) => (
-          <option key={kind} value={kind}>
-            {name}
-          </option>
-        ))}
-      </NativeSelect>
-    </Field>
-  );
-
   const panels: Record<Tab, { mark: ReactNode; content: ReactNode }> = {
     query: {
       mark: countOf(query) || null,
@@ -569,15 +551,16 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       mark: auth.type !== "none" && <InUse>{words.inUse}</InUse>,
       content: (
         <div data-slot="request-builder-auth" className="grid grid-cols-1 gap-4">
-          {kindSelect(
-            words.kind,
-            auth.type,
-            (["none", "bearer", "basic", "key"] as const).map((kind) => [
+          <KindSelect
+            size={size}
+            label={words.kind}
+            value={auth.type}
+            options={(["none", "bearer", "basic", "key"] as const).map((kind) => [
               kind,
               words.authKinds[kind],
-            ]),
-            (kind) => chooseAuth(kind as RequestAuth["type"]),
-          )}
+            ])}
+            onChoose={(kind) => chooseAuth(kind as RequestAuth["type"])}
+          />
           {authFields}
           {ownHeader && <Note isWarning>{words.ownHeader(ownHeader.key.trim())}</Note>}
         </div>
@@ -602,12 +585,13 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       mark: body && <InUse>{words.inUse}</InUse>,
       content: (
         <div data-slot="request-builder-body" className="grid grid-cols-1 gap-4">
-          {kindSelect(
-            words.kind,
-            body?.kind ?? "none",
-            (["none", ...bodyKinds] as const).map((kind) => [kind, words.bodyKinds[kind]]),
-            (kind) => chooseBody(kind as BodyKind | "none"),
-          )}
+          <KindSelect
+            size={size}
+            label={words.kind}
+            value={body?.kind ?? "none"}
+            options={(["none", ...bodyKinds] as const).map((kind) => [kind, words.bodyKinds[kind]])}
+            onChoose={(kind) => chooseBody(kind as BodyKind | "none")}
+          />
           {body && hasNoBody(method) && <Note isWarning>{words.noBody(method)}</Note>}
           {(body?.kind === "json" || body?.kind === "text") && (
             <CodeField
@@ -830,6 +814,34 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
     { "data-size": size, "data-pending": pending ? "" : undefined },
   );
 });
+
+/** Which kind of access, or of body. */
+function KindSelect({
+  size,
+  label,
+  value,
+  options,
+  onChoose,
+}: {
+  size: "sm" | "md";
+  label: string;
+  value: string;
+  options: readonly (readonly [string, string])[];
+  onChoose: (kind: string) => void;
+}) {
+  return (
+    <Field className="w-52 max-w-full">
+      <FieldLabel>{label}</FieldLabel>
+      <NativeSelect size={size} value={value} onValueChange={(next) => onChoose(next)}>
+        {options.map(([kind, name]) => (
+          <option key={kind} value={kind}>
+            {name}
+          </option>
+        ))}
+      </NativeSelect>
+    </Field>
+  );
+}
 
 /** A dot for those who see it, and a word for the others. */
 function InUse({ children }: { children: string }) {
