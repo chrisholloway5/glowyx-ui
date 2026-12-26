@@ -154,7 +154,7 @@ A tick in this part means that the step is done. The whole is checked when it ha
 
 For 0.2.2. What has a tick here is in [a pull request](https://github.com/chrisholloway5/glowyx-ui/pull/27), and waits for its second look.
 
-- [x] Long tables: typing beside one of 1,000 rows took the browser more than a second for each letter. With the repair it takes less than a thousandth of one.
+- [x] Long tables: with 1,000 rows, opening a menu beside one took the browser two seconds, and adding a row, or a letter in a field inside it, about one. With the repair each takes about a hundredth of a second or less.
 - [x] Nearly all of the 249 style rules behind it are rewritten, and tests refuse new ones of that kind.
 - [x] Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space without Tailwind CSS too.
 - [x] Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time stay on one line in Firefox.
@@ -413,7 +413,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
 - [ ] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page. This is so for most of them already. Colouring a very long shell command and searching a very long Korean text are still slow.
 - [ ] **Events that repeat:** one that comes each month isn't left out in the night when the clock goes back.
-- [ ] **Speed:** typing, opening a menu and adding a row stay quick on a page with a long table.
+- [ ] **Speed:** opening a menu beside a long table, adding a row and typing in a field inside it stay quick, and so does typing on a page in App Shell.
 - [ ] **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
 - [ ] **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
 - [ ] **The keyboard's place:** Mobile Nav, Phone Input, Lightbox and Expanding Card leave it where it went while they closed, such as in the heading of a new page.
