@@ -22,7 +22,7 @@ const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1);
 const minutesOf = (text: string) => Number(/timeout-minutes: (\d+)/.exec(text)?.[1]);
 
 // Without one a job that hangs stops a merge, a deploy or a release for six hours.
-it.each(["ci.yml", "docs.yml", "github-packages.yml", "guides.yml"])(
+it.each(["ci.yml", "docs.yml", "fuzz.yml", "github-packages.yml", "guides.yml"])(
   "%s gives every job a time to be done by",
   (name) => {
     const jobs = jobsOf(name);
@@ -305,6 +305,22 @@ describe("guides.yml", () => {
     expect(lists).toHaveLength(2);
     for (const list of lists)
       expect([...made].filter((file) => !list.some((path) => file.startsWith(path)))).toEqual([]);
+  });
+});
+
+describe("fuzz.yml", () => {
+  const job = jobsOf("fuzz.yml").get("fuzz") ?? "";
+
+  // With the seed of the unit tests it would try what they have tried.
+  it("tries other inputs each week, and says with which seed", () => {
+    expect(workflow("fuzz.yml")).toMatch(/^ {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \d"$/m);
+    expect(job).toContain(`FUZZ_SEED: ${expression("inputs.seed || github.run_id")}\n`);
+    expect(job).toMatch(/^ +- run: echo ".*\$FUZZ_SEED\b.*" >> "\$GITHUB_STEP_SUMMARY"$/m);
+  });
+
+  it("runs the fuzz tests, and for longer than the unit tests do", () => {
+    expect(job).toContain("- run: npx vitest run --project fuzz\n");
+    expect(job).toContain(`FUZZ_SECONDS: ${expression("inputs.seconds || 30")}\n`);
   });
 });
 

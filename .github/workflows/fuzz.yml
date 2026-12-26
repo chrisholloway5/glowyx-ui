@@ -1,0 +1,48 @@
+name: Fuzzing
+
+# Tries what reads and counts for the library on inputs that nobody thought of: other ones each week,
+# and far more of them than the unit tests, which do the same for some seconds. What breaks a rule is on
+# the run's page, with the line that tries it again. CONTRIBUTING.md tells the rest.
+
+on:
+  schedule:
+    - cron: "11 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: How many seconds each rule is tried for, 50 at most
+        type: number
+        default: 30
+      seed:
+        description: The seed of an earlier run, to try its inputs again
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz
+  cancel-in-progress: false
+
+jobs:
+  fuzz:
+    name: Long round
+    runs-on: ubuntu-latest
+    # Some 190 rules of half a minute, three or four side by side, take 25 to 35 minutes.
+    timeout-minutes: 60
+    env:
+      FUZZ_SECONDS: ${{ inputs.seconds || 30 }}
+      # Another number each week, and the same one when a run is started again.
+      FUZZ_SEED: ${{ inputs.seed || github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: echo "Each rule is tried for $FUZZ_SECONDS seconds, with the seed $FUZZ_SEED." >> "$GITHUB_STEP_SUMMARY"
+      - run: npx vitest run --project fuzz
