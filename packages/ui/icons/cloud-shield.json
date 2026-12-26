@@ -1,0 +1,14 @@
+{
+  "id": "cloud-shield",
+  "title": "Cloud with shield",
+  "category": "cloud",
+  "tags": [
+    "hosting protection",
+    "safe hosting",
+    "hosting security",
+    "insured hosting",
+    "online storage protection",
+    "safe online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-shield" }]
+}

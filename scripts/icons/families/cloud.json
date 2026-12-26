@@ -1,0 +1,55 @@
+{
+  "id": "cloud",
+  "title": "Cloud",
+  "category": "cloud",
+  "names": ["hosting", "online storage"],
+  "shapes": [{ "part": "cloud" }],
+  "badges": [
+    "plus",
+    "x",
+    "minus",
+    "search",
+    "zap",
+    "user",
+    "clock",
+    "shield",
+    "code",
+    "question",
+    "key",
+    "undo",
+    "share",
+    "pencil",
+    "info",
+    "play",
+    "pause",
+    "stop",
+    "chart",
+    "trend",
+    "swap",
+    "eye",
+    "star",
+    "right",
+    "left",
+    "filter",
+    "list",
+    "flag",
+    "bell",
+    "dollar",
+    "sparkle"
+  ],
+  "own": {
+    "dollar": {
+      "tags": [
+        "cloud cost",
+        "hosting price",
+        "hosting cost",
+        "paid hosting",
+        "hosting payment",
+        "online storage price",
+        "spending",
+        "billing",
+        "finops"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cloud-right",
+  "title": "Cloud with arrow right",
+  "category": "cloud",
+  "tags": [
+    "next hosting",
+    "forward hosting",
+    "outgoing hosting",
+    "move hosting",
+    "next online storage",
+    "forward online storage"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cloud" }, { "part": "badge-arrow-right" }]
+}

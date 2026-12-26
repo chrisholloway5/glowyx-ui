@@ -1,0 +1,14 @@
+{
+  "id": "cloud-list",
+  "title": "Cloud with list",
+  "category": "cloud",
+  "tags": [
+    "hosting list",
+    "hosting contents",
+    "all hosting",
+    "hosting index",
+    "online storage list",
+    "online storage contents"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-list" }]
+}

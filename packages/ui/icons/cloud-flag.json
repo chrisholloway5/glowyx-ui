@@ -1,0 +1,14 @@
+{
+  "id": "cloud-flag",
+  "title": "Cloud with flag",
+  "category": "cloud",
+  "tags": [
+    "report hosting",
+    "mark hosting",
+    "flagged hosting",
+    "important hosting",
+    "report online storage",
+    "mark online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-flag" }]
+}

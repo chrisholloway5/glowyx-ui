@@ -1,0 +1,14 @@
+{
+  "id": "cloud-star",
+  "title": "Cloud with star",
+  "category": "cloud",
+  "tags": [
+    "favorite hosting",
+    "featured hosting",
+    "best hosting",
+    "rate hosting",
+    "favorite online storage",
+    "featured online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-star" }]
+}

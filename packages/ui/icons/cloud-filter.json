@@ -1,0 +1,14 @@
+{
+  "id": "cloud-filter",
+  "title": "Cloud with funnel",
+  "category": "cloud",
+  "tags": [
+    "filter hosting",
+    "sort hosting",
+    "narrow hosting",
+    "hosting criteria",
+    "filter online storage",
+    "sort online storage"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-filter" }]
+}

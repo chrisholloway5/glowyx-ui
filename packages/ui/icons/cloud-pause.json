@@ -1,0 +1,14 @@
+{
+  "id": "cloud-pause",
+  "title": "Cloud with pause",
+  "category": "cloud",
+  "tags": [
+    "pause hosting",
+    "hosting on hold",
+    "hold hosting",
+    "suspended hosting",
+    "pause online storage",
+    "online storage on hold"
+  ],
+  "shapes": [{ "part": "cloud" }, { "part": "badge-pause" }]
+}
