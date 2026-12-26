@@ -90,6 +90,75 @@ The React components by group, each with a goal of its own for 0.6.0:
 - An icon counts once too, not once for each of its five styles. Pairings, which are fonts that go well together, don't count as fonts.
 - A script counts all of this from the files, each time something is finished, and this page is brought up to date with it. What is being made was last counted on 26 December 2026.
 
+### More than components
+
+A library gets better by other things too. If a group above runs out of good ideas, its goal gets smaller, and the time goes into this list. We never fill a number with near copies.
+
+| | Out now | 0.4.0 | 0.5.0 | 0.6.0 |
+|:---|---:|---:|---:|---:|
+| **Which one do I take?** A page for each job, such as "choose one of many", with the components for it side by side | 0 | 40 | 80 | 120 |
+| **Recipes** that join several components to something real, such as an upload that can pause | 0 | 30 | 75 | 150 |
+| **Illustrations** for empty pages, errors and first steps, in the colours of your theme | 19 | 80 | 160 | 300 |
+| **Patterns and backdrops** to use without JavaScript | 0 | 40 | 100 | 200 |
+| **Whole e-mails,** such as a receipt, an invitation and a new password | 0 | 10 | 25 | 40 |
+| **Languages** for all words of the components, each read by somebody who speaks it | 1 | 3 | 8 | 15 |
+| **Helpers for your own tests,** such as one that picks a date in our calendar | 0 | 20 | 40 | 60 |
+| **Sets of example data:** people, goods, orders, messages and figures | 0 | 10 | 20 | 30 |
+| **Starter apps,** each for another framework | 1 | 3 | 5 | 8 |
+
+And these, which are there once:
+
+- [ ] For 0.4.0: a command that says whether a component you copied has been mended since, and shows what changed.
+- [ ] For 0.4.0: the whole catalogue as data, with the props, variables and examples of every component in one file, for editors and other tools.
+- [ ] For 0.5.0: themes from and into the common file format for design tokens.
+- [ ] For 0.5.0: the docs of a version as one file to take along.
+- [ ] For 0.6.0: pictures of every component before and after a change, so that we see when a look moves by mistake.
+
+### What large companies need
+
+Glowyx UI should be good enough for the most demanding teams: a bank, a hospital, a town hall, a factory with ten thousand screens a day. They need more than many components. A step without a tick isn't there yet, however it sounds.
+
+**Heavy work with a lot of data:**
+
+- [ ] For 0.4.0: a data grid for 100,000 rows and more, which the server sends part by part, with groups, fixed columns, ranges of cells, editing, and copying to and from a spreadsheet.
+- [ ] For 0.4.0: plans over time, with Gantt, Resource Scheduler and boards, by mouse, touch and keyboard.
+- [ ] For 0.5.0: a sheet with formulas, a viewer for documents, and an import that finds the mistakes in ten thousand rows before anything is saved.
+- [ ] For 0.6.0: a pivot table, a form builder, a canvas for workflows, and dashboards that people arrange themselves.
+- [ ] With each version from 0.4.0 on: how fast it is, measured the same way every time and written down in the docs. What got slower is mended before the version goes out.
+
+**Many companies, roles and rules in one app:**
+
+- [ ] Screens for sign-in through the company, people and groups from its directory, roles with a table of rights, and somebody who acts for somebody else, with a clear sign of it.
+- [ ] A log of who did what, approvals by two people, reviews of who still needs access, and how long data is kept.
+- [ ] What happens when two people change the same thing: who is on this record, what the other one changed, and which of the two stays.
+- [ ] Names for all of these pieces, and for what else such apps need, found by going through twenty kinds of them screen by screen.
+
+**Whole templates for companies:** Customer Management, Identity and Access, Staff Portal and System Monitoring for 0.4.0. Purchasing, Warehouse, Insurance Claims and Public Services for 0.5.0. Clinic and Banking for 0.6.0. Each has sample data and shows where your server comes in.
+
+**Proof that a buyer can check:**
+
+- [x] Signed packages that show from which commit they were built.
+- [x] No tracking, and nothing is sent by itself.
+- [x] A guide to a Content Security Policy.
+- [ ] For 0.4.0: every component tried in a browser under a strict policy, and a list of those that need an exception.
+- [ ] For 0.4.0: a list of everything that is in the package, with its licences, in a common format (an SBOM), beside each release.
+- [ ] For 0.5.0: a report on accessibility for each criterion of WCAG 2.2, in the form that public bodies in Europe and the United States ask for. It says what we tested, what we didn't, and what is left to your app.
+
+**Calm for years:**
+
+- [ ] For 0.4.0: what may change in which version, and how long an old name goes on working.
+- [ ] For 0.4.0: when a name or a prop changes, a command that changes it in your code.
+- [ ] For 0.5.0: two versions on one page, for companies whose app is built by several teams, tried in a browser.
+- [ ] For 0.5.0: a guide to installing it without the internet, or from a company's own registry.
+- [ ] For 1.0: which versions get fixes, and for how long. We promise it only when we can keep it.
+
+**Every brand and every country:**
+
+- [ ] For 0.4.0: three densities for the whole app, from roomy to compact, for people who work in it all day.
+- [ ] For 0.5.0: several brands in one app, each with its own theme, and their contrast checked.
+- [ ] For 0.5.0: a theme with very strong contrast.
+- [ ] For 0.6.0: calendars other than the Gregorian one, such as the Islamic, the Buddhist and the Japanese.
+
 ## Finished and waiting
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
@@ -255,7 +324,7 @@ For 0.4.0. The goals have grown threefold, and these steps make room for them. U
 - [ ] A look at what people build with other kits, group by group: which jobs they help with, which they leave open, and which we lack. We take over jobs, never a design, a name or code.
 - [ ] Names for what 0.4.0 still lacks, each with one sentence on whom it helps, and each held against the whole list, so that nothing comes twice.
 - [ ] The same for 0.5.0, and then for 0.6.0.
-- [ ] A look at the goals that may be too high for honest pieces, first the hooks, the charts and the icons. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page.
+- [ ] A look at the goals that may be too high for honest pieces, first the hooks, the charts and the icons. The same thing in another size or colour doesn't count as a new one. Where the names run out, the goal gets smaller on this page, and the time goes into [other things](#more-than-components).
 
 **The room:**
 
@@ -286,7 +355,7 @@ For 0.3.0 come 7,000 or more, and all of them for 0.6.0. [The page on the icons]
 
 ### The Figma kit
 
-For 0.3.0. It is made and checked as far as that goes without Figma. What is left needs Figma itself, and [these steps](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/figma-kit.md) say how.
+For 0.3.0. It is made and checked as far as that goes without Figma. What is left needs Figma itself. The steps for it come with 0.3.0.
 
 - [x] A script that reads the components in a browser and writes down their boxes, colours, sizes and variants.
 - [x] A plugin that draws the kit from it: colours, sizes and corners as variables for light and dark, styles for text and shadows, the icons, and the components with their states.
@@ -1026,18 +1095,7 @@ Activity Icon, Align Objects Icon, Animated Development Icons, Animated Device I
 - [ ] **What 1.0 needs.** Until then, names and props may change from one minor version to the next. This page will say what has to be true for 1.0.
 - [ ] **Trials with real devices and screen readers.** First a page with the 40 components that are used most, and what to try with each. Then NVDA on Windows, an iPhone and an Android phone, VoiceOver and TalkBack. Then a table in the docs: what was tried, with what, and when.
 - [ ] **More guides:** React Router, TanStack Start, Astro, and one repository with several apps.
-- [ ] **All words of the components in other languages,** as files to import, each read by somebody who speaks the language.
 - [ ] **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
-
-Ideas that nobody has decided on yet:
-
-- A page for each job, such as "choose one of many", that says which component to take.
-- A command that says whether a component you copied has been mended since.
-- Helpers for tests of your own, such as one that picks a date in our calendar.
-- A report on WCAG 2.2 in the form that public bodies ask for.
-- Themes from and into the common file format for design tokens.
-- Recipes that join several components to something real, such as an upload that can pause.
-- The docs of a version as one file to take along.
 
 ### Something missing?
 
