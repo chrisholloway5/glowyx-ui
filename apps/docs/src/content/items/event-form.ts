@@ -1,5 +1,6 @@
 import type { EventFormOwnProps, EventFormRowOwnProps, RepeatScopeDialogOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const formRows: PropDocs<EventFormOwnProps> = {
@@ -113,12 +114,6 @@ const iconRows: PropDocs<EventFormRowOwnProps> = {
   icon: { type: "ReactNode", description: "At its start, in a quiet colour." },
 };
 
-const div = {
-  text: "It takes the props of",
-  label: "a div",
-  href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div",
-} as const;
-
 export default {
   kind: "component",
   id: "event-form",
@@ -136,7 +131,8 @@ export default {
   ],
   imports: ["EventForm"],
   usage:
-    'export function NewEvent() {\n  return <EventForm event={{ start: "2026-12-24T14:00" }} onSubmit={(event) => save(event)} />;\n}',
+    'export function NewEvent() {\n  return (\n    <EventForm\n      event={{ start: "2026-12-24T14:00" }}\n      onSubmit={async (event) => {\n        await fetch("/api/events", { method: "POST", body: JSON.stringify(event) });\n      }}\n    />\n  );\n}',
+  clientUsage: true,
   examples: [
     "event-form-basic",
     "event-form-quick",
@@ -185,52 +181,22 @@ export default {
       inherits: {
         text: "Every other prop goes to the form. It takes the props of",
         label: "Form",
-        href: "/docs/components/form",
+        href: "/docs/components/form/",
       },
-    },
-    {
-      component: "EventFormTitle",
-      description: "The title, in large letters.",
-      rows: {},
-      inherits: div,
-    },
-    {
-      component: "EventFormTime",
-      description: "All day or not, the start and the end, and the zone.",
-      rows: {},
-      inherits: div,
-    },
-    { component: "EventFormRepeat", description: "How it repeats.", rows: {}, inherits: div },
-    {
-      component: "EventFormCalendar",
-      description: "The calendar it is in, with its colour.",
-      rows: {},
-      inherits: div,
-    },
-    { component: "EventFormPlace", description: "Where it is.", rows: {}, inherits: div },
-    {
-      component: "EventFormReminder",
-      description: "When somebody is told of it, for an event with reminders.",
-      rows: {},
-      inherits: div,
-    },
-    {
-      component: "EventFormNotes",
-      description: "Whatever else there is to say.",
-      rows: {},
-      inherits: div,
     },
     {
       component: "EventFormRow",
       description: "A row with an icon, for a Field of your own.",
-      rows: iconRows,
-      inherits: div,
+      rows: { ...iconRows, render: renderRow },
+      inherits: renderNote("div"),
     },
     {
-      component: "EventFormFooter",
-      description: "What went wrong, and the buttons.",
-      rows: {},
-      inherits: div,
+      component:
+        "EventFormTitle, EventFormTime, EventFormRepeat, EventFormCalendar, EventFormPlace, EventFormReminder, EventFormNotes, EventFormFooter",
+      description:
+        "The rows of the form, for `children`. Each knows the event from the form around it. The calendar shows with two or more to choose from, the reminder for an event with `reminders`.",
+      rows: { render: renderRow },
+      inherits: renderNote("div"),
     },
     {
       component: "RepeatScopeDialog",
@@ -239,7 +205,7 @@ export default {
       inherits: {
         text: "Every other prop goes to the dialog. It takes the props of",
         label: "AlertDialogContent",
-        href: "/docs/components/alert-dialog",
+        href: "/docs/components/alert-dialog/",
       },
     },
   ],
