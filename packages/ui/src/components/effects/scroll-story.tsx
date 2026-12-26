@@ -11,7 +11,7 @@ import {
   forwardRef,
   isValidElement,
   type ReactNode,
-  type RefObject,
+  type Ref,
   useContext,
   useEffect,
   useRef,
@@ -37,7 +37,7 @@ interface Story {
   /** Whether each step shows a picture of its own. `null` until the browser has said how wide it is. */
   inline: boolean | null;
   picture: ScrollStoryPicture;
-  stage: RefObject<HTMLElement | null>;
+  stage: Ref<HTMLElement>;
   read: (value: string, event: Event) => void;
 }
 const StoryContext = createContext<Story | null>(null);
@@ -250,7 +250,7 @@ export const ScrollStory = forwardRef<HTMLElement, ScrollStoryProps>(function Sc
 });
 
 const surface =
-  "min-w-0 overflow-clip rounded-xl border border-border border-solid bg-card text-card-foreground";
+  "box-border min-w-0 overflow-clip rounded-xl border border-border border-solid bg-card text-card-foreground";
 
 export interface ScrollStoryStageProps
   extends Omit<useRender.ComponentProps<"div">, "ref" | "children"> {
@@ -300,7 +300,7 @@ export const ScrollStorySteps = forwardRef<HTMLElement, ScrollStoryStepsProps>(
       // Safari takes a list without marks for no list.
       role: "list",
       className: cn(
-        "glowyx relative m-0 flex min-w-0 list-none flex-col gap-[var(--glowyx-scroll-story-gap,40svh)] p-0",
+        "glowyx relative m-0 box-border flex min-w-0 list-none flex-col gap-[var(--glowyx-scroll-story-gap,40svh)] p-0",
         beside
           ? "group-data-[narrow=inline]/story:@max-3xl:gap-16 @3xl:row-start-1 @3xl:py-8 group-data-[side=start]/story:@3xl:col-start-2 group-data-[narrow=sticky]/story:@max-3xl:pt-8"
           : "col-start-1 row-start-1 w-full max-w-md px-4 py-[40svh] group-data-[side=start]/story:justify-self-end",
@@ -336,7 +336,7 @@ export const ScrollStoryStep = forwardRef<HTMLElement, ScrollStoryStepProps>(
         if (event.target.matches(":focus-visible")) story.read(value, event.nativeEvent);
       },
       className: cn(
-        "glowyx relative min-w-0 transition-colors duration-300 motion-reduce:transition-none",
+        "glowyx relative box-border min-w-0 transition-colors duration-300 motion-reduce:transition-none",
         story.beside
           ? [
               "ps-6 text-muted-foreground data-current:text-foreground",
