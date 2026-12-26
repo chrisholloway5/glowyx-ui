@@ -124,9 +124,9 @@ export const guide: Guide = {
           </P>
           <P>
             With two of each component the file is large, so a component with very many variants has
-            fewer combinations of them there. If Figma still warns you that it is running out of
-            memory, take away the tick at "A dark copy of each component", or make two files, each
-            with half of the ticks.
+            fewer combinations of them there. Draw the icons into a file of their own: there are
+            thousands. If Figma still warns you that it is running out of memory, take away the tick
+            at "A dark copy of each component".
           </P>
         </>
       ),

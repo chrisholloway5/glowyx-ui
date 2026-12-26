@@ -28,7 +28,7 @@ Run the plugin of the new version in the same file. It changes what it made befo
 
 ## If something is wrong
 
-- **Figma says that the file is running out of memory:** on the free plan, take away the tick at "A dark copy of each component" and draw the kit into a new file. Or make two files, each with half of the ticks.
+- **Figma says that the file is running out of memory:** draw the icons into a file of their own, for there are thousands. If that isn't enough on the free plan, take away the tick at "A dark copy of each component" too.
 - **A font is missing:** the components use Inter, JetBrains Mono and Source Serif 4, which Figma has. If one can't be loaded, the plugin takes Inter and says so.
 - **Anything else:** https://github.com/chrisholloway5/glowyx-ui/issues
 
