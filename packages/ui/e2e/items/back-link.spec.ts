@@ -41,7 +41,7 @@ test("opens the list for people who came from elsewhere, and stays on the site",
   tag: "@engines",
 }, async ({ page }) => {
   await page.route("https://example.com/", (route) =>
-    route.fulfill({ contentType: "text/html", body: "<title>Elsewhere</title>" }),
+    route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Elsewhere</title>" }),
   );
   await page.goto("https://example.com/");
   await open(page, "Entry");
