@@ -21,6 +21,7 @@ import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { barFocus } from "../../lib/bar-focus.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { formatDate, formatTimeOfDay } from "../../lib/date-format.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
@@ -335,7 +336,10 @@ export const HoldNotice = forwardRef<HTMLDivElement, HoldNoticeProps>(function H
           toneSurfaces.soft[isWarning ? "warning" : "default"],
           variants[variant],
           sticky
-            ? "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-20 print:static"
+            ? cn(
+                "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-20 print:static",
+                barFocus.top,
+              )
             : "relative",
         ),
     {

@@ -17,6 +17,7 @@ import { useEdgeInset } from "../../hooks/use-edge-inset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { barFocus } from "../../lib/bar-focus.js";
 import { countSelected, tableBeside } from "../../lib/data-table-parts.js";
 import { findScroller, pageOf } from "../../lib/scroll-range.js";
 import { Pager, PagerJump, type PagerLabels, type PagerProps } from "./pager.js";
@@ -265,6 +266,7 @@ const Pagination = forwardRef(function DataTablePagination<Row>(
         "print:hidden",
         sticky &&
           "sticky z-20 border-border border-t bg-background/95 py-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] backdrop-blur-sm forced-colors:bg-[Canvas]",
+        sticky && barFocus.bottom,
         sticky &&
           (isHeld
             ? "bottom-[var(--glowyx-inset-before,0px)]"

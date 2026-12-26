@@ -20,6 +20,7 @@ import { useKeyboardInset } from "../../hooks/use-keyboard-inset.js";
 import { useMediaQuery } from "../../hooks/use-media-query.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { barFocus } from "../../lib/bar-focus.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
@@ -232,7 +233,11 @@ export const AppScreenHeader = forwardRef<HTMLElement, AppScreenHeaderProps>(
     return usePart(
       "header",
       "app-screen-header",
-      cn(barClasses, "top-0 min-h-14 gap-y-1 border-b py-1.5 [@media(max-height:26rem)]:static"),
+      cn(
+        barClasses,
+        barFocus.top,
+        "top-0 min-h-14 gap-y-1 border-b py-1.5 [@media(max-height:26rem)]:static",
+      ),
       {
         ...props,
         children: (
@@ -463,6 +468,7 @@ export const AppScreenFooter = forwardRef<HTMLElement, AppScreenFooterProps>(
       "app-screen-footer",
       cn(
         barClasses,
+        barFocus.bottom,
         "bottom-0 mt-auto gap-x-3 gap-y-2 border-t pt-3 pb-[max(0.75rem,var(--glowyx-app-screen-safe,0px))]",
       ),
       props,

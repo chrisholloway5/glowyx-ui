@@ -21,6 +21,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
+import { barFocus } from "../../lib/bar-focus.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { statusChip, statusIcons } from "../../lib/status-styles.js";
 import { tabbableIn } from "../../lib/tabbable.js";
@@ -119,10 +120,11 @@ const glow =
 
 const positions = {
   static: "relative",
-  // `position:`, because styles.css leaves the bare word out: it stands in too many comments. The page's
-  // scroll-padding is for what is under the bar: taken off what is in it, or a focus there moves the page.
-  sticky:
-    "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-40 print:static **:scroll-mt-[calc(-1rem-var(--glowyx-inset-top,0px))]",
+  // `position:`, because styles.css leaves the bare word out: it stands in too many comments.
+  sticky: cn(
+    "[position:sticky] top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-40 print:static",
+    barFocus.top,
+  ),
   // The one at the edge covers the strip that a phone keeps for itself.
   top: "fixed inset-x-0 top-[var(--glowyx-inset-before,0px)] z-40 pt-[max(0px,calc(env(safe-area-inset-top,0px)-var(--glowyx-inset-before,0px)))] print:static",
   bottom:
