@@ -1,0 +1,14 @@
+{
+  "id": "school-check",
+  "title": "School with check",
+  "category": "education",
+  "tags": [
+    "school done",
+    "approved school",
+    "confirmed school",
+    "school complete",
+    "campus done",
+    "approved campus"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-check" }]
+}

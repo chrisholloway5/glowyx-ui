@@ -1,0 +1,7 @@
+{
+  "id": "school-plus",
+  "title": "School with plus",
+  "category": "education",
+  "tags": ["add school", "new school", "create school", "extra school", "add campus", "new campus"],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-plus" }]
+}

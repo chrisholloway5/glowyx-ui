@@ -1,0 +1,14 @@
+{
+  "id": "school-x",
+  "title": "School with cross",
+  "category": "education",
+  "tags": [
+    "delete school",
+    "cancel school",
+    "school failed",
+    "close school",
+    "delete campus",
+    "cancel campus"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-cross" }]
+}

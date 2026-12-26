@@ -1,0 +1,14 @@
+{
+  "id": "school-message",
+  "title": "School with speech bubble",
+  "category": "education",
+  "tags": [
+    "school comment",
+    "school chat",
+    "school feedback",
+    "discuss school",
+    "campus comment",
+    "campus chat"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-message" }]
+}

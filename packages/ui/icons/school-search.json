@@ -1,0 +1,14 @@
+{
+  "id": "school-search",
+  "title": "School search",
+  "category": "education",
+  "tags": [
+    "find school",
+    "look for school",
+    "browse school",
+    "school lookup",
+    "find campus",
+    "look for campus"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-search" }]
+}

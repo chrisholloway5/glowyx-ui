@@ -1,0 +1,14 @@
+{
+  "id": "school-home",
+  "title": "School with house",
+  "category": "education",
+  "tags": [
+    "home school",
+    "school at home",
+    "household school",
+    "house school",
+    "home campus",
+    "campus at home"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-home" }]
+}

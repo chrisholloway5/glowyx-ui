@@ -1,0 +1,14 @@
+{
+  "id": "school-flame",
+  "title": "School with flame",
+  "category": "education",
+  "tags": [
+    "hot school",
+    "school heat",
+    "popular school",
+    "trending school",
+    "hot campus",
+    "campus heat"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-flame" }]
+}

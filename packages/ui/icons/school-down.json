@@ -1,0 +1,14 @@
+{
+  "id": "school-down",
+  "title": "School with arrow down",
+  "category": "education",
+  "tags": [
+    "download school",
+    "school down",
+    "save school",
+    "lower school",
+    "download campus",
+    "campus down"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-arrow-down" }]
+}

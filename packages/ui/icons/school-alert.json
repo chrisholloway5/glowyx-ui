@@ -1,0 +1,14 @@
+{
+  "id": "school-alert",
+  "title": "School with alert",
+  "category": "education",
+  "tags": [
+    "school warning",
+    "school problem",
+    "school error",
+    "check school",
+    "campus warning",
+    "campus problem"
+  ],
+  "shapes": [{ "part": "school-beside" }, { "part": "badge-alert" }]
+}
