@@ -1,0 +1,7 @@
+{
+  "id": "web-ssh",
+  "title": "Secure shell",
+  "category": "development",
+  "tags": ["ssh", "remote login", "terminal", "key", "server"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["SSH", 12, 14.25] }]
+}

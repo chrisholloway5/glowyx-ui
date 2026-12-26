@@ -1,0 +1,7 @@
+{
+  "id": "web-ssl",
+  "title": "SSL certificate",
+  "category": "development",
+  "tags": ["ssl", "certificate", "tls", "https", "encrypted"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["SSL", 12, 14.25] }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "web-cms",
+  "title": "Content management",
+  "category": "development",
+  "tags": ["cms", "editor", "pages", "website", "publishing"],
+  "shapes": [{ "part": "window-top" }, { "role": "cut", "letters": ["CMS", 12, 14.25] }]
+}
