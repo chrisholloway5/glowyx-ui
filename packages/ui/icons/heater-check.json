@@ -1,0 +1,14 @@
+{
+  "id": "heater-check",
+  "title": "Heater with check",
+  "category": "appliances",
+  "tags": [
+    "radiator done",
+    "approved radiator",
+    "confirmed radiator",
+    "radiator complete",
+    "heating done",
+    "approved heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-check" }]
+}

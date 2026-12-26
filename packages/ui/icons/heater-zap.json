@@ -1,0 +1,14 @@
+{
+  "id": "heater-zap",
+  "title": "Heater with bolt",
+  "category": "appliances",
+  "tags": [
+    "fast radiator",
+    "instant radiator",
+    "radiator power",
+    "radiator automation",
+    "fast heating",
+    "instant heating"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-bolt" }]
+}

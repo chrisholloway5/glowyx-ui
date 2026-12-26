@@ -1,0 +1,14 @@
+{
+  "id": "heater-pin",
+  "title": "Heater with map pin",
+  "category": "appliances",
+  "tags": [
+    "radiator location",
+    "radiator place",
+    "nearby radiator",
+    "track radiator",
+    "heating location",
+    "heating place"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-pin" }]
+}
