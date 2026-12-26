@@ -1,0 +1,17 @@
+{
+  "id": "garage-plus",
+  "title": "Garage with plus",
+  "category": "buildings",
+  "tags": [
+    "add garage",
+    "new garage",
+    "create garage",
+    "extra garage",
+    "add carport",
+    "new carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-plus", "inside": true, "move": [-6.75, -3] }
+  ]
+}

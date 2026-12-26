@@ -1,0 +1,17 @@
+{
+  "id": "garage-check",
+  "title": "Garage with check",
+  "category": "buildings",
+  "tags": [
+    "garage done",
+    "approved garage",
+    "confirmed garage",
+    "garage complete",
+    "carport done",
+    "approved carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -3] }
+  ]
+}

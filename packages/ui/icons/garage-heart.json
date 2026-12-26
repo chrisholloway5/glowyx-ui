@@ -1,0 +1,20 @@
+{
+  "id": "garage-heart",
+  "title": "Garage with heart",
+  "category": "buildings",
+  "tags": [
+    "loved garage",
+    "liked garage",
+    "garage wishlist",
+    "health garage",
+    "loved carport",
+    "liked carport"
+  ],
+  "shapes": [
+    { "part": "garage-open" },
+    { "part": "badge-heart", "inside": true, "move": [-6.75, -3] }
+  ],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}
