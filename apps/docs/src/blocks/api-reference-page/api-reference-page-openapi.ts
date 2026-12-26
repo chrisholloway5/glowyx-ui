@@ -1,0 +1,298 @@
+import { codeValueOf } from "./api-reference-page-code";
+import type {
+  ApiAnswer,
+  ApiCall,
+  ApiField,
+  ApiMethod,
+  ApiResource,
+} from "./api-reference-page-data";
+
+type Json = Record<string, unknown>;
+
+/** The words that it writes itself. All others are those of your file. */
+const ourWords = {
+  between: (from: number, to: number) => `From ${from} to ${to}`,
+  atLeast: (from: number) => `At least ${from}`,
+  atMost: (to: number) => `At most ${to}`,
+  characters: (rule: string) => `${rule} characters`,
+  entries: (rule: string) => `${rule} entries`,
+  pattern: (pattern: string) => `Matches \`${pattern}\``,
+  or: " or ",
+  listOf: (type: string) =>
+    `array of ${type.replace(/\b(string|integer|number|boolean|object)\b/g, "$1s")}`,
+};
+
+const methods = ["get", "post", "put", "patch", "delete"] as const;
+/** What would change the meaning of a field, and isn't read here. The rest of a file is passed over. */
+const unread = [
+  "not",
+  "if",
+  "prefixItems",
+  "patternProperties",
+  "dependentSchemas",
+  "contains",
+  "unevaluatedProperties",
+  "$dynamicRef",
+];
+
+const idOf = (words: string) =>
+  words
+    .replace(/([a-z\d])([A-Z])/g, "$1-$2")
+    .replace(/[^A-Za-z\d]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase();
+
+/**
+ * Turns the common part of an OpenAPI 3.1 file into what the page draws. Run it in your build or on your
+ * server. Where the file has something that it doesn't read, it stops and names the place, so the page never
+ * leaves out a rule in silence.
+ */
+export function fromOpenApi(
+  file: object,
+  ownWords?: Partial<typeof ourWords>,
+): { title: string; lead: string; base: string; resources: ApiResource[] } {
+  const words = { ...ourWords, ...ownWords };
+  const root = file as Json;
+  const stop = (place: string, what: string): never => {
+    throw new Error(`fromOpenApi: ${what} at ${place}`);
+  };
+
+  /** Follows a reference within the file. */
+  const follow = (
+    raw: unknown,
+    place: string,
+    way: readonly string[] = [],
+  ): { part: Json; way: readonly string[] } => {
+    const part = (raw ?? {}) as Json;
+    const ref = part.$ref;
+    if (typeof ref !== "string") return { part, way };
+    if (!ref.startsWith("#/")) return stop(place, `"${ref}" is in another file`);
+    if (way.includes(ref)) return { part: { type: "object", title: ref.split("/").pop() }, way };
+    let found: unknown = root;
+    for (const step of ref.slice(2).split("/"))
+      found = (found as Json | undefined)?.[
+        decodeURIComponent(step).replaceAll("~1", "/").replaceAll("~0", "~")
+      ];
+    if (!found) return stop(place, `"${ref}" leads nowhere`);
+    const { $ref: _, ...beside } = part;
+    const next = follow(found, place, [...way, ref]);
+    return { part: { title: ref.split("/").pop(), ...next.part, ...beside }, way: next.way };
+  };
+
+  /** Follows references, and makes one of what `allOf` has in several parts. */
+  const schemaAt = (
+    raw: unknown,
+    place: string,
+    before: readonly string[],
+  ): { part: Json; way: readonly string[] } => {
+    const { part, way } = follow(raw, place, before);
+    const strange = unread.find((name) => name in part);
+    if (strange) stop(place, `"${strange}" isn't read`);
+    if (!Array.isArray(part.allOf)) return { part, way };
+    const { allOf, ...own } = part;
+    const parts = [
+      ...(allOf as unknown[]).map((each, at) => schemaAt(each, `${place}.allOf.${at}`, way).part),
+      own,
+    ];
+    return {
+      way,
+      part: {
+        ...Object.assign({}, ...parts),
+        properties: Object.assign({}, ...parts.map(({ properties }) => properties)),
+        required: parts.flatMap(({ required }) => (required as string[]) ?? []),
+      },
+    };
+  };
+
+  const rangeOf = (from: unknown, to: unknown) =>
+    typeof from === "number" && typeof to === "number"
+      ? from === to
+        ? String(from)
+        : words.between(from, to)
+      : typeof from === "number"
+        ? words.atLeast(from)
+        : typeof to === "number"
+          ? words.atMost(to)
+          : undefined;
+
+  const fieldsOf = (schema: Json, place: string, way: readonly string[]): ApiField[] =>
+    Object.entries((schema.properties as Json) ?? {}).map(([name, each]) =>
+      fieldOf(
+        name,
+        each,
+        `${place}.${name}`,
+        way,
+        ((schema.required as string[]) ?? []).includes(name),
+      ),
+    );
+
+  const fieldOf = (
+    name: string,
+    raw: unknown,
+    place: string,
+    before: readonly string[],
+    isRequired: boolean,
+  ): ApiField => {
+    const { part, way } = schemaAt(raw, place, before);
+    const all = (part.oneOf ?? part.anyOf) as unknown[] | undefined;
+    const options = all?.map((each, at) => schemaAt(each, `${place}.${at + 1}`, way)) ?? [];
+    const real = options.filter(({ part: each }) => each.type !== "null");
+    // "This or null" is no choice between two things.
+    if (all && real.length === 1 && real[0]) {
+      const one = fieldOf(
+        name,
+        { ...real[0].part, ...(part.description ? { description: part.description } : {}) },
+        place,
+        real[0].way,
+        isRequired,
+      );
+      return options.length > 1 ? { ...one, type: `${one.type}${words.or}null` } : one;
+    }
+    const types = [
+      part.type ??
+        (part.properties || all
+          ? "object"
+          : "enum" in part || "const" in part
+            ? "string"
+            : undefined),
+    ].flat();
+    if (types[0] === undefined) stop(place, "a field without a type");
+    const items = types.includes("array") ? schemaAt(part.items, `${place}[]`, way) : undefined;
+    const inner = items?.part ?? part;
+    const inside = fieldsOf(inner, items ? `${place}[]` : place, items?.way ?? way);
+    const values = (inner.enum ?? ("const" in inner ? [inner.const] : undefined)) as
+      | unknown[]
+      | undefined;
+    const letters = rangeOf(part.minLength, part.maxLength);
+    const entries = rangeOf(part.minItems, part.maxItems);
+    const rule = [
+      rangeOf(part.minimum, part.maximum),
+      letters && words.characters(letters),
+      entries && words.entries(entries),
+      typeof part.pattern === "string" && words.pattern(part.pattern),
+    ]
+      .filter(Boolean)
+      .join(". ");
+    const example = part.example ?? (part.examples as unknown[] | undefined)?.[0];
+    return {
+      name,
+      type: types
+        .map((type) => (type === "array" ? words.listOf(String(inner.type ?? "object")) : type))
+        .join(words.or),
+      ...(isRequired && { isRequired }),
+      ...(typeof part.description === "string" && { text: part.description }),
+      ...(rule && { rule }),
+      ...(part.default !== undefined && { fallback: String(part.default) }),
+      ...(values && { values: values.map(String) }),
+      ...(part.deprecated === true && { deprecated: true as const }),
+      ...(example !== undefined && { example }),
+      ...(inside.length > 0 && { fields: inside }),
+      ...(real.length > 1 && {
+        choices: real.map(({ part: each, way: own }, at) => ({
+          name: String(each.title ?? at + 1),
+          fields: fieldsOf(each, `${place}.${at + 1}`, own),
+        })),
+      }),
+    };
+  };
+
+  /** What a request or an answer has in it. */
+  const contentOf = (
+    raw: Json,
+    place: string,
+  ): { fields?: ApiField[]; example?: unknown; isWhole?: boolean } => {
+    const content = raw.content as Json | undefined;
+    if (!content) return {};
+    const kind = Object.keys(content).find((name) => /[/+]json\b/.test(name));
+    if (!kind) return stop(place, `no JSON, but ${Object.keys(content).join(", ")}`);
+    const { schema, example } = content[kind] as Json;
+    const { part, way } = schemaAt(schema, place, []);
+    const shown = example ?? part.example;
+    if (part.properties)
+      return { fields: fieldsOf(part, place, way), ...(shown !== undefined && { example: shown }) };
+    // A list or a word by itself is told as one field.
+    const whole = fieldOf(String(part.title ?? part.type), schema, place, [], true);
+    return { fields: [whole], example: shown ?? codeValueOf(whole), isWhole: true };
+  };
+
+  const callOf = (path: string, method: (typeof methods)[number], shared: unknown[]): ApiCall => {
+    const place = `paths.${path}.${method}`;
+    const call = ((root.paths as Json)[path] as Json)[method] as Json;
+    const title = String(call.summary ?? `${method.toUpperCase()} ${path}`);
+    const given = new Map<string, ApiField[]>();
+    for (const [at, raw] of [...shared, ...((call.parameters as unknown[]) ?? [])].entries()) {
+      const { part } = follow(raw, `${place}.parameters.${at}`);
+      const { name, in: where, schema, required, description, example, deprecated } = part;
+      if (where === "cookie") stop(`${place}.parameters.${at}`, "a cookie isn't read");
+      const field = fieldOf(
+        String(name),
+        schema,
+        `${place}.parameters.${name}`,
+        [],
+        required === true,
+      );
+      const others = (given.get(String(where)) ?? []).filter((each) => each.name !== name);
+      given.set(String(where), [
+        ...others,
+        {
+          ...field,
+          ...(description ? { text: String(description) } : {}),
+          ...(example !== undefined && { example }),
+          ...(deprecated === true && { deprecated: true as const }),
+        },
+      ]);
+    }
+    const body = call.requestBody
+      ? contentOf(follow(call.requestBody, place).part, `${place}.requestBody`)
+      : undefined;
+    if (body?.isWhole) stop(`${place}.requestBody`, "a body without named fields isn't read");
+    const rights = ((call.security ?? root.security ?? []) as Record<string, string[]>[]).flatMap(
+      (each) => Object.values(each).flat(),
+    );
+    return {
+      id: idOf(String(call.operationId ?? `${method} ${path}`)),
+      title,
+      method: method.toUpperCase() as ApiMethod,
+      path,
+      ...(typeof call.description === "string" && { text: call.description }),
+      ...(rights.length > 0 && { right: rights.join(", ") }),
+      ...(given.has("path") && { inPath: given.get("path") as ApiField[] }),
+      ...(given.has("query") && { inQuery: given.get("query") as ApiField[] }),
+      ...(given.has("header") && { inHeaders: given.get("header") as ApiField[] }),
+      ...(body?.fields && { body: body.fields }),
+      ...(call.deprecated === true && { deprecated: true as const }),
+      answers: Object.entries((call.responses as Json) ?? {})
+        .filter(([status]) => /^\d+$/.test(status))
+        .map(([status, raw]): ApiAnswer => {
+          const { part } = follow(raw, `${place}.responses.${status}`);
+          const { isWhole: _, ...content } = contentOf(part, `${place}.responses.${status}`);
+          return { status: Number(status), text: String(part.description ?? ""), ...content };
+        }),
+    };
+  };
+
+  const info = (root.info ?? {}) as Json;
+  const resources = new Map<string, ApiResource & { calls: ApiCall[] }>();
+  for (const tag of (root.tags as Json[]) ?? [])
+    resources.set(String(tag.name), {
+      id: idOf(String(tag.name)),
+      title: String(tag.name),
+      ...(typeof tag.description === "string" && { text: tag.description }),
+      calls: [],
+    });
+  for (const [path, item] of Object.entries((root.paths as Json) ?? {}))
+    for (const method of methods) {
+      const call = (item as Json)[method] as Json | undefined;
+      if (!call) continue;
+      const name = String((call.tags as string[] | undefined)?.[0] ?? info.title ?? "API");
+      const resource = resources.get(name) ?? { id: idOf(name), title: name, calls: [] };
+      resource.calls.push(callOf(path, method, ((item as Json).parameters as unknown[]) ?? []));
+      resources.set(name, resource);
+    }
+  return {
+    title: String(info.title ?? "API"),
+    lead: String(info.summary ?? info.description ?? ""),
+    base: String((root.servers as Json[] | undefined)?.[0]?.url ?? ""),
+    resources: [...resources.values()].filter(({ calls }) => calls.length > 0),
+  };
+}
