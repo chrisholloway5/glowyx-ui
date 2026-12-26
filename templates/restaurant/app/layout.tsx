@@ -7,9 +7,11 @@ import {
 } from "glowyx-ui";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { LightOnPaper } from "@/components/light-on-paper";
 import { RouterLinks } from "@/components/router-links";
 import { SiteFoot } from "@/components/site-foot";
 import { SiteHeader } from "@/components/site-header";
+import { money } from "@/content/house";
 import { look } from "@/content/look";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -27,12 +29,12 @@ const theme = { defaultSettings: look, defaultMode: "dark" } satisfies ThemeScri
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The script sets day or night before the first paint, so React finds another class than it wrote.
-    <html lang="en" className={themeClasses(look)} suppressHydrationWarning>
+    <html lang={money.locale} className={themeClasses(look)} suppressHydrationWarning>
       <head>
         <ThemeScript {...theme} />
       </head>
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
-        <ThemeProvider {...theme}>
+        <ThemeProvider {...theme} themeColor>
           <SkipLink />
           <SiteHeader />
           <main id="main" className="flex-1">
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <SiteFoot />
           <RouterLinks />
+          <LightOnPaper />
         </ThemeProvider>
       </body>
     </html>

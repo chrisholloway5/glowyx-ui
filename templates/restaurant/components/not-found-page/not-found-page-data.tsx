@@ -1,5 +1,6 @@
 import { NotFoundIllustration } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { money } from "@/content/house";
 import { pages as ourPages, site } from "@/content/site";
 import type { PageLink } from "./not-found-page-guess";
 
@@ -74,4 +75,4 @@ export const picture = <NotFoundIllustration className="h-auto w-full" />;
 export const scene: ReactNode = null;
 
 /** How the day is written on which a page went. */
-export const locale = "en-GB";
+export const locale = money.locale;

@@ -39,7 +39,7 @@ export function SiteFoot() {
             place={place}
             show={["address", "phone", "email"]}
             icons={false}
-            from="GB"
+            from={place.address.country}
             size="sm"
             directionsHref={pages.way.href}
             labels={{ directions: pages.way.title }}

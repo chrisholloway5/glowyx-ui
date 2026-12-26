@@ -42,7 +42,7 @@ export default function Way() {
                 place={place}
                 show={["address", "phone", "email"]}
                 notes={{ email: site.reply }}
-                from="GB"
+                from={place.address.country}
                 directionsHref={false}
               />
               <p className="mt-6">

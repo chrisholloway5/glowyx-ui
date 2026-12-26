@@ -1,6 +1,6 @@
 import { ClauseRef, Link } from "glowyx-ui";
 import type { ReactNode } from "react";
-import { kitchen, tables } from "@/content/house";
+import { kitchen, money, tables } from "@/content/house";
 import { pages, place, site } from "@/content/site";
 import { priceOf } from "@/lib/prices";
 
@@ -42,7 +42,7 @@ export const labels = {
 };
 
 /** The language of the dates. */
-export const locale = "en-GB";
+export const locale = money.locale;
 
 export interface LegalLink {
   label: string;
