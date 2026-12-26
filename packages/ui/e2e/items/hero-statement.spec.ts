@@ -60,6 +60,95 @@ test("its pictures leave the lines as high as they are", { tag }, async ({ page 
   }
 });
 
+test("signs above and below the letters have room between the lines", async ({ page }) => {
+  const looks: [string, boolean][] = [
+    ["We plant trees {1} and wait.", false],
+    ["हम पेड़ लगाते हैं {1} और रुकते हैं।", true],
+    ["نزرع الأشجار {1} وننتظر.", true],
+    ["Chúng tôi trồng cây {1} và để lại ghế.", true],
+  ];
+  for (const [words, isTall] of looks) {
+    await open(page, { title: words });
+    const [height, spacing] = await title(page).evaluate((one) => {
+      const { lineHeight, fontSize, letterSpacing } = getComputedStyle(one);
+      return [Number.parseFloat(lineHeight) / Number.parseFloat(fontSize), letterSpacing];
+    });
+    expect((height ?? 0) > 1.2, `${words}: ${height}`).toBe(isTall);
+    // Joined letters would be pushed into each other.
+    expect(spacing === "normal" || spacing === "0px", words).toBe(isTall);
+  }
+});
+
+test("a picture stands as far from the word after it as from its own", { tag }, async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, { title: "木を植え{1}ます。" });
+  const [before, after] = await title(page).evaluate((heading) => {
+    const picture = heading.querySelector("span[aria-hidden]") as HTMLElement;
+    const edge = (words: Node | null | undefined, from: number) => {
+      const range = document.createRange();
+      range.setStart(words as Node, from);
+      range.setEnd(words as Node, from + 1);
+      return range.getBoundingClientRect();
+    };
+    const own = picture.previousSibling as Text;
+    const box = picture.getBoundingClientRect();
+    return [
+      box.left - edge(own, own.length - 1).right,
+      edge(picture.parentElement?.nextSibling, 0).left - box.right,
+    ];
+  });
+  expect(before).toBeGreaterThan(5);
+  expect(Math.abs((after ?? 0) - (before ?? 0))).toBeLessThan(8);
+});
+
+test("no Korean word is cut in two", { tag }, async ({ page }) => {
+  await open(page, {
+    title: "우리는 벽을 허물고 나무를 심고 {1} 햇빛이 드는 곳에 의자 하나를 {2} 남겨 둡니다.",
+  });
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cut = await title(page).evaluate((heading) => {
+      const tops: number[] = [];
+      const letters: string[] = [];
+      const texts = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) {
+        const words = texts.currentNode as Text;
+        for (let at = 0; at < words.length; at++) {
+          const range = document.createRange();
+          range.setStart(words, at);
+          range.setEnd(words, at + 1);
+          letters.push(words.data[at] ?? "");
+          tops.push(Math.round(range.getBoundingClientRect().top / 10));
+        }
+      }
+      return letters.filter(
+        (letter, at) =>
+          at > 0 &&
+          /\S/.test(letter) &&
+          /\S/.test(letters[at - 1] ?? "") &&
+          tops[at] !== tops[at - 1],
+      );
+    });
+    expect(cut, `${width} px`).toEqual([]);
+  }
+});
+
+test("the letters are as large as the sentence is short", { tag }, async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const sizeOf = async (words?: string) => {
+    await open(page, words ? { title: words } : undefined);
+    return title(page).evaluate((one) => Number.parseFloat(getComputedStyle(one).fontSize));
+  };
+  const long = `${"We plant trees and wait. ".repeat(6)}`;
+  const [usual, small] = [await sizeOf(), await sizeOf(long)];
+  // About a twelfth of the page's width for the usual sentence, and still a headline for a long one.
+  expect(usual).toBeGreaterThan(95);
+  expect(small).toBeLessThan(usual * 0.8);
+  expect(small).toBeGreaterThan(60);
+});
+
 test("the sentence grows with the reader's text size", async ({ page }) => {
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });

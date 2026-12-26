@@ -25,9 +25,21 @@ export interface HeroStatementProps extends Omit<HeroProps, "title" | "children"
 /** A letter of Chinese, Japanese or Korean fills a whole square, and a line may end after each. */
 const square = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uff00-\uff60]/;
 
+/**
+ * Arabic, the scripts of India and South East Asia, and Vietnamese have signs above and below their letters
+ * that need higher lines. Where letters are joined, closer ones would lie on each other.
+ */
+const tall = /[\u0600-\u109f\u1780-\u17ff\u1ea0-\u1ef9]/;
+
+/** Korean words are parted by spaces, and a headline doesn't cut them. */
+const korean = /[\uac00-\ud7af]/;
+
 /** About how wide a text is in the headline's weight, in em. */
 const widthOf = (words: string) =>
   Array.from(words).reduce((sum, letter) => sum + (square.test(letter) ? 1 : 0.56), 0);
+
+/** A word with more letters may be cut. */
+const longest = 14;
 
 /** How wide a picture is with the space beside it, in em. The class below has the same number. */
 const pictureWidth = 1.5;
@@ -39,6 +51,8 @@ interface Phrase {
   pictures: ReactNode[];
   /** A comma right after a picture stays with it as well. */
   mark: string;
+  /** The next word follows without a space, as in Chinese and Japanese. */
+  close: boolean;
 }
 
 /** Cuts the sentence at its marks. Read from end to end, its parts are the sentence without them. */
@@ -56,17 +70,22 @@ function phrasesOf(title: string, pictures: readonly ReactNode[]): Phrase[] {
   }
   return phrases.map(({ words, pictures: own }, at) => {
     // The mark that follows a picture was taken by the phrase before.
-    const mark = (text: string | undefined) => /^[^\s\p{L}\p{N}]+/u.exec(text ?? "")?.[0] ?? "";
+    // French has a narrow space before some, at which no line may end.
+    const mark = (text = "") => /^[\u00a0\u202f]?[^\s\p{L}\p{N}]+/u.exec(text)?.[0] ?? "";
     const said = at > 0 ? words.slice(mark(words).length) : words;
     const last = own.length > 0 ? (/\S+$/.exec(said)?.[0] ?? "") : "";
     // A long word may break before its end. `\P{M}` keeps an accent with its letter.
-    const isLong = square.test(last) || last.length > 12;
+    const isLong = square.test(last) || last.length > longest;
     const end = isLong ? (/\P{M}\p{M}*(?:\P{M}\p{M}*)?$/u.exec(last)?.[0] ?? last) : last;
+    // It gets a hyphen there, where the script has one.
+    const hyphen = isLong && !square.test(last) && !tall.test(last) ? "\u00ad" : "";
+    const next = own.length > 0 ? phrases[at + 1]?.words : undefined;
     return {
-      words: said.slice(0, said.length - end.length),
+      words: said.slice(0, said.length - end.length) + hyphen,
       end,
       pictures: own,
-      mark: own.length > 0 ? mark(phrases[at + 1]?.words) : "",
+      mark: mark(next),
+      close: !mark(next) && /^\S/.test(next ?? ""),
     };
   });
 }
@@ -87,10 +106,10 @@ export function HeroStatement({
   const shown = phrases.reduce((sum, phrase) => sum + phrase.pictures.length, 0);
   const plain = phrases.map(({ words, end, mark }) => words + end + mark).join("");
   // Four lines or so on a wide page, however long the sentence is.
-  const share = Math.min(8, Math.max(4.4, 340 / (widthOf(plain) + shown * pictureWidth)));
-  // The widest thing that can't be broken. A word of more than 14 letters may be.
+  const share = Math.min(8, Math.max(4.4, 290 / (widthOf(plain) + shown * pictureWidth)));
+  // The widest thing that can't be broken.
   const widest = Math.max(
-    ...plain.split(/\s+/).map((word) => Math.min(widthOf(word), 14 * 0.56)),
+    ...plain.split(/\s+/).map((word) => Math.min(widthOf(word), longest * 0.56)),
     ...phrases.map(({ end, pictures: own }) => widthOf(end) + own.length * pictureWidth),
   );
 
@@ -102,15 +121,22 @@ export function HeroStatement({
         style={
           { "--share": share.toFixed(2), "--widest": (widest * 1.1).toFixed(2) } as CSSProperties
         }
-        className="text-pretty tracking-[-0.035em] [--size:calc(min(1rem_+_var(--share)*min(1cqi,0.8rem),(100cqi_-_2*var(--glowyx-hero-gutter))/var(--widest))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] group-data-[size]/hero:text-[length:var(--size)] group-data-[size]/hero:leading-[1.04]"
+        className={cn(
+          // The lines' height stands after the size, which would take it back.
+          "[--size:calc(min(1rem_+_var(--share)*min(1cqi,0.8rem),(100cqi_-_2*var(--glowyx-hero-gutter))/var(--widest))*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))] text-(length:--size)!",
+          tall.test(title)
+            ? "tracking-normal leading-[1.25]!"
+            : "tracking-[-0.035em] leading-[1.04]!",
+          korean.test(title) && "break-keep",
+        )}
       >
-        {phrases.map(({ words, end, pictures: own, mark }, at) => (
+        {phrases.map(({ words, end, pictures: own, mark, close }, at) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: a sentence's parts have no other name, and never move
           <Fragment key={at}>
             {words}
             {own.length > 0 && (
               // The picture never begins a line: it hangs on the word before it.
-              <span className="whitespace-nowrap">
+              <span className={cn("whitespace-nowrap", close && "me-[0.18em]")}>
                 {end}
                 {own.map((picture, one) => (
                   <span

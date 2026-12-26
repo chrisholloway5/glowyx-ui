@@ -42,7 +42,10 @@ it.each([
   ["{1} Tea", " Tea", [""]],
   ["Tea and time {9}", "Tea and time", []],
   ["我们种树{1}，也留一把椅子。", "我们种树，也留一把椅子。", ["种树，"]],
-  ["Donaudampfschifffahrt {1} am Morgen", "Donaudampfschifffahrt am Morgen", ["rt"]],
+  ["Puutarhatuolin {1} illalla", "Puutarhatuolin illalla", ["Puutarhatuolin"]],
+  // A longer one may be cut, and then has a hyphen there.
+  ["Donaudampfschifffahrt {1} am Morgen", "Donaudampfschifffah\u00adrt am Morgen", ["rt"]],
+  ["Le thé {1}\u00a0; et le temps", "Le thé\u00a0; et le temps", ["thé\u00a0;"]],
   ["Ein cafe\u0301 {1}", "Ein cafe\u0301", ["cafe\u0301"]],
 ])("holds each picture to the end of the word before it: %s", (title, plain, ends) => {
   render(<HeroStatement title={title} pictures={pictures} />);
