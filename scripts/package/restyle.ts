@@ -65,6 +65,9 @@ const isList = (part: SelectorComponent) => nested(part).length > 1;
 /** What all of our elements have, and what many have: a table may hold a Button in every row. */
 const common = ["data-slot", "data-size"];
 
+/** The tags that a page has hundreds of. */
+const everywhere = ["div", "span"];
+
 /**
  * Whether it finds only a few. It goes by a class, else by the first attribute, else by a tag. By a list,
  * such as `:where(.a,.b)`, it goes only where nothing beside it has a name.
@@ -73,7 +76,11 @@ function isTold(parts: Selector): boolean {
   const single = namesOf(parts.filter((part) => !isList(part)));
   const names = (single.length > 0 ? single : namesOf(parts)).filter((name) => name !== ".glowyx");
   const name = [".", "[", ""].flatMap((sign) => names.filter((each) => each.startsWith(sign)))[0];
-  return name !== undefined && !common.some((each) => name === `[${each}`);
+  return (
+    name !== undefined &&
+    !common.some((each) => name === `[${each}`) &&
+    !names.some((each) => everywhere.includes(each) && !/^[.[]/.test(name))
+  );
 }
 
 /** Whether something that is added can stand before a `~` or `+` by this, whatever it is. */
