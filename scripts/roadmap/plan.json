@@ -1,13 +1,37 @@
 {
   "goals": {
-    "components": [6000, "0.6.0"],
-    "templates": [30, "0.6.0"],
-    "icons": [30000, "0.6.0"],
-    "fonts": [1500, "0.6.0"],
-    "variables": [6000, "0.6.0"],
-    "themes": [180, "0.6.0"],
-    "hooks": [600, "0.6.0"],
-    "kits": [1, "0.3.0"]
+    "components": [
+      6000,
+      "0.6.0"
+    ],
+    "templates": [
+      30,
+      "0.6.0"
+    ],
+    "icons": [
+      30000,
+      "0.6.0"
+    ],
+    "fonts": [
+      1500,
+      "0.6.0"
+    ],
+    "variables": [
+      6000,
+      "0.6.0"
+    ],
+    "themes": [
+      180,
+      "0.6.0"
+    ],
+    "hooks": [
+      600,
+      "0.6.0"
+    ],
+    "kits": [
+      1,
+      "0.3.0"
+    ]
   },
   "steps": {
     "components": {
@@ -439,7 +463,8 @@
         "ip-range-field": "IP Range Field | One address or a range of a network, with how many addresses that is and whether one's own is among them.",
         "decision-box": "Decision Box | Agrees, refuses or asks back, with a reason where one is needed, or hands the matter to somebody else.",
         "watch-level": "Watch Level | Sets how much one wants to hear about a thing: everything, only when named, or nothing.",
-        "rotary-knob": "Rotary Knob | Turns a value up and down like on an amplifier, by drag, wheel or keys, with marks around it."
+        "rotary-knob": "Rotary Knob | Turns a value up and down like on an amplifier, by drag, wheel or keys, with marks around it.",
+        "keyboard-bar": "Bar over the Keyboard | A strip on top of a phone's keyboard: field before, field after, done, and a few tools for the field one is in."
       },
       "dates": {
         "due-date": "Due Date | Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
@@ -474,7 +499,8 @@
         "flexitime-balance": "Flexitime Balance | Hours over or under what was agreed, by week and in all, with the limit and what will be lost.",
         "leave-balance": "Leave Balance | Days off for the year: taken, planned, left over from last year, and until when those must be used.",
         "working-calendar": "Working Calendar | Working days, hours and holidays of a place, with exceptions, for plans and deadlines to reckon with.",
-        "clock-picker": "Clock Picker | Chooses a time on the face of a clock: the hour first, then the minutes, by finger, mouse or keys."
+        "clock-picker": "Clock Picker | Chooses a time on the face of a clock: the hour first, then the minutes, by finger, mouse or keys.",
+        "live-time-window": "Live Time Window | Sets the stretch of time a live page shows: the last 15 minutes, moving on or held still, typed, stepped back or enlarged."
       },
       "data-display": {
         "access-list": "Access List | Who may see or change something: people, groups and the link, with their rights.",
@@ -652,7 +678,8 @@
         "picture-text": "Text in a Picture | Lets people select, copy and search the words in a photo or a scan as if they were real text.",
         "storyboard": "Storyboard | Scenes of a film as frames with picture, words, sound and seconds, to order and to play as a rough cut.",
         "cover-picker": "Cover Picker | Chooses the still of a film from its own frames, or takes a picture, and shows it in the size it will have.",
-        "country-flags": "Country Flags | The flags of all countries and many regions, flat or round, each with its name for those who can't see it."
+        "country-flags": "Country Flags | The flags of all countries and many regions, flat or round, each with its name for those who can't see it.",
+        "designer-animation": "Animation File Player | Plays an animation that a designer has drawn and saved as a file: once, on hover or with the scrolling, still when asked."
       },
       "navigation": {
         "course-outline": "Course Outline | Chapters and lessons of a course with length, kind and what was watched.",
@@ -785,7 +812,29 @@
         "data-lineage": "Data Lineage | Where a figure comes from, step by step back to its sources, and what else would change with it.",
         "service-map": "Service Map | Which systems lean on which, coloured by state, and what falls when one of them does.",
         "error-budget": "Error Budget | How much failure a month allows, how much is used, how fast it goes, and when it will be gone.",
-        "plant-diagram": "Plant Diagram | Pumps, valves, tanks and pipes with their live values and states, to open and to switch from there."
+        "plant-diagram": "Plant Diagram | Pumps, valves, tanks and pipes with their live values and states, to open and to switch from there.",
+        "usual-range-chart": "Usual Range Chart | This year's line over the band of all years before, to see at once whether it is out of the ordinary.",
+        "break-even-chart": "Break Even Chart | From how many pieces on a thing pays off, with price and costs to move by hand.",
+        "burndown-chart": "Burndown Chart | Work that is left until a date beside the pace that is needed, with work that was added on the way.",
+        "work-flow-chart": "Work in Progress Chart | How many tasks stood in each state on each day: where work piles up and how long it waits.",
+        "finish-forecast": "Finish Forecast | When a pile of work will be done and how sure that is, from the pace of the last weeks.",
+        "process-lanes": "Process Lanes | The steps of a process in one lane for each person or office, with every hand-over between them.",
+        "decision-tree": "Decision Tree | Choices and chances as branches, with what each end is worth and which way pays best.",
+        "picture-heatmap": "Picture Heatmap | Warm and cool spots over any picture: where people click, look, stand or complain.",
+        "scroll-depth": "Scroll Depth | How far down a page people get, as shades beside a picture of that page.",
+        "path-explorer": "Path Explorer | What people do next: start at any page or step and open the ways that lead on from it or to it.",
+        "history-timeline": "History Timeline | Eras and events over thousands of years or a few days, to zoom through, with dates that are only roughly known.",
+        "typical-day-chart": "Typical Day Chart | Folds weeks of readings into one day: the middle, the usual range and the hours that go astray.",
+        "density-map": "Density Map | Where many things happen, as soft shades on a map: accidents, lightning, calls, sightings.",
+        "track-replay": "Track Replay | Plays back where vehicles, animals or runners went on a map, with speed as colour and a slider for time.",
+        "task-network": "Task Network | Tasks as boxes joined by what must come first, each with its earliest and latest start and its slack.",
+        "price-history": "Price History | How the price of a thing moved, with the lowest of the last thirty days that EU shops must name.",
+        "size-comparison": "Size Comparison | Draws a thing to scale beside one that people know: a person, a hand, a bus, a football field.",
+        "missing-data-chart": "Missing Data Chart | Where a table has holes: which columns, which rows, and which gaps come together.",
+        "event-strip": "Event Strip | Every single event as a thin stroke on a time line, a row for each source, to see rhythm and pauses.",
+        "place-among-others": "Place Among Others | Type your income, age or time, and see where you stand among everybody else.",
+        "chart-options": "Chart Options | The row above a chart: period, by day or week, compared with what, split by what, bars, line or table.",
+        "series-picker": "Series Picker | Finds the few lines one wants out of two hundred, by search or by group, and keeps the rest pale."
       },
       "text-effects": {
         "animated-underline": "Animated Underline | Link underlines that draw, slide or fill on hover and keyboard focus.",
@@ -793,7 +842,14 @@
         "overflow-text": "Overflow Text | One line that glides along to show its end when it doesn't fit its place.",
         "rolling-number": "Rolling Number | A live number whose digits roll to each new value, up or down.",
         "scroll-text": "Scroll Text | A paragraph whose words light up as the reader scrolls through it.",
-        "text-morph": "Text Morph | Changes one word into another: shared letters move over, the rest fade."
+        "text-morph": "Text Morph | Changes one word into another: shared letters move over, the rest fade.",
+        "struck-word": "Struck Out Word | Strikes out the old word or price and writes the new one beside it, so that both can be read.",
+        "text-around": "Text Around a Shape | Lets paragraphs flow along the outline of a picture instead of its box.",
+        "speech-bubble": "Speech Bubble | Words in a drawn bubble whose tail points at whoever says or thinks them.",
+        "running-total": "Running Total | A number that grows at a known rate: litres saved, plastic made, since you opened this page.",
+        "stretch-text": "Stretch Text | Press a word and the sentence grows by a detail in its place, again and again, as deep as one likes.",
+        "adaptive-text": "Text That Adapts | Letters that turn light or dark, one by one, by what passes behind them while the page scrolls.",
+        "example-placeholder": "Typed Examples | Types example searches or questions into an empty field until somebody begins to write."
       },
       "background-effects": {
         "cell-grid": "Cell Grid | A grid whose cells light up: at random, in waves, or where the pointer goes.",
@@ -808,7 +864,13 @@
         "radiating-rings": "Radiating Rings | Rings of light that widen from a point, behind a logo, a button or a place on a map.",
         "sparkles": "Sparkles | Small glints around a word, a badge or a button that deserves a second look.",
         "star-field": "Star Field | A night sky with depth: stars that twinkle, drift past or rush towards you.",
-        "texture": "Texture | Fine grain, paper or weave over a surface, so that flat colour feels like a material."
+        "texture": "Texture | Fine grain, paper or weave over a surface, so that flat colour feels like a material.",
+        "map-ground": "Map Ground | A quiet map of one place in the colours of the theme, as the ground behind an address.",
+        "slow-pan": "Slow Pan | Moves slowly over a still picture to what matters in it, once, and rests there.",
+        "ruled-paper": "Ruled Paper | Lines, squares or staves on which the text really stands, like in an exercise book.",
+        "contrast-veil": "Contrast Veil | Looks at what moves behind some words and darkens just enough to keep them readable.",
+        "state-ground": "State Ground | Tints a whole wall screen by how things stand, so that calm, warning and alarm are seen from afar.",
+        "evening-tint": "Evening Tint | Takes the blue out of a page in the evening, as much as the reader likes."
       },
       "interactive-effects": {
         "confetti": "Confetti | Paper and streamers for a moment worth celebrating, once and gone.",
@@ -820,12 +882,50 @@
         "scroll-story": "Scroll Story | Steps of text scroll past a picture that stays and follows along.",
         "shine-sweep": "Shine Sweep | One band of light that passes over a button, badge, card or picture.",
         "smooth-list": "Smooth List | A list or grid whose items glide to their new places when it is sorted or filtered.",
-        "view-swap": "View Swap | Changes one view for another with a sense of forward and back."
+        "view-swap": "View Swap | Changes one view for another with a sense of forward and back.",
+        "depth-photo": "Depth Photo | A photo whose foreground and background shift a little as one moves the pointer or the phone.",
+        "fly-to-target": "Fly to Target | Shows where something went: its picture flies into the cart, the folder or the list.",
+        "start-countdown": "Start Countdown | Three, two, one, large in the middle, before a recording, a race or a quiz begins, with a way out.",
+        "snap-sections": "Snap Sections | Whole-screen parts of a page that come to rest one by one, with dots, keys and an address for each.",
+        "model-viewer": "Model Viewer | A 3D model of a thing to turn, enlarge and open, with points that explain its parts.",
+        "recolor-picture": "Try a Colour | Changes the colour or cloth of one part of a photo: a wall, a sofa, a car.",
+        "photo-booth": "Photo Booth | Counts down, takes four pictures in a row and makes a strip of them, with a frame of your own.",
+        "share-picture": "Picture to Share | Makes a picture with one's own name, photo or result in your design, ready to post.",
+        "picture-tour": "Picture Tour | Leads through one large picture from detail to detail, each with a few words, and back to the whole.",
+        "deep-zoom": "Deep Zoom | A picture of a thousand million points, to enter until one sees the brush strokes, loaded piece by piece.",
+        "gliding-focus": "Gliding Focus | A frame that glides from control to control with the keyboard, so that nobody loses the place.",
+        "session-replay": "Session Replay | Plays back what a visitor did on a page: the way of the pointer, presses, pauses and faults.",
+        "page-sound-switch": "Page Sound Switch | One button for all sounds of a page, off until somebody wants them, and remembered.",
+        "timed-reveal": "Timed Reveal | Keeps something covered until a moment, and then opens it for everybody at once.",
+        "layer-fader": "Layer Fader | Several pictures of the same place over each other, each to fade in or out: old map, new map, X-ray.",
+        "mix-and-match": "Mix and Match | Rows to swipe one above the other, such as top, trousers and shoes, until they go together.",
+        "spot-zoom": "Zoom for the Room | Enlarges any part of a page for a whole room to see while one talks, and goes back on a key.",
+        "corner-video": "Corner Video | A film that goes on small in a corner once people scroll past it, and returns to its place.",
+        "offscreen-arrow": "Off-screen Arrow | An arrow at the edge that points to something outside the view and says how far, and leads there."
       },
       "icons": {
         "assistant-state-icon": "Assistant State Icon | One sign for an assistant that rests, listens, thinks, speaks or needs you.",
         "mood-face-icon": "Mood Face Icon | A face whose mouth follows a value from unhappy to happy.",
-        "pie-progress-icon": "Pie Progress Icon | A disc that fills like a cake with what is done, at the size of text."
+        "pie-progress-icon": "Pie Progress Icon | A disc that fills like a cake with what is done, at the size of text.",
+        "animated-home-devices": "Animated Home Device Icons | Socket, doorbell, camera, speaker, smoke alarm and garage door: idle, active, alarm or gone.",
+        "animated-parking": "Animated Parking Icons | Bay, barrier, ticket machine and garage: free, taken, paid, time nearly up.",
+        "flight-state-icon": "Flight State Icon | A plane that waits, boards, takes off, flies as far as it really is, lands or stays behind.",
+        "animated-money": "Animated Money Icons | Coin, note, piggy bank, safe and exchange: coming in, going out, saved, held back.",
+        "animated-clinic": "Animated Clinic Icons | Blood sample, scan, plaster, drip and wheelchair: ordered, taken, in the laboratory, result there.",
+        "allergen-icons": "Allergen Icons | The fourteen allergens as signs: contains it, may hold traces, free of it.",
+        "damage-icons": "Damage Icons | Fire, burst pipe, broken glass, dented car, theft and hail: happened, reported, settled.",
+        "property-icons": "Property Icons | House, flat, garage and shop with a sign: for sale, to let, reserved, gone.",
+        "animated-data": "Animated Data Icons | Table, store, filter, join and flow: fresh, loading, out of date, cut off.",
+        "reaction-icons": "Reaction Icons | Applause, laughing, amazed, sad, thankful and heart, that play once when somebody chooses them.",
+        "printer-state-icon": "Printer State Icon | A printer that is ready, warms up, prints page by page, has a jam or lacks paper or ink.",
+        "pairing-state-icon": "Pairing State Icon | Two devices that search, find each other, ask for a yes, are joined or have lost each other.",
+        "window-state-icon": "Window State Icon | A window that is shut, tilted or wide open, with its blind as far down as the real one.",
+        "table-state-icon": "Table State Icon | A restaurant table that is free, booked, seated, waiting to order, eating or paying.",
+        "open-sign-icon": "Open Sign Icon | The sign in a shop's door that turns from closed to open, or says that it is soon either.",
+        "trend-arrow-icon": "Trend Arrow Icon | An arrow that tilts as far as a value rises or falls, and lies flat when nothing happens.",
+        "sharing-level-icon": "Sharing Level Icon | Who can see something: only you, some people, the team, everybody with the link, the world.",
+        "priority-icon": "Priority Icon | None, low, normal, high and urgent as a sign that fills up and beats once when it becomes urgent.",
+        "deal-state-icon": "Deal State Icon | Two hands that offer, haggle, shake on it, or draw back."
       },
       "ai": {
         "agent-steps": "Agent Steps | What an assistant did on the way to its answer, as steps that fold into one line.",
@@ -911,7 +1011,8 @@
         "variant-board": "Variant Board | One component in all its variants, sizes and states at once, by day and by night.",
         "modes-side-by-side": "Modes Side by Side | The same live piece by day, by night, in high contrast and right to left, next to each other.",
         "stress-check": "Stress Check | Tries a piece with long words, much text, large type, narrow width and no data, and marks what breaks.",
-        "app-defaults": "App Defaults | Sets sizes, looks, words and other props once for every component below it, for an app or a part of it."
+        "app-defaults": "App Defaults | Sets sizes, looks, words and other props once for every component below it, for an app or a part of it.",
+        "announcement-log": "Announcement Log | Lists, while one builds, every message a page sends to screen readers: when, from where, how urgent, and which came twice."
       },
       "sections-landing": {
         "landing-ai": "Landing: AI Product | The page is a document: read it, and watch an assistant edit it in the margin.",
@@ -928,7 +1029,19 @@
         "landing-studio": "Landing: Studio | The work is the page: a list of projects in huge type that shows each as you pass.",
         "landing-trade": "Landing: Trades | Do you come to my street, when, and what will it cost: answered above everything else.",
         "programme-page": "Programme Page | Days, rooms and hours of a conference as a plan to search and to choose one's own from.",
-        "service-page": "Service Page | One service of a local business: what is done, its price and length, and how to book."
+        "service-page": "Service Page | One service of a local business: what is done, its price and length, and how to book.",
+        "landing-care-home": "Landing: Care Home | Free places by kind of care, what a family pays itself, a day in the house, and a visit to arrange.",
+        "landing-pharmacy": "Landing: Pharmacy | Order medicine ahead, see which pharmacy is open tonight, and what advice one gets without a doctor.",
+        "landing-bakery": "Landing: Bakery | What comes out of the oven when, what is left today, and bread to order for Saturday.",
+        "landing-driving-school": "Landing: Driving School | What the licence really costs, the next theory evening, the cars, and how long people take on average.",
+        "landing-university": "Landing: University | Find a degree by interest, see what one needs to get in and until when, and what living there is like.",
+        "landing-garage": "Landing: Car Workshop | Type the number plate, say what is wrong, see a price from, and choose a day to bring the car.",
+        "landing-cleaning": "Landing: Cleaning Service | Set rooms and how often, see the price for each visit, and learn who will have the key.",
+        "landing-solar": "Landing: Solar Roof | Find your roof, see what it would yield, cost and save, and what the state adds.",
+        "landing-insurance": "Landing: Insurance | What is paid and what isn't, a price after five questions, and how a claim is reported.",
+        "landing-coworking": "Landing: Shared Office | Desks free today, passes by day or month, rooms for a talk, and who else works there.",
+        "landing-staffing": "Landing: Staffing Agency | Two doors: jobs for people who look for one, and people for firms that need somebody by Monday.",
+        "landing-tax-adviser": "Landing: Tax Adviser | For whom they work, which papers one needs, what it costs, and the next dates of the tax year."
       },
       "sections-heroes": {
         "hero-bento": "Bento Hero | The headline is one tile among others: figures, a picture, a quote and a live piece.",
@@ -947,7 +1060,10 @@
         "hero-prompt": "Prompt Hero | A box to write to an assistant as the opening, with examples to start from.",
         "hero-search": "Search Hero | One big search with what and where, popular searches and the newest entries below.",
         "hero-picture-split": "Split Hero with Picture | Words beside a tall picture that fills its half of the page to the edges.",
-        "hero-split-screen": "Split Hero with Screen | Words on one side, your product's screen on the other, running off the edge of the page."
+        "hero-split-screen": "Split Hero with Screen | Words on one side, your product's screen on the other, running off the edge of the page.",
+        "hero-today": "Hero: Today Here | What happens in the house today, by the hour, with what is on right now marked and a way to join.",
+        "hero-on-air": "Hero: On Air Now | What is being sent this minute, who speaks, a button to listen or watch, and what comes next.",
+        "hero-journey-price": "Hero: From Here to There | Two addresses and a day at the top of the page, with a price as soon as both are known."
       },
       "sections-frames": {
         "announcement-countdown": "Countdown Bar | An offer or a start with the time left in figures that hold still.",
@@ -957,7 +1073,11 @@
         "site-header-one-page": "One-page Header | Links to the parts of a single page, with the action joining when it is needed.",
         "site-footer-organisation": "Organisation Footer | Who is behind the site: register number, supervision, accessibility and complaints.",
         "announcement-notice": "Service Notice | A warning for everybody that can't be overlooked, with details that open in place.",
-        "site-header-mega": "Site Header with Mega Menu | A panel over the whole width with groups of links and one highlighted story."
+        "site-header-mega": "Site Header with Mega Menu | A panel over the whole width with groups of links and one highlighted story.",
+        "funding-line": "Funded by Line | Who pays for this, with the words and marks the funder asks for, in the right order and size.",
+        "announcement-appeal": "Appeal Above the Page | A cause asks for gifts for some days: how far it is, how long still, and a quiet way to say not now.",
+        "site-header-audience": "Header for Two Audiences | One switch at the top, private or business, that changes menu, prices and words, and is remembered.",
+        "site-header-emergency": "Header With Emergency Line | A header that shows who can be reached right now: by day the practice, at night the duty number."
       },
       "sections-features": {
         "bento-features": "Bento: Product Features | Six cells of different sizes, each a feature with a small picture of its own.",
@@ -968,7 +1088,35 @@
         "features-cards": "Features: Picture Cards | Three or more cards with a picture on top and one link each, for parts or services.",
         "features-security": "Features: Security | How data is protected: measures, checks and papers people can ask for.",
         "steps-tabs": "How It Works: Step by Step | A list of steps beside one large picture that shows the chosen step.",
-        "integrations-grid": "Integrations: Grid | The tools a product works with, as cards with a sentence on what each link does."
+        "integrations-grid": "Integrations: Grid | The tools a product works with, as cards with a sentence on what each link does.",
+        "day-plan-section": "A Day With Us | One day from morning to night, hour by hour, with a picture for each part of it.",
+        "first-visit-section": "Your First Visit | What happens from the door to the way home: how long, what one is asked, and what it costs.",
+        "what-to-bring": "What to Bring | A list of things to bring or pack, by who one is and what weather comes, to tick off and print.",
+        "accepted-insurers": "Accepted Insurers | Type the name of your insurer and see whether it is taken, and what that means for the bill.",
+        "free-soon-section": "Next Free Dates | How long one waits at present, for what, and the next dates that are still free.",
+        "material-choice": "Materials to Choose From | Woods, fabrics or stones in large samples, with how they wear, what they cost and a real piece by post.",
+        "in-season-section": "In Season Now | What is ripe this month, what is coming and what is over, each with a way to cook or buy it.",
+        "find-our-stall": "Where We Stand This Week | The markets and squares of the week with hours and the spot, the next one first.",
+        "suppliers-section": "Who We Buy From | The farms, mills and workshops behind the goods, on a map, with what comes from each.",
+        "weekly-meals-section": "This Week's Meals | What there is to eat from Monday to Friday, with allergens, prices and a sheet to print.",
+        "training-groups": "Training Groups | Groups by age and level with day, place, coach, places left, and a first time for free.",
+        "impact-chain": "From Gift to Change | What a sum becomes, step by step, until something has changed for somebody, with figures and proof.",
+        "needed-now": "What We Need Right Now | Things that are missing today, how many, how urgent, and where to bring them.",
+        "bin-days": "Bin Collection Days | Type the street and see the next days for each bin, with reminders and what goes into which.",
+        "roadworks-list": "Roadworks and Closures | What is dug up where, until when, and which way round, as a map and a list.",
+        "fits-with-section": "Does It Work With Mine | Type your model and see whether it fits, with what is lacking or which part to take instead.",
+        "made-with-it": "Made With It | What others have made with the product, to filter by kind, with the maker's name and how it was done.",
+        "site-plan-section": "Plan of the Grounds | The grounds as a drawn plan with stages, food, water, toilets and first aid, to turn on and off.",
+        "live-camera-section": "A Look at It Now | A picture from a camera on the spot, with its time, a look back over the day and the weather.",
+        "what-is-in-it": "What Is in It | Every ingredient or material by name: what it does, where it comes from, how much there is.",
+        "routes-served": "Routes We Serve | Every place one can reach from here, on a map and by letter, with how often and how long.",
+        "meeting-rooms-section": "Rooms and Their Seating | Rooms by size and way of seating: how many in rows, at tables or standing, with plan and daylight.",
+        "hiring-steps": "How We Hire | From the letter to the first day: each step with its length, who is there, and when one hears.",
+        "work-benefits": "What You Get Here | Pay, days off, hours, learning and help with children, with figures instead of promises.",
+        "cast-tonight": "Who Plays Tonight | The people on stage for the evening one chose, with their parts and who stands in for whom.",
+        "building-diary": "Building Diary | A house or bridge as it grows: pictures by week, what is done, what comes, and noise to expect.",
+        "local-guide": "Our Places Near By | Bakery, lake, walk and doctor near the house, picked by the hosts, on a map with minutes on foot.",
+        "unit-availability": "Flats in the New House | Every flat of a building by floor on its drawn front: free, held or sold, with plan, size and price."
       },
       "sections-pricing": {
         "comparison-two": "Comparison: Before and After | Two lists facing each other: how it goes today and how it would go.",
@@ -980,13 +1128,28 @@
         "pricing-donate": "Pricing: Give an Amount | Once or monthly, a few amounts with what each makes possible, or your own.",
         "pricing-menu": "Pricing: List of Services | Services with length and price in groups, like the list on a salon's wall.",
         "pricing-single": "Pricing: One Price | A single offer with everything it includes, for things with just one price.",
-        "pricing-rates": "Pricing: Rate Card | Prices per unit in a clear table with tiers, regions and examples."
+        "pricing-rates": "Pricing: Rate Card | Prices per unit in a clear table with tiers, regions and examples.",
+        "own-share-section": "What You Pay Yourself | What the insurer pays and what is left for you, by kind of cover and treatment.",
+        "real-job-costs": "What It Cost Others | Three or four real jobs with picture, size, time and the final bill, line by line.",
+        "fees-explained": "Fees Explained | How the bill is made up: by the hour, fixed or by value, who pays when one wins or loses.",
+        "care-contract": "Yearly Service Contract | What is looked after each year, by which level, what a call-out costs with it and without.",
+        "funding-help": "Money From the State | Which grants fit your plan, how much they bring, until when to apply, and who helps with the forms.",
+        "sponsor-packages": "Sponsor Packages | What firms get for which sum: name, seats, stall, words on stage, and how many are left.",
+        "discounts-by-proof": "Who Pays Less | Children, students, people out of work, groups: what each pays, and what to show at the door.",
+        "price-change-notice": "Price Change Notice | What it costs now and from when, why, what one can do about it, and how to leave in time.",
+        "make-or-buy": "Yourself or With Us | Time, tools, risk and money of doing a job yourself beside having it done."
       },
       "sections-proof": {
         "logos-wall": "Logos: Wall by Field | All customers in a bordered grid that can be narrowed to one line of business.",
         "numbers-row": "Numbers: Row | Three or four large figures side by side with a label each.",
         "numbers-sourced": "Numbers: With Sources | Figures on cards that say how each was counted, when, and where to check it.",
-        "testimonials-wall": "Testimonials: Wall | Many short quotes of uneven length packed in columns, with a button for more."
+        "testimonials-wall": "Testimonials: Wall | Many short quotes of uneven length packed in columns, with a button for more.",
+        "treated-cases": "Before and After Cases | Cases to filter by problem, each with pictures before and after, time, effort and consent.",
+        "tested-by-others": "Tested by Others | Tests by magazines and institutes: what was measured, the mark, against how many, and the report.",
+        "project-references": "List of Works | All jobs of many years as a dense table: year, client, place, kind, size, to filter and print.",
+        "sponsors-wall": "Sponsors by Level | Those who pay for it, larger or smaller by what they gave, each with a line and a link.",
+        "graduate-paths": "What Became of Them | Where people went after the course or school: jobs, places, further study, with voices.",
+        "stood-the-test": "Still Standing Today | Work of ten or thirty years ago beside a picture from now, with what was done to it since."
       },
       "sections-contact": {
         "cta-person": "Call to Action: Talk to a Person | A named colleague with a picture, the times they answer and two ways to reach them.",
@@ -996,12 +1159,37 @@
         "contact-simple": "Contact: Just a Form | A title, one sentence and a short form in a narrow centred column.",
         "contact-offices": "Contact: Several Places | All branches as a list with a map, sorted by name or by nearness.",
         "questions-columns": "Questions: All Open | Short questions with their answers visible, in two or three columns, nothing to press.",
-        "anonymous-report": "Anonymous Report | Tells about something wrong at work without a name, and gives a code to read the answers and write again."
+        "anonymous-report": "Anonymous Report | Tells about something wrong at work without a name, and gives a code to read the answers and write again.",
+        "urgent-help-section": "Help Right Now | It is urgent: what to do until somebody comes, whom to ring at this hour, and how long it takes.",
+        "away-notice": "Away and Who Stands In | Closed from when to when, who helps meanwhile with address and phone, and what can wait.",
+        "photo-quote": "Price From a Photo | Two pictures and a few words are enough for a first price, with what still has to be measured.",
+        "doctor-referral": "Refer a Patient | A colleague sends somebody over: who, why, how urgent, findings, and what they want back.",
+        "repeat-prescription": "Repeat a Prescription | Order the usual medicine again: which, how much is left, and which pharmacy it goes to.",
+        "absence-note": "My Child Is Ill Today | Child, class, how long, and a word on why, sent before the lesson starts.",
+        "image-licence-request": "Use One of Our Pictures | Which picture, for what, how large, how many copies: then the terms, the price or the file.",
+        "lost-and-found": "Lost and Found | Say what was lost, when and where, look at what was found, and prove that it is yours.",
+        "who-is-in-charge": "Who Is in Charge Here | Type a street or a name and see the person or office for it, with hours and what to bring.",
+        "write-to-representative": "Write to Your Representative | Type your address, see who speaks for you, and send your own words from a few points.",
+        "home-value-request": "What Is My House Worth | Address, size, year and state, then a range with what it rests on, and a visit if one wants.",
+        "secure-tip": "Send Us a Tip Safely | How to reach journalists without being found out: safe ways, what to avoid, and what happens then.",
+        "contract-cancel": "Cancel a Contract Here | Which contract, by when, and one button; then a proof with date and time that one can keep.",
+        "change-of-details": "Tell Us What Changed | New address, name, bank or phone: said once, from which day, with what is needed as proof."
       },
       "sections-writing": {
         "blog-grid": "Blog: Cards | The three or six newest articles as cards with a picture, under a title and a link.",
         "blog-featured": "Blog: One Large and Some Small | The article that matters most in large, with three or four more as rows beside it.",
-        "blog-index": "Blog: Overview Page | All articles with topics to filter by, a search and pages, starting with a main piece."
+        "blog-index": "Blog: Overview Page | All articles with topics to filter by, a search and pages, starting with a main piece.",
+        "match-report": "Match Report | A game told afterwards: result, goals by minute, line-ups, figures, and what the coach said.",
+        "debate-article": "For and Against | Two voices on one question side by side, a vote before and after, and what readers say.",
+        "story-so-far": "What Happened So Far | The background of a long story in five dates, to open beside today's news.",
+        "test-comparison": "Test With Several Things | Eight kettles in one test: the winner, the table, how it was tested, and each one in short.",
+        "paywall-section": "Go On Reading | Where the free part ends: what one gets, for how much, how many free ones are left, and sign in.",
+        "press-release-page": "Press Release Page | A release with date, place, short points, quotes to copy, pictures to load and a person to ring.",
+        "migration-guide": "Guide for Moving Up | From one version to the next: what breaks, how it looked before and after, and boxes to tick.",
+        "error-reference": "Error Codes Explained | Type the code from the display and read what it means, what to do and when to call for help.",
+        "rule-change-overview": "What Changes in January | New rules, prices and duties from a day on, by who one is, each in two sentences.",
+        "readers-letters": "Letters From Readers | Chosen letters with name and place, the piece they answer, and how to send one in.",
+        "reading-list-page": "Books to Read | A list of books or links on one subject, in an order, with a line on why, and how hard each is."
       },
       "sections-pages": {
         "about-page": "About Page | Who is behind it, since when, what for, and how to check that it is true.",
@@ -1017,7 +1205,51 @@
         "server-error-page": "Server Error Page | Something broke on our side: what to do now, a number to quote, a way to try again.",
         "status-page": "Status Page | Does it work right now? The answer in one line, then services, ninety days and incidents.",
         "team-person": "Team: One Person | A colleague's own page: what they do, their training and papers, and how to reach them.",
-        "team-list": "Team: Rows | Many people as compact rows under their departments, with small round pictures."
+        "team-list": "Team: Rows | Many people as compact rows under their departments, with small round pictures.",
+        "treatment-page": "Treatment Page | One treatment: what happens, how long it takes, whether it hurts, what can go wrong and what comes after.",
+        "new-patient-page": "New Patients Page | Whether new patients are taken, how to register, what to bring, and how long one waits for a first date.",
+        "visit-page": "Plan Your Visit | Hours for a chosen day, tickets, the way, cloakroom, café, and how long most people stay.",
+        "exhibition-page": "Exhibition Page | One exhibition: what it is about, until when, its main works, tours, the catalogue and tickets.",
+        "collection-search": "Collection Search | Search all things a museum owns by maker, time, material and place, on show or in store.",
+        "object-page": "Object Page | One thing from a collection: pictures to enter, its facts, its story, where it hangs and how to cite it.",
+        "artist-page": "Artist Page | An artist's life, works, shows and texts, with what is to be seen or bought now.",
+        "visit-access-page": "Access to the Building | Steps, lifts, toilets, seats, light and noise of a place, room by room, and whom to ring for help.",
+        "play-page": "Play Page | A production: what it is about, how long, from what age, who plays on which evening, and dates.",
+        "film-page": "Film Page | A film with trailer, length, age and voices, and when it runs in which version near you.",
+        "book-page": "Book Page | One book: what it is about, a chapter to read, voices, its series, and where to get it.",
+        "speaker-page": "Speaker Page | One speaker: who they are, their sessions with time and room, earlier talks and where to follow them.",
+        "session-page": "Session Page | One talk or workshop: what one takes home, for whom, when and where, later its film and slides.",
+        "event-recap-page": "After the Event | What it was like: pictures, films of the talks, figures, thanks, and the date of the next one.",
+        "event-moved-page": "Event Called Off | It won't happen, or later: what that means for tickets, hotel and money, and until when to answer.",
+        "travel-page": "Getting There | By train, bus, bike or car to one place and date, with shuttles, parking and rides to share.",
+        "rules-page": "House Rules Page | What one may do and bring and what not, with signs: dogs, photos, bottles, noise, and why.",
+        "award-page": "Award Page | A prize: this year's winners by category, the shortlist, the jury, and how to enter next time.",
+        "volunteer-page": "Volunteer Page | Where hands are needed, how much time it takes, what one gets back, and a first small step.",
+        "open-call-page": "Open Call Page | Who may apply for what, until when, what to send in, who decides, and when one hears.",
+        "sponsor-page": "Sponsor a Child or Animal | Choose whom to stand by, what it costs a month, and what one hears from them.",
+        "donation-page": "Donation Page | Amount, once or monthly, for what, on whose behalf, and the paper for the tax office.",
+        "petition-page": "Petition Page | What is asked of whom, why, how many have signed, and what became of it.",
+        "board-page": "Board and Committees | Who sits on it, since when, for whom, their other interests, how often they came, and how to write to them.",
+        "minutes-page": "Agendas and Minutes | Meetings by date with agenda, papers and minutes, marked as draft or agreed, and what was decided.",
+        "policy-library-page": "Policies Page | Rules and policies by subject with their date, the next review, and what changed since.",
+        "join-club-page": "Join the Club | What membership costs by age, what one gets, a trial, and the form with the bank's permission.",
+        "admissions-page": "How to Get a Place | Dates, who gets a place first, how many there are, how to apply, and what to do after a no.",
+        "degree-page": "Degree Page | One degree: what one studies, how to get in, what it costs, a week in it, and what people do after.",
+        "statistics-page": "Statistics Release | New figures: the main one first, the change, tables to load, how it was counted, and the next date.",
+        "tender-list-page": "Calls for Bids | What is to be bought or built, until when to bid, the papers, and who got the last ones.",
+        "official-notices-page": "Official Notices | Notices that count by law, with the day they went up and come down, and a proof of it.",
+        "crisis-page": "Crisis Page | What is known, what to do, where help and shelter are, and when the next news comes.",
+        "conditions-page": "What Is Open Today | Lifts, slopes, trails, pools or roads: open, closed or later, with weather and when it was checked.",
+        "public-places-page": "Find a Place Nearby | Playgrounds, toilets, chargers or fountains on a map, by what they have and whether they are open.",
+        "investor-page": "Investors Page | Share price, latest figures, reports, dates and the person to ask, for people who own a part.",
+        "quarter-results-page": "Results Page | A quarter in five figures against last year, the letter, the tables and the call to listen to.",
+        "sustainability-page": "Climate and Nature Page | What a firm gives off by source, its goals, what was done, and what isn't solved yet.",
+        "partner-program-page": "Partner Programme | For whom it is, what each level asks and gives, and how to apply.",
+        "recall-page": "Recall Page | Which product is meant, how to find its number, what the danger is, and how to get money or repair.",
+        "support-dates-page": "How Long We Support What | Versions or devices with the day their updates and repairs end, and what to change to.",
+        "contribute-page": "How to Help the Project | Ways to help a free project: first tasks, the rules, where to talk, and thanks to those who did.",
+        "gone-page": "No Longer There Page | This offer, job or event has ended: since when, what took its place, and where to go on.",
+        "closing-down-page": "We Are Closing | The last day, what becomes of orders, vouchers and warranties, who takes over, and thanks."
       },
       "sections-shop": {
         "checkout-start": "Checkout Start | Go on as a guest or sign in: the guest way first, without asking twice.",
@@ -1027,7 +1259,38 @@
         "product-quick-view": "Product Quick View | Choose size and colour from the list without leaving it.",
         "shop-account": "Shop Account Home | A customer's own page: the order on its way first, then everything else in reach.",
         "shop-home": "Shop Home | A shop's front page: what is new, where to go, and why to trust it.",
-        "shop-search": "Shop Search Results | What a search found, across products, departments and advice, and what to do with none."
+        "shop-search": "Shop Search Results | What a search found, across products, departments and advice, and what to do with none.",
+        "weekly-box": "This Week's Box | What is in the box this week, what one can swap, until when, and where it will stand.",
+        "order-ahead": "Order Ahead for Pick-up | Choose goods, then a day and an hour to fetch them, with the last time to order for each.",
+        "catering-request": "Catering Request | How many guests, when, where, what they don't eat, then menus that fit with a price for each head.",
+        "sample-order": "Order Samples | Up to five small pieces for free or little, with the sum given back when one buys.",
+        "part-finder-drawing": "Parts From a Drawing | The machine drawn apart with numbers: press one and put the right part in the cart.",
+        "artwork-page": "Artwork to Buy | One work with size on a wall, material, edition, its papers, and a price or a way to ask for it.",
+        "drinks-list": "Wine and Drinks List | Bottles by kind and place, by glass or bottle, with taste in plain words and what goes with it.",
+        "refurbished-page": "Used but Checked | The same thing in three states: what each looks like, what was tested and changed, and the price.",
+        "trade-in": "Trade In Your Old One | Say what you have and how it looks, get a price at once, and choose money or a new one for less.",
+        "repair-order": "Send In for Repair | What is broken, in or out of warranty, a price limit, then a label and a number to follow.",
+        "rental-item": "Hire a Thing | One thing for some days: free dates, price by length, deposit, bringing and what counts as damage.",
+        "rental-list": "Hire for These Dates | Dates first, then everything that is free then, with the sum for the whole time.",
+        "try-at-home": "Try at Home First | Pick five, keep what suits, send back the rest, and pay only then.",
+        "maker-page": "One Maker's Page | A brand or workshop within a shop: who they are, how they make it, and all they have there.",
+        "timed-drop": "Sale at a Set Hour | A small number of things from a fixed minute on: when, how many, one for each person, and a fair draw.",
+        "trade-sign-up": "Open a Business Account | Company, tax number, papers, how one wants to pay, and what happens until it is approved.",
+        "delivery-info": "Delivery Page | What it costs and how long it takes by country, weight and way, with days when nothing goes out.",
+        "returns-info": "Return Rules | How long one may return, what can't come back, who pays the way, and the button to begin.",
+        "gift-guide": "Gift Guide | For whom, for what day and up to which price, then ideas with a line on why, still in time.",
+        "last-pieces": "Last Pieces in Your Size | Say your sizes once and see only what is left in them, with how many there are.",
+        "buyers-pictures": "Pictures From Buyers | How it looks at real people's homes or on them, with size, height and the thing to buy.",
+        "prescription-order": "Order With a Prescription | Send the prescription, see what is paid by whom, choose a cheaper one, and answer what must be asked.",
+        "pay-by-link": "Pay a Bill by Link | A sum, for what, from whom, and two ways to pay it, without an account.",
+        "buy-again": "Buy It Again | What one buys often, when it will run out, and into the cart with one press.",
+        "arrival-notice": "I Am Here to Collect | Says that one has come: which place to park, which car, and how long until somebody brings it.",
+        "product-registration": "Register Your Product | Serial number, date and receipt, then the longer warranty, the handbook and word of recalls.",
+        "tariff-finder": "Find a Tariff | How much you use, where you live and how long you stay, then tariffs by true yearly cost.",
+        "donate-goods": "Buy for Somebody Else | Choose things that are needed there, pay for them, and see that they arrived.",
+        "restock-notice": "Tell Me When It's Back | Leave an address for this size and colour, see what is like it, and stop the notice by oneself.",
+        "made-to-measure": "Made to Your Measures | Take your measures one by one with a picture for each, check them, and save them for next time.",
+        "personalised-product": "Put Your Name on It | Words, a font and a picture on a thing, seen on it at once, with what can't be printed."
       },
       "sections-bookings": {
         "appointment-booking": "Appointment Booking | Service, person, time and name: a visit booked in four short steps.",
@@ -1035,7 +1298,26 @@
         "ticket-attendees": "Names for the Tickets | Who gets which ticket: names, what each needs, and a ticket sent to everyone.",
         "stay-page": "Place to Stay | A cabin or flat with pictures, what it has, and the true price for your nights.",
         "ticket-types": "Ticket Choice | Kinds of tickets with their price, number and rules, and the full sum at once.",
-        "ticket-pass": "Ticket Pass | The ticket itself: a code to scan, when, where and which seat, also without a network."
+        "ticket-pass": "Ticket Pass | The ticket itself: a code to scan, when, where and which seat, also without a network.",
+        "specialist-finder": "Find a Person to See | Doctors, teachers or advisers by field, place, language and insurer, each with the next free date.",
+        "showtimes": "Showtimes by Film | Films of a day with every showing: hall, version, seats left, and one press to the seats.",
+        "season-subscription": "Choose Your Season | Pick six evenings or a fixed day, keep one's seat, and see what it saves.",
+        "course-catalogue": "Course Catalogue | Courses by subject, day, place and level, with start, places left and a way to join late.",
+        "experience-page": "Tour and Tasting Page | One thing to do: how long, where one meets, what is included, for whom, and the next free times.",
+        "court-booking": "Court by the Hour | Courts or halls across, hours down: press a free one, choose players, share the price.",
+        "group-booking": "Booking for a Group | Thirty people for a day: who, what price for each, what they eat, a hold, and the names later.",
+        "ticket-resale": "Sell Back a Ticket | Can't come: give the ticket back, sell it at its price, or send it to a friend.",
+        "parking-booking": "Book a Parking Space | When one comes and goes, how high the car is, how far to walk, and the price for the whole time.",
+        "ride-booking": "Book a Ride | From, to, now or later, kind of car, the price, then the driver on the way with car and plate.",
+        "home-visit-booking": "Book a Home Visit | Address first, then what is to be done, days when somebody is near, and how one gets in.",
+        "vehicle-drop-off": "Bring the Car In | Number plate, what is to be done, day, a car for the meantime, and the key box at night.",
+        "timed-entry": "Tickets by Time of Entry | A day, a quarter of an hour, how many people: with how full it is at each time.",
+        "online-check-in": "Check In From Home | Names, papers, arrival, wishes, and then the key, the seat or the number, before one is there.",
+        "stay-extras": "Extras for Your Stay | Breakfast, a cot, late departure or a bike, to add to a booking one already has.",
+        "voucher-booking": "Use a Voucher | Type the code, see what it is good for and until when, choose a date, and pay what is missing.",
+        "trip-disrupted": "Your Trip Has Changed | Late, cancelled or full: other connections to take at once, money back, and what one is owed.",
+        "pass-chooser": "Passes by Day and Age | Who comes, how many days, which area: the cheapest passes for all, and the card to load.",
+        "waiting-list-sign-up": "Join the Waiting List | Full: leave a name for these days, see one's place, and answer in time when something is free."
       },
       "sections-dashboards": {
         "dashboard-campaigns": "Dashboard: campaigns | What advertising costs and brings, channel by channel, and whether the budget will last.",
@@ -1201,7 +1483,42 @@
         "use-dashboard-state": "useDashboardState | Period, filters and chosen marks in one place, kept in the address so links can be shared.",
         "use-hover": "useHover | Tells whether a pointer rests on an element, with a short wait if you like.",
         "use-list-keys": "useListKeys | Mail-like keys for a list: next, previous, open, choose, and one letter for an action.",
-        "use-reveal-invalid-additions": "useRevealInvalid with tabs | Also opens the tab that hides a wrong field, and any part told how to open."
+        "use-reveal-invalid-additions": "useRevealInvalid with tabs | Also opens the tab that hides a wrong field, and any part told how to open.",
+        "use-position": "usePosition | Where the reader is on earth, how sure that is, and why it isn't known, asked only after a press.",
+        "use-device-tilt": "useDeviceTilt | How a phone is held and moved: tilted, turned or shaken, with the permission some phones want first.",
+        "use-camera": "useCamera | A live picture from the camera: which one, front or back, light on, and off again when nobody looks.",
+        "use-screen-share": "useScreenShare | Shares a screen, a window or a tab, and tells when somebody ends it in the browser's own bar.",
+        "use-media-devices": "useMediaDevices | The cameras, microphones and speakers there are, kept right while people plug things in and out.",
+        "use-load": "useLoad | Loads something for a page: the state, the old value while the new one comes, a stop and another try.",
+        "use-load-pages": "useLoadPages | A long list from a server page by page, without doubles, with a stop at the end and another try after a fault.",
+        "use-server-events": "useServerEvents | Listens to news that a server sends down one line, comes back after a cut and misses nothing.",
+        "use-tab-talk": "useTabTalk | Lets the open tabs of a site talk to each other: signed out here, signed out there.",
+        "use-tab-leader": "useTabLeader | Picks one of the open tabs to do a job for all, and another one when it is closed.",
+        "use-task-queue": "useTaskQueue | Works through many jobs one after the other or a few at a time, with pause, order and another try.",
+        "use-outbox": "useOutbox | Keeps what was sent without a network and sends it in order once there is one, also after a reload.",
+        "use-local-database": "useLocalDatabase | A large store on the device for drafts, pictures and lists, read and written like a state.",
+        "use-local-file": "useLocalFile | Opens a file from the computer, saves back into the same one, and says when it has changed since.",
+        "use-download": "useDownload | Fetches a large file with its progress, a stop and a proper name, and says when it is on the disk.",
+        "use-upload": "useUpload | Sends large files in pieces, with pause, progress and going on after a cut or a reload.",
+        "use-gamepad": "useGamepad | Reads game controllers: which are there, which buttons are down, how far a stick is pushed.",
+        "use-effect-budget": "useEffectBudget | Tells effects to do less when the battery is low, data is saved or pictures begin to stutter.",
+        "use-tween": "useTween | Leads a number to its new value over time, for charts, meters and sums, or jumps there if asked.",
+        "use-turn-gesture": "useTurnGesture | Follows a pointer round a middle and gives the angle and the full turns, for knobs, dials and wheels.",
+        "use-two-fingers": "useTwoFingers | Follows two fingers on an element: how far apart, how much turned, and where their middle is.",
+        "use-double-press": "useDoublePress | Tells one press from two, by mouse and by finger, without waiting where nobody needs the second.",
+        "use-speech": "useSpeech | Reads a text aloud with a voice of the device, says which word is spoken, and stops when it should.",
+        "use-push-messages": "usePushMessages | Signs a device up for messages that come while the site is closed, and signs it off again.",
+        "use-search-list": "useSearchList | Finds entries in a list while somebody types, with slips forgiven and the best hits first.",
+        "use-server-clock": "useServerClock | The time as the server has it, right to a tenth of a second, however wrong the device's clock is.",
+        "use-code-scanner": "useCodeScanner | Reads barcodes and QR codes from a camera, a picture or a hand scanner, each one once.",
+        "use-composing": "useComposing | Tells whether somebody is still putting a Japanese, Chinese or Korean word together, so that Enter doesn't send.",
+        "use-view-time": "useViewTime | How long something was really looked at: on screen, in an open tab, by somebody who is there.",
+        "use-variant": "useVariant | Gives each visitor one of several versions and keeps it, without a flash of the other one.",
+        "use-together": "useTogether | Who else is on this page now, with their place and state, over a line of your own.",
+        "use-preload": "usePreload | Loads pictures, sounds and fonts ahead, says how far it is, and when all of them are there.",
+        "use-steady-value": "useSteadyValue | Keeps handing out the same object as long as its content is the same, so that nothing runs again.",
+        "use-send-on-leave": "useSendOnLeave | Sends the last words when somebody closes the page or changes the app, once and without holding them up.",
+        "use-item-list": "useItemList | A list or a set in state with add, move, change and remove, each entry with a key that stays."
       },
       "helpers": {
         "component-variables": "Component variables | Names for the sizes, corners and lines of each component, to change one kind at once.",
@@ -1280,7 +1597,8 @@
         "posting-code-field": "Posting Code Field | Account, cost centre, project and tax code in one row, offering only what fits together.",
         "daily-allowance": "Daily Allowance | Works out the allowance for each day of a trip by country, hours away and meals that were paid.",
         "personal-number-field": "Personal Number Field | A state number for people, by country: typed in groups, checked, half hidden after, with a way for who has none.",
-        "downtime-log": "Downtime Log | Why a machine stood still, with one press on a cause, split when there were two, and nothing left open."
+        "downtime-log": "Downtime Log | Why a machine stood still, with one press on a cause, split when there were two, and nothing left open.",
+        "guest-pass": "Guest Pass | Lets somebody in for a time: who, which door, from when to when, a code to send, and a way to take it back."
       },
       "dates": {
         "availability-editor": "Availability Editor | Weekly working hours, several spans a day, with other hours on single dates.",
@@ -1365,7 +1683,8 @@
         "case-parties": "Case Parties | Everybody in a case with their part in it, who speaks for whom, how to reach them, and who must not be told.",
         "aging-table": "Aging Table | Open sums by customer and by how late they are, adding up both ways, with each cell to open.",
         "variance-table": "Variance Table | Actual, plan and last year side by side with the difference, good or bad by kind of line, and words for the large ones.",
-        "driving-time": "Driving Time | A driver's day by law: hours at the wheel, breaks and rest, what is left, and until when to stop."
+        "driving-time": "Driving Time | A driver's day by law: hours at the wheel, breaks and rest, what is left, and until when to stop.",
+        "packing-list": "Packing List | What to take on a trip: how many of each for the days and the weather, who carries it, ticked twice, there and back."
       },
       "media": {
         "area-editor": "Area Editor | Draws and changes an area on a map: a delivery zone, a park, a search region.",
@@ -1392,7 +1711,8 @@
         "document-stamp": "Document Stamp | Puts a stamp such as Received or Paid on a page, with day, name and number, where there is room.",
         "plot-picker": "Plot Picker | Finds a piece of land by number, address or on the map, and shows which rules hold there.",
         "panorama-viewer": "Panorama Viewer | Looks round in a picture taken in all directions, by drag, keys or by turning the phone.",
-        "voicemail-list": "Voicemail List | Messages left on the phone: who, when, how long, their words, and call back."
+        "voicemail-list": "Voicemail List | Messages left on the phone: who, when, how long, their words, and call back.",
+        "pen-notebook": "Pen Notebook | Pages to write on by hand, with lines, squares or a picture beneath, to turn, sort and take along as a file."
       },
       "navigation": {
         "back-link": "Back Link | A link to the page above that keeps the list's filters and place when it can.",
@@ -1411,7 +1731,8 @@
         "margin-comments": "Margin Comments | Comments beside a text, level with the words they mean, without covering each other.",
         "paged-document": "Paged Document | Long content laid out on real pages with heads, feet and numbers, on screen and paper.",
         "whiteboard-links": "Whiteboard Links | Arrows that hold on to things and find their way round others.",
-        "whiteboard-shapes": "Whiteboard Shapes | Boxes, rounds, lozenges, arrows and text for a whiteboard, each with words in it."
+        "whiteboard-shapes": "Whiteboard Shapes | Boxes, rounds, lozenges, arrows and text for a whiteboard, each with words in it.",
+        "fold-layout": "Fold Layout | Lays a page out on a screen that folds: one half or two, with buttons and words kept clear of the crease."
       },
       "overlays": {
         "chat-launcher": "Chat Launcher | The button in a corner that opens a chat, with who answers, how soon, and what is new.",
@@ -1443,7 +1764,8 @@
         "sender-notice": "Sender Notice | A line over a mail: unknown sender, blocked pictures, a list to leave.",
         "trial-status": "Trial Status | How many days of a trial are left, what comes after, and what one would lose.",
         "upload-queue": "Upload Queue | Many uploads at once in a corner: how far, how long, pause, try again.",
-        "public-warning": "Public Warning | Warns people of a danger: where, how grave, what to do now, until when, and what has changed since."
+        "public-warning": "Public Warning | Warns people of a danger: where, how grave, what to do now, until when, and what has changed since.",
+        "install-prompt": "Install Prompt | Offers to put a web app on the home screen, with steps where the browser can't ask."
       },
       "charts": {
         "beeswarm-chart": "Beeswarm Chart | Every single value as a dot, set side by side so that none hides another.",
@@ -1468,7 +1790,30 @@
         "sleep-chart": "Sleep Chart | A night as steps between awake, dreaming, light and deep sleep, with how long each took.",
         "status-grid": "Status Grid | Hundreds of machines, seats or jobs as small cells, each with its own state.",
         "tree-diagram": "Tree Diagram | Parents and children joined by lines: folders, decisions, families of ideas.",
-        "word-cloud": "Word Cloud | The words people use most, larger the more often they come up."
+        "word-cloud": "Word Cloud | The words people use most, larger the more often they come up.",
+        "wind-rose": "Wind Rose | How often the wind blows from each side and how hard, counted from plain readings.",
+        "quantile-chart": "Quantile Chart | Holds measured values against an expected spread, so that one sees where they leave the line.",
+        "threshold-chart": "Threshold Chart | Moves the line between yes and no and shows what is caught, what is missed and what is a false alarm.",
+        "survival-chart": "Survival Chart | The share that is still there after a time, for patients, machines or customers, with those still going.",
+        "spectrogram": "Spectrogram | Which tones are in a sound over time, to see a bird's call, a voice or a worn bearing.",
+        "meteogram": "Meteogram | Temperature, rain, wind and pressure of the next days, one above the other on one time line.",
+        "daylight-map": "Daylight Map | Where on earth it is day and where it is night at a given moment, with the cities one works with.",
+        "season-split-chart": "Season Split Chart | Takes a series apart into its trend, its season and what is left, one under the other.",
+        "function-graph": "Function Graph | Draws a formula such as y = x² as a curve, with zeros, slopes and sliders for its letters.",
+        "coalition-builder": "Coalition Builder | Press parties or groups together and see whether they reach a majority, and which pairs would.",
+        "sharing-curve": "Sharing Curve | How evenly something is spread: which part of all people holds which part of the whole.",
+        "test-size-chart": "Test Size Chart | How many people a trial needs to find a difference of a given size, with sliders for both.",
+        "similarity-map": "Similarity Map | Thousands of texts, pictures or songs as points, with like ones close together and names for the crowds.",
+        "transit-map": "Transit Map | The lines and stations of a town in straight strokes, to press a station and see what stops there.",
+        "reach-map": "Reach Map | How far one gets from a place in ten, twenty or thirty minutes, on foot, by bike or by bus.",
+        "two-measure-map": "Two Measure Map | Regions coloured by two numbers at once, such as income and rent, with a square key to read them by.",
+        "value-stream": "Value Stream | From order to delivery: how long each step works, how long things lie about, and the share that counts.",
+        "cause-loop-diagram": "Cause Loop Diagram | How things strengthen or weaken each other in circles, with a sign on each arrow.",
+        "risk-people-chart": "Risk in People | Of a hundred people like you, how many it happens to, with a treatment and without.",
+        "rain-radar": "Rain Radar | Where it rains now, where it will in the next two hours, and whether it hits the place that counts.",
+        "guess-chart": "Draw Your Guess | Readers draw how they think the line goes on, and then see how it really went.",
+        "chart-maker": "Chart Maker | From a pasted table to a finished chart: kind, columns, title, colours, notes and source, step by step.",
+        "concept-map": "Concept Map | Ideas joined by lines that carry words, so that each pair reads as a sentence."
       },
       "text-effects": {
         "curved-text": "Curved Text | Text set along an arc, a wave, a slope or a path of your own.",
@@ -1485,7 +1830,16 @@
         "spoiler-text": "Spoiler Text | Covers a few words until the reader asks to see them.",
         "text-annotation": "Text Annotation | Hand-drawn circles, arrows and lines that mark words, with a note if you like.",
         "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play.",
-        "weight-text": "Weight Text | Letters of a variable font that grow bolder and lighter without moving the line."
+        "weight-text": "Weight Text | Letters of a variable font that grow bolder and lighter without moving the line.",
+        "paced-reader": "Paced Reader | Shows a text word by word in one place at a pace one sets, with pause and a step back.",
+        "handwritten-text": "Handwritten Text | Writes a line as a pen would, stroke after stroke, for a greeting, a note or a name.",
+        "text-behind": "Text Behind a Person | Puts a headline behind the person or thing in a picture, and keeps enough of it readable.",
+        "text-lens": "Text Lens | Enlarges the small print under the pointer or finger, word by word, while the rest stays in place.",
+        "text-in-shape": "Text in a Shape | Fills a heart, a map or a letter with real words that break along its edge.",
+        "familiar-measure": "Familiar Measure | Turns a large number into something people know, such as 7,000 m² into one football field, on a press.",
+        "writing-demo": "Writing Demo | Acts out work on a text: types, marks, deletes and mends, by one hand or several with names.",
+        "title-sequence": "Title Sequence | A few short sentences that follow each other on the whole stage, at the reader's own pace or with the scroll.",
+        "word-links": "Word Links | Lines between words that belong together in two sentences, such as a text and its translation."
       },
       "background-effects": {
         "ambient-glow": "Ambient Glow | A soft glow around a picture or video in the colours it shows.",
@@ -1510,7 +1864,16 @@
         "shape-mask": "Shape Mask | Shows an effect, a picture or a video through the shape of a logo or an icon.",
         "silk": "Silk | Slow folds of cloth, pearl or metal that catch the light.",
         "topography": "Topography | Contour lines of a landscape that shifts slowly, like a map being redrawn.",
-        "weather-effect": "Weather Effect | Snow, rain, leaves, petals or embers that fall through a section or a whole page."
+        "weather-effect": "Weather Effect | Snow, rain, leaves, petals or embers that fall through a section or a whole page.",
+        "product-floor": "Product Floor | Gives a cut-out product a floor to stand on, with a shadow and a light that fit its shape.",
+        "leaf-shadow": "Window Shadow | The shadow of a window or a tree on a plain wall, that moves a little or stands still.",
+        "skyline": "Skyline | The outline of your town or hills along the foot of a section, with windows lit by the hour.",
+        "filling-ground": "Filling Ground | The ground of a section fills with colour as far as a goal has been reached.",
+        "point-network": "Point Network | Points that drift and join by a thin line when they come close.",
+        "ornament-frame": "Ornament Frame | A drawn frame with corners that fits any size: for menus, certificates, invitations and notices.",
+        "burn-in-guard": "Burn-in Guard | Moves a screen that shows the same all day by a few pixels now and then, so that nothing burns in.",
+        "data-ground": "Data Ground | Draws a series of yours as quiet hills behind a headline or a figure.",
+        "security-pattern": "Security Pattern | Fine, woven lines that differ for each ticket or voucher and suffer when somebody copies them."
       },
       "interactive-effects": {
         "assembly-steps": "Assembly Steps | Shows in steps how parts go together, from pictures of the parts you bring.",
@@ -1541,7 +1904,21 @@
         "swipe-deck": "Swipe Deck | Cards to sort one by one, by swiping, by button or by key.",
         "tear-off": "Tear-off | A ticket or voucher whose stub is torn off when it is used, for good.",
         "tilt-layers": "Tilt Card layers | Parts of a Tilt Card that float above it at different heights.",
-        "tilted-wall": "Tilted Wall | A leaning wall of pictures in moving columns, for the back of a hero."
+        "tilted-wall": "Tilted Wall | A leaning wall of pictures in moving columns, for the back of a hero.",
+        "page-corner": "Page Corner | A corner of a page or card that can be peeled back to see what lies behind it.",
+        "reward-moment": "Reward Moment | A short, large scene when something was reached: the medal, the words, what it opens, and on.",
+        "true-scale-scroll": "True Scale Scroll | A long page as a true measure: one scrolls down metres, years or sums, with a meter running along.",
+        "branching-story": "Branching Story | A story in which the reader decides how it goes on, with a way back and a map of what was missed.",
+        "view-in-room": "View in Your Room | Puts a piece of furniture into the room one stands in, through the phone's camera, in its true size.",
+        "try-on-mirror": "Try-on Mirror | Glasses, hats or make-up on one's own face in the camera, to compare and to keep as a picture.",
+        "door-calendar": "Advent Calendar | Small doors that open one by one on their day, for the time before a feast or a launch.",
+        "shelf-of-spines": "Shelf of Spines | Books, records or folders as spines on a shelf; press one and it comes out with its cover.",
+        "virtual-walk": "Virtual Walk | Walk through a house or a museum from one round picture to the next, with a small plan beside it.",
+        "press-display": "Press Display | Shows each click, touch and key in large signs while one presents or records a screen.",
+        "dwell-press": "Dwell Press | Presses a button when the pointer rests on it for a while, for people who can point but not click.",
+        "finds-trail": "Finds Trail | Things to find on a site or in a town, by a code or a press, with a card that fills up.",
+        "zoom-levels": "Zoom Levels | Shows other content at each distance: years, then months, then days, as one goes in.",
+        "scroll-sound": "Sound Along the Page | A quiet sound for each part of a page, that blends into the next as one scrolls, once it was allowed."
       },
       "icons": {
         "alarm-state-icon": "Alarm State Icon | A house alarm that is off, arming, on, or going off.",
@@ -1576,7 +1953,45 @@
         "shield-state-icon": "Shield State Icon | A shield that checks, then shows safe, warned or broken.",
         "text-size-icon": "Text Size Icon | A small and a large letter of which one grows with the chosen size.",
         "thermometer-level-icon": "Thermometer Level Icon | A thermometer whose column stands where the temperature is.",
-        "traffic-light-icon": "Traffic Light Icon | Three lights, one of them on, told apart by place and shape."
+        "traffic-light-icon": "Traffic Light Icon | Three lights, one of them on, told apart by place and shape.",
+        "animated-kitchen": "Animated Kitchen Icons | Pot, oven, kettle, fridge and pan that are cold, heating, ready or left on too long.",
+        "animated-laundry": "Animated Laundry Icons | Washer, dryer, iron and line that wait, run, are done or need emptying.",
+        "animated-cleaning": "Animated Cleaning Icons | Broom, bucket, spray, vacuum and robot: to do, being done, clean.",
+        "animated-heating": "Animated Heating Icons | Radiator, boiler, heat pump, floor and air conditioner: off, warming, cooling, needs service.",
+        "animated-plumbing": "Animated Water Icons | Tap, shower, toilet, pipe and drain: closed, running, dripping, blocked.",
+        "animated-energy": "Animated Energy Icons | Wind wheel, solar roof, power line, dam and generator that make power, stand still or have failed.",
+        "animated-garden": "Animated Garden Icons | Watering can, sprinkler, mower, seedling and shears: dry, watered, growing, to be cut.",
+        "animated-farm": "Animated Farm Icons | Tractor, barn, cow, hen, field and silo: at work, in the stable, ripe, brought in.",
+        "animated-pets": "Animated Pet Icons | Dog, cat, bird, fish and rabbit that are awake, asleep, hungry, fed or lost.",
+        "animated-science": "Animated Science Icons | Flask, microscope, magnet, atom and test tube: waiting, reacting, measured, dangerous.",
+        "animated-school": "Animated School Icons | Book, bell, board, satchel and test paper: lesson on, break, handed in, marked.",
+        "animated-sports": "Animated Sport Icons | Ball, racket, goal, whistle and stopwatch: before, live, break, over.",
+        "animated-music": "Animated Instrument Icons | Guitar, piano, drum, violin and trumpet that sound when their part plays and rest when it is mute.",
+        "animated-games": "Animated Game Icons | Controller, dice, pawn, card and joystick: your turn, waiting, won, lost, paused.",
+        "animated-building-site": "Animated Building Site Icons | Crane, digger, mixer, helmet and barrier: planned, at work, stopped, finished.",
+        "animated-factory": "Animated Factory Icons | Robot arm, conveyor, press, gear and pallet: running, idle, being set up, fault.",
+        "animated-warehouse": "Animated Warehouse Icons | Forklift, shelf, scanner, ramp and pallet: free, loading, full, blocked.",
+        "animated-emergency": "Animated Emergency Icons | Fire, flood, storm, quake and siren: watch out, act now, over.",
+        "animated-rescue": "Animated Rescue Icons | Ambulance, fire engine, police car and helicopter: called, on the way, there, free again.",
+        "animated-road": "Animated Road Icons | Jam, roadworks, closed road, detour, ice and speed camera, each beginning, there or cleared.",
+        "animated-public-transport": "Animated Transit Icons | Bus, tram, metro and ferry: coming, doors open, leaving, late, not running.",
+        "animated-cycling": "Animated Cycling Icons | Bicycle, cargo bike, scooter, lock and helmet: free, rented, locked, flat battery, broken.",
+        "turn-sign-icons": "Turn Sign Icons | Left, sharp right, keep left, roundabout with its exit, turn round: drawn along the way one goes.",
+        "car-warning-icons": "Car Warning Icons | Oil, battery, tyre, brake, engine and belt as in a car: off, watch out, stop at once.",
+        "car-control-icons": "Car Control Icons | Doors, windows, boot, lights, horn and seat heating of a car: open, shut, on, off.",
+        "animated-law": "Animated Law Icons | Gavel, paragraph, contract, seal and court: open, in talks, decided, binding, appealed.",
+        "animated-public-office": "Animated Public Office Icons | Town hall, passport, stamp, counter and form: open, handed in, being checked, ready to collect.",
+        "animated-baby": "Animated Baby Icons | Bottle, nappy, cot, pram and dummy: due, done, asleep, awake.",
+        "animated-body": "Animated Body Icons | Eye, ear, lung, stomach, knee and brain: healthy, hurting, being treated, healed.",
+        "animated-hygiene": "Animated Hygiene Icons | Wash hands, mask, gloves, distance and disinfect: must do, done, time to do it again.",
+        "animated-access": "Animated Access Icons | Ramp, lift, hearing loop, sign language and guide dog: there, on request, not there, out of order.",
+        "animated-clothing": "Animated Clothing Icons | Shirt, trousers, shoe, hat and coat: in your size, few left, too warm, to wash.",
+        "animated-food": "Animated Food Icons | Bread, fish, meat, cheese, fruit and vegetables: fresh, frozen, use today, gone.",
+        "animated-drinks": "Animated Drink Icons | Coffee, tea, beer, wine and water: ordered, being made, served, empty.",
+        "animated-hotel": "Animated Hotel Icons | Pool, sauna, breakfast, bar, gym and reception: open now, closing soon, closed, book first.",
+        "animated-beach": "Animated Beach Icons | Waves, bathing flag, lifeguard, boat and sunshade: safe, be careful, no swimming, closed.",
+        "animated-winter-sports": "Animated Winter Sport Icons | Chairlift, slope, ski, sledge and ice rink: open, waiting for snow, closed, danger.",
+        "animated-giving": "Animated Giving Icons | Hand, blood drop, food parcel, clothes and tree: needed, promised, given, arrived."
       },
       "ai": {
         "assistant-panel": "Assistant Panel | A helper in your app: a button that opens a chat at the side, floating or full size.",
@@ -1589,7 +2004,9 @@
         "source-viewer": "Source Viewer | Shows a source at the passage an answer quotes, marked, with the way to the next one.",
         "tool-form": "Tool Form | Asks for the details a tool still needs, as a form drawn from the tool's own schema.",
         "voice-session": "Voice Session | The screen of a spoken conversation: who is speaking, captions, mute and hang up.",
-        "claim-check": "Claim Check | Goes through a text and marks each claim: backed, doubtful, not found, with the passage it rests on."
+        "claim-check": "Claim Check | Goes through a text and marks each claim: backed, doubtful, not found, with the passage it rests on.",
+        "face-to-face-talk": "Face-to-Face Talk | Two people with two languages and one phone: each half faces its reader and shows what the other one said.",
+        "on-device-model": "Model on the Device | Brings a language model onto the device: how large, how far it has come, whether it runs here, and a way to remove it."
       },
       "commerce": {
         "auction-bid": "Auction Bid | Bids on a thing: highest so far, the least next one, one's own limit, and the end.",
@@ -1658,7 +2075,36 @@
         "landing-therapist": "Landing: Therapist | A quiet letter to somebody who is unsure whether to write, with a gentle first step.",
         "landing-venue": "Landing: Venue for Hire | A barn, hall or roof to hire: does it hold us, is our day free, what does it cost.",
         "landing-wedding": "Landing: Wedding | When, where, what to wear and an answer for each guest, on one card-like page.",
-        "service-start-page": "Service Start Page | The page before a long form: whether it is for you, what you need, how long, and Start."
+        "service-start-page": "Service Start Page | The page before a long form: whether it is for you, what you need, how long, and Start.",
+        "landing-vet": "Landing: Vet | Is it urgent or can it wait: first help by animal, who is on duty tonight, and a time to come.",
+        "landing-funeral-home": "Landing: Funeral Home | What to do in the first hours, somebody who answers at night, kinds of farewell and what they cost.",
+        "landing-farm": "Landing: Farm Shop | What is ripe today, what the shop and the machine by the road hold, and which fields are open to pick.",
+        "landing-food-truck": "Landing: Food Truck | Where the truck stands today and this week, the board with the menu, and how to hire it for a feast.",
+        "landing-winery": "Landing: Winery and Brewery | The wines or beers of the year, tastings with free places, and an order by the case.",
+        "landing-library": "Landing: Library | Search the shelves, renew what one has, see today's hours and events, and find a place to work.",
+        "landing-radio": "Landing: Radio Station | What is on air now, a button to listen, the programme of the day and what was played.",
+        "landing-author": "Landing: Author | The books in their order, a chapter to read, the next readings and a letter to subscribe to.",
+        "landing-festival": "Landing: Festival | Who plays, on which day, where one sleeps, how one gets there, and tickets while there are some.",
+        "landing-race": "Landing: Race | Distances, the course with its climbs, the time limit, places left and how to sign up.",
+        "landing-destination": "Landing: Holiday Place | What a town or valley is like in each month, what to do there, how to come and where to sleep.",
+        "landing-campsite": "Landing: Campsite | Pitches and cabins on a plan, what they cost in which season, and what one finds on the site.",
+        "landing-holiday-camp": "Landing: Holiday Camp | Weeks by age with places left, a day from waking to campfire, who looks after them, and what to pack.",
+        "landing-language-school": "Landing: Language School | Find your level in five minutes, then the courses that fit it, with their start and free places.",
+        "landing-music-school": "Landing: Music School | Instruments to try, teachers who are free, a first lesson, and an instrument to hire.",
+        "landing-internet-provider": "Landing: Internet Provider | Type the address, see which speed is there and from when, and what it costs after the first year.",
+        "landing-game": "Landing: Video Game | A trailer, what one does in it, for which devices, what the computer needs, and the editions side by side.",
+        "landing-candidate": "Landing: Election Candidate | Who it is, what they stand for by topic, where to meet them, how to help, and how to vote.",
+        "landing-zoo": "Landing: Zoo and Park | Today at the zoo: feeding times, the weather, how full it is, the plan and tickets without a queue.",
+        "landing-pool": "Landing: Swimming Pool | How warm the water is, which lanes are free at which hour, prices, and courses to learn to swim.",
+        "landing-storage": "Landing: Self-storage | Say what you have, see which room it fits, what it costs a month and when one can get in.",
+        "landing-repair-shop": "Landing: Repair Shop | What mending costs and how long it takes, by thing and fault, and whether to bring it or send it.",
+        "landing-housing": "Landing: Housing Association | Report a fault, see notices for your house, find your contact, and flats that are free.",
+        "landing-crowdfunding": "Landing: Crowdfunding | What is to be made, how much is there, what one gets for which sum, and what could go wrong.",
+        "landing-translator": "Landing: Translator | Drop a file, choose the languages, see price and day, and who will do the work.",
+        "landing-taxi": "Landing: Taxi and Rides | From where to where, a fixed price at once, a car now or for the flight on Friday.",
+        "landing-shelter": "Landing: Animal Shelter | Animals that wait for a home, lost and found ones, what is needed this week, and when to visit.",
+        "landing-trade-association": "Landing: Trade Association | What it stands for, papers for members, a search for member firms, and what joining costs.",
+        "landing-research": "Landing: Research Group | The question they work on, who they are, what they have found, and places that are free."
       },
       "sections-heroes": {
         "hero-before-after": "Before and After Hero | One picture in two states with a handle between them, right under the promise.",
@@ -1801,7 +2247,33 @@
         "team-directory": "Team: Directory | A searchable list of people with filters by department and place.",
         "thank-you-page": "Thank-you Page | What happens now, after a form, an order of a demo or a confirmed address.",
         "consultation-page": "Consultation Page | What an office plans, with maps and papers, until when people may say something, and what was said.",
-        "life-event-guide": "Life Event Guide | All steps for a birth, a move or a new business across offices, in order, with what one has done kept."
+        "life-event-guide": "Life Event Guide | All steps for a birth, a move or a new business across offices, in order, with what one has done kept.",
+        "aftercare-page": "After the Treatment | What to do on the first day and in the first week, what is normal, and when to ring.",
+        "study-recruiting-page": "Take Part in a Study | What a study wants to find out, who can join, what it asks of people, its risks and what is paid.",
+        "hospital-visit-page": "Visiting Somebody Page | Visiting hours by ward, how to find the bed, what one may bring, and how to send a greeting.",
+        "exhibitions-overview": "Exhibitions: Now and Next | What is on now, what comes, what stays for good, and what was, each with its dates.",
+        "audio-tour-page": "Audio Tour | A tour to hear on one's own phone: stops by number, sound and text, and the way to the next.",
+        "group-visit-page": "Bring a Group | Programmes for classes and groups by age, with length, price, what they learn, and a request for a day.",
+        "promoter-kit": "Kit for Promoters | All that somebody needs who books an act: short texts, photos, sound, stage plan and a contact.",
+        "info-a-to-z-page": "Facts by Letter | Short entries from arrival to water, to find by letter or by search.",
+        "race-results-page": "Race Results | Find a name or number, see time, place in its class and splits, and print the paper for it.",
+        "fundraiser-page": "Fundraiser Page | Somebody collects for a birthday, a run or a friend: why, how far, who gave, and give too.",
+        "legacy-page": "Leave a Legacy | How to leave something to a cause: what one can give, words for the will, and a person to talk to.",
+        "funded-project-page": "Funded Project Page | A project with its aim, partners, term and money, where it stands, and what came out of it.",
+        "money-report-page": "Where the Money Goes | What came in, from whom, what it was spent on, and what is left, for each year.",
+        "transparency-page": "Who We Are, Openly | Ten facts for those who want to be sure: who decides, who pays, what the head earns, whom we belong to.",
+        "hall-of-fame-page": "Hall of Fame | People and teams a house is proud of, by year and reason, with a picture and their story.",
+        "curriculum-page": "What Is Learnt When | Subjects by year with topics, books and tests, for parents and pupils to look ahead.",
+        "training-place-page": "Learn a Trade Here | An apprenticeship: what one does each year, what one earns, the school, and a few days to try it.",
+        "publication-list-page": "Publications | Papers and talks by year, kind and person, each to cite, to read or to load.",
+        "dataset-page": "Open Data Page | One set of data: what is in it, how old, its fields, licence, a look inside, and files to load.",
+        "representative-page": "Representative Page | One elected person: area, offices, open hours, how they voted, and interests they declare.",
+        "budget-page": "The Town's Budget | Where the money comes from and where it goes, by topic, down to your street and your share of tax.",
+        "trail-page": "Trail Page | One walk or ride: map, height, places on the way, how to get there, what to mind, and whether it is open.",
+        "obituary-page": "Obituary Page | A person's life in words and pictures, the day of the farewell, and lines from those who miss them.",
+        "missing-notice": "Missing Notice | Who is missing, since when, last seen where, what they look like, whom to ring, ready to print.",
+        "adoption-list-page": "Looking for a Home | Animals that wait, to filter by kind, age, size and whether they like children or cats.",
+        "adoption-page": "Animal to Adopt | One animal: its nature, its past, what it needs, and how a first meeting goes."
       },
       "hooks": {
         "use-text-stream": "useTextStream | Reads an answer as it arrives from your server, and lets people stop it or try again.",
@@ -1932,7 +2404,24 @@
         "phone-notifications": "Phone: what is new | News by day and by sender, gathered in piles, to answer, put off or clear away.",
         "phone-photos": "Phone: photos | Pictures from years down to days by pinching, with choosing many by one stroke, and albums.",
         "phone-delivery": "Phone: on its way | An order on its way: the rider on the map, the minutes left, a word to them, and what to do if nobody is home.",
-        "phone-health": "Phone: health | The day's figures against one's aims, a week behind each, and what has changed in words."
+        "phone-health": "Phone: health | The day's figures against one's aims, a week behind each, and what has changed in words.",
+        "phone-journey": "Phone: on a journey | A trip by train or bus as it happens: what to do next, which platform, whether the change still works, and what else goes.",
+        "phone-parking": "Phone: parking | Park now: the zone found or typed, which car, the clock with its cost, more time from afar, and stop.",
+        "phone-charging": "Phone: charging on the road | Find a free plug, start it, see how full the car is, what it costs so far and when to move on.",
+        "phone-my-car": "Phone: my car | One's own car from afar: locked or open, how far it goes, warm it up, find it, and what the workshop should look at.",
+        "phone-site-visit": "Phone: visit to a customer | The next job: the way there, what is known, the steps, photos before and after, parts used, and a name to sign, also offline.",
+        "phone-my-work": "Phone: my work | Today's shift, clocking in, who else is there, swapping a day, days off left and the last payslip.",
+        "phone-scan-and-go": "Phone: scan while shopping | Scan each thing on the way to the basket, see the sum and what is reduced, pay, and show a code at the door.",
+        "phone-call-for-help": "Phone: call for help | One large button that calls for help after a countdown one can stop, sends the place, and tells the people one chose.",
+        "phone-data-plan": "Phone: data and minutes | What is left of data and minutes and until when, what it costs abroad, a second card, and more in one press.",
+        "phone-screen-time": "Phone: a child's screen time | How long a child may use what, by day of the week, when it rests, and the child's request for ten minutes more.",
+        "phone-recordings": "Phone: recordings | Record a talk with one press, mark a moment, find it later by a word that was said, and cut the ends.",
+        "phone-diary": "Phone: diary | A few lines a day with pictures and the place, a lock in front, and what one wrote on this day in other years.",
+        "phone-map": "Phone: places on a map | A map with places and a sheet over it that lists them, at three heights.",
+        "phone-shared-costs": "Phone: shared costs | Who paid what in a group, who owes whom, and the fewest payments to settle it."
+      },
+      "sections-social": {
+        "personal-year": "Your Year with Us | What somebody did in a year, told in a few full screens with one figure each, and a picture of it to pass on."
       }
     },
     "0.6.0": {
@@ -2105,7 +2594,6 @@
         "breathing-guide": "Breathing Guide | A shape that grows and shrinks at the pace to breathe in, hold and breathe out.",
         "focus-hints": "Focus Hints | A line that says which keys work on what has the focus right now.",
         "gesture-hint": "Gesture Hint | A small moving picture that shows how to scroll, swipe, pinch or drag.",
-        "install-prompt": "Install Prompt | Offers to put a web app on the home screen, with steps where the browser can't ask.",
         "issue-report": "Issue Report | Lets people report a fault with words, a marked screenshot and the page's details.",
         "level-bar": "Level Bar | How far to the next level, with what was just won and what it opens.",
         "loading-screen": "Loading Screen | The first screen of an app while it starts: logo, progress and a word if it's slow.",
@@ -2142,13 +2630,40 @@
         "stream-chart": "Stream Chart | Stacked layers flowing around a middle line, for the feel of many changing parts.",
         "sun-arc": "Sun Arc | Sunrise, sunset and where the sun stands now, as an arc over the horizon.",
         "tournament-bracket": "Tournament Bracket | Rounds of a knockout from the first match to the final.",
-        "ownership-chart": "Ownership Chart | Which firm owns which, with shares in percent, up to the people who hold the most in the end."
+        "ownership-chart": "Ownership Chart | Which firm owns which, with shares in percent, up to the people who hold the most in the end.",
+        "ternary-chart": "Ternary Chart | Mixtures of three parts as points in a triangle, such as sand, silt and clay, with named areas.",
+        "calibration-chart": "Calibration Chart | Whether things happen as often as was foretold: of all days with 70 percent, how many had rain.",
+        "agreement-chart": "Agreement Chart | Whether two devices or two people measure the same: the gap between them for small and large values.",
+        "clustered-heatmap": "Clustered Heatmap | A heatmap that puts like rows and like columns side by side, with a tree that shows how near they are.",
+        "contour-chart": "Contour Chart | Lines of equal value over a surface, such as heights, noise, heat or pressure.",
+        "arrow-field-chart": "Arrow Field Chart | Which way and how strongly something flows at each place: wind, currents, forces, traffic.",
+        "sky-chart": "Sky Chart | Stars, planets and constellations over a place at a time, to look up what one sees tonight.",
+        "payoff-chart": "Payoff Chart | What a trade or a bet earns or loses at each price at the end, with the points where it turns.",
+        "circuit-diagram": "Circuit Diagram | Draws an electric circuit from a list of its parts, with the usual signs, for lessons and manuals.",
+        "molecule-drawing": "Molecule Drawing | Draws a molecule's structure from its short text form, to look at, to copy or to pick atoms on.",
+        "geometry-sketch": "Geometry Sketch | Points, lines and circles that keep their relations while one drags them, with angles and lengths.",
+        "likeness-tree": "Likeness Tree | Which things are most alike, as a tree whose joints stand as far out as the gap between them.",
+        "ground-layers": "Ground Layers | What lies under the ground by depth: sand, clay, rock and water, for one drill hole or several side by side.",
+        "heart-trace": "Heart Trace | An ECG on its squared paper, with leads under each other and a tool to measure times and heights.",
+        "hearing-chart": "Hearing Chart | The softest tones each ear can hear by pitch, with the usual signs and the area of speech behind.",
+        "cost-curve": "Cost Curve | Measures in order of price, each as wide as what it brings: what to do first, and what it costs in all.",
+        "chance-limits-chart": "Chance Limits Chart | Compares places of different size fairly: small ones swing by chance, and only true outliers are marked.",
+        "sequence-alignment": "Sequence Alignment | Letters of DNA or protein in rows, lined up, with matches, gaps and changes marked and a search.",
+        "peak-chart": "Peak Chart | Finds the peaks in a measured curve, names them and gives the amount under each.",
+        "comfort-chart": "Comfort Chart | Warmth and dampness of rooms as points in a field that says cosy, too dry or risk of mould.",
+        "sun-path-chart": "Sun Path Chart | Where the sun stands at each hour of the year over a place, and when a roof or tree takes its light.",
+        "support-map": "Support Map | A person in the middle, family, friends and services around, with how strong or strained each tie is.",
+        "timing-diagram": "Timing Diagram | Signals that are on or off over time, one under the other, with cursors to measure between them.",
+        "bit-field-diagram": "Bit Field Diagram | How a message or a register is laid out bit by bit, with the name and meaning of each field.",
+        "syntax-diagram": "Syntax Diagram | What may follow what in a command or a language, as tracks one follows from start to end.",
+        "storyline-chart": "Storyline Chart | Lines for people that run together where they meet and part again: who was with whom, and when."
       },
       "text-effects": {
         "dot-matrix-text": "Dot Matrix Text | A sign of small lamps that spells out a message, standing still or running.",
         "drawn-text": "Drawn Text | A word whose outlines draw themselves before the ink fills them.",
         "neon-text": "Neon Text | A sign of glass tubes that switches on, with a flicker that stays within safe limits.",
-        "particle-text": "Particle Text | Beads of light that gather into words and part around the pointer."
+        "particle-text": "Particle Text | Beads of light that gather into words and part around the pointer.",
+        "rolling-credits": "Rolling Credits | Names and what they did roll up once like at the end of a film, to stop, to scroll or to read as a list."
       },
       "background-effects": {
         "bokeh": "Bokeh | Large, soft discs of light out of focus, drifting, rising or glimmering.",
@@ -2158,7 +2673,12 @@
         "needle-field": "Needle Field | Rows of short strokes that turn with a wind or point at the pointer.",
         "radar-sweep": "Radar Sweep | A sweeping hand that finds things, for searching and waiting screens.",
         "vortex": "Vortex | Dots or lines of light that turn slowly round a middle, where your content stands.",
-        "water-light": "Water Light | The dancing net of light on the floor of a pool, or rings of falling drops."
+        "water-light": "Water Light | The dancing net of light on the floor of a pool, or rings of falling drops.",
+        "flag-cloth": "Flag Cloth | Your flag, banner or shirt pattern on cloth that waves slowly or hangs still.",
+        "garland": "Garland | Bunting or a string of lamps along the upper edge of a page, for a feast or a season.",
+        "photo-mosaic": "Photo Mosaic | One large picture or logo made of hundreds of small ones, with a search that finds yours.",
+        "living-still": "Living Still | A still picture in which one part moves: steam over a cup, a flag, the sea in a window.",
+        "crowd-scene": "Crowd Scene | One small figure for each supporter or guest, gathered at the foot of a section and growing in number."
       },
       "interactive-effects": {
         "book-cover": "Book Cover | A flat cover shown as a standing book that opens a little when pointed at.",
@@ -2185,7 +2705,17 @@
         "tag-sphere": "Tag Sphere | Words or icons spread over a slowly turning ball.",
         "vertical-dock": "Vertical Dock | Dock standing at the side of the window, for tools.",
         "wallet-cards": "Wallet Cards | Overlapping cards whose heads all show; the one you press comes out whole.",
-        "zoom-through": "Zoom Through | A small window or word that grows on scroll until you are inside its picture."
+        "zoom-through": "Zoom Through | A small window or word that grows on scroll until you are inside its picture.",
+        "spot-difference": "Spot the Difference | Two pictures with small differences to find, by press or by key, with a count and a hint.",
+        "combination-lock": "Combination Lock | A lock with rings of numbers or letters to turn until it opens.",
+        "memorial-candle": "Memorial Candle | Light a candle for somebody with a name and a word, and see it burn beside the others for some days.",
+        "balance-beam": "Balance Beam | A beam to load on both sides until it is level, with weights, numbers or terms of an equation.",
+        "guess-number": "Guess the Number | Readers set a number before they see the right one, and learn how close they and others were.",
+        "spirit-level": "Spirit Level | Shows whether a shelf, a phone or a table is level, in degrees, by the phone's own sensors.",
+        "screen-ruler": "Screen Ruler | Measures a small thing laid on the screen, once the screen was set by a bank card.",
+        "buzzer": "Quiz Buzzer | Large buttons on everybody's phone, and who was first, with a fair clock and a lock for the rest.",
+        "coloring-page": "Colouring Page | A drawing whose areas take the colour one presses into them, with undo, print and a picture to keep.",
+        "page-mascot": "Page Mascot | A small figure of yours that waits, cheers, sleeps or looks away while a password is typed."
       },
       "icons": {
         "activity-kind-icon": "Activity Icon | A figure that walks, runs, rides or swims while it is recorded.",
@@ -2220,7 +2750,10 @@
         "tank-level-icon": "Tank Level Icon | A tank that fills and empties, with a calm wave while it does.",
         "ticket-state-icon": "Ticket State Icon | A ticket that is valid, torn when used, or crossed when it has run out.",
         "umbrella-icon": "Umbrella Icon | An umbrella that opens when rain is likely.",
-        "wind-direction-icon": "Wind Direction Icon | An arrow that points where the wind blows, with feathers for its strength."
+        "wind-direction-icon": "Wind Direction Icon | An arrow that points where the wind blows, with feathers for its strength.",
+        "animated-stage": "Animated Stage Icons | Curtain, spotlight, clapper, film reel and popcorn: soon, on now, break, sold out.",
+        "animated-faith": "Animated Faith Icons | Candle, bell, church, mosque, temple and book: open, service now, quiet time.",
+        "animated-feasts": "Animated Feast Icons | Cake, tree, lantern, pumpkin, rings, egg and firework: days to go, today, over."
       },
       "ai": {
         "assistant-memory": "Assistant Memory | Shows what an assistant has remembered about somebody, to correct, forget or undo.",
@@ -2268,13 +2801,15 @@
         "site-header-side": "Side Site Header | The site navigation as a still column at the start of the page instead of a bar on top."
       },
       "sections-features": {
-        "features-layers": "Features: What It Is Made Of | The layers of a product drawn apart, each named and explained when chosen."
+        "features-layers": "Features: What It Is Made Of | The layers of a product drawn apart, each named and explained when chosen.",
+        "ownership-history": "Where It Has Been | Who owned a work and when, with gaps that are not known and papers that prove the rest."
       },
       "sections-proof": {
         "numbers-places": "Numbers: Where We Are | A dotted map with lit places beside the count for each region."
       },
       "sections-contact": {
-        "cta-refer": "Call to Action: Bring a Friend | What both of you get, your own link to pass on, and what has come of it."
+        "cta-refer": "Call to Action: Bring a Friend | What both of you get, your own link to pass on, and what has come of it.",
+        "guest-book": "Guest Book | Kind words from guests by date, with a picture or a drawing, looked through before they show."
       },
       "sections-writing": {
         "article-photo-story": "Article: In Pictures | A story told in large pictures with short texts between and beside them.",
@@ -2332,7 +2867,9 @@
         "vehicle-listing": "Used Vehicle | A used car, van or bicycle with its history, its faults on a drawing, and a test drive.",
         "product-list-wide": "Wide Product List | A collection shown in large pictures, with its filters in a bar on top.",
         "order-withdrawal": "Withdraw from a Purchase | The two-step way to withdraw from an online purchase that EU shops must offer.",
-        "download-library": "Your Downloads | Everything digital a customer has bought: files, versions, licence keys and proofs."
+        "download-library": "Your Downloads | Everything digital a customer has bought: files, versions, licence keys and proofs.",
+        "auction-lot": "Auction Lot Page | One lot with pictures, state report, estimate, fees on top, and a bid now, by phone or in the room.",
+        "auction-catalogue": "Auction Catalogue | All lots of a sale by number, with estimate, bids so far, one's own marks, and when each comes up."
       },
       "sections-bookings": {
         "stay-list": "Places to Stay List | Free places for your dates as a list beside a map, with the sum for the whole stay.",
@@ -2341,7 +2878,9 @@
         "trip-list": "Trips and Fares | Connections by train, bus or ship with times, changes and fares to compare.",
         "waiting-room": "Waiting Room | The page before a crowded sale: your place, how long it takes, and what not to do.",
         "booking-detail": "Your Booking | One booking to look at, move, change or cancel, with what each would cost today.",
-        "booking-list": "Your Bookings | Visits, stays, tables and tickets of one customer, the next one first."
+        "booking-list": "Your Bookings | Visits, stays, tables and tickets of one customer, the next one first.",
+        "stand-booking": "Book a Stand | The plan of a hall: choose a stand by size and corner, add power, tables and passes, and send it.",
+        "pitch-booking": "Choose Your Pitch | The campsite from above: free pitches for your dates and your van, with shade, power and distance."
       },
       "sections-dashboards": {
         "dashboard-ai-agents": "Dashboard: AI assistants at work | What assistants settle by themselves, what they hand over, and how good the answers were.",
@@ -2553,10 +3092,8 @@
         "phone-lesson": "Phone: lesson | Short questions one at a time, with an answer explained at once and a gentle end.",
         "phone-paywall": "Phone: membership offer | What members get, what it costs and when, and an easy way to say no.",
         "phone-notes": "Phone: notes | Write something down at once: a note, a list to tick, a photo, found again by search.",
-        "phone-map": "Phone: places on a map | A map with places and a sheet over it that lists them, at three heights.",
         "phone-scan": "Phone: scan | The camera with a frame to aim, a page or a code taken, and a check before it counts.",
         "phone-send-money": "Phone: send money | Send an amount to somebody in three steps: to whom, how much, and check.",
-        "phone-shared-costs": "Phone: shared costs | Who paid what in a group, who owes whom, and the fewest payments to settle it.",
         "phone-workout": "Phone: training | A training under way: what now, how many, how long to rest, and what comes next.",
         "phone-weather": "Phone: weather | The weather here, by hour and by day, with warnings and a few places to compare.",
         "phone-compose": "Phone: write a post | Write a post on a phone: text, photos in order, who sees it, now or later.",
@@ -2602,15 +3139,42 @@
     }
   },
   "additions": {
-    "split-text-order": ["split-text", "scattered"],
-    "menu-options": ["menu", "MenuPages"],
-    "scramble-text-hover": ["scramble-text", "trigger"],
-    "tilt-layers": ["tilt-card", "TiltCardLayer"],
-    "gradient-text-patterns": ["gradient-text", "\"foil\""],
-    "tabs-swipe": ["tabs", "TabsSwipe"],
-    "color-wheel": ["color-picker", "ColorWheel"],
-    "vertical-dock": ["dock", "\"start\" | \"end\""],
-    "use-reveal-invalid-additions": ["use-reveal-invalid", "glowyx-reveal"]
+    "split-text-order": [
+      "split-text",
+      "scattered"
+    ],
+    "menu-options": [
+      "menu",
+      "MenuPages"
+    ],
+    "scramble-text-hover": [
+      "scramble-text",
+      "trigger"
+    ],
+    "tilt-layers": [
+      "tilt-card",
+      "TiltCardLayer"
+    ],
+    "gradient-text-patterns": [
+      "gradient-text",
+      "\"foil\""
+    ],
+    "tabs-swipe": [
+      "tabs",
+      "TabsSwipe"
+    ],
+    "color-wheel": [
+      "color-picker",
+      "ColorWheel"
+    ],
+    "vertical-dock": [
+      "dock",
+      "\"start\" | \"end\""
+    ],
+    "use-reveal-invalid-additions": [
+      "use-reveal-invalid",
+      "glowyx-reveal"
+    ]
   },
   "variables": {
     "0.3.0": {
@@ -3303,6 +3867,27 @@
           "The letter": "New episodes by mail, in the same look."
         },
         "parts": "site-header-simple site-footer-newsletter landing-podcast episode-list audio-player media-player media-playlist transcript waveform sleep-timer output-picker audio-recorder search-highlight search-field choice-chips team-grid person-parts pricing-cards locked-content newsletter-inline email-digest email-frame email-text email-button email-image email-foot share-actions copy-field signup-form status-button section-parts article-parts avatar-group question-list not-found-page image load-more media-player-options article-header"
+      },
+      "trip-companion": {
+        "title": "Trip Companion",
+        "for": "Whoever builds an app for the phone: a few friends or a family on a journey, with everything they need on the way, also without a network.",
+        "pages": {
+          "First start": "What the app does in three pages, what it may use and why, and in by a link from a friend or without an account.",
+          "Today": "The next thing in large type, the weather, what is still to do, and a pill at the top while a train or a ferry is on its way.",
+          "Plan": "Days in a strip above the hours; hold on an hour for something new, move it by a handle, or find a gap.",
+          "Map": "All places of the trip with a sheet over it at three heights; a way by foot from one to the next.",
+          "One place": "Picture, whether it is open now, what the others said, and into the plan with one press.",
+          "On a journey": "What to do next, which platform, whether the change still works, and what else goes.",
+          "Tickets": "Passes in a pile: pull one out, turn it over, and hold its code to a reader, with a bright screen.",
+          "Money": "Who paid what, in which currency, who owes whom, and the fewest payments to settle it.",
+          "Packing": "How many of each for the days and the weather, shared among the bags, ticked there and back.",
+          "Pictures": "Everybody's photos by day and place, many chosen by one stroke, and an album at the end.",
+          "Talk": "The group's chat with places and tickets in it, and a talk across one phone with somebody who speaks another language.",
+          "What is new": "Changes to the plan, delays and payments, to answer, put off or clear away.",
+          "Settings": "Who is along and what they may change, what is kept on the device, a code to open it, day and night, large text.",
+          "No network": "What is still here, what waits to be sent, and what clashed afterwards."
+        },
+        "parts": "bottom-nav nav-rail safe-area page-stack large-title-bar pull-down-search pull-to-refresh bottom-sheet action-sheet swipe-actions edit-list-mode hold-to-preview status-pill glance-tile passcode-screen permission-prompt keyboard-bar fold-layout keep-offline offline-changes connection-notice undo-toast skeleton empty-state phone-first-start phone-home phone-calendar phone-detail phone-journey phone-passes phone-photos phone-messenger phone-notifications phone-settings date-strip reminder-editor weather-forecast street-map map-layers route-steps place-card nearby-list trip-itinerary journey-card transit-line departure-board ticket-pass time-zone-switch local-time bill-split exchange-quote packing-list face-to-face-talk photo-grid lightbox camera-capture mentions-input reactions invite-team access-list notification-list settings-list switch segmented-control theme-toggle use-wake-lock use-keyboard-inset add-to-calendar share-actions"
       }
     },
     "0.6.0": {
