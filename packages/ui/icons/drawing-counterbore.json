@@ -1,0 +1,32 @@
+{
+  "id": "drawing-counterbore",
+  "title": "Counterbore",
+  "category": "manufacturing",
+  "tags": ["flat step", "technical drawing", "tolerance", "measurement", "engineering"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 6.75, 0.75],
+        [6.75, 6.75],
+        [6.75, 11.25],
+        [9.75, 11.25],
+        [9.75, 17.25],
+        [2.25, 17.25, 0.75]
+      ],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [21.75, 6.75, 0.75],
+        [17.25, 6.75],
+        [17.25, 11.25],
+        [14.25, 11.25],
+        [14.25, 17.25],
+        [21.75, 17.25, 0.75]
+      ],
+      "close": true
+    }
+  ]
+}
