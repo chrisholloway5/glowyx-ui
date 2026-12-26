@@ -1,0 +1,17 @@
+{
+  "id": "bpmn-gateway-complex",
+  "title": "Complex gateway",
+  "category": "diagrams",
+  "tags": ["special rule", "bpmn", "process", "workflow", "notation"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    { "role": "cut", "line": [12, 8.25, 12, 15.75] },
+    { "role": "cut", "line": [8.5, 10, 15.5, 14] },
+    { "role": "cut", "line": [8.5, 14, 15.5, 10] }
+  ]
+}
