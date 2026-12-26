@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-dollar",
+  "title": "Advert with dollar sign",
+  "category": "marketing",
+  "tags": [
+    "advertisement price",
+    "advertisement cost",
+    "paid advertisement",
+    "advertisement payment",
+    "sponsored post price",
+    "sponsored post cost"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-dollar" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

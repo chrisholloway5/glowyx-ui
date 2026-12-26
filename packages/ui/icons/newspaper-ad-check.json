@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-check",
+  "title": "Advert with check",
+  "category": "marketing",
+  "tags": [
+    "advertisement done",
+    "approved advertisement",
+    "confirmed advertisement",
+    "advertisement complete",
+    "sponsored post done",
+    "approved sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-check" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}

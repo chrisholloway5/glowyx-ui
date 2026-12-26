@@ -1,0 +1,15 @@
+{
+  "id": "newspaper-ad-pencil",
+  "title": "Advert edit",
+  "category": "marketing",
+  "tags": [
+    "edit advertisement",
+    "change advertisement",
+    "rename advertisement",
+    "write advertisement",
+    "edit sponsored post",
+    "change sponsored post"
+  ],
+  "shapes": [{ "part": "ad-beside" }, { "part": "badge-pencil" }],
+  "allow": { "opening": "the eye of the A may close: the letters are read all the same" }
+}
