@@ -113,19 +113,22 @@
   border-inline-end-width: 1px;
 }
 
-/* A Table with a pinned cell gives the cells of its other rows a line, whose width goes by the above. */
-:where([data-slot="table"])
+/*
+ * A Table with a pinned cell gives the cells of its other rows a line, whose width goes by the above. Not
+ * those of a table inside it that is an app's own, or that has no lines.
+ */
+:where([data-slot="table"][data-lines]:not([data-lines="none"]))
   > :where(thead)
   > :where(tr)
   > :where(td, th):where(:not(:not([data-slot]))),
-:where([data-slot="table"])
+:where([data-slot="table"][data-lines]:not([data-lines="none"]))
   > :where(tbody, tfoot)
   > :where(tr:not(:last-child))
   > :where(td, th):where(:not(:not([data-slot]))) {
   border-bottom-width: var(--glowyx-table-cell-line, 0);
 }
 
-:where([data-slot="table"])
+:where([data-slot="table"][data-lines]:not([data-lines="none"]))
   > :where(tfoot)
   > :where(tr:first-child)
   > :where(td, th):where(:not(:not([data-slot]))) {
@@ -140,18 +143,18 @@
 @source not inline("[:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-color:var(--glowyx-table-cell-color,revert-layer)]");
 
 @layer glowyx-table {
-  :where([data-slot="table"])
+  :where([data-slot="table"][data-lines]:not([data-lines="none"]))
     > :where(thead)
     > :where(tr)
     > :where(td, th):where(:not(:not([data-slot]))),
-  :where([data-slot="table"])
+  :where([data-slot="table"][data-lines]:not([data-lines="none"]))
     > :where(tbody, tfoot)
     > :where(tr:not(:last-child))
     > :where(td, th):where(:not(:not([data-slot]))) {
     border-bottom-color: var(--glowyx-table-cell-color, revert-layer);
   }
 
-  :where([data-slot="table"])
+  :where([data-slot="table"][data-lines]:not([data-lines="none"]))
     > :where(tfoot)
     > :where(tr:first-child)
     > :where(td, th):where(:not(:not([data-slot]))) {

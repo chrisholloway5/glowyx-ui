@@ -111,6 +111,12 @@ for (const route of ["styles.css", "Tailwind"]) {
       expect(await linesIn(page, "pinned", "tfoot td", "top")).toEqual([line]);
     });
 
+    test("a table in a pinned one gets no lines from it", async ({ page }) => {
+      const none = Array.from({ length: 4 }, () => "none");
+      expect(await linesIn(page, "without-lines", "td td", "bottom")).toEqual(none);
+      expect(await linesIn(page, "of-the-app", "td td", "bottom")).toEqual(["none", "none"]);
+    });
+
     test("the columns of a TimePicker have a line between them, or none with divide-x-0", async ({
       page,
     }) => {

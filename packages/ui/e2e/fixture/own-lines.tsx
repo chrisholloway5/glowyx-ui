@@ -1,4 +1,5 @@
-// Lines that an app gives our parts with a class, for both-stylesheets.spec.ts.
+// Lines that an app gives our parts with a class, and tables in a Table's cell, for
+// both-stylesheets.spec.ts.
 import {
   Stack,
   Table,
@@ -31,7 +32,7 @@ function Rows({ row, cell }: RowsProps) {
 }
 
 /** The second row has no pinned cell, so its line comes from the table. */
-function Pinned() {
+function Pinned({ children = "Paid" }: { children?: ReactNode }) {
   return (
     <Table>
       <TableHeader>
@@ -46,7 +47,7 @@ function Pinned() {
           <TableCell>12</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell colSpan={2}>Paid</TableCell>
+          <TableCell colSpan={2}>{children}</TableCell>
         </TableRow>
         <TableRow>
           <TableCell pin="start">Ben</TableCell>
@@ -87,6 +88,28 @@ function App() {
       </Case>
       <Case name="pinned">
         <Pinned />
+      </Case>
+      <Case name="without-lines">
+        <Pinned>
+          <Table lines="none">
+            <TableBody>
+              <Rows />
+            </TableBody>
+          </Table>
+        </Pinned>
+      </Case>
+      <Case name="of-the-app">
+        <Pinned>
+          <table data-slot="table">
+            <tbody data-slot="table-body">
+              {["Ada", "Ben"].map((name) => (
+                <tr key={name} data-slot="table-row">
+                  <td data-slot="table-cell">{name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Pinned>
       </Case>
       <Case name="words">
         <Stack direction="row" className="divide-x divide-border">
