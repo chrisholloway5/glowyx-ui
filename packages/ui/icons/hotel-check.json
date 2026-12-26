@@ -1,0 +1,14 @@
+{
+  "id": "hotel-check",
+  "title": "Hotel with check",
+  "category": "travel",
+  "tags": [
+    "hotel done",
+    "approved hotel",
+    "confirmed hotel",
+    "hotel complete",
+    "accommodation done",
+    "approved accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-check" }]
+}

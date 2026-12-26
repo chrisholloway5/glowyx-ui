@@ -1,0 +1,14 @@
+{
+  "id": "hotel-clock",
+  "title": "Hotel with clock",
+  "category": "travel",
+  "tags": [
+    "hotel history",
+    "recent hotel",
+    "scheduled hotel",
+    "hotel time",
+    "accommodation history",
+    "recent accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-clock" }]
+}

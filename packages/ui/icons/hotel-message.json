@@ -1,0 +1,14 @@
+{
+  "id": "hotel-message",
+  "title": "Hotel with speech bubble",
+  "category": "travel",
+  "tags": [
+    "hotel comment",
+    "hotel chat",
+    "hotel feedback",
+    "discuss hotel",
+    "accommodation comment",
+    "accommodation chat"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-message" }]
+}

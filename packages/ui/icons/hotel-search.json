@@ -1,0 +1,14 @@
+{
+  "id": "hotel-search",
+  "title": "Hotel search",
+  "category": "travel",
+  "tags": [
+    "find hotel",
+    "look for hotel",
+    "browse hotel",
+    "hotel lookup",
+    "find accommodation",
+    "look for accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-search" }]
+}

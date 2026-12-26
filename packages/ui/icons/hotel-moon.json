@@ -1,0 +1,14 @@
+{
+  "id": "hotel-moon",
+  "title": "Hotel with moon",
+  "category": "travel",
+  "tags": [
+    "hotel at night",
+    "night hotel",
+    "sleeping hotel",
+    "hotel do not disturb",
+    "accommodation at night",
+    "night accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-moon" }]
+}

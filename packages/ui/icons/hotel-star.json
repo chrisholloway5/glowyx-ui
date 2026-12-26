@@ -1,0 +1,14 @@
+{
+  "id": "hotel-star",
+  "title": "Hotel with star",
+  "category": "travel",
+  "tags": [
+    "favorite hotel",
+    "featured hotel",
+    "best hotel",
+    "rate hotel",
+    "favorite accommodation",
+    "featured accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-star" }]
+}

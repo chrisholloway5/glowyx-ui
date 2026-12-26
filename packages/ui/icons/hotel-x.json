@@ -1,0 +1,14 @@
+{
+  "id": "hotel-x",
+  "title": "Hotel with cross",
+  "category": "travel",
+  "tags": [
+    "delete hotel",
+    "cancel hotel",
+    "hotel failed",
+    "close hotel",
+    "delete accommodation",
+    "cancel accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-cross" }]
+}
