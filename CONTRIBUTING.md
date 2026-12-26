@@ -21,6 +21,7 @@ Thanks for wanting to help! Glowyx UI is a free, open-source React component lib
 - **Keep it light.** Don't add heavy dependencies, such as 3D or WebGL libraries, to the package.
 - **Server-rendering safe.** Never touch `window` or `document` when a module loads.
 - **Everything new comes with tests** of what it does, in the same pull request. A fix comes with a test that fails without it.
+- **The tools settle the style.** Code is TypeScript in [strict mode](tsconfig.base.json), and [Biome](https://biomejs.dev) formats and checks it by [our rules](biome.json). CI fails on a mistake. Where a rule doesn't fit, a `biome-ignore` comment on that line says why.
 
 ## Development setup
 
