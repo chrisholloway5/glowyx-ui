@@ -3,9 +3,13 @@
   "title": "Globe valve",
   "category": "manufacturing",
   "tags": ["throttle", "process plant", "piping diagram", "valve", "pipe"],
+  "allow": {
+    "cut": "the ring keeps the ball apart from the two halves, and between them there is nothing to take out"
+  },
   "shapes": [
     { "role": "body", "points": [[2.25, 5.25, 1], [12, 12], [2.25, 18.75, 1]], "close": true },
     { "role": "body", "points": [[21.75, 5.25, 1], [12, 12], [21.75, 18.75, 1]], "close": true },
+    { "role": "hole", "circle": [12, 12, 4.5], "only": "solid" },
     { "role": "dot", "circle": [12, 12, 3] }
   ]
 }
