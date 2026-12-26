@@ -1,0 +1,10 @@
+{
+  "id": "ship-drop",
+  "title": "Ship with drop",
+  "category": "marine",
+  "tags": ["ship water", "wet ship", "ship moisture", "ship liquid", "cruise water", "wet cruise"],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-drop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

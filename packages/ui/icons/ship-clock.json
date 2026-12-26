@@ -1,0 +1,17 @@
+{
+  "id": "ship-clock",
+  "title": "Ship with clock",
+  "category": "marine",
+  "tags": [
+    "ship history",
+    "recent ship",
+    "scheduled ship",
+    "ship time",
+    "cruise history",
+    "recent cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

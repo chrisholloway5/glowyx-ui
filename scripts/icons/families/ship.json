@@ -1,0 +1,23 @@
+{
+  "id": "ship",
+  "title": "Ship",
+  "category": "marine",
+  "names": ["ship", "cruise"],
+  "shapes": [{ "part": "ship-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "drop",
+    "pin",
+    "music",
+    "clock",
+    "moon",
+    "user",
+    "search",
+    "zap",
+    "star"
+  ],
+  "corner": "top"
+}

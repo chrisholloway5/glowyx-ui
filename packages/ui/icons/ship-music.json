@@ -1,0 +1,10 @@
+{
+  "id": "ship-music",
+  "title": "Ship with note",
+  "category": "marine",
+  "tags": ["ship music", "ship song", "ship sound", "ship audio", "cruise music", "cruise song"],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-music", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

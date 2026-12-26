@@ -1,0 +1,17 @@
+{
+  "id": "ship-zap",
+  "title": "Ship with bolt",
+  "category": "marine",
+  "tags": [
+    "fast ship",
+    "instant ship",
+    "ship power",
+    "ship automation",
+    "fast cruise",
+    "instant cruise"
+  ],
+  "shapes": [
+    { "part": "ship-beside" },
+    { "part": "badge-bolt", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
