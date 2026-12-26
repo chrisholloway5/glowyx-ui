@@ -6,6 +6,7 @@ import {
   createContext,
   forwardRef,
   memo,
+  type ReactElement,
   type ReactNode,
   type RefCallback,
   type RefObject,
@@ -36,11 +37,16 @@ import {
 import { Image } from "./image.js";
 import { ImageMagnifier } from "./image-magnifier.js";
 import { ImagePlaceholder } from "./image-placeholder.js";
-import { Lightbox, type LightboxTrack, LightboxTrigger } from "./lightbox.js";
+import { Lightbox, LightboxContent, type LightboxTrack, LightboxTrigger } from "./lightbox.js";
 
 export interface ImageGalleryItem {
   /** The address of the picture or the video. A picture that two lists share is known by it. */
   src: string;
+  /**
+   * A picture of your own that is shown in place of the file, such as an `<svg>` with a name. `src` then only
+   * says which one it is.
+   */
+  picture?: ReactElement | undefined;
   /** What it shows, in words. It names the thumbnail as well. */
   alt: string;
   /** Other sizes of the picture. Its place on the page is as wide as the gallery. */
@@ -325,6 +331,28 @@ function Video({ item, isCurrent, ratio, fit }: VideoProps) {
   );
 }
 
+interface OwnPictureProps {
+  ratio: number;
+  fit: "contain" | "cover";
+  children: ReactElement;
+}
+
+/** A picture that is drawn and no file, in the same box as the others. */
+function OwnPicture({ ratio, fit, children }: OwnPictureProps) {
+  return (
+    <span
+      data-slot="image-gallery-own"
+      className={cn(
+        "block w-full overflow-hidden *:size-full",
+        fit === "cover" ? "*:object-cover" : "*:object-contain",
+      )}
+      style={{ aspectRatio: ratio }}
+    >
+      {children}
+    </span>
+  );
+}
+
 export type ImageGalleryStageProps = PartProps<"div">;
 
 /** The large picture. Its children are laid over the upper corner, such as a badge that says "New". */
@@ -353,6 +381,13 @@ export const ImageGalleryStage = forwardRef<HTMLElement, ImageGalleryStageProps>
     const pictureOf = (item: ImageGalleryItem, at: number) => {
       const isCurrent = at === index;
       if (item.type === "video") return <Video {...{ item, isCurrent, ratio, fit }} />;
+      if (item.picture) {
+        return (
+          <OwnPicture ratio={ratio} fit={fit}>
+            {item.picture}
+          </OwnPicture>
+        );
+      }
       const picture = {
         src: item.src,
         srcSet: item.srcSet,
@@ -466,6 +501,27 @@ export const ImageGalleryStage = forwardRef<HTMLElement, ImageGalleryStageProps>
             ) : zoom === "lightbox" ? (
               <Lightbox items={large} index={index} onIndexChange={move} label={label}>
                 {carousel}
+                {items.some(({ picture }) => picture) && (
+                  <LightboxContent
+                    renderItem={(_, { index: at }) => {
+                      const own = items[at]?.picture;
+                      // As large as the window has room for, in the proportions of the stage.
+                      return (
+                        own && (
+                          <span
+                            data-slot="image-gallery-large"
+                            className="block"
+                            style={{ width: `min(90vw, 60rem, ${70 * ratio}dvh)` }}
+                          >
+                            <OwnPicture ratio={ratio} fit="contain">
+                              {own}
+                            </OwnPicture>
+                          </span>
+                        )
+                      );
+                    }}
+                  />
+                )}
               </Lightbox>
             ) : (
               carousel
@@ -524,16 +580,27 @@ const Thumbnail = memo(function Thumbnail(props: ThumbnailProps) {
           : "focus-visible:outline-hidden",
       )}
     >
-      {src && (
-        <Image
-          src={src}
-          alt=""
-          ratio={1}
-          fit="cover"
-          className="rounded-[inherit]"
-          loading="lazy"
-          draggable={false}
-        />
+      {item.picture ? (
+        // The button has the name already.
+        <span
+          aria-hidden="true"
+          data-slot="image-gallery-thumbnail-own"
+          className="block size-full overflow-hidden rounded-[inherit] *:size-full *:object-cover"
+        >
+          {item.picture}
+        </span>
+      ) : (
+        src && (
+          <Image
+            src={src}
+            alt=""
+            ratio={1}
+            fit="cover"
+            className="rounded-[inherit]"
+            loading="lazy"
+            draggable={false}
+          />
+        )
       )}
       {isVideo && (
         <span

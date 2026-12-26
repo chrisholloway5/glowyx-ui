@@ -95,7 +95,7 @@ export default {
     {
       id: "items",
       title: "What an item can have",
-      text: "`src` and `alt` are enough. Give `thumbnail` a small file, or each thumbnail is the large one again. `largeSrc` is for the lens and the lightbox, and is fetched when somebody looks closer.",
+      text: "`src` and `alt` are enough. Give `thumbnail` a small file, or each thumbnail is the large one again. `largeSrc` is for the lens and the lightbox, and is fetched when somebody looks closer. `picture` takes a drawing of your own in place of a file, such as an `<svg>`, and `src` then only says which one it is.",
       code: 'const items: ImageGalleryItem[] = [\n  {\n    src: "/mug-front.jpg",\n    srcSet: "/mug-front.jpg 800w, /mug-front-1600.jpg 1600w",\n    sizes: "(min-width: 64rem) 32rem, 100vw",\n    thumbnail: "/mug-front-128.jpg",\n    largeSrc: "/mug-front-2400.jpg",\n    alt: "The mug from the front",\n    label: "Front",\n  },\n  {\n    type: "video",\n    src: "/mug.mp4",\n    poster: "/mug-poster.jpg",\n    alt: "Tea being poured into the mug",\n    tracks: [{ src: "/mug.vtt", srcLang: "en", label: "English" }],\n  },\n];',
     },
     {

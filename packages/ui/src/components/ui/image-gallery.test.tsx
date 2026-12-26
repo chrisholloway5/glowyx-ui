@@ -198,6 +198,34 @@ describe("ImageGallery", () => {
     expect(screen.queryByRole("link", { name: "Enlarge" })).toBeNull();
   });
 
+  it("takes a picture that is drawn, on the stage, in the thumbnail and in the lightbox", async () => {
+    const drawn = (name: string) => (
+      <svg role="img" aria-label={name}>
+        <title>{name}</title>
+      </svg>
+    );
+    const user = userEvent.setup();
+    render(
+      <ImageGallery
+        label="Mug"
+        zoom="lightbox"
+        mobileThumbnails
+        items={[
+          { src: "#front", alt: "The front", picture: drawn("The front, drawn") },
+          { src: "#back", alt: "The back", picture: drawn("The back, drawn") },
+        ]}
+      />,
+    );
+    expect(document.querySelectorAll("img")).toHaveLength(0);
+    expect(screen.getByRole("img", { name: "The front, drawn" })).toBeInTheDocument();
+    // Its button has the name, and the small drawing says nothing a second time.
+    const tab = screen.getByRole("tab", { name: "The front" });
+    expect(tab.querySelector("[aria-hidden=true] svg")).not.toBeNull();
+    await user.click(screen.getByRole("link", { name: "Enlarge" }));
+    const large = await screen.findByRole("dialog");
+    expect(within(large).getByRole("img", { name: "The front, drawn" })).toBeInTheDocument();
+  });
+
   it("magnifies with the larger file", async () => {
     const user = userEvent.setup();
     const large = [{ src: "/front.jpg", largeSrc: "/front-large.jpg", alt: "The front" }];
