@@ -561,7 +561,14 @@ export function llmsText(
     "> Free, MIT-licensed React components, charts, animated effects and page templates, built on Base UI and Tailwind CSS v4.",
     `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
+    `With \`"registries": { "@glowyx": "${REGISTRY_URL}/{name}.json" }\` in \`components.json\`, the short form works: \`npx shadcn@latest add @glowyx/button\`. Search by words with \`npx shadcn@latest search @glowyx -q dialog\`.`,
     "Every page of the docs has a Markdown copy at `index.md`, with all that is needed to install and use the piece: its code, its props, its keys.",
     ...sections.flatMap(([title, text]) => (text ? [`## ${title}`, text] : [])),
+    "## Elsewhere",
+    list([
+      `[Source](${GITHUB_URL}): The repository, with the issues and the roadmap.`,
+      `[Changelog](${sourceUrl("packages/ui/CHANGELOG.md")}): What changed in each version.`,
+      "[npm](https://www.npmjs.com/package/glowyx-ui): The package.",
+    ]),
   ]);
 }

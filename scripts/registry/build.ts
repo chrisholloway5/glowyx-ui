@@ -6,7 +6,14 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { defaultValues, loadGroups, roleDefaults, wireframeValues } from "../theme/tokens.ts";
-import { buildItem, type ManifestItem, outputPathFor, parseBarrel, SRC_ROOT } from "./lib.ts";
+import {
+  buildItem,
+  type ManifestItem,
+  outputPathFor,
+  parseBarrel,
+  SRC_ROOT,
+  targetFor,
+} from "./lib.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const { values } = parseArgs({
@@ -52,7 +59,11 @@ const index = {
   ...manifest,
   items: manifest.items.map((item) => ({
     ...item,
-    files: item.files.map((file) => ({ ...file, path: outputPathFor(file.path) })),
+    files: item.files.map((file) => ({
+      ...file,
+      path: outputPathFor(file.path),
+      target: targetFor(file.path),
+    })),
     ...(item.registryDependencies && {
       registryDependencies: addresses(item.registryDependencies),
     }),
