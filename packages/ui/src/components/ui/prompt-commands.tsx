@@ -634,7 +634,7 @@ export const PromptCommandsGroup = forwardRef<HTMLElement, PromptCommandsGroupPr
     return usePart(
       "div",
       "prompt-commands-group",
-      "[&+[data-slot=prompt-commands-group]]:mt-1 [&+[data-slot=prompt-commands-group]]:border-border [&+[data-slot=prompt-commands-group]]:border-t [&+[data-slot=prompt-commands-group]]:pt-1",
+      "[[data-slot=prompt-commands-group]+&]:mt-1 [[data-slot=prompt-commands-group]+&]:border-border [[data-slot=prompt-commands-group]+&]:border-t [[data-slot=prompt-commands-group]+&]:pt-1",
       {
         ...props,
         children: (

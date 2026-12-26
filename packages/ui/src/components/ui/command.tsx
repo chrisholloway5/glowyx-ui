@@ -709,7 +709,7 @@ export const CommandGroup = forwardRef<HTMLElement, CommandGroupProps>(
     return usePart(
       "div",
       "command-group",
-      "[&+[data-slot=command-group]]:mt-1 [&+[data-slot=command-group]]:border-border [&+[data-slot=command-group]]:border-t [&+[data-slot=command-group]]:pt-1",
+      "[[data-slot=command-group]+&]:mt-1 [[data-slot=command-group]+&]:border-border [[data-slot=command-group]+&]:border-t [[data-slot=command-group]+&]:pt-1",
       props,
       ref,
       { role: "group", "aria-label": section?.group.label },

@@ -90,7 +90,9 @@ export const DataTableToolbar = forwardRef<HTMLDivElement, DataTableToolbarProps
         sticky && [
           // Above a table's header, which is at 20.
           "sticky top-[var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))] z-30 bg-background py-2",
-          "[&~*]:[--glowyx-sticky-top:calc(var(--glowyx-data-table-toolbar-top,0px)+var(--glowyx-data-table-toolbar-height,0px))]",
+          // For whatever stands behind it. A browser asks this of all that is added to a page, so what
+          // can't be there, and what a page may have thousands of, is left out by its tag.
+          "[&~:where(:not(tr,td,th,li,option,path,g,rect,circle,line,text))]:[--glowyx-sticky-top:calc(var(--glowyx-data-table-toolbar-top,0px)+var(--glowyx-data-table-toolbar-height,0px))]",
         ],
       ),
       {
@@ -372,7 +374,7 @@ function FoldedAction({ action }: { action: Action }) {
       disabled={Boolean(disabled || loading)}
       aria-busy={loading || undefined}
       // The spinner stands in the place of the icon, as it does in the button.
-      className={loading ? "[&>svg~svg]:hidden" : undefined}
+      className={loading ? "[&>svg:where(:not(:first-of-type))]:hidden" : undefined}
       onClick={onClick}
     >
       {loading && (
