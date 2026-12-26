@@ -1,0 +1,25 @@
+{
+  "id": "school-bus",
+  "title": "School bus",
+  "category": "education",
+  "tags": ["pupils", "transport", "yellow", "children"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 3.75, 2.25],
+        [15.75, 3.75, 1.5],
+        [15.75, 9.75],
+        [21.75, 9.75, 2.25],
+        [21.75, 17.25, 0.75],
+        [2.25, 17.25, 0.75]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [2.25, 9.75, 15.75, 9.75] },
+    { "role": "cut", "line": [6.75, 3.75, 6.75, 9.75] },
+    { "role": "cut", "line": [11.25, 3.75, 11.25, 9.75] },
+    { "role": "body", "circle": [6.75, 17.25, 2.25], "clear": 1.25 },
+    { "role": "body", "circle": [17.25, 17.25, 2.25], "clear": 1.25 }
+  ]
+}
