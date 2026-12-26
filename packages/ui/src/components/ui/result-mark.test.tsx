@@ -149,7 +149,7 @@ describe("ResultMark", () => {
     render(<ResultMark ref={ref} id="done" className="text-primary" halo={false} size="lg" />);
     expect(ref.current).toBe(mark());
     expect(mark()).toHaveAttribute("id", "done");
-    expect(mark()).toHaveClass("text-primary", "size-28");
+    expect(mark()).toHaveClass("text-primary", "size-(--glowyx-result-mark-size,--spacing(28))");
     expect(mark()).not.toHaveClass("text-(--glowyx-tone)");
     expect(part("halo")).toBeNull();
   });
