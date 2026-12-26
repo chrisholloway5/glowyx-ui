@@ -1,7 +1,8 @@
 "use client";
 
 import { toast, toastUndo } from "glowyx-ui";
-import { type Done, undoChange } from "./server";
+import { NotAllowed } from "./rights";
+import { type Done, ServerError, undoChange } from "./server";
 import type { Change } from "./types";
 import { refresh } from "./use-answer";
 
@@ -22,6 +23,13 @@ const steps: Step[] = [];
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
+/**
+ * Whether the server itself said no. When the connection broke off, it may have done what it was asked for,
+ * and only its answer was lost.
+ */
+const isRefused = (error: unknown) => error instanceof ServerError || error instanceof NotAllowed;
+const unsure = "The connection broke off before the server answered. Look at what stands here now.";
+
 /** "58213 packed", "14 orders sent", "the settings changed". */
 export const sentenceOf = ({ did, to }: Pick<Change, "did" | "to">) => {
   const label = to.label.charAt(0).toUpperCase() + to.label.slice(1);
@@ -41,7 +49,9 @@ async function takeBack(step: Step) {
     await mine;
   } catch (error) {
     if (at >= 0) steps.splice(at, 0, step);
-    throw error;
+    if (isRefused(error)) throw error;
+    refresh();
+    throw new Error(unsure);
   }
   refresh();
   step.onUndone?.();
@@ -65,6 +75,11 @@ export async function act(
   try {
     done = await work();
   } catch (error) {
+    if (!isRefused(error)) {
+      refresh();
+      toast.error("Nobody knows whether that was saved", { description: unsure });
+      return null;
+    }
     toast.error("Nothing was changed", {
       description: messageOf(error),
       ...(options.again && { action: { label: "Try again", onClick: options.again } }),
