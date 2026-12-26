@@ -26,6 +26,7 @@ import agentPlanTasksItem from "../content/items/agent-plan-tasks.ts";
 import agentQuestionItem from "../content/items/agent-question.ts";
 import agentRunListItem from "../content/items/agent-run-list.ts";
 import agentScreenItem from "../content/items/agent-screen.ts";
+import aiChatAppItem from "../content/items/ai-chat-app.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
@@ -2586,6 +2587,7 @@ export const items = listOf(
   voucherItem,
   wishlistButtonItem,
   adminPanelItem,
+  aiChatAppItem,
   docsSiteItem,
   portfolioItem,
   restaurantItem,

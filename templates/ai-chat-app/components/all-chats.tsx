@@ -56,7 +56,7 @@ export function AllChats() {
         onValueChange={setQuery}
         resultText={said}
         size="lg"
-        className="max-w-xl"
+        className="max-w-xl print:hidden"
       />
       <p className="mt-3 text-muted-foreground text-sm">{ready ? said : "Looking them up"}</p>
       {!ready && (
@@ -202,7 +202,7 @@ function Row({ head, hit, query, place }: RowProps) {
               ref={menu}
               size="sm"
               label={`What to do with ${head.title}`}
-              className="-me-2 text-ink hover:bg-ink/10"
+              className="-me-2 text-ink hover:bg-ink/10 print:hidden"
             >
               <Ellipsis />
             </IconButton>

@@ -363,6 +363,25 @@ test.describe("what an assistant writes", () => {
     expect(blocksOf("| Day")).toMatchObject([{ kind: "paragraph" }]);
   });
 
+  test("a link has words, and they name no other place than its own", () => {
+    const link = (href: string, ...inside: unknown[]) => [
+      { kind: "paragraph", inside: [{ kind: "link", href, inside }] },
+    ];
+    const text = (words: string) => ({ kind: "text", text: words });
+    const own = link("https://good.example/a", text("https://good.example/a"));
+    expect(blocksOf("[https://good.example/a](https://good.example/a)")).toEqual(own);
+    expect(blocksOf("[https://bank.example](https://good.example/a)")).toEqual(own);
+    expect(blocksOf("[www.bank.example](https://good.example/a)")).toEqual(own);
+    expect(blocksOf("[](https://good.example/a)")).toEqual(own);
+    expect(blocksOf("[**see https://b.example** now[^1]](https://good.example/a)")).toEqual(
+      link(
+        "https://good.example/a",
+        { kind: "strong", inside: [text("see "), text("https://b.example")] },
+        text(" now"),
+      ),
+    );
+  });
+
   test("runs nothing, loads nothing and links nowhere unsafe", async ({ page }) => {
     const foreign: string[] = [];
     await open(page, "/chats/", { onForeign: (url) => foreign.push(url) });
@@ -1176,6 +1195,17 @@ test.describe("for everybody", () => {
     });
     expect(cuts).toEqual([]);
     expect(await page.locator("main").evaluate((main) => main.scrollHeight)).toBeGreaterThan(2000);
+    // Nobody can press anything on paper.
+    for (const show of ["/chat/?c=sample-pressing", "/chats/"]) {
+      await page.emulateMedia({ media: null });
+      await open(page, show);
+      await expect(page.locator("main :is(h1, h2)").nth(1)).toBeVisible();
+      await page.emulateMedia({ media: "print" });
+      const pressed = page.locator("main :is(button, input, textarea)").filter({ visible: true });
+      expect(
+        await pressed.evaluateAll((all) => all.map((each) => each.outerHTML.slice(0, 90))),
+      ).toEqual([]);
+    }
   });
 
   test("sends with Ctrl and Enter for whoever wants that, and keeps it", async ({ page }) => {

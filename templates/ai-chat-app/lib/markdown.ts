@@ -207,12 +207,20 @@ const link =
 const source = /\[\^(\d{1,4})\]/y;
 const bareLink = /https?:\/\/[^\s<>"'`]+/y;
 const angled = /<(https?:\/\/[^\s<>]+|[\w.+-]+@[\w-]+\.[\w.-]+)>/y;
+const address = /^\s*(?:https?:\/\/|www\.)\S+\s*$/i;
 const lineBreak = /<br\s*\/?>/iy;
 
 const matchAt = (pattern: RegExp, text: string, at: number) => {
   pattern.lastIndex = at;
   return pattern.exec(text);
 };
+/** Within the words of a link there is no other one, and no source. */
+const withoutLinks = (parts: readonly Inline[]): Inline[] =>
+  parts.flatMap((part): Inline[] => {
+    if (part.kind === "source") return [];
+    if (part.kind === "link") return withoutLinks(part.inside);
+    return "inside" in part ? [{ ...part, inside: withoutLinks(part.inside) }] : [part];
+  });
 const isWord = (letter: string | undefined) => letter !== undefined && /[\p{L}\p{N}]/u.test(letter);
 
 export function inlinesOf(text: string, depth = 0): Inline[] {
@@ -278,10 +286,13 @@ export function inlinesOf(text: string, depth = 0): Inline[] {
       const found = depth < DEEP ? matchAt(link, text, at) : null;
       if (found) {
         // A picture is named and linked, and never loaded: its address can tell others who reads this.
-        const inside = inlinesOf(found[1] || found[2] || "", depth + 1).filter(
-          ({ kind }) => kind !== "link" && kind !== "source",
-        );
-        add({ kind: "link", href: found[2] ?? "", inside });
+        const [, name = "", href = ""] = found;
+        // Words that are an address could name another place than the one that the link leads to.
+        const inside =
+          !name || address.test(name)
+            ? [{ kind: "text" as const, text: href }]
+            : withoutLinks(inlinesOf(name, depth + 1));
+        add({ kind: "link", href, inside });
         at += found[0].length;
         continue;
       }
@@ -289,13 +300,13 @@ export function inlinesOf(text: string, depth = 0): Inline[] {
 
     if (letter === "<") {
       const broken = matchAt(lineBreak, text, at);
-      const address = broken ? null : matchAt(angled, text, at);
+      const angle = broken ? null : matchAt(angled, text, at);
       if (broken) add({ kind: "break" });
-      if (address?.[1]) {
-        const href = address[1].includes("://") ? address[1] : `mailto:${address[1]}`;
-        add({ kind: "link", href, inside: [{ kind: "text", text: address[1] }] });
+      if (angle?.[1]) {
+        const href = angle[1].includes("://") ? angle[1] : `mailto:${angle[1]}`;
+        add({ kind: "link", href, inside: [{ kind: "text", text: angle[1] }] });
       }
-      const length = (broken ?? address)?.[0].length ?? 0;
+      const length = (broken ?? angle)?.[0].length ?? 0;
       if (length > 0) {
         at += length;
         continue;
@@ -307,12 +318,12 @@ export function inlinesOf(text: string, depth = 0): Inline[] {
       // The full stop belongs to the sentence, and a bracket that was opened before it, too.
       let length = found.length;
       while (/[.,;:!?*_~]/.test(found.charAt(length - 1))) length--;
-      let address = found.slice(0, length);
-      if (address.endsWith(")") && !address.includes("(")) address = address.slice(0, -1);
-      if (address) add({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
+      let href = found.slice(0, length);
+      if (href.endsWith(")") && !href.includes("(")) href = href.slice(0, -1);
+      if (href) add({ kind: "link", href, inside: [{ kind: "text", text: href }] });
       // Nothing follows the two strokes, so it is a word.
       else words += letter;
-      at += address.length || 1;
+      at += href.length || 1;
       continue;
     }
 

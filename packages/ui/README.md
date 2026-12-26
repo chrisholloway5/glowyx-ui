@@ -209,7 +209,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - [**Animated icons** (38)](https://glowyx-ui.com/docs/categories/icons/): Menu Close Icon, Copy Check Icon, Theme Icon, Play Pause Icon, Favourite Icons, Chevron Toggle Icon, Task Status Icon, Animated Weather Icons
 - [**Chat and AI** (45)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
 - [**Commerce** (62)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
-- [**Templates** (5)](https://glowyx-ui.com/docs/templates/): Admin Panel, Documentation, Portfolio, Restaurant, Software Product
+- [**Templates** (6)](https://glowyx-ui.com/docs/templates/): Admin Panel, AI Chat, Documentation, Portfolio, Restaurant, Software Product
 - [**Website sections** (66)](https://glowyx-ui.com/docs/blocks/): Hero with a Screen Below, Site Header with Menus, Features in Tabs, Pricing Cards, Testimonials in a Grid, Questions in One Column, Centred Call to Action, Site Footer with Columns
 - [**App sections** (12)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard, Sign-in Card, Sign-up Card, Forgot Password, Verify Code, Two-step Setup, Sidebar Shell, Figures in a Row
 - [**Shop sections** (11)](https://glowyx-ui.com/docs/blocks/): Cart Drawer, Cart Page, Category Tiles, Checkout in Steps, Delivery and Returns, Product Details, Product List, Product Page

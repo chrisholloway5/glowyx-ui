@@ -87,7 +87,7 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
               startedAt={thinking?.from}
               endedAt={thinking?.to}
               size="sm"
-              className="w-full max-w-2xl"
+              className="w-full max-w-2xl print:hidden"
             >
               <ReasoningTrigger />
               <ReasoningContent maxHeight="10rem">{thought}</ReasoningContent>
