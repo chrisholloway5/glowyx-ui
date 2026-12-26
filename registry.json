@@ -6265,6 +6265,22 @@
       ]
     },
     {
+      "name": "page-intro-plain",
+      "type": "registry:block",
+      "title": "Page Opening",
+      "description": "The top of an inside page: where people are, its title and one sentence.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/page-intro-plain/page-intro-plain.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/page-intro-plain/page-intro-plain-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-cards",
       "type": "registry:block",
       "title": "Pricing Cards",

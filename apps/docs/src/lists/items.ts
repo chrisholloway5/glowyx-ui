@@ -695,6 +695,7 @@ import overlayFrameItem from "../content/items/overlay-frame.ts";
 import packingLayoutItem from "../content/items/packing-layout.ts";
 import pageDotsItem from "../content/items/page-dots.ts";
 import pageHeaderItem from "../content/items/page-header.ts";
+import pageIntroPlainItem from "../content/items/page-intro-plain.ts";
 import pageLookItem from "../content/items/page-look.ts";
 import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
@@ -1741,6 +1742,7 @@ export const items = listOf(
   featuresTabsItem,
   heroScreenBelowItem,
   logosRowItem,
+  pageIntroPlainItem,
   pricingCardsItem,
   pricingTableItem,
   questionsAccordionItem,
