@@ -66,7 +66,30 @@ it("is overdue one minute after a moment", () => {
   expect(says({ value })).toEqual(["1 day overdue", "overdue"]);
   // The last minute of a day isn't followed by another one of it.
   vi.setSystemTime(Date.parse("2026-12-25T00:00:10Z"));
-  expect(says({ value: "2026-12-24T23:59:30Z" })).toEqual(["1 day overdue", "overdue"]);
+  expect(says({ value: "2026-12-24T23:59:30Z" })).toEqual(["Overdue since 23:59", "overdue"]);
+});
+
+it("makes no day of a few minutes over midnight", () => {
+  const value = "2026-12-24T23:59:00Z";
+  vi.setSystemTime(Date.parse("2026-12-25T00:04:00Z"));
+  expect(says({ value })).toEqual(["Overdue since 23:59", "overdue"]);
+  expect(says({ value, format: "both" })[0]).toBe("Overdue since 23:59 · 24 Dec");
+  vi.setSystemTime(Date.parse("2026-12-25T11:59:00Z"));
+  expect(says({ value })[0]).toBe("1 day overdue");
+  expect(says({ value, completedAt: "2026-12-25T00:04:00Z" })[0]).toBe("Done 5 minutes late");
+  expect(says({ value, completedAt: "2026-12-25T09:30:00Z" })[0]).toBe("Done 9 hours late");
+  expect(says({ value, completedAt: "2026-12-26T10:00:00Z" })[0]).toBe("Done 2 days late");
+  // A day without a time is all that is known of it.
+  expect(says({ value, completedAt: "2026-12-25" })[0]).toBe("Done 1 day late");
+});
+
+it("turns from the time to the day by itself, half a day after a moment", () => {
+  render(<DueDate {...settings} value="2026-12-24T21:00:00Z" />);
+  const words = () => document.querySelector("time")?.textContent;
+  act(() => vi.advanceTimersByTime(18 * 3_600_000 - 1000));
+  expect(words()).toBe("Overdue since 21:00");
+  act(() => vi.advanceTimersByTime(1000));
+  expect(words()).toBe("1 day overdue");
 });
 
 it("writes a moment on the reader's clock", () => {

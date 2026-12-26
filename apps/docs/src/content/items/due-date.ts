@@ -85,7 +85,7 @@ const labelRows: PropDocs<DueDateLabels> = {
   overdueSince: {
     type: "(time: string) => string",
     default: '"Overdue since 17:00"',
-    description: "A moment that is over since today.",
+    description: "A moment that is over since today, or for less than twelve hours.",
   },
   overdueOn: {
     type: "(date: string) => string",
@@ -129,7 +129,7 @@ export default {
     {
       id: "end",
       title: "When a day is over",
-      text: "A day is due until its end: on the 24th it says “Due today”, and it is overdue from the 25th on. Which day it is depends on where one is. Without `timeZone` that is where the reader is. For an invoice that has to be paid by midnight in London, say so. A moment is overdue one minute after it.",
+      text: "A day is due until its end: on the 24th it says “Due today”, and it is overdue from the 25th on. Which day it is depends on where one is. Without `timeZone` that is where the reader is. For an invoice that has to be paid by midnight in London, say so. A moment is overdue one minute after it. Until the day ends, and for twelve hours in any case, it then says since when, so that five minutes after midnight aren't a day.",
       code: '<DueDate value="2026-12-24" timeZone="Europe/London" />\n<DueDate value="2026-12-24T17:00:00Z" soon={{ hours: 24 }} />',
     },
     {

@@ -50,7 +50,7 @@ export interface DueDateLabels {
   at: (day: string, time: string) => string;
   /** Default "3 days overdue". */
   overdue: (length: string) => string;
-  /** A moment that is over since today. Default "Overdue since 17:00". */
+  /** A moment that is over since today, or for less than twelve hours. Default "Overdue since 17:00". */
   overdueSince: (time: string) => string;
   /** After more than 30 days. Default "24 Nov, overdue". */
   overdueOn: (date: string) => string;
@@ -154,6 +154,8 @@ function read(value: unknown): Point | null {
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
+/** For so long after a moment its time says more than "1 day": five minutes after midnight that would be wrong. */
+const LATELY = 12 * HOUR;
 /** From so many days away on, and after so many too late, the date says more than their number. */
 const [AHEAD, BEHIND] = [7, 30];
 
@@ -231,7 +233,7 @@ const Due = forwardRef<HTMLTimeElement, Omit<DueDateProps, "value"> & { due: Poi
   const nearDays = typeof soon === "object" ? soon.hours / 24 : soon;
   const every = useCallback(
     (time: number) => {
-      const next = [near, over].filter((at) => at > time);
+      const next = [near, over, over - MINUTE + LATELY].filter((at) => at > time);
       return Math.min(...next, Number.POSITIVE_INFINITY) - time;
     },
     [near, over],
@@ -268,9 +270,10 @@ const Due = forwardRef<HTMLTimeElement, Omit<DueDateProps, "value"> & { due: Poi
       const late = doneDay ? daysBetween(day, doneDay) : 0;
       const minutes = isMoment && typeof done === "number" ? Math.floor((done - due) / MINUTE) : 0;
       let text = words.done;
-      if (late > 0) text = words.doneLate(lengthOf(late, "day"));
-      else if (minutes >= 60) text = words.doneLate(lengthOf(Math.floor(minutes / 60), "hour"));
-      else if (minutes > 0) text = words.doneLate(lengthOf(minutes, "minute"));
+      if (minutes > 0 && minutes < 60) text = words.doneLate(lengthOf(minutes, "minute"));
+      else if (minutes > 0 && (late <= 0 || minutes < LATELY / MINUTE))
+        text = words.doneLate(lengthOf(Math.floor(minutes / 60), "hour"));
+      else if (late > 0) text = words.doneLate(lengthOf(late, "day"));
       // With both dates in it nobody could tell which is which.
       else if (doneDay && format !== "both") text = words.doneOn(write(doneDay));
       return { state: "done", text };
@@ -278,7 +281,7 @@ const Due = forwardRef<HTMLTimeElement, Omit<DueDateProps, "value"> & { due: Poi
     if (days === null || time === null) return { state: null, text: write(wall), isDated: true };
 
     if (isMoment ? time >= over || (time > due && days < 0) : days < 0) {
-      if (days === 0) {
+      if (days === 0 || (isMoment && time - due < LATELY)) {
         const text = words.overdueSince(formatTimeOfDay(wall, settings));
         return { state: "overdue", text, isTimed: true };
       }
