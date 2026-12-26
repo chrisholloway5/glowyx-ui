@@ -14,6 +14,10 @@ export function importedBy(files: readonly Pick<BlockFile, "code">[]): Item[] {
 export const movesWith = (pieces: readonly Item[]): boolean =>
   pieces.some((item) => isDrawn(item) && item.props.some(({ rows }) => "paused" in rows));
 
+/** Whether it is as high as the window by itself, so that there is no room for a header that stays. */
+export const fillsWindow = (files: readonly Pick<BlockFile, "code">[]): boolean =>
+  files.some(({ code }) => /["\s]h-dvh\b/.test(code));
+
 /** Whether it is the frame of an app and brings the page's main part along, of which a page has only one. */
 export const bringsMain = (files: readonly Pick<BlockFile, "code">[]): boolean =>
   files.some(({ code }) => /<(?:AppShellMain|main)\b/.test(code));

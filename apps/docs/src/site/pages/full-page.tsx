@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { readBlockFiles } from "../block-files";
 import { TemplateMotion } from "../block-motion";
-import { bringsMain, importedBy, movesWith } from "../block-pieces";
+import { bringsMain, fillsWindow, importedBy, movesWith } from "../block-pieces";
 import { MotionToggle } from "../home/motion-toggle";
 import { MadeUpLinks } from "../made-up-links";
 import { SiteHeader } from "../site-header";
@@ -16,11 +16,11 @@ const Header = ({ isFrame, children }: { isFrame: boolean; children: ReactNode }
 /** A block alone, at the visitor's width, as it would be in an app. The header leads back to its page. */
 export function FullPage({ id, children }: { id: string; children: ReactNode }) {
   const files = readBlockFiles(id);
-  const isFrame = bringsMain(files);
+  const hasMain = bringsMain(files);
   return (
     <>
-      {/* Below a header of its own the one here goes with the page. */}
-      <Header isFrame={isFrame}>
+      {/* Below a header of its own, or where the section fills the window, the one here goes with the page. */}
+      <Header isFrame={hasMain || fillsWindow(files)}>
         <SiteHeader
           tools={
             <>
@@ -40,7 +40,7 @@ export function FullPage({ id, children }: { id: string; children: ReactNode }) 
         />
       </Header>
       <MadeUpLinks
-        as={isFrame ? "div" : "main"}
+        as={hasMain ? "div" : "main"}
         id="content"
         tabIndex={-1}
         className="outline-none"
