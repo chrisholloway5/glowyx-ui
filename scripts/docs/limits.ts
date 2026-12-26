@@ -103,9 +103,19 @@ export const exceptions: Readonly<
     script: 385 * kB,
     why: "The whole frame of an app: a sidebar and its drawer, menus for workspaces and the account, and a search over all pages. The list of notices comes with the first press on the bell.",
   },
+  "/blocks/product-list/": {
+    script: 455 * kB,
+    html: 285 * kB,
+    gz: 28 * kB,
+    why: "A whole page of a shop: a dozen products, and filters by colour, size and price, beside them or in a drawer.",
+  },
   "/blocks/team-grid/": {
     html: 200 * kB,
     why: "Eight portraits are drawn in place of photos, 7 kB each, and React's data has them again. Your photos weigh nothing here.",
+  },
+  "/docs/components/checkout-parts/": {
+    script: 450 * kB,
+    why: "All steps of a checkout: contact, an address that is searched for, saved cards and the fields of a payment.",
   },
   "/docs/components/data-table/": {
     script: 460 * kB,
@@ -114,6 +124,10 @@ export const exceptions: Readonly<
   "/docs/components/event-form/": {
     script: 440 * kB,
     why: "Two date pickers, the times of a day, all time zones, the editor of a repeat and a dialog.",
+  },
+  "/docs/components/locator-map/": {
+    gz: 104 * kB,
+    why: "Two of its examples draw the coasts of the whole earth, 30 kB each.",
   },
 };
 
