@@ -1,0 +1,7 @@
+{
+  "id": "cursor-not-allowed",
+  "title": "Cursor not allowed",
+  "category": "interface",
+  "tags": ["disabled", "forbidden", "blocked", "no drop"],
+  "shapes": [{ "part": "cursor-beside" }, { "part": "badge-ban" }]
+}

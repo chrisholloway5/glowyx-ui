@@ -1,0 +1,10 @@
+{
+  "id": "cursor-multiplayer",
+  "title": "Live cursors",
+  "category": "interface",
+  "tags": ["collaboration", "co-editing", "presence", "team"],
+  "shapes": [
+    { "part": "cursor-beside" },
+    { "role": "dot", "rect": [12, 15.75, 10.5, 6, 2], "clear": 1.5 }
+  ]
+}
