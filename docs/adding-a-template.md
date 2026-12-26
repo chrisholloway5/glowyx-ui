@@ -22,6 +22,7 @@ npx playwright test --project=templates  # every page of every built template
 | `package.json` | What its files import, in the versions that this repository tests |
 | `content/look.ts`, `app/look.css`, `app/font-fallbacks.css` | `look` in the entry: the presets, and a pairing of fonts |
 | `components/<section>/` | The sections that the entry names. The `-data` file is the template's own: sync writes it once, and then leaves it |
+| `lib/<id>.ts` | Code that the package doesn't hold, such as `feed-xml`. The entry names it in `libs` |
 | `next.config.ts`, `lib/metadata.ts`, `app/sitemap.ts`, `app/share/…` and other shared files | `scripts/templates/base/` |
 
 **Yours:**
@@ -33,6 +34,10 @@ npx playwright test --project=templates  # every page of every built template
 | `components/<section>/<section>-data.tsx` | The words and pictures of each section |
 | `app/` | A page for each address, a page for wrong ones, `icon.svg` and `globals.css` |
 | `README.md` | For whoever starts with it: the first ten minutes |
+
+## Pictures of a product
+
+A page that shows a product needs more than drawings. The screens of Software Product are in `scripts/media/software-site/`, made of our own components, and `node scripts/media/template.ts software-site` takes their pictures: by day and by night, whole and as a part that a phone shows in a size to read. They go to `public/product/` in the template, whose `components/product-picture.tsx` keeps their place while they load. For another template, put its screens in a folder of its name beside that one, and name them in `template.ts`.
 
 ## What a good one has
 

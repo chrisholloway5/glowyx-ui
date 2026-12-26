@@ -8,6 +8,7 @@ import {
   BASE,
   filesIn,
   folderOf,
+  isWritten,
   packagesIn,
   SHARED_FILES,
   sectionsOf,
@@ -73,6 +74,21 @@ export function templateProblems(
   }
   if (byId.get(item.look.pairing)?.kind !== "font") {
     say(itsEntry, `"${item.look.pairing}" is no pairing of fonts`);
+  }
+
+  const libs = item.libs ?? [];
+  for (const id of libs) {
+    const lib = byId.get(id);
+    if (lib?.kind !== "lib") say(itsEntry, `"${id}" is no lib`);
+    else if (lib.exports) say(itsEntry, `"${id}" is in glowyx-ui, so it needs no file of its own`);
+  }
+  for (const path of filesIn(root, `${folder}/lib`)) {
+    if (isWritten(path, root) && !libs.some((id) => path.endsWith(`/lib/${id}.ts`))) {
+      const name = posix.basename(path);
+      if (!shared.includes(`lib/${name}`)) {
+        say(path, "has the name of a lib of ours that the entry doesn't name");
+      }
+    }
   }
 
   // A folder there is a section's: what is the template's own stands beside them.
