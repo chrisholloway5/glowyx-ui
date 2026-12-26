@@ -1,0 +1,97 @@
+import { expect, type Page, test } from "@playwright/test";
+import { openPiece } from "./page.js";
+import { withoutScripts } from "./without-scripts.js";
+
+const tag = "@engines";
+const show = { id: "site-footer-contact", show: "block" };
+
+const footer = (page: Page) => page.getByRole("contentinfo");
+const heading = (page: Page, name: string) => page.getByRole("heading", { name });
+const pin = (page: Page) => page.getByRole("button", { name: /Wexcombe Electrics/ });
+const ring = (page: Page) => page.getByRole("link", { name: "Ring +44 1632 960 118" });
+const way = (page: Page) => page.getByRole("link", { name: "Way there, to 11 Mill Lane" });
+
+async function top(of: ReturnType<Page["locator"]>) {
+  const box = await of.boundingBox();
+  if (!box) throw new Error("nothing there");
+  return box.y;
+}
+
+async function open(page: Page, width: number, props = {}) {
+  await page.setViewportSize({ width, height: 900 });
+  await openPiece(page, show, { props });
+}
+
+test("a phone has the two large buttons first and the plan last", { tag }, async ({ page }) => {
+  await open(page, 390);
+  const tall = (await ring(page).first().boundingBox())?.height ?? 0;
+  expect(tall).toBeGreaterThanOrEqual(44);
+  const order = [
+    await top(ring(page).first()),
+    await top(heading(page, "Opening hours")),
+    await top(heading(page, "Where we are")),
+    await top(heading(page, "Reach us")),
+    await top(pin(page)),
+  ];
+  expect(order).toEqual([...order].sort((one, other) => one - other));
+  await expect(way(page)).toHaveCount(1);
+});
+
+test("a wide window has the four side by side, and one link for the way", { tag }, async ({
+  page,
+}) => {
+  await open(page, 1280);
+  const [hours, visit, reach] = [
+    await top(heading(page, "Opening hours")),
+    await top(heading(page, "Where we are")),
+    await top(heading(page, "Reach us")),
+  ];
+  expect(hours).toBe(visit);
+  expect(visit).toBe(reach);
+  await expect(way(page)).toHaveCount(1);
+  const href = decodeURIComponent((await way(page).getAttribute("href")) ?? "");
+  expect(href).toContain("11 Mill Lane");
+});
+
+test("asks nobody for anything, and is no wider than the window", { tag }, async ({ page }) => {
+  const asked: string[] = [];
+  await openPiece(page, show, { onForeign: (url) => asked.push(url) });
+  for (const width of [320, 390, 640, 768, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await pin(page).scrollIntoViewIfNeeded();
+    await pin(page).click({ timeout: 5000 });
+    await page.keyboard.press("Escape");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}`).toBe(width);
+  }
+  expect(asked).toEqual([]);
+});
+
+test.describe(() => {
+  test.use({ timezoneId: "Pacific/Honolulu" });
+  test("puts equal days together, and marks the day that it is at the shop", { tag }, async ({
+    page,
+  }) => {
+    // Half past midnight on Friday there is still Thursday here.
+    await open(page, 1280, { at: "2027-03-19T00:30:00Z" });
+    const table = page.getByRole("table", { name: "Opening hours" });
+    await expect(table.getByRole("row", { name: /Monday to Thursday/ })).toHaveCount(1);
+    const today = table.locator('[aria-current="date"], [data-today]');
+    await expect(today.first()).toContainText("Friday");
+  });
+});
+
+test("a holiday stands below the week in the days before it", { tag }, async ({ page }) => {
+  await open(page, 1280);
+  await expect(footer(page).getByText("Good Friday")).toBeVisible();
+  await open(page, 1280, { at: "2027-03-02T10:40:00Z" });
+  await expect(footer(page).getByText("Good Friday")).toHaveCount(0);
+});
+
+test("says all of it without scripts", { tag }, async ({ browser, page }) => {
+  await open(page, 390);
+  const plain = await withoutScripts(browser, page);
+  await expect(ring(plain).first()).toBeVisible();
+  await expect(plain.getByRole("table", { name: "Opening hours" })).toBeVisible();
+  await expect(plain.getByText("11 Mill Lane").first()).toBeVisible();
+  await plain.context().close();
+});
