@@ -1,4 +1,4 @@
-/** Everything here is made up: the person, the town, and the address, which ends in a name that can't exist. */
+/** Everything here is made up: the person, the number, and the address, which ends in a name that can't exist. */
 export const text = {
   title: "A shop front, a sign, a word on a wall: tell me about it.",
   rights: "© 2026 Noor Haddad",
@@ -26,7 +26,7 @@ export const availability: { text: string; isFree: boolean } | null = {
 
 /** Where you are, with the time there, or `null`. The zone is one of the IANA names. */
 export const place: { name: string; timeZone: string } | null = {
-  name: "Pellingrove",
+  name: "Lisbon",
   timeZone: "Europe/Lisbon",
 };
 
@@ -43,7 +43,10 @@ export interface FooterFacts {
 /** Two to four, each with one to four lines. */
 export const facts: readonly FooterFacts[] = [
   { heading: "By phone", lines: [{ text: "+351 210 555 014", href: "tel:+351210555014" }] },
-  { heading: "The workshop", lines: [{ text: "Rope Lane 12" }, { text: "Pellingrove" }] },
+  {
+    heading: "The workshop",
+    lines: [{ text: "Lisbon, near the river" }, { text: "Write before you come" }],
+  },
   {
     heading: "Elsewhere",
     lines: [

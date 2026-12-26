@@ -4,7 +4,7 @@ export default {
   kind: "block",
   id: "site-footer-email",
   category: "website-templates",
-  family: "site-footers",
+  family: "site-footers-special",
   title: "Footer with Email Address",
   description: "The end of a page as one address, as large as it fits, to write to or to copy.",
   keywords: [

@@ -61,6 +61,8 @@ export function SiteFooterEmail({
   const Heading = `h${headingLevel + 1}` as "h3";
   // On a phone a long one may break behind the @, and it is copied without a space there.
   const at = email.lastIndexOf("@") + 1;
+  // One side of the @ is then wider than a phone at the least size. Chrome would let it grow past the edge all the same.
+  const breaks = Math.max(at, email.length - at) > 24;
 
   return (
     <SiteFooter
@@ -77,7 +79,7 @@ export function SiteFooterEmail({
               </Status>
             )}
             {place && (
-              <p className="flex flex-wrap gap-x-2 text-muted-foreground">
+              <p className="wrap-anywhere flex min-w-0 flex-wrap gap-x-2 text-muted-foreground">
                 {place.name}
                 <LocalTime
                   live
@@ -95,7 +97,11 @@ export function SiteFooterEmail({
             {title}
           </Title>
         )}
-        <FitText min={20} max={150} className="mt-4 @2xl:mt-6">
+        <FitText
+          min={20}
+          max={150}
+          className={cn("mt-4 @2xl:mt-6", breaks && "@max-lg:*:[text-fit:none]")}
+        >
           <a
             href={`mailto:${email}`}
             translate="no"
