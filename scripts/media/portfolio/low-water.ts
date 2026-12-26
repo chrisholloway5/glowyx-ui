@@ -186,13 +186,5 @@ ${daylight(0.55, 0.42)}`,
           .join("")}${daylight(0.3, 0.16)}`,
       ),
     ),
-  "low-water/detail": () =>
-    scene(
-      1680,
-      ground(
-        "#0b82a0",
-        `${at(-1240, -1130, 3290, 4700, "", poster(6))}${skin(0.9, 0.2, { depth: 1.2 })}${daylight(0.2, 0.25)}`,
-      ),
-    ),
   "low-water/board": () => scene(2100, sign()),
 };
