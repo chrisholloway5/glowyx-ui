@@ -87,7 +87,8 @@ export default {
   ],
   size: {
     limit: 450_000,
-    why: "A conversation has the area that keeps its place while an answer grows, the box that takes files, the actions and sources of each answer and the list of all conversations beside it. The colours of code, the register, the choice of how to answer, a question for leave and the passage behind a source come after the page.",
+    styles: 90_000,
+    why: "A conversation has the area that keeps its place while an answer grows, the box that takes files, the actions and sources of each answer and the list of all conversations beside it. The colours of code, the register, the choice of how to answer, a question for leave and the passage behind a source come after the page. Its seven pages share one file of styles, and an answer alone can hold thoughts, steps, sources, tables, code and a question for leave, each in every state.",
   },
   accessibility:
     "Each question is a heading, so a screen reader goes from one to the next by its own key. A short answer is read out once it is whole, of a long one only that it is there. Text from the assistant is drawn as text: no HTML of it runs, and a link that isn't safe stays words.",
