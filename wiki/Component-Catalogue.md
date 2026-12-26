@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->465 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->470 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -16,8 +16,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
 [Layout](#layout) (17) ·
-[Overlays](#overlays) (21) ·
-[Feedback](#feedback) (31) ·
+[Overlays](#overlays) (22) ·
+[Feedback](#feedback) (35) ·
 [Charts](#charts) (68) ·
 [Text effects](#text-effects) (9) ·
 [Background effects](#background-effects) (6) ·
@@ -298,6 +298,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Popover Layout](https://glowyx-ui.com/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://glowyx-ui.com/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
 | [Responsive Dialog](https://glowyx-ui.com/docs/components/responsive-dialog/) | A dialog on wide screens that is a bottom sheet on phones. |
+| [Responsive Popover](https://glowyx-ui.com/docs/components/responsive-popover/) | A popover on wide screens that is a bottom sheet on phones. |
 | [Session Timeout](https://glowyx-ui.com/docs/components/session-timeout/) | Warns before somebody is signed out and lets them stay with one press. |
 | [Speed Dial](https://glowyx-ui.com/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://glowyx-ui.com/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
@@ -309,11 +310,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Alert](https://glowyx-ui.com/docs/components/alert/) | A message that stands out from the page, with an optional status. |
 | [Alert Actions](https://glowyx-ui.com/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |
+| [Anchored Toast](https://glowyx-ui.com/docs/components/anchored-toast/) | A short word such as Copied, right at the button that was pressed. |
 | [Banner](https://glowyx-ui.com/docs/components/banner/) | A message for the whole app or page, across its full width. |
 | [Callout](https://glowyx-ui.com/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://glowyx-ui.com/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Connection Notice](https://glowyx-ui.com/docs/components/connection-notice/) | Says that the connection is gone, when it tries again, and that it is back. |
 | [Cookie Consent](https://glowyx-ui.com/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
+| [Edit Notice](https://glowyx-ui.com/docs/components/edit-notice/) | Says that someone else is editing, or has changed what you are working on. |
 | [Empty State](https://glowyx-ui.com/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Error Boundary](https://glowyx-ui.com/docs/components/error-boundary/) | Keeps a crash in one part of a page from taking the rest with it. |
 | [Feedback Prompt](https://glowyx-ui.com/docs/components/feedback-prompt/) | Asks how something was: thumbs, faces or 0 to 10, and why, if one wants to say. |
@@ -321,10 +324,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Inline Message](https://glowyx-ui.com/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
+| [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) | Shows that something is there but needs a sign-in, a plan or a right to be used. |
 | [Permission Prompt](https://glowyx-ui.com/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
 | [Process Steps](https://glowyx-ui.com/docs/components/process-steps/) | Follows a job that runs in steps: what is done, what runs, what failed. |
 | [Progress](https://glowyx-ui.com/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
+| [Quick Exit](https://glowyx-ui.com/docs/components/quick-exit/) | Leaves a sensitive page at once, for people who must not be seen reading it. |
 | [Result](https://glowyx-ui.com/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://glowyx-ui.com/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
 | [Save Bar](https://glowyx-ui.com/docs/components/save-bar/) | A bar that appears while a form has changes, with Save and Discard. |

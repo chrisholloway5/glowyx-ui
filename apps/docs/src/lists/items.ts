@@ -19,6 +19,7 @@ import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
+import anchoredToastItem from "../content/items/anchored-toast.ts";
 import angleSliderItem from "../content/items/angle-slider.ts";
 import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
@@ -267,6 +268,7 @@ import dropCapItem from "../content/items/drop-cap.ts";
 import dumbbellChartItem from "../content/items/dumbbell-chart.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
+import editNoticeItem from "../content/items/edit-notice.ts";
 import editableChartItem from "../content/items/editable-chart.ts";
 import editableChartValuesItem from "../content/items/editable-chart-values.ts";
 import effectGlassItem from "../content/items/effect-glass.ts";
@@ -563,6 +565,7 @@ import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import localTimeItem from "../content/items/local-time.ts";
+import lockedContentItem from "../content/items/locked-content.ts";
 import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import mapFrameItem from "../content/items/map-frame.ts";
@@ -714,6 +717,7 @@ import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
 import questionMatrixItem from "../content/items/question-matrix.ts";
+import quickExitItem from "../content/items/quick-exit.ts";
 import radarChartItem from "../content/items/radar-chart.ts";
 import radarChartLayoutItem from "../content/items/radar-chart-layout.ts";
 import radialBarChartItem from "../content/items/radial-bar-chart.ts";
@@ -742,6 +746,7 @@ import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resizableTextareaItem from "../content/items/resizable-textarea.ts";
 import responseComparisonItem from "../content/items/response-comparison.ts";
 import responsiveDialogItem from "../content/items/responsive-dialog.ts";
+import responsivePopoverItem from "../content/items/responsive-popover.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
@@ -1343,17 +1348,20 @@ export const items = listOf(
   popoverLayoutItem,
   previewCardItem,
   responsiveDialogItem,
+  responsivePopoverItem,
   sessionTimeoutItem,
   speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
   alertItem,
   alertActionsItem,
+  anchoredToastItem,
   bannerItem,
   calloutItem,
   circularProgressItem,
   connectionNoticeItem,
   cookieConsentItem,
+  editNoticeItem,
   emptyStateItem,
   errorBoundaryItem,
   feedbackPromptItem,
@@ -1361,10 +1369,12 @@ export const items = listOf(
   inlineMessageItem,
   loadStateItem,
   loadingOverlayItem,
+  lockedContentItem,
   permissionPromptItem,
   presenceItem,
   processStepsItem,
   progressItem,
+  quickExitItem,
   resultItem,
   resultMarkItem,
   saveBarItem,

@@ -1026,6 +1026,15 @@ export {
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
 export {
+  AnchoredToaster,
+  type AnchoredToasterProps,
+  type AnchoredToastOptions,
+  type AnchoredToastTone,
+  type UseAnchoredToastOptions,
+  type UseAnchoredToastReturn,
+  useAnchoredToast,
+} from "./components/ui/anchored-toast.js";
+export {
   AngleSlider,
   type AngleSliderChangeDetails,
   AngleSliderMark,
@@ -2109,6 +2118,19 @@ export {
 } from "./components/ui/drawer-layout.js";
 export { DropCap, type DropCapOwnProps, type DropCapProps } from "./components/ui/drop-cap.js";
 export {
+  EditConflictDialog,
+  type EditConflictDialogProps,
+  type EditConflictField,
+  type EditConflictLabels,
+  type EditConflictSide,
+  EditNotice,
+  type EditNoticeLabels,
+  type EditNoticeOwnProps,
+  type EditNoticePerson,
+  type EditNoticeProps,
+  type EditNoticeStatus,
+} from "./components/ui/edit-notice.js";
+export {
   EmailField,
   type EmailFieldChangeDetails,
   type EmailFieldLabels,
@@ -2733,6 +2755,22 @@ export {
   type LocalTimeValue,
   type LocalTimeZone,
 } from "./components/ui/local-time.js";
+export {
+  LockedContent,
+  LockedContentActions,
+  type LockedContentActionsProps,
+  LockedContentDescription,
+  type LockedContentDescriptionProps,
+  LockedContentMessage,
+  type LockedContentMessageOwnProps,
+  type LockedContentMessageProps,
+  type LockedContentOwnProps,
+  type LockedContentProps,
+  type LockedContentReason,
+  LockedContentTitle,
+  type LockedContentTitleProps,
+  type LockedContentVariant,
+} from "./components/ui/locked-content.js";
 export {
   MaskPainter,
   MaskPainterCanvas,
@@ -3730,6 +3768,11 @@ export {
   type QuestionMatrixTextProps,
 } from "./components/ui/question-matrix.js";
 export {
+  QuickExit,
+  type QuickExitOwnProps,
+  type QuickExitProps,
+} from "./components/ui/quick-exit.js";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,
@@ -3876,6 +3919,32 @@ export {
   type UseResponsiveDialogReturn,
   useResponsiveDialog,
 } from "./components/ui/responsive-dialog.js";
+export {
+  ResponsivePopover,
+  ResponsivePopoverBody,
+  type ResponsivePopoverBodyProps,
+  type ResponsivePopoverChangeDetails,
+  ResponsivePopoverClose,
+  type ResponsivePopoverCloseProps,
+  ResponsivePopoverContent,
+  type ResponsivePopoverContentOwnProps,
+  type ResponsivePopoverContentProps,
+  ResponsivePopoverDescription,
+  type ResponsivePopoverDescriptionProps,
+  ResponsivePopoverFooter,
+  type ResponsivePopoverFooterOwnProps,
+  type ResponsivePopoverFooterProps,
+  ResponsivePopoverHeader,
+  type ResponsivePopoverHeaderProps,
+  type ResponsivePopoverMode,
+  type ResponsivePopoverProps,
+  ResponsivePopoverTitle,
+  type ResponsivePopoverTitleProps,
+  ResponsivePopoverTrigger,
+  type ResponsivePopoverTriggerProps,
+  type UseResponsivePopoverReturn,
+  useResponsivePopover,
+} from "./components/ui/responsive-popover.js";
 export {
   Result,
   ResultActions,

@@ -187,16 +187,24 @@ describe("EditConflictDialog", () => {
 describe("EditNotice", () => {
   beforeEach(() => {
     // Not requestAnimationFrame: Base UI keeps one for all of its parts, and would wait for it for ever.
+    // Nor does the clock go on by itself, or a slow computer would see a second pass that it shouldn't.
     vi.useFakeTimers({
-      shouldAdvanceTime: true,
       toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"],
     });
+    // Testing Library waits for a timer after each press, and moves only a clock that is called jest.
+    vi.stubGlobal("jest", { advanceTimersByTime: vi.advanceTimersByTime });
   });
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
   const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
   const setup = () => userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+  /** Presses a button, and lets what it calls come to its end. */
+  const press = async (user: ReturnType<typeof setup>, target: HTMLElement) => {
+    await user.click(target);
+    await wait(0);
+  };
 
   it.each([
     ["viewing", "Ana Silva is looking at this too"],
@@ -317,22 +325,21 @@ describe("EditNotice", () => {
     const onTakeOver = vi.fn();
     const user = setup();
     render(<EditNotice status="locked" people={[ana]} onTakeOver={onTakeOver} />);
-    await user.click(button("Take over"));
-    const question = await screen.findByRole("alertdialog", {
+    await press(user, button("Take over"));
+    const question = screen.getByRole("alertdialog", {
       name: "Take over from Ana Silva?",
     });
     expect(onTakeOver).not.toHaveBeenCalled();
-    await user.click(within(question).getByRole("button", { name: "Take over" }));
+    await press(user, within(question).getByRole("button", { name: "Take over" }));
     expect(onTakeOver).toHaveBeenCalledTimes(1);
   });
 
   it("goes at once when somebody has taken over", async () => {
     const user = setup();
     render(<Taken />);
-    await user.click(button("Take over"));
-    const question = await screen.findByRole("alertdialog");
-    await user.click(within(question).getByRole("button", { name: "Take over" }));
-    await wait(0);
+    await press(user, button("Take over"));
+    const question = screen.getByRole("alertdialog");
+    await press(user, within(question).getByRole("button", { name: "Take over" }));
     expect(text()).toBeNull();
   });
 
@@ -340,9 +347,9 @@ describe("EditNotice", () => {
     const onRequest = vi.fn();
     const user = setup();
     render(<EditNotice status="locked" people={[ana]} onRequest={onRequest} />);
-    await user.click(button("Ask for it"));
+    await press(user, button("Ask for it"));
     expect(button("Asked")).toHaveFocus();
-    await user.click(button("Asked"));
+    await press(user, button("Asked"));
     expect(onRequest).toHaveBeenCalledTimes(1);
     await wait(200);
     expect(screen.getByRole("status")).toHaveTextContent("Asked");
@@ -358,7 +365,7 @@ describe("EditNotice", () => {
         onKeep={() => {}}
       />,
     );
-    await user.click(button("Load new version"));
+    await press(user, button("Load new version"));
     expect(button("Load new version")).toHaveAttribute("aria-busy", "true");
     expect(button("Keep mine")).toHaveAttribute("aria-disabled", "true");
     await act(async () => fail(new Error("You are offline.")));
@@ -371,7 +378,7 @@ describe("EditNotice", () => {
   it("goes at once after an answer, and keeps the focus in its place", async () => {
     const user = setup();
     render(<Answered />);
-    await user.click(button("Load new version"));
+    await press(user, button("Load new version"));
     expect(text()).toBeNull();
     expect(notice()).toHaveFocus();
   });

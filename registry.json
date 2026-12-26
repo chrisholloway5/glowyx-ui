@@ -2758,6 +2758,18 @@
       ]
     },
     {
+      "name": "responsive-popover",
+      "type": "registry:ui",
+      "title": "Responsive Popover",
+      "description": "A popover on wide screens that is a bottom sheet on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/responsive-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "session-timeout",
       "type": "registry:ui",
       "title": "Session Timeout",
@@ -2830,6 +2842,18 @@
       ]
     },
     {
+      "name": "anchored-toast",
+      "type": "registry:ui",
+      "title": "Anchored Toast",
+      "description": "A short word such as Copied, right at the button that was pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/anchored-toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "banner",
       "type": "registry:ui",
       "title": "Banner",
@@ -2885,6 +2909,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "edit-notice",
+      "type": "registry:ui",
+      "title": "Edit Notice",
+      "description": "Says that someone else is editing, or has changed what you are working on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/edit-notice.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2974,6 +3010,18 @@
       ]
     },
     {
+      "name": "locked-content",
+      "type": "registry:ui",
+      "title": "Locked Content",
+      "description": "Shows that something is there but needs a sign-in, a plan or a right to be used.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "permission-prompt",
       "type": "registry:ui",
       "title": "Permission Prompt",
@@ -3017,6 +3065,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quick-exit",
+      "type": "registry:ui",
+      "title": "Quick Exit",
+      "description": "Leaves a sensitive page at once, for people who must not be seen reading it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/quick-exit.tsx",
           "type": "registry:ui"
         }
       ]

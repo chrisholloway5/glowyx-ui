@@ -115,23 +115,23 @@ export interface EditNoticeOwnProps {
   /** Default `"md"`. */
   size?: "sm" | "md" | undefined;
   /** With `locked`: asks the person for it. */
-  onRequest?: Handler;
+  onRequest?: Handler | undefined;
   /** With `locked`: takes it over, after a question. */
-  onTakeOver?: Handler;
+  onTakeOver?: Handler | undefined;
   /** With `changed`: puts the new version in place of what is on the page. */
-  onReload?: Handler;
+  onReload?: Handler | undefined;
   /** With `changed`: shows the two versions, as in EditConflictDialog. */
-  onCompare?: Handler;
+  onCompare?: Handler | undefined;
   /** With `changed`: goes on with one's own. */
-  onKeep?: Handler;
+  onKeep?: Handler | undefined;
   /** With `deleted`: copies what one had written. */
-  onCopy?: Handler;
+  onCopy?: Handler | undefined;
   /** Its words, for another language. */
   labels?: Partial<EditNoticeLabels> | undefined;
   /** The language of the time. */
-  locale?: RelativeTimeProps["locale"];
+  locale?: RelativeTimeProps["locale"] | undefined;
   /** The time on the server, so that its HTML says "5 minutes ago" already. */
-  now?: RelativeTimeProps["now"];
+  now?: RelativeTimeProps["now"] | undefined;
 }
 
 export type EditNoticeProps = EditNoticeOwnProps &

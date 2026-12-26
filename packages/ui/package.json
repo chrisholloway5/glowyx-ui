@@ -65,6 +65,10 @@
       "types": "./dist/components/ui/alert-dialog.d.ts",
       "default": "./dist/components/ui/alert-dialog.js"
     },
+    "./anchored-toast": {
+      "types": "./dist/components/ui/anchored-toast.d.ts",
+      "default": "./dist/components/ui/anchored-toast.js"
+    },
     "./angle-slider": {
       "types": "./dist/components/ui/angle-slider.d.ts",
       "default": "./dist/components/ui/angle-slider.js"
@@ -761,6 +765,10 @@
       "types": "./dist/lib/edge-inset.d.ts",
       "default": "./dist/lib/edge-inset.js"
     },
+    "./edit-notice": {
+      "types": "./dist/components/ui/edit-notice.d.ts",
+      "default": "./dist/components/ui/edit-notice.js"
+    },
     "./editable-chart": {
       "types": "./dist/components/charts/editable-chart.d.ts",
       "default": "./dist/components/charts/editable-chart.js"
@@ -1193,6 +1201,10 @@
       "types": "./dist/components/ui/local-time.d.ts",
       "default": "./dist/components/ui/local-time.js"
     },
+    "./locked-content": {
+      "types": "./dist/components/ui/locked-content.d.ts",
+      "default": "./dist/components/ui/locked-content.js"
+    },
     "./lollipop-chart": {
       "types": "./dist/components/charts/lollipop-chart.d.ts",
       "default": "./dist/components/charts/lollipop-chart.js"
@@ -1601,6 +1613,10 @@
       "types": "./dist/components/ui/question-matrix.d.ts",
       "default": "./dist/components/ui/question-matrix.js"
     },
+    "./quick-exit": {
+      "types": "./dist/components/ui/quick-exit.d.ts",
+      "default": "./dist/components/ui/quick-exit.js"
+    },
     "./radar-chart": {
       "types": "./dist/components/charts/radar-chart.d.ts",
       "default": "./dist/components/charts/radar-chart.js"
@@ -1692,6 +1708,10 @@
     "./responsive-dialog": {
       "types": "./dist/components/ui/responsive-dialog.d.ts",
       "default": "./dist/components/ui/responsive-dialog.js"
+    },
+    "./responsive-popover": {
+      "types": "./dist/components/ui/responsive-popover.d.ts",
+      "default": "./dist/components/ui/responsive-popover.js"
     },
     "./result": {
       "types": "./dist/components/ui/result.d.ts",

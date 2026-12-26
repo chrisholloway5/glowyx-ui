@@ -36,7 +36,7 @@ interface ToastData {
   /** Counts the presses of every button, so that each is announced once and draws its tick anew. */
   press: number;
   /** Its button left the page: there is nowhere left to fade. */
-  gone?: boolean;
+  gone?: boolean | undefined;
 }
 type ToastItem = BaseToast.Root.ToastObject<ToastData>;
 type Entry = ToastManagerAddOptions<ToastData> & { id: string; data: ToastData };

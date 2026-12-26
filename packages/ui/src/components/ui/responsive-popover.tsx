@@ -112,9 +112,9 @@ export interface ResponsivePopoverProps<Payload = unknown> {
   /** The media query of the screens on which it is a popover. Default `"(min-width: 40rem)"`. */
   breakpoint?: string | undefined;
   /** The heights at which the sheet rests, as on BottomSheet. Default: that of its content. */
-  snapPoints?: BottomSheetProps["snapPoints"];
+  snapPoints?: BottomSheetProps["snapPoints"] | undefined;
   /** The parts. With several triggers, a function that gets the `payload` of the one that opened it. */
-  children?: ReactNode | ((state: { payload: Payload | undefined }) => ReactNode);
+  children?: (ReactNode | ((state: { payload: Payload | undefined }) => ReactNode)) | undefined;
 }
 
 /**
@@ -296,7 +296,7 @@ function Inside({ mode, named }: { mode: ResponsivePopoverMode; named: boolean }
 export interface ResponsivePopoverContentOwnProps
   extends Pick<BottomSheetContentOwnProps, "showHandle" | "handleLabels"> {
   /** The popover's width: 16, 18 or 24rem, as its content, or as its trigger. Default `"md"`. */
-  size?: PopoverContentOwnProps["size"];
+  size?: PopoverContentOwnProps["size"] | undefined;
   /** Points at the trigger with a small arrow, in the popover only. Default `false`. */
   arrow?: boolean | undefined;
   /** Accessible name of the sheet's handle, which closes it. Default `"Close"`. */
