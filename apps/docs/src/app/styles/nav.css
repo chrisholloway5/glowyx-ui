@@ -54,7 +54,9 @@
     }
 
     & svg {
-      @apply size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none;
+      @apply size-4 shrink-0 fill-none stroke-2 stroke-current text-muted-foreground transition-transform motion-reduce:transition-none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     & [data-slot="collapsible-trigger"]:not(:has(span)) svg {
       @apply ms-auto;

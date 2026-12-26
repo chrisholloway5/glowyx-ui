@@ -1,7 +1,6 @@
 "use client";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "glowyx-ui";
-import { ChevronDown } from "lucide-react";
 import { type MouseEventHandler, useState } from "react";
 import { wear } from "./looks";
 import {
@@ -90,7 +89,10 @@ export function NavGroups({
       <h2>
         <CollapsibleTrigger {...wear("look-nav-group")}>
           {title} {all ? <span>{pages.length}</span> : null}
-          <ChevronDown aria-hidden="true" />
+          {/* Lucide's chevron-down. A page has twenty, so what all have is in the stylesheet. */}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </CollapsibleTrigger>
       </h2>
       {/* As high as its list from the start: the sidebar needs to know where the current link ends up,
