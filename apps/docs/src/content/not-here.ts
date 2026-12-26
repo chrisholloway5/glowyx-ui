@@ -26,8 +26,8 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: ["tree view", "treeview", "file tree"],
-    note: "There’s no ready-made tree yet. useTree holds the state and the keys for one of your own.",
+    names: ["file tree"],
+    note: "There’s no file tree yet. useTree holds the state and the keys for one of your own.",
     href: "/docs/hooks/use-tree/",
     title: "useTree",
   },
