@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { needs } from "./engines.js";
 
 const open = fixture("../items/blockquote.fixture");
 const everywhere = { tag: "@engines" };
@@ -20,14 +21,17 @@ async function readOut(page: Page, id: string): Promise<string> {
   return nodes.map(({ name }) => name?.value).join("|");
 }
 
-test("the marks are those of the quotation's language", async ({ page }) => {
+test("the marks are those of the quotation's language", async ({ page, browserName }) => {
+  needs("words read out", browserName);
   await open(page);
   expect(await readOut(page, "german")).toContain("„|Es irrt der Mensch|“");
 });
 
 test("each paragraph opens, the last one closes, and a quote inside takes the inner marks", async ({
   page,
+  browserName,
 }) => {
+  needs("words read out", browserName);
   await open(page);
   expect(await readOut(page, "long")).toMatch(/^“\|One\|“\|Two \|‘\|inner\|’\|“\|Three\|”$/);
   expect(await readOut(page, "nested")).toBe("“|They wrote |‘|winter|’|”");
