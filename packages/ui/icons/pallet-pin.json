@@ -1,0 +1,17 @@
+{
+  "id": "pallet-pin",
+  "title": "Pallet with map pin",
+  "category": "logistics",
+  "tags": [
+    "pallet location",
+    "pallet place",
+    "nearby pallet",
+    "track pallet",
+    "load location",
+    "load place"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-pin", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}
