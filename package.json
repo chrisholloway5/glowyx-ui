@@ -20,6 +20,8 @@
     "icons:check": "node scripts/icons/check.ts",
     "registry:build": "node scripts/registry/build.ts",
     "registry:check": "node scripts/registry/check.ts",
+    "figma:kit": "node scripts/figma/run.ts",
+    "figma:check": "node scripts/figma/check.ts",
     "docs:pictures": "node scripts/docs/pictures.ts",
     "docs:build": "node scripts/docs/build.ts",
     "guides:check": "node scripts/docs/check-guides.ts",
@@ -28,7 +30,7 @@
     "media": "npm run build && node scripts/media/shoot.ts",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p scripts",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p scripts && tsc --noEmit -p apps/figma && tsc --noEmit -p apps/figma/src/ui",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "verify": "npm run lint && npm run typecheck && npm test && npm run icons:check && npm run build && node packages/ui/e2e/pieces/server.ts && npm run package:check && npm run registry:check && npm run docs:build && npm run test:e2e"
