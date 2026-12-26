@@ -144,9 +144,9 @@ export function ProductListBrowse({
   );
   const { fields, resets } = useMemo(() => {
     const fields = fieldsFor(groups);
-    const { page: _, ...others } = fields;
     // The names of the options aren't known to the types.
-    return { fields, resets: { page: Object.keys(others) as (keyof typeof others)[] } };
+    const names = Object.keys(fields) as (keyof typeof fields)[];
+    return { fields, resets: { page: names.filter((name) => name !== "page") } };
   }, [groups]);
   const [state, setState] = useAddressState(fields, { history: "push", resets, initial: search });
   const { sort, page, ...filters } = state;

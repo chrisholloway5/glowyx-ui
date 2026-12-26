@@ -38,7 +38,8 @@ export function useBackShuts(isOpen: boolean, setOpen: (isOpen: boolean) => void
   return useCallback(() => {
     if (!isOurs.current) return;
     isOurs.current = false;
-    const { [MARK]: _, ...state } = history.state;
+    const state = { ...history.state };
+    delete state[MARK];
     history.replaceState(state, "");
   }, []);
 }
