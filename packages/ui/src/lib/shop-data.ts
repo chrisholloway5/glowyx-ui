@@ -302,6 +302,40 @@ export function productPhotos(
   return fitting.length > 0 ? fitting : product.pictures;
 }
 
+/** What a list or a page says of the price. */
+export interface ShopPrice {
+  value: string;
+  /** What it cost before, when the variant with this price is reduced. */
+  was?: string | undefined;
+  /** Others cost more: "From". */
+  from: boolean;
+  /** None of them can be had. */
+  isSoldOut: boolean;
+}
+
+/**
+ * The lowest price of what is chosen, of those that can be had if any can: a list that shows the price of
+ * a size nobody can buy leads people on.
+ */
+export function productPrice(
+  product: Pick<ShopProduct, "variants">,
+  chosen: ChosenOptions = {},
+): ShopPrice {
+  const fitting = product.variants.filter(({ options }) =>
+    Object.entries(chosen).every(([name, value]) => !value || options[name] === value),
+  );
+  const there = fitting.filter(({ available, stock }) => available !== false && stock > 0);
+  const among = there.length > 0 ? there : fitting.length > 0 ? fitting : product.variants;
+  const sorted = [...among].sort((a, b) => Number(a.price) - Number(b.price));
+  const [lowest, highest] = [sorted[0], sorted.at(-1)];
+  return {
+    value: lowest?.price ?? "0",
+    ...(lowest?.was ? { was: lowest.was } : undefined),
+    from: lowest?.price !== highest?.price,
+    isSoldOut: there.length === 0,
+  };
+}
+
 /** The colours by the value that stands in an address: "?colour=moss". */
 const colors = {
   moss: ["Moss", "oklch(0.5 0.075 135)"],

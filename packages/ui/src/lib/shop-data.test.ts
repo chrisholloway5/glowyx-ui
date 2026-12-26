@@ -6,6 +6,7 @@ import { addDays, isPlainDate } from "./date-utils.js";
 import { multiplyMoney, sumMoney, toMinor } from "./money.js";
 import {
   productPhotos,
+  productPrice,
   SHOP_NOW,
   type ShopOrder,
   type ShopPhoto,
@@ -386,5 +387,38 @@ describe("the data as a whole", () => {
     for (const [path, text] of texts({ ...everything, SHOP_NOW })) {
       if (/^\d{4}-\d\d-\d\dT/.test(text)) expect(text, path).toMatch(/T\d\d:\d\d:00[+-]\d\d:\d\d$/);
     }
+  });
+});
+
+describe("productPrice", () => {
+  const variant = (size: string, price: string, stock: number, was?: string) => ({
+    id: size,
+    options: { Size: size },
+    price,
+    stock,
+    available: stock > 0,
+    was,
+  });
+
+  it("takes the lowest price of those that can be had", () => {
+    const variants = [variant("S", "9.90", 0), variant("M", "12.00", 3), variant("L", "14.00", 1)];
+    expect(productPrice({ variants })).toEqual({ value: "12.00", from: true, isSoldOut: false });
+    expect(productPrice({ variants }, { Size: "L" })).toEqual({
+      value: "14.00",
+      from: false,
+      isSoldOut: false,
+    });
+  });
+
+  it("still says what it costs when it is sold out, or when there is no such variant", () => {
+    const variants = [variant("S", "9.90", 0, "15.00"), variant("M", "100.00", 0)];
+    expect(productPrice({ variants })).toEqual({
+      value: "9.90",
+      was: "15.00",
+      from: true,
+      isSoldOut: true,
+    });
+    expect(productPrice({ variants }, { Size: "XL" }).value).toBe("9.90");
+    expect(productPrice({ variants: [] })).toEqual({ value: "0", from: false, isSoldOut: true });
   });
 });
