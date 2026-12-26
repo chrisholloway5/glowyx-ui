@@ -1,0 +1,238 @@
+/**
+ * Holds the kit against the library. The plugin itself draws the kit in the stand-in for Figma, and each
+ * component's picture is laid beside one of the real page, by day and by night.
+ *   node scripts/figma/check.ts                   a few variants of every component
+ *   node scripts/figma/check.ts button dialog     every variant of these
+ *     --most 12         at most so many variants of each
+ *     --out <folder>    puts the numbers and a sheet for each component there: the real one, the kit's,
+ *                       and in red what differs
+ *     --built           takes the page of the pieces as it was built last
+ * It says how close the kit's data and the plugin come. How Figma itself draws letters it can't say.
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+import type { Browser, Page } from "@playwright/test";
+import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
+import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
+import type { Kit } from "../../apps/figma/src/kit.ts";
+import { makeKit } from "../../apps/figma/src/make.ts";
+import { byMark, markOf } from "../../apps/figma/src/marks.ts";
+import { nameOf } from "../../apps/figma/src/sets.ts";
+import { workThrough } from "../docs/pictures/queue.ts";
+import { loadItems } from "../items/load.ts";
+import { compare, type Difference, sheet, shoot, type Three } from "./compare.ts";
+import { sourceOf } from "./gather.ts";
+import { openUp, viewOf } from "./looks.ts";
+import { type Mode, openPage } from "./open.ts";
+import type { Rect } from "./page/read.ts";
+import { recipeFor } from "./recipes.ts";
+import { makeKitData } from "./run.ts";
+import type { Document } from "./stand-in/document.ts";
+import { makeStandIn } from "./stand-in/figma.ts";
+import { StandInComponentSet, type StandInNode, StandInSection } from "./stand-in/nodes.ts";
+import { Picture } from "./stand-in/picture.ts";
+import { Holder, states } from "./states.ts";
+import { type Kept, readKept } from "./store.ts";
+import { Ruler } from "./try.ts";
+
+const SCALE = 2;
+/** What is compared around a component, for rings and the near part of a shadow. */
+const ROUND = 6;
+/** The most of a page in one picture, in CSS pixels. */
+const TALL = 4000;
+const modes = ["light", "dark"] as const satisfies readonly Mode[];
+
+/** Every variant the plugin made, by its set and its name. */
+function drawnIn(file: Document): Map<string, StandInNode> {
+  const found = new Map<string, StandInNode>();
+  const look = (nodes: readonly StandInNode[]) => {
+    for (const node of nodes) {
+      const [, set] = /^set:(.*)$/.exec(markOf(node)) ?? [];
+      if (set !== undefined) {
+        if (node instanceof StandInComponentSet)
+          for (const [mark, child] of byMark(node.children))
+            found.set(`${set}|${mark.replace(/^variant:/, "")}`, child as StandInNode);
+        else found.set(`${set}|`, node);
+      } else if (node instanceof StandInSection) look(node.children);
+    }
+  };
+  for (const page of file.pages) look(page.children);
+  return found;
+}
+
+export async function drawKit(kit: Kit): Promise<{ file: Document; notes: string[] }> {
+  const ruler = new Ruler();
+  for (const { component } of Object.values(kit.parts))
+    for (const { variants } of component.sets) for (const { node } of variants) ruler.note(node);
+  const { figma, document: file } = makeStandIn({ measure: ruler.measure });
+  const { notes } = await makeKit(figma, sourceOf(kit), { icons: true, components: "all" });
+  return { file, notes };
+}
+
+interface Shown extends Difference {
+  variant: string;
+  mode: Mode;
+  pictures: Three;
+}
+
+/** Some of a list, spread evenly, with the first among them. */
+const some = <T>(list: readonly T[], most: number): T[] =>
+  list.length <= most
+    ? [...list]
+    : Array.from({ length: most }, (_, at) => list[Math.floor((at * list.length) / most)] as T);
+
+/** Hides the page behind what is opened over it. */
+const ALONE = `main{visibility:hidden!important}
+[data-slot$="overlay"],[data-slot$="backdrop"]{display:none!important}`;
+
+async function checkPage(
+  page: Page,
+  browser: Browser,
+  spots: readonly { name: string; box: Rect; node: StandInNode }[],
+  file: Document,
+): Promise<Shown[]> {
+  const { width = 0 } = page.viewportSize() ?? {};
+  const shown: Shown[] = [];
+  const sorted = [...spots].sort((a, b) => a.box[1] - b.box[1]);
+  while (sorted.length > 0) {
+    const from = Math.max(0, Math.floor((sorted[0]?.box[1] ?? 0) - 2 * ROUND));
+    const next = sorted.findIndex(({ box }) => box[1] + box[3] + 2 * ROUND > from + TALL);
+    const now = sorted.splice(0, next === -1 ? sorted.length : Math.max(1, next));
+    const end = Math.max(...now.map(({ box }) => box[1] + box[3])) + 2 * ROUND;
+    const height = Math.ceil(end - from);
+    for (const mode of modes) {
+      await page.evaluate((mode) => window.probes.setMode(mode === "dark" ? "dark" : ""), mode);
+      const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const real = await page.screenshot({
+        fullPage: true,
+        clip: { x: 0, y: from, width, height },
+      });
+      const picture = new Picture(file, mode === "dark" ? "Dark" : "Light");
+      const html = now.map(({ node, box: [x, y] }) => picture.draw(node, [x, y - from])).join("");
+      const kit = await shoot(browser, html, { width, height, scale: SCALE }, background);
+      for (const { name, box } of now) {
+        const [x, y, w, h] = box;
+        const around = [x - ROUND, y - from - ROUND, w + 2 * ROUND, h + 2 * ROUND];
+        const rect = around.map((each) => each * SCALE) as unknown as Rect;
+        shown.push({ variant: name, mode, ...(await compare(real, kit, rect)) });
+      }
+    }
+  }
+  return shown;
+}
+
+async function checkPiece(
+  browser: Browser,
+  item: DrawnItem,
+  kept: Kept,
+  file: Document,
+  most: number,
+): Promise<Shown[]> {
+  const drawn = drawnIn(file);
+  const shown: Shown[] = [];
+  const wanted = new Set(some(kept.spots, most));
+  for (const { id: set, pages } of recipeFor(item).takes) {
+    for (const { show, open, select } of pages) {
+      const spots = kept.spots
+        .filter((spot) => spot.set === set && spot.show === show && wanted.has(spot))
+        .map(({ box, values, held, at }) => {
+          const name = nameOf(values);
+          const node = drawn.get(`${set}|${name}`);
+          if (!node) throw new Error(`The plugin made no ${set} for "${name}"`);
+          return { name: [set, name].filter(Boolean).join(" "), box, node, held, at };
+        });
+      if (spots.length === 0) continue;
+      const page = await openPage(
+        browser,
+        { id: item.id, show },
+        { ...viewOf(show), scale: SCALE },
+      );
+      try {
+        if (open) {
+          await openUp(page, open);
+          await page.addStyleTag({ content: ALONE });
+        }
+        for (const state of [undefined, ...states]) {
+          const own = spots.filter(({ held }) => held === state);
+          if (own.length === 0) continue;
+          const at = own.map((spot) => spot.at);
+          const holder = state && (await Holder.of(page, select, at));
+          await holder?.hold(state ?? null);
+          shown.push(...(await checkPage(page, browser, own, file)));
+          await holder?.release();
+        }
+      } finally {
+        await page.close();
+      }
+    }
+  }
+  return shown;
+}
+
+const percent = (share: number) => `${(share * 100).toFixed(2)} %`;
+
+/** One line about a component by day or by night. */
+function lineOf(shown: readonly Shown[]): string {
+  const shares = shown.map(({ share }) => share).sort((a, b) => a - b);
+  const middle = shares[Math.floor(shares.length / 2)] ?? 0;
+  const mean = shown.reduce((sum, { mean }) => sum + mean, 0) / Math.max(1, shown.length);
+  return `half under ${percent(middle)}, worst ${percent(shares.at(-1) ?? 0)}, mean ${percent(mean)}`;
+}
+
+async function main(): Promise<number> {
+  const { positionals: ids, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      most: { type: "string" },
+      out: { type: "string" },
+      built: { type: "boolean", default: false },
+    },
+  });
+  const most = Number(values.most ?? (ids.length > 0 ? Number.POSITIVE_INFINITY : 6));
+  const { kit } = await makeKitData({ ids, icons: 0, again: false, built: values.built }, (line) =>
+    console.log(line),
+  );
+  const { file, notes } = await drawKit(kit);
+  for (const note of notes) console.log(note);
+  const out = values.out && resolve(values.out);
+  if (out) mkdirSync(out, { recursive: true });
+  const items = (await loadItems()).filter((item) => isDrawn(item) && item.id in kit.parts);
+  const { chromium } = await import("@playwright/test");
+  const browser = await chromium.launch({ args: ["--disable-lcd-text"] });
+  const results: Record<string, unknown> = {};
+  const { failed } = await workThrough(
+    items,
+    async (item) => {
+      const shown = await checkPiece(
+        browser,
+        item as DrawnItem,
+        readKept(item.id) as Kept,
+        file,
+        most,
+      );
+      for (const mode of modes) {
+        const own = shown.filter((one) => one.mode === mode);
+        console.log(`${item.id}, ${mode}: ${own.length} variants, ${lineOf(own)}`);
+        if (!out) continue;
+        // The first is what a designer gets, and the worst are what has to be looked at.
+        const worst = own.slice(1).sort((a, b) => b.share - a.share);
+        const picked = [...own.slice(0, 1), ...worst.slice(0, 5)];
+        writeFileSync(
+          join(out, `${item.id}-${mode}.png`),
+          await sheet(picked.map(({ pictures }) => pictures)),
+        );
+      }
+      results[item.id] = shown.map(({ pictures: _, ...rest }) => rest);
+    },
+    { atOnce: 2 },
+  );
+  await browser.close();
+  if (out) writeFileSync(join(out, "numbers.json"), JSON.stringify(results));
+  for (const line of failed) console.error(line);
+  return failed.length > 0 ? 1 : 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  process.exitCode = await main();
