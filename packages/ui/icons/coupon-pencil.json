@@ -1,0 +1,17 @@
+{
+  "id": "coupon-pencil",
+  "title": "Coupon edit",
+  "category": "offers",
+  "tags": [
+    "edit voucher",
+    "change voucher",
+    "rename voucher",
+    "write voucher",
+    "edit promo code",
+    "change promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-pencil", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

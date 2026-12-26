@@ -1,0 +1,17 @@
+{
+  "id": "coupon-search",
+  "title": "Coupon search",
+  "category": "offers",
+  "tags": [
+    "find voucher",
+    "look for voucher",
+    "browse voucher",
+    "voucher lookup",
+    "find promo code",
+    "look for promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "coupon-heart",
+  "title": "Coupon with heart",
+  "category": "offers",
+  "tags": [
+    "loved voucher",
+    "liked voucher",
+    "voucher wishlist",
+    "health voucher",
+    "loved promo code",
+    "liked promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

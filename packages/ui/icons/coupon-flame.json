@@ -1,0 +1,17 @@
+{
+  "id": "coupon-flame",
+  "title": "Coupon with flame",
+  "category": "offers",
+  "tags": [
+    "hot voucher",
+    "voucher heat",
+    "popular voucher",
+    "trending voucher",
+    "hot promo code",
+    "promo code heat"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-flame", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

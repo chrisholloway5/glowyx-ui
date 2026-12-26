@@ -1,0 +1,40 @@
+{
+  "id": "coupon",
+  "title": "Coupon",
+  "category": "commerce",
+  "names": ["voucher", "promo code"],
+  "shapes": [{ "part": "ticket-notched" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "mail",
+    "minus",
+    "zap",
+    "search",
+    "pencil",
+    "clock",
+    "code",
+    "star",
+    "flame",
+    "heart"
+  ],
+  "own": {
+    "plus": { "category": "offers" },
+    "check": { "category": "offers" },
+    "x": { "category": "offers" },
+    "alert": { "category": "offers" },
+    "mail": { "category": "offers" },
+    "minus": { "category": "offers" },
+    "zap": { "category": "offers" },
+    "search": { "category": "offers" },
+    "pencil": { "category": "offers" },
+    "clock": { "category": "offers" },
+    "code": { "category": "offers" },
+    "star": { "category": "offers" },
+    "flame": { "category": "offers" },
+    "heart": { "category": "offers" }
+  },
+  "inside": [12, 12, 1.25]
+}

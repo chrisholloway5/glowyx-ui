@@ -1,0 +1,17 @@
+{
+  "id": "coupon-zap",
+  "title": "Coupon with bolt",
+  "category": "offers",
+  "tags": [
+    "fast voucher",
+    "instant voucher",
+    "voucher power",
+    "voucher automation",
+    "fast promo code",
+    "instant promo code"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

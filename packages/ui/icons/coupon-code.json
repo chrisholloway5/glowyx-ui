@@ -1,0 +1,17 @@
+{
+  "id": "coupon-code",
+  "title": "Coupon with angle brackets",
+  "category": "offers",
+  "tags": [
+    "voucher code",
+    "voucher source",
+    "embed voucher",
+    "developer voucher",
+    "promo code code",
+    "promo code source"
+  ],
+  "shapes": [
+    { "part": "ticket-notched" },
+    { "part": "badge-code", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
