@@ -1,12 +1,7 @@
-import { Container, Heading, Link, Text } from "glowyx-ui";
-import { pages } from "@/content/site";
+import type { Metadata } from "next";
+import { NotFound } from "@/components/not-found";
+import { text } from "@/components/not-found-page/not-found-page-data";
 
-export default function NotFound() {
-  return (
-    <Container className="py-24">
-      <Heading level={1}>This page isn't here</Heading>
-      <Text>It may have moved.</Text>
-      <Link href={pages.home.href}>To the first page</Link>
-    </Container>
-  );
-}
+export const metadata: Metadata = { title: text.title };
+
+export default NotFound;

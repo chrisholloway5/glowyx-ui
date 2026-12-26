@@ -47,6 +47,9 @@ export const prices = {
  */
 export const freeEvents = 2;
 
+/** "2 events a year", or "1 event a year". */
+export const eventsAYear = (count: number) => `${count} ${count === 1 ? "event" : "events"} a year`;
+
 export interface PlanLine {
   name: string;
   /** A sentence more, for a line that needs it. */

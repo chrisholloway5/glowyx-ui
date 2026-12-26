@@ -1,0 +1,10 @@
+/* The look of the template, with its fonts, on all that a screen may use. */
+@import "tailwindcss" source(none);
+@import "glowyx-ui/theme.css";
+@import "../../../.templates/software-site/app/look.css";
+@source "./";
+
+/* As in the template's globals.css: the serif is for the title of a page, and here even that is a window's. */
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-sans);
+}

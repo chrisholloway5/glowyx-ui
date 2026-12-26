@@ -69,7 +69,7 @@ export const notHere: readonly NotHere[] = [
     title: "Simple Icons",
   },
   {
-    names: ["changelog", "release notes", "releases"],
+    names: ["releases"],
     note: "What each version changed is in the changelog, on GitHub.",
     href: sourceUrl("packages/ui/CHANGELOG.md"),
     title: "the changelog",

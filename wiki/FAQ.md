@@ -8,7 +8,7 @@ shadcn/ui is source code you copy into your project. You can use Glowyx UI the s
 
 The two mix: copied Glowyx UI components read shadcn/ui's theme variables, and most multi-part components have shadcn/ui's part names, such as `DialogTrigger` and `DialogContent`. Some files share a name too, such as `dialog.tsx`, so the CLI asks before it replaces one of yours. The docs say [which names differ, and how to keep both](https://glowyx-ui.com/docs/getting-started/#coming-from-shadcn-ui).
 
-shadcn/ui has a carousel, which Glowyx UI doesn't. Glowyx UI adds animated effects, icons of its own, and components for special jobs, such as a [seat picker](https://glowyx-ui.com/docs/components/seat-picker/) or a [candlestick chart](https://glowyx-ui.com/docs/components/candlestick-chart/). Its charts are plain SVG and HTML, and shadcn/ui's are built on Recharts.
+Glowyx UI adds animated effects, icons of its own, and components for special jobs, such as a [seat picker](https://glowyx-ui.com/docs/components/seat-picker/) or a [candlestick chart](https://glowyx-ui.com/docs/components/candlestick-chart/). Its charts are plain SVG and HTML, and shadcn/ui's are built on Recharts.
 
 ### How is it different from MUI?
 MUI's Material UI is a package that follows Google's Material Design and is styled with Emotion by default. Its companion packages, MUI X, add a data grid, date pickers and charts.

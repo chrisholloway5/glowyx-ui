@@ -67,6 +67,9 @@ const SHEETS: Readonly<Record<Exclude<keyof Settings, "theme" | "wireframe">, st
   signals: "mode-signals",
 };
 
+/** Where the code is that a template may get as a file of its own. */
+const LIB = "packages/ui/src/lib";
+
 export const folderOf = (id: string) => `${TEMPLATES}/${id}`;
 
 /** The ids of its sections, each once, in the order in which they are met. */
@@ -99,7 +102,9 @@ export function isWritten(path: string, root = repo): boolean {
   if ([LOOK, LOOK_CSS, STAND_INS, MANIFEST].includes(inside)) return true;
   const [, section] = /^components\/(.+\/.+)$/.exec(inside) ?? [];
   if (section) return !isData(section) && existsSync(join(root, BLOCKS, section));
-  return existsSync(join(repo, BASE, inside));
+  // By its name it can't be told from a file of one's own, so that one mustn't have the name of any there.
+  const [, lib] = /^lib\/([\w-]+\.ts)$/.exec(inside) ?? [];
+  return (!!lib && existsSync(join(root, LIB, lib))) || existsSync(join(repo, BASE, inside));
 }
 
 /** The files of all templates that sync writes, once it has. */
@@ -128,6 +133,14 @@ export function templateFiles(library: Library, item: TemplateItem): Written {
       if (isData(path) && existsSync(join(library.root, target))) continue;
       copies.set(target, library.read(path));
     }
+  }
+
+  for (const id of item.libs ?? []) {
+    // What stands beside it there is part of the package here.
+    const code = library
+      .read(`${LIB}/${id}.ts`)
+      .replace(/(\bfrom )"\.\/[\w-]+\.js"/g, '$1"glowyx-ui"');
+    copies.set(`${folder}/lib/${id}.ts`, code);
   }
 
   const made = new Map<string, string>();

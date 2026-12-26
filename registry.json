@@ -5786,6 +5786,18 @@
       ]
     },
     {
+      "name": "ask-selection",
+      "type": "registry:ui",
+      "title": "Ask Selection",
+      "description": "Offers to ask about, quote or explain the words somebody has just marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/ask-selection.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
@@ -5793,6 +5805,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "change-review",
+      "type": "registry:ui",
+      "title": "Change Review",
+      "description": "Shows what is to change in a text, to accept or reject piece by piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/change-review.tsx",
           "type": "registry:ui"
         }
       ]
@@ -20032,6 +20056,18 @@
       ]
     },
     {
+      "name": "diff-prose",
+      "type": "registry:lib",
+      "title": "Diff Prose",
+      "description": "Compares two versions of a text, and gives the changes in pieces that make sense.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/diff-prose.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "diff-viewer-rows",
       "type": "registry:lib",
       "title": "Diff Viewer Rows",
@@ -21035,6 +21071,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/mark-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "marked-text",
+      "type": "registry:lib",
+      "title": "Marked Text",
+      "description": "The words that somebody has marked on a page, and where a bar for them goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/marked-text.ts",
           "type": "registry:lib"
         }
       ]

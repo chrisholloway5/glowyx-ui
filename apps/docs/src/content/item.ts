@@ -252,6 +252,8 @@ export interface TemplateItem extends WithPage {
   /** Its pages, the first one first, then as its menu has them. */
   pages: Filled<TemplatePage>;
   look: TemplateLook;
+  /** The ids of code that glowyx-ui doesn't hold, such as "feed-xml": it gets each as a file, lib/<id>.ts. */
+  libs?: Filled<string>;
   /** What to change, and where. What stands between backticks is shown as code. */
   makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
   accessibility: string;

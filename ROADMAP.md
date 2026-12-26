@@ -21,7 +21,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 193 finished, 18 being made, 169 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 195 finished, 16 being made, 169 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 7 being made, 332 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
@@ -37,7 +37,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +187 | +23 | **627** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +189 | +21 | **627** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
@@ -63,10 +63,10 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**629 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**631 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 131</summary>
+<summary>Components: 133</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
@@ -76,7 +76,7 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 - **Layout:** Backdrop, Bento Grid, Section Parts
 - **Overlays:** Action Sheet, Help Panel, Responsive Popover, Session Timeout, Tour
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
-- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Attachment, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
+- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Ask Selection, Attachment, Change Review, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
 - **Commerce:** Address Check, Address Form, Bundle Picker, Cart, Delivery Estimate, Invoice, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Transfer Details, Voucher
 - **Typography:** Blockquote, Footnotes, Heading, Heading Anchor, Icon Text, Inline Code, Numbered Clauses, Prose, Text
 
@@ -218,7 +218,7 @@ Counted on 26 December 2026.
 </details>
 
 <details>
-<summary>Begun, and not finished: 21</summary>
+<summary>Begun, and not finished: 19</summary>
 
 - **Filter Bar** (forms and inputs): Conditions as chips above a list: add one, change its value, take it away.
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
@@ -230,8 +230,6 @@ Counted on 26 December 2026.
 - **Pan Zoom** (media): A frame in which a plan, a diagram or a large picture can be moved and enlarged.
 - **Masonry** (layout): Packs cards of different heights into columns without holes between them.
 - **Floating Window** (overlays): A window over the page that can be moved, resized and folded, while work goes on.
-- **Ask Selection** (chat and AI): Offers to ask about, quote or explain the words somebody has just marked.
-- **Change Review** (chat and AI): Shows what is to change in a text, to accept or reject piece by piece.
 - **Font Pairing Picker** (typography): Shows headings and text in matched fonts to choose from, as small page samples.
 - **Font Specimen** (typography): A page about one font: its weights, sizes, letters and a line to type in.
 - **Histogram** (charts): Shows how values are spread, by counting how many fall into each range.
@@ -455,11 +453,11 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 193 finished, 18 being made, 169 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 777 React components.
+**By name:** 195 finished, 16 being made, 169 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 777 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 131 | 8 | 30 |
+| Components | 133 | 6 | 30 |
 | Charts | 12 | 2 | 0 |
 | Effects | 14 | 0 | 0 |
 | Animated icons | 13 | 5 | 0 |
@@ -612,19 +610,19 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 187 more React components, 1 more whole template, 402 more fonts, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 189 more React components, 1 more whole template, 402 more fonts, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 584 | 168 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,543 | 7,359 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 586 | 170 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,577 | 7,393 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 20 | 19 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 660 | 24 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 584 by group</summary>
+<summary>The 586 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -641,7 +639,7 @@ Each of them goes through the same steps:
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 28 | 5 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards, Curtain Reveal |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
-| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 39 | 17 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 50 | 18 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 20 | 9 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
@@ -655,7 +653,7 @@ Each of them goes through the same steps:
 
 - [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a kanban, a tree view, a file tree, a street map, a tour and a rich text editor.
+- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a kanban, a tree view, a file tree, a street map and a rich text editor.
 - [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.

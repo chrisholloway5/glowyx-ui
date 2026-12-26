@@ -20,9 +20,22 @@ Loomferry doesn't exist, and nor do its customers. In this order you never see h
 5. **Prices:** `content/prices.ts` is the one place for sums, currency and what is in each plan. The cards, the table, the form and the questions take them from there.
 6. **Phone, street and hours:** `components/contact-split/contact-split-data.tsx`.
 7. **Words of a section:** the file that ends in `-data.tsx`, beside the section in `components/`. Where a page gives a section words of its own, they stand with the page in `app/`.
-8. **Customers:** the names in `components/logos-row/logos-row-data.tsx` are invented, and the quotes in `components/testimonials-grid/testimonials-grid-data.tsx` are samples. The page says so with the word Sample until no `sample: true` is left in both files. Put in customers who agreed to stand there and what they have said, or take both sections out of `app/page.tsx`.
+8. **What's new:** `components/changelog-page/changelog-page-data.tsx` has the releases, the newest first. The page, its search and the feed at `/changelog/feed.xml` write themselves from it. The `id` of a release stands in its address and in the feed, so keep it when the title changes.
+9. **Terms and privacy:** `components/legal-page/legal-page-data.tsx` and `content/privacy.tsx`. Both are samples for a company that doesn't exist, and a notice above each says so. They show how such a text can be built. They are no legal advice, and nobody has checked whether they are enough anywhere. Put your own in their place, have a lawyer read them, and then empty `notices`, which stands in the first of the two files.
+10. **A wrong address:** `components/not-found-page/not-found-page-data.tsx` has the words of that page and the pages that it names. If you take a page down, write it into `removed` there, and an old link still leads on.
+11. **Customers:** the names in `components/logos-row/logos-row-data.tsx` are invented, and the quotes in `components/testimonials-grid/testimonials-grid-data.tsx` are samples. The page says so with the word Sample until no `sample: true` is left in both files. Put in customers who agreed to stand there and what they have said, or take both sections out of `app/page.tsx`.
 
-The drawn screens are components of Glowyx UI. Put pictures of your product in their place: `<img src="/board.png" width="1600" height="1200" alt="…" />`.
+## Pictures of your product
+
+The eight screens of Loomferry lie in `public/product/`, and `content/pictures.ts` says what each shows, for people who don't see it. Put yours in their place, under the same names and in the same sizes, and write their sentences anew:
+
+| File | Size | Where it is seen |
+|---|---|---|
+| `board-light.avif`, `board-dark.avif` | 1344 by 1008 | On a wide page, by day and by night |
+| `board-detail-light.avif`, `board-detail-dark.avif` | 1080 by 810 | On a phone, and in the three rows of the first page. A part of the screen, 360 pixels wide, that can be read there |
+| `board-wide-light.avif`, `board-wide-dark.avif` | 1960 by 1120 | In the frame at the top of the first page |
+
+Other sizes and other endings stand in `components/product-picture.tsx`. With one picture for day and night, take `<img src="/board.png" width="1600" height="1200" alt="…" />` instead of `<ProductPicture name="board" />`: every place takes any element.
 
 ## Two forms wait for your server
 
@@ -35,10 +48,12 @@ Both work as they stand, send nothing, and say so to whoever tries them. No addr
 
 - [ ] `url` in `content/site.ts` is your address. Until then every page tells search engines that it belongs to `loomferry.example`, and a shared link has no picture.
 - [ ] `email` there, and the phone number, the street and the hours of the contact page, are yours.
-- [ ] What the site promises is true: `reply` in `content/site.ts` says how soon you answer, `content/prices.ts` what is in each plan, and `components/questions-accordion/questions-accordion-data.tsx` how people leave and when you delete what they had.
+- [ ] What the site promises is true: `reply` in `content/site.ts` says how soon you answer and `keptFor` when you delete what people had, `content/prices.ts` what is in each plan, and `components/questions-accordion/questions-accordion-data.tsx` how people leave.
+- [ ] The releases on the page What's new are yours.
 - [ ] Both forms reach your server.
 - [ ] The logo and `app/icon.svg` are yours.
 - [ ] Nobody invented is left among the customers. Search for `sample` in the project, in small and large letters: it finds the quotes, the forms, the logos and the drawn portraits.
-- [ ] Your terms and your privacy notice are there, and linked in `legal` in `components/site-footer-columns/site-footer-columns-data.tsx`.
+- [ ] Your own terms and your own privacy notice are there, a lawyer has read them, and the notice above them is gone.
+- [ ] The privacy notice names all that you have added. The site as it comes sets no cookies and loads nothing from other servers. Statistics, a map, a film from elsewhere, a form that reaches your server or a payment change that.
 
 `npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` when you build it.

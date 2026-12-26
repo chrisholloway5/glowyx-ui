@@ -1441,6 +1441,18 @@ export {
   type ArticleTopicsProps,
 } from "./components/ui/article-parts.js";
 export {
+  AskSelection,
+  AskSelectionAction,
+  type AskSelectionActionOwnProps,
+  type AskSelectionActionProps,
+  type AskSelectionDetails,
+  type AskSelectionOwnProps,
+  type AskSelectionProps,
+  PromptQuote,
+  type PromptQuoteOwnProps,
+  type PromptQuoteProps,
+} from "./components/ui/ask-selection.js";
+export {
   AspectRatio,
   type AspectRatioOwnProps,
   type AspectRatioProps,
@@ -1885,6 +1897,21 @@ export {
   CartLineTitle,
   type CartLineTitleProps,
 } from "./components/ui/cart-line.js";
+export {
+  ChangeReview,
+  ChangeReviewBar,
+  type ChangeReviewBarOwnProps,
+  type ChangeReviewBarProps,
+  type ChangeReviewChange,
+  type ChangeReviewDecision,
+  type ChangeReviewDecisions,
+  type ChangeReviewLabels,
+  type ChangeReviewOwnProps,
+  type ChangeReviewProps,
+  ChangeReviewText,
+  type ChangeReviewTextProps,
+  type ChangeReviewView,
+} from "./components/ui/change-review.js";
 export {
   CharacterCount,
   type CharacterCountOwnProps,
@@ -7563,6 +7590,7 @@ export {
   diffWords,
   parsePatch,
 } from "./lib/diff-lines.js";
+export { type DiffProseOptions, diffProse, type ProseChange } from "./lib/diff-prose.js";
 export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
 export { type DownloadFileOptions, downloadFile } from "./lib/download-file.js";
 export {

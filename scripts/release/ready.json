@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 604,
+    "components": 606,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -169,7 +169,9 @@
       "agent-question": "Agent Question | Lets the assistant ask back: a few choices or your own words, then a line with the answer.",
       "agent-run-list": "Agent Run List | Agents at work side by side: what each does, how far it is, and who waits for you.",
       "agent-screen": "Agent Screen | Watches an agent use a browser or a computer, and lets people take over.",
+      "ask-selection": "Ask Selection | Offers to ask about, quote or explain the words somebody has just marked.",
       "attachment": "Attachment | A file in a prompt or a message, with its picture, its upload and a way out.",
+      "change-review": "Change Review | Shows what is to change in a text, to accept or reject piece by piece.",
       "chat-notice": "Chat Notice | Says in the chat that an answer failed, stopped or hit a limit, and what to do next.",
       "conversation": "Conversation | Holds the messages of a chat, and follows the answer as it grows.",
       "generated-label": "Generated Label | Marks what a machine wrote, explains how it came about, and can put it back.",

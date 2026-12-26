@@ -51,7 +51,32 @@ export default {
       does: "Says who answers and when. The form keeps what somebody wrote when it can't be sent, and offers to send it as an email.",
       sections: ["contact-split"],
     },
+    {
+      path: "/changelog",
+      title: "What's new",
+      does: "Says what has changed and what it means for people's next event. They can search it, look at one kind of change, and follow it by feed.",
+      sections: ["changelog-page"],
+    },
+    {
+      path: "/terms",
+      title: "Terms of use",
+      does: "Can be read, quoted by number and printed, with a summary that leads to the parts. A sample text, which says so until yours stands there.",
+      sections: ["legal-page"],
+    },
+    {
+      path: "/privacy",
+      title: "Privacy",
+      does: "Says what the product knows about people, what for and for how long, in the same way. A sample too.",
+      sections: ["legal-page"],
+    },
+    {
+      path: "/404",
+      title: "For a wrong address",
+      does: "Names the page that was probably meant, and those that most people look for.",
+      sections: ["not-found-page"],
+    },
   ],
+  libs: ["feed-xml"],
   look: {
     pairing: "font-pairing-launch",
     settings: { brand: "violet", gray: "gray", corners: "large", depth: "soft" },
@@ -67,12 +92,25 @@ export default {
       text: "Prices, currency and what is in each plan stand once, in `content/prices.ts`: the cards, the table, the form and the sentences about the free plan take them from there. The features stand in `content/features.ts`, and what their pages say in `content/feature-pages.tsx`.",
     },
     {
+      text: "The news stands in `components/changelog-page/changelog-page-data.tsx`, the newest release first. The page and its feed, `/changelog/feed.xml`, are both written from it.",
+    },
+    {
+      text: "The terms and the privacy notice are samples for a company that doesn't exist, and a notice above both says so. They are no legal advice. Put your own into `components/legal-page/legal-page-data.tsx` and `content/privacy.tsx`, and have a lawyer read them.",
+    },
+    {
+      text: "The pictures of the product lie in `public/product/`, by day and by night, and with a part of each for phones. Put yours there under the same names, and say in `content/pictures.ts` what they show.",
+    },
+    {
       text: "The site runs without a server, and its two forms send nothing until one answers. Put your requests into `startPlan` in `lib/start.ts` and `send` in `components/contact-split/contact-split-form.tsx`.",
     },
     {
       text: "Before it goes live, change the web address in `content/site.ts`, the phone number and the street in `components/contact-split/contact-split-data.tsx`, and the customers and quotes, who are invented. The readme lists all of it.",
     },
   ],
+  size: {
+    limit: 370_000,
+    why: "Next puts code that several of the ten pages share into common files, so the first page also loads some that only others use.",
+  },
   accessibility:
     "Each page has one h1 and a title of its own, and begins with a link to its content.",
 } as const satisfies Item;

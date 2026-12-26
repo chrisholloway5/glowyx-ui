@@ -176,6 +176,10 @@
       "types": "./dist/components/ui/article-parts.d.ts",
       "default": "./dist/components/ui/article-parts.js"
     },
+    "./ask-selection": {
+      "types": "./dist/components/ui/ask-selection.d.ts",
+      "default": "./dist/components/ui/ask-selection.js"
+    },
     "./aspect-ratio": {
       "types": "./dist/components/ui/aspect-ratio.d.ts",
       "default": "./dist/components/ui/aspect-ratio.js"
@@ -403,6 +407,10 @@
     "./cause-diagram": {
       "types": "./dist/components/charts/cause-diagram.d.ts",
       "default": "./dist/components/charts/cause-diagram.js"
+    },
+    "./change-review": {
+      "types": "./dist/components/ui/change-review.d.ts",
+      "default": "./dist/components/ui/change-review.js"
     },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
@@ -867,6 +875,10 @@
     "./diff-lines": {
       "types": "./dist/lib/diff-lines.d.ts",
       "default": "./dist/lib/diff-lines.js"
+    },
+    "./diff-prose": {
+      "types": "./dist/lib/diff-prose.d.ts",
+      "default": "./dist/lib/diff-prose.js"
     },
     "./diff-viewer": {
       "types": "./dist/components/ui/diff-viewer.d.ts",

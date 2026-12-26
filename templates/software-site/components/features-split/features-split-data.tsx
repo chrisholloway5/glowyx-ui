@@ -1,5 +1,5 @@
-import { SceneFlow } from "glowyx-ui";
 import type { ReactNode } from "react";
+import { ProductPicture } from "@/components/product-picture";
 import { pages, places } from "@/content/site";
 
 export interface FeaturePoint {
@@ -36,8 +36,6 @@ export const points: readonly FeaturePoint[] = [
 
 /**
  * An `img` of 4:3 with its `width` and `height`, or any element. Its `alt` says what the words don't, and is
- * empty if they say it all. This one shows a part of itself on a phone, where the whole would be too small to read.
+ * empty if they say it all.
  */
-export const picture: ReactNode = (
-  <SceneFlow crop="start" label="" className="@2xl:[--glowyx-sample-scenes-crop:0]" />
-);
+export const picture: ReactNode = <ProductPicture name="board" />;

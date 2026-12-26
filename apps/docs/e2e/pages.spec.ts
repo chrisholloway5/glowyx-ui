@@ -47,5 +47,16 @@ test("the check of a page finds what is wrong with it", async ({ page }) => {
   expect(await pageProblems(page, { path: "/broken/", drawn: true, panel: true })).toContain(
     "has no live panel",
   );
+  // Alone, a template may have no heading. But there has to be something to see.
+  await page.route("**/alone/*/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<main><ul${route.request().url().endsWith("/empty/") ? " hidden" : ""}><li>Acme</ul></main>`,
+    }),
+  );
+  expect(await pageProblems(page, { path: "/alone/full/", alone: true })).toEqual([]);
+  expect(await pageProblems(page, { path: "/alone/empty/", alone: true })).toEqual([
+    "has no content",
+  ]);
   expect(await pageProblems(page, { path: "/nowhere/" })).toEqual(["answers 404"]);
 });
