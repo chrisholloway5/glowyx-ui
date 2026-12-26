@@ -14,6 +14,7 @@ import {
   SignupFormDone,
   SignupFormNote,
   type SignupFormProps,
+  type SignupFormSubscribe,
   type SignupFormValues,
   useSignupForm,
 } from "./signup-form.js";
@@ -423,11 +424,7 @@ describe("SignupFormNote and SignupFormDone", () => {
 });
 
 /** A layout of one's own: boxes to tick, and the field below them. */
-function Topics({
-  onSubscribe,
-}: {
-  onSubscribe: NonNullable<Parameters<typeof useSignupForm>[0]>;
-}) {
+function Topics({ onSubscribe }: { onSubscribe: SignupFormSubscribe }) {
   const signup = useSignupForm(onSubscribe);
   if (signup.status === "confirm" || signup.status === "done") {
     return (
@@ -456,6 +453,19 @@ function Topics({
   );
 }
 
+/** One that sends without a form. */
+function Alone({ onSubscribe }: { onSubscribe: SignupFormSubscribe }) {
+  const signup = useSignupForm(onSubscribe);
+  return (
+    <button
+      type="button"
+      onClick={() => signup.submit({ email: " ines@example.com ", topics: ["a", "b"] })}
+    >
+      {signup.status}
+    </button>
+  );
+}
+
 describe("useSignupForm", () => {
   it("holds the state of a layout of your own", async () => {
     const onSubscribe = vi
@@ -481,20 +491,13 @@ describe("useSignupForm", () => {
 
   it("makes the FormData itself where there is no form", async () => {
     const sent: [string, FormDataEntryValue][] = [];
-    function Alone() {
-      const signup = useSignupForm(async (_, { formData }) => {
-        sent.push(...formData.entries());
-      });
-      return (
-        <button
-          type="button"
-          onClick={() => signup.submit({ email: " ines@example.com ", topics: ["a", "b"] })}
-        >
-          {signup.status}
-        </button>
-      );
-    }
-    render(<Alone />);
+    render(
+      <Alone
+        onSubscribe={async (_, { formData }) => {
+          sent.push(...formData.entries());
+        }}
+      />,
+    );
     await userEvent.click(screen.getByRole("button", { name: "idle" }));
     expect(await screen.findByRole("button", { name: "done" })).toBeVisible();
     expect(sent).toEqual([
