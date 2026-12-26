@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-search",
+  "title": "Cash register search",
+  "category": "payments",
+  "tags": [
+    "find checkout",
+    "look for checkout",
+    "browse checkout",
+    "checkout lookup",
+    "find till",
+    "look for till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-search" }]
+}

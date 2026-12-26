@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-check",
+  "title": "Cash register with check",
+  "category": "payments",
+  "tags": [
+    "checkout done",
+    "approved checkout",
+    "confirmed checkout",
+    "checkout complete",
+    "till done",
+    "approved till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-check" }]
+}

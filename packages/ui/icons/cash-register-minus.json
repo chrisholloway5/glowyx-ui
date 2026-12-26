@@ -1,0 +1,14 @@
+{
+  "id": "cash-register-minus",
+  "title": "Cash register with minus",
+  "category": "payments",
+  "tags": [
+    "remove checkout",
+    "take away checkout",
+    "fewer checkout",
+    "less checkout",
+    "remove till",
+    "take away till"
+  ],
+  "shapes": [{ "part": "cash-register" }, { "part": "badge-minus" }]
+}
