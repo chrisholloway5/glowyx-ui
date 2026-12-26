@@ -59,6 +59,24 @@ test("what doesn't fit is in the menu, in order, and comes back when there is ro
   expect(await shown()).toEqual(all);
 });
 
+test("comes and gets wider without a loop that the browser reports", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  // Chromium and Firefox tell only the window about it.
+  await page.addInitScript(() =>
+    window.addEventListener("error", ({ message }) => console.error(message)),
+  );
+  await open(page);
+  const { boxes, bar } = parts(page, "panel");
+  await boxes.first().check();
+  await settled(bar);
+  await page.getByRole("button", { name: "Wider" }).click();
+  await page.waitForTimeout(300);
+  expect(errors).toEqual([]);
+});
+
 test("nothing sticks out of it on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);

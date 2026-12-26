@@ -652,9 +652,19 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
         );
         if (Number.isFinite(sum)) element.style.width = `${Math.ceil(sum)}px`;
       };
-      const observer = new ResizeObserver(add);
+      add();
+      // Not at once: the row is around the items, and a browser reports it as a loop when their size
+      // changes the row's in the same frame.
+      let frame = 0;
+      const observer = new ResizeObserver(() => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(add);
+      });
       for (const item of all) observer.observe(item);
-      return () => observer.disconnect();
+      return () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+      };
     }, [keys.join()]);
 
     const draw = (at: number, key: string, place: Item["place"]) => (
