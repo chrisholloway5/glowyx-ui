@@ -1,0 +1,14 @@
+{
+  "id": "receipt-up",
+  "title": "Receipt with arrow up",
+  "category": "billing",
+  "tags": [
+    "upload receipt",
+    "receipt up",
+    "send receipt",
+    "raise receipt",
+    "upload proof of purchase",
+    "proof of purchase up"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-arrow-up" }]
+}

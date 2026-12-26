@@ -1,0 +1,14 @@
+{
+  "id": "receipt-plus",
+  "title": "Receipt with plus",
+  "category": "billing",
+  "tags": [
+    "add receipt",
+    "new receipt",
+    "create receipt",
+    "extra receipt",
+    "add proof of purchase",
+    "new proof of purchase"
+  ],
+  "shapes": [{ "part": "receipt" }, { "part": "badge-plus" }]
+}
