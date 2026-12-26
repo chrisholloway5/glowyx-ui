@@ -461,20 +461,24 @@ describe("ChangeReview", () => {
   });
 
   it("passes on classes, props and refs, and can be another element", () => {
-    const refs = [createRef<HTMLElement>(), createRef<HTMLElement>(), createRef<HTMLElement>()];
+    const refs = {
+      root: createRef<HTMLElement>(),
+      words: createRef<HTMLElement>(),
+      bar: createRef<HTMLDivElement>(),
+    };
     render(
       <ChangeReview
         before={before}
         after={after}
-        ref={refs[0]}
+        ref={refs.root}
         className="p-9"
         render={<section />}
       >
-        <ChangeReviewText ref={refs[1]} className="text-lg" lang="en" />
-        <ChangeReviewBar ref={refs[2]} className="w-full" data-testid="bar" />
+        <ChangeReviewText ref={refs.words} className="text-lg" lang="en" />
+        <ChangeReviewBar ref={refs.bar} className="w-full" data-testid="bar" />
       </ChangeReview>,
     );
-    const [root, words, bar] = refs.map(({ current }) => current);
+    const [root, words, bar] = [refs.root.current, refs.words.current, refs.bar.current];
     expect(root?.tagName).toBe("SECTION");
     expect(root).toHaveClass("p-9");
     expect(words).toHaveClass("text-lg");

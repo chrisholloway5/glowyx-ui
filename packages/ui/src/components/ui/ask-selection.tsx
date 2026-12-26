@@ -210,9 +210,9 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
   });
 
   /** The words stay marked, and the keys still open the bar for them. */
-  const close = useStableCallback((which: Marked, keepsMarked = true) => {
+  const close = useStableCallback((which: Marked, keepsMarked?: boolean) => {
     if (which !== marked) return;
-    leave(keepsMarked);
+    leave(keepsMarked ?? true);
     setMarked({ ...which, isShown: false });
     announce("");
   });
@@ -416,7 +416,7 @@ export const AskSelection = forwardRef<HTMLElement, AskSelectionProps>(function 
       children: (
         <>
           {children}
-          {/* Physical sides: it is moved by what the browser measured. */}
+          {/* Physical sides: left-0. It is moved from there by what the browser has measured. */}
           <div
             ref={origin}
             data-slot="ask-selection-place"

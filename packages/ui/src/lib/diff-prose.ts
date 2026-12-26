@@ -23,7 +23,7 @@ export interface DiffProseOptions {
    */
   granularity?: "word" | "sentence" | "paragraph" | undefined;
   /** The language of the text, for where a word or a sentence ends. Default: that of the computer. */
-  locale?: string | undefined;
+  locale?: Intl.LocalesArgument | undefined;
 }
 
 /** Some 20,000 words. Beyond this, words take longer than anybody waits. */

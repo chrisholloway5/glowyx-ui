@@ -623,7 +623,7 @@ export const ChangeReviewText = forwardRef<HTMLElement, ChangeReviewTextProps>(
       const isRightToLeft = getComputedStyle(pair).direction === "rtl";
       const wanted = isRightToLeft ? line.right - width : line.left;
       const x = Math.max(edges.left, Math.min(wanted, edges.right - width));
-      // Physical sides: it goes where the browser has drawn the words.
+      // By its left side, whichever way people read: that is what the browser has measured.
       pair.style.left = `${Math.round(x - edges.left)}px`;
       pair.style.top = `${Math.round((isAbove ? above : last.bottom + GAP) - edges.top)}px`;
     });
