@@ -1,0 +1,14 @@
+{
+  "id": "skull-ban",
+  "title": "Skull with stop sign",
+  "category": "games",
+  "tags": [
+    "blocked danger",
+    "no danger",
+    "forbidden danger",
+    "not allowed danger",
+    "blocked death",
+    "no death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-ban" }]
+}

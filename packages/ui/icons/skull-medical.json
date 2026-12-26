@@ -1,0 +1,14 @@
+{
+  "id": "skull-medical",
+  "title": "Skull with medical cross",
+  "category": "games",
+  "tags": [
+    "medical danger",
+    "health danger",
+    "danger for patients",
+    "emergency danger",
+    "medical death",
+    "health death"
+  ],
+  "shapes": [{ "part": "skull-beside" }, { "part": "badge-medical" }]
+}
