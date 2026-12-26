@@ -236,7 +236,7 @@ export default {
       inherits: {
         text: "Also takes the props of a button, such as variant and disabled. See",
         label: "Button",
-        href: "/components/button",
+        href: "/docs/components/button/",
       },
     },
     { component: "RegionPickerContent", rows: content, inherits: partsNote },
