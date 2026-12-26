@@ -184,7 +184,7 @@ interface SessionProps
   words: InlineAssistLabels;
   line: RefObject<HTMLInputElement | null>;
   /** What Escape does while there is something to lose. */
-  guard: RefObject<(() => void) | null>;
+  guard: { current: (() => void) | null };
   onClose: () => void;
 }
 
@@ -395,7 +395,7 @@ function Session({
           className="size-4 shrink-0 text-primary"
         />
         <input
-          ref={lineRef}
+          ref={lineRef as RefObject<HTMLInputElement>}
           type="text"
           role="combobox"
           aria-label={invite}
@@ -408,7 +408,7 @@ function Session({
           readOnly={isWriting}
           value={prompt}
           data-slot="inline-assist-input"
-          className="h-8 min-w-0 flex-1 bg-transparent text-base text-foreground outline-hidden placeholder:text-muted-foreground sm:text-sm"
+          className="h-8 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
           onChange={(event) => {
             setPrompt(event.target.value);
             setActive(-1);

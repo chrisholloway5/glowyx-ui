@@ -128,7 +128,7 @@ interface QuestionProps
   words: AnswerFeedbackLabels;
   isCard: boolean;
   /** The button that opened it, which gets the focus back. */
-  origin: RefObject<HTMLElement | null>;
+  origin: { current: HTMLElement | null };
   title: RefObject<HTMLParagraphElement | null>;
   onClose: (reason: AnswerFeedbackOpenDetails["reason"]) => void;
 }
@@ -242,7 +242,7 @@ const Question = forwardRef<HTMLElement, QuestionProps>(function Question(
               <>
                 <div data-slot="answer-feedback-head" className="flex items-start gap-2">
                   <p
-                    ref={title}
+                    ref={title as RefObject<HTMLParagraphElement>}
                     id={`${id}-title`}
                     tabIndex={-1}
                     data-slot="answer-feedback-title"

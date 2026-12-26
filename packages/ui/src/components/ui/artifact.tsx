@@ -431,7 +431,7 @@ export const ArtifactTitle = forwardRef<HTMLElement, ArtifactTitleProps>(functio
       children: (
         <>
           <Heading
-            ref={heading}
+            ref={heading as RefObject<HTMLHeadingElement>}
             id={`${id}-title`}
             tabIndex={-1}
             title={title}

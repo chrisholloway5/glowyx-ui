@@ -15,7 +15,12 @@ export default function InlineAssistVariant({ size, state }: CombinationOf<typeo
   }, [box, state]);
 
   return (
-    <div ref={setBox} data-state={state} className="relative h-64 w-104 max-w-full">
+    <div
+      ref={setBox}
+      data-size={size}
+      data-state={state}
+      className="relative h-64 w-104 max-w-full"
+    >
       <span ref={corner} className="absolute start-0 top-0" />
       {box && (
         <InlineAssist
