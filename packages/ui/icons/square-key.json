@@ -1,0 +1,17 @@
+{
+  "id": "square-key",
+  "title": "Square with key",
+  "category": "shapes",
+  "tags": [
+    "box access",
+    "box permission",
+    "unlock box",
+    "box credentials",
+    "square access",
+    "square permission"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

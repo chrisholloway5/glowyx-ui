@@ -1,0 +1,11 @@
+{
+  "id": "square-dots",
+  "title": "Square with three dots",
+  "category": "shapes",
+  "tags": ["more box", "box menu", "box pending", "other box", "more square", "square menu"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-dots", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ],
+  "allow": { "double": "three dots and a line are told apart at 16 px too" }
+}

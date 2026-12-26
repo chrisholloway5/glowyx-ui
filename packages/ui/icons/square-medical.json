@@ -1,0 +1,17 @@
+{
+  "id": "square-medical",
+  "title": "Square with medical cross",
+  "category": "shapes",
+  "tags": [
+    "medical box",
+    "health box",
+    "box for patients",
+    "emergency box",
+    "medical square",
+    "health square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-medical", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

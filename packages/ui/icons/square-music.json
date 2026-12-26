@@ -1,0 +1,10 @@
+{
+  "id": "square-music",
+  "title": "Square with note",
+  "category": "shapes",
+  "tags": ["box music", "box song", "box sound", "box audio", "square music", "square song"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-music", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

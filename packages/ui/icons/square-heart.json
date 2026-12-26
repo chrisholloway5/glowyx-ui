@@ -1,0 +1,10 @@
+{
+  "id": "square-heart",
+  "title": "Square with heart",
+  "category": "shapes",
+  "tags": ["loved box", "liked box", "box wishlist", "health box", "loved square", "liked square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-heart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

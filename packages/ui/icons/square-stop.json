@@ -1,0 +1,10 @@
+{
+  "id": "square-stop",
+  "title": "Square with stop",
+  "category": "shapes",
+  "tags": ["stop box", "end box", "halt box", "box ended", "stop square", "end square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-stop", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

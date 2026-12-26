@@ -1,0 +1,18 @@
+{
+  "id": "square-sparkle",
+  "title": "Square with spark",
+  "category": "shapes",
+  "tags": [
+    "box with ai",
+    "generate box",
+    "smart box",
+    "magic box",
+    "square with ai",
+    "generate square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-sparkle", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ],
+  "allow": { "double": "a sparkle has four points, a plus has four blunt arms" }
+}

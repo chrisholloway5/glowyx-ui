@@ -1,0 +1,10 @@
+{
+  "id": "square-cart",
+  "title": "Square with cart",
+  "category": "shapes",
+  "tags": ["buy box", "order box", "box in cart", "shop for box", "buy square", "order square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-cart", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

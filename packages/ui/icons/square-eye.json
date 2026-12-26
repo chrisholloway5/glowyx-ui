@@ -1,0 +1,10 @@
+{
+  "id": "square-eye",
+  "title": "Square with eye",
+  "category": "shapes",
+  "tags": ["view box", "preview box", "watch box", "visible box", "view square", "preview square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-eye", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

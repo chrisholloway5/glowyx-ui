@@ -1,0 +1,10 @@
+{
+  "id": "square-phone",
+  "title": "Square with phone",
+  "category": "shapes",
+  "tags": ["call box", "box by phone", "box hotline", "ring box", "call square", "square by phone"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-phone", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

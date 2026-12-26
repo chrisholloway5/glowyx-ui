@@ -1,0 +1,10 @@
+{
+  "id": "square-up",
+  "title": "Square with arrow up",
+  "category": "shapes",
+  "tags": ["upload box", "box up", "send box", "raise box", "upload square", "square up"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

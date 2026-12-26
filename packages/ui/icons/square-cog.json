@@ -1,0 +1,17 @@
+{
+  "id": "square-cog",
+  "title": "Square settings",
+  "category": "shapes",
+  "tags": [
+    "box settings",
+    "configure box",
+    "manage box",
+    "box options",
+    "square settings",
+    "configure square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-gear", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

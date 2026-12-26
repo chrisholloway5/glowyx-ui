@@ -1,0 +1,17 @@
+{
+  "id": "square-wifi",
+  "title": "Square with wireless signal",
+  "category": "shapes",
+  "tags": [
+    "wireless box",
+    "connected box",
+    "smart box",
+    "box online",
+    "wireless square",
+    "connected square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-wifi", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

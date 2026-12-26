@@ -3,12 +3,6 @@
   "title": "Minus in square",
   "category": "status",
   "tags": ["indeterminate", "mixed", "collapse", "partly selected"],
-  "shapes": [
-    {
-      "part": "square"
-    },
-    {
-      "part": "mark-minus"
-    }
-  ]
+  "shapes": [{ "part": "square" }, { "part": "mark-minus" }],
+  "allow": { "double": "three dots and a line are told apart at 16 px too" }
 }

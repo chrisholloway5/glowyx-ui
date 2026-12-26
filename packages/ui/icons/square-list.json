@@ -1,0 +1,10 @@
+{
+  "id": "square-list",
+  "title": "Square with list",
+  "category": "shapes",
+  "tags": ["box list", "box contents", "all box", "box index", "square list", "square contents"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-list", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "square-lock",
+  "title": "Square with lock",
+  "category": "shapes",
+  "tags": [
+    "private box",
+    "locked box",
+    "protected box",
+    "secure box",
+    "private square",
+    "locked square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-lock", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

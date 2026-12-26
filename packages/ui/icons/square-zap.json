@@ -1,0 +1,17 @@
+{
+  "id": "square-zap",
+  "title": "Square with bolt",
+  "category": "shapes",
+  "tags": [
+    "fast box",
+    "instant box",
+    "box power",
+    "box automation",
+    "fast square",
+    "instant square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-bolt", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

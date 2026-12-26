@@ -1,0 +1,10 @@
+{
+  "id": "square-drop",
+  "title": "Square with drop",
+  "category": "shapes",
+  "tags": ["box water", "wet box", "box moisture", "box liquid", "square water", "wet square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-drop", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

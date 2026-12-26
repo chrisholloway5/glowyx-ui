@@ -1,0 +1,17 @@
+{
+  "id": "square-at",
+  "title": "Square with at sign",
+  "category": "shapes",
+  "tags": [
+    "box mention",
+    "box address",
+    "box handle",
+    "tag in box",
+    "square mention",
+    "square address"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-at", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
