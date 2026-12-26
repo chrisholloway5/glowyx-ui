@@ -25,6 +25,7 @@ import { cardClasses } from "../../lib/card-classes.js";
 import { formatDate, formatDateRange } from "../../lib/date-format.js";
 import { daysBetween, type PlainDate } from "../../lib/date-utils.js";
 import {
+  clockOffset,
   type DeliveryDay,
   deliveryDays,
   deliveryMoment,
@@ -157,7 +158,8 @@ export interface DeliveryEstimateOwnProps
   onExpire?: ((way: number) => void) | undefined;
   /**
    * The time on your server, for visitors whose clock is wrong. Only what passes from then on is measured
-   * here. Pass one that is new, and not that of a page from a cache.
+   * here, also when it is drawn a second time with the same one. Pass one that is new, and not that of a
+   * page from a cache.
    */
   now?: InstantLike | undefined;
   /** Where the days are counted. Default: that of DateSettingsProvider, else the visitor's. */
@@ -360,24 +362,26 @@ function Way({ way, index }: { way: DeliveryWay; index: number }) {
 
   // Without anybody to ask for new dates a placeholder would stand there for good.
   const isWaiting = isLoading || (isOver && onExpire !== undefined);
-  const arrival = arrivesText ? (
-    <span data-slot="delivery-estimate-day" dir="auto" className="font-semibold text-foreground">
-      {arrivesText}
-    </span>
-  ) : isOver && !isWaiting ? (
-    <span data-slot="delivery-estimate-later">{words.later}</span>
-  ) : (
-    (day || isWaiting) && (
-      <Sentence
-        slot="delivery-estimate-day"
-        words={words.arrives}
-        part={day?.seen ?? formatDate(SOME_DAY, { locale, parts: full })}
-        read={day?.read}
-        time={day?.time}
-        partClassName="font-semibold text-foreground"
-      />
-    )
-  );
+  const arrival =
+    isOver && !isWaiting ? (
+      // Words of the page's own were a promise too.
+      <span data-slot="delivery-estimate-later">{words.later}</span>
+    ) : arrivesText ? (
+      <span data-slot="delivery-estimate-day" dir="auto" className="font-semibold text-foreground">
+        {arrivesText}
+      </span>
+    ) : (
+      (day || isWaiting) && (
+        <Sentence
+          slot="delivery-estimate-day"
+          words={words.arrives}
+          part={day?.seen ?? formatDate(SOME_DAY, { locale, parts: full })}
+          read={day?.read}
+          time={day?.time}
+          partClassName="font-semibold text-foreground"
+        />
+      )
+    );
   const shownArrival = isWaiting ? (
     <span data-slot="delivery-estimate-waiting" className="relative inline-block max-w-full">
       <span data-slot="delivery-estimate-loading" className="sr-only">
@@ -506,7 +510,7 @@ export const DeliveryEstimate = forwardRef<HTMLElement, DeliveryEstimateProps>(
     const given = now === undefined ? null : epochOf(now);
     const [offset, setOffset] = useState<number | null>(null);
     useIsomorphicLayoutEffect(() => {
-      setOffset(given === null ? 0 : given - Date.now());
+      setOffset(given === null ? 0 : clockOffset(given));
     }, [given]);
 
     const [open, setOpen] = useState(false);

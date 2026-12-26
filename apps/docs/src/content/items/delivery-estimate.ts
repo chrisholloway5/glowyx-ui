@@ -179,7 +179,7 @@ export default {
     {
       id: "clock",
       title: "Whose clock",
-      text: "A visitor's clock may be wrong by minutes or by a day. Pass the time on your server as `now`, together with the dates, and only the time that passes from then on is measured here. A page from a cache brings an old `now`: ask for the dates and the time once the page is there. What the server draws has the day, and only the room for the time left, which comes in when the page wakes.",
+      text: "A visitor's clock may be wrong by minutes or by a day. Pass the time on your server as `now`, together with the dates, and only the time that passes from then on is measured here. Drawn a second time with the same `now`, as in a tab that is opened again, it goes on from the first time. A page from a cache brings an old one: ask for the dates and the time once the page is there. What the server draws has the day, and only the room for the time left, which comes in when the page wakes.",
     },
     {
       id: "place",

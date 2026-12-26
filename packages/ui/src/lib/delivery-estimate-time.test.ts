@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { deliveryDays, deliveryMoment } from "./delivery-estimate-time.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { clockOffset, deliveryDays, deliveryMoment } from "./delivery-estimate-time.js";
 
 const zone = "Europe/Vienna";
 const at = (text: string) => Date.parse(text);
@@ -16,6 +16,30 @@ describe("deliveryDays", () => {
 
   it("puts the first of two days first", () => {
     expect(deliveryDays(["2027-01-08", "2027-01-06"], zone)).toEqual(["2027-01-06", "2027-01-08"]);
+  });
+});
+
+describe("clockOffset", () => {
+  const start = at("2027-01-04T10:00:00Z");
+  beforeEach(() => {
+    vi.useFakeTimers({ now: start });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("is that of the moment in which the time came", () => {
+    expect(clockOffset(start + 90_000)).toBe(90_000);
+    vi.setSystemTime(start + 60_000);
+    expect(clockOffset(start + 90_000)).toBe(90_000);
+    expect(clockOffset(start + 60_000)).toBe(0);
+  });
+
+  it("forgets the oldest one day, so that a page left open doesn't grow", () => {
+    for (let one = 1; one <= 100; one++) clockOffset(start + one);
+    vi.setSystemTime(start + 60_000);
+    expect(clockOffset(start + 100)).toBe(100);
+    expect(clockOffset(start + 1)).toBe(1 - 60_000);
   });
 });
 

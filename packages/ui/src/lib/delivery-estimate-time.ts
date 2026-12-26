@@ -22,6 +22,26 @@ export function deliveryDays(
   return [first, last];
 }
 
+/** How far each `now` was ahead of the visitor's clock when it came. */
+const offsets = new Map<number, number>();
+/** So many are kept: a page has one, or one for each answer of its server. */
+const KEPT = 50;
+
+/**
+ * How far the server's clock is ahead of the visitor's. A `now` is true only in the moment it comes. When
+ * the estimate is drawn a second time with the same one, as in a tab that is opened again, the time has
+ * gone on, and would else begin again from there.
+ */
+export function clockOffset(now: number): number {
+  const known = offsets.get(now);
+  if (known !== undefined) return known;
+  const offset = now - Date.now();
+  const [oldest] = offsets.keys();
+  if (oldest !== undefined && offsets.size >= KEPT) offsets.delete(oldest);
+  offsets.set(now, offset);
+  return offset;
+}
+
 export interface DeliveryMoment {
   /** The day it is there. */
   today: PlainDate;

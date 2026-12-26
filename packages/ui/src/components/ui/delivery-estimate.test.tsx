@@ -133,7 +133,9 @@ describe("the time left", () => {
 
   it("follows the given time, and not a clock that is wrong", async () => {
     vi.setSystemTime(Date.parse("2027-01-04T18:30:00+01:00"));
-    const { rerender } = render(estimate({ arrives: "2027-01-05", orderBy: TWO, now: NOW }));
+    // Each test with a time of its own, as the page remembers when one came.
+    const now = "2027-01-04T10:47:59+01:00";
+    const { rerender } = render(estimate({ arrives: "2027-01-05", orderBy: TWO, now }));
     expect(seen()).toBe("Arrives tomorrow, 5 January · Order within 3 hrs 12 mins");
     await pass(HOUR);
     expect(seen()).toContain("Order within 2 hrs 12 mins");
@@ -141,6 +143,19 @@ describe("the time left", () => {
     rerender(estimate({ arrives: "2027-01-05", orderBy: TWO, now: "2027-01-04T12:00:00+01:00" }));
     await pass(0);
     expect(seen()).toContain("Order within 2 hrs");
+  });
+
+  it("goes on when it is drawn a second time with the same time of the server", async () => {
+    const now = "2027-01-04T10:47:58+01:00";
+    const again = estimate({ arrives: "2027-01-05", orderBy: TWO, now });
+    const { unmount } = render(again);
+    await pass(HOUR);
+    // Another tab of the page, and back.
+    unmount();
+    await pass(HOUR);
+    render(<StrictMode>{again}</StrictMode>);
+    await pass(0);
+    expect(seen()).toContain("Order within 1 hr 12 mins");
   });
 
   it("is right again when a tab wakes that has slept", async () => {
@@ -188,6 +203,13 @@ describe("when the time is over", () => {
     render(estimate({ arrives: "2027-01-05", orderBy: TWO, price: 0 }));
     await pass(4 * HOUR);
     expect(seen()).toBe("The day is shown at the checkout · Free delivery");
+  });
+
+  it("claims words of the page's own no longer either", async () => {
+    render(estimate({ arrivesText: "Ready to collect today", orderBy: TWO }));
+    expect(seen()).toBe("Ready to collect today · Order within 3 hrs 12 mins");
+    await pass(4 * HOUR);
+    expect(seen()).toBe("The day is shown at the checkout");
   });
 
   it("holds for a day that has passed too, on a page left open", async () => {
