@@ -1,0 +1,14 @@
+{
+  "id": "terminal-zap",
+  "title": "Terminal with bolt",
+  "category": "development",
+  "tags": [
+    "fast command line",
+    "instant command line",
+    "command line power",
+    "command line automation",
+    "fast console",
+    "instant console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-bolt" }]
+}

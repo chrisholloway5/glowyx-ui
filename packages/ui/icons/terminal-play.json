@@ -1,0 +1,14 @@
+{
+  "id": "terminal-play",
+  "title": "Terminal with play",
+  "category": "development",
+  "tags": [
+    "start command line",
+    "run command line",
+    "play command line",
+    "resume command line",
+    "start console",
+    "run console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-play" }]
+}

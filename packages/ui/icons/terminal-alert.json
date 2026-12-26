@@ -1,0 +1,14 @@
+{
+  "id": "terminal-alert",
+  "title": "Terminal with alert",
+  "category": "development",
+  "tags": [
+    "command line warning",
+    "command line problem",
+    "command line error",
+    "check command line",
+    "console warning",
+    "console problem"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-alert" }]
+}

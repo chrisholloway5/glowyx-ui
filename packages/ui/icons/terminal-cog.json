@@ -1,0 +1,14 @@
+{
+  "id": "terminal-cog",
+  "title": "Terminal settings",
+  "category": "development",
+  "tags": [
+    "command line settings",
+    "configure command line",
+    "manage command line",
+    "command line options",
+    "console settings",
+    "configure console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-gear" }]
+}

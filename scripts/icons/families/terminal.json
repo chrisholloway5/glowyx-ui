@@ -1,0 +1,28 @@
+{
+  "id": "terminal",
+  "title": "Terminal",
+  "category": "development",
+  "names": ["command line", "console"],
+  "shapes": [{ "part": "terminal-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "play",
+    "search",
+    "pause",
+    "clock",
+    "stop",
+    "lock",
+    "zap",
+    "cog",
+    "user",
+    "code",
+    "sparkle",
+    "key",
+    "down",
+    "up",
+    "sync"
+  ]
+}

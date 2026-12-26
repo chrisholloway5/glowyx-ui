@@ -1,0 +1,14 @@
+{
+  "id": "terminal-plus",
+  "title": "Terminal with plus",
+  "category": "development",
+  "tags": [
+    "add command line",
+    "new command line",
+    "create command line",
+    "extra command line",
+    "add console",
+    "new console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-plus" }]
+}

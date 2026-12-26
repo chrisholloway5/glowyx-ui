@@ -3,18 +3,5 @@
   "title": "Terminal",
   "category": "development",
   "tags": ["console", "command line", "cli", "shell", "bash"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
-    },
-    {
-      "role": "cut",
-      "points": [[6.75, 8.25], [10.5, 12], [6.75, 15.75]]
-    },
-    {
-      "role": "cut",
-      "line": [12.75, 15.75, 17.25, 15.75]
-    }
-  ]
+  "shapes": [{ "part": "terminal" }]
 }

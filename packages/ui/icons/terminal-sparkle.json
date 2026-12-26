@@ -1,0 +1,14 @@
+{
+  "id": "terminal-sparkle",
+  "title": "Terminal with spark",
+  "category": "development",
+  "tags": [
+    "command line with ai",
+    "generate command line",
+    "smart command line",
+    "magic command line",
+    "console with ai",
+    "generate console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-sparkle" }]
+}

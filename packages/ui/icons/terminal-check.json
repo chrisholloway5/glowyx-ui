@@ -1,0 +1,14 @@
+{
+  "id": "terminal-check",
+  "title": "Terminal with check",
+  "category": "development",
+  "tags": [
+    "command line done",
+    "approved command line",
+    "confirmed command line",
+    "command line complete",
+    "console done",
+    "approved console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-check" }]
+}

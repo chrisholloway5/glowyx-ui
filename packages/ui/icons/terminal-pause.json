@@ -1,0 +1,14 @@
+{
+  "id": "terminal-pause",
+  "title": "Terminal with pause",
+  "category": "development",
+  "tags": [
+    "pause command line",
+    "command line on hold",
+    "hold command line",
+    "suspended command line",
+    "pause console",
+    "console on hold"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-pause" }]
+}

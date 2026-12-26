@@ -1,0 +1,14 @@
+{
+  "id": "terminal-x",
+  "title": "Terminal with cross",
+  "category": "development",
+  "tags": [
+    "delete command line",
+    "cancel command line",
+    "command line failed",
+    "close command line",
+    "delete console",
+    "cancel console"
+  ],
+  "shapes": [{ "part": "terminal-beside" }, { "part": "badge-cross" }]
+}
