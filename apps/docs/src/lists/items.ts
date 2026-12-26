@@ -682,6 +682,7 @@ import paymentMarkItem from "../content/items/payment-mark.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
 import permissionPromptItem from "../content/items/permission-prompt.ts";
+import personPartsItem from "../content/items/person-parts.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
@@ -745,8 +746,11 @@ import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import questionFlowItem from "../content/items/question-flow.ts";
+import questionListItem from "../content/items/question-list.ts";
+import questionListTextItem from "../content/items/question-list-text.ts";
 import questionMatrixItem from "../content/items/question-matrix.ts";
 import quickExitItem from "../content/items/quick-exit.ts";
+import quotePartsItem from "../content/items/quote-parts.ts";
 import radarChartItem from "../content/items/radar-chart.ts";
 import radarChartLayoutItem from "../content/items/radar-chart-layout.ts";
 import radialBarChartItem from "../content/items/radial-bar-chart.ts";
@@ -1291,9 +1295,12 @@ export const items = listOf(
   itemListItem,
   kbdItem,
   meterItem,
+  personPartsItem,
   pollItem,
   productIllustrationsItem,
   qrCodeItem,
+  questionListItem,
+  quotePartsItem,
   reactionsItem,
   showMoreItem,
   sortableListItem,
@@ -2172,6 +2179,7 @@ export const items = listOf(
   qrCodeRefreshItem,
   qrEncodeItem,
   queryConditionsItem,
+  questionListTextItem,
   radarChartLayoutItem,
   radialBarRingsItem,
   rangeBarMathItem,

@@ -1565,6 +1565,10 @@
       "types": "./dist/components/ui/permission-prompt.d.ts",
       "default": "./dist/components/ui/permission-prompt.js"
     },
+    "./person-parts": {
+      "types": "./dist/components/ui/person-parts.d.ts",
+      "default": "./dist/components/ui/person-parts.js"
+    },
     "./phone-input": {
       "types": "./dist/components/ui/phone-input.d.ts",
       "default": "./dist/components/ui/phone-input.js"
@@ -1725,6 +1729,14 @@
       "types": "./dist/components/ui/question-flow.d.ts",
       "default": "./dist/components/ui/question-flow.js"
     },
+    "./question-list": {
+      "types": "./dist/components/ui/question-list.d.ts",
+      "default": "./dist/components/ui/question-list.js"
+    },
+    "./question-list-text": {
+      "types": "./dist/lib/question-list-text.d.ts",
+      "default": "./dist/lib/question-list-text.js"
+    },
     "./question-matrix": {
       "types": "./dist/components/ui/question-matrix.d.ts",
       "default": "./dist/components/ui/question-matrix.js"
@@ -1732,6 +1744,10 @@
     "./quick-exit": {
       "types": "./dist/components/ui/quick-exit.d.ts",
       "default": "./dist/components/ui/quick-exit.js"
+    },
+    "./quote-parts": {
+      "types": "./dist/components/ui/quote-parts.d.ts",
+      "default": "./dist/components/ui/quote-parts.js"
     },
     "./radar-chart": {
       "types": "./dist/components/charts/radar-chart.d.ts",

@@ -1577,6 +1577,18 @@
       ]
     },
     {
+      "name": "person-parts",
+      "type": "registry:ui",
+      "title": "Person Parts",
+      "description": "A colleague's picture, name, role and links, for team pages of every shape.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/person-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "poll",
       "type": "registry:ui",
       "title": "Poll",
@@ -1608,6 +1620,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question-list",
+      "type": "registry:ui",
+      "title": "Question List",
+      "description": "Questions that open to their answers, with an address for each one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/question-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quote-parts",
+      "type": "registry:ui",
+      "title": "Quote Parts",
+      "description": "A customer's words with who said them, where and when, and a mark on sample text.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/quote-parts.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12760,6 +12796,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/query-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "question-list-text",
+      "type": "registry:lib",
+      "title": "Question List Text",
+      "description": "Finds words in questions and their answers, and gives an answer in plain words.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/question-list-text.ts",
           "type": "registry:lib"
         }
       ]

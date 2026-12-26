@@ -3708,6 +3708,29 @@ export {
   usePermission,
 } from "./components/ui/permission-prompt.js";
 export {
+  type Person,
+  PersonCard,
+  type PersonCardOwnProps,
+  type PersonCardProps,
+  type PersonLabels,
+  type PersonLink,
+  PersonLinks,
+  type PersonLinksOwnProps,
+  type PersonLinksProps,
+  PersonMedia,
+  type PersonMediaOwnProps,
+  type PersonMediaProps,
+  PersonName,
+  type PersonNameOwnProps,
+  type PersonNameProps,
+  PersonRole,
+  type PersonRoleOwnProps,
+  type PersonRoleProps,
+  PersonText,
+  type PersonTextOwnProps,
+  type PersonTextProps,
+} from "./components/ui/person-parts.js";
+export {
   PhoneInput,
   type PhoneInputDetails,
   type PhoneInputLabels,
@@ -4072,6 +4095,15 @@ export {
   useQuestionFlow,
 } from "./components/ui/question-flow.js";
 export {
+  QuestionItem,
+  type QuestionItemOwnProps,
+  type QuestionItemProps,
+  QuestionList,
+  type QuestionListLabels,
+  type QuestionListOwnProps,
+  type QuestionListProps,
+} from "./components/ui/question-list.js";
+export {
   QuestionMatrix,
   type QuestionMatrixChangeDetails,
   type QuestionMatrixColumn,
@@ -4089,6 +4121,25 @@ export {
   type QuickExitOwnProps,
   type QuickExitProps,
 } from "./components/ui/quick-exit.js";
+export {
+  SampleNotice,
+  type SampleNoticeProps,
+  type Testimonial,
+  TestimonialFigure,
+  type TestimonialFigureOwnProps,
+  type TestimonialFigureProps,
+  type TestimonialLabels,
+  TestimonialPerson,
+  type TestimonialPersonOwnProps,
+  type TestimonialPersonProps,
+  TestimonialSource,
+  type TestimonialSourceOwnProps,
+  type TestimonialSourceProps,
+  type TestimonialSpeaker,
+  TestimonialText,
+  type TestimonialTextOwnProps,
+  type TestimonialTextProps,
+} from "./components/ui/quote-parts.js";
 export {
   RadioGroup,
   RadioGroupItem,
@@ -6639,6 +6690,12 @@ export {
   testCondition,
   testQuery,
 } from "./lib/query-conditions.js";
+export {
+  matchQuestions,
+  type Question,
+  type QuestionHit,
+  questionText,
+} from "./lib/question-list-text.js";
 export { debounce, type RateLimited, throttle } from "./lib/rate-limit.js";
 export { type ReadSpamTrapOptions, readSpamTrap, type SpamVerdict } from "./lib/read-spam-trap.js";
 export {

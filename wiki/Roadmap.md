@@ -80,14 +80,14 @@ No new components, and an app that uses 0.2.0 doesn't have to change.
 
 <!-- sync:next -->
 
-## 0.3.0: from 416 components to 500
+## 0.3.0: from 416 components to 503
 
 **Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 500 | 84 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 24,626 | 4,442 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 503 | 87 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 24,689 | 4,505 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 0 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 103 | 1 | Among the new ones: [useEventDrag](https://glowyx-ui.com/docs/hooks/use-event-drag/) |
 | [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 0 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
@@ -102,7 +102,7 @@ The groups with something new:
 |:---|---:|---:|:---|
 | [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 75 | 9 | [Unit Input](https://glowyx-ui.com/docs/components/unit-input/), [Schema Form](https://glowyx-ui.com/docs/components/schema-form/), [Checkbox Tree](https://glowyx-ui.com/docs/components/checkbox-tree/), [Signature Pad](https://glowyx-ui.com/docs/components/signature-pad/), [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/), [Floating Label](https://glowyx-ui.com/docs/components/floating-label/) |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 32 | 11 | [Countdown](https://glowyx-ui.com/docs/components/countdown/), [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/), [Date Text Input](https://glowyx-ui.com/docs/components/date-text-input/), [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/), [Time Grid](https://glowyx-ui.com/docs/components/time-grid/), [Time Slots](https://glowyx-ui.com/docs/components/time-slots/) |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 39 | 6 | [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Feed](https://glowyx-ui.com/docs/components/feed/), [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/), [Swipe Actions](https://glowyx-ui.com/docs/components/swipe-actions/), [Data Table Export](https://glowyx-ui.com/docs/components/data-table-export/) |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 42 | 9 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/), [Person Parts](https://glowyx-ui.com/docs/components/person-parts/), [Diff Viewer](https://glowyx-ui.com/docs/components/diff-viewer/), [Article Parts](https://glowyx-ui.com/docs/components/article-parts/), [Question List](https://glowyx-ui.com/docs/components/question-list/), [Feed](https://glowyx-ui.com/docs/components/feed/) |
 | [Media](https://glowyx-ui.com/docs/categories/media/) | 27 | 3 | [Logo](https://glowyx-ui.com/docs/components/logo/), [File Preview](https://glowyx-ui.com/docs/components/file-preview/), [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) |
 | [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 34 | 6 | [Navigation Menu](https://glowyx-ui.com/docs/components/navigation-menu/), [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/), [Command Palette](https://glowyx-ui.com/docs/components/command-palette/), [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/), [Synced Tabs](https://glowyx-ui.com/docs/components/tabs-sync/), [Route Announcer](https://glowyx-ui.com/docs/components/route-announcer/) |
 | [Layout](https://glowyx-ui.com/docs/categories/layout/) | 19 | 2 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/), [Section Parts](https://glowyx-ui.com/docs/components/section-parts/) |
