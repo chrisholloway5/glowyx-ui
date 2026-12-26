@@ -81,9 +81,8 @@ const separateBorders = {
     // Not from a table around this one.
     "[:where(&)]:[--glowyx-table-cell-line:initial] [:where(&)]:[--glowyx-table-cell-style:initial] [:where(&)]:[--glowyx-table-cell-color:initial]",
     "has-[>*>tr>[data-pin]]:[--glowyx-table-cell-line:var(--glowyx-table-line,var(--glowyx-line,1px))] has-[>*>tr>[data-pin]]:[--glowyx-table-cell-style:solid] has-[>*>tr>[data-pin]]:[--glowyx-table-cell-color:var(--border)]",
-    "[:where(&)>*>:where(tr)>*]:[border-color:var(--glowyx-table-cell-color,revert-layer)]",
-    "[:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-width:var(--glowyx-table-cell-line,revert-layer)] [:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-style:var(--glowyx-table-cell-style,revert-layer)]",
-    "[:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-width:var(--glowyx-table-cell-line,revert-layer)] [:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-style:var(--glowyx-table-cell-style,revert-layer)]",
+    "[:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-width:var(--glowyx-table-cell-line,revert-layer)] [:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-style:var(--glowyx-table-cell-style,revert-layer)] [:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-color:var(--glowyx-table-cell-color,revert-layer)]",
+    "[:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-width:var(--glowyx-table-cell-line,revert-layer)] [:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-style:var(--glowyx-table-cell-style,revert-layer)] [:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-color:var(--glowyx-table-cell-color,revert-layer)]",
   ),
 };
 

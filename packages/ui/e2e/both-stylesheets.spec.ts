@@ -80,13 +80,35 @@ const linesIn = (page: Page, name: string, selector: string, side: string) =>
       side,
     );
 
+const red = "rgb(255, 0, 0)";
+const grey = "rgb(229, 231, 235)";
+
 for (const route of ["styles.css", "Tailwind"]) {
   test.describe(`with ${route}`, () => {
+    // styles.css has no red, so an app without Tailwind writes that class itself.
+    const apps = `.divide-red-500>:not(:last-child){border-color:${red}}`;
+    const classes = ["border", "divide-x", "divide-x-0", "divide-border", "divide-red-500"];
+
     test.beforeEach(async ({ page }) => {
-      await openOwn(page);
+      await openOwn(page, { host: apps });
       if (route === "Tailwind") {
-        await wear(page, await withTailwind(["divide-x", "divide-x-0", "divide-border"]));
+        await wear(page, `${await withTailwind(classes)}:root{--color-red-500:${red}}`);
       }
+    });
+
+    test("the lines an app draws between the cells of a table keep their colour", async ({
+      page,
+    }) => {
+      expect(await linesIn(page, "divided-row", "td", "right")).toEqual([red, "none", red, "none"]);
+    });
+
+    test("a row without a pinned cell has the line of the others", async ({ page }) => {
+      const line = await computedColor(page, "var(--border)");
+      expect(await linesIn(page, "pinned", "th,td", "bottom")).toEqual([
+        ...[line, line, line, line, line],
+        ...["none", "none", "none"],
+      ]);
+      expect(await linesIn(page, "pinned", "tfoot td", "top")).toEqual([line]);
     });
 
     test("the columns of a TimePicker have a line between them, or none with divide-x-0", async ({
@@ -111,3 +133,19 @@ for (const route of ["styles.css", "Tailwind"]) {
     });
   });
 }
+
+test("a border on the cells has one colour, that of an app's rule for all elements", async ({
+  page,
+}) => {
+  await openOwn(page);
+  // Before styles.css, as in an app that loads it last.
+  await page.evaluate((css) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.prepend(style);
+  }, `*{border-color:${grey}}`);
+  for (const side of ["top", "right", "bottom", "left"]) {
+    const colours = await linesIn(page, "framed-cells", "td", side);
+    expect(colours, side).toEqual([grey, grey, grey, grey]);
+  }
+});

@@ -1,6 +1,13 @@
 // Lines that an app gives our parts with a class, for both-stylesheets.spec.ts.
 import {
   Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
   TimePicker,
   TimePickerColumns,
   TimePickerContent,
@@ -8,6 +15,52 @@ import {
 } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+
+interface RowsProps {
+  row?: string;
+  cell?: string;
+}
+
+function Rows({ row, cell }: RowsProps) {
+  return ["Ada", "Ben"].map((name) => (
+    <TableRow key={name} className={row}>
+      <TableCell className={cell}>{name}</TableCell>
+      <TableCell className={cell}>12</TableCell>
+    </TableRow>
+  ));
+}
+
+/** The second row has no pinned cell, so its line comes from the table. */
+function Pinned() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead pin="start">Name</TableHead>
+          <TableHead>Sum</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell pin="start">Ada</TableCell>
+          <TableCell>12</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell colSpan={2}>Paid</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell pin="start">Ben</TableCell>
+          <TableCell>12</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={2}>24</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  );
+}
 
 const Case = ({ name, children }: { name: string; children: ReactNode }) => (
   <section data-testid={name} style={{ width: 400 }}>
@@ -18,6 +71,23 @@ const Case = ({ name, children }: { name: string; children: ReactNode }) => (
 function App() {
   return (
     <main>
+      <Case name="divided-row">
+        <Table>
+          <TableBody>
+            <Rows row="divide-x divide-red-500" />
+          </TableBody>
+        </Table>
+      </Case>
+      <Case name="framed-cells">
+        <Table>
+          <TableBody>
+            <Rows cell="border" />
+          </TableBody>
+        </Table>
+      </Case>
+      <Case name="pinned">
+        <Pinned />
+      </Case>
       <Case name="words">
         <Stack direction="row" className="divide-x divide-border">
           <span>One</span>
