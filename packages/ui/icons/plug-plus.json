@@ -1,0 +1,14 @@
+{
+  "id": "plug-plus",
+  "title": "Plug with plus",
+  "category": "energy",
+  "tags": [
+    "add plug",
+    "new plug",
+    "create plug",
+    "extra plug",
+    "add power connection",
+    "new power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-plus" }]
+}

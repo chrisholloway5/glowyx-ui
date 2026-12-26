@@ -1,0 +1,14 @@
+{
+  "id": "plug-sync",
+  "title": "Plug with round arrow",
+  "category": "energy",
+  "tags": [
+    "refresh plug",
+    "sync plug",
+    "update plug",
+    "renew plug",
+    "refresh power connection",
+    "sync power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-sync" }]
+}

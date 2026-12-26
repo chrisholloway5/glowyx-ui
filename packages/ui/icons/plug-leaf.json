@@ -1,0 +1,14 @@
+{
+  "id": "plug-leaf",
+  "title": "Plug with leaf",
+  "category": "energy",
+  "tags": [
+    "green plug",
+    "eco plug",
+    "sustainable plug",
+    "natural plug",
+    "green power connection",
+    "eco power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-leaf" }]
+}

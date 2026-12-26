@@ -1,0 +1,14 @@
+{
+  "id": "plug-alert",
+  "title": "Plug with alert",
+  "category": "energy",
+  "tags": [
+    "plug warning",
+    "plug problem",
+    "plug error",
+    "check plug",
+    "power connection warning",
+    "power connection problem"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-alert" }]
+}

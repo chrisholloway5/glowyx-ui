@@ -1,0 +1,14 @@
+{
+  "id": "plug-search",
+  "title": "Plug search",
+  "category": "energy",
+  "tags": [
+    "find plug",
+    "look for plug",
+    "browse plug",
+    "plug lookup",
+    "find power connection",
+    "look for power connection"
+  ],
+  "shapes": [{ "part": "plug" }, { "part": "badge-search" }]
+}
