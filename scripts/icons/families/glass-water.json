@@ -1,0 +1,8 @@
+{
+  "id": "glass-water",
+  "title": "Glass of water",
+  "category": "drinks",
+  "names": ["water", "glass"],
+  "shapes": [{ "part": "glass-water" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "drop", "heart", "snow"]
+}

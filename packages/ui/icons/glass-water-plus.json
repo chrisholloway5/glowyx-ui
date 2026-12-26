@@ -1,0 +1,7 @@
+{
+  "id": "glass-water-plus",
+  "title": "Glass of water with plus",
+  "category": "drinks",
+  "tags": ["add water", "new water", "create water", "extra water", "add glass", "new glass"],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-plus" }]
+}
