@@ -1,0 +1,14 @@
+{
+  "id": "wallet-user",
+  "title": "Wallet with person",
+  "category": "payments",
+  "tags": [
+    "my purse",
+    "assigned purse",
+    "purse owner",
+    "personal purse",
+    "my balance",
+    "assigned balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-user" }]
+}

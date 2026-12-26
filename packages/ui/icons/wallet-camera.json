@@ -1,0 +1,14 @@
+{
+  "id": "wallet-camera",
+  "title": "Wallet with camera",
+  "category": "payments",
+  "tags": [
+    "photo of purse",
+    "purse picture",
+    "scan purse",
+    "purse snapshot",
+    "photo of balance",
+    "balance picture"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-camera" }]
+}

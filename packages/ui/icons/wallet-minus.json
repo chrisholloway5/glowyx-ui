@@ -1,0 +1,14 @@
+{
+  "id": "wallet-minus",
+  "title": "Wallet with minus",
+  "category": "payments",
+  "tags": [
+    "remove purse",
+    "take away purse",
+    "fewer purse",
+    "less purse",
+    "remove balance",
+    "take away balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-minus" }]
+}

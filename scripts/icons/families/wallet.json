@@ -1,0 +1,28 @@
+{
+  "id": "wallet",
+  "title": "Wallet",
+  "category": "payments",
+  "names": ["purse", "balance"],
+  "shapes": [{ "part": "wallet-beside" }],
+  "badges": [
+    "check",
+    "x",
+    "alert",
+    "swap",
+    "minus",
+    "zap",
+    "search",
+    "code",
+    "clock",
+    "key",
+    "star",
+    "wifi",
+    "heart",
+    "camera",
+    "user",
+    "trend",
+    "lock",
+    "chart",
+    "dollar"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wallet-chart",
+  "title": "Wallet with bars",
+  "category": "payments",
+  "tags": [
+    "purse statistics",
+    "purse report",
+    "purse analytics",
+    "purse numbers",
+    "balance statistics",
+    "balance report"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-chart" }]
+}

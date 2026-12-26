@@ -1,0 +1,14 @@
+{
+  "id": "wallet-alert",
+  "title": "Wallet with alert",
+  "category": "payments",
+  "tags": [
+    "purse warning",
+    "purse problem",
+    "purse error",
+    "check purse",
+    "balance warning",
+    "balance problem"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-alert" }]
+}

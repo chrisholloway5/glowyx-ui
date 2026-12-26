@@ -1,0 +1,14 @@
+{
+  "id": "wallet-check",
+  "title": "Wallet with check",
+  "category": "payments",
+  "tags": [
+    "purse done",
+    "approved purse",
+    "confirmed purse",
+    "purse complete",
+    "balance done",
+    "approved balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-check" }]
+}

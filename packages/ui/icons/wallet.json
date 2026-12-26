@@ -3,14 +3,5 @@
   "title": "Wallet",
   "category": "commerce",
   "tags": ["money", "balance", "payment", "funds", "purse"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
-    },
-    {
-      "role": "cut",
-      "path": "M21.75 9.75h-5.25a2.25 2.25 0 0 0 0 4.5h5.25"
-    }
-  ]
+  "shapes": [{ "part": "wallet" }]
 }

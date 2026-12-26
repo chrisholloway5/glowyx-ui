@@ -3,23 +3,5 @@
   "title": "Wallet with plus",
   "category": "commerce",
   "tags": ["top up", "add funds", "deposit", "add balance"],
-  "shapes": [
-    {
-      "role": "body",
-      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
-    },
-    {
-      "role": "cut",
-      "path": "M21.5 6.75h-5a2.25 2.25 0 0 0 0 4.5h5.25",
-      "only": "lines"
-    },
-    {
-      "role": "cut",
-      "path": "M21.75 6.75h-5.25a2.25 2.25 0 0 0 0 4.5h5.25",
-      "only": "solid"
-    },
-    {
-      "part": "badge-plus"
-    }
-  ]
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-plus" }]
 }

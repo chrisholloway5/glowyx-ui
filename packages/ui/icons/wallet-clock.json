@@ -1,0 +1,14 @@
+{
+  "id": "wallet-clock",
+  "title": "Wallet with clock",
+  "category": "payments",
+  "tags": [
+    "purse history",
+    "recent purse",
+    "scheduled purse",
+    "purse time",
+    "balance history",
+    "recent balance"
+  ],
+  "shapes": [{ "part": "wallet-beside" }, { "part": "badge-clock" }]
+}
