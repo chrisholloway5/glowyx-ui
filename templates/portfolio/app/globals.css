@@ -11,7 +11,7 @@
 /* Large words are wide and close to each other. They grow with the window and with the reader's text size. */
 .display {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.04;
   text-wrap: balance;
@@ -22,5 +22,6 @@
   color: var(--muted-foreground);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
+  font-weight: 400;
   line-height: 1.5;
 }

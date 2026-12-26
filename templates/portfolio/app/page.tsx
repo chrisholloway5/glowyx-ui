@@ -31,7 +31,7 @@ export default function Home() {
           </div>
         }
       >
-        <h1 className="display text-[clamp(2.375rem,1.2rem+5.1vw,6.25rem)]">{sentence}</h1>
+        <h1 className="display text-[clamp(2.375rem,1.2rem+4.7vw,5.75rem)]">{sentence}</h1>
       </Hang>
 
       <Hang spacing="sm" margin={<h2 className="note lg:pt-1">{words.lately}</h2>}>
