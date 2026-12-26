@@ -1,7 +1,7 @@
 {
   "id": "light-switch",
   "title": "Light switch",
-  "category": "electricity",
+  "category": "energy",
   "names": ["light switch", "lighting"],
   "shapes": [{ "part": "light-switch-beside" }],
   "badges": ["plus", "check", "x", "alert", "wifi", "heart", "zap", "clock", "moon"],

@@ -1,7 +1,7 @@
 {
   "id": "smoke-detector",
   "title": "Smoke detector",
-  "category": "home",
+  "category": "security",
   "tags": ["fire alarm", "sensor", "safety", "carbon monoxide", "smoke alarm"],
   "shapes": [
     {

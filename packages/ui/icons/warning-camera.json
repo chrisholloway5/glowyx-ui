@@ -1,7 +1,7 @@
 {
   "id": "warning-camera",
   "title": "Video surveillance",
-  "category": "signs",
+  "category": "status",
   "tags": ["cctv", "monitored", "recorded", "security camera"],
   "shapes": [
     { "part": "warning-sign" },

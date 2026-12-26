@@ -1,7 +1,7 @@
 {
   "id": "receipt",
   "title": "Receipt",
-  "category": "commerce",
+  "category": "billing",
   "tags": ["bill", "invoice", "purchase", "transaction", "proof", "proof of purchase"],
   "shapes": [{ "part": "receipt" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "zodiac-cancer",
   "title": "Cancer the crab",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["crab", "july", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "circle": [6.75, 9.75, 2.25] },

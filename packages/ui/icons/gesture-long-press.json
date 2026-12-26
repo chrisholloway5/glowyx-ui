@@ -1,7 +1,7 @@
 {
   "id": "gesture-long-press",
   "title": "Long press",
-  "category": "interface",
+  "category": "gestures",
   "tags": ["hold", "touch gesture", "menu", "tap and hold"],
   "shapes": [{ "part": "finger" }, { "part": "badge-clock", "move": [0, -13.5] }]
 }

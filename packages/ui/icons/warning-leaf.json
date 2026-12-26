@@ -1,7 +1,7 @@
 {
   "id": "warning-leaf",
   "title": "Harmful to nature",
-  "category": "signs",
+  "category": "status",
   "tags": ["environment", "pollution", "toxic to fish", "chemical"],
   "shapes": [
     { "part": "warning-sign" },

@@ -1,7 +1,7 @@
 {
   "id": "mailbox",
   "title": "Mailbox",
-  "category": "commerce",
+  "category": "mail",
   "tags": ["letter box", "postbox", "post", "delivery address", "letterbox", "post box"],
   "shapes": [
     {

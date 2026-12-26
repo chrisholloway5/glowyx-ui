@@ -1,7 +1,7 @@
 {
   "id": "metro",
   "title": "Metro",
-  "category": "transport",
+  "category": "rail",
   "names": ["subway", "underground"],
   "shapes": [{ "part": "metro" }],
   "badges": [

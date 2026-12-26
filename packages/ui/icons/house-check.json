@@ -1,7 +1,7 @@
 {
   "id": "house-check",
   "title": "House with check",
-  "category": "buildings",
+  "category": "home",
   "tags": ["sold", "approved property", "verified address", "booked"],
   "shapes": [{ "part": "home-beside" }, { "part": "badge-check" }]
 }

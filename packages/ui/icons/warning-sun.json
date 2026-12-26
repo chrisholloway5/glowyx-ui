@@ -1,7 +1,7 @@
 {
   "id": "warning-sun",
   "title": "Heat warning",
-  "category": "signs",
+  "category": "status",
   "tags": ["heatwave", "sunburn", "uv", "hot day"],
   "shapes": [
     { "part": "warning-sign" },

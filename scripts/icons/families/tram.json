@@ -1,7 +1,7 @@
 {
   "id": "tram",
   "title": "Tram",
-  "category": "transport",
+  "category": "rail",
   "names": ["tram", "streetcar"],
   "shapes": [{ "part": "tram" }],
   "badges": [

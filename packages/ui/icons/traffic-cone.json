@@ -1,7 +1,7 @@
 {
   "id": "traffic-cone",
   "title": "Traffic cone",
-  "category": "transport",
+  "category": "roads",
   "tags": ["roadwork", "under construction", "maintenance", "caution", "roadworks"],
   "shapes": [{ "part": "traffic-cone" }]
 }

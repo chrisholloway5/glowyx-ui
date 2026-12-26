@@ -1,7 +1,7 @@
 {
   "id": "wardrobe",
   "title": "Wardrobe",
-  "category": "home",
+  "category": "furniture",
   "tags": ["closet", "clothes", "bedroom", "furniture", "storage"],
   "shapes": [{ "part": "wardrobe" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "cat",
   "title": "Cat",
-  "category": "nature",
+  "category": "animals",
   "tags": ["pet", "animal", "kitten", "feline", "face"],
   "shapes": [{ "part": "cat" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "story-add",
   "title": "Add to story",
-  "category": "social",
+  "category": "communication",
   "tags": ["new post", "24 hours", "share moment", "create"],
   "shapes": [
     { "role": "line", "arc": [12, 12, 9.75, -107, -73], "repeat": [3, 12, 12] },

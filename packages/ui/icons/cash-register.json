@@ -1,7 +1,7 @@
 {
   "id": "cash-register",
   "title": "Cash register",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["till", "point of sale", "pos", "checkout"],
   "shapes": [{ "part": "cash-register" }]
 }

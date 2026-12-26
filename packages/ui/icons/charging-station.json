@@ -1,7 +1,7 @@
 {
   "id": "charging-station",
   "title": "Charging station",
-  "category": "transport",
+  "category": "roads",
   "tags": ["electric car", "ev", "charger", "e-mobility", "ev charger", "charging point"],
   "shapes": [{ "part": "charging-station" }]
 }

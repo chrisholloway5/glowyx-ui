@@ -1,7 +1,7 @@
 {
   "id": "flag",
   "title": "Flag",
-  "category": "interface",
+  "category": "favorites",
   "tags": ["mark", "milestone", "important", "country", "report", "goal"],
   "shapes": [{ "part": "flag" }]
 }

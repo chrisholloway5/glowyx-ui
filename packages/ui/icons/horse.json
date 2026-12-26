@@ -1,7 +1,7 @@
 {
   "id": "horse",
   "title": "Horse",
-  "category": "nature",
+  "category": "animals",
   "tags": ["riding", "equestrian", "stable", "animal"],
   "shapes": [{ "part": "horse" }]
 }

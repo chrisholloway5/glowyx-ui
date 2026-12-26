@@ -1,7 +1,7 @@
 {
   "id": "hand-point-up",
   "title": "Hand pointing up",
-  "category": "people",
+  "category": "gestures",
   "tags": ["cursor", "attention", "one", "this way"],
   "shapes": [
     {

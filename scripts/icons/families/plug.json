@@ -1,7 +1,7 @@
 {
   "id": "plug",
   "title": "Plug",
-  "category": "electricity",
+  "category": "energy",
   "names": ["plug", "power connection"],
   "shapes": [{ "part": "plug" }],
   "badges": [

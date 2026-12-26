@@ -1,7 +1,7 @@
 {
   "id": "lungs",
   "title": "Lungs",
-  "category": "health",
+  "category": "medicine",
   "tags": ["breathing", "respiratory", "chest", "oxygen", "respiration"],
   "shapes": [{ "part": "lungs" }]
 }

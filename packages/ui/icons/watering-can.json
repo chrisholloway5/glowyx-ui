@@ -1,7 +1,7 @@
 {
   "id": "watering-can",
   "title": "Watering can",
-  "category": "garden",
+  "category": "plants",
   "tags": ["plants", "gardening", "water flowers", "grow"],
   "shapes": [
     { "role": "body", "rect": [6.75, 9.75, 10.5, 11.25, 2.25] },

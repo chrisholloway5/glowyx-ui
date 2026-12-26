@@ -1,7 +1,7 @@
 {
   "id": "zodiac-libra",
   "title": "Libra",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["scales", "october", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "line": [3.75, 20.25, 20.25, 20.25] },

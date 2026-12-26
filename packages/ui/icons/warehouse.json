@@ -1,7 +1,7 @@
 {
   "id": "warehouse",
   "title": "Warehouse",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["storage", "depot", "stock", "fulfillment", "fulfilment"],
   "shapes": [{ "part": "warehouse" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "gesture-double-tap",
   "title": "Double tap",
-  "category": "people",
+  "category": "gestures",
   "tags": ["touch twice", "like", "zoom gesture", "double click"],
   "shapes": [
     { "role": "line", "arc": [11.25, 9.75, 4.5, 170, 370] },

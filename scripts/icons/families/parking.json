@@ -1,7 +1,7 @@
 {
   "id": "parking",
   "title": "Parking",
-  "category": "transport",
+  "category": "roads",
   "names": ["parking lot", "car park"],
   "shapes": [{ "part": "parking" }],
   "badges": [

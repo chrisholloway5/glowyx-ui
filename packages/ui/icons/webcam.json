@@ -1,7 +1,7 @@
 {
   "id": "webcam",
   "title": "Webcam",
-  "category": "media",
+  "category": "video",
   "tags": ["video call", "camera", "stream", "conference"],
   "shapes": [{ "part": "webcam" }]
 }

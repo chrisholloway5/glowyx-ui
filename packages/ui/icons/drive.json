@@ -1,7 +1,7 @@
 {
   "id": "drive",
   "title": "Drive",
-  "category": "files",
+  "category": "hardware",
   "tags": ["hard disk", "storage", "disk space", "volume", "hard drive", "disk"],
   "shapes": [
     {

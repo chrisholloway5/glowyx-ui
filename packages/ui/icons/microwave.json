@@ -1,7 +1,7 @@
 {
   "id": "microwave",
   "title": "Microwave",
-  "category": "home",
+  "category": "appliances",
   "tags": ["heat food", "reheat", "kitchen appliance", "warm up food"],
   "allow": { "line": "the steam stands in the open window" },
   "shapes": [

@@ -1,7 +1,7 @@
 {
   "id": "gesture-swipe",
   "title": "Swipe",
-  "category": "people",
+  "category": "gestures",
   "tags": ["slide", "touch gesture", "carousel", "flick"],
   "shapes": [
     { "role": "line", "line": [3, 5.25, 21, 5.25] },

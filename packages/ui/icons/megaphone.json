@@ -1,7 +1,7 @@
 {
   "id": "megaphone",
   "title": "Megaphone",
-  "category": "interface",
+  "category": "marketing",
   "tags": ["announcement", "campaign", "marketing", "promote", "broadcast"],
   "mirror": true,
   "shapes": [{ "part": "megaphone" }]

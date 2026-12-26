@@ -1,7 +1,7 @@
 {
   "id": "hotel",
   "title": "Hotel",
-  "category": "travel",
+  "category": "buildings",
   "names": ["hotel", "accommodation"],
   "shapes": [{ "part": "hotel-beside" }],
   "badges": [

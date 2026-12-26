@@ -1,7 +1,7 @@
 {
   "id": "gavel",
   "title": "Gavel",
-  "category": "business",
+  "category": "law",
   "tags": ["law", "auction", "legal", "court", "judgement", "judgment", "verdict"],
   "shapes": [{ "part": "gavel" }]
 }

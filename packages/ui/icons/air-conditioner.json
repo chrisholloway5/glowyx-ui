@@ -1,7 +1,7 @@
 {
   "id": "air-conditioner",
   "title": "Air conditioner",
-  "category": "home",
+  "category": "appliances",
   "tags": ["cooling", "climate", "ac", "hvac", "air conditioning"],
   "shapes": [{ "part": "air-conditioner" }]
 }

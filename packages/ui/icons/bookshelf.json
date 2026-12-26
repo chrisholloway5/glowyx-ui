@@ -1,7 +1,7 @@
 {
   "id": "bookshelf",
   "title": "Bookshelf",
-  "category": "home",
+  "category": "furniture",
   "tags": ["bookcase", "library", "furniture", "storage"],
   "shapes": [
     {

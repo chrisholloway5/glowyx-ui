@@ -1,7 +1,7 @@
 {
   "id": "gift-card",
   "title": "Gift card",
-  "category": "commerce",
+  "category": "offers",
   "names": ["gift card", "voucher"],
   "shapes": [{ "part": "gift-card-blank" }],
   "badges": [

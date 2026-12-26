@@ -1,7 +1,7 @@
 {
   "id": "warning-phone",
   "title": "Suspicious call",
-  "category": "signs",
+  "category": "status",
   "tags": ["phone scam", "spam call", "unknown caller", "fraud"],
   "shapes": [
     { "part": "warning-sign" },

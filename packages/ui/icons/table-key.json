@@ -1,7 +1,7 @@
 {
   "id": "table-key",
   "title": "Primary key",
-  "category": "data",
+  "category": "text",
   "tags": ["unique id", "index", "foreign key", "identifier"],
   "shapes": [
     {

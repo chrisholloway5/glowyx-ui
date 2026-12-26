@@ -1,7 +1,7 @@
 {
   "id": "toilet",
   "title": "Toilet",
-  "category": "home",
+  "category": "bathroom",
   "tags": ["restroom", "bathroom", "wc", "loo"],
   "mirror": true,
   "shapes": [{ "part": "toilet" }]

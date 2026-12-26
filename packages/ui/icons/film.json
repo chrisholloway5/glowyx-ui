@@ -1,7 +1,7 @@
 {
   "id": "film",
   "title": "Film strip",
-  "category": "media",
+  "category": "video",
   "tags": ["movie", "cinema", "footage", "video", "frames"],
   "shapes": [{ "part": "film" }]
 }

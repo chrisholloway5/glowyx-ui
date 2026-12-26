@@ -1,7 +1,7 @@
 {
   "id": "drone",
   "title": "Drone",
-  "category": "transport",
+  "category": "aviation",
   "names": ["drone", "quadcopter"],
   "shapes": [{ "part": "drone-beside" }],
   "badges": [

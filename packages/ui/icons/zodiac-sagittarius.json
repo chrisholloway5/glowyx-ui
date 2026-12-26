@@ -1,7 +1,7 @@
 {
   "id": "zodiac-sagittarius",
   "title": "Sagittarius",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["archer", "december", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "line": [3.75, 20.25, 20.25, 3.75] },

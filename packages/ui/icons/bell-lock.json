@@ -1,7 +1,7 @@
 {
   "id": "bell-lock",
   "title": "Bell with lock",
-  "category": "communication",
+  "category": "notifications",
   "tags": [
     "private notification",
     "locked notification",

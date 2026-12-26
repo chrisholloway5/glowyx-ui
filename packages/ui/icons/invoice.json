@@ -1,7 +1,7 @@
 {
   "id": "invoice",
   "title": "Invoice",
-  "category": "business",
+  "category": "billing",
   "tags": ["bill", "billing", "amount due", "accounts"],
   "shapes": [
     { "part": "file" },

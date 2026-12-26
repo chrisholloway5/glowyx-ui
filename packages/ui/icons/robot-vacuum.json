@@ -1,7 +1,7 @@
 {
   "id": "robot-vacuum",
   "title": "Robot vacuum",
-  "category": "home",
+  "category": "cleaning",
   "tags": ["vacuum cleaner", "clean floor", "smart home", "cleaner"],
   "shapes": [{ "part": "robot-vacuum" }]
 }

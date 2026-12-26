@@ -1,7 +1,7 @@
 {
   "id": "filter-x",
   "title": "Filter with cross",
-  "category": "text",
+  "category": "interface",
   "tags": ["clear filters", "reset filters", "remove filter", "show all"],
   "shapes": [{ "part": "filter" }, { "part": "badge-cross" }]
 }

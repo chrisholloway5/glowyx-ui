@@ -1,7 +1,7 @@
 {
   "id": "flag",
   "title": "Flag",
-  "category": "interface",
+  "category": "favorites",
   "names": ["flag", "goal"],
   "shapes": [{ "part": "flag" }],
   "badges": ["plus", "check", "x", "alert", "pencil", "minus", "search", "trend"],

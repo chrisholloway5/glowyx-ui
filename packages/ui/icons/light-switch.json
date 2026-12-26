@@ -1,7 +1,7 @@
 {
   "id": "light-switch",
   "title": "Light switch",
-  "category": "home",
+  "category": "energy",
   "tags": ["turn on", "lamp", "dimmer", "electrical", "lighting"],
   "shapes": [
     { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 3] },

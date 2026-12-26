@@ -1,7 +1,7 @@
 {
   "id": "gift",
   "title": "Gift",
-  "category": "commerce",
+  "category": "offers",
   "tags": ["present", "reward", "surprise", "birthday", "bonus"],
   "shapes": [{ "part": "gift" }]
 }

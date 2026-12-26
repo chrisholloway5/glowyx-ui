@@ -1,7 +1,7 @@
 {
   "id": "thermometer",
   "title": "Thermometer",
-  "category": "health",
+  "category": "medicine",
   "tags": ["temperature", "fever", "heat", "degrees"],
   "shapes": [{ "part": "thermometer" }]
 }

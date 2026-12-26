@@ -1,7 +1,7 @@
 {
   "id": "seal",
   "title": "Quality seal",
-  "category": "badges",
+  "category": "shapes",
   "names": ["quality seal", "award badge"],
   "shapes": [{ "part": "seal" }],
   "badges": [

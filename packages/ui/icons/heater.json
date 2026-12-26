@@ -1,7 +1,7 @@
 {
   "id": "heater",
   "title": "Heater",
-  "category": "home",
+  "category": "appliances",
   "tags": ["radiator", "heating", "warm", "boiler"],
   "shapes": [{ "part": "heater" }],
   "allow": { "pixels": "the four ribs stand evenly, and the outer two are sharp" }

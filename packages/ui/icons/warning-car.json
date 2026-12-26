@@ -1,7 +1,7 @@
 {
   "id": "warning-car",
   "title": "Traffic jam ahead",
-  "category": "signs",
+  "category": "status",
   "tags": ["queue", "congestion", "slow traffic", "accident"],
   "shapes": [
     { "part": "warning-sign" },

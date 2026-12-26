@@ -1,7 +1,7 @@
 {
   "id": "road",
   "title": "Road",
-  "category": "transport",
+  "category": "roads",
   "tags": ["street", "highway", "motorway", "route", "journey"],
   "shapes": [{ "part": "road" }]
 }

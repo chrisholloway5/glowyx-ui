@@ -1,7 +1,7 @@
 {
   "id": "warning-trash",
   "title": "Hazardous waste",
-  "category": "signs",
+  "category": "status",
   "tags": ["dispose", "chemical", "special waste", "container"],
   "shapes": [
     { "part": "warning-sign" },

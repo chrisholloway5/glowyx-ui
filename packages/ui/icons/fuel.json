@@ -1,7 +1,7 @@
 {
   "id": "fuel",
   "title": "Fuel pump",
-  "category": "transport",
+  "category": "roads",
   "tags": ["gas station", "petrol", "gasoline", "diesel", "refuel"],
   "shapes": [{ "part": "fuel" }]
 }

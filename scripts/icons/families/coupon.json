@@ -1,7 +1,7 @@
 {
   "id": "coupon",
   "title": "Coupon",
-  "category": "commerce",
+  "category": "offers",
   "names": ["voucher", "promo code"],
   "shapes": [
     {

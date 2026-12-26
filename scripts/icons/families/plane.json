@@ -1,7 +1,7 @@
 {
   "id": "plane",
   "title": "Plane",
-  "category": "travel",
+  "category": "aviation",
   "names": ["flight", "airplane"],
   "shapes": [{ "part": "plane" }],
   "badges": [

@@ -1,7 +1,7 @@
 {
   "id": "mail",
   "title": "Mail",
-  "category": "communication",
+  "category": "mail",
   "tags": ["email", "envelope", "letter", "inbox", "contact", "message"],
   "shapes": [{ "part": "mail" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "chair",
   "title": "Chair",
-  "category": "home",
+  "category": "furniture",
   "tags": ["seat", "dining room", "furniture", "sit"],
   "allow": { "pixels": "a thinner seat on the grid would nearly close in bold" },
   "shapes": [

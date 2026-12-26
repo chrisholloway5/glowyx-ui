@@ -1,7 +1,7 @@
 {
   "id": "gesture-scroll",
   "title": "Scroll gesture",
-  "category": "people",
+  "category": "gestures",
   "tags": ["scroll", "touch gesture", "pull to refresh", "move up"],
   "shapes": [
     { "role": "line", "line": [5.25, 2.75, 5.25, 12.75] },

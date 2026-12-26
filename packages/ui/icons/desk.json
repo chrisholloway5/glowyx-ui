@@ -1,7 +1,7 @@
 {
   "id": "desk",
   "title": "Desk",
-  "category": "work",
+  "category": "furniture",
   "tags": ["workspace", "workplace", "home office", "study"],
   "shapes": [{ "part": "desk" }]
 }

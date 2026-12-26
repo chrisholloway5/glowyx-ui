@@ -1,7 +1,7 @@
 {
   "id": "telescope",
   "title": "Telescope",
-  "category": "education",
+  "category": "space",
   "tags": ["astronomy", "stars", "explore", "vision", "discover", "observation"],
   "shapes": [{ "part": "telescope" }]
 }

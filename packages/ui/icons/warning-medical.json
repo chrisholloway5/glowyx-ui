@@ -1,7 +1,7 @@
 {
   "id": "warning-medical",
   "title": "Health warning",
-  "category": "signs",
+  "category": "status",
   "tags": ["risk", "side effects", "hospital", "disease"],
   "shapes": [
     { "part": "warning-sign" },

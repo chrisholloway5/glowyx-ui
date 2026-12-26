@@ -1,7 +1,7 @@
 {
   "id": "tv",
   "title": "Television",
-  "category": "media",
+  "category": "video",
   "tags": ["television", "channel", "broadcast", "watch", "series", "tv set"],
   "shapes": [{ "part": "tv" }]
 }

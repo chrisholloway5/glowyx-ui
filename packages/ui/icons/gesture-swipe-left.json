@@ -1,7 +1,7 @@
 {
   "id": "gesture-swipe-left",
   "title": "Swipe left",
-  "category": "interface",
+  "category": "gestures",
   "tags": ["gesture", "delete", "touch", "next"],
   "shapes": [
     { "role": "line", "line": [2.25, 5.25, 20.25, 5.25] },

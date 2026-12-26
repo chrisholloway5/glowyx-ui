@@ -1,7 +1,7 @@
 {
   "id": "star",
   "title": "Star",
-  "category": "interface",
+  "category": "favorites",
   "names": ["favorite", "rating"],
   "shapes": [{ "part": "star" }],
   "badges": [

@@ -1,7 +1,7 @@
 {
   "id": "road",
   "title": "Road",
-  "category": "transport",
+  "category": "roads",
   "names": ["road", "street"],
   "shapes": [{ "part": "road" }],
   "badges": [

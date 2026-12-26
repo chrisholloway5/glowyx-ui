@@ -1,7 +1,7 @@
 {
   "id": "satellite",
   "title": "Satellite",
-  "category": "connectivity",
+  "category": "space",
   "tags": ["space", "gps", "orbit", "communication"],
   "shapes": [
     { "role": "body", "rect": [9, 9, 6, 6, 1.5], "turn": [45, 12, 12] },

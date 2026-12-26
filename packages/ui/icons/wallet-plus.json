@@ -1,7 +1,7 @@
 {
   "id": "wallet-plus",
   "title": "Wallet with plus",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["top up", "add funds", "deposit", "add balance"],
   "shapes": [{ "part": "wallet-beside" }, { "part": "badge-plus" }]
 }

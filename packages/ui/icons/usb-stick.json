@@ -1,7 +1,7 @@
 {
   "id": "usb-stick",
   "title": "USB stick",
-  "category": "devices",
+  "category": "hardware",
   "tags": ["flash drive", "thumb drive", "portable storage", "memory stick"],
   "shapes": [
     {

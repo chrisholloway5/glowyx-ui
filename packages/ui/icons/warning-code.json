@@ -1,7 +1,7 @@
 {
   "id": "warning-code",
   "title": "Unsafe code",
-  "category": "signs",
+  "category": "status",
   "tags": ["vulnerability", "exploit", "lint", "bug"],
   "shapes": [
     { "part": "warning-sign" },

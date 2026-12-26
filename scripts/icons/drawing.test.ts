@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { drawing, iconsFolder, readDrawing } from "./drawing.ts";
+import { drawing, drawingIds, iconsFolder, readDrawing } from "./drawing.ts";
 
 const about = { id: "x", title: "X", category: "files", tags: ["one", "two", "three", "four"] };
 const problemsOf = (...shapes: unknown[]) => drawing({ ...about, shapes }, "x").problems;
@@ -134,4 +134,15 @@ it("makes a part larger where there is room for it, with pens as thick as before
   expect(wide.shapes[1]?.subpaths[0]?.segments[0]?.from).toEqual([8.25, 12.3125]);
   expect(on({ part: "badge-check", scale: 3 }).problems[0]).toContain('"scale" is a number');
   expect(on({ role: "cut", line: [6, 6, 9, 9], scale: 1.25 }).problems[0]).toContain("a part");
+});
+
+describe("the categories", () => {
+  it("have nine drawings or more, or none at all", () => {
+    const counts = new Map<string, number>();
+    for (const id of drawingIds()) {
+      const { category } = JSON.parse(readFileSync(join(iconsFolder, `${id}.json`), "utf8"));
+      counts.set(category, (counts.get(category) ?? 0) + 1);
+    }
+    expect([...counts].filter(([, count]) => count < 9)).toEqual([]);
+  });
 });

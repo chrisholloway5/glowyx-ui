@@ -1,7 +1,7 @@
 {
   "id": "helicopter",
   "title": "Helicopter",
-  "category": "transport",
+  "category": "aviation",
   "tags": ["chopper", "flight", "air rescue", "aviation"],
   "mirror": true,
   "shapes": [

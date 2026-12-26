@@ -1,7 +1,7 @@
 {
   "id": "warning-toilet",
   "title": "Toilet out of order",
-  "category": "signs",
+  "category": "status",
   "tags": ["bathroom", "broken", "plumbing", "closed"],
   "shapes": [
     { "part": "warning-sign" },

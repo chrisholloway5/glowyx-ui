@@ -1,7 +1,7 @@
 {
   "id": "mountain",
   "title": "Mountain",
-  "category": "outdoors",
+  "category": "nature",
   "names": ["mountain", "hiking"],
   "shapes": [
     {

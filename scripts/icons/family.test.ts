@@ -163,4 +163,15 @@ describe("the things of the families", () => {
     });
     expect(missing).toEqual([]);
   });
+
+  it("stand in the category of their badges", () => {
+    const elsewhere = familyIds().flatMap((id) => {
+      const { category } = readFamily(id);
+      const path = join(iconsFolder, `${id}.json`);
+      if (!existsSync(path)) return [];
+      const own = (JSON.parse(readFileSync(path, "utf8")) as DrawingSource).category;
+      return own === category ? [] : [`${id}: ${own}, and its badges ${category}`];
+    });
+    expect(elsewhere).toEqual([]);
+  });
 });

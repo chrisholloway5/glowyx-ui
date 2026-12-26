@@ -1,7 +1,7 @@
 {
   "id": "zodiac-gemini",
   "title": "Gemini",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["twins", "june", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "line": [8.25, 6.25, 8.25, 17.75] },

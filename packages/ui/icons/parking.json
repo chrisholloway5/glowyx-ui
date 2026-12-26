@@ -1,7 +1,7 @@
 {
   "id": "parking",
   "title": "Parking",
-  "category": "transport",
+  "category": "roads",
   "tags": ["car park", "parking lot", "garage", "park"],
   "shapes": [{ "part": "parking" }]
 }

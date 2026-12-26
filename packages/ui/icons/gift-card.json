@@ -1,7 +1,7 @@
 {
   "id": "gift-card",
   "title": "Gift card",
-  "category": "commerce",
+  "category": "offers",
   "tags": ["voucher", "store credit", "present", "prepaid"],
   "shapes": [
     { "role": "body", "rect": [2.25, 8.25, 19.5, 12, 3] },

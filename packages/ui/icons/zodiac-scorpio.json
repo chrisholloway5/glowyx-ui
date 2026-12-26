@@ -1,7 +1,7 @@
 {
   "id": "zodiac-scorpio",
   "title": "Scorpio",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["scorpion", "november", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "path": "M3 3.75c1.5 0 2.25.75 2.25 2.25v9" },

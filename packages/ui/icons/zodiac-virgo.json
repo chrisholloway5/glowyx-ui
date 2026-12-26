@@ -1,7 +1,7 @@
 {
   "id": "zodiac-virgo",
   "title": "Virgo",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["maiden", "september", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "path": "M3 3.75c1.5 0 2.25.75 2.25 2.25v9" },

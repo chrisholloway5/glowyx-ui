@@ -1,7 +1,7 @@
 {
   "id": "birthday-cake",
   "title": "Birthday cake",
-  "category": "games",
+  "category": "events",
   "tags": ["birthday", "anniversary", "party", "celebration"],
   "shapes": [{ "part": "birthday-cake" }]
 }

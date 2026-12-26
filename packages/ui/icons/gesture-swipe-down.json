@@ -1,7 +1,7 @@
 {
   "id": "gesture-swipe-down",
   "title": "Swipe down",
-  "category": "interface",
+  "category": "gestures",
   "tags": ["gesture", "refresh", "touch", "close"],
   "shapes": [
     { "role": "line", "line": [5.25, 2.75, 5.25, 12.75] },

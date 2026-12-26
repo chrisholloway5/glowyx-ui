@@ -1,7 +1,7 @@
 {
   "id": "crown",
   "title": "Crown",
-  "category": "interface",
+  "category": "favorites",
   "names": ["crown", "premium"],
   "shapes": [{ "part": "crown" }],
   "badges": ["plus", "check", "x", "alert", "minus", "star", "heart", "dollar", "search"],

@@ -1,7 +1,7 @@
 {
   "id": "apple-fruit",
   "title": "Apple",
-  "category": "food",
+  "category": "produce",
   "tags": ["fruit", "healthy", "nutrition", "snack", "healthy snack"],
   "shapes": [{ "part": "apple-fruit" }]
 }

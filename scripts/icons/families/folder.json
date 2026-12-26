@@ -1,7 +1,7 @@
 {
   "id": "folder",
   "title": "Folder",
-  "category": "folders",
+  "category": "files",
   "names": ["directory", "files"],
   "shapes": [{ "part": "folder" }],
   "badges": [

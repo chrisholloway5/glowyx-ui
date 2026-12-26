@@ -1,7 +1,7 @@
 {
   "id": "bank",
   "title": "Bank",
-  "category": "business",
+  "category": "payments",
   "tags": ["finance", "institution", "account", "government", "court", "financial institution"],
   "shapes": [{ "part": "bank" }]
 }

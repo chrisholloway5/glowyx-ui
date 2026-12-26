@@ -1,7 +1,7 @@
 {
   "id": "dishwasher",
   "title": "Dishwasher",
-  "category": "home",
+  "category": "appliances",
   "tags": ["dishes", "wash up", "appliance", "kitchen"],
   "shapes": [
     { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },

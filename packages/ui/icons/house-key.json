@@ -1,7 +1,7 @@
 {
   "id": "house-key",
   "title": "House with key",
-  "category": "buildings",
+  "category": "home",
   "tags": ["rent", "move in", "landlord", "mortgage"],
   "shapes": [{ "part": "home-beside" }, { "part": "badge-key" }]
 }

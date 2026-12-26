@@ -1,7 +1,7 @@
 {
   "id": "elevator",
   "title": "Elevator",
-  "category": "travel",
+  "category": "buildings",
   "tags": ["lift", "floors", "building", "accessibility"],
   "shapes": [{ "part": "elevator" }]
 }

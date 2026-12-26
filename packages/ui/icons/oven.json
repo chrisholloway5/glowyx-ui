@@ -1,7 +1,7 @@
 {
   "id": "oven",
   "title": "Oven",
-  "category": "home",
+  "category": "appliances",
   "tags": ["bake", "stove", "cook", "kitchen appliance"],
   "shapes": [
     { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },

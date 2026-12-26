@@ -1,7 +1,7 @@
 {
   "id": "package-x",
   "title": "Package with cross",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["out of stock", "failed delivery", "lost parcel", "damaged"],
   "shapes": [
     {

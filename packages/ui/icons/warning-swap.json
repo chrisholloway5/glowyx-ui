@@ -1,7 +1,7 @@
 {
   "id": "warning-swap",
   "title": "Two-way traffic",
-  "category": "signs",
+  "category": "status",
   "tags": ["oncoming traffic", "both directions", "road sign", "narrow road"],
   "shapes": [
     { "part": "warning-sign" },

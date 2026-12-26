@@ -1,7 +1,7 @@
 {
   "id": "traffic-light",
   "title": "Traffic light",
-  "category": "transport",
+  "category": "roads",
   "tags": ["signal", "stop and go", "junction", "status"],
   "shapes": [
     { "role": "body", "rect": [6.75, 2.25, 10.5, 16.5, 3.75] },

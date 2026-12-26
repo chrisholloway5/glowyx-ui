@@ -1,7 +1,7 @@
 {
   "id": "gesture-two-fingers",
   "title": "Two-finger tap",
-  "category": "interface",
+  "category": "gestures",
   "tags": ["touch gesture", "secondary click", "trackpad", "right click"],
   "shapes": [
     { "role": "line", "arc": [11.25, 9.75, 7.5, 185, 355] },
