@@ -61,6 +61,15 @@ test("has a width in a box that shrinks to fit", async ({ page }) => {
   expect(box?.width).toBeGreaterThan(250);
 });
 
+test("keeps its round corners in the colour of a person's control", async ({ page }) => {
+  await render(page);
+  const view = page.getByRole("group", { name: "Nothing below it" });
+  const radius = (of: typeof view) =>
+    of.evaluate((element) => Number.parseFloat(getComputedStyle(element).borderBottomLeftRadius));
+  expect(await radius(view)).toBeGreaterThan(4);
+  expect(await radius(view.locator("[data-slot=agent-screen-view]"))).toBe(await radius(view));
+});
+
 test("takes keys, presses and the wheel once control has come, and gives them back", async ({
   page,
 }) => {

@@ -1311,7 +1311,8 @@ export const AgentScreenView = forwardRef<HTMLElement, AgentScreenViewProps>(
       "agent-screen-view",
       cn(
         "block min-w-0",
-        !isThumbnail && "first:rounded-t-[inherit] last:rounded-b-[inherit]",
+        // The last part has only the words for a screen reader after it.
+        !isThumbnail && "first:rounded-t-[inherit] nth-last-2:rounded-b-[inherit]",
         variant === "framed" && "overflow-hidden",
       ),
       { ...props, children: content },

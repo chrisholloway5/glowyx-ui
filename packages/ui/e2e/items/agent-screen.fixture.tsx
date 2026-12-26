@@ -51,6 +51,7 @@ function App() {
       <div data-testid="shrinks" style={{ width: "fit-content" }}>
         <AgentScreen src={picture("red")} label="In a box that shrinks to fit" />
       </div>
+      <AgentScreen src={picture("red")} label="Nothing below it" control="person" />
       <Dialog>
         <DialogTrigger
           render={<AgentScreen variant="thumbnail" src={picture("red")} alt="Small one" />}
