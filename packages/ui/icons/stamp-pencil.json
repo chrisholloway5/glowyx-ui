@@ -1,0 +1,14 @@
+{
+  "id": "stamp-pencil",
+  "title": "Rubber stamp edit",
+  "category": "law",
+  "tags": [
+    "edit approval",
+    "change approval",
+    "rename approval",
+    "write approval",
+    "edit stamp",
+    "change stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-pencil" }]
+}

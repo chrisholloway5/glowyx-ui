@@ -1,0 +1,14 @@
+{
+  "id": "stamp-flag",
+  "title": "Rubber stamp with flag",
+  "category": "law",
+  "tags": [
+    "report approval",
+    "mark approval",
+    "flagged approval",
+    "important approval",
+    "report stamp",
+    "mark stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-flag" }]
+}

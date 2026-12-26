@@ -1,0 +1,14 @@
+{
+  "id": "stamp-clock",
+  "title": "Rubber stamp with clock",
+  "category": "law",
+  "tags": [
+    "approval history",
+    "recent approval",
+    "scheduled approval",
+    "approval time",
+    "stamp history",
+    "recent stamp"
+  ],
+  "shapes": [{ "part": "stamp" }, { "part": "badge-clock" }]
+}
