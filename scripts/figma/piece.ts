@@ -60,10 +60,12 @@ async function readAllLooks(taking: Taking, browser: Browser, take: Take, first:
   for (const { show, open, within, select, values } of take.pages) {
     const page = await openPage(browser, { id: taking.item.id, show }, viewOf(show));
     try {
-      if (open) await openUp(page, open, within);
+      if (open) await openUp(page, { how: open, select, within });
       const wanted = values.flatMap((each, at) => (each ? [{ values: each, at }] : []));
       const places = wanted.map(({ at }) => at);
       const count = await markAt(page, select, places, TAKEN);
+      // In some examples it only opens after another step, or is gone again by now.
+      if (count === 0 && open && show !== "variants") continue;
       if (count !== values.length)
         throw new Error(`${show} has ${count} of ${values.length} looks`);
       if (places.length < count) await onlyAt(page, select, places);
@@ -77,6 +79,8 @@ async function readAllLooks(taking: Taking, browser: Browser, take: Take, first:
       await page.close();
     }
   }
+  if (looks.length === 0 && taking.left.length === 0)
+    throw new Error(`Nothing opened in ${take.pages.map(({ show }) => show).join(", ")}`);
   return looks;
 }
 

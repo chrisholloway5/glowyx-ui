@@ -18,7 +18,10 @@ export const viewOf = (show: string): Required<Omit<View, "scale">> =>
   show === "variants" ? { width: 1280, height: 900 } : { width: 688, height: 1000 };
 
 /** Opens what a page only shows when something is done to it. */
-export async function openUp(page: Page, how: Opening, within?: number): Promise<void> {
+export async function openUp(
+  page: Page,
+  { how, select, within }: { how: Opening; select: string; within?: number | undefined },
+): Promise<void> {
   const place = within === undefined ? page.locator("main") : page.locator(VARIANTS).nth(within);
   const trigger = place.locator('[data-slot$="trigger"], button').first();
   if (how === "press") {
@@ -28,6 +31,12 @@ export async function openUp(page: Page, how: Opening, within?: number): Promise
   }
   if (how === "hover") await trigger.hover();
   if (how === "right") await trigger.click({ button: "right" });
+  // A tooltip waits before it comes, and a toast for an answer. What never comes is missed later.
+  await page
+    .locator(select)
+    .first()
+    .waitFor({ timeout: 5000 })
+    .catch(() => {});
   await calm(page);
   // A field that has the focus shows its ring, and this is the piece at rest.
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());

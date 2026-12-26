@@ -194,7 +194,7 @@ async function checkPiece(
       );
       try {
         if (open) {
-          await openUp(page, open, within);
+          await openUp(page, { how: open, select, within });
           await page.addStyleTag({ content: alone(select) });
         } else await page.addStyleTag({ content: CLOSED });
         // On a finer screen what opens finds its place to a finer step, and what comes and goes by
