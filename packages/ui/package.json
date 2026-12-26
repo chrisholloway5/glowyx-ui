@@ -1044,6 +1044,18 @@
       "types": "./dist/components/charts/editable-chart.d.ts",
       "default": "./dist/components/charts/editable-chart.js"
     },
+    "./email-button": {
+      "types": "./dist/components/ui/email-button.d.ts",
+      "default": "./dist/components/ui/email-button.js"
+    },
+    "./email-code": {
+      "types": "./dist/components/ui/email-code.d.ts",
+      "default": "./dist/components/ui/email-code.js"
+    },
+    "./email-columns": {
+      "types": "./dist/components/ui/email-columns.d.ts",
+      "default": "./dist/components/ui/email-columns.js"
+    },
     "./email-field": {
       "types": "./dist/components/ui/email-field.d.ts",
       "default": "./dist/components/ui/email-field.js"
@@ -1063,6 +1075,10 @@
     "./email-image": {
       "types": "./dist/components/ui/email-image.d.ts",
       "default": "./dist/components/ui/email-image.js"
+    },
+    "./email-lines": {
+      "types": "./dist/components/ui/email-lines.d.ts",
+      "default": "./dist/components/ui/email-lines.js"
     },
     "./email-text": {
       "types": "./dist/components/ui/email-text.d.ts",

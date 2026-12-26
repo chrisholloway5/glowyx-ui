@@ -1819,6 +1819,19 @@
       ]
     },
     {
+      "name": "email-code",
+      "type": "registry:ui",
+      "title": "Email Code",
+      "description": "A code in a mail that is easy to read, and is copied without spaces.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-code.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
+    },
+    {
       "name": "empty-illustrations",
       "type": "registry:ui",
       "title": "Empty Illustrations",
@@ -3251,6 +3264,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "email-columns",
+      "type": "registry:ui",
+      "title": "Email Columns",
+      "description": "Two or three columns in a mail that stand below each other on a phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-columns.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
     },
     {
       "name": "email-frame",
@@ -7084,6 +7110,32 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "email-button",
+      "type": "registry:ui",
+      "title": "Email Button",
+      "description": "A button for a mail that can be pressed anywhere on its face, without a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
+    },
+    {
+      "name": "email-lines",
+      "type": "registry:ui",
+      "title": "Email Lines",
+      "description": "What was bought with picture, number and price, and the sums beneath, in a mail.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-lines.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
     },
     {
       "name": "free-shipping-meter",

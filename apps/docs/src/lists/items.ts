@@ -371,11 +371,15 @@ import effectGradientsItem from "../content/items/effect-gradients.ts";
 import effectLinesItem from "../content/items/effect-lines.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
 import effectShadowsItem from "../content/items/effect-shadows.ts";
+import emailButtonItem from "../content/items/email-button.ts";
+import emailCodeItem from "../content/items/email-code.ts";
+import emailColumnsItem from "../content/items/email-columns.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
 import emailFootItem from "../content/items/email-foot.ts";
 import emailFrameItem from "../content/items/email-frame.ts";
 import emailImageItem from "../content/items/email-image.ts";
+import emailLinesItem from "../content/items/email-lines.ts";
 import emailPartsItem from "../content/items/email-parts.ts";
 import emailTextItem from "../content/items/email-text.ts";
 import emojiEnItem from "../content/items/emoji-en.ts";
@@ -2049,6 +2053,7 @@ export const items = listOf(
   dataTableViewsItem,
   descriptionListItem,
   diffViewerItem,
+  emailCodeItem,
   emptyIllustrationsItem,
   errorIllustrationsItem,
   feedItem,
@@ -2168,6 +2173,7 @@ export const items = listOf(
   backdropItem,
   bentoGridItem,
   containerItem,
+  emailColumnsItem,
   emailFrameItem,
   gridItem,
   labelledSeparatorItem,
@@ -2487,6 +2493,8 @@ export const items = listOf(
   couponFieldItem,
   deliveryEstimateItem,
   deliveryTrackerItem,
+  emailButtonItem,
+  emailLinesItem,
   freeShippingMeterItem,
   giftOptionsItem,
   invoiceItem,
