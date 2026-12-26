@@ -489,10 +489,15 @@ function hasInitial(element: Element): boolean {
   return style.float !== "none" || (lines !== "" && lines !== "normal");
 }
 
+/** Whether the letters are larger than their size says, which `text-fit` does without a word. */
+const isFitted = (style: CSSStyleDeclaration): boolean =>
+  !["", "none"].includes(style.getPropertyValue("text-fit"));
+
 function oddOf(element: Element, style: CSSStyleDeclaration): string[] {
   return [
     ...(isNative(element, style) ? ["a control that the browser draws"] : []),
     ...(hasInitial(element) ? ["a first letter that the lines run round"] : []),
+    ...(isFitted(style) ? ["words that the browser makes as wide as their box"] : []),
   ];
 }
 

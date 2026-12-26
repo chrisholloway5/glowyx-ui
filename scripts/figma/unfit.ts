@@ -17,6 +17,7 @@ const UNFIT = [
   "a clip path",
   "a control that the browser draws",
   "a first letter that the lines run round",
+  "words that the browser makes as wide as their box",
   "a background that is no plain gradient",
   "dots at the left end of a line",
   "a drawing with",
