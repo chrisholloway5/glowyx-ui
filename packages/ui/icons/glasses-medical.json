@@ -1,0 +1,17 @@
+{
+  "id": "glasses-medical",
+  "title": "Glasses with medical cross",
+  "category": "medicine",
+  "tags": [
+    "medical spectacles",
+    "health spectacles",
+    "spectacles for patients",
+    "emergency spectacles",
+    "medical reading glasses",
+    "health reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-medical", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}

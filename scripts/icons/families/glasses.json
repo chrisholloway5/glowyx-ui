@@ -1,0 +1,9 @@
+{
+  "id": "glasses",
+  "title": "Glasses",
+  "category": "medicine",
+  "names": ["spectacles", "reading glasses"],
+  "shapes": [{ "part": "glasses-beside" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "medical", "heart", "sparkle"],
+  "at": [12, 5.25]
+}

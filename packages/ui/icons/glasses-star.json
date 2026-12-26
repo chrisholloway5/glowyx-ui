@@ -1,0 +1,17 @@
+{
+  "id": "glasses-star",
+  "title": "Glasses with star",
+  "category": "medicine",
+  "tags": [
+    "favorite spectacles",
+    "featured spectacles",
+    "best spectacles",
+    "rate spectacles",
+    "favorite reading glasses",
+    "featured reading glasses"
+  ],
+  "shapes": [
+    { "part": "glasses-beside" },
+    { "part": "badge-star", "clear": 0, "move": [-6.75, -13.5] }
+  ]
+}
