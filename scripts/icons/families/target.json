@@ -1,0 +1,44 @@
+{
+  "id": "target",
+  "title": "Target",
+  "category": "charts",
+  "names": ["goal", "objective"],
+  "shapes": [{ "part": "target" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "user",
+    "star",
+    "dollar",
+    "heart",
+    "percent",
+    "search",
+    "trend",
+    "clock",
+    "zap",
+    "lock",
+    "flag",
+    "cog",
+    "sparkle",
+    "up",
+    "down",
+    "eye"
+  ],
+  "own": {
+    "user": {
+      "tags": [
+        "target audience",
+        "my goal",
+        "assigned goal",
+        "goal owner",
+        "personal goal",
+        "my objective",
+        "segment",
+        "personas",
+        "campaign"
+      ]
+    }
+  }
+}

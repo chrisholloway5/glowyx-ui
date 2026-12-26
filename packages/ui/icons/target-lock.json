@@ -1,0 +1,14 @@
+{
+  "id": "target-lock",
+  "title": "Target with lock",
+  "category": "charts",
+  "tags": [
+    "private goal",
+    "locked goal",
+    "protected goal",
+    "secure goal",
+    "private objective",
+    "locked objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-lock" }]
+}

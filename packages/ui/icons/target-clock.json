@@ -1,0 +1,14 @@
+{
+  "id": "target-clock",
+  "title": "Target with clock",
+  "category": "charts",
+  "tags": [
+    "goal history",
+    "recent goal",
+    "scheduled goal",
+    "goal time",
+    "objective history",
+    "recent objective"
+  ],
+  "shapes": [{ "part": "target" }, { "part": "badge-clock" }]
+}
