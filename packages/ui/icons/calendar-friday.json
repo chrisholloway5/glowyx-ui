@@ -1,0 +1,7 @@
+{
+  "id": "calendar-friday",
+  "title": "Friday",
+  "category": "time",
+  "tags": ["fri", "weekday", "every friday", "day of the week"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["FR", 12, 12.75] }]
+}

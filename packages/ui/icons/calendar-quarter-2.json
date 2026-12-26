@@ -1,0 +1,7 @@
+{
+  "id": "calendar-quarter-2",
+  "title": "Second quarter",
+  "category": "time",
+  "tags": ["q2", "quarter 2", "report", "financial year"],
+  "shapes": [{ "part": "calendar" }, { "role": "cut", "letters": ["Q2", 12, 12.75] }]
+}
