@@ -71,7 +71,7 @@ for (const dark of [false, true]) {
   });
 }
 
-test("words stay readable on a phone, right to left, and in a page inside a wide window", {
+test("words stay readable on a phone, with large text, right to left, and in a page inside a wide window", {
   tag,
 }, async ({ page }) => {
   const words = page.locator(".words");
@@ -79,12 +79,14 @@ test("words stay readable on a phone, right to left, and in a page inside a wide
     ["StartStrong", 320, "ltr"],
     ["CenterPhone", 320, "ltr"],
     ["BottomPhone", 320, "ltr"],
+    ["CenterLarge", 390, "ltr"],
+    ["BottomLarge", 390, "ltr"],
     ["StartMedium", 1280, "rtl"],
     ["StartStrong", 760, "rtl"],
     ["InPage", 1440, "ltr"],
     ["InPage", 1920, "rtl"],
   ] as const) {
-    await page.setViewportSize({ width, height: 2600 });
+    await page.setViewportSize({ width, height: 4000 });
     await open(page, scene, { dir });
     for (const contrast of await contrastNextToText(page, words, [0])) {
       expect(contrast, `${scene}, ${width}, ${dir}`).toBeGreaterThanOrEqual(4.5);

@@ -58,11 +58,13 @@ interface PageProps extends Pick<MediaBackdropProps, "scrim" | "scrimStrength"> 
   /** How often the sentence stands there: as many lines as the place of the words has room for. */
   times: number;
   hero?: boolean;
+  /** The reader has set letters of twice the size. */
+  large?: boolean;
 }
 
 /** Words in the room that the veil keeps for them, over a white and over a black picture. */
-function Words({ align, times, hero = false, ...veil }: PageProps) {
-  return [white, black].map((poster) => (
+function Words({ align, times, hero = false, large = false, ...veil }: PageProps) {
+  const pages = [white, black].map((poster) => (
     <Fragment key={poster}>
       <Backdrop
         height={hero ? "hero" : "auto"}
@@ -80,7 +82,7 @@ function Words({ align, times, hero = false, ...veil }: PageProps) {
             className="words"
             style={{
               margin: 0,
-              font: "16px/24px Arial, sans-serif",
+              font: "1rem/1.5 Arial, sans-serif",
               color: veil.scrimStrength === "strong" ? "var(--muted-foreground)" : undefined,
             }}
           >
@@ -90,6 +92,12 @@ function Words({ align, times, hero = false, ...veil }: PageProps) {
       </Backdrop>
     </Fragment>
   ));
+  return (
+    <>
+      {large && <style>{"html{font-size:200%}"}</style>}
+      {pages}
+    </>
+  );
 }
 
 export const EvenMedium = () => <Words scrim="even" times={14} />;
@@ -105,6 +113,9 @@ export const BottomStrong = () => <Words scrim="bottom" scrimStrength="strong" h
 /** As many words as have room on a phone. */
 export const CenterPhone = () => <Words scrim="center" align="center" times={4} />;
 export const BottomPhone = () => <Words scrim="bottom" hero times={4} />;
+/** Three words in a line, so a few sentences are higher than the window. */
+export const CenterLarge = () => <Words scrim="center" align="center" times={6} large />;
+export const BottomLarge = () => <Words scrim="bottom" hero times={6} large />;
 
 /** In the middle of a wide window, where a site has its own width: the words begin far from the side. */
 export const InPage = () => (

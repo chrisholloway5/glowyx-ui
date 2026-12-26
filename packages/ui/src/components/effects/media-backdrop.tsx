@@ -24,7 +24,8 @@ const scrim = "[data-media-backdrop-scrim";
 
 // The place of the words: a BackdropContent with its margins is 44rem wide.
 const width = "var(--glowyx-media-backdrop-width,44rem)";
-const height = "var(--glowyx-media-backdrop-height,20rem)";
+// On a phone with large text a line has room for two or three words, so they stand much higher.
+const height = "var(--glowyx-media-backdrop-height,max(20rem,104rem - 400vw))";
 // From the side of the box, or of a page that stands in the middle of a wider one.
 const side = `(${width} + max(0px,50% - var(--glowyx-width-page,72rem)/2 - 2rem))`;
 const along = (angle: number) =>

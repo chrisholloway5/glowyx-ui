@@ -149,8 +149,9 @@ export default {
     },
     {
       name: "--glowyx-media-backdrop-height",
-      default: "20rem",
-      description: "The room that they take from the bottom, or in the middle.",
+      default: "max(20rem, 104rem - 400vw)",
+      description:
+        "The room that they take from the bottom, or in the middle: 20rem, and more on a phone with large text.",
     },
   ],
   panel: {
