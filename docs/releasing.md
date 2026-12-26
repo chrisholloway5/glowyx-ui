@@ -116,6 +116,7 @@ npm view glowyx-ui version   # 0.2.0
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
 - [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
+- The release has no Figma kit yet. [The Figma kit](figma-kit.md) says how to make it, how to add it to the release, and how to publish it in Figma.
 - **Packages**, on the right of [the repository's page](https://github.com/chrisholloway5/glowyx-ui), shows a copy named `@chrisholloway5/glowyx-ui`, because GitHub lists only what it stores itself. [GitHub Packages](../.github/workflows/github-packages.yml) copies each new version from npm within a day. To have it there now, open **Actions → GitHub Packages → Run workflow** and run it on `main`.
 
 ## The site is broken

@@ -10,6 +10,7 @@ How to use Glowyx UI is at [glowyx-ui.com](https://glowyx-ui.com/), and how it i
 | [Adding a whole template](adding-a-template.md) | A finished site to start from: its files, its look and its checks |
 | [Drawing icons](icons.md) | The grid and the rules of the icon set, and how to add a drawing |
 | [Releasing](releasing.md) | How a version gets from `main` to npm |
+| [The Figma kit](figma-kit.md) | How the kit gets from the code into a Figma file and to Figma's Community |
 | [Getting Glowyx UI seen](visibility-plan.md) | Where the library is listed, and where it could be |
 
 ## Records
