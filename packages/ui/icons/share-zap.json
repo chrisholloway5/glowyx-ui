@@ -1,0 +1,15 @@
+{
+  "id": "share-zap",
+  "title": "Share nodes with bolt",
+  "category": "interface",
+  "tags": [
+    "fast share",
+    "instant share",
+    "share power",
+    "share automation",
+    "fast social",
+    "instant social"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-bolt" }]
+}

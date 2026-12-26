@@ -1,0 +1,15 @@
+{
+  "id": "share-x",
+  "title": "Share nodes with cross",
+  "category": "interface",
+  "tags": [
+    "delete share",
+    "cancel share",
+    "share failed",
+    "close share",
+    "delete social",
+    "cancel social"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-cross" }]
+}

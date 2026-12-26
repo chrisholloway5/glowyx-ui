@@ -1,0 +1,15 @@
+{
+  "id": "share-check",
+  "title": "Share nodes with check",
+  "category": "interface",
+  "tags": [
+    "share done",
+    "approved share",
+    "confirmed share",
+    "share complete",
+    "social done",
+    "approved social"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-check" }]
+}
