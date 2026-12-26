@@ -66,6 +66,7 @@ export class Pen {
     this.#clear(frame);
     frame.opacity = kit.opacity ?? 1;
     await this.#frame(frame, kit);
+    await this.#effects(frame, kit);
     this.#hug(frame, kit);
     this.#tie(frame, kit, [...fields, ...(kit.layout ? layoutFields : [])]);
   }
@@ -101,9 +102,11 @@ export class Pen {
     /** Whether nothing but the kit says where it lies. */
     const free = !layout || kit.loose === true;
     if (kit.kind === "frame") await this.#frame(node as FrameNode, kit);
-    else if (kit.kind === "rect") await this.#rect(node as RectangleNode, kit);
+    else if (kit.kind === "rect") this.#rect(node as RectangleNode, kit);
     else if (kit.kind === "text") await this.#text(node as TextNode, kit);
     else this.#vector(node as VectorNode, kit);
+    // One with a fill has to be cut before its shadow may be wider than it is, so it comes last.
+    await this.#effects(node as PaintedNode, kit);
     if (free) {
       node.x = kit.x;
       node.y = kit.y;
@@ -204,34 +207,23 @@ export class Pen {
     node.bottomLeftRadius = d;
   }
 
-  async #effects(node: PaintedNode, kit: KitFrame | KitRect): Promise<void> {
-    const shadows = kit.shadows ?? [];
-    const key = `${kit.shadowStyle}${this.#light === "dark" ? "/dark" : ""}`;
-    const style = kit.shadowStyle ? this.#styles.get(key) : undefined;
-    if (style && kit.backdrop === undefined) {
+  /** Shadows and blurs. A style is all of a layer's effects, so it is only for one that has no others. */
+  async #effects(node: PaintedNode, kit: KitNode): Promise<void> {
+    const { shadowStyle, backdrop } = "shadowStyle" in kit || "backdrop" in kit ? kit : {};
+    const isPlain = backdrop === undefined && kit.blur === undefined && !kit.drops;
+    const key = `${shadowStyle}${this.#light === "dark" ? "/dark" : ""}`;
+    const style = shadowStyle && isPlain ? this.#styles.get(key) : undefined;
+    if (style) {
       await node.setEffectStyleIdAsync(style.id);
       return;
     }
-    if (node.effects.length === 0 && shadows.length === 0 && kit.backdrop === undefined) return;
-    node.effects = [
-      ...effectsOf(this.#supply, shadows, this.#light),
-      ...(kit.backdrop === undefined
-        ? []
-        : [
-            {
-              type: "BACKGROUND_BLUR" as const,
-              blurType: "NORMAL" as const,
-              radius: kit.backdrop,
-              visible: true,
-            },
-          ]),
-    ];
+    const effects = effectsOf(this.#supply, kit, this.#light);
+    if (node.effects.length + effects.length > 0) node.effects = effects;
   }
 
-  async #rect(node: RectangleNode, kit: KitRect): Promise<void> {
+  #rect(node: RectangleNode, kit: KitRect): void {
     this.#box(node, kit);
     node.resize(fits(kit.width), fits(kit.height));
-    await this.#effects(node, kit);
   }
 
   async #frame(node: FrameNode, kit: KitFrame): Promise<void> {
@@ -264,7 +256,6 @@ export class Pen {
     // Now that the frame has its size, what lies loose in it finds its place.
     for (const [at, child] of kit.children.entries())
       if (child.loose || !layout) this.#hold(node, nodes[at] as DrawnNode, child, kit);
-    await this.#effects(node, kit);
   }
 
   /** Letters are not to the hair as wide in Figma as in a browser, and what holds on to an edge goes with it. */

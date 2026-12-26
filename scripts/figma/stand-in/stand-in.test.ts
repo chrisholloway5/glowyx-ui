@@ -193,6 +193,16 @@ describe("the stand-in refuses what Figma refuses", () => {
     expect(frame.effects).toHaveLength(1);
   });
 
+  it("a shadow inside a layer that should show behind it", () => {
+    const { figma } = makeStandIn();
+    const frame = figma.createFrame();
+    const glow = { ...SHADOW, spread: 0, showShadowBehindNode: true } as const;
+    frame.effects = [glow];
+    expect(() => {
+      frame.effects = [{ ...glow, type: "INNER_SHADOW" }];
+    }).toThrow(/showShadowBehindNode/);
+  });
+
   it("a paint or shadow that is tied again to the variable it has: it would keep the colour it was given", async () => {
     const { figma } = makeStandIn();
     const collection = figma.variables.createVariableCollection("Colours");

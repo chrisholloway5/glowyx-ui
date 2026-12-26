@@ -604,7 +604,7 @@ export class StandInFrame extends StandInBox {
     if (!value) this.checkSpread("set_clipsContent", this.effects);
   }
   protected override checkSpread(where: string, effects: readonly Effect[]): void {
-    const spreads = effects.some((effect) => effect.type !== "BACKGROUND_BLUR" && effect.spread);
+    const spreads = effects.some((effect) => "spread" in effect && effect.spread);
     const shown = this.fills.some(
       (fill) => fill.type !== "SOLID" || fill.opacity === undefined || fill.opacity > 0,
     );

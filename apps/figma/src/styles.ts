@@ -49,7 +49,7 @@ export async function makeEffectStyles(
       style.description = description;
       // One of an earlier run would keep the colours of then.
       style.effects = [];
-      style.effects = effectsOf(supply, shadows, light);
+      style.effects = effectsOf(supply, { shadows }, light);
       mark(style, key);
       found.set(`${name}${suffix}`, style);
     }

@@ -57,10 +57,12 @@ export interface ShadowEffect {
   readonly spread?: number;
   readonly visible: boolean;
   readonly blendMode: "NORMAL";
+  /** Only for a shadow under a layer: whether what is see-through in the layer lets it through. */
+  readonly showShadowBehindNode?: boolean;
   readonly boundVariables?: { color?: VariableAlias };
 }
 export interface BlurEffect {
-  readonly type: "BACKGROUND_BLUR";
+  readonly type: "BACKGROUND_BLUR" | "LAYER_BLUR";
   readonly blurType: "NORMAL";
   readonly radius: number;
   readonly visible: boolean;

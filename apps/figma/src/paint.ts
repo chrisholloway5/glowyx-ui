@@ -1,6 +1,6 @@
 /** Turns the kit's colours, gradients and shadows into Figma's, tied to their variables. */
 import type { Effect, Figma, Paint, Rgb1, Variable } from "./api.ts";
-import type { KitPaint, KitShadow, KitVariable, Rgba } from "./kit.ts";
+import type { KitFrame, KitPaint, KitShadow, KitVariable, Rgba } from "./kit.ts";
 
 export const rgb1 = ([r, g, b, a]: Rgba): Rgb1 => ({ r, g, b, a });
 
@@ -50,7 +50,7 @@ export function paintOf(supply: Supply, paint: KitPaint, light: Light): Paint {
   };
 }
 
-function effectOf(supply: Supply, shadow: KitShadow, light: Light): Effect {
+function effectOf(supply: Supply, shadow: KitShadow, light: Light, isBehind: boolean): Effect {
   const { inner, x, y, blur, spread, color, variable: name } = shadow;
   const more = spread !== 0 && { spread };
   const effect: Effect = {
@@ -61,6 +61,7 @@ function effectOf(supply: Supply, shadow: KitShadow, light: Light): Effect {
     ...more,
     visible: true,
     blendMode: "NORMAL",
+    ...(isBehind && { showShadowBehindNode: true }),
   };
   const variable = name ? supply.variable(name, light) : undefined;
   if (!variable) return effect;
@@ -69,6 +70,21 @@ function effectOf(supply: Supply, shadow: KitShadow, light: Light): Effect {
   return { ...(tied as Effect), ...more };
 }
 
-/** Shadows as effects. In CSS the first of them is on top, and in Figma the last. */
-export const effectsOf = (supply: Supply, shadows: readonly KitShadow[], light: Light): Effect[] =>
-  shadows.map((shadow) => effectOf(supply, shadow, light)).reverse();
+const blurOf = (type: "BACKGROUND_BLUR" | "LAYER_BLUR", radius: number | undefined): Effect[] =>
+  radius === undefined ? [] : [{ type, blurType: "NORMAL", radius, visible: true }];
+
+/** What a layer may have beside its paints. */
+type Effected = Pick<KitFrame, "shadows" | "backdrop" | "drops" | "blur">;
+
+/** Shadows and blurs as effects. In CSS the first of some shadows is on top, and in Figma the last. */
+export function effectsOf(supply: Supply, kit: Effected, light: Light): Effect[] {
+  const { shadows = [], drops = [], backdrop, blur } = kit;
+  const all = (list: readonly KitShadow[], isBehind: boolean) =>
+    list.map((shadow) => effectOf(supply, shadow, light, isBehind)).reverse();
+  return [
+    ...all(drops, true),
+    ...all(shadows, false),
+    ...blurOf("BACKGROUND_BLUR", backdrop),
+    ...blurOf("LAYER_BLUR", blur),
+  ];
+}

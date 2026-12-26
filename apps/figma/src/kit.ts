@@ -112,6 +112,10 @@ interface KitBase {
    * where that is light. A frame that cuts off what lies outside it isn't touched by a mask.
    */
   masks?: "ALPHA" | "LUMINANCE";
+  /** Shadows of all there is to see of it, the topmost first. Where it is see-through they show too. */
+  drops?: readonly KitShadow[];
+  /** How far all of it is blurred. */
+  blur?: number;
   bound?: Bindings;
 }
 export type Hold = "MIN" | "MAX" | "CENTER" | "STRETCH" | "SCALE";

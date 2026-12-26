@@ -173,6 +173,19 @@ describe("where a plan has modes and pages enough", () => {
     expect(marked(document, "set:card").effects).toMatchObject([{ spread: 3 }, { spread: 1 }]);
   });
 
+  it("gives letters a shadow that shows through them, and blurs a layer with all in it", async () => {
+    const glow = { inner: false, x: 0, y: 0, blur: 10, spread: 0, color: [0, 0, 1, 0.4] } as const;
+    const kit = only(button([{ ...words("Save"), drops: [glow] }], { blur: 6 }));
+    const { document } = await made({}, kit);
+    const card = marked(document, "set:card") as unknown as StandInComponent;
+    expect(card.effects).toEqual([
+      { type: "LAYER_BLUR", blurType: "NORMAL", radius: 6, visible: true },
+    ]);
+    expect((card.children[0] as StandInText).effects).toMatchObject([
+      { type: "DROP_SHADOW", radius: 10, showShadowBehindNode: true },
+    ]);
+  });
+
   it("lets a text that is as wide as its frame grow with its words", async () => {
     const size = { width: 60, height: 41, across: "FIXED" } as const;
     const text = words("Hello there", { ...size, lines: 2, wrap: "BALANCE" });

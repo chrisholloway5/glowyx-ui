@@ -55,7 +55,9 @@ export function checkEffects(where: string, effects: unknown): void {
   if (!Array.isArray(effects)) throw new Refused(where, "expected a list of effects");
   for (const effect of effects as Effect[]) {
     checkNumber(where, effect.radius, 0);
-    if (effect.type === "BACKGROUND_BLUR") continue;
+    if (!("offset" in effect)) continue;
+    if (effect.type === "INNER_SHADOW" && "showShadowBehindNode" in effect)
+      throw new Refused(where, "Unrecognized key(s) in object: 'showShadowBehindNode'");
     checkColour(where, effect.color, true);
     checkNumber(where, effect.offset.x);
     checkNumber(where, effect.offset.y);

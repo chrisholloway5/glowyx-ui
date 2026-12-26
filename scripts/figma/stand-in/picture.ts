@@ -125,6 +125,10 @@ export class Picture {
     const grown = corners.map((corner) => (corner > 0 ? Math.max(0, corner + spread) : 0)) as Four;
     const shrunk = corners.map((corner) => Math.max(0, corner - spread)) as Four;
     const soft = `style="filter:blur(${n(radius / 2)}px)"`;
+    if (effect.type === "DROP_SHADOW" && effect.showShadowBehindNode) {
+      const shape = rounded(offset.x, offset.y, width, height, corners);
+      return `<path d="${shape}" fill="${colour}" ${soft}/>`;
+    }
     if (effect.type === "DROP_SHADOW") {
       const shape = rounded(
         offset.x - spread,
@@ -300,13 +304,31 @@ export class Picture {
     ].join("");
   }
 
+  /**
+   * The effects on all that a layer shows: its blur, and its shadows when it has no fill that would cast
+   * them. The letters, the lines and the layers in it cast them then.
+   */
+  #filter({ effects }: StandInPainted, isFilled: boolean): string[] {
+    const all = effects.flatMap((effect): string[] => {
+      if (effect.type === "LAYER_BLUR") return [`blur(${n(effect.radius / 2)}px)`];
+      if (effect.type !== "DROP_SHADOW" || isFilled) return [];
+      const { offset, radius, color, boundVariables } = effect;
+      const lies = [offset.x, offset.y, radius / 2].map((length) => `${n(length)}px`).join(" ");
+      return [`drop-shadow(${lies} ${this.#colour(color, boundVariables)})`];
+    });
+    return all.length > 0 ? [`filter:${all.join(" ")}`] : [];
+  }
+
   /** A layer and all in it. Its corner goes where it is told, or where the layer lies in its parent. */
   draw(node: StandInNode, [x, y]: readonly [number, number] = [node.x, node.y]): string {
     const { width, height } = node;
     const [left, top] = node instanceof StandInVector ? [0, 0] : [x, y];
+    const isBox = !(node instanceof StandInText || node instanceof StandInVector);
+    const isFilled = isBox && (node as StandInBox).fills.length > 0;
     const style = [
       `position:absolute;left:${n(left)}px;top:${n(top)}px;width:${n(width)}px;height:${n(height)}px`,
       ...(node.opacity < 1 ? [`opacity:${n(node.opacity)}`] : []),
+      ...(node instanceof StandInPainted ? this.#filter(node, isFilled) : []),
     ];
     let inside = "";
     if (node instanceof StandInText) inside = this.#text(node);
@@ -320,9 +342,7 @@ export class Picture {
         box.bottomLeftRadius,
       ];
       const edge = rounded(0, 0, width, height, corners);
-      const shadows = box.effects.filter(
-        (one): one is ShadowEffect => one.type !== "BACKGROUND_BLUR",
-      );
+      const shadows = box.effects.filter((one): one is ShadowEffect => "offset" in one);
       // The last one is on top.
       const of = (type: Effect["type"]) =>
         shadows
@@ -349,7 +369,7 @@ export class Picture {
       // What is in a frame lies over the frame's line, unless the frame cuts its content off.
       const line = this.#line(box, width, height, corners);
       const isOver = node instanceof StandInFrame && node.clipsContent;
-      const own = of("DROP_SHADOW") + fills.join("") + of("INNER_SHADOW");
+      const own = (isFilled ? of("DROP_SHADOW") : "") + fills.join("") + of("INNER_SHADOW");
       inside = `${behind}${this.#svg(own + (isOver ? "" : line))}${clipped}${isOver ? this.#svg(line) : ""}`;
     }
     return `<div data-name="${escaped(node.name)}" style="${style.join(";")}">${inside}</div>`;
