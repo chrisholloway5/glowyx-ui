@@ -193,6 +193,7 @@ import correlationMatrixItem from "../content/items/correlation-matrix.ts";
 import correlationsItem from "../content/items/correlations.ts";
 import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
+import countdownItem from "../content/items/countdown.ts";
 import countrySelectItem from "../content/items/country-select.ts";
 import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
@@ -878,6 +879,8 @@ import tileMapLayoutsItem from "../content/items/tile-map-layouts.ts";
 import tileMapTilesItem from "../content/items/tile-map-tiles.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
 import timeFieldItem from "../content/items/time-field.ts";
+import timeGridItem from "../content/items/time-grid.ts";
+import timeGridRowsItem from "../content/items/time-grid-rows.ts";
 import timePickerItem from "../content/items/time-picker.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import timeZoneSelectItem from "../content/items/time-zone-select.ts";
@@ -1173,6 +1176,7 @@ export const items = listOf(
   unitInputItem,
   calendarItem,
   calendarPartsItem,
+  countdownItem,
   dateFieldItem,
   datePickerItem,
   datePresetsItem,
@@ -1187,6 +1191,7 @@ export const items = listOf(
   rangeCalendarItem,
   relativeTimeItem,
   timeFieldItem,
+  timeGridItem,
   timePickerItem,
   timeZoneSelectItem,
   timerItem,
@@ -2125,6 +2130,7 @@ export const items = listOf(
   tidyTextItem,
   tileMapLayoutsItem,
   tileMapTilesItem,
+  timeGridRowsItem,
   timeZoneItem,
   timeZoneSelectDataItem,
   timelineSpansItem,

@@ -929,6 +929,18 @@
       ]
     },
     {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "The time left until a moment in days, hours, minutes and seconds.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-field",
       "type": "registry:ui",
       "title": "Date Field",
@@ -1092,6 +1104,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-grid",
+      "type": "registry:ui",
+      "title": "Time Grid",
+      "description": "Columns of days or people against the hours: the ground for week views and planners.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12965,6 +12989,18 @@
         {
           "path": "packages/ui/src/components/charts/tile-map-tiles.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-grid-rows",
+      "type": "registry:lib",
+      "title": "Time Grid Rows",
+      "description": "The sums of Time Grid: its slots, closed hours and the days the clocks change.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/time-grid-rows.ts",
+          "type": "registry:lib"
         }
       ]
     },

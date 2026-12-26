@@ -277,7 +277,7 @@ export interface TimeGridOwnProps {
   /** Your own words for the names of slots and rows. */
   labels?: Partial<TimeGridLabels> | undefined;
   /** TimeGridHeader, a TimeGridColumn for each column, and TimeGridNow. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type TimeGridProps = TimeGridOwnProps &
@@ -704,9 +704,9 @@ export interface TimeGridHeaderOwnProps {
   /** Draws the head of a column. Default: its label, or the weekday over the day of the month. */
   renderColumn?: ((column: TimeGridColumnData) => ReactNode) | undefined;
   /** A short text above the hours, such as the zone. Screen readers don't get it. */
-  corner?: ReactNode;
+  corner?: ReactNode | undefined;
   /** What stays in sight below the heads: a TimeGridAllDay. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type TimeGridHeaderProps = TimeGridHeaderOwnProps &
@@ -932,7 +932,7 @@ function Stretch({
   from: number;
   name: string;
   className: string;
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }) {
   return (
     <div
@@ -1013,7 +1013,7 @@ const Slot = memo(function Slot({
 });
 
 const slotFocus =
-  "focus-visible:z-[2] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset";
+  "focus-visible:z-[2] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset";
 
 export interface TimeGridColumnOwnProps<Item extends TimeGridItem> {
   /** The `id` of its column. */

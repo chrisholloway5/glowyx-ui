@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->456 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->458 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->103 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (75) ·
-[Dates and times](#dates-and-times) (22) ·
+[Dates and times](#dates-and-times) (24) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
 [Navigation](#navigation) (31) ·
@@ -121,6 +121,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Calendar](https://glowyx-ui.com/docs/components/calendar/) | A month to pick a day from, or several days, with keys, limits and marks. |
 | [Calendar Parts](https://glowyx-ui.com/docs/components/calendar-parts/) | The month, its header, its keys and its days: what all calendars here are made of. |
+| [Countdown](https://glowyx-ui.com/docs/components/countdown/) | The time left until a moment in days, hours, minutes and seconds. |
 | [Date Field](https://glowyx-ui.com/docs/components/date-field/) | A date typed part by part, in the order the reader's language writes it. |
 | [Date Picker](https://glowyx-ui.com/docs/components/date-picker/) | A date to type or to pick from a calendar that opens below the field. |
 | [Date Presets](https://glowyx-ui.com/docs/components/date-presets/) | Ready periods such as the last 7 days, as a list or chips beside a calendar. |
@@ -135,6 +136,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Range Calendar](https://glowyx-ui.com/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
 | [Relative Time](https://glowyx-ui.com/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
 | [Time Field](https://glowyx-ui.com/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
+| [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) | Columns of days or people against the hours: the ground for week views and planners. |
 | [Time Picker](https://glowyx-ui.com/docs/components/time-picker/) | A time to type or to pick, from a list of steps or from columns. |
 | [Time Zone Select](https://glowyx-ui.com/docs/components/time-zone-select/) | Find a time zone by city, country, short name or offset, with its time right now. |
 | [Timer](https://glowyx-ui.com/docs/components/timer/) | A stopwatch or a set time that runs down, with start, pause and laps. |

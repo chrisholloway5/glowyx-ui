@@ -122,7 +122,7 @@ export interface CountdownOwnProps {
   /** Your own words for the units and for what screen readers hear. */
   labels?: Partial<CountdownLabels> | undefined;
   /** Stands after the units, such as a CountdownEnd. A function draws all of it from the numbers. */
-  children?: ReactNode | ((time: CountdownTime) => ReactNode);
+  children?: (ReactNode | ((time: CountdownTime) => ReactNode)) | undefined;
 }
 
 export type CountdownProps = CountdownOwnProps &

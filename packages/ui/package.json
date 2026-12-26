@@ -569,6 +569,10 @@
       "types": "./dist/components/effects/count-up.d.ts",
       "default": "./dist/components/effects/count-up.js"
     },
+    "./countdown": {
+      "types": "./dist/components/ui/countdown.d.ts",
+      "default": "./dist/components/ui/countdown.js"
+    },
     "./country-select": {
       "types": "./dist/components/ui/country-select.d.ts",
       "default": "./dist/components/ui/country-select.js"
@@ -2104,6 +2108,10 @@
     "./time-field": {
       "types": "./dist/components/ui/time-field.d.ts",
       "default": "./dist/components/ui/time-field.js"
+    },
+    "./time-grid": {
+      "types": "./dist/components/ui/time-grid.d.ts",
+      "default": "./dist/components/ui/time-grid.js"
     },
     "./time-picker": {
       "types": "./dist/components/ui/time-picker.d.ts",
