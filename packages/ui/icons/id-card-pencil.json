@@ -1,0 +1,14 @@
+{
+  "id": "id-card-pencil",
+  "title": "ID card edit",
+  "category": "people",
+  "tags": [
+    "edit id card",
+    "change id card",
+    "rename id card",
+    "write id card",
+    "edit identification",
+    "change identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-pencil" }]
+}

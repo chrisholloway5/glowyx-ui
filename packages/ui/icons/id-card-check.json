@@ -1,0 +1,14 @@
+{
+  "id": "id-card-check",
+  "title": "ID card with check",
+  "category": "people",
+  "tags": [
+    "id card done",
+    "approved id card",
+    "confirmed id card",
+    "id card complete",
+    "identification done",
+    "approved identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-check" }]
+}

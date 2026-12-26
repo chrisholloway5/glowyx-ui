@@ -1,0 +1,14 @@
+{
+  "id": "id-card-clock",
+  "title": "ID card with clock",
+  "category": "people",
+  "tags": [
+    "id card history",
+    "recent id card",
+    "scheduled id card",
+    "id card time",
+    "identification history",
+    "recent identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-clock" }]
+}

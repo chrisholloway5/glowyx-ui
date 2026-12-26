@@ -1,0 +1,14 @@
+{
+  "id": "id-card-sync",
+  "title": "ID card with round arrow",
+  "category": "people",
+  "tags": [
+    "refresh id card",
+    "sync id card",
+    "update id card",
+    "renew id card",
+    "refresh identification",
+    "sync identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-sync" }]
+}

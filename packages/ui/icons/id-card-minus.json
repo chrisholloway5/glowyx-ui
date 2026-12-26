@@ -1,0 +1,14 @@
+{
+  "id": "id-card-minus",
+  "title": "ID card with minus",
+  "category": "people",
+  "tags": [
+    "remove id card",
+    "take away id card",
+    "fewer id card",
+    "less id card",
+    "remove identification",
+    "take away identification"
+  ],
+  "shapes": [{ "part": "id-card" }, { "part": "badge-minus" }]
+}
