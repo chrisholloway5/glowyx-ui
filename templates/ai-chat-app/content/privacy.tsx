@@ -1,5 +1,6 @@
 import { Link } from "glowyx-ui";
 import type { LegalPageProps } from "@/components/legal-page/legal-page";
+import { limits } from "@/lib/limits";
 import { pages, site } from "./site";
 
 /**
@@ -46,7 +47,7 @@ export const privacy = {
         {
           text: "When you ask something, our server gets",
           points: [
-            "your question, and up to 39 messages before it,",
+            `your question, and up to ${limits.messages - 1} messages before it,`,
             "the files that you have attached to them, and",
             "what you have written under “What it should know about you”.",
           ],

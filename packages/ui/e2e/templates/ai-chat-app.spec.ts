@@ -247,6 +247,15 @@ test.describe("on the server", () => {
       messages: messages.map((each) => ({ ...each, text: "short" })),
     });
     expect(few).toHaveLength(limits.messages);
+    // An answer of which nothing came.
+    const talk = ["One?", "", "Two?"].map((text, place) => ({
+      from: place % 2 ? ("assistant" as const) : ("you" as const),
+      text,
+    }));
+    expect(fit({ ...asked(""), messages: talk }).messages.map((each) => each.text)).toEqual([
+      "One?",
+      "Two?",
+    ]);
   });
 });
 

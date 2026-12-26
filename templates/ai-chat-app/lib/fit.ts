@@ -15,7 +15,9 @@ function lastOf<T extends { text: string }>(all: readonly T[], most: number, let
 
 /** Leaves out what is furthest back, until a question is light enough for the server. */
 export function fit(asked: Asked): Asked {
-  const messages = lastOf(asked.messages, limits.messages, limits.allMessages);
+  // An answer of which nothing came has no words, and some assistants refuse an empty message.
+  const said = asked.messages.filter(({ from, text }) => from === "you" || text.trim() !== "");
+  const messages = lastOf(said, limits.messages, limits.allMessages);
   return {
     ...asked,
     // Some assistants refuse a conversation that begins with an answer.
