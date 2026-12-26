@@ -1,0 +1,17 @@
+{
+  "id": "ticket-camera",
+  "title": "Ticket with camera",
+  "category": "travel",
+  "tags": [
+    "photo of ticket",
+    "ticket picture",
+    "scan ticket",
+    "ticket snapshot",
+    "photo of admission",
+    "admission picture"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-camera", "inside": true, "move": [-6, -6.75] }
+  ]
+}

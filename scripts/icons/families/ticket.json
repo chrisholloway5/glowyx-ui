@@ -1,0 +1,38 @@
+{
+  "id": "ticket",
+  "title": "Ticket",
+  "category": "travel",
+  "names": ["ticket", "admission"],
+  "shapes": [{ "part": "ticket-stub" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "mail",
+    "minus",
+    "pencil",
+    "search",
+    "zap",
+    "clock",
+    "music",
+    "star",
+    "camera"
+  ],
+  "own": {
+    "star": {
+      "tags": [
+        "event ticket",
+        "favorite ticket",
+        "featured ticket",
+        "best ticket",
+        "rate ticket",
+        "favorite admission",
+        "entry",
+        "admission",
+        "concert"
+      ]
+    }
+  },
+  "inside": [12.75, 12]
+}
