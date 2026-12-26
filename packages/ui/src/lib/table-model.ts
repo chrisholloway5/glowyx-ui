@@ -1,4 +1,10 @@
-import type { ComponentType, HTMLAttributes, ReactNode, TableHTMLAttributes } from "react";
+import type {
+  ComponentType,
+  HTMLAttributes,
+  MouseEvent,
+  ReactNode,
+  TableHTMLAttributes,
+} from "react";
 import {
   isConditionComplete,
   type QueryCondition,
@@ -164,6 +170,10 @@ export interface TableFeature<Row, Table extends TableSnapshot<Row> = TableSnaps
     row: Row,
     context: TableCellContext<Row>,
   ): HTMLAttributes<HTMLTableCellElement> | undefined;
+  /** Where a row leads. DataTable's own `rowHref` comes before it. */
+  rowHref?(row: Row): string | undefined;
+  /** Called when a row is pressed, unless DataTable has an `onRowAction` of its own, or rows that are links. */
+  rowAction?(row: Row, event: MouseEvent<HTMLElement>): void;
   /** Puts something round the content of a cell. */
   cell?(row: Row, context: TableCellContext<Row>, content: ReactNode): ReactNode;
   /** Draws the body in another way, such as a `tbody` for each group. `draw` draws one entry. */
