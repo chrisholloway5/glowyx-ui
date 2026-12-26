@@ -113,6 +113,46 @@ test("Escape closes the list and gives the focus back to the button", async ({ p
   await expect(button).toBeFocused();
 });
 
+test("the list stays below the header in a low window, and opening it moves nothing", async ({
+  page,
+}) => {
+  const many = Array.from({ length: 9 }, (_, at) => ({ id: `p${at}`, label: `Part ${at + 1}` }));
+  for (const [part, props] of [
+    ["place", undefined],
+    ["p4", { parts: many }],
+  ] as const) {
+    await page.setViewportSize({ width: 740, height: 340 });
+    await openPiece(page, show, props && { props });
+    await page.locator(`#${part}`).evaluate((one) => one.scrollIntoView());
+    const button = footOf(page).getByRole("button");
+    await expect(button).toHaveText(part === "place" ? /Place 3 of 5/ : /Part 5 5 of 9/);
+    const before = await page.evaluate(() => scrollY);
+    await button.focus();
+    await page.keyboard.press("Enter");
+    const list = page.getByRole("dialog", { name: "Parts of this page" });
+    await expect(list.getByRole("link").first()).toBeFocused();
+    const [top, header] = [await list.boundingBox(), await page.locator("header").boundingBox()];
+    expect(top?.y ?? 0).toBeGreaterThanOrEqual(header?.height ?? 999);
+    for (const _ of props?.parts ?? []) await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveText(part === "place" ? /Place 3 of 5/ : /Part 5 5 of 9/);
+  }
+});
+
+test("a mark that isn't reached looks another in forced colours too", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await openPage(page, 390);
+  await page.locator("#place").evaluate((one) => one.scrollIntoView());
+  await expect(footOf(page).getByRole("button")).toHaveText(/Place 3 of 5/);
+  const colours = await footOf(page)
+    .locator("[aria-hidden=true] > span")
+    .evaluateAll((all) => all.map((one) => getComputedStyle(one).borderInlineStartColor));
+  expect(new Set(colours.slice(0, 3)).size).toBe(1);
+  expect(new Set(colours.slice(3)).size).toBe(1);
+  expect(colours[4]).not.toBe(colours[0]);
+});
+
 const parts = (all: string) => all.split(" ").map((label, n) => ({ id: `part-${n}`, label }));
 const bars = {
   "as it comes": {},

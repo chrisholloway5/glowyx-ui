@@ -248,7 +248,9 @@ export function SiteHeaderOnePageBar({
                 key={id}
                 className={cn(
                   "h-4 border-s-2 transition-colors duration-200 motion-reduce:transition-none",
-                  index <= at ? "border-primary" : "border-foreground/20",
+                  index <= at
+                    ? "border-primary"
+                    : "border-foreground/20 forced-colors:border-[GrayText]",
                 )}
               />
             ))}
@@ -274,7 +276,8 @@ export function SiteHeaderOnePageBar({
           side="top"
           align="start"
           size="trigger"
-          className="max-w-[min(24rem,var(--available-width))]"
+          // Below the header too: what gets the focus under that would move the page.
+          className="max-h-[min(var(--available-height),100dvh-var(--glowyx-inset-top,0px)-var(--glowyx-inset-bottom,0px)-1.5rem)] max-w-[min(24rem,var(--available-width))]"
           padding="none"
           aria-label={labels.parts}
           // After a choice the focus belongs to the part, and to the button after Escape.
