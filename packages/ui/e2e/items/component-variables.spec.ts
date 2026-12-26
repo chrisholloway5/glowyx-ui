@@ -179,7 +179,9 @@ const press = (page: Page) => page.locator("[aria-haspopup]").first().click();
 const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
 > = {
+  "anchored-toast": ["anchored-toast-basic", (page) => page.getByRole("button").first().click()],
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
+  "command-palette": ["command-palette-basic", press],
   lightbox: [
     "lightbox-mixed",
     (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
@@ -188,10 +190,15 @@ const opens: Readonly<
     "mentions-input-basic",
     (page) => page.getByRole("textbox").pressSequentially(" @"),
   ],
+  "mobile-nav": ["mobile-nav-basic", press],
   "model-picker": ["model-picker-basic", press],
+  "setup-checklist": ["setup-checklist-floating", press],
+  "task-tray": ["task-tray-uploads", (page) => page.getByRole("button").first().click()],
   "tool-picker": ["tool-picker-basic", press],
   "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
+  "user-menu": ["user-menu-basic", press],
   "voice-picker": ["voice-picker-basic", press],
+  "workspace-switcher": ["workspace-switcher-basic", press],
 };
 
 const only = onlyPieces();
