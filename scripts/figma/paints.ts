@@ -360,9 +360,9 @@ export class Look {
     if (this.of("background-clip") !== "text") return undefined;
     const { fills, patches } = this.#background(box, () => {});
     const [paint, ...others] = fills;
-    if (paint && others.length + patches.length === 0) return paint;
-    odd("letters with a background");
-    return undefined;
+    const isOne = others.length + patches.length === 0;
+    if (!isOne) odd("letters with a background");
+    return isOne ? paint : undefined;
   }
 
   #background(box: Rect, odd: (what: string) => void): Ground {

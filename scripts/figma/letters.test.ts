@@ -117,6 +117,12 @@ describe("letters that a background shows through", () => {
     expect(only(kit)).toMatchObject({ runs: [{ fill: { color: [1, 1, 1, 1] } }] });
   });
 
+  it("keep their colour where there is none", async () => {
+    const { kit, odd } = await through("none", { "-webkit-text-fill-color": "rgb(255, 0, 0)" });
+    expect(only(kit)).toMatchObject({ runs: [{ fill: { color: [1, 0, 0, 1] } }] });
+    expect(odd).toEqual([]);
+  });
+
   it("are named as missing where it is more than one gradient", async () => {
     const { odd } = await through(`${across}, ${across}`);
     expect(odd).toContain("letters with a background");
