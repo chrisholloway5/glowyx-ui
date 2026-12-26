@@ -205,7 +205,11 @@ function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
         </ChoiceChips>
         <p className="mt-4 text-center text-muted-foreground text-sm">
           {words.more}{" "}
-          <Link href={`tel:${place.phone.replaceAll(" ", "")}`} tone="default">
+          <Link
+            href={`tel:${place.phone.replaceAll(" ", "")}`}
+            tone="default"
+            className="whitespace-nowrap"
+          >
             {place.phone}
           </Link>
         </p>
