@@ -39,15 +39,23 @@ type Block =
   | { kind: "table"; head: string[]; ends: boolean[]; rows: string[][] };
 
 const point = /^\s{0,3}(?:[-*+]|(\d{1,9})[.)])\s+(.*)$/;
-const heading = /^#{1,6}\s+(.*?)\s*#*$/;
+const heading = /^#{1,6}\s+(.*)$/;
 const fence = /^\s{0,3}(`{3,}|~{3,})\s*(\S*)/;
-const rule = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+const rule = /^\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?$/;
 const cellsOf = (line: string) =>
   line
     .trim()
     .replace(/^\||\|$/g, "")
     .split("|")
     .map((cell) => cell.trim());
+
+/** Some close a heading with the signs that began it: "## Bread ##". That of "C#" belongs to the word. */
+function withoutEnd(title: string): string {
+  const text = title.trim();
+  let end = text.length;
+  while (text[end - 1] === "#") end--;
+  return end === 0 || text[end - 1] === " " ? text.slice(0, end).trimEnd() : text;
+}
 
 /** Paragraphs, headings, lists, tables and code. What it doesn't know, HTML among it, stays the text that it is. */
 export function blocksOf(markdown: string): Block[] {
@@ -71,7 +79,8 @@ export function blocksOf(markdown: string): Block[] {
       if (open?.kind !== "list") open = null;
       continue;
     }
-    if (line.includes("|") && rule.test(lines[at + 1] ?? "") && lines[at + 1]?.includes("|")) {
+    const below = lines[at + 1]?.trim() ?? "";
+    if (line.includes("|") && below.includes("|") && rule.test(below)) {
       const head = cellsOf(line);
       const ends = cellsOf(lines[++at] ?? "").map((cell) => /^-+:$/.test(cell));
       const rows: string[][] = [];
@@ -86,7 +95,7 @@ export function blocksOf(markdown: string): Block[] {
     const title = heading.exec(line)?.[1];
     const item = point.exec(line);
     if (title) {
-      blocks.push({ kind: "heading", text: title });
+      blocks.push({ kind: "heading", text: withoutEnd(title) });
       open = null;
     } else if (item) {
       const [, number, text = ""] = item;
@@ -110,7 +119,7 @@ export function blocksOf(markdown: string): Block[] {
 
 /** Code, bold, set apart, a passage such as `[^1]`, and a link. */
 const marked =
-  /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\s][^*\n]*\*|\s*\[\^\d{1,3}\]|\[[^\]\n]{1,300}\]\([^\s()]{1,2000}\))/;
+  /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\s][^*\n]*\*|\s{0,3}\[\^\d{1,3}\]|\[[^\]\n]{1,300}\]\([^\s()]{1,2000}\))/;
 
 function Words({ children }: { children: string }): ReactNode {
   return Object.entries(children.split(marked)).map(([key, part]) => {

@@ -254,6 +254,27 @@ describe("the Markdown of an answer", () => {
     ]);
   });
 
+  it("takes the signs from the end of a heading, but not from a word", () => {
+    const texts = blocksOf("## Bread ##\n# What is C#\n### #").map(
+      (one) => "text" in one && one.text,
+    );
+    expect(texts).toEqual(["Bread", "What is C#", ""]);
+  });
+
+  it("reads a line of a hundred thousand spaces or signs in a moment", () => {
+    const many = 100_000;
+    const before = performance.now();
+    for (const text of [
+      `# ${" ".repeat(many)}x`,
+      `# ${"#".repeat(many)}x`,
+      `a | b\n|${" ".repeat(many)}x`,
+      `a | b\n${"-|".repeat(many)}x`,
+    ]) {
+      blocksOf(text);
+    }
+    expect(performance.now() - before).toBeLessThan(2000);
+  });
+
   it("draws no HTML, and no link that runs a script", () => {
     const text = "<img src=x onerror=alert(1)> [here](javascript:alert) [there](https://a.example)";
     render(<AiChat chat={chatWith([asked, turn({ parts: [{ type: "text", text }] })])} />);
