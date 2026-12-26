@@ -48,7 +48,7 @@ The same thing is always the same shape, so take it from `packages/ui/icons/part
 
 - **Things:** arrow, battery, bead, bell, book, bookmark, calendar, card, cart, clipboard, cloud, database, dial (a clock), disc and square (frames for a mark), face, file, folder, globe, hand, heart, home, image, lens, lock, mail, map-pin, message, monitor, package, phone, play, shield, smartphone, star, tag, user, user-beside, window.
 - **Inside a frame,** around 12,12, moved to where there is room: mark-alert, mark-check, mark-cross, mark-info, mark-minus, mark-plus, mark-question, arrow-mini, user-mini.
-- **Badges,** `badge-…`, bottom right with their own gap, always the last shape and never moved, or `inside` a thing. A badge is 7.5 wide, from 15 to 22.5. badge-dot is at the top right. What stands in a badge is mostly a `dot`: a `line` gets heavier in the solid style, and at 5 pixels its openings close.
+- **Badges,** `badge-…`, bottom right with their own gap, always the last shape and never moved, or `inside` a thing. A badge is 7.5 wide, from 15 to 22.5. badge-dot is at the top right. What stands in a badge is mostly a `dot`: a `line` gets heavier in the solid style, and at 5 pixels its openings close. The place it keeps free, `clear: { "rect": [13.5, 13.5, 12, 12, 5.25] }`, has corners that follow the badge, so that the gap is 1.5 all round: 5.25 is for a disc, 3 to 4.5 for a badge with a corner at the top left.
 - **slash,** the last shape, for "off".
 
 ```json
@@ -56,7 +56,7 @@ The same thing is always the same shape, so take it from `packages/ui/icons/part
 ```
 is `users`: one person, and the same person in front of them. Turn a part instead of drawing it again: `arrow-up` is `{ "part": "arrow", "turn": 270 }`. `node scripts/icons/family.ts <thing>` writes a whole family from its table, `scripts/icons/families/<thing>.json`: what the thing is and called, and the badges that make sense for it. Leave out what no app has a use for. The files are drawings like all others: change one by hand where it needs a solution of its own, and the script leaves it alone from then on.
 
-If three drawings of yours share a thing that has no part, add one, `parts/<thing>.json` with a `title` and `shapes`. Don't change a part that is there: every family uses it.
+If three drawings of yours share a thing that has no part, add one, `parts/<thing>.json` with a `title` and `shapes`. All that comes from one part counts as one thing, and a thing keeps no gap in itself: shapes that keep a distance from each other with `clear` stay in the drawing's file, as in `users`. Don't change a part that is there: every family uses it.
 
 ## Original
 Draw from the thing itself and these rules. Don't open, copy or trace another icon set, and don't rebuild its particular solution. No brands, logos or flags; people stay neutral. `check.ts` compares every drawing with lucide's: "mend" means draw it again.

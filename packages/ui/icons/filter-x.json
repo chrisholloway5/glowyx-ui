@@ -18,11 +18,6 @@
       ],
       "close": true
     },
-    {
-      "part": "badge-cross"
-    }
-  ],
-  "allow": {
-    "gap": "the stem stays where the filter has it, and the badge's own gap ends it"
-  }
+    { "part": "badge-cross" }
+  ]
 }

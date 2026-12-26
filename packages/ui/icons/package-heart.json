@@ -3,15 +3,5 @@
   "title": "Package with heart",
   "category": "commerce",
   "tags": ["thank you", "order with love", "donation", "charity parcel"],
-  "shapes": [
-    {
-      "part": "package"
-    },
-    {
-      "part": "badge-heart"
-    }
-  ],
-  "allow": {
-    "area": "the shared heart badge ends 0.25 over the edge, as in every drawing with it"
-  }
+  "shapes": [{ "part": "package" }, { "part": "badge-heart" }]
 }
