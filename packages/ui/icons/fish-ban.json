@@ -1,0 +1,15 @@
+{
+  "id": "fish-ban",
+  "title": "Fish with stop sign",
+  "category": "animals",
+  "tags": [
+    "blocked fish",
+    "no fish",
+    "forbidden fish",
+    "not allowed fish",
+    "blocked seafood",
+    "no seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-ban" }]
+}
