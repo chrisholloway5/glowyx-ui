@@ -104,12 +104,14 @@ export default {
       name: "--glowyx-chart-annotations-width",
       default: "45cqi",
       description: "The most width of a name. A longer one ends in dots.",
+      part: "area-chart-annotation-label",
     },
     {
       name: "--glowyx-chart-annotations-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.75)",
       description: "The corner of a name.",
+      part: "area-chart-annotation-label",
     },
   ],
 } as const satisfies Item;

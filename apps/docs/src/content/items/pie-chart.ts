@@ -205,6 +205,7 @@ export default {
       name: "--glowyx-pie-chart-gap",
       default: "1.5rem",
       description: "The space between the pie and the names beside it.",
+      part: "pie-chart-body",
     },
   ],
 } as const satisfies Item;

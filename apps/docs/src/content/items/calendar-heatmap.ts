@@ -252,6 +252,12 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.3)",
       description: "The corner of a day.",
+      part: [
+        "calendar-heatmap-day",
+        "calendar-heatmap-today",
+        "calendar-heatmap-picked",
+        "calendar-heatmap-swatch",
+      ],
     },
   ],
 } as const satisfies Item;

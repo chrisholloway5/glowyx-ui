@@ -264,6 +264,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.4)",
       description: "The corner of a square tile.",
+      part: ["tile-map-face", "tile-map-picked", "tile-map-swatch"],
     },
   ],
 } as const satisfies Item;

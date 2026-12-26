@@ -201,6 +201,7 @@ export default {
       name: "--glowyx-radar-chart-width",
       default: "24rem",
       description: "How wide the web gets at most.",
+      part: "radar-chart-body",
     },
   ],
 } as const satisfies Item;

@@ -187,6 +187,7 @@ export default {
       name: "--glowyx-linear-gauge-track-size",
       default: "0.5rem",
       description: "How thick the track is. The mark on it and the foot of the glass follow.",
+      part: ["linear-gauge-track", "linear-gauge-pointer"],
     },
   ],
 } as const satisfies Item;

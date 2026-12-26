@@ -213,6 +213,7 @@ export default {
       name: "--glowyx-editable-chart-handle-size",
       default: "0.75rem",
       description: "How large the handle of a line's point is.",
+      part: "editable-chart-handle",
     },
   ],
 } as const satisfies Item;

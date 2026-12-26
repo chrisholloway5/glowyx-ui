@@ -217,6 +217,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) / 2)",
       description: "The two corners at the end of a bar.",
+      part: "bar-race-chart-bar",
     },
   ],
 } as const satisfies Item;

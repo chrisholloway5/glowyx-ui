@@ -224,6 +224,7 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.3)",
       description: "The corner of a cell, in the correlation matrix and the adjacency matrix too.",
+      part: ["heatmap-cell", "heatmap-swatch"],
     },
   ],
 } as const satisfies Item;

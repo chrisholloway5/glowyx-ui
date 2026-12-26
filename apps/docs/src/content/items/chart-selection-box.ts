@@ -146,6 +146,12 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The box: its edge, its grips, its light, and a tenth of it for the ground.",
+      part: [
+        "chart-frame-selection-box",
+        "chart-frame-selection-grip",
+        "area-chart-selection-box",
+        "area-chart-selection-grip",
+      ],
     },
   ],
 } as const satisfies Item;

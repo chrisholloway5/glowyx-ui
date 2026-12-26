@@ -112,6 +112,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The part that is drawn to zoom in: its edge, and a tenth of it for the ground.",
+      part: "chart-zoom-box",
     },
   ],
 } as const satisfies Item;

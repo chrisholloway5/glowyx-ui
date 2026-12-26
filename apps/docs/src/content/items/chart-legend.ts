@@ -162,11 +162,13 @@ export default {
       name: "--glowyx-chart-legend-gap",
       default: "1rem",
       description: "The space between two names in a line.",
+      part: ["chart-legend", "chart-legend-list"],
     },
     {
       name: "--glowyx-chart-legend-swatch-size",
       default: "0.625rem",
       description: "How large the sample before a name is. That of an area or a line is wider.",
+      part: "chart-swatch",
     },
     {
       name: "--glowyx-chart-legend-list-height",

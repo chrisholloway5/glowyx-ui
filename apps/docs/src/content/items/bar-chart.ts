@@ -207,17 +207,20 @@ export default {
       default: "3rem",
       description:
         "How wide a bar that stands gets at most, in every chart with bars that has the bar size `auto`.",
+      part: "bar-chart-bar",
     },
     {
       name: "--glowyx-bar-chart-bar-height",
       default: "1rem",
       description:
         "How high a bar that lies is, or gets at most, in every chart with bars that has the bar size `auto`.",
+      part: "bar-chart-bar",
     },
     {
       name: "--glowyx-bar-chart-gap",
       default: "0.125rem",
       description: "The space between two bars side by side.",
+      part: ["bar-chart-group", "bar-chart-track-group"],
     },
   ],
 } as const satisfies Item;

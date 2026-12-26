@@ -235,11 +235,19 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a name, a note and a group.",
+      part: [
+        "sequence-diagram-actor",
+        "sequence-diagram-note-text",
+        "sequence-diagram-group",
+        "sequence-diagram-frame-line",
+        "sequence-diagram-group-label",
+      ],
     },
     {
       name: "--glowyx-sequence-diagram-gap",
       default: "0.75rem",
       description: "The space between two steps, where the diagram is a list.",
+      part: "sequence-diagram-steps",
     },
   ],
 } as const satisfies Item;

@@ -254,6 +254,7 @@ export default {
       name: "--glowyx-adjacency-matrix-height",
       default: "28rem",
       description: "How high the matrix gets before its rows scroll below the names.",
+      part: "adjacency-matrix-matrix",
     },
   ],
 } as const satisfies Item;

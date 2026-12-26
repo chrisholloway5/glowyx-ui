@@ -227,6 +227,7 @@ export default {
       name: "--glowyx-venn-diagram-width",
       default: "26rem",
       description: "How wide the circles get at most together.",
+      part: "venn-diagram-room",
     },
   ],
 } as const satisfies Item;

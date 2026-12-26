@@ -152,11 +152,13 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the problem.",
+      part: "cause-diagram-problem",
     },
     {
       name: "--glowyx-cause-diagram-problem-width",
       default: "9rem",
       description: "How wide the problem is, where the causes stand beside it.",
+      part: "cause-diagram-problem",
     },
   ],
 } as const satisfies Item;

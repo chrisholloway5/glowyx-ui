@@ -171,6 +171,7 @@ export default {
       name: "--glowyx-progress-ring-width",
       default: "7rem",
       description: "How wide the ring is.",
+      part: ["progress-ring-box", "progress-ring"],
     },
   ],
 } as const satisfies Item;

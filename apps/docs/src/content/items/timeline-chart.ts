@@ -209,12 +209,14 @@ export default {
       type: "radius",
       default: "calc(var(--radius) / 4)",
       description: "The corner of a span. The track behind it and the frame round it follow.",
+      part: ["timeline-chart-track", "timeline-chart-span", "timeline-chart-selected"],
     },
     {
       name: "--glowyx-timeline-chart-now-fill",
       type: "color",
       default: "var(--primary)",
       description: "The line of the present, with its dot and its light.",
+      part: ["timeline-chart-now", "timeline-chart-now-dot"],
     },
   ],
 } as const satisfies Item;

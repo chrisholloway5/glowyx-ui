@@ -203,6 +203,7 @@ export default {
       name: "--glowyx-radial-bar-chart-gap",
       default: "1.5rem",
       description: "The space between the rings and the names beside them.",
+      part: "radial-bar-chart-body",
     },
   ],
 } as const satisfies Item;

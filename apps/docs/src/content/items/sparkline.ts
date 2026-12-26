@@ -169,6 +169,7 @@ export default {
       name: "--glowyx-sparkline-dot-size",
       default: "0.375rem",
       description: "How large the dot at the last value is.",
+      part: "sparkline-dot",
     },
   ],
 } as const satisfies Item;

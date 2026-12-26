@@ -201,16 +201,19 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of a stage, where the stages stand one below the other.",
+      part: ["journey-map-stage", "journey-map-heading"],
     },
     {
       name: "--glowyx-journey-map-gap",
       default: "0.75rem",
       description: "The space between two stages that stand one below the other.",
+      part: "journey-map-stages",
     },
     {
       name: "--glowyx-journey-map-mood-height",
       default: "6rem",
       description: "How high the line of the mood is.",
+      part: "journey-map-plot",
     },
   ],
 } as const satisfies Item;

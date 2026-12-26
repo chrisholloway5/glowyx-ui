@@ -216,17 +216,20 @@ export default {
       name: "--glowyx-share-bar-height",
       default: "0.75rem",
       description: "How high the bar is.",
+      part: "share-bar-track",
     },
     {
       name: "--glowyx-share-bar-radius",
       type: "radius",
       default: "calc(infinity * 1px)",
       description: "The corner of the bar.",
+      part: "share-bar-track",
     },
     {
       name: "--glowyx-share-bar-gap",
       default: "0.125rem",
       description: "The space between two parts.",
+      part: "share-bar-track",
     },
   ],
 } as const satisfies Item;

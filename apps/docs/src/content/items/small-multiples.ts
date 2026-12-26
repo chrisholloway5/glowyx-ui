@@ -221,6 +221,7 @@ export default {
       name: "--glowyx-small-multiples-height",
       default: "6rem",
       description: "How high each small chart is.",
+      part: "small-multiples-plot",
     },
   ],
 } as const satisfies Item;

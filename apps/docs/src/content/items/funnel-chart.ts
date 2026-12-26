@@ -156,17 +156,20 @@ export default {
       name: "--glowyx-funnel-chart-step-height",
       default: "2.75rem",
       description: "The least height of a step, where the steps run down.",
+      part: "funnel-chart-plot",
     },
     {
       name: "--glowyx-funnel-chart-bar-height",
       default: "11rem",
       description: "How high the bars are together, where the steps run along the line.",
+      part: "funnel-chart-plot",
     },
     {
       name: "--glowyx-funnel-chart-gap",
       default: "1rem",
       description:
         "The space between two steps. Where they run along the line it is half as much again.",
+      part: "funnel-chart-steps",
     },
   ],
 } as const satisfies Item;
