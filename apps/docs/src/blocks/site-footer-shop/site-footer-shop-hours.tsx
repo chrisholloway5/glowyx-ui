@@ -11,7 +11,13 @@ export interface HelpHoursProps {
 
 /** Whether somebody is there now, which only the browser's clock knows, and the hours of the week. */
 export const HelpHours = ({ hours, locale, labels }: HelpHoursProps) => (
-  <OpeningHours hours={hours} locale={locale} labels={{ ...ourLabels.hours, ...labels }} size="sm">
+  <OpeningHours
+    hours={hours}
+    locale={locale}
+    labels={{ ...ourLabels.hours, ...labels }}
+    size="sm"
+    className="max-w-none"
+  >
     {/* Nobody at the end of a page waits to hear that the phone is about to close. */}
     <OpeningHoursStatus announce={false} />
     {/* With large text on a small phone "9:00 to 17:00" takes two lines. */}
