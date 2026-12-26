@@ -1,0 +1,17 @@
+{
+  "id": "desk-heart",
+  "title": "Desk with heart",
+  "category": "furniture",
+  "tags": [
+    "loved desk",
+    "liked desk",
+    "desk wishlist",
+    "health desk",
+    "loved workplace",
+    "liked workplace"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-heart", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "desk-home",
+  "title": "Desk with house",
+  "category": "furniture",
+  "tags": [
+    "home desk",
+    "desk at home",
+    "household desk",
+    "house desk",
+    "home workplace",
+    "workplace at home"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-home", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

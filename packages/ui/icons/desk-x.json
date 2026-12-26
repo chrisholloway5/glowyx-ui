@@ -1,0 +1,17 @@
+{
+  "id": "desk-x",
+  "title": "Desk with cross",
+  "category": "furniture",
+  "tags": [
+    "delete desk",
+    "cancel desk",
+    "desk failed",
+    "close desk",
+    "delete workplace",
+    "cancel workplace"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

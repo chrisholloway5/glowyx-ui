@@ -1,0 +1,17 @@
+{
+  "id": "desk-star",
+  "title": "Desk with star",
+  "category": "furniture",
+  "tags": [
+    "favorite desk",
+    "featured desk",
+    "best desk",
+    "rate desk",
+    "favorite workplace",
+    "featured workplace"
+  ],
+  "shapes": [
+    { "part": "desk" },
+    { "part": "badge-star", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
