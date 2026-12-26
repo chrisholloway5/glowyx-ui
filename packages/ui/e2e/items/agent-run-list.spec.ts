@@ -4,7 +4,10 @@ import { fixture } from "../support.js";
 const open = fixture("../items/agent-run-list.fixture");
 
 const titles = (page: Page) =>
-  page.locator("[data-slot=agent-run-title] > span:first-child").allTextContents();
+  page
+    .getByRole("list", { name: "Agents" })
+    .locator("[data-slot=agent-run-title] > span:first-child")
+    .allTextContents();
 const log = (page: Page) => page.getByRole("list", { name: "Log" }).getByRole("listitem");
 const row = (page: Page, name: string) =>
   page.locator("[data-slot=agent-run-row]").filter({ hasText: name });
