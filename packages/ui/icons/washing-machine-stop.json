@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-stop",
+  "title": "Washing machine with stop",
+  "category": "appliances",
+  "tags": [
+    "stop washer",
+    "end washer",
+    "halt washer",
+    "washer ended",
+    "stop laundry",
+    "end laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-stop", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "washing-machine-moon",
+  "title": "Washing machine with moon",
+  "category": "appliances",
+  "tags": [
+    "washer at night",
+    "night washer",
+    "sleeping washer",
+    "washer do not disturb",
+    "laundry at night",
+    "night laundry"
+  ],
+  "shapes": [
+    { "part": "washing-machine-beside" },
+    { "part": "badge-moon", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
