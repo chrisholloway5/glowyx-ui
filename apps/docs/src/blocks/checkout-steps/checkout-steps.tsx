@@ -333,8 +333,8 @@ export function CheckoutSteps({
     return true;
   };
 
-  const { choices, isLost, load } = useChoices();
-  const coming = <Coming {...{ isLost, labels }} onRetry={load} />;
+  const { choices, isLost, retry } = useChoices();
+  const coming = <Coming {...{ isLost, labels }} onRetry={retry} />;
 
   const order = useOpenOrder(key);
   /** What was ordered. It stays on the page, also when the cart is emptied by it. */
@@ -624,19 +624,16 @@ type Choices = typeof import("./checkout-steps-choices");
 function useChoices() {
   const [choices, setChoices] = useState<Choices>();
   const [isLost, setLost] = useState(false);
-  const load = useCallback(async () => {
-    setLost(false);
-    try {
-      setChoices(await import("./checkout-steps-choices"));
-    } catch {
-      // As without a network. What was typed stays, and people can try again.
-      setLost(true);
-    }
+  const load = useCallback(() => {
+    // Without a network, say. What was typed stays, and people can try again.
+    import("./checkout-steps-choices").then(setChoices, () => setLost(true));
   }, []);
-  useEffect(() => {
-    void load();
-  }, [load]);
-  return { choices, isLost, load };
+  useEffect(load, [load]);
+  const retry = () => {
+    setLost(false);
+    load();
+  };
+  return { choices, isLost, retry };
 }
 
 interface ComingProps {
