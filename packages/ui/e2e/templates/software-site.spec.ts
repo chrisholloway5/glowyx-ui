@@ -48,10 +48,13 @@ test("names its features in one file, and every menu has them all", async ({ pag
     expect(filesWith(title)).toEqual(["content/features.ts"]);
     expect(filesWith(name)).toEqual(["content/features.ts"]);
   }
-  await open(page, "/");
+  // A page without links to them of its own.
+  await open(page, "/contact/");
+  await page.getByRole("button", { name: "What it does" }).click();
   for (const { id, name } of Object.values(features)) {
-    const link = page.locator(`footer a[href$="/features/${id}"]`);
-    await expect(link).toHaveText(name);
+    const link = `a[href$="/features/${id}"]`;
+    await expect(page.locator(`footer ${link}`)).toHaveText(name);
+    await expect(page.locator(`${link}:visible:not(footer a)`)).toContainText(name);
   }
 });
 
