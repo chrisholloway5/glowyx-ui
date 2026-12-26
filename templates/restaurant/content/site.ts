@@ -31,6 +31,7 @@ export const place = {
 } satisfies PlaceFacts;
 
 export interface Page {
+  /** In the menus and in large letters above the page, so one to three words. */
   title: string;
   /** One sentence for a search engine, and for whoever is sent the link. */
   description: string;

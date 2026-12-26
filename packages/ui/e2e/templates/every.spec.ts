@@ -217,6 +217,25 @@ for (const { id, pages, size } of templates) {
         await context.close();
       });
 
+      test(`${path} stays as wide as a phone with long words in its headings`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 700 });
+        await openTemplate(page, shown);
+        const wider = await page.evaluate(() => {
+          const headings = [...document.querySelectorAll("main :is(h1, h2, h3, h4)")].filter(
+            (each) => each.checkVisibility() && !each.closest(".sr-only"),
+          );
+          for (const each of headings) {
+            const texts = document.createTreeWalker(each, NodeFilter.SHOW_TEXT);
+            while (texts.nextNode()) {
+              const text = texts.currentNode as Text;
+              if (/\p{L}{3}/u.test(text.data)) text.data = "Donaudampfschifffahrtskapitän";
+            }
+          }
+          return document.documentElement.scrollWidth - innerWidth;
+        });
+        expect(wider).toBeLessThanOrEqual(0);
+      });
+
       test(`${path} stays where it is while it wakes up`, async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 800 });
         await openTemplate(page, shown);

@@ -61,20 +61,21 @@ export function SiteHeader() {
               </MobileNavFooter>
             </MobileNavContent>
           </MobileNav>
-          <ul className="hidden gap-7 lg:flex">{before.map(linkTo)}</ul>
+          <ul className="hidden items-center gap-7 lg:flex">{before.map(linkTo)}</ul>
         </div>
         <Link
           href={pages.home.href}
           variant="plain"
           className={cn(
-            "wrap-anywhere hyphens-auto text-balance text-center font-serif text-foreground leading-none tracking-tight",
+            "text-balance text-center font-serif text-foreground tracking-tight",
             nameSize,
+            "leading-none",
           )}
         >
           {site.name}
         </Link>
         <div className="flex items-center justify-end gap-7">
-          <ul className="hidden gap-7 lg:flex">{after.map(linkTo)}</ul>
+          <ul className="hidden items-center gap-7 lg:flex">{after.map(linkTo)}</ul>
           <a
             href={pages.book.href}
             className={cn(
