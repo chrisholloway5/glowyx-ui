@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-check",
+  "title": "Wheelchair with check",
+  "category": "accessibility",
+  "tags": [
+    "wheelchair done",
+    "approved wheelchair",
+    "confirmed wheelchair",
+    "wheelchair complete",
+    "disabled access done",
+    "approved disabled access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-check" }]
+}

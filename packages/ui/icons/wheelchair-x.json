@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-x",
+  "title": "Wheelchair with cross",
+  "category": "accessibility",
+  "tags": [
+    "delete wheelchair",
+    "cancel wheelchair",
+    "wheelchair failed",
+    "close wheelchair",
+    "delete disabled access",
+    "cancel disabled access"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-cross" }]
+}

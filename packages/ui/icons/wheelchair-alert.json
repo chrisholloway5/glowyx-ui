@@ -1,0 +1,15 @@
+{
+  "id": "wheelchair-alert",
+  "title": "Wheelchair with alert",
+  "category": "accessibility",
+  "tags": [
+    "wheelchair warning",
+    "wheelchair problem",
+    "wheelchair error",
+    "check wheelchair",
+    "disabled access warning",
+    "disabled access problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "wheelchair" }, { "part": "badge-alert" }]
+}
