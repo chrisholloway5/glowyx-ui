@@ -283,7 +283,7 @@ export function AxisRange({
             data-slot={`${slot}-dot`}
             aria-hidden="true"
             className={cn(
-              "pointer-events-none rounded-full border bg-card peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background forced-colors:border-[ButtonText] forced-colors:peer-focus-visible:outline-2 forced-colors:peer-focus-visible:outline-offset-2 forced-colors:peer-focus-visible:outline-[Highlight]",
+              "pointer-events-none rounded-full border bg-card peer-focus-visible:ring-(length:--glowyx-ring-width,3px) peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background forced-colors:border-[ButtonText] forced-colors:peer-focus-visible:outline-2 forced-colors:peer-focus-visible:outline-offset-2 forced-colors:peer-focus-visible:outline-[Highlight]",
               narrowed
                 ? "size-3 border-2 border-primary"
                 : "size-2 border-muted-foreground group-hover/range:border-primary",
