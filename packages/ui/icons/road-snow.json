@@ -1,0 +1,14 @@
+{
+  "id": "road-snow",
+  "title": "Road with snowflake",
+  "category": "roads",
+  "tags": [
+    "cold road",
+    "frozen road",
+    "winter road",
+    "road cooling",
+    "cold street",
+    "frozen street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-snow" }]
+}

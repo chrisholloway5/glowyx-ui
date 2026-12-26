@@ -1,0 +1,14 @@
+{
+  "id": "road-search",
+  "title": "Road search",
+  "category": "roads",
+  "tags": [
+    "find road",
+    "look for road",
+    "browse road",
+    "road lookup",
+    "find street",
+    "look for street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-search" }]
+}

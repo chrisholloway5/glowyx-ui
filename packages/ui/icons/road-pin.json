@@ -1,0 +1,14 @@
+{
+  "id": "road-pin",
+  "title": "Road with map pin",
+  "category": "roads",
+  "tags": [
+    "road location",
+    "road place",
+    "nearby road",
+    "track road",
+    "street location",
+    "street place"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-pin" }]
+}

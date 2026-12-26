@@ -1,0 +1,14 @@
+{
+  "id": "road-flag",
+  "title": "Road with flag",
+  "category": "roads",
+  "tags": [
+    "report road",
+    "mark road",
+    "flagged road",
+    "important road",
+    "report street",
+    "mark street"
+  ],
+  "shapes": [{ "part": "road" }, { "part": "badge-flag" }]
+}
