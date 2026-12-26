@@ -708,3 +708,106 @@ describe("KeyValueEditor", () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe("pairs that can be switched off", () => {
+  const change = vi.fn();
+  afterEach(() => change.mockReset());
+  const used = (name: string) => screen.getByRole("checkbox", { name: `Use ${name}` });
+
+  it("has a checkbox before each pair, but none before the empty row", async () => {
+    render(<Owned aria-label="Parameters" switches onValueChange={change} />);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+    expect(used("PORT")).toBeChecked();
+    await userEvent.click(used("PORT"));
+    expect(used("PORT")).not.toBeChecked();
+    expect(change).toHaveBeenLastCalledWith(
+      [
+        { id: "a", key: "PORT", value: "3000", off: true },
+        { id: "b", key: "HOST", value: "example.com" },
+      ],
+      { reason: "edit" },
+    );
+    await userEvent.click(used("PORT"));
+    expect(change.mock.lastCall?.[0][0]).toMatchObject({ off: false });
+  });
+
+  it("has none unless you ask for them, and then ignores `off`", () => {
+    render(
+      <KeyValueEditor
+        aria-label="Variables"
+        name="v"
+        defaultValue={[pair("a", "A", "1", { off: true })]}
+      />,
+    );
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(document.querySelector("[name='v[0].off']")).toBeNull();
+  });
+
+  it("finds nothing wrong with the name of one that is off", async () => {
+    render(
+      <Owned
+        aria-label="Headers"
+        switches
+        start={[pair("a", "PORT", "1"), pair("b", "PORT", "2")]}
+      />,
+    );
+    expect(screen.getAllByText("PORT is there twice")).toHaveLength(2);
+    await userEvent.click(screen.getAllByRole("checkbox", { name: "Use PORT" })[1] as HTMLElement);
+    expect(screen.queryByText("PORT is there twice")).toBeNull();
+  });
+
+  it("tells a form which one is off, and sends nothing for the checkbox itself", () => {
+    const { container } = render(
+      <form>
+        <KeyValueEditor
+          aria-label="Parameters"
+          name="q"
+          switches
+          defaultValue={[pair("a", "A", "1"), pair("b", "B", "2", { off: true })]}
+        />
+      </form>,
+    );
+    expect(dataOf(container.firstElementChild as HTMLElement)).toEqual([
+      "q[0].key=A",
+      "q[0].value=1",
+      "q[1].key=B",
+      "q[1].value=2",
+      "q[1].off=true",
+    ]);
+  });
+
+  it("can't be changed while the list is read-only or out of use", async () => {
+    const { rerender } = render(
+      <Owned aria-label="Parameters" switches readOnly onValueChange={change} />,
+    );
+    await userEvent.click(used("PORT"));
+    rerender(<Owned aria-label="Parameters" switches disabled onValueChange={change} />);
+    await userEvent.click(used("PORT"));
+    expect(change).not.toHaveBeenCalled();
+  });
+
+  it("takes no name or message from the Field around the list", async () => {
+    const { container } = render(
+      <Field>
+        <FieldLabel>Parameters</FieldLabel>
+        <KeyValueEditor switches defaultValue={two} />
+      </Field>,
+    );
+    expect(used("HOST")).toBeVisible();
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("names that may repeat", () => {
+  it("says nothing about a name that is there twice, and adds all that is pasted", () => {
+    render(<Owned aria-label="Parameters" repeats start={[pair("a", "tag", "1")]} />);
+    pasteInto(nameOf(2), "tag=2\ntag=3");
+    expect(shown()).toEqual([
+      ["tag", "1"],
+      ["tag", "2"],
+      ["tag", "3"],
+      ["", ""],
+    ]);
+    expect(screen.queryByText("tag is there twice")).toBeNull();
+  });
+});
