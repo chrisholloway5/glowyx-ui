@@ -1,0 +1,17 @@
+{
+  "id": "pallet-sync",
+  "title": "Pallet with round arrow",
+  "category": "logistics",
+  "tags": [
+    "refresh pallet",
+    "sync pallet",
+    "update pallet",
+    "renew pallet",
+    "refresh load",
+    "sync load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-sync", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

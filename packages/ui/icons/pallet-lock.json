@@ -1,0 +1,17 @@
+{
+  "id": "pallet-lock",
+  "title": "Pallet with lock",
+  "category": "logistics",
+  "tags": [
+    "private pallet",
+    "locked pallet",
+    "protected pallet",
+    "secure pallet",
+    "private load",
+    "locked load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-lock", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pallet-x",
+  "title": "Pallet with cross",
+  "category": "logistics",
+  "tags": [
+    "delete pallet",
+    "cancel pallet",
+    "pallet failed",
+    "close pallet",
+    "delete load",
+    "cancel load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-cross", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

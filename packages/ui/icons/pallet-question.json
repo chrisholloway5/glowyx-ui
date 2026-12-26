@@ -1,0 +1,17 @@
+{
+  "id": "pallet-question",
+  "title": "Pallet with question mark",
+  "category": "logistics",
+  "tags": [
+    "pallet help",
+    "unknown pallet",
+    "pallet missing",
+    "which pallet",
+    "load help",
+    "unknown load"
+  ],
+  "shapes": [
+    { "part": "pallet-beside" },
+    { "part": "badge-question", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}
