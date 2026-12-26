@@ -64,7 +64,7 @@ async function takeBigTable(page: Page, starts: readonly string[]) {
 }
 
 /** Puts a booking of tomorrow at 19:30 into the browser, as if it had been made before. */
-const keep = (page: Page, more: { email?: string; start?: string } = {}) =>
+const keep = (page: Page, more: { email?: string; start?: string; name?: string } = {}) =>
   page.addInitScript(
     ([key, more]) => {
       const booking = {
@@ -411,6 +411,15 @@ test.describe("a table", () => {
     await expect(title(page)).toHaveText("The table is free again");
     await expect(title(page)).toBeFocused();
     await expect(title(page)).toBeInViewport({ ratio: 1 });
+  });
+
+  test("stands whole on a narrow phone, whoever it is for", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await keep(page, { name: "Friederike-Charlotte von Hohenzollern-Sigmaringen" });
+    await open(page, "/book/?booking=KEPT34");
+    await expect(page.getByText(/^Friederike-Charlotte/)).toBeVisible();
+    const wider = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(wider).toBeLessThanOrEqual(0);
   });
 
   test("isn't half moved after the browser's Back", async ({ page }) => {

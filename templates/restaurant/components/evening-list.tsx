@@ -90,7 +90,7 @@ export function EveningList({ now: made, most, short = false }: EveningListProps
             return (
               <li key={night.day}>
                 <LeaderLine
-                  className="flex-wrap items-center max-sm:flex-col max-sm:gap-1 [&>[aria-hidden]]:translate-y-1.5 max-sm:[&>[aria-hidden]]:hidden max-sm:[&>span]:ms-0"
+                  className="flex-wrap items-center max-sm:flex-col max-sm:gap-1 [&>[aria-hidden]]:translate-y-1.5 max-sm:[&>[aria-hidden]]:hidden max-sm:[&>span]:ms-0 max-sm:[&>span]:max-w-none"
                   name={
                     <span className="whitespace-nowrap font-serif text-lg sm:text-xl">{long}</span>
                   }

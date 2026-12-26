@@ -17,7 +17,9 @@ export function LeaderLine({ name, end, className }: LeaderLineProps) {
         aria-hidden="true"
         className="min-w-4 flex-1 -translate-y-1 border-muted-foreground/50 border-b-2 border-dotted"
       />
-      <span className="ms-auto shrink-0 tabular-nums">{end}</span>
+      <span className="wrap-break-word ms-auto max-w-3/4 shrink-0 text-end tabular-nums">
+        {end}
+      </span>
     </span>
   );
 }

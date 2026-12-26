@@ -119,7 +119,7 @@ export function BookingKept({
           <LeaderLine name={words.until} end={clockOf(endOf(booking))} />
           <LeaderLine name={words.code} end={code} />
         </div>
-        {note && <p className="mt-6 text-center text-muted-foreground">“{note}”</p>}
+        {note && <p className="wrap-break-word mt-6 text-center text-muted-foreground">“{note}”</p>}
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <AddToCalendar
             event={eventOf(booking)}
