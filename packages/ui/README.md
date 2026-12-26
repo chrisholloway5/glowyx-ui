@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->.
+Glowyx UI gives React <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,506 icons<!-- /sync:icons --> and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->.
 
 Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
 

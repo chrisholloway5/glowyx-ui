@@ -84,6 +84,25 @@ Two more are being finished:
 - **[Magnetic](https://glowyx-ui.com/docs/components/magnetic/):** its light stays off the words around it while the button springs into place.
 
 <!-- sync:next -->
+
+## 0.3.0: more icons
+
+**Not released yet.** Until it is, `npm install glowyx-ui` gives you 0.2.0.
+
+| In 0.3.0 | In all | New | What they are |
+|:---|---:|---:|:---|
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 416 | 0 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 20,184 | 0 | Every combination that you can ask for with props |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 1,506 | 261 | Each in 5 styles: outline, thin, bold, solid and duotone |
+| [Hooks](https://glowyx-ui.com/docs/hooks/) | 102 | 0 | Such as [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useInView](https://glowyx-ui.com/docs/hooks/use-in-view/) |
+| [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 0 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
+| [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 0 | Each a class that goes over any theme: [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) |
+| [Fonts](https://glowyx-ui.com/docs/fonts/) | 150 | 0 | 130 typefaces, and 20 pairings of them |
+| [Ready-made styles](https://glowyx-ui.com/docs/themes/) | 152 | 0 | 48 [shadows](https://glowyx-ui.com/docs/themes/effect-shadows/), 72 [gradients](https://glowyx-ui.com/docs/themes/effect-gradients/), 12 [frosted surfaces](https://glowyx-ui.com/docs/themes/effect-glass/), 14 [edges](https://glowyx-ui.com/docs/themes/effect-lines/) and 6 [dividers](https://glowyx-ui.com/docs/themes/effect-lines/) |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 636 | 0 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+
+The [Component Catalogue](Component-Catalogue) names them all.
+
 <!-- /sync:next -->
 
 ## What is planned
