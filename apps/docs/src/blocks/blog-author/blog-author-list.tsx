@@ -20,7 +20,7 @@ import {
 import { Fragment } from "react";
 import { type AuthorPiece, labels as ourLabels, pieces as ourPieces } from "./blog-author-data";
 
-/** `?topic=workshop`: Back brings somebody to the same list again. */
+/** `?topic=workshop`: Back takes the subject away again, and from a piece it leads to the same list. */
 const fields = { topic: addressField.text() };
 const heading =
   "text-foreground [font-family:var(--glowyx-font-heading,var(--font-heading,inherit))]";
@@ -96,8 +96,8 @@ export function BlogAuthorList({
           overflow="scroll"
           locale={locale}
           value={chosen ?? ""}
-          onValueChange={(value) => setAddress({ topic: value ?? "" })}
-          className="mb-8 min-w-0"
+          onValueChange={(value) => setAddress({ topic: value ?? "" }, { history: "push" })}
+          className="mb-8 min-w-0 noscript:hidden"
         >
           <ChoiceChip value="" count={sorted.length}>
             {labels.all}

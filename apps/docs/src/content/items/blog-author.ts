@@ -24,7 +24,7 @@ export default {
       text: "`desk` is one sentence on what comes next, and `feed` the address of their own feed. Both can be left out.",
     },
     {
-      text: "The subject that somebody chooses stands in the address as `topic`.",
+      text: "The subject that somebody chooses stands in the address as `topic`, and Back takes it away again.",
     },
   ],
   accessibility:

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openPiece } from "./page.js";
+import { withoutScripts } from "./without-scripts.js";
 
 const show = { id: "blog-author", show: "block" };
 const name = "Ines Haddad";
@@ -49,4 +50,26 @@ test("brings the chosen subject back after a reload", async ({ page }) => {
   await page.reload();
   await expect(page.getByRole("radio", { name: /^Workshop/ })).toBeChecked();
   await expect(page.getByRole("link", { name: "Back in the water" })).toHaveCount(0);
+});
+
+test("takes a subject away again with Back", { tag: "@engines" }, async ({ page }) => {
+  await openPiece(page, show);
+  const all = await page.getByRole("listitem").count();
+  await page.getByRole("radio", { name: /^Workshop/ }).check({ force: true });
+  await expect(page).toHaveURL(/topic=workshop/);
+  await page.goBack();
+  await expect(page).not.toHaveURL(/topic=/);
+  await expect(page.getByRole("listitem")).toHaveCount(all);
+});
+
+test("without scripts has every piece, and no subject that does nothing", async ({
+  browser,
+  page,
+}) => {
+  await openPiece(page, show);
+  const all = await page.locator("time").count();
+  const still = await withoutScripts(browser, page);
+  await expect(still.locator("time")).toHaveCount(all);
+  await expect(still.getByRole("radio").first()).toBeHidden();
+  await still.context().close();
 });
