@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   AuthDescription,
   AuthErrand,
@@ -95,9 +96,10 @@ export function SignUpCard({
             {closed.href !== undefined && (
               <a
                 href={closed.href}
-                className={buttonVariants({
-                  className: "wrap-anywhere h-auto min-h-10 w-full whitespace-normal py-2",
-                })}
+                className={cn(
+                  buttonVariants(),
+                  "wrap-anywhere h-auto min-h-10 w-full whitespace-normal py-2 text-center",
+                )}
               >
                 {closed.action}
               </a>

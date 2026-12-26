@@ -125,7 +125,7 @@ describe("what is sent", () => {
     const onSignUp = answering({ ok: true });
     render(<SignUpCard onSignUp={onSignUp} onDone={() => {}} invitedEmail="ada@example.org" />);
     expect(screen.queryByRole("textbox", { name: labels.email })).toBeNull();
-    expect(screen.getByText("ada@example.org")).toBeInTheDocument();
+    expect(screen.getByRole("form")).toHaveTextContent("ada@example.org");
     const user = userEvent.setup();
     await user.type(name(), "Ada");
     await user.type(password(), `${good}{Enter}`);
